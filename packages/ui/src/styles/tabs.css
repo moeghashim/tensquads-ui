@@ -96,7 +96,7 @@
 
 	[data-slot="tabs-indicator"].ts-tabs__indicator {
 		position: absolute;
-		inset-block-end: -1px;
+		inset-block-start: calc(var(--active-tab-top) + var(--active-tab-height) - 1px);
 		inset-inline-start: calc(var(--active-tab-left) + var(--ts-space-2));
 		inline-size: calc(var(--active-tab-width) - var(--ts-space-4));
 		block-size: 2px;
@@ -116,7 +116,6 @@
 
 	[data-slot="tabs-indicator"].ts-tabs__indicator[data-orientation="vertical"] {
 		inset-block-start: calc(var(--active-tab-top) + var(--ts-space-2));
-		inset-block-end: auto;
 		inset-inline-start: auto;
 		inset-inline-end: -1px;
 		inline-size: 2px;

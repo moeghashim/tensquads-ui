@@ -47,6 +47,45 @@ for (const state of states) {
 		await capturePreviewScreenshots(page, testInfo, `tabs-${state.locale}-${state.theme}`);
 	});
 
+	if (state.theme === "light") {
+		test(`Tabs indicator stays aligned with first-row tab when wrapped in ${state.locale}`, async ({ page }) => {
+			await page.setViewportSize({ width: 280, height: 844 });
+			await openPreview(page, state, "/components/Tabs");
+			const ar = state.locale === "ar";
+			const region = page.getByRole("region", { name: ar ? "أمثلة التبويبات" : "Tabs examples" });
+			const first = region.getByRole("tab", { name: ar ? "نظرة عامة" : "Overview" });
+			const third = region.getByRole("tab", { name: ar ? "المرتجعات" : "Returns" });
+			const last = region.getByRole("tab", { name: ar ? "سجل التدقيق" : "Audit log" });
+			const indicator = region.locator('[data-slot="tabs-indicator"]');
+
+			await expect(indicator).toBeVisible();
+
+			const firstInitialBox = await first.boundingBox();
+			const lastInitialBox = await last.boundingBox();
+			expect(firstInitialBox).not.toBeNull();
+			expect(lastInitialBox).not.toBeNull();
+			expect((lastInitialBox as { y: number }).y).toBeGreaterThan((firstInitialBox as { y: number }).y + 4);
+
+			await third.click();
+			await expect(third).toHaveAttribute("aria-selected", "true");
+			await first.click();
+			await expect(first).toHaveAttribute("aria-selected", "true");
+
+			await expect(async () => {
+				const tabBox = await first.boundingBox();
+				const indicatorBox = await indicator.boundingBox();
+				expect(tabBox).not.toBeNull();
+				expect(indicatorBox).not.toBeNull();
+				const tabBottom =
+					(tabBox as { y: number; height: number }).y + (tabBox as { y: number; height: number }).height;
+				const indicatorBottom =
+					(indicatorBox as { y: number; height: number }).y +
+					(indicatorBox as { y: number; height: number }).height;
+				expect(Math.abs(indicatorBottom - tabBottom)).toBeLessThanOrEqual(2);
+			}).toPass({ timeout: 5_000 });
+		});
+	}
+
 	test(`Accordion toggles panels by keyboard, avoids overflow, and passes axe in ${state.locale} ${state.theme}`, async ({
 		page,
 	}, testInfo) => {
