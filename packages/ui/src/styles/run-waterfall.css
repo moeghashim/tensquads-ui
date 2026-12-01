@@ -8,6 +8,7 @@
 	.ts-waterfall {
 		--rw-bar-neutral: var(--ts-gray-600);
 		--rw-label-col: minmax(15rem, 20rem);
+		--rw-depth-step: var(--ts-space-4);
 		display: grid;
 		border: 1px solid var(--ts-panel-border);
 		border-radius: var(--ts-radius-2xl);
@@ -366,6 +367,10 @@
 
 	.ts-wf-row--child {
 		min-block-size: var(--ts-control-lg);
+	}
+
+	.ts-wf-row--child .ts-wf-row__label {
+		padding-inline-start: calc(max(var(--ts-wf-depth, 1) - 1, 0) * var(--rw-depth-step));
 	}
 
 	.ts-wf-row__label {
@@ -952,6 +957,7 @@
 	@container ts-waterfall (max-width: 44rem) {
 		.ts-waterfall {
 			--rw-label-col: minmax(11.5rem, 14rem);
+			--rw-depth-step: var(--ts-space-3);
 		}
 
 		.ts-wf-head {
@@ -1047,7 +1053,11 @@
 		}
 
 		.ts-wf-row--child {
-			padding-inline-start: var(--ts-space-6);
+			padding-inline-start: calc(var(--ts-space-3) + var(--ts-wf-depth, 1) * var(--ts-space-3));
+		}
+
+		.ts-wf-row--child .ts-wf-row__label {
+			padding-inline-start: 0;
 		}
 
 		.ts-wf-row__tree {
