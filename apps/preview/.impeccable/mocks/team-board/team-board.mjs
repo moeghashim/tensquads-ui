@@ -59,7 +59,7 @@ const copy = {
 		boardLead:
 			"People and squadmates in one live thread, with the active work pane beside it at 1024 px and up. On phones the live work pane moves into a tab. Built from tensquads tokens and library patterns.",
 		workspace: "Store workspace",
-		store: "Northstar Goods",
+		brandMark: "S",
 		nav: ["Overview", "Team board", "Orders", "Rules", "Chat"],
 		squad: "Your squad",
 		squadmates: [
@@ -189,10 +189,15 @@ const copy = {
 			close: "Dismiss notice",
 		},
 		mobileSection: {
-			title: "Phone layout: live work moves into a tab",
+			title: "Phone layout: Live work tab and Run timeline sheet",
+			tabLabel: "Live work tab",
+			sheetLabel: "Run timeline sheet (on tap)",
+			closeSheet: "Close run timeline",
 			notesTitle: "Layout, interaction and motion notes (D36, D37)",
 			notes: [
 				"At 1024 px and up, the thread and the live work pane sit side by side. Below 1024 px, a segmented tab bar switches between Thread and Live work without losing scroll position.",
+				"On phones, tapping any run in Live work opens its Run timeline in a bottom sheet over the tab.",
+				"AvatarStack shows a presence dot on every avatar so online and away states stay visible at a glance.",
 				"Attribution (“Pisa via Moe”) sits next to the squadmate name on invoked runs so everyone sees who started the work. Existing Chat output stays unchanged when attribution is omitted.",
 				"AgentRun uses the D36 drawn-mark recipe when each step completes, icon swap on state badge transitions, and press scale 0.97 on Ship, Pause, Resume and Retry.",
 				"Only one squadmate animates at a time in the board (D33). Reduced motion replaces movement with a fade.",
@@ -247,8 +252,8 @@ const copy = {
 		boardTitle: "لوحة الفريق",
 		boardLead:
 			"أشخاص وأعضاء الفريق في محادثة مباشرة واحدة، وبجانبها لوحة العمل الجاري على الشاشات من ١٠٢٤ بكسل فأكثر. وعلى الهاتف تنتقل لوحة العمل إلى تبويب. مبنية من رموز التصميم وأنماط المكتبة.",
-		workspace: "مساحة المتجر",
-		store: "متجر النجم",
+		workspace: "مساحة عمل المتجر",
+		brandMark: "م",
 		nav: ["نظرة عامة", "لوحة الفريق", "الطلبات", "القواعد", "المحادثة"],
 		squad: "فريقك",
 		squadmates: [
@@ -258,7 +263,7 @@ const copy = {
 			["zurich", "المالية", "blocked"],
 			["giza", "المخزون", "escalated"],
 		],
-		user: ["Moe Ghashim", "صاحب المتجر"],
+		user: ["مو", "صاحب المتجر"],
 		pageTitle: "لوحة الفريق",
 		pageSubtitle: "تنفيذ الطلبات · الأشخاص وفريقك يعملون في محادثة واحدة",
 		onlineCount: "٦ متصلون",
@@ -268,7 +273,7 @@ const copy = {
 		activeRunsBadge: "مهمتان نشطتان",
 		via: (name) => `عبر ${name}`,
 		people: {
-			moe: { name: "Moe Ghashim", short: "Moe", initials: "MG", role: "صاحب المتجر" },
+			moe: { name: "مو", short: "مو", initials: "مو", role: "صاحب المتجر" },
 			yousef: { name: "يوسف ناصر", short: "يوسف", initials: "ين", role: "العمليات" },
 		},
 		times: {
@@ -324,7 +329,7 @@ const copy = {
 				state: "paused",
 				badge: "متوقف مؤقتًا",
 				title: "مطابقة دفعة تسوية مدى",
-				note: `بانتظار تأكيد Moe لصرف مبلغ ${fmt.sar(14280, "ar")}.`,
+				note: `بانتظار تأكيد مو لصرف مبلغ ${fmt.sar(14280, "ar")}`,
 				steps: [
 					["done", "مطابقة ٣٨ طلبًا محصّلًا"],
 					["paused", "تأكيد حد صرف التسوية"],
@@ -364,7 +369,7 @@ const copy = {
 			timelineTitle: "الخط الزمني للمهمة",
 			timelineSubtitle: `بيزا · ${bdi("run-408")}`,
 			events: [
-				["default", "بدء المهمة", "بيزا عبر Moe", "٠٩:٤٢:٠١"],
+				["default", "بدء المهمة", "بيزا عبر مو", "٠٩:٤٢:٠١"],
 				["success", "تأكيد الدفع", "مدى •• ٤٤٢١ محصّل", "٠٩:٤٢:٠٤"],
 				["success", "حجز المخزون", "حجز ٤ قطع مع الجيزة", "٠٩:٤٢:٠٩"],
 				["warning", "إعادة محاولة الشحن", "تجاوز الحد، أُعيدت بعد ثانيتين", "٠٩:٤٢:١٤"],
@@ -378,11 +383,16 @@ const copy = {
 			close: "إغلاق الإشعار",
 		},
 		mobileSection: {
-			title: "عرض الهاتف: لوحة العمل تنتقل إلى تبويب",
+			title: "عرض الهاتف: تبويب العمل الجاري ولوحة الخط الزمني",
+			tabLabel: "تبويب العمل الجاري",
+			sheetLabel: "الخط الزمني في لوحة سفلية (عند النقر)",
+			closeSheet: "إغلاق الخط الزمني",
 			notesTitle: "ملاحظات التخطيط والتفاعل والحركة (D36, D37)",
 			notes: [
 				"على الشاشات من ١٠٢٤ بكسل فأكثر تظهر المحادثة ولوحة العمل الجاري جنبًا إلى جنب. وتحت ذلك يبدّل شريط تبويب بين المحادثة والعمل الجاري دون فقدان موضع التمرير.",
-				"يظهر نسب التشغيل («بيزا عبر Moe») بجانب اسم عضو الفريق ليعرف الجميع من بدأ المهمة، دون تغيير شكل رسائل المحادثة المعتادة عند غيابه.",
+				"على الهاتف يفتح النقر على أي مهمة في العمل الجاري خطّها الزمني في لوحة سفلية فوق التبويب.",
+				"يعرض AvatarStack نقطة حضور على كل صورة رمزية لتبقى حالات الاتصال واضحة بنظرة واحدة.",
+				"يظهر نسب التشغيل («بيزا عبر مو») بجانب اسم عضو الفريق ليعرف الجميع من بدأ المهمة، دون تغيير شكل رسائل المحادثة المعتادة عند غيابه.",
 				"يستخدم AgentRun وصفة رسم العلامة (D36) عند اكتمال كل خطوة، وتبديل الأيقونة عند تغيّر الشارة، ومقياس الضغط ٠٫٩٧ على أزرار الإرسال والإيقاف وإعادة المحاولة.",
 				"يتحرك عضو فريق واحد فقط في اللوحة في الوقت نفسه (D33). وتستبدل الحركة المخفّضة الحركة بتلاشٍ هادئ.",
 			],
@@ -558,7 +568,7 @@ function sidebar(l) {
 				`<div class="ts-sidebar-agent${i === 0 ? " ts-sidebar-agent--featured" : ""}">${mate(s, i === 0 ? 40 : 28, st)}<span class="ts-sidebar-agent-copy"><strong>${mateName(s, l)}</strong><span>${role}</span></span>${i ? '<span class="ts-sidebar-status ts-sidebar-status--online" aria-hidden="true"></span>' : ""}</div>`,
 		)
 		.join("");
-	return `<aside class="template-shell__sidebar" aria-label="${c.workspace}"><div class="ts-sidebar-shell"><div class="ts-sidebar-mobile-bar"><button type="button" class="ts-sidebar-menu" aria-label="${c.workspace}">${ico.menu}</button><span>${c.store}</span></div><nav aria-label="${c.workspace}" class="ts-sidebar template-shell__navigation"><div class="ts-sidebar-brand"><span class="ts-sidebar-brand-icon" aria-hidden="true">N</span><span class="ts-sidebar-brand-copy"><strong>${c.store}</strong><span>${c.workspace}</span></span></div><section class="ts-sidebar-section"><h2>${c.workspace}</h2><div>${items}</div></section><section class="ts-sidebar-section"><h2>${c.squad}</h2><div>${squad}</div></section><div class="ts-sidebar-user"><span class="ts-sidebar-avatar" aria-hidden="true">MG</span><span class="ts-sidebar-user-copy"><strong>${c.user[0]}</strong><span>${c.user[1]}</span></span></div></nav></div></aside>`;
+	return `<aside class="template-shell__sidebar" aria-label="${c.workspace}"><div class="ts-sidebar-shell"><div class="ts-sidebar-mobile-bar"><button type="button" class="ts-sidebar-menu" aria-label="${c.workspace}">${ico.menu}</button><span>${c.workspace}</span></div><nav aria-label="${c.workspace}" class="ts-sidebar template-shell__navigation"><div class="ts-sidebar-brand"><span class="ts-sidebar-brand-icon" aria-hidden="true">${c.brandMark}</span><span class="ts-sidebar-brand-copy"><strong>${c.workspace}</strong></span></div><section class="ts-sidebar-section"><h2>${c.workspace}</h2><div>${items}</div></section><section class="ts-sidebar-section"><h2>${c.squad}</h2><div>${squad}</div></section><div class="ts-sidebar-user"><span class="ts-sidebar-avatar" aria-hidden="true">${c.people.moe.initials}</span><span class="ts-sidebar-user-copy"><strong>${c.user[0]}</strong><span>${c.user[1]}</span></span></div></nav></div></aside>`;
 }
 
 function pageHeader(l) {
@@ -708,11 +718,9 @@ function workPane(l) {
 </aside>`;
 }
 
-function phoneTabPreview(l) {
+function phoneTopBar(l) {
 	const c = copy[l];
-	return `<div class="phone">
-<div class="phone__screen">
-  <div class="tb-phone-top">
+	return `<div class="tb-phone-top">
     <div class="tb-phone-head">
       <strong>${c.pageTitle}</strong>
       ${avatarStack(
@@ -730,14 +738,55 @@ function phoneTabPreview(l) {
       <button type="button" class="ts-segmented-control__item" data-slot="segmented-control-item" role="tab" aria-selected="false">${c.tabs[0]}</button>
       <button type="button" class="ts-segmented-control__item is-active" data-slot="segmented-control-item" data-checked role="tab" aria-selected="true">${c.tabs[1]} <span class="tb-tab-count">${num(4, l)}</span></button>
     </div>
-  </div>
+  </div>`;
+}
+
+function phoneTabPreview(l) {
+	const c = copy[l];
+	return `<figure class="tb-phone-col">
+<div class="phone">
+<div class="phone__screen">
+  ${phoneTopBar(l)}
   <div class="tb-phone-body">
     ${agentRun(c.runs.working, c.times.elapsedWorking, l, { compact: true })}
     ${agentRun(c.runs.paused, c.times.elapsedPaused, l, { compact: true })}
     ${agentRun(c.runs.failed, c.times.elapsedFailed, l, { compact: true })}
   </div>
 </div>
-</div>`;
+</div>
+<figcaption class="tb-phone-caption">${c.mobileSection.tabLabel}</figcaption>
+</figure>`;
+}
+
+function phoneSheetPreview(l) {
+	const c = copy[l];
+	return `<figure class="tb-phone-col">
+<div class="phone">
+<div class="phone__screen phone__screen--sheet">
+  <div class="tb-phone-behind" aria-hidden="true">
+    ${phoneTopBar(l)}
+    <div class="tb-phone-body">
+      ${agentRun(c.runs.working, c.times.elapsedWorking, l, { compact: true })}
+    </div>
+  </div>
+  <div class="tb-sheet-backdrop" aria-hidden="true"></div>
+  <section class="tb-sheet" role="dialog" aria-modal="true" aria-label="${c.workPane.timelineTitle}">
+    <div class="tb-sheet__handle" aria-hidden="true"></div>
+    <header class="tb-sheet__head">
+      <div class="tb-sheet__copy">
+        <strong class="tb-sheet__title">${c.workPane.timelineTitle}</strong>
+        <span class="tb-sheet__subtitle">${c.workPane.timelineSubtitle}</span>
+      </div>
+      <button type="button" class="ts-toast__close" aria-label="${c.mobileSection.closeSheet}">${icon.close}</button>
+    </header>
+    <div class="tb-sheet__body">
+      ${timeline(c.workPane.events)}
+    </div>
+  </section>
+</div>
+</div>
+<figcaption class="tb-phone-caption">${c.mobileSection.sheetLabel}</figcaption>
+</figure>`;
 }
 
 function specimens(l) {
@@ -756,9 +805,9 @@ function specimens(l) {
 	);
 	const stackCompact = avatarStack(
 		[
-			avatar({ kind: "initials", text: c.people.moe.initials, size: "sm", alt: c.people.moe.name }),
-			avatar({ kind: "mate", slug: "kyoto", state: "done", size: "sm", alt: mateName("kyoto", l) }),
-			avatar({ kind: "mate", slug: "zurich", state: "idle", size: "sm", alt: mateName("zurich", l) }),
+			avatar({ kind: "initials", text: c.people.moe.initials, size: "sm", presence: "online", alt: c.people.moe.name }),
+			avatar({ kind: "mate", slug: "kyoto", state: "done", size: "sm", presence: "online", alt: mateName("kyoto", l) }),
+			avatar({ kind: "mate", slug: "zurich", state: "idle", size: "sm", presence: "away", alt: mateName("zurich", l) }),
 		],
 		5,
 		l,
@@ -1002,15 +1051,28 @@ const css = `
 .ts-agent-run__footer{display:flex;align-items:center;gap:var(--ts-space-2);padding-block-start:var(--ts-space-1)}
 
 /* Mobile preview + notes row */
-.tb-mobile-row{display:grid;grid-template-columns:minmax(0,1fr) 23rem;gap:var(--ts-space-6);margin-block-start:var(--ts-space-8);align-items:start}
+.tb-mobile-row{display:grid;grid-template-columns:minmax(18rem,1fr) minmax(0,44rem);gap:var(--ts-space-6);margin-block-start:var(--ts-space-8);align-items:start}
 .spec-cell{padding:var(--ts-space-6);border:1px solid var(--ts-border-subtle);border-radius:var(--ts-radius-xl);background:var(--ts-panel);min-inline-size:0}
 .spec-cell > h2{margin:0 0 var(--ts-space-4);color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .spec-notes{margin:0;padding-inline-start:var(--ts-space-5);color:var(--ts-text-secondary);font-size:var(--ts-text-sm-font-size);line-height:1.65}
 .spec-notes li + li{margin-block-start:var(--ts-space-2-5)}
 
-/* Phone frame */
-.phone{inline-size:min(20.5rem,100%);margin-inline:auto;border-radius:var(--ts-radius-4xl);padding:var(--ts-space-2-5);background:var(--ts-gray-1000);box-shadow:var(--ts-shadow-overlay),var(--ts-shadow-hairline)}
+/* Phone frames */
+.tb-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ts-space-5);align-items:start}
+.tb-phone-col{margin:0;display:grid;gap:var(--ts-space-2-5);justify-items:center;min-inline-size:0}
+.tb-phone-caption{color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);font-weight:500;text-align:center}
+.phone{inline-size:min(20rem,100%);margin-inline:auto;border-radius:var(--ts-radius-4xl);padding:var(--ts-space-2-5);background:var(--ts-gray-1000);box-shadow:var(--ts-shadow-overlay),var(--ts-shadow-hairline)}
 .phone__screen{border-radius:var(--ts-radius-3xl);overflow:hidden;background:var(--ts-panel);display:grid}
+.phone__screen--sheet{position:relative;min-block-size:33.5rem;align-content:end}
+.tb-phone-behind{position:absolute;inset:0;display:grid;align-content:start;pointer-events:none}
+.tb-sheet-backdrop{position:absolute;inset:0;background:var(--ts-backdrop);z-index:1}
+.tb-sheet{position:relative;z-index:2;display:grid;gap:var(--ts-space-3);padding:var(--ts-space-2-5) var(--ts-space-4) var(--ts-space-5);border-start-start-radius:var(--ts-radius-2xl);border-start-end-radius:var(--ts-radius-2xl);border-block-start:1px solid var(--ts-border-subtle);background:var(--ts-surface-elevated);box-shadow:var(--ts-shadow-overlay)}
+.tb-sheet__handle{inline-size:var(--ts-space-9);block-size:var(--ts-space-1);border-radius:var(--ts-radius-full);background:var(--ts-border-strong);justify-self:center}
+.tb-sheet__head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ts-space-2);padding-block-end:var(--ts-space-2);border-block-end:1px solid var(--ts-border-subtle)}
+.tb-sheet__copy{display:grid;gap:var(--ts-space-0-5);min-inline-size:0}
+.tb-sheet__title{color:var(--ts-text-emphasis);font-size:var(--ts-text-sm-font-size);font-weight:600}
+.tb-sheet__subtitle{color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size)}
+.tb-sheet__body{min-inline-size:0}
 .tb-phone-top{display:grid;gap:var(--ts-space-3);padding:var(--ts-space-4);border-block-end:1px solid var(--ts-border-subtle);background:var(--ts-surface)}
 .tb-phone-top .ts-avatar-stack > .ts-avatar,.tb-phone-top .ts-avatar-stack > .ts-avatar-stack__more{border-color:var(--ts-surface)}
 .spec-code{font-family:var(--ts-font-mono);font-size:var(--ts-text-2xs-font-size);padding:var(--ts-space-0-5) var(--ts-space-1);border-radius:var(--ts-radius-xs);background:var(--ts-surface-secondary);color:var(--ts-text-secondary)}
@@ -1056,16 +1118,18 @@ const css = `
 [data-theme="dark"] .phone{background:var(--ts-gray-200)}
 
 /* Responsive breakpoints: below 1024px (64rem) stack thread & work pane and show tab bar; no overflow at 390px */
+@media (max-width: 68rem) {
+  .tb-mobile-row{grid-template-columns:minmax(0,1fr)}
+}
 @media (max-width: 64rem) {
   .tb-layout{grid-template-columns:minmax(0,1fr)}
   .tb-mobile-tabs{display:grid;grid-template-columns:1fr 1fr;inline-size:100%}
   .tb-mobile-tabs .ts-segmented-control__item.is-active{background:var(--ts-segmented-thumb);color:var(--ts-text-emphasis);box-shadow:var(--ts-shadow-100)}
-  .tb-mobile-row{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width: 52rem) {
   .board{padding:var(--ts-space-6) var(--ts-space-4) var(--ts-space-12)}
   .board > h1{font-size:var(--ts-heading-2xl-font-size);line-height:var(--ts-heading-2xl-line-height)}
-  .spec-grid,.spec-toast-grid,.spec-run-grid{grid-template-columns:minmax(0,1fr)}
+  .spec-grid,.spec-toast-grid,.spec-run-grid,.tb-phones{grid-template-columns:minmax(0,1fr)}
   .ts-toast{flex-wrap:wrap}
   .ts-agent-run__header{flex-wrap:wrap}
   .tb-thread__log{padding:var(--ts-space-4)}
@@ -1106,7 +1170,10 @@ function body(l) {
   </section>
   <section class="spec-cell">
     <h2>${c.mobileSection.title}</h2>
-    ${phoneTabPreview(l)}
+    <div class="tb-phones">
+      ${phoneTabPreview(l)}
+      ${phoneSheetPreview(l)}
+    </div>
   </section>
 </div>
 
