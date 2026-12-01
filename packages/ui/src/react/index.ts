@@ -1,5 +1,20 @@
 export type { ChatAction, ChatActionTurn, ChatTurn } from "../schemas/index.js";
 export type {
+	AccordionHeaderProps,
+	AccordionItemProps,
+	AccordionPanelProps,
+	AccordionProps,
+	AccordionTriggerProps,
+} from "./Accordion/Accordion.js";
+export {
+	Accordion,
+	AccordionHeader,
+	AccordionItem,
+	AccordionPanel,
+	AccordionTrigger,
+	createAccordionController,
+} from "./Accordion/Accordion.js";
+export type {
 	AlertDialogBackdropProps,
 	AlertDialogCloseProps,
 	AlertDialogContentProps,
@@ -69,6 +84,24 @@ export type { BarChartKey, BarChartPoint, BarChartProps, BarChartSegment } from 
 export { BarChart } from "./BarChart/BarChart.js";
 export type { BarsProps, BarsRow } from "./Bars/Bars.js";
 export { Bars } from "./Bars/Bars.js";
+export type {
+	BreadcrumbsEllipsisProps,
+	BreadcrumbsItemProps,
+	BreadcrumbsLinkProps,
+	BreadcrumbsListProps,
+	BreadcrumbsPageProps,
+	BreadcrumbsProps,
+	BreadcrumbsSeparatorProps,
+} from "./Breadcrumbs/Breadcrumbs.js";
+export {
+	Breadcrumbs,
+	BreadcrumbsEllipsis,
+	BreadcrumbsItem,
+	BreadcrumbsLink,
+	BreadcrumbsList,
+	BreadcrumbsPage,
+	BreadcrumbsSeparator,
+} from "./Breadcrumbs/Breadcrumbs.js";
 export type { ButtonProps, ButtonSize, ButtonVariant } from "./Button/Button.js";
 export { Button } from "./Button/Button.js";
 export type { CanvasConnection, CanvasHandle, CanvasProps, CanvasSelection, CanvasViewport } from "./Canvas/Canvas.js";
@@ -375,6 +408,30 @@ export type { OwnerMessageViewProps } from "./OwnerMessage/OwnerMessage.js";
 export { approvalDecisions, OwnerMessageView, pendingQuestion } from "./OwnerMessage/OwnerMessage.js";
 export type { PageHeaderProps } from "./PageHeader/PageHeader.js";
 export { PageHeader } from "./PageHeader/PageHeader.js";
+export type {
+	PaginationEllipsisProps,
+	PaginationFirstProps,
+	PaginationItemProps,
+	PaginationLastProps,
+	PaginationLinkProps,
+	PaginationListProps,
+	PaginationNextProps,
+	PaginationPreviousProps,
+	PaginationProps,
+} from "./Pagination/Pagination.js";
+export {
+	createPaginationController,
+	Pagination,
+	PaginationEllipsis,
+	PaginationFirst,
+	PaginationItem,
+	PaginationLast,
+	PaginationLink,
+	PaginationList,
+	PaginationNext,
+	PaginationPrevious,
+	paginationRange,
+} from "./Pagination/Pagination.js";
 export type { PaletteInsertDetails, PaletteItem, PaletteProps, PaletteSection } from "./Palette/Palette.js";
 export { DEFAULT_PALETTE_SECTIONS, Palette } from "./Palette/Palette.js";
 export type {
@@ -507,6 +564,23 @@ export type { StatTileDelta, StatTileProps } from "./StatTile/StatTile.js";
 export { StatTile } from "./StatTile/StatTile.js";
 export type { SwitchProps, SwitchThumbProps } from "./Switch/Switch.js";
 export { Switch, SwitchThumb } from "./Switch/Switch.js";
+export type {
+	TabsIndicatorProps,
+	TabsListProps,
+	TabsPanelProps,
+	TabsProps,
+	TabsTabIconProps,
+	TabsTabProps,
+} from "./Tabs/Tabs.js";
+export {
+	createTabsController,
+	Tabs,
+	TabsIndicator,
+	TabsList,
+	TabsPanel,
+	TabsTab,
+	TabsTabIcon,
+} from "./Tabs/Tabs.js";
 export type { TextareaProps } from "./Textarea/Textarea.js";
 export { createInputController, Textarea } from "./Textarea/Textarea.js";
 export type { ThemeToggleLabels, ThemeToggleProps } from "./ThemeToggle/ThemeToggle.js";
@@ -544,6 +618,31 @@ export type {
 	TooltipTriggerProps,
 } from "./Tooltip/Tooltip.js";
 export { Tooltip, TooltipArrow, TooltipContent, TooltipShortcut, TooltipTrigger } from "./Tooltip/Tooltip.js";
+export type {
+	TreeGroupProps,
+	TreeItemCheckboxProps,
+	TreeItemData,
+	TreeItemIndicatorProps,
+	TreeItemLabelProps,
+	TreeItemProps,
+	TreeItemsProps,
+	TreeMode,
+	TreeProps,
+} from "./Tree/Tree.js";
+export {
+	createTreeController,
+	Tree,
+	TreeGroup,
+	TreeItem,
+	TreeItemCheckbox,
+	TreeItemIndicator,
+	TreeItemLabel,
+	TreeItems,
+	toggleTreeChecked,
+	treeCheckedStates,
+	treeFromPaths,
+	visibleTreeRows,
+} from "./Tree/Tree.js";
 export type { WorkflowCardAction, WorkflowCardProps, WorkflowCardStat } from "./WorkflowCard/WorkflowCard.js";
 export { WorkflowCard } from "./WorkflowCard/WorkflowCard.js";
 export { edgePath, NODE_METRICS, portPosition } from "./workflow/geometry.js";

@@ -99,6 +99,13 @@ import {
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
+import {
+	AccordionPreview,
+	BreadcrumbsPreview,
+	PaginationPreview,
+	TabsPreview,
+	TreePreview,
+} from "../components/navigation-previews";
 import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } from "../components/overlay-previews";
 import {
 	FileInputPreview,
@@ -661,10 +668,15 @@ function ComponentExample() {
 			</div>
 		);
 	}
+	if (name === "Accordion") return <AccordionPreview locale={locale} search={search} stream={stream} />;
 	if (name === "AlertDialog") return <AlertDialogPreview locale={locale} search={search} stream={stream} />;
+	if (name === "Breadcrumbs") return <BreadcrumbsPreview locale={locale} search={search} stream={stream} />;
 	if (name === "Drawer") return <DrawerPreview locale={locale} search={search} stream={stream} />;
 	if (name === "HoverCard") return <HoverCardPreview locale={locale} search={search} stream={stream} />;
+	if (name === "Pagination") return <PaginationPreview locale={locale} search={search} stream={stream} />;
 	if (name === "Popover") return <PopoverPreview locale={locale} search={search} stream={stream} />;
+	if (name === "Tabs") return <TabsPreview locale={locale} search={search} stream={stream} />;
+	if (name === "Tree") return <TreePreview locale={locale} search={search} stream={stream} />;
 	if (name === "Dialog") {
 		const ar = locale === "ar";
 		const copy = ar

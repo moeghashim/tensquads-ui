@@ -24,7 +24,18 @@ export const catalogGroups = {
 	feedback: ["AlertDialog", "Badge", "Dialog", "Drawer", "EmptyState", "HoverCard", "Popover"],
 	data: ["StatTile", "BarChart", "Bars", "Distribution", "DataTable", "Card"],
 	chat: ["Chat", "ChatReply", "ChatLauncher", "ApprovalCard", "OwnerMessageView", "Squadmate"],
-	app: ["PageHeader", "Sidebar", "ThemeToggle", "Toolbar", "CommandPalette"],
+	app: [
+		"Accordion",
+		"Breadcrumbs",
+		"CommandPalette",
+		"PageHeader",
+		"Pagination",
+		"Sidebar",
+		"Tabs",
+		"ThemeToggle",
+		"Toolbar",
+		"Tree",
+	],
 	workflow: ["Node", "Canvas", "Palette", "Inspector", "MiniMap", "WorkflowCard"],
 } as const;
 

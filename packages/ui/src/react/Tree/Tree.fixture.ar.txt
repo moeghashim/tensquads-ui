@@ -1,0 +1,1 @@
+root = Tree("كتالوج المتجر", [{ value: "catalog", label: "الكتالوج", children: [{ value: "tableware", label: "أدوات المائدة", children: [{ value: "mugs", label: "الأكواب الفخارية" }, { value: "boards", label: "ألواح خشب الزيتون" }] }, { value: "textiles", label: "منسوجات المنزل" }] }], ["catalog", "tableware"], "mugs")

@@ -124,6 +124,38 @@ for (const locale of ["en", "ar"] as const) {
 				const link = fixtureRegion.getByRole("link", { name: locale === "en" ? "Pisa" : "بيزا" });
 				await expect(link).toBeVisible();
 				await expect(link).toHaveAttribute("href", "#pisa");
+			} else if (component.name === "Tabs") {
+				await expect(
+					fixtureRegion.getByRole("tablist", { name: locale === "en" ? "Catalog sections" : "أقسام الكتالوج" }),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("tab", { name: locale === "en" ? "Overview" : "نظرة عامة" }),
+				).toHaveAttribute("aria-selected", "true");
+			} else if (component.name === "Accordion") {
+				await expect(
+					fixtureRegion.getByRole("button", {
+						name: locale === "en" ? "Same-day Riyadh delivery rules" : "قواعد التوصيل في اليوم نفسه بالرياض",
+					}),
+				).toHaveAttribute("aria-expanded", "true");
+			} else if (component.name === "Pagination") {
+				await expect(
+					fixtureRegion.getByRole("navigation", {
+						name: locale === "en" ? "Orders pagination" : "ترقيم صفحات الطلبات",
+					}),
+				).toBeVisible();
+				await expect(fixtureRegion.getByRole("button", { name: "3" })).toHaveAttribute("aria-current", "page");
+			} else if (component.name === "Tree") {
+				await expect(
+					fixtureRegion.getByRole("tree", { name: locale === "en" ? "Store catalog" : "كتالوج المتجر" }),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("treeitem", { name: locale === "en" ? "Stoneware mugs" : "الأكواب الفخارية" }),
+				).toHaveAttribute("aria-selected", "true");
+			} else if (component.name === "Breadcrumbs") {
+				await expect(
+					fixtureRegion.getByRole("navigation", { name: locale === "en" ? "Breadcrumb" : "مسار التنقل" }),
+				).toBeVisible();
+				await expect(fixtureRegion.getByText("#1044")).toHaveAttribute("aria-current", "page");
 			} else if (component.name === "DateRangePicker") {
 				const ar = locale === "ar";
 				const picker = fixtureRegion.getByRole("button", { name: ar ? "نطاق تاريخ الطلبات" : "Orders date range" });
