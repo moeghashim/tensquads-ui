@@ -1,0 +1,30 @@
+{
+  "surface": "Real React library and OpenUI runtime in local Vite host; synthetic controlled state and deferred host callbacks",
+  "results": [
+    {
+      "name": "Controlled down initializes its drawer; host changes reset draft and saved state; rejected changes preserve draft",
+      "result": "pass"
+    },
+    {
+      "name": "Pending feedback blocks duplicate submissions; canceled completion cannot overwrite a new note",
+      "result": "pass"
+    },
+    {
+      "name": "Rejected feedback retains draft for retry; controlled rating changes invalidate old completion",
+      "result": "pass"
+    },
+    {
+      "name": "OpenUI prompts emit independent D23 actions and block interaction while streaming or locked",
+      "result": "pass"
+    },
+    {
+      "name": "Unsafe Citation destinations produce no navigable link; disabled local prompts and branch controls reject activation",
+      "result": "pass"
+    },
+    {
+      "name": "Reduced-motion source popover and branch content render without directional movement",
+      "result": "pass"
+    }
+  ],
+  "errors": []
+}

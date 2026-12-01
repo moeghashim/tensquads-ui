@@ -1,0 +1,42 @@
+[WebServer] (node:87177) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Running 28 tests using 1 worker
+
+(node:87296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 e2e/chat-set.spec.ts:10:4 › Citation en light layout, a11y and screenshots (1.2s)
+  ✓   2 e2e/chat-set.spec.ts:10:4 › Citation en dark layout, a11y and screenshots (1.0s)
+  ✓   3 e2e/chat-set.spec.ts:10:4 › Citation ar light layout, a11y and screenshots (1.0s)
+  ✓   4 e2e/chat-set.spec.ts:10:4 › Citation ar dark layout, a11y and screenshots (969ms)
+  ✓   5 e2e/chat-set.spec.ts:10:4 › Feedback en light layout, a11y and screenshots (988ms)
+  ✓   6 e2e/chat-set.spec.ts:10:4 › Feedback en dark layout, a11y and screenshots (1.0s)
+  ✓   7 e2e/chat-set.spec.ts:10:4 › Feedback ar light layout, a11y and screenshots (1.1s)
+  ✓   8 e2e/chat-set.spec.ts:10:4 › Feedback ar dark layout, a11y and screenshots (1.1s)
+  ✓   9 e2e/chat-set.spec.ts:10:4 › Suggestions en light layout, a11y and screenshots (1.3s)
+  ✓  10 e2e/chat-set.spec.ts:10:4 › Suggestions en dark layout, a11y and screenshots (1.0s)
+  ✓  11 e2e/chat-set.spec.ts:10:4 › Suggestions ar light layout, a11y and screenshots (1.0s)
+  ✓  12 e2e/chat-set.spec.ts:10:4 › Suggestions ar dark layout, a11y and screenshots (987ms)
+  ✓  13 e2e/chat-set.spec.ts:10:4 › StarterCards en light layout, a11y and screenshots (988ms)
+  ✓  14 e2e/chat-set.spec.ts:10:4 › StarterCards en dark layout, a11y and screenshots (1.0s)
+  ✓  15 e2e/chat-set.spec.ts:10:4 › StarterCards ar light layout, a11y and screenshots (1.0s)
+  ✓  16 e2e/chat-set.spec.ts:10:4 › StarterCards ar dark layout, a11y and screenshots (997ms)
+  ✓  17 e2e/chat-set.spec.ts:10:4 › BranchSwitcher en light layout, a11y and screenshots (1.2s)
+  ✓  18 e2e/chat-set.spec.ts:10:4 › BranchSwitcher en dark layout, a11y and screenshots (1.2s)
+  ✓  19 e2e/chat-set.spec.ts:10:4 › BranchSwitcher ar light layout, a11y and screenshots (1.1s)
+  ✓  20 e2e/chat-set.spec.ts:10:4 › BranchSwitcher ar dark layout, a11y and screenshots (1.1s)
+  ✓  21 e2e/chat-set.spec.ts:35:2 › Citation en keyboard popover and RTL (730ms)
+  ✓  22 e2e/chat-set.spec.ts:52:2 › Feedback en opt-in note drawer and toggle (523ms)
+  ✓  23 e2e/chat-set.spec.ts:84:2 › Suggestions and StarterCards en keyboard selection (244ms)
+  ✓  24 e2e/chat-set.spec.ts:112:2 › BranchSwitcher en keyboard and boundaries (222ms)
+  ✓  25 e2e/chat-set.spec.ts:35:2 › Citation ar keyboard popover and RTL (698ms)
+  ✓  26 e2e/chat-set.spec.ts:52:2 › Feedback ar opt-in note drawer and toggle (451ms)
+  ✓  27 e2e/chat-set.spec.ts:84:2 › Suggestions and StarterCards ar keyboard selection (242ms)
+  ✓  28 e2e/chat-set.spec.ts:112:2 › BranchSwitcher ar keyboard and boundaries (228ms)
+
+  28 passed (30.0s)

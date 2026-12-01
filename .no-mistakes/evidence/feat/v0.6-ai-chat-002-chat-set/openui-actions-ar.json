@@ -1,0 +1,22 @@
+[
+  {
+    "type": "suggestion",
+    "params": {
+      "label": "إعداد مطالبة الشحن",
+      "prompt": "إعداد مطالبة الشحن"
+    },
+    "humanFriendlyMessage": "إعداد مطالبة الشحن",
+    "formState": {},
+    "formName": "Suggestions"
+  },
+  {
+    "type": "starter",
+    "params": {
+      "title": "مراجعة إيرادات الأسبوع",
+      "prompt": "مراجعة إيرادات الأسبوع"
+    },
+    "humanFriendlyMessage": "مراجعة إيرادات الأسبوع",
+    "formState": {},
+    "formName": "StarterCards"
+  }
+]

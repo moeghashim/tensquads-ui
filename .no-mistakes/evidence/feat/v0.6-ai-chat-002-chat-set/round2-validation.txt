@@ -1,0 +1,9 @@
+Target: 68839d13b8a5c44876e50a355fc10ce24d0cea23
+Targeted production-preview command: MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" PREVIEW_PORT=5197 mise exec -- npx playwright test e2e/chat-set.spec.ts --workers=2 --reporter=line
+Exit 0; production preview built; 28 browser checks passed; 40 fresh full-page screenshots retained in round2-gallery.
+Disposable host: real React components and OpenUI runtime served with Vite on localhost:28432, synthetic deferred host callbacks.
+Driver: MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- node .review/chat-validation/drive.mjs
+Exit 0; six integration scenarios passed, no browser page errors.
+Visual inspection: round2-gallery/StarterCards-ar-rtl-dark-390.png exposes malformed props table: union pipe characters cause extra columns and one-character wrapping. Automated overflow and axe checks did not catch this semantic layout defect.
+Configured npm ci && npm run verify: reported exit 1 by outer executor; no stage output supplied. Not rerun: this phase prohibits full-suite and static checks. Outer executor must resolve original failure and obtain a successful required-check result.
+No product/source changes. Disposable browser closed; Vite explicitly stopped after checks.

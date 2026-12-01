@@ -1,0 +1,182 @@
+{
+  "result": "pass",
+  "log": [
+    {
+      "name": "Controlled Feedback resets and respects owner",
+      "details": "Initial down opens note; up/null remove drawer; returning down clears draft and saved status; rejected rating change retains draft."
+    },
+    {
+      "name": "Pending, canceled and rejected Feedback submissions",
+      "details": {
+        "submissions": "[\"First note\",\"Note A\",\"Note B\",\"Note B\",\"Note B\"]",
+        "duplicateBlocked": true,
+        "staleResultIgnored": true,
+        "rejectionDraftRetained": true,
+        "retrySaved": true
+      }
+    },
+    {
+      "name": "Disabled prompt controls",
+      "details": "Both disabled suggestion and starter controls are disabled and emit no action."
+    },
+    {
+      "name": "Citation unsafe destination guard",
+      "details": "javascript: destination produces no link; https: destination remains navigable in a separate tab."
+    },
+    {
+      "name": "OpenUI en actions and locks",
+      "details": {
+        "actions": [
+          {
+            "type": "suggestion",
+            "params": {
+              "label": "Choose suggestion",
+              "prompt": "Inspect delayed orders"
+            },
+            "humanFriendlyMessage": "Inspect delayed orders",
+            "formState": {},
+            "formName": "Suggestions"
+          },
+          {
+            "type": "starter",
+            "params": {
+              "title": "Choose starter",
+              "prompt": "Inspect weekly revenue"
+            },
+            "humanFriendlyMessage": "Inspect weekly revenue",
+            "formState": {},
+            "formName": "StarterCards"
+          }
+        ],
+        "streamingDisabled": true,
+        "lockedDisabled": true
+      }
+    },
+    {
+      "name": "OpenUI ar actions and locks",
+      "details": {
+        "actions": [
+          {
+            "type": "suggestion",
+            "params": {
+              "label": "Choose suggestion",
+              "prompt": "Inspect delayed orders"
+            },
+            "humanFriendlyMessage": "Inspect delayed orders",
+            "formState": {},
+            "formName": "Suggestions"
+          },
+          {
+            "type": "starter",
+            "params": {
+              "title": "Choose starter",
+              "prompt": "Inspect weekly revenue"
+            },
+            "humanFriendlyMessage": "Inspect weekly revenue",
+            "formState": {},
+            "formName": "StarterCards"
+          }
+        ],
+        "streamingDisabled": true,
+        "lockedDisabled": true
+      }
+    },
+    {
+      "name": "Branch motion en no-preference",
+      "details": {
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "ease",
+            "composite": "auto",
+            "translate": "8px",
+            "opacity": "0",
+            "computedOffset": 0
+          },
+          {
+            "offset": 1,
+            "easing": "ease",
+            "composite": "auto",
+            "translate": "0px",
+            "opacity": "1",
+            "computedOffset": 1
+          }
+        ],
+        "translate": "8px"
+      }
+    },
+    {
+      "name": "Branch motion ar no-preference",
+      "details": {
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "ease",
+            "composite": "auto",
+            "translate": "-8px",
+            "opacity": "0",
+            "computedOffset": 0
+          },
+          {
+            "offset": 1,
+            "easing": "ease",
+            "composite": "auto",
+            "translate": "0px",
+            "opacity": "1",
+            "computedOffset": 1
+          }
+        ],
+        "translate": "-8px"
+      }
+    },
+    {
+      "name": "Branch motion en reduce",
+      "details": {
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "ease",
+            "composite": "auto",
+            "translate": "0px",
+            "opacity": "0",
+            "computedOffset": 0
+          },
+          {
+            "offset": 1,
+            "easing": "ease",
+            "composite": "auto",
+            "translate": "0px",
+            "opacity": "1",
+            "computedOffset": 1
+          }
+        ],
+        "translate": "0px"
+      }
+    },
+    {
+      "name": "Branch motion ar reduce",
+      "details": {
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "ease",
+            "composite": "auto",
+            "translate": "0px",
+            "opacity": "0",
+            "computedOffset": 0
+          },
+          {
+            "offset": 1,
+            "easing": "ease",
+            "composite": "auto",
+            "translate": "0px",
+            "opacity": "1",
+            "computedOffset": 1
+          }
+        ],
+        "translate": "0px"
+      }
+    }
+  ],
+  "browserErrors": []
+}

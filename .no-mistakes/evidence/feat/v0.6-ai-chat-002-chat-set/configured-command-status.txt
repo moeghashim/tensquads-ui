@@ -1,0 +1,6 @@
+Outer executor reported exit 1 for:
+MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- sh -c "npm ci --no-audit --no-fund && npm run verify"
+No failing-stage output was supplied. Broad suite/static checks were not rerun because this assigned phase prohibits them.
+Read-only attempt: no-mistakes axi logs --step test
+Exit 1: repo not initialized. No initialization or pipeline-control command was executed. Outer executor must inspect retained configured-command output and resolve or rerun its required check.
+Targeted production-preview tests and disposable browser integration checks both exited 0.

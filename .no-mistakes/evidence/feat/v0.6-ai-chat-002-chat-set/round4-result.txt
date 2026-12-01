@@ -1,0 +1,7 @@
+Target: cdb768343fbc328b8597b6a39c8d93b232afa32e
+Production preview build and e2e/chat-set.spec.ts: exit 0 (28 browser tests).
+Isolated real-component consumer: exit 0 (8 browser tests, en/ar).
+Visual inspection: fresh StarterCards mobile en/light and ar/dark screenshots; Feedback Arabic async saved state.
+Configured npm ci && npm run verify remains reported exit 1; failing-stage output unavailable. Not rerun because full-suite/static checks are prohibited in this phase.
+Initial port 5197 was occupied; isolated production preview used 23581 successfully.
+No product or permanent test changes. Both browser runners exited 0 and closed their managed server/browser children.

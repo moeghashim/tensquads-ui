@@ -1,0 +1,22 @@
+[
+  {
+    "type": "suggestion",
+    "params": {
+      "label": "Draft the carrier claim",
+      "prompt": "Draft the carrier claim"
+    },
+    "humanFriendlyMessage": "Draft the carrier claim",
+    "formState": {},
+    "formName": "Suggestions"
+  },
+  {
+    "type": "starter",
+    "params": {
+      "title": "Review this week's revenue",
+      "prompt": "Review this week's revenue"
+    },
+    "humanFriendlyMessage": "Review this week's revenue",
+    "formState": {},
+    "formName": "StarterCards"
+  }
+]

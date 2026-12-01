@@ -1,0 +1,16 @@
+
+Running 8 tests using 1 worker
+
+(node:90359) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Port 5173 is in use, trying another one...
+  ✓  1 .phase-test/consumer.spec.ts:15:2 › Controlled Feedback starts down and resets only on accepted rating changes en (1.7s)
+  ✓  2 .phase-test/consumer.spec.ts:21:2 › Pending feedback prevents duplicates, ignores stale completion and permits retry en (1.9s)
+  ✓  3 .phase-test/consumer.spec.ts:31:2 › OpenUI prompts emit actions and streaming or locked controls reject selection en (1.1s)
+  ✓  4 .phase-test/consumer.spec.ts:36:2 › Disabled controls, unsafe citation and reduced motion remain safe en (744ms)
+  ✓  5 .phase-test/consumer.spec.ts:15:2 › Controlled Feedback starts down and resets only on accepted rating changes ar (1.6s)
+  ✓  6 .phase-test/consumer.spec.ts:21:2 › Pending feedback prevents duplicates, ignores stale completion and permits retry ar (2.4s)
+  ✓  7 .phase-test/consumer.spec.ts:31:2 › OpenUI prompts emit actions and streaming or locked controls reject selection ar (1.7s)
+  ✓  8 .phase-test/consumer.spec.ts:36:2 › Disabled controls, unsafe citation and reduced motion remain safe ar (900ms)
+
+  8 passed (12.9s)

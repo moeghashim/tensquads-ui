@@ -1,0 +1,6 @@
+Command: PREVIEW_PORT=28431 MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- npx playwright test e2e/chat-set.spec.ts --workers=2 --reporter=line
+Exit: 0
+Production preview build completed. 28 browser checks passed.
+Live behavior: Citation keyboard opens source 2 details, Escape restores trigger focus; Feedback rating-only has no drawer, opt-in notes submit localized content; Suggestions and StarterCards keyboard selections display selected prompt; BranchSwitcher moves 2 -> 3 -> 2 -> 1, disables endpoints, mirrors arrow keys in Arabic.
+Layout: all five components, en/ltr and ar/rtl, light/dark, 1440px/390px, axe and overflow assertions.
+Initial attempt at port 5197 failed before launch because the port was occupied; retry used isolated port 28431.
