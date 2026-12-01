@@ -6,6 +6,7 @@ import "../react/BarChart/BarChart.openui.js";
 import "../react/Bars/Bars.openui.js";
 import "../react/Button/Button.openui.js";
 import "../react/Card/Card.openui.js";
+import "../react/BulkGeneration/BulkGeneration.openui.js";
 import "../react/ChatLauncher/ChatLauncher.openui.js";
 import "../react/Checkbox/Checkbox.openui.js";
 import "../react/Chip/Chip.openui.js";

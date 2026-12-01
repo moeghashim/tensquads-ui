@@ -85,6 +85,7 @@ for (const locale of ["en", "ar"] as const) {
 					"LiveRuns",
 					"TaskQueue",
 					"GenerationQueue",
+					"BulkGeneration",
 				].includes(name)
 			)
 				await expect(usage).toBeVisible();

@@ -103,6 +103,14 @@ export type {
 	BranchSwitcherProps,
 } from "./BranchSwitcher/BranchSwitcher.js";
 export { BranchSwitcher, BranchSwitcherContent } from "./BranchSwitcher/BranchSwitcher.js";
+export type {
+	BulkGenerationLabels,
+	BulkGenerationProps,
+	BulkGenerationRow,
+	BulkGenerationRowStatus,
+	BulkGenerationStatus,
+} from "./BulkGeneration/BulkGeneration.js";
+export { BulkGeneration } from "./BulkGeneration/BulkGeneration.js";
 export type { ButtonProps, ButtonSize, ButtonVariant } from "./Button/Button.js";
 export { Button } from "./Button/Button.js";
 export type {

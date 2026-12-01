@@ -112,6 +112,7 @@ import {
 	InlineEditPreview,
 	SplitButtonPreview,
 } from "../components/code-and-copy-preview";
+import { BulkGenerationPreview } from "../components/bulk-generation-preview";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
@@ -586,6 +587,7 @@ function ComponentExample() {
 		return <CompaniesPreview key={name} locale={locale} stream={stream ?? null} empty={name === "EmptyState"} />;
 	}
 	if (name === "ApprovalCard") return <ApprovalCardPreview locale={locale} stream={stream ?? null} />;
+	if (name === "BulkGeneration") return <BulkGenerationPreview locale={locale} stream={stream ?? null} />;
 	if (name === "OwnerMessageView") return <OwnerMessagePreview locale={locale} />;
 	if (["Card", "PageHeader", "StatTile"].includes(name)) {
 		const ar = locale === "ar";
