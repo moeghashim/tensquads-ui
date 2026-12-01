@@ -313,9 +313,7 @@ describe("RunWaterfall", () => {
 
 	it.each(["ltr", "rtl"])("preserves selected details through every layout in %s", async (dir) => {
 		document.documentElement.dir = dir;
-		const { container } = render(
-			<RunWaterfall title="Research" state="working" scale={25} steps={SAMPLE_STEPS} />,
-		);
+		const { container } = render(<RunWaterfall title="Research" state="working" scale={25} steps={SAMPLE_STEPS} />);
 		const row = screen.getByRole("row", { name: /Compare 6 stores/ });
 		fireEvent.click(row);
 		for (const [width, mode] of [
@@ -435,15 +433,18 @@ describe("RunWaterfall", () => {
 		expect(onExpand).toHaveBeenCalledTimes(5);
 	});
 
-	it.each(["working", "paused", "done", "failed"] as const)("uses elapsed positions independently of the axis while %s", (state) => {
-		const { rerender } = render(
-			<RunWaterfall title="Research" state="working" scale={45} now={20} steps={SAMPLE_STEPS} />,
-		);
-		rerender(<RunWaterfall title="Research" state={state} scale={45} now={20} steps={SAMPLE_STEPS} />);
-		expect(screen.getByText("Elapsed").nextElementSibling?.textContent).toBe("20m");
-		rerender(<RunWaterfall title="Research" state={state} scale={45} steps={SAMPLE_STEPS} />);
-		expect(screen.getByText("Elapsed").nextElementSibling?.textContent).toBe("17m 30s");
-	});
+	it.each(["working", "paused", "done", "failed"] as const)(
+		"uses elapsed positions independently of the axis while %s",
+		(state) => {
+			const { rerender } = render(
+				<RunWaterfall title="Research" state="working" scale={45} now={20} steps={SAMPLE_STEPS} />,
+			);
+			rerender(<RunWaterfall title="Research" state={state} scale={45} now={20} steps={SAMPLE_STEPS} />);
+			expect(screen.getByText("Elapsed").nextElementSibling?.textContent).toBe("20m");
+			rerender(<RunWaterfall title="Research" state={state} scale={45} steps={SAMPLE_STEPS} />);
+			expect(screen.getByText("Elapsed").nextElementSibling?.textContent).toBe("17m 30s");
+		},
+	);
 
 	it.each([
 		["en", "minutes", "2m", "1m 30s"],
@@ -493,19 +494,23 @@ describe("RunWaterfall", () => {
 				scale={45}
 				locale={locale}
 				unit={unit}
-				steps={[{
-					id: "parent",
-					agent: "petra",
-					title: "Parent",
-					start: 2,
-					duration: 3,
-					status: "done",
-					defaultFolded: true,
-					children: [{ id: "child", agent: "rio", title: "Child", start: 5, duration: 1.5, status: "done" }],
-				}]}
+				steps={[
+					{
+						id: "parent",
+						agent: "petra",
+						title: "Parent",
+						start: 2,
+						duration: 3,
+						status: "done",
+						defaultFolded: true,
+						children: [{ id: "child", agent: "rio", title: "Child", start: 5, duration: 1.5, status: "done" }],
+					},
+				]}
 			/>,
 		);
-		expect(screen.getByText(locale === "ar" ? "الوقت المنقضي" : "Elapsed").nextElementSibling?.textContent).toBe(expected);
+		expect(screen.getByText(locale === "ar" ? "الوقت المنقضي" : "Elapsed").nextElementSibling?.textContent).toBe(
+			expected,
+		);
 	});
 
 	it.each(["inline", "side-sheet", "bottom-sheet"] as const)(
@@ -685,7 +690,9 @@ describe("RunWaterfall", () => {
 		["en", "ar"],
 	] as const)("uses Arabic labels with renderer %s and stream locale %s", async (rendererLocale, locale) => {
 		const onAction = vi.fn<ActionHandler>();
-		render(<TensquadsRenderer stream={actionStream("working", locale)} locale={rendererLocale} onAction={onAction} />);
+		render(
+			<TensquadsRenderer stream={actionStream("working", locale)} locale={rendererLocale} onAction={onAction} />,
+		);
 		expect(screen.getAllByText("قيد العمل").length).toBeGreaterThan(0);
 		expect(screen.getAllByText("الخطوات").length).toBeGreaterThan(0);
 		expect(screen.getByText("الوقت المنقضي").nextElementSibling?.textContent).toBe("٣٠ د");

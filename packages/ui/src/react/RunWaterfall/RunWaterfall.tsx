@@ -229,9 +229,7 @@ function agentStateForStep(status: RunWaterfallStepStatus): AgentState {
 }
 
 function stepDuration(step: RunWaterfallStep, now: number | undefined): number {
-	return step.status === "running" && now !== undefined
-		? Math.max(step.duration, now - step.start)
-		: step.duration;
+	return step.status === "running" && now !== undefined ? Math.max(step.duration, now - step.start) : step.duration;
 }
 
 function defaultExpandedFromSteps(steps: readonly RunWaterfallStep[]): string[] {
@@ -812,8 +810,7 @@ export function RunWaterfall({
 				outputsCount += child.detail?.outputs?.length ?? 0;
 			}
 		}
-		const elapsedVal =
-			now ?? Math.max(0, ...Array.from(allStepsById.values(), (step) => step.start + step.duration));
+		const elapsedVal = now ?? Math.max(0, ...Array.from(allStepsById.values(), (step) => step.start + step.duration));
 		return [
 			{ label: copy.elapsed, value: formatDuration(elapsedVal, unit, locale) },
 			{ label: copy.steps, value: `${nf.format(doneSteps)} / ${nf.format(totalSteps)}` },
