@@ -175,13 +175,13 @@ for (const locale of ["en", "ar"] as const) {
 		await expect(guide).toBeVisible();
 		await expect(guide.locator("li")).toHaveCount(4);
 		if (ar) {
-			await expect(guide).toContainText("يمكن الضغط على خطوة في القائمة لإبراز مسارها");
+			await expect(guide).toContainText("يمكن الضغط على خطوة في القائمة لتحديدها");
 			await expect(guide).toContainText("يمكن فتح لوحة الخصائص لتعديل الإعدادات والروابط أو الحذف");
 			await expect(guide).toContainText("يمكن استخدام بحث للانتقال إلى أي خطوة في المسار");
 			await expect(guide).toContainText("يمكن استخدام إضافة خطوة أو أوامر الإضافة في بحث");
 			await expect(guide).not.toContainText(/سحب/);
 		} else {
-			await expect(guide).toContainText("Tap a step in the list to highlight its path");
+			await expect(guide).toContainText("Tap a step in the list to select it");
 			await expect(guide).toContainText("Open Inspector to edit settings, connections, or delete");
 			await expect(guide).toContainText("Use Search to jump to any step in the workflow");
 			await expect(guide).toContainText("Use Add a step or Search commands to add a step");

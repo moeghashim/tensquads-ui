@@ -15,7 +15,7 @@ export const builderCopy = {
 			["Undo", "Take back any change", "⌘Z"],
 		] as const,
 		phoneSteps: [
-			["Select", "Tap a step in the list to highlight its path", "Tap"],
+			["Select", "Tap a step in the list to select it", "Tap"],
 			["Open", "Open Inspector to edit settings, connections, or delete", "Inspector"],
 			["Jump", "Use Search to jump to any step in the workflow", "Search"],
 			["Add", "Use Add a step or Search commands to add a step", "⌘K"],
@@ -82,7 +82,7 @@ export const builderCopy = {
 			["تراجع", "يمكن التراجع عن أي تغيير", "⌘Z"],
 		] as const,
 		phoneSteps: [
-			["تحديد", "يمكن الضغط على خطوة في القائمة لإبراز مسارها", "ضغطة"],
+			["تحديد", "يمكن الضغط على خطوة في القائمة لتحديدها", "ضغطة"],
 			["فتح", "يمكن فتح لوحة الخصائص لتعديل الإعدادات والروابط أو الحذف", "لوحة الخصائص"],
 			["الانتقال", "يمكن استخدام بحث للانتقال إلى أي خطوة في المسار", "بحث"],
 			["إضافة", "يمكن استخدام إضافة خطوة أو أوامر الإضافة في بحث", "⌘K"],
