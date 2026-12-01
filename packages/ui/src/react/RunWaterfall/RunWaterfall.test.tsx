@@ -649,7 +649,7 @@ describe("RunWaterfall", () => {
 					return failure === "veto" ? false : Promise.resolve(false);
 				});
 				render(<TensquadsRenderer stream={actionStream(state)} onAction={onAction} />);
-				const button = screen.getByRole("button", { name: label, exact: true });
+				const button = screen.getByRole("button", { name: label });
 				await act(async () => {
 					fireEvent.click(button);
 				});
@@ -672,7 +672,7 @@ describe("RunWaterfall", () => {
 					}),
 			);
 			render(<TensquadsRenderer stream={actionStream(state)} onAction={onAction} />);
-			const button = screen.getByRole("button", { name: label, exact: true });
+			const button = screen.getByRole("button", { name: label });
 			fireEvent.click(button);
 			expect(button.hasAttribute("disabled") || button.getAttribute("aria-disabled") === "true").toBe(true);
 			fireEvent.click(button);
