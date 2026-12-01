@@ -83,16 +83,6 @@ const ico = {
 	box: '<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2.5 5 2.7v5.6L8 13.5l-5-2.7V5.2z"/><path d="M3 5.2 8 8l5-2.8M8 8v5.5"/></svg>',
 };
 
-// Lane token mapping: existing semantic tokens only (no hex, no brand colors of other companies).
-const LANE_CLASS = {
-	petra: "rw-lane--lead",
-	rio: "rw-lane--discovery",
-	zurich: "rw-lane--neutral",
-	kyoto: "rw-lane--success",
-	pisa: "rw-lane--info",
-	giza: "rw-lane--warning",
-};
-
 const STATE_TONE = {
 	working: "info",
 	paused: "warning",
@@ -158,6 +148,7 @@ const copy = {
 			squadmates: "Squadmates",
 			tookIn: "Took in",
 			produced: "Produced",
+			stepDetails: "Step details",
 			closeDetail: "Close step details",
 			pause: "Pause",
 			resume: "Resume",
@@ -550,7 +541,7 @@ const copy = {
 			boardEyebrow: "In context",
 			boardHeading: "Inside the Team board live work pane",
 			boardLead:
-				"Both background jobs sit in the Live work pane beside the Team board thread, reusing the AppShell, PageHeader and Card chrome from team-board.",
+				"Both background jobs sit in the Live work pane beside the Team board thread, reusing the AppShell, PageHeader and Card chrome from team-board. Selecting a step inside the narrow pane opens its details in a side sheet from the inline end.",
 			specimensEyebrow: "Stand-alone specimens",
 			specimensHeading: "RunWaterfall states, folding and detail panels",
 			specimensLead:
@@ -632,6 +623,7 @@ const copy = {
 			squadmates: "الفريق",
 			tookIn: "المدخلات",
 			produced: "المخرجات",
+			stepDetails: "تفاصيل الخطوة",
 			closeDetail: "إغلاق تفاصيل الخطوة",
 			pause: "إيقاف مؤقت",
 			resume: "متابعة",
@@ -964,7 +956,7 @@ const copy = {
 			boardEyebrow: "في السياق",
 			boardHeading: "داخل لوحة العمل الجاري في لوحة الفريق",
 			boardLead:
-				"تظهر المهمتان الطويلتان في لوحة العمل الجاري بجانب محادثة لوحة الفريق، مع إعادة استخدام هيكل التطبيق ورأس الصفحة والبطاقات من تصميم لوحة الفريق.",
+				"تظهر المهمتان الطويلتان في لوحة العمل الجاري بجانب محادثة لوحة الفريق، مع إعادة استخدام هيكل التطبيق ورأس الصفحة والبطاقات من تصميم لوحة الفريق. ويفتح اختيار أي خطوة داخل اللوحة الضيقة تفاصيلها في لوحة جانبية من طرف النهاية.",
 			specimensEyebrow: "عيّنات مستقلة",
 			specimensHeading: "حالات شلال المهمة والطي ولوحة التفاصيل",
 			specimensLead:
@@ -1108,7 +1100,7 @@ function detailPanel(step, job, l, { inSheet = false } = {}) {
   </section>`;
 }
 
-function runWaterfall(job, l, { compact = false, showDetail = true, instanceId = "wf" } = {}) {
+function runWaterfall(job, l, { compact = false, showDetail = true, hideSelection = false, instanceId = "wf" } = {}) {
 	const c = copy[l];
 	const lb = c.labels;
 	const tone = STATE_TONE[job.state];
@@ -1126,6 +1118,8 @@ function runWaterfall(job, l, { compact = false, showDetail = true, instanceId =
 
 	const ticksHtml = job.ticks
 		.map((t, i) => {
+			// In compact mode, omit a penultimate tick that sits too close to the right-aligned last tick.
+			if (compact && i === job.ticks.length - 2 && (job.ticks[i + 1] - t) / scale < 0.25) return "";
 			const pct = (t / scale) * 100;
 			const align = i === 0 ? "is-first" : i === job.ticks.length - 1 ? "is-last" : "";
 			return `<span class="ts-wf-tick ${align}" style="inset-inline-start:${pct.toFixed(2)}%">${durMin(t, l)}</span>`;
@@ -1149,14 +1143,33 @@ function runWaterfall(job, l, { compact = false, showDetail = true, instanceId =
 	const renderRow = (step, { isChild = false, parentId = "", hidden = false } = {}) => {
 		const hasChildren = Boolean(step.children && step.children.length > 0);
 		const isFolded = Boolean(step.folded);
+		const isSelected = Boolean(step.selected) && !hideSelection;
 		const startPct = (step.start / scale) * 100;
 		const widthPct = Math.max(3.5, (step.duration / scale) * 100);
 		const endPct = startPct + widthPct;
-		const labelInside = endPct > (compact ? 72 : 84);
-		const laneCls = step.status === "failed" ? "rw-lane--danger" : LANE_CLASS[step.slug] || "rw-lane--lead";
+
+		// Decide duration label placement; in compact pane, hide when it does not fit without colliding with playhead or track edge.
+		let durPlacement = "after";
+		if (compact) {
+			const neededPct = ((step.durLabel.length * 7 + 16) / 160) * 100;
+			const endsAtNow = hasNow && Math.abs(endPct - nowPct) <= 1.2;
+			const afterAvail = hasNow && endPct <= nowPct + 1.2 ? nowPct - endPct - 4 : 100 - endPct - 2;
+			const beforeAvail = hasNow && startPct >= nowPct ? startPct - nowPct - 4 : startPct - 2;
+			if (endsAtNow) {
+				durPlacement = beforeAvail >= neededPct ? "before" : "hide";
+			} else if (afterAvail >= neededPct) {
+				durPlacement = "after";
+			} else if (beforeAvail >= neededPct) {
+				durPlacement = "before";
+			} else {
+				durPlacement = "hide";
+			}
+		} else if (endPct > 84 || (hasNow && endPct <= nowPct + 0.5 && nowPct - endPct < 14)) {
+			durPlacement = "before";
+		}
+
 		const barCls = [
 			"ts-wf-bar",
-			laneCls,
 			isChild ? "ts-wf-bar--child" : "ts-wf-bar--parent",
 			step.status === "running" && "ts-wf-bar--running",
 			step.status === "paused" && "ts-wf-bar--paused",
@@ -1168,7 +1181,7 @@ function runWaterfall(job, l, { compact = false, showDetail = true, instanceId =
 		const rowCls = [
 			"ts-wf-row",
 			isChild && "ts-wf-row--child",
-			step.selected && "is-selected",
+			isSelected && "is-selected",
 			step.status === "failed" && "is-failed",
 			hidden && "is-hidden",
 		]
@@ -1199,11 +1212,14 @@ function runWaterfall(job, l, { compact = false, showDetail = true, instanceId =
 				? `<span class="ts-wf-count-chip">${lb.nestedCount(step.children.length)}</span>`
 				: "";
 
-		const durEl = labelInside
-			? `<span class="ts-wf-dur ts-wf-dur--before" style="inset-inline-start:calc(${startPct.toFixed(2)}% - var(--ts-space-1-5))">${step.durLabel}</span>`
-			: `<span class="ts-wf-dur" style="inset-inline-start:calc(${endPct.toFixed(2)}% + var(--ts-space-2))">${step.durLabel}</span>`;
+		let durEl = "";
+		if (durPlacement === "before") {
+			durEl = `<span class="ts-wf-dur ts-wf-dur--before" style="inset-inline-start:calc(${startPct.toFixed(2)}% - var(--ts-space-1-5))">${step.durLabel}</span>`;
+		} else if (durPlacement === "after") {
+			durEl = `<span class="ts-wf-dur" style="inset-inline-start:calc(${endPct.toFixed(2)}% + var(--ts-space-2))">${step.durLabel}</span>`;
+		}
 
-		return `<div class="${rowCls}" role="row" data-wf-row="${instanceId}-${step.id}"${parentId ? ` data-wf-parent="${instanceId}-${parentId}"` : ""}${step.selected ? ' aria-selected="true"' : ""}>
+		return `<div class="${rowCls}" role="row" data-wf-row="${instanceId}-${step.id}"${parentId ? ` data-wf-parent="${instanceId}-${parentId}"` : ""}${isSelected ? ' aria-selected="true"' : ""}>
       <div class="ts-wf-row__label" role="gridcell">
         ${leadHtml}
         <div class="ts-wf-row__copy">
@@ -1213,7 +1229,7 @@ function runWaterfall(job, l, { compact = false, showDetail = true, instanceId =
         ${countChip}
       </div>
       <div class="ts-wf-row__track" role="gridcell">
-        <div class="${barCls}" style="inset-inline-start:${startPct.toFixed(2)}%;inline-size:${widthPct.toFixed(2)}%"></div>
+        <div class="${barCls}" style="inset-inline-start:${startPct.toFixed(2)}%;inline-size:${widthPct.toFixed(2)}%" title="${step.title} (${step.durLabel})"></div>
         ${durEl}
       </div>
     </div>`;
@@ -1231,16 +1247,11 @@ function runWaterfall(job, l, { compact = false, showDetail = true, instanceId =
 		.join("");
 
 	const legendHtml = [
-		...job.lanes.map(
-			(ln) =>
-				`<span class="ts-wf-legend__item"><span class="ts-wf-legend__dot ${LANE_CLASS[ln.slug]}" aria-hidden="true"></span>${mateName(ln.slug, l)}</span>`,
-		),
-		job.state === "working"
-			? `<span class="ts-wf-legend__item"><span class="ts-wf-legend__dash" aria-hidden="true"></span>${lb.running}</span>`
-			: "",
-	]
-		.filter(Boolean)
-		.join("");
+		`<span class="ts-wf-legend__item"><span class="ts-wf-legend__swatch ts-wf-legend__swatch--done" aria-hidden="true"></span>${lb.done}</span>`,
+		`<span class="ts-wf-legend__item"><span class="ts-wf-legend__swatch ts-wf-legend__swatch--running" aria-hidden="true"></span>${lb.running}</span>`,
+		`<span class="ts-wf-legend__item"><span class="ts-wf-legend__swatch ts-wf-legend__swatch--paused" aria-hidden="true"></span>${lb.paused}</span>`,
+		`<span class="ts-wf-legend__item"><span class="ts-wf-legend__swatch ts-wf-legend__swatch--failed" aria-hidden="true"></span>${lb.failed}</span>`,
+	].join("");
 
 	let footerAction = "";
 	if (job.state === "working") {
@@ -1276,7 +1287,7 @@ function runWaterfall(job, l, { compact = false, showDetail = true, instanceId =
     </header>
 
     <div class="ts-wf-grid" role="grid" aria-label="${job.title}">
-      <div class="ts-wf-axis" role="row">
+      <div class="ts-wf-axis${hasNow ? " has-now" : ""}" role="row">
         <div class="ts-wf-axis__label" role="columnheader"><span class="rw-ico" aria-hidden="true">${ico.steps}</span>${lb.steps}</div>
         <div class="ts-wf-axis__ticks" role="columnheader">${ticksHtml}${playheadTag}</div>
       </div>
@@ -1309,12 +1320,12 @@ function mobileStackedWaterfall(job, l) {
 	const renderMobItem = (step, isChild = false) => {
 		const startPct = (step.start / scale) * 100;
 		const widthPct = Math.max(5, (step.duration / scale) * 100);
-		const laneCls = step.status === "failed" ? "rw-lane--danger" : LANE_CLASS[step.slug] || "rw-lane--lead";
 		const barCls = [
 			"ts-wf-bar",
-			laneCls,
 			isChild ? "ts-wf-bar--child" : "ts-wf-bar--parent",
 			step.status === "running" && "ts-wf-bar--running",
+			step.status === "paused" && "ts-wf-bar--paused",
+			step.status === "failed" && "ts-wf-bar--failed",
 		]
 			.filter(Boolean)
 			.join(" ");
@@ -1413,7 +1424,7 @@ function teamBoardFrame(l) {
         <button type="button" class="ts-segmented-control__item is-active" data-slot="segmented-control-item" data-checked role="tab" aria-selected="true">${c.tabs[1]} <span class="tb-tab-count">${num(2, l)}</span></button>
       </div>
 
-      <div class="tb-wf-layout">
+      <div class="tb-wf-layout is-sheet-open" data-wf-board-layout>
         <section class="tb-thread" aria-label="${c.threadTitle}">
           <header class="tb-thread__header">
             <div class="tb-thread__title-row">
@@ -1482,9 +1493,19 @@ function teamBoardFrame(l) {
             </header>
             <div class="ts-card__body tb-work__runs" data-slot="card-body">
               ${runWaterfall(c.marketJob, l, { compact: true, showDetail: false, instanceId: "pane-market" })}
-              ${runWaterfall(c.websiteJob, l, { compact: true, showDetail: false, instanceId: "pane-website" })}
+              ${runWaterfall(c.websiteJob, l, { compact: true, showDetail: false, hideSelection: true, instanceId: "pane-website" })}
             </div>
           </section>
+        </aside>
+
+        <aside class="tb-side-sheet" role="dialog" aria-label="${c.labels.stepDetails}" data-wf-side-sheet>
+          <header class="tb-side-sheet__bar">
+            <span class="tb-side-sheet__title">${c.labels.stepDetails}</span>
+            <button type="button" class="ts-wf-detail__close" data-wf-sheet-close aria-label="${c.labels.closeDetail}">${icon.close}</button>
+          </header>
+          <div class="tb-side-sheet__body">
+            ${detailPanel(findSelectedStep(c.marketJob), c.marketJob, l, { inSheet: true })}
+          </div>
         </aside>
       </div>
     </main>
@@ -1657,6 +1678,24 @@ document.querySelectorAll("[data-wf-close]").forEach((btn) => {
     if (det) det.hidden = true;
   });
 });
+document.querySelectorAll("[data-wf-sheet-close]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const sheet = btn.closest("[data-wf-side-sheet]");
+    const layout = btn.closest("[data-wf-board-layout]");
+    if (sheet) sheet.hidden = true;
+    if (layout) layout.classList.remove("is-sheet-open");
+  });
+});
+document.querySelectorAll(".tb-work .ts-wf-row").forEach((row) => {
+  row.addEventListener("click", () => {
+    const layout = row.closest("[data-wf-board-layout]");
+    const sheet = layout && layout.querySelector("[data-wf-side-sheet]");
+    if (sheet && layout) {
+      sheet.hidden = false;
+      layout.classList.add("is-sheet-open");
+    }
+  });
+});
 `;
 
 const css = `
@@ -1690,7 +1729,13 @@ const css = `
 .tb-presence-group{display:inline-flex;align-items:center;gap:var(--ts-space-2-5);padding-inline-end:var(--ts-space-1)}
 .tb-presence-count{color:var(--ts-text-secondary);font-size:var(--ts-text-sm-font-size);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tb-mobile-tabs{display:none;margin-block-end:var(--ts-space-4)}
-.tb-wf-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(25rem,31rem);gap:var(--ts-space-4);align-items:start}
+.tb-wf-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(26rem,32rem);gap:var(--ts-space-4);align-items:start}
+.tb-wf-layout.is-sheet-open{grid-template-columns:minmax(13rem,1fr) minmax(25.5rem,29.5rem) minmax(17.5rem,20.5rem)}
+.tb-side-sheet{display:grid;align-content:start;min-inline-size:0;border:1px solid var(--ts-border);border-inline-start:2px solid var(--ts-border-strong);border-radius:var(--ts-radius-2xl);background:var(--ts-surface-elevated);box-shadow:var(--ts-shadow-overlay);overflow:hidden}
+.tb-side-sheet[hidden]{display:none}
+.tb-side-sheet__bar{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2);padding:var(--ts-space-3) var(--ts-space-4);border-block-end:1px solid var(--ts-border-subtle);background:var(--ts-surface-secondary)}
+.tb-side-sheet__title{color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+.tb-side-sheet__body{padding:var(--ts-space-4)}
 .tb-thread{display:flex;flex-direction:column;min-inline-size:0;border:1px solid var(--ts-panel-border);border-radius:var(--ts-radius-2xl);background:var(--ts-surface)}
 .tb-thread__header{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-3);padding:var(--ts-space-4) var(--ts-space-5);border-block-end:1px solid var(--ts-border-subtle)}
 .tb-thread__title-row{display:flex;align-items:center;gap:var(--ts-space-2);flex-wrap:wrap}
@@ -1730,14 +1775,8 @@ const css = `
    RUN WATERFALL COMPONENT SPEC (D41 — tokens only, logical CSS)
    ===================================================================== */
 
-/* Lane colour assignments via existing semantic tokens only */
-.rw-lane--lead{--rw-lane:var(--ts-primary-solid)}
-.rw-lane--discovery{--rw-lane:var(--ts-discovery-solid)}
-.rw-lane--neutral{--rw-lane:var(--ts-secondary-solid)}
-.rw-lane--success{--rw-lane:var(--ts-success-solid)}
-.rw-lane--info{--rw-lane:var(--ts-info-solid)}
-.rw-lane--warning{--rw-lane:var(--ts-warning-solid)}
-.rw-lane--danger{--rw-lane:var(--ts-danger-solid)}
+/* Neutral bar ink; colour is reserved for step state only */
+.ts-waterfall,.ts-wf-mob{--rw-bar-neutral:var(--ts-gray-600)}
 
 .ts-waterfall{display:grid;border:1px solid var(--ts-panel-border);border-radius:var(--ts-radius-2xl);background:var(--ts-surface);overflow:hidden;min-inline-size:0}
 .ts-waterfall--compact{border-radius:var(--ts-radius-xl);background:var(--ts-surface-secondary)}
@@ -1771,22 +1810,30 @@ const css = `
 .ts-wf-banner--warning{background:var(--ts-warning-surface);color:var(--ts-warning-surface-text)}
 
 /* Waterfall grid */
-.ts-wf-grid{--rw-label-col:minmax(14rem,18.5rem);display:grid;min-inline-size:0}
-.ts-waterfall--compact .ts-wf-grid{--rw-label-col:minmax(10rem,12.5rem)}
+.ts-wf-grid{--rw-label-col:minmax(15rem,20rem);display:grid;min-inline-size:0}
+.ts-waterfall--compact .ts-wf-grid{--rw-label-col:minmax(13.5rem,15.5rem)}
 
 /* Axis header */
 .ts-wf-axis{display:grid;grid-template-columns:var(--rw-label-col) minmax(0,1fr);align-items:center;padding-inline:var(--ts-space-5);block-size:var(--ts-control-md);border-block-end:1px solid var(--ts-border-subtle);background:var(--ts-surface-secondary)}
+.ts-wf-axis.has-now{block-size:calc(var(--ts-control-md) + var(--ts-space-4));align-items:end}
+.ts-wf-axis.has-now .ts-wf-axis__label{padding-block-end:var(--ts-space-1-5)}
 .ts-waterfall--compact .ts-wf-axis{padding-inline:var(--ts-space-3);background:var(--ts-surface)}
 .ts-wf-axis__label{display:inline-flex;align-items:center;gap:var(--ts-space-1-5);color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);font-weight:500}
 .ts-wf-axis__ticks{position:relative;block-size:100%;margin-inline:var(--ts-space-2)}
-.ts-wf-tick{position:absolute;inset-block-start:50%;transform:translateY(-50%) translateX(-50%);color:var(--ts-text-tertiary);font-size:var(--ts-text-2xs-font-size);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ts-wf-tick{position:absolute;inset-block-start:50%;transform:translateY(-50%) translateX(-50%);color:var(--ts-text-tertiary);font-size:var(--ts-text-2xs-font-size);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}
 [dir="rtl"] .ts-wf-tick{transform:translateY(-50%) translateX(50%)}
 .ts-wf-tick.is-first{transform:translateY(-50%)}
 [dir="rtl"] .ts-wf-tick.is-first{transform:translateY(-50%)}
 .ts-wf-tick.is-last{transform:translateY(-50%) translateX(-100%)}
 [dir="rtl"] .ts-wf-tick.is-last{transform:translateY(-50%) translateX(100%)}
-.ts-wf-now-tag{position:absolute;inset-block-start:50%;transform:translateY(-50%) translateX(-50%);padding:0 var(--ts-space-1-5);border-radius:var(--ts-radius-full);background:var(--ts-info-solid);color:var(--ts-text-inverse);font-size:var(--ts-text-2xs-font-size);font-weight:600;line-height:var(--ts-space-4);z-index:2}
-[dir="rtl"] .ts-wf-now-tag{transform:translateY(-50%) translateX(50%)}
+.ts-wf-axis.has-now .ts-wf-tick{inset-block-start:auto;inset-block-end:var(--ts-space-1-5);transform:translateX(-50%)}
+[dir="rtl"] .ts-wf-axis.has-now .ts-wf-tick{transform:translateX(50%)}
+.ts-wf-axis.has-now .ts-wf-tick.is-first{transform:none}
+[dir="rtl"] .ts-wf-axis.has-now .ts-wf-tick.is-first{transform:none}
+.ts-wf-axis.has-now .ts-wf-tick.is-last{transform:translateX(-100%)}
+[dir="rtl"] .ts-wf-axis.has-now .ts-wf-tick.is-last{transform:translateX(100%)}
+.ts-wf-now-tag{position:absolute;inset-block-start:var(--ts-space-1);transform:translateX(-50%);padding:0 var(--ts-space-1-5);border-radius:var(--ts-radius-full);background:var(--ts-info-solid);color:var(--ts-text-inverse);font-size:var(--ts-text-2xs-font-size);font-weight:600;line-height:var(--ts-space-4);white-space:nowrap;z-index:2}
+[dir="rtl"] .ts-wf-now-tag{transform:translateX(50%)}
 
 /* Rows container with backdrop gridlines & playhead */
 .ts-wf-body{position:relative;min-inline-size:0}
@@ -1812,12 +1859,15 @@ const css = `
 .ts-waterfall--compact .ts-wf-row--child{min-block-size:var(--ts-control-md)}
 
 .ts-wf-row__label{display:flex;align-items:center;gap:var(--ts-space-2);padding-inline-end:var(--ts-space-3);min-inline-size:0}
+.ts-waterfall--compact .ts-wf-row__label{gap:var(--ts-space-1-5);padding-inline-end:var(--ts-space-2)}
 .ts-wf-fold{all:unset;display:grid;place-items:center;inline-size:var(--ts-space-5);block-size:var(--ts-space-5);border-radius:var(--ts-radius-xs);color:var(--ts-text-secondary);cursor:pointer;flex:none}
+.ts-waterfall--compact .ts-wf-fold,.ts-waterfall--compact .ts-wf-fold-spacer{inline-size:var(--ts-space-4)}
 .ts-wf-fold:hover{background:var(--ts-ghost-hover);color:var(--ts-text-emphasis)}
 .ts-wf-fold:focus-visible{outline:2px solid var(--ts-ring);outline-offset:1px}
 .ts-wf-fold-spacer{inline-size:var(--ts-space-5);flex:none}
 .ts-wf-row__mate{display:grid;place-items:center;flex:none}
 .ts-wf-row__tree{inline-size:var(--ts-space-5);block-size:var(--ts-space-5);margin-inline-start:var(--ts-space-2);border-inline-start:1px solid var(--ts-border);border-block-end:1px solid var(--ts-border);border-end-start-radius:var(--ts-radius-xs);flex:none;transform:translateY(calc(-1 * var(--ts-space-1-5)))}
+.ts-waterfall--compact .ts-wf-row__tree{inline-size:var(--ts-space-3);margin-inline-start:var(--ts-space-1)}
 .ts-wf-row__glyph{display:grid;place-items:center;inline-size:var(--ts-icon-sm);block-size:var(--ts-icon-sm);color:var(--ts-text-secondary);flex:none}
 .ts-wf-row__glyph svg{inline-size:var(--ts-icon-xs);block-size:var(--ts-icon-xs)}
 .ts-wf-row__copy{display:grid;min-inline-size:0;flex:1 1 auto}
@@ -1827,14 +1877,14 @@ const css = `
 .ts-wf-row__sub{color:var(--ts-text-tertiary);font-size:var(--ts-text-2xs-font-size);line-height:var(--ts-text-2xs-line-height);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ts-wf-count-chip{padding:0 var(--ts-space-1-5);border-radius:var(--ts-radius-full);background:var(--ts-primary-soft);color:var(--ts-text-secondary);font-size:var(--ts-text-2xs-font-size);font-weight:500;line-height:var(--ts-space-4);white-space:nowrap;flex:none}
 
-/* Track bars */
+/* Track bars: neutral for done, semantic colour for state only */
 .ts-wf-row__track{position:relative;block-size:var(--ts-space-6);margin-inline:var(--ts-space-2);display:flex;align-items:center}
-.ts-wf-bar{position:absolute;block-size:var(--ts-space-2-5);border-radius:var(--ts-radius-full);background:var(--rw-lane);transition:inline-size var(--ts-duration-enter) var(--ts-ease-move)}
-.ts-wf-bar--child{block-size:var(--ts-space-2);background:color-mix(in srgb,var(--rw-lane) 38%,transparent);border:1px solid color-mix(in srgb,var(--rw-lane) 62%,transparent)}
-.ts-wf-bar--running{background:color-mix(in srgb,var(--rw-lane) 18%,transparent);border:1.5px dashed var(--rw-lane);overflow:hidden}
-.ts-wf-bar--running::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;inline-size:45%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--rw-lane) 42%,transparent),transparent);animation:ts-wf-grow 1.8s var(--ts-ease-move) infinite}
+.ts-wf-bar{position:absolute;block-size:var(--ts-space-2-5);border-radius:var(--ts-radius-full);background:var(--rw-bar-neutral);transition:inline-size var(--ts-duration-enter) var(--ts-ease-move)}
+.ts-wf-bar--child{block-size:var(--ts-space-2);background:color-mix(in srgb,var(--rw-bar-neutral) 30%,transparent);border:1px solid color-mix(in srgb,var(--rw-bar-neutral) 52%,transparent)}
+.ts-wf-bar--running{background:var(--ts-info-surface);border:1.5px dashed var(--ts-info-solid);overflow:hidden}
+.ts-wf-bar--running::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;inline-size:45%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ts-info-solid) 38%,transparent),transparent);animation:ts-wf-grow 1.8s var(--ts-ease-move) infinite}
 .ts-wf-bar--paused{background:var(--ts-warning-surface);border:1.5px dashed var(--ts-warning-solid)}
-.ts-wf-bar--failed{background:var(--ts-danger-solid)}
+.ts-wf-bar--failed{background:var(--ts-danger-solid);border:none}
 .ts-wf-dur{position:absolute;color:var(--ts-text-secondary);font-size:var(--ts-text-2xs-font-size);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}
 .ts-wf-dur--before{transform:translateX(-100%)}
 [dir="rtl"] .ts-wf-dur--before{transform:translateX(100%)}
@@ -1879,8 +1929,11 @@ const css = `
 .ts-waterfall--compact .ts-wf-foot{padding:var(--ts-space-2) var(--ts-space-4)}
 .ts-wf-legend{display:flex;align-items:center;flex-wrap:wrap;gap:var(--ts-space-3);color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size)}
 .ts-wf-legend__item{display:inline-flex;align-items:center;gap:var(--ts-space-1-5)}
-.ts-wf-legend__dot{inline-size:var(--ts-space-2);block-size:var(--ts-space-2);border-radius:var(--ts-radius-full);background:var(--rw-lane)}
-.ts-wf-legend__dash{inline-size:var(--ts-space-3);block-size:var(--ts-space-2);border-radius:var(--ts-radius-full);border:1.5px dashed var(--ts-text-tertiary)}
+.ts-wf-legend__swatch{inline-size:var(--ts-space-3);block-size:var(--ts-space-2);border-radius:var(--ts-radius-full);flex:none}
+.ts-wf-legend__swatch--done{background:var(--rw-bar-neutral)}
+.ts-wf-legend__swatch--running{background:var(--ts-info-surface);border:1.5px dashed var(--ts-info-solid)}
+.ts-wf-legend__swatch--paused{background:var(--ts-warning-surface);border:1.5px dashed var(--ts-warning-solid)}
+.ts-wf-legend__swatch--failed{background:var(--ts-danger-solid)}
 .ts-wf-foot__actions{display:flex;align-items:center;gap:var(--ts-space-2)}
 
 /* Keyframes & Reduced motion (D36, D41) */
@@ -1955,7 +2008,7 @@ const css = `
 
 /* Responsive breakpoints: zero horizontal overflow at 390px */
 @media (max-width: 72rem) {
-  .tb-wf-layout{grid-template-columns:minmax(0,1fr)}
+  .tb-wf-layout,.tb-wf-layout.is-sheet-open{grid-template-columns:minmax(0,1fr)}
   .rw-spec-two{grid-template-columns:minmax(0,1fr)}
   .tb-mobile-row{grid-template-columns:minmax(0,1fr)}
 }
