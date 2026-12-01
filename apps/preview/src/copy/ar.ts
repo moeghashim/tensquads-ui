@@ -1,3 +1,5 @@
+import { motionCopy } from "../motion-copy";
+
 const ar = {
 	adminDemo: {
 		allImagesCount: "جميع الصور ({visible} من {total})",
@@ -119,7 +121,6 @@ const ar = {
 		download: "تنزيل",
 		summary: "ملخّص الأسبوع",
 		report: "عرض التقرير",
-		motionPreview: "معاينة الحركة",
 		typeSample: "الفريق على أهبة الاستعداد.",
 		fontFamilies: "عائلات الخطوط",
 		styles: "أنماط النص",
@@ -127,8 +128,6 @@ const ar = {
 		lineHeight: "ارتفاع السطر",
 		weight: "الوزن",
 		tracking: "تباعد الحروف",
-		easing: "منحنيات الحركة",
-		duration: "المدّة",
 		signal: "سيغنال",
 		wordmark: "الشعار الكتابي",
 		appIcons: "أيقونات التطبيق",
@@ -238,7 +237,7 @@ const ar = {
 			spacing: { title: "المسافات", lead: "مقياس مسافات مبنيّ على وحدة مقدارها ٤ بكسل." },
 			radius: { title: "استدارة الزوايا", lead: "أشكال الزوايا لعناصر التحكّم واللوحات والأزرار البيضاوية." },
 			shadow: { title: "الظلال", lead: "درجات البروز والإطارات للّوحات والقوائم والعُقد." },
-			motion: { title: "الحركة", lead: "مدد الانتقالات ومنحنيات حركتها." },
+			motion: { title: motionCopy.ar.title, lead: motionCopy.ar.lead },
 			logo: { title: "الشعار", lead: "تنزيل سيغنال والشعار الكتابي وأيقونات التطبيق." },
 			mascots: { title: "الشخصيات", lead: "تعرّف على شخصيات الفريق وحالات عملها." },
 		},

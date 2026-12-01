@@ -1,5 +1,6 @@
 import tokens from "../../../design/tokens.json";
 import type { siteCopy } from "./copy";
+import { motionTokenUses } from "./motion-copy";
 import type { Locale } from "./state";
 
 export type DesignCopy = (typeof siteCopy)[Locale]["designSystem"];
@@ -40,4 +41,14 @@ export function logoGroups(copy: DesignCopy) {
 		{ title: copy.wordmark, files: ["wordmark.svg", "wordmark-dark.svg"] },
 		{ title: copy.appIcons, files: ["favicon.svg", "favicon-32.png", "apple-touch-icon.png"] },
 	];
+}
+
+export function motionTokenRows(locale: Locale) {
+	const tokensByName = new Map(
+		[...tokens.duration.tokens, ...tokens.easing.tokens].map((token) => [token.name, token]),
+	);
+	return Object.entries(motionTokenUses).flatMap(([name, uses]) => {
+		const token = tokensByName.get(name);
+		return token ? [{ ...token, usage: uses[locale === "ar" ? 1 : 0] }] : [];
+	});
 }

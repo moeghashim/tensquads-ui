@@ -1,10 +1,11 @@
 import { createFileRoute, Link, notFound, useRouterState } from "@tanstack/react-router";
 import { Badge, Button, squadmateCharacterName } from "@tensquads/ui/react";
 import { AGENT_ROLE_TO_SLUG } from "@tensquads/ui/schemas";
-import { type CSSProperties, useState } from "react";
+import type { CSSProperties } from "react";
 import mascots from "../../../../design/mascots/mascots.json";
 import tokens from "../../../../design/tokens.json";
 import { FoundationPageLinks, ReferenceIntro, ReferenceLayout } from "../components/design-reference";
+import { MotionRecipes } from "../components/motion-recipes";
 import { SquadmateStates } from "../components/squadmate-states";
 import { siteCopy } from "../copy";
 import { designAsset } from "../design-assets";
@@ -25,7 +26,8 @@ export const Route = createFileRoute("/foundations/$name")({
 function FoundationPage() {
 	const name = Route.useLoaderData();
 	const search = useRouterState({ select: (state) => state.location.search });
-	const { locale } = getPreviewState(search);
+	const { locale, direction } = getPreviewState(search);
+	if (name === "motion") return <MotionRecipes locale={locale} direction={direction} />;
 	const copy = siteCopy[locale].designSystem;
 	const { title, lead } = copy.foundationsIndex[name];
 	return (
@@ -48,7 +50,7 @@ function FoundationPage() {
 	);
 }
 
-function FoundationContent({ name, locale }: { name: FoundationName; locale: Locale }) {
+function FoundationContent({ name, locale }: { name: Exclude<FoundationName, "motion">; locale: Locale }) {
 	const copy = siteCopy[locale].designSystem;
 	switch (name) {
 		case "colour":
@@ -61,8 +63,6 @@ function FoundationContent({ name, locale }: { name: FoundationName; locale: Loc
 			return <TokenTable tokens={tokens.radius.tokens} specimen="radius" locale={locale} />;
 		case "shadow":
 			return <TokenTable tokens={tokens.shadow.tokens} specimen="shadow" locale={locale} />;
-		case "motion":
-			return <Motion locale={locale} />;
 		case "logo":
 			return <Logo copy={copy} />;
 		case "mascots":
@@ -259,36 +259,6 @@ function Typography({ copy }: { copy: DesignCopy }) {
 						</dl>
 					</div>
 				))}
-			</section>
-		</div>
-	);
-}
-
-function Motion({ locale }: { locale: Locale }) {
-	const copy = siteCopy[locale].designSystem;
-	const [moving, setMoving] = useState(false);
-	return (
-		<div className="foundation-sections">
-			<div className="motion-specimen">
-				<Button variant="soft" onClick={() => setMoving((value) => !value)}>
-					{copy.motionPreview}
-				</Button>
-				{tokens.easing.tokens.map(({ name }) => (
-					<div className="motion-specimen__row" key={name}>
-						<code>{name}</code>
-						<div className="motion-specimen__track" data-moving={moving} aria-hidden="true">
-							<span style={{ transitionTimingFunction: `var(${variable(name)})` }} />
-						</div>
-					</div>
-				))}
-			</div>
-			<section>
-				<h2>{copy.easing}</h2>
-				<TokenTable tokens={tokens.easing.tokens} locale={locale} />
-			</section>
-			<section>
-				<h2>{copy.duration}</h2>
-				<TokenTable tokens={tokens.duration.tokens} locale={locale} />
 			</section>
 		</div>
 	);
