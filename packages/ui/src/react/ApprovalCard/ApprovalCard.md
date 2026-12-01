@@ -32,8 +32,10 @@ The host saves any standing rule before accepting an Always allow decision. The 
 
 ## Keyboard, agent confirmation, and motion
 
-Use Tab to move between decision buttons and press Enter or Space to decide. Every decision button carries `data-agent-confirm` naming the action, amount, and task so agent bridges require a person's confirmation (PLAN.md D31). Once decided or expired, all buttons are disabled. Decided outcomes draw their check or cross mark once with the D36 drawn-mark recipe (`--ts-ease-enter`); reduced motion fades the mark without stroke movement.
+Use Tab to move between decision buttons and press Enter or Space to decide. Every decision button carries `data-agent-confirm` naming the action, amount, and task so agent bridges require a person's confirmation (PLAN.md D31). Once decided or expired, all buttons are disabled.
+
+Motion recipes: Press on the action buttons and Drawn marks (`--ts-ease-enter`) on the approved and declined result marks after a decision lands. Restored decisions render at rest. Reduced motion replaces stroke drawing with a fade.
 
 ## Credits
 
-Takes the risk badge, expiry countdown, and Allow once / Always allow approval-request idea from UI Stacks (MIT), rebuilt on UI SDK `Button` and Agent-UI tokens.
+Takes the risk badge, expiry countdown, Allow once / Always allow approval-request idea, and motion recipes from UI Stacks (MIT), rebuilt on UI SDK `Button` and Agent-UI tokens.

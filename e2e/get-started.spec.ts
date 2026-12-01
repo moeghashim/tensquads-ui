@@ -69,3 +69,35 @@ test("getting started code blocks copy their content", async ({ page }) => {
 	expect(workerCode).toContain("@tensquads/ui/openui/server/anthropic");
 	expect(workerCode).not.toContain("1.10.0");
 });
+
+for (const locale of ["en", "ar"] as const) {
+	for (const reducedMotion of ["no-preference", "reduce"] as const) {
+		test(`copy control keeps its width in ${locale} with ${reducedMotion} motion`, async ({ page }) => {
+			await page.emulateMedia({ reducedMotion });
+			await openPreview(
+				page,
+				{ locale, direction: locale === "ar" ? "rtl" : "ltr", theme: "light" },
+				"/get-started",
+			);
+			await page.evaluate(() => {
+				Object.defineProperty(navigator, "clipboard", {
+					configurable: true,
+					value: { writeText: async (text: string) => sessionStorage.setItem("copied-code", text) },
+				});
+			});
+			const codeBlock = page.locator(".get-started-code").first();
+			const button = codeBlock.getByRole("button");
+			const width = await button.evaluate((element) => element.getBoundingClientRect().width);
+			await button.click();
+			await expect(button).toHaveAccessibleName(locale === "ar" ? "تم النسخ" : "Copied");
+			await expect(codeBlock.getByRole("status")).toHaveText(locale === "ar" ? "تم النسخ" : "Copied");
+			expect(await page.evaluate(() => sessionStorage.getItem("copied-code"))).toBe(
+				await codeBlock.locator("code").textContent(),
+			);
+			// D36 requires icon-swap controls to keep their width after the label changes.
+			await expect
+				.poll(() => button.evaluate((element) => element.getBoundingClientRect().width))
+				.toBeCloseTo(width, 1);
+		});
+	}
+}

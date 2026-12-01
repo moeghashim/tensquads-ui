@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ICON_PATHS } from "../../icons/icons.js";
 import { type AgentSlug, AgentSlugSchema, type Locale } from "../../schemas/index.js";
 import type { PlatformApprovalRequest } from "../../schemas/platform.js";
@@ -110,8 +110,10 @@ export function ApprovalCard({
 	const [localDecision, setLocalDecision] = useState<"approve" | "reject">();
 	const [localScope, setLocalScope] = useState<ApprovalCardDecisionScope>();
 	const [pending, setPending] = useState(false);
+	const initialDecision = useRef(decision);
 	const selected = decision ?? localDecision;
 	const selectedScope = decision !== undefined ? (decisionScope ?? "once") : (localScope ?? "once");
+	const animateOutcome = selected !== undefined && selected !== initialDecision.current;
 
 	const expiresAtMs = toEpochMs(expiresAt);
 	const controlledNowMs = toEpochMs(now);
@@ -143,7 +145,6 @@ export function ApprovalCard({
 
 	const upgraded = risk !== undefined || expiresAt !== undefined || allowAlways !== undefined;
 	const showAlwaysAllow = allowAlways === true && risk !== "high";
-
 	const agent = AgentSlugSchema.safeParse(
 		squadmates && Object.hasOwn(squadmates, request.bot) ? squadmates[request.bot] : undefined,
 	);
@@ -322,7 +323,11 @@ export function ApprovalCard({
 			)}
 			<div className="ts-approval-card__footer">
 				{selected && (
-					<span className="ts-approval-card__outcome ts-motion-mark" data-decision={selected} data-ts-play="">
+					<span
+						className="ts-approval-card__outcome ts-motion-mark"
+						data-decision={selected}
+						data-ts-play={animateOutcome ? "" : undefined}
+					>
 						<svg
 							aria-hidden="true"
 							viewBox="0 0 16 16"
@@ -332,11 +337,14 @@ export function ApprovalCard({
 							strokeLinecap="round"
 							strokeLinejoin="round"
 						>
-							<path
-								data-ts-stroke=""
-								pathLength="1"
-								d={selected === "approve" ? ICON_PATHS.check : ICON_PATHS.close}
-							/>
+							{selected === "approve" ? (
+								<path data-ts-stroke="" pathLength={1} d="m3 8 3 3 7-7" />
+							) : (
+								<>
+									<path data-ts-stroke="" pathLength={1} d="m4 4 8 8" />
+									<path data-ts-stroke="" pathLength={1} d="m12 4-8 8" />
+								</>
+							)}
 						</svg>
 						{selected === "approve" ? approveOutcomeText : rejectOutcomeText}
 					</span>

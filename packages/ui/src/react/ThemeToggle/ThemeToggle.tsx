@@ -124,32 +124,36 @@ function ThemeToggleButton({
 				return buttonOnClick?.(...args);
 			}}
 		>
-			<svg
-				className="ts-theme-toggle__icon ts-theme-toggle__sun"
-				data-visible={theme === "light"}
-				aria-hidden="true"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				strokeWidth="1.7"
-				strokeLinecap="round"
-			>
-				<circle cx="12" cy="12" r="4" />
-				<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-			</svg>
-			<svg
-				className="ts-theme-toggle__icon ts-theme-toggle__moon"
-				data-visible={theme === "dark"}
-				aria-hidden="true"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				strokeWidth="1.7"
-				strokeLinecap="round"
-				strokeLinejoin="round"
-			>
-				<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-			</svg>
+			<span className="ts-motion-swap ts-motion-swap--icon" aria-hidden="true">
+				<svg
+					className="ts-theme-toggle__icon ts-theme-toggle__sun"
+					data-visible={theme === "light"}
+					data-ts-off={theme === "light" ? undefined : ""}
+					aria-hidden="true"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					strokeWidth="1.7"
+					strokeLinecap="round"
+				>
+					<circle cx="12" cy="12" r="4" />
+					<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+				</svg>
+				<svg
+					className="ts-theme-toggle__icon ts-theme-toggle__moon"
+					data-visible={theme === "dark"}
+					data-ts-off={theme === "dark" ? undefined : ""}
+					aria-hidden="true"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					strokeWidth="1.7"
+					strokeLinecap="round"
+					strokeLinejoin="round"
+				>
+					<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+				</svg>
+			</span>
 		</Button>
 	);
 }

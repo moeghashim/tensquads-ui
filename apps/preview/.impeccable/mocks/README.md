@@ -12,6 +12,8 @@ The `mascot-motion/` folder contains one motion guide comp. Run `node apps/previ
 
 The `ai-chat/` folder holds four sets of English light, English dark and Arabic light comps for the v0.6 AI and app set (`chat-set.mjs`, `approval.mjs`, `code-and-copy.mjs`, `numbers-and-inputs.mjs`, with shared helpers in `parts.mjs`). Each script reuses `date-range/kit.mjs` so the comps inline the real library CSS, tokens and fonts.
 
+The `sdk-wraps/` folder contains five batch generators (`choice.mjs`, `text-entry.mjs`, `overlays.mjs`, `navigation.mjs` and `status-and-feedback.mjs`, sharing `parts.mjs` and `date-range/kit.mjs`). Each writes English light, English dark and Arabic light comps covering all 27 components of `v0.6-sdk-wraps` (tasks 002–006), their states, D36 motion notes and store-operations examples.
+
 | Folder | What | Task |
 |---|---|---|
 | `design-system/` | Design system home, catalog, foundations, agent docs (D32) | v0.3-design-system 001–003 |
@@ -24,6 +26,7 @@ The `ai-chat/` folder holds four sets of English light, English dark and Arabic 
 | `date-range/` | DateRangePicker states, presets and the phone sheet | v0.4-trial-gaps 001, 003 |
 | `list-detail/` | List-and-detail template (Orders) | v0.4-trial-gaps 001, 004 |
 | `ai-chat/` | Chat set, ApprovalCard upgrades, CodeBlock/Copy/Split/InlineEdit, RollingNumber/CurrencyInput/PhoneInput/StatusIcon (D38) | v0.6-ai-chat 001–005 |
+| `sdk-wraps/` | Choice, text entry, overlays, navigation, and status & feedback comps (D38) | v0.6-sdk-wraps 001–006 |
 | `motion/` | Motion recipes, tokens and their reduced-motion versions | v0.5-motion 001, 003, 004 |
 | `decision/` | Stream-to-screen home (D21) | v0.2-home |
 

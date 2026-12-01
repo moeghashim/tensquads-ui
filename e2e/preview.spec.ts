@@ -42,7 +42,7 @@ for (const state of states) {
 					? "تعذّر النسخ. يمكن تحديد الأمر أعلاه ونسخه يدوياً."
 					: "Could not copy. Select and copy the command above.",
 			);
-			await expect(button).toHaveText(state.locale === "ar" ? "نسخ" : "Copy");
+			await expect(button).toHaveAccessibleName(state.locale === "ar" ? "نسخ" : "Copy");
 			await expect(card.locator("code")).toHaveText("npm install github:moeghashim/tensquads-ui#<commit-sha>");
 			await page.evaluate(() => {
 				Object.defineProperty(navigator, "clipboard", {
@@ -55,12 +55,12 @@ for (const state of states) {
 				});
 			});
 			await button.click();
-			await expect(button).toHaveText(state.locale === "ar" ? "تم النسخ" : "Copied");
+			await expect(button).toHaveAccessibleName(state.locale === "ar" ? "تم النسخ" : "Copied");
 			await expect(card.getByRole("status")).toHaveText(state.locale === "ar" ? "تم النسخ" : "Copied");
 			expect(await page.evaluate(() => sessionStorage.getItem("copied-command"))).toBe(
 				"npm install github:moeghashim/tensquads-ui#<commit-sha>",
 			);
-			await expect(button).toHaveText(state.locale === "ar" ? "نسخ" : "Copy");
+			await expect(button).toHaveAccessibleName(state.locale === "ar" ? "نسخ" : "Copy");
 			expect(errors).toEqual([]);
 		});
 	}
@@ -211,10 +211,10 @@ test("catalog filters and links without interactive specimens", async ({ page })
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "dark" }, "/components");
 	const filter = page.getByRole("searchbox", { name: "Filter components" });
 	const cards = page.locator(".component-card");
-	await expect(cards).toHaveCount(46);
+	await expect(cards).toHaveCount(64);
 	await expect(page.getByRole("link", { name: /^DateRangePicker / })).toBeVisible();
 	await page.getByRole("radio", { name: "React only" }).click();
-	await expect(cards).toHaveCount(15);
+	await expect(cards).toHaveCount(17);
 	await expect(page.getByRole("link", { name: /^MiniMap / })).toBeVisible();
 	await expect(page.getByRole("link", { name: /^WorkflowCard / })).toHaveCount(0);
 	await expect(page.getByRole("link", { name: /^Canvas / })).toBeVisible();
@@ -244,7 +244,7 @@ for (const state of states) {
 			await expect(page.locator(".component-card")).toHaveCount(1);
 		}).toPass({ timeout: 10_000 });
 		await filter.clear();
-		await expect(page.locator(".component-card")).toHaveCount(46);
+		await expect(page.locator(".component-card")).toHaveCount(64);
 		const rail = page.getByRole("navigation", { name: state.locale === "ar" ? "الفئات" : "Categories" });
 		for (const id of ["actions", "forms", "feedback", "data", "chat", "app", "workflow"]) {
 			const link = rail.locator(`a[href="#${id}"]`);

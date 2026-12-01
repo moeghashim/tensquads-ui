@@ -3,17 +3,58 @@ import {
 	SegmentedControlIndicator as UiSegmentedControlIndicator,
 	SegmentedControlItem as UiSegmentedControlItem,
 } from "@ui-sdk/react/segmented-control";
-import type { ComponentProps } from "react";
+import { type ComponentProps, useEffect, useRef, useState } from "react";
+import { animateLayout, stopLayoutMotion } from "../internal/motion/layout.js";
 
 export type SegmentedControlProps = ComponentProps<typeof UiSegmentedControl>;
 export type SegmentedControlItemProps = ComponentProps<typeof UiSegmentedControlItem>;
 export type SegmentedControlIndicatorProps = ComponentProps<typeof UiSegmentedControlIndicator>;
 
-export function SegmentedControl(props: SegmentedControlProps) {
-	const className = props.className;
+export function SegmentedControl({
+	className,
+	ref,
+	value,
+	defaultValue,
+	onValueChange,
+	controller,
+	...props
+}: SegmentedControlProps) {
+	const rootRef = useRef<HTMLDivElement | null>(null);
+	const uncontrolled = value === undefined && controller === undefined;
+	const [localValue, setLocalValue] = useState(defaultValue);
+
+	useEffect(() => {
+		const scope = rootRef.current;
+		return () => {
+			if (scope) stopLayoutMotion(scope);
+		};
+	}, []);
+
 	return (
 		<UiSegmentedControl
 			{...props}
+			ref={(node) => {
+				rootRef.current = node;
+				if (typeof ref === "function") ref(node);
+				else if (ref && "current" in ref) ref.current = node;
+			}}
+			controller={controller}
+			defaultValue={uncontrolled ? undefined : defaultValue}
+			value={uncontrolled ? localValue : value}
+			onValueChange={(next, details) => {
+				const commit = () => {
+					onValueChange?.(next, details);
+					if (!details.canceled && uncontrolled) setLocalValue(next ?? undefined);
+				};
+				const scope = rootRef.current;
+				const hasIndicator = scope?.querySelector('[data-slot="segmented-control-indicator"][data-ts-layout-key]');
+				if (scope && hasIndicator && details.reason !== "reset") {
+					const reduced = Boolean(scope.closest("[data-ts-motion-reduced]"));
+					animateLayout(scope, commit, reduced, true);
+				} else {
+					commit();
+				}
+			}}
 			className={
 				typeof className === "function"
 					? (state) => `ts-segmented-control ${className(state) ?? ""}`
@@ -41,6 +82,7 @@ export function SegmentedControlIndicator(props: SegmentedControlIndicatorProps)
 	const className = props.className;
 	return (
 		<UiSegmentedControlIndicator
+			data-ts-layout-key="segmented-indicator"
 			{...props}
 			className={
 				typeof className === "function"

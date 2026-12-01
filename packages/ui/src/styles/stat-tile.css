@@ -8,6 +8,7 @@
 	/* The value scales with the tile, never with the viewport, and never breaks inside a number. */
 	.ts-stat-tile__unit { color: var(--ts-text-secondary); font-size: var(--ts-text-md-font-size); }
 	.ts-stat-tile__sparkline { flex: 0 0 7rem; inline-size: 7rem; block-size: 2rem; overflow: visible; color: var(--ts-gray-400); }
+	.ts-stat-tile__sparkline .ts-motion-reveal--inline.ts-stat-tile__sparkline-plot { transform-box: view-box; transform-origin: 0% 50%; }
 	.ts-stat-tile__sparkline polygon { fill: var(--ts-alpha-05); stroke: none; }
 	.ts-stat-tile__sparkline polyline { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 	.ts-stat-tile__sparkline circle { fill: currentColor; }

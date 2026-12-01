@@ -42,13 +42,23 @@ const publicEntries = {};
 for (const packageName of ["@ui-sdk/core", "@ui-sdk/react"]) {
 	const packageJson = JSON.parse(await readFile(join(root, "node_modules", packageName, "package.json"), "utf8"));
 	const docsPath = join(root, "node_modules", packageName, "docs/llms.txt");
+	const packageExports = new Set(
+		Object.keys(packageJson.exports ?? {}).filter(
+			(entry) => entry !== "./package.json" && !entry.split("/").includes("internal"),
+		),
+	);
 	let entries;
 	try {
 		const docs = await readFile(docsPath, "utf8");
-		entries = new Set([...docs.matchAll(/(?:@ui-sdk\/(?:core|react))\/([\w-]+)/g)].map((match) => `./${match[1]}`));
+		entries = new Set([
+			...[...docs.matchAll(/(?:@ui-sdk\/(?:core|react))\/([\w-]+)/g)].map((match) => `./${match[1]}`),
+			...[...docs.matchAll(/\(\.\/components\/([\w-]+)\.md\)/g)]
+				.map((match) => `./${match[1]}`)
+				.filter((entry) => packageExports.has(entry)),
+		]);
 		if (docs.includes(`${packageName}\n`)) entries.add(".");
 	} catch {
-		entries = new Set(Object.keys(packageJson.exports ?? {}).filter((entry) => entry !== "./package.json"));
+		entries = packageExports;
 	}
 	publicEntries[packageName] = entries;
 }

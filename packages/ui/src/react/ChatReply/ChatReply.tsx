@@ -1,5 +1,5 @@
 import type { ActionEvent } from "@openuidev/react-lang";
-import type { ElementType, ReactNode } from "react";
+import { type ElementType, type ReactNode, useState } from "react";
 import { TensquadsRenderer, type TensquadsRendererProps } from "../../openui/TensquadsRenderer.js";
 import type { Locale } from "../../schemas/index.js";
 
@@ -23,44 +23,67 @@ export function ChatReply({
 	locked = false,
 	...rendererProps
 }: ChatReplyProps) {
+	const [streamed] = useState(Boolean(rendererProps.isStreaming));
+	const hasContent = reply.trim().length > 0;
+	const resolveAttrs = streamed
+		? {
+				className: "ts-chat-reply ts-motion-resolve",
+				"data-ts-resolving": !hasContent ? "" : undefined,
+				"data-ts-resolved": hasContent ? "" : undefined,
+			}
+		: { className: "ts-chat-reply" };
+	const contentAttr = streamed ? "" : undefined;
+
 	if (plainText) {
 		return (
-			<div className="ts-chat-reply" dir="auto">
-				<div className="ts-chat-reply__plain">{plainTextLinks(reply)}</div>
+			<div {...resolveAttrs} dir="auto">
+				<div className="ts-chat-reply__plain" data-ts-content={contentAttr}>
+					{plainTextLinks(reply)}
+				</div>
 			</div>
 		);
 	}
-	const blocks = renderBlocks(reply.replace(/\r\n?/g, "\n"), (stream, key) => {
-		const isLocked = typeof locked === "function" ? locked(key) : locked;
-		return (
-			<div className="ts-chat-reply__openui" key={key} data-locked={isLocked ? "" : undefined}>
-				<TensquadsRenderer
-					{...rendererProps}
-					stream={stream}
-					locale={locale}
-					onError={onError}
-					onAction={(event) => onAction?.(event, key)}
-					isStreaming={isLocked || rendererProps.isStreaming}
-				/>
-				{isLocked && (
-					<p className="ts-chat-reply__locked-note">
-						<svg
-							aria-hidden="true"
-							viewBox="0 0 16 16"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="1.6"
-							strokeLinecap="round"
-							strokeLinejoin="round"
-						>
-							<path d="m3.5 8.5 3 3 6-7" />
-						</svg>
-						{locale === "ar" ? "أُرسلت" : "Sent"}
-					</p>
-				)}
-			</div>
-		);
-	});
+	const blocks = renderBlocks(
+		reply.replace(/\r\n?/g, "\n"),
+		(stream, key) => {
+			const isLocked = typeof locked === "function" ? locked(key) : locked;
+			return (
+				<div
+					className="ts-chat-reply__openui"
+					key={key}
+					data-locked={isLocked ? "" : undefined}
+					data-ts-content={contentAttr}
+				>
+					<TensquadsRenderer
+						{...rendererProps}
+						stream={stream}
+						locale={locale}
+						onError={onError}
+						onAction={(event) => onAction?.(event, key)}
+						isStreaming={isLocked || rendererProps.isStreaming}
+					/>
+					{isLocked && (
+						<p className="ts-chat-reply__locked-note">
+							<svg
+								aria-hidden="true"
+								viewBox="0 0 16 16"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="1.6"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+							>
+								<path d="m3.5 8.5 3 3 6-7" />
+							</svg>
+							{locale === "ar" ? "أُرسلت" : "Sent"}
+						</p>
+					)}
+				</div>
+			);
+		},
+		"",
+		contentAttr,
+	);
 	const groups: { kind: ReplyBlock["kind"]; values: ReactNode[] }[] = [];
 	for (const block of blocks) {
 		const previous = groups.at(-1);
@@ -68,7 +91,7 @@ export function ChatReply({
 		else groups.push({ kind: block.kind, values: [block.value] });
 	}
 	return (
-		<div className="ts-chat-reply" dir="auto">
+		<div {...resolveAttrs} dir="auto">
 			{groups.map((group, index) =>
 				group.kind === "markdown" ? (
 					<div className="ts-chat-reply__markdown" key={`markdown-${index}`}>
@@ -224,6 +247,7 @@ function renderBlocks(
 	source: string,
 	renderOpenUI: (stream: string, key: string) => ReactNode,
 	prefix = "",
+	contentAttr?: "",
 ): ReplyBlock[] {
 	const lines = source.split("\n");
 	const lineAt = (lineIndex: number) => lines[lineIndex] ?? "";
@@ -249,11 +273,13 @@ function renderBlocks(
 			);
 		}
 		return first.ordered ? (
-			<ol key={key} start={first.start}>
+			<ol key={key} start={first.start} data-ts-content={contentAttr}>
 				{items}
 			</ol>
 		) : (
-			<ul key={key}>{items}</ul>
+			<ul key={key} data-ts-content={contentAttr}>
+				{items}
+			</ul>
 		);
 	}
 	while (index < lines.length) {
@@ -273,7 +299,7 @@ function renderBlocks(
 				nodes.push({
 					kind: "markdown",
 					value: (
-						<pre dir="ltr" key={key}>
+						<pre dir="ltr" key={key} data-ts-content={contentAttr}>
 							<code>{block.value}</code>
 						</pre>
 					),
@@ -284,7 +310,14 @@ function renderBlocks(
 		const heading = matchHeading(line);
 		if (heading) {
 			const Tag = `h${heading[1]?.length ?? 1}` as ElementType;
-			nodes.push({ kind: "markdown", value: <Tag key={`heading-${index}`}>{inline(heading[2] ?? "")}</Tag> });
+			nodes.push({
+				kind: "markdown",
+				value: (
+					<Tag key={`heading-${index}`} data-ts-content={contentAttr}>
+						{inline(heading[2] ?? "")}
+					</Tag>
+				),
+			});
 			index += 1;
 			continue;
 		}
@@ -299,7 +332,14 @@ function renderBlocks(
 		while (index < lines.length && isParagraphLine(lineAt(index)) && !pendingFence(index)) {
 			paragraph.push(lineAt(index++).trim());
 		}
-		nodes.push({ kind: "markdown", value: <p key={key}>{inline(paragraph.join(" "))}</p> });
+		nodes.push({
+			kind: "markdown",
+			value: (
+				<p key={key} data-ts-content={contentAttr}>
+					{inline(paragraph.join(" "))}
+				</p>
+			),
+		});
 	}
 	return nodes;
 }

@@ -11,5 +11,5 @@ files: ["apps/preview/.impeccable/mocks/**"]
 Opus designs, Moe approves (D38). One comp page per batch, light and dark, English and Arabic.
 
 ## Acceptance criteria
-- [ ] Comps for tasks 002 to 006, each component in its states (default, focus, open, disabled, invalid where it applies) and inside a real form or page.
-- [ ] Moe approves. The approval date goes in tasks 002 to 006.
+- [x] Comps for tasks 002 to 006, each component in its states (default, focus, open, disabled, invalid where it applies) and inside a real form or page.
+- [x] Moe approves (2026-12-01). The approval date goes in tasks 002 to 006.

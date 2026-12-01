@@ -15,3 +15,5 @@ A group reserves an icon column only when at least one of its supplied items has
 The palette uses UI SDK `Dialog` and `Command` for focus management, dismissal, filtering and keyboard selection. Arrow keys move the highlight and wrap at the ends. Enter runs the highlighted item's callback, then requests closure through `onOpenChange(false)`. Escape closes the palette even when the query is nonempty. Clicking the backdrop also closes it. Focus returns to the previously focused element.
 
 Call `useCommandPaletteShortcut(() => setOpen(true))` in the host component to open the palette with `⌘K` on Apple platforms or `Ctrl+K` elsewhere. The hook attaches its listener in an effect and removes it on cleanup. It prevents the browser default for the shortcut and ignores events during IME composition.
+
+Motion recipe: Enter and exit on the palette dialog and backdrop (`--ts-duration-enter`, `--ts-ease-enter` on entry; `--ts-duration-exit`, `--ts-ease-exit` on exit). Reduced motion replaces scale with a fade. Motion recipes adapt ideas from UI Stacks.

@@ -1,0 +1,1 @@
+root = Drawer("Order details", "Order #1044", "Paid via Mada ending in 4421.", "Handled by Pisa for Yousef Nasser.", "Close", "inline-end")

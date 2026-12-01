@@ -26,6 +26,7 @@ export function Button({
 
 	const classes = [
 		"ts-button",
+		"ts-motion-press",
 		`ts-button--${variant}`,
 		`ts-button--${size}`,
 		pill && "ts-button--pill",
@@ -33,6 +34,8 @@ export function Button({
 	]
 		.filter(Boolean)
 		.join(" ");
+
+	const customChildren = typeof children === "function" || typeof props.render === "function";
 
 	return (
 		<UiButton
@@ -43,7 +46,20 @@ export function Button({
 					: [classes, className].filter(Boolean).join(" ")
 			}
 		>
-			{children}
+			{customChildren
+				? children
+				: (state) => (
+						<span className="ts-motion-swap ts-button__swap">
+							<span className="ts-button__content" data-ts-off={state.pending ? "" : undefined}>
+								{children}
+							</span>
+							<span
+								className="ts-button__spinner ts-motion-loading"
+								aria-hidden="true"
+								data-ts-off={state.pending ? undefined : ""}
+							/>
+						</span>
+					)}
 		</UiButton>
 	);
 }
