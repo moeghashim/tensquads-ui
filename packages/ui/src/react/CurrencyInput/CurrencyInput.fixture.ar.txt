@@ -1,0 +1,1 @@
+root = CurrencyInput("حد الائتمان", "SAR", 1250.5)

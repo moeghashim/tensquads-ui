@@ -12,6 +12,11 @@ const itemSchema = z.object({
 	destructive: z.boolean().default(false).describe("Marks a destructive option"),
 	disabled: z.boolean().default(false).describe("Disables this option"),
 	separatorBefore: z.boolean().default(false).describe("Draws a separator before this option"),
+	confirm: z
+		.string()
+		.min(1)
+		.optional()
+		.describe("Sentence naming the effect; requires a person's confirmation before an agent runs this option"),
 });
 
 const propsSchema = z.object({

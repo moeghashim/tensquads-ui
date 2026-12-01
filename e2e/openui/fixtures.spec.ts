@@ -410,6 +410,23 @@ for (const locale of ["en", "ar"] as const) {
 						expect.objectContaining({ type: "AlertBannerAction", params: { label } }),
 						expect.objectContaining({ type: "AlertBannerDismiss", formName: "AlertBanner" }),
 					]);
+			} else if (component.name === "RollingNumber") {
+				await expect(fixtureRegion.locator('[data-slot="rolling-number"] [aria-live="polite"]')).toContainText(
+					locale === "en" ? "14,820.50" : "١٤٬٨٢٠٫٥٠",
+				);
+			} else if (component.name === "CurrencyInput") {
+				await expect(
+					fixtureRegion.getByRole("textbox", { name: locale === "en" ? "Credit limit" : "حد الائتمان" }),
+				).toHaveValue(locale === "en" ? "1,250.50" : "١٬٢٥٠٫٥٠");
+			} else if (component.name === "PhoneInput") {
+				await expect(
+					fixtureRegion.getByRole("textbox", { name: locale === "en" ? "Mobile number" : "رقم الجوال" }),
+				).toHaveValue("55 412 8890");
+			} else if (component.name === "StatusIcon") {
+				await expect(fixtureRegion.locator('[data-slot="status-icon"]')).toHaveAttribute(
+					"data-status",
+					"in-progress",
+				);
 			} else {
 				const label =
 					component.name === "Input"

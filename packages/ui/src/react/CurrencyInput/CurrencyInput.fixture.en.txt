@@ -1,0 +1,1 @@
+root = CurrencyInput("Credit limit", "SAR", 1250.5)

@@ -45,6 +45,10 @@
 @import "./copy-field.css";
 @import "./inline-edit.css";
 @import "./split-button.css";
+@import "./currency-input.css";
+@import "./phone-input.css";
+@import "./rolling-number.css";
+@import "./status-icon.css";
 @import "./form.css";
 @import "./card.css";
 @import "./page-header.css";

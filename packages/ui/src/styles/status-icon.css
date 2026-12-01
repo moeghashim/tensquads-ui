@@ -1,0 +1,85 @@
+@layer tensquads {
+	[data-slot="status-icon"].ts-status-icon {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--ts-space-1-5);
+		flex: 0 0 auto;
+		vertical-align: middle;
+	}
+
+	.ts-status-icon__frame {
+		display: inline-grid;
+		place-items: center;
+		flex: 0 0 auto;
+	}
+
+	.ts-status-icon__svg {
+		display: block;
+	}
+
+	.ts-status-icon__svg[data-ts-swap] {
+		animation: ts-status-swap-in var(--ts-duration-enter) var(--ts-ease-pop);
+	}
+
+	.ts-status-icon__label {
+		color: var(--ts-text-emphasis);
+		font-family: var(--ts-text-sm-font-family);
+		font-size: var(--ts-text-sm-font-size);
+		line-height: var(--ts-text-sm-line-height);
+		font-weight: var(--ts-text-sm-font-weight);
+	}
+
+	.ts-status-icon--backlog .ts-status-icon__frame {
+		color: var(--ts-text-tertiary);
+	}
+
+	.ts-status-icon--todo .ts-status-icon__frame {
+		color: var(--ts-text-secondary);
+	}
+
+	.ts-status-icon--in-progress .ts-status-icon__frame {
+		color: var(--ts-warning-solid);
+	}
+
+	.ts-status-icon--in-review .ts-status-icon__frame {
+		color: var(--ts-discovery-solid);
+	}
+
+	.ts-status-icon--ready .ts-status-icon__frame {
+		color: var(--ts-info-solid);
+	}
+
+	.ts-status-icon--done .ts-status-icon__frame {
+		color: var(--ts-success-solid);
+	}
+
+	.ts-status-icon--canceled .ts-status-icon__frame {
+		color: var(--ts-text-tertiary);
+	}
+
+	.ts-status-icon--blocked .ts-status-icon__frame {
+		color: var(--ts-danger-solid);
+	}
+
+	@keyframes ts-status-swap-in {
+		from {
+			opacity: 0;
+			scale: 0.5;
+		}
+		to {
+			opacity: 1;
+			scale: 1;
+		}
+	}
+
+	[data-ts-motion-reduced] .ts-status-icon__svg[data-ts-swap] {
+		animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ts-status-icon__svg[data-ts-swap] {
+			animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic);
+		}
+	}
+}

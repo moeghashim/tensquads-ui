@@ -20,6 +20,7 @@ export type SplitButtonItem = {
 	disabled?: boolean;
 	destructive?: boolean;
 	separatorBefore?: boolean;
+	confirm?: string;
 	onSelect?: () => void;
 };
 
@@ -131,7 +132,12 @@ export function SplitButton({
 					{items?.map((item) => (
 						<Fragment key={item.value}>
 							{item.separatorBefore && <MenuSeparator />}
-							<MenuItem value={item.value} disabled={item.disabled} destructive={item.destructive}>
+							<MenuItem
+								value={item.value}
+								disabled={item.disabled}
+								destructive={item.destructive}
+								data-agent-confirm={item.confirm || undefined}
+							>
 								{item.label}
 							</MenuItem>
 						</Fragment>

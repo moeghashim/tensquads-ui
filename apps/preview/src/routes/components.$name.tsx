@@ -121,6 +121,12 @@ import {
 	TabsPreview,
 	TreePreview,
 } from "../components/navigation-previews";
+import {
+	CurrencyInputPreview,
+	PhoneInputPreview,
+	RollingNumberPreview,
+	StatusIconPreview,
+} from "../components/numbers-and-inputs-preview";
 import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } from "../components/overlay-previews";
 import { RunWaterfallPreview } from "../components/run-waterfall-preview";
 import { AlertBannerPreview, KbdPreview, MeterPreview, SkeletonPreview } from "../components/status-feedback-previews";
@@ -577,6 +583,10 @@ function ComponentExample() {
 	if (name === "CopyField") return <CopyFieldPreview locale={locale} stream={stream ?? null} />;
 	if (name === "SplitButton") return <SplitButtonPreview locale={locale} stream={stream ?? null} />;
 	if (name === "InlineEdit") return <InlineEditPreview locale={locale} />;
+	if (name === "RollingNumber") return <RollingNumberPreview locale={locale} stream={stream ?? null} />;
+	if (name === "CurrencyInput") return <CurrencyInputPreview locale={locale} stream={stream ?? null} />;
+	if (name === "PhoneInput") return <PhoneInputPreview locale={locale} stream={stream ?? null} />;
+	if (name === "StatusIcon") return <StatusIconPreview locale={locale} stream={stream ?? null} />;
 	if (name === "Canvas") return <CanvasPreview locale={locale} direction={direction} />;
 	if (name === "Palette") return <PalettePreview locale={locale} direction={direction} />;
 	if (name === "MiniMap") return <MiniMapExample locale={locale} direction={direction} />;
