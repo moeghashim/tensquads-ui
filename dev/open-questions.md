@@ -56,4 +56,4 @@
   2. The Sidebar uses the token as it is (210 px).
   3. Keep 248 px and remove or rename the unused token in the design system.
 **Recommendation**: Option 1. The width comes from one token, and the design-system source owns the value. That needs a design-system change, then a design sync.
-**Status**: open — owner decision
+**Status**: decided by Moe 2026-12-01 — option 1 at 248 px. The design system set `side-nav-width` to 248px (tensquads-design-system #11), #119 synced it, and the Sidebar reads the token.
