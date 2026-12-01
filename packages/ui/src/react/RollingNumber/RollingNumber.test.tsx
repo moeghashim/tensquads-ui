@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
-import { RollingNumberOpenUI } from "./RollingNumber.openui.js";
 import { RollingNumber } from "./RollingNumber.js";
+import { RollingNumberOpenUI } from "./RollingNumber.openui.js";
 
 afterEach(cleanup);
 
@@ -46,8 +46,12 @@ describe("RollingNumber", () => {
 	});
 
 	it.each(["en", "ar"] as const)("guards streamed formatting options in %s", (locale) => {
-		const view = render(<TensquadsRenderer stream={'root = RollingNumber(12, "currency", "SAR", 2, 2)'} locale={locale} />);
-		expect(view.container.querySelector('[aria-live="polite"]')).toHaveTextContent(locale === "ar" ? "١٢٫٠٠" : "12.00");
+		const view = render(
+			<TensquadsRenderer stream={'root = RollingNumber(12, "currency", "SAR", 2, 2)'} locale={locale} />,
+		);
+		expect(view.container.querySelector('[aria-live="polite"]')).toHaveTextContent(
+			locale === "ar" ? "١٢٫٠٠" : "12.00",
+		);
 		for (const stream of [
 			'root = RollingNumber(12, "currency", "123", 2, 2)',
 			'root = RollingNumber(12, "decimal", "SAR", 0, 2)',
@@ -58,7 +62,9 @@ describe("RollingNumber", () => {
 			expect(view.container.querySelector('[data-slot="rolling-number"]')).toBeNull();
 		}
 		view.rerender(<TensquadsRenderer stream={'root = RollingNumber(13, "decimal", "SAR", 2, 2)'} locale={locale} />);
-		expect(view.container.querySelector('[aria-live="polite"]')).toHaveTextContent(locale === "ar" ? "١٣٫٠٠" : "13.00");
+		expect(view.container.querySelector('[aria-live="polite"]')).toHaveTextContent(
+			locale === "ar" ? "١٣٫٠٠" : "13.00",
+		);
 	});
 
 	it.each(["en", "ar"] as const)("renders OpenUI fixture in %s", (locale) => {

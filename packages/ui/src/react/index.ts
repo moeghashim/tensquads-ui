@@ -405,8 +405,6 @@ export type { PageHeaderProps } from "./PageHeader/PageHeader.js";
 export { PageHeader } from "./PageHeader/PageHeader.js";
 export type { PaletteInsertDetails, PaletteItem, PaletteProps, PaletteSection } from "./Palette/Palette.js";
 export { DEFAULT_PALETTE_SECTIONS, Palette } from "./Palette/Palette.js";
-export type { PhoneCountry, PhoneInputChangeDetails, PhoneInputProps } from "./PhoneInput/PhoneInput.js";
-export { formatSaudiPhone, isValidSaudiMobile, PhoneInput, toSaudiE164 } from "./PhoneInput/PhoneInput.js";
 export type {
 	PasswordInputControlProps,
 	PasswordInputProps,
@@ -418,6 +416,8 @@ export {
 	PasswordInputControl,
 	PasswordInputToggle,
 } from "./PasswordInput/PasswordInput.js";
+export type { PhoneCountry, PhoneInputChangeDetails, PhoneInputProps } from "./PhoneInput/PhoneInput.js";
+export { formatSaudiPhone, isValidSaudiMobile, PhoneInput, toSaudiE164 } from "./PhoneInput/PhoneInput.js";
 export type {
 	PopoverArrowProps,
 	PopoverCloseProps,

@@ -4,7 +4,13 @@ import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
 import { Field, FieldLabel } from "../Field/Field.js";
-import { formatSaudiPhone, isValidSaudiMobile, PhoneInput, type PhoneInputChangeDetails, toSaudiE164 } from "./PhoneInput.js";
+import {
+	formatSaudiPhone,
+	isValidSaudiMobile,
+	PhoneInput,
+	type PhoneInputChangeDetails,
+	toSaudiE164,
+} from "./PhoneInput.js";
 
 afterEach(cleanup);
 
@@ -76,10 +82,20 @@ describe("PhoneInput", () => {
 		const controlled = render(<PhoneInput aria-label="Mobile" value={raw} />);
 		expect(controlled.getByRole("textbox")).toHaveValue(formatted);
 		controlled.unmount();
-		const edited = render(<PhoneInput aria-label="Mobile" defaultValue="554128890" onValueChange={onValueChange} onValidityChange={onValidityChange} />);
+		const edited = render(
+			<PhoneInput
+				aria-label="Mobile"
+				defaultValue="554128890"
+				onValueChange={onValueChange}
+				onValidityChange={onValidityChange}
+			/>,
+		);
 		fireEvent.input(edited.getByRole("textbox"), { target: { value: raw } });
 		expect(edited.getByRole("textbox")).toHaveValue(formatted);
-		expect(onValueChange).toHaveBeenCalledWith(formatted, expect.objectContaining({ digits, valid: false, e164: null }));
+		expect(onValueChange).toHaveBeenCalledWith(
+			formatted,
+			expect.objectContaining({ digits, valid: false, e164: null }),
+		);
 		expect(onValidityChange).toHaveBeenCalledWith(false);
 	});
 
@@ -89,7 +105,14 @@ describe("PhoneInput", () => {
 		const onValueChange = vi.fn((_value: string, details: PhoneInputChangeDetails) => {
 			if (cancel) details.cancel();
 		});
-		const view = render(<PhoneInput aria-label="Mobile" {...(controlled ? { value: "554128890" } : { defaultValue: "554128890" })} onValueChange={onValueChange} onValidityChange={onValidityChange} />);
+		const view = render(
+			<PhoneInput
+				aria-label="Mobile"
+				{...(controlled ? { value: "554128890" } : { defaultValue: "554128890" })}
+				onValueChange={onValueChange}
+				onValidityChange={onValidityChange}
+			/>,
+		);
 		const input = view.getByRole("textbox");
 		fireEvent.input(input, { target: { value: "55412" } });
 		expect(onValueChange).toHaveBeenCalledOnce();
