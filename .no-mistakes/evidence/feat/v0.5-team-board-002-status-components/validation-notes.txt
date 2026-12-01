@@ -1,0 +1,6 @@
+Oracle: task v0.5-team-board/002 acceptance criteria, the five public component Markdown contracts, and installed UI SDK Toast keyboard/cancel contract.
+Production preview build: exit 0. Production consumer build: exit 0.
+Existing e2e/status-components.spec.ts: all 17 scenarios passed, using an unchanged test copy with screenshot destination redirected to this evidence directory.
+Final boundary.spec.ts: all 6 scenarios passed, exit 0.
+Disposable test corrections: scoped timeout to toast nodes rather than persistent announcement text; awaited root exit before opening another toast. Development consumer Escape failure did not reproduce in either production build.
+No source changes. Disposable consumer and drivers removed; both servers stopped. Broad configured verify exit 1 was supplied by outer executor and declined in the previous round; not rerun in targeted phase.

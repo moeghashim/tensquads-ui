@@ -1,0 +1,13 @@
+
+Running 6 tests using 1 worker
+
+(node:90949) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 .phase-test/boundary.spec.ts:4:1 › consumer: failed image fallback, default stack dots, max zero and progress endpoints (613ms)
+  ✓  2 .phase-test/boundary.spec.ts:23:42 › consumer: Global toast async cancel and dismiss callback separation (1.7s)
+  ✓  3 .phase-test/boundary.spec.ts:23:42 › consumer: Isolated toast async cancel and dismiss callback separation (1.8s)
+  ✓  4 .phase-test/boundary.spec.ts:41:1 › consumer: toast timeout, screen-reader announcements, keyboard dismissal (1.9s)
+  ✓  5 .phase-test/boundary.spec.ts:56:42 › reduced-motion, OpenUI rendering and timeline focus en (1.2s)
+  ✓  6 .phase-test/boundary.spec.ts:56:42 › reduced-motion, OpenUI rendering and timeline focus ar (1.3s)
+
+  6 passed (9.1s)

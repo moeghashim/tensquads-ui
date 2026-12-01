@@ -1,0 +1,22 @@
+http://127.0.0.1:5197?isolated-only before [
+  {
+    text: 'Failed operation',
+    html: '<li class="ts-toast" data-slot="toast" tabindex="0" data-type="error" data-front="" aria-labelledby="ui-sdk-_r_3_-toast-1-title" data-expanded="" style="touch-action: none; --toast-index: 0; --toast-offset: 0px; --toast-height: 54px;"><span class="ts-toast__icon ts-toast__icon--error" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"></circle><path d="M8 5v3.5M8 11h.01"></path></svg></span><div class="ts-toast__copy"><div class="ts-toast__title" data-slot="toast-title" id="ui-sdk-_r_3_-toast-1-title">Failed operation</div></div><div class="ts-toast__actions"><button type="button" aria-label="Dismiss notice" class="ts-toast__close" data-slot="toast-close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"></path></svg></button></div></li>',
+    focused: true
+  }
+]
+after [
+  {
+    text: 'Failed operation',
+    html: '<li class="ts-toast" data-slot="toast" tabindex="0" data-type="error" data-front="" aria-labelledby="ui-sdk-_r_3_-toast-1-title" data-expanded="" style="touch-action: none; --toast-index: 0; --toast-offset: 0px; --toast-height: 54px;"><span class="ts-toast__icon ts-toast__icon--error" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"></circle><path d="M8 5v3.5M8 11h.01"></path></svg></span><div class="ts-toast__copy"><div class="ts-toast__title" data-slot="toast-title" id="ui-sdk-_r_3_-toast-1-title">Failed operation</div></div><div class="ts-toast__actions"><button type="button" aria-label="Dismiss notice" class="ts-toast__close" data-slot="toast-close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"></path></svg></button></div></li>',
+    focused: true
+  }
+]
+http://127.0.0.1:5196/components/Toast?locale=en&dir=ltr&theme=light before [
+  {
+    text: 'Stock sync failedConnector timeout on SKU-4412.',
+    html: '<li class="ts-toast" data-slot="toast" tabindex="0" data-type="error" data-front="" aria-labelledby="ui-sdk-_R_kr2q_-toast-1-title" aria-describedby="ui-sdk-_R_kr2q_-toast-1-description" data-expanded="" style="touch-action: none; --toast-index: 0; --toast-offset: 0px; --toast-height: 66px;"><span class="ts-toast__icon ts-toast__icon--error" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"></circle><path d="M8 5v3.5M8 11h.01"></path></svg></span><div class="ts-toast__copy"><div class="ts-toast__title" data-slot="toast-title" id="ui-sdk-_R_kr2q_-toast-1-title">Stock sync failed</div><div class="ts-toast__description" data-slot="toast-description" id="ui-sdk-_R_kr2q_-toast-1-description">Connector timeout on SKU-4412.</div></div><div class="ts-toast__actions"><button type="button" aria-label="Dismiss notice" class="ts-toast__close" data-slot="toast-close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"></path></svg></button></div></li>',
+    focused: true
+  }
+]
+after []
