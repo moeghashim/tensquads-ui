@@ -1873,8 +1873,8 @@ export const tokens = {
 		dark: "54px",
 	},
 	"side-nav-width": {
-		light: "210px",
-		dark: "210px",
+		light: "248px",
+		dark: "248px",
 	},
 	"side-nav-collapsed": {
 		light: "56px",
@@ -2008,9 +2008,17 @@ export const tokens = {
 		light: "cubic-bezier(0.65, 0, 0.35, 1)",
 		dark: "cubic-bezier(0.65, 0, 0.35, 1)",
 	},
+	"ease-pop": {
+		light: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+		dark: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+	},
 	"ease-basic": {
 		light: "ease",
 		dark: "ease",
+	},
+	"duration-press": {
+		light: "100ms",
+		dark: "100ms",
 	},
 	"duration-basic": {
 		light: "150ms",
@@ -2023,6 +2031,10 @@ export const tokens = {
 	"duration-exit": {
 		light: "120ms",
 		dark: "120ms",
+	},
+	"stagger": {
+		light: "40ms",
+		dark: "40ms",
 	},
 } as const;
 
