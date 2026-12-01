@@ -59,7 +59,7 @@ export function ChatReply({
 						stream={stream}
 						locale={locale}
 						onError={onError}
-						onAction={(event) => onAction?.(event, key)}
+						onAction={onAction ? (event) => onAction(event, key) : undefined}
 						isStreaming={isLocked || rendererProps.isStreaming}
 					/>
 					{isLocked && (
