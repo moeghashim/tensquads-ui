@@ -11,6 +11,7 @@ import {
 import { useState } from "react";
 import { openUIComponents, reactOnlyComponents } from "../catalog";
 import { siteCopy } from "../copy";
+import { creditsTitles } from "../credits";
 import { signal } from "../design-assets";
 import { designGuidePath, pageDesigns, productScreens, productScreenTitle, referenceSections } from "../reference";
 import { getPreviewState } from "../state";
@@ -263,6 +264,9 @@ export function SiteShell() {
 								{copy.nav.getStarted}
 							</Link>
 							<a href={llmsUrl}>llms.txt</a>
+							<Link to="/" search={search} hash="credits">
+								{creditsTitles[locale]}
+							</Link>
 							{markdownHref && (
 								<a href={markdownHref}>{locale === "ar" ? "عرض بصيغة Markdown" : "View as Markdown"}</a>
 							)}

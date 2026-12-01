@@ -5,6 +5,7 @@ import { CopyCodeButton } from "../components/copy-code-button";
 import { Arrow, DesignReferenceLinks, FoundationLinks, llmsUrl } from "../components/design-reference";
 import { StreamDemo } from "../components/stream-demo";
 import { siteCopy } from "../copy";
+import { credits, creditsTitles } from "../credits";
 import { designAsset, wordmark } from "../design-assets";
 import { installExample } from "../get-started-examples";
 import { getPreviewState } from "../state";
@@ -127,6 +128,19 @@ function HomePage() {
 				</Link>
 			</div>
 			<StreamDemo locale={locale} key={locale} />
+			<section id="credits" className="design-credits" aria-labelledby="credits-title">
+				<h2 id="credits-title">{creditsTitles[locale]}</h2>
+				<ul>
+					{credits.map(({ name, url, ...description }) => (
+						<li key={name}>
+							<a href={url}>
+								<bdi lang="en">{name}</bdi>
+							</a>{" "}
+							· {description[locale]}
+						</li>
+					))}
+				</ul>
+			</section>
 		</main>
 	);
 }

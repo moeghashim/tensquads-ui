@@ -276,7 +276,7 @@ for (const state of states) {
 			spacing: ".foundation-swatch--spacing",
 			radius: ".foundation-swatch--radius",
 			shadow: ".foundation-swatch--shadow",
-			motion: ".motion-specimen__track",
+			motion: ".motion-recipes__tokens tbody tr",
 			logo: ".foundation-assets__image img",
 			mascots: ".foundation-mascot",
 		};
