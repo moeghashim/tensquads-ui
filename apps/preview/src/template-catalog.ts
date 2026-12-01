@@ -32,6 +32,18 @@ export const templates = {
 		en: { title: "Chat", description: "Show a conversation with Petra, an inline form and squad hand-offs." },
 		ar: { title: "المحادثة", description: "اعرض محادثة مع بترا ونموذجًا ضمن الرد والمهام المحالة إلى الفريق." },
 	},
+	"team-board": {
+		file: "TeamBoard.tsx",
+		en: {
+			title: "Team board",
+			description:
+				"People and squadmates in one live thread, with presence, AgentRuns and a RunWaterfall work pane.",
+		},
+		ar: {
+			title: "لوحة الفريق",
+			description: "أشخاص وأعضاء الفريق في محادثة واحدة مع حالة الحضور وبطاقات المهام ولوحة العمل الجاري.",
+		},
+	},
 };
 
 export type TemplateName = keyof typeof templates;

@@ -1,0 +1,19 @@
+# AvatarStack
+
+Import `AvatarStack`, `AvatarStackProps`, and `AvatarStackItem` from `@tensquads/ui/react`. AvatarStack builds an overlapping row of `Avatar` components with a presence dot on every avatar and an optional overflow counter.
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| `items` | `readonly AvatarStackItem[]` | List of members keyed by `id`. Each item renders an `Avatar` and defaults its `presence` to `"online"` so presence stays visible at a glance. |
+| `max` | `number` | Caps the number of rendered `items` and folds the remainder into the overflow badge. |
+| `overflow` | `number` | Adds an explicit overflow count to the trailing badge. |
+| `size` | `"sm" \| "md" \| "lg"` | Applies a consistent diameter to every avatar and the overflow badge. Defaults to `"md"`. |
+| `locale` | `"en" \| "ar"` | Formats the overflow count and localizes squadmates and presence labels. Defaults to `"en"`. |
+
+On hover or focus within the stack, avatars spread along the inline axis using `--ts-duration-basic` and `--ts-ease-move`, mirroring in RTL. Under `prefers-reduced-motion`, the stack stays still.
+
+## OpenUI
+
+Use `AvatarStack(label, items, max, overflow, size)`. The renderer supplies the locale.
+
+Credits: Avatar stack pattern inspired by UI Stacks (MIT).

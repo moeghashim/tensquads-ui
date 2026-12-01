@@ -30,7 +30,8 @@
 	font-size: var(--ts-heading-xs-font-size);
 }
 
-.template-preview--list-detail > .template-shell {
+.template-preview--list-detail > .template-shell,
+.template-preview--team-board > .template-shell {
 	border: thin solid var(--ts-border-subtle);
 	border-radius: var(--ts-radius-2xl);
 }

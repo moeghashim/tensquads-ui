@@ -32,10 +32,13 @@ export const catalogGroups = {
 		"TimeInput",
 		"TokenInput",
 	],
-	feedback: ["AlertDialog", "Badge", "Dialog", "Drawer", "EmptyState", "HoverCard", "Popover"],
-	data: ["StatTile", "BarChart", "Bars", "Distribution", "DataTable", "Card"],
+	feedback: ["AlertDialog", "Badge", "Dialog", "Drawer", "EmptyState", "HoverCard", "Popover", "Progress", "Toast"],
+	data: ["StatTile", "BarChart", "Bars", "Distribution", "DataTable", "Card", "Timeline"],
 	chat: [
+		"AgentRun",
 		"ApprovalCard",
+		"Avatar",
+		"AvatarStack",
 		"BranchSwitcher",
 		"Chat",
 		"ChatLauncher",
@@ -43,6 +46,7 @@ export const catalogGroups = {
 		"Citation",
 		"Feedback",
 		"OwnerMessageView",
+		"RunWaterfall",
 		"Squadmate",
 		"StarterCards",
 		"Suggestions",
@@ -52,6 +56,27 @@ export const catalogGroups = {
 } as const;
 
 export type ComponentName = (typeof catalogGroups)[keyof typeof catalogGroups][number];
+
+export const reactOnlyComponents = [
+	"BranchSwitcher",
+	"Canvas",
+	"Chat",
+	"ChatReply",
+	"CommandPalette",
+	"Feedback",
+	"InlineEdit",
+	"Inspector",
+	"MiniMap",
+	"Node",
+	"OtpInput",
+	"OwnerMessageView",
+	"Palette",
+	"PasswordInput",
+	"Sidebar",
+	"ThemeToggle",
+	"Toast",
+	"Toolbar",
+] as const satisfies readonly ComponentName[];
 
 export function componentDocumentName(name: string) {
 	return name === "OwnerMessageView" ? "OwnerMessage" : name;

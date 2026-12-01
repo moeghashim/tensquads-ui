@@ -16,6 +16,7 @@ import type { Locale } from "@tensquads/ui/schemas";
 
 const icons = {
 	overview: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+	board: "M4 6h16M4 12h10M4 18h13M17 11l3 3-3 3",
 	orders: "M5 7h14l-1.5 11h-11zM9 7a3 3 0 0 1 6 0",
 	accounts: "M4 20V5l8-2v17M4 8h8m-5 3h1m-1 3h1m-1 3h1m5-7v10h5V10z",
 	rules: "M5 6h14M5 12h14M5 18h14M8 4v4m8 2v4m-5 2v4",
@@ -39,7 +40,14 @@ export const appShellCopy = {
 		squad: "Your squad",
 		lead: "Squad lead",
 		roles: ["Orders", "Support", "Marketing", "Finance", "Inventory"],
-		links: { overview: "Overview", orders: "Orders", accounts: "Accounts", rules: "Rules", chat: "Chat" },
+		links: {
+			overview: "Overview",
+			board: "Team board",
+			orders: "Orders",
+			accounts: "Accounts",
+			rules: "Rules",
+			chat: "Chat",
+		},
 		title: "Workspace overview",
 		subtitle: "Manage your store and see what your squad is working on.",
 		section: "Store operations",
@@ -57,7 +65,14 @@ export const appShellCopy = {
 		squad: "فريقك",
 		lead: "قيادة الفريق",
 		roles: ["الطلبات", "الدعم", "التسويق", "المالية", "المخزون"],
-		links: { overview: "نظرة عامة", orders: "الطلبات", accounts: "الحسابات", rules: "القواعد", chat: "المحادثة" },
+		links: {
+			overview: "نظرة عامة",
+			board: "لوحة الفريق",
+			orders: "الطلبات",
+			accounts: "الحسابات",
+			rules: "القواعد",
+			chat: "المحادثة",
+		},
 		title: "نظرة عامة على مساحة العمل",
 		subtitle: "أدر متجرك وتابع عمل فريقك.",
 		section: "عمليات المتجر",
@@ -68,7 +83,7 @@ export const appShellCopy = {
 export type AppShellProps = {
 	locale?: Locale;
 	copy?: Omit<typeof appShellCopy.en, "links"> & {
-		links: Omit<typeof appShellCopy.en.links, "orders"> & { orders?: string };
+		links: Omit<typeof appShellCopy.en.links, "orders" | "board"> & { orders?: string; board?: string };
 	};
 	links?: Partial<Record<Destination, string>>;
 	current?: Destination;
@@ -93,7 +108,7 @@ export function AppShell({
 					<SidebarBrand icon={copy.brandMark} title={copy.brand} subtitle={copy.workspace} />
 					<SidebarSection label={copy.workspace}>
 						{(Object.keys(icons) as Destination[])
-							.filter((id) => id !== "orders" || current === id || links.orders)
+							.filter((id) => (id !== "orders" && id !== "board") || current === id || links[id])
 							.map((id) => (
 								<SidebarItem
 									key={id}

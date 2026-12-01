@@ -1,0 +1,96 @@
+@layer tensquads {
+	[data-slot="progress"].ts-progress {
+		display: grid;
+		gap: var(--ts-space-1-5);
+		inline-size: 100%;
+		min-inline-size: 0;
+		font-family: var(--ts-font-sans);
+	}
+
+	.ts-progress__head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--ts-space-2);
+	}
+
+	[data-slot="progress-label"].ts-progress__label {
+		color: var(--ts-text);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-weight: 500;
+	}
+
+	[data-slot="progress-value"].ts-progress__value {
+		color: var(--ts-text-secondary);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-variant-numeric: tabular-nums;
+	}
+
+	[data-slot="progress-track"].ts-progress__track {
+		position: relative;
+		inline-size: 100%;
+		block-size: var(--ts-space-1-5);
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-primary-soft);
+		overflow: hidden;
+	}
+
+	[data-slot="progress-indicator"].ts-progress__indicator {
+		block-size: 100%;
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-primary-solid);
+		transition: width var(--ts-duration-enter) var(--ts-ease-move), inline-size var(--ts-duration-enter) var(--ts-ease-move);
+	}
+
+	[data-slot="progress"][data-tone="success"] [data-slot="progress-indicator"].ts-progress__indicator {
+		background: var(--ts-success-solid);
+	}
+
+	[data-slot="progress"][data-tone="danger"] [data-slot="progress-indicator"].ts-progress__indicator {
+		background: var(--ts-danger-solid);
+	}
+
+	[data-slot="progress-indicator"].ts-progress__indicator[data-indeterminate] {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 0;
+		inline-size: 36%;
+		transition: none;
+		animation: ts-progress-slide 1.5s var(--ts-ease-move) infinite;
+	}
+
+	@keyframes ts-progress-slide {
+		0% {
+			inset-inline-start: -36%;
+		}
+		100% {
+			inset-inline-start: 100%;
+		}
+	}
+
+	[data-ts-motion-reduced] [data-slot="progress-indicator"].ts-progress__indicator {
+		transition: none;
+	}
+
+	[data-ts-motion-reduced] [data-slot="progress-indicator"].ts-progress__indicator[data-indeterminate] {
+		animation: none;
+		inset-inline-start: 0;
+		inline-size: 50%;
+		opacity: 0.65;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot="progress-indicator"].ts-progress__indicator {
+			transition: none;
+		}
+
+		[data-slot="progress-indicator"].ts-progress__indicator[data-indeterminate] {
+			animation: none;
+			inset-inline-start: 0;
+			inline-size: 50%;
+			opacity: 0.65;
+		}
+	}
+}

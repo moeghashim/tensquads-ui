@@ -1,0 +1,1 @@
+root = AgentRun("kyoto", "Draft dispatch confirmation", "done", [{id: "read", label: "Read customer thread for #1044", status: "done"}, {id: "wrap", label: "Confirm no gift wrap requested", status: "done"}, {id: "receipt", label: "Prepare English and Arabic receipt", status: "done"}], "00:11", {label: "Ship", name: "ship"}, {label: "View draft", name: "view_draft"})
