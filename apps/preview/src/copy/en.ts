@@ -1,3 +1,5 @@
+import { motionCopy } from "../motion-copy";
+
 const en = {
 	adminDemo: {
 		allImagesCount: "All images ({visible} of {total})",
@@ -108,7 +110,6 @@ const en = {
 		download: "Download",
 		summary: "Weekly summary",
 		report: "View report",
-		motionPreview: "Preview motion",
 		typeSample: "The squad is ready.",
 		fontFamilies: "Font families",
 		styles: "Type styles",
@@ -116,8 +117,6 @@ const en = {
 		lineHeight: "Line height",
 		weight: "Weight",
 		tracking: "Letter spacing",
-		easing: "Easing",
-		duration: "Duration",
 		signal: "Signal",
 		wordmark: "Wordmark",
 		appIcons: "App icons",
@@ -223,7 +222,7 @@ const en = {
 			spacing: { title: "Spacing", lead: "A spacing scale based on a 4 px unit." },
 			radius: { title: "Corner radius", lead: "Corner shapes for controls, panels and pills." },
 			shadow: { title: "Shadows", lead: "Elevation and rings for panels, menus and nodes." },
-			motion: { title: "Motion", lead: "Durations and easing curves for interface transitions." },
+			motion: { title: motionCopy.en.title, lead: motionCopy.en.lead },
 			logo: { title: "Logo", lead: "Download Signal, the wordmark and application icons." },
 			mascots: { title: "Mascots", lead: "Meet the squadmates and see their loop states." },
 		},

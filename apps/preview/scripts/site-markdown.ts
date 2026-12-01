@@ -1,11 +1,15 @@
 import { readFileSync } from "node:fs";
+import tokens from "../../../design/tokens.json";
 import { squadmateCharacterName } from "../../../packages/ui/src/react/Squadmate/Squadmate";
 import { AgentSlugSchema } from "../../../packages/ui/src/schemas";
 import { builderCopy } from "../src/components/nodes/copy";
 import { demoWorkflow, workflowIds } from "../src/components/nodes/demo-workflows";
 import { catalogGroups, componentDocumentName } from "../src/catalog-groups";
+import { openUIComponents } from "../src/catalog";
 import { partPages } from "../src/chat-parts";
 import { siteCopy } from "../src/copy";
+import { formatNumber, homeCopy } from "../src/copy/home";
+import { credits, creditsTitles } from "../src/credits";
 import { demoCopy, storeHeader } from "../src/dashboard-copy";
 import arDashboard from "../src/fixtures/dashboard-data.fixture.ar.json";
 import enDashboard from "../src/fixtures/dashboard-data.fixture.en.json";
@@ -137,22 +141,44 @@ function routePages(locale: Locale): RoutePages {
 			.map(({ label, value, foot }) => `- **${label}** — ${value}${foot ? ` (${foot})` : ""}`)
 			.join("\n");
 
+	const home = homeCopy[locale];
+	const pkgVersion = (JSON.parse(source("package.json")) as { version: string }).version;
+	const groupIds = Object.keys(catalogGroups) as (keyof typeof catalogGroups)[];
+	const totalComponents = Object.values(catalogGroups).flat().length;
+	const openUICount = openUIComponents.size;
+
 	return {
 		"/": [
 			page(
 				"/",
-				design.title,
-				design.lead,
+				home.title,
+				home.leadPlain,
 				blocks(
+					home.pillVersion(pkgVersion, totalComponents),
 					heading(2, design.install),
 					fence("sh", installExample),
+					heading(2, home.statsHeading),
+					[
+						`- **${formatNumber(totalComponents, locale)}** — ${home.stats.components}`,
+						`- **${formatNumber(Object.keys(siteCopy).length, locale)}** — ${home.stats.languages}`,
+						`- **${formatNumber(tokens.color.themes.length, locale)}** — ${home.stats.themes}`,
+						`- **${formatNumber(openUICount, locale)}** — ${home.stats.openui}`,
+					].join("\n"),
+					heading(2, home.browseTitle),
+					home.browseLead(totalComponents, groupIds.length),
+					groupIds
+						.map((group) =>
+							item(
+								`${design.groups[group]} (${formatNumber(catalogGroups[group].length, locale)})`,
+								markdownPath("/components", locale),
+								design.groupLeads[group],
+							),
+						)
+						.join("\n"),
+					heading(2, design.streamHeading),
+					design.streamLead,
 					heading(2, design.foundations),
 					foundationLinks(false),
-					heading(2, design.uiSystem),
-					[
-						item(design.catalog, markdownPath("/components", locale)),
-						item(design.build, markdownPath("/get-started", locale)),
-					].join("\n"),
 					heading(2, design.reference),
 					referenceLinks,
 					heading(2, design.demos),
@@ -162,6 +188,8 @@ function routePages(locale: Locale): RoutePages {
 						item(copy.nav.dashboards, markdownPath("/dashboards/home", locale)),
 						item(design.admin, markdownPath("/dashboards/admin", locale)),
 					].join("\n"),
+					heading(2, creditsTitles[locale]),
+					credits.map(({ name, url, ...description }) => item(name, url, description[locale])).join("\n"),
 				),
 			),
 		],
