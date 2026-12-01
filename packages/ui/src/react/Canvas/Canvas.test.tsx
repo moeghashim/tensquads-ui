@@ -878,6 +878,59 @@ describe("Canvas", () => {
 		expect(edgeEl("e-cr")).toHaveAttribute("data-dim", "true");
 	});
 
+	for (const dir of ["ltr", "rtl"] as const) {
+		for (const nodes of [["start"], ["end"], ["start", "end"]]) {
+			it(`keeps busy dots aligned during ${dir} drag of ${nodes.join(", ")}`, async () => {
+				const onNodeMove = vi.fn();
+				const { container, getByRole } = render(
+					<Canvas
+						graph={graph}
+						label="Workflow"
+						dir={dir}
+						paused
+						selection={{ nodes, edges: [] }}
+						onNodeMove={onNodeMove}
+						edgeActivity={{ edge: 24 }}
+					/>,
+				);
+				const node = getByRole("option", { name: nodes[0] === "start" ? "Start" : "End" });
+				const path = container.querySelector(".ts-canvas__edge")!;
+				const before = path.getAttribute("d");
+				const assertAligned = () => {
+					const dots = container.querySelectorAll<SVGElement>("[data-flow-dot]");
+					expect(dots).toHaveLength(2);
+					for (const dot of dots) {
+						expect(dot.style.getPropertyValue("--ts-flow-path")).toBe(`path("${path.getAttribute("d")}")`);
+						expect(dot.style.getPropertyValue("--ts-flow-duration")).toBe("2.4s");
+					}
+				};
+				assertAligned();
+				fireEvent.pointerDown(node, {
+					pointerId: 1,
+					button: 0,
+					isPrimary: true,
+					pointerType: "mouse",
+					clientX: 10,
+					clientY: 10,
+				});
+				fireEvent.pointerMove(document, {
+					pointerId: 1,
+					pointerType: "mouse",
+					buttons: 1,
+					clientX: 40,
+					clientY: 50,
+				});
+				await act(async () => new Promise((resolve) => requestAnimationFrame(() => resolve(undefined))));
+				expect(path.getAttribute("d")).not.toBe(before);
+				expect(onNodeMove).not.toHaveBeenCalled();
+				assertAligned();
+				fireEvent.keyDown(node, { key: "Escape" });
+				expect(path.getAttribute("d")).toBe(before);
+				assertAligned();
+			});
+		}
+	}
+
 	it("renders travelling dots from calls per minute and pauses cleanly in LTR and RTL", () => {
 		const { container, rerender, getByRole } = render(
 			<Canvas

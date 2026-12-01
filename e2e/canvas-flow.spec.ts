@@ -74,6 +74,69 @@ for (const locale of ["en", "ar"] as const) {
 		await expectAccessible(page);
 	});
 
+	for (const motion of ["running", "paused", "reduced"] as const) {
+		test(`Busy dots follow live dragging while ${motion} in ${locale}`, async ({ page }) => {
+			await page.setViewportSize({ width: 1440, height: 900 });
+			await page.emulateMedia({ reducedMotion: motion === "reduced" ? "reduce" : "no-preference" });
+			await openPreview(page, { locale, direction, theme: "light" }, "/nodes");
+			if (motion === "paused") {
+				await page.getByRole("button", { name: ar ? "إيقاف مؤقت" : "Pause", exact: true }).click();
+			}
+			const edge = page.locator('[data-edge-id="start-classify"]');
+			const visible = edge.locator(".ts-canvas__edge");
+			for (const id of ["start", "classify"]) {
+				const node = page.locator(`[data-node-id="${id}"]`);
+				await node.focus();
+				const box = await node.boundingBox();
+				if (!box) throw new Error("Missing node bounds");
+				const before = await visible.getAttribute("d");
+				await page.mouse.move(box.x + box.width / 2, box.y + 20);
+				await page.mouse.down();
+				await page.mouse.move(box.x + box.width / 2 + 25, box.y + 55, { steps: 4 });
+				await expect(visible).not.toHaveAttribute("d", before!);
+				await expect.poll(() => edge.evaluate((element) => {
+					const path = element.querySelector<SVGPathElement>(".ts-canvas__edge")!;
+					const expected = document.createElement("span");
+					expected.style.offsetPath = `path("${path.getAttribute("d")}")`;
+					return [...element.querySelectorAll("[data-flow-dot]")].every(
+						(dot) => getComputedStyle(dot).offsetPath === expected.style.offsetPath,
+					);
+				})).toBe(true);
+				await page.keyboard.press("Escape");
+				await page.mouse.up();
+				await expect(visible).toHaveAttribute("d", before!);
+			}
+		});
+	}
+
+	test(`Phone commands reveal added and offscreen steps at 390px in ${locale}`, async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await openPreview(page, { locale, direction, theme: "light" }, "/nodes");
+		const search = page.locator(".builder-header").getByRole("button", { name: ar ? /بحث/ : /Search/ });
+		const dialog = page.getByRole("dialog");
+		const addAgent = async () => {
+			await search.click();
+			await dialog.getByRole("option", { name: ar ? "وكيل" : "Agent", exact: true }).first().click();
+			await expect(dialog).toBeHidden();
+		};
+		for (let index = 0; index < 12; index++) await addAgent();
+		const last = page.locator('.builder-phone-step[data-node-id="step-12"]');
+		await expect(last).toHaveAttribute("aria-pressed", "true");
+		await expect(last).toBeInViewport({ ratio: 1 });
+		const first = page.locator('.builder-phone-step[data-node-id="start"]');
+		await expect(first).not.toBeInViewport();
+		await search.click();
+		await dialog.getByRole("option", { name: await first.locator("strong").innerText(), exact: true }).click();
+		await expect(dialog).toBeHidden();
+		await expect(first).toHaveAttribute("aria-pressed", "true");
+		await expect(first).toBeInViewport({ ratio: 1 });
+		await search.click();
+		await dialog.getByRole("option", { name: ar ? "وكيل" : "Agent", exact: true }).last().click();
+		await expect(dialog).toBeHidden();
+		await expect(last).toHaveAttribute("aria-pressed", "true");
+		await expect(last).toBeInViewport({ ratio: 1 });
+	});
+
 	test(`Nodes shows a vertical step summary on phones at 390px in ${locale}`, async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await openPreview(page, { locale, direction, theme: "light" }, "/nodes");

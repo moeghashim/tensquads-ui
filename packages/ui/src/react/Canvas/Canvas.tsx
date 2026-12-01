@@ -19,7 +19,7 @@ import {
 	spatialMove,
 } from "@ui-sdk/core";
 import { createParts, type PartProps } from "@ui-sdk/react/primitive";
-import type { CSSProperties, ReactNode, Ref } from "react";
+import type { ReactNode, Ref } from "react";
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import type { WorkflowGraph } from "../../schemas/workflow.js";
 import { Badge } from "../Badge/Badge.js";
@@ -64,7 +64,7 @@ export type CanvasProps = Omit<
 	mode?: "select" | "pan";
 	locale?: "en" | "ar";
 	dir?: "ltr" | "rtl";
-	highlightPath?: boolean | string[];
+	highlightPath?: boolean;
 	edgeActivity?: Record<string, number>;
 	nodeStates?: Record<string, CanvasNodeState>;
 	paused?: boolean;
@@ -589,6 +589,7 @@ const canvas = definePrimitive({
 		}),
 		path: slot<{
 			value: string;
+			flow?: { duration: number; delay: string; offset: number };
 			from: string;
 			to: string;
 			dx1: number;
@@ -598,6 +599,7 @@ const canvas = definePrimitive({
 		}>({
 			props: {
 				value: "string",
+				flow: "value",
 				from: "string",
 				to: "string",
 				dx1: "number",
@@ -605,7 +607,7 @@ const canvas = definePrimitive({
 				dx2: "number",
 				dy2: "number",
 			},
-			direct: direct(["d"]),
+			direct: direct(["d", "style"]),
 			attrs: (state, { props, api }) => {
 				const draft = state.moving;
 				const fromDragged = !!draft?.keys.includes(props.from);
@@ -620,7 +622,17 @@ const canvas = definePrimitive({
 					props.dx2 +
 					(toDragged && draft ? (api.rtl() ? -draft.dx : draft.dx) : 0);
 				const y2 = (state.positions[props.to]?.y ?? 0) + props.dy2 + (toDragged && draft ? draft.dy : 0);
-				return { d: edgePath(x1, y1, x2, y2) };
+				const d = edgePath(x1, y1, x2, y2);
+				return props.flow
+					? {
+							style: css({
+								"--ts-flow-path": `path("${d}")`,
+								"--ts-flow-duration": `${props.flow.duration}s`,
+								"--ts-flow-delay": `${props.flow.delay}s`,
+								"--ts-flow-static-offset": `${props.flow.offset}%`,
+							}),
+						}
+					: { d };
 			},
 		}),
 		connection: slot({
@@ -848,7 +860,6 @@ export function Canvas({
 							const dimmed = Boolean(flowPath && !isPaused && !onPath);
 							const cpm = edgeActivity?.[edge.id];
 							const dotCount = flowDotCount(cpm);
-							const d = dotCount > 0 ? edgePath(start.x, start.y, end.x, end.y) : undefined;
 							const duration = dotCount > 0 && cpm !== undefined ? flowDotDurationSeconds(cpm) : undefined;
 							return (
 								<g
@@ -882,29 +893,30 @@ export function Canvas({
 										dy2={end.y - to.position.y}
 										className="ts-canvas__edge-hit"
 									/>
-									{d && duration !== undefined
+									{duration !== undefined
 										? Array.from({ length: dotCount }, (_, dotIndex) => {
 												const staticOffset = flowDotStaticOffset(dotIndex, dotCount);
 												const delay = -((dotIndex / dotCount) * duration);
 												return (
-													<g
+													<Path
+														render={<g />}
+														flow={{ duration, delay: delay.toFixed(2), offset: staticOffset }}
+														value={`${edge.id}:dot:${staticOffset}`}
+														from={from.id}
+														to={to.id}
+														dx1={start.x - from.position.x}
+														dy1={start.y - from.position.y}
+														dx2={end.x - to.position.x}
+														dy2={end.y - to.position.y}
 														key={`${edge.id}:dot:${staticOffset}`}
 														className="ts-canvas__flow-dot"
 														data-flow-dot=""
 														data-edge-dot={edge.id}
 														data-paused={isPaused ? "true" : undefined}
-														style={
-															{
-																"--ts-flow-path": `path("${d}")`,
-																"--ts-flow-duration": `${duration}s`,
-																"--ts-flow-delay": `${delay.toFixed(2)}s`,
-																"--ts-flow-static-offset": `${staticOffset}%`,
-															} as CSSProperties
-														}
 													>
 														<circle className="ts-canvas__flow-dot-ring" r="6" />
 														<circle className="ts-canvas__flow-dot-core" r="3" />
-													</g>
+													</Path>
 												);
 											})
 										: null}

@@ -53,13 +53,14 @@ describe("workflow flow helpers", () => {
 		expect([...path.edges].sort()).toEqual(["ab", "ba", "bc"]);
 	});
 
-	it("resolves explicit node lists and returns null when disabled or empty", () => {
+	it("resolves selection paths and returns null when disabled or empty", () => {
 		expect(resolveFlowPath(branchingGraph, undefined, ["refund"])).toBeNull();
 		expect(resolveFlowPath(branchingGraph, false, ["refund"])).toBeNull();
 		expect(resolveFlowPath(branchingGraph, true, [])).toBeNull();
-		const explicit = resolveFlowPath(branchingGraph, ["start", "classify", "missing"], []);
-		expect([...(explicit?.nodes ?? [])].sort()).toEqual(["classify", "start"]);
-		expect([...(explicit?.edges ?? [])]).toEqual(["e-sc"]);
+		expect(resolveFlowPath(branchingGraph, true, ["missing"])).toBeNull();
+		const path = resolveFlowPath(branchingGraph, true, ["refund"]);
+		expect([...(path?.nodes ?? [])].sort()).toEqual(["classify", "end", "refund", "start"]);
+		expect([...(path?.edges ?? [])].sort()).toEqual(["e-cr", "e-re", "e-sc"]);
 	});
 
 	it("maps calls per minute to dot counts and static offsets", () => {

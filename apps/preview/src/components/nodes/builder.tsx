@@ -203,6 +203,16 @@ function Builder({
 	}, [workflow.document.graph.nodes]);
 
 	const placeInView = (nodes: WorkflowNode[], maxZoom: number) => {
+		if (isPhone) {
+			const node = nodes[0];
+			if (node)
+				requestAnimationFrame(() => {
+					stage.current
+						?.querySelector<HTMLElement>(`[data-node-id="${CSS.escape(node.id)}"]`)
+						?.scrollIntoView({ block: "nearest", inline: "nearest" });
+				});
+			return;
+		}
 		const next = fitSteps(nodes, canvas.current?.getNodeSizes() ?? {}, resizeArea(), maxZoom);
 		if (next) moveViewport(next);
 	};
@@ -261,6 +271,7 @@ function Builder({
 			const start = viewport.x + node.position.x * viewport.zoom;
 			const top = viewport.y + node.position.y * viewport.zoom;
 			if (
+				isPhone ||
 				start < area.x ||
 				end > area.x + area.width ||
 				top < area.y ||

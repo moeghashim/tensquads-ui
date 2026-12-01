@@ -26,7 +26,7 @@ Use `ref` with `CanvasHandle` and call `getNodeSizes()` to read measured node si
 
 Pass the optional flow props to show live execution on the workflow canvas. When these props are omitted, Canvas output does not change.
 
-- `highlightPath`: pass `true` to highlight the selected node's full path (everything upstream and everything it calls) in the info token colour while dimming unrelated steps and edges, or pass an explicit array of node IDs.
+- `highlightPath`: pass `true` to highlight the selected node's full path (everything upstream and everything it calls) in the info token colour while dimming unrelated steps and edges.
 - `edgeActivity`: a record mapping edge IDs to calls per minute from the host. Busy edges carry travelling dots along the edge path in the flow direction (mirrored in RTL). Higher calls per minute show more dots.
 - `nodeStates`: a record mapping node IDs to `"idle" | "running" | "done" | "needs-you" | "failed"`. Nodes with `"needs-you"` keep full emphasis with a warning ring and a visible `Needs you` (`بانتظارك` in Arabic) badge that screen readers announce as part of the node option.
 - `paused`: set to `true` to freeze travelling dots and switch edges to their dashed paused style.

@@ -62,21 +62,12 @@ export function traceWorkflowPath(graph: WorkflowGraph, seedNodeIds: readonly st
 
 export function resolveFlowPath(
 	graph: WorkflowGraph,
-	highlightPath: boolean | readonly string[] | undefined,
+	highlightPath: boolean | undefined,
 	selectedNodeIds: readonly string[],
 ): FlowPath | null {
 	if (!highlightPath) return null;
-	if (highlightPath === true) {
-		const traced = traceWorkflowPath(graph, selectedNodeIds);
-		return traced.nodes.size > 0 ? traced : null;
-	}
-	const valid = new Set(graph.nodes.map((node) => node.id));
-	const nodes = new Set(highlightPath.filter((id) => valid.has(id)));
-	if (!nodes.size) return null;
-	const edges = new Set(
-		graph.edges.filter((edge) => nodes.has(edge.from) && nodes.has(edge.to)).map((edge) => edge.id),
-	);
-	return { nodes, edges };
+	const traced = traceWorkflowPath(graph, selectedNodeIds);
+	return traced.nodes.size > 0 ? traced : null;
 }
 
 export function flowDotCount(callsPerMinute: number | undefined): number {
