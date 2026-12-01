@@ -10,6 +10,7 @@ const leafNodeSchema = z.object({
 	value: z.string().min(1),
 	label: z.string().min(1),
 	disabled: z.boolean().optional(),
+	children: z.array(z.never()).optional(),
 });
 
 const midNodeSchema = leafNodeSchema.extend({

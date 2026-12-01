@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
 import { Tree, TreeGroup, TreeItem, TreeItemIndicator, TreeItemLabel } from "./Tree.js";
+import { TreeOpenUI } from "./Tree.openui.js";
 
 beforeEach(() => {
 	Element.prototype.getAnimations = () => [];
@@ -11,6 +12,29 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("Tree", () => {
+	it("accepts three OpenUI levels and rejects a fourth without discarding it", () => {
+		const mugs = { value: "mugs", label: "Mugs" };
+		const tableware = { value: "tableware", label: "Tableware", children: [mugs] };
+		const catalog = { value: "catalog", label: "Catalog", children: [tableware] };
+		const props = { label: "Catalog", items: [catalog] };
+		expect(TreeOpenUI.props.parse(props)).toEqual(props);
+		const tooDeep = {
+			...props,
+			items: [
+				{
+					...catalog,
+					children: [
+						{
+							...tableware,
+							children: [{ ...mugs, children: [{ value: "stoneware", label: "Stoneware" }] }],
+						},
+					],
+				},
+			],
+		};
+		expect(TreeOpenUI.props.safeParse(tooDeep).success).toBe(false);
+	});
+
 	it("expands branches, navigates with arrow keys, selects items, and skips disabled activation", () => {
 		const onValueChange = vi.fn();
 
