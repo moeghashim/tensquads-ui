@@ -34,6 +34,6 @@ The suggestion popup enters and exits via `data-starting-style` and `data-ending
 
 ## OpenUI
 
-The OpenUI definition accepts `Autocomplete(label, suggestions, value, placeholder, disabled, name)`. Inside a Form it submits the current text value by name. Streaming renderers disable interaction.
+The OpenUI definition accepts `Autocomplete(label, suggestions, value, placeholder, disabled, name)`. Supply 1–30 non-empty suggestion strings. The text value defaults to `""` and can differ from every suggestion. Result announcements follow the renderer locale. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
 
 Credits: Motion and composition ideas inspired by UI Stacks (MIT), rebuilt with UI SDK and Agent-UI tokens.

@@ -29,6 +29,6 @@ The inner dot pops from scale `0.5` to `1` with `--ts-duration-basic` and `--ts-
 
 ## OpenUI
 
-The OpenUI definition accepts `Radio(label, options, value, disabled, name)`. Inside a Form it submits the selected option string by name. Streaming renderers disable interaction.
+The OpenUI definition accepts `Radio(label, options, value, disabled, name)`. Supply 2–6 distinct, non-empty option strings. If supplied, `value` must match an option. Omit it to select the first option. Invalid props render no control and register no form default. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
 
 Credits: Motion and composition ideas inspired by UI Stacks (MIT), rebuilt with UI SDK and Agent-UI tokens.
