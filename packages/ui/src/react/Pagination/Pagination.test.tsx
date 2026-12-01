@@ -22,7 +22,7 @@ describe("Pagination", () => {
 		const secondCleanup = vi.fn();
 		const firstRef = vi.fn((_node: HTMLElement | null) => firstCleanup);
 		const secondRef = vi.fn((_node: HTMLElement | null) => secondCleanup);
-		const view = (ref: Ref<HTMLElement>) => (
+		const view = (ref: Ref<HTMLUListElement>) => (
 			<Pagination aria-label="Pages" pageCount={3}>
 				<PaginationList ref={ref}>
 					<PaginationItem>
@@ -50,8 +50,8 @@ describe("Pagination", () => {
 
 	it("clears legacy callback and object refs on detach", () => {
 		const callbackRef = vi.fn((_node: HTMLElement | null) => {});
-		const objectRef = createRef<HTMLElement>();
-		const view = (ref: Ref<HTMLElement>) => (
+		const objectRef = createRef<HTMLUListElement>();
+		const view = (ref: Ref<HTMLUListElement>) => (
 			<Pagination aria-label="Pages" pageCount={3}>
 				<PaginationList ref={ref}>
 					<PaginationItem>

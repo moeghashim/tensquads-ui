@@ -17,7 +17,7 @@ describe("Tabs", () => {
 		const secondCleanup = vi.fn();
 		const firstRef = vi.fn((_node: HTMLElement | null) => firstCleanup);
 		const secondRef = vi.fn((_node: HTMLElement | null) => secondCleanup);
-		const view = (ref: Ref<HTMLElement>) => (
+		const view = (ref: Ref<HTMLDivElement>) => (
 			<Tabs defaultValue="overview">
 				<TabsList ref={ref} aria-label="Sections">
 					<TabsTab value="overview">Overview</TabsTab>
@@ -43,8 +43,8 @@ describe("Tabs", () => {
 
 	it("clears legacy callback and object refs on detach", () => {
 		const callbackRef = vi.fn((_node: HTMLElement | null) => {});
-		const objectRef = createRef<HTMLElement>();
-		const view = (ref: Ref<HTMLElement>) => (
+		const objectRef = createRef<HTMLDivElement>();
+		const view = (ref: Ref<HTMLDivElement>) => (
 			<Tabs defaultValue="overview">
 				<TabsList ref={ref} aria-label="Sections">
 					<TabsTab value="overview">Overview</TabsTab>
