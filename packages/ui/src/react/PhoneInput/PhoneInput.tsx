@@ -45,20 +45,20 @@ function normalizeDigits(raw: string): string {
 			out += String(extIndex);
 		}
 	}
-	if (out.startsWith("966") && out.length > 9) {
+	if (out.startsWith("9665") && out.length > 9) {
 		out = out.slice(3);
 	}
 	if (out.startsWith("05") && out.length === 10) {
 		out = out.slice(1);
 	}
-	return out.slice(0, 9);
+	return out;
 }
 
 export function formatSaudiPhone(raw: string): string {
 	const digits = normalizeDigits(raw);
 	if (digits.length <= 2) return digits;
 	if (digits.length <= 5) return `${digits.slice(0, 2)} ${digits.slice(2)}`;
-	return `${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5, 9)}`;
+	return `${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5)}`;
 }
 
 export function isValidSaudiMobile(raw: string): boolean {
@@ -116,15 +116,20 @@ export function PhoneInput({
 					const nextDigits = normalizeDigits(nextRaw);
 					const nextFormatted = formatSaudiPhone(nextDigits);
 					const nextValid = nextDigits.length === 0 || isValidSaudiMobile(nextDigits);
-					if (controlledValue === undefined) setUncontrolledValue(nextFormatted);
+					let canceled = false;
 					onValueChange?.(nextFormatted, {
 						e164: toSaudiE164(nextDigits),
 						digits: nextDigits,
 						valid: nextValid,
 						reason: details.reason,
 						source: details.source,
-						cancel: details.cancel,
+						cancel: () => {
+							canceled = true;
+							details.cancel();
+						},
 					});
+					if (canceled) return;
+					if (controlledValue === undefined) setUncontrolledValue(nextFormatted);
 					if (nextValid !== valid) {
 						onValidityChange?.(nextValid);
 					}

@@ -3,17 +3,28 @@ import { join } from "node:path";
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
-import { StatusIcon, statusIconLabel, WORKFLOW_STATUSES } from "./StatusIcon.js";
+import { StatusIcon, WORKFLOW_STATUSES } from "./StatusIcon.js";
 
 afterEach(cleanup);
 
 describe("StatusIcon", () => {
-	it("renders all eight workflow statuses with localized screen-reader labels", () => {
-		for (const status of WORKFLOW_STATUSES) {
-			const { container, unmount } = render(<StatusIcon status={status} locale="en" />);
+	it.each(["en", "ar"] as const)("renders the eight approved status labels in %s", (locale) => {
+		const statuses = [
+			["backlog", "Backlog", "في الانتظار"],
+			["todo", "To do", "مطلوب"],
+			["in-progress", "In progress", "قيد التنفيذ"],
+			["in-review", "In review", "قيد المراجعة"],
+			["ready", "Ready", "جاهز"],
+			["done", "Done", "مكتمل"],
+			["canceled", "Canceled", "ملغى"],
+			["blocked", "Blocked", "متوقف"],
+		] as const;
+		expect(WORKFLOW_STATUSES).toEqual(statuses.map(([status]) => status));
+		for (const [status, en, ar] of statuses) {
+			const { container, unmount } = render(<StatusIcon status={status} locale={locale} />);
 			const root = container.querySelector('[data-slot="status-icon"]');
 			expect(root).toHaveAttribute("data-status", status);
-			expect(root).toHaveTextContent(statusIconLabel(status, "en"));
+			expect(root).toHaveTextContent(locale === "ar" ? ar : en);
 			const svg = container.querySelector("svg");
 			expect(svg).toHaveAttribute("aria-hidden", "true");
 			expect(svg).not.toHaveAttribute("data-ts-swap");
