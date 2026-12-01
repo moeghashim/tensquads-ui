@@ -1,6 +1,16 @@
 export type { ChatAction, ChatActionTurn, ChatTurn } from "../schemas/index.js";
 export type { ApprovalCardLabels, ApprovalCardProps } from "./ApprovalCard/ApprovalCard.js";
 export { ApprovalCard } from "./ApprovalCard/ApprovalCard.js";
+export type {
+	AvatarFallbackProps,
+	AvatarImageProps,
+	AvatarPresence,
+	AvatarProps,
+	AvatarSize,
+} from "./Avatar/Avatar.js";
+export { Avatar, AvatarFallback, AvatarImage } from "./Avatar/Avatar.js";
+export type { AvatarStackItem, AvatarStackProps } from "./AvatarStack/AvatarStack.js";
+export { AvatarStack } from "./AvatarStack/AvatarStack.js";
 export type { BadgeProps, BadgeTone } from "./Badge/Badge.js";
 export { Badge } from "./Badge/Badge.js";
 export type { BarChartKey, BarChartPoint, BarChartProps, BarChartSegment } from "./BarChart/BarChart.js";
@@ -155,6 +165,15 @@ export { PageHeader } from "./PageHeader/PageHeader.js";
 export type { PaletteInsertDetails, PaletteItem, PaletteProps, PaletteSection } from "./Palette/Palette.js";
 export { DEFAULT_PALETTE_SECTIONS, Palette } from "./Palette/Palette.js";
 export type {
+	ProgressIndicatorProps,
+	ProgressLabelProps,
+	ProgressProps,
+	ProgressTone,
+	ProgressTrackProps,
+	ProgressValueProps,
+} from "./Progress/Progress.js";
+export { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "./Progress/Progress.js";
+export type {
 	SegmentedControlIndicatorProps,
 	SegmentedControlItemProps,
 	SegmentedControlProps,
@@ -186,6 +205,50 @@ export type { SwitchProps, SwitchThumbProps } from "./Switch/Switch.js";
 export { Switch, SwitchThumb } from "./Switch/Switch.js";
 export type { ThemeToggleLabels, ThemeToggleProps } from "./ThemeToggle/ThemeToggle.js";
 export { ThemeToggle, themeInitScript, themePreference } from "./ThemeToggle/ThemeToggle.js";
+export type {
+	TimelineConnectorProps,
+	TimelineDescriptionProps,
+	TimelineItemProps,
+	TimelineMarkerProps,
+	TimelineOrientation,
+	TimelineProps,
+	TimelineStatus,
+	TimelineTimeProps,
+	TimelineTitleProps,
+	TimelineTone,
+} from "./Timeline/Timeline.js";
+export {
+	createTimelineController,
+	Timeline,
+	TimelineConnector,
+	TimelineDescription,
+	TimelineItem,
+	TimelineMarker,
+	TimelineTime,
+	TimelineTitle,
+} from "./Timeline/Timeline.js";
+export type {
+	ToastActionProps,
+	ToastCloseProps,
+	ToastDescriptionProps,
+	Toaster,
+	ToastItem,
+	ToastOptions,
+	ToastProps,
+	ToastRegionProps,
+	ToastTitleProps,
+	ToastType,
+} from "./Toast/Toast.js";
+export {
+	createToaster,
+	Toast,
+	ToastAction,
+	ToastClose,
+	ToastDescription,
+	ToastRegion,
+	ToastTitle,
+	toast,
+} from "./Toast/Toast.js";
 export type { ToolbarItem, ToolbarProps } from "./Toolbar/Toolbar.js";
 export { Toolbar } from "./Toolbar/Toolbar.js";
 export type {

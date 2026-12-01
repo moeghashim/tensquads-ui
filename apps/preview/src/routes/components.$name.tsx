@@ -90,6 +90,13 @@ import { componentDocumentName } from "../catalog-groups";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
+import {
+	AvatarPreview,
+	AvatarStackPreview,
+	ProgressPreview,
+	TimelinePreview,
+	ToastPreview,
+} from "../components/status-previews";
 import { MiniMapExample, WorkflowCardExample } from "../components/workflow-examples";
 import { siteCopy } from "../copy";
 import { getPreviewState } from "../state";
@@ -118,6 +125,7 @@ const componentOrder = [
 	"Palette",
 	"Inspector",
 	"MiniMap",
+	"Toast",
 ];
 
 export const Route = createFileRoute("/components/$name")({
@@ -485,6 +493,11 @@ function ComponentExample() {
 	const { locale, direction } = getPreviewState(search);
 	const stream = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`];
 	if (name === "Node") return <NodePreview locale={locale} />;
+	if (name === "Avatar") return <AvatarPreview locale={locale} stream={stream ?? null} />;
+	if (name === "AvatarStack") return <AvatarStackPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Progress") return <ProgressPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Timeline") return <TimelinePreview locale={locale} stream={stream ?? null} />;
+	if (name === "Toast") return <ToastPreview locale={locale} />;
 	if (name === "DateRangePicker") return <DateRangePreview locale={locale} stream={stream ?? null} />;
 	if (name === "Canvas") return <CanvasPreview locale={locale} direction={direction} />;
 	if (name === "Palette") return <PalettePreview locale={locale} direction={direction} />;

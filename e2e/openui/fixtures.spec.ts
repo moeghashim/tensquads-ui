@@ -145,6 +145,33 @@ test("every component fixture parses and renders", async ({ page }) => {
 						name: locale === "en" ? /Ask Petra.*4 waiting/ : /اسأل بيترا.*٤ بانتظارك/,
 					}),
 				).toBeVisible();
+			} else if (component.name === "Avatar") {
+				await expect(
+					fixtureRegion.getByRole("img", {
+						name: locale === "en" ? "Petra, Running skill" : "بترا، قيد العمل",
+					}),
+				).toBeVisible();
+				await expect(fixtureRegion.locator(".ts-avatar__presence")).toHaveAttribute("data-presence", "online");
+			} else if (component.name === "AvatarStack") {
+				await expect(fixtureRegion.locator('[data-slot="avatar-stack"]')).toBeVisible();
+				await expect(fixtureRegion.locator('[data-slot="avatar"]')).toHaveCount(3);
+				await expect(fixtureRegion.locator(".ts-avatar__presence")).toHaveCount(3);
+				await expect(fixtureRegion.locator('[data-slot="avatar-stack-overflow"]')).toContainText(
+					locale === "en" ? "+2" : "+٢",
+				);
+			} else if (component.name === "Progress") {
+				await expect(
+					fixtureRegion.getByRole("progressbar", {
+						name: locale === "en" ? "Prepare express dispatch" : "تجهيز الشحن السريع",
+					}),
+				).toHaveAttribute("aria-valuenow", "60");
+			} else if (component.name === "Timeline") {
+				await expect(
+					fixtureRegion.getByRole("list", {
+						name: locale === "en" ? "Run timeline" : "الخط الزمني للمهمة",
+					}),
+				).toBeVisible();
+				await expect(fixtureRegion.getByRole("listitem")).toHaveCount(3);
 			} else {
 				const label =
 					component.name === "Input"

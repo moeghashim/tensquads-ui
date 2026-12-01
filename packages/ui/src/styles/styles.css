@@ -30,5 +30,9 @@
 @import "./inspector.css";
 @import "./minimap.css";
 @import "./workflow-card.css";
+@import "./avatar.css";
+@import "./progress.css";
+@import "./timeline.css";
+@import "./toast.css";
 @import "./squadmate-motion.css";
 @import "./motion.css";

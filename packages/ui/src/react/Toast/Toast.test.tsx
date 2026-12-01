@@ -1,0 +1,57 @@
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createToaster, ToastRegion } from "./Toast.js";
+
+afterEach(cleanup);
+
+beforeEach(() => {
+	HTMLElement.prototype.showPopover = () => {};
+	HTMLElement.prototype.hidePopover = () => {};
+	Element.prototype.getAnimations = () => [];
+	Element.prototype.getClientRects = () => [] as unknown as DOMRectList;
+	Element.prototype.checkVisibility = () => true;
+});
+
+describe("Toast", () => {
+	it("shows a notice with title, description, action, and close button", async () => {
+		const onUndo = vi.fn();
+		const toaster = createToaster({ duration: Number.POSITIVE_INFINITY });
+
+		render(<ToastRegion toaster={toaster} locale="en" />);
+
+		act(() => {
+			toaster.success("Dispatch confirmation shipped", {
+				description: "Sent to customer for order #1044.",
+				action: { label: "Undo", onAction: onUndo },
+			});
+		});
+
+		expect(await screen.findByText("Dispatch confirmation shipped")).toBeInTheDocument();
+		expect(screen.getByText("Sent to customer for order #1044.")).toBeInTheDocument();
+		const undo = screen.getByRole("button", { name: "Undo" });
+		fireEvent.click(undo);
+		expect(onUndo).toHaveBeenCalledOnce();
+
+		act(() => {
+			toaster.dismiss();
+		});
+	});
+
+	it("localizes region and close button labels in Arabic and dismisses on close", async () => {
+		const toaster = createToaster({ duration: Number.POSITIVE_INFINITY });
+
+		render(<ToastRegion toaster={toaster} locale="ar" />);
+
+		act(() => {
+			toaster.error("فشلت مزامنة المخزون", {
+				description: "انتهت مهلة الاتصال.",
+			});
+		});
+
+		expect(await screen.findByRole("region", { name: "الإشعارات" })).toBeInTheDocument();
+		expect(screen.getByText("فشلت مزامنة المخزون")).toBeInTheDocument();
+		const close = screen.getByRole("button", { name: "إغلاق الإشعار" });
+		fireEvent.click(close);
+		expect(screen.queryByText("فشلت مزامنة المخزون")).not.toBeInTheDocument();
+	});
+});
