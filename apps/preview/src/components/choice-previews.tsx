@@ -300,11 +300,7 @@ export function ComboboxPreview({ locale, stream }: { locale: Locale; stream: st
 					</Combobox>
 				</div>
 				<div className="ts-combobox-field">
-					<Combobox
-						announcement={ar ? arabicListAnnouncement : undefined}
-						defaultValue="riyadh"
-						disabled
-					>
+					<Combobox announcement={ar ? arabicListAnnouncement : undefined} defaultValue="riyadh" disabled>
 						<ComboboxLabel>{ar ? "مدينة مقفلة" : "Locked city"}</ComboboxLabel>
 						<div className="ts-combobox-control">
 							<SearchIcon />
@@ -330,10 +326,7 @@ export function AutocompletePreview({ locale, stream }: { locale: Locale; stream
 		<div className="gallery component-preview">
 			<section className="component-list" aria-label={ar ? "حالات الإكمال التلقائي" : "Autocomplete states"}>
 				<div className="ts-autocomplete-field">
-					<Autocomplete
-						announcement={ar ? arabicListAnnouncement : undefined}
-						defaultValue={products[0]}
-					>
+					<Autocomplete announcement={ar ? arabicListAnnouncement : undefined} defaultValue={products[0]}>
 						<AutocompleteLabel>{ar ? "رمز المنتج أو اسمه" : "Product SKU or title"}</AutocompleteLabel>
 						<div className="ts-autocomplete-control">
 							<AutocompleteInput placeholder={ar ? "ابحث برمز المنتج أو اسمه" : "Search SKU or product name"} />
@@ -354,11 +347,7 @@ export function AutocompletePreview({ locale, stream }: { locale: Locale; stream
 					</Autocomplete>
 				</div>
 				<div className="ts-autocomplete-field">
-					<Autocomplete
-						announcement={ar ? arabicListAnnouncement : undefined}
-						defaultValue={products[0]}
-						disabled
-					>
+					<Autocomplete announcement={ar ? arabicListAnnouncement : undefined} defaultValue={products[0]} disabled>
 						<AutocompleteLabel>{ar ? "منتج مقفل" : "Locked product"}</AutocompleteLabel>
 						<AutocompleteInput />
 					</Autocomplete>
