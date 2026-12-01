@@ -1017,8 +1017,8 @@ function findSelectedStep(job) {
 function detailPanel(step, job, l, { inSheet = false } = {}) {
 	const c = copy[l];
 	const lb = c.labels;
-	if (!step || !step.detail) return "";
-	const d = step.detail;
+	if (!step) return "";
+	const d = step.detail || {};
 	const tone =
 		step.status === "failed"
 			? "danger"
@@ -1086,7 +1086,7 @@ function detailPanel(step, job, l, { inSheet = false } = {}) {
       </div>
     </header>
     ${errHtml}
-    <div class="ts-wf-detail__cols">
+    ${step.detail ? `<div class="ts-wf-detail__cols">
       <div class="ts-wf-detail__block">
         <h4>${lb.tookIn}</h4>
         <p>${d.input}</p>
@@ -1095,7 +1095,7 @@ function detailPanel(step, job, l, { inSheet = false } = {}) {
         <h4>${lb.produced}</h4>
         <ul class="ts-wf-out">${outputsHtml}</ul>
       </div>
-    </div>
+    </div>` : ""}
     ${retryHtml}
   </section>`;
 }
@@ -1643,10 +1643,25 @@ function body(l) {
 
   ${phoneSection(l)}
 </main>
-<script>${interactiveScript()}</script>`;
+<script>${interactiveScript(l)}</script>`;
 }
 
-const interactiveScript = () => `
+const interactiveScript = (l) => {
+	const c = copy[l];
+	const jobs = Object.fromEntries(["market", "website", "paused", "failed"].map((name) => {
+		const job = c[`${name}Job`];
+		return [name, job.steps.flatMap((step) => [step, ...(step.children || [])]).map((step) => ({
+			title: step.title,
+			inline: detailPanel(step, job, l),
+			sheet: detailPanel(step, job, l, { inSheet: true }),
+		}))];
+	}));
+	return `
+const jobs = ${JSON.stringify(jobs).replaceAll("<", "\\u003c")};
+document.querySelectorAll(".tb-sheet").forEach((sheet) => {
+  const selected = jobs.market.find((step) => step.title === sheet.getAttribute("aria-label"));
+  sheet.innerHTML = '<div class="tb-sheet__handle" aria-hidden="true"></div>' + selected.inline;
+});
 const root = document.documentElement;
 document.querySelectorAll("[data-motion-mode]").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -1672,31 +1687,77 @@ document.querySelectorAll("[data-wf-fold]").forEach((btn) => {
     });
   });
 });
-document.querySelectorAll("[data-wf-close]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const det = btn.closest(".ts-wf-detail");
-    if (det) det.hidden = true;
-  });
-});
-document.querySelectorAll("[data-wf-sheet-close]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const sheet = btn.closest("[data-wf-side-sheet]");
-    const layout = btn.closest("[data-wf-board-layout]");
-    if (sheet) sheet.hidden = true;
+document.addEventListener("click", (event) => {
+  const close = event.target.closest("[data-wf-close], [data-wf-sheet-close]");
+  if (!close) return;
+  const sheet = close.closest("[data-wf-side-sheet], .tb-sheet");
+  if (sheet) {
+    sheet.hidden = true;
+    const layout = sheet.closest("[data-wf-board-layout]");
     if (layout) layout.classList.remove("is-sheet-open");
-  });
-});
-document.querySelectorAll(".tb-work .ts-wf-row").forEach((row) => {
-  row.addEventListener("click", () => {
-    const layout = row.closest("[data-wf-board-layout]");
-    const sheet = layout && layout.querySelector("[data-wf-side-sheet]");
-    if (sheet && layout) {
-      sheet.hidden = false;
-      layout.classList.add("is-sheet-open");
+    const screen = sheet.closest(".phone__screen");
+    if (screen) {
+      screen.querySelector(".tb-sheet-backdrop").hidden = true;
+      screen.querySelector(".tb-phone-behind").removeAttribute("aria-hidden");
+      screen.classList.add("is-sheet-closed");
     }
+  } else {
+    close.closest(".ts-wf-detail").hidden = true;
+  }
+});
+document.querySelectorAll(".ts-waterfall, .ts-wf-mob").forEach((waterfall) => {
+  const mobile = waterfall.matches(".ts-wf-mob");
+  const steps = jobs[mobile ? "market" : waterfall.dataset.wfId.split("-")[1]];
+  const rows = waterfall.querySelectorAll(mobile ? ".ts-wf-mob__item" : ".ts-wf-row");
+  rows.forEach((row, index) => {
+    row.tabIndex = 0;
+    const inspect = () => {
+      const step = steps[index];
+      const layout = waterfall.closest("[data-wf-board-layout]");
+      const screen = waterfall.closest(".phone__screen");
+      const scope = layout || waterfall;
+      scope.querySelectorAll(".ts-wf-row, .ts-wf-mob__item").forEach((item) => {
+        item.classList.toggle("is-selected", item === row);
+        if (!mobile) item.setAttribute("aria-selected", String(item === row));
+      });
+      if (layout) {
+        const sheet = layout.querySelector("[data-wf-side-sheet]");
+        sheet.querySelector(".tb-side-sheet__body").innerHTML = step.sheet;
+        sheet.hidden = false;
+        layout.classList.add("is-sheet-open");
+      } else if (mobile) {
+        let sheet = screen.querySelector(".tb-sheet");
+        if (!sheet) {
+          screen.classList.add("phone__screen--sheet");
+          const behind = document.createElement("div");
+          behind.className = "tb-phone-behind";
+          behind.append(...screen.childNodes);
+          screen.append(behind);
+          screen.insertAdjacentHTML("beforeend", '<div class="tb-sheet-backdrop" aria-hidden="true"></div><section class="tb-sheet" role="dialog" aria-modal="true"></section>');
+          sheet = screen.querySelector(".tb-sheet");
+        }
+        sheet.innerHTML = '<div class="tb-sheet__handle" aria-hidden="true"></div>' + step.inline;
+        sheet.setAttribute("aria-label", step.title);
+        sheet.hidden = false;
+        screen.querySelector(".tb-sheet-backdrop").hidden = false;
+        screen.querySelector(".tb-phone-behind").setAttribute("aria-hidden", "true");
+        screen.classList.remove("is-sheet-closed");
+      } else {
+        const detail = waterfall.querySelector(".ts-wf-detail");
+        if (detail) detail.remove();
+        waterfall.querySelector(".ts-wf-foot").insertAdjacentHTML("beforebegin", step.inline);
+      }
+    };
+    row.addEventListener("click", inspect);
+    row.addEventListener("keydown", (event) => {
+      if (event.target !== row || !["Enter", " "].includes(event.key)) return;
+      event.preventDefault();
+      inspect();
+    });
   });
 });
 `;
+};
 
 const css = `
 /* Comp page chrome */
@@ -1893,6 +1954,8 @@ const css = `
 
 /* Detail panel */
 .ts-wf-detail{display:grid;gap:var(--ts-space-3);padding:var(--ts-space-4) var(--ts-space-5);border-block-start:1px solid var(--ts-border-subtle);background:var(--ts-surface-secondary)}
+.ts-wf-detail[hidden],.tb-sheet[hidden],.tb-sheet-backdrop[hidden]{display:none}
+.ts-wf-row:focus-visible,.ts-wf-mob__item:focus-visible{outline:2px solid var(--ts-ring);outline-offset:2px}
 .ts-wf-detail--sheet{padding:0;border-block-start:none;background:transparent}
 .ts-wf-detail__head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ts-space-3);flex-wrap:wrap}
 .ts-wf-detail__who{display:flex;align-items:center;gap:var(--ts-space-2-5);min-inline-size:0;flex:1 1 12rem}
@@ -1992,6 +2055,8 @@ const css = `
 [data-theme="dark"] .phone{background:var(--ts-gray-200)}
 .phone__screen{border-radius:var(--ts-radius-3xl);overflow:hidden;background:var(--ts-panel);display:grid}
 .phone__screen--sheet{position:relative;min-block-size:35rem;align-content:end}
+.phone__screen.is-sheet-closed{align-content:start}
+.phone__screen.is-sheet-closed .tb-phone-behind{position:relative;pointer-events:auto}
 .tb-phone-behind{position:absolute;inset:0;display:grid;align-content:start;pointer-events:none}
 .tb-sheet-backdrop{position:absolute;inset:0;background:var(--ts-backdrop);z-index:1}
 .tb-sheet{position:relative;z-index:2;display:grid;gap:var(--ts-space-3);padding:var(--ts-space-2-5) var(--ts-space-4) var(--ts-space-5);border-start-start-radius:var(--ts-radius-2xl);border-start-end-radius:var(--ts-radius-2xl);border-block-start:1px solid var(--ts-border-subtle);background:var(--ts-surface-elevated);box-shadow:var(--ts-shadow-overlay)}
