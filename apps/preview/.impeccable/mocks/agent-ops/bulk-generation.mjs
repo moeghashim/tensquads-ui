@@ -35,14 +35,14 @@ const css = `${sharedCss}
 .bg-map{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:var(--ts-space-1)}
 .bg-cell{block-size:var(--ts-space-3);border-radius:var(--ts-radius-2xs);background:var(--ts-surface-tertiary)}
 .bg-cell[data-s="done"]{background:var(--ts-primary-solid)}
-.bg-cell[data-s="running"]{background:var(--ts-discovery-solid)}
+.bg-cell[data-s="running"]{background:var(--ts-info-solid)}
 .bg-cell[data-s="failed"]{background:var(--ts-danger-solid)}
 .bg-cell[data-s="excluded"]{background:var(--ts-border)}
 .bg-legend{display:flex;flex-wrap:wrap;gap:var(--ts-space-3);color:var(--ts-text-secondary);font-size:var(--ts-text-2xs-font-size)}
 .bg-legend span{display:inline-flex;align-items:center;gap:var(--ts-space-1)}
 .bg-legend i{display:inline-block;inline-size:var(--ts-space-2);block-size:var(--ts-space-2);border-radius:var(--ts-radius-2xs)}
 .bg-legend i[data-s="done"]{background:var(--ts-primary-solid)}
-.bg-legend i[data-s="running"]{background:var(--ts-discovery-solid)}
+.bg-legend i[data-s="running"]{background:var(--ts-info-solid)}
 .bg-legend i[data-s="failed"]{background:var(--ts-danger-solid)}
 .bg-legend i[data-s="queued"]{background:var(--ts-surface-tertiary);border:1px solid var(--ts-border)}
 .bg-rows{display:grid;border:1px solid var(--ts-border-subtle);border-radius:var(--ts-radius-xl);overflow:hidden}
@@ -57,7 +57,7 @@ const css = `${sharedCss}
 .bg-diff{display:grid;gap:var(--ts-space-1);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
 .bg-old{color:var(--ts-text-tertiary);text-decoration:line-through}
 .bg-new{color:var(--ts-text)}
-.bg-stream{color:var(--ts-discovery-surface-text);font-size:var(--ts-text-xs-font-size)}
+.bg-stream{color:var(--ts-info-surface-text);font-size:var(--ts-text-xs-font-size)}
 .bg-err{color:var(--ts-danger-surface-text);font-size:var(--ts-text-xs-font-size)}
 .bg-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ts-space-2-5);padding-block-start:var(--ts-space-3);border-block-start:1px solid var(--ts-border-subtle)}
 .bg-foot__acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ts-space-2)}
