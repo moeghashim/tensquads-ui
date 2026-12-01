@@ -5,9 +5,10 @@ import { AGENT_ROLE_TO_SLUG } from "../../../packages/ui/src/schemas";
 import { AGENT_LOOP_STATES } from "../../../packages/ui/src/squadmates/roster";
 import { tokens as resolvedTokens, type TokenName } from "../../../packages/ui/src/tokens/tokens";
 import { siteCopy } from "../src/copy";
-import { colourGroups, logoGroups, primitives, type Token, variable } from "../src/foundations";
+import { colourGroups, logoGroups, motionTokenRows, primitives, type Token, variable } from "../src/foundations";
 import { alarmSizes, mascotMotionCopy, mascotMotionPath, motionSizes, motionStates, motionSteps } from "../src/mascot-motion-copy";
 import { markdownPath } from "../src/markdown-path";
+import { motionCopy, recipes, recipeSpecs } from "../src/motion-copy";
 import type { FoundationName } from "../src/reference";
 import type { Locale } from "../src/state";
 import { blocks, code, heading, item, table } from "./markdown-format";
@@ -117,13 +118,19 @@ export function foundationMarkdown(name: FoundationName, locale: Locale) {
 		case "radius":
 		case "shadow":
 			return tokenTable(tokens[name].tokens, locale);
-		case "motion":
+		case "motion": {
+			const motion = motionCopy[locale];
 			return blocks(
-				heading(2, copy.easing),
-				tokenTable(tokens.easing.tokens, locale),
-				heading(2, copy.duration),
-				tokenTable(tokens.duration.tokens, locale),
+				table(
+					[motion.name, motion.value, motion.use],
+					motionTokenRows(locale).map(({ name, value, usage }) => [code(variable(name)), code(value), usage]),
+				),
+				...recipes.map((recipe) => {
+					const [title, description, fallback] = motion.r[recipe];
+					return blocks(heading(2, title), description, recipeSpecs[recipe].map(code).join(" "), `**${motion.reducedLabel}** · ${fallback}`);
+				}),
 			);
+		}
 		case "logo":
 			return blocks(
 				...logoGroups(copy).map(({ title, files }) =>
