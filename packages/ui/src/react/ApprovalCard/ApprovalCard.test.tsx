@@ -360,32 +360,31 @@ describe("ApprovalCard", () => {
 		}
 	});
 
-	it.each([
-		"2026-12-01T12:00:00.000Z",
-		Date.parse("2026-12-01T12:00:00.000Z"),
-		new Date("2026-12-01T12:00:00.000Z"),
-	])("uses host now %s when deciding despite an expired wall clock", async (now) => {
-		const onDecision = vi.fn();
-		const clock = vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-01T12:00:00.750Z"));
-		try {
-			render(
-				<ApprovalCard
-					request={request}
-					expiresAt="2026-12-01T12:00:00.500Z"
-					now={now}
-					onDecision={onDecision}
-				/>,
-			);
-			fireEvent.click(screen.getByRole("button", { name: "Allow once" }));
-			expect(onDecision).toHaveBeenCalledExactlyOnceWith(
-				{ type: "ApprovalDecision", approvalId: "a1", contentHash: "hash-42", decision: "approve" },
-				{ scope: "once" },
-			);
-			expect(await screen.findByText("Allowed once")).toBeInTheDocument();
-		} finally {
-			clock.mockRestore();
-		}
-	});
+	it.each(["2026-12-01T12:00:00.000Z", Date.parse("2026-12-01T12:00:00.000Z"), new Date("2026-12-01T12:00:00.000Z")])(
+		"uses host now %s when deciding despite an expired wall clock",
+		async (now) => {
+			const onDecision = vi.fn();
+			const clock = vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-01T12:00:00.750Z"));
+			try {
+				render(
+					<ApprovalCard
+						request={request}
+						expiresAt="2026-12-01T12:00:00.500Z"
+						now={now}
+						onDecision={onDecision}
+					/>,
+				);
+				fireEvent.click(screen.getByRole("button", { name: "Allow once" }));
+				expect(onDecision).toHaveBeenCalledExactlyOnceWith(
+					{ type: "ApprovalDecision", approvalId: "a1", contentHash: "hash-42", decision: "approve" },
+					{ scope: "once" },
+				);
+				expect(await screen.findByText("Allowed once")).toBeInTheDocument();
+			} finally {
+				clock.mockRestore();
+			}
+		},
+	);
 
 	it("ticks countdown in an effect when now is omitted and locks on expiry", () => {
 		vi.useFakeTimers();
