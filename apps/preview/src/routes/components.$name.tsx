@@ -123,6 +123,7 @@ import {
 } from "../components/navigation-previews";
 import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } from "../components/overlay-previews";
 import { RunWaterfallPreview } from "../components/run-waterfall-preview";
+import { AlertBannerPreview, KbdPreview, MeterPreview, SkeletonPreview } from "../components/status-feedback-previews";
 import {
 	AvatarPreview,
 	AvatarStackPreview,
@@ -544,6 +545,10 @@ function ComponentExample() {
 	if (name === "Avatar") return <AvatarPreview locale={locale} stream={stream ?? null} />;
 	if (name === "AvatarStack") return <AvatarStackPreview locale={locale} stream={stream ?? null} />;
 	if (name === "Progress") return <ProgressPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Meter") return <MeterPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Skeleton") return <SkeletonPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Kbd") return <KbdPreview locale={locale} stream={stream ?? null} />;
+	if (name === "AlertBanner") return <AlertBannerPreview locale={locale} stream={stream ?? null} />;
 	if (name === "RunWaterfall") return <RunWaterfallPreview locale={locale} stream={stream ?? null} />;
 	if (name === "Timeline") return <TimelinePreview locale={locale} stream={stream ?? null} />;
 	if (name === "Toast") return <ToastPreview locale={locale} />;

@@ -371,6 +371,30 @@ for (const locale of ["en", "ar"] as const) {
 						name: locale === "en" ? /Review this week's revenue/ : /مراجعة إيرادات الأسبوع/,
 					}),
 				).toBeVisible();
+			} else if (component.name === "Meter") {
+				const meter = fixtureRegion.getByRole("meter", {
+					name: locale === "en" ? "Same-day SLA compliance" : "الالتزام بتوصيل اليوم نفسه",
+				});
+				await expect(meter).toBeVisible();
+				await expect(meter).toHaveAttribute("aria-valuenow", "94");
+			} else if (component.name === "Skeleton") {
+				const status = fixtureRegion.getByRole("status", {
+					name: locale === "en" ? "Loading order summary" : "جاري تحميل ملخص الطلب",
+				});
+				await expect(status).toBeVisible();
+				await expect(status).toHaveAttribute("aria-busy", "true");
+			} else if (component.name === "Kbd") {
+				const group = fixtureRegion.locator("[data-slot='kbd-group']");
+				await expect(group).toBeVisible();
+				await expect(group).toHaveAttribute("dir", "ltr");
+				await expect(group.locator("kbd")).toHaveCount(2);
+			} else if (component.name === "AlertBanner") {
+				const banner = fixtureRegion.getByRole("status");
+				await expect(banner).toBeVisible();
+				await expect(banner).toHaveAttribute("data-tone", "warning");
+				await expect(
+					banner.getByRole("button", { name: locale === "en" ? "Restock" : "إعادة التخزين" }),
+				).toBeVisible();
 			} else {
 				const label =
 					component.name === "Input"

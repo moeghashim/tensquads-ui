@@ -46,6 +46,7 @@ import {
 	RunWaterfall,
 	Sidebar,
 	SidebarItem,
+	Skeleton,
 	Squadmate,
 	StatTile,
 	Switch,
@@ -193,6 +194,19 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 			return <Chip name="response_schema" icon="◇" render={<span />} />;
 		case "Progress":
 			return <Progress value={60} locale={locale} label={locale === "ar" ? "تجهيز الشحن" : "Dispatch"} />;
+		case "Skeleton":
+			return (
+				<div style={{ display: "grid", gap: "var(--ts-space-2)", inlineSize: "14rem" }}>
+					<div style={{ display: "flex", alignItems: "center", gap: "var(--ts-space-2-5)" }}>
+						<Skeleton variant="circle" />
+						<div style={{ flex: 1, minInlineSize: 0, display: "grid", gap: "var(--ts-space-1-5)" }}>
+							<Skeleton variant="title" />
+							<Skeleton variant="text" width="84%" />
+						</div>
+					</div>
+					<Skeleton variant="text" lines={2} />
+				</div>
+			);
 		case "RunWaterfall":
 			return (
 				<RunWaterfall
