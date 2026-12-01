@@ -22,6 +22,7 @@ for (const locale of ["en", "ar"] as const) {
 			);
 			await page.addStyleTag({ content: readFileSync("packages/ui/src/tokens/tokens.css", "utf8") });
 			await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/stat-tile.css", "utf8") });
+			await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/motion.css", "utf8") });
 			// Task 001 requires six, three, two and one columns, with readable values and 112×32 trends.
 			for (const [width, columns] of [
 				[1440, 6],

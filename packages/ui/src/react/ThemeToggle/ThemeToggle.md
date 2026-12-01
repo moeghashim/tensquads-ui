@@ -32,3 +32,5 @@ export const Route = createRootRoute({ shellComponent: Document });
 ```
 
 The UI SDK preference handles blocked storage without stopping the theme change. `themeInitScript` also catches storage errors and falls back to the operating system preference.
+
+Motion recipes: Press (`--ts-duration-press`, `--ts-ease-pop`) and Icon swap (`--ts-duration-enter`, `--ts-ease-pop`) between the sun and moon icons. Reduced motion replaces scale with a fade. Motion recipes adapt ideas from UI Stacks.

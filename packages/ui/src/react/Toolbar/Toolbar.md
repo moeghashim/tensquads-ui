@@ -21,3 +21,5 @@ The toolbar does not position itself. For a bottom-centre canvas toolbar, use:
 ```
 
 It uses the UI SDK toolbar's one-tab-stop arrow navigation, including Home, End and reading-direction-aware arrows.
+
+Motion recipe: Press (`--ts-duration-press`, `--ts-ease-pop`) on toolbar buttons and toggles. Reduced motion keeps the pressed state and removes scale. Motion recipes adapt ideas from UI Stacks.

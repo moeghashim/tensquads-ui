@@ -5,3 +5,5 @@ Import `BarChart`, `BarChartProps`, `BarChartPoint`, `BarChartSegment`, and `Bar
 - `points` is required. Each point has a `label` and either a `value` or `segments`.
 - `keys` names stacked series and sets their tone. `highlight` selects an inclusive index range.
 - `label` sets the chart's accessible name. `locale` selects generated English or Arabic copy.
+
+Motion recipe: Reveal once in view (`--ts-duration-enter`, `--ts-ease-enter`, `--ts-stagger`). Bars grow from their baseline the first time the chart enters view. Reduced motion replaces growth with a fade. Motion recipes adapt ideas from UI Stacks.

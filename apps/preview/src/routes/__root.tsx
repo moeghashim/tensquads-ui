@@ -1,5 +1,5 @@
 import { createRootRoute, HeadContent, Scripts, useRouterState } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import "../layers.css";
 import "@tensquads/ui/fonts.css";
 import "@tensquads/ui/tokens.css";
@@ -29,6 +29,9 @@ export const Route = createRootRoute({
 });
 
 function RootPage() {
+	useEffect(() => {
+		document.documentElement.dataset.hydrated = "true";
+	}, []);
 	return <SiteShell />;
 }
 
