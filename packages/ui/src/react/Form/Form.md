@@ -16,7 +16,8 @@ OpenUI form state uses the upstream shape: `{ formName: { fieldName: { value, co
 | Select, Combobox | Selected option string, or `""` when unselected |
 | Slider | Numeric value serialized as a string |
 | Rating | Score serialized as a string, or `""` when unset |
-| NumberInput | Numeric value serialized as a string, or `""` when unset |
+| NumberInput, CurrencyInput | Numeric value serialized as a string, or `""` when unset |
+| PhoneInput | Initial supplied string until edited; edits submit the formatted national number without `+966`, or `""` when empty |
 | TimeInput | 24-hour time string, or `""` when unset |
 | TokenInput | Tokens and editable text serialized with UI SDK's `toText` codec |
 | FileInput | Selected file names joined with `", "`, or `""` when empty; no file contents |

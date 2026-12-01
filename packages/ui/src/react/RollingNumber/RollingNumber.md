@@ -30,6 +30,8 @@ import { RollingNumber } from "@tensquads/ui/react";
 
 The OpenUI definition accepts `value`, `style` (`"decimal" | "currency" | "percent"`), optional `currency` (defaults to `"SAR"` when `style` is `"currency"`), optional `maximumFractionDigits` and `minimumFractionDigits`, and optional `label`. It reads the active locale from the renderer context.
 
+Currency codes must contain three ASCII letters. Fraction-digit bounds must be integers from 0 to 20. When both bounds are supplied, the minimum must not exceed the maximum. Invalid formatting props render no number, including during streaming.
+
 ## Credits
 
 Takes the rolling number counter idea from UI Stacks (MIT), built on the internal D36 `RollingDigits` motion primitive and Agent-UI tokens.

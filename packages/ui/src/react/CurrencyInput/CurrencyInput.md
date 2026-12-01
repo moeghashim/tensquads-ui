@@ -13,6 +13,7 @@ A locale-formatted currency input defaulting to SAR, with Arabic-Indic digits in
 | `min` | `number` | Lower bound applied on commit. |
 | `max` | `number` | Upper bound applied on commit. |
 | `step` | `number` | Step increment for arrow keys. Defaults to the currency's smallest unit (`0.01` for SAR). |
+| `format` | `Intl.NumberFormatOptions` | Defaults to decimal formatting with the currency's fraction digits. An explicit minimum or maximum adjusts the unspecified bound to keep the range valid. |
 | `invalid` | `boolean` | Marks the control invalid with `aria-invalid` and invalid border styling. |
 | `disabled` | `boolean` | Disables editing and form submission. |
 | `readOnly` | `boolean` | Keeps focusable and submitted while preventing edits. |
@@ -35,7 +36,7 @@ import { CurrencyInput, Field, FieldLabel } from "@tensquads/ui/react";
 
 ## OpenUI
 
-The OpenUI definition accepts a required accessible `label`, optional `currency` (defaults to `"SAR"`), `value`, `placeholder`, `min`, `max`, `disabled`, `readOnly`, and optional `name`. Inside [Form](../Form/Form.md), it submits its current numeric value by name. Streaming and locked renderers disable edits.
+The OpenUI definition accepts a required accessible `label`, optional `currency` (defaults to `"SAR"`), `value`, `placeholder`, `min`, `max`, `disabled`, `readOnly`, and optional `name`. See [Form](../Form/Form.md) for submission values and streaming or locked states.
 
 ## Credits
 
