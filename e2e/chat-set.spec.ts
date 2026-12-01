@@ -15,6 +15,11 @@ for (const name of components) {
 				await capturePreviewScreenshots(page, testInfo, `${name}-${locale}-${direction}-${theme}`, [1440]);
 
 				await page.setViewportSize({ width: 390, height: 900 });
+				const propsTable = page.locator(".markdown-document table").first();
+				await expect(propsTable.getByRole("columnheader")).toHaveCount(3);
+				for (const row of await propsTable.locator("tbody tr").all()) {
+					await expect(row.getByRole("cell")).toHaveCount(3);
+				}
 				await expectNoHorizontalScroll(page);
 				await expectAccessible(page);
 				await capturePreviewScreenshots(page, testInfo, `${name}-${locale}-${direction}-${theme}`, [390]);
