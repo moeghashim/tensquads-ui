@@ -67,7 +67,6 @@ function StreamedCombobox({ props }: { props: z.infer<typeof comboboxProps> }) {
 			Combobox,
 			{
 				name,
-				items: options,
 				announcement: locale === "ar" ? arabicListAnnouncement : undefined,
 				value: field.value || null,
 				onValueChange: (next) => field.onValueChange(typeof next === "string" ? next : ""),

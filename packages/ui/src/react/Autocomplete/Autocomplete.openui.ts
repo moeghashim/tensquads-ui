@@ -40,7 +40,6 @@ export const AutocompleteOpenUI = defineComponent({
 				Autocomplete,
 				{
 					name,
-					items: suggestions,
 					announcement: locale === "ar" ? arabicListAnnouncement : undefined,
 					value: field.value,
 					onValueChange: (next: string) => field.onValueChange(next),

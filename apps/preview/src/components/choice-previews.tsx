@@ -277,7 +277,7 @@ export function ComboboxPreview({ locale, stream }: { locale: Locale; stream: st
 		<div className="gallery component-preview">
 			<section className="component-list" aria-label={ar ? "حالات قائمة البحث والاختيار" : "Combobox states"}>
 				<div className="ts-combobox-field">
-					<Combobox announcement={ar ? arabicListAnnouncement : undefined} items={cities} defaultValue="riyadh">
+					<Combobox announcement={ar ? arabicListAnnouncement : undefined} defaultValue="riyadh">
 						<ComboboxLabel>{ar ? "مدينة الشحن" : "Destination city"}</ComboboxLabel>
 						<div className="ts-combobox-control">
 							<SearchIcon />
@@ -302,7 +302,6 @@ export function ComboboxPreview({ locale, stream }: { locale: Locale; stream: st
 				<div className="ts-combobox-field">
 					<Combobox
 						announcement={ar ? arabicListAnnouncement : undefined}
-						items={cities}
 						defaultValue="riyadh"
 						disabled
 					>
@@ -333,7 +332,6 @@ export function AutocompletePreview({ locale, stream }: { locale: Locale; stream
 				<div className="ts-autocomplete-field">
 					<Autocomplete
 						announcement={ar ? arabicListAnnouncement : undefined}
-						items={products}
 						defaultValue={products[0]}
 					>
 						<AutocompleteLabel>{ar ? "رمز المنتج أو اسمه" : "Product SKU or title"}</AutocompleteLabel>
@@ -358,7 +356,6 @@ export function AutocompletePreview({ locale, stream }: { locale: Locale; stream
 				<div className="ts-autocomplete-field">
 					<Autocomplete
 						announcement={ar ? arabicListAnnouncement : undefined}
-						items={products}
 						defaultValue={products[0]}
 						disabled
 					>

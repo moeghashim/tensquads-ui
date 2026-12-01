@@ -88,7 +88,10 @@ for (const state of states) {
 		});
 		const input = region.getByRole("combobox").nth(0);
 		await capturePreviewScreenshots(page, testInfo, `combobox-${suffix}`);
+		await input.fill("zzzz");
+		await expect(region.getByRole("option")).toHaveCount(0);
 		await input.fill(state.locale === "ar" ? "جدة" : "Jed");
+		await expect(region.getByRole("option")).toHaveCount(1);
 		await expect(input).toHaveAttribute("aria-expanded", "true");
 		await page.keyboard.press("ArrowDown");
 		await page.keyboard.press("Enter");
@@ -106,7 +109,10 @@ for (const state of states) {
 		});
 		const input = region.getByRole("combobox").nth(0);
 		await capturePreviewScreenshots(page, testInfo, `autocomplete-${suffix}`);
-		await input.fill(state.locale === "ar" ? "كتان" : "Linen");
+		await input.fill("zzzz");
+		await expect(region.getByRole("option")).toHaveCount(0);
+		await input.fill(state.locale === "ar" ? "رملي" : "sand");
+		await expect(region.getByRole("option")).toHaveCount(1);
 		await expect(input).toHaveAttribute("aria-expanded", "true");
 		await page.keyboard.press("Escape");
 		await expect(input).toHaveAttribute("aria-expanded", "false");
@@ -160,4 +166,25 @@ for (const state of states) {
 		await expectNoHorizontalScroll(page);
 		await expectAccessible(page);
 	});
+}
+
+for (const locale of ["en", "ar"] as const) {
+	for (const component of ["Combobox", "Autocomplete"]) {
+		test(`streamed ${component} hides unmatched options (${locale})`, async ({ page }) => {
+			await openPreview(
+				page,
+				{ locale, direction: locale === "ar" ? "rtl" : "ltr", theme: "light" },
+				`/components/${component}`,
+			);
+			const fixture = page.getByRole("region", {
+				name: locale === "ar" ? "عينة OpenUI" : "OpenUI fixture",
+			});
+			const input = fixture.getByRole("combobox");
+			await input.fill("zzzz");
+			await expect(fixture.getByRole("option")).toHaveCount(0);
+			const match = component === "Combobox" ? { en: "Jed", ar: "جدة" } : { en: "sand", ar: "رملي" };
+			await input.fill(match[locale]);
+			await expect(fixture.getByRole("option")).toHaveCount(1);
+		});
+	}
 }

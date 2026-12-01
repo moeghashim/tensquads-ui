@@ -5,8 +5,8 @@ import { RadioOpenUI } from "../react/Radio/Radio.openui.js";
 import { RatingOpenUI } from "../react/Rating/Rating.openui.js";
 import { SelectOpenUI } from "../react/Select/Select.openui.js";
 import { SliderOpenUI } from "../react/Slider/Slider.openui.js";
-import { TensquadsRenderer } from "./TensquadsRenderer.js";
 import { arabicListAnnouncement } from "./list-announcement.js";
+import { TensquadsRenderer } from "./TensquadsRenderer.js";
 
 Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
 Object.defineProperty(Element.prototype, "getAnimations", { configurable: true, value: () => [] });
