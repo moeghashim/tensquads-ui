@@ -81,7 +81,7 @@ Template: [App shell](https://tensquads-ui-preview.mohanadgh.workers.dev/templat
 | Content max width | None. The panel fills the space beside the navigation. The dashboard demo and template frames fill the shared site wrapper. | `styles.css` |
 | Mobile | Below 960 px the Sidebar becomes a 56 px bar (measured) with a menu button that opens a sheet. Below 47.5rem the content panel loses its corners. | `sidebar.css`, `styles.css` |
 
-The Sidebar component does not use `--ts-side-nav-width` (210 px) or `--ts-side-nav-collapsed`. Use the Sidebar component; do not set its width.
+The Sidebar component does not use `--ts-side-nav-width` or `--ts-side-nav-collapsed`. See `design/tokens.json` for their values. Use the Sidebar component; do not set its width.
 
 ### Side navigation (Sidebar)
 
