@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormName, useIsStreaming, useTriggerAction } from "@openuidev/react-lang";
+import { useFormName, useGetFieldValue, useIsStreaming, useTriggerAction } from "@openuidev/react-lang";
 import { createElement, useContext, useRef, useState } from "react";
 import { z } from "zod/v4";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
@@ -23,6 +23,7 @@ function AlertBannerOpenUIView({ props }: { props: z.infer<typeof alertBannerPro
 	const onAction = useContext(ActionHandlerContext);
 	const triggerAction = useTriggerAction();
 	const formName = useFormName();
+	const getFieldValue = useGetFieldValue();
 	const isStreaming = useIsStreaming();
 	const [open, setOpen] = useState(true);
 	const pendingRef = useRef(false);
@@ -58,7 +59,7 @@ function AlertBannerOpenUIView({ props }: { props: z.infer<typeof alertBannerPro
 				params: {},
 				humanFriendlyMessage: locale === "ar" ? "إغلاق" : "Dismiss",
 				formName: formName ?? "AlertBanner",
-				formState: {},
+				formState: formName ? { [formName]: getFieldValue(undefined, formName) } : {},
 			};
 			try {
 				const result = onAction?.(event);

@@ -1,9 +1,12 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
+import type { ChatTurn } from "../../schemas/index.js";
 import { Button } from "../Button/Button.js";
+import { useChat } from "../Chat/useChat.js";
+import { ChatReply } from "../ChatReply/ChatReply.js";
 import { AlertBanner } from "./AlertBanner.js";
 
 afterEach(cleanup);
@@ -99,16 +102,17 @@ describe("AlertBanner", () => {
 		expect(screen.queryByRole("status")).not.toBeInTheDocument();
 	});
 
-	it("preserves the enclosing form name for both actions", () => {
+	it("preserves the enclosing form name and current values for both actions", () => {
 		const onAction = vi.fn();
 		render(
 			<TensquadsRenderer
 				stream={
-					'root = Form("Stock", [AlertBanner("warning", "Low stock", null, "Restock", true)], "Save", {type: "Save"})'
+					'root = Form("Stock", [Input("Quantity", "", "6"), AlertBanner("warning", "Low stock", null, "Restock", true)], "Save", {type: "Save"})'
 				}
 				onAction={onAction}
 			/>,
 		);
+		fireEvent.input(screen.getByRole("textbox", { name: "Quantity" }), { target: { value: "12" } });
 		fireEvent.click(screen.getByRole("button", { name: "Restock" }));
 		fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
 		expect(onAction).toHaveBeenNthCalledWith(
@@ -117,6 +121,7 @@ describe("AlertBanner", () => {
 				type: "AlertBannerAction",
 				params: { label: "Restock" },
 				formName: "Stock",
+				formState: { Stock: { Quantity: { value: "12", componentType: "Input" } } },
 			}),
 		);
 		expect(onAction).toHaveBeenNthCalledWith(
@@ -124,8 +129,62 @@ describe("AlertBanner", () => {
 			expect.objectContaining({
 				type: "AlertBannerDismiss",
 				formName: "Stock",
+				formState: { Stock: { Quantity: { value: "12", componentType: "Input" } } },
 			}),
 		);
+	});
+
+	it.each(["en", "ar"] as const)("sends edited form values through chat dismissal in %s", async (locale) => {
+		let allow = false;
+		const requests: ChatTurn[][] = [];
+		const transport = vi.fn(async function* (request: { turns: ChatTurn[] }) {
+			requests.push(request.turns);
+			yield "Saved";
+		});
+		const onAction = vi.fn(() => allow);
+		const dismissLabel = locale === "ar" ? "إغلاق" : "Dismiss";
+		function Example() {
+			const chat = useChat({ endpoint: "/chat", locale, transport, onAction });
+			return (
+				<div dir={locale === "ar" ? "rtl" : "ltr"}>
+					<ChatReply
+						reply={
+							'```openui\nroot = Form("Stock", [Input("Quantity", "", "6"), AlertBanner("warning", "Low stock", null, null, true)], "Save", {type: "Save"})\n```'
+						}
+						locale={locale}
+						isStreaming={chat.busy}
+						locked={(id) => chat.locked.has(id)}
+						onAction={(event, id) => chat.act(event, id)}
+					/>
+				</div>
+			);
+		}
+		render(<Example />);
+		const input = screen.getByRole("textbox", { name: "Quantity" });
+		fireEvent.input(input, { target: { value: "12" } });
+		fireEvent.click(screen.getByRole("button", { name: dismissLabel }));
+		await waitFor(() => expect(screen.getByRole("button", { name: dismissLabel })).toBeEnabled());
+		expect(requests).toEqual([]);
+		expect(screen.getByRole("status")).toBeInTheDocument();
+		allow = true;
+		fireEvent.input(input, { target: { value: "24" } });
+		fireEvent.click(screen.getByRole("button", { name: dismissLabel }));
+		await waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument());
+		expect(requests).toEqual([
+			[
+				{
+					role: "action",
+					action: {
+						name: "AlertBannerDismiss",
+						source: "Stock",
+						summary: dismissLabel,
+						values: { Stock: { Quantity: { value: "24", componentType: "Input" } } },
+					},
+				},
+			],
+		]);
+		expect(input).toHaveValue("24");
+		expect(input).toBeDisabled();
 	});
 
 	it("honours host acceptance, veto, and rejection for streamed AlertBannerDismiss", async () => {
