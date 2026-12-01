@@ -1,0 +1,1 @@
+root = Tabs("Catalog sections", [{ value: "overview", label: "Overview", content: "24 active SKUs in Tableware, updated today." }, { value: "fulfillment", label: "Fulfillment", content: "Orders before 17:00 ship same day in Riyadh." }, { value: "returns", label: "Returns", content: "Unused items can be returned within 30 days." }], "overview")
