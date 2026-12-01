@@ -1,0 +1,20 @@
+[
+  {
+    "role": "action",
+    "action": {
+      "name": "ship",
+      "source": "AgentRun",
+      "values": {
+        "agent": "kyoto",
+        "title": "Verification output",
+        "state": "done",
+        "action": "ship"
+      },
+      "summary": "Ship"
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "Action recorded by local transport."
+  }
+]

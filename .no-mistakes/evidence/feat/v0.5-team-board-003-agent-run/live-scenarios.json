@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Preview pause, resume, complete steps, ship, secondary action and retry",
+    "result": "pass"
+  },
+  {
+    "name": "Real React Chat plain output, custom attribution, Arabic attribution, and ChatStep embedded run",
+    "result": "pass"
+  },
+  {
+    "name": "Streaming and explicit disabled actions reject clicks; completed OpenUI emits structured action",
+    "result": "pass"
+  },
+  {
+    "name": "Chat action veto leaves run available; accepting sends one action turn and locks sibling buttons against replay",
+    "result": "pass"
+  },
+  {
+    "name": "Reduced motion stops working indicator, preserves completion marks, and keyboard focus remains visible on mobile RTL",
+    "result": "pass"
+  }
+]
