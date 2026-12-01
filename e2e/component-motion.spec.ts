@@ -82,6 +82,9 @@ test.describe("existing components under reduced motion", () => {
 		page,
 	}) => {
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/Menu");
+		const initiallyOpenTrigger = page.locator('[data-slot="menu-trigger"].ts-button--soft');
+		await initiallyOpenTrigger.click();
+		await expect(initiallyOpenTrigger).toHaveAttribute("aria-expanded", "false");
 		await page.locator('[data-slot="menu-trigger"]').first().click();
 		const menu = page.getByRole("menu").first();
 		await expect(menu).toBeVisible();
@@ -151,10 +154,10 @@ test.describe("existing components under reduced motion", () => {
 			};
 		});
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/SegmentedControl");
-		const group = page.locator('[data-slot="segmented-control"]').first();
+		const group = page.locator('main [data-slot="segmented-control"]').first();
 		const radios = group.getByRole("radio");
-		await radios.nth(1).click();
-		await expect(radios.nth(1)).toBeChecked();
+		await radios.nth(0).click();
+		await expect(radios.nth(0)).toBeChecked();
 		const recorded = await page.evaluate(() => (window as unknown as { layoutFrames: string[] }).layoutFrames);
 		expect(recorded).not.toContain("flip");
 	});

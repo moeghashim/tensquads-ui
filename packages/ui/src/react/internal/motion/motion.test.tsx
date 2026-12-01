@@ -210,18 +210,17 @@ describe("component motion recipes", () => {
 			return { top: 100 + index * 40 + (translations.get(this) ?? 0) } as DOMRect;
 		});
 		const animate = vi.fn(function (this: HTMLElement, frames: Keyframe[]) {
-			const element = this;
 			const transform = frames[0]?.transform;
 			if (typeof transform === "string") {
-				translations.set(element, Number.parseFloat(transform.slice("translateY(".length)));
+				translations.set(this, Number.parseFloat(transform.slice("translateY(".length)));
 			}
 			const finished = new Promise<void>((resolve) => {
 				finishers.push(() => {
-					translations.delete(element);
+					translations.delete(this);
 					resolve();
 				});
 			});
-			return { cancel: () => translations.delete(element), finished } as unknown as Animation;
+			return { cancel: () => translations.delete(this), finished } as unknown as Animation;
 		});
 		const rowsA = [
 			{ id: "r1", cells: { name: "Alpha" } },
