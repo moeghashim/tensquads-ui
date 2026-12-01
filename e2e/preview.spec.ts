@@ -1,5 +1,6 @@
+import { existsSync, readdirSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { catalogGroups, reactOnlyComponents } from "../apps/preview/src/catalog-groups";
+import { reactOnlyComponents } from "../apps/preview/src/catalog-groups";
 import {
 	capturePreviewScreenshots,
 	expectAccessible,
@@ -9,7 +10,12 @@ import {
 	type PreviewState,
 } from "./helpers/preview";
 
-const catalogComponentCount = Object.values(catalogGroups).flat().length;
+const componentDocsRoot = new URL("../packages/ui/src/react/", import.meta.url);
+const documentedComponents = readdirSync(componentDocsRoot, { withFileTypes: true })
+	.filter((entry) => entry.isDirectory() && existsSync(new URL(`${entry.name}/${entry.name}.md`, componentDocsRoot)))
+	.map((entry) => (entry.name === "OwnerMessage" ? "OwnerMessageView" : entry.name))
+	.sort();
+const catalogComponentCount = documentedComponents.length;
 const reactOnlyComponentCount = reactOnlyComponents.length;
 
 const states: PreviewState[] = [
@@ -216,6 +222,7 @@ test("catalog filters and links without interactive specimens", async ({ page })
 	const filter = page.getByRole("searchbox", { name: "Filter components" });
 	const cards = page.locator(".component-card");
 	await expect(cards).toHaveCount(catalogComponentCount);
+	expect((await cards.locator(".component-card__meta strong").allTextContents()).sort()).toEqual(documentedComponents);
 	await expect(page.getByRole("link", { name: /^DateRangePicker / })).toBeVisible();
 	await page.getByRole("radio", { name: "React only" }).click();
 	await expect(cards).toHaveCount(reactOnlyComponentCount);
@@ -249,6 +256,7 @@ for (const state of states) {
 		}).toPass({ timeout: 10_000 });
 		await filter.clear();
 		await expect(page.locator(".component-card")).toHaveCount(catalogComponentCount);
+		expect((await page.locator(".component-card__meta strong").allTextContents()).sort()).toEqual(documentedComponents);
 		const rail = page.getByRole("navigation", { name: state.locale === "ar" ? "الفئات" : "Categories" });
 		for (const id of ["actions", "forms", "feedback", "data", "chat", "app", "workflow"]) {
 			const link = rail.locator(`a[href="#${id}"]`);

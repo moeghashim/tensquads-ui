@@ -196,50 +196,6 @@
 	font-size: var(--ts-text-xs-font-size);
 }
 
-.template-board__mention-menu {
-	display: grid;
-	gap: var(--ts-space-0-5);
-	inline-size: min(19rem, 100%);
-	padding: var(--ts-space-1-5);
-	border: 1px solid var(--ts-border-subtle);
-	border-radius: var(--ts-radius-xl);
-	background: var(--ts-surface-elevated);
-	box-shadow: var(--ts-shadow-overlay), var(--ts-shadow-hairline);
-}
-
-.template-board__mention-head {
-	padding: var(--ts-space-1) var(--ts-space-2);
-	color: var(--ts-text-secondary);
-	font-size: var(--ts-text-xs-font-size);
-	font-weight: 500;
-}
-
-.template-board__mention-item {
-	all: unset;
-	box-sizing: border-box;
-	display: flex;
-	align-items: center;
-	gap: var(--ts-space-2-5);
-	inline-size: 100%;
-	padding: var(--ts-space-1-5) var(--ts-space-2);
-	border-radius: var(--ts-radius-md);
-	color: var(--ts-text);
-	font-size: var(--ts-text-sm-font-size);
-	cursor: pointer;
-	transition: background-color var(--ts-duration-basic) var(--ts-ease-basic);
-}
-
-.template-board__mention-item:hover,
-.template-board__mention-item.is-active {
-	background: var(--ts-ghost-hover);
-	color: var(--ts-text-emphasis);
-}
-
-.template-board__mention-item:focus-visible {
-	outline: 2px solid var(--ts-ring);
-	outline-offset: 2px;
-}
-
 .template-board__mention-name {
 	font-weight: 500;
 	color: var(--ts-text-emphasis);
@@ -332,8 +288,3 @@
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.template-board__mention-item {
-		transition: none;
-	}
-}

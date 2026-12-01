@@ -251,10 +251,14 @@ test("team board supports keyboard @mentions, run actions with toast, and RunWat
 	const composer = page.getByRole("textbox", { name: "Message the team or @mention a squadmate" });
 	await composer.click();
 	await composer.fill("Check courier cutoff with @Pi");
-	const listbox = page.getByRole("listbox", { name: "Mention" });
-	await expect(listbox).toBeVisible();
-	await composer.press("Enter");
-	await expect(listbox).toHaveCount(0);
+	const menu = page.getByRole("menu", { name: "Mention" });
+	await expect(menu).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(menu).toHaveCount(0);
+	await page.getByRole("button", { name: "Mention a member" }).click();
+	await expect(menu).toBeVisible();
+	await menu.getByRole("menuitem", { name: "Pisa", exact: true }).press("Enter");
+	await expect(menu).toHaveCount(0);
 	await expect(composer).toHaveValue("Check courier cutoff with @Pisa ");
 	await page.getByRole("button", { name: "Send message" }).click();
 	await expect(page.getByText("Check courier cutoff with")).toBeVisible();

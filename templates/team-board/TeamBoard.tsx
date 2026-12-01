@@ -20,6 +20,10 @@ import {
 	DialogClose,
 	DialogContent,
 	DialogTitle,
+	Menu,
+	MenuContent,
+	MenuItem,
+	MenuTrigger,
 	PageHeader,
 	RunWaterfall,
 	type RunWaterfallAction,
@@ -42,7 +46,7 @@ import {
 	ToastRegion,
 } from "@tensquads/ui/react";
 import type { AgentSlug, AgentState, Locale } from "@tensquads/ui/schemas";
-import { type KeyboardEvent, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { AppShell, type AppShellProps, appShellCopy } from "../app-shell/AppShell";
 
 export type TeamBoardMember = {
@@ -252,11 +256,8 @@ const boardCopy = {
 		composerPlaceholder: "Message the team or @mention a squadmate",
 		sendLabel: "Send message",
 		now: "Just now",
-		undo: "Undo",
 		shippedTitle: "Dispatch confirmation shipped",
 		shippedBody: "Sent to customer for order #1044.",
-		undoneTitle: "Shipment undone",
-		undoneBody: "Confirmation moved back to draft.",
 		pausedTitle: "Run paused",
 		resumedTitle: "Run resumed",
 		retriedTitle: "Run retried",
@@ -300,11 +301,8 @@ const boardCopy = {
 		composerPlaceholder: "اكتب للفريق أو أشر إلى أحد أعضاء الفريق بـ @",
 		sendLabel: "إرسال الرسالة",
 		now: "الآن",
-		undo: "تراجع",
 		shippedTitle: "تم إرسال تأكيد الشحن",
 		shippedBody: "أُرسل إلى العميل للطلب #1044.",
-		undoneTitle: "تم التراجع عن الإرسال",
-		undoneBody: "أُعيدت رسالة التأكيد إلى المسودة.",
 		pausedTitle: "تم إيقاف المهمة مؤقتًا",
 		resumedTitle: "استؤنفت المهمة",
 		retriedTitle: "أُعيد تشغيل المهمة",
@@ -973,13 +971,19 @@ export function createTeamBoardSampleData(locale: Locale): {
 	return { members, messages, runs, jobs };
 }
 
-function renderMessageText(text: string) {
-	const parts = text.split(/(@[\p{L}\p{N}_-]+|#[0-9]+|SKU-[0-9]+)/gu);
+function mentionPattern(members: readonly TeamBoardMember[]) {
+	const names = members.map((member) => member.name).sort((a, b) => b.length - a.length);
+	const alternatives = names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+	return `(?<!\\S)@(?:${alternatives || "(?!)"})(?![\\p{L}\\p{N}_-])`;
+}
+
+function renderMessageText(text: string, members: readonly TeamBoardMember[]) {
+	const parts = text.split(new RegExp(`(${mentionPattern(members)}|#[0-9]+|SKU-[0-9]+)`, "gu"));
 	let offset = 0;
 	return parts.map((part) => {
 		const start = offset;
 		offset += part.length;
-		if (part.startsWith("@")) {
+		if (members.some((member) => part === `@${member.name}`)) {
 			return (
 				<span key={`${start}-${part}`} className="template-board__mention">
 					{part}
@@ -997,9 +1001,13 @@ function renderMessageText(text: string) {
 	});
 }
 
-function extractMentionQuery(value: string): string | null {
-	const match = value.match(/(?:^|\s)@([\p{L}\p{N}_-]*)$/u);
-	return match ? (match[1] ?? "") : null;
+function extractMentionQuery(value: string, members: readonly TeamBoardMember[], locale: Locale): string | null {
+	const match = value.match(/(?:^|\s)@([^@\n]*[^\s@]|)$/u);
+	const query = match?.[1];
+	return query !== undefined &&
+		members.some((member) => member.name.toLocaleLowerCase(locale).includes(query.toLocaleLowerCase(locale)))
+		? query
+		: null;
 }
 
 export function TeamBoard({
@@ -1022,7 +1030,6 @@ export function TeamBoard({
 }: TeamBoardProps) {
 	const t = boardCopy[locale];
 	const shell = appShellCopy[locale];
-	const uid = useId();
 	const desktop = useSyncExternalStore(subscribeToDesktop, getDesktop, getServerDesktop);
 	const [toaster] = useState(() => createToaster({ duration: 6000 }));
 	const sample = useMemo(() => createTeamBoardSampleData(locale), [locale]);
@@ -1035,6 +1042,7 @@ export function TeamBoard({
 	const messages = propMessages ?? localMessages;
 	const runs = propRuns ?? localRuns;
 	const jobs = propJobs ?? localJobs;
+	const sampleMode = !propMembers && !propMessages && !propRuns && !propJobs;
 
 	const [mobileTab, setMobileTab] = useState<"thread" | "work">("thread");
 	const [selectedRunId, setSelectedRunId] = useState<string>(runs[0]?.id ?? "");
@@ -1042,8 +1050,7 @@ export function TeamBoard({
 	const timelineTriggerRef = useRef<HTMLElement | null>(null);
 
 	const [draft, setDraft] = useState("");
-	const [mentionForced, setMentionForced] = useState(false);
-	const [mentionIndex, setMentionIndex] = useState(0);
+	const [mentionOpen, setMentionOpen] = useState(false);
 	const [replyTarget, setReplyTarget] = useState<TeamBoardMessage | null>(null);
 
 	const runsById = useMemo(() => new Map(runs.map((run) => [run.id, run])), [runs]);
@@ -1059,50 +1066,27 @@ export function TeamBoard({
 		runs.filter((run) => run.state === "working").length + jobs.filter((job) => job.state === "working").length;
 	const liveWorkCount = jobs.length + paneRuns.length;
 
-	const mentionQuery = extractMentionQuery(draft);
-	const mentionOpen = mentionForced || mentionQuery !== null;
+	const mentionQuery = extractMentionQuery(draft, members, locale);
 	const filteredMentions = useMemo(() => {
 		const term = (mentionQuery ?? "").trim().toLocaleLowerCase(locale);
 		if (!term) return members;
-		return members.filter(
-			(member) =>
-				member.name.toLocaleLowerCase(locale).includes(term) ||
-				member.role.toLocaleLowerCase(locale).includes(term),
-		);
+		return members.filter((member) => member.name.toLocaleLowerCase(locale).includes(term));
 	}, [members, mentionQuery, locale]);
-	const safeMentionIndex = filteredMentions.length > 0 ? mentionIndex % filteredMentions.length : 0;
-
 	function selectMention(member: TeamBoardMember) {
 		const next =
 			mentionQuery !== null
-				? draft.replace(/(^|\s)@[\p{L}\p{N}_-]*$/u, `$1@${member.name} `)
+				? `${draft.slice(0, draft.length - mentionQuery.length - 1)}@${member.name} `
 				: `${draft}${draft && !draft.endsWith(" ") ? " " : ""}@${member.name} `;
 		setDraft(next);
-		setMentionForced(false);
-		setMentionIndex(0);
+		setMentionOpen(false);
 		onMention?.(member);
 	}
 
-	function handleComposerKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
-		if (!mentionOpen || filteredMentions.length === 0) return;
-		if (event.key === "ArrowDown") {
-			event.preventDefault();
-			setMentionIndex((index) => (index + 1) % filteredMentions.length);
-		} else if (event.key === "ArrowUp") {
-			event.preventDefault();
-			setMentionIndex((index) => (index - 1 + filteredMentions.length) % filteredMentions.length);
-		} else if (event.key === "Enter" && !event.shiftKey) {
-			event.preventDefault();
-			const picked = filteredMentions[safeMentionIndex];
-			if (picked) selectMention(picked);
-		} else if (event.key === "Escape") {
-			event.preventDefault();
-			setMentionForced(false);
-		}
-	}
-
 	function handleSend(text: string) {
-		const mentions = Array.from(text.matchAll(/@([\p{L}\p{N}_-]+)/gu), (match) => match[1] ?? "").filter(Boolean);
+		const mentionedNames = new Set(
+			Array.from(text.matchAll(new RegExp(mentionPattern(members), "gu")), (match) => match[0].slice(1)),
+		);
+		const mentions = members.filter((member) => mentionedNames.has(member.name)).map((member) => member.id);
 		if (replyTarget) {
 			onReply?.(replyTarget.id, text);
 		}
@@ -1128,7 +1112,7 @@ export function TeamBoard({
 			setLocalMessages((prev) => [...prev, nextMessage]);
 		}
 		setDraft("");
-		setMentionForced(false);
+		setMentionOpen(false);
 		setReplyTarget(null);
 	}
 
@@ -1158,16 +1142,11 @@ export function TeamBoard({
 
 	function handleRunAction(run: TeamBoardRun, event: AgentRunActionEvent) {
 		onRunAction?.(run.id, event);
+		if (!sampleMode) return;
 		const actionName = event.name.toLowerCase();
 		if (actionName === "ship") {
 			toaster.success(t.shippedTitle, {
 				description: t.shippedBody,
-				action: {
-					label: t.undo,
-					onAction: () => {
-						toaster.info(t.undoneTitle, { description: t.undoneBody });
-					},
-				},
 			});
 			return;
 		}
@@ -1175,29 +1154,27 @@ export function TeamBoard({
 			toaster.info(t.draftOpened, { description: t.draftBody });
 			return;
 		}
-		if (!propRuns) {
-			setLocalRuns((prev) =>
-				prev.map((item) => {
-					if (item.id !== run.id) return item;
-					if (actionName === "pause") {
-						return {
-							...item,
-							state: "paused",
-							action: { name: "resume", label: locale === "ar" ? "متابعة" : "Resume", icon: "play" },
-						};
-					}
-					if (actionName === "resume" || actionName === "retry") {
-						return {
-							...item,
-							state: "working",
-							error: undefined,
-							action: { name: "pause", label: locale === "ar" ? "إيقاف مؤقت" : "Pause", icon: "pause" },
-						};
-					}
-					return item;
-				}),
-			);
-		}
+		setLocalRuns((prev) =>
+			prev.map((item) => {
+				if (item.id !== run.id) return item;
+				if (actionName === "pause") {
+					return {
+						...item,
+						state: "paused",
+						action: { name: "resume", label: locale === "ar" ? "متابعة" : "Resume", icon: "play" },
+					};
+				}
+				if (actionName === "resume" || actionName === "retry") {
+					return {
+						...item,
+						state: "working",
+						error: undefined,
+						action: { name: "pause", label: locale === "ar" ? "إيقاف مؤقت" : "Pause", icon: "pause" },
+					};
+				}
+				return item;
+			}),
+		);
 		if (actionName === "pause") toaster.warning(t.pausedTitle, { description: run.title });
 		if (actionName === "resume") toaster.info(t.resumedTitle, { description: run.title });
 		if (actionName === "retry") toaster.info(t.retriedTitle, { description: run.title });
@@ -1205,17 +1182,16 @@ export function TeamBoard({
 
 	function handleJobAction(job: TeamBoardJob, action: RunWaterfallAction, payload?: { stepId?: string }) {
 		onJobAction?.(job.id, action, payload);
-		if (!propJobs) {
-			setLocalJobs((prev) =>
-				prev.map((item) => {
-					if (item.id !== job.id) return item;
-					if (action === "pause") return { ...item, state: "paused" };
-					if (action === "resume" || action === "retry" || action === "retry-step")
-						return { ...item, state: "working" };
-					return item;
-				}),
-			);
-		}
+		if (!sampleMode) return;
+		setLocalJobs((prev) =>
+			prev.map((item) => {
+				if (item.id !== job.id) return item;
+				if (action === "pause") return { ...item, state: "paused" };
+				if (action === "resume" || action === "retry" || action === "retry-step")
+					return { ...item, state: "working" };
+				return item;
+			}),
+		);
 		if (action === "pause") toaster.warning(t.jobPaused, { description: job.title });
 		if (action === "resume") toaster.info(t.jobResumed, { description: job.title });
 		if (action === "retry" || action === "retry-step") toaster.info(t.jobRetried, { description: job.title });
@@ -1243,7 +1219,6 @@ export function TeamBoard({
 
 	const showThread = desktop || mobileTab === "thread";
 	const showWork = desktop || mobileTab === "work";
-	const mentionListId = `${uid}-mentions`;
 
 	return (
 		<AppShell
@@ -1314,7 +1289,7 @@ export function TeamBoard({
 							size="sm"
 							onClick={() => {
 								onBoardRules?.();
-								toaster.info(t.rulesTitle, { description: t.rulesBody });
+								if (sampleMode) toaster.info(t.rulesTitle, { description: t.rulesBody });
 							}}
 						>
 							<span className="template-board__ico" aria-hidden="true">
@@ -1433,7 +1408,7 @@ export function TeamBoard({
 													<strong>{message.replyTo.author}:</strong> {message.replyTo.excerpt}
 												</p>
 											)}
-											<p className="template-board__msg-text">{renderMessageText(message.text)}</p>
+											<p className="template-board__msg-text">{renderMessageText(message.text, members)}</p>
 											{actionsRow}
 										</ChatAssistantMessage>
 									);
@@ -1461,7 +1436,7 @@ export function TeamBoard({
 													<strong>{message.replyTo.author}:</strong> {message.replyTo.excerpt}
 												</p>
 											)}
-											<p className="template-board__msg-text">{renderMessageText(message.text)}</p>
+											<p className="template-board__msg-text">{renderMessageText(message.text, members)}</p>
 											{actionsRow}
 										</div>
 									</article>
@@ -1487,84 +1462,51 @@ export function TeamBoard({
 								</div>
 							)}
 
-							{mentionOpen && filteredMentions.length > 0 && (
-								<div
-									id={mentionListId}
-									className="template-board__mention-menu"
-									role="listbox"
-									aria-label={t.mention}
-								>
-									<div className="template-board__mention-head">{t.mention}</div>
-									{filteredMentions.map((member, index) => {
-										const active = index === safeMentionIndex;
-										return (
-											<button
-												key={member.id}
-												id={`${mentionListId}-${member.id}`}
-												type="button"
-												role="option"
-												aria-selected={active}
-												className={`template-board__mention-item${active ? " is-active" : ""}`}
-												onMouseDown={(event) => event.preventDefault()}
-												onClick={() => selectMention(member)}
-											>
-												<Avatar
-													initials={member.initials}
-													squadmate={member.squadmate}
-													state={member.state}
-													alt={member.name}
-													size="sm"
-													presence={member.presence}
-													locale={locale}
-												/>
-												<strong className="template-board__mention-name">{member.name}</strong>
-												<span className="template-board__mention-meta">{member.role}</span>
-											</button>
-										);
-									})}
-								</div>
-							)}
-
 							<ChatComposer
 								className="template-board__composer"
 								locale={locale}
 								value={draft}
 								onValueChange={(value) => {
 									setDraft(value);
-									if (extractMentionQuery(value) === null) setMentionForced(false);
-									setMentionIndex(0);
+									setMentionOpen(extractMentionQuery(value, members, locale) !== null);
 								}}
 								onSend={handleSend}
 								placeholder={t.composerPlaceholder}
 								sendLabel={t.sendLabel}
 								attach={
-									<Button
-										type="button"
-										variant="ghost"
-										size="sm"
-										iconOnly
-										aria-label={t.mentionButton}
-										aria-expanded={mentionOpen}
-										aria-controls={mentionOpen ? mentionListId : undefined}
-										onClick={() => {
-											setMentionForced((open) => !open);
-											setMentionIndex(0);
+									<Menu
+										open={mentionOpen}
+										onOpenChange={setMentionOpen}
+										onAction={(id) => {
+											const member = members.find((item) => item.id === id);
+											if (member) selectMention(member);
 										}}
 									>
-										<span className="template-board__ico" aria-hidden="true">
-											<BoardIcon name="at" />
-										</span>
-									</Button>
+										<MenuTrigger variant="ghost" aria-label={t.mentionButton}>
+											<span className="template-board__ico" aria-hidden="true">
+												<BoardIcon name="at" />
+											</span>
+										</MenuTrigger>
+										<MenuContent side="top" align="start" aria-label={t.mention}>
+											{filteredMentions.map((member) => (
+												<MenuItem key={member.id} value={member.id} aria-label={member.name}>
+													<Avatar
+														initials={member.initials}
+														squadmate={member.squadmate}
+														state={member.state}
+														alt={member.name}
+														size="sm"
+														presence={member.presence}
+														locale={locale}
+													/>
+													<strong className="template-board__mention-name">{member.name}</strong>
+													<span className="template-board__mention-meta">{member.role}</span>
+												</MenuItem>
+											))}
+										</MenuContent>
+									</Menu>
 								}
-								textareaProps={{
-									"aria-label": t.composerPlaceholder,
-									"aria-controls": mentionOpen ? mentionListId : undefined,
-									"aria-activedescendant":
-										mentionOpen && filteredMentions[safeMentionIndex]
-											? `${mentionListId}-${filteredMentions[safeMentionIndex].id}`
-											: undefined,
-									onKeyDown: handleComposerKeyDown,
-								}}
+								textareaProps={{ "aria-label": t.composerPlaceholder }}
 							/>
 						</div>
 					</Chat>
