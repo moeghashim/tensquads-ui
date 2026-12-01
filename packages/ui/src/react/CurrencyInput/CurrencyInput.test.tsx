@@ -42,6 +42,41 @@ describe("CurrencyInput", () => {
 		expect(input.value).toBe("٣٠٠٫٢٥");
 	});
 
+	describe.each(["en", "ar"] as const)("one-sided SAR fraction overrides in %s", (locale) => {
+		it.each([
+			{ format: { maximumFractionDigits: 0 }, en: ["1,251", "2,501"], ar: ["١٬٢٥١", "٢٬٥٠١"] },
+			{ format: { minimumFractionDigits: 3 }, en: ["1,250.500", "2,500.750"], ar: ["١٬٢٥٠٫٥٠٠", "٢٬٥٠٠٫٧٥٠"] },
+		])("formats initial, controlled, and committed amounts with $format", ({ format, en, ar }) => {
+			const expected = locale === "ar" ? ar : en;
+			const view = render(
+				<div dir={locale === "ar" ? "rtl" : "ltr"}>
+					<CurrencyInput
+						aria-label="Amount"
+						currency="SAR"
+						locale={locale}
+						format={format}
+						defaultValue={1250.5}
+					/>
+				</div>,
+			);
+			const input = view.getByRole("textbox", { name: "Amount" });
+			expect(input).toHaveValue(expected[0]);
+			fireEvent.change(input, { target: { value: locale === "ar" ? "٢٥٠٠٫٧٥" : "2500.75" } });
+			fireEvent.blur(input);
+			expect(input).toHaveValue(expected[1]);
+			view.unmount();
+
+			const controlled = render(
+				<CurrencyInput aria-label="Amount" currency="SAR" locale={locale} format={format} value={1250.5} />,
+			);
+			expect(controlled.getByRole("textbox")).toHaveValue(expected[0]);
+			controlled.rerender(
+				<CurrencyInput aria-label="Amount" currency="SAR" locale={locale} format={format} value={2500.75} />,
+			);
+			expect(controlled.getByRole("textbox")).toHaveValue(expected[1]);
+		});
+	});
+
 	it("supports keyboard stepping, invalid, and disabled states", () => {
 		const onValueChange = vi.fn();
 		const { getByRole, rerender } = render(

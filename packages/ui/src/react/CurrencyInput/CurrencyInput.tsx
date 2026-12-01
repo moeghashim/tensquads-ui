@@ -64,9 +64,11 @@ export function CurrencyInput({
 	const unit = currencyUnit(currency, locale);
 	const resolvedFormat: Intl.NumberFormatOptions = {
 		style: "decimal",
-		minimumFractionDigits: digits,
-		maximumFractionDigits: digits,
 		...format,
+		minimumFractionDigits:
+			format?.minimumFractionDigits ?? Math.min(digits, format?.maximumFractionDigits ?? digits),
+		maximumFractionDigits:
+			format?.maximumFractionDigits ?? Math.max(digits, format?.minimumFractionDigits ?? digits),
 	};
 
 	return (
