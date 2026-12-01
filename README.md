@@ -250,3 +250,12 @@ Tooltip artifacts use `tooltip-<locale>-<direction>-<theme>-<side>-<width>.png`.
 - `mise exec -- npm run dev` starts the site locally.
 
 See [PLAN.md](PLAN.md) for architecture and decisions.
+
+## Credits
+
+tensquads-ui builds on these projects:
+
+- [UI SDK](https://github.com/vercel-labs/ui) (`@ui-sdk/core`, `@ui-sdk/react`): component behavior, accessibility, the agent bridge and the UI SDK skill.
+- Agent-UI, the tensquads design system (`moeghashim/tensquads-design-system`): tokens, component specs, icons and the squadmates. `design/` is synced from it.
+- [OpenUI](https://github.com/thesysdev/openui) (`@openuidev/react-lang`): the language agents use to stream components.
+- [UI Stacks](https://github.com/nazmijavier/uistacks) (MIT): ideas for our motion recipes and for many of the components we add (PLAN.md D36, D38). We rebuild each idea to our own rules and copy no code. Components that take a UI Stacks idea say so in their docs.
