@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createToaster, toast, ToastRegion } from "./Toast.js";
+import { createToaster, ToastRegion, toast } from "./Toast.js";
 
 afterEach(cleanup);
 
