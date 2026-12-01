@@ -55,4 +55,58 @@ describe("BranchSwitcher", () => {
 		expect(wrapper).toHaveAttribute("data-direction", "prev");
 		expect(wrapper).toHaveTextContent("Draft 2");
 	});
+
+	it.each(["ltr", "rtl"])("keeps keyboard focus across both boundaries in %s", (direction) => {
+		const { getByRole, getByText } = render(
+			<BranchSwitcher defaultValue={2} total={3} style={{ direction }} />,
+		);
+		const previous = getByRole("button", { name: "Previous version" });
+		const next = getByRole("button", { name: "Next version" });
+		const forward = direction === "rtl" ? "ArrowLeft" : "ArrowRight";
+		const backward = direction === "rtl" ? "ArrowRight" : "ArrowLeft";
+		next.focus();
+		fireEvent.keyDown(next, { key: forward });
+		expect(getByText("3 of 3")).toBeInTheDocument();
+		expect(next).toBeDisabled();
+		expect(previous).toHaveFocus();
+		fireEvent.keyDown(previous, { key: backward });
+		expect(getByText("2 of 3")).toBeInTheDocument();
+		fireEvent.keyDown(previous, { key: backward });
+		expect(getByText("1 of 3")).toBeInTheDocument();
+		expect(previous).toBeDisabled();
+		expect(next).toHaveFocus();
+		fireEvent.keyDown(next, { key: forward });
+		expect(getByText("2 of 3")).toBeInTheDocument();
+	});
+
+	it.each(["Previous version", "Next version"])("moves focus after clicking %s at its boundary", (name) => {
+		const { getByRole } = render(<BranchSwitcher defaultValue={2} total={3} />);
+		const button = getByRole("button", { name });
+		const other = getByRole("button", { name: name === "Next version" ? "Previous version" : "Next version" });
+		button.focus();
+		fireEvent.click(button);
+		expect(button).toBeDisabled();
+		expect(other).toHaveFocus();
+	});
+
+	it("preserves focus for controlled value and total changes without stealing outside focus", () => {
+		const { getByRole, rerender } = render(<BranchSwitcher value={2} total={3} />);
+		const previous = getByRole("button", { name: "Previous version" });
+		const next = getByRole("button", { name: "Next version" });
+		next.focus();
+		rerender(<BranchSwitcher value={3} total={3} />);
+		expect(previous).toHaveFocus();
+		rerender(<BranchSwitcher value={1} total={3} />);
+		expect(next).toHaveFocus();
+		rerender(<BranchSwitcher value={2} total={3} />);
+		rerender(<BranchSwitcher value={2} total={2} />);
+		expect(previous).toHaveFocus();
+		rerender(<BranchSwitcher value={2} total={1} />);
+		rerender(<BranchSwitcher value={2} total={3} />);
+		expect(next).not.toHaveFocus();
+		next.focus();
+		next.blur();
+		rerender(<BranchSwitcher value={3} total={3} />);
+		expect(previous).not.toHaveFocus();
+	});
 });

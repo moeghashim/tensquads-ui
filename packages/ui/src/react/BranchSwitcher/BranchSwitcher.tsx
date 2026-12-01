@@ -1,6 +1,6 @@
 import { Button as UiButton } from "@ui-sdk/react/button";
 import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 
 export type BranchDirection = "prev" | "next";
@@ -82,6 +82,20 @@ export function BranchSwitcher({
 	const safeTotal = Math.max(1, Math.floor(total));
 	const [uncontrolledValue, setUncontrolledValue] = useState(() => clamp(defaultValue, safeTotal));
 	const current = clamp(controlledValue ?? uncontrolledValue, safeTotal);
+	const previousButton = useRef<HTMLButtonElement>(null);
+	const nextButton = useRef<HTMLButtonElement>(null);
+	const focusedButton = useRef<HTMLButtonElement | null>(null);
+
+	useLayoutEffect(() => {
+		const focused = focusedButton.current;
+		if (!focused?.disabled) return;
+		focusedButton.current = null;
+		const document = focused.ownerDocument;
+		if (document.activeElement !== focused && document.activeElement !== document.body) return;
+		const available = focused === previousButton.current ? nextButton.current : previousButton.current;
+		if (available && !available.disabled) available.focus();
+	});
+
 	const ar = locale === "ar";
 	const copy = {
 		group: labels?.group ?? (ar ? "نسخ الرد" : "Reply versions"),
@@ -123,12 +137,19 @@ export function BranchSwitcher({
 			onKeyDown={handleKeyDown}
 		>
 			<UiButton
+				ref={previousButton}
 				type="button"
 				disabled={disabled || current <= 1}
 				aria-label={copy.previous}
 				data-slot="branch-prev"
 				className="ts-branch-switcher__btn ts-motion-press"
 				onClick={() => step("prev")}
+				onFocus={(event) => {
+					focusedButton.current = event.currentTarget;
+				}}
+				onBlur={(event) => {
+					if (!event.currentTarget.disabled) focusedButton.current = null;
+				}}
 			>
 				<ChevronPrev />
 			</UiButton>
@@ -136,12 +157,19 @@ export function BranchSwitcher({
 				{copy.count}
 			</span>
 			<UiButton
+				ref={nextButton}
 				type="button"
 				disabled={disabled || current >= safeTotal}
 				aria-label={copy.next}
 				data-slot="branch-next"
 				className="ts-branch-switcher__btn ts-motion-press"
 				onClick={() => step("next")}
+				onFocus={(event) => {
+					focusedButton.current = event.currentTarget;
+				}}
+				onBlur={(event) => {
+					if (!event.currentTarget.disabled) focusedButton.current = null;
+				}}
 			>
 				<ChevronNext />
 			</UiButton>

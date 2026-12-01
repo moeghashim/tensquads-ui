@@ -118,17 +118,21 @@ for (const locale of ["en", "ar"] as const) {
 
 		await expect(async () => {
 			if (await nextBtn.isEnabled()) {
-				await nextBtn.click();
+				await nextBtn.focus();
+				await page.keyboard.press(ar ? "ArrowLeft" : "ArrowRight");
 			}
 			await expect(interactive).toContainText(ar ? "٣ من ٣" : "3 of 3", { timeout: 750 });
 		}).toPass({ timeout: 5_000 });
 		await expect(nextBtn).toBeDisabled();
+		await expect(prevBtn).toBeFocused();
 
-		await prevBtn.focus();
 		await page.keyboard.press(ar ? "ArrowRight" : "ArrowLeft");
 		await expect(interactive).toContainText(ar ? "٢ من ٣" : "2 of 3");
 		await page.keyboard.press(ar ? "ArrowRight" : "ArrowLeft");
 		await expect(interactive).toContainText(ar ? "١ من ٣" : "1 of 3");
 		await expect(prevBtn).toBeDisabled();
+		await expect(nextBtn).toBeFocused();
+		await page.keyboard.press(ar ? "ArrowLeft" : "ArrowRight");
+		await expect(interactive).toContainText(ar ? "٢ من ٣" : "2 of 3");
 	});
 }
