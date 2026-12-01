@@ -21,6 +21,22 @@ export const catalogGroups = {
 
 export type ComponentName = (typeof catalogGroups)[keyof typeof catalogGroups][number];
 
+export const reactOnlyComponents = [
+	"Canvas",
+	"Chat",
+	"ChatReply",
+	"CommandPalette",
+	"Inspector",
+	"MiniMap",
+	"Node",
+	"OwnerMessageView",
+	"Palette",
+	"Sidebar",
+	"ThemeToggle",
+	"Toast",
+	"Toolbar",
+] as const satisfies readonly ComponentName[];
+
 export function componentDocumentName(name: string) {
 	return name === "OwnerMessageView" ? "OwnerMessage" : name;
 }

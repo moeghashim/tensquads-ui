@@ -9,6 +9,7 @@ const templates = [
 	["list-detail", "ListDetail.tsx", "Orders", "الطلبات"],
 	["settings", "Settings.tsx", "Rules", "القواعد"],
 	["chat", "ChatPage.tsx", "Petra", "بترا"],
+	["team-board", "TeamBoard.tsx", "Team board", "لوحة الفريق"],
 ] as const;
 
 for (const [name, file, english, arabic] of templates) {
@@ -31,7 +32,27 @@ for (const [name, file, english, arabic] of templates) {
 						.poll(() => scroll.evaluate(({ scrollWidth, clientWidth }) => scrollWidth - clientWidth))
 						.toBe(0);
 				}
+				const waitForTimeline = async () => {
+					if (name !== "team-board") return;
+					await expect
+						.poll(() =>
+							page
+								.locator('[data-slot="timeline-item"]')
+								.evaluateAll(
+									(items) =>
+										items.length > 0 &&
+										items.every(
+											(item) =>
+												Number(getComputedStyle(item).opacity) === 1 &&
+												item.getAnimations().every((animation) => animation.playState === "finished"),
+										),
+								),
+						)
+						.toBe(true);
+				};
+				await waitForTimeline();
 				await capturePreviewScreenshots(page, testInfo, `template-${name}-${locale}-${theme}`);
+				await waitForTimeline();
 				await expectAccessible(page);
 				await expectNoHorizontalScroll(page);
 				await expectAccessible(page);
@@ -212,4 +233,66 @@ for (const [locale, direction, orderNumber, title] of [
 			await expect(row).toBeFocused();
 		});
 	}
+}
+
+test("team board supports keyboard @mentions, run actions with toast, and RunWaterfall steps", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/team-board");
+
+	// Presence dots on every avatar in AvatarStack
+	const stackAvatars = page.locator(".template-board__presence [data-slot='avatar']");
+	await expect(stackAvatars).toHaveCount(4);
+	await expect(page.locator(".template-board__presence [data-slot='avatar'] [data-presence]")).toHaveCount(4);
+
+	// Attribution pill in thread
+	await expect(page.locator("[data-slot='message-attribution']").first()).toHaveText("via Moe");
+
+	// Keyboard @mention composer
+	const composer = page.getByRole("textbox", { name: "Message the team or @mention a squadmate" });
+	await composer.click();
+	await composer.fill("Check courier cutoff with @Pi");
+	const listbox = page.getByRole("listbox", { name: "Mention" });
+	await expect(listbox).toBeVisible();
+	await composer.press("Enter");
+	await expect(listbox).toHaveCount(0);
+	await expect(composer).toHaveValue("Check courier cutoff with @Pisa ");
+	await page.getByRole("button", { name: "Send message" }).click();
+	await expect(page.getByText("Check courier cutoff with")).toBeVisible();
+
+	// AgentRun action shows Toast
+	await page.getByRole("button", { name: "Ship" }).click();
+	await expect(page.getByText("Dispatch confirmation shipped")).toBeVisible();
+
+	// Live work pane RunWaterfall keyboard step selection and Escape dismissal
+	const waterfall = page.getByRole("treegrid", { name: "Research the Riyadh home-goods market" });
+	await expect(waterfall).toBeVisible();
+	const firstStep = waterfall.getByRole("row").nth(1);
+	await firstStep.focus();
+	await firstStep.press("Enter");
+	await expect(page.getByRole("dialog", { name: "Step details" })).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(page.getByRole("dialog", { name: "Step details" })).toHaveCount(0);
+});
+
+for (const [locale, direction, workTab, timelineLabel] of [
+	["en", "ltr", /Live work/, /Timeline: Reconcile Mada settlement batch/],
+	["ar", "rtl", /العمل الجاري/, /الخط الزمني: مطابقة دفعة تسوية مدى/],
+] as const) {
+	test(`team board opens run timeline bottom sheet on phones in ${locale}`, async ({ page }, testInfo) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await openPreview(page, { locale, direction, theme: "light" }, "/templates/team-board");
+		await page.getByRole("radio", { name: workTab }).click();
+		const trigger = page.getByRole("button", { name: timelineLabel });
+		await expect(trigger).toBeVisible();
+		await trigger.click();
+		const sheet = page.getByRole("dialog");
+		await expect(sheet).toBeVisible();
+		await expect(sheet).toHaveCSS("inset-block-end", "0px");
+		await capturePreviewScreenshots(page, testInfo, `template-team-board-sheet-${locale}-light`, [390]);
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page);
+		await page.keyboard.press("Escape");
+		await expect(sheet).toHaveCount(0);
+		await expect(trigger).toBeFocused();
+	});
 }

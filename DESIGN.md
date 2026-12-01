@@ -265,6 +265,25 @@ Template: [Workflow builder demo](https://tensquads-ui-preview.mohanadgh.workers
 
 Panels float over the canvas. They never push it. At 71rem and below the inspector becomes a sheet (measured, `nodes-builder.css`).
 
+### 4.7 Team board
+
+Reference: `apps/preview/.impeccable/mocks/team-board/` and `apps/preview/.impeccable/mocks/run-waterfall/`.
+Template: [Team board](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/team-board)
+
+```
+| Sidebar | PageHeader (title, AvatarStack with presence, action) |
+|         | Thread (Chat, messages, AgentRun, @mention) | Live work (RunWaterfall, Timeline) |
+```
+
+| Region | Component | Spacing |
+|---|---|---|
+| Header | `PageHeader` with `AvatarStack` (presence dot on every avatar) and a `soft` `Button` | `--ts-space-6` after |
+| Thread | `Chat` with `ChatLog`, `Avatar`, `ChatAssistantMessage` (`invokedBy` attribution and inline `AgentRun`), and `ChatComposer` with an `@mention` listbox | grid gap `--ts-space-4` to the live work pane |
+| Live work pane | `Card` holding `RunWaterfall` for long background jobs and compact `AgentRun` cards for runs needing attention, plus a `Card` holding `Timeline` | `--ts-space-4` between cards |
+| Notices | `ToastRegion` for run actions (ship, pause, resume, retry) with optional Undo | — |
+
+At 1024 px and above, the thread and the live work pane sit side by side (`minmax(0, 1fr) minmax(20rem, 25rem)`). Below 1024 px, a `SegmentedControl` switches between `Thread` and `Live work`, and tapping a run's timeline action opens its `Timeline` in a bottom-sheet `Dialog`. Only one squadmate animates at a time (section 6).
+
 ---
 
 ## 5. Type, spacing, colour, radius, shadow, motion
