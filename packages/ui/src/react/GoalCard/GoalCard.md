@@ -8,10 +8,10 @@
 | `mark` | `ReactNode` | Optional custom mark that replaces the default `Squadmate` artwork. |
 | `goal` | `string` | Goal title. |
 | `due` | `string` | Optional due date text shown beside the agent name. |
-| `subGoals` | `readonly GoalCardSubGoal[]` | Sub-goals with `id`, `label`, and `progress` (`0` to `1`). Progress determines state: `0` is `"todo"`, `1` is `"done"`, and values between `0` and `1` are `"active"`. Overall progress displays the rounded average of all sub-goals. The goal is complete only when every sub-goal is done. |
-| `nextStep` | `GoalCardNextStep \| string \| null` | Optional next action step. When omitted and overall progress is 100%, the card renders a completion footer. |
+| `subGoals` | `readonly GoalCardSubGoal[]` | Sub-goals with `id`, `label`, and `progress` (`0` to `1`). Progress determines state: `0` is `"todo"`, `1` is `"done"`, and values between `0` and `1` are `"active"`. Overall progress displays the rounded average of all sub-goals. The goal is complete only when there is at least one sub-goal and every sub-goal is done; rounding to 100% does not complete it. |
+| `nextStep` | `GoalCardNextStep \| string \| null` | Optional next action step, as a string or an object with `label` and optional `id`. When omitted or null and the goal is complete, the card renders a completion footer. |
 | `blockers` | `readonly GoalCardBlocker[]` | Active blockers with `id`, `title`, optional `detail`, and optional `actionLabel`. |
-| `completedText` | `string` | Optional footer message shown when the goal is 100% complete with no next step. |
+| `completedText` | `string` | Optional message for the completion footer described under `nextStep`. |
 | `locale` | `"en" \| "ar"` | Locale for default labels, numerals, and Squadmate name. Defaults to `"en"`. |
 | `labels` | `Partial<GoalCardLabels>` | Overrides for default text labels. |
 | `disabled` | `boolean` | Disables interactive buttons. |
@@ -48,11 +48,13 @@ import { GoalCard } from "@tensquads/ui/react";
 
 ## Accessibility and RTL
 
-The progress ring wraps UI SDK `Meter` (`role="meter"`) with localized value text such as `"61% done, 2 of 4 sub-goals"`. Active sub-goal bars wrap UI SDK `Progress` (`role="progressbar"`). The ring stroke uses primary ink while in progress and switches to `--ts-success-solid` at 100%. All spacing and alignment use logical CSS properties and mirror automatically in RTL.
+The progress ring wraps UI SDK `Meter` (`role="meter"`) with localized value text such as `"61% done, 2 of 4 sub-goals"`. Active sub-goal bars wrap UI SDK `Progress` (`role="progressbar"`). The ring stroke uses primary ink while in progress and switches to `--ts-success-solid` when the goal is complete, as defined under `subGoals`. All spacing and alignment use logical CSS properties and mirror automatically in RTL.
 
 ## OpenUI
 
-The OpenUI definition accepts `agent`, `goal`, `subGoals`, and optional `due`, `nextStep`, `blockers`, `completedText`, `allowRun`, and `allowSkip`. Actions follow PLAN.md D23 and emit `GoalCardRunNow`, `GoalCardSkip`, and `GoalCardResolveBlocker` through `ActionHandlerContext`. Controls are disabled while streaming.
+The OpenUI definition accepts `agent`, `goal`, `subGoals`, and optional `due`, `nextStep`, `blockers`, `completedText`, `allowRun`, and `allowSkip`. It requires at least one sub-goal and accepts only a nonempty string for `nextStep`.
+
+Actions follow PLAN.md D23 and emit `GoalCardRunNow`, `GoalCardSkip`, and `GoalCardResolveBlocker` through `ActionHandlerContext`. Supply `TensquadsRenderer.onAction`, or `ChatReply.onAction` when rendering a mixed reply, to show action controls. Without a host handler, Run now, Skip, and blocker resolve controls are absent. With a handler, `allowRun` and `allowSkip` default to `true`; set either to `false` to hide its next-step action. Controls are disabled while streaming. Return the host acceptance result from the handler so a `false` result or rejection keeps a blocker visible, following the `onResolve` contract above.
 
 ## Motion
 
