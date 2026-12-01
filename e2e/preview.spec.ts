@@ -250,6 +250,8 @@ for (const state of states) {
 	test(`catalog group tabs switch groups by click and keyboard in ${state.locale} ${state.theme}`, async ({
 		page,
 	}) => {
+		const errors: string[] = [];
+		page.on("pageerror", (error) => errors.push(error.message));
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await openPreview(page, state, "/components");
 		await expect(page.locator(".catalog-rail")).toHaveCount(0);
@@ -286,6 +288,7 @@ for (const state of states) {
 		await page.keyboard.press("Home");
 		await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
 		await expect(page.locator(".component-card")).toHaveCount(36);
+		expect(errors).toEqual([]);
 	});
 
 	test(`catalog and foundations render in ${state.locale} ${state.theme}`, async ({ page }, testInfo) => {

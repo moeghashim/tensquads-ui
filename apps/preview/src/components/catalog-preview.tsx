@@ -10,6 +10,7 @@ import {
 	ChatAssistantMessage,
 	ChatReply,
 	ChatUserMessage,
+	Chip,
 	DataTable,
 	Distribution,
 	Form,
@@ -86,6 +87,8 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 	const copy = siteCopy[locale].designSystem;
 	const fixture = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`] ?? null;
 	switch (name) {
+		case "Chip":
+			return <Chip name="response_schema" icon="◇" render={<span />} />;
 		case "Button":
 			return (
 				<div className="catalog-sample-row">
