@@ -7,7 +7,7 @@ priority: high
 files: ["packages/ui/src/react/**/*.md", "scripts/**", "apps/preview/scripts/**", "llms.txt", "README.md"]
 ---
 
-Starts after the comps are approved and after v0.5-motion task 004 merges (both edit `X.md`).
+Moe approved the comps on 2026-12-01 (`apps/preview/.impeccable/mocks/site/`). Decisions: the hero version comes from the package version, not typed; the components index has no left sidebar (tabs and grid only); the home component wall keeps its framed container (no fade); the footer adds a Credits link. Starts after the comps are approved and after v0.5-motion task 004 merges (both edit `X.md`).
 
 ## Acceptance criteria
 - [ ] Every `X.md` uses the same headings: summary line, When to use, When not to use (names the better component), Props (a table), Keyboard and accessibility (a table), Motion, and Agent prompt. Content is kept, only restructured.
