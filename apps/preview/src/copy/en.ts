@@ -200,6 +200,7 @@ const en = {
 			Squadmate: "Show a squadmate and its state.",
 			Avatar: "Show a person or squadmate with optional presence.",
 			AvatarStack: "Show overlapping avatars with an overflow count.",
+			RunWaterfall: "Track a long background job across squadmates on a time axis.",
 			PageHeader: "Introduce a page and its actions.",
 			Sidebar: "Navigate among sections of an app.",
 			ThemeToggle: "Switch between light and dark.",

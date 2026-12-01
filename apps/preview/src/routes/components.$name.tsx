@@ -91,6 +91,7 @@ import { AgentRunPreview } from "../components/agent-run-preview";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
+import { RunWaterfallPreview } from "../components/run-waterfall-preview";
 import {
 	AvatarPreview,
 	AvatarStackPreview,
@@ -498,6 +499,7 @@ function ComponentExample() {
 	if (name === "Avatar") return <AvatarPreview locale={locale} stream={stream ?? null} />;
 	if (name === "AvatarStack") return <AvatarStackPreview locale={locale} stream={stream ?? null} />;
 	if (name === "Progress") return <ProgressPreview locale={locale} stream={stream ?? null} />;
+	if (name === "RunWaterfall") return <RunWaterfallPreview locale={locale} stream={stream ?? null} />;
 	if (name === "Timeline") return <TimelinePreview locale={locale} stream={stream ?? null} />;
 	if (name === "Toast") return <ToastPreview locale={locale} />;
 	if (name === "DateRangePicker") return <DateRangePreview locale={locale} stream={stream ?? null} />;

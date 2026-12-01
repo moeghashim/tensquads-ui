@@ -13,6 +13,7 @@ export const catalogGroups = {
 		"Squadmate",
 		"Avatar",
 		"AvatarStack",
+		"RunWaterfall",
 	],
 	app: ["PageHeader", "Sidebar", "ThemeToggle", "Toolbar", "CommandPalette"],
 	workflow: ["Node", "Canvas", "Palette", "Inspector", "MiniMap", "WorkflowCard"],

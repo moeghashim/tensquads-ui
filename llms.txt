@@ -1,6 +1,6 @@
 # tensquads UI component index
 
-@tensquads/ui is a React component library with 42 documented components. Live gallery: https://tensquads-ui-preview.mohanadgh.workers.dev/components. Install and setup: README.md. Agent skill: .agents/skills/tensquads-ui/SKILL.md.
+@tensquads/ui is a React component library with 43 documented components. Live gallery: https://tensquads-ui-preview.mohanadgh.workers.dev/components. Install and setup: README.md. Agent skill: .agents/skills/tensquads-ui/SKILL.md.
 
 ## Start here
 
@@ -39,6 +39,7 @@
 - [PageHeader](packages/ui/src/react/PageHeader/PageHeader.md): Import `PageHeader` and `PageHeaderProps` from `@tensquads/ui/react`. PageHeader begins a full-page view with a title, one subtitle line, optional actions at the inline end, and an optional metadata row. Keep the subtitle concise and name the counts the page describes. `headingLevel` defaults to `1`; use `2` when the header appears inside a nested preview or section.
 - [Palette](packages/ui/src/react/Palette/Palette.md): `Palette` lists workflow node kinds in named sections. Press a row to ask the host to insert that kind. It does not position itself. A host can float it at `page-gutter` from the inline start of the canvas, aligned at the top with the Inspector.
 - [Progress](packages/ui/src/react/Progress/Progress.md): Import `Progress`, `ProgressLabel`, `ProgressValue`, `ProgressTrack`, `ProgressIndicator`, and their prop types from `@tensquads/ui/react`. Progress wraps UI SDK's Progress parts (`@ui-sdk/react/progress`) to display determinate or indeterminate task progress.
+- [RunWaterfall](packages/ui/src/react/RunWaterfall/RunWaterfall.md): Import `RunWaterfall` from `@tensquads/ui/react`. `RunWaterfall` displays long background jobs as a time-axis waterfall with a header, summary tiles, one lane per squadmate, nested steps that fold and unfold, dashed running bars up to a host-driven `now` playhead, and a step detail panel.
 - [SegmentedControl](packages/ui/src/react/SegmentedControl/SegmentedControl.md): Import `SegmentedControl`, `SegmentedControlItem` and `SegmentedControlIndicator` from `@tensquads/ui/react`. They wrap UI SDK's public segmented-control parts from `@ui-sdk/react/segmented-control` and preserve their slots, render props, value callbacks and forwarded props.
 - [Sidebar](packages/ui/src/react/Sidebar/Sidebar.md): `Sidebar` is app navigation and has no OpenUI definition because navigation belongs to application chrome, not streamed content. Import `Sidebar`, `SidebarBrand`, `SidebarItem`, `SidebarSection`, `SidebarUser`, and `SidebarAgent` from `@tensquads/ui/react`.
 - [Squadmate](packages/ui/src/react/Squadmate/Squadmate.md): Import `Squadmate` and the `SquadmateProps` type from `@tensquads/ui/squadmates` or `@tensquads/ui/react`. The component renders an accessible agent image with optional state motion. It accepts an `agent` slug, an `AgentState`, a square pixel `size` (default `64`), and a `locale` for the accessible name (default `en`). The image is not interactive and is not in the tab order.

@@ -23,6 +23,7 @@ import {
 	PageHeader,
 	Palette,
 	Progress,
+	RunWaterfall,
 	Sidebar,
 	SidebarItem,
 	StatTile,
@@ -141,6 +142,35 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 			);
 		case "Progress":
 			return <Progress value={60} locale={locale} label={locale === "ar" ? "تجهيز الشحن" : "Dispatch"} />;
+		case "RunWaterfall":
+			return (
+				<RunWaterfall
+					title={locale === "ar" ? "بحث سوق الرياض" : "Riyadh market research"}
+					state="working"
+					scale={25}
+					ticks={[0, 10, 25]}
+					now={17.5}
+					locale={locale}
+					steps={[
+						{
+							id: "plan",
+							agent: "petra",
+							title: locale === "ar" ? "تخطيط النطاق" : "Plan scope",
+							start: 0,
+							duration: 4,
+							status: "done",
+						},
+						{
+							id: "draft",
+							agent: "kyoto",
+							title: locale === "ar" ? "خطة الإطلاق" : "Launch plan",
+							start: 10,
+							duration: 7.5,
+							status: "running",
+						},
+					]}
+				/>
+			);
 		case "Timeline":
 			return (
 				<Timeline aria-label={locale === "ar" ? "الخط الزمني" : "Timeline"}>

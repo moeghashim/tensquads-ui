@@ -184,6 +184,19 @@ export type {
 } from "./Progress/Progress.js";
 export { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "./Progress/Progress.js";
 export type {
+	RunWaterfallAction,
+	RunWaterfallOutput,
+	RunWaterfallOutputKind,
+	RunWaterfallProps,
+	RunWaterfallStat,
+	RunWaterfallState,
+	RunWaterfallStep,
+	RunWaterfallStepDetail,
+	RunWaterfallStepStatus,
+	RunWaterfallTimeUnit,
+} from "./RunWaterfall/RunWaterfall.js";
+export { RunWaterfall } from "./RunWaterfall/RunWaterfall.js";
+export type {
 	SegmentedControlIndicatorProps,
 	SegmentedControlItemProps,
 	SegmentedControlProps,

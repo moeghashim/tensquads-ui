@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 import { createTensquadsLibrary, getRegisteredComponents } from "../../packages/ui/src/openui";
 
 test("every component fixture parses and renders", async ({ page }) => {
+	test.slow();
 	for (const locale of ["en", "ar"] as const) {
 		for (const component of getRegisteredComponents()) {
 			const fixture = readFileSync(
@@ -165,6 +166,13 @@ test("every component fixture parses and renders", async ({ page }) => {
 						name: locale === "en" ? "Prepare express dispatch" : "تجهيز الشحن السريع",
 					}),
 				).toHaveAttribute("aria-valuenow", "60");
+			} else if (component.name === "RunWaterfall") {
+				await expect(
+					fixtureRegion.getByRole("treegrid", {
+						name:
+							locale === "en" ? "Research the Riyadh home-goods market" : "بحث سوق الأدوات المنزلية في الرياض",
+					}),
+				).toBeVisible();
 			} else if (component.name === "Timeline") {
 				await expect(
 					fixtureRegion.getByRole("list", {
