@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { type AgentSlug, AgentSlugSchema, type Locale } from "../../schemas/index.js";
 import type { PlatformApprovalRequest } from "../../schemas/platform.js";
 import { approvalDecisionCommand, formatMillionths } from "../../schemas/platform.js";
@@ -45,7 +45,9 @@ export function ApprovalCard({
 }: ApprovalCardProps) {
 	const [localDecision, setLocalDecision] = useState<"approve" | "reject">();
 	const [pending, setPending] = useState(false);
+	const initialDecision = useRef(decision);
 	const selected = decision ?? localDecision;
+	const animateOutcome = selected !== undefined && selected !== initialDecision.current;
 	const agent = AgentSlugSchema.safeParse(
 		squadmates && Object.hasOwn(squadmates, request.bot) ? squadmates[request.bot] : undefined,
 	);
@@ -120,7 +122,11 @@ export function ApprovalCard({
 			)}
 			<div className="ts-approval-card__footer">
 				{selected && (
-					<span className="ts-approval-card__outcome" data-decision={selected}>
+					<span
+						className="ts-approval-card__outcome ts-motion-mark"
+						data-decision={selected}
+						data-ts-play={animateOutcome ? "" : undefined}
+					>
 						<svg
 							aria-hidden="true"
 							viewBox="0 0 16 16"
@@ -130,7 +136,14 @@ export function ApprovalCard({
 							strokeLinecap="round"
 							strokeLinejoin="round"
 						>
-							{selected === "approve" ? <path d="m3 8 3 3 7-7" /> : <path d="m4 4 8 8m0-8-8 8" />}
+							{selected === "approve" ? (
+								<path data-ts-stroke="" pathLength={1} d="m3 8 3 3 7-7" />
+							) : (
+								<>
+									<path data-ts-stroke="" pathLength={1} d="m4 4 8 8" />
+									<path data-ts-stroke="" pathLength={1} d="m12 4-8 8" />
+								</>
+							)}
 						</svg>
 						{selected === "approve" ? labels.approved : labels.declined}
 					</span>

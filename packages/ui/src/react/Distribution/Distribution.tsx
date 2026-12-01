@@ -1,9 +1,12 @@
+import type { CSSProperties } from "react";
 import type { Locale } from "../../schemas/index.js";
+import { useRevealOnce } from "../internal/motion/useRevealOnce.js";
 
 export type DistributionPart = { label: string; value: number };
 export type DistributionProps = { parts: DistributionPart[]; label?: string; locale?: Locale };
 
 export function Distribution({ parts, label, locale = "en" }: DistributionProps) {
+	const { ref, pending, visible } = useRevealOnce<HTMLDivElement>();
 	const sorted = [...parts].sort((a, b) => b.value - a.value);
 	const folded =
 		sorted.length > 6
@@ -22,13 +25,15 @@ export function Distribution({ parts, label, locale = "en" }: DistributionProps)
 				{label ?? (locale === "ar" ? "التوزيع" : "Distribution")}:{" "}
 				{folded.map(({ label: name, value }) => `${name}, ${value}`).join("; ")}
 			</p>
-			<div className="ts-distribution__bar" aria-hidden="true">
+			<div ref={ref} className="ts-distribution__bar" aria-hidden="true">
 				{folded.map((part, index) => (
 					<span
 						key={part.label}
 						title={`${part.label}: ${part.value}`}
-						className={`ts-distribution__segment ts-distribution__segment--${Math.min(5, 5 - index)}`}
-						style={{ flexGrow: (part.value / (total || 1)) * 100 }}
+						className={`ts-distribution__segment ts-distribution__segment--${Math.min(5, 5 - index)} ts-motion-reveal ts-motion-reveal--inline`}
+						data-ts-pending={pending ? "" : undefined}
+						data-ts-play={visible ? "" : undefined}
+						style={{ flexGrow: (part.value / (total || 1)) * 100, "--motion-order": index } as CSSProperties}
 					/>
 				))}
 			</div>

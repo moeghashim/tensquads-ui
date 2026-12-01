@@ -46,4 +46,19 @@
 	[data-slot="button"].ts-button--danger:active:not([data-disabled]) { filter: brightness(0.84); }
 	[data-slot="button"].ts-button[data-disabled] { color: var(--ts-text-disabled); background: var(--ts-alpha-05); border-color: transparent; cursor: not-allowed; }
 	[data-slot="button"].ts-button:focus-visible { outline: 2px solid var(--ts-ring); outline-offset: 2px; }
+	.ts-button__swap { min-inline-size: 0; }
+	.ts-button__content { display: inline-flex; min-inline-size: 0; align-items: center; justify-content: center; gap: var(--ts-space-1); }
+	.ts-button__spinner {
+		box-sizing: border-box;
+		inline-size: var(--ts-icon-xs);
+		block-size: var(--ts-icon-xs);
+		border: 1.5px solid color-mix(in srgb, currentColor 25%, transparent);
+		border-inline-start-color: currentColor;
+		border-radius: var(--ts-radius-full);
+	}
+	.ts-button__spinner[data-ts-off] { scale: var(--motion-icon-scale, 0.5); }
+	[data-slot="button"].ts-button:has([data-show="pending"]) .ts-button__content { opacity: 1; pointer-events: auto; }
+	[data-slot="button"].ts-button:has([data-show="pending"]) .ts-button__spinner { display: none; }
+	[data-slot="button"].ts-button:not([data-pending]) [data-show="pending"],
+	[data-slot="button"].ts-button[data-pending] [data-show="idle"] { display: none; }
 }

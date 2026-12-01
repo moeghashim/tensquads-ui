@@ -1,6 +1,7 @@
 import { createFileRoute, useRouterState } from "@tanstack/react-router";
 import { Button } from "@tensquads/ui/react";
 import { useState } from "react";
+import { Icon } from "../../../../packages/ui/src/icons/Icon";
 import { siteCopy } from "../copy";
 import {
 	installExample,
@@ -140,12 +141,31 @@ function CopyableCode({
 		}
 	};
 
+	const before = copied ? "" : undefined;
+	const after = copied ? undefined : "";
+
 	return (
 		<div className="get-started-code">
 			<div className="get-started-code__header">
 				<span>{label}</span>
-				<Button variant="ghost" size="sm" onClick={() => void copyCode()}>
-					{copied ? copy.copied : copy.copy}
+				<Button
+					variant="ghost"
+					size="sm"
+					aria-label={copied ? copy.copied : copy.copy}
+					onClick={() => void copyCode()}
+				>
+					<span className="ts-motion-swap ts-motion-swap--icon" aria-hidden="true">
+						<span data-ts-off={before}>
+							<Icon name="copy" size={14} />
+						</span>
+						<span data-ts-off={after}>
+							<Icon name="check" size={14} />
+						</span>
+					</span>
+					<span className="ts-motion-swap" aria-hidden="true">
+						<span data-ts-off={before}>{copy.copy}</span>
+						<span data-ts-off={after}>{copy.copied}</span>
+					</span>
 				</Button>
 			</div>
 			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to scroll long code samples. */}

@@ -1,6 +1,7 @@
 import { type CSSProperties, useState } from "react";
 
 const alphabets = ["0123456789", "٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹"];
+const numericRun = /[0-9٠-٩۰-۹][0-9٠-٩۰-۹.,٬٫]*/g;
 
 function places(value: string) {
 	let place = 0;
@@ -17,51 +18,81 @@ function places(value: string) {
 		});
 }
 
+function hasDigits(value: string) {
+	return /[0-9٠-٩۰-۹]/.test(value);
+}
+
 export function RollingDigits({ value }: { value: string }) {
 	const [frame, setFrame] = useState({ value, previous: value });
 	if (frame.value !== value) setFrame({ value, previous: frame.value });
 
+	if (!hasDigits(value)) {
+		return <span className="ts-motion-rolling">{value}</span>;
+	}
+
 	const previous = new Map(places(frame.previous).map(({ key, glyph }) => [key, glyph]));
 	let stagger = 0;
-	const wheels = places(value)
+	const parts = places(value)
 		.map(({ key, glyph, alphabet }) => {
-			if (!alphabet) return <span key={key}>{glyph}</span>;
+			if (!alphabet) return { key, glyph, node: <span key={key}>{glyph}</span> };
 			const changed = previous.has(key) && previous.get(key) !== glyph;
-			return (
-				<span key={key} className="ts-motion-wheel">
-					<span
-						style={
-							{
-								"--motion-digit": alphabet.indexOf(glyph),
-								"--motion-order": changed ? stagger++ : 0,
-							} as CSSProperties
-						}
-					>
-						{Array.from(alphabet, (digit) => (
-							<span key={digit}>{digit}</span>
-						))}
+			return {
+				key,
+				glyph,
+				node: (
+					<span key={key} className="ts-motion-wheel">
+						<span
+							style={
+								{
+									"--motion-digit": alphabet.indexOf(glyph),
+									"--motion-order": changed ? stagger++ : 0,
+								} as CSSProperties
+							}
+						>
+							{Array.from(alphabet, (digit) => (
+								<span key={digit}>{digit}</span>
+							))}
+						</span>
 					</span>
-				</span>
-			);
+				),
+			};
 		})
 		.reverse();
 
+	const runs: Array<{ key: string; content: React.ReactNode }> = [];
+	let cursor = 0;
+	for (const match of value.matchAll(numericRun)) {
+		const start = match.index ?? 0;
+		const end = start + match[0].length;
+		if (start > cursor) {
+			runs.push({ key: `prefix-${cursor}`, content: value.slice(cursor, start) });
+		}
+		runs.push({
+			key: `num-${start}`,
+			content: (
+				<bdi className="ts-motion-number" dir="ltr">
+					{parts.slice(start, end).map((part) => part.node)}
+				</bdi>
+			),
+		});
+		cursor = end;
+	}
+	if (cursor < value.length) {
+		runs.push({ key: `suffix-${cursor}`, content: value.slice(cursor) });
+	}
+
 	return (
 		<span className="ts-motion-rolling">
-			<span className="ts-motion-sr-text" aria-live="polite" aria-atomic="true">
-				<bdi>{value}</bdi>
+			<span className="ts-motion-rolling-text" aria-live="polite" aria-atomic="true">
+				<bdi key={value} data-ts-play={frame.previous !== value ? "" : undefined}>
+					{value}
+				</bdi>
 			</span>
-			<bdi className="ts-motion-wheels" aria-hidden="true" dir="ltr">
-				{wheels}
-			</bdi>
-			<bdi
-				className="ts-motion-rolling-fade"
-				aria-hidden="true"
-				key={value}
-				data-ts-play={frame.previous !== value ? "" : undefined}
-			>
-				{value}
-			</bdi>
+			<span className="ts-motion-wheels" aria-hidden="true">
+				{runs.map((run) => (
+					<span key={run.key}>{run.content}</span>
+				))}
+			</span>
 		</span>
 	);
 }

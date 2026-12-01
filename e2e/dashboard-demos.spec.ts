@@ -49,7 +49,7 @@ for (const locale of ["en", "ar"] as const) {
 			"/dashboards/admin",
 		);
 		await page.getByRole("button", { name: locale === "ar" ? "صور الفرق" : "Squad images" }).click();
-		await expect(page.locator(".ts-stat-tile__value")).toHaveText(
+		await expect(page.locator(".ts-stat-tile__value [aria-live]")).toHaveText(
 			locale === "ar" ? ["٧", "١٢٧", "٨", "١٥", "٤"] : ["7", "127", "8", "15", "4"],
 		);
 		await expect(page.locator(".ts-stat-tile__footer")).toHaveText(

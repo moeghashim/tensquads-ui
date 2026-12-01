@@ -6,4 +6,6 @@ Use all required parts and include a `DialogTitle` in every dialog. Use a visibl
 
 The OpenUI definition accepts serializable `triggerLabel`, `title`, `description`, `body`, `cancelLabel`, `actionLabel`, and `destructive` props. Both actions dismiss the dialog. The OpenUI view loads its Dialog parts after mounting in the browser. It renders no server content or loading placeholder.
 
-The content uses `panel`, `panel-border`, `radius-2xl`, `shadow-overlay`, and panel title and description typography tokens. The backdrop uses `duration-exit` and `ease-exit` for opacity transitions. The content uses `duration-enter` and `ease-enter` for opacity and scale transitions. Reduced-motion preferences disable transitions. Layout uses logical properties and constrains the content to the viewport.
+The content uses `panel`, `panel-border`, `radius-2xl`, `shadow-overlay`, and panel title and description typography tokens. Layout uses logical properties and constrains the content to the viewport.
+
+Motion recipe: Enter and exit on `DialogBackdrop` and `DialogContent` (`--ts-duration-enter`, `--ts-ease-enter` on entry; `--ts-duration-exit`, `--ts-ease-exit` on exit). Reduced motion replaces scale with a fade. Motion recipes adapt ideas from UI Stacks.

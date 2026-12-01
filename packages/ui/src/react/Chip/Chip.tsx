@@ -12,8 +12,8 @@ export function Chip({ name, icon, className, ...props }: ChipProps) {
 			{...props}
 			className={
 				typeof className === "function"
-					? (state) => ["ts-chip", className(state)].filter(Boolean).join(" ")
-					: ["ts-chip", className].filter(Boolean).join(" ")
+					? (state) => ["ts-chip", "ts-motion-press", className(state)].filter(Boolean).join(" ")
+					: ["ts-chip", "ts-motion-press", className].filter(Boolean).join(" ")
 			}
 		>
 			<span className="ts-chip__icon" aria-hidden="true">
