@@ -1,3 +1,5 @@
+import { motionCopy } from "../motion-copy";
+
 const en = {
 	adminDemo: {
 		allImagesCount: "All images ({visible} of {total})",
@@ -108,7 +110,6 @@ const en = {
 		download: "Download",
 		summary: "Weekly summary",
 		report: "View report",
-		motionPreview: "Preview motion",
 		typeSample: "The squad is ready.",
 		fontFamilies: "Font families",
 		styles: "Type styles",
@@ -116,8 +117,6 @@ const en = {
 		lineHeight: "Line height",
 		weight: "Weight",
 		tracking: "Letter spacing",
-		easing: "Easing",
-		duration: "Duration",
 		signal: "Signal",
 		wordmark: "Wordmark",
 		appIcons: "App icons",
@@ -193,8 +192,13 @@ const en = {
 			ChatReply: "Render Markdown and inline OpenUI.",
 			ChatLauncher: "Open the assistant conversation.",
 			ApprovalCard: "Ask for approval or rejection.",
+			BranchSwitcher: "Switch between reply versions.",
+			Citation: "Link an inline number to a source popover.",
+			Feedback: "Rate a reply with an optional note.",
 			OwnerMessageView: "Show updates from the platform.",
 			Squadmate: "Show a squadmate and its state.",
+			StarterCards: "Offer starting prompts in an empty chat.",
+			Suggestions: "Show follow-up prompts above the composer.",
 			PageHeader: "Introduce a page and its actions.",
 			Sidebar: "Navigate among sections of an app.",
 			ThemeToggle: "Switch between light and dark.",
@@ -223,7 +227,7 @@ const en = {
 			spacing: { title: "Spacing", lead: "A spacing scale based on a 4 px unit." },
 			radius: { title: "Corner radius", lead: "Corner shapes for controls, panels and pills." },
 			shadow: { title: "Shadows", lead: "Elevation and rings for panels, menus and nodes." },
-			motion: { title: "Motion", lead: "Durations and easing curves for interface transitions." },
+			motion: { title: motionCopy.en.title, lead: motionCopy.en.lead },
 			logo: { title: "Logo", lead: "Download Signal, the wordmark and application icons." },
 			mascots: { title: "Mascots", lead: "Meet the squadmates and see their loop states." },
 		},

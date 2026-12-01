@@ -3,6 +3,7 @@ import {
 	Badge,
 	BarChart,
 	Bars,
+	BranchSwitcher,
 	Button,
 	Canvas,
 	Card,
@@ -12,6 +13,7 @@ import {
 	ChatUserMessage,
 	DataTable,
 	Distribution,
+	Feedback,
 	Form,
 	Input,
 	Inspector,
@@ -176,6 +178,10 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 					]}
 				/>
 			);
+		case "BranchSwitcher":
+			return <BranchSwitcher defaultValue={2} total={3} locale={locale} />;
+		case "Feedback":
+			return <Feedback defaultValue="up" locale={locale} />;
 		case "Form":
 			return (
 				<Form aria-label={copy.projects}>

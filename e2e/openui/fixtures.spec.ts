@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 import { createTensquadsLibrary, getRegisteredComponents } from "../../packages/ui/src/openui";
 
 test("every component fixture parses and renders", async ({ page }) => {
+	test.slow();
 	for (const locale of ["en", "ar"] as const) {
 		for (const component of getRegisteredComponents()) {
 			const fixture = readFileSync(
@@ -143,6 +144,22 @@ test("every component fixture parses and renders", async ({ page }) => {
 				await expect(
 					fixtureRegion.getByRole("button", {
 						name: locale === "en" ? /Ask Petra.*4 waiting/ : /اسأل بيترا.*٤ بانتظارك/,
+					}),
+				).toBeVisible();
+			} else if (component.name === "Citation") {
+				await expect(
+					fixtureRegion.getByRole("button", { name: locale === "en" ? "Source 1" : "المصدر ١" }),
+				).toBeVisible();
+			} else if (component.name === "Suggestions") {
+				await expect(
+					fixtureRegion.getByRole("button", {
+						name: locale === "en" ? "Draft the carrier claim" : "إعداد مطالبة الشحن",
+					}),
+				).toBeVisible();
+			} else if (component.name === "StarterCards") {
+				await expect(
+					fixtureRegion.getByRole("button", {
+						name: locale === "en" ? /Review this week's revenue/ : /مراجعة إيرادات الأسبوع/,
 					}),
 				).toBeVisible();
 			} else {

@@ -1,0 +1,46 @@
+@layer tensquads {
+	.ts-suggestions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--ts-space-2);
+		max-inline-size: 48rem;
+		inline-size: 100%;
+		margin-inline: auto;
+	}
+
+	.ts-suggestion {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: var(--ts-control-sm);
+		max-inline-size: 100%;
+		padding-block: var(--ts-space-1);
+		padding-inline: var(--ts-space-3);
+		border: 1px solid var(--ts-border-subtle);
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-surface-secondary);
+		color: var(--ts-text-emphasis);
+		font-family: var(--ts-button-sm-font-family);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-weight: 500;
+		text-align: start;
+		cursor: pointer;
+	}
+
+	.ts-suggestion:hover:not(:disabled) {
+		background: var(--ts-primary-soft);
+		border-color: var(--ts-border);
+	}
+
+	.ts-suggestion:disabled {
+		color: var(--ts-text-disabled);
+		cursor: not-allowed;
+		opacity: 0.65;
+	}
+
+	.ts-suggestion:focus-visible {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+}

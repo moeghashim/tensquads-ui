@@ -7,6 +7,8 @@ const registryOrder = [
 	"OwnerMessageView",
 	"Chat",
 	"ChatReply",
+	"Feedback",
+	"BranchSwitcher",
 	"Sidebar",
 	"ThemeToggle",
 	"Toolbar",
@@ -46,6 +48,11 @@ for (const locale of ["en", "ar"] as const) {
 					"Node",
 					"Menu",
 					"DateRangePicker",
+					"Citation",
+					"Feedback",
+					"Suggestions",
+					"StarterCards",
+					"BranchSwitcher",
 				].includes(name)
 			)
 				await expect(usage).toBeVisible();
@@ -70,13 +77,15 @@ for (const locale of ["en", "ar"] as const) {
 			if (name === "Chat") {
 				await expect(page.getByText(/hosts replies and inline OpenUI content/)).toBeVisible();
 			} else if (
+				name === "Feedback" ||
+				name === "BranchSwitcher" ||
 				name === "Node" ||
 				name === "Canvas" ||
 				name === "Palette" ||
 				name === "Inspector" ||
 				name === "MiniMap"
 			) {
-				await expect(page.getByText(/without an OpenUI definition/i)).toBeVisible();
+				await expect(page.getByText(/without an OpenUI definition/i).first()).toBeVisible();
 			} else if (name !== "Sidebar") {
 				await expect(page.locator(".fixture-source summary")).toHaveText(
 					locale === "ar" ? "عرض مصدر العينة" : "Show fixture source",

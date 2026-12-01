@@ -7,6 +7,14 @@ export type { BarChartKey, BarChartPoint, BarChartProps, BarChartSegment } from 
 export { BarChart } from "./BarChart/BarChart.js";
 export type { BarsProps, BarsRow } from "./Bars/Bars.js";
 export { Bars } from "./Bars/Bars.js";
+export type {
+	BranchChangeDetails,
+	BranchDirection,
+	BranchSwitcherContentProps,
+	BranchSwitcherLabels,
+	BranchSwitcherProps,
+} from "./BranchSwitcher/BranchSwitcher.js";
+export { BranchSwitcher, BranchSwitcherContent } from "./BranchSwitcher/BranchSwitcher.js";
 export type { ButtonProps, ButtonSize, ButtonVariant } from "./Button/Button.js";
 export { Button } from "./Button/Button.js";
 export type { CanvasConnection, CanvasHandle, CanvasProps, CanvasSelection, CanvasViewport } from "./Canvas/Canvas.js";
@@ -45,6 +53,8 @@ export type { ChatReplyProps } from "./ChatReply/ChatReply.js";
 export { ChatReply } from "./ChatReply/ChatReply.js";
 export type { ChipProps } from "./Chip/Chip.js";
 export { Chip } from "./Chip/Chip.js";
+export type { CitationListProps, CitationProps, CitationSource } from "./Citation/Citation.js";
+export { Citation, CitationList } from "./Citation/Citation.js";
 export type {
 	CommandPaletteGroup,
 	CommandPaletteItem,
@@ -78,6 +88,8 @@ export type { DistributionPart, DistributionProps } from "./Distribution/Distrib
 export { Distribution } from "./Distribution/Distribution.js";
 export type { EmptyStateProps } from "./EmptyState/EmptyState.js";
 export { EmptyState } from "./EmptyState/EmptyState.js";
+export type { FeedbackLabels, FeedbackProps, FeedbackValue } from "./Feedback/Feedback.js";
+export { Feedback } from "./Feedback/Feedback.js";
 export type {
 	FieldControlProps,
 	FieldDescriptionProps,
@@ -180,8 +192,12 @@ export {
 	squadmateCharacterName,
 	squadmateStateLabel,
 } from "./Squadmate/Squadmate.js";
+export type { StarterCardIconName, StarterCardItem, StarterCardsProps } from "./StarterCards/StarterCards.js";
+export { StarterCards } from "./StarterCards/StarterCards.js";
 export type { StatTileDelta, StatTileProps } from "./StatTile/StatTile.js";
 export { StatTile } from "./StatTile/StatTile.js";
+export type { SuggestionItem, SuggestionsProps } from "./Suggestions/Suggestions.js";
+export { Suggestions } from "./Suggestions/Suggestions.js";
 export type { SwitchProps, SwitchThumbProps } from "./Switch/Switch.js";
 export { Switch, SwitchThumb } from "./Switch/Switch.js";
 export type { ThemeToggleLabels, ThemeToggleProps } from "./ThemeToggle/ThemeToggle.js";

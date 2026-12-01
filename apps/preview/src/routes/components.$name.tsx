@@ -87,6 +87,13 @@ import { AGENT_ROLE_TO_SLUG, type AgentState } from "../../../../packages/ui/src
 import type { WorkflowGraph } from "../../../../packages/ui/src/schemas/workflow";
 import { AGENT_LOOP_STATES, SQUADMATES } from "../../../../packages/ui/src/squadmates";
 import { componentDocumentName } from "../catalog-groups";
+import {
+	BranchSwitcherPreview,
+	CitationPreview,
+	FeedbackPreview,
+	StarterCardsPreview,
+	SuggestionsPreview,
+} from "../components/chat-set-preview";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
@@ -109,6 +116,8 @@ const componentOrder = [
 	"OwnerMessageView",
 	"Chat",
 	"ChatReply",
+	"Feedback",
+	"BranchSwitcher",
 	"Sidebar",
 	"ThemeToggle",
 	"Toolbar",
@@ -486,6 +495,11 @@ function ComponentExample() {
 	const stream = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`];
 	if (name === "Node") return <NodePreview locale={locale} />;
 	if (name === "DateRangePicker") return <DateRangePreview locale={locale} stream={stream ?? null} />;
+	if (name === "Citation") return <CitationPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Feedback") return <FeedbackPreview locale={locale} />;
+	if (name === "Suggestions") return <SuggestionsPreview locale={locale} stream={stream ?? null} />;
+	if (name === "StarterCards") return <StarterCardsPreview locale={locale} stream={stream ?? null} />;
+	if (name === "BranchSwitcher") return <BranchSwitcherPreview locale={locale} />;
 	if (name === "Canvas") return <CanvasPreview locale={locale} direction={direction} />;
 	if (name === "Palette") return <PalettePreview locale={locale} direction={direction} />;
 	if (name === "MiniMap") return <MiniMapExample locale={locale} direction={direction} />;
