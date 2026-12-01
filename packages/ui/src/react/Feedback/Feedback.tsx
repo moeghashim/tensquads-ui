@@ -1,6 +1,6 @@
 import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import type { ComponentProps, FormEvent } from "react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 import { Button } from "../Button/Button.js";
 import { Input } from "../Input/Input.js";
@@ -88,11 +88,25 @@ export function Feedback({
 	...props
 }: FeedbackProps) {
 	const [uncontrolledValue, setUncontrolledValue] = useState<FeedbackValue>(defaultValue);
+	const value = controlledValue !== undefined ? controlledValue : uncontrolledValue;
+	const noteEnabled = Boolean(onNoteSubmit);
 	const [note, setNote] = useState("");
-	const [noteOpen, setNoteOpen] = useState(() => Boolean(onNoteSubmit && defaultValue === "down"));
+	const [noteOpen, setNoteOpen] = useState(value === "down");
 	const [noteSubmitted, setNoteSubmitted] = useState(false);
 
-	const value = controlledValue !== undefined ? controlledValue : uncontrolledValue;
+	const [submitting, setSubmitting] = useState(false);
+	const submission = useRef<object | null>(null);
+
+	useEffect(() => {
+		setNote("");
+		setNoteOpen(value === "down" && noteEnabled);
+		setNoteSubmitted(false);
+		setSubmitting(false);
+		return () => {
+			submission.current = null;
+		};
+	}, [value, noteEnabled]);
+
 	const ar = locale === "ar";
 	const copy = {
 		group: labels?.group ?? (ar ? "تقييم الرد" : "Rate reply"),
@@ -109,13 +123,6 @@ export function Feedback({
 		const next: FeedbackValue = nextValues[0] ?? null;
 		if (controlledValue === undefined) setUncontrolledValue(next);
 		onValueChange?.(next);
-		setNoteSubmitted(false);
-		if (next === "down" && onNoteSubmit) {
-			setNoteOpen(true);
-		} else {
-			setNoteOpen(false);
-			setNote("");
-		}
 	};
 
 	const showNoteDrawer = Boolean(onNoteSubmit && value === "down" && noteOpen);
@@ -123,14 +130,29 @@ export function Feedback({
 
 	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		if (!onNoteSubmit) return;
-		await onNoteSubmit(note.trim());
-		setNote("");
-		setNoteOpen(false);
-		setNoteSubmitted(true);
+		if (!onNoteSubmit || disabled || !showNoteDrawer || submission.current) return;
+		const request = {};
+		submission.current = request;
+		setSubmitting(true);
+		try {
+			await onNoteSubmit(note.trim());
+			if (submission.current !== request) return;
+			setNote("");
+			setNoteOpen(false);
+			setNoteSubmitted(true);
+		} catch {
+			return;
+		} finally {
+			if (submission.current === request) {
+				submission.current = null;
+				setSubmitting(false);
+			}
+		}
 	};
 
 	const handleCancel = () => {
+		submission.current = null;
+		setSubmitting(false);
 		setNote("");
 		setNoteOpen(false);
 	};
@@ -192,10 +214,10 @@ export function Feedback({
 						onValueChange={setNote}
 						placeholder={copy.notePlaceholder}
 						aria-label={copy.notePlaceholder}
-						disabled={disabled}
+						disabled={disabled || submitting}
 					/>
 					<div className="ts-feedback-drawer__actions">
-						<Button type="submit" variant="solid" size="sm" disabled={disabled}>
+						<Button type="submit" variant="solid" size="sm" disabled={disabled || submitting}>
 							{copy.submit}
 						</Button>
 						<Button type="button" variant="ghost" size="sm" onClick={handleCancel} disabled={disabled}>
