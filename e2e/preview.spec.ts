@@ -256,7 +256,9 @@ for (const state of states) {
 		}).toPass({ timeout: 10_000 });
 		await filter.clear();
 		await expect(page.locator(".component-card")).toHaveCount(catalogComponentCount);
-		expect((await page.locator(".component-card__meta strong").allTextContents()).sort()).toEqual(documentedComponents);
+		expect((await page.locator(".component-card__meta strong").allTextContents()).sort()).toEqual(
+			documentedComponents,
+		);
 		const rail = page.getByRole("navigation", { name: state.locale === "ar" ? "الفئات" : "Categories" });
 		for (const id of ["actions", "forms", "feedback", "data", "chat", "app", "workflow"]) {
 			const link = rail.locator(`a[href="#${id}"]`);

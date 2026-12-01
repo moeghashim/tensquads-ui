@@ -123,8 +123,24 @@ test("uses segmented tabs and opens run timeline as a bottom sheet on phones", (
 });
 
 for (const [locale, direction, name, partial, composerLabel, mentionLabel, sendLabel] of [
-	["en", "ltr", "Moe Ghashim", "Moe Gh", "Message the team or @mention a squadmate", "Mention a member", "Send message"],
-	["ar", "rtl", "مو غاشم", "مو غا", "اكتب للفريق أو أشر إلى أحد أعضاء الفريق بـ @", "الإشارة إلى عضو", "إرسال الرسالة"],
+	[
+		"en",
+		"ltr",
+		"Moe Ghashim",
+		"Moe Gh",
+		"Message the team or @mention a squadmate",
+		"Mention a member",
+		"Send message",
+	],
+	[
+		"ar",
+		"rtl",
+		"مو غاشم",
+		"مو غا",
+		"اكتب للفريق أو أشر إلى أحد أعضاء الفريق بـ @",
+		"الإشارة إلى عضو",
+		"إرسال الرسالة",
+	],
 ] as const) {
 	test(`preserves full ${locale} member names and emits IDs`, () => {
 		stubDesktop(true);
@@ -132,13 +148,26 @@ for (const [locale, direction, name, partial, composerLabel, mentionLabel, sendL
 		const onMention = vi.fn();
 		const { container } = render(
 			<div dir={direction}>
-				<TeamBoard locale={locale} members={[
-			{ id: "member-full", kind: "person", name, role: "Owner", initials: "MG", presence: "online" },
-			{ id: "member-short", kind: "person", name: name.split(" ")[0]!, role: "Member" },
-		]} messages={[
-			{ id: "person", kind: "person", author: "Owner", timestamp: "Now", text: `Ask @${name}.` },
-			{ id: "agent", kind: "squadmate", author: "Pisa", squadmate: "pisa", timestamp: "Now", text: `Thanks @${name}.` },
-		]} onPost={onPost} onMention={onMention} />
+				<TeamBoard
+					locale={locale}
+					members={[
+						{ id: "member-full", kind: "person", name, role: "Owner", initials: "MG", presence: "online" },
+						{ id: "member-short", kind: "person", name: name.split(" ")[0]!, role: "Member" },
+					]}
+					messages={[
+						{ id: "person", kind: "person", author: "Owner", timestamp: "Now", text: `Ask @${name}.` },
+						{
+							id: "agent",
+							kind: "squadmate",
+							author: "Pisa",
+							squadmate: "pisa",
+							timestamp: "Now",
+							text: `Thanks @${name}.`,
+						},
+					]}
+					onPost={onPost}
+					onMention={onMention}
+				/>
 			</div>,
 		);
 		expect(
@@ -150,7 +179,11 @@ for (const [locale, direction, name, partial, composerLabel, mentionLabel, sendL
 		expect(onMention).toHaveBeenCalledWith(expect.objectContaining({ id: "member-full" }));
 		expect((composer as HTMLTextAreaElement).value).toBe(`Ask @${name} `);
 		fireEvent.click(screen.getByRole("button", { name: sendLabel }));
-		expect(onPost).toHaveBeenLastCalledWith({ text: `Ask @${name}`, mentions: ["member-full"], replyToId: undefined });
+		expect(onPost).toHaveBeenLastCalledWith({
+			text: `Ask @${name}`,
+			mentions: ["member-full"],
+			replyToId: undefined,
+		});
 		fireEvent.input(composer, { target: { value: "@Unknown" } });
 		fireEvent.click(screen.getByRole("button", { name: sendLabel }));
 		expect(onPost).toHaveBeenLastCalledWith({ text: "@Unknown", mentions: [], replyToId: undefined });
@@ -246,17 +279,26 @@ for (const [locale, direction, name, composerLabel, triggerLabel, sendLabel] of 
 test("keeps two selected namesakes distinct and discards a deleted mention", () => {
 	stubDesktop(true);
 	const onPost = vi.fn();
-	render(<TeamBoard members={[
-		{ id: "alex-0", kind: "person", name: "Alex Kim", role: "Owner" },
-		{ id: "alex-1", kind: "person", name: "Alex Kim", role: "Member" },
-	]} onPost={onPost} />);
+	render(
+		<TeamBoard
+			members={[
+				{ id: "alex-0", kind: "person", name: "Alex Kim", role: "Owner" },
+				{ id: "alex-1", kind: "person", name: "Alex Kim", role: "Member" },
+			]}
+			onPost={onPost}
+		/>,
+	);
 	const trigger = screen.getByRole("button", { name: "Mention a member" });
 	fireEvent.click(trigger);
 	fireEvent.click(screen.getAllByRole("menuitem", { name: "Alex Kim", exact: true })[0]!);
 	fireEvent.click(trigger);
 	fireEvent.click(screen.getAllByRole("menuitem", { name: "Alex Kim", exact: true })[1]!);
 	fireEvent.click(screen.getByRole("button", { name: "Send message" }));
-	expect(onPost).toHaveBeenLastCalledWith({ text: "@Alex Kim @Alex Kim", mentions: ["alex-0", "alex-1"], replyToId: undefined });
+	expect(onPost).toHaveBeenLastCalledWith({
+		text: "@Alex Kim @Alex Kim",
+		mentions: ["alex-0", "alex-1"],
+		replyToId: undefined,
+	});
 	fireEvent.click(trigger);
 	fireEvent.click(screen.getAllByRole("menuitem", { name: "Alex Kim", exact: true })[1]!);
 	const composer = screen.getByRole("textbox", { name: "Message the team or @mention a squadmate" });

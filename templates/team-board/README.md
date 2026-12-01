@@ -36,6 +36,8 @@ The template takes plain data and emits actions. It knows nothing about a server
 - Built-in sample data displays action notices through an isolated `ToastRegion`. When any data is supplied, the host reports action outcomes. Ship has no Undo action.
 - `onPost` receives the distinct member IDs selected through the mention menu in `mentions`. Typing a name without selecting it does not add an ID. Matching and highlighting use the supplied member names, including names with spaces.
 
+Mentions are plain text: if two members share the exact same display name, editing the text can make them ambiguous; use a rich mention editor if your app needs that.
+
 ## Keyboard use
 
 - Type `@` or activate the `@` button in the composer to open the library `Menu`. Use `ArrowDown` and `ArrowUp` to move between members, `Enter` to insert the mention, and `Escape` to close the menu. Selecting a member returns focus to the composer, with the caret after the inserted mention and space.

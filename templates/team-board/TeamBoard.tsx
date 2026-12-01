@@ -1119,11 +1119,15 @@ export function TeamBoard({
 		const mentions = [
 			...new Set(
 				selectedMentions
-					.filter((mention) =>
-						members.some((member) =>
-							member.id === mention.id && draft.slice(mention.start, mention.end) === `@${member.name}`,
-						) &&
-						matches.some((match) => match.index === mention.start && match.index + match[0].length === mention.end),
+					.filter(
+						(mention) =>
+							members.some(
+								(member) =>
+									member.id === mention.id && draft.slice(mention.start, mention.end) === `@${member.name}`,
+							) &&
+							matches.some(
+								(match) => match.index === mention.start && match.index + match[0].length === mention.end,
+							),
 					)
 					.map((mention) => mention.id),
 			),
@@ -1537,12 +1541,12 @@ export function TeamBoard({
 												mentionCaret.current === null
 													? "trigger"
 													: () => {
-														const textarea = composerRef.current;
-														if (mentionCaret.current !== null) {
-															textarea?.setSelectionRange(mentionCaret.current, mentionCaret.current);
+															const textarea = composerRef.current;
+															if (mentionCaret.current !== null) {
+																textarea?.setSelectionRange(mentionCaret.current, mentionCaret.current);
+															}
+															return textarea;
 														}
-														return textarea;
-													}
 											}
 										>
 											{filteredMentions.map((member) => (
