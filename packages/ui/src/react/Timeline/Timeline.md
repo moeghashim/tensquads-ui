@@ -7,7 +7,8 @@ Import `Timeline`, `TimelineItem`, `TimelineMarker`, `TimelineConnector`, `Timel
 | `aria-label` | `string` | Names the timeline list or feed for assistive technology. |
 | `orientation` | `"vertical" \| "horizontal"` | Controls layout and arrow-key direction. Defaults to `"vertical"`. |
 | `loop` | `boolean` | Wraps arrow navigation at the ends. |
-| `feed`, `busy` | `boolean` | Switches to the WAI-ARIA feed pattern with `PageDown`/`PageUp` navigation and `aria-busy`. |
+| `feed` | `boolean` | Switches to the WAI-ARIA feed pattern with `PageDown`/`PageUp` navigation. |
+| `busy` | `boolean` | Sets `aria-busy` while a feed loads or changes events. Only applies when `feed` is set. |
 | `controller` | Timeline controller | Moves focus programmatically via `createTimelineController()`. |
 | `tone` (on `TimelineItem`) | `"default" \| "success" \| "info" \| "warning" \| "danger"` | Sets the marker colour token. Defaults to `"default"`. |
 | `status` (on `TimelineItem`) | `"complete" \| "current" \| "upcoming"` | Marks process progress and sets `aria-current="step"` on the current item. |

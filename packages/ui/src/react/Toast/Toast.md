@@ -18,6 +18,6 @@ Pass `cancel: { label, onCancel }` in the notice options to show a cancel button
 
 Set `duration` in milliseconds in `toast(title, { duration })` or `createToaster({ duration })`. The default is 5000 ms. Use `Infinity` to keep a notice until dismissed. Loading notices stay until updated or dismissed.
 
-Press `F6` (or the region's `shortcut`) to move focus to the newest toast and back. Press `Escape` on a focused toast to dismiss it. Timers pause while the pointer or focus is inside the region, while the page is hidden, or while its window is inactive. Errors are announced assertively; other notices are announced politely. Set a notice's `priority` to override this.
+Press `F6` (or the region's `shortcut`) to move focus to the newest toast and back. Press `Escape` on a focused toast to dismiss it. Set `dismissible: false` to hide the generic dismiss button and disable Escape and swipe dismissal; an explicit cancel button remains available. Timers pause while the pointer or focus is inside the region, while the page is hidden, or while its window is inactive. Errors are announced assertively; other notices are announced politely. Set a notice's `priority` to override this.
 
 Toasts enter and exit through UI SDK `data-starting-style` and `data-ending-style` with `--ts-duration-enter` / `--ts-ease-enter` and `--ts-duration-exit` / `--ts-ease-exit-snappy`. Action and close controls use the D36 press scale (`0.97` with `--ts-duration-press`). Under `prefers-reduced-motion`, movement is replaced with a fade.
