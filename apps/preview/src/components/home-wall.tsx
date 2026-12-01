@@ -128,8 +128,8 @@ export function HomeWall({ locale }: { locale: Locale }) {
 								content: w.approvalContent,
 								contentHash: "sha256-home-1042",
 								rule: "refund_limit",
-								limit: 20_000_000,
-								amount: 42_000_000,
+								limit: null,
+								amount: null,
 								bot: "bot-petra",
 								taskId: "task-1042",
 							}}

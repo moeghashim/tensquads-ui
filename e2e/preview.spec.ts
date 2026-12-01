@@ -80,12 +80,24 @@ test("home works in both directions and themes", async ({ page }, testInfo) => {
 		await expect(wall).toBeVisible();
 		await expect(wall.locator("[data-animated]")).toHaveCount(1);
 		await expect(wall.locator(".ts-approval-card")).toBeVisible();
+		await expect(wall.locator(".ts-approval-card")).toContainText(state.locale === "ar" ? "ر.س" : "SAR");
+		await expect(wall.locator(".ts-approval-card")).not.toContainText(/\$|US/);
+		await expect(wall.locator(".wall-dist .ts-distribution__key")).toContainText(state.locale === "ar" ? "٥٢" : "52");
+		if (state.locale === "ar") {
+			await expect(wall.locator(".wall-dist .ts-distribution__key")).not.toContainText(/[0-9]/);
+		}
 		await expect(wall.locator(".ts-stat-tile")).toBeVisible();
 		await expect(wall.locator(".ts-data-table")).toBeVisible();
 		await expect(wall.locator(".ts-date-range-picker")).toBeVisible();
 		await expect(page.locator(".home-stats .home-stat")).toHaveCount(4);
 		await expect(page.locator(".home-browse [role='tab']")).toHaveCount(7);
 		await expect(page.locator(".home-browse__panel:not([hidden]) .home-browse__card")).toHaveCount(6);
+		await expect(page.locator(".home-browse [data-component='Chat'] .ts-chat__user-message")).toBeVisible();
+		await expect(page.locator(".home-browse [data-component='Chat'] .ts-chat__assistant")).toBeVisible();
+		await expect(page.locator(".home-browse [data-component='OwnerMessageView'] .ts-chat__working")).toBeVisible();
+		await expect(
+			page.locator(".home-browse [data-component='OwnerMessageView'] .ts-chat__assistant ul li"),
+		).toHaveCount(1);
 		await expect(page.locator("#credits")).toBeVisible();
 		await expect(
 			page.getByRole("button", { name: state.locale === "ar" ? "اعتماد الخطة" : "Approve plan" }),
@@ -366,5 +378,79 @@ test("catalog stages fit the full specimen at mobile and desktop widths", async 
 			.first()
 			.evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(" ").length);
 		expect(tracks).toBe(width === 390 ? 1 : 3);
+	}
+});
+
+test("catalog specimen scale is deterministic across locales and themes and previews show dialog, tooltip, and clean copy", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	const scalesByState: Record<string, Record<string, number>> = {};
+
+	for (const state of states) {
+		await openPreview(page, state, "/components");
+		await expect
+			.poll(() =>
+				page
+					.locator(".component-card__specimen")
+					.evaluateAll(
+						(elements) =>
+							elements.length === 36 &&
+							elements.every((element) => element.getAttribute("data-scaled") === "true"),
+					),
+			)
+			.toBe(true);
+
+		await expect(page.locator("[data-component='Dialog'] .catalog-dialog [data-slot='dialog-title']")).toBeVisible();
+		await expect(
+			page.locator("[data-component='Dialog'] .catalog-dialog [data-slot='dialog-actions'] button"),
+		).toHaveCount(2);
+		await expect(
+			page.locator("[data-component='Tooltip'] .catalog-tooltip [data-slot='tooltip-content']"),
+		).toBeVisible();
+		await expect(page.locator("[data-component='Tooltip'] .catalog-tooltip button")).toBeVisible();
+
+		const previewCopy = await page.locator(".component-card__stage").evaluateAll((stages) =>
+			stages.map((stage) => {
+				const inputs = Array.from(stage.querySelectorAll("input"), (input) => input.value).join(" ");
+				return `${stage.textContent ?? ""} ${inputs}`;
+			}),
+		);
+		expect(previewCopy.join(" ")).not.toMatch(/Northstar|Acme/i);
+
+		const key = `${state.locale}-${state.theme}`;
+		scalesByState[key] = await page
+			.locator(".component-card__specimen")
+			.evaluateAll((elements) =>
+				Object.fromEntries(
+					elements.map((element) => [
+						element.parentElement?.dataset.component ?? "",
+						Number.parseFloat(getComputedStyle(element).getPropertyValue("--specimen-scale").trim()),
+					]),
+				),
+			);
+	}
+
+	for (const locale of ["en", "ar"] as const) {
+		const light = scalesByState[`${locale}-light`]!;
+		const dark = scalesByState[`${locale}-dark`]!;
+		for (const [component, scale] of Object.entries(light)) {
+			expect(scale, `${component} scale in ${locale}-light`).toBeGreaterThan(0.3);
+			expect(
+				Math.abs(scale - dark[component]!),
+				`${component} light vs dark scale in ${locale}`,
+			).toBeLessThanOrEqual(0.02);
+		}
+	}
+
+	const enLight = scalesByState["en-light"]!;
+	const arLight = scalesByState["ar-light"]!;
+	for (const [component, enScale] of Object.entries(enLight)) {
+		const arScale = arLight[component]!;
+		const ratio = Math.min(enScale, arScale) / Math.max(enScale, arScale);
+		expect(
+			ratio,
+			`${component} specimen scale diverged between en (${enScale}) and ar (${arScale})`,
+		).toBeGreaterThanOrEqual(0.75);
 	}
 });

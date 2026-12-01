@@ -147,26 +147,28 @@ function ComponentsPage() {
 				</TabsList>
 
 				<TabsPanel className="idx-panel" value="all">
-					{visibleCategories.length === 0 ? (
-						<p className="idx-empty" role="status">
-							{copy.noMatches}
-						</p>
-					) : (
-						<div className="idx-sections">
-							{visibleCategories.map(({ id, names }) => renderSection(id, names))}
-						</div>
-					)}
-				</TabsPanel>
-
-				{groupsWithItems.map(({ id, names }) => (
-					<TabsPanel className="idx-panel" key={id} value={id}>
-						{names.length === 0 ? (
+					{activeGroup === "all" &&
+						(visibleCategories.length === 0 ? (
 							<p className="idx-empty" role="status">
 								{copy.noMatches}
 							</p>
 						) : (
-							<div className="idx-sections">{renderSection(id, names)}</div>
-						)}
+							<div className="idx-sections">
+								{visibleCategories.map(({ id, names }) => renderSection(id, names))}
+							</div>
+						))}
+				</TabsPanel>
+
+				{groupsWithItems.map(({ id, names }) => (
+					<TabsPanel className="idx-panel" key={id} value={id}>
+						{activeGroup === id &&
+							(names.length === 0 ? (
+								<p className="idx-empty" role="status">
+									{copy.noMatches}
+								</p>
+							) : (
+								<div className="idx-sections">{renderSection(id, names)}</div>
+							))}
 					</TabsPanel>
 				))}
 			</Tabs>

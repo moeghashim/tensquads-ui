@@ -4,6 +4,8 @@ export type DistributionPart = { label: string; value: number };
 export type DistributionProps = { parts: DistributionPart[]; label?: string; locale?: Locale };
 
 export function Distribution({ parts, label, locale = "en" }: DistributionProps) {
+	const format =
+		locale === "ar" ? new Intl.NumberFormat("ar-EG-u-nu-arab", { maximumFractionDigits: 20 }).format : String;
 	const sorted = [...parts].sort((a, b) => b.value - a.value);
 	const folded =
 		sorted.length > 6
@@ -16,17 +18,18 @@ export function Distribution({ parts, label, locale = "en" }: DistributionProps)
 				]
 			: sorted;
 	const total = folded.reduce((sum, part) => sum + part.value, 0);
+	const formattedTotal = format(total);
 	return (
 		<div className="ts-distribution" data-slot="distribution">
 			<p className="ts-visually-hidden">
 				{label ?? (locale === "ar" ? "التوزيع" : "Distribution")}:{" "}
-				{folded.map(({ label: name, value }) => `${name}, ${value}`).join("; ")}
+				{folded.map(({ label: name, value }) => `${name}, ${format(value)}`).join("; ")}
 			</p>
 			<div className="ts-distribution__bar" aria-hidden="true">
 				{folded.map((part, index) => (
 					<span
 						key={part.label}
-						title={`${part.label}: ${part.value}`}
+						title={`${part.label}: ${format(part.value)}`}
 						className={`ts-distribution__segment ts-distribution__segment--${Math.min(5, 5 - index)}`}
 						style={{ flexGrow: (part.value / (total || 1)) * 100 }}
 					/>
@@ -36,10 +39,10 @@ export function Distribution({ parts, label, locale = "en" }: DistributionProps)
 				{folded.map((part) => (
 					<li key={part.label}>
 						<span>{part.label}</span>
-						<strong>{part.value}</strong>
+						<strong>{format(part.value)}</strong>
 						<span className="ts-visually-hidden">
 							{locale === "ar" ? " من " : " of "}
-							{total}
+							{formattedTotal}
 						</span>
 					</li>
 				))}
