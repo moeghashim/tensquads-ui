@@ -197,30 +197,71 @@ describe("component motion recipes", () => {
 		for (const entry of observers) expect(entry.disconnect).toHaveBeenCalledOnce();
 	});
 
-	it("animates DataTable rows when sort order changes and fades under reduced motion", () => {
-		const animate = vi.fn(() => ({ cancel: vi.fn(), finished: Promise.resolve() }) as unknown as Animation);
+	it.each([
+		["ltr", false],
+		["rtl", false],
+		["ltr", true],
+		["rtl", true],
+	] as const)("animates repeated DataTable sorts in %s with reduced motion %s", async (dir, reduced) => {
+		const translations = new Map<HTMLElement, number>();
+		const finishers: Array<() => void> = [];
+		vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+			const index = this.matches("tbody tr") ? Array.from(this.parentElement!.children).indexOf(this) : 0;
+			return { top: 100 + index * 40 + (translations.get(this) ?? 0) } as DOMRect;
+		});
+		const animate = vi.fn(function (this: HTMLElement, frames: Keyframe[]) {
+			const element = this;
+			const transform = frames[0]?.transform;
+			if (typeof transform === "string") {
+				translations.set(element, Number.parseFloat(transform.slice("translateY(".length)));
+			}
+			const finished = new Promise<void>((resolve) => {
+				finishers.push(() => {
+					translations.delete(element);
+					resolve();
+				});
+			});
+			return { cancel: () => translations.delete(element), finished } as unknown as Animation;
+		});
 		const rowsA = [
 			{ id: "r1", cells: { name: "Alpha" } },
 			{ id: "r2", cells: { name: "Beta" } },
 		];
-		const rowsB = [
-			{ id: "r2", cells: { name: "Beta" } },
-			{ id: "r1", cells: { name: "Alpha" } },
-		];
-		const { container, rerender } = render(
-			<DataTable caption="Items" columns={[{ key: "name", label: "Name" }]} rows={rowsA} />,
+		const rowsB = [rowsA[1]!, rowsA[0]!];
+		const table = (rows: typeof rowsA) => (
+			<div dir={dir} data-ts-motion-reduced={reduced ? "" : undefined}>
+				<DataTable caption="Items" columns={[{ key: "name", label: "Name" }]} rows={rows} />
+			</div>
 		);
-		const rows = Array.from(container.querySelectorAll("tbody tr"));
-		for (const row of rows) {
+		const { container, rerender } = render(table(rowsA));
+		for (const row of container.querySelectorAll("tbody tr")) {
 			Object.defineProperty(row, "animate", { configurable: true, value: animate });
 		}
-		vi.spyOn(rows[0]!, "getBoundingClientRect").mockReturnValue({ top: 0 } as DOMRect);
-		vi.spyOn(rows[1]!, "getBoundingClientRect").mockReturnValue({ top: 40 } as DOMRect);
+		expect(animate).not.toHaveBeenCalled();
 
-		// First rerender captures updated geometry; reorder swaps positions.
-		rerender(<DataTable caption="Items" columns={[{ key: "name", label: "Name" }]} rows={rowsB} />);
-		expect(rows[0]).toHaveAttribute("data-ts-layout-key", "r1");
-		expect(rows[1]).toHaveAttribute("data-ts-layout-key", "r2");
+		for (const rows of [rowsB, rowsA, rowsB, rowsA]) {
+			animate.mockClear();
+			rerender(table(rows));
+			expect(Array.from(container.querySelectorAll("tbody tr"), (row) => row.textContent)).toEqual(
+				rows.map((row) => row.cells.name),
+			);
+			expect(animate).toHaveBeenCalledTimes(2);
+			for (const [index, delta] of [40, -40].entries()) {
+				expect(animate.mock.calls[index]?.[0]).toEqual(
+					reduced
+						? [{ opacity: 0 }, { opacity: 1 }]
+						: [{ transform: `translateY(${delta}px)` }, { transform: "none" }],
+				);
+			}
+			if (rows === rowsB) {
+				await act(async () => {
+					for (const finish of finishers.splice(0)) finish();
+				});
+			}
+		}
+		animate.mockClear();
+		rerender(table([...rowsA]));
+		expect(animate).not.toHaveBeenCalled();
 	});
 
 	it("applies content resolve to streaming ChatReply and leaves static replies at rest", () => {

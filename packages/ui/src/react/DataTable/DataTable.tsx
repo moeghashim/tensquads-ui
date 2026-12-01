@@ -85,11 +85,13 @@ export function DataTable({ caption, columns, rows, selectedId, onRowSelect }: D
 	useLayoutEffect(() => {
 		const body = bodyRef.current;
 		if (!body) return;
+		stopLayoutMotion(body);
+		const nextOffsets = measureOffsets(body);
 		if (previousIds.current.length > 0 && orderChanged(previousIds.current, rowIds)) {
 			animateReorderedItems(body, previousOffsets.current);
 		}
 		previousIds.current = rowIds;
-		previousOffsets.current = measureOffsets(body);
+		previousOffsets.current = nextOffsets;
 	}, [orderSignature]);
 
 	useEffect(() => {
