@@ -173,6 +173,11 @@ for (const state of states) {
 		await expect(archived).toHaveAttribute("aria-disabled", "true");
 		await expect(home).toHaveAttribute("aria-expanded", "false");
 
+		await mugs.focus();
+		await page.keyboard.press("Shift+Tab");
+		await page.keyboard.press("Tab");
+		await expect(mugs).toBeFocused();
+
 		await expect(async () => {
 			if ((await home.getAttribute("aria-expanded")) !== "true") {
 				await home.focus();
@@ -180,6 +185,15 @@ for (const state of states) {
 			}
 			await expect(home).toHaveAttribute("aria-expanded", "true", { timeout: 750 });
 		}).toPass({ timeout: 5_000 });
+		await expect(home).toBeFocused();
+		const focusedLabel = home.locator('[data-slot="tree-label"]');
+		await expect(focusedLabel).toHaveCSS("outline-style", "solid");
+		await expect(focusedLabel).toHaveCSS("outline-width", "2px");
+		await expect(focusedLabel).toHaveCSS("outline-offset", "2px");
+		await expect(focusedLabel).toHaveCSS(
+			"outline-color",
+			state.theme === "light" ? "rgb(1, 105, 204)" : "rgb(2, 133, 255)",
+		);
 
 		await expectNoHorizontalScroll(page);
 		const axe = await new AxeBuilder({ page }).analyze();
