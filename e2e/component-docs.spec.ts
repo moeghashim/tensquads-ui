@@ -20,7 +20,7 @@ const registryOrder = [
 
 test("component index lists every documented component", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components");
-	const names = await page.locator(".component-card__meta strong").allTextContents();
+	const names = await page.locator(".idx-card__head strong").allTextContents();
 	expect(names.sort()).toEqual([...registryOrder].sort());
 });
 
