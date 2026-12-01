@@ -88,9 +88,8 @@ test("emits mention, post, reply, react, and run actions from plain data", () =>
 	const composer = screen.getByRole("textbox", {
 		name: "Message the team or @mention a squadmate",
 	}) as HTMLTextAreaElement;
-	composer.value = "Check with @Pi";
-	fireEvent.input(composer);
-	const menu = screen.getByRole("menu", { name: "Mention" });
+	fireEvent.input(composer, { target: { value: "Check with @Pi" } });
+	const menu = screen.getByRole("menu", { name: "Mention a member" });
 	fireEvent.click(within(menu).getByRole("menuitem", { name: "Pisa" }));
 	expect(onMention).toHaveBeenCalledWith(expect.objectContaining({ id: "pisa" }));
 
@@ -152,7 +151,7 @@ for (const [locale, direction, name, partial, composerLabel, mentionLabel, sendL
 					locale={locale}
 					members={[
 						{ id: "member-full", kind: "person", name, role: "Owner", initials: "MG", presence: "online" },
-						{ id: "member-short", kind: "person", name: name.split(" ")[0]!, role: "Member" },
+						{ id: "member-short", kind: "person", name: name.split(" ")[0]!, role: "Member", presence: "online" },
 					]}
 					messages={[
 						{ id: "person", kind: "person", author: "Owner", timestamp: "Now", text: `Ask @${name}.` },
@@ -175,7 +174,7 @@ for (const [locale, direction, name, partial, composerLabel, mentionLabel, sendL
 		).toEqual([`@${name}`, `@${name}`]);
 		const composer = screen.getByRole("textbox", { name: composerLabel });
 		fireEvent.input(composer, { target: { value: `Ask @${partial}` } });
-		fireEvent.click(screen.getByRole("menuitem", { name, exact: true }));
+		fireEvent.click(screen.getByRole("menuitem", { name }));
 		expect(onMention).toHaveBeenCalledWith(expect.objectContaining({ id: "member-full" }));
 		expect((composer as HTMLTextAreaElement).value).toBe(`Ask @${name} `);
 		fireEvent.click(screen.getByRole("button", { name: sendLabel }));
@@ -188,7 +187,7 @@ for (const [locale, direction, name, partial, composerLabel, mentionLabel, sendL
 		fireEvent.click(screen.getByRole("button", { name: sendLabel }));
 		expect(onPost).toHaveBeenLastCalledWith({ text: "@Unknown", mentions: [], replyToId: undefined });
 		fireEvent.click(screen.getByRole("button", { name: mentionLabel }));
-		expect(screen.getByRole("menuitem", { name, exact: true })).toBeTruthy();
+		expect(screen.getByRole("menuitem", { name })).toBeTruthy();
 	});
 }
 
@@ -216,7 +215,7 @@ test("caller data emits actions without claiming successful outcomes", () => {
 		/>,
 	);
 	for (const name of ["Ship", "View draft", "Pause", "Resume", "Retry"]) {
-		for (const button of screen.queryAllByRole("button", { name, exact: true })) fireEvent.click(button);
+		for (const button of screen.queryAllByRole("button", { name })) fireEvent.click(button);
 	}
 	fireEvent.click(screen.getByRole("button", { name: "Board rules" }));
 	expect(onRunAction).toHaveBeenCalled();
@@ -239,8 +238,8 @@ for (const [locale, direction, name, composerLabel, triggerLabel, sendLabel] of 
 						<TeamBoard
 							locale={locale}
 							members={[
-								{ id: "alex-0", kind: "person", name, role: "Owner" },
-								{ id: "alex-1", kind: "person", name, role: "Member" },
+								{ id: "alex-0", kind: "person", name, role: "Owner", presence: "online" },
+								{ id: "alex-1", kind: "person", name, role: "Member", presence: "online" },
 							]}
 							onPost={onPost}
 						/>
@@ -253,7 +252,7 @@ for (const [locale, direction, name, composerLabel, triggerLabel, sendLabel] of 
 					fireEvent.input(composer, { target: { value: "Ask " } });
 					fireEvent.click(screen.getByRole("button", { name: triggerLabel }));
 				}
-				const item = screen.getAllByRole("menuitem", { name, exact: true })[selectedIndex]!;
+				const item = screen.getAllByRole("menuitem", { name })[selectedIndex]!;
 				item.focus();
 				fireEvent.keyDown(item, { key: "Enter" });
 				await waitFor(() => expect(document.activeElement).toBe(composer));
@@ -282,17 +281,17 @@ test("keeps two selected namesakes distinct and discards a deleted mention", () 
 	render(
 		<TeamBoard
 			members={[
-				{ id: "alex-0", kind: "person", name: "Alex Kim", role: "Owner" },
-				{ id: "alex-1", kind: "person", name: "Alex Kim", role: "Member" },
+				{ id: "alex-0", kind: "person", name: "Alex Kim", role: "Owner", presence: "online" },
+				{ id: "alex-1", kind: "person", name: "Alex Kim", role: "Member", presence: "online" },
 			]}
 			onPost={onPost}
 		/>,
 	);
 	const trigger = screen.getByRole("button", { name: "Mention a member" });
 	fireEvent.click(trigger);
-	fireEvent.click(screen.getAllByRole("menuitem", { name: "Alex Kim", exact: true })[0]!);
+	fireEvent.click(screen.getAllByRole("menuitem", { name: "Alex Kim" })[0]!);
 	fireEvent.click(trigger);
-	fireEvent.click(screen.getAllByRole("menuitem", { name: "Alex Kim", exact: true })[1]!);
+	fireEvent.click(screen.getAllByRole("menuitem", { name: "Alex Kim" })[1]!);
 	fireEvent.click(screen.getByRole("button", { name: "Send message" }));
 	expect(onPost).toHaveBeenLastCalledWith({
 		text: "@Alex Kim @Alex Kim",
@@ -300,7 +299,7 @@ test("keeps two selected namesakes distinct and discards a deleted mention", () 
 		replyToId: undefined,
 	});
 	fireEvent.click(trigger);
-	fireEvent.click(screen.getAllByRole("menuitem", { name: "Alex Kim", exact: true })[1]!);
+	fireEvent.click(screen.getAllByRole("menuitem", { name: "Alex Kim" })[1]!);
 	const composer = screen.getByRole("textbox", { name: "Message the team or @mention a squadmate" });
 	fireEvent.input(composer, { target: { value: "Never mind" } });
 	fireEvent.click(screen.getByRole("button", { name: "Send message" }));
