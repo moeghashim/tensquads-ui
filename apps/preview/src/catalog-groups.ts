@@ -51,6 +51,8 @@ export const catalogGroups = {
 		"Squadmate",
 		"StarterCards",
 		"Suggestions",
+		"LiveRuns",
+		"TaskQueue",
 	],
 	app: ["PageHeader", "Sidebar", "ThemeToggle", "Toolbar", "CommandPalette"],
 	workflow: ["Node", "Canvas", "Palette", "Inspector", "MiniMap", "WorkflowCard"],

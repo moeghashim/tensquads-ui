@@ -265,6 +265,10 @@ for (const locale of ["en", "ar"] as const) {
 						locale === "en" ? "Waiting on Moe to approve variance" : "بانتظار موافقة مو على فرق الرسوم",
 					),
 				).toBeVisible();
+			} else if (component.name === "LiveRuns") {
+				await expect(fixtureRegion.locator("[data-slot='live-runs']")).toBeVisible();
+			} else if (component.name === "TaskQueue") {
+				await expect(fixtureRegion.locator("[data-slot='task-queue']")).toBeVisible();
 			} else if (component.name === "ChatLauncher") {
 				await expect(
 					fixtureRegion.getByRole("button", {

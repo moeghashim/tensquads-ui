@@ -1,0 +1,9 @@
+root = TaskQueue([
+  { id: "t1", agent: "zurich", title: "Reconcile Mada settlements", step: "Matching 112 payouts against bank statement", state: "running", progress: 68 },
+  { id: "t2", agent: "giza", title: "Sync stock across channels", step: "Updating Salla and storefront counts", state: "running", progress: 41 },
+  { id: "t3", agent: "rio", title: "Generate studio product photos", meta: "Rio · 12 SKUs · waits for stock sync", state: "queued" },
+  { id: "t4", agent: "pisa", title: "Prepare Aramex manifest", meta: "Pisa · 26 orders", state: "queued" },
+  { id: "t5", agent: "pisa", title: "Send order dispatch updates", meta: "Pisa · Done in 48 s", state: "done" },
+  { id: "t6", agent: "zurich", title: "Export ZATCA VAT summary", meta: "Zurich · Failed: gateway timed out", state: "failed" },
+  { id: "t7", agent: "giza", title: "Import supplier price sheet", meta: "Giza · Canceled by Moe", state: "canceled" }
+], 2, 3, "Store workspace · Agent tasks")

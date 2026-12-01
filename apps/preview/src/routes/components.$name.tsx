@@ -111,6 +111,7 @@ import {
 	InlineEditPreview,
 	SplitButtonPreview,
 } from "../components/code-and-copy-preview";
+import { LiveRunsPreview, TaskQueuePreview } from "../components/agent-ops-preview";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
@@ -566,6 +567,8 @@ function ComponentExample() {
 	if (name === "CopyField") return <CopyFieldPreview locale={locale} stream={stream ?? null} />;
 	if (name === "SplitButton") return <SplitButtonPreview locale={locale} stream={stream ?? null} />;
 	if (name === "InlineEdit") return <InlineEditPreview locale={locale} />;
+	if (name === "LiveRuns") return <LiveRunsPreview key={locale} locale={locale} stream={stream ?? null} />;
+	if (name === "TaskQueue") return <TaskQueuePreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Canvas") return <CanvasPreview locale={locale} direction={direction} />;
 	if (name === "Palette") return <PalettePreview locale={locale} direction={direction} />;
 	if (name === "MiniMap") return <MiniMapExample locale={locale} direction={direction} />;

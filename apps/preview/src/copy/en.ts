@@ -230,6 +230,8 @@ const en = {
 			RunWaterfall: "Track a long background job across squadmates on a time axis.",
 			StarterCards: "Offer starting prompts in an empty chat.",
 			Suggestions: "Show follow-up prompts above the composer.",
+			LiveRuns: "Track live squadmate runs with filters and timers.",
+			TaskQueue: "Monitor running tasks, reorder the queue and retry failures.",
 			PageHeader: "Introduce a page and its actions.",
 			Sidebar: "Navigate among sections of an app.",
 			ThemeToggle: "Switch between light and dark.",

@@ -82,6 +82,8 @@ for (const locale of ["en", "ar"] as const) {
 					"SplitButton",
 					"InlineEdit",
 					"GoalCard",
+					"LiveRuns",
+					"TaskQueue",
 				].includes(name)
 			)
 				await expect(usage).toBeVisible();
