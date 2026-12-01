@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import { Icon } from "../../icons/Icon.js";
 import { WORKFLOW_KIND_FAMILY, WORKFLOW_KIND_ICON, type WorkflowNodeKind } from "../../schemas/workflow.js";
+import type { CanvasNodeState } from "../workflow/flow.js";
 
 export type NodeProps = ComponentProps<"div"> & {
 	kind: WorkflowNodeKind;
@@ -8,9 +9,10 @@ export type NodeProps = ComponentProps<"div"> & {
 	meta?: string;
 	branches?: string[];
 	selected?: boolean;
+	state?: CanvasNodeState;
 };
 
-export function Node({ kind, title, meta, branches, selected = false, className, ...props }: NodeProps) {
+export function Node({ kind, title, meta, branches, selected = false, state, className, ...props }: NodeProps) {
 	return (
 		<div
 			{...props}
@@ -18,6 +20,7 @@ export function Node({ kind, title, meta, branches, selected = false, className,
 			data-family={WORKFLOW_KIND_FAMILY[kind]}
 			data-kind={kind}
 			data-selected={selected ? "true" : undefined}
+			data-state={state}
 			className={["ts-node", className].filter(Boolean).join(" ")}
 		>
 			{kind !== "start" && (

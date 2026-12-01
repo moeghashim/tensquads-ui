@@ -30,15 +30,112 @@
 		overflow: visible;
 		pointer-events: none;
 	}
-	.ts-canvas__edge { fill: none; stroke: var(--ts-edge); stroke-width: 1.5px; }
+	.ts-canvas__edge {
+		fill: none;
+		stroke: var(--ts-edge);
+		stroke-width: 1.5px;
+		transition: stroke var(--ts-duration-enter) var(--ts-ease-move), opacity var(--ts-duration-enter) var(--ts-ease-move);
+	}
 	.ts-canvas__connection { fill: none; stroke: var(--ts-connection-line); stroke-width: 1px; stroke-dasharray: 4 4; pointer-events: none; vector-effect: non-scaling-stroke; }
 	.ts-canvas__connection:not([data-active="true"]) { display: none; }
 	.ts-canvas [data-selected="true"] > .ts-canvas__edge { stroke: var(--ts-edge-selected); }
+	.ts-canvas [data-dim="true"] > .ts-canvas__edge { opacity: 0.4; }
+	.ts-canvas [data-path="true"] > .ts-canvas__edge { stroke: var(--ts-info-solid); stroke-width: 2.2px; }
+	.ts-canvas [data-paused="true"] > .ts-canvas__edge {
+		stroke: var(--ts-gray-400);
+		stroke-width: 1.8px;
+		stroke-dasharray: 5 5;
+	}
 	.ts-canvas__edge-hit { fill: none; stroke: transparent; stroke-width: 12px; pointer-events: stroke; }
+	.ts-canvas__flow-dot {
+		pointer-events: none;
+		offset-path: var(--ts-flow-path);
+		offset-rotate: 0deg;
+		offset-distance: var(--ts-flow-static-offset, 50%);
+		animation: ts-canvas-flow var(--ts-flow-duration, 2.4s) linear var(--ts-flow-delay, 0s) infinite;
+	}
+	.ts-canvas__flow-dot-ring {
+		fill: var(--ts-info-surface);
+		stroke: var(--ts-info-solid);
+		stroke-width: 1.2px;
+	}
+	.ts-canvas__flow-dot-core { fill: var(--ts-info-solid); }
+	.ts-canvas [data-dim="true"] > .ts-canvas__flow-dot { opacity: 0.55; }
+	.ts-canvas[data-paused="true"] .ts-canvas__world { opacity: 0.92; }
+	.ts-canvas[data-paused="true"] .ts-canvas__flow-dot,
+	.ts-canvas__flow-dot[data-paused="true"] {
+		animation: none;
+	}
+	.ts-canvas[data-paused="true"] .ts-canvas__flow-dot-ring,
+	.ts-canvas__flow-dot[data-paused="true"] .ts-canvas__flow-dot-ring {
+		fill: var(--ts-surface-secondary);
+		stroke: var(--ts-gray-400);
+	}
+	.ts-canvas[data-paused="true"] .ts-canvas__flow-dot-core,
+	.ts-canvas__flow-dot[data-paused="true"] .ts-canvas__flow-dot-core {
+		fill: var(--ts-gray-400);
+	}
+	@keyframes ts-canvas-flow {
+		from { offset-distance: 0%; }
+		to { offset-distance: 100%; }
+	}
 	.ts-canvas__node {
 		position: absolute;
 		inline-size: max-content;
 		pointer-events: auto;
+	}
+	.ts-canvas__node > .ts-node {
+		transition: background-color var(--ts-duration-enter) var(--ts-ease-move), box-shadow var(--ts-duration-enter) var(--ts-ease-move);
+	}
+	.ts-canvas__node .ts-node__title {
+		transition: color var(--ts-duration-enter) var(--ts-ease-move);
+	}
+	.ts-canvas__node .ts-node__icon,
+	.ts-canvas__node .ts-node__port {
+		transition: opacity var(--ts-duration-enter) var(--ts-ease-move);
+	}
+	.ts-canvas__node[data-dim="true"] > .ts-node {
+		background-color: var(--ts-surface-secondary);
+		box-shadow: 0 0 0 1px var(--ts-border-subtle);
+	}
+	.ts-canvas__node[data-dim="true"] .ts-node__title {
+		color: var(--ts-text-secondary);
+	}
+	.ts-canvas__node[data-dim="true"] .ts-node__icon {
+		opacity: 0.5;
+	}
+	.ts-canvas__node[data-dim="true"] .ts-node__port {
+		opacity: 0.45;
+	}
+	.ts-canvas__needs-pill {
+		position: absolute;
+		inset-block-start: calc(-1 * var(--ts-space-3));
+		inset-inline-end: var(--ts-space-2-5);
+		z-index: 2;
+		display: inline-flex;
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-surface);
+		box-shadow: var(--ts-shadow-hairline);
+		animation: ts-canvas-needs-enter var(--ts-duration-enter) var(--ts-ease-pop) backwards;
+	}
+	@keyframes ts-canvas-needs-enter {
+		from { opacity: 0; scale: 0.9; }
+	}
+	[data-ts-motion-reduced] .ts-canvas__flow-dot { animation: none; }
+	[data-ts-motion-reduced] .ts-canvas__edge,
+	[data-ts-motion-reduced] .ts-canvas__node > .ts-node,
+	[data-ts-motion-reduced] .ts-canvas__node .ts-node__title,
+	[data-ts-motion-reduced] .ts-canvas__node .ts-node__icon,
+	[data-ts-motion-reduced] .ts-canvas__node .ts-node__port { transition: none; }
+	[data-ts-motion-reduced] .ts-canvas__needs-pill { animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic) backwards; }
+	@media (prefers-reduced-motion: reduce) {
+		.ts-canvas__flow-dot { animation: none; }
+		.ts-canvas__edge,
+		.ts-canvas__node > .ts-node,
+		.ts-canvas__node .ts-node__title,
+		.ts-canvas__node .ts-node__icon,
+		.ts-canvas__node .ts-node__port { transition: none; }
+		.ts-canvas__needs-pill { animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic) backwards; }
 	}
 	.ts-canvas[data-movable="true"][data-mode="select"] .ts-canvas__node { cursor: grab; }
 	.ts-canvas[data-movable="true"][data-mode="select"] .ts-canvas__node[data-dragging] { cursor: grabbing; }

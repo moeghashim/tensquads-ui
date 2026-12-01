@@ -263,7 +263,7 @@ Template: [Workflow builder demo](https://tensquads-ui-preview.mohanadgh.workers
 | MiniMap | `MiniMap` | bottom inline-end by default; the demo uses inline-start (`nodes/builder.tsx`). The map appears only when the graph is larger than the view. |
 | Commands | `CommandPalette` on `⌘K` | — |
 
-Panels float over the canvas. They never push it. At 71rem and below the inspector becomes a sheet (measured, `nodes-builder.css`).
+When the canvas is shown, panels float over it without pushing it. At 71rem and below the inspector becomes a sheet (measured, `nodes-builder.css`). On phones, a vertical step summary replaces the canvas.
 
 ### 4.7 Team board
 
