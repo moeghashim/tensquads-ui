@@ -1,0 +1,31 @@
+[
+  {
+    "ar": false,
+    "reduce": false,
+    "before": 84.96875,
+    "after": 84.96875
+  },
+  {
+    "ar": false,
+    "reduce": true,
+    "before": 84.96875,
+    "after": 84.96875
+  },
+  {
+    "ar": true,
+    "reduce": false,
+    "before": 86.265625,
+    "after": 86.265625
+  },
+  {
+    "ar": true,
+    "reduce": true,
+    "before": 86.265625,
+    "after": 86.265625
+  },
+  {
+    "surface": "component docs",
+    "before": 74.140625,
+    "after": 84.96875
+  }
+]

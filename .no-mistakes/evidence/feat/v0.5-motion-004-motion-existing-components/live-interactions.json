@@ -1,0 +1,108 @@
+{
+  "results": [
+    {
+      "name": "stable-icon-swaps",
+      "result": "pass",
+      "live": true,
+      "evidence": "live-interactions.json and stable-icon-swaps.png",
+      "reason": ""
+    },
+    {
+      "name": "streamed-content-resolve",
+      "result": "pass",
+      "live": true,
+      "evidence": "live-interactions.json and streamed-content-resolve.png",
+      "reason": ""
+    }
+  ],
+  "details": {
+    "copyWidths": [
+      {
+        "route": "/get-started",
+        "ar": false,
+        "reduced": false,
+        "before": 84.96875,
+        "during": 84.96875,
+        "after": 84.96875
+      },
+      {
+        "route": "/components/Button",
+        "ar": false,
+        "reduced": false,
+        "before": 84.96875,
+        "during": 84.96875,
+        "after": 84.96875
+      },
+      {
+        "route": "/get-started",
+        "ar": false,
+        "reduced": true,
+        "before": 84.96875,
+        "during": 84.96875,
+        "after": 84.96875
+      },
+      {
+        "route": "/components/Button",
+        "ar": false,
+        "reduced": true,
+        "before": 84.96875,
+        "during": 84.96875,
+        "after": 84.96875
+      },
+      {
+        "route": "/get-started",
+        "ar": true,
+        "reduced": false,
+        "before": 86.265625,
+        "during": 86.265625,
+        "after": 86.265625
+      },
+      {
+        "route": "/components/Button",
+        "ar": true,
+        "reduced": false,
+        "before": 86.265625,
+        "during": 86.265625,
+        "after": 86.265625
+      },
+      {
+        "route": "/get-started",
+        "ar": true,
+        "reduced": true,
+        "before": 86.265625,
+        "during": 86.265625,
+        "after": 86.265625
+      },
+      {
+        "route": "/components/Button",
+        "ar": true,
+        "reduced": true,
+        "before": 86.265625,
+        "during": 86.265625,
+        "after": 86.265625
+      }
+    ],
+    "resolve": [
+      {
+        "ar": false,
+        "reduced": false,
+        "animation": "ts-motion-unblur"
+      },
+      {
+        "ar": false,
+        "reduced": true,
+        "animation": "none"
+      },
+      {
+        "ar": true,
+        "reduced": false,
+        "animation": "ts-motion-unblur"
+      },
+      {
+        "ar": true,
+        "reduced": true,
+        "animation": "none"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "surface": "Production preview /get-started, English LTR light",
+  "action": "Click Copy on first code block",
+  "oracle": "PLAN.md D36: icon swap control keeps its width",
+  "before": {
+    "x": 1240.859375,
+    "y": 461.1875,
+    "width": 74.140625,
+    "height": 28
+  },
+  "after": {
+    "x": 1230.03125,
+    "y": 461.1875,
+    "width": 84.96875,
+    "height": 28
+  },
+  "clipboard": "npm install github:moeghashim/tensquads-ui#<commit-sha>"
+}

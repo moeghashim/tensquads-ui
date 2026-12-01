@@ -1,0 +1,34 @@
+
+Running 18 tests using 1 worker
+
+(node:69587) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/18] e2e/component-motion.spec.ts:43:2 › existing components under reduced motion › press and icon swap controls avoid scale under reduced motion
+[2/18] e2e/component-motion.spec.ts:81:2 › existing components under reduced motion › popups, dialogs, date range picker, chat launcher, and mobile sidebar fade without travel
+[3/18] e2e/component-motion.spec.ts:143:2 › existing components under reduced motion › SegmentedControl indicator fades without travel under reduced motion
+[4/18] e2e/component-motion.spec.ts:165:2 › existing components under reduced motion › ApprovalCard drawn marks fade under reduced motion
+[5/18] e2e/component-motion.spec.ts:178:2 › existing components under reduced motion › StatTile rolling digits, sparkline, BarChart, Bars, and Distribution fade under reduced motion
+[6/18] e2e/component-motion.spec.ts:205:2 › existing components under reduced motion › DataTable rows carry layout keys and ChatReply resolves with fade under reduced motion
+(node:69792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[7/18] e2e/component-motion.spec.ts:43:2 › existing components under reduced motion › press and icon swap controls avoid scale under reduced motion
+[8/18] e2e/component-motion.spec.ts:81:2 › existing components under reduced motion › popups, dialogs, date range picker, chat launcher, and mobile sidebar fade without travel
+[9/18] e2e/component-motion.spec.ts:143:2 › existing components under reduced motion › SegmentedControl indicator fades without travel under reduced motion
+[10/18] e2e/component-motion.spec.ts:165:2 › existing components under reduced motion › ApprovalCard drawn marks fade under reduced motion
+[11/18] e2e/component-motion.spec.ts:178:2 › existing components under reduced motion › StatTile rolling digits, sparkline, BarChart, Bars, and Distribution fade under reduced motion
+[12/18] e2e/component-motion.spec.ts:205:2 › existing components under reduced motion › DataTable rows carry layout keys and ChatReply resolves with fade under reduced motion
+(node:69993) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[13/18] e2e/component-motion.spec.ts:43:2 › existing components under reduced motion › press and icon swap controls avoid scale under reduced motion
+[14/18] e2e/component-motion.spec.ts:81:2 › existing components under reduced motion › popups, dialogs, date range picker, chat launcher, and mobile sidebar fade without travel
+[15/18] e2e/component-motion.spec.ts:143:2 › existing components under reduced motion › SegmentedControl indicator fades without travel under reduced motion
+[16/18] e2e/component-motion.spec.ts:165:2 › existing components under reduced motion › ApprovalCard drawn marks fade under reduced motion
+[17/18] e2e/component-motion.spec.ts:178:2 › existing components under reduced motion › StatTile rolling digits, sparkline, BarChart, Bars, and Distribution fade under reduced motion
+[18/18] e2e/component-motion.spec.ts:205:2 › existing components under reduced motion › DataTable rows carry layout keys and ChatReply resolves with fade under reduced motion
+  18 passed (20.4s)

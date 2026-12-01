@@ -1,0 +1,70 @@
+import {chromium,expect} from '@playwright/test';
+import {writeFile,readFile} from 'node:fs/promises';
+const evidence='~/.no-mistakes/evidence/01M8RGK8K35G27EDA9ZNK9MATX';
+const browser=await chromium.launch();
+const context=await browser.newContext({viewport:{width:1440,height:1000},permissions:['clipboard-read','clipboard-write'],recordVideo:{dir:evidence,size:{width:1440,height:1000}}});
+await context.addInitScript(()=>{
+ window.effects=[];
+ for(const type of ['animationstart','transitionrun'])document.addEventListener(type,e=>window.effects.push({type,name:e.animationName||e.propertyName,element:e.target.className?.baseVal??e.target.className,ending:e.target.hasAttribute?.('data-ending-style'),duration:getComputedStyle(e.target).transitionDuration}));
+ const orig=Element.prototype.animate;
+ Element.prototype.animate=function(frames,options){window.effects.push({type:'waapi',element:this.className,key:this.getAttribute('data-ts-layout-key'),frames,options});return orig.call(this,frames,options)};
+});
+const page=await context.newPage();page.setDefaultTimeout(12000);
+const results=JSON.parse(await readFile(`${evidence}/live-motion-results.json`,'utf8')).filter(r=>r.result==='pass');
+async function shot(name){await page.screenshot({path:`${evidence}/${name}.png`,fullPage:false});}
+async function group(name,fn){if(results.some(r=>r.name===name))return;try{const details=await fn();results.push({name,result:'pass',details});console.log('PASS',name);}catch(e){results.push({name,result:'fail',error:e.stack});console.log('FAIL',name,e.message);await shot('failure-'+results.length)}}
+async function open(route,ar=false){await page.setViewportSize({width:1440,height:1000});await page.goto(`http://127.0.0.1:5187${route}?locale=${ar?'ar':'en'}&dir=${ar?'rtl':'ltr'}&theme=${ar?'dark':'light'}`);await expect(page.locator('html')).toHaveAttribute('data-hydrated','true');await page.evaluate(()=>document.fonts.ready);}
+async function local(ar=false,reduced=false){await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});await page.goto(`http://127.0.0.1:5190/${ar?'?ar':''}`);await expect(page.getByRole('button',{name:'Reverse rows'})).toBeVisible();await page.evaluate(()=>document.fonts.ready)}
+const effects=()=>page.evaluate(()=>window.effects);
+async function clear(){await page.evaluate(()=>window.effects=[])}
+async function settle(){await page.waitForTimeout(650)}
+async function press(locator){await locator.hover();await page.mouse.down();try{await expect.poll(()=>locator.evaluate(el=>getComputedStyle(el).scale)).toBe('0.97');}finally{await page.mouse.up();}}
+await group('Press feedback on Button, Chip, Toolbar, Sidebar, and menu items',async()=>{
+ for(const [route,selector] of [['Button','.button-preview__row .ts-button:not([data-disabled])'],['Chip','.ts-chip'],['Toolbar','.ts-toolbar__control'],['Sidebar','.ts-sidebar-item:not([aria-disabled])']]){await open('/components/'+route);await press(page.locator(selector).first());await shot('press-'+route)}
+ await open('/components/Menu');await page.locator('[data-slot="menu-trigger"].ts-button--soft').click();await page.locator('[data-slot="menu-trigger"]').first().click();await press(page.getByRole('menu').first().locator('[data-slot="menu-item"]').first());return await effects();
+});
+await group('Loading, theme and copy icon swaps preserve control width',async()=>{
+ await local();const save=page.getByRole('button',{name:'Save changes'});const width=(await save.boundingBox()).width;
+ await save.click();await expect(save).toHaveAttribute('data-pending','');await settle();expect((await save.boundingBox()).width).toBe(width);await expect(save.locator('.ts-button__spinner')).toHaveCSS('opacity','1');await shot('button-loading');await expect(save).not.toHaveAttribute('data-pending');
+ await open('/components/ThemeToggle');const toggle=page.locator('.ts-theme-toggle').first();const box=await toggle.boundingBox();await toggle.click();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');await settle();expect((await toggle.boundingBox()).width).toBe(box.width);await shot('theme-dark');
+ await open('/get-started');const copy=page.locator('.get-started-code__header button').first();const cb=await copy.boundingBox();await copy.click();await expect(copy).toContainText('Copied');expect((await copy.boundingBox()).width).toBe(cb.width);await shot('copy-confirmation');return {buttonWidth:width,themeWidth:box.width,copyWidth:cb.width};
+});
+await group('Dialog, Menu, Tooltip, CommandPalette and DateRangePicker enter, exit and return focus',async()=>{
+ const recorded=[];
+ for(const [route,trigger,selector] of [['Dialog','.ts-dialog__trigger','[data-slot="dialog-content"]'],['Menu','[data-slot="menu-trigger"]','[role="menu"]'],['CommandPalette','button',' .ts-command-palette'],['DateRangePicker','[data-slot="date-picker-trigger"]','.ts-date-range-picker__popup']]){
+ await open('/components/'+route);if(route==='Menu')await page.locator('[data-slot="menu-trigger"].ts-button--soft').click();
+ const control=route==='CommandPalette'?page.getByRole('button',{name:'Open search'}):page.locator(trigger).first();await clear();await control.click();const popup=page.locator(selector).first();await expect(popup).toBeVisible();await settle();await shot('open-'+route);await page.keyboard.press('Escape');await expect(popup).toBeHidden();await expect(control).toBeFocused();const events=await effects();expect(events.some(e=>e.ending)).toBeTruthy();recorded.push({route,events});
+ }
+ await open('/components/Tooltip');const control=page.getByRole('button',{name:'Add item'}).first();await clear();await control.hover();const tip=page.locator('[data-slot="tooltip-content"]').first();await expect(tip).toBeVisible();await settle();await shot('open-Tooltip');await page.mouse.move(1,1);await expect(tip).toBeHidden();expect((await effects()).some(e=>e.ending)).toBeTruthy();return recorded;
+});
+await group('Mobile Sidebar enters from inline start in LTR and RTL; launcher enters',async()=>{
+ const recorded=[];
+ for(const ar of [false,true]){await open('/components/Sidebar',ar);await page.setViewportSize({width:390,height:844});const trigger=page.locator('.ts-sidebar-menu').first();await clear();await trigger.click();const sheet=page.locator('.ts-sidebar-dialog');await expect(sheet).toBeVisible();await settle();const box=await sheet.boundingBox();expect(Math.abs(ar?box.x+box.width-390:box.x)).toBeLessThan(2);await shot('sidebar-'+(ar?'rtl':'ltr'));await page.keyboard.press('Escape');await expect(sheet).toBeHidden();await expect(trigger).toBeFocused();const events=await effects();expect(events.some(e=>e.name==='translate')).toBeTruthy();expect(events.some(e=>e.ending)).toBeTruthy();recorded.push({ar,box,events});}
+ await open('/components/ChatLauncher');await expect(page.locator('.ts-chat-launcher').first()).toBeVisible();await settle();await shot('launcher');return recorded;
+});
+await group('SegmentedControl tracks keyboard selection in both directions with movement or reduced-motion fades',async()=>{
+ const recorded=[];
+ for(const ar of [false,true])for(const reduced of [false,true]){await local(ar,reduced);const radios=page.getByRole('radio');await radios.nth(0).focus();await clear();await page.keyboard.press(ar?'ArrowLeft':'ArrowRight');await expect(radios.nth(1)).toBeChecked();await settle();const indicator=page.locator('[data-slot="segmented-control-indicator"]');const i=await indicator.boundingBox(),r=await radios.nth(1).boundingBox();expect(Math.abs(i.x-r.x)).toBeLessThan(5);const events=(await effects()).filter(e=>e.type==='waapi');expect(events.length).toBeGreaterThan(0);expect(events.some(e=>e.frames.some(f=>'transform'in f))).toBe(!reduced);recorded.push({ar,reduced,events});await shot(`selection-${ar}-${reduced}`)}return recorded;
+});
+await group('Approve and deny draw outcome marks; reduced motion fades them',async()=>{
+ const recorded=[];
+ for(const reduced of [false,true])for(const action of ['Approve','Decline']){await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});await open('/components/ApprovalCard');const card=page.locator('.ts-approval-card').first();await clear();await card.getByRole('button',{name:action,exact:true}).click();const mark=card.locator('.ts-approval-card__outcome [data-ts-stroke]').first();await expect(mark).toBeVisible();expect(await mark.evaluate(el=>getComputedStyle(el).animationName)).toBe(reduced?'ts-motion-fade':'ts-motion-draw');await settle();await shot(`approval-${action}-${reduced}`);recorded.push({action,reduced,events:await effects()});}return recorded;
+});
+await group('StatTile rolls updated Latin and Arabic-Indic digits; charts reveal only once in view',async()=>{
+ const recorded=[];
+ for(const ar of [false,true])for(const reduced of [false,true]){await local(ar,reduced);await clear();await page.getByRole('button',{name:'Update value'}).click();await expect(page.locator('.ts-stat-tile [aria-live]')).toHaveText(ar?'١٢٬٩٦٠':'12,960');await settle();const events=await effects();expect(events.some(e=>e.name==='translate')).toBe(!reduced);await shot(`digits-${ar}-${reduced}`);recorded.push({ar,reduced,events});}
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ for(const [route,selector]of [['StatTile','.ts-stat-tile__sparkline-plot'],['BarChart','.ts-bar-chart__stack'],['Bars','.ts-bars__fill'],['Distribution','.ts-distribution__segment']]){await open('/components/'+route);const plot=page.locator(selector).first();await plot.scrollIntoViewIfNeeded();await expect(plot).toHaveAttribute('data-ts-play','');await settle();const first=(await effects()).filter(e=>e.type==='animationstart'&&e.element?.includes(selector.slice(1))).length;expect(first).toBeGreaterThan(0);await page.locator('h1').scrollIntoViewIfNeeded();await plot.scrollIntoViewIfNeeded();await settle();expect((await effects()).filter(e=>e.type==='animationstart'&&e.element?.includes(selector.slice(1))).length).toBe(first);await shot('revealed-'+route);recorded.push({route,first});}return recorded;
+});
+await group('Repeated and interrupted DataTable sorts animate every time; reduced motion only fades',async()=>{
+ const recorded=[];
+ for(const ar of [false,true])for(const reduced of [false,true]){await local(ar,reduced);const rows=page.locator('tbody tr');for(let n=0;n<4;n++){await clear();await page.getByRole('button',{name:'Reverse rows'}).click();await expect(rows.first()).toHaveText(n%2===0?'Gamma':'Alpha');const events=(await effects()).filter(e=>e.type==='waapi'&&e.key);expect(events).toHaveLength(2);expect(events.every(e=>e.frames.some(f=>'transform'in f))).toBe(!reduced);recorded.push({ar,reduced,sort:n,events});if(n%2===0)await settle();}await settle();expect(await rows.allTextContents()).toEqual(['Alpha','Beta','Gamma']);await shot(`sorted-${ar}-${reduced}`)}return recorded;
+});
+await group('Streamed chat resolves readable content without blur under reduced motion',async()=>{
+ const recorded=[];
+ for(const reduced of [false,true]){await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});await local(false,reduced);await page.getByRole('button',{name:'Stream reply'}).click();const block=page.locator('.ts-chat-reply.ts-motion-resolve [data-ts-content]').first();await expect(block).toHaveText('Ready');await expect(block).toBeVisible();expect(await block.evaluate(el=>getComputedStyle(el).animationName)).toBe(reduced?'none':'ts-motion-unblur');await settle();await shot('chat-resolved-'+reduced);recorded.push({reduced,events:await effects()});}return recorded;
+});
+await writeFile(`${evidence}/live-motion-results.json`,JSON.stringify(results,null,2));
+await context.close();await browser.close();
+console.log(JSON.stringify(results.map(({name,result,error})=>({name,result,error})),null,2));
+process.exitCode=results.some(r=>r.result==='fail')?1:0;

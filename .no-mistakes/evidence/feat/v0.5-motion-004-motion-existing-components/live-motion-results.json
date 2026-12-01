@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "name": "Activate loading, theme and site Copy swaps; widths stay fixed and clipboard matches code",
+      "result": "pass"
+    },
+    {
+      "name": "Open and dismiss Menu, Dialog, Tooltip, CommandPalette and DateRangePicker with entry/exit motion",
+      "result": "pass"
+    },
+    {
+      "name": "Open mobile Sidebar in LTR/RTL, verify mirrored travel and close; launcher enters at rest",
+      "result": "pass"
+    },
+    {
+      "name": "Change segmented selection rapidly in LTR/RTL; indicator reaches selected option",
+      "result": "pass"
+    },
+    {
+      "name": "Approve and decline local requests; draw correct marks once and lock decisions",
+      "result": "pass"
+    },
+    {
+      "name": "Update Latin and Arabic-Indic StatTile values; digits settle and charts reveal only once",
+      "result": "pass"
+    },
+    {
+      "name": "Reverse DataTable sort repeatedly and mid-animation; all reorders animate and settle correctly",
+      "result": "pass"
+    },
+    {
+      "name": "Stream synthetic ChatReply paragraphs; resolve content stays readable and reduced motion removes blur",
+      "result": "pass"
+    },
+    {
+      "name": "Press Button, Chip, Toolbar, menu and Sidebar items; scale while held and return at rest",
+      "result": "pass"
+    }
+  ],
+  "notes": []
+}

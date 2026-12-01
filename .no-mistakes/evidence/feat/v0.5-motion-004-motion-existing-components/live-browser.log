@@ -1,0 +1,87 @@
+[WebServer] (node:21275) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [PLUGIN_TIMINGS] Warning: Your build spent significant time in plugins. Here is a breakdown:
+[WebServer]   - tanstack-start-core:import-protection-transform-cache (34%)
+[WebServer]   - tanstack-router:code-splitter:compile-reference-file (24%)
+[WebServer]   - tanstack-start-core:import-protection (18%)
+[WebServer]   - vite:asset (9%)
+[WebServer]   - agent-docs (7%)
+[WebServer] See https://rolldown.rs/options/checks#plugintimings for more details.
+[WebServer] 
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Running 10 tests using 2 workers
+
+(node:24406) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24407) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 e2e/.motion-live.spec.ts:9:1 › press feedback contracts and disabled guard on live preview controls (893ms)
+(node:24450) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   2 e2e/.motion-live.spec.ts:17:1 › loading theme and site copy swaps keep control widths and real clipboard content (5.7s)
+(node:24510) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 e2e/.motion-live.spec.ts:29:1 › popup and modal entry exit lifecycle preserves dismissal and focus (6.6s)
+  ✓   4 e2e/.motion-live.spec.ts:41:1 › mobile sidebar opens from inline start in LTR and RTL and dismisses (2.4s)
+  ✓   6 e2e/.motion-live.spec.ts:49:1 › approval and rejection draw marks once and lock the decision (1.2s)
+  ✓   5 e2e/.motion-live.spec.ts:45:1 › segmented indicator moves to keyboard selection in both directions (3.0s)
+  ✓   8 e2e/.motion-live.spec.ts:57:1 › charts reveal on entering view once and mirror their inline origin (3.6s)
+  ✓   7 e2e/.motion-live.spec.ts:53:1 › Latin and Arabic metric updates roll to accurate visible values (6.6s)
+  ✓   9 e2e/.motion-live.spec.ts:61:1 › repeated DataTable sorting animates every reorder including reduced-motion fade (3.5s)
+  ✓  10 e2e/.motion-live.spec.ts:65:1 › streamed ChatReply resolves new content and leaves prior blocks stable (2.2s)
+
+
+  1) e2e/.motion-live.spec.ts:9:1 › press feedback contracts and disabled guard on live preview controls 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "0.97"
+    Received: "1"
+
+      10 |  for(const [route,selector] of [['Button','.ts-button'],['Chip','.ts-chip'],['Toolbar','.ts-toolbar__control'],['Sidebar','.ts-sidebar-item']]){
+      11 |  await openPreview(page,{locale:'en',direction:'ltr',theme:'light'},`/components/${route}`);
+    > 12 |  const control=page.locator(`main ${selector}:not(:disabled):not([data-disabled]):not([aria-disabled="true"])`).first();await control.scrollIntoViewIfNeeded();const box=await control.boundingBox();expect(box).toBeTruthy();await page.mouse.move(box!.x+box!.width/2,box!.y+box!.height/2);await page.mouse.down();await page.waitForTimeout(150);expect(await control.evaluate(el=>getComputedStyle(el).scale)).toBe('0.97');await shot(page,`press-${route}`);await page.mouse.up();
+         |                                                                                                                                                                                                                                                                                                                                                                                                                     ^
+      13 |  }
+      14 |  await openPreview(page,{locale:'en',direction:'ltr',theme:'light'},'/components/Button');const disabled=page.locator('main button:disabled').first();await disabled.scrollIntoViewIfNeeded();const box=await disabled.boundingBox();await page.mouse.move(box!.x+box!.width/2,box!.y+box!.height/2);await page.mouse.down();expect(await disabled.evaluate(el=>getComputedStyle(el).scale)).toBe('none');await page.mouse.up();
+      15 | });
+        at {run-worktree}/e2e/.motion-live.spec.ts:12:405
+
+    Error Context: ../../../evidence/01M8RGK8K35G27EDA9ZNK9MATX/playwright/.motion-live-press-feedbac-53b87-rd-on-live-preview-controls/error-context.md
+
+  2) e2e/.motion-live.spec.ts:17:1 › loading theme and site copy swaps keep control widths and real clipboard content 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('#loading')
+    Expected: ""
+    Received: serializes to the same string
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('#loading') with timeout 5000ms
+      - waiting for locator('#loading')
+        14 × locator resolved to <button id="loading" type="button" data-slot="button" class="ts-button ts-motion-press ts-button--solid ts-button--md">…</button>
+           - unexpected value "null"
+
+
+      16 |
+      17 | test('loading theme and site copy swaps keep control widths and real clipboard content',async({page,context})=>{
+    > 18 |  await consumer(page);const loading=page.locator('#loading');const width=(await loading.boundingBox())!.width;await page.getByRole('button',{name:'Toggle loading'}).click();await expect(loading).toHaveAttribute('data-pending','');expect((await loading.boundingBox())!.width).toBeCloseTo(width,1);await expect(loading.locator('.ts-button__spinner')).toHaveCSS('opacity','1');await shot(page,'loading-swap');
+         |                                                                                                                                                                                                    ^
+      19 |  const toggle=page.locator('.ts-theme-toggle');const tw=(await toggle.boundingBox())!.width;await toggle.click();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');expect((await toggle.boundingBox())!.width).toBeCloseTo(tw,1);await shot(page,'theme-swap');
+      20 |  await context.grantPermissions(['clipboard-read','clipboard-write']);
+      21 |  const records=[];
+        at {run-worktree}/e2e/.motion-live.spec.ts:18:196
+
+    Error Context: ../../../evidence/01M8RGK8K35G27EDA9ZNK9MATX/playwright/.motion-live-loading-theme-afe97--and-real-clipboard-content/error-context.md
+
+  2 failed
+    e2e/.motion-live.spec.ts:9:1 › press feedback contracts and disabled guard on live preview controls 
+    e2e/.motion-live.spec.ts:17:1 › loading theme and site copy swaps keep control widths and real clipboard content 
+  8 passed (1.6m)

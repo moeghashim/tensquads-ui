@@ -1,0 +1,62 @@
+{
+  "results": [
+    {
+      "name": "press-feedback",
+      "result": "pass",
+      "live": true,
+      "evidence": "live-interactions.json and press-feedback.png",
+      "reason": ""
+    },
+    {
+      "name": "stable-icon-swaps",
+      "result": "fail",
+      "live": true,
+      "evidence": "live-interactions.json and failure-1.png",
+      "reason": "expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('#loading')\nExpected: \"\"\nReceived: serializes to the same string\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('#loading') with timeout 5000ms\n  - waiting for locator('#loading')\n    14 × locator resolved to <button id=\"loading\" type=\"button\" data-slot=\"button\" class=\"ts-button ts-motion-press ts-button--solid ts-button--md\">…</button>\n       - unexpected value \"null\"\n"
+    }
+  ],
+  "details": {
+    "press": [
+      {
+        "route": "Button",
+        "reduced": false,
+        "scale": "0.97"
+      },
+      {
+        "route": "Button",
+        "reduced": true,
+        "scale": "none"
+      },
+      {
+        "route": "Chip",
+        "reduced": false,
+        "scale": "0.97"
+      },
+      {
+        "route": "Chip",
+        "reduced": true,
+        "scale": "none"
+      },
+      {
+        "route": "Toolbar",
+        "reduced": false,
+        "scale": "0.97"
+      },
+      {
+        "route": "Toolbar",
+        "reduced": true,
+        "scale": "none"
+      },
+      {
+        "route": "Sidebar",
+        "reduced": false,
+        "scale": "0.97"
+      },
+      {
+        "route": "Sidebar",
+        "reduced": true,
+        "scale": "none"
+      }
+    ]
+  }
+}

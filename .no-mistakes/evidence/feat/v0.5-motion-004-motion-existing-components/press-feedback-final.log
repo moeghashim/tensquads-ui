@@ -1,0 +1,4 @@
+press Chip 0.97
+press Toolbar 0.97
+press Sidebar 0.97
+{"name":"press-and-icon-feedback","observations":{"pressedScale":"0.97","idleAndPendingWidth":800,"spinnerOpacity":"1","duplicateActivations":1,"presses":{"Chip":"0.97","Toolbar":"0.97","Sidebar":"0.97"},"themeLabels":["Switch to dark theme","Switch to light theme"],"copy":"Copied"},"result":"pass"}

@@ -1,0 +1,21 @@
+{
+  "before": {
+    "x": 1153.859375,
+    "y": 435.65625,
+    "width": 74.140625,
+    "height": 28
+  },
+  "after": {
+    "x": 1103.421875,
+    "y": 435.65625,
+    "width": 84.96875,
+    "height": 28
+  },
+  "clipboard": "<Button variant=\"solid\" size=\"sm\">Continue</Button>\n<Button variant=\"solid\" size=\"md\">Continue</Button>\n<Button variant=\"solid\" size=\"lg\">Continue</Button>\n<Button variant=\"solid\" pill>Pill</Button>\n<Button variant=\"solid\" iconOnly aria-label=\"Add\"><span aria-hidden=\"true\">+</span></Button>\n<Button variant=\"solid\" disabled>Disabled</Button>",
+  "menuPressedScale": "0.97",
+  "menuState": {
+    "active": true,
+    "disabled": null,
+    "html": "<div data-slot=\"menu-item\" role=\"menuitem\" id=\"ui-sdk-_R_isr2q_-item-_r_0_\" tabindex=\"-1\" data-has-icon=\"\" data-highlighted=\"\"><span data-slot=\"menu-item-icon\" aria-hidden=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 5.5h7l2 2h9v11H3z\"></path></svg></span>Open project</div>"
+  }
+}

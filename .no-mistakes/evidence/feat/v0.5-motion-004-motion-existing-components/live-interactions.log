@@ -1,0 +1,93 @@
+press-feedback expect(received).toBe(expected) // Object.is equality
+
+Expected: "0.97"
+Received: "1"
+stable-icon-swaps expect(locator).toHaveAccessibleName(expected) failed
+
+Locator:  locator('.get-started-code').first().getByRole('button')
+Expected: "Copy"
+Received: "Copied"
+Timeout:  5000ms
+
+Call log:
+  - Expect "toHaveAccessibleName" locator('.get-started-code').first().getByRole('button') with timeout 5000ms
+  - waiting for locator('.get-started-code').first().getByRole('button')
+    14 × locator resolved to <button type="button" data-slot="button" aria-label="Copied" class="ts-button ts-motion-press ts-button--ghost ts-button--sm">…</button>
+       - unexpected value "Copied"
+
+streamed-content-resolve expect(locator).toBeVisible() failed
+
+Locator: locator('.ts-motion-resolve').first()
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" locator('.ts-motion-resolve').first() with timeout 5000ms
+  - waiting for locator('.ts-motion-resolve').first()
+
+[
+  {
+    "name": "press-feedback",
+    "result": "fail",
+    "live": true,
+    "evidence": "live-interactions.json and failure-0.png",
+    "reason": "expect(received).toBe(expected) // Object.is equality\n\nExpected: \"0.97\"\nReceived: \"1\""
+  },
+  {
+    "name": "stable-icon-swaps",
+    "result": "fail",
+    "live": true,
+    "evidence": "live-interactions.json and failure-1.png",
+    "reason": "expect(locator).toHaveAccessibleName(expected) failed\n\nLocator:  locator('.get-started-code').first().getByRole('button')\nExpected: \"Copy\"\nReceived: \"Copied\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAccessibleName\" locator('.get-started-code').first().getByRole('button') with timeout 5000ms\n  - waiting for locator('.get-started-code').first().getByRole('button')\n    14 × locator resolved to <button type=\"button\" data-slot=\"button\" aria-label=\"Copied\" class=\"ts-button ts-motion-press ts-button--ghost ts-button--sm\">…</button>\n       - unexpected value \"Copied\"\n"
+  },
+  {
+    "name": "popup-lifecycles",
+    "result": "pass",
+    "live": true,
+    "evidence": "live-interactions.json and popup-lifecycles.png",
+    "reason": ""
+  },
+  {
+    "name": "segmented-selection",
+    "result": "pass",
+    "live": true,
+    "evidence": "live-interactions.json and segmented-selection.png",
+    "reason": ""
+  },
+  {
+    "name": "approval-outcomes",
+    "result": "pass",
+    "live": true,
+    "evidence": "live-interactions.json and approval-outcomes.png",
+    "reason": ""
+  },
+  {
+    "name": "rolling-metric-updates",
+    "result": "pass",
+    "live": true,
+    "evidence": "live-interactions.json and rolling-metric-updates.png",
+    "reason": ""
+  },
+  {
+    "name": "chart-reveal-once",
+    "result": "pass",
+    "live": true,
+    "evidence": "live-interactions.json and chart-reveal-once.png",
+    "reason": ""
+  },
+  {
+    "name": "repeated-table-sorts",
+    "result": "pass",
+    "live": true,
+    "evidence": "live-interactions.json and repeated-table-sorts.png",
+    "reason": ""
+  },
+  {
+    "name": "streamed-content-resolve",
+    "result": "fail",
+    "live": true,
+    "evidence": "live-interactions.json and failure-8.png",
+    "reason": "expect(locator).toBeVisible() failed\n\nLocator: locator('.ts-motion-resolve').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('.ts-motion-resolve').first() with timeout 5000ms\n  - waiting for locator('.ts-motion-resolve').first()\n"
+  }
+]

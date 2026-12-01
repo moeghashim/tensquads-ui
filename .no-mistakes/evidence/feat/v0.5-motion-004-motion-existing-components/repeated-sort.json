@@ -1,0 +1,230 @@
+[
+  {
+    "reduce": false,
+    "sort": 1,
+    "events": [
+      {
+        "tag": "TR",
+        "key": "C",
+        "frames": [
+          {
+            "transform": "translateY(112px)"
+          },
+          {
+            "transform": "none"
+          }
+        ],
+        "options": {
+          "duration": 240,
+          "easing": "cubic-bezier(0.65, 0, 0.35, 1)"
+        }
+      },
+      {
+        "tag": "TR",
+        "key": "A",
+        "frames": [
+          {
+            "transform": "translateY(-112px)"
+          },
+          {
+            "transform": "none"
+          }
+        ],
+        "options": {
+          "duration": 240,
+          "easing": "cubic-bezier(0.65, 0, 0.35, 1)"
+        }
+      }
+    ]
+  },
+  {
+    "reduce": false,
+    "sort": 2,
+    "events": [
+      {
+        "tag": "TR",
+        "key": "A",
+        "frames": [
+          {
+            "transform": "translateY(112px)"
+          },
+          {
+            "transform": "none"
+          }
+        ],
+        "options": {
+          "duration": 240,
+          "easing": "cubic-bezier(0.65, 0, 0.35, 1)"
+        }
+      },
+      {
+        "tag": "TR",
+        "key": "C",
+        "frames": [
+          {
+            "transform": "translateY(-112px)"
+          },
+          {
+            "transform": "none"
+          }
+        ],
+        "options": {
+          "duration": 240,
+          "easing": "cubic-bezier(0.65, 0, 0.35, 1)"
+        }
+      }
+    ]
+  },
+  {
+    "reduce": false,
+    "sort": 3,
+    "events": [
+      {
+        "tag": "TR",
+        "key": "C",
+        "frames": [
+          {
+            "transform": "translateY(112px)"
+          },
+          {
+            "transform": "none"
+          }
+        ],
+        "options": {
+          "duration": 240,
+          "easing": "cubic-bezier(0.65, 0, 0.35, 1)"
+        }
+      },
+      {
+        "tag": "TR",
+        "key": "A",
+        "frames": [
+          {
+            "transform": "translateY(-112px)"
+          },
+          {
+            "transform": "none"
+          }
+        ],
+        "options": {
+          "duration": 240,
+          "easing": "cubic-bezier(0.65, 0, 0.35, 1)"
+        }
+      }
+    ]
+  },
+  {
+    "reduce": true,
+    "sort": 1,
+    "events": [
+      {
+        "tag": "TR",
+        "key": "C",
+        "frames": [
+          {
+            "opacity": 0
+          },
+          {
+            "opacity": 1
+          }
+        ],
+        "options": {
+          "duration": 150,
+          "easing": "ease"
+        }
+      },
+      {
+        "tag": "TR",
+        "key": "A",
+        "frames": [
+          {
+            "opacity": 0
+          },
+          {
+            "opacity": 1
+          }
+        ],
+        "options": {
+          "duration": 150,
+          "easing": "ease"
+        }
+      }
+    ]
+  },
+  {
+    "reduce": true,
+    "sort": 2,
+    "events": [
+      {
+        "tag": "TR",
+        "key": "A",
+        "frames": [
+          {
+            "opacity": 0
+          },
+          {
+            "opacity": 1
+          }
+        ],
+        "options": {
+          "duration": 150,
+          "easing": "ease"
+        }
+      },
+      {
+        "tag": "TR",
+        "key": "C",
+        "frames": [
+          {
+            "opacity": 0
+          },
+          {
+            "opacity": 1
+          }
+        ],
+        "options": {
+          "duration": 150,
+          "easing": "ease"
+        }
+      }
+    ]
+  },
+  {
+    "reduce": true,
+    "sort": 3,
+    "events": [
+      {
+        "tag": "TR",
+        "key": "C",
+        "frames": [
+          {
+            "opacity": 0
+          },
+          {
+            "opacity": 1
+          }
+        ],
+        "options": {
+          "duration": 150,
+          "easing": "ease"
+        }
+      },
+      {
+        "tag": "TR",
+        "key": "A",
+        "frames": [
+          {
+            "opacity": 0
+          },
+          {
+            "opacity": 1
+          }
+        ],
+        "options": {
+          "duration": 150,
+          "easing": "ease"
+        }
+      }
+    ]
+  }
+]

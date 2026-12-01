@@ -1,0 +1,23 @@
+import React, {useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import {Button} from '../packages/ui/src/react/Button/Button';
+import {DataTable} from '../packages/ui/src/react/DataTable/DataTable';
+import {StatTile} from '../packages/ui/src/react/StatTile/StatTile';
+import {ChatReply} from '../packages/ui/src/react/ChatReply/ChatReply';
+import '../packages/ui/src/fonts.css';
+import '../packages/ui/src/tokens/tokens.css';
+import '../packages/ui/src/styles/styles.css';
+function App(){
+ const [reverse,setReverse]=useState(false), [count,setCount]=useState(0),[value,setValue]=useState(false),[reply,setReply]=useState(''),[streaming,setStreaming]=useState(false);
+ const rows=['Alpha','Beta','Gamma'].map(id=>({id,cells:{name:id}}));
+ return <main style={{padding:'var(--ts-space-6)',maxWidth:800,margin:'auto',display:'grid',gap:'var(--ts-space-4)'}}>
+ <h1>Motion validation</h1><p>Real library components · synthetic local data</p>
+ <Button id="save" onClick={async()=>{setCount(c=>c+1); await new Promise(r=>setTimeout(r,900))}}>Save synthetic changes</Button><output id="count">{count}</output>
+ <Button id="sort" onClick={()=>setReverse(r=>!r)}>Reverse sort</Button>
+ <DataTable caption="Synthetic records" columns={[{key:'name',label:'Name'}]} rows={reverse?[...rows].reverse():rows}/>
+ <Button id="value" onClick={()=>setValue(v=>!v)}>Update metrics</Button>
+ <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'var(--ts-space-4)'}}><StatTile label="Latin revenue" value={value?'1,299.50':'1,200.00'} series={[1,2,1,4]}/><div dir="rtl"><StatTile label="الإيرادات" value={value?'١٬٢٩٩٫٥٠':'١٬٢٠٠٫٠٠'} series={[1,2,1,4]}/></div></div>
+ <Button id="stream" onClick={async()=>{setReply('');setStreaming(true);for(const part of ['# Local reply\n\n','Streamed **content** ', 'is complete.']){await new Promise(r=>setTimeout(r,250));setReply(s=>s+part)}setStreaming(false)}}>Stream synthetic reply</Button>{(streaming||reply) && <ChatReply reply={reply} isStreaming={streaming} locale="en"/>}
+ </main>
+}
+createRoot(document.getElementById('root')!).render(<App/>);

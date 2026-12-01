@@ -1,0 +1,16 @@
+[
+  {
+    "name": "stable-icon-swaps",
+    "result": "pass",
+    "live": true,
+    "evidence": "live-interactions.json and stable-icon-swaps.png",
+    "reason": ""
+  },
+  {
+    "name": "streamed-content-resolve",
+    "result": "pass",
+    "live": true,
+    "evidence": "live-interactions.json and streamed-content-resolve.png",
+    "reason": ""
+  }
+]

@@ -1,0 +1,36 @@
+
+Running 2 tests using 2 workers
+
+(node:25100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25099) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 e2e/.motion-live.spec.ts:9:1 › press feedback contracts and disabled guard on live preview controls (4.4s)
+  ✘  1 e2e/.motion-live.spec.ts:17:1 › loading theme and site copy swaps keep control widths and real clipboard content (6.2s)
+
+
+  1) e2e/.motion-live.spec.ts:17:1 › loading theme and site copy swaps keep control widths and real clipboard content 
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 74.140625
+    Received: 84.96875
+
+    Expected precision:    1
+    Expected difference: < 0.05
+    Received difference:   10.828125
+
+      24 |  const block=page.locator('.get-started-code').first(),button=block.getByRole('button');const before=(await button.boundingBox())!.width;await button.click();await expect(button).toHaveAccessibleName(ar?'تم النسخ':'Copied');await page.waitForTimeout(250);const after=(await button.boundingBox())!.width;expect(after).toBeCloseTo(before,1);expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(await block.locator('code').textContent());records.push({ar,reduce,before,after});await shot(page,`copy-${ar?'ar':'en'}-${reduce?'reduced':'normal'}`);
+      25 |  }
+    > 26 |  await openPreview(page,{locale:'en',direction:'ltr',theme:'light'},'/components/Button');const docs=page.locator('.copy-code-control').first();await expect(docs).toBeVisible();const button=docs.getByRole('button'),before=(await button.boundingBox())!.width;await button.click();await expect(button).toHaveAccessibleName('Copied');await page.waitForTimeout(250);const after=(await button.boundingBox())!.width;records.push({surface:'component docs',before,after});await shot(page,'docs-copy');await writeFile(`${evidence}/swap-widths.json`,JSON.stringify(records,null,2));expect(after).toBeCloseTo(before,1);
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^
+      27 | });
+      28 |
+      29 | test('popup and modal entry exit lifecycle preserves dismissal and focus',async({page})=>{
+        at {run-worktree}/e2e/.motion-live.spec.ts:26:587
+
+    Error Context: ../../../evidence/01M8RGK8K35G27EDA9ZNK9MATX/playwright/.motion-live-loading-theme-afe97--and-real-clipboard-content/error-context.md
+
+  1 failed
+    e2e/.motion-live.spec.ts:17:1 › loading theme and site copy swaps keep control widths and real clipboard content 
+  1 passed (7.6s)
