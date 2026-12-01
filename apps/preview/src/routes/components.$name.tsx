@@ -87,6 +87,7 @@ import { AGENT_ROLE_TO_SLUG, type AgentState } from "../../../../packages/ui/src
 import type { WorkflowGraph } from "../../../../packages/ui/src/schemas/workflow";
 import { AGENT_LOOP_STATES, SQUADMATES } from "../../../../packages/ui/src/squadmates";
 import { componentDocumentName } from "../catalog-groups";
+import { AgentRunPreview } from "../components/agent-run-preview";
 import {
 	BranchSwitcherPreview,
 	CitationPreview,
@@ -114,6 +115,14 @@ import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
 import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } from "../components/overlay-previews";
+import { RunWaterfallPreview } from "../components/run-waterfall-preview";
+import {
+	AvatarPreview,
+	AvatarStackPreview,
+	ProgressPreview,
+	TimelinePreview,
+	ToastPreview,
+} from "../components/status-previews";
 import {
 	FileInputPreview,
 	NumberInputPreview,
@@ -156,6 +165,7 @@ const componentOrder = [
 	"Palette",
 	"Inspector",
 	"MiniMap",
+	"Toast",
 ];
 
 export const Route = createFileRoute("/components/$name")({
@@ -523,6 +533,13 @@ function ComponentExample() {
 	const { locale, direction } = getPreviewState(search);
 	const stream = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`];
 	if (name === "Node") return <NodePreview locale={locale} />;
+	if (name === "AgentRun") return <AgentRunPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Avatar") return <AvatarPreview locale={locale} stream={stream ?? null} />;
+	if (name === "AvatarStack") return <AvatarStackPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Progress") return <ProgressPreview locale={locale} stream={stream ?? null} />;
+	if (name === "RunWaterfall") return <RunWaterfallPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Timeline") return <TimelinePreview locale={locale} stream={stream ?? null} />;
+	if (name === "Toast") return <ToastPreview locale={locale} />;
 	if (name === "Checkbox") return <CheckboxPreview locale={locale} stream={stream ?? null} />;
 	if (name === "Radio") return <RadioPreview locale={locale} stream={stream ?? null} />;
 	if (name === "Select") return <SelectPreview locale={locale} stream={stream ?? null} />;

@@ -19,9 +19,12 @@ The library ships these components today. Each row links to its reference and it
 
 | Component | What it is | Live |
 |---|---|---|
+| [AgentRun](packages/ui/src/react/AgentRun/AgentRun.md) | A live run card showing a squadmate's steps, elapsed time, state, and optional action. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AgentRun) |
 | [AlertDialog](packages/ui/src/react/AlertDialog/AlertDialog.md) | A modal confirmation dialog that waits for an explicit answer before continuing. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AlertDialog) |
 | [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md) | An approval request with optional risk level, expiry countdown, Allow once, Always allow, and Deny actions. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ApprovalCard) |
 | [Autocomplete](packages/ui/src/react/Autocomplete/Autocomplete.md) | A free-text input with inline typeahead suggestions. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Autocomplete) |
+| [Avatar](packages/ui/src/react/Avatar/Avatar.md) | An image, squadmate, or initials badge for a person or agent, with optional presence. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Avatar) |
+| [AvatarStack](packages/ui/src/react/AvatarStack/AvatarStack.md) | An overlapping row of avatars with presence dots and an overflow count. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AvatarStack) |
 | [Badge](packages/ui/src/react/Badge/Badge.md) | A non-interactive label that names a state. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Badge) |
 | [BarChart](packages/ui/src/react/BarChart/BarChart.md) | A vertical chart of values over time, with optional stacked series. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart) |
 | [Bars](packages/ui/src/react/Bars/Bars.md) | Ranked horizontal bars or compact progress rows. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars) |
@@ -64,8 +67,10 @@ The library ships these components today. Each row links to its reference and it
 | [Palette](packages/ui/src/react/Palette/Palette.md) | `Palette` lists workflow node kinds in named sections. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Palette) |
 | [PasswordInput](packages/ui/src/react/PasswordInput/PasswordInput.md) | They wrap `@ui-sdk/react/password-input` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, `visible` and `onVisibleChange`, and forwarded props. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/PasswordInput) |
 | [Popover](packages/ui/src/react/Popover/Popover.md) | An anchored floating panel for inline controls and quick edits. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Popover) |
+| [Progress](packages/ui/src/react/Progress/Progress.md) | A determinate or indeterminate progress bar for an ongoing task. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Progress) |
 | [Radio](packages/ui/src/react/Radio/Radio.md) | An accessible single-choice radio group. Inside a Form it submits the selected option by name. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Radio) |
 | [Rating](packages/ui/src/react/Rating/Rating.md) | An accessible star rating control with neutral stars for collecting or displaying a score. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Rating) |
+| [RunWaterfall](packages/ui/src/react/RunWaterfall/RunWaterfall.md) | A time-axis waterfall showing a background job's lanes, nested steps, live playhead, and step details. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RunWaterfall) |
 | [SegmentedControl](packages/ui/src/react/SegmentedControl/SegmentedControl.md) | An accessible exclusive selection control for two or more modes. Inside a Form it submits its selected value by name. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/SegmentedControl) |
 | [Select](packages/ui/src/react/Select/Select.md) | An accessible dropdown select for choosing one option from a list. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Select) |
 | [Sidebar](packages/ui/src/react/Sidebar/Sidebar.md) | `Sidebar` is app navigation and has no OpenUI definition because navigation belongs to application chrome, not streamed content. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Sidebar) |
@@ -79,6 +84,8 @@ The library ships these components today. Each row links to its reference and it
 | [Textarea](packages/ui/src/react/Textarea/Textarea.md) | A multi-line text input for notes, instructions, and descriptions. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Textarea) |
 | [ThemeToggle](packages/ui/src/react/ThemeToggle/ThemeToggle.md) | It switches between light and dark themes. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ThemeToggle) |
 | [TimeInput](packages/ui/src/react/TimeInput/TimeInput.md) | A segmented time input for hours, minutes, and optional seconds or day period. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/TimeInput) |
+| [Timeline](packages/ui/src/react/Timeline/Timeline.md) | A keyboard-navigable list of dated events with status tones and optional details. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Timeline) |
+| [Toast](packages/ui/src/react/Toast/Toast.md) | Toast wraps UI SDK's Toast parts (`@ui-sdk/react/toast`) to display short notices with an optional action, timed dismissal, swipe-to-dismiss, and screen-reader announcements. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Toast) |
 | [TokenInput](packages/ui/src/react/TokenInput/TokenInput.md) | A text input that mixes editable text with removable tag tokens. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/TokenInput) |
 | [Toolbar](packages/ui/src/react/Toolbar/Toolbar.md) | It groups up to six icon controls in a floating toolbar. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Toolbar) |
 | [Tooltip](packages/ui/src/react/Tooltip/Tooltip.md) | A short hint shown when a control receives focus or hover. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tooltip) |

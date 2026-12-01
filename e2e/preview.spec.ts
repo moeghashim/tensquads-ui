@@ -1,3 +1,4 @@
+import { existsSync, readdirSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { catalogGroups, reactOnlyComponents } from "../apps/preview/src/catalog";
 import pkg from "../package.json" with { type: "json" };
@@ -12,6 +13,11 @@ import {
 
 const groupIds = Object.keys(catalogGroups) as (keyof typeof catalogGroups)[];
 const totalComponents = Object.values(catalogGroups).flat().length;
+const componentDocsRoot = new URL("../packages/ui/src/react/", import.meta.url);
+const documentedComponents = readdirSync(componentDocsRoot, { withFileTypes: true })
+	.filter((entry) => entry.isDirectory() && existsSync(new URL(`${entry.name}/${entry.name}.md`, componentDocsRoot)))
+	.map((entry) => (entry.name === "OwnerMessage" ? "OwnerMessageView" : entry.name))
+	.sort();
 
 const states: PreviewState[] = [
 	{ locale: "en", direction: "ltr", theme: "light" },
@@ -270,6 +276,7 @@ test("catalog filters and links without interactive specimens", async ({ page })
 	const filter = page.getByRole("searchbox", { name: "Filter components" });
 	const cards = page.locator(".component-card");
 	await expect(cards).toHaveCount(totalComponents);
+	expect((await cards.locator(".idx-card__head strong").allTextContents()).sort()).toEqual(documentedComponents);
 	await expect(page.getByRole("link", { name: /^DateRangePicker / })).toBeVisible();
 	await page.getByRole("radio", { name: "React only" }).click();
 	await expect(cards).toHaveCount(reactOnlyComponents.length);

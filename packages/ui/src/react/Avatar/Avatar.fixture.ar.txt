@@ -1,0 +1,1 @@
+root = Avatar("بترا", null, "بت", "petra", "running", "lg", "online")

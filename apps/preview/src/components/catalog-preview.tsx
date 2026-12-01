@@ -1,5 +1,8 @@
 import { TensquadsRenderer } from "@tensquads/ui/openui";
 import {
+	AgentRun,
+	Avatar,
+	AvatarStack,
 	Badge,
 	BarChart,
 	Bars,
@@ -33,6 +36,8 @@ import {
 	PasswordInput,
 	PasswordInputControl,
 	PasswordInputToggle,
+	Progress,
+	RunWaterfall,
 	Sidebar,
 	SidebarItem,
 	Squadmate,
@@ -40,6 +45,12 @@ import {
 	Switch,
 	SwitchThumb,
 	ThemeToggle,
+	Timeline,
+	TimelineConnector,
+	TimelineItem,
+	TimelineMarker,
+	TimelineTime,
+	TimelineTitle,
 	Toolbar,
 } from "@tensquads/ui/react";
 import type { WorkflowGraph } from "@tensquads/ui/schemas";
@@ -108,8 +119,113 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 	const copy = siteCopy[locale].designSystem;
 	const fixture = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`] ?? null;
 	switch (name) {
+		case "AgentRun":
+			return (
+				<AgentRun
+					agent="kyoto"
+					title={locale === "ar" ? "إعداد تأكيد الشحن" : "Draft dispatch confirmation"}
+					state="done"
+					elapsed={locale === "ar" ? "٠٠:١١" : "00:11"}
+					compact
+					locale={locale}
+					steps={[
+						{
+							id: "read",
+							label: locale === "ar" ? "قراءة محادثة العميل" : "Read customer thread",
+							status: "done",
+						},
+						{
+							id: "receipt",
+							label: locale === "ar" ? "تجهيز الإيصال" : "Prepare receipt",
+							status: "done",
+						},
+					]}
+					action={{ label: locale === "ar" ? "إرسال" : "Ship" }}
+				/>
+			);
+		case "Avatar":
+			return (
+				<div className="catalog-sample-row">
+					<Avatar initials={locale === "ar" ? "مو" : "MG"} presence="online" locale={locale} />
+					<Avatar squadmate="petra" state="running" presence="online" locale={locale} />
+				</div>
+			);
+		case "AvatarStack":
+			return (
+				<AvatarStack
+					size="sm"
+					locale={locale}
+					overflow={2}
+					items={[
+						{ id: "moe", initials: locale === "ar" ? "مو" : "MG", presence: "online" },
+						{ id: "petra", squadmate: "petra", state: "idle", presence: "online" },
+						{ id: "pisa", squadmate: "pisa", state: "running", presence: "away" },
+					]}
+				/>
+			);
 		case "Chip":
 			return <Chip name="response_schema" icon="◇" render={<span />} />;
+		case "Progress":
+			return <Progress value={60} locale={locale} label={locale === "ar" ? "تجهيز الشحن" : "Dispatch"} />;
+		case "RunWaterfall":
+			return (
+				<RunWaterfall
+					title={locale === "ar" ? "بحث سوق الرياض" : "Riyadh market research"}
+					state="working"
+					scale={25}
+					ticks={[0, 10, 25]}
+					now={17.5}
+					locale={locale}
+					steps={[
+						{
+							id: "plan",
+							agent: "petra",
+							title: locale === "ar" ? "تخطيط النطاق" : "Plan scope",
+							start: 0,
+							duration: 4,
+							status: "done",
+						},
+						{
+							id: "draft",
+							agent: "kyoto",
+							title: locale === "ar" ? "خطة الإطلاق" : "Launch plan",
+							start: 10,
+							duration: 7.5,
+							status: "running",
+						},
+					]}
+				/>
+			);
+		case "Timeline":
+			return (
+				<Timeline aria-label={locale === "ar" ? "الخط الزمني" : "Timeline"}>
+					<TimelineItem value="1" tone="success" status="complete">
+						<TimelineMarker />
+						<TimelineConnector />
+						<TimelineTitle>{locale === "ar" ? "تأكيد الدفع" : "Payment verified"}</TimelineTitle>
+						<TimelineTime>{locale === "ar" ? "٠٩:٤٢" : "09:42"}</TimelineTime>
+					</TimelineItem>
+					<TimelineItem value="2" tone="info" status="current">
+						<TimelineMarker />
+						<TimelineConnector />
+						<TimelineTitle>{locale === "ar" ? "إصدار البوليصة" : "Waybill"}</TimelineTitle>
+						<TimelineTime>{locale === "ar" ? "٠٩:٤٣" : "09:43"}</TimelineTime>
+					</TimelineItem>
+				</Timeline>
+			);
+		case "Toast":
+			return (
+				<div data-slot="toast" className="ts-toast">
+					<div className="ts-toast__copy">
+						<strong data-slot="toast-title" className="ts-toast__title">
+							{locale === "ar" ? "تم إرسال التأكيد" : "Confirmation shipped"}
+						</strong>
+						<p data-slot="toast-description" className="ts-toast__description">
+							{locale === "ar" ? "أُرسل للطلب #1044." : "Sent for order #1044."}
+						</p>
+					</div>
+				</div>
+			);
 		case "Button":
 			return (
 				<div className="catalog-sample-row">

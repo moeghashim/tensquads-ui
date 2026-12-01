@@ -6,6 +6,7 @@ import { Dashboard } from "../../../../templates/dashboard/Dashboard";
 import { List, type ListProps } from "../../../../templates/list/List";
 import { ListDetail, type ListDetailProps, type Order } from "../../../../templates/list-detail/ListDetail";
 import { Settings, type SettingsProps, settingsCopy } from "../../../../templates/settings/Settings";
+import { TeamBoard } from "../../../../templates/team-board/TeamBoard";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { siteCopy } from "../copy";
 import { getPreviewState, type Locale } from "../state";
@@ -16,6 +17,7 @@ import "../../../../templates/dashboard/dashboard.css";
 import "../../../../templates/list/list.css";
 import "../../../../templates/list-detail/list-detail.css";
 import "../../../../templates/settings/settings.css";
+import "../../../../templates/team-board/team-board.css";
 import "../styles/templates.css";
 
 const sources = import.meta.glob<string>("../../../../templates/*/*.{tsx,css}", {
@@ -119,15 +121,14 @@ function TemplatePage() {
 		rules: href("settings"),
 		chat: href("chat"),
 	};
-	const Page = name === "app-shell" || name === "list-detail" ? null : pages[name];
+	const Page = name === "app-shell" || name === "list-detail" || name === "team-board" ? null : pages[name];
 	const clipboard = siteCopy[locale].getStartedPage;
+	const framedShell = name === "list-detail" || name === "team-board";
 
 	return (
 		<div
 			className={
-				name === "list-detail"
-					? "design-wrap template-preview template-preview--list-detail"
-					: "design-wrap template-preview"
+				framedShell ? `design-wrap template-preview template-preview--${name}` : "design-wrap template-preview"
 			}
 		>
 			<div className="template-preview__toolbar">
@@ -155,6 +156,8 @@ function TemplatePage() {
 			</div>
 			{name === "list-detail" ? (
 				<ListDetailPreview key={locale} locale={locale} links={{ ...links, orders: href(name) }} />
+			) : name === "team-board" ? (
+				<TeamBoard key={locale} locale={locale} links={{ ...links, board: href(name) }} />
 			) : (
 				<AppShell current={destinations[name]} locale={locale} links={links}>
 					{Page && <Page key={`${name}-${locale}`} locale={locale} />}

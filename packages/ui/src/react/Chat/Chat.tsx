@@ -69,10 +69,68 @@ export function ChatUserMessage({ className, ...props }: ChatUserMessageProps) {
 	return <div {...props} className={["ts-chat__user-message", className].filter(Boolean).join(" ")} />;
 }
 
-export type ChatAssistantMessageProps = ComponentProps<"div">;
-/** An agent reply in the thread: the content alone, with no avatar or name row. */
-export function ChatAssistantMessage({ className, ...props }: ChatAssistantMessageProps) {
-	return <div {...props} className={["ts-chat__assistant", className].filter(Boolean).join(" ")} />;
+function resolveAttribution(invokedBy: string | undefined, attributionLabel: string | undefined, locale: Locale) {
+	if (attributionLabel !== undefined) return attributionLabel;
+	if (!invokedBy) return undefined;
+	return locale === "ar" ? `عبر ${invokedBy}` : `via ${invokedBy}`;
+}
+
+export type ChatAssistantMessageProps = ComponentProps<"div"> & {
+	author?: ReactNode;
+	invokedBy?: string;
+	attributionLabel?: string;
+	avatar?: ReactNode;
+	timestamp?: string;
+	run?: ReactNode;
+	locale?: Locale;
+};
+/** An agent reply in the thread: content alone by default, or with optional attribution and AgentRun. */
+export function ChatAssistantMessage({
+	author,
+	invokedBy,
+	attributionLabel,
+	avatar,
+	timestamp,
+	run,
+	locale = "en",
+	children,
+	className,
+	...props
+}: ChatAssistantMessageProps) {
+	const attribution = resolveAttribution(invokedBy, attributionLabel, locale);
+	const hasHeader = author != null || attribution != null || timestamp != null;
+	if (!hasHeader && avatar == null && run == null) {
+		return (
+			<div {...props} className={["ts-chat__assistant", className].filter(Boolean).join(" ")}>
+				{children}
+			</div>
+		);
+	}
+	return (
+		<div
+			{...props}
+			className={["ts-chat__assistant", avatar != null && "ts-chat__assistant--with-avatar", className]
+				.filter(Boolean)
+				.join(" ")}
+		>
+			{avatar != null && <div className="ts-chat__assistant-avatar">{avatar}</div>}
+			<div className="ts-chat__assistant-body">
+				{hasHeader && (
+					<div className="ts-chat__assistant-head">
+						{author != null && <strong className="ts-chat__author">{author}</strong>}
+						{attribution != null && (
+							<span className="ts-chat__attribution" data-slot="message-attribution">
+								{attribution}
+							</span>
+						)}
+						{timestamp != null && <time className="ts-chat__time">{timestamp}</time>}
+					</div>
+				)}
+				{children != null && <div className="ts-chat__assistant-text">{children}</div>}
+				{run != null && <div className="ts-chat__run">{run}</div>}
+			</div>
+		</div>
+	);
 }
 
 export type ChatWorkingProps = ComponentProps<"div"> & { glyph?: ReactNode; label?: string; locale?: Locale };
@@ -123,28 +181,37 @@ export function ChatError({
 
 export type ChatStepProps = ComponentProps<"article"> & {
 	name: string;
+	invokedBy?: string;
+	attributionLabel?: string;
+	locale?: Locale;
 	glyph?: ReactNode;
 	status?: string;
 	statusVariant?: "default" | "danger";
 	responseId?: string;
 	running?: boolean;
 	reply?: ReactNode;
+	run?: ReactNode;
 	onRetry?: () => void;
 	retryLabel?: string;
 };
 export function ChatStep({
 	name,
+	invokedBy,
+	attributionLabel,
+	locale = "en",
 	glyph,
 	status,
 	statusVariant = "default",
 	responseId,
 	running = false,
 	reply,
+	run,
 	onRetry,
 	retryLabel,
 	className,
 	...props
 }: ChatStepProps) {
+	const attribution = resolveAttribution(invokedBy, attributionLabel, locale);
 	return (
 		<article {...props} className={["ts-chat__step", className].filter(Boolean).join(" ")}>
 			<div className="ts-chat__step-glyph" aria-hidden="true">
@@ -153,6 +220,11 @@ export function ChatStep({
 			<div className="ts-chat__step-content">
 				<div className="ts-chat__step-heading">
 					<strong>{name}</strong>
+					{attribution != null && (
+						<span className="ts-chat__attribution" data-slot="message-attribution">
+							{attribution}
+						</span>
+					)}
 					{status && <span className={`ts-chat__status ts-chat__status--${statusVariant}`}>{status}</span>}
 					{onRetry && (
 						<Button type="button" variant="ghost" size="sm" onClick={onRetry}>
@@ -162,6 +234,7 @@ export function ChatStep({
 				</div>
 				{responseId && <div className="ts-chat__response-id">{responseId}</div>}
 				{reply != null && <div className="ts-chat__reply">{reply}</div>}
+				{run != null && <div className="ts-chat__run">{run}</div>}
 			</div>
 		</article>
 	);

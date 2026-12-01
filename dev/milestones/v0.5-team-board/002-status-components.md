@@ -7,7 +7,7 @@ priority: high
 files: ["packages/ui/src/react/**", "packages/ui/src/styles/**", "packages/ui/src/openui/**", "packages/ui/src/index.ts", "apps/preview/**", "e2e/**", "llms.txt"]
 ---
 
-Starts after the comps are approved. Wrap UI SDK's Avatar, Progress, Timeline and Toast from their public entries. AvatarStack is built from Avatar.
+Moe approved the comps on 2026-12-01 (`apps/preview/.impeccable/mocks/team-board/`). Decisions: on phones the run timeline opens as a bottom sheet when a run is tapped; AvatarStack shows a presence dot on every avatar. Starts after the comps are approved. Wrap UI SDK's Avatar, Progress, Timeline and Toast from their public entries. AvatarStack is built from Avatar.
 
 ## Acceptance criteria
 - [ ] Avatar takes an image, a squadmate or initials, and an optional presence (online, away, offline). AvatarStack shows a set with an overflow count.

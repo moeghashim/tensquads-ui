@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { AgentRun } from "../AgentRun/AgentRun.js";
 import {
 	ChatAssistantMessage,
 	ChatComposer,
@@ -183,5 +184,30 @@ describe("Chat surface", () => {
 	it("uses the English placeholder by default", () => {
 		const { getByRole } = render(<ChatComposer onSend={() => {}} />);
 		expect(getByRole("textbox", { name: "Message" })).toHaveAttribute("placeholder", "Ask anything");
+	});
+
+	it("shows message attribution and an attached AgentRun on ChatAssistantMessage and ChatStep", () => {
+		const run = (
+			<AgentRun
+				agent="pisa"
+				title="Prepare express dispatch"
+				state="working"
+				elapsed="00:18"
+				steps={[{ id: "waybill", label: "Request Aramex express waybill", status: "active" }]}
+			/>
+		);
+		const { container, getByText, getByRole, rerender } = render(
+			<ChatAssistantMessage author="Pisa" invokedBy="Moe" timestamp="09:42" run={run}>
+				Checking Riyadh stock for order #1044.
+			</ChatAssistantMessage>,
+		);
+		expect(container.querySelector(".ts-chat__author")).toHaveTextContent("Pisa");
+		expect(getByText("via Moe")).toHaveAttribute("data-slot", "message-attribution");
+		expect(getByText("09:42")).toBeInTheDocument();
+		expect(getByRole("article", { name: "Prepare express dispatch — Pisa, Working" })).toBeInTheDocument();
+
+		rerender(<ChatStep name="بيزا" invokedBy="مو" locale="ar" reply={<p>جارٍ التحقّق من المخزون.</p>} run={run} />);
+		expect(getByText("عبر مو")).toHaveAttribute("data-slot", "message-attribution");
+		expect(getByRole("article", { name: "Prepare express dispatch — Pisa, Working" })).toBeInTheDocument();
 	});
 });
