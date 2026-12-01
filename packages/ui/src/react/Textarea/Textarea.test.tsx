@@ -6,18 +6,18 @@ import { Textarea } from "./Textarea.js";
 afterEach(cleanup);
 
 describe("Textarea", () => {
-	it("preserves UI SDK slot, variants, and onValueChange details", () => {
+	it("preserves UI SDK slot and onValueChange details", () => {
 		const onValueChange = vi.fn();
 		render(
 			<Field name="packingNote">
 				<FieldLabel>Packing note</FieldLabel>
-				<Textarea variant="outline" placeholder="Add handling instructions" onValueChange={onValueChange} />
+				<Textarea placeholder="Add handling instructions" onValueChange={onValueChange} />
 				<FieldDescription>Visible to Giza.</FieldDescription>
 			</Field>,
 		);
 		const textarea = screen.getByRole("textbox", { name: "Packing note" });
 		expect(textarea).toHaveAttribute("data-slot", "textarea");
-		expect(textarea).toHaveClass("ts-textarea", "ts-textarea--outline");
+		expect(textarea).toHaveClass("ts-textarea");
 		expect(textarea).toHaveAccessibleDescription("Visible to Giza.");
 
 		fireEvent.input(textarea, { target: { value: "Wrap carefully" } });

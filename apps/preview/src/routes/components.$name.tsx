@@ -125,6 +125,8 @@ const documents = import.meta.glob<string>("../../../../packages/ui/src/react/*/
 });
 const componentOrder = [
 	...getRegisteredComponents().map(({ name }) => name),
+	"OtpInput",
+	"PasswordInput",
 	"OwnerMessageView",
 	"Chat",
 	"ChatReply",

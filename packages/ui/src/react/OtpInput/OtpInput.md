@@ -38,6 +38,6 @@ Active slot border and background transitions use `--ts-duration-basic` and `--t
 
 ## OpenUI
 
-The OpenUI definition accepts `OtpInput(label, length, value, disabled, readOnly, name)`. `length` is an integer from 4 to 8 and defaults to 6. Six-digit and eight-digit codes render two groups separated by a dash. Invalid props render no control and register no form default. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
+No OpenUI definition: passwords, secrets and one-time codes must not travel through chat actions or model requests. Use the React component in host-owned forms.
 
 Credits: Motion and composition ideas inspired by UI Stacks (MIT), rebuilt with UI SDK and Agent-UI tokens.

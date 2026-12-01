@@ -1,1 +1,0 @@
-root = OtpInput("Verification code", 6, "482910")

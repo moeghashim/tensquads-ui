@@ -28,6 +28,6 @@ The reveal icon swaps between eye and eye-off using the D36 icon-swap recipe: sc
 
 ## OpenUI
 
-The OpenUI definition accepts `PasswordInput(label, placeholder, value, autoComplete, disabled, readOnly, name)`. `autoComplete` defaults to `"current-password"` and also accepts `"new-password"` and `"off"`. Invalid props render no control and register no form default. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
+No OpenUI definition: passwords, secrets and one-time codes must not travel through chat actions or model requests. Use the React component in host-owned forms.
 
 Credits: Motion and composition ideas inspired by UI Stacks (MIT), rebuilt with UI SDK and Agent-UI tokens.

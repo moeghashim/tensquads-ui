@@ -7,6 +7,7 @@ import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
 import { Field, FieldLabel } from "../Field/Field.js";
 import {
+	fromText,
 	TokenInput,
 	TokenInputEditor,
 	TokenInputToken,
@@ -31,6 +32,7 @@ function StreamedTokenInput({ props }: { props: z.infer<typeof tokenInputProps> 
 		[props.tokens],
 	);
 	const field = useFormValue(name, toText(defaultTokens), "TokenInput", true);
+	const value = useMemo(() => fromText(field.value), [field.value]);
 	const disabled = props.disabled || field.isStreaming;
 	return createElement(
 		Field,
@@ -40,7 +42,7 @@ function StreamedTokenInput({ props }: { props: z.infer<typeof tokenInputProps> 
 			TokenInput,
 			{
 				name,
-				defaultValue: defaultTokens,
+				value,
 				onValueChange: (next) => field.onValueChange(toText(next)),
 				disabled,
 				readOnly: props.readOnly,

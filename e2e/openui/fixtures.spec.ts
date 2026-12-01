@@ -190,16 +190,6 @@ for (const locale of ["en", "ar"] as const) {
 						name: locale === "en" ? "Daily auto-refund cap (SAR)" : "سقف الاسترداد التلقائي اليومي (ر.س.)",
 					}),
 				).toBeVisible();
-			} else if (component.name === "PasswordInput") {
-				await expect(
-					fixtureRegion.getByLabel(locale === "en" ? "Webhook signing secret" : "سر توقيع الويب هوك"),
-				).toBeVisible();
-			} else if (component.name === "OtpInput") {
-				await expect(
-					fixtureRegion.getByRole("textbox", {
-						name: locale === "en" ? "Verification code" : "رمز التحقق",
-					}),
-				).toBeVisible();
 			} else if (component.name === "TimeInput") {
 				await expect(
 					fixtureRegion.getByRole("group", {

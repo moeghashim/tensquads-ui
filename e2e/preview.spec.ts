@@ -214,7 +214,7 @@ test("catalog filters and links without interactive specimens", async ({ page })
 	await expect(cards).toHaveCount(54);
 	await expect(page.getByRole("link", { name: /^DateRangePicker / })).toBeVisible();
 	await page.getByRole("radio", { name: "React only" }).click();
-	await expect(cards).toHaveCount(12);
+	await expect(cards).toHaveCount(14);
 	await expect(page.getByRole("link", { name: /^MiniMap / })).toBeVisible();
 	await expect(page.getByRole("link", { name: /^WorkflowCard / })).toHaveCount(0);
 	await expect(page.getByRole("link", { name: /^Canvas / })).toBeVisible();

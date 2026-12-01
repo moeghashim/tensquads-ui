@@ -9,7 +9,7 @@ import { useFormValue } from "../../openui/use-form-value.js";
 import { Field, FieldLabel } from "../Field/Field.js";
 import { TimeInput } from "./TimeInput.js";
 
-const timeString = z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/, "Use HH:MM or HH:MM:SS.");
+const timeString = z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/, "Use HH:MM or HH:MM:SS.");
 
 const timeInputProps = z.object({
 	label: z.string().min(1),
