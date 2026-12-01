@@ -158,6 +158,24 @@
 		overflow: auto;
 		overscroll-behavior: contain;
 		outline: none;
+		opacity: 1;
+		transform: none;
+		transform-origin: var(--transform-origin, var(--motion-popup-origin, 0%) 0%);
+		transition: var(--motion-popup-transition, opacity var(--ts-duration-enter) var(--ts-ease-enter), transform var(--ts-duration-enter) var(--ts-ease-enter));
+	}
+
+	.ts-date-range-picker__popup:dir(rtl) {
+		--motion-popup-origin: 100%;
+	}
+
+	.ts-date-range-picker__popup:is([data-starting-style], [data-ending-style]) {
+		opacity: 0;
+		transform: var(--motion-popup-offset, scale(0.96) translateY(calc(-1 * var(--ts-space-1))));
+	}
+
+	.ts-date-range-picker__popup[data-ending-style] {
+		transition-duration: var(--ts-duration-exit);
+		transition-timing-function: var(--ts-ease-exit);
 	}
 
 	.ts-date-range-picker__popup[hidden] {

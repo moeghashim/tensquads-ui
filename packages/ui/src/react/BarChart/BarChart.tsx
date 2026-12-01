@@ -1,5 +1,6 @@
-import { type KeyboardEvent, useRef, useState } from "react";
+import { type CSSProperties, type KeyboardEvent, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
+import { useRevealOnce } from "../internal/motion/useRevealOnce.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../Tooltip/Tooltip.js";
 
 export type BarChartSegment = { key: string; value: number };
@@ -30,6 +31,7 @@ export function BarChart({ points, keys = [], highlight, label, locale = "en", f
 	const [active, setActive] = useState(0);
 	const activeIndex = Math.min(active, Math.max(0, points.length - 1));
 	const refs = useRef<Array<HTMLButtonElement | null>>([]);
+	const { ref: revealRef, pending, visible } = useRevealOnce<HTMLDivElement>();
 	const dataMax = Math.max(
 		1,
 		...points.map((point) => point.value ?? point.segments?.reduce((sum, part) => sum + part.value, 0) ?? 0),
@@ -75,7 +77,7 @@ export function BarChart({ points, keys = [], highlight, label, locale = "en", f
 								<span>{format((max * (2 - line)) / 2)}</span>
 							</div>
 						))}
-						<div className="ts-bar-chart__columns">
+						<div ref={revealRef} className="ts-bar-chart__columns">
 							{points.map((point, index) => {
 								const parts = point.segments?.length
 									? point.segments
@@ -103,9 +105,16 @@ export function BarChart({ points, keys = [], highlight, label, locale = "en", f
 											}
 										>
 											<span
-												className="ts-bar-chart__stack"
+												className="ts-bar-chart__stack ts-motion-reveal"
 												aria-hidden="true"
-												style={{ blockSize: `${(total / max) * 100}%` }}
+												data-ts-pending={pending ? "" : undefined}
+												data-ts-play={visible ? "" : undefined}
+												style={
+													{
+														blockSize: `${(total / max) * 100}%`,
+														"--motion-order": index,
+													} as CSSProperties
+												}
 											>
 												{parts
 													.filter((part) => part.value !== 0)

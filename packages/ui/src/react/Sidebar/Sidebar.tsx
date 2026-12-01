@@ -29,7 +29,12 @@ export function Sidebar({ children, label, mobileLabel = "Open navigation", clas
 	return (
 		<div className="ts-sidebar-shell">
 			<div className="ts-sidebar-mobile-bar">
-				<button className="ts-sidebar-menu" type="button" aria-label={mobileLabel} onClick={() => setOpen(true)}>
+				<button
+					className="ts-sidebar-menu ts-motion-press"
+					type="button"
+					aria-label={mobileLabel}
+					onClick={() => setOpen(true)}
+				>
 					<svg
 						aria-hidden="true"
 						viewBox="0 0 24 24"
@@ -110,8 +115,8 @@ export function SidebarItem({
 			aria-current={active ? "page" : undefined}
 			className={
 				typeof className === "function"
-					? (state) => ["ts-sidebar-item", className(state)].filter(Boolean).join(" ")
-					: ["ts-sidebar-item", className].filter(Boolean).join(" ")
+					? (state) => ["ts-sidebar-item", "ts-motion-press", className(state)].filter(Boolean).join(" ")
+					: ["ts-sidebar-item", "ts-motion-press", className].filter(Boolean).join(" ")
 			}
 		>
 			<span className="ts-sidebar-item-icon" aria-hidden="true">

@@ -183,6 +183,18 @@
         "004-components-index",
         "005-home"
       ]
+    },
+    {
+      "id": "v0.7-agent-ops",
+      "status": "planned",
+      "tasks": [
+        "001-design-comps",
+        "002-live-runs-and-task-queue",
+        "003-goal-card",
+        "004-bulk-generation",
+        "005-generation-queue",
+        "006-canvas-flow-motion"
+      ]
     }
   ]
 }
