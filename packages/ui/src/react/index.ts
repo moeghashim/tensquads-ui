@@ -55,6 +55,8 @@ export type { ChipProps } from "./Chip/Chip.js";
 export { Chip } from "./Chip/Chip.js";
 export type { CitationListProps, CitationProps, CitationSource } from "./Citation/Citation.js";
 export { Citation, CitationList } from "./Citation/Citation.js";
+export type { CodeBlockLabels, CodeBlockProps } from "./CodeBlock/CodeBlock.js";
+export { CodeBlock } from "./CodeBlock/CodeBlock.js";
 export type {
 	CommandPaletteGroup,
 	CommandPaletteItem,
@@ -62,6 +64,10 @@ export type {
 	CommandPaletteProps,
 } from "./CommandPalette/CommandPalette.js";
 export { CommandPalette, useCommandPaletteShortcut } from "./CommandPalette/CommandPalette.js";
+export type { CopyButtonLabels, CopyButtonProps } from "./CopyButton/CopyButton.js";
+export { CopyButton } from "./CopyButton/CopyButton.js";
+export type { CopyFieldProps } from "./CopyField/CopyField.js";
+export { CopyField } from "./CopyField/CopyField.js";
 export type { DataTableColumn, DataTableProps, DataTableRow } from "./DataTable/DataTable.js";
 export { DataTable, EntityCell, PersonCell, StackCell, StatusCell } from "./DataTable/DataTable.js";
 export type { DateRange, DateRangePickerProps, DateRangePreset } from "./DateRangePicker/DateRangePicker.js";
@@ -112,6 +118,8 @@ export {
 } from "./Field/Field.js";
 export type { FormProps } from "./Form/Form.js";
 export { Form } from "./Form/Form.js";
+export type { InlineEditLabels, InlineEditProps } from "./InlineEdit/InlineEdit.js";
+export { InlineEdit } from "./InlineEdit/InlineEdit.js";
 export type { InputClearProps, InputGroupProps, InputProps, InputVariant } from "./Input/Input.js";
 export { Input, InputClear, InputGroup } from "./Input/Input.js";
 export type { InspectorAction, InspectorField, InspectorProps } from "./Inspector/Inspector.js";
@@ -185,6 +193,8 @@ export type {
 	SidebarUserProps,
 } from "./Sidebar/Sidebar.js";
 export { Sidebar, SidebarAgent, SidebarBrand, SidebarItem, SidebarSection, SidebarUser } from "./Sidebar/Sidebar.js";
+export type { SplitButtonItem, SplitButtonProps, SplitButtonVariant } from "./SplitButton/SplitButton.js";
+export { SplitButton } from "./SplitButton/SplitButton.js";
 export type { SquadmateProps } from "./Squadmate/Squadmate.js";
 export {
 	Squadmate,

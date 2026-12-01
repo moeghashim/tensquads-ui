@@ -150,6 +150,24 @@ test("every component fixture parses and renders", async ({ page }) => {
 				await expect(
 					fixtureRegion.getByRole("button", { name: locale === "en" ? "Source 1" : "المصدر ١" }),
 				).toBeVisible();
+			} else if (component.name === "CodeBlock") {
+				await expect(fixtureRegion.getByText("verify-webhook.ts")).toBeVisible();
+				await expect(fixtureRegion.getByRole("button", { name: locale === "en" ? "Copy" : "نسخ" })).toBeVisible();
+			} else if (component.name === "CopyButton") {
+				await expect(fixtureRegion.getByRole("button", { name: locale === "en" ? "Copy" : "نسخ" })).toBeVisible();
+			} else if (component.name === "CopyField") {
+				await expect(
+					fixtureRegion.getByRole("textbox", { name: locale === "en" ? "Webhook URL" : "رابط الويبهوك" }),
+				).toHaveValue("https://api.tensquads.com/v1/webhooks/orders");
+			} else if (component.name === "SplitButton") {
+				await expect(
+					fixtureRegion.getByRole("button", { name: locale === "en" ? "Export" : "تصدير", exact: true }),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("button", {
+						name: locale === "en" ? "More export options" : "خيارات تصدير إضافية",
+					}),
+				).toBeVisible();
 			} else if (component.name === "Suggestions") {
 				await expect(
 					fixtureRegion.getByRole("button", {

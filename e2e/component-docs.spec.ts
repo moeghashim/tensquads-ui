@@ -9,6 +9,7 @@ const registryOrder = [
 	"ChatReply",
 	"Feedback",
 	"BranchSwitcher",
+	"InlineEdit",
 	"Sidebar",
 	"ThemeToggle",
 	"Toolbar",
@@ -53,6 +54,11 @@ for (const locale of ["en", "ar"] as const) {
 					"Suggestions",
 					"StarterCards",
 					"BranchSwitcher",
+					"CodeBlock",
+					"CopyButton",
+					"CopyField",
+					"SplitButton",
+					"InlineEdit",
 				].includes(name)
 			)
 				await expect(usage).toBeVisible();
@@ -79,6 +85,7 @@ for (const locale of ["en", "ar"] as const) {
 			} else if (
 				name === "Feedback" ||
 				name === "BranchSwitcher" ||
+				name === "InlineEdit" ||
 				name === "Node" ||
 				name === "Canvas" ||
 				name === "Palette" ||

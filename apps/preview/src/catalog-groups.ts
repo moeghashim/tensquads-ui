@@ -1,5 +1,16 @@
 export const catalogGroups = {
-	actions: ["Button", "Menu", "Tooltip", "Chip", "SegmentedControl"],
+	actions: [
+		"Button",
+		"Chip",
+		"CodeBlock",
+		"CopyButton",
+		"CopyField",
+		"InlineEdit",
+		"Menu",
+		"SegmentedControl",
+		"SplitButton",
+		"Tooltip",
+	],
 	forms: ["Input", "Field", "DateRangePicker", "Switch", "Form"],
 	feedback: ["Badge", "Dialog", "EmptyState"],
 	data: ["StatTile", "BarChart", "Bars", "Distribution", "DataTable", "Card"],

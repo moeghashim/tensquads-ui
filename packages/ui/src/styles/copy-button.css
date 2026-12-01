@@ -1,0 +1,47 @@
+@layer tensquads {
+	[data-slot="button"].ts-copy-btn {
+		gap: var(--ts-space-1-5);
+		min-inline-size: 6rem;
+	}
+
+	[data-slot="button"].ts-copy-btn.ts-button--icon-only {
+		min-inline-size: 0;
+	}
+
+	.ts-copy-btn__icon {
+		inline-size: var(--ts-icon-xs);
+		block-size: var(--ts-icon-xs);
+		flex: none;
+	}
+
+	.ts-copy-btn__icon svg {
+		display: block;
+		inline-size: var(--ts-icon-xs);
+		block-size: var(--ts-icon-xs);
+	}
+
+	[data-slot="button"].ts-copy-btn[data-copied] {
+		color: var(--ts-success-text);
+	}
+
+	[data-slot="button"].ts-copy-btn[data-copy-error] {
+		color: var(--ts-danger-text);
+	}
+
+	[data-theme="dark"] [data-slot="button"].ts-copy-btn[data-copied] {
+		color: var(--ts-success-surface-text);
+	}
+
+	[data-theme="dark"] [data-slot="button"].ts-copy-btn[data-copy-error] {
+		color: var(--ts-red-300);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme="light"]) [data-slot="button"].ts-copy-btn[data-copied] {
+			color: var(--ts-success-surface-text);
+		}
+		:root:not([data-theme="light"]) [data-slot="button"].ts-copy-btn[data-copy-error] {
+			color: var(--ts-red-300);
+		}
+	}
+}

@@ -15,6 +15,7 @@ import {
 	Distribution,
 	Feedback,
 	Form,
+	InlineEdit,
 	Input,
 	Inspector,
 	Node,
@@ -182,6 +183,14 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 			return <BranchSwitcher defaultValue={2} total={3} locale={locale} />;
 		case "Feedback":
 			return <Feedback defaultValue="up" locale={locale} />;
+		case "InlineEdit":
+			return (
+				<InlineEdit
+					label={locale === "ar" ? "ملاحظة التغليف" : "Packing note"}
+					defaultValue={locale === "ar" ? "تغليف كل كوب على حدة." : "Wrap mugs individually."}
+					locale={locale}
+				/>
+			);
 		case "Form":
 			return (
 				<Form aria-label={copy.projects}>
