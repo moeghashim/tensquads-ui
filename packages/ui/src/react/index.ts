@@ -1,4 +1,27 @@
 export type { ChatAction, ChatActionTurn, ChatTurn } from "../schemas/index.js";
+export type {
+	AlertDialogBackdropProps,
+	AlertDialogCloseProps,
+	AlertDialogContentProps,
+	AlertDialogDescriptionProps,
+	AlertDialogProps,
+	AlertDialogShortcutProps,
+	AlertDialogTitleProps,
+	AlertDialogTriggerProps,
+} from "./AlertDialog/AlertDialog.js";
+export {
+	AlertDialog,
+	AlertDialogBackdrop,
+	AlertDialogClose,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogShortcut,
+	AlertDialogTitle,
+	AlertDialogTrigger,
+	confirm,
+	createAlertDialogController,
+	createConfirm,
+} from "./AlertDialog/AlertDialog.js";
 export type { ApprovalCardLabels, ApprovalCardProps } from "./ApprovalCard/ApprovalCard.js";
 export { ApprovalCard } from "./ApprovalCard/ApprovalCard.js";
 export type {
@@ -180,6 +203,32 @@ export {
 } from "./Dialog/Dialog.js";
 export type { DistributionPart, DistributionProps } from "./Distribution/Distribution.js";
 export { Distribution } from "./Distribution/Distribution.js";
+export type {
+	DrawerBackdropProps,
+	DrawerCloseProps,
+	DrawerContentProps,
+	DrawerDescriptionProps,
+	DrawerHandleProps,
+	DrawerOutletProps,
+	DrawerProps,
+	DrawerShortcutProps,
+	DrawerSide,
+	DrawerTitleProps,
+	DrawerTriggerProps,
+} from "./Drawer/Drawer.js";
+export {
+	createDrawerController,
+	Drawer,
+	DrawerBackdrop,
+	DrawerClose,
+	DrawerContent,
+	DrawerDescription,
+	DrawerHandle,
+	DrawerOutlet,
+	DrawerShortcut,
+	DrawerTitle,
+	DrawerTrigger,
+} from "./Drawer/Drawer.js";
 export type { EmptyStateProps } from "./EmptyState/EmptyState.js";
 export { EmptyState } from "./EmptyState/EmptyState.js";
 export type {
@@ -204,6 +253,19 @@ export {
 } from "./Field/Field.js";
 export type { FormProps } from "./Form/Form.js";
 export { Form } from "./Form/Form.js";
+export type {
+	HoverCardArrowProps,
+	HoverCardContentProps,
+	HoverCardProps,
+	HoverCardTriggerProps,
+} from "./HoverCard/HoverCard.js";
+export {
+	createHoverCardController,
+	HoverCard,
+	HoverCardArrow,
+	HoverCardContent,
+	HoverCardTrigger,
+} from "./HoverCard/HoverCard.js";
 export type { InputClearProps, InputGroupProps, InputProps, InputVariant } from "./Input/Input.js";
 export { Input, InputClear, InputGroup } from "./Input/Input.js";
 export type { InspectorAction, InspectorField, InspectorProps } from "./Inspector/Inspector.js";
@@ -258,6 +320,27 @@ export type { PageHeaderProps } from "./PageHeader/PageHeader.js";
 export { PageHeader } from "./PageHeader/PageHeader.js";
 export type { PaletteInsertDetails, PaletteItem, PaletteProps, PaletteSection } from "./Palette/Palette.js";
 export { DEFAULT_PALETTE_SECTIONS, Palette } from "./Palette/Palette.js";
+export type {
+	PopoverArrowProps,
+	PopoverCloseProps,
+	PopoverContentProps,
+	PopoverDescriptionProps,
+	PopoverProps,
+	PopoverShortcutProps,
+	PopoverTitleProps,
+	PopoverTriggerProps,
+} from "./Popover/Popover.js";
+export {
+	createPopoverController,
+	Popover,
+	PopoverArrow,
+	PopoverClose,
+	PopoverContent,
+	PopoverDescription,
+	PopoverShortcut,
+	PopoverTitle,
+	PopoverTrigger,
+} from "./Popover/Popover.js";
 export type { RadioGroupProps, RadioIndicatorProps, RadioProps } from "./Radio/Radio.js";
 export { createRadioGroupController, Radio, RadioGroup, RadioIndicator } from "./Radio/Radio.js";
 export type { RatingItemProps, RatingProps } from "./Rating/Rating.js";

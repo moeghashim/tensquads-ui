@@ -3,9 +3,9 @@ import { createParser } from "@openuidev/lang-core";
 import { expect, test } from "@playwright/test";
 import { createTensquadsLibrary, getRegisteredComponents } from "../../packages/ui/src/openui";
 
-test("every component fixture parses and renders", async ({ page }) => {
-	test.setTimeout(90_000);
-	for (const locale of ["en", "ar"] as const) {
+for (const locale of ["en", "ar"] as const) {
+	test(`every component fixture parses and renders in ${locale}`, async ({ page }) => {
+		test.setTimeout(120_000);
 		for (const component of getRegisteredComponents()) {
 			const fixture = readFileSync(
 				`packages/ui/src/react/${component.name}/${component.name}.fixture.${locale}.txt`,
@@ -87,6 +87,43 @@ test("every component fixture parses and renders", async ({ page }) => {
 				await page.keyboard.press("Enter");
 				await expect(dialog).toHaveCount(0);
 				await expect(fixtureRegion.getByRole("button", { name: trigger })).toBeFocused();
+			} else if (component.name === "AlertDialog") {
+				const trigger = locale === "en" ? "Refund order" : "استرداد الطلب";
+				await expect(fixtureRegion.getByRole("button", { name: trigger })).toBeVisible();
+				await fixtureRegion.getByRole("button", { name: trigger }).click();
+				const dialog = page.getByRole("alertdialog", {
+					name: locale === "en" ? "Refund order #1044?" : "استرداد مبلغ الطلب #1044؟",
+				});
+				await expect(dialog).toBeVisible();
+				await expect(
+					dialog.getByRole("button", { name: locale === "en" ? "Keep order" : "الإبقاء على الطلب" }),
+				).toBeFocused();
+				await page.keyboard.press("Escape");
+				await expect(dialog).toHaveCount(0);
+			} else if (component.name === "Drawer") {
+				const trigger = locale === "en" ? "Order details" : "تفاصيل الطلب";
+				await expect(fixtureRegion.getByRole("button", { name: trigger })).toBeVisible();
+				await fixtureRegion.getByRole("button", { name: trigger }).click();
+				const dialog = page.getByRole("dialog", {
+					name: locale === "en" ? "Order #1044" : "الطلب #1044",
+				});
+				await expect(dialog).toBeVisible();
+				await page.keyboard.press("Escape");
+				await expect(dialog).toHaveCount(0);
+			} else if (component.name === "Popover") {
+				const trigger = locale === "en" ? "Assign courier" : "تعيين المندوب";
+				await expect(fixtureRegion.getByRole("button", { name: trigger })).toBeVisible();
+				await fixtureRegion.getByRole("button", { name: trigger }).click();
+				const popover = page.getByRole("dialog", {
+					name: locale === "en" ? "Dispatch settings" : "إعدادات التوصيل",
+				});
+				await expect(popover).toBeVisible();
+				await page.keyboard.press("Escape");
+				await expect(popover).toHaveCount(0);
+			} else if (component.name === "HoverCard") {
+				const link = fixtureRegion.getByRole("link", { name: locale === "en" ? "Pisa" : "بيزا" });
+				await expect(link).toBeVisible();
+				await expect(link).toHaveAttribute("href", "#pisa");
 			} else if (component.name === "DateRangePicker") {
 				const ar = locale === "ar";
 				const picker = fixtureRegion.getByRole("button", { name: ar ? "نطاق تاريخ الطلبات" : "Orders date range" });
@@ -200,8 +237,8 @@ test("every component fixture parses and renders", async ({ page }) => {
 				await expect(fixtureRegion.getByRole("textbox", { name: label })).toBeVisible();
 			}
 		}
-	}
-});
+	});
+}
 
 test("home demo fixture lines parse in both locales", () => {
 	for (const locale of ["en", "ar"] as const) {

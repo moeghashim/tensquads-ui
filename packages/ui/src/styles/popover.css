@@ -1,0 +1,128 @@
+@layer tensquads {
+	[data-slot="popover-content"].ts-popover__content {
+		box-sizing: border-box;
+		display: grid;
+		gap: var(--ts-space-3);
+		inline-size: min(calc(100vw - var(--ts-space-4)), 19rem);
+		max-inline-size: calc(100vw - var(--ts-space-4));
+		max-block-size: var(--available-height);
+		overflow: auto;
+		padding: var(--ts-space-4);
+		border: 1px solid var(--ts-border-subtle);
+		border-radius: var(--ts-radius-xl);
+		background: var(--ts-surface-elevated);
+		box-shadow: var(--ts-shadow-overlay), var(--ts-shadow-hairline);
+		color: var(--ts-text);
+		transform-origin: var(--transform-origin);
+		opacity: 1;
+		scale: 1;
+		transition:
+			opacity var(--ts-duration-enter) var(--ts-ease-enter),
+			scale var(--ts-duration-enter) var(--ts-ease-enter);
+	}
+
+	[data-slot="popover-content"].ts-popover__content:is([data-starting-style], [data-ending-style]) {
+		opacity: 0;
+		scale: 0.96;
+	}
+
+	[data-slot="popover-content"].ts-popover__content[data-ending-style] {
+		transition-duration: var(--ts-duration-exit);
+		transition-timing-function: var(--ts-ease-exit);
+	}
+
+	[data-slot="popover-content"].ts-popover__content[data-closed] {
+		pointer-events: none;
+	}
+
+	[data-slot="popover-content"].ts-popover__content:focus-visible {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+
+	[data-slot="popover-title"].ts-popover__title {
+		margin: 0;
+		color: var(--ts-text-emphasis);
+		font-family: var(--ts-text-sm-font-family);
+		font-size: var(--ts-text-sm-font-size);
+		line-height: var(--ts-text-sm-line-height);
+		font-weight: 600;
+		letter-spacing: var(--ts-text-sm-letter-spacing);
+	}
+
+	[data-slot="popover-description"].ts-popover__description {
+		margin: 0;
+		color: var(--ts-text-secondary);
+		font-family: var(--ts-text-xs-font-family);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-weight: var(--ts-text-xs-font-weight);
+		letter-spacing: var(--ts-text-xs-letter-spacing);
+	}
+
+	[data-slot="popover-actions"] {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: var(--ts-space-2);
+	}
+
+	[data-slot="popover-close"].ts-popover__close:focus-visible,
+	[data-slot="popover-trigger"].ts-popover__trigger:focus-visible {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+
+	[data-slot="popover-arrow"].ts-popover__arrow {
+		position: absolute;
+		inline-size: var(--ts-space-2);
+		block-size: var(--ts-space-2);
+		background: var(--ts-surface-elevated);
+		border-inline-start: 1px solid var(--ts-border-subtle);
+		border-block-start: 1px solid var(--ts-border-subtle);
+		transform: rotate(45deg);
+	}
+
+	[data-slot="popover-shortcut"].ts-popover__shortcut {
+		margin-inline-start: var(--ts-space-2);
+		color: var(--ts-text-tertiary);
+		font-family: var(--ts-font-mono);
+		font-size: var(--ts-text-xs-font-size);
+	}
+
+	[data-theme="dark"] [data-slot="popover-content"].ts-popover__content .ts-badge--success {
+		color: var(--ts-green-300);
+	}
+	[data-theme="dark"] [data-slot="popover-content"].ts-popover__content .ts-badge--warning {
+		color: var(--ts-orange-200);
+	}
+	[data-theme="dark"] [data-slot="popover-content"].ts-popover__content .ts-badge--danger {
+		color: var(--ts-red-200);
+	}
+	[data-theme="dark"] [data-slot="popover-content"].ts-popover__content .ts-badge--info {
+		color: var(--ts-info-text);
+	}
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme="light"]) [data-slot="popover-content"].ts-popover__content .ts-badge--success {
+			color: var(--ts-green-300);
+		}
+		:root:not([data-theme="light"]) [data-slot="popover-content"].ts-popover__content .ts-badge--warning {
+			color: var(--ts-orange-200);
+		}
+		:root:not([data-theme="light"]) [data-slot="popover-content"].ts-popover__content .ts-badge--danger {
+			color: var(--ts-red-200);
+		}
+		:root:not([data-theme="light"]) [data-slot="popover-content"].ts-popover__content .ts-badge--info {
+			color: var(--ts-info-text);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot="popover-content"].ts-popover__content {
+			transition-property: opacity;
+		}
+		[data-slot="popover-content"].ts-popover__content:is([data-starting-style], [data-ending-style]) {
+			scale: 1;
+		}
+	}
+}
