@@ -25,6 +25,7 @@ import "../react/WorkflowCard/WorkflowCard.openui.js";
 import "../react/Avatar/Avatar.openui.js";
 import "../react/AvatarStack/AvatarStack.openui.js";
 import "../react/Progress/Progress.openui.js";
+import "../react/RunWaterfall/RunWaterfall.openui.js";
 import "../react/Timeline/Timeline.openui.js";
 import "../react/AgentRun/AgentRun.openui.js";
 import type { DefinedComponent } from "@openuidev/react-lang";

@@ -47,6 +47,7 @@ for (const locale of ["en", "ar"] as const) {
 					"Node",
 					"Menu",
 					"DateRangePicker",
+					"RunWaterfall",
 				].includes(name)
 			)
 				await expect(usage).toBeVisible();
