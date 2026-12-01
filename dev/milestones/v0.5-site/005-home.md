@@ -7,7 +7,7 @@ priority: medium
 files: ["apps/preview/**", "e2e/**", "llms.txt", "README.md"]
 ---
 
-Starts after the comps are approved. Can run alongside tasks 002 and 004.
+Moe approved the comps on 2026-12-01 (`apps/preview/.impeccable/mocks/site/`). Decisions: the hero version comes from the package version, not typed; the components index has no left sidebar (tabs and grid only); the home component wall keeps its framed container (no fade); the footer adds a Credits link. Starts after the comps are approved. Can run alongside tasks 002 and 004.
 
 ## Acceptance criteria
 - [ ] Centered hero with the install command and its copy button.

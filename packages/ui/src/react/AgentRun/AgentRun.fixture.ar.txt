@@ -1,0 +1,1 @@
+root = AgentRun("kyoto", "إعداد رسالة تأكيد الشحن", "done", [{id: "read", label: "قراءة محادثة العميل للطلب #1044", status: "done"}, {id: "wrap", label: "التأكّد من عدم طلب تغليف هدية", status: "done"}, {id: "receipt", label: "تجهيز الإيصال بالعربية والإنجليزية", status: "done"}], "٠٠:١١", {label: "إرسال", name: "ship"}, {label: "عرض المسودة", name: "view_draft"})

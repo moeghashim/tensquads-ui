@@ -1,5 +1,15 @@
 export type { ChatAction, ChatActionTurn, ChatTurn } from "../schemas/index.js";
 export type {
+	AgentRunAction,
+	AgentRunActionEvent,
+	AgentRunActionIcon,
+	AgentRunProps,
+	AgentRunState,
+	AgentRunStep,
+	AgentRunStepStatus,
+} from "./AgentRun/AgentRun.js";
+export { AgentRun } from "./AgentRun/AgentRun.js";
+export type {
 	AlertDialogBackdropProps,
 	AlertDialogCloseProps,
 	AlertDialogContentProps,
@@ -69,6 +79,16 @@ export {
 	AutocompleteTrigger,
 	createAutocompleteController,
 } from "./Autocomplete/Autocomplete.js";
+export type {
+	AvatarFallbackProps,
+	AvatarImageProps,
+	AvatarPresence,
+	AvatarProps,
+	AvatarSize,
+} from "./Avatar/Avatar.js";
+export { Avatar, AvatarFallback, AvatarImage } from "./Avatar/Avatar.js";
+export type { AvatarStackItem, AvatarStackProps } from "./AvatarStack/AvatarStack.js";
+export { AvatarStack } from "./AvatarStack/AvatarStack.js";
 export type { BadgeProps, BadgeTone } from "./Badge/Badge.js";
 export { Badge } from "./Badge/Badge.js";
 export type { BarChartKey, BarChartPoint, BarChartProps, BarChartSegment } from "./BarChart/BarChart.js";
@@ -439,12 +459,34 @@ export {
 	PopoverTitle,
 	PopoverTrigger,
 } from "./Popover/Popover.js";
+export type {
+	ProgressIndicatorProps,
+	ProgressLabelProps,
+	ProgressProps,
+	ProgressTone,
+	ProgressTrackProps,
+	ProgressValueProps,
+} from "./Progress/Progress.js";
+export { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "./Progress/Progress.js";
 export type { RadioGroupProps, RadioIndicatorProps, RadioProps } from "./Radio/Radio.js";
 export { createRadioGroupController, Radio, RadioGroup, RadioIndicator } from "./Radio/Radio.js";
 export type { RatingItemProps, RatingProps } from "./Rating/Rating.js";
 export { createRatingController, Rating, RatingItem } from "./Rating/Rating.js";
 export type { RollingNumberProps } from "./RollingNumber/RollingNumber.js";
 export { RollingNumber } from "./RollingNumber/RollingNumber.js";
+export type {
+	RunWaterfallAction,
+	RunWaterfallOutput,
+	RunWaterfallOutputKind,
+	RunWaterfallProps,
+	RunWaterfallStat,
+	RunWaterfallState,
+	RunWaterfallStep,
+	RunWaterfallStepDetail,
+	RunWaterfallStepStatus,
+	RunWaterfallTimeUnit,
+} from "./RunWaterfall/RunWaterfall.js";
+export { RunWaterfall } from "./RunWaterfall/RunWaterfall.js";
 export type {
 	SegmentedControlIndicatorProps,
 	SegmentedControlItemProps,
@@ -553,6 +595,50 @@ export type { ThemeToggleLabels, ThemeToggleProps } from "./ThemeToggle/ThemeTog
 export { ThemeToggle, themeInitScript, themePreference } from "./ThemeToggle/ThemeToggle.js";
 export type { TimeInputProps, TimeInputSegmentProps } from "./TimeInput/TimeInput.js";
 export { createTimeInputController, TimeInput, TimeInputSegment } from "./TimeInput/TimeInput.js";
+export type {
+	TimelineConnectorProps,
+	TimelineDescriptionProps,
+	TimelineItemProps,
+	TimelineMarkerProps,
+	TimelineOrientation,
+	TimelineProps,
+	TimelineStatus,
+	TimelineTimeProps,
+	TimelineTitleProps,
+	TimelineTone,
+} from "./Timeline/Timeline.js";
+export {
+	createTimelineController,
+	Timeline,
+	TimelineConnector,
+	TimelineDescription,
+	TimelineItem,
+	TimelineMarker,
+	TimelineTime,
+	TimelineTitle,
+} from "./Timeline/Timeline.js";
+export type {
+	ToastActionProps,
+	ToastCloseProps,
+	ToastDescriptionProps,
+	Toaster,
+	ToastItem,
+	ToastOptions,
+	ToastProps,
+	ToastRegionProps,
+	ToastTitleProps,
+	ToastType,
+} from "./Toast/Toast.js";
+export {
+	createToaster,
+	Toast,
+	ToastAction,
+	ToastClose,
+	ToastDescription,
+	ToastRegion,
+	ToastTitle,
+	toast,
+} from "./Toast/Toast.js";
 export type {
 	Token,
 	TokenCodec,

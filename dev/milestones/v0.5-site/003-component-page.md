@@ -7,7 +7,7 @@ priority: high
 files: ["apps/preview/**", "e2e/**", "llms.txt", "README.md"]
 ---
 
-Starts after task 002. The approved comp is the spec.
+Moe approved the comps on 2026-12-01 (`apps/preview/.impeccable/mocks/site/`). Decisions: the hero version comes from the package version, not typed; the components index has no left sidebar (tabs and grid only); the home component wall keeps its framed container (no fade); the footer adds a Credits link. Starts after task 002. The approved comp is the spec.
 
 ## Acceptance criteria
 - [ ] Three columns at 1280 px and up: catalog sidebar (groups, counts, search), content, and "On this page" with the "Ask your agent" card. Below that the sidebars collapse (catalog into a menu, the page list hidden).

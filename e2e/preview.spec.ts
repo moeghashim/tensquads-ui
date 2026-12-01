@@ -1,5 +1,7 @@
+import { existsSync, readdirSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { catalogGroups, reactOnlyComponents } from "../apps/preview/src/catalog";
+import pkg from "../package.json" with { type: "json" };
 import {
 	capturePreviewScreenshots,
 	expectAccessible,
@@ -9,7 +11,13 @@ import {
 	type PreviewState,
 } from "./helpers/preview";
 
-const catalogComponentCount = Object.values(catalogGroups).flat().length;
+const groupIds = Object.keys(catalogGroups) as (keyof typeof catalogGroups)[];
+const totalComponents = Object.values(catalogGroups).flat().length;
+const componentDocsRoot = new URL("../packages/ui/src/react/", import.meta.url);
+const documentedComponents = readdirSync(componentDocsRoot, { withFileTypes: true })
+	.filter((entry) => entry.isDirectory() && existsSync(new URL(`${entry.name}/${entry.name}.md`, componentDocsRoot)))
+	.map((entry) => (entry.name === "OwnerMessage" ? "OwnerMessageView" : entry.name))
+	.sort();
 
 const states: PreviewState[] = [
 	{ locale: "en", direction: "ltr", theme: "light" },
@@ -37,7 +45,7 @@ for (const state of states) {
 								},
 				});
 			}, failure);
-			const card = page.locator(".install-card");
+			const card = page.locator(".home-install");
 			const button = card.getByRole("button");
 			await button.click();
 			await expect(card.getByRole("status")).toHaveText(
@@ -77,13 +85,32 @@ test("home works in both directions and themes", async ({ page }, testInfo) => {
 		await expect(
 			page.getByRole("navigation", { name: state.locale === "ar" ? "التنقل الرئيسي" : "Primary navigation" }),
 		).toBeVisible();
-		await expect(page.locator(".design-home__systems section")).toHaveCount(2);
-		const squad = page.locator(".brand-specimen__squad");
-		await expect(squad.getByRole("img")).toHaveCount(3);
-		await expect(squad.locator("[data-animated]")).toHaveCount(1);
+		await expect(page.locator(".home-pill")).toContainText(`v${pkg.version}`);
+		const wall = page.locator(".wall-wrap");
+		await expect(wall).toBeVisible();
+		await expect(wall.locator("[data-animated]")).toHaveCount(1);
+		await expect(wall.locator(".ts-approval-card")).toBeVisible();
+		await expect(wall.locator(".ts-approval-card")).toContainText(state.locale === "ar" ? "ر.س" : "SAR");
+		await expect(wall.locator(".ts-approval-card")).not.toContainText(/\$|US/);
+		await expect(wall.locator(".wall-dist .ts-distribution__key")).toContainText(state.locale === "ar" ? "٥٢" : "52");
+		if (state.locale === "ar") {
+			await expect(wall.locator(".wall-dist .ts-distribution__key")).not.toContainText(/[0-9]/);
+		}
+		await expect(wall.locator(".ts-stat-tile")).toBeVisible();
+		await expect(wall.locator(".ts-data-table")).toBeVisible();
+		await expect(wall.locator(".ts-date-range-picker")).toBeVisible();
+		await expect(page.locator(".home-stats .home-stat")).toHaveCount(4);
+		await expect(page.locator(".home-browse [role='tab']")).toHaveCount(groupIds.length);
+		await expect(page.locator(".home-browse__panel:not([hidden]) .home-browse__card")).toHaveCount(
+			catalogGroups.chat.length,
+		);
+		await expect(page.locator(".home-browse [data-component='Chat'] .ts-chat__user-message")).toBeVisible();
+		await expect(page.locator(".home-browse [data-component='Chat'] .ts-chat__assistant")).toBeVisible();
+		await expect(page.locator(".home-browse [data-component='OwnerMessageView'] .ts-chat__working")).toBeVisible();
 		await expect(
-			squad.getByRole("img", { name: state.locale === "ar" ? "بترا، في استراحة" : "Petra, Idle" }),
-		).toHaveAttribute("data-animated", "");
+			page.locator(".home-browse [data-component='OwnerMessageView'] .ts-chat__assistant ul li"),
+		).toHaveCount(1);
+		await expect(page.locator("#credits")).toBeVisible();
 		await expect(
 			page.getByRole("button", { name: state.locale === "ar" ? "اعتماد الخطة" : "Approve plan" }),
 		).toBeVisible({ timeout: 5000 });
@@ -192,15 +219,24 @@ test("homepage stream demo keeps its size while streaming", async ({ page }) => 
 	expect(Math.abs(endHeight - startHeight), "Stream demo height changed while streaming").toBeLessThanOrEqual(1);
 });
 
-test("homepage aligns the setup row and stream panes", async ({ page }) => {
+test("homepage aligns the install bar and stream panes and switches browse groups", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" });
 	await page.setViewportSize({ width: 1440, height: 900 });
 	const numbers = page.locator(".stream-code__number");
 	await expect(numbers).toHaveText(["1", "2", "3", "4", "5", "6", "7"]);
-	const installCommand = page.locator(".install-card code");
+	const installCommand = page.locator(".home-install code");
 	await expect(installCommand).toHaveText("npm install github:moeghashim/tensquads-ui#<commit-sha>");
 	expect(await installCommand.evaluate((element) => element.getClientRects().length)).toBe(1);
-	await expect(page.locator(".design-setup").getByRole("link", { name: /Get started/ })).toBeVisible();
+	const dataTab = page.locator(".home-browse").getByRole("tab", { name: /Data and charts/ });
+	await dataTab.click();
+	await expect(dataTab).toHaveAttribute("aria-selected", "true");
+	await expect(page.locator(".home-browse__panel:not([hidden]) .home-browse__card")).toHaveCount(
+		catalogGroups.data.length,
+	);
+	await expect(page.locator(".home-browse__panel:not([hidden])")).toContainText("StatTile");
+	const wallApproval = page.locator(".wall-approval");
+	await wallApproval.getByRole("button", { name: "Approve" }).click();
+	await expect(wallApproval.getByRole("button", { name: "Approve" })).toBeDisabled();
 	const paneHeaders = page.locator(".stream-demo__pane-heading");
 	const [code, rendered] = await paneHeaders.evaluateAll((headers) =>
 		headers.map((header) => header.getBoundingClientRect().top),
@@ -210,11 +246,37 @@ test("homepage aligns the setup row and stream panes", async ({ page }) => {
 	await expect(page.locator(".stream-screen__actions [data-current='true']")).toContainText("Approve plan");
 });
 
+for (const locale of ["en", "ar"] as const) {
+	test(`home browse group CTA selects that group in the catalog in ${locale}`, async ({ page }) => {
+		const direction = locale === "ar" ? "rtl" : "ltr";
+		await openPreview(page, { locale, direction, theme: "light" });
+		const ctas = page.locator(".home-browse__ctas a");
+		await ctas.nth(0).click();
+		await expect(page).toHaveURL(/\/components\?.*group=chat/);
+		const tablist = page.getByRole("tablist", { name: locale === "ar" ? "الفئات" : "Categories" });
+		const chatTab = tablist.getByRole("tab", { name: locale === "ar" ? /المحادثة والوكلاء/ : /Chat and agents/ });
+		await expect(chatTab).toHaveAttribute("aria-selected", "true");
+		await expect(page.locator(".component-card")).toHaveCount(catalogGroups.chat.length);
+
+		await openPreview(page, { locale, direction, theme: "light" });
+		await page.locator(".home-browse__ctas a").nth(1).click();
+		await expect(page).toHaveURL(/\/components\?/);
+		await expect(page).not.toHaveURL(/group=/);
+		await expect(tablist.getByRole("tab").nth(0)).toHaveAttribute("aria-selected", "true");
+		await expect(page.locator(".component-card")).toHaveCount(totalComponents);
+
+		await page.goto(`/components?locale=${locale}&dir=${direction}&theme=light&group=unknown`);
+		await expect(tablist.getByRole("tab").nth(0)).toHaveAttribute("aria-selected", "true");
+		await expect(page.locator(".component-card")).toHaveCount(totalComponents);
+	});
+}
+
 test("catalog filters and links without interactive specimens", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "dark" }, "/components");
 	const filter = page.getByRole("searchbox", { name: "Filter components" });
 	const cards = page.locator(".component-card");
-	await expect(cards).toHaveCount(catalogComponentCount);
+	await expect(cards).toHaveCount(totalComponents);
+	expect((await cards.locator(".idx-card__head strong").allTextContents()).sort()).toEqual(documentedComponents);
 	await expect(page.getByRole("link", { name: /^DateRangePicker / })).toBeVisible();
 	await page.getByRole("radio", { name: "React only" }).click();
 	await expect(cards).toHaveCount(reactOnlyComponents.length);
@@ -237,25 +299,51 @@ test("catalog filters and links without interactive specimens", async ({ page })
 });
 
 for (const state of states) {
-	test(`catalog category rail follows the document in ${state.locale} ${state.theme}`, async ({ page }) => {
+	test(`catalog group tabs switch groups by click and keyboard in ${state.locale} ${state.theme}`, async ({
+		page,
+	}) => {
+		const errors: string[] = [];
+		page.on("pageerror", (error) => errors.push(error.message));
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await openPreview(page, state, "/components");
-		const filter = page.getByRole("searchbox");
-		// SSR links work before hydration, but the router can reset their scroll during startup.
-		await expect(async () => {
-			await filter.fill("BarChart");
-			await expect(page.locator(".component-card")).toHaveCount(1);
-		}).toPass({ timeout: 10_000 });
-		await filter.clear();
-		await expect(page.locator(".component-card")).toHaveCount(catalogComponentCount);
-		const rail = page.getByRole("navigation", { name: state.locale === "ar" ? "الفئات" : "Categories" });
-		for (const id of ["actions", "forms", "feedback", "data", "chat", "app", "workflow"]) {
-			const link = rail.locator(`a[href="#${id}"]`);
-			await link.click();
-			await expect(link).toHaveAttribute("aria-current", "location");
+		await expect(page.locator(".catalog-rail")).toHaveCount(0);
+		const tablist = page.getByRole("tablist", { name: state.locale === "ar" ? "الفئات" : "Categories" });
+		const tabs = tablist.getByRole("tab");
+		await expect(tabs).toHaveCount(groupIds.length + 1);
+		const format = new Intl.NumberFormat(state.locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
+		const expectedCounts = [totalComponents, ...groupIds.map((id) => catalogGroups[id].length)];
+		for (const [index, count] of expectedCounts.entries()) {
+			await expect(tabs.nth(index)).toContainText(format.format(count));
 		}
-		await page.locator("#chat").evaluate((section) => section.scrollIntoView({ block: "start" }));
-		await expect(rail.locator('a[href="#chat"]')).toHaveAttribute("aria-current", "location");
+
+		const firstGroupCount = catalogGroups[groupIds[0]!].length;
+		const lastGroupCount = catalogGroups[groupIds.at(-1)!].length;
+
+		// Wait for hydration before keyboard and tab assertions.
+		await expect(async () => {
+			await tabs.nth(1).click();
+			await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+		}).toPass({ timeout: 10_000 });
+		await expect(page.locator(".component-card")).toHaveCount(firstGroupCount);
+
+		await tabs.nth(0).click();
+		await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
+		await expect(page.locator(".component-card")).toHaveCount(totalComponents);
+
+		await tabs.nth(0).focus();
+		const nextKey = state.direction === "rtl" ? "ArrowLeft" : "ArrowRight";
+		await page.keyboard.press(nextKey);
+		await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+		await expect(page.locator(".component-card")).toHaveCount(firstGroupCount);
+
+		await page.keyboard.press("End");
+		await expect(tabs.nth(groupIds.length)).toHaveAttribute("aria-selected", "true");
+		await expect(page.locator(".component-card")).toHaveCount(lastGroupCount);
+
+		await page.keyboard.press("Home");
+		await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
+		await expect(page.locator(".component-card")).toHaveCount(totalComponents);
+		expect(errors).toEqual([]);
 	});
 
 	test(`catalog and foundations render in ${state.locale} ${state.theme}`, async ({ page }, testInfo) => {
@@ -314,8 +402,11 @@ test("catalog stages fit the full specimen at mobile and desktop widths", async 
 			await page.locator(".component-card__specimen").evaluateAll((elements) =>
 				elements.flatMap((element) => {
 					const stage = element.parentElement?.getBoundingClientRect();
+					const card = element.closest(".component-card")?.getBoundingClientRect();
 					const rect = element.getBoundingClientRect();
 					return !stage ||
+						!card ||
+						stage.width < card.width - 48 ||
 						rect.left < stage.left ||
 						rect.right > stage.right ||
 						rect.top < stage.top ||
@@ -326,9 +417,84 @@ test("catalog stages fit the full specimen at mobile and desktop widths", async 
 			),
 		).toEqual([]);
 		const tracks = await page
-			.locator(".catalog-grid")
+			.locator(".idx-grid")
 			.first()
 			.evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(" ").length);
-		expect(tracks).toBe(width === 390 ? 2 : 4);
+		expect(tracks).toBe(width === 390 ? 1 : 3);
+	}
+});
+
+test("catalog specimen scale is deterministic across locales and themes and previews show dialog, tooltip, and clean copy", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	const scalesByState: Record<string, Record<string, number>> = {};
+
+	for (const state of states) {
+		await openPreview(page, state, "/components");
+		await expect
+			.poll(() =>
+				page
+					.locator(".component-card__specimen")
+					.evaluateAll(
+						(elements, expected) =>
+							elements.length === expected &&
+							elements.every((element) => element.getAttribute("data-scaled") === "true"),
+						totalComponents,
+					),
+			)
+			.toBe(true);
+
+		await expect(page.locator("[data-component='Dialog'] .catalog-dialog [data-slot='dialog-title']")).toBeVisible();
+		await expect(
+			page.locator("[data-component='Dialog'] .catalog-dialog [data-slot='dialog-actions'] button"),
+		).toHaveCount(2);
+		await expect(
+			page.locator("[data-component='Tooltip'] .catalog-tooltip [data-slot='tooltip-content']"),
+		).toBeVisible();
+		await expect(page.locator("[data-component='Tooltip'] .catalog-tooltip button")).toBeVisible();
+
+		const previewCopy = await page.locator(".component-card__stage").evaluateAll((stages) =>
+			stages.map((stage) => {
+				const inputs = Array.from(stage.querySelectorAll("input"), (input) => input.value).join(" ");
+				return `${stage.textContent ?? ""} ${inputs}`;
+			}),
+		);
+		expect(previewCopy.join(" ")).not.toMatch(/Northstar|Acme/i);
+
+		const key = `${state.locale}-${state.theme}`;
+		scalesByState[key] = await page
+			.locator(".component-card__specimen")
+			.evaluateAll((elements) =>
+				Object.fromEntries(
+					elements.map((element) => [
+						element.parentElement?.dataset.component ?? "",
+						Number.parseFloat(getComputedStyle(element).getPropertyValue("--specimen-scale").trim()),
+					]),
+				),
+			);
+	}
+
+	for (const locale of ["en", "ar"] as const) {
+		const light = scalesByState[`${locale}-light`]!;
+		const dark = scalesByState[`${locale}-dark`]!;
+		for (const [component, scale] of Object.entries(light)) {
+			expect(scale, `${component} scale in ${locale}-light`).toBeGreaterThan(0.3);
+			expect(
+				Math.abs(scale - dark[component]!),
+				`${component} light vs dark scale in ${locale}`,
+			).toBeLessThanOrEqual(0.02);
+		}
+	}
+
+	const enLight = scalesByState["en-light"]!;
+	const arLight = scalesByState["ar-light"]!;
+	for (const [component, enScale] of Object.entries(enLight)) {
+		const arScale = arLight[component]!;
+		const ratio = Math.min(enScale, arScale) / Math.max(enScale, arScale);
+		expect(
+			ratio,
+			`${component} specimen scale diverged between en (${enScale}) and ar (${arScale})`,
+		).toBeGreaterThanOrEqual(0.75);
 	}
 });

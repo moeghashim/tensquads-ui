@@ -21,11 +21,12 @@ const registryOrder = [
 	"Palette",
 	"Inspector",
 	"MiniMap",
+	"Toast",
 ];
 
 test("component index lists every documented component", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components");
-	const names = await page.locator(".component-card__meta strong").allTextContents();
+	const names = await page.locator(".idx-card__head strong").allTextContents();
 	expect(names.sort()).toEqual([...registryOrder].sort());
 });
 
@@ -69,6 +70,7 @@ for (const locale of ["en", "ar"] as const) {
 					"Node",
 					"Menu",
 					"DateRangePicker",
+					"RunWaterfall",
 					"Citation",
 					"CurrencyInput",
 					"Feedback",
@@ -117,6 +119,8 @@ for (const locale of ["en", "ar"] as const) {
 				name === "MiniMap"
 			) {
 				await expect(page.getByText(/without an OpenUI definition/i).first()).toBeVisible();
+			} else if (name === "Toast") {
+				await expect(page.getByText(/has no OpenUI definition/i).first()).toBeVisible();
 			} else if (name === "OtpInput" || name === "PasswordInput") {
 				await expect(page.locator(".fixture-source")).toHaveCount(0);
 			} else if (name !== "Sidebar") {

@@ -1,0 +1,1 @@
+root = AvatarStack("الأعضاء المتصلون", [{id: "moe", alt: "مو", initials: "مو", presence: "online"}, {id: "petra", alt: "بترا", squadmate: "petra", state: "idle", presence: "online"}, {id: "pisa", alt: "بيزا", squadmate: "pisa", state: "running", presence: "away"}], 3, 2, "md")
