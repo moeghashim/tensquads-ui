@@ -1,6 +1,6 @@
 // Overlays comp (v0.6-sdk-wraps 001 / 004): Popover, HoverCard, Drawer, AlertDialog.
 // Run: node apps/preview/.impeccable/mocks/sdk-wraps/overlays.mjs
-import { bdi, fmt, icons, mate, mateName, motionNote, utc, writeBatch } from "./parts.mjs";
+import { bdi, fmt, icons, mate, mateName, motionNote, specNote, utc, writeBatch } from "./parts.mjs";
 
 const copy = {
 	en: {
@@ -32,13 +32,13 @@ const copy = {
 			triggerHint: "Hover or focus a squadmate name",
 			role: "Orders squadmate",
 			status: "Running",
-			summary: "Handles order capture, carrier labels and return checks for Northstar Goods.",
+			summary: "Handles order capture, carrier labels and return checks for the store workspace.",
 			stats: [["Active orders", 18], ["On-time rate", "98%"]],
 			motion: "Opens after hover delay with <code>--ts-duration-enter</code> <code>--ts-ease-enter</code> (scale <code>0.96</code> to <code>1</code>); closes with <code>--ts-duration-exit</code>.",
 		},
 		drawer: {
 			title: "Drawer",
-			meta: "Real-use example: Order details drawer from inline-end",
+			meta: "Real-use example: Order details drawer (inline-end on desktop, bottom sheet on phones)",
 			orderLabel: "Order",
 			paid: "Paid",
 			customer: "Yousef Nasser",
@@ -58,6 +58,7 @@ const copy = {
 			handled: "Handled by Pisa",
 			refund: "Refund",
 			contact: "Contact customer",
+			spec: "Default <code>side=\"inline-end\"</code> on desktop, bottom sheet on phones. Optional <code>side</code>: <code>inline-end | inline-start | bottom</code>.",
 			motion: "Slides in from <code>inline-end</code> (<code>translateX(100%)</code> in LTR, <code>-100%</code> in RTL) over <code>--ts-duration-enter</code> <code>--ts-ease-enter</code>; backdrop fades over <code>--ts-duration-exit</code>.",
 		},
 		alertDialog: {
@@ -69,6 +70,7 @@ const copy = {
 			guard: "Person confirmation required. Pisa cannot issue refunds without Moe’s approval.",
 			cancel: "Keep order",
 			confirm: "Refund order",
+			spec: "Initial focus on the safe action.",
 			motion: "Backdrop fades (<code>--ts-duration-exit</code>); panel scales from <code>0.98</code> to <code>1</code> with <code>--ts-duration-enter</code> <code>--ts-ease-enter</code>. Escape does not confirm.",
 		},
 	},
@@ -101,13 +103,13 @@ const copy = {
 			triggerHint: "مرّر أو ركّز على اسم عضو الفريق",
 			role: "عضو فريق الطلبات",
 			status: "قيد العمل",
-			summary: "يتولى استقبال الطلبات وبوالص الشحن ومراجعة المرتجعات لمتجر النجم.",
+			summary: "يتولى استقبال الطلبات وبوالص الشحن ومراجعة المرتجعات لمساحة عمل المتجر.",
 			stats: [["طلبات نشطة", 18], ["الالتزام بالموعد", "٩٨٪"]],
 			motion: "تفتح بعد تأخير التمرير بـ <code>--ts-duration-enter</code> <code>--ts-ease-enter</code> ‏(مقياس <code>0.96</code> إلى <code>1</code>) وتغلق بـ <code>--ts-duration-exit</code>.",
 		},
 		drawer: {
 			title: "الدرج الجانبي (Drawer)",
-			meta: "في سياق حقيقي: درج تفاصيل الطلب من نهاية السطر",
+			meta: "في سياق حقيقي: درج تفاصيل الطلب (نهاية السطر على سطح المكتب، ولوحة سفلية على الهواتف)",
 			orderLabel: "الطلب",
 			paid: "مدفوع",
 			customer: "يوسف ناصر",
@@ -127,6 +129,7 @@ const copy = {
 			handled: "يتابعه بيزا",
 			refund: "استرداد",
 			contact: "مراسلة العميل",
+			spec: "الافتراضي <code>side=\"inline-end\"</code> على سطح المكتب، ولوحة سفلية على الهواتف. الخاصية الاختيارية <code>side</code>: <code>inline-end | inline-start | bottom</code>.",
 			motion: "ينزلق من <code>inline-end</code> ‏(يمينًا في الإنجليزية ويسارًا في العربية) بـ <code>--ts-duration-enter</code> <code>--ts-ease-enter</code>؛ وتتلاشى الخلفية بـ <code>--ts-duration-exit</code>.",
 		},
 		alertDialog: {
@@ -135,9 +138,10 @@ const copy = {
 			heading: "استرداد مبلغ الطلب #1044؟",
 			desc: "يعيد هذا الإجراء كامل المبلغ إلى بطاقة مدى المنتهية بـ ٤٤٢١ للعميل يوسف ناصر. لا يمكن التراجع عنه.",
 			amountLabel: "مبلغ الاسترداد",
-			guard: "موافقة شخص مطلوبة. لا يستطيع بيزا تنفيذ الاسترداد دون تأكيد Moe.",
+			guard: "موافقة شخص مطلوبة. لا يستطيع بيزا تنفيذ الاسترداد دون تأكيد مو.",
 			cancel: "الإبقاء على الطلب",
 			confirm: "تأكيد الاسترداد",
+			spec: "التركيز الابتدائي على الإجراء الآمن.",
 			motion: "تتلاشى الخلفية (<code>--ts-duration-exit</code>)؛ وتتوسع اللوحة من <code>0.98</code> إلى <code>1</code> بـ <code>--ts-duration-enter</code> <code>--ts-ease-enter</code>.",
 		},
 	},
@@ -170,7 +174,13 @@ const css = `
 .ov-ghost-bar{block-size:var(--ts-space-4);inline-size:40%;border-radius:var(--ts-radius-md);background:var(--ts-alpha-12)}
 .ov-ghost-row{block-size:var(--ts-control-lg);inline-size:100%;border-radius:var(--ts-radius-lg);background:var(--ts-surface)}
 .ov-stage__dim{position:absolute;inset:0;background:var(--ts-backdrop)}
-.ov-drawer{position:absolute;inset-block:0;inset-inline-end:0;inline-size:min(100%,24rem);background:var(--ts-panel);border-inline-start:1px solid var(--ts-panel-border);box-shadow:var(--ts-shadow-overlay);padding:var(--ts-space-5);display:grid;align-content:space-between;gap:var(--ts-space-4);overflow:auto}
+.ov-drawer{position:absolute;inset-block:0;inset-inline-end:0;box-sizing:border-box;inline-size:min(100%,24rem);background:var(--ts-panel);border-inline-start:1px solid var(--ts-panel-border);box-shadow:var(--ts-shadow-overlay);padding:var(--ts-space-5);display:grid;align-content:space-between;gap:var(--ts-space-4);overflow:auto}
+.ov-drawer__handle{display:none;inline-size:var(--ts-space-9);block-size:var(--ts-space-1);border-radius:var(--ts-radius-full);background:var(--ts-border-strong);justify-self:center}
+@media (max-width: 32rem){
+  .ov-stage{min-block-size:34rem}
+  .ov-drawer{inset-block:auto 0;inset-inline:0;inline-size:100%;max-block-size:88%;border-inline-start:0;border-block-start:1px solid var(--ts-panel-border);border-radius:var(--ts-radius-2xl) var(--ts-radius-2xl) 0 0;padding:var(--ts-space-4)}
+  .ov-drawer__handle{display:block}
+}
 .ov-drawer__top{display:grid;gap:var(--ts-space-4)}
 .ov-drawer__head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ts-space-2)}
 .ov-drawer__head h3{margin:0;color:var(--ts-text-emphasis);font-size:var(--ts-heading-md-font-size);font-weight:600;font-variant-numeric:tabular-nums}
@@ -258,6 +268,7 @@ function body(l) {
     <div class="ov-stage__dim" aria-hidden="true"></div>
     <aside class="ov-drawer">
       <div class="ov-drawer__top">
+        <span class="ov-drawer__handle" aria-hidden="true"></span>
         <div class="ov-drawer__head">
           <div><p class="ov-drawer__eyebrow">${d.orderLabel}</p><h3>${bdi("#1044")}</h3></div>
           <div class="row"><span data-slot="badge" class="ts-badge ts-badge--success">${d.paid}</span><span class="ov-close">${icons.close}</span></div>
@@ -283,6 +294,7 @@ function body(l) {
       </div>
     </aside>
   </div>
+  ${specNote(l, copy.en.drawer.spec, copy.ar.drawer.spec)}
   ${motionNote(l, copy.en.drawer.motion, copy.ar.drawer.motion)}
 </section>
 
@@ -298,11 +310,12 @@ function body(l) {
       <div class="ov-alert__fact"><span>${c.alertDialog.amountLabel}</span><strong>${fmt.sar(sub + vat, l)}</strong></div>
       <p class="ov-alert__guard">${c.alertDialog.guard}</p>
       <div class="ov-alert__actions">
-        <button class="ts-button ts-button--soft ts-button--md" data-slot="button" type="button">${c.alertDialog.cancel}</button>
-        <button class="ts-button ts-button--danger ts-button--md is-focus-ring" data-slot="button" type="button">${c.alertDialog.confirm}</button>
+        <button class="ts-button ts-button--soft ts-button--md is-focus-ring" data-slot="button" type="button">${c.alertDialog.cancel}</button>
+        <button class="ts-button ts-button--danger ts-button--md" data-slot="button" type="button">${c.alertDialog.confirm}</button>
       </div>
     </div>
   </div>
+  ${specNote(l, copy.en.alertDialog.spec, copy.ar.alertDialog.spec)}
   ${motionNote(l, copy.en.alertDialog.motion, copy.ar.alertDialog.motion)}
 </section>
 </main>`;

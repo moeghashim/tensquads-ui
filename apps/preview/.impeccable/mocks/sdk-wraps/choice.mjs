@@ -73,9 +73,9 @@ const copy = {
 			label: "Product SKU or title",
 			value: "Linen",
 			opts: [
-				{ sku: "NS-104", name: "Linen throw, sand", hi: true },
-				{ sku: "NS-108", name: "Linen cushion cover, oat" },
-				{ sku: "NS-112", name: "Linen table runner, stone" },
+				{ sku: "SKU-104", name: "Linen throw, sand", hi: true },
+				{ sku: "SKU-108", name: "Linen cushion cover, oat" },
+				{ sku: "SKU-112", name: "Linen table runner, stone" },
 			],
 			placeholder: "Search SKU or product name",
 			motion: "Suggestion list enters with <code>--ts-duration-enter</code> and <code>--ts-ease-enter</code>; exits with <code>--ts-duration-exit</code>.",
@@ -90,7 +90,7 @@ const copy = {
 		},
 		rating: {
 			title: "Rating",
-			meta: "Interactive 5-step rating and read-only summary",
+			meta: "Interactive 5-step rating and read-only summary; neutral stars (no yellow)",
 			label: "Delivery experience",
 			focusedLabel: "Support response (focus on 4)",
 			readonlyLabel: "Customer average",
@@ -100,7 +100,7 @@ const copy = {
 		},
 		demo: {
 			title: "In context: Order filter form",
-			meta: "Northstar Goods · Store operations",
+			meta: "Store workspace · Store operations",
 			heading: "Filter orders",
 			sub: "Narrow the queue before exporting or assigning to a squadmate.",
 			statusLabel: "Order status",
@@ -188,9 +188,9 @@ const copy = {
 			label: "رمز المنتج أو اسمه",
 			value: "كتان",
 			opts: [
-				{ sku: "NS-104", name: "غطاء كتان رملي", hi: true },
-				{ sku: "NS-108", name: "غطاء وسادة كتان شوفاني" },
-				{ sku: "NS-112", name: "مفرش طاولة كتان حجري" },
+				{ sku: "SKU-104", name: "غطاء كتان رملي", hi: true },
+				{ sku: "SKU-108", name: "غطاء وسادة كتان شوفاني" },
+				{ sku: "SKU-112", name: "مفرش طاولة كتان حجري" },
 			],
 			placeholder: "ابحث برمز المنتج أو اسمه",
 			motion: "دخول قائمة الاقتراحات بـ <code>--ts-duration-enter</code> و<code>--ts-ease-enter</code> وخروجها بـ <code>--ts-duration-exit</code>.",
@@ -205,7 +205,7 @@ const copy = {
 		},
 		rating: {
 			title: "التقييم (Rating)",
-			meta: "تقييم تفاعلي من ٥ درجات وملخص للقراءة فقط",
+			meta: "تقييم تفاعلي من ٥ درجات وملخص للقراءة فقط؛ نجوم محايدة (دون لون أصفر)",
 			label: "تجربة التوصيل",
 			focusedLabel: "سرعة الدعم (التركيز على ٤)",
 			readonlyLabel: "متوسط العملاء",
@@ -215,7 +215,7 @@ const copy = {
 		},
 		demo: {
 			title: "في سياق حقيقي: نموذج تصفية الطلبات",
-			meta: "متجر النجم · عمليات المتجر",
+			meta: "مساحة عمل المتجر · عمليات المتجر",
 			heading: "تصفية الطلبات",
 			sub: "ضيّق القائمة قبل التصدير أو الإسناد إلى عضو فريق.",
 			statusLabel: "حالة الطلب",

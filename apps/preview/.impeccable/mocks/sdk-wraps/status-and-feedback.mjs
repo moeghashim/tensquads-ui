@@ -1,6 +1,6 @@
 // Status and feedback comp (v0.6-sdk-wraps 001 / 006): Meter, Skeleton, Kbd, AlertBanner.
 // Run: node apps/preview/.impeccable/mocks/sdk-wraps/status-and-feedback.mjs
-import { bdi, fmt, icons, mate, mateName, motionNote, writeBatch } from "./parts.mjs";
+import { bdi, fmt, icons, mate, mateName, motionNote, specNote, writeBatch } from "./parts.mjs";
 
 const copy = {
 	en: {
@@ -9,13 +9,14 @@ const copy = {
 		lead: "Meter, Skeleton, Kbd and AlertBanner. Status tones always pair color with words; keyboard hints stay left to right and isolated in Arabic RTL.",
 		meter: {
 			title: "Meter",
-			meta: "Optimum, warning, danger and neutral tones; fills from inline-start",
+			meta: "Colors from low, high and optimum thresholds with optional tone override; fills from inline-start",
 			rows: [
-				{ label: "Same-day SLA compliance", val: "94%", pct: 94, tone: "success", note: "On target" },
-				{ label: "Riyadh hub capacity", val: "78%", pct: 78, tone: "warning", note: "Near limit" },
-				{ label: "Daily refund budget", val: "96%", pct: 96, tone: "danger", note: "Requires owner review" },
-				{ label: "Monthly API quota", val: "42%", pct: 42, tone: "neutral", note: "420 of 1,000 calls" },
+				{ label: "Same-day SLA compliance", val: "94%", pct: 94, tone: "success", note: "On target · optimum ≥ 90%" },
+				{ label: "Riyadh hub capacity", val: "78%", pct: 78, tone: "warning", note: "Near limit · high 75%" },
+				{ label: "Daily refund budget", val: "96%", pct: 96, tone: "danger", note: "Requires owner review · above high" },
+				{ label: "Monthly API quota", val: "42%", pct: 42, tone: "neutral", note: "420 of 1,000 calls · tone='neutral'" },
 			],
+			spec: "Bar color derives from <code>low</code> / <code>high</code> / <code>optimum</code> thresholds, with an optional <code>tone</code> override (<code>neutral | success | warning | danger</code>).",
 			motion: "Fill inline-size transitions with <code>--ts-duration-enter</code> <code>--ts-ease-move</code>; reduced motion updates immediately.",
 		},
 		skeleton: {
@@ -40,18 +41,19 @@ const copy = {
 		},
 		alertBanner: {
 			title: "AlertBanner",
-			meta: "Info, success, warning and danger tones with icon, title, copy and optional action",
+			meta: "Four tones (info, success, warning, danger) with title, description, optional action and dismiss",
+			dismissLabel: "Dismiss",
 			items: [
-				{ tone: "info", title: "Scheduled carrier sync", desc: "Pisa will refresh Riyadh tracking numbers at 18:00.", action: "View schedule" },
-				{ tone: "success", title: "VAT batch exported", desc: "Zurich generated 128 compliant PDF invoices for November.", action: "Download" },
-				{ tone: "warning", title: "Low stock on stoneware mugs", desc: "Giza reports 6 units remaining at Riyadh North Hub.", action: "Restock" },
-				{ tone: "danger", title: "Refund awaiting your approval", desc: "Order #1044 (SAR 779.70) is paused until Moe confirms.", action: "Review refund" },
+				{ tone: "info", title: "Scheduled carrier sync", desc: "Pisa will refresh Riyadh tracking numbers at 18:00.", action: "View schedule", dismiss: true },
+				{ tone: "success", title: "VAT batch exported", desc: "Zurich generated 128 compliant PDF invoices for November.", action: "Download", dismiss: true },
+				{ tone: "warning", title: "Low stock on stoneware mugs", desc: "Giza reports 6 units remaining at Riyadh North Hub.", action: "Restock", dismiss: true },
+				{ tone: "danger", title: "Refund awaiting your approval", desc: "Order #1044 (SAR 779.70) is paused until Moe confirms.", action: "Review refund", dismiss: false },
 			],
 			motion: "Banner enters with fade and 4px block slide (<code>--ts-duration-enter</code> <code>--ts-ease-enter</code>); dismiss fades out (<code>--ts-duration-exit</code>).",
 		},
 		demo: {
 			title: "In context: Store operations status",
-			meta: "Northstar Goods · Live workspace bar",
+			meta: "Store workspace · Live operations bar",
 			heading: "Today’s operations",
 			sub: "Real-time health from Petra, Pisa, Giza and Zurich.",
 			shortcuts: "Shortcuts",
@@ -63,13 +65,14 @@ const copy = {
 		lead: "Meter وSkeleton وKbd وAlertBanner. تقترن ألوان الحالة دائمًا بالكلمات؛ وتبقى تلميحات لوحة المفاتيح من اليسار إلى اليمين ومعزولة في العربية.",
 		meter: {
 			title: "المقياس (Meter)",
-			meta: "حالات مثالي وتحذير وخطر ومحايد؛ يمتلئ من بداية السطر",
+			meta: "الألوان من عتبات low وhigh وoptimum مع خاصية tone اختيارية؛ يمتلئ من بداية السطر",
 			rows: [
-				{ label: "الالتزام بتوصيل اليوم نفسه", val: "٩٤٪", pct: 94, tone: "success", note: "ضمن الهدف" },
-				{ label: "سعة مركز الرياض", val: "٧٨٪", pct: 78, tone: "warning", note: "قريب من الحد" },
-				{ label: "ميزانية الاسترداد اليومية", val: "٩٦٪", pct: 96, tone: "danger", note: "يتطلب مراجعة المالك" },
-				{ label: "حصة واجهة البرمجة الشهرية", val: "٤٢٪", pct: 42, tone: "neutral", note: "٤٢٠ من ١٬٠٠٠ طلب" },
+				{ label: "الالتزام بتوصيل اليوم نفسه", val: "٩٤٪", pct: 94, tone: "success", note: "ضمن الهدف · مثالي ≥ ٩٠٪" },
+				{ label: "سعة مركز الرياض", val: "٧٨٪", pct: 78, tone: "warning", note: "قريب من الحد · حد مرتفع ٧٥٪" },
+				{ label: "ميزانية الاسترداد اليومية", val: "٩٦٪", pct: 96, tone: "danger", note: "يتطلب مراجعة المالك · فوق الحد المرتفع" },
+				{ label: "حصة واجهة البرمجة الشهرية", val: "٤٢٪", pct: 42, tone: "neutral", note: "٤٢٠ من ١٬٠٠٠ طلب · tone='neutral'" },
 			],
+			spec: "تُشتق ألوان الشريط من عتبات <code>low</code> و<code>high</code> و<code>optimum</code>، مع خاصية <code>tone</code> اختيارية للتجاوز (<code>neutral | success | warning | danger</code>).",
 			motion: "يتحرك امتلاء المقياس بـ <code>--ts-duration-enter</code> <code>--ts-ease-move</code>؛ وتقليل الحركة يحدّثه فورًا.",
 		},
 		skeleton: {
@@ -94,18 +97,19 @@ const copy = {
 		},
 		alertBanner: {
 			title: "شريط التنبيه (AlertBanner)",
-			meta: "أربع نغمات مع أيقونة وعنوان ووصف وإجراء اختياري",
+			meta: "أربع نغمات (info وsuccess وwarning وdanger) مع عنوان ووصف وإجراء وإغلاق اختياريين",
+			dismissLabel: "إغلاق",
 			items: [
-				{ tone: "info", title: "مزامنة مجدولة مع شركة الشحن", desc: "سيحدّث بيزا أرقام تتبع الرياض الساعة ١٨:٠٠.", action: "عرض الجدول" },
-				{ tone: "success", title: "تم تصدير دفعة فواتير الضريبة", desc: "أنشأ زيورخ ١٢٨ فاتورة PDF متوافقة لشهر نوفمبر.", action: "تنزيل" },
-				{ tone: "warning", title: "انخفاض مخزون الأكواب الفخارية", desc: "يفيد الجيزة ببقاء ٦ قطع فقط في مركز شمال الرياض.", action: "إعادة التخزين" },
-				{ tone: "danger", title: "استرداد بانتظار موافقتك", desc: "الطلب #1044 ‏(٧٧٩٫٧٠ ر.س.) متوقف حتى يؤكد Moe.", action: "مراجعة الاسترداد" },
+				{ tone: "info", title: "مزامنة مجدولة مع شركة الشحن", desc: "سيحدّث بيزا أرقام تتبع الرياض الساعة ١٨:٠٠.", action: "عرض الجدول", dismiss: true },
+				{ tone: "success", title: "تم تصدير دفعة فواتير الضريبة", desc: "أنشأ زيورخ ١٢٨ فاتورة PDF متوافقة لشهر نوفمبر.", action: "تنزيل", dismiss: true },
+				{ tone: "warning", title: "انخفاض مخزون الأكواب الفخارية", desc: "يفيد الجيزة ببقاء ٦ قطع فقط في مركز شمال الرياض.", action: "إعادة التخزين", dismiss: true },
+				{ tone: "danger", title: "استرداد بانتظار موافقتك", desc: "الطلب #1044 ‏(٧٧٩٫٧٠ ر.س.) متوقف حتى يؤكد مو.", action: "مراجعة الاسترداد", dismiss: false },
 			],
 			motion: "يدخل الشريط بتلاشي وانزلاق ٤ بكسل (<code>--ts-duration-enter</code> <code>--ts-ease-enter</code>)؛ ويختفي بتلاشي (<code>--ts-duration-exit</code>).",
 		},
 		demo: {
 			title: "في سياق حقيقي: حالة عمليات المتجر",
-			meta: "متجر النجم · شريط مساحة العمل",
+			meta: "مساحة عمل المتجر · شريط العمليات المباشر",
 			heading: "عمليات اليوم",
 			sub: "حالة فورية من بترا وبيزا والجيزة وزيورخ.",
 			shortcuts: "الاختصارات",
@@ -159,6 +163,9 @@ const css = `
 .sf-banner__title{margin:0;font-weight:600;font-size:var(--ts-text-sm-font-size)}
 .sf-banner__desc{margin:0;opacity:0.9;font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
 .sf-banner__end{display:inline-flex;align-items:center;gap:var(--ts-space-1-5);flex:none}
+.sf-banner__dismiss{display:inline-grid;place-items:center;inline-size:var(--ts-control-sm);block-size:var(--ts-control-sm);padding:0;border:0;border-radius:var(--ts-radius-md);background:transparent;color:currentColor;cursor:pointer;opacity:0.75}
+.sf-banner__dismiss:hover{background:var(--ts-alpha-08);opacity:1}
+.sf-banner__dismiss svg{inline-size:var(--ts-icon-xs);block-size:var(--ts-icon-xs)}
 `;
 
 const bannerIcon = {
@@ -168,11 +175,17 @@ const bannerIcon = {
 	danger: icons.danger,
 };
 
-function banner(item) {
+function banner(item, dismissLabel) {
+	const actionBtn = item.action
+		? `<button class="ts-button ts-button--soft ts-button--sm" data-slot="button" type="button">${item.action}</button>`
+		: "";
+	const dismissBtn = item.dismiss
+		? `<button class="sf-banner__dismiss" type="button" aria-label="${dismissLabel}">${icons.close}</button>`
+		: "";
 	return `<div class="sf-banner sf-banner--${item.tone}" role="${item.tone === "danger" ? "alert" : "status"}">
   <span class="sf-banner__ico">${bannerIcon[item.tone]}</span>
   <div class="sf-banner__copy"><p class="sf-banner__title">${item.title}</p><p class="sf-banner__desc">${item.desc}</p></div>
-  <div class="sf-banner__end"><button class="ts-button ts-button--soft ts-button--sm" data-slot="button" type="button">${item.action}</button></div>
+  ${actionBtn || dismissBtn ? `<div class="sf-banner__end">${actionBtn}${dismissBtn}</div>` : ""}
 </div>`;
 }
 
@@ -197,6 +210,7 @@ function body(l) {
 			)
 			.join("")}
   </div>
+  ${specNote(l, copy.en.meter.spec, copy.ar.meter.spec)}
   ${motionNote(l, copy.en.meter.motion, copy.ar.meter.motion)}
 </section>
 
@@ -236,7 +250,7 @@ function body(l) {
 <section class="section">
   <div class="section__head"><h2 class="section__title">${c.alertBanner.title}</h2><p class="section__meta">${c.alertBanner.meta}</p></div>
   <div class="wide">
-    <div class="stack">${c.alertBanner.items.map(banner).join("")}</div>
+    <div class="stack">${c.alertBanner.items.map((item) => banner(item, c.alertBanner.dismissLabel)).join("")}</div>
   </div>
   ${motionNote(l, copy.en.alertBanner.motion, copy.ar.alertBanner.motion)}
 </section>
@@ -245,7 +259,7 @@ function body(l) {
   <div class="section__head"><h2 class="section__title">${c.demo.title}</h2><p class="section__meta">${c.demo.meta}</p></div>
   <div class="demo-shell">
     <div class="demo-head"><div><h3>${c.demo.heading}</h3><p>${c.demo.sub}</p></div><span data-slot="badge" class="ts-badge ts-badge--default">${mateName("petra", l)}</span></div>
-    ${banner(c.alertBanner.items[3])}
+    ${banner(c.alertBanner.items[3], c.alertBanner.dismissLabel)}
     <div class="demo-grid">
       <div class="stack">
         ${c.meter.rows

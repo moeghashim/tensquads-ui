@@ -92,9 +92,12 @@ export const boardCss = `
 .wide{min-inline-size:0;padding:var(--ts-space-6);border:1px solid var(--ts-border-subtle);border-radius:var(--ts-radius-2xl);background:var(--ts-panel);display:grid;gap:var(--ts-space-4)}
 .stack{display:grid;gap:var(--ts-space-3);min-inline-size:0}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ts-space-2);min-inline-size:0}
-.motion-note{margin:0;padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-md);background:var(--ts-surface-secondary);color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
+.motion-note{margin:var(--ts-space-2-5) 0 0;padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-md);background:var(--ts-surface-secondary);color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
 .motion-note strong{color:var(--ts-text-emphasis);font-weight:600}
 .motion-note code{font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis)}
+.spec-note{margin:var(--ts-space-2-5) 0 0;color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
+.spec-note strong{color:var(--ts-text-emphasis);font-weight:600}
+.spec-note code{font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis)}
 .err-msg{margin:var(--ts-space-1) 0 0;color:var(--ts-danger-text);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
 [data-theme="dark"] .err-msg{color:var(--ts-red-200)}
 .help-msg{margin:var(--ts-space-1) 0 0;color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
@@ -122,6 +125,10 @@ export const boardCss = `
 export function motionNote(l, textEn, textAr) {
 	const label = l === "ar" ? "حركة D36:" : "D36 motion:";
 	return `<p class="motion-note"><strong>${label}</strong> ${l === "ar" ? textAr : textEn}</p>`;
+}
+
+export function specNote(l, textEn, textAr) {
+	return `<p class="spec-note">${l === "ar" ? textAr : textEn}</p>`;
 }
 
 export function writeBatch(metaUrl, slug, titlePrefix, css, bodyFn) {

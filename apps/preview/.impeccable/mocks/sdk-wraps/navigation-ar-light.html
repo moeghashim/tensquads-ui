@@ -3934,9 +3934,12 @@
 .wide{min-inline-size:0;padding:var(--ts-space-6);border:1px solid var(--ts-border-subtle);border-radius:var(--ts-radius-2xl);background:var(--ts-panel);display:grid;gap:var(--ts-space-4)}
 .stack{display:grid;gap:var(--ts-space-3);min-inline-size:0}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ts-space-2);min-inline-size:0}
-.motion-note{margin:0;padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-md);background:var(--ts-surface-secondary);color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
+.motion-note{margin:var(--ts-space-2-5) 0 0;padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-md);background:var(--ts-surface-secondary);color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
 .motion-note strong{color:var(--ts-text-emphasis);font-weight:600}
 .motion-note code{font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis)}
+.spec-note{margin:var(--ts-space-2-5) 0 0;color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
+.spec-note strong{color:var(--ts-text-emphasis);font-weight:600}
+.spec-note code{font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis)}
 .err-msg{margin:var(--ts-space-1) 0 0;color:var(--ts-danger-text);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
 [data-theme="dark"] .err-msg{color:var(--ts-red-200)}
 .help-msg{margin:var(--ts-space-1) 0 0;color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
@@ -3967,10 +3970,6 @@
 .nv-tab.is-active{color:var(--ts-text-emphasis)}
 .nv-tab.is-active::after{content:"";position:absolute;inset-block-end:-1px;inset-inline:var(--ts-space-2);block-size:2px;border-radius:var(--ts-radius-full);background:var(--ts-primary-solid)}
 .nv-tab.is-disabled{color:var(--ts-text-disabled);cursor:not-allowed}
-.nv-tabs--pill{border-block-end:0;padding:var(--ts-space-0-5);border-radius:var(--ts-radius-full);background:var(--ts-segmented-track);display:inline-flex;max-inline-size:100%}
-.nv-tabs--pill .nv-tab{block-size:var(--ts-control-sm);border-radius:var(--ts-radius-full)}
-.nv-tabs--pill .nv-tab.is-active{background:var(--ts-segmented-thumb);box-shadow:var(--ts-shadow-100)}
-.nv-tabs--pill .nv-tab.is-active::after{display:none}
 
 /* Accordion */
 .nv-acc{border:1px solid var(--ts-border-subtle);border-radius:var(--ts-radius-xl);background:var(--ts-surface)}
@@ -4015,24 +4014,17 @@
 <p class="board__lead">Tabs وAccordion وPagination وTree وBreadcrumbs. إزاحة منطقية وأيقونات اتجاه معكوسة لتُقرأ العربية بسلاسة من اليمين إلى اليسار.</p>
 
 <section class="section">
-  <div class="section__head"><h2 class="section__title">التبويبات (Tabs)</h2><p class="section__meta">نمط الخط السفلي والكبسولة مع مؤشر منزلق</p></div>
-  <div class="spec-grid spec-grid--2">
-    <div class="cell"><p class="cell__label">خط سفلي · نشط وتركيز</p>
-      <div class="nv-tabs" role="tablist">
-        <span class="nv-tab is-active" role="tab" aria-selected="true">نظرة عامة</span>
-        <span class="nv-tab is-focus-ring" role="tab">التنفيذ</span>
-        <span class="nv-tab" role="tab">المرتجعات</span>
-        <span class="nv-tab is-disabled" role="tab" aria-disabled="true">سجل التدقيق</span>
-      </div>
-    </div>
-    <div class="cell"><p class="cell__label">كبسولة · تبويب معطّل</p>
-      <div class="nv-tabs nv-tabs--pill" role="tablist">
-        <span class="nv-tab is-active" role="tab" aria-selected="true">نظرة عامة</span>
-        <span class="nv-tab" role="tab">التنفيذ</span>
-        <span class="nv-tab is-disabled" role="tab" aria-disabled="true">سجل التدقيق</span>
-      </div>
+  <div class="section__head"><h2 class="section__title">التبويبات (Tabs)</h2><p class="section__meta">نمط الخط السفلي مع مؤشر نشط منزلق</p></div>
+  <div class="wide">
+    <p class="cell__label">خط سفلي · نشط وتركيز ومعطّل</p>
+    <div class="nv-tabs" role="tablist">
+      <span class="nv-tab is-active" role="tab" aria-selected="true">نظرة عامة</span>
+      <span class="nv-tab is-focus-ring" role="tab">التنفيذ</span>
+      <span class="nv-tab" role="tab">المرتجعات</span>
+      <span class="nv-tab is-disabled" role="tab" aria-disabled="true">سجل التدقيق</span>
     </div>
   </div>
+  <p class="spec-note">نمط الخط السفلي فقط. يغطي <code>SegmentedControl</code> مظهر الكبسولة.</p>
   <p class="motion-note"><strong>حركة D36:</strong> ينزلق المؤشر النشط على المحور الأفقي بـ <code>--ts-duration-basic</code> <code>--ts-ease-move</code> (وصفة المؤشر المنزلق D36).</p>
 </section>
 
@@ -4086,7 +4078,7 @@
   <div class="wide">
     <p class="cell__label">مفتوح · محدد · تركيز · معطّل</p>
     <ul class="nv-tree" role="tree">
-      <li class="nv-tree__row"><span class="nv-tree__chev"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span><span class="nv-tree__ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4.2l2 2H19A1.5 1.5 0 0 1 20.5 9v1.5H5.2L3.5 17.5V7z"/><path d="M5.2 10.5h15.3l-1.7 7a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5l1.7-7z"/></svg></span><span>كتالوج النجم</span></li>
+      <li class="nv-tree__row"><span class="nv-tree__chev"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span><span class="nv-tree__ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4.2l2 2H19A1.5 1.5 0 0 1 20.5 9v1.5H5.2L3.5 17.5V7z"/><path d="M5.2 10.5h15.3l-1.7 7a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5l1.7-7z"/></svg></span><span>الكتالوج</span></li>
       <li class="nv-tree__row is-l1"><span class="nv-tree__chev flip-rtl"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span><span class="nv-tree__ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4.2l2 2H19A1.5 1.5 0 0 1 20.5 9v8.5A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5V7z"/></svg></span><span>منسوجات المنزل</span></li>
       <li class="nv-tree__row is-l1"><span class="nv-tree__chev"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span><span class="nv-tree__ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4.2l2 2H19A1.5 1.5 0 0 1 20.5 9v1.5H5.2L3.5 17.5V7z"/><path d="M5.2 10.5h15.3l-1.7 7a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5l1.7-7z"/></svg></span><span>أدوات المائدة</span></li>
       <li class="nv-tree__row is-l2 is-selected" aria-selected="true"><span class="nv-tree__ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8l-4.5-4.5z"/><path d="M14 3.5V8h4.5"/></svg></span><span>الأكواب الفخارية</span></li>
@@ -4102,17 +4094,17 @@
   <div class="wide">
     <p class="cell__label">قياسي · تركيز · مختصر</p>
     <div class="stack">
-      <ol class="nv-bc"><li><span class="nv-bc__link">مساحة المتجر</span></li><span class="nv-bc__sep flip-rtl" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span><li><span class="nv-bc__link is-focus-ring">الطلبات</span></li><span class="nv-bc__sep flip-rtl" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span><li><span class="nv-bc__cur" aria-current="page"><bdi dir="ltr">#1044</bdi></span></li></ol>
-      <ol class="nv-bc"><li><span class="nv-bc__link">مساحة المتجر</span></li><span class="nv-bc__sep flip-rtl" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span><li><span class="nv-bc__link">…</span></li><span class="nv-bc__sep flip-rtl" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span><li><span class="nv-bc__link">مركز الرياض</span></li><span class="nv-bc__sep flip-rtl" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span><li><span class="nv-bc__cur" aria-current="page">المنطقة أ</span></li></ol>
+      <ol class="nv-bc"><li><span class="nv-bc__link">مساحة عمل المتجر</span></li><span class="nv-bc__sep flip-rtl" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span><li><span class="nv-bc__link is-focus-ring">الطلبات</span></li><span class="nv-bc__sep flip-rtl" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span><li><span class="nv-bc__cur" aria-current="page"><bdi dir="ltr">#1044</bdi></span></li></ol>
+      <ol class="nv-bc"><li><span class="nv-bc__link">مساحة عمل المتجر</span></li><span class="nv-bc__sep flip-rtl" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span><li><span class="nv-bc__link">…</span></li><span class="nv-bc__sep flip-rtl" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span><li><span class="nv-bc__link">مركز الرياض</span></li><span class="nv-bc__sep flip-rtl" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span><li><span class="nv-bc__cur" aria-current="page">المنطقة أ</span></li></ol>
     </div>
   </div>
   <p class="motion-note"><strong>حركة D36:</strong> يتحول لون الرابط عند التمرير بـ <code>--ts-duration-basic</code> <code>--ts-ease-basic</code>.</p>
 </section>
 
 <section class="section">
-  <div class="section__head"><h2 class="section__title">في سياق حقيقي: كتالوج المتجر وسياسات الشحن</h2><p class="section__meta">متجر النجم · العمليات</p></div>
+  <div class="section__head"><h2 class="section__title">في سياق حقيقي: كتالوج المتجر وسياسات الشحن</h2><p class="section__meta">مساحة عمل المتجر · العمليات</p></div>
   <div class="demo-shell">
-    <ol class="nv-bc"><li><span class="nv-bc__link">مساحة المتجر</span></li><span class="nv-bc__sep flip-rtl" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span><li><span class="nv-bc__cur" aria-current="page">الكتالوج والتنفيذ</span></li></ol>
+    <ol class="nv-bc"><li><span class="nv-bc__link">مساحة عمل المتجر</span></li><span class="nv-bc__sep flip-rtl" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span><li><span class="nv-bc__cur" aria-current="page">الكتالوج والتنفيذ</span></li></ol>
     <div class="demo-head"><div><h3>الكتالوج والتنفيذ</h3><p>تصفّح مجموعات المنتجات، راجع قواعد الشحن، وتنقّل بين المنتجات النشطة.</p></div><span data-slot="badge" class="ts-badge ts-badge--default">الجيزة</span></div>
     <div class="nv-tabs" role="tablist">
       <span class="nv-tab" role="tab">نظرة عامة</span>
@@ -4121,7 +4113,7 @@
     </div>
     <div class="demo-grid">
       <ul class="nv-tree" role="tree">
-        <li class="nv-tree__row"><span class="nv-tree__chev"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span><span class="nv-tree__ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4.2l2 2H19A1.5 1.5 0 0 1 20.5 9v1.5H5.2L3.5 17.5V7z"/><path d="M5.2 10.5h15.3l-1.7 7a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5l1.7-7z"/></svg></span><span>كتالوج النجم</span></li>
+        <li class="nv-tree__row"><span class="nv-tree__chev"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span><span class="nv-tree__ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4.2l2 2H19A1.5 1.5 0 0 1 20.5 9v1.5H5.2L3.5 17.5V7z"/><path d="M5.2 10.5h15.3l-1.7 7a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5l1.7-7z"/></svg></span><span>الكتالوج</span></li>
         <li class="nv-tree__row is-l1"><span class="nv-tree__chev"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span><span class="nv-tree__ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4.2l2 2H19A1.5 1.5 0 0 1 20.5 9v1.5H5.2L3.5 17.5V7z"/><path d="M5.2 10.5h15.3l-1.7 7a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5l1.7-7z"/></svg></span><span>أدوات المائدة</span></li>
         <li class="nv-tree__row is-l2 is-selected" aria-selected="true"><span class="nv-tree__ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8l-4.5-4.5z"/><path d="M14 3.5V8h4.5"/></svg></span><span>الأكواب الفخارية</span></li>
         <li class="nv-tree__row is-l2"><span class="nv-tree__ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8l-4.5-4.5z"/><path d="M14 3.5V8h4.5"/></svg></span><span>ألواح خشب الزيتون</span></li>

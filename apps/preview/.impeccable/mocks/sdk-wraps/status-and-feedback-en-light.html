@@ -3934,9 +3934,12 @@
 .wide{min-inline-size:0;padding:var(--ts-space-6);border:1px solid var(--ts-border-subtle);border-radius:var(--ts-radius-2xl);background:var(--ts-panel);display:grid;gap:var(--ts-space-4)}
 .stack{display:grid;gap:var(--ts-space-3);min-inline-size:0}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ts-space-2);min-inline-size:0}
-.motion-note{margin:0;padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-md);background:var(--ts-surface-secondary);color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
+.motion-note{margin:var(--ts-space-2-5) 0 0;padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-md);background:var(--ts-surface-secondary);color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
 .motion-note strong{color:var(--ts-text-emphasis);font-weight:600}
 .motion-note code{font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis)}
+.spec-note{margin:var(--ts-space-2-5) 0 0;color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
+.spec-note strong{color:var(--ts-text-emphasis);font-weight:600}
+.spec-note code{font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis)}
 .err-msg{margin:var(--ts-space-1) 0 0;color:var(--ts-danger-text);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
 [data-theme="dark"] .err-msg{color:var(--ts-red-200)}
 .help-msg{margin:var(--ts-space-1) 0 0;color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
@@ -4006,32 +4009,36 @@
 .sf-banner__title{margin:0;font-weight:600;font-size:var(--ts-text-sm-font-size)}
 .sf-banner__desc{margin:0;opacity:0.9;font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
 .sf-banner__end{display:inline-flex;align-items:center;gap:var(--ts-space-1-5);flex:none}
+.sf-banner__dismiss{display:inline-grid;place-items:center;inline-size:var(--ts-control-sm);block-size:var(--ts-control-sm);padding:0;border:0;border-radius:var(--ts-radius-md);background:transparent;color:currentColor;cursor:pointer;opacity:0.75}
+.sf-banner__dismiss:hover{background:var(--ts-alpha-08);opacity:1}
+.sf-banner__dismiss svg{inline-size:var(--ts-icon-xs);block-size:var(--ts-icon-xs)}
 </style></head><body><main class="board">
 <p class="board__eyebrow">v0.6-sdk-wraps · Batch 5 (task 006)</p>
 <h1 class="board__title">Status and feedback</h1>
 <p class="board__lead">Meter, Skeleton, Kbd and AlertBanner. Status tones always pair color with words; keyboard hints stay left to right and isolated in Arabic RTL.</p>
 
 <section class="section">
-  <div class="section__head"><h2 class="section__title">Meter</h2><p class="section__meta">Optimum, warning, danger and neutral tones; fills from inline-start</p></div>
+  <div class="section__head"><h2 class="section__title">Meter</h2><p class="section__meta">Colors from low, high and optimum thresholds with optional tone override; fills from inline-start</p></div>
   <div class="spec-grid spec-grid--2">
     <div class="cell"><div class="sf-meter">
       <div class="sf-meter__head"><span class="sf-meter__label">Same-day SLA compliance</span><span class="sf-meter__val">94%</span></div>
       <div class="sf-meter__track" role="meter" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100" aria-label="Same-day SLA compliance"><div class="sf-meter__fill sf-meter__fill--success" style="--pct:94%"></div></div>
-      <span class="sf-meter__note">On target</span>
+      <span class="sf-meter__note">On target · optimum ≥ 90%</span>
     </div></div><div class="cell"><div class="sf-meter">
       <div class="sf-meter__head"><span class="sf-meter__label">Riyadh hub capacity</span><span class="sf-meter__val">78%</span></div>
       <div class="sf-meter__track" role="meter" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="Riyadh hub capacity"><div class="sf-meter__fill sf-meter__fill--warning" style="--pct:78%"></div></div>
-      <span class="sf-meter__note">Near limit</span>
+      <span class="sf-meter__note">Near limit · high 75%</span>
     </div></div><div class="cell"><div class="sf-meter">
       <div class="sf-meter__head"><span class="sf-meter__label">Daily refund budget</span><span class="sf-meter__val">96%</span></div>
       <div class="sf-meter__track" role="meter" aria-valuenow="96" aria-valuemin="0" aria-valuemax="100" aria-label="Daily refund budget"><div class="sf-meter__fill sf-meter__fill--danger" style="--pct:96%"></div></div>
-      <span class="sf-meter__note">Requires owner review</span>
+      <span class="sf-meter__note">Requires owner review · above high</span>
     </div></div><div class="cell"><div class="sf-meter">
       <div class="sf-meter__head"><span class="sf-meter__label">Monthly API quota</span><span class="sf-meter__val">42%</span></div>
       <div class="sf-meter__track" role="meter" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="Monthly API quota"><div class="sf-meter__fill sf-meter__fill--neutral" style="--pct:42%"></div></div>
-      <span class="sf-meter__note">420 of 1,000 calls</span>
+      <span class="sf-meter__note">420 of 1,000 calls · tone='neutral'</span>
     </div></div>
   </div>
+  <p class="spec-note">Bar color derives from <code>low</code> / <code>high</code> / <code>optimum</code> thresholds, with an optional <code>tone</code> override (<code>neutral | success | warning | danger</code>).</p>
   <p class="motion-note"><strong>D36 motion:</strong> Fill inline-size transitions with <code>--ts-duration-enter</code> <code>--ts-ease-move</code>; reduced motion updates immediately.</p>
 </section>
 
@@ -4072,20 +4079,20 @@
 </section>
 
 <section class="section">
-  <div class="section__head"><h2 class="section__title">AlertBanner</h2><p class="section__meta">Info, success, warning and danger tones with icon, title, copy and optional action</p></div>
+  <div class="section__head"><h2 class="section__title">AlertBanner</h2><p class="section__meta">Four tones (info, success, warning, danger) with title, description, optional action and dismiss</p></div>
   <div class="wide">
     <div class="stack"><div class="sf-banner sf-banner--info" role="status">
   <span class="sf-banner__ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
   <div class="sf-banner__copy"><p class="sf-banner__title">Scheduled carrier sync</p><p class="sf-banner__desc">Pisa will refresh Riyadh tracking numbers at 18:00.</p></div>
-  <div class="sf-banner__end"><button class="ts-button ts-button--soft ts-button--sm" data-slot="button" type="button">View schedule</button></div>
+  <div class="sf-banner__end"><button class="ts-button ts-button--soft ts-button--sm" data-slot="button" type="button">View schedule</button><button class="sf-banner__dismiss" type="button" aria-label="Dismiss"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 </div><div class="sf-banner sf-banner--success" role="status">
   <span class="sf-banner__ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg></span>
   <div class="sf-banner__copy"><p class="sf-banner__title">VAT batch exported</p><p class="sf-banner__desc">Zurich generated 128 compliant PDF invoices for November.</p></div>
-  <div class="sf-banner__end"><button class="ts-button ts-button--soft ts-button--sm" data-slot="button" type="button">Download</button></div>
+  <div class="sf-banner__end"><button class="ts-button ts-button--soft ts-button--sm" data-slot="button" type="button">Download</button><button class="sf-banner__dismiss" type="button" aria-label="Dismiss"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 </div><div class="sf-banner sf-banner--warning" role="status">
   <span class="sf-banner__ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 4.4 2.8 18a1.5 1.5 0 0 0 1.3 2.2h15.8a1.5 1.5 0 0 0 1.3-2.2L13.3 4.4a1.5 1.5 0 0 0-2.6 0z"/><path d="M12 9.5v4.5M12 17h.01"/></svg></span>
   <div class="sf-banner__copy"><p class="sf-banner__title">Low stock on stoneware mugs</p><p class="sf-banner__desc">Giza reports 6 units remaining at Riyadh North Hub.</p></div>
-  <div class="sf-banner__end"><button class="ts-button ts-button--soft ts-button--sm" data-slot="button" type="button">Restock</button></div>
+  <div class="sf-banner__end"><button class="ts-button ts-button--soft ts-button--sm" data-slot="button" type="button">Restock</button><button class="sf-banner__dismiss" type="button" aria-label="Dismiss"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 </div><div class="sf-banner sf-banner--danger" role="alert">
   <span class="sf-banner__ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m14.8 9.2-5.6 5.6M9.2 9.2l5.6 5.6"/></svg></span>
   <div class="sf-banner__copy"><p class="sf-banner__title">Refund awaiting your approval</p><p class="sf-banner__desc">Order #1044 (SAR 779.70) is paused until Moe confirms.</p></div>
@@ -4096,7 +4103,7 @@
 </section>
 
 <section class="section">
-  <div class="section__head"><h2 class="section__title">In context: Store operations status</h2><p class="section__meta">Northstar Goods · Live workspace bar</p></div>
+  <div class="section__head"><h2 class="section__title">In context: Store operations status</h2><p class="section__meta">Store workspace · Live operations bar</p></div>
   <div class="demo-shell">
     <div class="demo-head"><div><h3>Today’s operations</h3><p>Real-time health from Petra, Pisa, Giza and Zurich.</p></div><span data-slot="badge" class="ts-badge ts-badge--default">Petra</span></div>
     <div class="sf-banner sf-banner--danger" role="alert">

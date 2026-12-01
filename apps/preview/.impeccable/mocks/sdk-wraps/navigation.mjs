@@ -1,6 +1,6 @@
 // Navigation comp (v0.6-sdk-wraps 001 / 005): Tabs, Accordion, Pagination, Tree, Breadcrumbs.
 // Run: node apps/preview/.impeccable/mocks/sdk-wraps/navigation.mjs
-import { bdi, fmt, icons, mateName, motionNote, writeBatch } from "./parts.mjs";
+import { bdi, fmt, icons, mateName, motionNote, specNote, writeBatch } from "./parts.mjs";
 
 const copy = {
 	en: {
@@ -8,8 +8,7 @@ const copy = {
 		title: "Navigation",
 		lead: "Tabs, Accordion, Pagination, Tree and Breadcrumbs. Logical indentation and mirrored directional icons so Arabic RTL reads cleanly from right to left.",
 		states: {
-			underline: "Underline · active & focus",
-			pill: "Pill / soft · disabled tab",
+			underline: "Underline · active, focus & disabled",
 			default: "Collapsed · focus · expanded · disabled",
 			pagDefault: "Middle page · focus",
 			pagStart: "First page (prev disabled)",
@@ -18,8 +17,9 @@ const copy = {
 		},
 		tabs: {
 			title: "Tabs",
-			meta: "Underline and pill variants with sliding active indicator",
+			meta: "Underline variant with sliding active indicator",
 			items: ["Overview", "Fulfillment", "Returns", "Audit log"],
+			spec: "Underline only. <code>SegmentedControl</code> covers the pill look.",
 			motion: "Active indicator slides along the inline axis with <code>--ts-duration-basic</code> <code>--ts-ease-move</code> (D36 sliding indicator).",
 		},
 		accordion: {
@@ -42,7 +42,7 @@ const copy = {
 		tree: {
 			title: "Tree",
 			meta: "Indents on inline-start; chevrons mirror in RTL",
-			root: "Northstar catalog",
+			root: "Catalog",
 			home: "Home textiles",
 			homeKids: ["Linen throws", "Cushion covers"],
 			tableware: "Tableware",
@@ -59,7 +59,7 @@ const copy = {
 		},
 		demo: {
 			title: "In context: Store catalog & shipping policies",
-			meta: "Northstar Goods · Operations",
+			meta: "Store workspace · Operations",
 			heading: "Catalog & fulfillment",
 			sub: "Browse product groups, inspect shipping rules and page through active SKUs.",
 			skuCount: "24 SKUs in Tableware",
@@ -70,8 +70,7 @@ const copy = {
 		title: "التنقّل",
 		lead: "Tabs وAccordion وPagination وTree وBreadcrumbs. إزاحة منطقية وأيقونات اتجاه معكوسة لتُقرأ العربية بسلاسة من اليمين إلى اليسار.",
 		states: {
-			underline: "خط سفلي · نشط وتركيز",
-			pill: "كبسولة · تبويب معطّل",
+			underline: "خط سفلي · نشط وتركيز ومعطّل",
 			default: "مطوي · تركيز · مفتوح · معطّل",
 			pagDefault: "صفحة وسطى · تركيز",
 			pagStart: "الصفحة الأولى (السابق معطّل)",
@@ -80,8 +79,9 @@ const copy = {
 		},
 		tabs: {
 			title: "التبويبات (Tabs)",
-			meta: "نمط الخط السفلي والكبسولة مع مؤشر منزلق",
+			meta: "نمط الخط السفلي مع مؤشر نشط منزلق",
 			items: ["نظرة عامة", "التنفيذ", "المرتجعات", "سجل التدقيق"],
+			spec: "نمط الخط السفلي فقط. يغطي <code>SegmentedControl</code> مظهر الكبسولة.",
 			motion: "ينزلق المؤشر النشط على المحور الأفقي بـ <code>--ts-duration-basic</code> <code>--ts-ease-move</code> (وصفة المؤشر المنزلق D36).",
 		},
 		accordion: {
@@ -89,7 +89,7 @@ const copy = {
 			meta: "صفوف قابلة للتوسيع بحدود دقيقة وسهم يدور",
 			items: [
 				{ q: "قواعد التوصيل في اليوم نفسه بالرياض", a: "الطلبات قبل الساعة ١٧:٠٠ تُشحن في اليوم نفسه ويسندها بيزا لأقرب مندوب." },
-				{ q: "حد الموافقة على الاسترداد", a: "عمليات الاسترداد فوق ٥٠٠ ر.س. تنتظر تأكيد Moe قبل أن يعتمدها زيورخ." },
+				{ q: "حد الموافقة على الاسترداد", a: "عمليات الاسترداد فوق ٥٠٠ ر.س. تنتظر تأكيد مو قبل أن يعتمدها زيورخ." },
 				{ q: "إصدار فواتير الضريبة", a: "تُرفق فاتورة PDF تلقائيًا فور تحصيل الدفع." },
 				{ q: "الجمارك الدولية (معطّل)", a: "" },
 			],
@@ -104,7 +104,7 @@ const copy = {
 		tree: {
 			title: "الشجرة (Tree)",
 			meta: "إزاحة من بداية السطر؛ وتنعكس الأسهم في العربية",
-			root: "كتالوج النجم",
+			root: "الكتالوج",
 			home: "منسوجات المنزل",
 			homeKids: ["أغطية الكتان", "أغطية الوسائد"],
 			tableware: "أدوات المائدة",
@@ -115,13 +115,13 @@ const copy = {
 		breadcrumbs: {
 			title: "مسار التنقّل (Breadcrumbs)",
 			meta: "الصفحة الحالية تحمل aria-current='page'؛ وتنعكس الفواصل في العربية",
-			trail: ["مساحة المتجر", "الطلبات", "#1044"],
-			trunc: ["مساحة المتجر", "…", "مركز الرياض", "المنطقة أ"],
+			trail: ["مساحة عمل المتجر", "الطلبات", "#1044"],
+			trunc: ["مساحة عمل المتجر", "…", "مركز الرياض", "المنطقة أ"],
 			motion: "يتحول لون الرابط عند التمرير بـ <code>--ts-duration-basic</code> <code>--ts-ease-basic</code>.",
 		},
 		demo: {
 			title: "في سياق حقيقي: كتالوج المتجر وسياسات الشحن",
-			meta: "متجر النجم · العمليات",
+			meta: "مساحة عمل المتجر · العمليات",
 			heading: "الكتالوج والتنفيذ",
 			sub: "تصفّح مجموعات المنتجات، راجع قواعد الشحن، وتنقّل بين المنتجات النشطة.",
 			skuCount: "٢٤ منتجًا في أدوات المائدة",
@@ -136,10 +136,6 @@ const css = `
 .nv-tab.is-active{color:var(--ts-text-emphasis)}
 .nv-tab.is-active::after{content:"";position:absolute;inset-block-end:-1px;inset-inline:var(--ts-space-2);block-size:2px;border-radius:var(--ts-radius-full);background:var(--ts-primary-solid)}
 .nv-tab.is-disabled{color:var(--ts-text-disabled);cursor:not-allowed}
-.nv-tabs--pill{border-block-end:0;padding:var(--ts-space-0-5);border-radius:var(--ts-radius-full);background:var(--ts-segmented-track);display:inline-flex;max-inline-size:100%}
-.nv-tabs--pill .nv-tab{block-size:var(--ts-control-sm);border-radius:var(--ts-radius-full)}
-.nv-tabs--pill .nv-tab.is-active{background:var(--ts-segmented-thumb);box-shadow:var(--ts-shadow-100)}
-.nv-tabs--pill .nv-tab.is-active::after{display:none}
 
 /* Accordion */
 .nv-acc{border:1px solid var(--ts-border-subtle);border-radius:var(--ts-radius-xl);background:var(--ts-surface)}
@@ -192,23 +188,16 @@ function body(l) {
 
 <section class="section">
   <div class="section__head"><h2 class="section__title">${c.tabs.title}</h2><p class="section__meta">${c.tabs.meta}</p></div>
-  <div class="spec-grid spec-grid--2">
-    <div class="cell"><p class="cell__label">${c.states.underline}</p>
-      <div class="nv-tabs" role="tablist">
-        <span class="nv-tab is-active" role="tab" aria-selected="true">${c.tabs.items[0]}</span>
-        <span class="nv-tab is-focus-ring" role="tab">${c.tabs.items[1]}</span>
-        <span class="nv-tab" role="tab">${c.tabs.items[2]}</span>
-        <span class="nv-tab is-disabled" role="tab" aria-disabled="true">${c.tabs.items[3]}</span>
-      </div>
-    </div>
-    <div class="cell"><p class="cell__label">${c.states.pill}</p>
-      <div class="nv-tabs nv-tabs--pill" role="tablist">
-        <span class="nv-tab is-active" role="tab" aria-selected="true">${c.tabs.items[0]}</span>
-        <span class="nv-tab" role="tab">${c.tabs.items[1]}</span>
-        <span class="nv-tab is-disabled" role="tab" aria-disabled="true">${c.tabs.items[3]}</span>
-      </div>
+  <div class="wide">
+    <p class="cell__label">${c.states.underline}</p>
+    <div class="nv-tabs" role="tablist">
+      <span class="nv-tab is-active" role="tab" aria-selected="true">${c.tabs.items[0]}</span>
+      <span class="nv-tab is-focus-ring" role="tab">${c.tabs.items[1]}</span>
+      <span class="nv-tab" role="tab">${c.tabs.items[2]}</span>
+      <span class="nv-tab is-disabled" role="tab" aria-disabled="true">${c.tabs.items[3]}</span>
     </div>
   </div>
+  ${specNote(l, copy.en.tabs.spec, copy.ar.tabs.spec)}
   ${motionNote(l, copy.en.tabs.motion, copy.ar.tabs.motion)}
 </section>
 
