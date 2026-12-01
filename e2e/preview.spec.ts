@@ -236,10 +236,10 @@ test("catalog filters and links without interactive specimens", async ({ page })
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "dark" }, "/components");
 	const filter = page.getByRole("searchbox", { name: "Filter components" });
 	const cards = page.locator(".component-card");
-	await expect(cards).toHaveCount(36);
+	await expect(cards).toHaveCount(64);
 	await expect(page.getByRole("link", { name: /^DateRangePicker / })).toBeVisible();
 	await page.getByRole("radio", { name: "React only" }).click();
-	await expect(cards).toHaveCount(12);
+	await expect(cards).toHaveCount(17);
 	await expect(page.getByRole("link", { name: /^MiniMap / })).toBeVisible();
 	await expect(page.getByRole("link", { name: /^WorkflowCard / })).toHaveCount(0);
 	await expect(page.getByRole("link", { name: /^Canvas / })).toBeVisible();
@@ -271,7 +271,7 @@ for (const state of states) {
 		const tabs = tablist.getByRole("tab");
 		await expect(tabs).toHaveCount(8);
 		const format = new Intl.NumberFormat(state.locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
-		const expectedCounts = [36, 5, 5, 3, 6, 6, 5, 6];
+		const expectedCounts = [64, 10, 19, 7, 6, 11, 5, 6];
 		for (const [index, count] of expectedCounts.entries()) {
 			await expect(tabs.nth(index)).toContainText(format.format(count));
 		}
@@ -281,17 +281,17 @@ for (const state of states) {
 			await tabs.nth(1).click();
 			await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
 		}).toPass({ timeout: 10_000 });
-		await expect(page.locator(".component-card")).toHaveCount(5);
+		await expect(page.locator(".component-card")).toHaveCount(10);
 
 		await tabs.nth(0).click();
 		await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
-		await expect(page.locator(".component-card")).toHaveCount(36);
+		await expect(page.locator(".component-card")).toHaveCount(64);
 
 		await tabs.nth(0).focus();
 		const nextKey = state.direction === "rtl" ? "ArrowLeft" : "ArrowRight";
 		await page.keyboard.press(nextKey);
 		await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-		await expect(page.locator(".component-card")).toHaveCount(5);
+		await expect(page.locator(".component-card")).toHaveCount(10);
 
 		await page.keyboard.press("End");
 		await expect(tabs.nth(7)).toHaveAttribute("aria-selected", "true");
@@ -299,7 +299,7 @@ for (const state of states) {
 
 		await page.keyboard.press("Home");
 		await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
-		await expect(page.locator(".component-card")).toHaveCount(36);
+		await expect(page.locator(".component-card")).toHaveCount(64);
 		expect(errors).toEqual([]);
 	});
 
@@ -395,7 +395,7 @@ test("catalog specimen scale is deterministic across locales and themes and prev
 					.locator(".component-card__specimen")
 					.evaluateAll(
 						(elements) =>
-							elements.length === 36 &&
+							elements.length === 64 &&
 							elements.every((element) => element.getAttribute("data-scaled") === "true"),
 					),
 			)

@@ -1,6 +1,5 @@
 import { createFileRoute, useRouterState } from "@tanstack/react-router";
-import { Button } from "@tensquads/ui/react";
-import { useState } from "react";
+import { CopyButton } from "@tensquads/ui/react";
 import { siteCopy } from "../copy";
 import {
 	installExample,
@@ -127,26 +126,16 @@ function CopyableCode({
 	copy: PageCopy;
 	language?: string;
 }) {
-	const [copied, setCopied] = useState(false);
-	const [failed, setFailed] = useState(false);
-	const copyCode = async () => {
-		try {
-			await navigator.clipboard.writeText(code);
-			setFailed(false);
-			setCopied(true);
-		} catch {
-			setCopied(false);
-			setFailed(true);
-		}
-	};
-
 	return (
 		<div className="get-started-code">
 			<div className="get-started-code__header">
 				<span>{label}</span>
-				<Button variant="ghost" size="sm" onClick={() => void copyCode()}>
-					{copied ? copy.copied : copy.copy}
-				</Button>
+				<CopyButton
+					value={code}
+					variant="ghost"
+					size="sm"
+					labels={{ copy: copy.copy, copied: copy.copied, failed: copy.copyFailed }}
+				/>
 			</div>
 			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to scroll long code samples. */}
 			<section aria-label={label} className="get-started-code__scroll" dir="ltr" tabIndex={0}>
@@ -154,9 +143,6 @@ function CopyableCode({
 					<code className={language ? `language-${language}` : undefined}>{code}</code>
 				</pre>
 			</section>
-			<span className="get-started-code__status" role="status">
-				{failed ? copy.copyFailed : copied ? copy.copied : ""}
-			</span>
 		</div>
 	);
 }

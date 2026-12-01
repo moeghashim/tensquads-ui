@@ -1,0 +1,1 @@
+root = CopyField("Webhook URL", "https://api.tensquads.com/v1/webhooks/orders")

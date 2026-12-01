@@ -4,3 +4,5 @@ Import `Distribution`, `DistributionProps`, and `DistributionPart` from `@tensqu
 
 - `parts` is required. Each part has a label and non-negative count.
 - `label` sets the accessible name. `locale` selects generated English or Arabic copy.
+
+Motion recipe: Reveal once in view (`--ts-duration-enter`, `--ts-ease-enter`, `--ts-stagger`). Segments grow along the inline direction and mirror in RTL the first time the chart enters view. Reduced motion replaces growth with a fade. Motion recipes adapt ideas from UI Stacks.

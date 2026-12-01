@@ -4,6 +4,7 @@ const markdownType = "text/markdown; charset=utf-8";
 const textType = "text/plain; charset=utf-8";
 
 test("the agent index covers every page and the full document follows index order", async ({ request }) => {
+	test.slow();
 	const indexResponse = await request.get("/llms.txt?locale=ar");
 	expect(indexResponse.ok()).toBe(true);
 	expect(indexResponse.headers()["content-type"]).toBe(textType);

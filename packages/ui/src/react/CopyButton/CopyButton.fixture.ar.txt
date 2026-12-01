@@ -1,0 +1,1 @@
+root = CopyButton("whsec_9f3c2e71a0b48d1e9a4b7c21a81d", "نسخ", "تم النسخ")

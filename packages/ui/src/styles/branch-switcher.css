@@ -1,0 +1,94 @@
+@layer tensquads {
+	.ts-branch-switcher {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--ts-space-0-5);
+	}
+
+	.ts-branch-switcher__btn {
+		display: inline-grid;
+		place-items: center;
+		inline-size: var(--ts-control-xs);
+		block-size: var(--ts-control-xs);
+		padding: 0;
+		border: 0;
+		border-radius: var(--ts-radius-md);
+		background: transparent;
+		color: var(--ts-text-secondary);
+		cursor: pointer;
+	}
+
+	.ts-branch-switcher__btn:hover:not(:disabled) {
+		background: var(--ts-ghost-hover);
+		color: var(--ts-text-emphasis);
+	}
+
+	.ts-branch-switcher__btn:disabled {
+		color: var(--ts-text-disabled);
+		cursor: not-allowed;
+	}
+
+	.ts-branch-switcher__btn:focus-visible {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+
+	.ts-branch-switcher__btn svg {
+		inline-size: var(--ts-icon-xs);
+		block-size: var(--ts-icon-xs);
+	}
+
+	:dir(rtl) .ts-branch-switcher__btn svg {
+		transform: scaleX(-1);
+	}
+
+	.ts-branch-switcher__count {
+		min-inline-size: 3rem;
+		text-align: center;
+		color: var(--ts-text-secondary);
+		font-family: var(--ts-text-xs-font-family);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.ts-branch-content {
+		--ts-branch-dir: 1;
+		--ts-branch-offset: var(--ts-space-2);
+		animation: ts-branch-enter var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+
+	.ts-branch-content[data-direction="prev"] {
+		--ts-branch-dir: -1;
+	}
+
+	:dir(rtl) .ts-branch-content {
+		--ts-branch-dir: -1;
+	}
+
+	:dir(rtl) .ts-branch-content[data-direction="prev"] {
+		--ts-branch-dir: 1;
+	}
+
+	@keyframes ts-branch-enter {
+		from {
+			opacity: 0;
+			translate: calc(var(--ts-branch-dir) * var(--ts-branch-offset)) 0;
+		}
+		to {
+			opacity: 1;
+			translate: 0 0;
+		}
+	}
+
+	[data-ts-motion-reduced] .ts-branch-content {
+		--ts-branch-offset: 0px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ts-branch-content {
+			--ts-branch-offset: 0px;
+		}
+	}
+}

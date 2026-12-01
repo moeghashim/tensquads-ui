@@ -19,6 +19,7 @@ export async function openPreview(page: Page, state: PreviewState, route = "/") 
 	await expect(page.locator("html")).toHaveAttribute("lang", state.locale);
 	await expect(page.locator("html")).toHaveAttribute("dir", state.direction);
 	await expect(page.locator("html")).toHaveAttribute("data-theme", state.theme);
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 }
 
 export async function capturePreviewScreenshots(

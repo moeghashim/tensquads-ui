@@ -3,6 +3,7 @@ import {
 	Badge,
 	BarChart,
 	Bars,
+	BranchSwitcher,
 	Button,
 	Canvas,
 	Card,
@@ -13,10 +14,12 @@ import {
 	Chip,
 	DataTable,
 	Distribution,
+	Feedback,
 	Field,
 	FieldControl,
 	FieldLabel,
 	Form,
+	InlineEdit,
 	Input,
 	Inspector,
 	Node,
@@ -225,12 +228,24 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 					]}
 				/>
 			);
+		case "BranchSwitcher":
+			return <BranchSwitcher defaultValue={2} total={3} locale={locale} />;
+		case "Feedback":
+			return <Feedback defaultValue="up" locale={locale} />;
 		case "Field":
 			return (
 				<Field name="workspace">
 					<FieldLabel>{locale === "ar" ? "مساحة العمل" : "Workspace"}</FieldLabel>
 					<FieldControl defaultValue={locale === "ar" ? "مساحة المتجر" : "Store workspace"} />
 				</Field>
+			);
+		case "InlineEdit":
+			return (
+				<InlineEdit
+					label={locale === "ar" ? "ملاحظة التغليف" : "Packing note"}
+					defaultValue={locale === "ar" ? "تغليف كل كوب على حدة." : "Wrap mugs individually."}
+					locale={locale}
+				/>
 			);
 		case "Form":
 			return (

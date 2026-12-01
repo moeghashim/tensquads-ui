@@ -1,0 +1,1 @@
+root = Select("Assigned squadmate", ["Petra · Squad lead", "Pisa · Orders", "Kyoto · Support", "Zurich · Finance"], "Pisa · Orders", "Choose squadmate", false, "squadmate")
