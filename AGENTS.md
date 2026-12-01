@@ -29,6 +29,7 @@ Before changing code, send a receipt listing the files read and the output of `n
 ## Workflow
 
 - Work on one task, one branch, and one pull request. Name the branch `feat/<milestone>-NNN-slug`, using hyphens. Git cannot create a task branch nested under a milestone branch with the same prefix.
+- If Opus gives you a worktree under `.worktrees/`, work only in that folder (PLAN.md D39). Run `npm ci` there, and set a `PREVIEW_PORT` of your own (for example `PREVIEW_PORT=5180 npm run verify`) so your e2e run does not collide with another agent's.
 - Start every run with `no-mistakes axi run --base-branch <milestone branch> --intent "<one line>"` and drive it to an `outcome:` before pushing.
 - Set the PR base to the milestone branch when opening it. Do not open it against `main`; that makes the DCO check include the full milestone history.
 - Use Conventional Commit messages and sign off every commit with the required DCO identity. Do not amend or rewrite commits during a run. A rewrite can strand the branch in the gate.
@@ -108,5 +109,5 @@ Write in Simplified Technical English: short, direct sentences and one idea per 
 ## Decisions
 - <decision or none>
 
-Implemented by GPT-6 Luna; reviewed by Claude Opus 5.5.
+Implemented by <builder model>; reviewed by Claude Opus 5.5.
 ```
