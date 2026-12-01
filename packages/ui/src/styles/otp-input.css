@@ -1,0 +1,88 @@
+@layer tensquads {
+	[data-slot="otp-input"].ts-otp-input {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: var(--ts-space-1-5);
+		max-inline-size: 100%;
+		direction: ltr;
+		unicode-bidi: isolate;
+	}
+
+	[data-slot="otp-input-group"].ts-otp-input__group {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--ts-space-1-5);
+		direction: ltr;
+	}
+
+	[data-slot="otp-input-slot"].ts-otp-input__slot {
+		position: relative;
+		box-sizing: border-box;
+		display: grid;
+		place-items: center;
+		inline-size: var(--ts-control-xl);
+		block-size: var(--ts-control-xl);
+		border: 1px solid transparent;
+		border-radius: var(--ts-radius-md);
+		background: var(--ts-input-bg);
+		color: var(--ts-text-emphasis);
+		font-family: var(--ts-font-mono);
+		font-size: var(--ts-heading-xs-font-size);
+		line-height: var(--ts-heading-xs-line-height);
+		font-weight: var(--ts-heading-xs-font-weight);
+		font-variant-numeric: tabular-nums;
+		transition:
+			border-color var(--ts-duration-basic) var(--ts-ease-basic),
+			background-color var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+
+	[data-slot="otp-input-slot"].ts-otp-input__slot[data-active] {
+		border-color: var(--ts-input-border-focus);
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+
+	[data-slot="otp-input-slot"].ts-otp-input__slot[data-fake-caret]::after {
+		content: "";
+		position: absolute;
+		inline-size: 1.5px;
+		block-size: 1.125rem;
+		background: var(--ts-text-emphasis);
+		animation: ts-otp-caret 1s steps(2, start) infinite;
+	}
+
+	[data-slot="otp-input"]:is([data-invalid], :has([aria-invalid="true"])) [data-slot="otp-input-slot"].ts-otp-input__slot,
+	[data-slot="field"][data-invalid] [data-slot="otp-input-slot"].ts-otp-input__slot {
+		border-color: var(--ts-input-border-invalid);
+	}
+
+	[data-slot="otp-input-slot"].ts-otp-input__slot[data-disabled] {
+		color: var(--ts-text-disabled);
+		background: var(--ts-alpha-05);
+		cursor: not-allowed;
+	}
+
+	[data-slot="otp-input-separator"].ts-otp-input__separator {
+		color: var(--ts-text-tertiary);
+		font-weight: 600;
+		user-select: none;
+	}
+
+	@keyframes ts-otp-caret {
+		50% {
+			opacity: 0;
+		}
+	}
+
+	[data-ts-motion-reduced] [data-slot="otp-input-slot"].ts-otp-input__slot[data-fake-caret]::after {
+		animation: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot="otp-input-slot"].ts-otp-input__slot[data-fake-caret]::after {
+			animation: none;
+		}
+	}
+}

@@ -251,6 +251,26 @@ export {
 	FieldLegend,
 	FieldSet,
 } from "./Field/Field.js";
+export type {
+	FileInputDropzoneProps,
+	FileInputItemProps,
+	FileInputItemRemoveProps,
+	FileInputListProps,
+	FileInputProps,
+	FileInputTriggerProps,
+	FileRejection,
+} from "./FileInput/FileInput.js";
+export {
+	createFileInputController,
+	FileInput,
+	FileInputDropzone,
+	FileInputItem,
+	FileInputItemRemove,
+	FileInputList,
+	FileInputTrigger,
+	formatFileSize,
+	relativePath,
+} from "./FileInput/FileInput.js";
 export type { FormProps } from "./Form/Form.js";
 export { Form } from "./Form/Form.js";
 export type {
@@ -314,12 +334,60 @@ export type { MiniMapProps } from "./MiniMap/MiniMap.js";
 export { MiniMap } from "./MiniMap/MiniMap.js";
 export type { NodeProps } from "./Node/Node.js";
 export { Node } from "./Node/Node.js";
+export type {
+	NumberInputControlProps,
+	NumberInputDecrementProps,
+	NumberInputGroupProps,
+	NumberInputIncrementProps,
+	NumberInputProps,
+	NumberInputScrubAreaCursorProps,
+	NumberInputScrubAreaProps,
+} from "./NumberInput/NumberInput.js";
+export {
+	createNumberInputController,
+	NumberInput,
+	NumberInputControl,
+	NumberInputDecrement,
+	NumberInputGroup,
+	NumberInputIncrement,
+	NumberInputScrubArea,
+	NumberInputScrubAreaCursor,
+} from "./NumberInput/NumberInput.js";
+export type {
+	OtpInputGroupProps,
+	OtpInputProps,
+	OtpInputSeparatorProps,
+	OtpInputSlotProps,
+} from "./OtpInput/OtpInput.js";
+export {
+	createOTPInputController,
+	createOtpInputController,
+	OTPInput,
+	OTPInputGroup,
+	OTPInputSeparator,
+	OTPInputSlot,
+	OtpInput,
+	OtpInputGroup,
+	OtpInputSeparator,
+	OtpInputSlot,
+} from "./OtpInput/OtpInput.js";
 export type { OwnerMessageViewProps } from "./OwnerMessage/OwnerMessage.js";
 export { approvalDecisions, OwnerMessageView, pendingQuestion } from "./OwnerMessage/OwnerMessage.js";
 export type { PageHeaderProps } from "./PageHeader/PageHeader.js";
 export { PageHeader } from "./PageHeader/PageHeader.js";
 export type { PaletteInsertDetails, PaletteItem, PaletteProps, PaletteSection } from "./Palette/Palette.js";
 export { DEFAULT_PALETTE_SECTIONS, Palette } from "./Palette/Palette.js";
+export type {
+	PasswordInputControlProps,
+	PasswordInputProps,
+	PasswordInputToggleProps,
+} from "./PasswordInput/PasswordInput.js";
+export {
+	createPasswordInputController,
+	PasswordInput,
+	PasswordInputControl,
+	PasswordInputToggle,
+} from "./PasswordInput/PasswordInput.js";
 export type {
 	PopoverArrowProps,
 	PopoverCloseProps,
@@ -341,118 +409,3 @@ export {
 	PopoverTitle,
 	PopoverTrigger,
 } from "./Popover/Popover.js";
-export type { RadioGroupProps, RadioIndicatorProps, RadioProps } from "./Radio/Radio.js";
-export { createRadioGroupController, Radio, RadioGroup, RadioIndicator } from "./Radio/Radio.js";
-export type { RatingItemProps, RatingProps } from "./Rating/Rating.js";
-export { createRatingController, Rating, RatingItem } from "./Rating/Rating.js";
-export type {
-	SegmentedControlIndicatorProps,
-	SegmentedControlItemProps,
-	SegmentedControlProps,
-} from "./SegmentedControl/SegmentedControl.js";
-export {
-	SegmentedControl,
-	SegmentedControlIndicator,
-	SegmentedControlItem,
-} from "./SegmentedControl/SegmentedControl.js";
-export type {
-	SelectArrowProps,
-	SelectClearProps,
-	SelectContentProps,
-	SelectEmptyProps,
-	SelectGroupLabelProps,
-	SelectGroupProps,
-	SelectInputProps,
-	SelectItemIconProps,
-	SelectItemIndicatorProps,
-	SelectItemProps,
-	SelectItemsProps,
-	SelectItemTextProps,
-	SelectLabelProps,
-	SelectListProps,
-	SelectProps,
-	SelectSelectAllProps,
-	SelectSeparatorProps,
-	SelectStatusProps,
-	SelectTriggerProps,
-	SelectValueIconProps,
-	SelectValueProps,
-} from "./Select/Select.js";
-export {
-	createSelectController,
-	Select,
-	SelectArrow,
-	SelectClear,
-	SelectContent,
-	SelectEmpty,
-	SelectGroup,
-	SelectGroupLabel,
-	SelectInput,
-	SelectItem,
-	SelectItemIcon,
-	SelectItemIndicator,
-	SelectItems,
-	SelectItemText,
-	SelectLabel,
-	SelectList,
-	SelectSelectAll,
-	SelectSeparator,
-	SelectStatus,
-	SelectTrigger,
-	SelectValue,
-	SelectValueIcon,
-} from "./Select/Select.js";
-export type {
-	SidebarAgentProps,
-	SidebarBrandProps,
-	SidebarItemProps,
-	SidebarProps,
-	SidebarSectionProps,
-	SidebarUserProps,
-} from "./Sidebar/Sidebar.js";
-export { Sidebar, SidebarAgent, SidebarBrand, SidebarItem, SidebarSection, SidebarUser } from "./Sidebar/Sidebar.js";
-export type {
-	SliderControlProps,
-	SliderIndicatorProps,
-	SliderProps,
-	SliderThumbProps,
-	SliderTrackProps,
-	SliderValueProps,
-} from "./Slider/Slider.js";
-export {
-	createSliderController,
-	Slider,
-	SliderControl,
-	SliderIndicator,
-	SliderThumb,
-	SliderTrack,
-	SliderValue,
-} from "./Slider/Slider.js";
-export type { SquadmateProps } from "./Squadmate/Squadmate.js";
-export {
-	Squadmate,
-	squadmateAccessibleName,
-	squadmateCharacterName,
-	squadmateStateLabel,
-} from "./Squadmate/Squadmate.js";
-export type { StatTileDelta, StatTileProps } from "./StatTile/StatTile.js";
-export { StatTile } from "./StatTile/StatTile.js";
-export type { SwitchProps, SwitchThumbProps } from "./Switch/Switch.js";
-export { Switch, SwitchThumb } from "./Switch/Switch.js";
-export type { ThemeToggleLabels, ThemeToggleProps } from "./ThemeToggle/ThemeToggle.js";
-export { ThemeToggle, themeInitScript, themePreference } from "./ThemeToggle/ThemeToggle.js";
-export type { ToolbarItem, ToolbarProps } from "./Toolbar/Toolbar.js";
-export { Toolbar } from "./Toolbar/Toolbar.js";
-export type {
-	TooltipArrowProps,
-	TooltipContentProps,
-	TooltipProps,
-	TooltipShortcutProps,
-	TooltipTriggerProps,
-} from "./Tooltip/Tooltip.js";
-export { Tooltip, TooltipArrow, TooltipContent, TooltipShortcut, TooltipTrigger } from "./Tooltip/Tooltip.js";
-export type { WorkflowCardAction, WorkflowCardProps, WorkflowCardStat } from "./WorkflowCard/WorkflowCard.js";
-export { WorkflowCard } from "./WorkflowCard/WorkflowCard.js";
-export { edgePath, NODE_METRICS, portPosition } from "./workflow/geometry.js";
-export type { NodeSize } from "./workflow/tidy.js";
-export { tidyLayout } from "./workflow/tidy.js";

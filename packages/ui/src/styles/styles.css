@@ -1,6 +1,13 @@
 @import "./button.css";
 @import "./badge.css";
 @import "./input.css";
+@import "./textarea.css";
+@import "./number-input.css";
+@import "./password-input.css";
+@import "./otp-input.css";
+@import "./time-input.css";
+@import "./token-input.css";
+@import "./file-input.css";
 @import "./field.css";
 @import "./checkbox.css";
 @import "./radio.css";

@@ -481,6 +481,7 @@
 	.component-card:hover .component-card__stage { border-color: var(--ts-border-strong); }
 	.component-card__specimen { position: absolute; inline-size: max-content; max-inline-size: 14rem; transform: scale(var(--specimen-scale, 0.55)); }
 	.component-card__specimen [data-slot="input"] { max-inline-size: 100%; }
+	.component-card__specimen .ts-field { grid-template-columns: minmax(0, 1fr); max-inline-size: 100%; }
 	.component-card__specimen .ts-chip__name { white-space: nowrap; }
 	.component-card__specimen .ts-chat-launcher { position: static; }
 	.component-card__specimen .ts-chat { display: grid; gap: var(--ts-space-2); }

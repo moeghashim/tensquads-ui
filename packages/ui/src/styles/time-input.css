@@ -1,0 +1,109 @@
+@layer tensquads {
+	[data-slot="time-input"].ts-time-input {
+		box-sizing: border-box;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--ts-space-1-5);
+		inline-size: 100%;
+		min-inline-size: 0;
+		block-size: var(--ts-control-sm);
+		padding-inline: var(--ts-space-2-5);
+		border: 1px solid transparent;
+		border-radius: var(--ts-radius-md);
+		background: var(--ts-input-bg);
+		color: var(--ts-text);
+		font-family: var(--ts-input-text-font-family);
+		font-size: var(--ts-input-text-font-size);
+		line-height: var(--ts-input-text-line-height);
+		font-variant-numeric: tabular-nums;
+		transition:
+			border-color var(--ts-duration-basic) var(--ts-ease-basic),
+			background-color var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+
+	[data-slot="time-input"].ts-time-input:focus-within {
+		border-color: var(--ts-input-border-focus);
+	}
+
+	[data-slot="time-input"].ts-time-input:is([data-invalid], [aria-invalid="true"]),
+	[data-slot="field"][data-invalid] [data-slot="time-input"].ts-time-input {
+		border-color: var(--ts-input-border-invalid);
+	}
+
+	[data-slot="time-input"].ts-time-input[data-disabled] {
+		color: var(--ts-text-disabled);
+		background: var(--ts-alpha-05);
+		cursor: not-allowed;
+	}
+
+	.ts-time-input__icon {
+		display: inline-grid;
+		place-items: center;
+		flex: none;
+		inline-size: var(--ts-icon-sm);
+		block-size: var(--ts-icon-sm);
+		color: var(--ts-text-secondary);
+	}
+
+	.ts-time-input__icon > svg {
+		inline-size: 100%;
+		block-size: 100%;
+	}
+
+	[data-slot="time-input"].ts-time-input[data-disabled] .ts-time-input__icon {
+		color: var(--ts-text-disabled);
+	}
+
+	.ts-time-input__segments {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--ts-space-0-5);
+		min-inline-size: 0;
+		direction: ltr;
+		unicode-bidi: isolate;
+	}
+
+	[data-slot="time-input-segment"].ts-time-input__segment {
+		box-sizing: border-box;
+		display: inline-block;
+		padding: var(--ts-space-0-5) var(--ts-space-1);
+		border: 0;
+		border-radius: var(--ts-radius-xs);
+		background: transparent;
+		color: var(--ts-text-emphasis);
+		font: inherit;
+		font-variant-numeric: tabular-nums;
+		text-align: center;
+		transition:
+			background-color var(--ts-duration-basic) var(--ts-ease-basic),
+			color var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+
+	[data-slot="time-input-segment"].ts-time-input__segment[data-type="literal"] {
+		padding: 0;
+		color: var(--ts-text-tertiary);
+	}
+
+	[data-slot="time-input-segment"].ts-time-input__segment[data-empty] {
+		color: var(--ts-text-tertiary);
+	}
+
+	[data-slot="time-input-segment"].ts-time-input__segment:focus {
+		background: var(--ts-primary-solid);
+		color: var(--ts-text-inverse);
+	}
+
+	[data-slot="time-input-segment"].ts-time-input__segment:focus-visible {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+
+	[data-slot="time-input-segment"].ts-time-input__segment[data-disabled] {
+		color: var(--ts-text-disabled);
+		cursor: not-allowed;
+	}
+
+	[data-slot="time-input-segment"].ts-time-input__segment[data-readonly] {
+		color: var(--ts-text-secondary);
+	}
+}
