@@ -84,6 +84,10 @@
 		color: var(--ts-text-tertiary);
 	}
 
+	input[data-slot="time-input-segment"].ts-time-input__segment {
+		inline-size: calc(2ch + var(--ts-space-2));
+	}
+
 	[data-slot="time-input-segment"].ts-time-input__segment[data-empty] {
 		color: var(--ts-text-tertiary);
 	}
