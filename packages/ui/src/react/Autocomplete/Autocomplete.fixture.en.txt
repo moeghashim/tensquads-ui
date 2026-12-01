@@ -1,0 +1,1 @@
+root = Autocomplete("Product SKU or title", ["Linen throw, sand", "Linen cushion cover, oat", "Linen table runner, stone"], "Linen throw, sand", "Search SKU or product name", false, "product")

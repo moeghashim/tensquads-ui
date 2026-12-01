@@ -1,0 +1,1 @@
+root = HoverCard("Pisa", "#pisa", "Pisa", "Handles order capture, carrier labels and return checks for the store workspace.")

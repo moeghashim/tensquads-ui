@@ -4,6 +4,8 @@ import { expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpe
 
 const registryOrder = [
 	...getRegisteredComponents().map(({ name }) => name),
+	"OtpInput",
+	"PasswordInput",
 	"OwnerMessageView",
 	"Chat",
 	"ChatReply",
@@ -37,11 +39,29 @@ for (const locale of ["en", "ar"] as const) {
 			const usage = docs.getByRole("heading", { name: locale === "ar" ? "الاستخدام" : "Usage" });
 			if (
 				[
+					"Autocomplete",
+					"Checkbox",
+					"Combobox",
+					"AlertDialog",
+					"Drawer",
+					"HoverCard",
+					"Popover",
 					"Field",
+					"FileInput",
 					"Input",
 					"Chat",
 					"ChatReply",
+					"NumberInput",
+					"OtpInput",
+					"PasswordInput",
+					"Radio",
+					"Rating",
+					"Select",
+					"Slider",
+					"Textarea",
 					"ThemeToggle",
+					"TimeInput",
+					"TokenInput",
 					"Toolbar",
 					"Node",
 					"Menu",
@@ -77,6 +97,8 @@ for (const locale of ["en", "ar"] as const) {
 				name === "MiniMap"
 			) {
 				await expect(page.getByText(/without an OpenUI definition/i)).toBeVisible();
+			} else if (name === "OtpInput" || name === "PasswordInput") {
+				await expect(page.locator(".fixture-source")).toHaveCount(0);
 			} else if (name !== "Sidebar") {
 				await expect(page.locator(".fixture-source summary")).toHaveText(
 					locale === "ar" ? "عرض مصدر العينة" : "Show fixture source",

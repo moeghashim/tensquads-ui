@@ -1,0 +1,1 @@
+root = FileInput("Invoice header logo", "Max 2 MB · Transparent background recommended", "Choose file", ["image/png", "image/svg+xml"])

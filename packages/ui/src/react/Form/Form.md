@@ -1,11 +1,26 @@
 # Form
 
-Import `Form` and `FormProps` from `@tensquads/ui/react`. Form composes a native form and the library FieldSet. It prevents page navigation on submit, forwards native form props, and calls `onSubmit` when enabled. `disabled` disables the field set and blocks submission. In OpenUI forms, named Field and Input text controls, Switch boolean controls, and SegmentedControl selected values participate in form state and submit together. Name the form with `aria-label` or `aria-labelledby`. Compose its fields and submit button from the library.
+Import `Form` and `FormProps` from `@tensquads/ui/react`. Form composes a native form and the library FieldSet. It prevents page navigation on submit, forwards native form props, and calls `onSubmit` when enabled. `disabled` disables the field set and blocks submission. In OpenUI forms, supported controls participate in form state and submit together. Name the form with `aria-label` or `aria-labelledby`. Compose its fields and submit button from the library.
 
-The OpenUI definition accepts `name`, an array of `children`, `submitLabel`, `action: { type, params? }`, and optional `disabled`. Use a unique form name within each OpenUI block. Children can include named Field and Input text controls, Switch boolean controls, SegmentedControl selection controls, and optional Button actions. Field requires `name`; Input, Switch, and SegmentedControl accept an optional name and otherwise use their accessible label. Nesting forms is not supported.
+The OpenUI definition accepts `name`, an array of `children`, `submitLabel`, `action: { type, params? }`, and optional `disabled`. Use a unique form name within each OpenUI block. Children can include the controls below and optional Button actions. Field requires `name`; the other controls below accept an optional name and otherwise use their accessible label. Give each control a distinct name. Nesting forms is not supported.
 
-The submit button and Enter in a text field use native form submission and emit one OpenUI action. The event includes the form name, action parameters, and current OpenUI form state. Defaults are registered and edits update that state. Field, Input, Switch, and SegmentedControl are disabled during streaming and when the reply block is locked. Values remain visible when locked. A host veto leaves the form editable. Wire ChatReply to `useChat().act` as described in [Chat](../Chat/Chat.md) to append the user action pill and send the next turn.
+The submit button and Enter in a text field use native form submission and emit one OpenUI action. The event includes the form name, action parameters, and current OpenUI form state. Defaults are registered and edits update that state. The supported controls are disabled during streaming and when the reply block is locked. Values remain visible when locked. A host veto leaves the form editable. Wire ChatReply to `useChat().act` as described in [Chat](../Chat/Chat.md) to append the user action pill and send the next turn.
 
-OpenUI form state uses the upstream shape: `{ formName: { fieldName: { value, componentType } } }`. Named Field and Input values are strings, Switch values are booleans, and SegmentedControl values are the selected option strings. Defaults and edits for all four controls participate in the same form state. The action turn keeps this shape in `values`, alongside action parameters. Controls keep their visible values when disabled after submission.
+OpenUI form state uses the upstream shape: `{ formName: { fieldName: { value, componentType } } }`. Defaults and edits for the controls below participate in the same form state. The action turn keeps this shape in `values`, alongside action parameters. Controls keep their visible values when disabled after submission.
+
+| OpenUI control | Submitted value |
+|---|---|
+| Field, Input, Autocomplete, Textarea | Current text string |
+| Switch, Checkbox | Boolean |
+| SegmentedControl, Radio | Selected option string |
+| Select, Combobox | Selected option string, or `""` when unselected |
+| Slider | Numeric value serialized as a string |
+| Rating | Score serialized as a string, or `""` when unset |
+| NumberInput | Numeric value serialized as a string, or `""` when unset |
+| TimeInput | 24-hour time string, or `""` when unset |
+| TokenInput | Tokens and editable text serialized with UI SDK's `toText` codec |
+| FileInput | Selected file names joined with `", "`, or `""` when empty; no file contents |
+
+FileInput does not upload files through the chat action. Use the React component in a host-owned upload flow when you need file contents.
 
 Example OpenUI program: `root = Form("Project", [Field("Project name", "project", "", "Northstar"), Switch("Email updates", true, false, "emailUpdates"), SegmentedControl("Layout", ["List", "Grid"], "List", false, "layout")], "Save project", {type: "SaveProject"})`.
