@@ -25,6 +25,7 @@ export function HomeBrowse({
 	const design = siteCopy[locale].designSystem;
 	const copy = homeCopy[locale];
 	const activeItems = catalogGroups[activeGroup];
+	const { group: _group, ...baseSearch } = search;
 
 	return (
 		<section className="home-browse" aria-labelledby="browse-heading">
@@ -86,11 +87,11 @@ export function HomeBrowse({
 					variant="outline"
 					size="md"
 					pill
-					render={<Link to="/components" search={search} hash={activeGroup} />}
+					render={<Link to="/components" search={{ ...baseSearch, group: activeGroup }} />}
 				>
 					{copy.browseGroupCta(activeItems.length, design.groups[activeGroup])}
 				</Button>
-				<Button variant="soft" size="md" pill render={<Link to="/components" search={search} />}>
+				<Button variant="soft" size="md" pill render={<Link to="/components" search={baseSearch} />}>
 					{copy.browseAllCta(totalComponents)}
 				</Button>
 			</div>
