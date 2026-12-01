@@ -29,6 +29,39 @@ const baseProps: GoalCardProps = {
 };
 
 describe("GoalCard", () => {
+	describe.each(["React", "OpenUI"] as const)("%s progress-derived state", (representation) => {
+		it.each([
+			{ progress: 0, status: "done", state: "todo", percent: "0", done: false, agentState: "Planning" },
+			{ progress: 0.5, status: "todo", state: "active", percent: "50", done: false, agentState: "Running skill" },
+			{ progress: 1, status: "active", state: "done", percent: "100", done: true, agentState: "Done" },
+		])("uses progress $progress despite an extraneous $status status", (testCase) => {
+			const subGoals = [{ id: "s1", label: "Publish copy", progress: testCase.progress, status: testCase.status }];
+			if (representation === "React") {
+				render(<GoalCard agent="rio" goal="Refresh copy" subGoals={subGoals} />);
+			} else {
+				const stream = `root = GoalCard("rio", "Refresh copy", ${JSON.stringify(subGoals)})`;
+				render(<TensquadsRenderer stream={stream} />);
+			}
+			expect(screen.getByRole("listitem")).toHaveAttribute("data-state", testCase.state);
+			expect(screen.getByRole("meter")).toHaveAttribute("aria-valuenow", testCase.percent);
+			expect(screen.getByRole("meter")).toHaveAttribute("data-complete", String(testCase.done));
+			expect(screen.getByRole("article")).toHaveAttribute("data-complete", String(testCase.done));
+			expect(screen.getByText(testCase.done ? "1 of 1 sub-goals done" : "0 of 1 sub-goals done")).toBeInTheDocument();
+			expect(screen.getByText(testCase.done ? "Done" : "On track")).toBeInTheDocument();
+			expect(screen.getByRole("img")).toHaveAccessibleName(`Rio, ${testCase.agentState}`);
+			if (testCase.done) {
+				expect(screen.getByText("All 1 sub-goals completed")).toBeInTheDocument();
+			} else {
+				expect(screen.queryByText("All 1 sub-goals completed")).not.toBeInTheDocument();
+			}
+			if (testCase.state === "active") {
+				expect(screen.getByRole("progressbar", { name: "Publish copy" })).toHaveAttribute("aria-valuenow", "50");
+			} else {
+				expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+			}
+		});
+	});
+
 	it("computes overall progress as the average of sub-goals and exposes a meter role", () => {
 		render(<GoalCard {...baseProps} />);
 		const meter = screen.getByRole("meter", { name: "Goal progress" });

@@ -6,13 +6,10 @@ import { Badge } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
 import { Squadmate, squadmateCharacterName } from "../Squadmate/Squadmate.js";
 
-export type GoalCardSubGoalStatus = "todo" | "active" | "done";
-
 export type GoalCardSubGoal = {
 	id: string;
 	label: string;
 	progress: number;
-	status?: GoalCardSubGoalStatus;
 };
 
 export type GoalCardBlocker = {
@@ -72,14 +69,6 @@ function clamp01(value: number): number {
 	if (value <= 0) return 0;
 	if (value >= 1) return 1;
 	return value;
-}
-
-function resolveSubGoalStatus(subGoal: GoalCardSubGoal): GoalCardSubGoalStatus {
-	if (subGoal.status) return subGoal.status;
-	const clamped = clamp01(subGoal.progress);
-	if (clamped >= 1) return "done";
-	if (clamped > 0) return "active";
-	return "todo";
 }
 
 function formatNumber(value: number, locale: Locale): string {
@@ -222,11 +211,10 @@ export function GoalCard({
 	const resolvedSubs = useMemo(
 		() =>
 			subGoals.map((sub) => {
-				const status = resolveSubGoalStatus(sub);
 				const progress = clamp01(sub.progress);
 				return {
 					...sub,
-					status,
+					status: progress >= 1 ? "done" : progress > 0 ? "active" : "todo",
 					progress,
 					percent: Math.round(progress * 100),
 				};
@@ -244,7 +232,7 @@ export function GoalCard({
 	const doneCount = resolvedSubs.filter((s) => s.status === "done").length;
 	const averageProgress = totalCount === 0 ? 0 : resolvedSubs.reduce((sum, s) => sum + s.progress, 0) / totalCount;
 	const overallPercent = Math.round(averageProgress * 100);
-	const isComplete = totalCount > 0 && averageProgress >= 1;
+	const isComplete = totalCount > 0 && doneCount === totalCount;
 	const ringDashOffset = (RING_CIRCUMFERENCE * (100 - overallPercent)) / 100;
 
 	const [runningNext, setRunningNext] = useState(false);

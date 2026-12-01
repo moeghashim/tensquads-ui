@@ -8,7 +8,7 @@
 | `mark` | `ReactNode` | Optional custom mark that replaces the default `Squadmate` artwork. |
 | `goal` | `string` | Goal title. |
 | `due` | `string` | Optional due date text shown beside the agent name. |
-| `subGoals` | `readonly GoalCardSubGoal[]` | Sub-goals with `id`, `label`, `progress` (`0` to `1`), and optional `status` (`"todo" \| "active" \| "done"`). When `status` is omitted, `0` is `"todo"`, `1` is `"done"`, and values between `0` and `1` are `"active"`. Overall progress is the rounded average of all sub-goals. |
+| `subGoals` | `readonly GoalCardSubGoal[]` | Sub-goals with `id`, `label`, and `progress` (`0` to `1`). Progress determines state: `0` is `"todo"`, `1` is `"done"`, and values between `0` and `1` are `"active"`. Overall progress displays the rounded average of all sub-goals. The goal is complete only when every sub-goal is done. |
 | `nextStep` | `GoalCardNextStep \| string \| null` | Optional next action step. When omitted and overall progress is 100%, the card renders a completion footer. |
 | `blockers` | `readonly GoalCardBlocker[]` | Active blockers with `id`, `title`, optional `detail`, and optional `actionLabel`. |
 | `completedText` | `string` | Optional footer message shown when the goal is 100% complete with no next step. |

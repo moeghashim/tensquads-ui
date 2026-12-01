@@ -11,7 +11,6 @@ const subGoalSchema = z.object({
 	id: z.string().min(1),
 	label: z.string().min(1),
 	progress: z.number().min(0).max(1),
-	status: z.enum(["todo", "active", "done"]).optional(),
 });
 
 const blockerSchema = z.object({

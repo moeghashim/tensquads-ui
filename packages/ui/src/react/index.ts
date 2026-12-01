@@ -330,7 +330,6 @@ export type {
 	GoalCardNextStep,
 	GoalCardProps,
 	GoalCardSubGoal,
-	GoalCardSubGoalStatus,
 } from "./GoalCard/GoalCard.js";
 export { GoalCard } from "./GoalCard/GoalCard.js";
 export type {
