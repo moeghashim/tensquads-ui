@@ -87,6 +87,15 @@ import { AGENT_ROLE_TO_SLUG, type AgentState } from "../../../../packages/ui/src
 import type { WorkflowGraph } from "../../../../packages/ui/src/schemas/workflow";
 import { AGENT_LOOP_STATES, SQUADMATES } from "../../../../packages/ui/src/squadmates";
 import { componentDocumentName } from "../catalog-groups";
+import {
+	AutocompletePreview,
+	CheckboxPreview,
+	ComboboxPreview,
+	RadioPreview,
+	RatingPreview,
+	SelectPreview,
+	SliderPreview,
+} from "../components/choice-previews";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
@@ -485,6 +494,13 @@ function ComponentExample() {
 	const { locale, direction } = getPreviewState(search);
 	const stream = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`];
 	if (name === "Node") return <NodePreview locale={locale} />;
+	if (name === "Checkbox") return <CheckboxPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Radio") return <RadioPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Select") return <SelectPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Combobox") return <ComboboxPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Autocomplete") return <AutocompletePreview locale={locale} stream={stream ?? null} />;
+	if (name === "Slider") return <SliderPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Rating") return <RatingPreview locale={locale} stream={stream ?? null} />;
 	if (name === "DateRangePicker") return <DateRangePreview locale={locale} stream={stream ?? null} />;
 	if (name === "Canvas") return <CanvasPreview locale={locale} direction={direction} />;
 	if (name === "Palette") return <PalettePreview locale={locale} direction={direction} />;

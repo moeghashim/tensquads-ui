@@ -1,0 +1,1 @@
+root = Slider("Auto-approve threshold", 500, 0, 1000, 50, false, "threshold")

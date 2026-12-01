@@ -1,0 +1,47 @@
+# Select
+
+Import `Select` and its parts (`SelectLabel`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectList`, `SelectItem`, `SelectItemIndicator`, `SelectGroup`, `SelectGroupLabel`, `SelectSeparator`, `SelectEmpty`, `SelectInput`, `SelectClear`, `SelectSelectAll`) from `@tensquads/ui/react`. They wrap `@ui-sdk/react/select` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, and forwarded props.
+
+The trigger matches `Input` height and soft fill, and the popup matches `Menu`. Arrow keys, Home, and End navigate the list. Enter or Space chooses the highlighted item; Escape closes the popup and returns focus to the trigger.
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectItemIndicator,
+  SelectLabel,
+  SelectList,
+  SelectTrigger,
+  SelectValue,
+} from "@tensquads/ui/react";
+
+<Select defaultValue="pisa" placeholder="Choose squadmate">
+  <SelectLabel>Assigned squadmate</SelectLabel>
+  <SelectTrigger>
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectList>
+      <SelectItem value="petra">
+        Petra · Squad lead
+        <SelectItemIndicator />
+      </SelectItem>
+      <SelectItem value="pisa">
+        Pisa · Orders
+        <SelectItemIndicator />
+      </SelectItem>
+    </SelectList>
+  </SelectContent>
+</Select>;
+```
+
+## Motion
+
+The popup enters and exits with UI SDK `data-starting-style` and `data-ending-style`, using `--ts-duration-enter`, `--ts-ease-enter`, `--ts-duration-exit`, and `--ts-ease-exit`. Reduced motion replaces scale and offset with a fade.
+
+## OpenUI
+
+The OpenUI definition accepts `Select(label, options, value, placeholder, disabled, name)`. Inside a Form it submits the selected option by name. Streaming renderers disable interaction.
+
+Credits: Motion and composition ideas inspired by UI Stacks (MIT), rebuilt with UI SDK and Agent-UI tokens.

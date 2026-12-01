@@ -1,6 +1,45 @@
 export type { ChatAction, ChatActionTurn, ChatTurn } from "../schemas/index.js";
 export type { ApprovalCardLabels, ApprovalCardProps } from "./ApprovalCard/ApprovalCard.js";
 export { ApprovalCard } from "./ApprovalCard/ApprovalCard.js";
+export type {
+	AutocompleteArrowProps,
+	AutocompleteClearProps,
+	AutocompleteContentProps,
+	AutocompleteEmptyProps,
+	AutocompleteGroupLabelProps,
+	AutocompleteGroupProps,
+	AutocompleteInputProps,
+	AutocompleteItemIconProps,
+	AutocompleteItemProps,
+	AutocompleteItemsProps,
+	AutocompleteItemTextProps,
+	AutocompleteLabelProps,
+	AutocompleteListProps,
+	AutocompleteProps,
+	AutocompleteSeparatorProps,
+	AutocompleteStatusProps,
+	AutocompleteTriggerProps,
+} from "./Autocomplete/Autocomplete.js";
+export {
+	Autocomplete,
+	AutocompleteArrow,
+	AutocompleteClear,
+	AutocompleteContent,
+	AutocompleteEmpty,
+	AutocompleteGroup,
+	AutocompleteGroupLabel,
+	AutocompleteInput,
+	AutocompleteItem,
+	AutocompleteItemIcon,
+	AutocompleteItems,
+	AutocompleteItemText,
+	AutocompleteLabel,
+	AutocompleteList,
+	AutocompleteSeparator,
+	AutocompleteStatus,
+	AutocompleteTrigger,
+	createAutocompleteController,
+} from "./Autocomplete/Autocomplete.js";
 export type { BadgeProps, BadgeTone } from "./Badge/Badge.js";
 export { Badge } from "./Badge/Badge.js";
 export type { BarChartKey, BarChartPoint, BarChartProps, BarChartSegment } from "./BarChart/BarChart.js";
@@ -43,8 +82,73 @@ export type { ChatLauncherProps } from "./ChatLauncher/ChatLauncher.js";
 export { ChatLauncher } from "./ChatLauncher/ChatLauncher.js";
 export type { ChatReplyProps } from "./ChatReply/ChatReply.js";
 export { ChatReply } from "./ChatReply/ChatReply.js";
+export type { CheckboxGroupProps, CheckboxIndicatorProps, CheckboxProps } from "./Checkbox/Checkbox.js";
+export {
+	Checkbox,
+	CheckboxGroup,
+	CheckboxIndicator,
+	createCheckboxController,
+	createCheckboxGroupController,
+} from "./Checkbox/Checkbox.js";
 export type { ChipProps } from "./Chip/Chip.js";
 export { Chip } from "./Chip/Chip.js";
+export type {
+	ComboboxArrowProps,
+	ComboboxChipProps,
+	ComboboxChipRemoveProps,
+	ComboboxChipsOverflowProps,
+	ComboboxChipsProps,
+	ComboboxClearProps,
+	ComboboxContentProps,
+	ComboboxCreateProps,
+	ComboboxEmptyProps,
+	ComboboxGroupLabelProps,
+	ComboboxGroupProps,
+	ComboboxInputProps,
+	ComboboxItemIconProps,
+	ComboboxItemIndicatorProps,
+	ComboboxItemProps,
+	ComboboxItemsProps,
+	ComboboxItemTextProps,
+	ComboboxLabelProps,
+	ComboboxListProps,
+	ComboboxProps,
+	ComboboxSelectAllProps,
+	ComboboxSeparatorProps,
+	ComboboxStatusProps,
+	ComboboxTriggerProps,
+	ComboboxValueIconProps,
+	ComboboxValueProps,
+} from "./Combobox/Combobox.js";
+export {
+	Combobox,
+	ComboboxArrow,
+	ComboboxChip,
+	ComboboxChipRemove,
+	ComboboxChips,
+	ComboboxChipsOverflow,
+	ComboboxClear,
+	ComboboxContent,
+	ComboboxCreate,
+	ComboboxEmpty,
+	ComboboxGroup,
+	ComboboxGroupLabel,
+	ComboboxInput,
+	ComboboxItem,
+	ComboboxItemIcon,
+	ComboboxItemIndicator,
+	ComboboxItems,
+	ComboboxItemText,
+	ComboboxLabel,
+	ComboboxList,
+	ComboboxSelectAll,
+	ComboboxSeparator,
+	ComboboxStatus,
+	ComboboxTrigger,
+	ComboboxValue,
+	ComboboxValueIcon,
+	createComboboxController,
+} from "./Combobox/Combobox.js";
 export type {
 	CommandPaletteGroup,
 	CommandPaletteItem,
@@ -154,6 +258,10 @@ export type { PageHeaderProps } from "./PageHeader/PageHeader.js";
 export { PageHeader } from "./PageHeader/PageHeader.js";
 export type { PaletteInsertDetails, PaletteItem, PaletteProps, PaletteSection } from "./Palette/Palette.js";
 export { DEFAULT_PALETTE_SECTIONS, Palette } from "./Palette/Palette.js";
+export type { RadioGroupProps, RadioIndicatorProps, RadioProps } from "./Radio/Radio.js";
+export { createRadioGroupController, Radio, RadioGroup, RadioIndicator } from "./Radio/Radio.js";
+export type { RatingItemProps, RatingProps } from "./Rating/Rating.js";
+export { createRatingController, Rating, RatingItem } from "./Rating/Rating.js";
 export type {
 	SegmentedControlIndicatorProps,
 	SegmentedControlItemProps,
@@ -165,6 +273,53 @@ export {
 	SegmentedControlItem,
 } from "./SegmentedControl/SegmentedControl.js";
 export type {
+	SelectArrowProps,
+	SelectClearProps,
+	SelectContentProps,
+	SelectEmptyProps,
+	SelectGroupLabelProps,
+	SelectGroupProps,
+	SelectInputProps,
+	SelectItemIconProps,
+	SelectItemIndicatorProps,
+	SelectItemProps,
+	SelectItemsProps,
+	SelectItemTextProps,
+	SelectLabelProps,
+	SelectListProps,
+	SelectProps,
+	SelectSelectAllProps,
+	SelectSeparatorProps,
+	SelectStatusProps,
+	SelectTriggerProps,
+	SelectValueIconProps,
+	SelectValueProps,
+} from "./Select/Select.js";
+export {
+	createSelectController,
+	Select,
+	SelectArrow,
+	SelectClear,
+	SelectContent,
+	SelectEmpty,
+	SelectGroup,
+	SelectGroupLabel,
+	SelectInput,
+	SelectItem,
+	SelectItemIcon,
+	SelectItemIndicator,
+	SelectItems,
+	SelectItemText,
+	SelectLabel,
+	SelectList,
+	SelectSelectAll,
+	SelectSeparator,
+	SelectStatus,
+	SelectTrigger,
+	SelectValue,
+	SelectValueIcon,
+} from "./Select/Select.js";
+export type {
 	SidebarAgentProps,
 	SidebarBrandProps,
 	SidebarItemProps,
@@ -173,6 +328,23 @@ export type {
 	SidebarUserProps,
 } from "./Sidebar/Sidebar.js";
 export { Sidebar, SidebarAgent, SidebarBrand, SidebarItem, SidebarSection, SidebarUser } from "./Sidebar/Sidebar.js";
+export type {
+	SliderControlProps,
+	SliderIndicatorProps,
+	SliderProps,
+	SliderThumbProps,
+	SliderTrackProps,
+	SliderValueProps,
+} from "./Slider/Slider.js";
+export {
+	createSliderController,
+	Slider,
+	SliderControl,
+	SliderIndicator,
+	SliderThumb,
+	SliderTrack,
+	SliderValue,
+} from "./Slider/Slider.js";
 export type { SquadmateProps } from "./Squadmate/Squadmate.js";
 export {
 	Squadmate,
