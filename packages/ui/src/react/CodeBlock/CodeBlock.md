@@ -11,8 +11,8 @@ A monospace code container with an optional filename, language badge, line numbe
 | `tag` | `string` | Optional secondary badge shown in the header (for example `host-highlighted`). |
 | `showLineNumbers` | `boolean` | Displays 1-based line numbers beside each line. Defaults to `true`. |
 | `copyable` | `boolean` | Shows the integrated `CopyButton` in the header. Defaults to `true`. |
-| `locale` | `"en" \| "ar"` | Controls default copy button and region labels. Defaults to `"en"`. |
-| `labels` | `CodeBlockLabels` | Overrides `copy`, `copied`, `failed`, and `region` labels. |
+| `locale` | `"en" \| "ar"` | Controls default copy button labels. Defaults to `"en"`. |
+| `labels` | `CodeBlockLabels` | Overrides `copy`, `copied`, and `failed` labels. |
 | `timeoutMs` | `number` | Milliseconds before the copy button resets to idle. |
 | `onCopy` | `(value: string) => void` | Called when copying succeeds. |
 | `onCopyError` | `(error: unknown) => void` | Called when clipboard access fails. |

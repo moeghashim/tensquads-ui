@@ -2,9 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import type { Locale } from "../../schemas/index.js";
 import { CopyButton, type CopyButtonLabels } from "../CopyButton/CopyButton.js";
 
-export type CodeBlockLabels = CopyButtonLabels & {
-	region?: string;
-};
+export type CodeBlockLabels = CopyButtonLabels;
 
 export type CodeBlockProps = Omit<ComponentProps<"div">, "children" | "onCopy"> & {
 	code: string;

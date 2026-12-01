@@ -104,25 +104,24 @@ export function InlineEdit({
 	const [validationError, setValidationError] = useState<string | null>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
 	const viewButtonRef = useRef<HTMLButtonElement>(null);
-	const pendingFocus = useRef<"input" | "view" | null>(null);
+	const wasEditing = useRef(false);
+	const restoreFocus = useRef(false);
 	const labelId = useId();
 	const errorId = useId();
 
 	useEffect(() => {
-		if (!isEditing) {
+		if (!isEditing || !wasEditing.current) {
 			setDraft(currentValue);
 		}
-	}, [currentValue, isEditing]);
-
-	useEffect(() => {
-		if (isEditing && pendingFocus.current === "input") {
-			pendingFocus.current = null;
+		if (isEditing && !wasEditing.current) {
+			setValidationError(null);
 			inputRef.current?.focus();
-		} else if (!isEditing && pendingFocus.current === "view") {
-			pendingFocus.current = null;
+		} else if (!isEditing && restoreFocus.current) {
+			restoreFocus.current = false;
 			viewButtonRef.current?.focus();
 		}
-	}, [isEditing]);
+		wasEditing.current = isEditing;
+	}, [currentValue, isEditing]);
 
 	const ar = locale === "ar";
 	const copy = {
@@ -141,9 +140,6 @@ export function InlineEdit({
 
 	const startEditing = () => {
 		if (disabled) return;
-		setDraft(currentValue);
-		setValidationError(null);
-		pendingFocus.current = "input";
 		setEditing(true);
 	};
 
@@ -157,7 +153,7 @@ export function InlineEdit({
 		setValidationError(null);
 		if (controlledValue === undefined) setUncontrolledValue(draft);
 		onValueChange?.(draft);
-		pendingFocus.current = "view";
+		restoreFocus.current = true;
 		setEditing(false);
 	};
 
@@ -165,11 +161,12 @@ export function InlineEdit({
 		setDraft(currentValue);
 		setValidationError(null);
 		onCancel?.();
-		pendingFocus.current = "view";
+		restoreFocus.current = true;
 		setEditing(false);
 	};
 
 	const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+		if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
 		if (event.key === "Enter") {
 			event.preventDefault();
 			commit();
