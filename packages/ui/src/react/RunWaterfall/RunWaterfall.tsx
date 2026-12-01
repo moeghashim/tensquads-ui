@@ -189,8 +189,9 @@ function formatDuration(value: number, unit: RunWaterfallTimeUnit, locale: Local
 	const nf = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US", { maximumFractionDigits: 0 });
 	const suffix = running ? "…" : "";
 	if (unit === "hours") {
-		const wholeHours = Math.floor(value);
-		const remMinutes = Math.round((value - wholeHours) * 60);
+		const totalMinutes = Math.round(value * 60);
+		const wholeHours = Math.floor(totalMinutes / 60);
+		const remMinutes = totalMinutes % 60;
 		if (locale === "ar") {
 			if (wholeHours && remMinutes) return `${nf.format(wholeHours)} س ${nf.format(remMinutes)} د${suffix}`;
 			if (wholeHours) return `${nf.format(wholeHours)} س${suffix}`;
@@ -200,8 +201,9 @@ function formatDuration(value: number, unit: RunWaterfallTimeUnit, locale: Local
 		if (wholeHours) return `${nf.format(wholeHours)}h${suffix}`;
 		return `${nf.format(remMinutes)}m${suffix}`;
 	}
-	const wholeMinutes = Math.floor(value);
-	const remSeconds = Math.round((value - wholeMinutes) * 60);
+	const totalSeconds = Math.round(value * 60);
+	const wholeMinutes = Math.floor(totalSeconds / 60);
+	const remSeconds = totalSeconds % 60;
 	if (locale === "ar") {
 		if (wholeMinutes && remSeconds) return `${nf.format(wholeMinutes)} د ${nf.format(remSeconds)} ث${suffix}`;
 		if (wholeMinutes) return `${nf.format(wholeMinutes)} د${suffix}`;

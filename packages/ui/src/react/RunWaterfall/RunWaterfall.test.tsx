@@ -446,6 +446,41 @@ describe("RunWaterfall", () => {
 	});
 
 	it.each([
+		["en", "minutes", "2m", "1m 30s"],
+		["ar", "minutes", "٢ د", "١ د ٣٠ ث"],
+		["en", "hours", "2h", "1h 30m"],
+		["ar", "hours", "٢ س", "١ س ٣٠ د"],
+	] as const)("carries rounded duration remainders in %s with a %s axis", (locale, unit, rounded, ordinary) => {
+		const waterfall = (now: number) => (
+			<RunWaterfall
+				title="Rounding"
+				state="working"
+				scale={3}
+				now={now}
+				locale={locale}
+				unit={unit}
+				defaultSelectedStepId="rounding"
+				steps={[{ id: "rounding", agent: "rio", title: "Rounded step", start: 0, duration: 0, status: "running" }]}
+			/>
+		);
+		const { container, rerender } = render(waterfall(1.999));
+		const elapsedLabel = locale === "ar" ? "الوقت المنقضي" : "Elapsed";
+		expect(screen.getByText(elapsedLabel).nextElementSibling?.textContent).toBe(rounded);
+		const row = screen.getByRole("row", { name: /Rounded step/ });
+		expect(row.getAttribute("aria-label")).toContain(`${rounded}…`);
+		expect(row.querySelector(".ts-wf-row__mob-dur")?.textContent).toBe(`${rounded}…`);
+		expect(row.querySelector(".ts-wf-dur")?.textContent).toBe(`${rounded}…`);
+		expect(row.querySelector<HTMLElement>(".ts-wf-bar")?.title).toBe(`Rounded step (${rounded}…)`);
+		expect(container.querySelector(".ts-wf-detail__meta")?.textContent).toContain(`${rounded}…`);
+		resizeContainer(390);
+		expect(document.querySelector(".ts-wf-sheet .ts-wf-detail__meta")?.textContent).toContain(`${rounded}…`);
+		resizeContainer(900);
+		rerender(waterfall(1.5));
+		expect(screen.getByText(elapsedLabel).nextElementSibling?.textContent).toBe(ordinary);
+		expect(container.querySelector(".ts-wf-detail__meta")?.textContent).toContain(`${ordinary}…`);
+	});
+
+	it.each([
 		["en", "minutes", "6m 30s"],
 		["ar", "minutes", "٦ د ٣٠ ث"],
 		["en", "hours", "6h 30m"],
