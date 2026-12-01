@@ -8,6 +8,8 @@ The `date-range/` and `list-detail/` folders hold English light, English dark an
 
 The `mascot-motion/` folder contains one motion guide comp. Run `node apps/preview/.impeccable/mocks/mascot-motion/mascot-motion.mjs` from the repository root to rebuild `mascot-motion.html` from the generated token CSS, bundled Inter fonts and library squadmate drawing source.
 
+The `ai-chat/` folder holds four sets of English light, English dark and Arabic light comps for the v0.6 AI and app set (`chat-set.mjs`, `approval.mjs`, `code-and-copy.mjs`, `numbers-and-inputs.mjs`, with shared helpers in `parts.mjs`). Each script reuses `date-range/kit.mjs` so the comps inline the real library CSS, tokens and fonts.
+
 | Folder | What | Task |
 |---|---|---|
 | `design-system/` | Design system home, catalog, foundations, agent docs (D32) | v0.3-design-system 001–003 |
@@ -19,6 +21,7 @@ The `mascot-motion/` folder contains one motion guide comp. Run `node apps/previ
 | `mascot-hero/` | "Meet the squad" hero on the mascot states page | v0.4-trial-gaps 006 |
 | `date-range/` | DateRangePicker states, presets and the phone sheet | v0.4-trial-gaps 001, 003 |
 | `list-detail/` | List-and-detail template (Orders) | v0.4-trial-gaps 001, 004 |
+| `ai-chat/` | Chat set, ApprovalCard upgrades, CodeBlock/Copy/Split/InlineEdit, RollingNumber/CurrencyInput/PhoneInput/StatusIcon (D38) | v0.6-ai-chat 001–005 |
 | `decision/` | Stream-to-screen home (D21) | v0.2-home |
 
 The comp wins on layout and copy. Component specs under `design/agent-ui/` win on component visuals.
