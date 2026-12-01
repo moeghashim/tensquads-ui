@@ -16,7 +16,9 @@ Previous and next version controls with a localized counter (`2 of 3` / `٢ من
 
 ## Keyboard and motion
 
-Press Previous or Next with Enter or Space, or use Left and Right arrow keys inside the group (mirrored in RTL). Boundary buttons disable at the first and last version. `BranchSwitcherContent` fades in the replacement content over `--ts-duration-basic` with a directional inline offset that mirrors in RTL; reduced motion fades without movement.
+Press Previous or Next with Enter or Space, or use Left and Right arrow keys inside the group (mirrored in RTL). Boundary buttons disable at the first and last version. When the focused button becomes disabled, focus moves to the other button if it is enabled. This also applies when the host updates `value` or `total`. Focus outside the switcher stays where it is.
+
+`BranchSwitcherContent` fades in the replacement content over `--ts-duration-basic` with a directional inline offset that mirrors in RTL; reduced motion fades without movement.
 
 ```tsx
 import { useState } from "react";
