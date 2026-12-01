@@ -73,7 +73,7 @@ Running bars animate growth along the inline axis and the live playhead pulses g
 
 Use `RunWaterfall(title, state, scale, steps, unit, now, subtitle, stats, ticks, pauseNote, defaultSelectedStepId, locale)` to stream a background job's progress. Omitted `locale` inherits the renderer's locale; the React component's default is listed in the props table.
 
-The OpenUI schema limits `steps` to two levels (top-level steps and direct children) and rejects deeper nesting rather than stripping it. Use the React `RunWaterfall` component directly when a job needs three or more levels.
+The OpenUI schema limits `steps` to two levels (top-level steps and direct children) and rejects deeper nesting rather than stripping it. Direct children may omit `children` or set it to `[]`, and may include the optional boolean `defaultFolded`. Use the React `RunWaterfall` component directly when a job needs three or more levels.
 
 Footer and step retry actions emit structured chat actions named `run-waterfall.pause`, `run-waterfall.resume`, `run-waterfall.retry`, and `run-waterfall.retry-step`. Actions are disabled during streaming and while the host handles an action. An accepted action keeps them locked (D23). Returning `false` or rejecting or throwing from the host handler unlocks them for another attempt.
 
