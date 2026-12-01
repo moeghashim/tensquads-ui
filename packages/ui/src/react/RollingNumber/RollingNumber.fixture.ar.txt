@@ -1,0 +1,1 @@
+root = RollingNumber(14820.5, "currency", "SAR", 2, 2, "إيرادات اليوم")
