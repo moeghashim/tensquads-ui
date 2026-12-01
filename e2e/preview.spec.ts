@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import pkg from "../package.json" with { type: "json" };
 import {
 	capturePreviewScreenshots,
 	expectAccessible,
@@ -34,7 +35,7 @@ for (const state of states) {
 								},
 				});
 			}, failure);
-			const card = page.locator(".install-card");
+			const card = page.locator(".home-install");
 			const button = card.getByRole("button");
 			await button.click();
 			await expect(card.getByRole("status")).toHaveText(
@@ -42,7 +43,7 @@ for (const state of states) {
 					? "تعذّر النسخ. يمكن تحديد الأمر أعلاه ونسخه يدوياً."
 					: "Could not copy. Select and copy the command above.",
 			);
-			await expect(button).toHaveText(state.locale === "ar" ? "نسخ" : "Copy");
+			await expect(button).toHaveAccessibleName(state.locale === "ar" ? "نسخ" : "Copy");
 			await expect(card.locator("code")).toHaveText("npm install github:moeghashim/tensquads-ui#<commit-sha>");
 			await page.evaluate(() => {
 				Object.defineProperty(navigator, "clipboard", {
@@ -55,12 +56,12 @@ for (const state of states) {
 				});
 			});
 			await button.click();
-			await expect(button).toHaveText(state.locale === "ar" ? "تم النسخ" : "Copied");
+			await expect(button).toHaveAccessibleName(state.locale === "ar" ? "تم النسخ" : "Copied");
 			await expect(card.getByRole("status")).toHaveText(state.locale === "ar" ? "تم النسخ" : "Copied");
 			expect(await page.evaluate(() => sessionStorage.getItem("copied-command"))).toBe(
 				"npm install github:moeghashim/tensquads-ui#<commit-sha>",
 			);
-			await expect(button).toHaveText(state.locale === "ar" ? "نسخ" : "Copy");
+			await expect(button).toHaveAccessibleName(state.locale === "ar" ? "نسخ" : "Copy");
 			expect(errors).toEqual([]);
 		});
 	}
@@ -74,13 +75,18 @@ test("home works in both directions and themes", async ({ page }, testInfo) => {
 		await expect(
 			page.getByRole("navigation", { name: state.locale === "ar" ? "التنقل الرئيسي" : "Primary navigation" }),
 		).toBeVisible();
-		await expect(page.locator(".design-home__systems section")).toHaveCount(2);
-		const squad = page.locator(".brand-specimen__squad");
-		await expect(squad.getByRole("img")).toHaveCount(3);
-		await expect(squad.locator("[data-animated]")).toHaveCount(1);
-		await expect(
-			squad.getByRole("img", { name: state.locale === "ar" ? "بترا، في استراحة" : "Petra, Idle" }),
-		).toHaveAttribute("data-animated", "");
+		await expect(page.locator(".home-pill")).toContainText(`v${pkg.version}`);
+		const wall = page.locator(".wall-wrap");
+		await expect(wall).toBeVisible();
+		await expect(wall.locator("[data-animated]")).toHaveCount(1);
+		await expect(wall.locator(".ts-approval-card")).toBeVisible();
+		await expect(wall.locator(".ts-stat-tile")).toBeVisible();
+		await expect(wall.locator(".ts-data-table")).toBeVisible();
+		await expect(wall.locator(".ts-date-range-picker")).toBeVisible();
+		await expect(page.locator(".home-stats .home-stat")).toHaveCount(4);
+		await expect(page.locator(".home-browse [role='tab']")).toHaveCount(7);
+		await expect(page.locator(".home-browse__panel:not([hidden]) .home-browse__card")).toHaveCount(6);
+		await expect(page.locator("#credits")).toBeVisible();
 		await expect(
 			page.getByRole("button", { name: state.locale === "ar" ? "اعتماد الخطة" : "Approve plan" }),
 		).toBeVisible({ timeout: 5000 });
@@ -189,15 +195,22 @@ test("homepage stream demo keeps its size while streaming", async ({ page }) => 
 	expect(Math.abs(endHeight - startHeight), "Stream demo height changed while streaming").toBeLessThanOrEqual(1);
 });
 
-test("homepage aligns the setup row and stream panes", async ({ page }) => {
+test("homepage aligns the install bar and stream panes and switches browse groups", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" });
 	await page.setViewportSize({ width: 1440, height: 900 });
 	const numbers = page.locator(".stream-code__number");
 	await expect(numbers).toHaveText(["1", "2", "3", "4", "5", "6", "7"]);
-	const installCommand = page.locator(".install-card code");
+	const installCommand = page.locator(".home-install code");
 	await expect(installCommand).toHaveText("npm install github:moeghashim/tensquads-ui#<commit-sha>");
 	expect(await installCommand.evaluate((element) => element.getClientRects().length)).toBe(1);
-	await expect(page.locator(".design-setup").getByRole("link", { name: /Get started/ })).toBeVisible();
+	const dataTab = page.locator(".home-browse").getByRole("tab", { name: /Data and charts/ });
+	await dataTab.click();
+	await expect(dataTab).toHaveAttribute("aria-selected", "true");
+	await expect(page.locator(".home-browse__panel:not([hidden]) .home-browse__card")).toHaveCount(6);
+	await expect(page.locator(".home-browse__panel:not([hidden])")).toContainText("StatTile");
+	const wallApproval = page.locator(".wall-approval");
+	await wallApproval.getByRole("button", { name: "Approve" }).click();
+	await expect(wallApproval.getByRole("button", { name: "Approve" })).toBeDisabled();
 	const paneHeaders = page.locator(".stream-demo__pane-heading");
 	const [code, rendered] = await paneHeaders.evaluateAll((headers) =>
 		headers.map((header) => header.getBoundingClientRect().top),
