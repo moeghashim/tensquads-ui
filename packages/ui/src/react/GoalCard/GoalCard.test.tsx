@@ -3,6 +3,7 @@ import { createParser } from "@openuidev/lang-core";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createTensquadsLibrary, TensquadsRenderer } from "../../openui/index.js";
+import { ChatReply } from "../ChatReply/ChatReply.js";
 import { GoalCard, type GoalCardProps } from "./GoalCard.js";
 
 afterEach(cleanup);
@@ -199,6 +200,20 @@ describe("GoalCard", () => {
 	it.each(["en", "ar"] as const)("hides OpenUI actions without a host handler in %s", (locale) => {
 		const fixture = readFileSync(`packages/ui/src/react/GoalCard/GoalCard.fixture.${locale}.txt`, "utf8");
 		render(<TensquadsRenderer stream={fixture} locale={locale} />);
+		expect(
+			screen.queryByRole("button", { name: locale === "ar" ? "تشغيل الآن" : "Run now" }),
+		).not.toBeInTheDocument();
+		expect(screen.queryByRole("button", { name: locale === "ar" ? "تخطي" : "Skip" })).not.toBeInTheDocument();
+		expect(screen.queryByRole("button", { name: locale === "ar" ? "مراجعة" : "Review" })).not.toBeInTheDocument();
+		expect(
+			screen.getByText(locale === "ar" ? "بانتظار موافقة مو على فرق الرسوم" : "Waiting on Moe to approve variance"),
+		).toBeInTheDocument();
+		expect(screen.getByText(locale === "ar" ? "عائق ١" : "1 blocker")).toBeInTheDocument();
+	});
+
+	it.each(["en", "ar"] as const)("hides ChatReply actions without a host handler in %s", (locale) => {
+		const fixture = readFileSync(`packages/ui/src/react/GoalCard/GoalCard.fixture.${locale}.txt`, "utf8");
+		render(<ChatReply reply={`\`\`\`openui\n${fixture}\n\`\`\``} locale={locale} />);
 		expect(
 			screen.queryByRole("button", { name: locale === "ar" ? "تشغيل الآن" : "Run now" }),
 		).not.toBeInTheDocument();
