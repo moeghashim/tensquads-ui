@@ -1,5 +1,16 @@
 export const catalogGroups = {
-	actions: ["Button", "Menu", "Tooltip", "Chip", "SegmentedControl"],
+	actions: [
+		"Button",
+		"Chip",
+		"CodeBlock",
+		"CopyButton",
+		"CopyField",
+		"InlineEdit",
+		"Menu",
+		"SegmentedControl",
+		"SplitButton",
+		"Tooltip",
+	],
 	forms: [
 		"Autocomplete",
 		"Checkbox",
@@ -23,7 +34,19 @@ export const catalogGroups = {
 	],
 	feedback: ["AlertDialog", "Badge", "Dialog", "Drawer", "EmptyState", "HoverCard", "Popover"],
 	data: ["StatTile", "BarChart", "Bars", "Distribution", "DataTable", "Card"],
-	chat: ["Chat", "ChatReply", "ChatLauncher", "ApprovalCard", "OwnerMessageView", "Squadmate"],
+	chat: [
+		"ApprovalCard",
+		"BranchSwitcher",
+		"Chat",
+		"ChatLauncher",
+		"ChatReply",
+		"Citation",
+		"Feedback",
+		"OwnerMessageView",
+		"Squadmate",
+		"StarterCards",
+		"Suggestions",
+	],
 	app: ["PageHeader", "Sidebar", "ThemeToggle", "Toolbar", "CommandPalette"],
 	workflow: ["Node", "Canvas", "Palette", "Inspector", "MiniMap", "WorkflowCard"],
 } as const;

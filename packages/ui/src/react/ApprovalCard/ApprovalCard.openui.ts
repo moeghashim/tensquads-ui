@@ -24,21 +24,39 @@ const propsSchema = z.object({
 			limit: z.string().min(1).optional(),
 			amount: z.string().min(1).optional(),
 			task: z.string().min(1).optional(),
+			allowOnce: z.string().min(1).optional(),
+			alwaysAllow: z.string().min(1).optional(),
+			deny: z.string().min(1).optional(),
+			allowedOnce: z.string().min(1).optional(),
+			allowedAlways: z.string().min(1).optional(),
+			denied: z.string().min(1).optional(),
+			riskLow: z.string().min(1).optional(),
+			riskMedium: z.string().min(1).optional(),
+			riskHigh: z.string().min(1).optional(),
+			expiresIn: z.string().min(1).optional(),
+			expired: z.string().min(1).optional(),
+			expiredOutcome: z.string().min(1).optional(),
 		})
 		.optional(),
 	ruleLabels: z.record(z.string(), z.string()).optional(),
 	amount: z.number().int().nonnegative().nullable().optional(),
 	bot: z.string().min(1).optional(),
 	taskId: z.string().min(1).optional(),
+	risk: z.enum(["low", "medium", "high"]).optional(),
+	expiresAt: z.string().min(1).nullable().optional(),
+	allowAlways: z.boolean().optional(),
+	alwaysAllowHint: z.string().min(1).optional(),
 });
 
 export const ApprovalCardOpenUI = defineComponent({
 	name: "ApprovalCard",
-	description: "An approval request with approve and decline actions.",
+	description:
+		"An approval request with optional risk level, expiry countdown, Allow once, Always allow, and Deny actions.",
 	props: propsSchema,
 	component: function OpenUIApprovalCard({ props }) {
 		const onAction = useContext(ActionHandlerContext);
 		const streaming = useIsStreaming();
+		const upgraded = props.risk !== undefined || props.expiresAt !== undefined || props.allowAlways !== undefined;
 		return createElement(ApprovalCard, {
 			request: {
 				approvalId: props.approvalId,
@@ -55,15 +73,30 @@ export const ApprovalCardOpenUI = defineComponent({
 			actionLabels: props.actionLabels,
 			ruleLabels: props.ruleLabels,
 			labels: props.labels,
+			risk: props.risk,
+			expiresAt: props.expiresAt,
+			allowAlways: props.allowAlways,
+			alwaysAllowHint: props.alwaysAllowHint,
 			disabled: streaming,
-			onDecision: ({ type, approvalId, contentHash, decision }) => {
+			onDecision: ({ type, approvalId, contentHash, decision }, details) => {
+				const scope = details?.scope;
 				const label =
 					decision === "approve"
-						? (props.labels?.approve ?? (props.locale === "ar" ? "موافقة" : "Approve"))
-						: (props.labels?.decline ?? (props.locale === "ar" ? "رفض" : "Decline"));
+						? scope === "always"
+							? (props.labels?.alwaysAllow ?? (props.locale === "ar" ? "السماح دائمًا" : "Always allow"))
+							: upgraded
+								? (props.labels?.allowOnce ?? (props.locale === "ar" ? "السماح مرة واحدة" : "Allow once"))
+								: (props.labels?.approve ?? (props.locale === "ar" ? "موافقة" : "Approve"))
+						: upgraded
+							? (props.labels?.deny ?? (props.locale === "ar" ? "رفض" : "Deny"))
+							: (props.labels?.decline ?? (props.locale === "ar" ? "رفض" : "Decline"));
+				const params =
+					decision === "approve" && upgraded && scope
+						? { approvalId, contentHash, decision, scope }
+						: { approvalId, contentHash, decision };
 				return onAction?.({
 					type,
-					params: { approvalId, contentHash, decision },
+					params,
 					humanFriendlyMessage: label,
 					formName: "ApprovalCard",
 					formState: {},

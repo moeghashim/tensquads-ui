@@ -9,6 +9,9 @@ const registryOrder = [
 	"OwnerMessageView",
 	"Chat",
 	"ChatReply",
+	"Feedback",
+	"BranchSwitcher",
+	"InlineEdit",
 	"Sidebar",
 	"ThemeToggle",
 	"Toolbar",
@@ -66,6 +69,16 @@ for (const locale of ["en", "ar"] as const) {
 					"Node",
 					"Menu",
 					"DateRangePicker",
+					"Citation",
+					"Feedback",
+					"Suggestions",
+					"StarterCards",
+					"BranchSwitcher",
+					"CodeBlock",
+					"CopyButton",
+					"CopyField",
+					"SplitButton",
+					"InlineEdit",
 				].includes(name)
 			)
 				await expect(usage).toBeVisible();
@@ -90,13 +103,16 @@ for (const locale of ["en", "ar"] as const) {
 			if (name === "Chat") {
 				await expect(page.getByText(/hosts replies and inline OpenUI content/)).toBeVisible();
 			} else if (
+				name === "Feedback" ||
+				name === "BranchSwitcher" ||
+				name === "InlineEdit" ||
 				name === "Node" ||
 				name === "Canvas" ||
 				name === "Palette" ||
 				name === "Inspector" ||
 				name === "MiniMap"
 			) {
-				await expect(page.getByText(/without an OpenUI definition/i)).toBeVisible();
+				await expect(page.getByText(/without an OpenUI definition/i).first()).toBeVisible();
 			} else if (name === "OtpInput" || name === "PasswordInput") {
 				await expect(page.locator(".fixture-source")).toHaveCount(0);
 			} else if (name !== "Sidebar") {

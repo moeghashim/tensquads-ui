@@ -22,7 +22,13 @@ export {
 	createAlertDialogController,
 	createConfirm,
 } from "./AlertDialog/AlertDialog.js";
-export type { ApprovalCardLabels, ApprovalCardProps } from "./ApprovalCard/ApprovalCard.js";
+export type {
+	ApprovalCardDecisionDetails,
+	ApprovalCardDecisionScope,
+	ApprovalCardLabels,
+	ApprovalCardProps,
+	ApprovalCardRisk,
+} from "./ApprovalCard/ApprovalCard.js";
 export { ApprovalCard } from "./ApprovalCard/ApprovalCard.js";
 export type {
 	AutocompleteArrowProps,
@@ -69,6 +75,14 @@ export type { BarChartKey, BarChartPoint, BarChartProps, BarChartSegment } from 
 export { BarChart } from "./BarChart/BarChart.js";
 export type { BarsProps, BarsRow } from "./Bars/Bars.js";
 export { Bars } from "./Bars/Bars.js";
+export type {
+	BranchChangeDetails,
+	BranchDirection,
+	BranchSwitcherContentProps,
+	BranchSwitcherLabels,
+	BranchSwitcherProps,
+} from "./BranchSwitcher/BranchSwitcher.js";
+export { BranchSwitcher, BranchSwitcherContent } from "./BranchSwitcher/BranchSwitcher.js";
 export type { ButtonProps, ButtonSize, ButtonVariant } from "./Button/Button.js";
 export { Button } from "./Button/Button.js";
 export type { CanvasConnection, CanvasHandle, CanvasProps, CanvasSelection, CanvasViewport } from "./Canvas/Canvas.js";
@@ -115,6 +129,10 @@ export {
 } from "./Checkbox/Checkbox.js";
 export type { ChipProps } from "./Chip/Chip.js";
 export { Chip } from "./Chip/Chip.js";
+export type { CitationListProps, CitationProps, CitationSource } from "./Citation/Citation.js";
+export { Citation, CitationList } from "./Citation/Citation.js";
+export type { CodeBlockLabels, CodeBlockProps } from "./CodeBlock/CodeBlock.js";
+export { CodeBlock } from "./CodeBlock/CodeBlock.js";
 export type {
 	ComboboxArrowProps,
 	ComboboxChipProps,
@@ -179,6 +197,10 @@ export type {
 	CommandPaletteProps,
 } from "./CommandPalette/CommandPalette.js";
 export { CommandPalette, useCommandPaletteShortcut } from "./CommandPalette/CommandPalette.js";
+export type { CopyButtonLabels, CopyButtonProps } from "./CopyButton/CopyButton.js";
+export { CopyButton } from "./CopyButton/CopyButton.js";
+export type { CopyFieldProps } from "./CopyField/CopyField.js";
+export { CopyField } from "./CopyField/CopyField.js";
 export type { DataTableColumn, DataTableProps, DataTableRow } from "./DataTable/DataTable.js";
 export { DataTable, EntityCell, PersonCell, StackCell, StatusCell } from "./DataTable/DataTable.js";
 export type { DateRange, DateRangePickerProps, DateRangePreset } from "./DateRangePicker/DateRangePicker.js";
@@ -231,6 +253,8 @@ export {
 } from "./Drawer/Drawer.js";
 export type { EmptyStateProps } from "./EmptyState/EmptyState.js";
 export { EmptyState } from "./EmptyState/EmptyState.js";
+export type { FeedbackLabels, FeedbackProps, FeedbackValue } from "./Feedback/Feedback.js";
+export { Feedback } from "./Feedback/Feedback.js";
 export type {
 	FieldControlProps,
 	FieldDescriptionProps,
@@ -286,6 +310,8 @@ export {
 	HoverCardContent,
 	HoverCardTrigger,
 } from "./HoverCard/HoverCard.js";
+export type { InlineEditLabels, InlineEditProps } from "./InlineEdit/InlineEdit.js";
+export { InlineEdit } from "./InlineEdit/InlineEdit.js";
 export type { InputClearProps, InputGroupProps, InputProps, InputVariant } from "./Input/Input.js";
 export { Input, InputClear, InputGroup } from "./Input/Input.js";
 export type { InspectorAction, InspectorField, InspectorProps } from "./Inspector/Inspector.js";
@@ -496,6 +522,8 @@ export {
 	SliderTrack,
 	SliderValue,
 } from "./Slider/Slider.js";
+export type { SplitButtonItem, SplitButtonProps, SplitButtonVariant } from "./SplitButton/SplitButton.js";
+export { SplitButton } from "./SplitButton/SplitButton.js";
 export type { SquadmateProps } from "./Squadmate/Squadmate.js";
 export {
 	Squadmate,
@@ -503,8 +531,12 @@ export {
 	squadmateCharacterName,
 	squadmateStateLabel,
 } from "./Squadmate/Squadmate.js";
+export type { StarterCardIconName, StarterCardItem, StarterCardsProps } from "./StarterCards/StarterCards.js";
+export { StarterCards } from "./StarterCards/StarterCards.js";
 export type { StatTileDelta, StatTileProps } from "./StatTile/StatTile.js";
 export { StatTile } from "./StatTile/StatTile.js";
+export type { SuggestionItem, SuggestionsProps } from "./Suggestions/Suggestions.js";
+export { Suggestions } from "./Suggestions/Suggestions.js";
 export type { SwitchProps, SwitchThumbProps } from "./Switch/Switch.js";
 export { Switch, SwitchThumb } from "./Switch/Switch.js";
 export type { TextareaProps } from "./Textarea/Textarea.js";

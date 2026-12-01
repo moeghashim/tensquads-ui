@@ -1,0 +1,1 @@
+root = Citation(1, "Order #1043 return note", "orders/1043 · Kyoto", "Customer reported two cracked stoneware mugs on delivery.", "#order-1043", "Open record")

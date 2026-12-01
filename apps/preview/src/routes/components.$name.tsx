@@ -88,6 +88,13 @@ import type { WorkflowGraph } from "../../../../packages/ui/src/schemas/workflow
 import { AGENT_LOOP_STATES, SQUADMATES } from "../../../../packages/ui/src/squadmates";
 import { componentDocumentName } from "../catalog-groups";
 import {
+	BranchSwitcherPreview,
+	CitationPreview,
+	FeedbackPreview,
+	StarterCardsPreview,
+	SuggestionsPreview,
+} from "../components/chat-set-preview";
+import {
 	AutocompletePreview,
 	CheckboxPreview,
 	ComboboxPreview,
@@ -96,6 +103,13 @@ import {
 	SelectPreview,
 	SliderPreview,
 } from "../components/choice-previews";
+import {
+	CodeBlockPreview,
+	CopyButtonPreview,
+	CopyFieldPreview,
+	InlineEditPreview,
+	SplitButtonPreview,
+} from "../components/code-and-copy-preview";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
@@ -130,6 +144,9 @@ const componentOrder = [
 	"OwnerMessageView",
 	"Chat",
 	"ChatReply",
+	"Feedback",
+	"BranchSwitcher",
+	"InlineEdit",
 	"Sidebar",
 	"ThemeToggle",
 	"Toolbar",
@@ -521,6 +538,16 @@ function ComponentExample() {
 	if (name === "TokenInput") return <TokenInputPreview locale={locale} stream={stream ?? null} />;
 	if (name === "FileInput") return <FileInputPreview locale={locale} stream={stream ?? null} />;
 	if (name === "DateRangePicker") return <DateRangePreview locale={locale} stream={stream ?? null} />;
+	if (name === "Citation") return <CitationPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Feedback") return <FeedbackPreview locale={locale} />;
+	if (name === "Suggestions") return <SuggestionsPreview locale={locale} stream={stream ?? null} />;
+	if (name === "StarterCards") return <StarterCardsPreview locale={locale} stream={stream ?? null} />;
+	if (name === "BranchSwitcher") return <BranchSwitcherPreview locale={locale} />;
+	if (name === "CodeBlock") return <CodeBlockPreview locale={locale} stream={stream ?? null} />;
+	if (name === "CopyButton") return <CopyButtonPreview locale={locale} stream={stream ?? null} />;
+	if (name === "CopyField") return <CopyFieldPreview locale={locale} stream={stream ?? null} />;
+	if (name === "SplitButton") return <SplitButtonPreview locale={locale} stream={stream ?? null} />;
+	if (name === "InlineEdit") return <InlineEditPreview locale={locale} />;
 	if (name === "Canvas") return <CanvasPreview locale={locale} direction={direction} />;
 	if (name === "Palette") return <PalettePreview locale={locale} direction={direction} />;
 	if (name === "MiniMap") return <MiniMapExample locale={locale} direction={direction} />;
@@ -1926,6 +1953,7 @@ function SidebarPreview({ locale }: { locale: "en" | "ar" }) {
 function ApprovalCardPreview({ locale, stream }: { locale: "en" | "ar"; stream: string | null }) {
 	const ar = locale === "ar";
 	const [commands, setCommands] = useState<unknown[]>([]);
+	const now = "2026-12-01T12:00:00.000Z";
 	return (
 		<div className="owner-message-preview">
 			<ApprovalCard
@@ -1943,7 +1971,106 @@ function ApprovalCardPreview({ locale, stream }: { locale: "en" | "ar"; stream: 
 					bot: "support-bot",
 					taskId: "task_42",
 				}}
-				onDecision={(command) => setCommands((sent) => [...sent, command])}
+				onDecision={(command, details) =>
+					setCommands((sent) => [...sent, details ? { ...command, details } : command])
+				}
+			/>
+			<ApprovalCard
+				locale={locale}
+				risk="medium"
+				allowAlways
+				alwaysAllowHint={
+					ar
+						? "السماح دائمًا ينشئ قاعدة دائمة للاستردادات الأقل من ٢٥٠ ر.س."
+						: "Always allow creates a standing rule for refunds under $250.00."
+				}
+				expiresAt="2026-12-01T12:14:32.000Z"
+				now={now}
+				actionLabels={{ refund: ar ? "إصدار استرداد للعميل" : "Issue customer refund" }}
+				ruleLabels={{ refund_limit: ar ? "حد الاسترداد" : "Refund limit" }}
+				squadmates={{ "orders-bot": "pisa" }}
+				request={{
+					approvalId: "approval_44",
+					action: "refund",
+					content: ar ? "استرداد قيمة الطلب #١٠٤٤ للعميل يوسف ناصر." : "Refund order #1044 for Yousef Nasser.",
+					contentHash: "sha256:44",
+					rule: "refund_limit",
+					limit: 250_000_000,
+					amount: 240_000_000,
+					bot: "orders-bot",
+					taskId: "task-1044",
+				}}
+				onDecision={(command, details) =>
+					setCommands((sent) => [...sent, details ? { ...command, details } : command])
+				}
+			/>
+			<ApprovalCard
+				locale={locale}
+				risk="high"
+				allowAlways
+				expiresAt="2026-12-01T12:01:45.000Z"
+				now={now}
+				actionLabels={{ payout: ar ? "تحويل دفعة المورّد" : "Release supplier payout" }}
+				ruleLabels={{ payout_limit: ar ? "حد التحويل" : "Payout limit" }}
+				squadmates={{ "finance-bot": "zurich" }}
+				request={{
+					approvalId: "approval_48",
+					action: "payout",
+					content: ar
+						? "تحويل فاتورة نوفمبر إلى شركة الرياض للتغليف."
+						: "Transfer November invoice payout to Riyadh Packaging Co.",
+					contentHash: "sha256:48",
+					rule: "payout_limit",
+					limit: 10_000_000_000,
+					amount: 18_500_000_000,
+					bot: "finance-bot",
+					taskId: "task-1048",
+				}}
+				onDecision={(command, details) =>
+					setCommands((sent) => [...sent, details ? { ...command, details } : command])
+				}
+			/>
+			<ApprovalCard
+				locale={locale}
+				risk="low"
+				allowAlways
+				decision="approve"
+				decisionScope="always"
+				actionLabels={{ price_update: ar ? "نشر تحديث أسعار المتجر" : "Publish catalog price update" }}
+				squadmates={{ "marketing-bot": "rio" }}
+				request={{
+					approvalId: "approval_51",
+					action: "price_update",
+					content: ar
+						? "تحديث ٦ منتجات منزلية بخصم نهاية الأسبوع بنسبة ١٠٪."
+						: "Update 6 seasonal homeware listings with the 10% weekend discount.",
+					contentHash: "sha256:51",
+					rule: null,
+					limit: null,
+					amount: null,
+					bot: "marketing-bot",
+					taskId: "task-1051",
+				}}
+			/>
+			<ApprovalCard
+				locale={locale}
+				risk="medium"
+				allowAlways
+				expiresAt={now}
+				now={now}
+				actionLabels={{ refund: ar ? "إصدار استرداد للعميل" : "Issue customer refund" }}
+				squadmates={{ "orders-bot": "pisa" }}
+				request={{
+					approvalId: "approval_52",
+					action: "refund",
+					content: ar ? "انتهت مهلة طلب الاسترداد للطلب #١٠٥٢." : "Refund request for order #1052 timed out.",
+					contentHash: "sha256:52",
+					rule: null,
+					limit: null,
+					amount: 42_000_000,
+					bot: "orders-bot",
+					taskId: "task-1052",
+				}}
 			/>
 			<SentCommands commands={commands} locale={locale} />
 			<section className="component-list" aria-label={ar ? "عينة OpenUI" : "OpenUI fixture"}>

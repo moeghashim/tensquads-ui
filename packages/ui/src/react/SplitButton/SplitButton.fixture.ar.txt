@@ -1,0 +1,1 @@
+root = SplitButton("تصدير", [{ label: "تصدير CSV", value: "csv" }, { label: "تصدير PDF", value: "pdf" }, { label: "تصدير JSON", value: "json" }, { label: "جدولة تصدير أسبوعي", value: "schedule", separatorBefore: true }], "solid", "خيارات تصدير إضافية")

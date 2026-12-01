@@ -7,10 +7,13 @@ export { type ComponentName, catalogGroups } from "./catalog-groups";
 export const openUIComponents = new Map(getRegisteredComponents().map(({ name, description }) => [name, description]));
 
 export const reactOnlyComponents = [
+	"BranchSwitcher",
 	"Canvas",
 	"Chat",
 	"ChatReply",
 	"CommandPalette",
+	"Feedback",
+	"InlineEdit",
 	"Inspector",
 	"MiniMap",
 	"Node",
