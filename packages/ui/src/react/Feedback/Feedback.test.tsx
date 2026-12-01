@@ -61,9 +61,7 @@ describe("Feedback", () => {
 	});
 	it.each(["up", null] as const)("resets controlled note state through %s", async (otherValue) => {
 		const onNoteSubmit = vi.fn();
-		const { getByRole, queryByRole, rerender } = render(
-			<Feedback value="down" onNoteSubmit={onNoteSubmit} />,
-		);
+		const { getByRole, queryByRole, rerender } = render(<Feedback value="down" onNoteSubmit={onNoteSubmit} />);
 		expect(getByRole("textbox")).toHaveValue("");
 		fireEvent.input(getByRole("textbox"), { target: { value: "Old draft" } });
 		rerender(<Feedback value={otherValue} onNoteSubmit={onNoteSubmit} />);
@@ -82,9 +80,7 @@ describe("Feedback", () => {
 
 	it("keeps a controlled draft when the owner rejects a rating change", () => {
 		const onValueChange = vi.fn();
-		const { getByRole } = render(
-			<Feedback value="down" onValueChange={onValueChange} onNoteSubmit={vi.fn()} />,
-		);
+		const { getByRole } = render(<Feedback value="down" onValueChange={onValueChange} onNoteSubmit={vi.fn()} />);
 		fireEvent.input(getByRole("textbox"), { target: { value: "Keep this draft" } });
 		fireEvent.click(getByRole("button", { name: "Helpful" }));
 		expect(onValueChange).toHaveBeenCalledWith("up");
@@ -100,9 +96,7 @@ describe("Feedback", () => {
 					resolve = done;
 				}),
 		);
-		const { getByRole, queryByRole } = render(
-			<Feedback defaultValue="down" onNoteSubmit={onNoteSubmit} />,
-		);
+		const { getByRole, queryByRole } = render(<Feedback defaultValue="down" onNoteSubmit={onNoteSubmit} />);
 		fireEvent.input(getByRole("textbox"), { target: { value: "Note A" } });
 		const submit = getByRole("button", { name: "Send feedback" });
 		fireEvent.click(submit);
@@ -124,9 +118,7 @@ describe("Feedback", () => {
 					resolve = done;
 				}),
 		);
-		const { getByRole, queryByRole } = render(
-			<Feedback defaultValue="down" onNoteSubmit={onNoteSubmit} />,
-		);
+		const { getByRole, queryByRole } = render(<Feedback defaultValue="down" onNoteSubmit={onNoteSubmit} />);
 		fireEvent.input(getByRole("textbox"), { target: { value: "Note A" } });
 		fireEvent.click(getByRole("button", { name: "Send feedback" }));
 		fireEvent.click(getByRole("button", { name: "Cancel" }));
@@ -146,9 +138,7 @@ describe("Feedback", () => {
 					resolve = done;
 				}),
 		);
-		const { getByRole, queryByRole, rerender } = render(
-			<Feedback value="down" onNoteSubmit={onNoteSubmit} />,
-		);
+		const { getByRole, queryByRole, rerender } = render(<Feedback value="down" onNoteSubmit={onNoteSubmit} />);
 		fireEvent.click(getByRole("button", { name: "Send feedback" }));
 		rerender(<Feedback value={value} onNoteSubmit={onNoteSubmit} />);
 		rerender(<Feedback value="down" onNoteSubmit={onNoteSubmit} />);
@@ -162,9 +152,7 @@ describe("Feedback", () => {
 			if (synchronous) throw new Error("Offline");
 			return Promise.reject(new Error("Offline"));
 		});
-		const { getByRole, queryByRole } = render(
-			<Feedback defaultValue="down" onNoteSubmit={onNoteSubmit} />,
-		);
+		const { getByRole, queryByRole } = render(<Feedback defaultValue="down" onNoteSubmit={onNoteSubmit} />);
 		fireEvent.input(getByRole("textbox"), { target: { value: "Retry this note" } });
 		await act(async () => {
 			fireEvent.click(getByRole("button", { name: "Send feedback" }));
