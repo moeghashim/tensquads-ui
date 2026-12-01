@@ -397,15 +397,19 @@ for (const locale of ["en", "ar"] as const) {
 				const actions = fixtureRegion.getByRole("status", {
 					name: locale === "en" ? "Banner actions" : "إجراءات التنبيه",
 				});
-				await expect.poll(async () => JSON.parse((await actions.textContent()) ?? "[]")).toEqual([
-					expect.objectContaining({ type: "AlertBannerAction", params: { label }, formName: "AlertBanner" }),
-				]);
+				await expect
+					.poll(async () => JSON.parse((await actions.textContent()) ?? "[]"))
+					.toEqual([
+						expect.objectContaining({ type: "AlertBannerAction", params: { label }, formName: "AlertBanner" }),
+					]);
 				await banner.getByRole("button", { name: locale === "en" ? "Dismiss" : "إغلاق" }).click();
 				await expect(banner).not.toBeVisible();
-				await expect.poll(async () => JSON.parse((await actions.textContent()) ?? "[]")).toEqual([
-					expect.objectContaining({ type: "AlertBannerAction", params: { label } }),
-					expect.objectContaining({ type: "AlertBannerDismiss", formName: "AlertBanner" }),
-				]);
+				await expect
+					.poll(async () => JSON.parse((await actions.textContent()) ?? "[]"))
+					.toEqual([
+						expect.objectContaining({ type: "AlertBannerAction", params: { label } }),
+						expect.objectContaining({ type: "AlertBannerDismiss", formName: "AlertBanner" }),
+					]);
 			} else {
 				const label =
 					component.name === "Input"

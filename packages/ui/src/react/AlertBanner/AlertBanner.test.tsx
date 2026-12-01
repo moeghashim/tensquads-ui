@@ -79,30 +79,53 @@ describe("AlertBanner", () => {
 		expect(screen.getByRole("status")).toHaveAttribute("data-tone", "warning");
 		const label = locale === "en" ? "Restock" : "إعادة التخزين";
 		fireEvent.click(screen.getByRole("button", { name: label }));
-		expect(onAction).toHaveBeenNthCalledWith(1, expect.objectContaining({
-			type: "AlertBannerAction", params: { label }, formName: "AlertBanner", humanFriendlyMessage: label,
-		}));
+		expect(onAction).toHaveBeenNthCalledWith(
+			1,
+			expect.objectContaining({
+				type: "AlertBannerAction",
+				params: { label },
+				formName: "AlertBanner",
+				humanFriendlyMessage: label,
+			}),
+		);
 		fireEvent.click(screen.getByRole("button", { name: locale === "en" ? "Dismiss" : "إغلاق" }));
-		expect(onAction).toHaveBeenNthCalledWith(2, expect.objectContaining({
-			type: "AlertBannerDismiss", formName: "AlertBanner",
-		}));
+		expect(onAction).toHaveBeenNthCalledWith(
+			2,
+			expect.objectContaining({
+				type: "AlertBannerDismiss",
+				formName: "AlertBanner",
+			}),
+		);
 		expect(screen.queryByRole("status")).not.toBeInTheDocument();
 	});
 
 	it("preserves the enclosing form name for both actions", () => {
 		const onAction = vi.fn();
-		render(<TensquadsRenderer
-			stream={'root = Form("Stock", [AlertBanner("warning", "Low stock", null, "Restock", true)], "Save", {type: "Save"})'}
-			onAction={onAction}
-		/>);
+		render(
+			<TensquadsRenderer
+				stream={
+					'root = Form("Stock", [AlertBanner("warning", "Low stock", null, "Restock", true)], "Save", {type: "Save"})'
+				}
+				onAction={onAction}
+			/>,
+		);
 		fireEvent.click(screen.getByRole("button", { name: "Restock" }));
 		fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
-		expect(onAction).toHaveBeenNthCalledWith(1, expect.objectContaining({
-			type: "AlertBannerAction", params: { label: "Restock" }, formName: "Stock",
-		}));
-		expect(onAction).toHaveBeenNthCalledWith(2, expect.objectContaining({
-			type: "AlertBannerDismiss", formName: "Stock",
-		}));
+		expect(onAction).toHaveBeenNthCalledWith(
+			1,
+			expect.objectContaining({
+				type: "AlertBannerAction",
+				params: { label: "Restock" },
+				formName: "Stock",
+			}),
+		);
+		expect(onAction).toHaveBeenNthCalledWith(
+			2,
+			expect.objectContaining({
+				type: "AlertBannerDismiss",
+				formName: "Stock",
+			}),
+		);
 	});
 
 	it("keeps the default-hidden banner hidden", () => {

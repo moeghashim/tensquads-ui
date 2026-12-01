@@ -59,7 +59,9 @@ const alertBanner = definePrimitive({
 		};
 	},
 	slots: (slot) => ({
-		root: slot({ attrs: (state) => ({ hidden: !state.open, "data-closing": state.closing ? "" : undefined }) }),
+		root: slot({
+			attrs: (state) => ({ hidden: state.open ? undefined : "", "data-closing": state.closing ? "" : undefined }),
+		}),
 		icon: slot({ attrs: () => ({ "aria-hidden": "true" }) }),
 		copy: slot({ attrs: () => ({}) }),
 		title: slot({ attrs: () => ({}) }),
@@ -67,6 +69,7 @@ const alertBanner = definePrimitive({
 		end: slot({ attrs: () => ({}) }),
 		dismiss: slot({
 			role: "button",
+			focus: "native",
 			attrs: () => ({ type: "button" }),
 			press: ({ api }) => api.dismiss(),
 		}),
@@ -74,7 +77,15 @@ const alertBanner = definePrimitive({
 	agent: { actions: ["dismiss"] },
 });
 
-const { Root, Icon: BannerIcon, Copy, Title, Description, End, Dismiss } = createParts(alertBanner, {
+const {
+	Root,
+	Icon: BannerIcon,
+	Copy,
+	Title,
+	Description,
+	End,
+	Dismiss,
+} = createParts(alertBanner, {
 	root: "div",
 	icon: "span",
 	copy: "div",
@@ -177,14 +188,13 @@ export function AlertBanner({
 			defaultOpen={defaultOpen}
 			dismissible={dismissible}
 			onDismiss={onDismiss}
-			render={(rootProps) => (rootProps.hidden ? <></> : <div {...rootProps} />)}
+			// biome-ignore lint/complexity/noUselessFragments: UI SDK render requires an element even when closed.
+			render={(rootProps) => (rootProps.hidden !== undefined ? <></> : <div {...rootProps} />)}
 			role={resolvedRole}
 			data-tone={tone}
 			className={["ts-alert-banner", `ts-alert-banner--${tone}`, className].filter(Boolean).join(" ")}
 		>
-			<BannerIcon className="ts-alert-banner__icon">
-				{icon ?? <ToneIcon tone={tone} />}
-			</BannerIcon>
+			<BannerIcon className="ts-alert-banner__icon">{icon ?? <ToneIcon tone={tone} />}</BannerIcon>
 			<Copy className="ts-alert-banner__copy">
 				<Title className="ts-alert-banner__title">{title}</Title>
 				{description !== undefined && description !== null ? (
