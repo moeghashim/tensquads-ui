@@ -13,6 +13,7 @@ import {
 	mateName,
 	OPENUI_COUNT,
 	page,
+	PKG_VERSION,
 	sharedSiteCss,
 	siteFooter,
 	siteHeader,
@@ -21,8 +22,9 @@ import {
 
 const copy = {
 	en: {
-		pillVersion: `v0.5 · ${TOTAL_COMPONENTS} components`,
+		pillVersion: `v${PKG_VERSION} · ${TOTAL_COMPONENTS} components`,
 		pillLink: "Explore all",
+		pillNote: 'Spec note: version from <code dir="ltr">package.json</code>',
 		title: "UI components for people and agents",
 		lead: "Token-based React components and OpenUI streams for tensquads and <bdi>بنّاء</bdi>. Built in English and Arabic, light and dark.",
 		ctaPrimary: "Browse components",
@@ -48,11 +50,11 @@ const copy = {
 			statDelta: "+12.4%",
 			statFoot: "vs last week",
 			tableTitle: "Recent orders",
-			tableCols: ["Order", "Customer", "Status"],
+			tableCols: ["Order", "Total", "Status"],
 			tableRows: [
-				{ id: "#1044", who: "Yousef Nasser", status: "Paid", tone: "success" },
-				{ id: "#1046", who: "Store workspace", status: "Processing", tone: "info" },
-				{ id: "#1047", who: "Moe", status: "Pending", tone: "warning" },
+				{ id: "#1044", total: fmt.sar(780, "en"), status: "Paid", tone: "success" },
+				{ id: "#1046", total: fmt.sar(1290, "en"), status: "Processing", tone: "info" },
+				{ id: "#1047", total: fmt.sar(420, "en"), status: "Pending", tone: "warning" },
 			],
 		},
 		stats: [
@@ -98,8 +100,9 @@ const copy = {
 		},
 	},
 	ar: {
-		pillVersion: `v0.5 · ${fmt.num(TOTAL_COMPONENTS, "ar")} مكوّنًا`,
+		pillVersion: `<bdi dir="ltr">v${PKG_VERSION}</bdi> · ${fmt.num(TOTAL_COMPONENTS, "ar")} مكوّنًا`,
 		pillLink: "تصفّح الكل",
+		pillNote: 'ملاحظة مواصفة: الإصدار من <code dir="ltr">package.json</code>',
 		title: "مكوّنات واجهة للأشخاص والوكلاء",
 		lead: "مكوّنات React مبنية على الرموز وبث OpenUI لمنصّتَي بنّاء وtensquads، بالعربية والإنجليزية وبالمظهر الفاتح والداكن.",
 		ctaPrimary: "تصفّح المكوّنات",
@@ -125,11 +128,11 @@ const copy = {
 			statDelta: "+١٢٫٤٪",
 			statFoot: "مقارنة بالأسبوع الماضي",
 			tableTitle: "أحدث الطلبات",
-			tableCols: ["الطلب", "العميل", "الحالة"],
+			tableCols: ["الطلب", "الإجمالي", "الحالة"],
 			tableRows: [
-				{ id: "#1044", who: "يوسف ناصر", status: "مدفوع", tone: "success" },
-				{ id: "#1046", who: "مساحة المتجر", status: "قيد التجهيز", tone: "info" },
-				{ id: "#1047", who: "مو", status: "معلّق", tone: "warning" },
+				{ id: "#1044", total: fmt.sar(780, "ar"), status: "مدفوع", tone: "success" },
+				{ id: "#1046", total: fmt.sar(1290, "ar"), status: "قيد التجهيز", tone: "info" },
+				{ id: "#1047", total: fmt.sar(420, "ar"), status: "معلّق", tone: "warning" },
 			],
 		},
 		stats: [
@@ -221,6 +224,15 @@ function componentWall(locale) {
 				</div>
 				<div class="spec-date-pill wall-mini__date">${icons.calendar}<span>${ar ? "١ نوفمبر ٢٠٢٦" : "Nov 1, 2026"}</span><span class="spec-muted">–</span><span>${ar ? "٢٦ نوفمبر ٢٠٢٦" : "Nov 26, 2026"}</span></div>
 			</article>
+			<article class="ts-card wall-mini wall-rule">
+				<label class="ts-switch-field wall-rule__switch">
+					<span>${ar ? "اعتماد تلقائي دون ٢٠ $" : "Auto-approve under $20"}</span>
+					<span data-slot="switch" class="ts-switch" data-checked=""><span data-slot="switch-thumb" class="ts-switch__thumb" data-checked=""></span></span>
+				</label>
+				<div class="wall-rule__chips">
+					<button type="button" data-slot="button" class="ts-chip"><span class="ts-chip__icon">${icons.code}</span><span class="ts-chip__name">${ar ? "سياسة الاسترداد" : "Refund policy"}</span></button>
+				</div>
+			</article>
 		</div>
 
 		<div class="wall-col wall-col--approval">
@@ -233,6 +245,18 @@ function componentWall(locale) {
 					<span class="spec-muted" dir="ltr">task-1041</span>
 				</div>
 				<p class="wall-mini__text">${ar ? "أنهى زيورخ مطابقة دفعات الأسبوع في مساحة المتجر." : "Zurich reconciled this week's payouts for Store workspace."}</p>
+			</article>
+			<article class="ts-card wall-mini wall-dist">
+				<div class="wall-mini__row">
+					<span class="wall-mini__label">${ar ? "توزيع الطلبات" : "Order mix"}</span>
+					<span class="spec-muted">${ar ? "هذا الأسبوع" : "This week"}</span>
+				</div>
+				<div class="spec-dist__bar"><i style="inline-size:52%" class="c1"></i><i style="inline-size:30%" class="c2"></i><i style="inline-size:18%" class="c3"></i></div>
+				<div class="spec-dist__legend">
+					<span>${ar ? `مدفوع ${fmt.num(52, "ar")}٪` : "Paid 52%"}</span>
+					<span>${ar ? `قيد التجهيز ${fmt.num(30, "ar")}٪` : "Active 30%"}</span>
+					<span>${ar ? `معلّق ${fmt.num(18, "ar")}٪` : "Pending 18%"}</span>
+				</div>
 			</article>
 		</div>
 
@@ -271,6 +295,16 @@ function componentWall(locale) {
 						<span>${w.runStop}</span>
 					</button>
 				</footer>
+			</article>
+			<article class="ts-card wall-mini wall-wf">
+				<div class="wall-mini__row">
+					<span class="wall-wf__title">${ar ? "معالجة الاسترداد" : "Refund triage"}</span>
+					<span data-slot="badge" class="ts-badge ts-badge--success">${ar ? "نشط" : "Active"}</span>
+				</div>
+				<div class="wall-mini__row">
+					<span class="wall-mate-pill">${mate("kyoto", 18, "idle")}<span>${mateName("kyoto", locale)}</span></span>
+					<span class="spec-muted">${fmt.num(3, locale)} ${ar ? "خطوات" : "steps"} · ${fmt.num(98, locale)}${ar ? "٪" : "%"}</span>
+				</div>
 			</article>
 		</div>
 
@@ -312,7 +346,7 @@ function componentWall(locale) {
 								.map(
 									(r) => `<tr>
 								<td class="ts-data-table__mono"><bdi dir="ltr">${r.id}</bdi></td>
-								<td>${r.who}</td>
+								<td class="wall-table__num">${r.total}</td>
 								<td><span data-slot="badge" class="ts-badge ts-badge--${r.tone}">${r.status}</span></td>
 							</tr>`,
 								)
@@ -424,11 +458,14 @@ function body(locale, theme) {
 	return `${siteHeader({ locale, theme, active: "" })}
 <main class="home-page">
 	<section class="site-wrap home-hero">
-		<a class="home-pill" href="#">
-			<span class="home-pill__ver">${c.pillVersion}</span>
-			<span class="home-pill__sep" aria-hidden="true"></span>
-			<span class="home-pill__go">${c.pillLink}<span class="ic flip-rtl">${icons.arrowEnd}</span></span>
-		</a>
+		<div class="home-pill-group">
+			<a class="home-pill" href="#">
+				<span class="home-pill__ver">${c.pillVersion}</span>
+				<span class="home-pill__sep" aria-hidden="true"></span>
+				<span class="home-pill__go">${c.pillLink}<span class="ic flip-rtl">${icons.arrowEnd}</span></span>
+			</a>
+			<span class="home-pill-note">${c.pillNote}</span>
+		</div>
 		<h1>${c.title}</h1>
 		<p class="home-hero__lead">${c.lead}</p>
 		<div class="home-hero__ctas">
@@ -502,6 +539,11 @@ const css = `${sharedSiteCss()}
 	min-inline-size: 0;
 }
 .home-hero > * { min-inline-size: 0; }
+.home-pill-group {
+	display: grid;
+	justify-items: center;
+	gap: var(--ts-space-1-5);
+}
 .home-pill {
 	display: inline-flex;
 	align-items: center;
@@ -514,6 +556,16 @@ const css = `${sharedSiteCss()}
 	font-size: var(--ts-text-xs-font-size);
 	text-decoration: none;
 	box-shadow: var(--ts-shadow-100);
+}
+.home-pill-note {
+	color: var(--ts-text-tertiary);
+	font-size: var(--ts-text-2xs-font-size);
+	line-height: var(--ts-text-2xs-line-height);
+}
+.home-pill-note code {
+	font-family: var(--ts-font-mono);
+	font-size: inherit;
+	color: var(--ts-text-secondary);
 }
 .home-pill:hover { border-color: var(--ts-border-strong); }
 .home-pill__ver { font-weight: 500; }
@@ -558,9 +610,17 @@ const css = `${sharedSiteCss()}
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: var(--ts-space-4);
-	align-items: start;
+	align-items: stretch;
 }
-.wall-col { display: grid; gap: var(--ts-space-4); min-inline-size: 0; }
+.wall-col {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ts-space-4);
+	min-inline-size: 0;
+}
+.wall-col > :last-child {
+	flex: 1;
+}
 
 /* Wall: Chat reply + squadmates */
 .wall-chat {
@@ -610,10 +670,26 @@ const css = `${sharedSiteCss()}
 }
 .wall-mini {
 	display: grid;
+	align-content: center;
 	gap: var(--ts-space-2);
 	padding: var(--ts-space-4);
 	background: var(--ts-surface);
 	box-shadow: var(--ts-shadow-100);
+}
+.wall-rule__switch {
+	justify-content: space-between;
+	inline-size: 100%;
+	font-size: var(--ts-text-xs-font-size);
+}
+.wall-rule__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ts-space-1-5);
+}
+.wall-wf__title {
+	color: var(--ts-text-emphasis);
+	font-size: var(--ts-text-sm-font-size);
+	font-weight: 600;
 }
 .wall-mini__row {
 	display: flex;
@@ -709,6 +785,7 @@ const css = `${sharedSiteCss()}
 .wall-table-card .ts-card__header { padding: var(--ts-space-3) var(--ts-space-4); }
 .wall-table { font-size: var(--ts-text-xs-font-size); }
 .wall-table th, .wall-table td { padding: var(--ts-space-2) var(--ts-space-3); }
+.wall-table__num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Stats strip */
 .home-stats {

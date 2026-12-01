@@ -219,7 +219,7 @@ function rightSidebar(locale) {
 	const c = copy[locale];
 	return `<aside class="doc-right" aria-label="${c.onPage}">
 	<div class="doc-toc">
-		<div class="doc-toc__head"><span class="ic">${icons.list}</span><span>${c.onPage}</span></div>
+		<div class="doc-toc__head"><span class="ic flip-rtl">${icons.list}</span><span>${c.onPage}</span></div>
 		<nav>
 			${c.toc.map((t) => `<a href="#${t.id}"${t.active ? ' aria-current="location"' : ""}>${t.label}</a>`).join("")}
 		</nav>
@@ -274,7 +274,7 @@ function body(locale, theme) {
 					<span>${c.copyCode}</span>
 				</button>
 				<button type="button" data-slot="button" class="ts-button ts-button--outline ts-button--sm ts-button--pill">
-					<span class="ic">${icons.doc}</span>
+					<span class="ic flip-rtl">${icons.doc}</span>
 					<span>${c.copyPage}</span>
 				</button>
 			</div>

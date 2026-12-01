@@ -42,6 +42,7 @@ export const AR_MATE_NAMES = {
 export const mateName = (slug, l) => (l === "ar" ? AR_MATE_NAMES[slug] ?? BY[slug].name : BY[slug].name);
 
 export const INSTALL_CMD = "npm install github:moeghashim/tensquads-ui#&lt;commit-sha&gt;";
+export const PKG_VERSION = JSON.parse(read("package.json")).version;
 
 // Exact groups from apps/preview/src/catalog-groups.ts
 export const CATALOG_GROUPS = [
@@ -292,6 +293,7 @@ export function siteFooter({ locale }) {
 		<nav aria-label="${ar ? "موارد المشروع" : "Project resources"}">
 			<a href="#">GitHub</a>
 			<a href="#">${ar ? "البدء" : "Get started"}</a>
+			<a href="#">${ar ? "شكر وتقدير" : "Credits"}</a>
 			<a href="#" dir="ltr">llms.txt</a>
 			<a href="#">${ar ? "عرض بصيغة Markdown" : "View as Markdown"}</a>
 		</nav>
