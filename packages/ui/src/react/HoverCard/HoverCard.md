@@ -2,7 +2,7 @@
 
 Import `HoverCard`, its parts, `createHoverCardController`, and the matching prop types from `@tensquads/ui/react`. HoverCard wraps UI SDK's `@ui-sdk/react/hover-card` parts: `HoverCard`, `HoverCardTrigger`, `HoverCardContent`, and `HoverCardArrow`. Each part keeps its UI SDK `data-slot`, `render` prop, open-state API, and forwarded props.
 
-Use HoverCard for a read-only preview of a link when the user hovers or focuses it. The trigger renders an anchor (`<a>`) and keeps normal link navigation. Anything shown in the card should also be reachable from the destination page because touch users follow the link directly. Use `delay` and `closeDelay` to tune open and close timing, and `open` and `onOpenChange` for controlled state.
+Use HoverCard for a read-only preview of a link when the user hovers or focuses it. The trigger renders an anchor (`<a>`) and keeps normal link navigation. Anything shown in the card should also be reachable from the destination page because touch users follow the link directly. Use `delay` and `closeDelay` to tune open and close timing, and `open` and `onOpenChange` for controlled state. `HoverCardContent` defaults `sideOffset` to `8`.
 
 ```tsx
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@tensquads/ui/react";

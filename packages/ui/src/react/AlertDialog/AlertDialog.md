@@ -27,7 +27,9 @@ export function RefundConfirmation() {
 }
 ```
 
-The OpenUI definition accepts serializable `triggerLabel`, `title`, `description`, `cancelLabel`, `confirmLabel`, `destructive`, and optional `agentConfirm` props. When `destructive` is true, the confirm button carries `data-agent-confirm`. The OpenUI view loads its AlertDialog parts after mounting in the browser and renders no server content.
+The example shows the confirmation interface only. The host must connect the confirming action to its own refund or delete handler. Closing the dialog does not perform that action.
+
+The OpenUI definition requires serializable `triggerLabel`, `title`, `description`, `cancelLabel`, and `confirmLabel` props. `destructive` defaults to `true`; the confirm button then carries `data-agent-confirm` using `agentConfirm` or, when omitted, `title`. An explicit `agentConfirm` also applies when `destructive` is `false`. The streamed view only opens and closes the dialog; it does not emit an OpenUI action or execute a refund or delete. Use React composition to connect host actions. The OpenUI view loads its AlertDialog parts after mounting in the browser and renders no server content.
 
 The panel uses `panel`, `panel-border`, `radius-2xl`, `shadow-overlay`, and panel title typography tokens. The backdrop fades over `--ts-duration-exit` and `--ts-ease-exit`. The panel scales from `0.98` to `1` and fades via `data-starting-style` and `data-ending-style` over `--ts-duration-enter` and `--ts-ease-enter` on entry and `--ts-duration-exit` and `--ts-ease-exit` on exit. Reduced motion replaces scaling with a fade.
 

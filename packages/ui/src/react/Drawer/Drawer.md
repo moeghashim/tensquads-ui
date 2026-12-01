@@ -2,7 +2,7 @@
 
 Import `Drawer`, its parts, `createDrawerController`, and the matching prop types from `@tensquads/ui/react`. Drawer wraps UI SDK's `@ui-sdk/react/drawer` parts: `Drawer`, `DrawerTrigger`, `DrawerBackdrop`, `DrawerContent`, `DrawerHandle`, `DrawerTitle`, `DrawerDescription`, `DrawerClose`, `DrawerOutlet`, and `DrawerShortcut`. Each part keeps its UI SDK `data-slot`, `render` prop, open-state API, and forwarded props.
 
-Drawer opens from `inline-end` by default (right in LTR, left in RTL) and automatically becomes a bottom sheet on phones (`max-width: 32rem`). Pass `side` as `"inline-end"`, `"inline-start"`, or `"bottom"` (or any UI SDK side) to choose the edge. Include a `DrawerTitle` to name the sheet. UI SDK manages focus trapping, Escape and backdrop dismissal, drag-to-dismiss, scroll locking, and focus return.
+Drawer opens from `inline-end` by default (right in LTR, left in RTL). The `"inline-end"` and `"inline-start"` sides become `"bottom"` after mounting when the viewport matches `max-width: 32rem`. Pass `side="bottom"` for a bottom sheet at every width. Other UI SDK side values pass through without the phone override. Include a `DrawerTitle` to name the sheet. UI SDK manages focus trapping, Escape and backdrop dismissal, drag-to-dismiss, scroll locking, and focus return.
 
 ```tsx
 import { Button, Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from "@tensquads/ui/react";
@@ -25,7 +25,7 @@ export function OrderDrawer() {
 }
 ```
 
-The OpenUI definition accepts serializable `triggerLabel`, `title`, `description`, `body`, `closeLabel`, and `side` props. The OpenUI view loads its Drawer parts after mounting in the browser and renders no server content.
+The OpenUI definition requires serializable `triggerLabel`, `title`, `description`, `body`, and `closeLabel` props. Its optional `side` accepts `"inline-end"` (the default), `"inline-start"`, or `"bottom"`. The OpenUI view loads its Drawer parts after mounting in the browser and renders no server content.
 
 The sheet uses `panel`, `panel-border`, `shadow-overlay`, and panel title and description typography tokens. Bottom sheets round the top corners with `radius-2xl`. UI SDK drives the slide transform from the resolved side (mirroring in RTL) and fades instead of sliding under reduced motion.
 
