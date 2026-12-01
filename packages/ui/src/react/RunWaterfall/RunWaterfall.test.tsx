@@ -4,8 +4,9 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import type { ChangeDetails } from "@ui-sdk/core";
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { ActionHandler } from "../../openui/action-handler.js";
 import { TensquadsRenderer } from "../../openui/index.js";
-import { RunWaterfall, type RunWaterfallStep } from "./RunWaterfall.js";
+import { RunWaterfall, type RunWaterfallState, type RunWaterfallStep } from "./RunWaterfall.js";
 
 declare global {
 	var __UI_SDK_STRICT__: boolean | undefined;
@@ -71,6 +72,20 @@ const SAMPLE_STEPS: readonly RunWaterfallStep[] = [
 		},
 	},
 ];
+
+function actionStream(state: RunWaterfallState, locale?: "en" | "ar") {
+	const steps: RunWaterfallStep[] = [
+		{
+			id: "step",
+			agent: "rio",
+			title: "Research",
+			start: 14.5,
+			duration: 3,
+			status: state === "working" ? "running" : state,
+		},
+	];
+	return `root = RunWaterfall("Job", "${state}", 25, ${JSON.stringify(steps)}, "minutes", 30, null, [], [], null, "step"${locale ? `, "${locale}"` : ""})`;
+}
 
 let containerWidth = 900;
 const resizeCallbacks = new Set<() => void>();
@@ -456,6 +471,147 @@ describe("RunWaterfall", () => {
 			/>,
 		);
 		expect(screen.getByText(locale === "ar" ? "الوقت المنقضي" : "Elapsed").nextElementSibling?.textContent).toBe(expected);
+	});
+
+	it.each(["inline", "side-sheet", "bottom-sheet"] as const)(
+		"returns focus to a folded selection's visible parent from %s",
+		async (mode) => {
+			render(
+				<RunWaterfall
+					title="Research"
+					state="working"
+					scale={25}
+					steps={SAMPLE_STEPS}
+					defaultSelectedStepId="compare"
+				/>,
+			);
+			const parent = screen.getByRole("row", { name: /Research competitors/ });
+			fireEvent.click(screen.getByRole("button", { name: "Fold Research competitors" }));
+			expect(screen.queryByRole("row", { name: /Compare 6 stores/ })).toBeNull();
+			if (mode !== "inline") resizeContainer(mode === "side-sheet" ? 600 : 390);
+			const close = await screen.findByRole("button", { name: "Close step details" });
+			close.focus();
+			fireEvent.keyDown(close, { key: "Escape" });
+			await waitFor(() => {
+				expect(screen.queryByText("Top 6 storefronts in Riyadh.")).toBeNull();
+				expect(document.activeElement).toBe(parent);
+			});
+		},
+	);
+
+	it.each([600, 390])("falls back to the first row when the selected row is removed at %s px", async (width) => {
+		const { rerender } = render(
+			<RunWaterfall
+				title="Research"
+				state="working"
+				scale={25}
+				steps={SAMPLE_STEPS}
+				defaultSelectedStepId="compare"
+			/>,
+		);
+		fireEvent.click(screen.getByRole("button", { name: "Fold Research competitors" }));
+		const first = screen.getByRole("row", { name: /Plan research scope/ });
+		resizeContainer(width);
+		await screen.findByRole("dialog");
+		const close = screen.getByRole("button", { name: "Close step details" });
+		close.focus();
+		rerender(<RunWaterfall title="Research" state="working" scale={25} steps={SAMPLE_STEPS.slice(0, 1)} />);
+		await waitFor(() => expect(document.activeElement).toBe(first));
+	});
+
+	it.each([
+		["minutes", "15m 30s…"],
+		["hours", "15h 30m…"],
+	] as const)("reports real running %s beyond the axis while clipping the bar", (unit, duration) => {
+		const { container } = render(
+			<RunWaterfall
+				title="Research"
+				state="working"
+				scale={25}
+				now={30}
+				steps={SAMPLE_STEPS}
+				unit={unit}
+				defaultSelectedStepId="launch"
+			/>,
+		);
+		const row = screen.getByRole("row", { name: new RegExp(`Draft launch plan.*Duration ${duration}`) });
+		expect(row.getAttribute("aria-label")).toContain(`Duration ${duration}`);
+		expect(row.querySelector(".ts-wf-row__mob-dur")?.textContent).toBe(duration);
+		expect(row.querySelector(".ts-wf-dur")?.textContent).toBe(duration);
+		const bar = row.querySelector<HTMLElement>(".ts-wf-bar");
+		expect(bar?.title).toBe(`Draft launch plan (${duration})`);
+		expect(bar?.style.inlineSize).toBe("42%");
+		expect(container.querySelector(".ts-wf-detail__meta")?.textContent).toContain(`Duration ${duration}`);
+		resizeContainer(390);
+		expect(document.querySelector(".ts-wf-sheet .ts-wf-detail__meta")?.textContent).toContain(`Duration ${duration}`);
+	});
+
+	describe.each([
+		["working", "Pause", "pause"],
+		["paused", "Resume", "resume"],
+		["failed", "Retry", "retry"],
+		["failed", "Retry step", "retry-step"],
+	] as const)("OpenUI %s %s action", (state, label, action) => {
+		it.each(["veto", "async-veto", "throw", "reject"])(
+			"unlocks after %s and permits a subsequent accepted action",
+			async (failure) => {
+				const onAction = vi.fn<ActionHandler>().mockReturnValue(true);
+				onAction.mockImplementationOnce(() => {
+					if (failure === "throw") throw new Error("Host failure");
+					if (failure === "reject") return Promise.reject(new Error("Host failure"));
+					return failure === "veto" ? false : Promise.resolve(false);
+				});
+				render(<TensquadsRenderer stream={actionStream(state)} onAction={onAction} />);
+				const button = screen.getByRole("button", { name: label, exact: true });
+				await act(async () => {
+					fireEvent.click(button);
+				});
+				expect(button.hasAttribute("disabled") || button.getAttribute("aria-disabled") === "true").toBe(false);
+				await act(async () => {
+					fireEvent.click(button);
+				});
+				expect(onAction).toHaveBeenCalledTimes(2);
+				expect(onAction).toHaveBeenLastCalledWith(expect.objectContaining({ type: `run-waterfall.${action}` }));
+				expect(button.hasAttribute("disabled") || button.getAttribute("aria-disabled") === "true").toBe(true);
+			},
+		);
+
+		it.each([true, false])("keeps pending actions disabled and settles acceptance to %s", async (accepted) => {
+			let settle!: (value: boolean) => void;
+			const onAction = vi.fn<ActionHandler>(
+				() =>
+					new Promise<boolean>((resolve) => {
+						settle = resolve;
+					}),
+			);
+			render(<TensquadsRenderer stream={actionStream(state)} onAction={onAction} />);
+			const button = screen.getByRole("button", { name: label, exact: true });
+			fireEvent.click(button);
+			expect(button.hasAttribute("disabled") || button.getAttribute("aria-disabled") === "true").toBe(true);
+			fireEvent.click(button);
+			expect(onAction).toHaveBeenCalledTimes(1);
+			await act(async () => {
+				settle(accepted);
+			});
+			expect(button.hasAttribute("disabled") || button.getAttribute("aria-disabled") === "true").toBe(accepted);
+		});
+	});
+
+	it.each([
+		["ar", undefined],
+		["ar", "ar"],
+		["en", "ar"],
+	] as const)("uses Arabic labels with renderer %s and stream locale %s", async (rendererLocale, locale) => {
+		const onAction = vi.fn<ActionHandler>();
+		render(<TensquadsRenderer stream={actionStream("working", locale)} locale={rendererLocale} onAction={onAction} />);
+		expect(screen.getAllByText("قيد العمل").length).toBeGreaterThan(0);
+		expect(screen.getAllByText("الخطوات").length).toBeGreaterThan(0);
+		expect(screen.getByText("الوقت المنقضي").nextElementSibling?.textContent).toBe("٣٠ د");
+		expect(screen.getByRole("row", { name: /Research, ريو/ }).getAttribute("aria-label")).toContain("١٥ د ٣٠ ث");
+		await act(async () => {
+			fireEvent.click(screen.getByRole("button", { name: "إيقاف مؤقت" }));
+		});
+		expect(onAction).toHaveBeenCalledWith(expect.objectContaining({ humanFriendlyMessage: "إيقاف مؤقت" }));
 	});
 
 	it("round-trips English and Arabic OpenUI fixtures and locks actions after use (D23)", () => {

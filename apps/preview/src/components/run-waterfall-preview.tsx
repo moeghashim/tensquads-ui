@@ -403,7 +403,6 @@ export function RunWaterfallPreview({ locale, stream }: { locale: Locale; stream
 					scale={45}
 					ticks={[0, 15, 30, 45]}
 					locale={locale}
-					defaultSelectedStepId="fl-products"
 					steps={failed}
 					onAction={(action, payload) => setLastAction(payload?.stepId ? `${action} (${payload.stepId})` : action)}
 				/>

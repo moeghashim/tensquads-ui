@@ -3,6 +3,7 @@ import { createElement, useContext, useState } from "react";
 import { z } from "zod/v4";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent } from "../../openui/define-component.js";
+import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { AgentSlugSchema, LocaleSchema } from "../../schemas/index.js";
 import { RunWaterfall, type RunWaterfallAction, type RunWaterfallStep } from "./RunWaterfall.js";
@@ -55,7 +56,7 @@ const runWaterfallPropsSchema = z.object({
 	ticks: z.array(z.number().nonnegative()).optional().describe("Axis tick positions"),
 	pauseNote: z.string().min(1).nullable().optional().describe("Reason the job is paused"),
 	defaultSelectedStepId: z.string().min(1).nullable().optional().describe("Initially selected step ID"),
-	locale: LocaleSchema.default("en").describe("Display locale"),
+	locale: LocaleSchema.optional().describe("Display locale"),
 });
 
 function normalizeStep(raw: z.infer<typeof stepSchema>): RunWaterfallStep {
@@ -124,6 +125,8 @@ const ACTION_LABELS: Record<"en" | "ar", Record<RunWaterfallAction, string>> = {
 };
 
 function RunWaterfallOpenUIView({ props }: { props: z.infer<typeof runWaterfallPropsSchema> }) {
+	const rendererLocale = useContext(OpenUILocaleContext);
+	const locale = props.locale ?? rendererLocale;
 	const onAction = useContext(ActionHandlerContext);
 	const streaming = useIsStreaming();
 	const [locked, setLocked] = useState(false);
@@ -140,23 +143,28 @@ function RunWaterfallOpenUIView({ props }: { props: z.infer<typeof runWaterfallP
 		ticks: props.ticks,
 		pauseNote: props.pauseNote ?? undefined,
 		defaultSelectedStepId: props.defaultSelectedStepId ?? null,
-		locale: props.locale,
+		locale,
 		disabled: streaming || locked,
 		onAction: onAction
-			? (action, payload) => {
+			? async (action, payload) => {
 					if (locked || streaming) return;
 					setLocked(true);
-					onAction({
-						type: `run-waterfall.${action}`,
-						params: {
-							title: props.title,
-							action,
-							...(payload?.stepId ? { stepId: payload.stepId } : {}),
-						},
-						humanFriendlyMessage: ACTION_LABELS[props.locale][action],
-						formName: "RunWaterfall",
-						formState: {},
-					});
+					try {
+						const accepted = await onAction({
+							type: `run-waterfall.${action}`,
+							params: {
+								title: props.title,
+								action,
+								...(payload?.stepId ? { stepId: payload.stepId } : {}),
+							},
+							humanFriendlyMessage: ACTION_LABELS[locale][action],
+							formName: "RunWaterfall",
+							formState: {},
+						});
+						if (accepted === false) setLocked(false);
+					} catch {
+						setLocked(false);
+					}
 				}
 			: undefined,
 	});

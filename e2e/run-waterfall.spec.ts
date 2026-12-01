@@ -71,8 +71,11 @@ for (const locale of ["en", "ar"] as const) {
 			await page.setViewportSize({ width: 390, height: 844 });
 			await expect(page.locator(".ts-waterfall-host").first()).toHaveAttribute("data-detail-mode", "bottom-sheet");
 			await expect(page.evaluate(() => document.documentElement.scrollWidth)).resolves.toBe(390);
-			await planRow.click();
 			const bottomSheet = page.locator('[data-sheet-kind="bottom-sheet"]');
+			await expect(bottomSheet).toHaveCount(1);
+			await page.keyboard.press("Escape");
+			await expect(bottomSheet).toHaveCount(0);
+			await planRow.click();
 			await expect(bottomSheet).toBeVisible();
 			await expect(bottomSheet).toHaveCSS("opacity", "1");
 			await expect(page.evaluate(() => document.documentElement.scrollWidth)).resolves.toBe(390);

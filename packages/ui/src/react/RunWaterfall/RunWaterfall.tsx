@@ -226,6 +226,12 @@ function agentStateForStep(status: RunWaterfallStepStatus): AgentState {
 	return "done";
 }
 
+function stepDuration(step: RunWaterfallStep, now: number | undefined): number {
+	return step.status === "running" && now !== undefined
+		? Math.max(step.duration, now - step.start)
+		: step.duration;
+}
+
 function defaultExpandedFromSteps(steps: readonly RunWaterfallStep[]): string[] {
 	const ids: string[] = [];
 	for (const step of steps) {
@@ -562,19 +568,15 @@ type DetailContentProps = {
 	unit: RunWaterfallTimeUnit;
 	locale: Locale;
 	now?: number;
-	scale: number;
 	inSheet: boolean;
 	disabled?: boolean;
 	onClose: () => void;
 	onAction?: RunWaterfallProps["onAction"];
 };
 
-function DetailBody({ step, unit, locale, now, scale, inSheet, disabled, onClose, onAction }: DetailContentProps) {
+function DetailBody({ step, unit, locale, now, inSheet, disabled, onClose, onAction }: DetailContentProps) {
 	const copy = COPY[locale];
-	const effectiveDuration =
-		step.status === "running" && typeof now === "number" && now > step.start
-			? Math.min(scale - step.start, Math.max(step.duration, now - step.start))
-			: step.duration;
+	const effectiveDuration = stepDuration(step, now);
 	const durationText =
 		step.durationLabel ?? formatDuration(effectiveDuration, unit, locale, step.status === "running");
 	const startText = formatAxisValue(step.start, unit, locale);
@@ -820,11 +822,23 @@ export function RunWaterfall({
 
 	const selectedStep = activeSelectedId ? (allStepsById.get(activeSelectedId) ?? null) : null;
 
+	const detailFocusTarget = (id: string): HTMLDivElement | null => {
+		for (let candidate: string | undefined = id; candidate; candidate = parentByStepId[candidate]) {
+			const row = rowRefs.current.get(candidate);
+			if (row) return row;
+		}
+		for (const stepId of stepIds) {
+			const row = rowRefs.current.get(stepId);
+			if (row) return row;
+		}
+		return null;
+	};
+
 	const handleSelectChange = (next: string | null, details: ChangeDetails) => {
 		onSelectedStepIdChange?.(next, details);
 		if (details.canceled) return;
 		if (selectedStepId === undefined) setUncontrolledSelected(next);
-		if (next === null && activeSelectedId !== null) rowRefs.current.get(activeSelectedId)?.focus();
+		if (next === null && activeSelectedId !== null) detailFocusTarget(activeSelectedId)?.focus();
 	};
 
 	const handleExpandedChange = (next: string[], details: ChangeDetails) => {
@@ -849,12 +863,9 @@ export function RunWaterfall({
 		const hasChildren = Boolean(step.children?.length);
 		const isExpanded = hasChildren && activeExpandedIds.includes(step.id);
 		const isSelected = activeSelectedId === step.id;
-		const effectiveDuration =
-			step.status === "running" && typeof now === "number" && now > step.start
-				? Math.min(safeScale - step.start, Math.max(step.duration, now - step.start))
-				: step.duration;
+		const effectiveDuration = stepDuration(step, now);
 		const startPct = Math.max(0, Math.min(100, (step.start / safeScale) * 100));
-		const widthPct = Math.max(3.5, Math.min(100 - startPct, (effectiveDuration / safeScale) * 100));
+		const widthPct = Math.min(100 - startPct, Math.max(3.5, (effectiveDuration / safeScale) * 100));
 		const endPct = startPct + widthPct;
 		const durationText =
 			step.durationLabel ?? formatDuration(effectiveDuration, unit, locale, step.status === "running");
@@ -1137,7 +1148,6 @@ export function RunWaterfall({
 							unit={unit}
 							locale={locale}
 							now={now}
-							scale={safeScale}
 							inSheet={false}
 							disabled={disabled}
 							onClose={closeSelection}
@@ -1181,7 +1191,7 @@ export function RunWaterfall({
 				>
 					<DialogBackdrop />
 					<DialogContent
-						finalFocus={() => rowRefs.current.get(selectedStep.id) ?? null}
+						finalFocus={() => detailFocusTarget(selectedStep.id)}
 						className={
 							resolvedDetailMode === "side-sheet"
 								? "ts-wf-sheet ts-wf-sheet--side"
@@ -1207,7 +1217,6 @@ export function RunWaterfall({
 								unit={unit}
 								locale={locale}
 								now={now}
-								scale={safeScale}
 								inSheet
 								disabled={disabled}
 								onClose={closeSelection}
