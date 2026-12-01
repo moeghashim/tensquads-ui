@@ -21,7 +21,9 @@ Turns plain text into a single-line text input in place with Save and Cancel con
 
 ## Keyboard and motion
 
-Built on `Button` (`@ui-sdk/react/button`) and `Input` (`@ui-sdk/react/input`). Press Enter or Space on the reading view to open the input in place. Press Enter to validate and commit, or Escape to discard changes and restore the current value without page jump. During IME composition, Enter and Escape do not commit or cancel the edit. Focus moves to the input when editing starts, including initial and host-controlled entry. After Save or Cancel, focus returns to the reading button when the editor closes. Buttons use the D36 press recipe (`--ts-duration-press`) and the focus ring uses `--ts-ring` (2px, 2px offset).
+Editing state and behavior use `definePrimitive` from `@ui-sdk/core` and `createParts` from `@ui-sdk/react/primitive`. The editor composes `Button` (`@ui-sdk/react/button`) and `Input` (`@ui-sdk/react/input`). The primitive exposes `start`, `setDraft`, `commit`, and `cancel` actions to UI SDK's agent bridge.
+
+Press Enter or Space on the reading view to open the input in place. Press Enter to validate and commit, or Escape to discard changes and restore the current value without page jump. During IME composition, Enter and Escape do not commit or cancel the edit. Focus moves to the input when editing starts, including initial and host-controlled entry. After Save or Cancel, focus returns to the reading button when the editor closes. Buttons use the D36 press recipe (`--ts-duration-press`) and the focus ring uses `--ts-ring` (2px, 2px offset).
 
 Each entry into editing starts a draft from the current value and clears local validation errors. Value updates during an active edit preserve the draft. With controlled `value` or `editing`, update the corresponding prop in response to its change callback.
 
@@ -42,4 +44,4 @@ InlineEdit is without an OpenUI definition because in-place editing mutates host
 
 ## Credits
 
-Takes the in-place text editor pattern from UI Stacks (MIT), rebuilt on UI SDK `Button`, `Input`, and Agent-UI tokens.
+Takes the in-place text editor pattern from UI Stacks (MIT), rebuilt on UI SDK core primitives, `Button`, `Input`, and Agent-UI tokens.
