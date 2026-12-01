@@ -26,10 +26,10 @@ Use `ref` with `CanvasHandle` and call `getNodeSizes()` to read measured node si
 
 Pass the optional flow props to show live execution on the workflow canvas. When these props are omitted, Canvas output does not change.
 
-- `highlightPath`: pass `true` to highlight the selected node's full path (everything upstream and everything it calls) in the info token colour while dimming unrelated steps and edges.
-- `edgeActivity`: a record mapping edge IDs to calls per minute from the host. Busy edges carry travelling dots along the edge path in the flow direction (mirrored in RTL). Higher calls per minute show more dots.
-- `nodeStates`: a record mapping node IDs to `"idle" | "running" | "done" | "needs-you" | "failed"`. Nodes with `"needs-you"` keep full emphasis with a warning ring and a visible `Needs you` (`بانتظارك` in Arabic) badge that screen readers announce as part of the node option.
-- `paused`: set to `true` to freeze travelling dots and switch edges to their dashed paused style.
+- `highlightPath`: pass `true` to highlight the selected nodes' full paths (everything upstream and everything they call) in the info token colour while dimming unrelated steps and edges. With no selected nodes, nothing is highlighted or dimmed.
+- `edgeActivity`: a record mapping edge IDs to calls per minute from the host. Positive, finite values show travelling dots along the edge path in the flow direction (mirrored in RTL). Higher activity increases dot count and speed up to a limit; see the [flow helpers](../workflow/flow.ts) for thresholds. Dots follow the edge while its nodes are dragged.
+- `nodeStates`: a record mapping node IDs to `"idle" | "running" | "done" | "needs-you" | "failed"`. Nodes with `"needs-you"` stay undimmed and show a warning ring while unpaused. A visible `Needs you` (`بانتظارك` in Arabic) badge is part of the node option's accessible name. Other state values are exposed through `data-state` without additional state visuals.
+- `paused`: set to `true` to place dots at static positions and show neutral dashed edges and neutral node rings. Path highlighting and dimming clear while paused; selection and Needs you badges remain.
 
 Under `prefers-reduced-motion: reduce`, travelling dots stop at static positions along their edges and path transitions switch immediately.
 

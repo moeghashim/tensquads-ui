@@ -4,6 +4,8 @@
 
 Node is without an OpenUI definition because it is application chrome. Import `Node` and `NodeProps` from `@tensquads/ui/react`. It forwards div props and has no positioning, selection events, dragging, or keyboard behavior of its own. The host supplies placement and interaction. Notes hide `meta`. Meta and branch text use `text-secondary`, because the spec's `text-tertiary` fails AA contrast. Ports are decorative and hidden from assistive technology; the host provides accessible connection information and controls. Direction follows the document, with inputs at inline start and outputs at inline end.
 
+`state` sets `data-state`. The `needs-you` state shows a warning ring that takes precedence over the selected ring. Other states add no state visuals. For the status badge and accessible state label, use [Canvas flow motion](../Canvas/Canvas.md#flow-motion).
+
 ```tsx
 import { Node } from "@tensquads/ui/react";
 
