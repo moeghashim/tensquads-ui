@@ -1,0 +1,1 @@
+root = StarterCards([{ title: "Review this week's revenue", description: "Compare daily SAR totals and refund rate against last week.", icon: "bar-chart" }, { title: "Triage pending approvals", description: "Inspect refunds and payouts waiting on your decision.", icon: "inbox" }])
