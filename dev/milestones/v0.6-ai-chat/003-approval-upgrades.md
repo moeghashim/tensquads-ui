@@ -7,7 +7,7 @@ priority: high
 files: ["packages/ui/src/react/**", "packages/ui/src/styles/**", "packages/ui/src/openui/**", "packages/ui/src/index.ts", "apps/preview/**", "e2e/**", "llms.txt"]
 ---
 
-Starts after the comps are approved. One task at a time (D25).
+Moe approved the comps on 2026-12-01 (`apps/preview/.impeccable/mocks/ai-chat/`). Decisions: ApprovalCard with `risk="high"` hides Always allow, and `onDecision` reports `{ scope: "once" | "always" }` for the host to map to the platform; Feedback has a built-in, opt-in note field (shown when `onNoteSubmit` is set); CodeBlock takes plain `code` and optional host-supplied highlighting, with no built-in highlighter; PhoneInput has a fixed +966 prefix (`defaultCountry="SA"`) and no country picker in v0.6. Starts after the comps are approved. One task at a time (D25).
 
 ## Acceptance criteria
 - [ ] ApprovalCard: risk, expiry, Allow once and Always allow, built to the approved comp. Catalog group `chat`.
