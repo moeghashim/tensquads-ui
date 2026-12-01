@@ -23,7 +23,6 @@ Import `RunWaterfall` from `@tensquads/ui/react`. `RunWaterfall` displays long b
 | `onExpandedStepIdsChange` | `(ids, details) => void` | Fires when a parent step folds or unfolds. |
 | `onAction` | `(action, payload?) => void` | Handles `pause`, `resume`, `retry`, and `retry-step` actions. |
 | `disabled` | `boolean` | Disables action buttons. |
-| `detailPresentation` | `"auto" \| "inline" \| "side-sheet" \| "bottom-sheet"` | Controls where the step detail opens. Defaults to `"auto"` from the container width. |
 
 ```tsx
 import { RunWaterfall } from "@tensquads/ui/react";

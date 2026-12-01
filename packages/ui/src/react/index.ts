@@ -185,7 +185,6 @@ export type {
 export { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "./Progress/Progress.js";
 export type {
 	RunWaterfallAction,
-	RunWaterfallDetailPresentation,
 	RunWaterfallOutput,
 	RunWaterfallOutputKind,
 	RunWaterfallProps,

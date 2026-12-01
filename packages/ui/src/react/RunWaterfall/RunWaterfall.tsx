@@ -24,7 +24,6 @@ export type RunWaterfallStepStatus = "running" | "paused" | "done" | "failed";
 export type RunWaterfallTimeUnit = "minutes" | "hours";
 export type RunWaterfallOutputKind = "source" | "draft" | "link" | "file";
 export type RunWaterfallAction = "pause" | "resume" | "retry" | "retry-step";
-export type RunWaterfallDetailPresentation = "auto" | "inline" | "side-sheet" | "bottom-sheet";
 
 export type RunWaterfallStat = {
 	label: string;
@@ -79,7 +78,6 @@ export type RunWaterfallProps = Omit<PartProps<"section">, "title" | "children">
 	onExpandedStepIdsChange?: (stepIds: string[], details: ChangeDetails) => void;
 	onAction?: (action: RunWaterfallAction, payload?: { stepId?: string }) => void;
 	disabled?: boolean;
-	detailPresentation?: RunWaterfallDetailPresentation;
 };
 
 type WaterfallState = {
@@ -314,12 +312,7 @@ const runWaterfallPrimitive = definePrimitive({
 		const closeDetail = (details?: Partial<ChangeDetails>) => {
 			const previous = context.store.get().selectedStepId;
 			if (previous === null) return false;
-			const ok = change("selectedStepId", null, { reason: "escape-key", ...details });
-			if (ok) {
-				context.options().onSelectedChange?.(null);
-				roving.focus(previous);
-			}
-			return ok;
+			return selectStep(null, { reason: "escape-key", ...details });
 		};
 
 		const setExpanded = (next: string[], details?: Partial<ChangeDetails>) => {
@@ -348,6 +341,12 @@ const runWaterfallPrimitive = definePrimitive({
 			return current.includes(id) ? collapseStep(id, details) : expandStep(id, details);
 		};
 
+		const closeOnEscape = (event: KeyboardEvent) => {
+			if (event.key !== "Escape") return;
+			event.stopPropagation();
+			if (closeDetail({ reason: "escape-key", event })) event.preventDefault();
+		};
+
 		const stepItems = () =>
 			(context.options().stepIds ?? []).map((id) => ({
 				value: id,
@@ -362,6 +361,7 @@ const runWaterfallPrimitive = definePrimitive({
 			recovery,
 			selectStep,
 			closeDetail,
+			closeOnEscape,
 			expandStep,
 			collapseStep,
 			toggleFold,
@@ -377,6 +377,9 @@ const runWaterfallPrimitive = definePrimitive({
 			attrs: (_state, { props }) => ({
 				"aria-label": props.label,
 			}),
+			on: {
+				keydown: (event, { api }) => api.closeOnEscape(event),
+			},
 		}),
 		label: slot({
 			attrs: () => ({}),
@@ -386,13 +389,7 @@ const runWaterfallPrimitive = definePrimitive({
 			keys: ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "Enter", "Space", "Escape"],
 			attrs: () => ({}),
 			on: {
-				keydown: (event, { api }) => {
-					if (event.key === "Escape") {
-						if (api.closeDetail({ reason: "escape-key", event })) {
-							event.preventDefault();
-						}
-					}
-				},
+				keydown: (event, { api }) => api.closeOnEscape(event),
 			},
 		}),
 		axis: slot({
@@ -442,12 +439,6 @@ const runWaterfallPrimitive = definePrimitive({
 					if (event.key === "Enter" || event.key === " ") {
 						event.preventDefault();
 						api.selectStep(props.value, { reason: "item-press", event });
-						return;
-					}
-					if (event.key === "Escape") {
-						if (api.closeDetail({ reason: "escape-key", event })) {
-							event.preventDefault();
-						}
 						return;
 					}
 					if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
@@ -720,13 +711,13 @@ export function RunWaterfall({
 	onExpandedStepIdsChange,
 	onAction,
 	disabled,
-	detailPresentation = "auto",
 	className,
 	...props
 }: RunWaterfallProps) {
 	const copy = COPY[locale];
 	const headingId = useId();
 	const hostRef = useRef<HTMLDivElement | null>(null);
+	const rowRefs = useRef(new Map<string, HTMLDivElement>());
 	const [containerWidth, setContainerWidth] = useState<number>(0);
 
 	const initialExpanded = useMemo(
@@ -734,12 +725,10 @@ export function RunWaterfall({
 		[defaultExpandedStepIds, steps],
 	);
 	const [uncontrolledSelected, setUncontrolledSelected] = useState<string | null>(defaultSelectedStepId);
-	const [sheetRequested, setSheetRequested] = useState(false);
 	const [uncontrolledExpanded, setUncontrolledExpanded] = useState<string[]>(() => [...initialExpanded]);
 
 	const activeSelectedId = selectedStepId !== undefined ? selectedStepId : uncontrolledSelected;
 	const activeExpandedIds = expandedStepIds !== undefined ? expandedStepIds : uncontrolledExpanded;
-	const canOpenSheet = selectedStepId !== undefined || sheetRequested;
 
 	useEffect(() => {
 		const el = hostRef.current;
@@ -755,12 +744,11 @@ export function RunWaterfall({
 	}, []);
 
 	const resolvedDetailMode: "inline" | "side-sheet" | "bottom-sheet" = useMemo(() => {
-		if (detailPresentation !== "auto") return detailPresentation;
 		if (containerWidth === 0) return "inline";
 		if (containerWidth < MOBILE_MAX_PX) return "bottom-sheet";
 		if (containerWidth < COMPACT_MAX_PX) return "side-sheet";
 		return "inline";
-	}, [containerWidth, detailPresentation]);
+	}, [containerWidth]);
 
 	const { allStepsById, parentByStepId, childrenByStepId, titlesByStepId, stepIds, firstRunningId } = useMemo(() => {
 		const byId = new Map<string, RunWaterfallStep>();
@@ -820,32 +808,33 @@ export function RunWaterfall({
 				outputsCount += child.detail?.outputs?.length ?? 0;
 			}
 		}
-		const elapsedVal = hasNow && typeof now === "number" ? now : safeScale;
+		const elapsedVal =
+			now ?? Math.max(0, ...Array.from(allStepsById.values(), (step) => step.start + step.duration));
 		return [
 			{ label: copy.elapsed, value: formatDuration(elapsedVal, unit, locale) },
 			{ label: copy.steps, value: `${nf.format(doneSteps)} / ${nf.format(totalSteps)}` },
 			{ label: copy.outputs, value: nf.format(outputsCount) },
 			{ label: copy.squadmates, value: nf.format(agents.size) },
 		];
-	}, [copy, hasNow, locale, now, safeScale, stats, steps, unit]);
+	}, [allStepsById, copy, locale, now, stats, steps, unit]);
 
 	const selectedStep = activeSelectedId ? (allStepsById.get(activeSelectedId) ?? null) : null;
 
 	const handleSelectChange = (next: string | null, details: ChangeDetails) => {
-		if (selectedStepId === undefined) {
-			setUncontrolledSelected(next);
-			setSheetRequested(next !== null && resolvedDetailMode !== "inline");
-		}
 		onSelectedStepIdChange?.(next, details);
+		if (details.canceled) return;
+		if (selectedStepId === undefined) setUncontrolledSelected(next);
+		if (next === null && activeSelectedId !== null) rowRefs.current.get(activeSelectedId)?.focus();
 	};
 
 	const handleExpandedChange = (next: string[], details: ChangeDetails) => {
-		if (expandedStepIds === undefined) setUncontrolledExpanded(next);
 		onExpandedStepIdsChange?.(next, details);
+		if (details.canceled) return;
+		if (expandedStepIds === undefined) setUncontrolledExpanded(next);
 	};
 
-	const closeSelection = (reason: "close-button" | "escape-key" | "outside-press" = "close-button") => {
-		handleSelectChange(null, makeDetails(reason, "programmatic"));
+	const closeSelection = () => {
+		handleSelectChange(null, makeDetails("close-button", "programmatic"));
 	};
 
 	const toggleParentFold = (id: string) => {
@@ -889,6 +878,10 @@ export function RunWaterfall({
 		return (
 			<Row
 				key={step.id}
+				ref={(el) => {
+					if (el) rowRefs.current.set(step.id, el);
+					else rowRefs.current.delete(step.id);
+				}}
 				value={step.id}
 				level={isChild ? 2 : 1}
 				hasChildren={hasChildren}
@@ -1147,7 +1140,7 @@ export function RunWaterfall({
 							scale={safeScale}
 							inSheet={false}
 							disabled={disabled}
-							onClose={() => closeSelection("close-button")}
+							onClose={closeSelection}
 							onAction={onAction}
 						/>
 					</div>
@@ -1176,21 +1169,19 @@ export function RunWaterfall({
 				</footer>
 			</Root>
 
-			{selectedStep && resolvedDetailMode !== "inline" && canOpenSheet ? (
+			{selectedStep && resolvedDetailMode !== "inline" ? (
 				<Dialog
 					open
 					presentation="sheet"
 					onOpenChange={(open, details) => {
 						if (!open) {
-							handleSelectChange(
-								null,
-								makeDetails(details.reason === "escape-key" ? "escape-key" : "close-button", details.source),
-							);
+							handleSelectChange(null, details);
 						}
 					}}
 				>
 					<DialogBackdrop />
 					<DialogContent
+						finalFocus={() => rowRefs.current.get(selectedStep.id) ?? null}
 						className={
 							resolvedDetailMode === "side-sheet"
 								? "ts-wf-sheet ts-wf-sheet--side"
@@ -1219,7 +1210,7 @@ export function RunWaterfall({
 								scale={safeScale}
 								inSheet
 								disabled={disabled}
-								onClose={() => closeSelection("close-button")}
+								onClose={closeSelection}
 								onAction={onAction}
 							/>
 						</div>

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import type { ChangeDetails } from "@ui-sdk/core";
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
@@ -71,14 +72,37 @@ const SAMPLE_STEPS: readonly RunWaterfallStep[] = [
 	},
 ];
 
+let containerWidth = 900;
+const resizeCallbacks = new Set<() => void>();
+
+function resizeContainer(width: number) {
+	act(() => {
+		containerWidth = width;
+		for (const callback of resizeCallbacks) callback();
+	});
+}
+
 beforeEach(() => {
-	if (typeof globalThis.ResizeObserver === "undefined") {
-		globalThis.ResizeObserver = class {
-			observe() {}
-			unobserve() {}
-			disconnect() {}
-		};
-	}
+	containerWidth = 900;
+	resizeCallbacks.clear();
+	vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
+		() => new DOMRect(0, 0, containerWidth, 100),
+	);
+	vi.stubGlobal(
+		"ResizeObserver",
+		class {
+			constructor(private callback: () => void) {}
+			observe() {
+				resizeCallbacks.add(this.callback);
+			}
+			unobserve() {
+				resizeCallbacks.delete(this.callback);
+			}
+			disconnect() {
+				resizeCallbacks.delete(this.callback);
+			}
+		},
+	);
 	HTMLElement.prototype.showPopover = () => {};
 	HTMLElement.prototype.hidePopover = () => {};
 	Element.prototype.getAnimations = () => [];
@@ -94,6 +118,8 @@ beforeEach(() => {
 
 afterEach(() => {
 	cleanup();
+	vi.restoreAllMocks();
+	vi.unstubAllGlobals();
 	document.documentElement.removeAttribute("dir");
 });
 
@@ -209,6 +235,7 @@ describe("RunWaterfall", () => {
 	});
 
 	it("supports controlled selection, failed retry action, and sheet presentations", async () => {
+		containerWidth = 600;
 		const onAction = vi.fn();
 		const onSelect = vi.fn();
 		const { rerender } = render(
@@ -219,7 +246,6 @@ describe("RunWaterfall", () => {
 				selectedStepId="products"
 				onSelectedStepIdChange={onSelect}
 				onAction={onAction}
-				detailPresentation="side-sheet"
 				steps={[
 					{
 						id: "products",
@@ -268,6 +294,168 @@ describe("RunWaterfall", () => {
 		expect(screen.getByText("Waiting on Moe.")).toBeTruthy();
 		fireEvent.click(screen.getByRole("button", { name: "Resume" }));
 		expect(onAction).toHaveBeenCalledWith("resume");
+	});
+
+	it.each(["ltr", "rtl"])("preserves selected details through every layout in %s", async (dir) => {
+		document.documentElement.dir = dir;
+		const { container } = render(
+			<RunWaterfall title="Research" state="working" scale={25} steps={SAMPLE_STEPS} />,
+		);
+		const row = screen.getByRole("row", { name: /Compare 6 stores/ });
+		fireEvent.click(row);
+		for (const [width, mode] of [
+			[600, "side-sheet"],
+			[390, "bottom-sheet"],
+			[600, "side-sheet"],
+			[900, "inline"],
+		] as const) {
+			resizeContainer(width);
+			expect(container.firstElementChild?.getAttribute("data-detail-mode")).toBe(mode);
+			expect(screen.getByText("Top 6 storefronts in Riyadh.")).toBeTruthy();
+			expect(row.getAttribute("aria-selected")).toBe("true");
+			if (mode !== "inline") expect(await screen.findByRole("dialog")).toBeTruthy();
+		}
+	});
+
+	it.each([390, 600])("opens default selection in a %s px container", async (width) => {
+		containerWidth = width;
+		render(
+			<RunWaterfall
+				title="Research"
+				state="working"
+				scale={25}
+				steps={SAMPLE_STEPS}
+				defaultSelectedStepId="compare"
+			/>,
+		);
+		expect(await screen.findByRole("dialog")).toBeTruthy();
+		expect(screen.getByText("Top 6 storefronts in Riyadh.")).toBeTruthy();
+	});
+
+	it.each([900, 600, 390])("dismisses details and restores row focus at %s px", async (width) => {
+		containerWidth = width;
+		render(<RunWaterfall title="Research" state="working" scale={25} steps={SAMPLE_STEPS} />);
+		const row = screen.getByRole("row", { name: /Compare 6 stores/ });
+		for (const dismissal of ["link-escape", "button-escape", "button"]) {
+			fireEvent.click(row);
+			const link = await screen.findByRole("link", { name: "Storefront A" });
+			link.focus();
+			const close = screen.getByRole("button", { name: "Close step details" });
+			if (dismissal === "link-escape") fireEvent.keyDown(link, { key: "Escape" });
+			else if (dismissal === "button-escape") {
+				close.focus();
+				fireEvent.keyDown(close, { key: "Escape" });
+			} else fireEvent.click(close);
+			await waitFor(() => {
+				expect(screen.queryByText("Top 6 storefronts in Riyadh.")).toBeNull();
+				expect(document.activeElement).toBe(row);
+			});
+		}
+	});
+
+	it.each([900, 600, 390])("honors canceled selection and dismissal at %s px", async (width) => {
+		containerWidth = width;
+		let cancel = true;
+		const onSelect = vi.fn((_id: string | null, details: ChangeDetails) => {
+			if (cancel) details.cancel();
+		});
+		render(
+			<RunWaterfall
+				title="Research"
+				state="working"
+				scale={25}
+				steps={SAMPLE_STEPS}
+				onSelectedStepIdChange={onSelect}
+			/>,
+		);
+		const row = screen.getByRole("row", { name: /Compare 6 stores/ });
+		fireEvent.click(row);
+		fireEvent.keyDown(row, { key: "Enter" });
+		expect(onSelect).toHaveBeenCalledTimes(2);
+		expect(row.getAttribute("aria-selected")).toBe("false");
+		expect(screen.queryByText("Top 6 storefronts in Riyadh.")).toBeNull();
+		cancel = false;
+		fireEvent.keyDown(row, { key: "Enter" });
+		const link = await screen.findByRole("link", { name: "Storefront A" });
+		cancel = true;
+		link.focus();
+		fireEvent.keyDown(link, { key: "Escape" });
+		expect(screen.getByText("Top 6 storefronts in Riyadh.")).toBeTruthy();
+		expect(document.activeElement).toBe(link);
+		fireEvent.click(screen.getByRole("button", { name: "Close step details" }));
+		expect(row.getAttribute("aria-selected")).toBe("true");
+		expect(screen.getByText("Top 6 storefronts in Riyadh.")).toBeTruthy();
+		cancel = false;
+		fireEvent.click(screen.getByRole("button", { name: "Close step details" }));
+		await waitFor(() => expect(screen.queryByText("Top 6 storefronts in Riyadh.")).toBeNull());
+	});
+
+	it.each(["ltr", "rtl"])("honors canceled pointer and keyboard expansion in %s", (dir) => {
+		document.documentElement.dir = dir;
+		let cancel = true;
+		const onExpand = vi.fn((_ids: string[], details: ChangeDetails) => {
+			if (cancel) details.cancel();
+		});
+		render(
+			<RunWaterfall
+				title="Research"
+				state="working"
+				scale={25}
+				steps={SAMPLE_STEPS}
+				onExpandedStepIdsChange={onExpand}
+			/>,
+		);
+		const row = screen.getByRole("row", { name: /Research competitors/ });
+		fireEvent.click(screen.getByRole("button", { name: "Fold Research competitors" }));
+		expect(row.getAttribute("aria-expanded")).toBe("true");
+		fireEvent.keyDown(row, { key: dir === "rtl" ? "ArrowRight" : "ArrowLeft" });
+		expect(row.getAttribute("aria-expanded")).toBe("true");
+		cancel = false;
+		fireEvent.click(screen.getByRole("button", { name: "Fold Research competitors" }));
+		expect(screen.queryByRole("row", { name: /Compare 6 stores/ })).toBeNull();
+		cancel = true;
+		fireEvent.click(screen.getByRole("button", { name: "Unfold Research competitors" }));
+		fireEvent.keyDown(row, { key: dir === "rtl" ? "ArrowLeft" : "ArrowRight" });
+		expect(row.getAttribute("aria-expanded")).toBe("false");
+		expect(onExpand).toHaveBeenCalledTimes(5);
+	});
+
+	it.each(["working", "paused", "done", "failed"] as const)("uses elapsed positions independently of the axis while %s", (state) => {
+		const { rerender } = render(
+			<RunWaterfall title="Research" state="working" scale={45} now={20} steps={SAMPLE_STEPS} />,
+		);
+		rerender(<RunWaterfall title="Research" state={state} scale={45} now={20} steps={SAMPLE_STEPS} />);
+		expect(screen.getByText("Elapsed").nextElementSibling?.textContent).toBe("20m");
+		rerender(<RunWaterfall title="Research" state={state} scale={45} steps={SAMPLE_STEPS} />);
+		expect(screen.getByText("Elapsed").nextElementSibling?.textContent).toBe("17m 30s");
+	});
+
+	it.each([
+		["en", "minutes", "6m 30s"],
+		["ar", "minutes", "٦ د ٣٠ ث"],
+		["en", "hours", "6h 30m"],
+		["ar", "hours", "٦ س ٣٠ د"],
+	] as const)("counts folded child endpoints in %s using %s", (locale, unit, expected) => {
+		render(
+			<RunWaterfall
+				title="Research"
+				state="done"
+				scale={45}
+				locale={locale}
+				unit={unit}
+				steps={[{
+					id: "parent",
+					agent: "petra",
+					title: "Parent",
+					start: 2,
+					duration: 3,
+					status: "done",
+					defaultFolded: true,
+					children: [{ id: "child", agent: "rio", title: "Child", start: 5, duration: 1.5, status: "done" }],
+				}]}
+			/>,
+		);
+		expect(screen.getByText(locale === "ar" ? "الوقت المنقضي" : "Elapsed").nextElementSibling?.textContent).toBe(expected);
 	});
 
 	it("round-trips English and Arabic OpenUI fixtures and locks actions after use (D23)", () => {
