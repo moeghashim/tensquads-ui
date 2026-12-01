@@ -7,7 +7,7 @@ priority: high
 files: ["packages/ui/src/react/**", "packages/ui/src/styles/**", "packages/ui/src/openui/**", "packages/ui/src/index.ts", "apps/preview/**", "e2e/**", "llms.txt"]
 ---
 
-Starts after task 003. Applies the recipes to what we already ship. Visual output at rest does not change.
+Moe approved the comp in task 001 on 2026-12-01 (`apps/preview/.impeccable/mocks/motion/`). Starts after task 003. Applies the recipes to what we already ship. Visual output at rest does not change.
 
 ## Acceptance criteria
 - [ ] Press: Button, Chip, menu items, Toolbar buttons, Sidebar items.

@@ -1,0 +1,130 @@
+import { flushSync } from "react-dom";
+
+type LayoutRun = { stop: (commitPending?: boolean) => void };
+const nativeRuns = new WeakMap<Document, LayoutRun>();
+const layoutRuns = new WeakMap<HTMLElement, LayoutRun>();
+
+function items(scope: HTMLElement) {
+	return new Map(
+		Array.from(scope.querySelectorAll<HTMLElement>("[data-ts-layout-key]"), (element) => [
+			element.dataset.tsLayoutKey,
+			element,
+		]),
+	);
+}
+
+function duration(style: CSSStyleDeclaration, token: string) {
+	const time = style.getPropertyValue(token).trim();
+	return Number.parseFloat(time) * (time.endsWith("ms") ? 1 : 1000);
+}
+
+export function stopLayoutMotion(scope: HTMLElement, commitPending = false) {
+	layoutRuns.get(scope)?.stop(commitPending);
+}
+
+export function animateLayout(scope: HTMLElement, update: () => void, reduceAnimation: boolean) {
+	const document = scope.ownerDocument;
+	const preference = document.defaultView?.matchMedia("(prefers-reduced-motion: reduce)");
+	const reduced = reduceAnimation || (preference?.matches ?? false);
+	nativeRuns.get(document)?.stop(true);
+	const before = items(scope);
+
+	if (!reduced && typeof document.startViewTransition === "function" && before.size) {
+		stopLayoutMotion(scope);
+		const names = new Map(Array.from(before.keys(), (key, index) => [key, `ts-layout-${index}`]));
+		const previousNames = new Map<HTMLElement, string>();
+		const nameItems = (elements: ReturnType<typeof items>) => {
+			for (const [key, element] of elements) {
+				const name = names.get(key);
+				if (!name || previousNames.has(element)) continue;
+				previousNames.set(element, element.style.viewTransitionName);
+				element.style.viewTransitionName = name;
+			}
+		};
+		const root = document.documentElement;
+		const clean = () => {
+			if (nativeRuns.get(document) !== run) return;
+			preference?.removeEventListener("change", onPreference);
+			root.removeAttribute("data-ts-layout-transition");
+			for (const [element, name] of previousNames) element.style.viewTransitionName = name;
+			nativeRuns.delete(document);
+			layoutRuns.delete(scope);
+		};
+		let pending = true;
+		const commit = () => {
+			if (!pending) return;
+			pending = false;
+			flushSync(update);
+		};
+		nameItems(before);
+		root.setAttribute("data-ts-layout-transition", "");
+		const transition = document.startViewTransition(() => {
+			if (!pending) return;
+			commit();
+			nameItems(items(scope));
+		});
+		const run = {
+			stop: (commitPending = false) => {
+				transition.skipTransition();
+				clean();
+				if (commitPending) commit();
+				else pending = false;
+			},
+		};
+		const onPreference = (event: MediaQueryListEvent) => {
+			if (event.matches) run.stop(true);
+		};
+		preference?.addEventListener("change", onPreference);
+		nativeRuns.set(document, run);
+		layoutRuns.set(scope, run);
+		// A skipped capture still runs the update callback.
+		void transition.ready.catch(() => {});
+		void transition.finished.then(clean, clean);
+		return;
+	}
+
+	const first = new Map(Array.from(before, ([key, element]) => [key, element.getBoundingClientRect()]));
+	stopLayoutMotion(scope);
+	flushSync(update);
+	const moves = Array.from(items(scope), ([key, element]) => ({
+		element,
+		from: first.get(key),
+		to: element.getBoundingClientRect(),
+	}));
+	const style = getComputedStyle(scope);
+	const timing = {
+		duration: duration(style, reduced ? "--ts-duration-basic" : "--ts-duration-enter"),
+		easing: style.getPropertyValue(reduced ? "--ts-ease-basic" : "--ts-ease-move").trim() || undefined,
+	};
+	const animations: Animation[] = [];
+	for (const { element, from, to } of moves) {
+		if (!from || !to.width || !to.height || typeof element.animate !== "function") continue;
+		const x = from.x - to.x;
+		const y = from.y - to.y;
+		const width = from.width / to.width;
+		const height = from.height / to.height;
+		if (x === 0 && y === 0 && width === 1 && height === 1) continue;
+		const frames = reduced
+			? [{ opacity: 0 }, { opacity: 1 }]
+			: [
+					{ transform: `translate(${x}px, ${y}px) scale(${width}, ${height})`, transformOrigin: "0 0" },
+					{ transform: "none", transformOrigin: "0 0" },
+				];
+		animations.push(element.animate(frames, timing));
+	}
+	if (!animations.length) return;
+	const run = {
+		stop: () => {
+			for (const animation of animations) animation.cancel();
+		},
+	};
+	const onPreference = (event: MediaQueryListEvent) => {
+		if (event.matches && !reduced) run.stop();
+	};
+	preference?.addEventListener("change", onPreference);
+	layoutRuns.set(scope, run);
+	void Promise.allSettled(animations.map(({ finished }) => finished)).then(() => {
+		preference?.removeEventListener("change", onPreference);
+		if (layoutRuns.get(scope) === run) layoutRuns.delete(scope);
+	});
+}

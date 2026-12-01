@@ -7,7 +7,7 @@ priority: high
 files: ["packages/ui/src/react/**", "packages/ui/src/styles/**", "packages/ui/src/openui/**", "packages/ui/src/index.ts", "apps/preview/**", "e2e/**", "llms.txt", "README.md", "DESIGN.md"]
 ---
 
-Starts after tasks 001 and 002. The approved comp is the spec.
+Starts after tasks 001 and 002. Moe approved the comp in task 001 on 2026-12-01 (`apps/preview/.impeccable/mocks/motion/`). The approved comp is the spec.
 
 ## Acceptance criteria
 - [ ] `packages/ui/src/styles/motion.css` holds the recipes as classes or data-attribute rules. Tokens only, logical properties.
