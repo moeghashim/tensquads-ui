@@ -162,7 +162,10 @@ function CopyableCode({
 							<Icon name="check" size={14} />
 						</span>
 					</span>
-					{copied ? copy.copied : copy.copy}
+					<span className="ts-motion-swap" aria-hidden="true">
+						<span data-ts-off={before}>{copy.copy}</span>
+						<span data-ts-off={after}>{copy.copied}</span>
+					</span>
 				</Button>
 			</div>
 			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to scroll long code samples. */}
