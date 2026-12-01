@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import { createTeamBoardSampleData, TeamBoard } from "../../../templates/team-board/TeamBoard";
 
@@ -190,4 +190,77 @@ test("caller data emits actions without claiming successful outcomes", () => {
 	expect(onJobAction).toHaveBeenCalled();
 	expect(onBoardRules).toHaveBeenCalledOnce();
 	expect(container.querySelector('[data-slot="toast"]')).toBeNull();
+});
+
+for (const [locale, direction, name, composerLabel, triggerLabel, sendLabel] of [
+	["en", "ltr", "Alex Kim", "Message the team or @mention a squadmate", "Mention a member", "Send message"],
+	["ar", "rtl", "أليكس كيم", "اكتب للفريق أو أشر إلى أحد أعضاء الفريق بـ @", "الإشارة إلى عضو", "إرسال الرسالة"],
+] as const) {
+	for (const entry of ["typed", "button"] as const) {
+		for (const selectedIndex of [0, 1]) {
+			test(`${locale} ${entry} mentions preserve member ${selectedIndex} and restore the caret`, async () => {
+				stubDesktop(true);
+				const onPost = vi.fn();
+				render(
+					<div dir={direction}>
+						<TeamBoard
+							locale={locale}
+							members={[
+								{ id: "alex-0", kind: "person", name, role: "Owner" },
+								{ id: "alex-1", kind: "person", name, role: "Member" },
+							]}
+							onPost={onPost}
+						/>
+					</div>,
+				);
+				const composer = screen.getByRole("textbox", { name: composerLabel }) as HTMLTextAreaElement;
+				if (entry === "typed") {
+					fireEvent.input(composer, { target: { value: "Ask @" } });
+				} else {
+					fireEvent.input(composer, { target: { value: "Ask " } });
+					fireEvent.click(screen.getByRole("button", { name: triggerLabel }));
+				}
+				const item = screen.getAllByRole("menuitem", { name, exact: true })[selectedIndex]!;
+				item.focus();
+				fireEvent.keyDown(item, { key: "Enter" });
+				await waitFor(() => expect(document.activeElement).toBe(composer));
+				expect(composer.value).toBe(`Ask @${name} `);
+				expect(composer.selectionStart).toBe(composer.value.length);
+				expect(composer.selectionEnd).toBe(composer.value.length);
+				fireEvent.input(composer, { target: { value: `Ask @${name} today` } });
+				fireEvent.input(composer, { target: { value: `Please ask @${name} today` } });
+				fireEvent.click(screen.getByRole("button", { name: sendLabel }));
+				expect(onPost).toHaveBeenLastCalledWith({
+					text: `Please ask @${name} today`,
+					mentions: [`alex-${selectedIndex}`],
+					replyToId: undefined,
+				});
+				fireEvent.input(composer, { target: { value: `Ask @${name} ` } });
+				fireEvent.click(screen.getByRole("button", { name: sendLabel }));
+				expect(onPost).toHaveBeenLastCalledWith({ text: `Ask @${name}`, mentions: [], replyToId: undefined });
+			});
+		}
+	}
+}
+
+test("keeps two selected namesakes distinct and discards a deleted mention", () => {
+	stubDesktop(true);
+	const onPost = vi.fn();
+	render(<TeamBoard members={[
+		{ id: "alex-0", kind: "person", name: "Alex Kim", role: "Owner" },
+		{ id: "alex-1", kind: "person", name: "Alex Kim", role: "Member" },
+	]} onPost={onPost} />);
+	const trigger = screen.getByRole("button", { name: "Mention a member" });
+	fireEvent.click(trigger);
+	fireEvent.click(screen.getAllByRole("menuitem", { name: "Alex Kim", exact: true })[0]!);
+	fireEvent.click(trigger);
+	fireEvent.click(screen.getAllByRole("menuitem", { name: "Alex Kim", exact: true })[1]!);
+	fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+	expect(onPost).toHaveBeenLastCalledWith({ text: "@Alex Kim @Alex Kim", mentions: ["alex-0", "alex-1"], replyToId: undefined });
+	fireEvent.click(trigger);
+	fireEvent.click(screen.getAllByRole("menuitem", { name: "Alex Kim", exact: true })[1]!);
+	const composer = screen.getByRole("textbox", { name: "Message the team or @mention a squadmate" });
+	fireEvent.input(composer, { target: { value: "Never mind" } });
+	fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+	expect(onPost).toHaveBeenLastCalledWith({ text: "Never mind", mentions: [], replyToId: undefined });
 });

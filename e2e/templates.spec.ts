@@ -300,3 +300,26 @@ for (const [locale, direction, workTab, timelineLabel] of [
 		await expect(trigger).toBeFocused();
 	});
 }
+
+for (const [locale, direction, composerLabel, triggerLabel, memberName] of [
+	["en", "ltr", "Message the team or @mention a squadmate", "Mention a member", "Pisa"],
+	["ar", "rtl", "اكتب للفريق أو أشر إلى أحد أعضاء الفريق بـ @", "الإشارة إلى عضو", "بيزا"],
+] as const) {
+	for (const entry of ["typed", "button"] as const) {
+		test(`team board continues typing after a ${locale} ${entry} mention`, async ({ page }) => {
+			await openPreview(page, { locale, direction, theme: "light" }, "/templates/team-board");
+			const composer = page.getByRole("textbox", { name: composerLabel });
+			if (entry === "typed") {
+				await composer.fill("Ask @");
+			} else {
+				await composer.fill("Ask ");
+				await page.getByRole("button", { name: triggerLabel }).click();
+			}
+			await page.getByRole("menuitem", { name: memberName, exact: true }).press("Enter");
+			await expect(composer).toBeFocused();
+			await expect(composer).toHaveValue(`Ask @${memberName} `);
+			await page.keyboard.type("please");
+			await expect(composer).toHaveValue(`Ask @${memberName} please`);
+		});
+	}
+}

@@ -1051,6 +1051,9 @@ export function TeamBoard({
 
 	const [draft, setDraft] = useState("");
 	const [mentionOpen, setMentionOpen] = useState(false);
+	const [selectedMentions, setSelectedMentions] = useState<{ id: string; start: number; end: number }[]>([]);
+	const composerRef = useRef<HTMLTextAreaElement | null>(null);
+	const mentionCaret = useRef<number | null>(null);
 	const [replyTarget, setReplyTarget] = useState<TeamBoardMessage | null>(null);
 
 	const runsById = useMemo(() => new Map(runs.map((run) => [run.id, run])), [runs]);
@@ -1072,21 +1075,59 @@ export function TeamBoard({
 		if (!term) return members;
 		return members.filter((member) => member.name.toLocaleLowerCase(locale).includes(term));
 	}, [members, mentionQuery, locale]);
+	function changeDraft(value: string) {
+		let start = 0;
+		while (start < draft.length && start < value.length && draft[start] === value[start]) start++;
+		let oldEnd = draft.length;
+		let newEnd = value.length;
+		while (oldEnd > start && newEnd > start && draft[oldEnd - 1] === value[newEnd - 1]) {
+			oldEnd--;
+			newEnd--;
+		}
+		const delta = newEnd - oldEnd;
+		setSelectedMentions((previous) =>
+			previous.flatMap((mention) => {
+				if (mention.end <= start) return [mention];
+				if (mention.start >= oldEnd)
+					return [{ ...mention, start: mention.start + delta, end: mention.end + delta }];
+				return [];
+			}),
+		);
+		setDraft(value);
+		mentionCaret.current = null;
+		setMentionOpen(extractMentionQuery(value, members, locale) !== null);
+	}
+
 	function selectMention(member: TeamBoardMember) {
-		const next =
+		const prefix =
 			mentionQuery !== null
-				? `${draft.slice(0, draft.length - mentionQuery.length - 1)}@${member.name} `
-				: `${draft}${draft && !draft.endsWith(" ") ? " " : ""}@${member.name} `;
+				? draft.slice(0, draft.length - mentionQuery.length - 1)
+				: `${draft}${draft && !draft.endsWith(" ") ? " " : ""}`;
+		const next = `${prefix}@${member.name} `;
+		setSelectedMentions((previous) => [
+			...previous.filter((mention) => mention.end <= prefix.length),
+			{ id: member.id, start: prefix.length, end: next.length - 1 },
+		]);
+		mentionCaret.current = next.length;
 		setDraft(next);
 		setMentionOpen(false);
 		onMention?.(member);
 	}
 
 	function handleSend(text: string) {
-		const mentionedNames = new Set(
-			Array.from(text.matchAll(new RegExp(mentionPattern(members), "gu")), (match) => match[0].slice(1)),
-		);
-		const mentions = members.filter((member) => mentionedNames.has(member.name)).map((member) => member.id);
+		const matches = Array.from(draft.matchAll(new RegExp(mentionPattern(members), "gu")));
+		const mentions = [
+			...new Set(
+				selectedMentions
+					.filter((mention) =>
+						members.some((member) =>
+							member.id === mention.id && draft.slice(mention.start, mention.end) === `@${member.name}`,
+						) &&
+						matches.some((match) => match.index === mention.start && match.index + match[0].length === mention.end),
+					)
+					.map((mention) => mention.id),
+			),
+		];
 		if (replyTarget) {
 			onReply?.(replyTarget.id, text);
 		}
@@ -1112,6 +1153,7 @@ export function TeamBoard({
 			setLocalMessages((prev) => [...prev, nextMessage]);
 		}
 		setDraft("");
+		setSelectedMentions([]);
 		setMentionOpen(false);
 		setReplyTarget(null);
 	}
@@ -1466,17 +1508,17 @@ export function TeamBoard({
 								className="template-board__composer"
 								locale={locale}
 								value={draft}
-								onValueChange={(value) => {
-									setDraft(value);
-									setMentionOpen(extractMentionQuery(value, members, locale) !== null);
-								}}
+								onValueChange={changeDraft}
 								onSend={handleSend}
 								placeholder={t.composerPlaceholder}
 								sendLabel={t.sendLabel}
 								attach={
 									<Menu
 										open={mentionOpen}
-										onOpenChange={setMentionOpen}
+										onOpenChange={(open) => {
+											if (open) mentionCaret.current = null;
+											setMentionOpen(open);
+										}}
 										onAction={(id) => {
 											const member = members.find((item) => item.id === id);
 											if (member) selectMention(member);
@@ -1487,7 +1529,22 @@ export function TeamBoard({
 												<BoardIcon name="at" />
 											</span>
 										</MenuTrigger>
-										<MenuContent side="top" align="start" aria-label={t.mention}>
+										<MenuContent
+											side="top"
+											align="start"
+											aria-label={t.mention}
+											finalFocus={
+												mentionCaret.current === null
+													? "trigger"
+													: () => {
+														const textarea = composerRef.current;
+														if (mentionCaret.current !== null) {
+															textarea?.setSelectionRange(mentionCaret.current, mentionCaret.current);
+														}
+														return textarea;
+													}
+											}
+										>
 											{filteredMentions.map((member) => (
 												<MenuItem key={member.id} value={member.id} aria-label={member.name}>
 													<Avatar
@@ -1506,7 +1563,7 @@ export function TeamBoard({
 										</MenuContent>
 									</Menu>
 								}
-								textareaProps={{ "aria-label": t.composerPlaceholder }}
+								textareaProps={{ "aria-label": t.composerPlaceholder, ref: composerRef }}
 							/>
 						</div>
 					</Chat>
