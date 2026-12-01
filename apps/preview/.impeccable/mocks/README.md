@@ -8,6 +8,8 @@ The `date-range/` and `list-detail/` folders hold English light, English dark an
 
 The `mascot-motion/` folder contains one motion guide comp. Run `node apps/preview/.impeccable/mocks/mascot-motion/mascot-motion.mjs` from the repository root to rebuild `mascot-motion.html` from the generated token CSS, bundled Inter fonts and library squadmate drawing source.
 
+The `team-board/` folder contains English light, English dark and Arabic light comps for the Team board template and its six new components (`Avatar`, `AvatarStack`, `Progress`, `Timeline`, `Toast` and `AgentRun`). Run `node apps/preview/.impeccable/mocks/team-board/team-board.mjs` from the repository root to rebuild them from the shared kit, library styles and squadmate drawings.
+
 | Folder | What | Task |
 |---|---|---|
 | `design-system/` | Design system home, catalog, foundations, agent docs (D32) | v0.3-design-system 001–003 |
@@ -19,6 +21,7 @@ The `mascot-motion/` folder contains one motion guide comp. Run `node apps/previ
 | `mascot-hero/` | "Meet the squad" hero on the mascot states page | v0.4-trial-gaps 006 |
 | `date-range/` | DateRangePicker states, presets and the phone sheet | v0.4-trial-gaps 001, 003 |
 | `list-detail/` | List-and-detail template (Orders) | v0.4-trial-gaps 001, 004 |
+| `team-board/` | Team board template and Avatar, AvatarStack, Progress, Timeline, Toast and AgentRun specimens (D37) | v0.5-team-board 001–004 |
 | `decision/` | Stream-to-screen home (D21) | v0.2-home |
 
 The comp wins on layout and copy. Component specs under `design/agent-ui/` win on component visuals.
