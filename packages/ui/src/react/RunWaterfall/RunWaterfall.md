@@ -19,7 +19,7 @@ Import `RunWaterfall` from `@tensquads/ui/react`. `RunWaterfall` displays long b
 | `defaultSelectedStepId` | `string \| null` | Initial selected step ID when uncontrolled. |
 | `onSelectedStepIdChange` | `(id, details) => void` | Fires before a selection or dismissal is committed. Call `details.cancel()` to veto the change. |
 | `expandedStepIds` | `readonly string[]` | Controlled list of unfolded parent step IDs. |
-| `defaultExpandedStepIds` | `readonly string[]` | Initial unfolded parent step IDs when uncontrolled. |
+| `defaultExpandedStepIds` | `readonly string[]` | Initial unfolded parent step IDs when uncontrolled. When omitted, unfolds parents at every depth unless their `defaultFolded` is `true`. |
 | `onExpandedStepIdsChange` | `(ids, details) => void` | Fires before a parent step folds or unfolds. Call `details.cancel()` to veto the change. |
 | `onAction` | `(action, payload?) => void` | Handles `pause`, `resume`, `retry`, and `retry-step` actions. |
 | `disabled` | `boolean` | Disables action buttons. |
@@ -53,6 +53,8 @@ Container queries (`@container ts-waterfall`) adapt the component to its contain
 
 An active selection opens its detail automatically, including an initial selection. Resizing preserves the selection and changes the detail presentation to match the container.
 
+A folded step's count includes all descendants, at every depth.
+
 Lanes stay neutral (`--ts-gray-600`). Colour indicates state only: info for running, warning for paused, and danger for failed. In RTL, the time axis mirrors via logical properties so zero starts on the inline start.
 
 ## Keyboard and accessibility
@@ -60,7 +62,7 @@ Lanes stay neutral (`--ts-gray-600`). Colour indicates state only: info for runn
 - `ArrowUp` and `ArrowDown` move roving focus between visible steps. `Home` and `End` jump to the first and last step.
 - `ArrowRight` unfolds a folded parent step (or moves to its first child). `ArrowLeft` folds an unfolded parent step (or moves to its parent). Both mirror in RTL.
 - `Enter` or `Space` selects the focused step and opens its detail panel.
-- `Escape` closes the detail panel, including when focus is inside it. Dismissal returns focus to the selected step row, its visible parent when folded, or the first surviving row. Focus also recovers to a surviving row when a live step update removes the focused detail.
+- `Escape` closes the detail panel, including when focus is inside it. Dismissal returns focus to the selected step row, its nearest visible ancestor when folded, or the first surviving row. Focus also recovers to a surviving row when a live step update removes the focused detail.
 - Each row announces the step title, squadmate name, state, start time, and duration.
 
 ## Motion
