@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormName, useIsStreaming, useTriggerAction } from "@openuidev/react-lang";
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
 import { defineComponent } from "../../openui/define-component.js";
@@ -18,14 +19,38 @@ const alertBannerPropsSchema = z.object({
 
 function AlertBannerOpenUIView({ props }: { props: z.infer<typeof alertBannerPropsSchema> }) {
 	const locale = useContext(OpenUILocaleContext);
+	const triggerAction = useTriggerAction();
+	const formName = useFormName();
+	const isStreaming = useIsStreaming();
+	const label = props.actionLabel;
 	return createElement(AlertBanner, {
 		tone: props.tone,
 		title: props.title,
 		description: props.description ?? undefined,
-		action: props.actionLabel
-			? createElement(Button, { variant: "soft", size: "sm", type: "button" }, props.actionLabel)
+		action: label
+			? createElement(
+					Button,
+					{
+						variant: "soft",
+						size: "sm",
+						type: "button",
+						disabled: isStreaming,
+						onClick: () => {
+							triggerAction(label, formName ?? "AlertBanner", {
+								type: "AlertBannerAction",
+								params: { label },
+							});
+						},
+					},
+					label,
+				)
 			: undefined,
-		dismissible: props.dismissible,
+		dismissible: props.dismissible && !isStreaming,
+		onDismiss: () => {
+			triggerAction(locale === "ar" ? "إغلاق" : "Dismiss", formName ?? "AlertBanner", {
+				type: "AlertBannerDismiss",
+			});
+		},
 		locale,
 	});
 }

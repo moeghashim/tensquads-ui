@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
 import { Button } from "../Button/Button.js";
@@ -72,9 +72,63 @@ describe("AlertBanner", () => {
 		expect(screen.queryByRole("status")).not.toBeInTheDocument();
 	});
 
-	it.each(["en", "ar"] as const)("renders the %s OpenUI fixture", (locale) => {
+	it.each(["en", "ar"] as const)("emits the approved action and dismiss contracts in %s", (locale) => {
 		const fixture = readFileSync(resolve(import.meta.dirname, `AlertBanner.fixture.${locale}.txt`), "utf8");
-		render(<TensquadsRenderer stream={fixture} locale={locale} />);
+		const onAction = vi.fn();
+		render(<TensquadsRenderer stream={fixture} locale={locale} onAction={onAction} />);
 		expect(screen.getByRole("status")).toHaveAttribute("data-tone", "warning");
+		const label = locale === "en" ? "Restock" : "إعادة التخزين";
+		fireEvent.click(screen.getByRole("button", { name: label }));
+		expect(onAction).toHaveBeenNthCalledWith(1, expect.objectContaining({
+			type: "AlertBannerAction", params: { label }, formName: "AlertBanner", humanFriendlyMessage: label,
+		}));
+		fireEvent.click(screen.getByRole("button", { name: locale === "en" ? "Dismiss" : "إغلاق" }));
+		expect(onAction).toHaveBeenNthCalledWith(2, expect.objectContaining({
+			type: "AlertBannerDismiss", formName: "AlertBanner",
+		}));
+		expect(screen.queryByRole("status")).not.toBeInTheDocument();
+	});
+
+	it("preserves the enclosing form name for both actions", () => {
+		const onAction = vi.fn();
+		render(<TensquadsRenderer
+			stream={'root = Form("Stock", [AlertBanner("warning", "Low stock", null, "Restock", true)], "Save", {type: "Save"})'}
+			onAction={onAction}
+		/>);
+		fireEvent.click(screen.getByRole("button", { name: "Restock" }));
+		fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+		expect(onAction).toHaveBeenNthCalledWith(1, expect.objectContaining({
+			type: "AlertBannerAction", params: { label: "Restock" }, formName: "Stock",
+		}));
+		expect(onAction).toHaveBeenNthCalledWith(2, expect.objectContaining({
+			type: "AlertBannerDismiss", formName: "Stock",
+		}));
+	});
+
+	it("keeps the default-hidden banner hidden", () => {
+		render(<AlertBanner title="Hidden notice" defaultOpen={false} dismissible />);
+		expect(screen.queryByRole("status")).not.toBeInTheDocument();
+		expect(screen.queryByRole("button")).not.toBeInTheDocument();
+	});
+
+	it("finishes one dismiss after the exit animation settles", async () => {
+		let finish!: () => void;
+		const finished = new Promise<void>((resolve) => {
+			finish = resolve;
+		});
+		const onDismiss = vi.fn();
+		render(<AlertBanner title="Animated notice" dismissible onDismiss={onDismiss} />);
+		const banner = screen.getByRole("status");
+		Object.defineProperty(banner, "getAnimations", { value: () => [{ finished }] });
+		fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+		fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+		expect(banner).toHaveAttribute("data-closing");
+		expect(onDismiss).not.toHaveBeenCalled();
+		await act(async () => {
+			finish();
+			await finished;
+		});
+		expect(onDismiss).toHaveBeenCalledTimes(1);
+		expect(screen.queryByRole("status")).not.toBeInTheDocument();
 	});
 });

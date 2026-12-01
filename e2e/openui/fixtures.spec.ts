@@ -389,12 +389,23 @@ for (const locale of ["en", "ar"] as const) {
 				await expect(group).toHaveAttribute("dir", "ltr");
 				await expect(group.locator("kbd")).toHaveCount(2);
 			} else if (component.name === "AlertBanner") {
-				const banner = fixtureRegion.getByRole("status");
+				const banner = fixtureRegion.locator('[data-slot="alert-banner"]');
 				await expect(banner).toBeVisible();
 				await expect(banner).toHaveAttribute("data-tone", "warning");
-				await expect(
-					banner.getByRole("button", { name: locale === "en" ? "Restock" : "إعادة التخزين" }),
-				).toBeVisible();
+				const label = locale === "en" ? "Restock" : "إعادة التخزين";
+				await banner.getByRole("button", { name: label }).click();
+				const actions = fixtureRegion.getByRole("status", {
+					name: locale === "en" ? "Banner actions" : "إجراءات التنبيه",
+				});
+				await expect.poll(async () => JSON.parse((await actions.textContent()) ?? "[]")).toEqual([
+					expect.objectContaining({ type: "AlertBannerAction", params: { label }, formName: "AlertBanner" }),
+				]);
+				await banner.getByRole("button", { name: locale === "en" ? "Dismiss" : "إغلاق" }).click();
+				await expect(banner).not.toBeVisible();
+				await expect.poll(async () => JSON.parse((await actions.textContent()) ?? "[]")).toEqual([
+					expect.objectContaining({ type: "AlertBannerAction", params: { label } }),
+					expect.objectContaining({ type: "AlertBannerDismiss", formName: "AlertBanner" }),
+				]);
 			} else {
 				const label =
 					component.name === "Input"

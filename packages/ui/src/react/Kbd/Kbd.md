@@ -2,6 +2,8 @@
 
 Import `Kbd`, `KbdGroup`, and their prop types from `@tensquads/ui/react`. Kbd renders a semantic `<kbd>` keycap that stays left-to-right and bidirectionally isolated (`<bdi dir="ltr">`) inside Arabic RTL text.
 
+Kbd uses plain semantic elements because it is presentational and has no interaction behavior for UI SDK to provide.
+
 | Prop | Type | Behaviour |
 | --- | --- | --- |
 | `children` | `ReactNode` | Key label, such as `Esc`, `⌘`, or `K`. |

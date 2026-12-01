@@ -2,6 +2,8 @@
 
 Import `Skeleton`, `SkeletonResolve`, and their prop types from `@tensquads/ui/react`. Skeleton renders loading placeholders and pairs with `SkeletonResolve` for the D36 content-resolve cross-fade into live content.
 
+Skeleton uses plain semantic elements because it is presentational and has no interaction behavior for UI SDK to provide.
+
 | Prop | Type | Behaviour |
 | --- | --- | --- |
 | `variant` | `"text" \| "title" \| "circle" \| "rect"` | Shape of the placeholder. Defaults to `"text"`. |

@@ -191,6 +191,7 @@ export function AlertBannerPreview({ locale, stream }: { locale: Locale; stream:
 	const ar = locale === "ar";
 	const [resetKey, setResetKey] = useState(0);
 	const [dismissedCount, setDismissedCount] = useState(0);
+	const [actions, setActions] = useState<unknown[]>([]);
 
 	return (
 		<div className="gallery component-list">
@@ -281,7 +282,12 @@ export function AlertBannerPreview({ locale, stream }: { locale: Locale; stream:
 				</Card>
 			</section>
 			<section className="component-list" aria-label={ar ? "عينة OpenUI" : "OpenUI fixture"}>
-				<TensquadsRenderer stream={stream} locale={locale} />
+				<TensquadsRenderer
+					stream={stream}
+					locale={locale}
+					onAction={(event) => setActions((sent) => [...sent, event])}
+				/>
+				<output aria-label={ar ? "إجراءات التنبيه" : "Banner actions"}>{JSON.stringify(actions)}</output>
 			</section>
 		</div>
 	);

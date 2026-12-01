@@ -37,6 +37,10 @@ export function StockNotice() {
 
 AlertBanner enters with a fade and 4px block slide over `--ts-duration-enter` and `--ts-ease-enter`, and fades out on dismiss over `--ts-duration-exit`. Under `prefers-reduced-motion`, movement is replaced with a fade. Layout uses logical CSS properties and mirrors cleanly in RTL.
 
+Visibility and dismissal use a `@ui-sdk/core` primitive rendered with `@ui-sdk/react/primitive` parts.
+
 ## OpenUI
 
 Use `AlertBanner(tone, title, description, actionLabel, dismissible)`. The renderer supplies the locale.
+
+The action emits `{ type: "AlertBannerAction", params: { label } }`. Dismiss emits `{ type: "AlertBannerDismiss" }`. Action text is the button label or the localized dismiss label. Actions use the enclosing form name, or `"AlertBanner"` outside a form. The action is disabled and dismiss is unavailable while streaming. See [TensquadsRenderer](../../openui/TensquadsRenderer.md) for action handling.

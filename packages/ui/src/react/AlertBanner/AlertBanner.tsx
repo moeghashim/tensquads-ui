@@ -1,6 +1,8 @@
 "use client";
 
-import { type HTMLAttributes, type ReactNode, useEffect, useRef, useState } from "react";
+import { createChange, definePrimitive } from "@ui-sdk/core";
+import { createParts } from "@ui-sdk/react/primitive";
+import type { HTMLAttributes, ReactNode } from "react";
 import { Icon } from "../../icons/Icon.js";
 
 export type AlertBannerTone = "info" | "success" | "warning" | "danger";
@@ -18,6 +20,69 @@ export type AlertBannerProps = Omit<HTMLAttributes<HTMLDivElement>, "title"> & {
 	locale?: "en" | "ar";
 	icon?: ReactNode;
 };
+
+type AlertBannerOptions = {
+	open?: boolean;
+	defaultOpen?: boolean;
+	dismissible?: boolean;
+	onDismiss?: () => void;
+};
+
+const alertBanner = definePrimitive({
+	name: "alert-banner",
+	options: { open: "boolean", defaultOpen: "boolean", dismissible: "boolean", onDismiss: "callback" },
+	controlled: ["open"],
+	state: (options: AlertBannerOptions) => ({ open: options.open ?? options.defaultOpen ?? true, closing: false }),
+	sync: (options) => (options.open === undefined ? {} : { open: options.open }),
+	api: (context) => {
+		const change = createChange(context);
+		return {
+			dismiss: () => {
+				if (!context.options().dismissible || !context.store.get().open || context.store.get().closing) return;
+				if (context.options().open !== undefined) {
+					context.options().onDismiss?.();
+					return;
+				}
+				const element = context.element("root");
+				const finish = () => {
+					if (element && !element.isConnected) return;
+					context.store.set({ closing: false });
+					change("open", false, { reason: "dismiss-press" });
+					context.options().onDismiss?.();
+				};
+				context.store.set({ closing: true });
+				element?.setAttribute("data-closing", "");
+				const animations = element?.getAnimations?.() ?? [];
+				if (animations.length === 0) finish();
+				else void Promise.allSettled(animations.map((animation) => animation.finished)).then(finish);
+			},
+		};
+	},
+	slots: (slot) => ({
+		root: slot({ attrs: (state) => ({ hidden: !state.open, "data-closing": state.closing ? "" : undefined }) }),
+		icon: slot({ attrs: () => ({ "aria-hidden": "true" }) }),
+		copy: slot({ attrs: () => ({}) }),
+		title: slot({ attrs: () => ({}) }),
+		description: slot({ attrs: () => ({}) }),
+		end: slot({ attrs: () => ({}) }),
+		dismiss: slot({
+			role: "button",
+			attrs: () => ({ type: "button" }),
+			press: ({ api }) => api.dismiss(),
+		}),
+	}),
+	agent: { actions: ["dismiss"] },
+});
+
+const { Root, Icon: BannerIcon, Copy, Title, Description, End, Dismiss } = createParts(alertBanner, {
+	root: "div",
+	icon: "span",
+	copy: "div",
+	title: "p",
+	description: "p",
+	end: "div",
+	dismiss: "button",
+});
 
 function ToneIcon({ tone }: { tone: AlertBannerTone }) {
 	switch (tone) {
@@ -100,97 +165,42 @@ export function AlertBanner({
 	className,
 	...props
 }: AlertBannerProps) {
-	const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
-	const [closing, setClosing] = useState(false);
-	const rootRef = useRef<HTMLDivElement>(null);
-	const isControlled = open !== undefined;
-	const visible = isControlled ? open : uncontrolledOpen;
-
-	useEffect(() => {
-		if (!closing) return;
-		const element = rootRef.current;
-		const reducedMotion =
-			typeof window !== "undefined" &&
-			(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ||
-				document.documentElement.hasAttribute("data-ts-motion-reduced"));
-		const hasAnimations =
-			!reducedMotion && element && typeof element.getAnimations === "function" && element.getAnimations().length > 0;
-		if (!hasAnimations) {
-			setClosing(false);
-			setUncontrolledOpen(false);
-			onDismiss?.();
-			return;
-		}
-		const timer = window.setTimeout(() => {
-			setClosing(false);
-			setUncontrolledOpen(false);
-			onDismiss?.();
-		}, 200);
-		return () => window.clearTimeout(timer);
-	}, [closing, onDismiss]);
-
-	if (!visible) return null;
-
 	const resolvedRole = role ?? (tone === "danger" ? "alert" : "status");
 	const resolvedDismissLabel = dismissLabel ?? (locale === "ar" ? "إغلاق" : "Dismiss");
-
-	const handleDismiss = () => {
-		if (isControlled) {
-			onDismiss?.();
-			return;
-		}
-		setClosing(true);
-	};
-
-	const handleAnimationEnd = () => {
-		if (!closing) return;
-		setClosing(false);
-		setUncontrolledOpen(false);
-		onDismiss?.();
-	};
 
 	const hasEnd = Boolean(action) || dismissible;
 
 	return (
-		<div
+		<Root
 			{...props}
-			ref={rootRef}
+			open={open}
+			defaultOpen={defaultOpen}
+			dismissible={dismissible}
+			onDismiss={onDismiss}
+			render={(rootProps) => (rootProps.hidden ? <></> : <div {...rootProps} />)}
 			role={resolvedRole}
-			data-slot="alert-banner"
 			data-tone={tone}
-			data-closing={closing ? "" : undefined}
-			onAnimationEnd={handleAnimationEnd}
 			className={["ts-alert-banner", `ts-alert-banner--${tone}`, className].filter(Boolean).join(" ")}
 		>
-			<span className="ts-alert-banner__icon" data-slot="alert-banner-icon" aria-hidden="true">
+			<BannerIcon className="ts-alert-banner__icon">
 				{icon ?? <ToneIcon tone={tone} />}
-			</span>
-			<div className="ts-alert-banner__copy" data-slot="alert-banner-copy">
-				<p className="ts-alert-banner__title" data-slot="alert-banner-title">
-					{title}
-				</p>
+			</BannerIcon>
+			<Copy className="ts-alert-banner__copy">
+				<Title className="ts-alert-banner__title">{title}</Title>
 				{description !== undefined && description !== null ? (
-					<p className="ts-alert-banner__description" data-slot="alert-banner-description">
-						{description}
-					</p>
+					<Description className="ts-alert-banner__description">{description}</Description>
 				) : null}
-			</div>
+			</Copy>
 			{hasEnd ? (
-				<div className="ts-alert-banner__end" data-slot="alert-banner-end">
+				<End className="ts-alert-banner__end">
 					{action}
 					{dismissible ? (
-						<button
-							type="button"
-							className="ts-alert-banner__dismiss"
-							data-slot="alert-banner-dismiss"
-							aria-label={resolvedDismissLabel}
-							onClick={handleDismiss}
-						>
+						<Dismiss className="ts-alert-banner__dismiss" aria-label={resolvedDismissLabel}>
 							<Icon name="close" size={14} />
-						</button>
+						</Dismiss>
 					) : null}
-				</div>
+				</End>
 			) : null}
-		</div>
+		</Root>
 	);
 }
