@@ -29,6 +29,6 @@ export function CatalogTabs() {
 
 The OpenUI definition accepts serializable `label`, `items` (`value`, `label`, `content`, and optional `disabled`), and optional `defaultValue` props.
 
-The active underline slides along the inline axis over `--ts-duration-basic` and `--ts-ease-move`, using `TabsIndicator` variables or the shared internal layout helper when `TabsIndicator` is omitted. Panels fade with `--ts-duration-basic` and `--ts-ease-basic`. Reduced motion replaces indicator travel with a fade or instant switch. Layout uses logical CSS properties and mirrors cleanly in RTL.
+The active underline slides along the inline axis for horizontal tabs and the block axis for vertical tabs over `--ts-duration-basic` and `--ts-ease-move`, using `TabsIndicator` variables or the shared internal layout helper when `TabsIndicator` is omitted. Panels fade with `--ts-duration-basic` and `--ts-ease-basic`. Reduced motion replaces indicator travel with a fade or instant switch. Layout uses logical CSS properties and mirrors cleanly in RTL.
 
 Credits: sliding indicator and component ideas from UI Stacks (MIT), rebuilt with Agent-UI tokens and UI SDK.
