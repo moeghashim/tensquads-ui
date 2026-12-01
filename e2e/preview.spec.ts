@@ -247,25 +247,45 @@ test("catalog filters and links without interactive specimens", async ({ page })
 });
 
 for (const state of states) {
-	test(`catalog category rail follows the document in ${state.locale} ${state.theme}`, async ({ page }) => {
+	test(`catalog group tabs switch groups by click and keyboard in ${state.locale} ${state.theme}`, async ({
+		page,
+	}) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await openPreview(page, state, "/components");
-		const filter = page.getByRole("searchbox");
-		// SSR links work before hydration, but the router can reset their scroll during startup.
-		await expect(async () => {
-			await filter.fill("BarChart");
-			await expect(page.locator(".component-card")).toHaveCount(1);
-		}).toPass({ timeout: 10_000 });
-		await filter.clear();
-		await expect(page.locator(".component-card")).toHaveCount(36);
-		const rail = page.getByRole("navigation", { name: state.locale === "ar" ? "الفئات" : "Categories" });
-		for (const id of ["actions", "forms", "feedback", "data", "chat", "app", "workflow"]) {
-			const link = rail.locator(`a[href="#${id}"]`);
-			await link.click();
-			await expect(link).toHaveAttribute("aria-current", "location");
+		await expect(page.locator(".catalog-rail")).toHaveCount(0);
+		const tablist = page.getByRole("tablist", { name: state.locale === "ar" ? "الفئات" : "Categories" });
+		const tabs = tablist.getByRole("tab");
+		await expect(tabs).toHaveCount(8);
+		const format = new Intl.NumberFormat(state.locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
+		const expectedCounts = [36, 5, 5, 3, 6, 6, 5, 6];
+		for (const [index, count] of expectedCounts.entries()) {
+			await expect(tabs.nth(index)).toContainText(format.format(count));
 		}
-		await page.locator("#chat").evaluate((section) => section.scrollIntoView({ block: "start" }));
-		await expect(rail.locator('a[href="#chat"]')).toHaveAttribute("aria-current", "location");
+
+		// Wait for hydration before keyboard and tab assertions.
+		await expect(async () => {
+			await tabs.nth(1).click();
+			await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+		}).toPass({ timeout: 10_000 });
+		await expect(page.locator(".component-card")).toHaveCount(5);
+
+		await tabs.nth(0).click();
+		await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
+		await expect(page.locator(".component-card")).toHaveCount(36);
+
+		await tabs.nth(0).focus();
+		const nextKey = state.direction === "rtl" ? "ArrowLeft" : "ArrowRight";
+		await page.keyboard.press(nextKey);
+		await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+		await expect(page.locator(".component-card")).toHaveCount(5);
+
+		await page.keyboard.press("End");
+		await expect(tabs.nth(7)).toHaveAttribute("aria-selected", "true");
+		await expect(page.locator(".component-card")).toHaveCount(6);
+
+		await page.keyboard.press("Home");
+		await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
+		await expect(page.locator(".component-card")).toHaveCount(36);
 	});
 
 	test(`catalog and foundations render in ${state.locale} ${state.theme}`, async ({ page }, testInfo) => {
@@ -324,8 +344,11 @@ test("catalog stages fit the full specimen at mobile and desktop widths", async 
 			await page.locator(".component-card__specimen").evaluateAll((elements) =>
 				elements.flatMap((element) => {
 					const stage = element.parentElement?.getBoundingClientRect();
+					const card = element.closest(".component-card")?.getBoundingClientRect();
 					const rect = element.getBoundingClientRect();
 					return !stage ||
+						!card ||
+						stage.width < card.width - 48 ||
 						rect.left < stage.left ||
 						rect.right > stage.right ||
 						rect.top < stage.top ||
@@ -336,9 +359,9 @@ test("catalog stages fit the full specimen at mobile and desktop widths", async 
 			),
 		).toEqual([]);
 		const tracks = await page
-			.locator(".catalog-grid")
+			.locator(".idx-grid")
 			.first()
 			.evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(" ").length);
-		expect(tracks).toBe(width === 390 ? 2 : 4);
+		expect(tracks).toBe(width === 390 ? 1 : 3);
 	}
 });

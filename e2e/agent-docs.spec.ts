@@ -70,6 +70,10 @@ test("the agent index covers every page and the full document follows index orde
 test("Markdown twins preserve source content and the HTML locale", async ({ page, request }) => {
 	const forNode = await request.get("/components/Node.md");
 	expect(await forNode.text()).toContain("Node is without an OpenUI definition");
+	const componentsEn = await request.get("/components.md");
+	expect(await componentsEn.text()).toContain("## Actions (5)");
+	const componentsAr = await request.get("/components.md?locale=ar");
+	expect(await componentsAr.text()).toContain("## الإجراءات (٥)");
 	const colour = await request.get("/foundations/colour.md");
 	expect(await colour.text()).toContain("| `--ts-canvas` | `#f3f3f3` | `#161616` |");
 	const setup = await request.get("/get-started.md");

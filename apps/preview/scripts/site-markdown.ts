@@ -146,6 +146,10 @@ function routePages(locale: Locale): RoutePages {
 	const groupIds = Object.keys(catalogGroups) as (keyof typeof catalogGroups)[];
 	const totalComponents = Object.values(catalogGroups).flat().length;
 	const openUICount = openUIComponents.size;
+	const countNumbers = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
+	const catalogSummary = design.catalogCount
+		.replace("{total}", countNumbers.format(totalComponents))
+		.replace("{openui}", countNumbers.format(openUICount));
 
 	return {
 		"/": [
@@ -214,9 +218,10 @@ function routePages(locale: Locale): RoutePages {
 				copy.nav.components,
 				componentsLead,
 				blocks(
+					catalogSummary,
 					...(Object.keys(catalogGroups) as (keyof typeof catalogGroups)[]).map((group) =>
 						blocks(
-							heading(2, design.groups[group]),
+							heading(2, `${design.groups[group]} (${countNumbers.format(catalogGroups[group].length)})`),
 							design.groupLeads[group],
 							catalogGroups[group].map(componentItem).join("\n"),
 						),

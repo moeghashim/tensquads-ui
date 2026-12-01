@@ -1,19 +1,21 @@
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { Input, SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@tensquads/ui/react";
-import { useEffect, useState } from "react";
-import { catalogGroups, openUIComponents, reactOnlyComponents } from "../catalog";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
+import { useState } from "react";
+import { type ComponentName, catalogGroups, openUIComponents } from "../catalog";
 import { CatalogPreview } from "../components/catalog-preview";
-import { llmsUrl } from "../components/design-reference";
 import { siteCopy } from "../copy";
 import { getPreviewState } from "../state";
+import "../styles/components-index.css";
 
 export const Route = createFileRoute("/components/")({ component: ComponentsPage });
 
 type Category = keyof typeof catalogGroups;
+type GroupTab = "all" | Category;
 type Filter = "all" | "openui" | "react";
 
 const categories = Object.keys(catalogGroups) as Category[];
-const componentTotal = openUIComponents.size + reactOnlyComponents.length;
+const componentTotal = categories.reduce((sum, id) => sum + catalogGroups[id].length, 0);
 
 function ComponentsPage() {
 	const search = useRouterState({ select: (state) => state.location.search });
@@ -21,113 +23,153 @@ function ComponentsPage() {
 	const copy = siteCopy[locale].designSystem;
 	const [query, setQuery] = useState("");
 	const [filter, setFilter] = useState<Filter>("all");
-	const [currentCategory, setCurrentCategory] = useState<Category>("actions");
+	const [activeGroup, setActiveGroup] = useState<GroupTab>("all");
 
+	const formatCount = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
 	const term = query.trim().toLocaleLowerCase(locale);
-	const visibleCategories = categories.flatMap((id) => {
+
+	const groupsWithItems = categories.map((id) => {
 		const names = catalogGroups[id].filter((name) => {
 			const openUI = openUIComponents.has(name);
 			if ((filter === "openui" && !openUI) || (filter === "react" && openUI)) return false;
 			return `${name} ${copy.componentLeads[name]}`.toLocaleLowerCase(locale).includes(term);
 		});
-		return names.length ? [{ id, names }] : [];
+		return { id, names };
 	});
 
-	const categoryIds = visibleCategories.map(({ id }) => id).join(" ");
-	useEffect(() => {
-		const headings = categoryIds.split(" ").flatMap((id) => document.getElementById(id) ?? []);
-		const fromEnd = [...headings].reverse();
-		const update = () => {
-			const atEnd =
-				window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
-			const visible = atEnd
-				? fromEnd[0]
-				: (fromEnd.find((heading) => heading.getBoundingClientRect().top < 120) ?? headings[0]);
-			if (visible) setCurrentCategory(visible.id as Category);
-		};
-		update();
-		window.addEventListener("scroll", update, { passive: true });
-		window.addEventListener("resize", update);
-		return () => {
-			window.removeEventListener("scroll", update);
-			window.removeEventListener("resize", update);
-		};
-	}, [categoryIds]);
+	const visibleCategories = groupsWithItems.filter(({ names }) => names.length > 0);
+	const filteredTotal = groupsWithItems.reduce((sum, { names }) => sum + names.length, 0);
+
+	const renderSection = (id: Category, names: readonly ComponentName[]) => (
+		<section className="idx-section" id={`group-${id}`} key={id} aria-labelledby={`category-${id}`}>
+			<header className="idx-section__head">
+				<div className="idx-section__title">
+					<h2 id={`category-${id}`}>{copy.groups[id]}</h2>
+					<span className="idx-tab__count">{formatCount.format(names.length)}</span>
+				</div>
+				<p>{copy.groupLeads[id]}</p>
+			</header>
+			<div className="idx-grid">
+				{names.map((name) => {
+					const openUI = openUIComponents.has(name);
+					return (
+						<Link
+							className="idx-card component-card"
+							to="/components/$name"
+							params={{ name }}
+							search={search}
+							key={name}
+						>
+							<div className="idx-card__head">
+								<div className="idx-card__title-row">
+									<strong lang="en" dir="ltr">
+										{name}
+									</strong>
+									{openUI && (
+										<span className="idx-card__pill" lang="en" dir="ltr">
+											OpenUI
+										</span>
+									)}
+								</div>
+								<p>{copy.componentLeads[name]}</p>
+							</div>
+							<CatalogPreview name={name} locale={locale} direction={direction} />
+						</Link>
+					);
+				})}
+			</div>
+		</section>
+	);
 
 	return (
-		<main id="main" className="design-wrap catalog">
-			<aside className="catalog-rail">
-				<h1>{siteCopy[locale].nav.components}</h1>
-				<p>
-					{copy.catalogCount
-						.replace("{total}", String(componentTotal))
-						.replace("{openui}", String(openUIComponents.size))}
-				</p>
-				<Input
-					type="search"
-					aria-label={copy.filter}
-					placeholder={copy.filter}
-					value={query}
-					onChange={(event) => setQuery(event.currentTarget.value)}
-				/>
-				<nav aria-label={copy.categories}>
-					{visibleCategories.map(({ id, names }) => (
-						<a key={id} href={`#${id}`} aria-current={currentCategory === id ? "location" : undefined}>
-							{copy.groups[id]} <span>{names.length}</span>
-						</a>
+		<main id="main" className="design-wrap idx-page">
+			<header className="idx-hero">
+				<div className="idx-hero__copy">
+					<h1>{siteCopy[locale].nav.components}</h1>
+					<p>
+						{copy.catalogCount
+							.replace("{total}", formatCount.format(componentTotal))
+							.replace("{openui}", formatCount.format(openUIComponents.size))}
+					</p>
+				</div>
+				<div className="idx-hero__controls">
+					<div className="idx-search">
+						<svg aria-hidden="true" viewBox="0 0 24 24">
+							<circle cx="10.8" cy="10.8" r="6.8" />
+							<path d="m16 16 5 5" />
+						</svg>
+						<Input
+							type="search"
+							aria-label={copy.filter}
+							placeholder={copy.filter}
+							value={query}
+							onChange={(event) => setQuery(event.currentTarget.value)}
+						/>
+					</div>
+					<SegmentedControl
+						className="idx-type-seg"
+						aria-label={copy.filterTypes}
+						value={filter}
+						onValueChange={(value) => {
+							if (value === "all" || value === "openui" || value === "react") setFilter(value);
+						}}
+					>
+						<SegmentedControlIndicator />
+						<SegmentedControlItem value="all">{copy.filterAll}</SegmentedControlItem>
+						<SegmentedControlItem value="openui" dir="ltr">
+							OpenUI
+						</SegmentedControlItem>
+						<SegmentedControlItem value="react">{copy.filterReact}</SegmentedControlItem>
+					</SegmentedControl>
+				</div>
+			</header>
+
+			<Tabs
+				className="idx-tabs-root"
+				value={activeGroup}
+				onValueChange={(value) => {
+					if (value === "all" || categories.includes(value as Category)) {
+						setActiveGroup(value as GroupTab);
+					}
+				}}
+			>
+				<TabsList className="idx-tabs" aria-label={copy.categories}>
+					<TabsTab className="idx-tab" value="all">
+						<span>{copy.filterAll}</span>
+						<span className="idx-tab__count">{formatCount.format(filteredTotal)}</span>
+					</TabsTab>
+					{groupsWithItems.map(({ id, names }) => (
+						<TabsTab className="idx-tab" key={id} value={id}>
+							<span>{copy.groups[id]}</span>
+							<span className="idx-tab__count">{formatCount.format(names.length)}</span>
+						</TabsTab>
 					))}
-				</nav>
-				<SegmentedControl
-					aria-label={copy.filterTypes}
-					value={filter}
-					onValueChange={(value) => {
-						if (value === "all" || value === "openui" || value === "react") setFilter(value);
-					}}
-				>
-					<SegmentedControlIndicator />
-					<SegmentedControlItem value="all">{copy.filterAll}</SegmentedControlItem>
-					<SegmentedControlItem value="openui">OpenUI</SegmentedControlItem>
-					<SegmentedControlItem value="react">{copy.filterReact}</SegmentedControlItem>
-				</SegmentedControl>
-				<a className="reference-resource" href={llmsUrl}>
-					llms.txt
-				</a>
-			</aside>
-			<div className="catalog-body">
-				{visibleCategories.length === 0 && <p role="status">{copy.noMatches}</p>}
-				{visibleCategories.map(({ id, names }) => (
-					<section className="catalog-section" id={id} key={id} aria-labelledby={`category-${id}`}>
-						<header className="catalog-section__head">
-							<h2 id={`category-${id}`}>{copy.groups[id]}</h2>
-							<p>{copy.groupLeads[id]}</p>
-						</header>
-						<div className="catalog-grid">
-							{names.map((name) => {
-								const openUI = openUIComponents.has(name);
-								return (
-									<Link
-										className="component-card"
-										to="/components/$name"
-										params={{ name }}
-										search={search}
-										key={name}
-									>
-										<CatalogPreview name={name} locale={locale} direction={direction} />
-										<div className="component-card__meta">
-											<strong lang="en">{name}</strong>
-											<p>{copy.componentLeads[name]}</p>
-										</div>
-										<div className="component-card__tags" lang="en">
-											<span data-openui={openUI}>{openUI ? "OpenUI" : "React"}</span>
-											<span>RTL</span>
-										</div>
-									</Link>
-								);
-							})}
+				</TabsList>
+
+				<TabsPanel className="idx-panel" value="all">
+					{visibleCategories.length === 0 ? (
+						<p className="idx-empty" role="status">
+							{copy.noMatches}
+						</p>
+					) : (
+						<div className="idx-sections">
+							{visibleCategories.map(({ id, names }) => renderSection(id, names))}
 						</div>
-					</section>
+					)}
+				</TabsPanel>
+
+				{groupsWithItems.map(({ id, names }) => (
+					<TabsPanel className="idx-panel" key={id} value={id}>
+						{names.length === 0 ? (
+							<p className="idx-empty" role="status">
+								{copy.noMatches}
+							</p>
+						) : (
+							<div className="idx-sections">{renderSection(id, names)}</div>
+						)}
+					</TabsPanel>
 				))}
-			</div>
+			</Tabs>
 		</main>
 	);
 }

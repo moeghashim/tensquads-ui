@@ -58,6 +58,7 @@ export function CatalogPreview({
 		const content = specimen.current;
 		if (!frame || !content) return;
 		const scaleToStage = () => {
+			if (!content.offsetWidth || !content.offsetHeight) return;
 			const scale = Math.min(
 				1,
 				(frame.clientWidth - 24) / content.offsetWidth,
