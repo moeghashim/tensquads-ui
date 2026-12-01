@@ -266,7 +266,10 @@ for (const locale of ["en", "ar"] as const) {
 				).toBeVisible();
 				await expect(fixtureRegion.getByText("ApprovalDecision")).toHaveCount(0);
 				await expect(
-					fixtureRegion.getByRole("button", { name: locale === "en" ? "Approve" : "موافقة" }),
+					fixtureRegion.getByRole("button", { name: locale === "en" ? "Allow once" : "السماح مرة واحدة" }),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("button", { name: locale === "en" ? "Always allow" : "السماح دائمًا" }),
 				).toBeVisible();
 			} else if (["BarChart", "Bars", "Distribution"].includes(component.name)) {
 				const slot = component.name === "BarChart" ? "bar-chart" : component.name.toLowerCase();
@@ -285,6 +288,87 @@ for (const locale of ["en", "ar"] as const) {
 				await expect(
 					fixtureRegion.getByRole("button", {
 						name: locale === "en" ? /Ask Petra.*4 waiting/ : /اسأل بيترا.*٤ بانتظارك/,
+					}),
+				).toBeVisible();
+			} else if (component.name === "Avatar") {
+				await expect(
+					fixtureRegion.getByRole("img", {
+						name: locale === "en" ? "Petra, Running skill" : "بترا، قيد العمل",
+					}),
+				).toBeVisible();
+				await expect(fixtureRegion.locator(".ts-avatar__presence")).toHaveAttribute("data-presence", "online");
+			} else if (component.name === "AvatarStack") {
+				await expect(fixtureRegion.locator('[data-slot="avatar-stack"]')).toBeVisible();
+				await expect(fixtureRegion.locator('[data-slot="avatar"]')).toHaveCount(3);
+				await expect(fixtureRegion.locator(".ts-avatar__presence")).toHaveCount(3);
+				await expect(fixtureRegion.locator('[data-slot="avatar-stack-overflow"]')).toContainText(
+					locale === "en" ? "+2" : "+٢",
+				);
+			} else if (component.name === "Progress") {
+				await expect(
+					fixtureRegion.getByRole("progressbar", {
+						name: locale === "en" ? "Prepare express dispatch" : "تجهيز الشحن السريع",
+					}),
+				).toHaveAttribute("aria-valuenow", "60");
+			} else if (component.name === "RunWaterfall") {
+				await expect(
+					fixtureRegion.getByRole("treegrid", {
+						name:
+							locale === "en" ? "Research the Riyadh home-goods market" : "بحث سوق الأدوات المنزلية في الرياض",
+					}),
+				).toBeVisible();
+			} else if (component.name === "Timeline") {
+				await expect(
+					fixtureRegion.getByRole("list", {
+						name: locale === "en" ? "Run timeline" : "الخط الزمني للمهمة",
+					}),
+				).toBeVisible();
+				await expect(fixtureRegion.getByRole("listitem")).toHaveCount(3);
+			} else if (component.name === "AgentRun") {
+				await expect(
+					fixtureRegion.getByRole("article", {
+						name:
+							locale === "en"
+								? "Draft dispatch confirmation — Kyoto, Done"
+								: "إعداد رسالة تأكيد الشحن — كيوتو، تم",
+					}),
+				).toBeVisible();
+				await expect(fixtureRegion.getByRole("button", { name: locale === "en" ? "Ship" : "إرسال" })).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("button", { name: locale === "en" ? "View draft" : "عرض المسودة" }),
+				).toBeVisible();
+			} else if (component.name === "Citation") {
+				await expect(
+					fixtureRegion.getByRole("button", { name: locale === "en" ? "Source 1" : "المصدر ١" }),
+				).toBeVisible();
+			} else if (component.name === "CodeBlock") {
+				await expect(fixtureRegion.getByText("verify-webhook.ts")).toBeVisible();
+				await expect(fixtureRegion.getByRole("button", { name: locale === "en" ? "Copy" : "نسخ" })).toBeVisible();
+			} else if (component.name === "CopyButton") {
+				await expect(fixtureRegion.getByRole("button", { name: locale === "en" ? "Copy" : "نسخ" })).toBeVisible();
+			} else if (component.name === "CopyField") {
+				await expect(
+					fixtureRegion.getByRole("textbox", { name: locale === "en" ? "Webhook URL" : "رابط الويبهوك" }),
+				).toHaveValue("https://api.tensquads.com/v1/webhooks/orders");
+			} else if (component.name === "SplitButton") {
+				await expect(
+					fixtureRegion.getByRole("button", { name: locale === "en" ? "Export" : "تصدير", exact: true }),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("button", {
+						name: locale === "en" ? "More export options" : "خيارات تصدير إضافية",
+					}),
+				).toBeVisible();
+			} else if (component.name === "Suggestions") {
+				await expect(
+					fixtureRegion.getByRole("button", {
+						name: locale === "en" ? "Draft the carrier claim" : "إعداد مطالبة الشحن",
+					}),
+				).toBeVisible();
+			} else if (component.name === "StarterCards") {
+				await expect(
+					fixtureRegion.getByRole("button", {
+						name: locale === "en" ? /Review this week's revenue/ : /مراجعة إيرادات الأسبوع/,
 					}),
 				).toBeVisible();
 			} else {

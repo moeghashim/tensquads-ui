@@ -7,7 +7,7 @@ priority: high
 files: ["templates/**", "apps/preview/**", "e2e/**", "DESIGN.md", "llms.txt"]
 ---
 
-Starts after task 003. Built only from the library.
+Moe approved the comps on 2026-12-01 (`apps/preview/.impeccable/mocks/team-board/`). Decisions: on phones the run timeline opens as a bottom sheet when a run is tapped; AvatarStack shows a presence dot on every avatar. Starts after task 003. Built only from the library.
 
 ## Acceptance criteria
 - [ ] `templates/team-board/`: the thread, the members with presence, AgentRuns in messages, and the live work pane, from sample data. The template takes plain data and emits actions; it knows nothing about a server.

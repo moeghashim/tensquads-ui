@@ -1,5 +1,16 @@
 export const catalogGroups = {
-	actions: ["Button", "Menu", "Tooltip", "Chip", "SegmentedControl"],
+	actions: [
+		"Button",
+		"Chip",
+		"CodeBlock",
+		"CopyButton",
+		"CopyField",
+		"InlineEdit",
+		"Menu",
+		"SegmentedControl",
+		"SplitButton",
+		"Tooltip",
+	],
 	forms: [
 		"Autocomplete",
 		"Checkbox",
@@ -21,9 +32,25 @@ export const catalogGroups = {
 		"TimeInput",
 		"TokenInput",
 	],
-	feedback: ["AlertDialog", "Badge", "Dialog", "Drawer", "EmptyState", "HoverCard", "Popover"],
-	data: ["StatTile", "BarChart", "Bars", "Distribution", "DataTable", "Card"],
-	chat: ["Chat", "ChatReply", "ChatLauncher", "ApprovalCard", "OwnerMessageView", "Squadmate"],
+	feedback: ["AlertDialog", "Badge", "Dialog", "Drawer", "EmptyState", "HoverCard", "Popover", "Progress", "Toast"],
+	data: ["StatTile", "BarChart", "Bars", "Distribution", "DataTable", "Card", "Timeline"],
+	chat: [
+		"AgentRun",
+		"ApprovalCard",
+		"Avatar",
+		"AvatarStack",
+		"BranchSwitcher",
+		"Chat",
+		"ChatLauncher",
+		"ChatReply",
+		"Citation",
+		"Feedback",
+		"OwnerMessageView",
+		"RunWaterfall",
+		"Squadmate",
+		"StarterCards",
+		"Suggestions",
+	],
 	app: [
 		"Accordion",
 		"Breadcrumbs",
@@ -40,6 +67,27 @@ export const catalogGroups = {
 } as const;
 
 export type ComponentName = (typeof catalogGroups)[keyof typeof catalogGroups][number];
+
+export const reactOnlyComponents = [
+	"BranchSwitcher",
+	"Canvas",
+	"Chat",
+	"ChatReply",
+	"CommandPalette",
+	"Feedback",
+	"InlineEdit",
+	"Inspector",
+	"MiniMap",
+	"Node",
+	"OtpInput",
+	"OwnerMessageView",
+	"Palette",
+	"PasswordInput",
+	"Sidebar",
+	"ThemeToggle",
+	"Toast",
+	"Toolbar",
+] as const satisfies readonly ComponentName[];
 
 export function componentDocumentName(name: string) {
 	return name === "OwnerMessageView" ? "OwnerMessage" : name;

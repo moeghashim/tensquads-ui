@@ -35,6 +35,13 @@ export async function capturePreviewScreenshots(
 	const original = page.viewportSize();
 	for (const width of widths) {
 		await page.setViewportSize({ width, height: 900 });
+		await expect
+			.poll(() =>
+				page
+					.locator(".component-card__specimen")
+					.evaluateAll((elements) => elements.every((element) => element.getAttribute("data-scaled") === "true")),
+			)
+			.toBe(true);
 		const screenshot = await page.screenshot({ animations: "disabled", caret: "hide", fullPage: true });
 		const filename = `${name}-${width}.png`;
 		await writeFile(join(screenshotDirectory, filename), screenshot);

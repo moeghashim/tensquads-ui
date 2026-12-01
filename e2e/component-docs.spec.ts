@@ -9,6 +9,9 @@ const registryOrder = [
 	"OwnerMessageView",
 	"Chat",
 	"ChatReply",
+	"Feedback",
+	"BranchSwitcher",
+	"InlineEdit",
 	"Sidebar",
 	"ThemeToggle",
 	"Toolbar",
@@ -18,11 +21,12 @@ const registryOrder = [
 	"Palette",
 	"Inspector",
 	"MiniMap",
+	"Toast",
 ];
 
 test("component index lists every documented component", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components");
-	const names = await page.locator(".component-card__meta strong").allTextContents();
+	const names = await page.locator(".idx-card__head strong").allTextContents();
 	expect(names.sort()).toEqual([...registryOrder].sort());
 });
 
@@ -42,16 +46,23 @@ for (const locale of ["en", "ar"] as const) {
 					"Accordion",
 					"AlertDialog",
 					"Autocomplete",
+					"BranchSwitcher",
 					"Breadcrumbs",
 					"Chat",
 					"ChatReply",
 					"Checkbox",
+					"Citation",
+					"CodeBlock",
 					"Combobox",
+					"CopyButton",
+					"CopyField",
 					"DateRangePicker",
 					"Drawer",
+					"Feedback",
 					"Field",
 					"FileInput",
 					"HoverCard",
+					"InlineEdit",
 					"Input",
 					"Menu",
 					"Node",
@@ -62,8 +73,12 @@ for (const locale of ["en", "ar"] as const) {
 					"Popover",
 					"Radio",
 					"Rating",
+					"RunWaterfall",
 					"Select",
 					"Slider",
+					"SplitButton",
+					"StarterCards",
+					"Suggestions",
 					"Tabs",
 					"Textarea",
 					"ThemeToggle",
@@ -95,13 +110,18 @@ for (const locale of ["en", "ar"] as const) {
 			if (name === "Chat") {
 				await expect(page.getByText(/hosts replies and inline OpenUI content/)).toBeVisible();
 			} else if (
+				name === "Feedback" ||
+				name === "BranchSwitcher" ||
+				name === "InlineEdit" ||
 				name === "Node" ||
 				name === "Canvas" ||
 				name === "Palette" ||
 				name === "Inspector" ||
 				name === "MiniMap"
 			) {
-				await expect(page.getByText(/without an OpenUI definition/i)).toBeVisible();
+				await expect(page.getByText(/without an OpenUI definition/i).first()).toBeVisible();
+			} else if (name === "Toast") {
+				await expect(page.getByText(/has no OpenUI definition/i).first()).toBeVisible();
 			} else if (name === "OtpInput" || name === "PasswordInput") {
 				await expect(page.locator(".fixture-source")).toHaveCount(0);
 			} else if (name !== "Sidebar") {

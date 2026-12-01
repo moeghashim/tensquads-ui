@@ -7,7 +7,7 @@ priority: high
 files: ["packages/ui/src/react/**", "packages/ui/src/styles/**", "packages/ui/src/openui/**", "packages/ui/src/index.ts", "apps/preview/**", "e2e/**", "llms.txt"]
 ---
 
-Starts after task 002.
+Moe approved the comps on 2026-12-01 (`apps/preview/.impeccable/mocks/team-board/`). Decisions: on phones the run timeline opens as a bottom sheet when a run is tapped; AvatarStack shows a presence dot on every avatar. Starts after task 002.
 
 ## Acceptance criteria
 - [ ] AgentRun shows an agent's steps, elapsed time and state (working, paused, done, failed), with an optional action. Steps tick off with the drawn-mark recipe.

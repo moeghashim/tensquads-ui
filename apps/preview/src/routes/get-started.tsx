@@ -1,7 +1,5 @@
 import { createFileRoute, useRouterState } from "@tanstack/react-router";
-import { Button } from "@tensquads/ui/react";
-import { useState } from "react";
-import { Icon } from "../../../../packages/ui/src/icons/Icon";
+import { CopyButton } from "@tensquads/ui/react";
 import { siteCopy } from "../copy";
 import {
 	installExample,
@@ -128,45 +126,16 @@ function CopyableCode({
 	copy: PageCopy;
 	language?: string;
 }) {
-	const [copied, setCopied] = useState(false);
-	const [failed, setFailed] = useState(false);
-	const copyCode = async () => {
-		try {
-			await navigator.clipboard.writeText(code);
-			setFailed(false);
-			setCopied(true);
-		} catch {
-			setCopied(false);
-			setFailed(true);
-		}
-	};
-
-	const before = copied ? "" : undefined;
-	const after = copied ? undefined : "";
-
 	return (
 		<div className="get-started-code">
 			<div className="get-started-code__header">
 				<span>{label}</span>
-				<Button
+				<CopyButton
+					value={code}
 					variant="ghost"
 					size="sm"
-					aria-label={copied ? copy.copied : copy.copy}
-					onClick={() => void copyCode()}
-				>
-					<span className="ts-motion-swap ts-motion-swap--icon" aria-hidden="true">
-						<span data-ts-off={before}>
-							<Icon name="copy" size={14} />
-						</span>
-						<span data-ts-off={after}>
-							<Icon name="check" size={14} />
-						</span>
-					</span>
-					<span className="ts-motion-swap" aria-hidden="true">
-						<span data-ts-off={before}>{copy.copy}</span>
-						<span data-ts-off={after}>{copy.copied}</span>
-					</span>
-				</Button>
+					labels={{ copy: copy.copy, copied: copy.copied, failed: copy.copyFailed }}
+				/>
 			</div>
 			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to scroll long code samples. */}
 			<section aria-label={label} className="get-started-code__scroll" dir="ltr" tabIndex={0}>
@@ -174,9 +143,6 @@ function CopyableCode({
 					<code className={language ? `language-${language}` : undefined}>{code}</code>
 				</pre>
 			</section>
-			<span className="get-started-code__status" role="status">
-				{failed ? copy.copyFailed : copied ? copy.copied : ""}
-			</span>
 		</div>
 	);
 }

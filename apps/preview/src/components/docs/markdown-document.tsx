@@ -27,8 +27,8 @@ function tableCells(line: string) {
 	return line
 		.trim()
 		.slice(1, -1)
-		.split("|")
-		.map((cell) => cell.trim());
+		.split(/(?<!\\)\|/)
+		.map((cell) => cell.trim().replaceAll("\\|", "|"));
 }
 
 function parseMarkdown(markdown: string): MarkdownBlock[] {

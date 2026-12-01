@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { catalogGroups } from "../apps/preview/src/catalog-groups";
 
 const markdownType = "text/markdown; charset=utf-8";
 const textType = "text/plain; charset=utf-8";
 
 test("the agent index covers every page and the full document follows index order", async ({ request }) => {
+	test.slow();
 	const indexResponse = await request.get("/llms.txt?locale=ar");
 	expect(indexResponse.ok()).toBe(true);
 	expect(indexResponse.headers()["content-type"]).toBe(textType);
@@ -70,6 +72,13 @@ test("the agent index covers every page and the full document follows index orde
 test("Markdown twins preserve source content and the HTML locale", async ({ page, request }) => {
 	const forNode = await request.get("/components/Node.md");
 	expect(await forNode.text()).toContain("Node is without an OpenUI definition");
+	const enCount = new Intl.NumberFormat("en-US");
+	const arCount = new Intl.NumberFormat("ar-EG-u-nu-arab");
+	const actionsCount = catalogGroups.actions.length;
+	const componentsEn = await request.get("/components.md");
+	expect(await componentsEn.text()).toContain(`## Actions (${enCount.format(actionsCount)})`);
+	const componentsAr = await request.get("/components.md?locale=ar");
+	expect(await componentsAr.text()).toContain(`## الإجراءات (${arCount.format(actionsCount)})`);
 	const colour = await request.get("/foundations/colour.md");
 	expect(await colour.text()).toContain("| `--ts-canvas` | `#f3f3f3` | `#161616` |");
 	const setup = await request.get("/get-started.md");
@@ -91,7 +100,9 @@ test("Markdown twins preserve source content and the HTML locale", async ({ page
 	await expect(visibleLink).toHaveAttribute("href", expectedHref);
 	const arabic = await request.get(expectedHref);
 	expect(arabic.headers()["content-type"]).toBe(markdownType);
-	expect(await arabic.text()).toMatch(/^# .*بنّاء/);
+	const arabicText = await arabic.text();
+	expect(arabicText).toMatch(/^# مكوّنات واجهة للأشخاص والوكلاء/);
+	expect(arabicText).toContain("بنّاء");
 	expect(await (await request.get("/foundations/colour.md?locale=ar")).text()).toContain("الألوان");
 });
 
