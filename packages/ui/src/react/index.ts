@@ -201,6 +201,8 @@ export type { CopyButtonLabels, CopyButtonProps } from "./CopyButton/CopyButton.
 export { CopyButton } from "./CopyButton/CopyButton.js";
 export type { CopyFieldProps } from "./CopyField/CopyField.js";
 export { CopyField } from "./CopyField/CopyField.js";
+export type { CurrencyInputProps } from "./CurrencyInput/CurrencyInput.js";
+export { CurrencyInput } from "./CurrencyInput/CurrencyInput.js";
 export type { DataTableColumn, DataTableProps, DataTableRow } from "./DataTable/DataTable.js";
 export { DataTable, EntityCell, PersonCell, StackCell, StatusCell } from "./DataTable/DataTable.js";
 export type { DateRange, DateRangePickerProps, DateRangePreset } from "./DateRangePicker/DateRangePicker.js";
@@ -403,6 +405,8 @@ export type { PageHeaderProps } from "./PageHeader/PageHeader.js";
 export { PageHeader } from "./PageHeader/PageHeader.js";
 export type { PaletteInsertDetails, PaletteItem, PaletteProps, PaletteSection } from "./Palette/Palette.js";
 export { DEFAULT_PALETTE_SECTIONS, Palette } from "./Palette/Palette.js";
+export type { PhoneCountry, PhoneInputChangeDetails, PhoneInputProps } from "./PhoneInput/PhoneInput.js";
+export { formatSaudiPhone, isValidSaudiMobile, PhoneInput, toSaudiE164 } from "./PhoneInput/PhoneInput.js";
 export type {
 	PasswordInputControlProps,
 	PasswordInputProps,
@@ -439,6 +443,8 @@ export type { RadioGroupProps, RadioIndicatorProps, RadioProps } from "./Radio/R
 export { createRadioGroupController, Radio, RadioGroup, RadioIndicator } from "./Radio/Radio.js";
 export type { RatingItemProps, RatingProps } from "./Rating/Rating.js";
 export { createRatingController, Rating, RatingItem } from "./Rating/Rating.js";
+export type { RollingNumberProps } from "./RollingNumber/RollingNumber.js";
+export { RollingNumber } from "./RollingNumber/RollingNumber.js";
 export type {
 	SegmentedControlIndicatorProps,
 	SegmentedControlItemProps,
@@ -535,6 +541,8 @@ export type { StarterCardIconName, StarterCardItem, StarterCardsProps } from "./
 export { StarterCards } from "./StarterCards/StarterCards.js";
 export type { StatTileDelta, StatTileProps } from "./StatTile/StatTile.js";
 export { StatTile } from "./StatTile/StatTile.js";
+export type { StatusIconProps, WorkflowStatus } from "./StatusIcon/StatusIcon.js";
+export { StatusIcon, statusIconLabel, WORKFLOW_STATUSES } from "./StatusIcon/StatusIcon.js";
 export type { SuggestionItem, SuggestionsProps } from "./Suggestions/Suggestions.js";
 export { Suggestions } from "./Suggestions/Suggestions.js";
 export type { SwitchProps, SwitchThumbProps } from "./Switch/Switch.js";
