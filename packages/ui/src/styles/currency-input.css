@@ -1,0 +1,83 @@
+@layer tensquads {
+	.ts-currency-input-root {
+		display: block;
+		min-inline-size: 0;
+	}
+
+	.ts-currency-input {
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		gap: var(--ts-space-2);
+		inline-size: 100%;
+		min-inline-size: 0;
+		block-size: var(--ts-control-lg);
+		padding-inline: var(--ts-space-3);
+		border: 1px solid transparent;
+		border-radius: var(--ts-radius-md);
+		background: var(--ts-input-bg);
+		transition: border-color var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+
+	.ts-currency-input__unit {
+		flex: 0 0 auto;
+		color: var(--ts-text-secondary);
+		font-family: var(--ts-text-xs-font-family);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.ts-currency-input__control {
+		flex: 1 1 auto;
+		min-inline-size: 0;
+		border: 0;
+		padding: 0;
+		background: transparent;
+		color: var(--ts-text-emphasis);
+		font-family: var(--ts-input-text-font-family);
+		font-size: var(--ts-input-text-font-size);
+		line-height: var(--ts-input-text-line-height);
+		font-weight: 500;
+		letter-spacing: var(--ts-input-text-letter-spacing);
+		font-variant-numeric: tabular-nums;
+		outline: none;
+		text-align: start;
+	}
+
+	.ts-currency-input__control::placeholder {
+		color: var(--ts-text-tertiary);
+		opacity: 1;
+	}
+
+	.ts-currency-input:has(.ts-currency-input__control:focus-visible) {
+		border-color: var(--ts-input-border-focus);
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+
+	.ts-currency-input:is([data-invalid], :has([aria-invalid="true"]), :has([data-invalid])) {
+		border-color: var(--ts-input-border-invalid);
+	}
+
+	.ts-currency-input:is([data-disabled], :has(:disabled)) {
+		background: var(--ts-alpha-05);
+		color: var(--ts-text-disabled);
+		cursor: not-allowed;
+	}
+
+	.ts-currency-input:is([data-disabled], :has(:disabled)) .ts-currency-input__unit {
+		color: var(--ts-text-secondary);
+		cursor: not-allowed;
+	}
+
+	.ts-currency-input:is([data-disabled], :has(:disabled)) .ts-currency-input__control {
+		color: var(--ts-text-disabled);
+		cursor: not-allowed;
+	}
+
+	.ts-currency-input:is([data-readonly], :has(:read-only)) .ts-currency-input__control {
+		color: var(--ts-text-secondary);
+	}
+}

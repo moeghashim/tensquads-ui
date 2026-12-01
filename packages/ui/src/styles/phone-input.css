@@ -1,0 +1,93 @@
+@layer tensquads {
+	[data-slot="input-group"].ts-phone-input {
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		gap: var(--ts-space-2);
+		inline-size: 100%;
+		min-inline-size: 0;
+		block-size: var(--ts-control-lg);
+		padding-inline-start: var(--ts-space-2);
+		padding-inline-end: var(--ts-space-3);
+		border: 1px solid transparent;
+		border-radius: var(--ts-radius-md);
+		background: var(--ts-input-bg);
+		transition: border-color var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+
+	.ts-phone-input__code {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--ts-space-1);
+		flex: 0 0 auto;
+		padding-block: var(--ts-space-0-5);
+		padding-inline: var(--ts-space-2);
+		border: 1px solid var(--ts-border-subtle);
+		border-radius: var(--ts-radius-xs);
+		background: var(--ts-surface);
+		color: var(--ts-text-emphasis);
+		font-family: var(--ts-text-xs-font-family);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.ts-phone-input__iso {
+		color: var(--ts-text-secondary);
+		font-weight: 500;
+	}
+
+	.ts-phone-input__control {
+		flex: 1 1 auto;
+		min-inline-size: 0;
+		border: 0;
+		padding: 0;
+		background: transparent;
+		color: var(--ts-text-emphasis);
+		font-family: var(--ts-input-text-font-family);
+		font-size: var(--ts-input-text-font-size);
+		line-height: var(--ts-input-text-line-height);
+		font-weight: 500;
+		letter-spacing: var(--ts-input-text-letter-spacing);
+		font-variant-numeric: tabular-nums;
+		outline: none;
+		text-align: start;
+	}
+
+	.ts-phone-input__control::placeholder {
+		color: var(--ts-text-tertiary);
+		opacity: 1;
+	}
+
+	[data-slot="input-group"].ts-phone-input:has(.ts-phone-input__control:focus-visible) {
+		border-color: var(--ts-input-border-focus);
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+
+	[data-slot="input-group"].ts-phone-input:is([data-invalid], :has([aria-invalid="true"]), :has([data-invalid])) {
+		border-color: var(--ts-input-border-invalid);
+	}
+
+	[data-slot="input-group"].ts-phone-input:is([data-disabled], :has(:disabled)) {
+		background: var(--ts-alpha-05);
+		cursor: not-allowed;
+	}
+
+	[data-slot="input-group"].ts-phone-input:is([data-disabled], :has(:disabled)) .ts-phone-input__code,
+	[data-slot="input-group"].ts-phone-input:is([data-disabled], :has(:disabled)) .ts-phone-input__iso {
+		color: var(--ts-text-secondary);
+		cursor: not-allowed;
+	}
+
+	[data-slot="input-group"].ts-phone-input:is([data-disabled], :has(:disabled)) .ts-phone-input__control {
+		color: var(--ts-text-disabled);
+		cursor: not-allowed;
+	}
+
+	[data-slot="input-group"].ts-phone-input:is([data-readonly], :has(:read-only)) .ts-phone-input__control {
+		color: var(--ts-text-secondary);
+	}
+}
