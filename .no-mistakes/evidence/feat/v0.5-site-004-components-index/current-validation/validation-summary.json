@@ -1,0 +1,14 @@
+{
+  "baseline": "Supplied npm ci && npm run verify exited 1; previously ignored finding, not rerun in this targeted phase.",
+  "first_browser_run": {
+    "exit": 1,
+    "cause": "Temporary driver used an ambiguous H1 locator on ChatReply documentation; corrected to exact component heading. All other selected checks passed."
+  },
+  "recheck": {
+    "exit": 0,
+    "navigation": "All 36 catalog cards clicked and component headings verified",
+    "filters": "Empty selected group, zero count, recovery, mixed case/whitespace search and localized description search in en/ar"
+  },
+  "layout": "1440 and 390 px, en/ar, light/dark, axe and specimen containment passed; eight screenshots retained",
+  "cleanup": "Temporary driver and config removed; generated preview dist and .wrangler removed; dependency directories retained; test-managed browser and server stopped."
+}

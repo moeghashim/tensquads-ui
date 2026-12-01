@@ -1,0 +1,59 @@
+[WebServer] (node:12531) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Running 12 tests using 1 worker
+
+(node:12726) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 e2e/phase-components.spec.ts:8:2 › phase layout accessibility and specimen containment en light (5.6s)
+  ✓   2 e2e/phase-components.spec.ts:8:2 › phase layout accessibility and specimen containment en dark (6.3s)
+  ✓   3 e2e/phase-components.spec.ts:8:2 › phase layout accessibility and specimen containment ar light (5.7s)
+  ✓   4 e2e/phase-components.spec.ts:8:2 › phase layout accessibility and specimen containment ar dark (5.2s)
+  ✘   5 e2e/phase-components.spec.ts:33:1 › phase every catalog card navigates to its documented component (6.8s)
+(node:14122) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 e2e/phase-components.spec.ts:47:1 › phase localized Markdown index retains group counts and component links (34ms)
+  ✓   7 e2e/preview.spec.ts:223:1 › catalog filters and links without interactive specimens (944ms)
+  ✓   8 e2e/preview.spec.ts:250:2 › catalog group tabs switch groups by click and keyboard in en light (2.8s)
+  ✓   9 e2e/preview.spec.ts:250:2 › catalog group tabs switch groups by click and keyboard in en dark (3.3s)
+  ✓  10 e2e/preview.spec.ts:250:2 › catalog group tabs switch groups by click and keyboard in ar light (2.9s)
+  ✓  11 e2e/preview.spec.ts:250:2 › catalog group tabs switch groups by click and keyboard in ar dark (2.9s)
+  ✓  12 e2e/preview.spec.ts:333:1 › catalog stages fit the full specimen at mobile and desktop widths (502ms)
+
+
+  1) e2e/phase-components.spec.ts:33:1 › phase every catalog card navigates to its documented component 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('heading', { level: 1 })
+    Expected: "ChatReply"
+    Error: strict mode violation: getByRole('heading', { level: 1 }) resolved to 2 elements:
+        1) <h1>ChatReply</h1> aka getByRole('heading', { name: 'ChatReply' })
+        2) <h1>Deployment status</h1> aka getByRole('heading', { name: 'Deployment status' })
+
+    Call log:
+      - Expect "toHaveText" getByRole('heading', { level: 1 }) with timeout 5000ms
+      - waiting for getByRole('heading', { level: 1 })
+        3 × locator resolved to <h1>Components</h1>
+          - unexpected value "Components"
+
+
+      40 |   await expect(card.locator('.component-card__specimen').locator(':scope > *').first()).toBeAttached();
+      41 |   await card.click();await expect(page).toHaveURL(new RegExp(`/components/${name}\\?locale=en&dir=ltr&theme=light$`));
+    > 42 |   await expect(page.getByRole('heading',{level:1})).toHaveText(name);
+         |                                                     ^
+      43 |   transcript.push({component:name,url:page.url(),heading:await page.getByRole('heading',{level:1}).innerText()});
+      44 |  }
+      45 |  await writeFile(`${evidence}/navigation.json`,JSON.stringify(transcript,null,2));
+        at {run-worktree}/e2e/phase-components.spec.ts:42:53
+
+    Error Context: ../../../evidence/01M8RG77NMF02R2RGXCB7GWZN9/current-validation/results/phase-components-phase-eve-fe3cc-to-its-documented-component/error-context.md
+
+  1 failed
+    e2e/phase-components.spec.ts:33:1 › phase every catalog card navigates to its documented component 
+  11 passed (51.9s)
