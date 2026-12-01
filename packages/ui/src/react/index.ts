@@ -320,10 +320,6 @@ export type { PageHeaderProps } from "./PageHeader/PageHeader.js";
 export { PageHeader } from "./PageHeader/PageHeader.js";
 export type { PaletteInsertDetails, PaletteItem, PaletteProps, PaletteSection } from "./Palette/Palette.js";
 export { DEFAULT_PALETTE_SECTIONS, Palette } from "./Palette/Palette.js";
-export type { RadioGroupProps, RadioIndicatorProps, RadioProps } from "./Radio/Radio.js";
-export { createRadioGroupController, Radio, RadioGroup, RadioIndicator } from "./Radio/Radio.js";
-export type { RatingItemProps, RatingProps } from "./Rating/Rating.js";
-export { createRatingController, Rating, RatingItem } from "./Rating/Rating.js";
 export type {
 	PopoverArrowProps,
 	PopoverCloseProps,
@@ -345,6 +341,10 @@ export {
 	PopoverTitle,
 	PopoverTrigger,
 } from "./Popover/Popover.js";
+export type { RadioGroupProps, RadioIndicatorProps, RadioProps } from "./Radio/Radio.js";
+export { createRadioGroupController, Radio, RadioGroup, RadioIndicator } from "./Radio/Radio.js";
+export type { RatingItemProps, RatingProps } from "./Rating/Rating.js";
+export { createRatingController, Rating, RatingItem } from "./Rating/Rating.js";
 export type {
 	SegmentedControlIndicatorProps,
 	SegmentedControlItemProps,
