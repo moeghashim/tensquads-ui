@@ -125,7 +125,10 @@ test("every component fixture parses and renders", async ({ page }) => {
 				).toBeVisible();
 				await expect(fixtureRegion.getByText("ApprovalDecision")).toHaveCount(0);
 				await expect(
-					fixtureRegion.getByRole("button", { name: locale === "en" ? "Approve" : "موافقة" }),
+					fixtureRegion.getByRole("button", { name: locale === "en" ? "Allow once" : "السماح مرة واحدة" }),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("button", { name: locale === "en" ? "Always allow" : "السماح دائمًا" }),
 				).toBeVisible();
 			} else if (["BarChart", "Bars", "Distribution"].includes(component.name)) {
 				const slot = component.name === "BarChart" ? "bar-chart" : component.name.toLowerCase();
