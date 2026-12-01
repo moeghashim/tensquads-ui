@@ -19,6 +19,7 @@ The library ships these components today. Each row links to its reference and it
 
 | Component | What it is | Live |
 |---|---|---|
+| [AlertDialog](packages/ui/src/react/AlertDialog/AlertDialog.md) | A modal confirmation dialog that waits for an explicit answer before continuing. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AlertDialog) |
 | [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md) | An approval request with approve and decline actions. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ApprovalCard) |
 | [Autocomplete](packages/ui/src/react/Autocomplete/Autocomplete.md) | A free-text input with inline typeahead suggestions. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Autocomplete) |
 | [Badge](packages/ui/src/react/Badge/Badge.md) | A non-interactive label that names a state. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Badge) |
@@ -38,9 +39,11 @@ The library ships these components today. Each row links to its reference and it
 | [DateRangePicker](packages/ui/src/react/DateRangePicker/DateRangePicker.md) | A labeled picker for a start and end date. Give dates as Gregorian YYYY-MM-DD strings. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/DateRangePicker) |
 | [Dialog](packages/ui/src/react/Dialog/Dialog.md) | A focused modal window that explains a task and offers a clear action. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Dialog) |
 | [Distribution](packages/ui/src/react/Distribution/Distribution.md) | A whole split into ranked grey parts. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Distribution) |
+| [Drawer](packages/ui/src/react/Drawer/Drawer.md) | A sliding side panel on desktop that becomes a bottom sheet on phones. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Drawer) |
 | [EmptyState](packages/ui/src/react/EmptyState/EmptyState.md) | A quiet empty view that explains what will fill the space. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/EmptyState) |
 | [Field](packages/ui/src/react/Field/Field.md) | A labeled text input with optional description and validation message. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Field) |
 | [Form](packages/ui/src/react/Form/Form.md) | A named form of text fields, switches, segmented controls, and optional action buttons. Submit sends their current values as a chat action. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Form) |
+| [HoverCard](packages/ui/src/react/HoverCard/HoverCard.md) | A read-only preview shown when hovering or focusing a link. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/HoverCard) |
 | [Input](packages/ui/src/react/Input/Input.md) | A named single-line text input. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Input) |
 | [Inspector](packages/ui/src/react/Inspector/Inspector.md) | `Inspector` is a panel for editing the selected workflow node. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Inspector) |
 | [Menu](packages/ui/src/react/Menu/Menu.md) | A button menu with up to six serializable actions. Each action has a label and value, with optional danger and disabled states. A destructive action is placed last after a separator. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Menu) |
@@ -49,6 +52,7 @@ The library ships these components today. Each row links to its reference and it
 | [OwnerMessageView](packages/ui/src/react/OwnerMessage/OwnerMessage.md) | Pass owner messages as `messages`. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/OwnerMessageView) |
 | [PageHeader](packages/ui/src/react/PageHeader/PageHeader.md) | A page heading with a title, one subtitle, optional metadata and actions. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/PageHeader) |
 | [Palette](packages/ui/src/react/Palette/Palette.md) | `Palette` lists workflow node kinds in named sections. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Palette) |
+| [Popover](packages/ui/src/react/Popover/Popover.md) | An anchored floating panel for inline controls and quick edits. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Popover) |
 | [Radio](packages/ui/src/react/Radio/Radio.md) | An accessible single-choice radio group. Inside a Form it submits the selected option by name. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Radio) |
 | [Rating](packages/ui/src/react/Rating/Rating.md) | An accessible star rating control with neutral stars for collecting or displaying a score. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Rating) |
 | [SegmentedControl](packages/ui/src/react/SegmentedControl/SegmentedControl.md) | An accessible exclusive selection control for two or more modes. Inside a Form it submits its selected value by name. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/SegmentedControl) |

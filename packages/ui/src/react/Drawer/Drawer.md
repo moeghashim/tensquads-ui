@@ -1,0 +1,32 @@
+# Drawer
+
+Import `Drawer`, its parts, `createDrawerController`, and the matching prop types from `@tensquads/ui/react`. Drawer wraps UI SDK's `@ui-sdk/react/drawer` parts: `Drawer`, `DrawerTrigger`, `DrawerBackdrop`, `DrawerContent`, `DrawerHandle`, `DrawerTitle`, `DrawerDescription`, `DrawerClose`, `DrawerOutlet`, and `DrawerShortcut`. Each part keeps its UI SDK `data-slot`, `render` prop, open-state API, and forwarded props.
+
+Drawer opens from `inline-end` by default (right in LTR, left in RTL) and automatically becomes a bottom sheet on phones (`max-width: 32rem`). Pass `side` as `"inline-end"`, `"inline-start"`, or `"bottom"` (or any UI SDK side) to choose the edge. Include a `DrawerTitle` to name the sheet. UI SDK manages focus trapping, Escape and backdrop dismissal, drag-to-dismiss, scroll locking, and focus return.
+
+```tsx
+import { Button, Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from "@tensquads/ui/react";
+
+export function OrderDrawer() {
+	return (
+		<Drawer>
+			<DrawerTrigger render={<Button variant="outline" />}>Order details</DrawerTrigger>
+			<DrawerBackdrop />
+			<DrawerContent>
+				<DrawerTitle>Order #1044</DrawerTitle>
+				<DrawerDescription>Paid via Mada ending in 4421.</DrawerDescription>
+				<div data-slot="drawer-body">Handled by Pisa for Yousef Nasser.</div>
+				<div data-slot="drawer-actions">
+					<DrawerClose render={<Button variant="solid" />}>Close</DrawerClose>
+				</div>
+			</DrawerContent>
+		</Drawer>
+	);
+}
+```
+
+The OpenUI definition accepts serializable `triggerLabel`, `title`, `description`, `body`, `closeLabel`, and `side` props. The OpenUI view loads its Drawer parts after mounting in the browser and renders no server content.
+
+The sheet uses `panel`, `panel-border`, `shadow-overlay`, and panel title and description typography tokens. Bottom sheets round the top corners with `radius-2xl`. UI SDK drives the slide transform from the resolved side (mirroring in RTL) and fades instead of sliding under reduced motion.
+
+Credits: motion recipe ideas from UI Stacks (MIT), rebuilt with Agent-UI tokens and UI SDK.

@@ -99,6 +99,7 @@ import {
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
+import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } from "../components/overlay-previews";
 import { MiniMapExample, WorkflowCardExample } from "../components/workflow-examples";
 import { siteCopy } from "../copy";
 import { getPreviewState } from "../state";
@@ -642,6 +643,10 @@ function ComponentExample() {
 			</div>
 		);
 	}
+	if (name === "AlertDialog") return <AlertDialogPreview locale={locale} search={search} stream={stream} />;
+	if (name === "Drawer") return <DrawerPreview locale={locale} search={search} stream={stream} />;
+	if (name === "HoverCard") return <HoverCardPreview locale={locale} search={search} stream={stream} />;
+	if (name === "Popover") return <PopoverPreview locale={locale} search={search} stream={stream} />;
 	if (name === "Dialog") {
 		const ar = locale === "ar";
 		const copy = ar

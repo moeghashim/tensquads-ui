@@ -14,7 +14,7 @@ export const catalogGroups = {
 		"Slider",
 		"Switch",
 	],
-	feedback: ["Badge", "Dialog", "EmptyState"],
+	feedback: ["AlertDialog", "Badge", "Dialog", "Drawer", "EmptyState", "HoverCard", "Popover"],
 	data: ["StatTile", "BarChart", "Bars", "Distribution", "DataTable", "Card"],
 	chat: ["Chat", "ChatReply", "ChatLauncher", "ApprovalCard", "OwnerMessageView", "Squadmate"],
 	app: ["PageHeader", "Sidebar", "ThemeToggle", "Toolbar", "CommandPalette"],
