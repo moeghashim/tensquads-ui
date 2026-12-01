@@ -1,0 +1,5 @@
+Production preview: PREVIEW_PORT=5197 mise exec -- npx playwright test e2e/chat-set.spec.ts --workers=2 --reporter=list: exit 0. Production build awaited by Playwright.
+Disposable real-component harness: vite build --config .phase-live/vite.config.mjs --configLoader runner: exit 0; vite preview on 5198; node .phase-live/drive.mjs: exit 0. Final production results in live-contract-results.json and live-contract-transcript.log.
+Development attempts required registry import, valid OpenUI composition and enabled-state synchronization. Escape dismissal was inconsistent in dev. Final production harness passed all scenarios. Earlier failure images and reproduction JSON describe development attempts.
+The configured npm ci and npm run verify exit 1 was supplied by the outer run. Not rerun or reassessed per phase restrictions and declined findings.
+Servers stopped; harness and generated outputs removed; dependencies retained. No product source edits.

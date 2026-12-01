@@ -1,0 +1,2 @@
+@layer ui-sdk, tensquads;
+body{font-family:var(--ts-font-sans);background:var(--ts-bg);color:var(--ts-text-primary);margin:24px}section{margin-block:24px;padding:16px;border:1px solid var(--ts-border);max-width:700px}pre{white-space:pre-wrap}

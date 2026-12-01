@@ -1,0 +1,14 @@
+[
+  {
+    "destination": "#source",
+    "dialogStillOpen": 1,
+    "focusReturned": false,
+    "active": "<a href=\"#source\" class=\"ts-citation-popover__link\">Open record<span class=\"ts-citation-popover__link-icon\" aria-hidden=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 5h5v5M10 14 19 5M19 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5\"></path></svg></span></a>"
+  },
+  {
+    "destination": "javascript:window.compromised=true",
+    "dialogStillOpen": 0,
+    "focusReturned": true,
+    "active": "<button class=\"ts-citation ts-motion-press\" data-slot=\"popover-trigger\" aria-label=\"Source 1\" id=\"ui-sdk-_r_8_-trigger\" aria-haspopup=\"dialog\" aria-expanded=\"false\" type=\"button\" data-closed=\"\">1</button>"
+  }
+]

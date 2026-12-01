@@ -1,0 +1,33 @@
+{
+  "results": [
+    {
+      "name": "Controlled Feedback initial down, rejected host changes and effective-rating resets",
+      "result": "pass"
+    },
+    {
+      "name": "Pending Feedback blocks duplicate sends, cancellation protects new draft, rejection permits retry",
+      "result": "pass"
+    },
+    {
+      "name": "Controlled BranchSwitcher keeps focus after external boundary changes in LTR and RTL",
+      "result": "pass"
+    },
+    {
+      "name": "Citation rejects executable destinations and returns keyboard focus on Escape",
+      "result": "pass"
+    },
+    {
+      "name": "Disabled suggestion and starter prompts cannot dispatch selections",
+      "result": "pass"
+    },
+    {
+      "name": "Real OpenUI prompt components emit chosen prompt and obey streaming and host lock",
+      "result": "pass"
+    },
+    {
+      "name": "Reduced-motion preference removes travel while branch changes remain usable",
+      "result": "pass"
+    }
+  ],
+  "pageErrors": []
+}
