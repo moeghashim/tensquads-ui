@@ -10,7 +10,7 @@ import {
 	selects,
 } from "@ui-sdk/core";
 import { createParts, type PartProps } from "@ui-sdk/react/primitive";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Icon } from "../../icons/Icon.js";
 import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
@@ -234,12 +234,27 @@ function stepDuration(step: RunWaterfallStep, now: number | undefined): number {
 
 function defaultExpandedFromSteps(steps: readonly RunWaterfallStep[]): string[] {
 	const ids: string[] = [];
-	for (const step of steps) {
-		if (step.children?.length && !step.defaultFolded) {
-			ids.push(step.id);
+	const visit = (items: readonly RunWaterfallStep[]) => {
+		for (const step of items) {
+			if (step.children?.length) {
+				if (!step.defaultFolded) {
+					ids.push(step.id);
+				}
+				visit(step.children);
+			}
 		}
-	}
+	};
+	visit(steps);
 	return ids;
+}
+
+function countDescendants(step: RunWaterfallStep): number {
+	if (!step.children?.length) return 0;
+	let count = 0;
+	for (const child of step.children) {
+		count += 1 + countDescendants(child);
+	}
+	return count;
 }
 
 type RowSlotProps = {
@@ -303,8 +318,15 @@ const runWaterfallPrimitive = definePrimitive({
 		});
 		const recovery = createFocusRecovery<RowSlotProps>({
 			fallback: (lost) => {
-				const parentId = context.options().parentByStepId?.[lost.key];
-				return (parentId ? context.element("row", parentId) : null) ?? roving.items()[0]?.el ?? null;
+				for (
+					let candidate = context.options().parentByStepId?.[lost.key];
+					candidate;
+					candidate = context.options().parentByStepId?.[candidate]
+				) {
+					const el = context.element("row", candidate);
+					if (el) return el;
+				}
+				return roving.items()[0]?.el ?? null;
 			},
 		});
 
@@ -760,22 +782,23 @@ export function RunWaterfall({
 		const ids: string[] = [];
 		let runningId: string | null = null;
 
-		for (const step of steps) {
-			byId.set(step.id, step);
-			titleMap[step.id] = step.title;
-			ids.push(step.id);
-			if (!runningId && step.status === "running") runningId = step.id;
-			if (step.children?.length) {
-				childMap[step.id] = step.children.map((ch) => ch.id);
-				for (const child of step.children) {
-					byId.set(child.id, child);
-					parentMap[child.id] = step.id;
-					titleMap[child.id] = child.title;
-					ids.push(child.id);
-					if (!runningId && child.status === "running") runningId = child.id;
+		const visit = (items: readonly RunWaterfallStep[], parentId?: string) => {
+			for (const step of items) {
+				byId.set(step.id, step);
+				if (parentId !== undefined) {
+					parentMap[step.id] = parentId;
+				}
+				titleMap[step.id] = step.title;
+				ids.push(step.id);
+				if (!runningId && step.status === "running") runningId = step.id;
+				if (step.children?.length) {
+					childMap[step.id] = step.children.map((ch) => ch.id);
+					visit(step.children, step.id);
 				}
 			}
-		}
+		};
+		visit(steps);
+
 		return {
 			allStepsById: byId,
 			parentByStepId: parentMap,
@@ -797,27 +820,30 @@ export function RunWaterfall({
 		let totalSteps = 0;
 		let doneSteps = 0;
 		let outputsCount = 0;
+		let maxEnd = 0;
 		const agents = new Set<AgentSlug>();
-		for (const step of steps) {
-			agents.add(step.agent);
-			totalSteps += 1;
-			if (step.status === "done") doneSteps += 1;
-			outputsCount += step.detail?.outputs?.length ?? 0;
-			for (const child of step.children ?? []) {
-				agents.add(child.agent);
+		const visit = (items: readonly RunWaterfallStep[]) => {
+			for (const step of items) {
+				agents.add(step.agent);
 				totalSteps += 1;
-				if (child.status === "done") doneSteps += 1;
-				outputsCount += child.detail?.outputs?.length ?? 0;
+				if (step.status === "done") doneSteps += 1;
+				outputsCount += step.detail?.outputs?.length ?? 0;
+				const end = step.start + step.duration;
+				if (end > maxEnd) maxEnd = end;
+				if (step.children?.length) {
+					visit(step.children);
+				}
 			}
-		}
-		const elapsedVal = now ?? Math.max(0, ...Array.from(allStepsById.values(), (step) => step.start + step.duration));
+		};
+		visit(steps);
+		const elapsedVal = now ?? maxEnd;
 		return [
 			{ label: copy.elapsed, value: formatDuration(elapsedVal, unit, locale) },
 			{ label: copy.steps, value: `${nf.format(doneSteps)} / ${nf.format(totalSteps)}` },
 			{ label: copy.outputs, value: nf.format(outputsCount) },
 			{ label: copy.squadmates, value: nf.format(agents.size) },
 		];
-	}, [allStepsById, copy, locale, now, stats, steps, unit]);
+	}, [copy, locale, now, stats, steps, unit]);
 
 	const selectedStep = activeSelectedId ? (allStepsById.get(activeSelectedId) ?? null) : null;
 
@@ -854,7 +880,9 @@ export function RunWaterfall({
 
 	const nf = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
 
-	const renderStepRow = (step: RunWaterfallStep, isChild: boolean): ReactNode => {
+	const renderStepRow = (step: RunWaterfallStep, level: number): ReactNode => {
+		const isChild = level > 1;
+		const depth = level - 1;
 		const hasChildren = Boolean(step.children?.length);
 		const isExpanded = hasChildren && activeExpandedIds.includes(step.id);
 		const isSelected = activeSelectedId === step.id;
@@ -870,6 +898,7 @@ export function RunWaterfall({
 		const rowAriaLabel = `${step.title}, ${mateName}, ${statusLabel}, ${copy.startAt(startText)}, ${copy.duration(durationText)}`;
 
 		const durBefore = endPct > 84 || (nowPct !== null && endPct <= nowPct + 0.5 && nowPct - endPct < 14);
+		const descendantCount = hasChildren && !isExpanded ? countDescendants(step) : 0;
 
 		const barClass = [
 			"ts-wf-bar",
@@ -881,6 +910,25 @@ export function RunWaterfall({
 			.filter(Boolean)
 			.join(" ");
 
+		const foldButton = hasChildren ? (
+			<button
+				type="button"
+				tabIndex={-1}
+				className="ts-wf-fold"
+				data-wf-fold=""
+				data-expanded={isExpanded ? "true" : "false"}
+				aria-label={`${isExpanded ? copy.fold : copy.unfold} ${step.title}`}
+				onClick={(event) => {
+					event.stopPropagation();
+					toggleParentFold(step.id);
+				}}
+			>
+				<span className="ts-wf-fold__ico" aria-hidden="true">
+					<Icon name="chevron" size={14} />
+				</span>
+			</button>
+		) : null;
+
 		return (
 			<Row
 				key={step.id}
@@ -889,36 +937,23 @@ export function RunWaterfall({
 					else rowRefs.current.delete(step.id);
 				}}
 				value={step.id}
-				level={isChild ? 2 : 1}
+				level={level}
 				hasChildren={hasChildren}
 				expanded={isExpanded}
 				selected={isSelected}
 				failed={step.status === "failed"}
 				aria-label={rowAriaLabel}
+				style={depth > 0 ? ({ "--ts-wf-depth": depth } as CSSProperties) : undefined}
 				className={["ts-wf-row", isChild && "ts-wf-row--child"].filter(Boolean).join(" ")}
 			>
 				<Cell className="ts-wf-row__label">
 					{isChild ? (
-						<span className="ts-wf-row__tree" aria-hidden="true" />
-					) : hasChildren ? (
-						<button
-							type="button"
-							tabIndex={-1}
-							className="ts-wf-fold"
-							data-wf-fold=""
-							data-expanded={isExpanded ? "true" : "false"}
-							aria-label={`${isExpanded ? copy.fold : copy.unfold} ${step.title}`}
-							onClick={(event) => {
-								event.stopPropagation();
-								toggleParentFold(step.id);
-							}}
-						>
-							<span className="ts-wf-fold__ico" aria-hidden="true">
-								<Icon name="chevron" size={14} />
-							</span>
-						</button>
+						<>
+							<span className="ts-wf-row__tree" aria-hidden="true" />
+							{foldButton}
+						</>
 					) : (
-						<span className="ts-wf-fold-spacer" aria-hidden="true" />
+						(foldButton ?? <span className="ts-wf-fold-spacer" aria-hidden="true" />)
 					)}
 
 					{isChild ? (
@@ -944,9 +979,9 @@ export function RunWaterfall({
 						</span>
 					</div>
 
-					{hasChildren && !isExpanded && step.children ? (
+					{descendantCount > 0 ? (
 						<span className="ts-wf-count-chip">
-							{copy.nestedCount(step.children.length, nf.format(step.children.length))}
+							{copy.nestedCount(descendantCount, nf.format(descendantCount))}
 						</span>
 					) : null}
 
@@ -985,6 +1020,17 @@ export function RunWaterfall({
 				</Cell>
 			</Row>
 		);
+	};
+
+	const renderStepTree = (step: RunWaterfallStep, level: number): ReactNode[] => {
+		const rows: ReactNode[] = [renderStepRow(step, level)];
+		const isExpanded = Boolean(step.children?.length && activeExpandedIds.includes(step.id));
+		if (isExpanded && step.children) {
+			for (const child of step.children) {
+				rows.push(...renderStepTree(child, level + 1));
+			}
+		}
+		return rows;
 	};
 
 	let footerAction: ReactNode = null;
@@ -1121,17 +1167,11 @@ export function RunWaterfall({
 						</div>
 
 						<div className="ts-wf-rows">
-							{steps.map((step) => {
-								const isExpanded = Boolean(step.children?.length && activeExpandedIds.includes(step.id));
-								return (
-									<Group key={step.id} className="ts-wf-group">
-										{renderStepRow(step, false)}
-										{isExpanded && step.children
-											? step.children.map((child) => renderStepRow(child, true))
-											: null}
-									</Group>
-								);
-							})}
+							{steps.map((step) => (
+								<Group key={step.id} className="ts-wf-group">
+									{renderStepTree(step, 1)}
+								</Group>
+							))}
 						</div>
 					</div>
 				</Grid>

@@ -22,7 +22,7 @@ const detailSchema = z.object({
 	retryable: z.boolean().optional(),
 });
 
-const childStepSchema = z.object({
+const stepFields = {
 	id: z.string().min(1),
 	agent: AgentSlugSchema,
 	title: z.string().min(1),
@@ -32,9 +32,12 @@ const childStepSchema = z.object({
 	durationLabel: z.string().min(1).nullable().optional(),
 	status: z.enum(["running", "paused", "done", "failed"]),
 	detail: detailSchema.nullable().optional(),
-});
+};
 
-const stepSchema = childStepSchema.extend({
+const childStepSchema = z.strictObject(stepFields);
+
+const stepSchema = z.object({
+	...stepFields,
 	defaultFolded: z.boolean().optional(),
 	children: z.array(childStepSchema).optional(),
 });
@@ -48,7 +51,7 @@ const runWaterfallPropsSchema = z.object({
 	title: z.string().min(1).describe("Job title"),
 	state: z.enum(["working", "paused", "done", "failed"]).describe("Current job state"),
 	scale: z.number().positive().describe("Total axis span in the selected time unit"),
-	steps: z.array(stepSchema).min(1).describe("Top-level steps with optional nested child steps"),
+	steps: z.array(stepSchema).min(1).describe("Top-level steps with optional nested child steps (up to 2 levels deep)"),
 	unit: z.enum(["minutes", "hours"]).default("minutes").describe("Time axis unit"),
 	now: z.number().nonnegative().nullable().optional().describe("Current elapsed position for the live playhead"),
 	subtitle: z.string().min(1).nullable().optional().describe("Short job summary line"),

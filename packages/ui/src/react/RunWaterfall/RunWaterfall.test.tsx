@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ActionHandler } from "../../openui/action-handler.js";
 import { TensquadsRenderer } from "../../openui/index.js";
 import { RunWaterfall, type RunWaterfallState, type RunWaterfallStep } from "./RunWaterfall.js";
+import { RunWaterfallOpenUI } from "./RunWaterfall.openui.js";
 
 declare global {
 	var __UI_SDK_STRICT__: boolean | undefined;
@@ -759,5 +760,167 @@ describe("RunWaterfall", () => {
 			expect(res.ok, res.error?.message).toBe(true);
 		});
 		expect(screen.queryByText("Top 6 storefronts in Riyadh.")).toBeNull();
+	});
+
+	it("renders, navigates, selects, and counts steps across three or more levels", () => {
+		const onSelect = vi.fn();
+		const deepSteps: readonly RunWaterfallStep[] = [
+			{
+				id: "root",
+				agent: "petra",
+				title: "Coordinate launch",
+				start: 0,
+				duration: 10,
+				status: "done",
+				detail: {
+					outputs: [{ kind: "file", label: "plan.md" }],
+				},
+				children: [
+					{
+						id: "child",
+						agent: "rio",
+						title: "Audit competitors",
+						start: 2,
+						duration: 8,
+						status: "running",
+						children: [
+							{
+								id: "grandchild",
+								agent: "zurich",
+								title: "Verify SAR margins",
+								start: 11,
+								duration: 4.5,
+								status: "done",
+								detail: {
+									input: "Storefront CSV prices.",
+									outputs: [
+										{ kind: "file", label: "margins.csv" },
+										{ kind: "draft", label: "Margin notes" },
+									],
+								},
+							},
+						],
+					},
+				],
+			},
+		];
+
+		render(
+			<RunWaterfall
+				title="Deep nested run"
+				state="working"
+				scale={20}
+				steps={deepSteps}
+				onSelectedStepIdChange={onSelect}
+			/>,
+		);
+
+		// Summary statistics include the grandchild's endpoint (11 + 4.5 = 15.5m), completion count (2 / 3),
+		// outputs (1 + 2 = 3), and unique squadmates (petra, rio, zurich = 3).
+		expect(screen.getByText("Elapsed").nextElementSibling?.textContent).toBe("15m 30s");
+		expect(screen.getAllByText("Steps")[0]?.nextElementSibling?.textContent).toBe("2 / 3");
+		expect(screen.getByText("Outputs").nextElementSibling?.textContent).toBe("3");
+		expect(screen.getByText("Squadmates").nextElementSibling?.textContent).toBe("3");
+
+		const rootRow = screen.getByRole("row", { name: /Coordinate launch/ });
+		const childRow = screen.getByRole("row", { name: /Audit competitors/ });
+		const grandchildRow = screen.getByRole("row", { name: /Verify SAR margins/ });
+
+		expect(rootRow.getAttribute("aria-level")).toBe("1");
+		expect(childRow.getAttribute("aria-level")).toBe("2");
+		expect(childRow.getAttribute("aria-expanded")).toBe("true");
+		expect(childRow.style.getPropertyValue("--ts-wf-depth")).toBe("1");
+		expect(grandchildRow.getAttribute("aria-level")).toBe("3");
+		expect(grandchildRow.getAttribute("aria-expanded")).toBeNull();
+		expect(grandchildRow.style.getPropertyValue("--ts-wf-depth")).toBe("2");
+
+		// Keyboard navigation reaches the grandchild and folds/unfolds the middle node.
+		rootRow.focus();
+		fireEvent.keyDown(rootRow, { key: "ArrowDown" });
+		expect(document.activeElement).toBe(childRow);
+		fireEvent.keyDown(childRow, { key: "ArrowDown" });
+		expect(document.activeElement).toBe(grandchildRow);
+
+		// Select grandchild with Enter -> opens its detail panel.
+		fireEvent.keyDown(grandchildRow, { key: "Enter" });
+		expect(onSelect).toHaveBeenLastCalledWith("grandchild", expect.objectContaining({ reason: "item-press" }));
+		expect(grandchildRow.getAttribute("aria-selected")).toBe("true");
+		expect(screen.getByText("Storefront CSV prices.")).toBeTruthy();
+		expect(screen.getByText("margins.csv")).toBeTruthy();
+
+		// Escape closes detail panel and keeps focus on grandchild.
+		fireEvent.keyDown(grandchildRow, { key: "Escape" });
+		expect(screen.queryByText("Storefront CSV prices.")).toBeNull();
+		expect(document.activeElement).toBe(grandchildRow);
+
+		// ArrowLeft from grandchild moves focus to its parent (child), then folds child.
+		fireEvent.keyDown(grandchildRow, { key: "ArrowLeft" });
+		expect(document.activeElement).toBe(childRow);
+		fireEvent.keyDown(childRow, { key: "ArrowLeft" });
+		expect(childRow.getAttribute("aria-expanded")).toBe("false");
+		expect(screen.queryByRole("row", { name: /Verify SAR margins/ })).toBeNull();
+
+		// Unfold child via its nested fold button and select grandchild by click.
+		fireEvent.click(screen.getByRole("button", { name: "Unfold Audit competitors" }));
+		const restoredGrandchild = screen.getByRole("row", { name: /Verify SAR margins/ });
+		fireEvent.click(restoredGrandchild);
+		expect(screen.getByText("Storefront CSV prices.")).toBeTruthy();
+	});
+
+	it("rejects OpenUI steps nested deeper than two levels instead of silently stripping them", () => {
+		const validTwoLevel = RunWaterfallOpenUI.props.safeParse({
+			title: "Market research",
+			state: "working",
+			scale: 20,
+			steps: [
+				{
+					id: "parent",
+					agent: "petra",
+					title: "Parent",
+					start: 0,
+					duration: 5,
+					status: "done",
+					children: [{ id: "child", agent: "rio", title: "Child", start: 1, duration: 2, status: "done" }],
+				},
+			],
+		});
+		expect(validTwoLevel.success).toBe(true);
+
+		const invalidThreeLevel = RunWaterfallOpenUI.props.safeParse({
+			title: "Market research",
+			state: "working",
+			scale: 20,
+			steps: [
+				{
+					id: "parent",
+					agent: "petra",
+					title: "Parent",
+					start: 0,
+					duration: 5,
+					status: "done",
+					children: [
+						{
+							id: "child",
+							agent: "rio",
+							title: "Child",
+							start: 1,
+							duration: 2,
+							status: "done",
+							children: [
+								{
+									id: "grandchild",
+									agent: "zurich",
+									title: "Grandchild",
+									start: 2,
+									duration: 1,
+									status: "done",
+								},
+							],
+						},
+					],
+				},
+			],
+		});
+		expect(invalidThreeLevel.success).toBe(false);
 	});
 });

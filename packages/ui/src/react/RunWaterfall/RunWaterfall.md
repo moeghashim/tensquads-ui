@@ -7,8 +7,8 @@ Import `RunWaterfall` from `@tensquads/ui/react`. `RunWaterfall` displays long b
 | `title` | `string` | Names the job in the header and labels the waterfall grid. |
 | `subtitle` | `string` | Optional summary line under the title. |
 | `state` | `"working" \| "paused" \| "done" \| "failed"` | Job state shown in the header badge and footer action. |
-| `stats` | `readonly RunWaterfallStat[]` | Optional summary tiles. When omitted or empty, shows elapsed time, completed/total steps, outputs, and unique squadmates, including child steps. Elapsed time uses `now` in every job state, or the latest step endpoint when `now` is omitted. |
-| `steps` | `readonly RunWaterfallStep[]` | Top-level steps with optional nested `children` and `detail`. |
+| `stats` | `readonly RunWaterfallStat[]` | Optional summary tiles. When omitted or empty, shows elapsed time, completed/total steps, outputs, and unique squadmates across all nested step depths. Elapsed time uses `now` in every job state, or the latest step endpoint when `now` is omitted. |
+| `steps` | `readonly RunWaterfallStep[]` | Top-level steps with optional arbitrarily nested `children` and `detail`. |
 | `scale` | `number` | Total span of the time axis in `unit`. |
 | `unit` | `"minutes" \| "hours"` | Time axis unit. Defaults to `"minutes"`. |
 | `ticks` | `readonly number[]` | Optional tick positions along the axis. |
@@ -70,6 +70,8 @@ Running bars animate growth along the inline axis and the live playhead pulses g
 ## OpenUI
 
 Use `RunWaterfall(title, state, scale, steps, unit, now, subtitle, stats, ticks, pauseNote, defaultSelectedStepId, locale)` to stream a background job's progress. Omitted `locale` inherits the renderer's locale; the React component's default is listed in the props table.
+
+The OpenUI schema limits `steps` to two levels (top-level steps and direct children) and rejects deeper nesting rather than stripping it. Use the React `RunWaterfall` component directly when a job needs three or more levels.
 
 Footer and step retry actions emit structured chat actions named `run-waterfall.pause`, `run-waterfall.resume`, `run-waterfall.retry`, and `run-waterfall.retry-step`. Actions are disabled during streaming and while the host handles an action. An accepted action keeps them locked (D23). Returning `false` or rejecting or throwing from the host handler unlocks them for another attempt.
 
