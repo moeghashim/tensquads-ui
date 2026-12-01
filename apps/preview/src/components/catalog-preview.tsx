@@ -13,6 +13,9 @@ import {
 	Chip,
 	DataTable,
 	Distribution,
+	Field,
+	FieldControl,
+	FieldLabel,
 	Form,
 	Input,
 	Inspector,
@@ -22,6 +25,7 @@ import {
 	Palette,
 	Sidebar,
 	SidebarItem,
+	Squadmate,
 	StatTile,
 	Switch,
 	SwitchThumb,
@@ -29,7 +33,7 @@ import {
 	Toolbar,
 } from "@tensquads/ui/react";
 import type { WorkflowGraph } from "@tensquads/ui/schemas";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import type { ComponentName } from "../catalog";
 import { siteCopy } from "../copy";
 import type { Direction, Locale } from "../state";
@@ -41,6 +45,8 @@ const fixtures = import.meta.glob<string>("../../../../packages/ui/src/react/*/*
 	query: "?raw",
 	import: "default",
 });
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export function CatalogPreview({
 	name,
@@ -54,30 +60,35 @@ export function CatalogPreview({
 	const stage = useRef<HTMLDivElement>(null);
 	const specimen = useRef<HTMLDivElement>(null);
 
-	useEffect(() => {
+	useIsomorphicLayoutEffect(() => {
 		const frame = stage.current;
 		const content = specimen.current;
 		if (!frame || !content) return;
+		let cancelled = false;
 		const scaleToStage = () => {
-			if (!content.offsetWidth || !content.offsetHeight) return;
-			const scale = Math.min(
-				1,
-				(frame.clientWidth - 24) / content.offsetWidth,
-				(frame.clientHeight - 24) / content.offsetHeight,
-			);
+			if (cancelled) return;
+			const availableWidth = frame.clientWidth - 24;
+			const availableHeight = frame.clientHeight - 24;
+			if (availableWidth <= 0 || availableHeight <= 0 || !content.offsetWidth || !content.offsetHeight) return;
+			const scale = Math.min(1, availableWidth / content.offsetWidth, availableHeight / content.offsetHeight);
 			content.style.setProperty("--specimen-scale", String(Math.max(0, scale)));
+			content.dataset.scaled = "true";
 		};
 		const observer = new ResizeObserver(scaleToStage);
 		observer.observe(frame);
 		observer.observe(content);
 		scaleToStage();
-		return () => observer.disconnect();
-	}, []);
+		document.fonts?.ready.then(scaleToStage);
+		return () => {
+			cancelled = true;
+			observer.disconnect();
+		};
+	}, [name, locale, direction]);
 
 	return (
 		<div className="component-card__stage" data-component={name} inert aria-hidden="true" ref={stage}>
 			<div className="component-card__specimen" ref={specimen}>
-				<Specimen name={name} locale={locale} direction={direction} />
+				<Specimen key={`${name}-${locale}`} name={name} locale={locale} direction={direction} />
 			</div>
 		</div>
 	);
@@ -134,9 +145,18 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 			);
 		case "Chat":
 			return (
-				<Chat>
-					<ChatUserMessage>{copy.summary}</ChatUserMessage>
-					<ChatAssistantMessage>{copy.message}</ChatAssistantMessage>
+				<Chat className="catalog-chat">
+					<ChatUserMessage>
+						{locale === "ar" ? "كيف تبدو طلبات اليوم؟" : "How are today's orders looking?"}
+					</ChatUserMessage>
+					<div className="catalog-chat__turn">
+						<Squadmate agent="petra" state="done" size={24} locale={locale} />
+						<ChatAssistantMessage>
+							{locale === "ar"
+								? "ثلاثة طلبات جاهزة للشحن. ارتفعت المبيعات ١٢٪ هذا الأسبوع."
+								: "Three orders are ready to ship. Sales are up 12% this week."}
+						</ChatAssistantMessage>
+					</div>
 				</Chat>
 			);
 		case "ChatReply":
@@ -163,10 +183,35 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 						{ key: "plan", label: copy.plan },
 					]}
 					rows={[
-						{ id: "acme", cells: { company: "Acme", plan: copy.growth } },
-						{ id: "northstar", cells: { company: "Northstar", plan: copy.starter } },
+						{
+							id: "store-workspace",
+							cells: { company: locale === "ar" ? "مساحة المتجر" : "Store workspace", plan: copy.growth },
+						},
+						{
+							id: "support-triage",
+							cells: { company: locale === "ar" ? "فرز الدعم" : "Support triage", plan: copy.starter },
+						},
 					]}
 				/>
+			);
+		case "Dialog":
+			return (
+				<div className="catalog-dialog">
+					<strong className="ts-dialog__title" data-slot="dialog-title">
+						{locale === "ar" ? "إيقاف القاعدة؟" : "Pause rule?"}
+					</strong>
+					<p className="ts-dialog__description" data-slot="dialog-description">
+						{locale === "ar" ? "لن تُنفّذ بترا الاسترداد تلقائيًا." : "Petra will ask before issuing refunds."}
+					</p>
+					<div className="catalog-dialog__actions" data-slot="dialog-actions">
+						<Button variant="soft" size="sm">
+							{copy.cancel}
+						</Button>
+						<Button variant="solid" size="sm">
+							{locale === "ar" ? "تأكيد" : "Confirm"}
+						</Button>
+					</div>
+				</div>
 			);
 		case "Distribution":
 			return (
@@ -180,10 +225,17 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 					]}
 				/>
 			);
+		case "Field":
+			return (
+				<Field name="workspace">
+					<FieldLabel>{locale === "ar" ? "مساحة العمل" : "Workspace"}</FieldLabel>
+					<FieldControl defaultValue={locale === "ar" ? "مساحة المتجر" : "Store workspace"} />
+				</Field>
+			);
 		case "Form":
 			return (
 				<Form aria-label={copy.projects}>
-					<Input aria-label={copy.projects} defaultValue="Acme Studio" />
+					<Input aria-label={copy.projects} defaultValue={locale === "ar" ? "مساحة المتجر" : "Store workspace"} />
 					<div className="catalog-sample-row">
 						<span>{siteCopy[locale].email}</span>
 						<Switch aria-label={siteCopy[locale].email} defaultChecked>
@@ -194,6 +246,13 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 						{copy.save}
 					</Button>
 				</Form>
+			);
+		case "Input":
+			return (
+				<Input
+					aria-label={locale === "ar" ? "مساحة العمل" : "Workspace"}
+					defaultValue={locale === "ar" ? "مساحة المتجر" : "Store workspace"}
+				/>
 			);
 		case "Inspector":
 			return (
@@ -240,15 +299,30 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 					locale={locale}
 					messages={[
 						{
-							type: "result",
+							type: "status",
 							seq: 1,
 							at: "2026-11-19T12:00:00.000Z",
-							taskId: "demo",
-							summary: copy.summary,
-							evidence: [],
+							taskId: "task-1042",
+							bot: "pisa",
+							attempt: 1,
+							step: locale === "ar" ? "تجهيز ٦ طلبات للشحن" : "Packing 6 orders for dispatch",
+							since: "2026-11-19T11:58:00.000Z",
+						},
+						{
+							type: "result",
+							seq: 2,
+							at: "2026-11-19T12:01:00.000Z",
+							taskId: "task-1042",
+							summary:
+								locale === "ar"
+									? "أكملت بيزا تجهيز ٦ طلبات وأرسلت روابط التتبع."
+									: "Pisa packed 6 orders and sent tracking links.",
+							evidence: [
+								locale === "ar" ? "٦ طلبات مشحونة · مساحة المتجر" : "6 orders dispatched · Store workspace",
+							],
 						},
 					]}
-					squadmates={{ petra: "petra" }}
+					squadmates={{ pisa: "pisa" }}
 				/>
 			);
 		case "PageHeader":
@@ -316,6 +390,18 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 						},
 					]}
 				/>
+			);
+		case "Tooltip":
+			return (
+				<div className="catalog-tooltip">
+					<span className="catalog-tooltip__bubble" data-slot="tooltip-content" data-open="">
+						{locale === "ar" ? "إرسال إلى الفريق" : "Send to squad"}
+						<span className="catalog-tooltip__arrow" data-slot="tooltip-arrow" data-side="top" />
+					</span>
+					<Button variant="soft" size="sm">
+						{copy.review}
+					</Button>
+				</div>
 			);
 		default:
 			return <TensquadsRenderer stream={fixture} locale={locale} />;

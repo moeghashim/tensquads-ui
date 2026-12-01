@@ -68,9 +68,13 @@ describe("Distribution", () => {
 				Array.from(container.querySelectorAll(".ts-distribution__segment"), (segment) =>
 					segment.getAttribute("title"),
 				),
-			).toEqual(["G: 7", "F: 6", "E: 5", "D: 4", "C: 3", locale === "ar" ? "أخرى: 3" : "Other: 3"]);
+			).toEqual(
+				locale === "ar"
+					? ["G: ٧", "F: ٦", "E: ٥", "D: ٤", "C: ٣", "أخرى: ٣"]
+					: ["G: 7", "F: 6", "E: 5", "D: 4", "C: 3", "Other: 3"],
+			);
 			for (const item of getAllByRole("listitem")) {
-				expect(item).toHaveTextContent(locale === "ar" ? "من 28" : "of 28");
+				expect(item).toHaveTextContent(locale === "ar" ? "من ٢٨" : "of 28");
 			}
 		};
 		checkCopy();
@@ -97,11 +101,11 @@ describe("Distribution", () => {
 			expect(getByText(locale === "en" ? "Run outcomes" : "نتائج التشغيل")).toBeInTheDocument();
 			expect(onError).toHaveBeenCalledWith([]);
 			for (const title of locale === "ar"
-				? ["ناجح: 68", "فشل: 12", "تم التخطي: 5"]
+				? ["ناجح: ٦٨", "فشل: ١٢", "تم التخطي: ٥"]
 				: ["Pass: 68", "Fail: 12", "Skipped: 5"]) {
 				expect(getByTitle(title)).toHaveClass("ts-distribution__segment");
 			}
-			expect(document.querySelector(".ts-distribution__key")).toHaveTextContent(locale === "ar" ? "من 85" : "of 85");
+			expect(document.querySelector(".ts-distribution__key")).toHaveTextContent(locale === "ar" ? "من ٨٥" : "of 85");
 			cleanup();
 		}
 	});
