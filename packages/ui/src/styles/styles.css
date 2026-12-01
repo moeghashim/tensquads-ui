@@ -67,5 +67,13 @@
 @import "./goal-card.css";
 @import "./live-runs.css";
 @import "./task-queue.css";
+@import "./generation-queue.css";
 @import "./squadmate-motion.css";
 @import "./motion.css";
+
+@layer tensquads {
+	.component-card__stage[data-component="GenerationQueue"] .component-card__specimen {
+		inline-size: 26rem;
+		max-inline-size: 26rem;
+	}
+}

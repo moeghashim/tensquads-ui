@@ -44,6 +44,7 @@ import "../react/Textarea/Textarea.openui.js";
 import "../react/TimeInput/TimeInput.openui.js";
 import "../react/TokenInput/TokenInput.openui.js";
 import "../react/Tooltip/Tooltip.openui.js";
+import "../react/GenerationQueue/GenerationQueue.openui.js";
 import "../react/WorkflowCard/WorkflowCard.openui.js";
 import "../react/Avatar/Avatar.openui.js";
 import "../react/AvatarStack/AvatarStack.openui.js";
