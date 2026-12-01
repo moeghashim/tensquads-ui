@@ -33,3 +33,5 @@ const chat = useChat({ endpoint: "/api/chat", locale: "en" });
   locked={(blockId) => chat.locked.has(`${replyId}/${blockId}`)}
 />;
 ```
+
+Motion recipes: Press on chat action buttons (`ChatHeader`, `ChatComposer`, `ChatError`, `ChatStep`), and Content resolve on streaming replies rendered with [ChatReply](../ChatReply/ChatReply.md). Reduced motion replaces movement and blur with fades. Motion recipes adapt ideas from UI Stacks.

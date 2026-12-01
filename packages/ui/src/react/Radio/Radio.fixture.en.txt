@@ -1,0 +1,1 @@
+root = Radio("Fulfillment channel", ["Same-day Riyadh courier", "Standard national carrier", "Store pickup"], "Same-day Riyadh courier", false, "fulfillment")

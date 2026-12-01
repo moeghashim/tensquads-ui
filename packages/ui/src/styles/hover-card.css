@@ -1,0 +1,118 @@
+@layer tensquads {
+	[data-slot="hover-card-trigger"].ts-hover-card__trigger {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--ts-space-1-5);
+		padding-block: var(--ts-space-1);
+		padding-inline: var(--ts-space-2-5);
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-primary-soft);
+		color: var(--ts-text-emphasis);
+		font-family: var(--ts-text-sm-font-family);
+		font-size: var(--ts-text-sm-font-size);
+		line-height: var(--ts-text-sm-line-height);
+		font-weight: 500;
+		text-decoration: none;
+		transition: background-color var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+
+	[data-slot="hover-card-trigger"].ts-hover-card__trigger:hover {
+		background: var(--ts-primary-soft-hover);
+	}
+
+	[data-slot="hover-card-trigger"].ts-hover-card__trigger:focus-visible {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+
+	[data-slot="hover-card-content"].ts-hover-card__content {
+		box-sizing: border-box;
+		display: grid;
+		gap: var(--ts-space-3);
+		inline-size: min(calc(100vw - var(--ts-space-4)), 19rem);
+		max-inline-size: calc(100vw - var(--ts-space-4));
+		max-block-size: var(--available-height);
+		overflow: auto;
+		padding: var(--ts-space-4);
+		border: 1px solid var(--ts-border-subtle);
+		border-radius: var(--ts-radius-xl);
+		background: var(--ts-surface-elevated);
+		box-shadow: var(--ts-shadow-overlay), var(--ts-shadow-hairline);
+		color: var(--ts-text);
+		transform-origin: var(--transform-origin);
+		opacity: 1;
+		scale: 1;
+		transition:
+			opacity var(--ts-duration-enter) var(--ts-ease-enter),
+			scale var(--ts-duration-enter) var(--ts-ease-enter);
+	}
+
+	[data-slot="hover-card-content"].ts-hover-card__content:is([data-starting-style], [data-ending-style]) {
+		opacity: 0;
+		scale: 0.96;
+	}
+
+	[data-slot="hover-card-content"].ts-hover-card__content[data-ending-style] {
+		transition-duration: var(--ts-duration-exit);
+		transition-timing-function: var(--ts-ease-exit);
+	}
+
+	[data-slot="hover-card-content"].ts-hover-card__content[data-closed] {
+		pointer-events: none;
+	}
+
+	[data-slot="hover-card-content"].ts-hover-card__content:focus-visible {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+
+	[data-slot="hover-card-content"].ts-hover-card__content p {
+		margin: 0;
+	}
+
+	[data-theme="dark"] [data-slot="hover-card-content"].ts-hover-card__content .ts-badge--success {
+		color: var(--ts-green-300);
+	}
+	[data-theme="dark"] [data-slot="hover-card-content"].ts-hover-card__content .ts-badge--warning {
+		color: var(--ts-orange-200);
+	}
+	[data-theme="dark"] [data-slot="hover-card-content"].ts-hover-card__content .ts-badge--danger {
+		color: var(--ts-red-200);
+	}
+	[data-theme="dark"] [data-slot="hover-card-content"].ts-hover-card__content .ts-badge--info {
+		color: var(--ts-info-text);
+	}
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme="light"]) [data-slot="hover-card-content"].ts-hover-card__content .ts-badge--success {
+			color: var(--ts-green-300);
+		}
+		:root:not([data-theme="light"]) [data-slot="hover-card-content"].ts-hover-card__content .ts-badge--warning {
+			color: var(--ts-orange-200);
+		}
+		:root:not([data-theme="light"]) [data-slot="hover-card-content"].ts-hover-card__content .ts-badge--danger {
+			color: var(--ts-red-200);
+		}
+		:root:not([data-theme="light"]) [data-slot="hover-card-content"].ts-hover-card__content .ts-badge--info {
+			color: var(--ts-info-text);
+		}
+	}
+
+	[data-slot="hover-card-arrow"].ts-hover-card__arrow {
+		position: absolute;
+		inline-size: var(--ts-space-2);
+		block-size: var(--ts-space-2);
+		background: var(--ts-surface-elevated);
+		border-inline-start: 1px solid var(--ts-border-subtle);
+		border-block-start: 1px solid var(--ts-border-subtle);
+		transform: rotate(45deg);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot="hover-card-content"].ts-hover-card__content {
+			transition-property: opacity;
+		}
+		[data-slot="hover-card-content"].ts-hover-card__content:is([data-starting-style], [data-ending-style]) {
+			scale: 1;
+		}
+	}
+}

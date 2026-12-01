@@ -1,0 +1,1 @@
+root = TokenInput("Allowed shipping zones", ["Riyadh", "Jeddah"], "Add a zone")

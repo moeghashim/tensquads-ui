@@ -1,0 +1,1 @@
+root = Textarea("Packing note", "Add handling instructions for Giza", "Wrap stoneware mugs individually.", 160, 3)

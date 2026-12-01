@@ -172,7 +172,7 @@ function OwnerMessageItem({
 				actionLabels={actionLabels}
 				decision={approvalDecision}
 				labels={approvalLabels}
-				onDecision={onCommand}
+				onDecision={onCommand ? (command) => onCommand(command) : undefined}
 			/>
 		);
 	if (message.type === "result")

@@ -1,0 +1,1 @@
+root = AlertDialog("Refund order", "Refund order #1044?", "This returns the full amount to the customer card. This action cannot be undone.", "Keep order", "Refund order", true, "Refund order #1044 to the customer card")

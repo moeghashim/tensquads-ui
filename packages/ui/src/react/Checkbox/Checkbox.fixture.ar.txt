@@ -1,0 +1,1 @@
+root = Checkbox("إسناد تلقائي إلى بيزا", true, false, "autoAssign")

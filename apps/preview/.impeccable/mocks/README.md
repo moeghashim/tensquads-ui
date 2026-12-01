@@ -14,6 +14,10 @@ The `team-board/` folder contains English light, English dark and Arabic light c
 
 The `run-waterfall/` folder contains English light, English dark and Arabic light comps for `RunWaterfall` (D41), showing long background jobs inside the Team board live work pane, as stand-alone specimens across working, done, paused, folded and failed states, and in a 390 px stacked phone view with a step detail sheet. Run `node apps/preview/.impeccable/mocks/run-waterfall/run-waterfall.mjs` from the repository root to rebuild them from the shared kit, library styles and squadmate drawings.
 
+The `ai-chat/` folder holds four sets of English light, English dark and Arabic light comps for the v0.6 AI and app set (`chat-set.mjs`, `approval.mjs`, `code-and-copy.mjs`, `numbers-and-inputs.mjs`, with shared helpers in `parts.mjs`). Each script reuses `date-range/kit.mjs` so the comps inline the real library CSS, tokens and fonts.
+
+The `sdk-wraps/` folder contains five batch generators (`choice.mjs`, `text-entry.mjs`, `overlays.mjs`, `navigation.mjs` and `status-and-feedback.mjs`, sharing `parts.mjs` and `date-range/kit.mjs`). Each writes English light, English dark and Arabic light comps covering all 27 components of `v0.6-sdk-wraps` (tasks 002–006), their states, D36 motion notes and store-operations examples.
+
 | Folder | What | Task |
 |---|---|---|
 | `design-system/` | Design system home, catalog, foundations, agent docs (D32) | v0.3-design-system 001–003 |
@@ -27,6 +31,8 @@ The `run-waterfall/` folder contains English light, English dark and Arabic ligh
 | `list-detail/` | List-and-detail template (Orders) | v0.4-trial-gaps 001, 004 |
 | `team-board/` | Team board template and Avatar, AvatarStack, Progress, Timeline, Toast and AgentRun specimens (D37) | v0.5-team-board 001–004 |
 | `run-waterfall/` | RunWaterfall background-job progress in Team board, stand-alone states and 390 px phone view (D41) | v0.5-team-board 006 |
+| `ai-chat/` | Chat set, ApprovalCard upgrades, CodeBlock/Copy/Split/InlineEdit, RollingNumber/CurrencyInput/PhoneInput/StatusIcon (D38) | v0.6-ai-chat 001–005 |
+| `sdk-wraps/` | Choice, text entry, overlays, navigation, and status & feedback comps (D38) | v0.6-sdk-wraps 001–006 |
 | `motion/` | Motion recipes, tokens and their reduced-motion versions | v0.5-motion 001, 003, 004 |
 | `decision/` | Stream-to-screen home (D21) | v0.2-home |
 

@@ -9,8 +9,76 @@ export type {
 	AgentRunStepStatus,
 } from "./AgentRun/AgentRun.js";
 export { AgentRun } from "./AgentRun/AgentRun.js";
-export type { ApprovalCardLabels, ApprovalCardProps } from "./ApprovalCard/ApprovalCard.js";
+export type {
+	AlertDialogBackdropProps,
+	AlertDialogCloseProps,
+	AlertDialogContentProps,
+	AlertDialogDescriptionProps,
+	AlertDialogProps,
+	AlertDialogShortcutProps,
+	AlertDialogTitleProps,
+	AlertDialogTriggerProps,
+} from "./AlertDialog/AlertDialog.js";
+export {
+	AlertDialog,
+	AlertDialogBackdrop,
+	AlertDialogClose,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogShortcut,
+	AlertDialogTitle,
+	AlertDialogTrigger,
+	confirm,
+	createAlertDialogController,
+	createConfirm,
+} from "./AlertDialog/AlertDialog.js";
+export type {
+	ApprovalCardDecisionDetails,
+	ApprovalCardDecisionScope,
+	ApprovalCardLabels,
+	ApprovalCardProps,
+	ApprovalCardRisk,
+} from "./ApprovalCard/ApprovalCard.js";
 export { ApprovalCard } from "./ApprovalCard/ApprovalCard.js";
+export type {
+	AutocompleteArrowProps,
+	AutocompleteClearProps,
+	AutocompleteContentProps,
+	AutocompleteEmptyProps,
+	AutocompleteGroupLabelProps,
+	AutocompleteGroupProps,
+	AutocompleteInputProps,
+	AutocompleteItemIconProps,
+	AutocompleteItemProps,
+	AutocompleteItemsProps,
+	AutocompleteItemTextProps,
+	AutocompleteLabelProps,
+	AutocompleteListProps,
+	AutocompleteProps,
+	AutocompleteSeparatorProps,
+	AutocompleteStatusProps,
+	AutocompleteTriggerProps,
+} from "./Autocomplete/Autocomplete.js";
+export {
+	Autocomplete,
+	AutocompleteArrow,
+	AutocompleteClear,
+	AutocompleteContent,
+	AutocompleteEmpty,
+	AutocompleteGroup,
+	AutocompleteGroupLabel,
+	AutocompleteInput,
+	AutocompleteItem,
+	AutocompleteItemIcon,
+	AutocompleteItems,
+	AutocompleteItemText,
+	AutocompleteLabel,
+	AutocompleteList,
+	AutocompleteSeparator,
+	AutocompleteStatus,
+	AutocompleteTrigger,
+	createAutocompleteController,
+} from "./Autocomplete/Autocomplete.js";
 export type {
 	AvatarFallbackProps,
 	AvatarImageProps,
@@ -27,6 +95,14 @@ export type { BarChartKey, BarChartPoint, BarChartProps, BarChartSegment } from 
 export { BarChart } from "./BarChart/BarChart.js";
 export type { BarsProps, BarsRow } from "./Bars/Bars.js";
 export { Bars } from "./Bars/Bars.js";
+export type {
+	BranchChangeDetails,
+	BranchDirection,
+	BranchSwitcherContentProps,
+	BranchSwitcherLabels,
+	BranchSwitcherProps,
+} from "./BranchSwitcher/BranchSwitcher.js";
+export { BranchSwitcher, BranchSwitcherContent } from "./BranchSwitcher/BranchSwitcher.js";
 export type { ButtonProps, ButtonSize, ButtonVariant } from "./Button/Button.js";
 export { Button } from "./Button/Button.js";
 export type { CanvasConnection, CanvasHandle, CanvasProps, CanvasSelection, CanvasViewport } from "./Canvas/Canvas.js";
@@ -63,8 +139,77 @@ export type { ChatLauncherProps } from "./ChatLauncher/ChatLauncher.js";
 export { ChatLauncher } from "./ChatLauncher/ChatLauncher.js";
 export type { ChatReplyProps } from "./ChatReply/ChatReply.js";
 export { ChatReply } from "./ChatReply/ChatReply.js";
+export type { CheckboxGroupProps, CheckboxIndicatorProps, CheckboxProps } from "./Checkbox/Checkbox.js";
+export {
+	Checkbox,
+	CheckboxGroup,
+	CheckboxIndicator,
+	createCheckboxController,
+	createCheckboxGroupController,
+} from "./Checkbox/Checkbox.js";
 export type { ChipProps } from "./Chip/Chip.js";
 export { Chip } from "./Chip/Chip.js";
+export type { CitationListProps, CitationProps, CitationSource } from "./Citation/Citation.js";
+export { Citation, CitationList } from "./Citation/Citation.js";
+export type { CodeBlockLabels, CodeBlockProps } from "./CodeBlock/CodeBlock.js";
+export { CodeBlock } from "./CodeBlock/CodeBlock.js";
+export type {
+	ComboboxArrowProps,
+	ComboboxChipProps,
+	ComboboxChipRemoveProps,
+	ComboboxChipsOverflowProps,
+	ComboboxChipsProps,
+	ComboboxClearProps,
+	ComboboxContentProps,
+	ComboboxCreateProps,
+	ComboboxEmptyProps,
+	ComboboxGroupLabelProps,
+	ComboboxGroupProps,
+	ComboboxInputProps,
+	ComboboxItemIconProps,
+	ComboboxItemIndicatorProps,
+	ComboboxItemProps,
+	ComboboxItemsProps,
+	ComboboxItemTextProps,
+	ComboboxLabelProps,
+	ComboboxListProps,
+	ComboboxProps,
+	ComboboxSelectAllProps,
+	ComboboxSeparatorProps,
+	ComboboxStatusProps,
+	ComboboxTriggerProps,
+	ComboboxValueIconProps,
+	ComboboxValueProps,
+} from "./Combobox/Combobox.js";
+export {
+	Combobox,
+	ComboboxArrow,
+	ComboboxChip,
+	ComboboxChipRemove,
+	ComboboxChips,
+	ComboboxChipsOverflow,
+	ComboboxClear,
+	ComboboxContent,
+	ComboboxCreate,
+	ComboboxEmpty,
+	ComboboxGroup,
+	ComboboxGroupLabel,
+	ComboboxInput,
+	ComboboxItem,
+	ComboboxItemIcon,
+	ComboboxItemIndicator,
+	ComboboxItems,
+	ComboboxItemText,
+	ComboboxLabel,
+	ComboboxList,
+	ComboboxSelectAll,
+	ComboboxSeparator,
+	ComboboxStatus,
+	ComboboxTrigger,
+	ComboboxValue,
+	ComboboxValueIcon,
+	createComboboxController,
+} from "./Combobox/Combobox.js";
 export type {
 	CommandPaletteGroup,
 	CommandPaletteItem,
@@ -72,6 +217,10 @@ export type {
 	CommandPaletteProps,
 } from "./CommandPalette/CommandPalette.js";
 export { CommandPalette, useCommandPaletteShortcut } from "./CommandPalette/CommandPalette.js";
+export type { CopyButtonLabels, CopyButtonProps } from "./CopyButton/CopyButton.js";
+export { CopyButton } from "./CopyButton/CopyButton.js";
+export type { CopyFieldProps } from "./CopyField/CopyField.js";
+export { CopyField } from "./CopyField/CopyField.js";
 export type { DataTableColumn, DataTableProps, DataTableRow } from "./DataTable/DataTable.js";
 export { DataTable, EntityCell, PersonCell, StackCell, StatusCell } from "./DataTable/DataTable.js";
 export type { DateRange, DateRangePickerProps, DateRangePreset } from "./DateRangePicker/DateRangePicker.js";
@@ -96,8 +245,36 @@ export {
 } from "./Dialog/Dialog.js";
 export type { DistributionPart, DistributionProps } from "./Distribution/Distribution.js";
 export { Distribution } from "./Distribution/Distribution.js";
+export type {
+	DrawerBackdropProps,
+	DrawerCloseProps,
+	DrawerContentProps,
+	DrawerDescriptionProps,
+	DrawerHandleProps,
+	DrawerOutletProps,
+	DrawerProps,
+	DrawerShortcutProps,
+	DrawerSide,
+	DrawerTitleProps,
+	DrawerTriggerProps,
+} from "./Drawer/Drawer.js";
+export {
+	createDrawerController,
+	Drawer,
+	DrawerBackdrop,
+	DrawerClose,
+	DrawerContent,
+	DrawerDescription,
+	DrawerHandle,
+	DrawerOutlet,
+	DrawerShortcut,
+	DrawerTitle,
+	DrawerTrigger,
+} from "./Drawer/Drawer.js";
 export type { EmptyStateProps } from "./EmptyState/EmptyState.js";
 export { EmptyState } from "./EmptyState/EmptyState.js";
+export type { FeedbackLabels, FeedbackProps, FeedbackValue } from "./Feedback/Feedback.js";
+export { Feedback } from "./Feedback/Feedback.js";
 export type {
 	FieldControlProps,
 	FieldDescriptionProps,
@@ -118,8 +295,43 @@ export {
 	FieldLegend,
 	FieldSet,
 } from "./Field/Field.js";
+export type {
+	FileInputDropzoneProps,
+	FileInputItemProps,
+	FileInputItemRemoveProps,
+	FileInputListProps,
+	FileInputProps,
+	FileInputTriggerProps,
+	FileRejection,
+} from "./FileInput/FileInput.js";
+export {
+	createFileInputController,
+	FileInput,
+	FileInputDropzone,
+	FileInputItem,
+	FileInputItemRemove,
+	FileInputList,
+	FileInputTrigger,
+	formatFileSize,
+	relativePath,
+} from "./FileInput/FileInput.js";
 export type { FormProps } from "./Form/Form.js";
 export { Form } from "./Form/Form.js";
+export type {
+	HoverCardArrowProps,
+	HoverCardContentProps,
+	HoverCardProps,
+	HoverCardTriggerProps,
+} from "./HoverCard/HoverCard.js";
+export {
+	createHoverCardController,
+	HoverCard,
+	HoverCardArrow,
+	HoverCardContent,
+	HoverCardTrigger,
+} from "./HoverCard/HoverCard.js";
+export type { InlineEditLabels, InlineEditProps } from "./InlineEdit/InlineEdit.js";
+export { InlineEdit } from "./InlineEdit/InlineEdit.js";
 export type { InputClearProps, InputGroupProps, InputProps, InputVariant } from "./Input/Input.js";
 export { Input, InputClear, InputGroup } from "./Input/Input.js";
 export type { InspectorAction, InspectorField, InspectorProps } from "./Inspector/Inspector.js";
@@ -168,12 +380,81 @@ export type { MiniMapProps } from "./MiniMap/MiniMap.js";
 export { MiniMap } from "./MiniMap/MiniMap.js";
 export type { NodeProps } from "./Node/Node.js";
 export { Node } from "./Node/Node.js";
+export type {
+	NumberInputControlProps,
+	NumberInputDecrementProps,
+	NumberInputGroupProps,
+	NumberInputIncrementProps,
+	NumberInputProps,
+	NumberInputScrubAreaCursorProps,
+	NumberInputScrubAreaProps,
+} from "./NumberInput/NumberInput.js";
+export {
+	createNumberInputController,
+	NumberInput,
+	NumberInputControl,
+	NumberInputDecrement,
+	NumberInputGroup,
+	NumberInputIncrement,
+	NumberInputScrubArea,
+	NumberInputScrubAreaCursor,
+} from "./NumberInput/NumberInput.js";
+export type {
+	OtpInputGroupProps,
+	OtpInputProps,
+	OtpInputSeparatorProps,
+	OtpInputSlotProps,
+} from "./OtpInput/OtpInput.js";
+export {
+	createOTPInputController,
+	createOtpInputController,
+	OTPInput,
+	OTPInputGroup,
+	OTPInputSeparator,
+	OTPInputSlot,
+	OtpInput,
+	OtpInputGroup,
+	OtpInputSeparator,
+	OtpInputSlot,
+} from "./OtpInput/OtpInput.js";
 export type { OwnerMessageViewProps } from "./OwnerMessage/OwnerMessage.js";
 export { approvalDecisions, OwnerMessageView, pendingQuestion } from "./OwnerMessage/OwnerMessage.js";
 export type { PageHeaderProps } from "./PageHeader/PageHeader.js";
 export { PageHeader } from "./PageHeader/PageHeader.js";
 export type { PaletteInsertDetails, PaletteItem, PaletteProps, PaletteSection } from "./Palette/Palette.js";
 export { DEFAULT_PALETTE_SECTIONS, Palette } from "./Palette/Palette.js";
+export type {
+	PasswordInputControlProps,
+	PasswordInputProps,
+	PasswordInputToggleProps,
+} from "./PasswordInput/PasswordInput.js";
+export {
+	createPasswordInputController,
+	PasswordInput,
+	PasswordInputControl,
+	PasswordInputToggle,
+} from "./PasswordInput/PasswordInput.js";
+export type {
+	PopoverArrowProps,
+	PopoverCloseProps,
+	PopoverContentProps,
+	PopoverDescriptionProps,
+	PopoverProps,
+	PopoverShortcutProps,
+	PopoverTitleProps,
+	PopoverTriggerProps,
+} from "./Popover/Popover.js";
+export {
+	createPopoverController,
+	Popover,
+	PopoverArrow,
+	PopoverClose,
+	PopoverContent,
+	PopoverDescription,
+	PopoverShortcut,
+	PopoverTitle,
+	PopoverTrigger,
+} from "./Popover/Popover.js";
 export type {
 	ProgressIndicatorProps,
 	ProgressLabelProps,
@@ -183,6 +464,10 @@ export type {
 	ProgressValueProps,
 } from "./Progress/Progress.js";
 export { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "./Progress/Progress.js";
+export type { RadioGroupProps, RadioIndicatorProps, RadioProps } from "./Radio/Radio.js";
+export { createRadioGroupController, Radio, RadioGroup, RadioIndicator } from "./Radio/Radio.js";
+export type { RatingItemProps, RatingProps } from "./Rating/Rating.js";
+export { createRatingController, Rating, RatingItem } from "./Rating/Rating.js";
 export type {
 	RunWaterfallAction,
 	RunWaterfallOutput,
@@ -207,6 +492,53 @@ export {
 	SegmentedControlItem,
 } from "./SegmentedControl/SegmentedControl.js";
 export type {
+	SelectArrowProps,
+	SelectClearProps,
+	SelectContentProps,
+	SelectEmptyProps,
+	SelectGroupLabelProps,
+	SelectGroupProps,
+	SelectInputProps,
+	SelectItemIconProps,
+	SelectItemIndicatorProps,
+	SelectItemProps,
+	SelectItemsProps,
+	SelectItemTextProps,
+	SelectLabelProps,
+	SelectListProps,
+	SelectProps,
+	SelectSelectAllProps,
+	SelectSeparatorProps,
+	SelectStatusProps,
+	SelectTriggerProps,
+	SelectValueIconProps,
+	SelectValueProps,
+} from "./Select/Select.js";
+export {
+	createSelectController,
+	Select,
+	SelectArrow,
+	SelectClear,
+	SelectContent,
+	SelectEmpty,
+	SelectGroup,
+	SelectGroupLabel,
+	SelectInput,
+	SelectItem,
+	SelectItemIcon,
+	SelectItemIndicator,
+	SelectItems,
+	SelectItemText,
+	SelectLabel,
+	SelectList,
+	SelectSelectAll,
+	SelectSeparator,
+	SelectStatus,
+	SelectTrigger,
+	SelectValue,
+	SelectValueIcon,
+} from "./Select/Select.js";
+export type {
 	SidebarAgentProps,
 	SidebarBrandProps,
 	SidebarItemProps,
@@ -215,6 +547,25 @@ export type {
 	SidebarUserProps,
 } from "./Sidebar/Sidebar.js";
 export { Sidebar, SidebarAgent, SidebarBrand, SidebarItem, SidebarSection, SidebarUser } from "./Sidebar/Sidebar.js";
+export type {
+	SliderControlProps,
+	SliderIndicatorProps,
+	SliderProps,
+	SliderThumbProps,
+	SliderTrackProps,
+	SliderValueProps,
+} from "./Slider/Slider.js";
+export {
+	createSliderController,
+	Slider,
+	SliderControl,
+	SliderIndicator,
+	SliderThumb,
+	SliderTrack,
+	SliderValue,
+} from "./Slider/Slider.js";
+export type { SplitButtonItem, SplitButtonProps, SplitButtonVariant } from "./SplitButton/SplitButton.js";
+export { SplitButton } from "./SplitButton/SplitButton.js";
 export type { SquadmateProps } from "./Squadmate/Squadmate.js";
 export {
 	Squadmate,
@@ -222,12 +573,20 @@ export {
 	squadmateCharacterName,
 	squadmateStateLabel,
 } from "./Squadmate/Squadmate.js";
+export type { StarterCardIconName, StarterCardItem, StarterCardsProps } from "./StarterCards/StarterCards.js";
+export { StarterCards } from "./StarterCards/StarterCards.js";
 export type { StatTileDelta, StatTileProps } from "./StatTile/StatTile.js";
 export { StatTile } from "./StatTile/StatTile.js";
+export type { SuggestionItem, SuggestionsProps } from "./Suggestions/Suggestions.js";
+export { Suggestions } from "./Suggestions/Suggestions.js";
 export type { SwitchProps, SwitchThumbProps } from "./Switch/Switch.js";
 export { Switch, SwitchThumb } from "./Switch/Switch.js";
+export type { TextareaProps } from "./Textarea/Textarea.js";
+export { createInputController, Textarea } from "./Textarea/Textarea.js";
 export type { ThemeToggleLabels, ThemeToggleProps } from "./ThemeToggle/ThemeToggle.js";
 export { ThemeToggle, themeInitScript, themePreference } from "./ThemeToggle/ThemeToggle.js";
+export type { TimeInputProps, TimeInputSegmentProps } from "./TimeInput/TimeInput.js";
+export { createTimeInputController, TimeInput, TimeInputSegment } from "./TimeInput/TimeInput.js";
 export type {
 	TimelineConnectorProps,
 	TimelineDescriptionProps,
@@ -272,6 +631,27 @@ export {
 	ToastTitle,
 	toast,
 } from "./Toast/Toast.js";
+export type {
+	Token,
+	TokenCodec,
+	TokenDeletion,
+	TokenInputEditorProps,
+	TokenInputProps,
+	TokenInputTokenProps,
+	TokenInputTokenRemoveProps,
+	TokenInputValue,
+} from "./TokenInput/TokenInput.js";
+export {
+	createTokenInputController,
+	defaultCodec,
+	fromText,
+	TokenInput,
+	TokenInputEditor,
+	TokenInputToken,
+	TokenInputTokenRemove,
+	toLabel,
+	toText,
+} from "./TokenInput/TokenInput.js";
 export type { ToolbarItem, ToolbarProps } from "./Toolbar/Toolbar.js";
 export { Toolbar } from "./Toolbar/Toolbar.js";
 export type {

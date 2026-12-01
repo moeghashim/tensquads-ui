@@ -1,0 +1,1 @@
+root = Popover("Assign courier", "Dispatch settings", "Changes apply to order #1044 only.", "Done")

@@ -1,4 +1,6 @@
 import type { ComponentProps } from "react";
+import { RollingDigits } from "../internal/motion/RollingDigits.js";
+import { useRevealOnce } from "../internal/motion/useRevealOnce.js";
 
 export type StatTileDelta = { text: string; tone: "positive" | "negative" | "neutral" } | null;
 export type StatTileProps = ComponentProps<"article"> & {
@@ -12,6 +14,7 @@ export type StatTileProps = ComponentProps<"article"> & {
 };
 
 function Sparkline({ series, label }: { series: number[]; label: string }) {
+	const { ref, pending, visible } = useRevealOnce<SVGSVGElement>();
 	const width = 112;
 	const height = 32;
 	const values = series.length > 1 ? series : [];
@@ -27,10 +30,22 @@ function Sparkline({ series, label }: { series: number[]; label: string }) {
 	const last = points.at(-1);
 	if (!last) return null;
 	return (
-		<svg className="ts-stat-tile__sparkline" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
-			<polygon points={`0,${height} ${pointString} ${width},${height}`} />
-			<polyline points={pointString} />
-			<circle cx={last[0]} cy={last[1]} r="2.5" />
+		<svg
+			ref={ref}
+			className="ts-stat-tile__sparkline"
+			viewBox={`0 0 ${width} ${height}`}
+			role="img"
+			aria-label={label}
+		>
+			<g
+				className="ts-motion-reveal ts-motion-reveal--inline ts-stat-tile__sparkline-plot"
+				data-ts-pending={pending ? "" : undefined}
+				data-ts-play={visible ? "" : undefined}
+			>
+				<polygon points={`0,${height} ${pointString} ${width},${height}`} />
+				<polyline points={pointString} />
+				<circle cx={last[0]} cy={last[1]} r="2.5" />
+			</g>
 		</svg>
 	);
 }
@@ -48,7 +63,9 @@ export function StatTile({ label, value, glyph, unit, foot, delta, series, class
 			</div>
 			<div className="ts-stat-tile__main">
 				<div className="ts-stat-tile__measure">
-					<span className="ts-stat-tile__value">{value}</span>
+					<span className="ts-stat-tile__value">
+						<RollingDigits value={value} />
+					</span>
 					{unit && <span className="ts-stat-tile__unit">{unit}</span>}
 				</div>
 				{series && series.length > 1 && <Sparkline series={series} label={label} />}

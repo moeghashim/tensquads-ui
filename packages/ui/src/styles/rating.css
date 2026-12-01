@@ -1,0 +1,81 @@
+@layer tensquads {
+	[data-slot="rating"].ts-rating {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--ts-space-1);
+	}
+
+	[data-slot="rating-item"].ts-rating__item {
+		position: relative;
+		display: inline-grid;
+		place-items: center;
+		inline-size: var(--ts-control-sm);
+		block-size: var(--ts-control-sm);
+		border-radius: var(--ts-radius-md);
+		color: var(--ts-border-strong);
+		cursor: pointer;
+		transition-property: background-color, color, var(--motion-press-property, scale);
+		transition-duration: var(--ts-duration-basic), var(--ts-duration-basic), var(--ts-duration-press);
+		transition-timing-function: var(--ts-ease-basic), var(--ts-ease-basic), var(--ts-ease-pop);
+	}
+
+	[data-slot="rating-item"].ts-rating__item:active:not([data-disabled], [data-readonly]) {
+		scale: var(--motion-press-scale, 0.97);
+	}
+
+	[data-slot="rating-item"].ts-rating__item[data-filled],
+	[data-slot="rating-item"].ts-rating__item[data-partial] {
+		color: var(--ts-text-emphasis);
+	}
+
+	[data-slot="rating-item"].ts-rating__item[data-highlighted] {
+		background: var(--ts-ghost-hover);
+		color: var(--ts-text-emphasis);
+	}
+
+	[data-slot="rating-item"].ts-rating__item:has(:focus-visible) {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+
+	[data-slot="rating-item"].ts-rating__item[data-disabled] {
+		opacity: 0.45;
+		cursor: not-allowed;
+	}
+
+	[data-slot="rating-item"].ts-rating__item[data-readonly] {
+		cursor: default;
+	}
+
+	[data-slot="rating"][data-readonly] :is([data-slot="rating-radio"], [data-slot="rating-input"]) {
+		display: none;
+	}
+
+	.ts-rating__star {
+		position: relative;
+		display: inline-grid;
+		place-items: center;
+		inline-size: var(--ts-icon-md);
+		block-size: var(--ts-icon-md);
+	}
+
+	.ts-rating__star > svg {
+		grid-area: 1 / 1;
+		inline-size: 100%;
+		block-size: 100%;
+	}
+
+	.ts-rating__star-fill {
+		clip-path: inset(0 calc((1 - var(--rating-fill, 0)) * 100%) 0 0);
+	}
+
+	:dir(rtl) .ts-rating__star-fill {
+		clip-path: inset(0 0 0 calc((1 - var(--rating-fill, 0)) * 100%));
+	}
+
+	.ts-rating-field {
+		display: grid;
+		gap: var(--ts-space-1-5);
+		min-inline-size: 0;
+	}
+}

@@ -6,6 +6,7 @@ import {
 	Badge,
 	BarChart,
 	Bars,
+	BranchSwitcher,
 	Button,
 	Canvas,
 	Card,
@@ -15,7 +16,9 @@ import {
 	ChatUserMessage,
 	DataTable,
 	Distribution,
+	Feedback,
 	Form,
+	InlineEdit,
 	Input,
 	Inspector,
 	Node,
@@ -290,6 +293,18 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 						{ label: copy.growth, value: 5 },
 						{ label: copy.pro, value: 3 },
 					]}
+				/>
+			);
+		case "BranchSwitcher":
+			return <BranchSwitcher defaultValue={2} total={3} locale={locale} />;
+		case "Feedback":
+			return <Feedback defaultValue="up" locale={locale} />;
+		case "InlineEdit":
+			return (
+				<InlineEdit
+					label={locale === "ar" ? "ملاحظة التغليف" : "Packing note"}
+					defaultValue={locale === "ar" ? "تغليف كل كوب على حدة." : "Wrap mugs individually."}
+					locale={locale}
 				/>
 			);
 		case "Form":

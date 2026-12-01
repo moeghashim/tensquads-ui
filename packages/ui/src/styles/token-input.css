@@ -1,0 +1,152 @@
+@layer tensquads {
+	[data-slot="token-input"].ts-token-input {
+		display: block;
+		inline-size: 100%;
+		min-inline-size: 0;
+	}
+
+	[data-slot="token-input-editor"].ts-token-input__editor {
+		box-sizing: border-box;
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--ts-space-1);
+		inline-size: 100%;
+		min-inline-size: 0;
+		min-block-size: var(--ts-control-md);
+		padding: var(--ts-space-1) var(--ts-space-2);
+		border: 1px solid transparent;
+		border-radius: var(--ts-radius-md);
+		background: var(--ts-input-bg);
+		color: var(--ts-text);
+		font-family: var(--ts-input-text-font-family);
+		font-size: var(--ts-text-sm-font-size);
+		line-height: var(--ts-text-sm-line-height);
+		transition:
+			border-color var(--ts-duration-basic) var(--ts-ease-basic),
+			background-color var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+
+	[data-slot="token-input-editor"].ts-token-input__editor[data-empty]::before {
+		content: attr(aria-placeholder);
+		color: var(--ts-text-tertiary);
+		pointer-events: none;
+	}
+
+	[data-slot="token-input-editor"].ts-token-input__editor:focus-visible {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+		border-color: var(--ts-input-border-focus);
+	}
+
+	[data-slot="token-input-editor"].ts-token-input__editor:is([aria-invalid="true"], [data-invalid]),
+	[data-slot="field"][data-invalid] [data-slot="token-input-editor"].ts-token-input__editor {
+		border-color: var(--ts-input-border-invalid);
+	}
+
+	[data-slot="token-input-editor"].ts-token-input__editor[data-disabled] {
+		color: var(--ts-text-disabled);
+		background: var(--ts-alpha-05);
+		cursor: not-allowed;
+	}
+
+	[data-slot="token-input-editor"].ts-token-input__editor[data-readonly] {
+		color: var(--ts-text-secondary);
+	}
+
+	[data-slot="token-input-host"] {
+		display: inline-flex;
+		align-items: center;
+		vertical-align: middle;
+	}
+
+	[data-slot="token-input-host"]:not(:has([data-slot="token-input-token"])),
+	[data-slot="token-input-token"].ts-token-input__token {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--ts-space-1);
+		block-size: var(--ts-control-3xs);
+		padding-inline: var(--ts-space-2) var(--ts-space-1);
+		border: 1px solid var(--ts-border-subtle);
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-surface);
+		color: var(--ts-text-emphasis);
+		font-family: var(--ts-text-xs-font-family);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-weight: 500;
+		animation: var(--motion-token-enter, ts-token-enter) var(--ts-duration-enter) var(--ts-ease-enter) backwards;
+		transition: opacity var(--ts-duration-exit) var(--ts-ease-exit);
+	}
+
+	[data-slot="token-input-host"]:not(:has([data-slot="token-input-token"])) {
+		padding-inline: var(--ts-space-2);
+	}
+
+	[data-slot="token-input-token"].ts-token-input__token[data-selected],
+	[data-slot="token-input-host"][data-selected] [data-slot="token-input-token"].ts-token-input__token {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 1px;
+	}
+
+	[data-slot="token-input-editor"][data-disabled] [data-slot="token-input-token"].ts-token-input__token,
+	[data-slot="token-input-editor"][data-disabled] [data-slot="token-input-host"]:not(:has([data-slot="token-input-token"])) {
+		background: var(--ts-surface-secondary);
+		color: var(--ts-text-disabled);
+	}
+
+	[data-slot="token-input-token-remove"].ts-token-input__remove {
+		display: inline-grid;
+		place-items: center;
+		flex: none;
+		inline-size: var(--ts-icon-xs);
+		block-size: var(--ts-icon-xs);
+		padding: 0;
+		border: 0;
+		border-radius: var(--ts-radius-full);
+		background: transparent;
+		color: var(--ts-text-tertiary);
+		cursor: pointer;
+		transition:
+			background-color var(--ts-duration-basic) var(--ts-ease-basic),
+			color var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+
+	[data-slot="token-input-token-remove"].ts-token-input__remove > svg {
+		inline-size: 100%;
+		block-size: 100%;
+	}
+
+	[data-slot="token-input-token-remove"].ts-token-input__remove:hover:not(:disabled, [data-disabled]) {
+		background: var(--ts-ghost-hover);
+		color: var(--ts-text-emphasis);
+	}
+
+	[data-slot="token-input-token-remove"].ts-token-input__remove:focus-visible {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+
+	[data-slot="token-input-token-remove"].ts-token-input__remove:is(:disabled, [data-disabled]) {
+		color: var(--ts-text-disabled);
+		cursor: not-allowed;
+	}
+
+	@keyframes ts-token-enter {
+		from {
+			opacity: 0;
+			scale: 0.92;
+		}
+	}
+
+	[data-ts-motion-reduced] {
+		--motion-token-enter: ts-motion-fade;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:root {
+			--motion-token-enter: ts-motion-fade;
+		}
+	}
+}

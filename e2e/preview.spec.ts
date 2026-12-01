@@ -52,7 +52,7 @@ for (const state of states) {
 					? "تعذّر النسخ. يمكن تحديد الأمر أعلاه ونسخه يدوياً."
 					: "Could not copy. Select and copy the command above.",
 			);
-			await expect(button).toHaveText(state.locale === "ar" ? "نسخ" : "Copy");
+			await expect(button).toHaveAccessibleName(state.locale === "ar" ? "نسخ" : "Copy");
 			await expect(card.locator("code")).toHaveText("npm install github:moeghashim/tensquads-ui#<commit-sha>");
 			await page.evaluate(() => {
 				Object.defineProperty(navigator, "clipboard", {
@@ -65,12 +65,12 @@ for (const state of states) {
 				});
 			});
 			await button.click();
-			await expect(button).toHaveText(state.locale === "ar" ? "تم النسخ" : "Copied");
+			await expect(button).toHaveAccessibleName(state.locale === "ar" ? "تم النسخ" : "Copied");
 			await expect(card.getByRole("status")).toHaveText(state.locale === "ar" ? "تم النسخ" : "Copied");
 			expect(await page.evaluate(() => sessionStorage.getItem("copied-command"))).toBe(
 				"npm install github:moeghashim/tensquads-ui#<commit-sha>",
 			);
-			await expect(button).toHaveText(state.locale === "ar" ? "نسخ" : "Copy");
+			await expect(button).toHaveAccessibleName(state.locale === "ar" ? "نسخ" : "Copy");
 			expect(errors).toEqual([]);
 		});
 	}

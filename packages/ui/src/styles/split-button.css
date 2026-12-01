@@ -1,0 +1,50 @@
+@layer tensquads {
+	.ts-split-btn {
+		display: inline-flex;
+		align-items: stretch;
+		border-radius: var(--ts-radius-lg);
+	}
+
+	[data-slot="button"].ts-split-btn__primary {
+		border-start-end-radius: 0;
+		border-end-end-radius: 0;
+		gap: var(--ts-space-1-5);
+	}
+
+	[data-slot="button"].ts-split-btn__primary:focus-visible,
+	[data-slot="menu-trigger"].ts-split-btn__trigger:focus-visible {
+		position: relative;
+		z-index: 1;
+	}
+
+	.ts-split-btn__primary svg,
+	.ts-split-btn__trigger svg {
+		display: block;
+		inline-size: var(--ts-icon-sm);
+		block-size: var(--ts-icon-sm);
+		flex: none;
+	}
+
+	[data-slot="menu-trigger"].ts-menu-trigger.ts-split-btn__trigger {
+		padding-inline: var(--ts-space-2);
+		border-start-start-radius: 0;
+		border-end-start-radius: 0;
+		border-inline-start: 1px solid var(--ts-alpha-20);
+	}
+
+	.ts-split-btn--solid [data-slot="menu-trigger"].ts-menu-trigger.ts-split-btn__trigger {
+		border-inline-start-color: var(--ts-alpha-25);
+	}
+
+	.ts-split-btn--sm [data-slot="menu-trigger"].ts-menu-trigger.ts-split-btn__trigger {
+		block-size: var(--ts-control-sm);
+	}
+
+	.ts-split-btn--md [data-slot="menu-trigger"].ts-menu-trigger.ts-split-btn__trigger {
+		block-size: var(--ts-control-md);
+	}
+
+	.ts-split-btn--lg [data-slot="menu-trigger"].ts-menu-trigger.ts-split-btn__trigger {
+		block-size: var(--ts-control-lg);
+	}
+}

@@ -4,9 +4,14 @@ import { expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpe
 
 const registryOrder = [
 	...getRegisteredComponents().map(({ name }) => name),
+	"OtpInput",
+	"PasswordInput",
 	"OwnerMessageView",
 	"Chat",
 	"ChatReply",
+	"Feedback",
+	"BranchSwitcher",
+	"InlineEdit",
 	"Sidebar",
 	"ThemeToggle",
 	"Toolbar",
@@ -38,16 +43,44 @@ for (const locale of ["en", "ar"] as const) {
 			const usage = docs.getByRole("heading", { name: locale === "ar" ? "الاستخدام" : "Usage" });
 			if (
 				[
+					"Autocomplete",
+					"Checkbox",
+					"Combobox",
+					"AlertDialog",
+					"Drawer",
+					"HoverCard",
+					"Popover",
 					"Field",
+					"FileInput",
 					"Input",
 					"Chat",
 					"ChatReply",
+					"NumberInput",
+					"OtpInput",
+					"PasswordInput",
+					"Radio",
+					"Rating",
+					"Select",
+					"Slider",
+					"Textarea",
 					"ThemeToggle",
+					"TimeInput",
+					"TokenInput",
 					"Toolbar",
 					"Node",
 					"Menu",
 					"DateRangePicker",
 					"RunWaterfall",
+					"Citation",
+					"Feedback",
+					"Suggestions",
+					"StarterCards",
+					"BranchSwitcher",
+					"CodeBlock",
+					"CopyButton",
+					"CopyField",
+					"SplitButton",
+					"InlineEdit",
 				].includes(name)
 			)
 				await expect(usage).toBeVisible();
@@ -72,15 +105,20 @@ for (const locale of ["en", "ar"] as const) {
 			if (name === "Chat") {
 				await expect(page.getByText(/hosts replies and inline OpenUI content/)).toBeVisible();
 			} else if (
+				name === "Feedback" ||
+				name === "BranchSwitcher" ||
+				name === "InlineEdit" ||
 				name === "Node" ||
 				name === "Canvas" ||
 				name === "Palette" ||
 				name === "Inspector" ||
 				name === "MiniMap"
 			) {
-				await expect(page.getByText(/without an OpenUI definition/i)).toBeVisible();
+				await expect(page.getByText(/without an OpenUI definition/i).first()).toBeVisible();
 			} else if (name === "Toast") {
 				await expect(page.getByText(/has no OpenUI definition/i).first()).toBeVisible();
+			} else if (name === "OtpInput" || name === "PasswordInput") {
+				await expect(page.locator(".fixture-source")).toHaveCount(0);
 			} else if (name !== "Sidebar") {
 				await expect(page.locator(".fixture-source summary")).toHaveText(
 					locale === "ar" ? "عرض مصدر العينة" : "Show fixture source",
@@ -119,7 +157,7 @@ test("component code examples copy and show confirmation", async ({ page }) => {
 	const content = await code.locator("pre code").textContent();
 	const button = code.getByRole("button", { name: "نسخ" });
 	await button.click();
-	await expect(button).toHaveText("تم النسخ");
+	await expect(button).toHaveAccessibleName("تم النسخ");
 	await expect(code.getByRole("status")).toHaveText("تم النسخ");
 	expect(await page.evaluate(() => sessionStorage.getItem("copied-code"))).toBe(content);
 });
@@ -135,7 +173,6 @@ test("copied confirmation is also the accessible button name", async ({ page }) 
 	const code = page.locator(".button-preview__row .copyable-code").first();
 	const button = code.getByRole("button");
 	await button.click();
-	await expect(button).toHaveText("Copied");
 	await expect(button).toHaveAccessibleName("Copied");
 	await expect(code.getByRole("status")).toHaveText("Copied");
 });

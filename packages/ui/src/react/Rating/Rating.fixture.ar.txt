@@ -1,0 +1,1 @@
+root = Rating("تجربة التوصيل", 4, 5, false, false, "deliveryRating")

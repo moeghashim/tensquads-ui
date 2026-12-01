@@ -1,0 +1,63 @@
+@layer tensquads {
+	.ts-copy-field-group {
+		display: grid;
+		gap: var(--ts-space-1-5);
+		min-inline-size: 0;
+	}
+
+	.ts-copy-field {
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		gap: var(--ts-space-1);
+		min-inline-size: 0;
+		padding-inline-start: var(--ts-space-2-5);
+		padding-inline-end: var(--ts-space-1);
+		block-size: var(--ts-control-lg);
+		border: 1px solid var(--ts-border-subtle);
+		border-radius: var(--ts-radius-md);
+		background: var(--ts-surface-secondary);
+	}
+
+	.ts-copy-field[data-disabled] {
+		background: var(--ts-alpha-05);
+	}
+
+	.ts-copy-field:has(.ts-copy-field__input:focus-visible) {
+		border-color: var(--ts-input-border-focus);
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+
+	[data-slot="input"].ts-input.ts-copy-field__input {
+		flex: 1 1 auto;
+		min-inline-size: 0;
+		block-size: auto;
+		padding-inline: 0;
+		border: 0;
+		background: transparent;
+		color: var(--ts-text-emphasis);
+		font-family: var(--ts-font-mono);
+		font-size: var(--ts-code-font-size);
+		line-height: var(--ts-code-line-height);
+		text-align: start;
+	}
+
+	[data-slot="input"].ts-input.ts-copy-field__input:focus-visible {
+		outline: none;
+		border-color: transparent;
+	}
+
+	[data-slot="input"].ts-input.ts-copy-field__input:disabled {
+		color: var(--ts-text-disabled);
+		background: transparent;
+	}
+
+	.ts-copy-field__description {
+		margin: 0;
+		color: var(--ts-text-secondary);
+		font-family: var(--ts-text-xs-font-family);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+	}
+}
