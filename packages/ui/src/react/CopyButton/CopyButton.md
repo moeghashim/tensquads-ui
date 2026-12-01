@@ -10,7 +10,7 @@ A button that copies a string to the clipboard, swaps its icon from Copy to Copi
 | `iconOnly` | `boolean` | Renders only the icon with a localized `aria-label`. Defaults to `false`. |
 | `locale` | `"en" \| "ar"` | Sets default labels (`Copy` / `Copied` / `Copy failed` or Arabic equivalents). Defaults to `"en"`. |
 | `labels` | `CopyButtonLabels` | Overrides `copy`, `copied`, and `failed` labels. |
-| `timeoutMs` | `number` | Milliseconds before the button resets to idle. Defaults to `1600`. |
+| `timeoutMs` | `number` | Milliseconds before the button resets to idle. Defaults to `1600`. Zero or a negative value disables automatic reset. |
 | `onCopy` | `(value: string) => void` | Called after clipboard write succeeds. |
 | `onCopyError` | `(error: unknown) => void` | Called when clipboard access fails or is unavailable. |
 

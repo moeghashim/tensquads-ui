@@ -1,11 +1,11 @@
 # CopyField
 
-A read-only monospace field with an integrated `CopyButton` for endpoints, signing secrets, and identifiers. The value stays left to right in both locales.
+A read-only monospace field with an integrated `CopyButton` for endpoints, signing secrets, and identifiers. The value defaults to left to right in both locales.
 
 | Prop | Type | Behaviour |
 | --- | --- | --- |
 | `value` | `string` | Read-only value displayed in the input and copied by the button. |
-| `label` | `string` | Visible label associated with the read-only input. |
+| `label` | `string` | Optional visible label associated with the read-only input. Supply `aria-label` when omitted. |
 | `description` | `string` | Optional helper text rendered below the field. |
 | `inputDir` | `"ltr" \| "rtl" \| "auto"` | Text direction for the read-only input. Defaults to `"ltr"`. |
 | `iconOnly` | `boolean` | Renders the integrated `CopyButton` without a text label. Defaults to `false`. |

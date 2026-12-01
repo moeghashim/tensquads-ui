@@ -21,7 +21,7 @@ A monospace code container with an optional filename, language badge, line numbe
 
 ## Keyboard and motion
 
-The `<pre>` code region is focusable (`tabIndex={0}`) so keyboard users can scroll overflowing lines horizontally. Line numbers are marked `aria-hidden="true"` and `user-select: none`. The header `CopyButton` uses the D36 press and icon swap recipes.
+The scroll container around `<pre>` is focusable (`tabIndex={0}`) so keyboard users can scroll overflowing lines horizontally. Line numbers are marked `aria-hidden="true"` and `user-select: none`. See [CopyButton](../CopyButton/CopyButton.md) for clipboard feedback and motion.
 
 ```tsx
 import { CodeBlock } from "@tensquads/ui/react";

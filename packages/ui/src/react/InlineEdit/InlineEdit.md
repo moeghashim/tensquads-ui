@@ -14,14 +14,16 @@ Turns plain text into a single-line text input in place with Save and Cancel con
 | `label` | `string` | Optional visible label rendered above the control and used to name the trigger and input. |
 | `placeholder` | `string` | Placeholder shown in the input and when the reading value is empty. |
 | `validate` | `(draft: string) => string \| null \| undefined` | Returns an error message to block commit and mark the input invalid. |
-| `error` | `string` | External validation error displayed below the editor. |
-| `disabled` | `boolean` | Renders the value as non-interactive disabled text. |
+| `error` | `string` | External error displayed below the control. Sets the input's invalid state but does not block commit; use `validate` to block commit. |
+| `disabled` | `boolean` | Renders the value in a disabled button and prevents editing. |
 | `locale` | `"en" \| "ar"` | Controls default Save, Cancel, and edit hint labels. Defaults to `"en"`. |
 | `labels` | `InlineEditLabels` | Overrides `editHint`, `save`, `cancel`, and `empty` labels. |
 
 ## Keyboard and motion
 
-Built on `Button` (`@ui-sdk/react/button`) and `Input` (`@ui-sdk/react/input`). Press Enter or Space on the reading view to open the input in place. Press Enter to validate and commit, or Escape to discard changes and restore the previous value without page jump. Focus moves to the input when editing starts and returns to the reading button when editing ends. Buttons use the D36 press recipe (`--ts-duration-press`) and the focus ring uses `--ts-ring` (2px, 2px offset).
+Built on `Button` (`@ui-sdk/react/button`) and `Input` (`@ui-sdk/react/input`). Press Enter or Space on the reading view to open the input in place. Press Enter to validate and commit, or Escape to discard changes and restore the current value without page jump. During IME composition, Enter and Escape do not commit or cancel the edit. Focus moves to the input when editing starts, including initial and host-controlled entry. After Save or Cancel, focus returns to the reading button when the editor closes. Buttons use the D36 press recipe (`--ts-duration-press`) and the focus ring uses `--ts-ring` (2px, 2px offset).
+
+Each entry into editing starts a draft from the current value and clears local validation errors. Value updates during an active edit preserve the draft. With controlled `value` or `editing`, update the corresponding prop in response to its change callback.
 
 ```tsx
 import { InlineEdit } from "@tensquads/ui/react";
