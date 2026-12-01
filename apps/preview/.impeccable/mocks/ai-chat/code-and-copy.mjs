@@ -2,7 +2,7 @@
 // Run: node apps/preview/.impeccable/mocks/ai-chat/code-and-copy.mjs
 // Writes code-and-copy-{en-light,en-dark,ar-light}.html.
 import { writeFileSync } from "node:fs";
-import { fmt, icon, motionCaption, page } from "./parts.mjs";
+import { apiCaption, fmt, icon, motionCaption, page } from "./parts.mjs";
 
 const copy = {
 	en: {
@@ -28,6 +28,9 @@ const copy = {
 		copiedLabel: "Copied",
 		cardCode: "Verify webhook signature",
 		cardCodeSub: "Check the HMAC header before processing an order event.",
+		codePlainLabel: "Plain code (default)",
+		codeHostLabel: "Host-highlighted",
+		apiCode: "<code>CodeBlock</code> takes plain <code>code</code> and optional host-supplied highlighting. No built-in syntax highlighter is bundled.",
 		orderNoteTitle: "Order #1044 · Yousef Nasser",
 		orderNoteSub: "Delivery and packing note",
 		noteRestLabel: "Packing note (reading)",
@@ -69,6 +72,9 @@ const copy = {
 		copiedLabel: "تم النسخ",
 		cardCode: "التحقق من توقيع الويبهوك",
 		cardCodeSub: "تحقق من ترويسة HMAC قبل معالجة حدث الطلب.",
+		codePlainLabel: "شيفرة عادية (افتراضي)",
+		codeHostLabel: "تلوين من المضيف (host-highlighted)",
+		apiCode: "يقبل <code>CodeBlock</code> نص <code>code</code> عاديًا مع تلوين اختياري يمرّره المضيف، دون ملوّن شيفرة مدمج.",
 		orderNoteTitle: "الطلب #١٠٤٤ · يوسف ناصر",
 		orderNoteSub: "ملاحظة التغليف والتوصيل",
 		noteRestLabel: "ملاحظة التغليف (قراءة)",
@@ -116,8 +122,11 @@ const codeLines = [
 	"}",
 ];
 
-function codeBlock(l) {
-	const rows = codeLines
+const plainCodeLines = codeLines.map((line) => line.replace(/<[^>]+>/g, ""));
+
+function codeBlock(l, { highlighted = false } = {}) {
+	const lines = highlighted ? codeLines : plainCodeLines;
+	const rows = lines
 		.map(
 			(line, i) =>
 				`<span class="ts-code-block__line"><span class="ts-code-block__ln" aria-hidden="true">${i + 1}</span><span class="ts-code-block__code">${line || " "}</span></span>`,
@@ -128,6 +137,7 @@ function codeBlock(l) {
 		<div class="ts-code-block__meta">
 			<span class="ts-code-block__file">verify-webhook.ts</span>
 			<span class="ts-code-block__lang">TypeScript</span>
+			${highlighted ? '<span class="ts-code-block__tag">host-highlighted</span>' : ""}
 		</div>
 		${copyButton(l, { copied: false, labeled: true, size: "sm" })}
 	</div>
@@ -164,9 +174,11 @@ const css = `
 /* CodeBlock */
 .ts-code-block{min-inline-size:0;border:1px solid var(--ts-border-subtle);border-radius:var(--ts-radius-xl);background:var(--ts-surface-secondary);overflow:hidden}
 .ts-code-block__head{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-3);padding:var(--ts-space-2) var(--ts-space-3) var(--ts-space-2) var(--ts-space-4);border-block-end:1px solid var(--ts-border-subtle);background:var(--ts-surface)}
-.ts-code-block__meta{display:flex;align-items:center;gap:var(--ts-space-2);min-inline-size:0}
+.ts-code-block__meta{display:flex;align-items:center;flex-wrap:wrap;gap:var(--ts-space-2);min-inline-size:0}
 .ts-code-block__file{color:var(--ts-text-emphasis);font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ts-code-block__lang{padding:var(--ts-space-0-5) var(--ts-space-2);border-radius:var(--ts-radius-full);background:var(--ts-surface-secondary);color:var(--ts-text-secondary);font-size:var(--ts-text-2xs-font-size);font-weight:600}
+.ts-code-block__tag{padding:var(--ts-space-0-5) var(--ts-space-2);border-radius:var(--ts-radius-full);background:var(--ts-primary-soft);color:var(--ts-text-emphasis);font-size:var(--ts-text-2xs-font-size);font-weight:600;white-space:nowrap}
+.cc-code-label{margin:0;color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);font-weight:600}
 .ts-code-block__pre{margin:0;padding:var(--ts-space-4);overflow-x:auto;font-family:var(--ts-font-mono);font-size:var(--ts-code-font-size);line-height:var(--ts-code-line-height);color:var(--ts-text-emphasis);direction:ltr;text-align:start}
 .ts-code-block__pre code{display:grid;gap:var(--ts-space-0-5);font-family:inherit}
 .ts-code-block__line{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:var(--ts-space-3)}
@@ -236,7 +248,17 @@ function body(l) {
 		</section>
 		<section data-slot="card" class="ts-card">
 			<header class="ts-card__header"><div class="ts-card__heading"><h3 class="ts-card__title">${c.cardCode}</h3><p class="ts-card__subtitle">${c.cardCodeSub}</p></div></header>
-			<div class="ts-card__body">${codeBlock(l)}</div>
+			<div class="ts-card__body stack">
+				<div class="stack" style="gap:var(--ts-space-1-5)">
+					<p class="cc-code-label">${c.codePlainLabel}</p>
+					${codeBlock(l, { highlighted: false })}
+				</div>
+				<div class="stack" style="gap:var(--ts-space-1-5)">
+					<p class="cc-code-label">${c.codeHostLabel}</p>
+					${codeBlock(l, { highlighted: true })}
+				</div>
+				${apiCaption(l, c.apiCode)}
+			</div>
 		</section>
 	</section>
 

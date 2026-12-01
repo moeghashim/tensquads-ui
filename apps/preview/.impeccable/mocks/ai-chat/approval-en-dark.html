@@ -3932,7 +3932,7 @@
 .spec-cell > h3{margin:0;color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .spec-caption{margin:0;padding:var(--ts-space-2-5) var(--ts-space-3);border-radius:var(--ts-radius-md);background:var(--ts-surface-secondary);color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
 .spec-caption strong{color:var(--ts-text-emphasis);font-weight:600}
-.spec-caption code{font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.spec-caption code{display:inline-block;max-inline-size:100%;font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis);direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 .spec-notes{margin:var(--ts-space-4) 0 0;padding-inline-start:var(--ts-space-5);color:var(--ts-text-secondary);font-size:var(--ts-text-sm-font-size);line-height:var(--ts-text-sm-line-height)}
 .spec-notes li+li{margin-block-start:var(--ts-space-2)}
 .spec-notes code{font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis);background:var(--ts-surface-secondary);padding:var(--ts-space-0-5) var(--ts-space-1);border-radius:var(--ts-radius-xs);direction:ltr;unicode-bidi:isolate}
@@ -4174,6 +4174,7 @@
 		</div>
 	</div>
 	<div class="stack" style="margin-block-start:var(--ts-space-4)">
+		<p class="spec-caption"><strong>API:</strong> <code>risk="high"</code> hides "Always allow" automatically. The callback reports <code>onDecision(decision, { scope: "once" | "always" })</code>; the host maps the scope to the platform.</p>
 		<p class="spec-caption"><strong>D36 · Drawn marks:</strong> Outcome check and cross use SVG <code>stroke-dashoffset</code> draw over <code>--ts-duration-enter</code> (240 ms) with <code>--ts-ease-enter</code>. Reduced motion fades the mark in without stroke movement.</p>
 		<p class="spec-caption"><strong>D36 · Calm countdown:</strong> Expiry ticks calmly in tabular numerals; below 2 minutes it switches to <code>--ts-warning-text</code> without pulsing or flashing.</p>
 	</div>

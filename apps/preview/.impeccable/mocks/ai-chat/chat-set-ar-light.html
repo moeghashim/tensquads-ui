@@ -3932,7 +3932,7 @@
 .spec-cell > h3{margin:0;color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .spec-caption{margin:0;padding:var(--ts-space-2-5) var(--ts-space-3);border-radius:var(--ts-radius-md);background:var(--ts-surface-secondary);color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
 .spec-caption strong{color:var(--ts-text-emphasis);font-weight:600}
-.spec-caption code{font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.spec-caption code{display:inline-block;max-inline-size:100%;font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis);direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 .spec-notes{margin:var(--ts-space-4) 0 0;padding-inline-start:var(--ts-space-5);color:var(--ts-text-secondary);font-size:var(--ts-text-sm-font-size);line-height:var(--ts-text-sm-line-height)}
 .spec-notes li+li{margin-block-start:var(--ts-space-2)}
 .spec-notes code{font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis);background:var(--ts-surface-secondary);padding:var(--ts-space-0-5) var(--ts-space-1);border-radius:var(--ts-radius-xs);direction:ltr;unicode-bidi:isolate}
@@ -4204,6 +4204,7 @@
 				</div>
 			</div>
 		</div>
+		<p class="spec-caption"><strong>الواجهة البرمجية:</strong> حقل الملاحظة مدمج واختياري، ويظهر فقط عند تمرير <code>onNoteSubmit</code>.</p>
 		<p class="spec-caption"><strong>D36 · ضغط وتبديل رمز:</strong> الضغط يصغّر الزر إلى 0.97 خلال <code>--ts-duration-press</code> (100ms)، ويتبدّل الرمز بقياس 0.5 إلى 1 مع تلاشي.</p>
 	</article>
 	<article class="spec-cell">

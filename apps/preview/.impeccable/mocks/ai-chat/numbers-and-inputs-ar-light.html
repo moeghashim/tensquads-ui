@@ -3932,7 +3932,7 @@
 .spec-cell > h3{margin:0;color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .spec-caption{margin:0;padding:var(--ts-space-2-5) var(--ts-space-3);border-radius:var(--ts-radius-md);background:var(--ts-surface-secondary);color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
 .spec-caption strong{color:var(--ts-text-emphasis);font-weight:600}
-.spec-caption code{font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.spec-caption code{display:inline-block;max-inline-size:100%;font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis);direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 .spec-notes{margin:var(--ts-space-4) 0 0;padding-inline-start:var(--ts-space-5);color:var(--ts-text-secondary);font-size:var(--ts-text-sm-font-size);line-height:var(--ts-text-sm-line-height)}
 .spec-notes li+li{margin-block-start:var(--ts-space-2)}
 .spec-notes code{font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis);background:var(--ts-surface-secondary);padding:var(--ts-space-0-5) var(--ts-space-1);border-radius:var(--ts-radius-xs);direction:ltr;unicode-bidi:isolate}
@@ -3954,14 +3954,11 @@
 
 /* RollingNumber */
 .ts-rolling-number{display:inline-flex;align-items:baseline;font-variant-numeric:tabular-nums}
-.ni-reel-demo{display:flex;align-items:center;gap:var(--ts-space-4);padding:var(--ts-space-4);border-radius:var(--ts-radius-lg);background:var(--ts-surface);border:1px solid var(--ts-border-subtle)}
-.ni-reel-num{display:inline-flex;align-items:center;color:var(--ts-text-emphasis);font-size:var(--ts-heading-xl-font-size);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
-.ni-reel-col{position:relative;display:inline-grid;block-size:1.15em;overflow:hidden;border-radius:var(--ts-radius-xs);background:var(--ts-primary-soft);padding-inline:var(--ts-space-0-5)}
-.ni-reel-col span{display:block;line-height:1.15em;text-align:center}
-.ni-reel-col .is-prev{color:var(--ts-text-tertiary);transform:translateY(-65%);font-size:.82em}
-.ni-reel-col .is-cur{transform:translateY(-95%)}
-.ni-reel-legend{display:grid;gap:var(--ts-space-0-5);color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size)}
-.ni-reel-legend strong{color:var(--ts-text-emphasis);font-weight:600}
+.ni-reel-pair{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-3);padding:var(--ts-space-4);border-radius:var(--ts-radius-lg);background:var(--ts-surface);border:1px solid var(--ts-border-subtle)}
+.ni-reel-step{display:grid;gap:var(--ts-space-1);justify-items:start}
+.ni-reel-num{display:inline-flex;align-items:baseline;color:var(--ts-text-emphasis);font-size:var(--ts-heading-xl-font-size);line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums}
+.ni-reel-changed{display:inline-block;border-radius:var(--ts-radius-xs);background:var(--ts-primary-soft);color:var(--ts-text-emphasis);padding-inline:var(--ts-space-0-5)}
+.ni-reel-arrow{color:var(--ts-text-tertiary);font-size:var(--ts-text-md-font-size);line-height:1}
 
 /* CurrencyInput */
 .ts-currency-input{display:flex;align-items:center;gap:var(--ts-space-2);min-inline-size:0;block-size:var(--ts-control-lg);padding-inline:var(--ts-space-3);border:1px solid transparent;border-radius:var(--ts-radius-md);background:var(--ts-input-bg);transition:border-color var(--ts-duration-basic) var(--ts-ease-basic)}
@@ -4167,12 +4164,16 @@
 	<div class="section-head"><h2>حالات المكوّنات والحركة</h2><p>تشريح عجلة الأرقام، حالات الحقول (افتراضي، تركيز، خطأ، معطّل)، ومصفوفة أيقونات الحالة.</p></div>
 	<div class="spec-grid">
 		<article class="spec-cell">
-			<h3>الرقم المتدحرج · عجلة الخانات</h3>
-			<div class="ni-reel-demo">
-				<span class="ni-reel-num" dir="ltr" aria-label="١٢٨"><span>١٢</span><span class="ni-reel-col"><span class="is-prev" aria-hidden="true">٧</span><span class="is-cur">٨</span></span></span>
-				<div class="ni-reel-legend">
-					<strong>انتقال خانة واحدة</strong>
-					<span>تتحرك الخانات المتغيرة فقط</span>
+			<h3>الرقم المتدحرج · قبل وبعد</h3>
+			<div class="ni-reel-pair">
+				<div class="ni-reel-step">
+					<span class="ni-state-label">قبل</span>
+					<span class="ni-reel-num" dir="ltr">١٢٧</span>
+				</div>
+				<span class="ni-reel-arrow" aria-hidden="true">←</span>
+				<div class="ni-reel-step">
+					<span class="ni-state-label">بعد</span>
+					<span class="ni-reel-num" dir="ltr"><span>١٢</span><span class="ni-reel-changed">٨</span></span>
 				</div>
 			</div>
 			<p class="spec-caption"><strong>D36 · أرقام متدحرجة:</strong> كل خانة متغيرة تنزلق عموديًا داخل نافذة <code>1em</code> خلال <code>--ts-duration-enter</code> (240ms) بـ <code>--ts-ease-enter</code>. وتتحول إلى تلاشي عند تقليل الحركة.</p>
@@ -4197,6 +4198,7 @@
 	<input type="text" inputmode="decimal" class="ts-currency-input__control"  value="١٬٢٥٠٫٥٠" disabled  aria-label="حد الائتمان"/>
 </div>
 			</div>
+			<p class="spec-caption"><strong>الواجهة البرمجية:</strong> يستخدم <code>PhoneInput</code> بادئة <code>+966</code> ثابتة مع <code>defaultCountry="SA"</code>، دون منتقي دول في v0.6.</p>
 		</article>
 		<article class="spec-cell">
 			<h3>أيقونة الحالة · الحالات الثماني (14px و16px)</h3>

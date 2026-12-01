@@ -3932,7 +3932,7 @@
 .spec-cell > h3{margin:0;color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .spec-caption{margin:0;padding:var(--ts-space-2-5) var(--ts-space-3);border-radius:var(--ts-radius-md);background:var(--ts-surface-secondary);color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size);line-height:var(--ts-text-xs-line-height)}
 .spec-caption strong{color:var(--ts-text-emphasis);font-weight:600}
-.spec-caption code{font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.spec-caption code{display:inline-block;max-inline-size:100%;font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis);direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 .spec-notes{margin:var(--ts-space-4) 0 0;padding-inline-start:var(--ts-space-5);color:var(--ts-text-secondary);font-size:var(--ts-text-sm-font-size);line-height:var(--ts-text-sm-line-height)}
 .spec-notes li+li{margin-block-start:var(--ts-space-2)}
 .spec-notes code{font-family:var(--ts-font-mono);font-size:var(--ts-text-xs-font-size);color:var(--ts-text-emphasis);background:var(--ts-surface-secondary);padding:var(--ts-space-0-5) var(--ts-space-1);border-radius:var(--ts-radius-xs);direction:ltr;unicode-bidi:isolate}
@@ -4174,6 +4174,7 @@
 		</div>
 	</div>
 	<div class="stack" style="margin-block-start:var(--ts-space-4)">
+		<p class="spec-caption"><strong>الواجهة البرمجية:</strong> القيمة <code>risk="high"</code> تخفي «السماح دائمًا» تلقائيًا. ويُبلغ ردّ النداء بـ <code>onDecision(decision, { scope: "once" | "always" })</code> ليحوّل المضيف النطاق إلى المنصة.</p>
 		<p class="spec-caption"><strong>D36 · علامة مرسومة:</strong> علامة الصح أو الخطأ تُرسم بـ <code>stroke-dashoffset</code> خلال <code>--ts-duration-enter</code> (240ms) بـ <code>--ts-ease-enter</code>، وتتحول إلى تلاشي عند تقليل الحركة.</p>
 		<p class="spec-caption"><strong>D36 · عدّاد هادئ:</strong> يعدّ المؤقت بهدوء بأرقام مجدولة؛ وتحت دقيقتين يتحول لونه إلى <code>--ts-warning-text</code> دون وميض.</p>
 	</div>

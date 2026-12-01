@@ -2,7 +2,7 @@
 // Run: node apps/preview/.impeccable/mocks/ai-chat/numbers-and-inputs.mjs
 // Writes numbers-and-inputs-{en-light,en-dark,ar-light}.html.
 import { writeFileSync } from "node:fs";
-import { fmt, mate, mateName, motionCaption, page } from "./parts.mjs";
+import { apiCaption, fmt, mate, mateName, motionCaption, page } from "./parts.mjs";
 
 const copy = {
 	en: {
@@ -54,14 +54,17 @@ const copy = {
 			["backlog", "Draft Q1 seasonal restock forecast", "TS-102", "giza"],
 			["canceled", "Retry expired carrier webhook #991", "TS-101", "pisa"],
 		],
-		specReel: "RollingNumber · column reel",
+		specReel: "RollingNumber · before and after",
 		specInputs: "CurrencyInput & PhoneInput · states",
 		specIcons: "StatusIcon · all 8 states (14 px & 16 px)",
+		reelBefore: "Before",
+		reelAfter: "After",
 		stFocused: "Focused",
 		stInvalid: "Invalid",
 		stDisabled: "Disabled",
 		errCurrency: "Amount must be greater than SAR 0.00.",
 		errPhone: "Enter a 9-digit Saudi mobile number.",
+		apiPhone: '<code>PhoneInput</code> uses a fixed <code>+966</code> prefix with <code>defaultCountry="SA"</code>; no country picker in v0.6.',
 		motionRoll: "Each changed digit slides vertically through a clipped <code>1em</code> reel over <code>--ts-duration-enter</code> (240 ms) with <code>--ts-ease-enter</code>. Reduced motion crossfades in place.",
 		motionIcons: "StatusIcon swaps use the D36 icon swap (scale 0.5 to 1 + fade over <code>--ts-duration-basic</code>) when a task changes state.",
 	},
@@ -114,14 +117,17 @@ const copy = {
 			["backlog", "إعداد توقعات مخزون الربع الأول", "TS-102", "giza"],
 			["canceled", "إعادة إرسال ويبهوك الشحن المنتهي #991", "TS-101", "pisa"],
 		],
-		specReel: "الرقم المتدحرج · عجلة الخانات",
+		specReel: "الرقم المتدحرج · قبل وبعد",
 		specInputs: "حقل العملة والهاتف · الحالات",
 		specIcons: "أيقونة الحالة · الحالات الثماني (14px و16px)",
+		reelBefore: "قبل",
+		reelAfter: "بعد",
 		stFocused: "تركيز",
 		stInvalid: "غير صالح",
 		stDisabled: "معطّل",
 		errCurrency: "يجب أن يكون المبلغ أكبر من ٠٫٠٠ ر.س.",
 		errPhone: "أدخل رقم جوال سعودي مكوّن من ٩ أرقام.",
+		apiPhone: 'يستخدم <code>PhoneInput</code> بادئة <code>+966</code> ثابتة مع <code>defaultCountry="SA"</code>، دون منتقي دول في v0.6.',
 		motionRoll: "كل خانة متغيرة تنزلق عموديًا داخل نافذة <code>1em</code> خلال <code>--ts-duration-enter</code> (240ms) بـ <code>--ts-ease-enter</code>. وتتحول إلى تلاشي عند تقليل الحركة.",
 		motionIcons: "تغيّر حالة المهمة يستخدم وصفة تبديل الرمز في D36 خلال <code>--ts-duration-basic</code> (150ms).",
 	},
@@ -171,14 +177,11 @@ const css = `
 
 /* RollingNumber */
 .ts-rolling-number{display:inline-flex;align-items:baseline;font-variant-numeric:tabular-nums}
-.ni-reel-demo{display:flex;align-items:center;gap:var(--ts-space-4);padding:var(--ts-space-4);border-radius:var(--ts-radius-lg);background:var(--ts-surface);border:1px solid var(--ts-border-subtle)}
-.ni-reel-num{display:inline-flex;align-items:center;color:var(--ts-text-emphasis);font-size:var(--ts-heading-xl-font-size);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
-.ni-reel-col{position:relative;display:inline-grid;block-size:1.15em;overflow:hidden;border-radius:var(--ts-radius-xs);background:var(--ts-primary-soft);padding-inline:var(--ts-space-0-5)}
-.ni-reel-col span{display:block;line-height:1.15em;text-align:center}
-.ni-reel-col .is-prev{color:var(--ts-text-tertiary);transform:translateY(-65%);font-size:.82em}
-.ni-reel-col .is-cur{transform:translateY(-95%)}
-.ni-reel-legend{display:grid;gap:var(--ts-space-0-5);color:var(--ts-text-secondary);font-size:var(--ts-text-xs-font-size)}
-.ni-reel-legend strong{color:var(--ts-text-emphasis);font-weight:600}
+.ni-reel-pair{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-3);padding:var(--ts-space-4);border-radius:var(--ts-radius-lg);background:var(--ts-surface);border:1px solid var(--ts-border-subtle)}
+.ni-reel-step{display:grid;gap:var(--ts-space-1);justify-items:start}
+.ni-reel-num{display:inline-flex;align-items:baseline;color:var(--ts-text-emphasis);font-size:var(--ts-heading-xl-font-size);line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums}
+.ni-reel-changed{display:inline-block;border-radius:var(--ts-radius-xs);background:var(--ts-primary-soft);color:var(--ts-text-emphasis);padding-inline:var(--ts-space-0-5)}
+.ni-reel-arrow{color:var(--ts-text-tertiary);font-size:var(--ts-text-md-font-size);line-height:1}
 
 /* CurrencyInput */
 .ts-currency-input{display:flex;align-items:center;gap:var(--ts-space-2);min-inline-size:0;block-size:var(--ts-control-lg);padding-inline:var(--ts-space-3);border:1px solid transparent;border-radius:var(--ts-radius-md);background:var(--ts-input-bg);transition:border-color var(--ts-duration-basic) var(--ts-ease-basic)}
@@ -315,11 +318,15 @@ function body(l) {
 	<div class="spec-grid">
 		<article class="spec-cell">
 			<h3>${c.specReel}</h3>
-			<div class="ni-reel-demo">
-				<span class="ni-reel-num" dir="ltr" aria-label="${prefixDigits}${curDigit}"><span>${prefixDigits}</span><span class="ni-reel-col"><span class="is-prev" aria-hidden="true">${prevDigit}</span><span class="is-cur">${curDigit}</span></span></span>
-				<div class="ni-reel-legend">
-					<strong>${l === "ar" ? "انتقال خانة واحدة" : "Single-column roll"}</strong>
-					<span>${l === "ar" ? "تتحرك الخانات المتغيرة فقط" : "Only changed digits move"}</span>
+			<div class="ni-reel-pair">
+				<div class="ni-reel-step">
+					<span class="ni-state-label">${c.reelBefore}</span>
+					<span class="ni-reel-num" dir="ltr">${prefixDigits}${prevDigit}</span>
+				</div>
+				<span class="ni-reel-arrow" aria-hidden="true">${l === "ar" ? "←" : "→"}</span>
+				<div class="ni-reel-step">
+					<span class="ni-state-label">${c.reelAfter}</span>
+					<span class="ni-reel-num" dir="ltr"><span>${prefixDigits}</span><span class="ni-reel-changed">${curDigit}</span></span>
 				</div>
 			</div>
 			${motionCaption(l === "ar" ? "أرقام متدحرجة" : "Rolling digits", c.motionRoll)}
@@ -335,6 +342,7 @@ function body(l) {
 				<span class="ni-state-label">${c.stDisabled}</span>
 				${currencyInput(l, { value: c.creditVal, state: "disabled" })}
 			</div>
+			${apiCaption(l, c.apiPhone)}
 		</article>
 		<article class="spec-cell">
 			<h3>${c.specIcons}</h3>

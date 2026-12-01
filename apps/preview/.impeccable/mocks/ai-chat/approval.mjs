@@ -2,7 +2,7 @@
 // Run: node apps/preview/.impeccable/mocks/ai-chat/approval.mjs
 // Writes approval-{en-light,en-dark,ar-light}.html.
 import { writeFileSync } from "node:fs";
-import { fmt, icon, mate, mateName, motionCaption, page } from "./parts.mjs";
+import { apiCaption, fmt, icon, mate, mateName, motionCaption, page } from "./parts.mjs";
 
 const copy = {
 	en: {
@@ -74,6 +74,7 @@ const copy = {
 				limit: fmt.sar(5000, "en"),
 			},
 		},
+		apiApproval: '<code>risk="high"</code> hides "Always allow" automatically. The callback reports <code>onDecision(decision, { scope: "once" | "always" })</code>; the host maps the scope to the platform.',
 		motionDraw: "Outcome check and cross use SVG <code>stroke-dashoffset</code> draw over <code>--ts-duration-enter</code> (240 ms) with <code>--ts-ease-enter</code>. Reduced motion fades the mark in without stroke movement.",
 		motionUrgent: "Expiry ticks calmly in tabular numerals; below 2 minutes it switches to <code>--ts-warning-text</code> without pulsing or flashing.",
 	},
@@ -146,6 +147,7 @@ const copy = {
 				limit: fmt.sar(5000, "ar"),
 			},
 		},
+		apiApproval: 'القيمة <code>risk="high"</code> تخفي «السماح دائمًا» تلقائيًا. ويُبلغ ردّ النداء بـ <code>onDecision(decision, { scope: "once" | "always" })</code> ليحوّل المضيف النطاق إلى المنصة.',
 		motionDraw: "علامة الصح أو الخطأ تُرسم بـ <code>stroke-dashoffset</code> خلال <code>--ts-duration-enter</code> (240ms) بـ <code>--ts-ease-enter</code>، وتتحول إلى تلاشي عند تقليل الحركة.",
 		motionUrgent: "يعدّ المؤقت بهدوء بأرقام مجدولة؛ وتحت دقيقتين يتحول لونه إلى <code>--ts-warning-text</code> دون وميض.",
 	},
@@ -285,6 +287,7 @@ function body(l) {
 		</div>
 	</div>
 	<div class="stack" style="margin-block-start:var(--ts-space-4)">
+		${apiCaption(l, c.apiApproval)}
 		${motionCaption(l === "ar" ? "علامة مرسومة" : "Drawn marks", c.motionDraw)}
 		${motionCaption(l === "ar" ? "عدّاد هادئ" : "Calm countdown", c.motionUrgent)}
 	</div>

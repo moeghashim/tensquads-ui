@@ -2,7 +2,7 @@
 // Run: node apps/preview/.impeccable/mocks/ai-chat/chat-set.mjs
 // Writes chat-set-{en-light,en-dark,ar-light}.html.
 import { writeFileSync } from "node:fs";
-import { fmt, icon, mate, mateName, motionCaption, page } from "./parts.mjs";
+import { apiCaption, fmt, icon, mate, mateName, motionCaption, page } from "./parts.mjs";
 
 const copy = {
 	en: {
@@ -60,6 +60,7 @@ const copy = {
 		feedbackSubmit: "Send feedback",
 		feedbackCancel: "Cancel",
 		feedbackSaved: "Feedback recorded",
+		apiFeedback: "The note field is built in and opt-in; it is shown when <code>onNoteSubmit</code> is set.",
 		motionFeedback: "Press scales the icon button to 0.97 over <code>--ts-duration-press</code> (100 ms); selected icon swaps with scale 0.5 to 1 + fade.",
 		motionCitation: "Popover enters over <code>--ts-duration-enter</code> (240 ms) with <code>--ts-ease-enter</code>; exits over <code>--ts-duration-exit</code> (120 ms). Reduced motion uses fade only.",
 		motionBranch: "Switching branches crossfades reply content over <code>--ts-duration-basic</code> (150 ms) with directional inline offset that mirrors in RTL.",
@@ -119,6 +120,7 @@ const copy = {
 		feedbackSubmit: "إرسال التقييم",
 		feedbackCancel: "إلغاء",
 		feedbackSaved: "تم حفظ التقييم",
+		apiFeedback: "حقل الملاحظة مدمج واختياري، ويظهر فقط عند تمرير <code>onNoteSubmit</code>.",
 		motionFeedback: "الضغط يصغّر الزر إلى 0.97 خلال <code>--ts-duration-press</code> (100ms)، ويتبدّل الرمز بقياس 0.5 إلى 1 مع تلاشي.",
 		motionCitation: "تظهر البطاقة خلال <code>--ts-duration-enter</code> (240ms) بـ <code>--ts-ease-enter</code> وتختفي خلال <code>--ts-duration-exit</code> (120ms).",
 		motionBranch: "التبديل بين النسخ يستخدم تلاشيًا خلال <code>--ts-duration-basic</code> (150ms) مع إزاحة خطية تنعكس في العربية.",
@@ -287,6 +289,7 @@ function specimens(l) {
 				</div>
 			</div>
 		</div>
+		${apiCaption(l, c.apiFeedback)}
 		${motionCaption(l === "ar" ? "ضغط وتبديل رمز" : "Press + icon swap", c.motionFeedback)}
 	</article>
 	<article class="spec-cell">
