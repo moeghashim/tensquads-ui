@@ -322,6 +322,71 @@ describe("ApprovalCard", () => {
 		expect(onDecision).not.toHaveBeenCalled();
 	});
 
+	it.each([
+		["React", "Allow once"],
+		["React", "Always allow"],
+		["React", "Deny"],
+		["OpenUI", "Allow once"],
+		["OpenUI", "Always allow"],
+		["OpenUI", "Deny"],
+	] as const)("blocks %s %s after expiry before the next tick", (mode, button) => {
+		vi.useFakeTimers();
+		try {
+			vi.setSystemTime(new Date("2026-12-01T12:00:00.000Z"));
+			const onDecision = vi.fn();
+			const expiresAt = "2026-12-01T12:00:00.500Z";
+			render(
+				mode === "React" ? (
+					<ApprovalCard request={request} expiresAt={expiresAt} allowAlways onDecision={onDecision} />
+				) : (
+					<TensquadsRenderer
+						stream={`root = ApprovalCard("a1", "refund", "Refund", "hash-42", null, null, {}, "en", {}, {}, null, null, null, "medium", "${expiresAt}", true)`}
+						onAction={onDecision}
+					/>
+				),
+			);
+			act(() => {
+				vi.advanceTimersByTime(750);
+			});
+			expect(screen.getByRole("button", { name: button })).toBeEnabled();
+			fireEvent.click(screen.getByRole("button", { name: button }));
+			expect(onDecision).not.toHaveBeenCalled();
+			expect(screen.getByText("Expired · action canceled")).toBeInTheDocument();
+			for (const name of ["Allow once", "Always allow", "Deny"]) {
+				expect(screen.getByRole("button", { name })).toBeDisabled();
+			}
+		} finally {
+			vi.useRealTimers();
+		}
+	});
+
+	it.each([
+		"2026-12-01T12:00:00.000Z",
+		Date.parse("2026-12-01T12:00:00.000Z"),
+		new Date("2026-12-01T12:00:00.000Z"),
+	])("uses host now %s when deciding despite an expired wall clock", async (now) => {
+		const onDecision = vi.fn();
+		const clock = vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-01T12:00:00.750Z"));
+		try {
+			render(
+				<ApprovalCard
+					request={request}
+					expiresAt="2026-12-01T12:00:00.500Z"
+					now={now}
+					onDecision={onDecision}
+				/>,
+			);
+			fireEvent.click(screen.getByRole("button", { name: "Allow once" }));
+			expect(onDecision).toHaveBeenCalledExactlyOnceWith(
+				{ type: "ApprovalDecision", approvalId: "a1", contentHash: "hash-42", decision: "approve" },
+				{ scope: "once" },
+			);
+			expect(await screen.findByText("Allowed once")).toBeInTheDocument();
+		} finally {
+			clock.mockRestore();
+		}
+	});
+
 	it("ticks countdown in an effect when now is omitted and locks on expiry", () => {
 		vi.useFakeTimers();
 		try {

@@ -150,6 +150,13 @@ export function ApprovalCard({
 
 	const choose = async (next: "approve" | "reject", scope?: ApprovalCardDecisionScope) => {
 		if (locked || disabled || pending) return;
+		if (expiresAtMs !== undefined) {
+			const decisionMs = controlledNowMs ?? Date.now();
+			if (decisionMs >= expiresAtMs) {
+				setClockMs(decisionMs);
+				return;
+			}
+		}
 		setPending(true);
 		try {
 			const command = approvalDecisionCommand(request, next);
