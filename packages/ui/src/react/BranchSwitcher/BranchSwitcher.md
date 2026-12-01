@@ -12,11 +12,11 @@ Previous and next version controls with a localized counter (`2 of 3` / `٢ من
 | `locale` | `"en" \| "ar"` | Controls digit formatting and default labels. Defaults to `"en"`. |
 | `labels` | `BranchSwitcherLabels` | Overrides default copy for `group`, `previous`, `next`, and `formatCount`. |
 
-`BranchSwitcherContent` accepts `branchKey`, `direction` (`"next" | "prev"`), and `children`.
+`BranchSwitcherContent` accepts `branchKey`, `direction` (`"next" | "prev"`, default `"next"`), and `children`. Change `branchKey` with the active branch to remount its content and restart the entry animation. Local state inside that content resets on each branch change.
 
 ## Keyboard and motion
 
-Press Previous or Next with Enter or Space, or use Left and Right arrow keys inside the group (mirrored in RTL). Boundary buttons disable at the first and last version. `BranchSwitcherContent` cross-fades over `--ts-duration-basic` with a directional inline offset that mirrors in RTL; reduced motion fades without movement.
+Press Previous or Next with Enter or Space, or use Left and Right arrow keys inside the group (mirrored in RTL). Boundary buttons disable at the first and last version. `BranchSwitcherContent` fades in the replacement content over `--ts-duration-basic` with a directional inline offset that mirrors in RTL; reduced motion fades without movement.
 
 ```tsx
 import { useState } from "react";
