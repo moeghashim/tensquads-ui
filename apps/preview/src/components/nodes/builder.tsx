@@ -745,6 +745,7 @@ function Builder({
 					<div className="builder-guide-position" ref={guide}>
 						<BuilderGuide
 							locale={locale}
+							phone={isPhone}
 							onHide={() => {
 								setGuideOpen(false);
 								guideButton.current?.focus();

@@ -166,4 +166,40 @@ for (const locale of ["en", "ar"] as const) {
 		await expectNoHorizontalScroll(page);
 		await expectAccessible(page);
 	});
+
+	test(`Nodes builder guide shows phone copy at 390px and desktop copy at 1440px in ${locale}`, async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await openPreview(page, { locale, direction, theme: "light" }, "/nodes");
+
+		const guide = page.locator(".builder-guide");
+		await expect(guide).toBeVisible();
+		await expect(guide.locator("li")).toHaveCount(4);
+		if (ar) {
+			await expect(guide).toContainText("يمكن الضغط على خطوة في القائمة لإبراز مسارها");
+			await expect(guide).toContainText("يمكن فتح لوحة الخصائص لتعديل الإعدادات والروابط أو الحذف");
+			await expect(guide).toContainText("يمكن استخدام بحث للانتقال إلى أي خطوة في المسار");
+			await expect(guide).toContainText("يمكن استخدام إضافة خطوة أو أوامر الإضافة في بحث");
+			await expect(guide).not.toContainText(/سحب/);
+		} else {
+			await expect(guide).toContainText("Tap a step in the list to highlight its path");
+			await expect(guide).toContainText("Open Inspector to edit settings, connections, or delete");
+			await expect(guide).toContainText("Use Search to jump to any step in the workflow");
+			await expect(guide).toContainText("Use Add a step or Search commands to add a step");
+			await expect(guide).not.toContainText(/drag/i);
+		}
+		await expectNoHorizontalScroll(page);
+		await expectAccessible(page);
+
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await expect(guide.locator("li")).toHaveCount(6);
+		if (ar) {
+			await expect(guide).toContainText("يمكن سحب خطوة من القائمة أو الضغط عليها");
+			await expect(guide).toContainText("يبدأ السحب من النقطة على حافة الخطوة وينتهي عند الخطوة التالية");
+			await expect(guide).toContainText("يمكن سحب الخطوة أو تحريكها بمفاتيح الأسهم");
+		} else {
+			await expect(guide).toContainText("Drag a step from the palette, or press it");
+			await expect(guide).toContainText("Drag from the dot on a step’s edge to the next step");
+			await expect(guide).toContainText("Drag a step, or nudge it with the keyboard");
+		}
+	});
 }
