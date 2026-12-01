@@ -64,6 +64,33 @@ describe("GoalCard", () => {
 		expect(screen.getByText("All 3 sub-goals completed · Reviewed by Moe")).toBeInTheDocument();
 	});
 
+	it.each(["en", "ar"] as const)("keeps rounded progress active until fully complete in %s", (locale) => {
+		const props = {
+			agent: "rio",
+			goal: "Refresh bilingual product copy",
+			locale,
+			subGoals: [{ id: "s1", label: "Publish copy", progress: 0.996 }],
+		};
+		const { rerender } = render(<GoalCard {...props} />);
+		const meter = screen.getByRole("meter");
+		expect(meter).toHaveAttribute("aria-valuenow", "100");
+		expect(meter).toHaveAttribute("data-complete", "false");
+		expect(screen.getByRole("article")).toHaveAttribute("data-complete", "false");
+		expect(screen.getByText(locale === "ar" ? "على المسار" : "On track")).toBeInTheDocument();
+		expect(screen.getByText(locale === "ar" ? "اكتمل ٠ من ١ أهداف فرعية" : "0 of 1 sub-goals done")).toBeInTheDocument();
+		expect(screen.getByRole("img")).toHaveAccessibleName(locale === "ar" ? "ريو، قيد العمل" : "Rio, Running skill");
+		expect(
+			screen.queryByText(locale === "ar" ? "اكتملت الأهداف الفرعية (١)" : "All 1 sub-goals completed"),
+		).not.toBeInTheDocument();
+
+		rerender(<GoalCard {...props} subGoals={[{ id: "s1", label: "Publish copy", progress: 1 }]} />);
+		expect(screen.getByRole("meter")).toHaveAttribute("data-complete", "true");
+		expect(screen.getByRole("article")).toHaveAttribute("data-complete", "true");
+		expect(screen.getByText(locale === "ar" ? "تم" : "Done")).toBeInTheDocument();
+		expect(screen.getByRole("img")).toHaveAccessibleName(locale === "ar" ? "ريو، تم" : "Rio, Done");
+		expect(screen.getByText(locale === "ar" ? "اكتملت الأهداف الفرعية (١)" : "All 1 sub-goals completed")).toBeInTheDocument();
+	});
+
 	it("shows Run now and Skip only when their handlers are set, and keeps Run now pending while unsettled", async () => {
 		const { rerender } = render(<GoalCard {...baseProps} />);
 		expect(screen.queryByRole("button", { name: /Run now/ })).not.toBeInTheDocument();
@@ -167,6 +194,20 @@ describe("GoalCard", () => {
 		expect(meter).toHaveAttribute("aria-valuenow", "75");
 		expect(meter).toHaveAttribute("aria-valuetext", "اكتمل ٧٥٪، ١ من ٢ أهداف فرعية");
 		expect(screen.getByText("على المسار")).toBeInTheDocument();
+	});
+
+	it.each(["en", "ar"] as const)("hides OpenUI actions without a host handler in %s", (locale) => {
+		const fixture = readFileSync(`packages/ui/src/react/GoalCard/GoalCard.fixture.${locale}.txt`, "utf8");
+		render(<TensquadsRenderer stream={fixture} locale={locale} />);
+		expect(
+			screen.queryByRole("button", { name: locale === "ar" ? "تشغيل الآن" : "Run now" }),
+		).not.toBeInTheDocument();
+		expect(screen.queryByRole("button", { name: locale === "ar" ? "تخطي" : "Skip" })).not.toBeInTheDocument();
+		expect(screen.queryByRole("button", { name: locale === "ar" ? "مراجعة" : "Review" })).not.toBeInTheDocument();
+		expect(
+			screen.getByText(locale === "ar" ? "بانتظار موافقة مو على فرق الرسوم" : "Waiting on Moe to approve variance"),
+		).toBeInTheDocument();
+		expect(screen.getByText(locale === "ar" ? "عائق ١" : "1 blocker")).toBeInTheDocument();
 	});
 
 	it("parses and renders English and Arabic OpenUI fixtures and emits D23 actions", async () => {

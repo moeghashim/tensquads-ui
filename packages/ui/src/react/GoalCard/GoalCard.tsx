@@ -244,7 +244,7 @@ export function GoalCard({
 	const doneCount = resolvedSubs.filter((s) => s.status === "done").length;
 	const averageProgress = totalCount === 0 ? 0 : resolvedSubs.reduce((sum, s) => sum + s.progress, 0) / totalCount;
 	const overallPercent = Math.round(averageProgress * 100);
-	const isComplete = totalCount > 0 && overallPercent === 100;
+	const isComplete = totalCount > 0 && averageProgress >= 1;
 	const ringDashOffset = (RING_CIRCUMFERENCE * (100 - overallPercent)) / 100;
 
 	const [runningNext, setRunningNext] = useState(false);

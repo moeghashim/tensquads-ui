@@ -61,9 +61,9 @@ export const GoalCardOpenUI = defineComponent({
 			locale,
 			disabled: streaming,
 			onRunNow:
-				data.nextStep && allowRun
+				data.nextStep && allowRun && onAction
 					? (step) =>
-							onAction?.({
+							onAction({
 								type: "GoalCardRunNow",
 								params: { agent: data.agent, goal: data.goal, step: step.label },
 								humanFriendlyMessage: locale === "ar" ? `تشغيل الآن: ${step.label}` : `Run now: ${step.label}`,
@@ -72,9 +72,9 @@ export const GoalCardOpenUI = defineComponent({
 							})
 					: undefined,
 			onSkip:
-				data.nextStep && allowSkip
+				data.nextStep && allowSkip && onAction
 					? (step) =>
-							onAction?.({
+							onAction({
 								type: "GoalCardSkip",
 								params: { agent: data.agent, goal: data.goal, step: step.label },
 								humanFriendlyMessage: locale === "ar" ? `تخطي: ${step.label}` : `Skip: ${step.label}`,
@@ -82,9 +82,9 @@ export const GoalCardOpenUI = defineComponent({
 								formState: {},
 							})
 					: undefined,
-			onResolve: data.blockers?.length
+			onResolve: data.blockers?.length && onAction
 				? (blocker) =>
-						onAction?.({
+						onAction({
 							type: "GoalCardResolveBlocker",
 							params: {
 								agent: data.agent,
