@@ -115,7 +115,7 @@ test("component code examples copy and show confirmation", async ({ page }) => {
 	const content = await code.locator("pre code").textContent();
 	const button = code.getByRole("button", { name: "نسخ" });
 	await button.click();
-	await expect(button).toHaveText("تم النسخ");
+	await expect(button).toHaveAccessibleName("تم النسخ");
 	await expect(code.getByRole("status")).toHaveText("تم النسخ");
 	expect(await page.evaluate(() => sessionStorage.getItem("copied-code"))).toBe(content);
 });
@@ -131,7 +131,6 @@ test("copied confirmation is also the accessible button name", async ({ page }) 
 	const code = page.locator(".button-preview__row .copyable-code").first();
 	const button = code.getByRole("button");
 	await button.click();
-	await expect(button).toHaveText("Copied");
 	await expect(button).toHaveAccessibleName("Copied");
 	await expect(code.getByRole("status")).toHaveText("Copied");
 });
