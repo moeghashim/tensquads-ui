@@ -4002,8 +4002,8 @@
 .rm .mo-mark.is-off path{stroke-dashoffset:0;opacity:0}.rm .mo-mark path{transition:opacity var(--ts-duration-basic)!important}
 .rm .mo-bars.is-off i{transform:none;opacity:0}
 .rm .mo-res.is-off .ct{filter:none}
-.rm .mo-spin{animation-duration:1.4s;animation-name:mo-pulse}@keyframes mo-pulse{50%{opacity:.4}}
-@media (prefers-reduced-motion: reduce){.mo-spin{animation-name:mo-pulse}}
+.rm .mo-spin:not([data-off]){animation-duration:1.4s;animation-name:mo-pulse}@keyframes mo-pulse{50%{opacity:.4}}
+@media (prefers-reduced-motion: reduce){.mo-spin:not([data-off]){animation-name:mo-pulse}}
 </style></head><body><main class="mo">
 <header class="mo-head"><div><h1>الحركة</h1><p>الحركة تؤكد فعلًا أو تشرح تغييرًا، ولا تُستخدم للزينة. لكل وصفة نسخة للحركة المخففة تتلاشى بدل أن تتحرك.</p></div>
 <div class="mo-tools"><div class="mo-mode" role="group"><button type="button" aria-pressed="true" data-mode="full">حركة كاملة</button><button type="button" aria-pressed="false" data-mode="reduced">حركة مخففة</button></div><button class="ts-button ts-button--solid ts-button--md" data-slot="button" type="button" data-play="all">تشغيل الكل</button></div></header>
@@ -4032,18 +4032,18 @@ const P={
  async swap(){for(const b of document.querySelectorAll("[data-swap]")){const w=b.offsetWidth;b.style.minInlineSize=w+"px";const flip=()=>b.querySelectorAll("[data-on],[data-off]").forEach(e=>{if(e.hasAttribute("data-on")){e.removeAttribute("data-on");e.setAttribute("data-off","")}else{e.removeAttribute("data-off");e.setAttribute("data-on","")}});flip();await wait(1100);flip();}},
  async enter(){const p=document.querySelector(".mo-pop");p.setAttribute("data-ending-style","");await wait(500);p.removeAttribute("data-ending-style");p.setAttribute("data-starting-style","");await frame();p.removeAttribute("data-starting-style");},
  async slide(){const tabs=[...document.querySelectorAll(".mo-tabs [role=tab]")];for(const i of [1,2,0]){select(tabs[i]);await wait(520);}},
- async reorder(){const ol=document.querySelector(".mo-list");const items=[...ol.children];const first=new Map(items.map(e=>[e,e.getBoundingClientRect().top]));const order=items.slice().sort(()=>0).reverse();if(ol.dataset.flip){order.reverse()}ol.dataset.flip=ol.dataset.flip?"":"1";order.forEach((e,i)=>{ol.appendChild(e);e.querySelector("b").textContent=new Intl.NumberFormat(loc).format(i+1)});order.forEach(e=>{const dy=first.get(e)-e.getBoundingClientRect().top;if(reduced()){e.animate([{opacity:.2},{opacity:1}],{duration:150});return}e.animate([{transform:"translateY("+dy+"px)"},{transform:"none"}],{duration:240,easing:"cubic-bezier(0.65,0,0.35,1)"})});},
+ async reorder(){const ol=document.querySelector(".mo-list");const items=[...ol.children];const first=new Map(items.map(e=>[e,e.getBoundingClientRect().top]));const order=items.slice().reverse();order.forEach((e,i)=>{ol.appendChild(e);e.querySelector("b").textContent=new Intl.NumberFormat(loc).format(i+1)});order.forEach(e=>{const dy=first.get(e)-e.getBoundingClientRect().top;if(reduced()){e.animate([{opacity:.2},{opacity:1}],{duration:150});return}e.animate([{transform:"translateY("+dy+"px)"},{transform:"none"}],{duration:240,easing:"cubic-bezier(0.65,0,0.35,1)"})});},
  async draw(){const m=document.querySelector(".mo-mark");m.classList.add("is-off");await frame();m.classList.remove("is-off");},
  async roll(){rollTo(rollVals[(++rollAt)%rollVals.length]);},
- async reveal(){const b=document.querySelector(".mo-bars");b.classList.add("is-off");await frame();b.classList.remove("is-off");b.querySelectorAll("i").forEach((e,i)=>e.style.transitionDelay=(reduced()?0:i*40)+"ms");},
+ async reveal(){const b=document.querySelector(".mo-bars");const bars=[...b.querySelectorAll("i")];bars.forEach(e=>{e.style.transition="none";e.style.transitionDelay="0ms"});b.classList.add("is-off");void b.offsetHeight;bars.forEach((e,i)=>{e.style.transition="";e.style.transitionDelay=(reduced()?0:i*40)+"ms"});b.classList.remove("is-off");},
  async resolve(){const r=document.querySelector(".mo-res");r.classList.add("is-off");await wait(700);r.querySelectorAll(".ct").forEach((e,i)=>e.style.transitionDelay=(reduced()?0:i*40)+"ms");r.classList.remove("is-off");},
 };
 function select(tab){const list=tab.parentElement;list.querySelectorAll("[role=tab]").forEach(t=>t.setAttribute("aria-selected",String(t===tab)));const ind=list.querySelector(".mo-ind");const a=list.getBoundingClientRect(),b=tab.getBoundingClientRect();const start=getComputedStyle(list).direction==="rtl"?a.right-b.right:b.left-a.left;if(reduced()){ind.style.opacity=0;setTimeout(()=>{ind.style.insetInlineStart=start+"px";ind.style.inlineSize=b.width+"px";ind.style.opacity=1},150)}else{ind.style.insetInlineStart=start+"px";ind.style.inlineSize=b.width+"px"}}
 document.querySelectorAll(".mo-tabs [role=tab]").forEach(t=>t.addEventListener("click",()=>select(t)));
 const rollVals=[12480,12960,13105,9870];let rollAt=0;const roller=document.querySelector("[data-roll]");const D=roller.dataset.digits;
-function rollTo(v){const s=new Intl.NumberFormat(loc,{minimumFractionDigits:0}).format(v);const prev=[...roller.children];const chars=[...s];const old=roller.dataset.v||"";roller.textContent="";let order=0;
- chars.forEach((c,i)=>{const fromEnd=chars.length-i;const oldC=old[old.length-fromEnd];const d=D.indexOf(c);if(d<0){const sp=document.createElement("span");sp.textContent=c;roller.appendChild(sp);return}
-  const w=document.createElement("span");w.className="mo-wheel";const col=document.createElement("span");for(const g of D){const x=document.createElement("span");x.textContent=g;col.appendChild(x)}w.appendChild(col);roller.appendChild(w);
+function rollTo(v){const s=new Intl.NumberFormat(loc,{minimumFractionDigits:0}).format(v);const chars=[...s];const old=roller.dataset.v||"";roller.textContent="";let order=0;
+ chars.toReversed().forEach((c,i)=>{const fromEnd=i+1;const oldC=old[old.length-fromEnd];const d=D.indexOf(c);if(d<0){const sp=document.createElement("span");sp.textContent=c;roller.prepend(sp);return}
+  const w=document.createElement("span");w.className="mo-wheel";const col=document.createElement("span");for(const g of D){const x=document.createElement("span");x.textContent=g;col.appendChild(x)}w.appendChild(col);roller.prepend(w);
   const from=oldC&&D.indexOf(oldC)>=0?D.indexOf(oldC):d;col.style.transition="none";col.style.transform="translateY(-"+from*1.15+"em)";
   if(from!==d){const delay=reduced()?0:(order++)*40;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(reduced()){col.style.transform="translateY(-"+d*1.15+"em)";w.animate([{opacity:0},{opacity:1}],{duration:150});return}col.style.transition="";col.style.transitionDelay=delay+"ms";col.style.transform="translateY(-"+d*1.15+"em)"}))}});
  roller.dataset.v=s;roller.setAttribute("aria-label",s);}
