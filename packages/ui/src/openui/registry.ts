@@ -27,3 +27,22 @@ import "../react/OtpInput/OtpInput.openui.js";
 import "../react/PageHeader/PageHeader.openui.js";
 import "../react/PasswordInput/PasswordInput.openui.js";
 import "../react/Popover/Popover.openui.js";
+import "../react/Radio/Radio.openui.js";
+import "../react/Rating/Rating.openui.js";
+import "../react/SegmentedControl/SegmentedControl.openui.js";
+import "../react/Select/Select.openui.js";
+import "../react/Slider/Slider.openui.js";
+import "../react/Squadmate/Squadmate.openui.js";
+import "../react/StatTile/StatTile.openui.js";
+import "../react/Switch/Switch.openui.js";
+import "../react/Textarea/Textarea.openui.js";
+import "../react/TimeInput/TimeInput.openui.js";
+import "../react/TokenInput/TokenInput.openui.js";
+import "../react/Tooltip/Tooltip.openui.js";
+import "../react/WorkflowCard/WorkflowCard.openui.js";
+import type { DefinedComponent } from "@openuidev/react-lang";
+import { getRegisteredDefinitions } from "./registration-store.js";
+
+export function getRegisteredComponents(): readonly DefinedComponent[] {
+	return getRegisteredDefinitions();
+}

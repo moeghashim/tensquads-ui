@@ -212,3 +212,120 @@ test("catalog filters and links without interactive specimens", async ({ page })
 	const filter = page.getByRole("searchbox", { name: "Filter components" });
 	const cards = page.locator(".component-card");
 	await expect(cards).toHaveCount(54);
+	await expect(page.getByRole("link", { name: /^DateRangePicker / })).toBeVisible();
+	await page.getByRole("radio", { name: "React only" }).click();
+	await expect(cards).toHaveCount(12);
+	await expect(page.getByRole("link", { name: /^MiniMap / })).toBeVisible();
+	await expect(page.getByRole("link", { name: /^WorkflowCard / })).toHaveCount(0);
+	await expect(page.getByRole("link", { name: /^Canvas / })).toBeVisible();
+	await filter.fill("bar");
+	await expect(cards).toHaveCount(2);
+	await expect(page.getByRole("link", { name: /^Toolbar / })).toBeVisible();
+	await page.getByRole("radio", { name: "OpenUI", exact: true }).click();
+	await expect(cards).toHaveCount(2);
+	await expect(page.locator(".component-card__stage[inert]")).toHaveCount(2);
+	await filter.fill("no such component");
+	await expect(page.getByRole("status")).toHaveText("No components match your search.");
+	await filter.clear();
+	const chart = page.getByRole("link", { name: /^BarChart / });
+	await expect(chart.locator(".ts-bar-chart__tick")).toHaveText(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
+	await chart.click();
+	await expect(page).toHaveURL(/\/components\/BarChart\?locale=en&dir=ltr&theme=dark$/);
+});
+
+for (const state of states) {
+	test(`catalog category rail follows the document in ${state.locale} ${state.theme}`, async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await openPreview(page, state, "/components");
+		const filter = page.getByRole("searchbox");
+		// SSR links work before hydration, but the router can reset their scroll during startup.
+		await expect(async () => {
+			await filter.fill("BarChart");
+			await expect(page.locator(".component-card")).toHaveCount(1);
+		}).toPass({ timeout: 10_000 });
+		await filter.clear();
+		await expect(page.locator(".component-card")).toHaveCount(54);
+		const rail = page.getByRole("navigation", { name: state.locale === "ar" ? "الفئات" : "Categories" });
+		for (const id of ["actions", "forms", "feedback", "data", "chat", "app", "workflow"]) {
+			const link = rail.locator(`a[href="#${id}"]`);
+			await link.click();
+			await expect(link).toHaveAttribute("aria-current", "location");
+		}
+		await page.locator("#chat").evaluate((section) => section.scrollIntoView({ block: "start" }));
+		await expect(rail.locator('a[href="#chat"]')).toHaveAttribute("aria-current", "location");
+	});
+
+	test(`catalog and foundations render in ${state.locale} ${state.theme}`, async ({ page }, testInfo) => {
+		for (const [path, name] of [
+			["/components", "components"],
+			["/foundations", "foundations"],
+			["/foundations/colour", "colour"],
+		] as const) {
+			await openPreview(page, state, path);
+			await capturePreviewScreenshots(page, testInfo, `${name}-${state.locale}-${state.direction}-${state.theme}`);
+			await expectNoHorizontalScroll(page);
+			await expectAccessible(page);
+		}
+	});
+
+	test(`all foundation details preserve ${state.locale} ${state.theme} and show their source data`, async ({
+		page,
+	}) => {
+		const fixtures = {
+			typography: ".foundation-type__sample",
+			spacing: ".foundation-swatch--spacing",
+			radius: ".foundation-swatch--radius",
+			shadow: ".foundation-swatch--shadow",
+			motion: ".motion-recipes__tokens tbody tr",
+			logo: ".foundation-assets__image img",
+			mascots: ".foundation-mascot",
+		};
+		for (const [path, specimen] of Object.entries(fixtures)) {
+			await openPreview(page, state, "/foundations");
+			const link = page.locator(`.foundation-grid a[href*="/foundations/${path}"]`);
+			await link.click();
+			await expect(page.locator(specimen).first()).toBeVisible();
+			await expect(page).toHaveURL(
+				new RegExp(`/foundations/${path}\\?locale=${state.locale}&dir=${state.direction}&theme=${state.theme}$`),
+			);
+			await expectNoHorizontalScroll(page);
+			await expectAccessible(page);
+		}
+	});
+}
+
+test("catalog stages fit the full specimen at mobile and desktop widths", async ({ page }) => {
+	for (const width of [390, 1440]) {
+		await page.setViewportSize({ width, height: 900 });
+		await openPreview(page, states[0]!, "/components");
+		await expect
+			.poll(() =>
+				page
+					.locator(".component-card__specimen")
+					.evaluateAll((elements) =>
+						elements.every((element) => getComputedStyle(element).getPropertyValue("--specimen-scale").trim()),
+					),
+			)
+			.toBe(true);
+		expect(
+			await page.locator(".component-card__specimen").evaluateAll((elements) =>
+				elements.flatMap((element) => {
+					const stage = element.parentElement?.getBoundingClientRect();
+					const rect = element.getBoundingClientRect();
+					return !stage ||
+						rect.left < stage.left ||
+						rect.right > stage.right ||
+						rect.top < stage.top ||
+						rect.bottom > stage.bottom
+						? [element.parentElement?.dataset.component]
+						: [];
+				}),
+			),
+		).toEqual([]);
+		const tracks = await page
+			.locator(".catalog-grid")
+			.first()
+			.evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(" ").length);
+		expect(tracks).toBe(width === 390 ? 2 : 4);
+	}
+});

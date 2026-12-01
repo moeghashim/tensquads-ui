@@ -57,3 +57,227 @@ The library ships these components today. Each row links to its reference and it
 | [Palette](packages/ui/src/react/Palette/Palette.md) | `Palette` lists workflow node kinds in named sections. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Palette) |
 | [PasswordInput](packages/ui/src/react/PasswordInput/PasswordInput.md) | A masked password or secret input with an inline reveal toggle. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/PasswordInput) |
 | [Popover](packages/ui/src/react/Popover/Popover.md) | An anchored floating panel for inline controls and quick edits. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Popover) |
+| [Radio](packages/ui/src/react/Radio/Radio.md) | An accessible single-choice radio group. Inside a Form it submits the selected option by name. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Radio) |
+| [Rating](packages/ui/src/react/Rating/Rating.md) | An accessible star rating control with neutral stars for collecting or displaying a score. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Rating) |
+| [SegmentedControl](packages/ui/src/react/SegmentedControl/SegmentedControl.md) | An accessible exclusive selection control for two or more modes. Inside a Form it submits its selected value by name. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/SegmentedControl) |
+| [Select](packages/ui/src/react/Select/Select.md) | An accessible dropdown select for choosing one option from a list. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Select) |
+| [Sidebar](packages/ui/src/react/Sidebar/Sidebar.md) | `Sidebar` is app navigation and has no OpenUI definition because navigation belongs to application chrome, not streamed content. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Sidebar) |
+| [Slider](packages/ui/src/react/Slider/Slider.md) | An accessible range slider for choosing a numeric value within bounds. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Slider) |
+| [Squadmate](packages/ui/src/react/Squadmate/Squadmate.md) | An accessible image of a tensquads agent in a loop state. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Squadmate) |
+| [StatTile](packages/ui/src/react/StatTile/StatTile.md) | A headline metric with an optional delta, unit, footnote and trend sparkline. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile) |
+| [Switch](packages/ui/src/react/Switch/Switch.md) | An accessible switch for turning a setting on or off. Inside a Form it submits its named boolean value. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Switch) |
+| [Textarea](packages/ui/src/react/Textarea/Textarea.md) | A multi-line text input for notes, instructions, and descriptions. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Textarea) |
+| [ThemeToggle](packages/ui/src/react/ThemeToggle/ThemeToggle.md) | It switches between light and dark themes. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ThemeToggle) |
+| [TimeInput](packages/ui/src/react/TimeInput/TimeInput.md) | A segmented time input for hours, minutes, and optional seconds or day period. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/TimeInput) |
+| [TokenInput](packages/ui/src/react/TokenInput/TokenInput.md) | A text input that mixes editable text with removable tag tokens. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/TokenInput) |
+| [Toolbar](packages/ui/src/react/Toolbar/Toolbar.md) | It groups up to six icon controls in a floating toolbar. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Toolbar) |
+| [Tooltip](packages/ui/src/react/Tooltip/Tooltip.md) | A short hint shown when a control receives focus or hover. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tooltip) |
+| [WorkflowCard](packages/ui/src/react/WorkflowCard/WorkflowCard.md) | A workflow summary with a graph thumbnail and three stats in order: runs in the last seven days, grader pass rate, and last run. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/WorkflowCard) |
+
+<!-- components:end -->
+
+## Site
+
+The home page introduces the design foundations and the shared UI library. Browse `/foundations` for the Design guide, tokens, Signal and the squadmates. The [Design guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/guide) serves [DESIGN.md](DESIGN.md) in English in both locales. The token and artwork pages read their values and assets from the synced design source.
+
+The [Motion page](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/motion) shows the motion recipes and their tokens in English and Arabic. Use Play on a recipe or Play all to run the examples. The Reduced motion switch previews the alternatives. When the system requests reduced motion, the switch stays on and is disabled. See [DESIGN.md](DESIGN.md#motion) for when to use each recipe.
+
+The footer's Credits link opens the home page's Credits section in the selected language. See [Credits](#credits) for the projects we build on.
+
+Coding agents can read the site's [page index](https://tensquads-ui-preview.mohanadgh.workers.dev/llms.txt) or [all pages in one file](https://tensquads-ui-preview.mohanadgh.workers.dev/llms-full.txt). Both files start with the Design guide, then follow the site's page groups. Both files stay in English. The repository's [llms.txt](llms.txt) starts with the guide, followed by the component contracts and templates.
+
+Every site page has a Markdown twin at its path plus `.md`, served as `text/markdown; charset=utf-8`. The home page uses `/index.md`. Use the footer's View as Markdown link where available, or the HTML discovery link (`rel="alternate"`, `type="text/markdown"`). The builder has no site footer. These discovery links preserve the selected language through `?locale=ar` where translated copy is available. For example, `/foundations/colour.md?locale=ar` has Arabic headings. The preview build generates these documents from the same sources as the HTML pages and fails if a route has no Markdown twin. Generated foundation tables include both light and dark values where the tokens differ by theme.
+
+The Design reference row on the home and foundations pages opens Principles at `/foundations/principles`, product screens at `/reference/screens`, page designs at `/reference/pages`, and mascot states at `/reference/mascot-states`. Principles displays the synced Agent-UI guide in English, including when the site language is Arabic. Product screens and the squadmates sidebar design open in scaled viewers with an option to open the locally hosted source at full size. The page designs index links to the live English and Arabic homepages instead of the archived homepage designs. The mascot states page shows every squadmate in each state with localized labels.
+
+Every page, including Nodes, uses the same site header with navigation, Search, language and Light, Dark or System controls. Browse the grouped catalog at `/components`. Filter by component name, description or OpenUI support, then select a card to open `/components/$name`. Navigation preserves the URL settings (`locale=en|ar`, `dir=ltr|rtl`, `theme=light|dark|system`). Changing the site language also sets its direction. Use `/get-started` for the English and Arabic setup guide with copyable examples.
+
+Browse `/templates` for copyable page examples. See the [template index](llms.txt#templates) for the available layouts. Each `/templates/<name>` page offers Copy source, Copy styles and a GitHub source link. These are copyable examples, not package exports. Follow the template's README, also included in its Markdown twin, for setup and replacement guidance.
+
+Open Nodes at `/nodes` or `/nodes/support` to edit Support triage. The builder's Workflows link opens `/workflows`, with cards for Support triage, Order review and Store onboarding. Each card opens `/nodes/<id>`. Activity figures are sample data. The builder supports English and Arabic and mirrors the graph in RTL. Edits and history reset when you leave the builder or change its workflow, language or direction.
+
+On `/nodes` and `/nodes/<id>`, a URL theme overrides the saved builder preference. Without a URL theme, the builder uses its saved Light or Dark choice, or follows the OS if none is saved. The header shows that choice. The builder's toggle theme action and `⌘⇧T` or `Ctrl+Shift+T` shortcut save a Light or Dark preference and update the URL. Selecting System in the header or opening `?theme=system` clears the saved preference and follows OS changes. Other pages use the URL theme or follow the OS when it is absent.
+
+Use the builder's Guide button for editing instructions. Add steps from the Palette and edit the selection in the Inspector, including its connections. On mobile, Add a step and Inspector open those panels as sheets. The toolbar provides Pan, Select, Undo and Redo. Tidy layout in the header or search palette arranges the graph as one undo step. Builder search opens with the site header Search button, `⌘K` or `Ctrl+K` and groups Add node, Jump to, Actions and the site's page links. Jump to selects a step and brings it into view. Actions contains undo, redo, tidy layout and toggle theme. Builder shortcuts do not run while typing in a field. See the [Canvas contract](packages/ui/src/react/Canvas/Canvas.md#keyboard) for canvas keyboard controls.
+
+Copy the install command from the home page. If clipboard access fails, the page asks you to select and copy it manually. The Stream to screen section pairs seven OpenUI statements with the components they render. Replay and the demo language control reset the rendered controls to the selected fixture defaults. The demo runs in the browser and shows its final state immediately when reduced motion is enabled.
+
+Outside the builder, open site search with the header Search button, `⌘K` on Apple platforms, or `Ctrl+K` elsewhere. On mobile, the button shows only the search icon. The palette groups pages, foundations, design references, components and settings. Type to filter, use the arrow keys to highlight a result, and press Enter to select it. Page, foundation, design reference and component results navigate with the current URL settings. Settings results change the site language or select Light, Dark or System. Escape or a backdrop click closes the palette. `/components/CommandPalette` has a separate demo with Pages, Actions and Help groups; its items close the demo without changing the site. See the [CommandPalette contract](packages/ui/src/react/CommandPalette/CommandPalette.md) for integration.
+
+Open `/chat` to see a scripted Petra conversation routed through squadmates. Approve plan submits the inline OpenUI form as an action turn and locks it. The follow-up uses the submitted values and trims the store name and update frequency. Missing, empty, or whitespace-only values fall back to “your store” and “Weekly” in English, or “متجرك” and “أسبوعي” in Arabic. Send back also creates an action turn and locks the form, then shows a fixed revision reply. Replay in the chat header restarts the conversation. Suggestion buttons fill and focus the composer. The guide beside the chat links to the components used on the page; hovering or focusing a guide link highlights the corresponding part. Typed messages receive a fixed reply because the site has no live model or API key.
+
+Each component page displays its reference from `packages/ui/src/react/<name>/<name>.md` and live examples. OwnerMessageView uses the reference in the `OwnerMessage` folder. OpenUI components also show a fixture in the selected language. ChatReply uses a mixed Markdown and OpenUI fixture. `/components/Chat` shows a React conversation. Chat and ChatReply pages also include a local action-turn example; the Form page includes a local submission example. `/components/OwnerMessageView` demonstrates the [platform message contract](packages/ui/src/react/OwnerMessage/OwnerMessage.md#platform-contract), including a restored approval decision and an answered question. Those controls are locked. Interactive controls on `/components/ApprovalCard` record their output in a Sent commands panel. These examples run without network requests. See the [Chat contract](packages/ui/src/react/Chat/Chat.md) for its surface API and OpenUI boundary, and [OwnerMessageView](packages/ui/src/react/OwnerMessage/OwnerMessage.md) for platform command integration. Section labels follow the site language; the reference text remains in English and reads left to right, including on Arabic pages. The Usage section appears only when the reference document contains code samples. Use Copy beside a code block and wait for the visible confirmation. Expand Show fixture source to read or copy the OpenUI source where available. Use Previous and Next links to move between component pages.
+
+## Requirements
+
+Use Node 26 and npm 11. The repository pins Node 26.13.1 and npm 11.20.0 in `mise.toml`. Install [mise](https://mise.jdx.dev/), then run `mise trust` and `mise install` in the repository root. Run npm commands with `mise exec -- npm …`.
+
+## Install
+
+Install from a pinned Git commit so the application gets a reproducible build:
+
+```sh
+npm install github:moeghashim/tensquads-ui#<commit-sha>
+```
+
+The root package builds `packages/ui/dist` during installation. React and React DOM 19 are peer dependencies.
+
+The npm 11 warning about unreviewed install scripts and `allowScripts` is expected. The warning itself is informational.
+
+## Styles, locale, and theme
+
+In the consumer's global stylesheet, declare the cascade order and import the library styles in this order:
+
+```css
+@layer ui-sdk, tensquads;
+@import "@tensquads/ui/fonts.css";
+@import "@tensquads/ui/tokens.css";
+@import "@tensquads/ui/styles.css";
+```
+
+Set the document language and direction on `<html>`. Choose `data-theme="light"` or `data-theme="dark"`, or omit it to follow the system theme.
+
+```html
+<html lang="ar" dir="rtl" data-theme="dark">
+```
+
+The font stylesheet bundles Inter, IBM Plex Sans Arabic, and JetBrains Mono. All three use the SIL Open Font License 1.1. See [font details](packages/ui/src/fonts/README.md).
+
+## React components
+
+Import components from `@tensquads/ui/react`. UI SDK supplies interactive behavior; the library adds Agent-UI styling.
+
+```tsx
+import { Button, Field, FieldLabel, Input } from "@tensquads/ui/react";
+
+export function ProfileForm() {
+  return (
+    <form>
+      <Field name="displayName">
+        <FieldLabel>Display name</FieldLabel>
+        <Input placeholder="Your name" />
+      </Field>
+      <Button type="submit">Save profile</Button>
+    </form>
+  );
+}
+```
+
+Follow the [coding-agent reading order](#for-coding-agents). The tensquads-ui skill layers on the installed [UI SDK skill](.agents/skills/ui-sdk/SKILL.md).
+
+## Squadmate
+
+Use `Squadmate` to render a localized agent image. Its `agent` prop uses a character slug and its `state` uses an `AgentState` from `@tensquads/ui/schemas`.
+
+```tsx
+import { Squadmate } from "@tensquads/ui/squadmates";
+
+export function AgentStatus() {
+  return <Squadmate agent="petra" state="planning" locale="ar" size={64} />;
+}
+```
+
+The same `/squadmates` entry exports the roster and SVG drawing helpers. Shared schemas also map between role IDs such as `master` and character slugs such as `petra`.
+
+See the [Squadmate contract](packages/ui/src/react/Squadmate/Squadmate.md) for `animated` and motion accessibility. The bilingual [Mascot motion guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion) shows the states and timings.
+
+## OpenUI client
+
+Render an OpenUI Lang text stream with `TensquadsRenderer` from `@tensquads/ui/openui`:
+
+```tsx
+import { TensquadsRenderer } from "@tensquads/ui/openui";
+
+export function GeneratedPanel({ stream }: { stream: string | null }) {
+  return <TensquadsRenderer stream={stream} locale="en" onError={(errors) => console.error(errors)} />;
+}
+```
+
+The entry also exports `defineComponent`, `getRegisteredComponents`, and `createTensquadsLibrary(locale)`. Components register typed, serializable props. The renderer creates its library lazily and reports parse and render errors through `onError`.
+
+For chat replies, use `ChatReply` from `@tensquads/ui/react`. See the [ChatReply contract](packages/ui/src/react/ChatReply/ChatReply.md) for usage and the supported reply format.
+
+### Hide the OpenUI Inspect button
+
+To hide Inspect in development, add `[data-openui-devtools-root] { display: none; }` to your global stylesheet after the imports. See the [TensquadsRenderer reference](packages/ui/src/openui/TensquadsRenderer.md#hide-the-openui-inspect-button).
+
+## OpenUI server
+
+Use `@tensquads/ui/openui/server` in a Worker route for request validation and caps, locale-aware prompt construction, and streaming responses. This entry does not load the Anthropic SDK. Import `createAnthropicProvider` and `DEFAULT_ANTHROPIC_MODEL` from `@tensquads/ui/openui/server/anthropic`; they are no longer exported from the general server entry:
+
+```ts
+import { createTensquadsLibrary } from "@tensquads/ui/openui";
+import {
+  buildSystemPrompt,
+  OpenUIServerError,
+  readOpenUIRequest,
+  streamOpenUIResponse,
+} from "@tensquads/ui/openui/server";
+import { createAnthropicProvider } from "@tensquads/ui/openui/server/anthropic";
+
+export async function handleOpenUI(request: Request, apiKey: string): Promise<Response> {
+  try {
+    const { turns } = await readOpenUIRequest(request);
+    if (turns.length === 0 || turns.at(-1)?.role !== "user") {
+      return new Response("A user turn is required.", { status: 400 });
+    }
+    const locale = "en" as const;
+    const system = buildSystemPrompt({ library: createTensquadsLibrary(locale), locale });
+    const provider = createAnthropicProvider(apiKey);
+    return await streamOpenUIResponse({ provider, system, turns, signal: request.signal });
+  } catch (error) {
+    if (error instanceof OpenUIServerError) {
+      return Response.json({ error: error.code }, { status: error.status });
+    }
+    throw error;
+  }
+}
+```
+
+Apps using the Anthropic provider install `@anthropic-ai/sdk` themselves at the tested version `1.10.0`.
+The SDK is an optional peer dependency. Apps that only render UI or use another provider do not need to install it.
+
+`readOpenUIRequest` limits the body to 16 KiB and the conversation to 12 turns. It accepts user and assistant turns with string content, plus structured `ChatActionTurn` entries. It converts each action into user text in the request locale, including its summary, source, name, and values. Values use JSON with sorted object keys for deterministic output. The server entry exports `ChatTurn` and `ChatActionTurn`; see [Chat](packages/ui/src/react/Chat/Chat.md) for client integration.
+
+`streamOpenUIResponse` returns plain text and supports request cancellation. `createAnthropicProvider` defaults to `claude-haiku-5-5`; pass the API key from the server environment. The server entry also exports the `OpenUIStreamProvider` and request types. For Arabic, pass `locale: "ar"` to the library and prompt builder; the prompt includes Arabic rules and examples. Provide Arabic user content in the turns.
+
+`buildSystemPrompt` defaults to `mode: "ui"` for OpenUI-only output. Pass `mode: "chat"` for replies rendered by ChatReply. Chat mode teaches the [ChatReply format](packages/ui/src/react/ChatReply/ChatReply.md), with rules and examples in the selected locale:
+
+```ts
+const system = buildSystemPrompt({ library: createTensquadsLibrary(locale), locale, mode: "chat" });
+```
+
+## Dashboard demos
+
+Open the [store owner dashboard](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/home) or [platform admin dashboard](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/admin) in the preview site. The pages use fictional demo data and include English and Arabic, light and dark views.
+
+The admin sidebar switches between Companies and Squad images with `view=companies|images` in the URL. Search and subscription filters narrow the company table. Image filters narrow the registry table; selecting an image updates its details, bugs, and feature requests. Roll out and View changelog are display-only demo controls.
+
+On the store owner dashboard, the first four metric tiles show weekly comparisons. Tasks done by squads and Hours saved use footnotes without comparison lines; Hours saved is an estimate for this week. Approval cards show the task from each demo request, with refund and discount rule labels in the selected language. One request demonstrates the [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md) state without an agent because its bot has no demo squadmate mapping. Approving or declining a request removes it from the list and lowers both the approval count and the Ask Petra waiting count. Expand Sent commands inside the approval panel to inspect the latest command body locally. Changing the site language translates pending requests and preserves those decisions. Ask Petra opens `/chat` with the current URL settings. The page reserves space so the launcher clears the approval controls. These dashboards do not send commands to a backend.
+
+## Browser verification
+
+Switch and SegmentedControl screenshots capture their default preview states before keyboard interaction. See [e2e/switch-segmented-control.spec.ts](e2e/switch-segmented-control.spec.ts) for the state assertions and capture order.
+
+Tooltip artifacts use `tooltip-<locale>-<direction>-<theme>-<side>-<width>.png`. Each side opens and is captured separately. Coverage includes both directions for each locale and theme, with assertions for the [Tooltip placement contract](packages/ui/src/react/Tooltip/Tooltip.md).
+
+## Commands
+
+- `mise exec -- npm ci` installs root dependencies and builds the package.
+- `mise exec -- npm run check` runs lint, types, design and generated-file checks, unit tests, and package checks.
+- `mise exec -- npm run icons` regenerates the internal icon paths from the synced `design/agent-ui/components/bundle.js`. Do not edit `packages/ui/src/icons/icons.ts` by hand. `npm run icons:check` checks for drift and runs as part of `npm run check`.
+- `mise exec -- npm run preview:install` installs the separate preview app dependencies.
+- `mise exec -- npm run verify` runs checks, preview checks, and browser tests.
+- `mise exec -- npm run docs` regenerates `llms.txt` and the component table above from component docs and OpenUI descriptions. Edit those sources rather than the generated output. `npm run docs:check` checks both outputs for drift. Both commands also reject unknown token names and family prefixes in `DESIGN.md` against the generated token CSS.
+- `mise exec -- npm run dev` starts the site locally.
+
+See [PLAN.md](PLAN.md) for architecture and decisions.
+
+## Credits
+
+tensquads-ui builds on these projects:
+
+- [UI SDK](https://github.com/vercel-labs/ui) (`@ui-sdk/core`, `@ui-sdk/react`): component behavior, accessibility, the agent bridge and the UI SDK skill.
+- Agent-UI, the tensquads design system (`moeghashim/tensquads-design-system`): tokens, component specs, icons and the squadmates. `design/` is synced from it.
+- [OpenUI](https://github.com/thesysdev/openui) (`@openuidev/react-lang`): the language agents use to stream components.
+- [UI Stacks](https://github.com/nazmijavier/uistacks) (MIT): ideas for our motion recipes and for many of the components we add (PLAN.md D36, D38). We rebuild each idea to our own rules and copy no code. Components that take a UI Stacks idea say so in their docs.
