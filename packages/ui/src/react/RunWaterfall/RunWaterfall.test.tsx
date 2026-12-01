@@ -534,6 +534,53 @@ describe("RunWaterfall", () => {
 		},
 	);
 
+	describe.each([false, true])("inline removal with controlled selection %s", (controlled) => {
+		it.each([
+			[true, "link", "ltr"],
+			[true, "button", "rtl"],
+			[false, "link", "rtl"],
+			[false, "button", "ltr"],
+		] as const)("restores focus with surviving parent %s from %s in %s", async (keepParent, control, dir) => {
+			document.documentElement.dir = dir;
+			const selection = controlled ? { selectedStepId: "compare" } : { defaultSelectedStepId: "compare" };
+			const view = (steps: readonly RunWaterfallStep[]) => (
+				<RunWaterfall title="Research" state="working" scale={25} steps={steps} {...selection} />
+			);
+			const { rerender } = render(view(SAMPLE_STEPS));
+			const target = screen.getByRole("row", {
+				name: keepParent ? /Research competitors/ : /Plan research scope/,
+			});
+			const detailControl = screen.getByRole(control, {
+				name: control === "link" ? "Storefront A" : "Close step details",
+			});
+			detailControl.focus();
+			expect(document.activeElement).toBe(detailControl);
+			const nextSteps = keepParent
+				? SAMPLE_STEPS.map((step) => ({ ...step, children: undefined }))
+				: SAMPLE_STEPS.slice(0, 1);
+			rerender(view(nextSteps));
+			expect(screen.queryByText("Top 6 storefronts in Riyadh.")).toBeNull();
+			await waitFor(() => expect(document.activeElement).toBe(target));
+		});
+	});
+
+	it("keeps outside focus when a live update removes an unfocused inline detail", async () => {
+		const view = (steps: readonly RunWaterfallStep[]) => (
+			<>
+				<button type="button">Outside action</button>
+				<RunWaterfall title="Research" state="working" scale={25} steps={steps} defaultSelectedStepId="compare" />
+			</>
+		);
+		const { rerender } = render(view(SAMPLE_STEPS));
+		const outside = screen.getByRole("button", { name: "Outside action" });
+		outside.focus();
+		await act(async () => {
+			rerender(view(SAMPLE_STEPS.slice(0, 1)));
+		});
+		expect(screen.queryByText("Top 6 storefronts in Riyadh.")).toBeNull();
+		expect(document.activeElement).toBe(outside);
+	});
+
 	it.each([600, 390])("falls back to the first row when the selected row is removed at %s px", async (width) => {
 		const { rerender } = render(
 			<RunWaterfall

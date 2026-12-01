@@ -829,11 +829,7 @@ export function RunWaterfall({
 			const row = rowRefs.current.get(candidate);
 			if (row) return row;
 		}
-		for (const stepId of stepIds) {
-			const row = rowRefs.current.get(stepId);
-			if (row) return row;
-		}
-		return null;
+		return rowRefs.current.values().next().value ?? null;
 	};
 
 	const handleSelectChange = (next: string | null, details: ChangeDetails) => {
@@ -1144,7 +1140,20 @@ export function RunWaterfall({
 				</Grid>
 
 				{selectedStep && resolvedDetailMode === "inline" ? (
-					<div className="ts-wf-detail-wrap">
+					<div
+						className="ts-wf-detail-wrap"
+						ref={(element) => {
+							if (!element) return;
+							return () => {
+								if (!element.contains(document.activeElement)) return;
+								queueMicrotask(() => {
+									if (!element.isConnected && document.activeElement === document.body) {
+										detailFocusTarget(selectedStep.id)?.focus();
+									}
+								});
+							};
+						}}
+					>
 						<DetailBody
 							step={selectedStep}
 							unit={unit}
