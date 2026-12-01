@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Input, SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@tensquads/ui/react";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { useState } from "react";
@@ -8,22 +8,35 @@ import { siteCopy } from "../copy";
 import { getPreviewState } from "../state";
 import "../styles/components-index.css";
 
-export const Route = createFileRoute("/components/")({ component: ComponentsPage });
-
 type Category = keyof typeof catalogGroups;
 type GroupTab = "all" | Category;
 type Filter = "all" | "openui" | "react";
+type ComponentsSearch = Record<string, unknown> & { group?: Category };
+
+function parseGroup(value: unknown): Category | undefined {
+	return typeof value === "string" && Object.hasOwn(catalogGroups, value) ? (value as Category) : undefined;
+}
+
+export const Route = createFileRoute("/components/")({
+	validateSearch: (search: Record<string, unknown>): ComponentsSearch => ({
+		...search,
+		group: parseGroup(search.group),
+	}),
+	component: ComponentsPage,
+});
 
 const categories = Object.keys(catalogGroups) as Category[];
 const componentTotal = categories.reduce((sum, id) => sum + catalogGroups[id].length, 0);
 
 function ComponentsPage() {
-	const search = useRouterState({ select: (state) => state.location.search });
+	const search = Route.useSearch();
+	const navigate = useNavigate();
 	const { locale, direction } = getPreviewState(search);
 	const copy = siteCopy[locale].designSystem;
 	const [query, setQuery] = useState("");
 	const [filter, setFilter] = useState<Filter>("all");
-	const [activeGroup, setActiveGroup] = useState<GroupTab>("all");
+	const activeGroup: GroupTab = parseGroup(search.group) ?? "all";
+	const { group: _group, ...componentSearch } = search;
 
 	const formatCount = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
 	const term = query.trim().toLocaleLowerCase(locale);
@@ -57,7 +70,7 @@ function ComponentsPage() {
 							className="idx-card component-card"
 							to="/components/$name"
 							params={{ name }}
-							search={search}
+							search={componentSearch}
 							key={name}
 						>
 							<div className="idx-card__head">
@@ -128,8 +141,10 @@ function ComponentsPage() {
 				className="idx-tabs-root"
 				value={activeGroup}
 				onValueChange={(value) => {
-					if (value === "all" || categories.includes(value as Category)) {
-						setActiveGroup(value as GroupTab);
+					if (value === "all") {
+						void navigate({ to: ".", search: componentSearch, replace: true });
+					} else if (categories.includes(value as Category)) {
+						void navigate({ to: ".", search: { ...componentSearch, group: value as Category }, replace: true });
 					}
 				}}
 			>

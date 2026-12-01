@@ -23,9 +23,16 @@ import {
 	Input,
 	Inspector,
 	Node,
+	OtpInput,
+	OtpInputGroup,
+	OtpInputSeparator,
+	OtpInputSlot,
 	OwnerMessageView,
 	PageHeader,
 	Palette,
+	PasswordInput,
+	PasswordInputControl,
+	PasswordInputToggle,
 	Sidebar,
 	SidebarItem,
 	Squadmate,
@@ -308,6 +315,29 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 		}
 		case "Node":
 			return <Node kind="agent" title={copy.review} meta={copy.agent} />;
+		case "OtpInput":
+			return (
+				<OtpInput maxLength={6} defaultValue="482">
+					<OtpInputGroup>
+						<OtpInputSlot index={0} />
+						<OtpInputSlot index={1} />
+						<OtpInputSlot index={2} />
+					</OtpInputGroup>
+					<OtpInputSeparator />
+					<OtpInputGroup>
+						<OtpInputSlot index={3} />
+						<OtpInputSlot index={4} />
+						<OtpInputSlot index={5} />
+					</OtpInputGroup>
+				</OtpInput>
+			);
+		case "PasswordInput":
+			return (
+				<PasswordInput defaultValue="whsec_9a82f4e1c7b0">
+					<PasswordInputControl aria-label={locale === "ar" ? "كلمة المرور" : "Password"} />
+					<PasswordInputToggle aria-label={locale === "ar" ? "إظهار كلمة المرور" : "Show password"} />
+				</PasswordInput>
+			);
 		case "OwnerMessageView":
 			return (
 				<OwnerMessageView

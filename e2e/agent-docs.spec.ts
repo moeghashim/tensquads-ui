@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { catalogGroups } from "../apps/preview/src/catalog-groups";
 
 const markdownType = "text/markdown; charset=utf-8";
 const textType = "text/plain; charset=utf-8";
@@ -71,10 +72,13 @@ test("the agent index covers every page and the full document follows index orde
 test("Markdown twins preserve source content and the HTML locale", async ({ page, request }) => {
 	const forNode = await request.get("/components/Node.md");
 	expect(await forNode.text()).toContain("Node is without an OpenUI definition");
+	const enCount = new Intl.NumberFormat("en-US");
+	const arCount = new Intl.NumberFormat("ar-EG-u-nu-arab");
+	const actionsCount = catalogGroups.actions.length;
 	const componentsEn = await request.get("/components.md");
-	expect(await componentsEn.text()).toContain("## Actions (5)");
+	expect(await componentsEn.text()).toContain(`## Actions (${enCount.format(actionsCount)})`);
 	const componentsAr = await request.get("/components.md?locale=ar");
-	expect(await componentsAr.text()).toContain("## الإجراءات (٥)");
+	expect(await componentsAr.text()).toContain(`## الإجراءات (${arCount.format(actionsCount)})`);
 	const colour = await request.get("/foundations/colour.md");
 	expect(await colour.text()).toContain("| `--ts-canvas` | `#f3f3f3` | `#161616` |");
 	const setup = await request.get("/get-started.md");

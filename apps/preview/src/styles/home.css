@@ -532,7 +532,6 @@
 	}
 	.home-browse__count {
 		font-size: var(--ts-text-2xs-font-size);
-		opacity: 0.8;
 		font-variant-numeric: tabular-nums;
 	}
 	.home-browse__panel {
