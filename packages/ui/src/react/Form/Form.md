@@ -10,11 +10,17 @@ OpenUI form state uses the upstream shape: `{ formName: { fieldName: { value, co
 
 | OpenUI control | Submitted value |
 |---|---|
-| Field, Input, Autocomplete | Current text string |
+| Field, Input, Autocomplete, Textarea | Current text string |
 | Switch, Checkbox | Boolean |
 | SegmentedControl, Radio | Selected option string |
 | Select, Combobox | Selected option string, or `""` when unselected |
 | Slider | Numeric value serialized as a string |
 | Rating | Score serialized as a string, or `""` when unset |
+| NumberInput | Numeric value serialized as a string, or `""` when unset |
+| TimeInput | 24-hour time string, or `""` when unset |
+| TokenInput | Tokens and editable text serialized with UI SDK's `toText` codec |
+| FileInput | Selected file names joined with `", "`, or `""` when empty; no file contents |
+
+FileInput does not upload files through the chat action. Use the React component in a host-owned upload flow when you need file contents.
 
 Example OpenUI program: `root = Form("Project", [Field("Project name", "project", "", "Northstar"), Switch("Email updates", true, false, "emailUpdates"), SegmentedControl("Layout", ["List", "Grid"], "List", false, "layout")], "Save project", {type: "SaveProject"})`.

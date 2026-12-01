@@ -251,6 +251,26 @@ export {
 	FieldLegend,
 	FieldSet,
 } from "./Field/Field.js";
+export type {
+	FileInputDropzoneProps,
+	FileInputItemProps,
+	FileInputItemRemoveProps,
+	FileInputListProps,
+	FileInputProps,
+	FileInputTriggerProps,
+	FileRejection,
+} from "./FileInput/FileInput.js";
+export {
+	createFileInputController,
+	FileInput,
+	FileInputDropzone,
+	FileInputItem,
+	FileInputItemRemove,
+	FileInputList,
+	FileInputTrigger,
+	formatFileSize,
+	relativePath,
+} from "./FileInput/FileInput.js";
 export type { FormProps } from "./Form/Form.js";
 export { Form } from "./Form/Form.js";
 export type {
@@ -314,12 +334,60 @@ export type { MiniMapProps } from "./MiniMap/MiniMap.js";
 export { MiniMap } from "./MiniMap/MiniMap.js";
 export type { NodeProps } from "./Node/Node.js";
 export { Node } from "./Node/Node.js";
+export type {
+	NumberInputControlProps,
+	NumberInputDecrementProps,
+	NumberInputGroupProps,
+	NumberInputIncrementProps,
+	NumberInputProps,
+	NumberInputScrubAreaCursorProps,
+	NumberInputScrubAreaProps,
+} from "./NumberInput/NumberInput.js";
+export {
+	createNumberInputController,
+	NumberInput,
+	NumberInputControl,
+	NumberInputDecrement,
+	NumberInputGroup,
+	NumberInputIncrement,
+	NumberInputScrubArea,
+	NumberInputScrubAreaCursor,
+} from "./NumberInput/NumberInput.js";
+export type {
+	OtpInputGroupProps,
+	OtpInputProps,
+	OtpInputSeparatorProps,
+	OtpInputSlotProps,
+} from "./OtpInput/OtpInput.js";
+export {
+	createOTPInputController,
+	createOtpInputController,
+	OTPInput,
+	OTPInputGroup,
+	OTPInputSeparator,
+	OTPInputSlot,
+	OtpInput,
+	OtpInputGroup,
+	OtpInputSeparator,
+	OtpInputSlot,
+} from "./OtpInput/OtpInput.js";
 export type { OwnerMessageViewProps } from "./OwnerMessage/OwnerMessage.js";
 export { approvalDecisions, OwnerMessageView, pendingQuestion } from "./OwnerMessage/OwnerMessage.js";
 export type { PageHeaderProps } from "./PageHeader/PageHeader.js";
 export { PageHeader } from "./PageHeader/PageHeader.js";
 export type { PaletteInsertDetails, PaletteItem, PaletteProps, PaletteSection } from "./Palette/Palette.js";
 export { DEFAULT_PALETTE_SECTIONS, Palette } from "./Palette/Palette.js";
+export type {
+	PasswordInputControlProps,
+	PasswordInputProps,
+	PasswordInputToggleProps,
+} from "./PasswordInput/PasswordInput.js";
+export {
+	createPasswordInputController,
+	PasswordInput,
+	PasswordInputControl,
+	PasswordInputToggle,
+} from "./PasswordInput/PasswordInput.js";
 export type {
 	PopoverArrowProps,
 	PopoverCloseProps,
@@ -439,8 +507,33 @@ export type { StatTileDelta, StatTileProps } from "./StatTile/StatTile.js";
 export { StatTile } from "./StatTile/StatTile.js";
 export type { SwitchProps, SwitchThumbProps } from "./Switch/Switch.js";
 export { Switch, SwitchThumb } from "./Switch/Switch.js";
+export type { TextareaProps } from "./Textarea/Textarea.js";
+export { createInputController, Textarea } from "./Textarea/Textarea.js";
 export type { ThemeToggleLabels, ThemeToggleProps } from "./ThemeToggle/ThemeToggle.js";
 export { ThemeToggle, themeInitScript, themePreference } from "./ThemeToggle/ThemeToggle.js";
+export type { TimeInputProps, TimeInputSegmentProps } from "./TimeInput/TimeInput.js";
+export { createTimeInputController, TimeInput, TimeInputSegment } from "./TimeInput/TimeInput.js";
+export type {
+	Token,
+	TokenCodec,
+	TokenDeletion,
+	TokenInputEditorProps,
+	TokenInputProps,
+	TokenInputTokenProps,
+	TokenInputTokenRemoveProps,
+	TokenInputValue,
+} from "./TokenInput/TokenInput.js";
+export {
+	createTokenInputController,
+	defaultCodec,
+	fromText,
+	TokenInput,
+	TokenInputEditor,
+	TokenInputToken,
+	TokenInputTokenRemove,
+	toLabel,
+	toText,
+} from "./TokenInput/TokenInput.js";
 export type { ToolbarItem, ToolbarProps } from "./Toolbar/Toolbar.js";
 export { Toolbar } from "./Toolbar/Toolbar.js";
 export type {

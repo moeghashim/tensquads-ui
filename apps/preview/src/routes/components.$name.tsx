@@ -100,6 +100,15 @@ import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
 import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } from "../components/overlay-previews";
+import {
+	FileInputPreview,
+	NumberInputPreview,
+	OtpInputPreview,
+	PasswordInputPreview,
+	TextareaPreview,
+	TimeInputPreview,
+	TokenInputPreview,
+} from "../components/text-entry-previews";
 import { MiniMapExample, WorkflowCardExample } from "../components/workflow-examples";
 import { siteCopy } from "../copy";
 import { getPreviewState } from "../state";
@@ -116,6 +125,8 @@ const documents = import.meta.glob<string>("../../../../packages/ui/src/react/*/
 });
 const componentOrder = [
 	...getRegisteredComponents().map(({ name }) => name),
+	"OtpInput",
+	"PasswordInput",
 	"OwnerMessageView",
 	"Chat",
 	"ChatReply",
@@ -502,6 +513,13 @@ function ComponentExample() {
 	if (name === "Autocomplete") return <AutocompletePreview locale={locale} stream={stream ?? null} />;
 	if (name === "Slider") return <SliderPreview locale={locale} stream={stream ?? null} />;
 	if (name === "Rating") return <RatingPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Textarea") return <TextareaPreview locale={locale} stream={stream ?? null} />;
+	if (name === "NumberInput") return <NumberInputPreview locale={locale} stream={stream ?? null} />;
+	if (name === "PasswordInput") return <PasswordInputPreview locale={locale} stream={stream ?? null} />;
+	if (name === "OtpInput") return <OtpInputPreview locale={locale} stream={stream ?? null} />;
+	if (name === "TimeInput") return <TimeInputPreview locale={locale} stream={stream ?? null} />;
+	if (name === "TokenInput") return <TokenInputPreview locale={locale} stream={stream ?? null} />;
+	if (name === "FileInput") return <FileInputPreview locale={locale} stream={stream ?? null} />;
 	if (name === "DateRangePicker") return <DateRangePreview locale={locale} stream={stream ?? null} />;
 	if (name === "Canvas") return <CanvasPreview locale={locale} direction={direction} />;
 	if (name === "Palette") return <PalettePreview locale={locale} direction={direction} />;
