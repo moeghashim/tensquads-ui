@@ -1,0 +1,1 @@
+root = CodeBlock("const ok = verifyWebhook(body, header, secret);\nreturn ok;", "TypeScript", "verify-webhook.ts", true)

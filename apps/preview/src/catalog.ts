@@ -13,6 +13,7 @@ export const reactOnlyComponents = [
 	"ChatReply",
 	"CommandPalette",
 	"Feedback",
+	"InlineEdit",
 	"Inspector",
 	"MiniMap",
 	"Node",

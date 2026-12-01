@@ -94,6 +94,13 @@ import {
 	StarterCardsPreview,
 	SuggestionsPreview,
 } from "../components/chat-set-preview";
+import {
+	CodeBlockPreview,
+	CopyButtonPreview,
+	CopyFieldPreview,
+	InlineEditPreview,
+	SplitButtonPreview,
+} from "../components/code-and-copy-preview";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
@@ -118,6 +125,7 @@ const componentOrder = [
 	"ChatReply",
 	"Feedback",
 	"BranchSwitcher",
+	"InlineEdit",
 	"Sidebar",
 	"ThemeToggle",
 	"Toolbar",
@@ -500,6 +508,11 @@ function ComponentExample() {
 	if (name === "Suggestions") return <SuggestionsPreview locale={locale} stream={stream ?? null} />;
 	if (name === "StarterCards") return <StarterCardsPreview locale={locale} stream={stream ?? null} />;
 	if (name === "BranchSwitcher") return <BranchSwitcherPreview locale={locale} />;
+	if (name === "CodeBlock") return <CodeBlockPreview locale={locale} stream={stream ?? null} />;
+	if (name === "CopyButton") return <CopyButtonPreview locale={locale} stream={stream ?? null} />;
+	if (name === "CopyField") return <CopyFieldPreview locale={locale} stream={stream ?? null} />;
+	if (name === "SplitButton") return <SplitButtonPreview locale={locale} stream={stream ?? null} />;
+	if (name === "InlineEdit") return <InlineEditPreview locale={locale} />;
 	if (name === "Canvas") return <CanvasPreview locale={locale} direction={direction} />;
 	if (name === "Palette") return <PalettePreview locale={locale} direction={direction} />;
 	if (name === "MiniMap") return <MiniMapExample locale={locale} direction={direction} />;

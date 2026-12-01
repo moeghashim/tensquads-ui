@@ -170,7 +170,12 @@ const en = {
 		},
 		componentLeads: {
 			Button: "Run a primary or secondary action.",
+			CodeBlock: "Display left-to-right code with line numbers and copy.",
+			CopyButton: "Copy text with a fixed-width icon swap.",
+			CopyField: "Show a read-only value with an integrated copy button.",
+			InlineEdit: "Edit plain text in place with keyboard commit or cancel.",
 			Menu: "Open a list of actions.",
+			SplitButton: "Pair a primary action button with a secondary menu.",
 			Tooltip: "Give a short hint on hover or focus.",
 			Chip: "Open an attached tool or schema.",
 			SegmentedControl: "Choose one of several options.",
