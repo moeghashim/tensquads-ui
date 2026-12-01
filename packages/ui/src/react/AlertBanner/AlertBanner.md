@@ -44,3 +44,7 @@ Visibility and dismissal use a `@ui-sdk/core` primitive rendered with `@ui-sdk/r
 Use `AlertBanner(tone, title, description, actionLabel, dismissible)`. The renderer supplies the locale.
 
 The action emits `{ type: "AlertBannerAction", params: { label } }`. Dismiss emits `{ type: "AlertBannerDismiss" }`. Action text is the button label or the localized dismiss label. Actions use the enclosing form name, or `"AlertBanner"` outside a form. The action is disabled and dismiss is unavailable while streaming. Pass `onAction` to `TensquadsRenderer` to receive these events. See [ChatReply](../ChatReply/ChatReply.md) for action handling and locking inside chat replies.
+
+OpenUI dismissal keeps the banner visible while `onAction` is pending and ignores repeated dismiss presses until it settles. Returning or resolving to `false`, throwing, or rejecting keeps the banner open for another attempt. Any other return or resolved value accepts dismissal and hides the banner immediately. Without a handler, dismissal hides the banner immediately.
+
+Both actions include current values from the enclosing form. See [Form](../Form/Form.md) for the form-state shape.

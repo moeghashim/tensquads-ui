@@ -7,8 +7,8 @@ Skeleton uses plain semantic elements because it is presentational and has no in
 | Prop | Type | Behaviour |
 | --- | --- | --- |
 | `variant` | `"text" \| "title" \| "circle" \| "rect"` | Shape of the placeholder. Defaults to `"text"`. |
-| `lines` | `number` | Number of stacked lines when `variant` is `"text"`. The final line narrows to 74%. |
-| `width`, `height` | `string \| number` | Optional inline-size and block-size overrides. |
+| `lines` | `number` | Number of stacked lines when `variant` is `"text"`. With multiple lines, all but the final line fill the group; the final line uses 74% of the group width. |
+| `width`, `height` | `string \| number` | Optional inline-size and block-size overrides. Numeric values use pixels. For multiple text lines, `width` sizes the group once and `height` sizes each line. |
 | `label` | `string` | Exposes `role="status"` and `aria-busy="true"` with this accessible name; omitted placeholders stay `aria-hidden="true"`. |
 
 `SkeletonResolve` accepts `loading` (`boolean`), `fallback` (`ReactNode`), optional `label` (`string`), and `children` (`ReactNode`).
