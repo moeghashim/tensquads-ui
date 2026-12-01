@@ -88,7 +88,7 @@ export function CatalogPreview({
 	return (
 		<div className="component-card__stage" data-component={name} inert aria-hidden="true" ref={stage}>
 			<div className="component-card__specimen" ref={specimen}>
-				<Specimen name={name} locale={locale} direction={direction} />
+				<Specimen key={`${name}-${locale}`} name={name} locale={locale} direction={direction} />
 			</div>
 		</div>
 	);
