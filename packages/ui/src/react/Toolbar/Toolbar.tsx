@@ -46,7 +46,7 @@ export function Toolbar({ label, items, className, ...props }: ToolbarProps) {
 						{item.type === "toggle" ? (
 							<Toggle
 								aria-label={item.label}
-								className="ts-toolbar__control"
+								className="ts-toolbar__control ts-motion-press"
 								disabled={item.disabled}
 								onPressedChange={item.onPressedChange}
 								pressed={item.pressed}
@@ -57,7 +57,7 @@ export function Toolbar({ label, items, className, ...props }: ToolbarProps) {
 						) : (
 							<ToolbarButton
 								aria-label={item.label}
-								className="ts-toolbar__control"
+								className="ts-toolbar__control ts-motion-press"
 								disabled={item.disabled}
 								onClick={item.onClick}
 								render={<TooltipTrigger aria-label={item.label} />}

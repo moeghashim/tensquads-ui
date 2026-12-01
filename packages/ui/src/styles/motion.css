@@ -4,10 +4,10 @@
 		transition-duration: var(--ts-duration-basic), var(--ts-duration-basic), var(--ts-duration-basic), var(--ts-duration-press);
 		transition-timing-function: var(--ts-ease-basic), var(--ts-ease-basic), var(--ts-ease-basic), var(--ts-ease-pop);
 	}
-	.ts-motion-press:is(:active, [data-ts-pressed]):not(:disabled, [data-disabled]) {
+	.ts-motion-press:is(:active, [data-ts-pressed]):not(:disabled, [data-disabled], [aria-disabled="true"]) {
 		scale: var(--motion-press-scale, 0.97);
 	}
-	.ts-motion-press[data-ts-pressed]:not(:disabled, [data-disabled]) {
+	.ts-motion-press[data-ts-pressed]:not(:disabled, [data-disabled], [aria-disabled="true"]) {
 		background-color: var(--ts-primary-solid-active);
 	}
 
@@ -71,7 +71,19 @@
 		clip-path: inset(50%);
 		white-space: nowrap;
 	}
-	.ts-motion-wheels { display: var(--motion-wheels-display, inline-flex); }
+	.ts-motion-rolling-text {
+		position: var(--motion-rolling-position, absolute);
+		inline-size: var(--motion-rolling-size, 1px);
+		block-size: var(--motion-rolling-size, 1px);
+		overflow: var(--motion-rolling-overflow, hidden);
+		clip-path: var(--motion-rolling-clip, inset(50%));
+		white-space: nowrap;
+	}
+	.ts-motion-rolling-text > [data-ts-play] {
+		animation: var(--motion-rolling-fade-animation, none) var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+	.ts-motion-wheels { display: var(--motion-wheels-display, inline); }
+	.ts-motion-number { display: inline-flex; vertical-align: baseline; }
 	.ts-motion-wheel {
 		display: inline-block;
 		block-size: 1lh;
@@ -85,19 +97,21 @@
 			calc(var(--motion-order) * var(--ts-stagger));
 	}
 	.ts-motion-wheel > span > span { block-size: 1lh; }
-	.ts-motion-rolling-fade { display: var(--motion-rolling-fade-display, none); }
-	.ts-motion-rolling-fade[data-ts-play] {
-		animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic);
-	}
 
 	.ts-motion-reveal { transform-origin: 50% 100%; }
+	.ts-motion-reveal--inline {
+		transform-origin: 0% 50%;
+		--motion-reveal-default: ts-motion-grow-inline;
+	}
+	.ts-motion-reveal--inline:dir(rtl) { transform-origin: 100% 50%; }
 	.ts-motion-reveal[data-ts-pending] { opacity: 0; }
 	.ts-motion-reveal[data-ts-play] {
-		animation: var(--motion-reveal-animation, ts-motion-grow)
+		animation: var(--motion-reveal-animation, var(--motion-reveal-default, ts-motion-grow))
 			var(--motion-reveal-duration, var(--ts-duration-enter)) var(--ts-ease-enter)
 			calc(var(--motion-order, 0) * var(--motion-stagger, var(--ts-stagger))) backwards;
 	}
 	@keyframes ts-motion-grow { from { scale: 1 0; } }
+	@keyframes ts-motion-grow-inline { from { scale: 0 1; } }
 
 	.ts-motion-resolve [data-ts-skeleton] {
 		opacity: 0;
@@ -107,11 +121,11 @@
 	.ts-motion-resolve[data-ts-resolving] [data-ts-skeleton] { opacity: 1; transition: none; }
 	.ts-motion-resolve[data-ts-resolving] [data-ts-content] { visibility: hidden; }
 	.ts-motion-resolve[data-ts-resolved] [data-ts-content] {
-		animation: var(--motion-content-animation, ts-motion-unblur) var(--ts-duration-enter) var(--ts-ease-enter)
-			calc(var(--motion-order, 0) * var(--ts-stagger)) backwards;
+		animation: var(--ts-duration-enter) var(--ts-ease-enter)
+			calc(var(--motion-order, 0) * var(--ts-stagger)) backwards var(--motion-content-animation, ts-motion-unblur);
 	}
 	.ts-motion-resolve[data-ts-resolved] {
-		animation: var(--motion-resolve-animation, none) var(--ts-duration-basic) var(--ts-ease-basic);
+		animation: var(--ts-duration-basic) var(--ts-ease-basic) var(--motion-resolve-animation, none);
 	}
 	@keyframes ts-motion-unblur { from { opacity: 0; filter: blur(var(--ts-space-1)); } }
 
@@ -127,11 +141,19 @@
 		--motion-icon-scale: none;
 		--motion-popup-transition: opacity var(--ts-duration-enter) var(--ts-ease-enter);
 		--motion-popup-offset: none;
+		--motion-dialog-scale: 1;
+		--motion-sheet-property: opacity;
+		--motion-sheet-offset: 0;
+		--motion-launcher-offset: none;
 		--motion-mark-animation: ts-motion-fade;
 		--motion-mark-duration: var(--ts-duration-basic);
 		--motion-mark-delay: 0s;
 		--motion-wheels-display: none;
-		--motion-rolling-fade-display: inline;
+		--motion-rolling-position: static;
+		--motion-rolling-size: auto;
+		--motion-rolling-overflow: visible;
+		--motion-rolling-clip: none;
+		--motion-rolling-fade-animation: ts-motion-fade;
 		--motion-reveal-animation: ts-motion-fade;
 		--motion-reveal-duration: var(--ts-duration-basic);
 		--motion-stagger: 0s;
@@ -148,11 +170,19 @@
 			--motion-icon-scale: none;
 			--motion-popup-transition: opacity var(--ts-duration-enter) var(--ts-ease-enter);
 			--motion-popup-offset: none;
+			--motion-dialog-scale: 1;
+			--motion-sheet-property: opacity;
+			--motion-sheet-offset: 0;
+			--motion-launcher-offset: none;
 			--motion-mark-animation: ts-motion-fade;
 			--motion-mark-duration: var(--ts-duration-basic);
 			--motion-mark-delay: 0s;
 			--motion-wheels-display: none;
-			--motion-rolling-fade-display: inline;
+			--motion-rolling-position: static;
+			--motion-rolling-size: auto;
+			--motion-rolling-overflow: visible;
+			--motion-rolling-clip: none;
+			--motion-rolling-fade-animation: ts-motion-fade;
 			--motion-reveal-animation: ts-motion-fade;
 			--motion-reveal-duration: var(--ts-duration-basic);
 			--motion-stagger: 0s;

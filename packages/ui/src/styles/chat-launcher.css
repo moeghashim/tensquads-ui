@@ -1,5 +1,42 @@
 @layer tensquads {
-	.ts-chat-launcher { position: fixed; z-index: 20; inset-inline-end: max(var(--ts-space-6), env(safe-area-inset-right)); inset-block-end: max(var(--ts-space-6), env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: var(--ts-space-2); min-block-size: var(--ts-control-md); padding: var(--ts-space-1-5) var(--ts-space-4) var(--ts-space-1-5) var(--ts-space-1-5); border-radius: var(--ts-radius-full); box-shadow: var(--ts-shadow-300); font: inherit; font-size: var(--ts-text-sm-font-size); font-weight: 600; cursor: pointer; }
+	.ts-chat-launcher {
+		position: fixed;
+		z-index: 20;
+		inset-inline-end: max(var(--ts-space-6), env(safe-area-inset-right));
+		inset-block-end: max(var(--ts-space-6), env(safe-area-inset-bottom));
+		display: inline-flex;
+		align-items: center;
+		gap: var(--ts-space-2);
+		min-block-size: var(--ts-control-md);
+		padding: var(--ts-space-1-5) var(--ts-space-4) var(--ts-space-1-5) var(--ts-space-1-5);
+		border-radius: var(--ts-radius-full);
+		box-shadow: var(--ts-shadow-300);
+		font: inherit;
+		font-size: var(--ts-text-sm-font-size);
+		font-weight: 600;
+		cursor: pointer;
+		opacity: 1;
+		transform: none;
+	}
+	[data-slot="button"].ts-chat-launcher.ts-chat-launcher {
+		transition-property: background-color, color, border-color, var(--motion-press-property, scale), opacity, transform;
+		transition-duration: var(--ts-duration-basic), var(--ts-duration-basic), var(--ts-duration-basic), var(--ts-duration-press), var(--ts-duration-enter), var(--ts-duration-enter);
+		transition-timing-function: var(--ts-ease-basic), var(--ts-ease-basic), var(--ts-ease-basic), var(--ts-ease-pop), var(--ts-ease-enter), var(--ts-ease-enter);
+	}
+	@starting-style {
+		.ts-chat-launcher {
+			opacity: 0;
+			transform: var(--motion-launcher-offset, scale(0.96) translateY(var(--ts-space-2)));
+		}
+	}
+	.ts-chat-launcher:is([data-starting-style], [data-ending-style]) {
+		opacity: 0;
+		transform: var(--motion-launcher-offset, scale(0.96) translateY(var(--ts-space-2)));
+	}
+	[data-slot="button"].ts-chat-launcher.ts-chat-launcher[data-ending-style] {
+		transition-duration: var(--ts-duration-basic), var(--ts-duration-basic), var(--ts-duration-basic), var(--ts-duration-press), var(--ts-duration-exit), var(--ts-duration-exit);
+		transition-timing-function: var(--ts-ease-basic), var(--ts-ease-basic), var(--ts-ease-basic), var(--ts-ease-pop), var(--ts-ease-exit), var(--ts-ease-exit);
+	}
 	[dir="rtl"] .ts-chat-launcher { inset-inline-end: max(var(--ts-space-6), env(safe-area-inset-left)); }
 	.ts-chat-launcher:focus-visible { outline: 2px solid var(--ts-ring); outline-offset: 2px; }
 	.ts-chat-launcher__avatar { display: grid; inline-size: 2rem; block-size: 2rem; flex: none; place-items: center; overflow: hidden; border-radius: var(--ts-radius-full); background: var(--ts-surface-primary); }

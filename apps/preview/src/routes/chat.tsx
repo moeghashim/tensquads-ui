@@ -137,7 +137,13 @@ function ChatExperience({
 										</span>
 										<div className="chat-demo__turn-body">
 											<RoutedSteps steps={fixture.steps} locale={locale} />
-											{plan && <ChatReply reply={plan.prose} locale={locale} />}
+											{plan && (
+												<ChatReply
+													reply={plan.prose}
+													locale={locale}
+													isStreaming={chat.busy && position === chat.turns.length - 1}
+												/>
+											)}
 											{plan?.stream && (
 												<section
 													className="chat-demo__plan"

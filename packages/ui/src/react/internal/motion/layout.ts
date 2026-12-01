@@ -22,14 +22,14 @@ export function stopLayoutMotion(scope: HTMLElement, commitPending = false) {
 	layoutRuns.get(scope)?.stop(commitPending);
 }
 
-export function animateLayout(scope: HTMLElement, update: () => void, reduceAnimation: boolean) {
+export function animateLayout(scope: HTMLElement, update: () => void, reduceAnimation: boolean, synchronous = false) {
 	const document = scope.ownerDocument;
-	const preference = document.defaultView?.matchMedia("(prefers-reduced-motion: reduce)");
+	const preference = document.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)");
 	const reduced = reduceAnimation || (preference?.matches ?? false);
 	nativeRuns.get(document)?.stop(true);
 	const before = items(scope);
 
-	if (!reduced && typeof document.startViewTransition === "function" && before.size) {
+	if (!synchronous && !reduced && typeof document.startViewTransition === "function" && before.size) {
 		stopLayoutMotion(scope);
 		const names = new Map(Array.from(before.keys(), (key, index) => [key, `ts-layout-${index}`]));
 		const previousNames = new Map<HTMLElement, string>();
@@ -110,6 +110,61 @@ export function animateLayout(scope: HTMLElement, update: () => void, reduceAnim
 					{ transform: `translate(${x}px, ${y}px) scale(${width}, ${height})`, transformOrigin: "0 0" },
 					{ transform: "none", transformOrigin: "0 0" },
 				];
+		animations.push(element.animate(frames, timing));
+	}
+	if (!animations.length) return;
+	const run = {
+		stop: () => {
+			for (const animation of animations) animation.cancel();
+		},
+	};
+	const onPreference = (event: MediaQueryListEvent) => {
+		if (event.matches && !reduced) run.stop();
+	};
+	preference?.addEventListener("change", onPreference);
+	layoutRuns.set(scope, run);
+	void Promise.allSettled(animations.map(({ finished }) => finished)).then(() => {
+		preference?.removeEventListener("change", onPreference);
+		if (layoutRuns.get(scope) === run) layoutRuns.delete(scope);
+	});
+}
+
+export function measureOffsets(scope: HTMLElement) {
+	const base = scope.getBoundingClientRect().top;
+	const offsets = new Map<string, number>();
+	for (const [key, element] of items(scope)) {
+		if (key) offsets.set(key, element.getBoundingClientRect().top - base);
+	}
+	return offsets;
+}
+
+export function animateReorderedItems(
+	scope: HTMLElement,
+	previousOffsets: ReadonlyMap<string, number>,
+	reduceAnimation = false,
+) {
+	const document = scope.ownerDocument;
+	const preference = document.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)");
+	const reduced =
+		reduceAnimation || (preference?.matches ?? false) || Boolean(scope.closest("[data-ts-motion-reduced]"));
+	stopLayoutMotion(scope);
+	const base = scope.getBoundingClientRect().top;
+	const style = getComputedStyle(scope);
+	const timing = {
+		duration: duration(style, reduced ? "--ts-duration-basic" : "--ts-duration-enter"),
+		easing: style.getPropertyValue(reduced ? "--ts-ease-basic" : "--ts-ease-move").trim() || undefined,
+	};
+	const animations: Animation[] = [];
+	for (const [key, element] of items(scope)) {
+		if (!key || typeof element.animate !== "function") continue;
+		const from = previousOffsets.get(key);
+		if (from === undefined) continue;
+		const to = element.getBoundingClientRect().top - base;
+		const delta = from - to;
+		if (Math.abs(delta) < 0.5) continue;
+		const frames = reduced
+			? [{ opacity: 0 }, { opacity: 1 }]
+			: [{ transform: `translateY(${delta}px)` }, { transform: "none" }];
 		animations.push(element.animate(frames, timing));
 	}
 	if (!animations.length) return;
