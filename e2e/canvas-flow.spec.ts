@@ -94,14 +94,18 @@ for (const locale of ["en", "ar"] as const) {
 				await page.mouse.down();
 				await page.mouse.move(box.x + box.width / 2 + 25, box.y + 55, { steps: 4 });
 				await expect(visible).not.toHaveAttribute("d", before!);
-				await expect.poll(() => edge.evaluate((element) => {
-					const path = element.querySelector<SVGPathElement>(".ts-canvas__edge")!;
-					const expected = document.createElement("span");
-					expected.style.offsetPath = `path("${path.getAttribute("d")}")`;
-					return [...element.querySelectorAll("[data-flow-dot]")].every(
-						(dot) => getComputedStyle(dot).offsetPath === expected.style.offsetPath,
-					);
-				})).toBe(true);
+				await expect
+					.poll(() =>
+						edge.evaluate((element) => {
+							const path = element.querySelector<SVGPathElement>(".ts-canvas__edge")!;
+							const expected = document.createElement("span");
+							expected.style.offsetPath = `path("${path.getAttribute("d")}")`;
+							return [...element.querySelectorAll("[data-flow-dot]")].every(
+								(dot) => getComputedStyle(dot).offsetPath === expected.style.offsetPath,
+							);
+						}),
+					)
+					.toBe(true);
 				await page.keyboard.press("Escape");
 				await page.mouse.up();
 				await expect(visible).toHaveAttribute("d", before!);
@@ -116,7 +120,10 @@ for (const locale of ["en", "ar"] as const) {
 		const dialog = page.getByRole("dialog");
 		const addAgent = async () => {
 			await search.click();
-			await dialog.getByRole("option", { name: ar ? "وكيل" : "Agent", exact: true }).first().click();
+			await dialog
+				.getByRole("option", { name: ar ? "وكيل" : "Agent", exact: true })
+				.first()
+				.click();
 			await expect(dialog).toBeHidden();
 		};
 		for (let index = 0; index < 12; index++) await addAgent();
@@ -126,12 +133,15 @@ for (const locale of ["en", "ar"] as const) {
 		const first = page.locator('.builder-phone-step[data-node-id="start"]');
 		await expect(first).not.toBeInViewport();
 		await search.click();
-		await dialog.getByRole("option", { name: await first.locator("strong").innerText(), exact: true }).click();
+		await dialog.getByRole("option", { name: (await first.locator("strong").textContent())!, exact: true }).click();
 		await expect(dialog).toBeHidden();
 		await expect(first).toHaveAttribute("aria-pressed", "true");
 		await expect(first).toBeInViewport({ ratio: 1 });
 		await search.click();
-		await dialog.getByRole("option", { name: ar ? "وكيل" : "Agent", exact: true }).last().click();
+		await dialog
+			.getByRole("option", { name: ar ? "وكيل" : "Agent", exact: true })
+			.last()
+			.click();
 		await expect(dialog).toBeHidden();
 		await expect(last).toHaveAttribute("aria-pressed", "true");
 		await expect(last).toBeInViewport({ ratio: 1 });
