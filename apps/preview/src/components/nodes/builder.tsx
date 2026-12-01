@@ -14,12 +14,14 @@ import {
 	MiniMap,
 	Palette,
 	type PaletteSection,
+	Squadmate,
 	squadmateCharacterName,
 	Toolbar,
 	type ToolbarItem,
 	themePreference,
 	tidyLayout,
 } from "@tensquads/ui/react";
+import { resolveFlowPath } from "@tensquads/ui/react/workflow/flow";
 import { DEFAULT_NODE_WIDTH, nodeHeight } from "@tensquads/ui/react/workflow/geometry";
 import { kindLabel } from "@tensquads/ui/react/workflow/labels";
 import { WORKFLOW_KIND_ICON, type WorkflowNode, type WorkflowNodeKind } from "@tensquads/ui/schemas";
@@ -115,6 +117,20 @@ function Builder({
 	const [commandOpen, setCommandOpen] = useState(false);
 	const [sheet, setSheet] = useState<"palette" | "inspector" | null>(null);
 	const [tidying, setTidying] = useState(false);
+	const [paused, setPaused] = useState(false);
+	const [isPhone, setIsPhone] = useState(false);
+	const hasFlow = Object.keys(workflow.edgeActivity).length > 0 || Object.keys(workflow.nodeStates).length > 0;
+	const phonePath = useMemo(
+		() => (hasFlow ? resolveFlowPath(graph, true, selection.nodes) : null),
+		[graph, hasFlow, selection.nodes],
+	);
+	useEffect(() => {
+		const query = window.matchMedia("(max-width: 40rem)");
+		const sync = () => setIsPhone(query.matches);
+		sync();
+		query.addEventListener("change", sync);
+		return () => query.removeEventListener("change", sync);
+	}, []);
 	const stage = useRef<HTMLDivElement>(null);
 	const canvas = useRef<CanvasHandle>(null);
 	const guideButton = useRef<HTMLButtonElement>(null);
@@ -533,13 +549,31 @@ function Builder({
 					<h1>{workflow.name}</h1>
 					<Badge
 						className="builder-status"
-						tone={workflow.status === "live" ? "success" : "default"}
-						data-status={workflow.status}
+						tone={hasFlow ? (paused ? "default" : "info") : workflow.status === "live" ? "success" : "default"}
+						data-status={hasFlow ? (paused ? "paused" : "running") : workflow.status}
 					>
-						{copy[workflow.status]}
+						{hasFlow ? (paused ? copy.paused : copy.running) : copy[workflow.status]}
 					</Badge>
 				</div>
 				<div className="builder-header__actions">
+					{hasFlow && (
+						<Button
+							size="sm"
+							variant={paused ? "solid" : "soft"}
+							aria-pressed={paused}
+							onClick={() => setPaused((value) => !value)}
+						>
+							{paused ? (
+								<Icon name="play" size={14} />
+							) : (
+								<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+									<rect x="4" y="3.5" width="2.5" height="9" rx="0.8" fill="currentColor" />
+									<rect x="9.5" y="3.5" width="2.5" height="9" rx="0.8" fill="currentColor" />
+								</svg>
+							)}
+							{paused ? copy.resume : copy.pause}
+						</Button>
+					)}
 					<Button
 						ref={guideButton}
 						size="sm"
@@ -557,36 +591,103 @@ function Builder({
 					</Button>
 				</div>
 			</header>
-			<div className="builder-stage" ref={stage} data-tidying={tidying || undefined}>
-				<Canvas
-					ref={canvas}
-					graph={graph}
-					label={copy.canvas}
-					viewport={viewport}
-					onViewportChange={moveViewport}
-					selection={selection}
-					onSelectionChange={setSelection}
-					mode={mode}
-					locale={locale}
-					dir={dir}
-					onNodeMove={(id, position, details) =>
-						edit(
-							(doc) => ({
-								...doc,
-								graph: {
-									...doc.graph,
-									nodes: doc.graph.nodes.map((node) => (node.id === id ? { ...node, position } : node)),
-								},
-							}),
-							details.event ?? undefined,
-						)
-					}
-					onConnect={connect}
-					onDelete={remove}
-				>
-					<MiniMap placement="start" />
-					<Toolbar label={copy.toolbar} className="builder-toolbar" items={tools} />
-				</Canvas>
+			<div
+				className="builder-stage"
+				ref={stage}
+				data-tidying={tidying || undefined}
+				data-phone={isPhone ? "true" : undefined}
+			>
+				{isPhone ? (
+					<section
+						className="builder-phone-flow"
+						aria-label={copy.stepsLabel}
+						data-paused={paused ? "true" : undefined}
+					>
+						{graph.nodes.map((node, index) => {
+							const nodeState = workflow.nodeStates[node.id];
+							const needsYou = nodeState === "needs-you";
+							const onPath = phonePath ? phonePath.nodes.has(node.id) : false;
+							const selected = selection.nodes.includes(node.id);
+							const squadmate = settings[node.id]?.squadmate;
+							return (
+								<div key={node.id} className="builder-phone-item">
+									{index > 0 && (
+										<div
+											className="builder-phone-conn"
+											data-path={!paused && onPath ? "true" : undefined}
+											data-paused={paused ? "true" : undefined}
+											aria-hidden="true"
+										/>
+									)}
+									<button
+										type="button"
+										className="builder-phone-step"
+										data-node-id={node.id}
+										data-path={!paused && onPath ? "true" : undefined}
+										data-state={nodeState}
+										data-paused={paused ? "true" : undefined}
+										aria-pressed={selected}
+										onClick={() => setSelection({ nodes: [node.id], edges: [] })}
+									>
+										<span className="builder-phone-step__main">
+											{squadmate ? (
+												<Squadmate
+													agent={squadmate}
+													state={paused ? "idle" : "running"}
+													size={28}
+													locale={locale}
+												/>
+											) : (
+												<span className="builder-kind-icon" data-kind={node.kind} aria-hidden="true">
+													<Icon name={WORKFLOW_KIND_ICON[node.kind]} size={14} />
+												</span>
+											)}
+											<span className="builder-phone-step__copy">
+												<strong>{nameOf(node)}</strong>
+												{node.meta && <span>{node.meta}</span>}
+											</span>
+										</span>
+										{needsYou && <Badge tone="warning">{copy.needsYou}</Badge>}
+									</button>
+								</div>
+							);
+						})}
+					</section>
+				) : (
+					<Canvas
+						ref={canvas}
+						graph={graph}
+						label={copy.canvas}
+						viewport={viewport}
+						onViewportChange={moveViewport}
+						selection={selection}
+						onSelectionChange={setSelection}
+						mode={mode}
+						locale={locale}
+						dir={dir}
+						highlightPath={hasFlow ? true : undefined}
+						edgeActivity={hasFlow ? workflow.edgeActivity : undefined}
+						nodeStates={hasFlow ? workflow.nodeStates : undefined}
+						paused={hasFlow ? paused : undefined}
+						onNodeMove={(id, position, details) =>
+							edit(
+								(doc) => ({
+									...doc,
+									graph: {
+										...doc.graph,
+										nodes: doc.graph.nodes.map((node) => (node.id === id ? { ...node, position } : node)),
+									},
+								}),
+								details.event ?? undefined,
+							)
+						}
+						onConnect={connect}
+						onDelete={remove}
+					>
+						<MiniMap placement="start" />
+						<Toolbar label={copy.toolbar} className="builder-toolbar" items={tools} />
+					</Canvas>
+				)}
 				<div className="builder-mobile-switches" ref={mobileControls}>
 					<Button
 						size="sm"

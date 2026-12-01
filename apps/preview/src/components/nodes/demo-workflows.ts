@@ -1,3 +1,4 @@
+import type { CanvasNodeState } from "@tensquads/ui/react";
 import type { AgentSlug, WorkflowGraph, WorkflowNode, WorkflowNodeKind } from "@tensquads/ui/schemas";
 import type { Locale } from "../../state";
 
@@ -118,6 +119,28 @@ export function demoWorkflow(id: WorkflowId, locale: Locale) {
 					},
 					settings: orders ? { review: { squadmate: "pisa", instructions: "" } } : {},
 				};
+	const edgeActivity: Record<string, number> =
+		id === "support"
+			? {
+					"start-classify": 24,
+					"classify-refund": 18,
+					"classify-approval": 6,
+					"refund-end": 18,
+				}
+			: orders
+				? { "start-middle": 14, "middle-end": 14 }
+				: {};
+	const nodeStates: Record<string, CanvasNodeState> =
+		id === "support"
+			? {
+					start: "done",
+					classify: "done",
+					refund: "running",
+					approval: "needs-you",
+				}
+			: orders
+				? { start: "done", review: "running" }
+				: {};
 	const number = new Intl.NumberFormat(locale);
 	return {
 		id,
@@ -125,6 +148,8 @@ export function demoWorkflow(id: WorkflowId, locale: Locale) {
 		meta: descriptions[id][locale],
 		status: orders ? ("live" as const) : ("draft" as const),
 		document,
+		edgeActivity,
+		nodeStates,
 		initialSelection: id === "support" ? "refund" : middle.id,
 		stats: [
 			{ label: ar ? "التشغيل خلال ٧ أيام" : "Runs in 7 days", value: number.format(orders ? 24 : 0) },

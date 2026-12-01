@@ -2,7 +2,7 @@
 
 `Canvas` renders a workflow graph in a pannable and zoomable surface. The host owns the graph. Node positions use logical coordinates, so `x` measures from inline start in both directions.
 
-Import `Canvas`, `CanvasProps`, `CanvasSelection`, `CanvasViewport`, `CanvasConnection`, and `CanvasHandle` from `@tensquads/ui/react`. Pass `graph` and a required accessible `label`. Canvas fills its container; give the container a height. Set `grid={false}` to hide the default dot grid. Use `children` for overlays such as a toolbar; overlay controls do not trigger canvas gestures.
+Import `Canvas`, `CanvasProps`, `CanvasSelection`, `CanvasViewport`, `CanvasConnection`, `CanvasHandle`, and `CanvasNodeState` from `@tensquads/ui/react`. Pass `graph` and a required accessible `label`. Canvas fills its container; give the container a height. Set `grid={false}` to hide the default dot grid. Use `children` for overlays such as a toolbar; overlay controls do not trigger canvas gestures.
 
 `locale` defaults to `"en"` and selects generated accessible labels and announcements. Supply translated node titles, metadata, and branches in `graph`. Direction defaults to LTR for English and RTL for Arabic; pass `dir="ltr"` or `dir="rtl"` to override it. Canvas uses this direction rather than inheriting the document direction.
 
@@ -22,6 +22,17 @@ The Canvas agent bridge offers `select(nodes, edges?)`, `move(id, x, y)`, and `c
 
 Use `ref` with `CanvasHandle` and call `getNodeSizes()` to read measured node sizes for `tidyLayout`. `pointAt(clientX, clientY)` returns the rounded logical graph position under a client point, or `null` outside the Canvas, on an overlay, or when another element is topmost there. Before a node is measured, its edge uses the shared width estimate from the [layout implementation](../workflow/tidy.ts).
 
+## Flow motion
+
+Pass the optional flow props to show live execution on the workflow canvas. When these props are omitted, Canvas output does not change.
+
+- `highlightPath`: pass `true` to highlight the selected node's full path (everything upstream and everything it calls) in the info token colour while dimming unrelated steps and edges, or pass an explicit array of node IDs.
+- `edgeActivity`: a record mapping edge IDs to calls per minute from the host. Busy edges carry travelling dots along the edge path in the flow direction (mirrored in RTL). Higher calls per minute show more dots.
+- `nodeStates`: a record mapping node IDs to `"idle" | "running" | "done" | "needs-you" | "failed"`. Nodes with `"needs-you"` keep full emphasis with a warning ring and a visible `Needs you` (`بانتظارك` in Arabic) badge that screen readers announce as part of the node option.
+- `paused`: set to `true` to freeze travelling dots and switch edges to their dashed paused style.
+
+Under `prefers-reduced-motion: reduce`, travelling dots stop at static positions along their edges and path transitions switch immediately.
+
 ## Keyboard
 
 The nodes are options in a multi-select listbox, the role for a group of items people move through and select. Each option is named by its card and described by its outgoing connections. Tab enters on the first selected node, or the first node, and leaves the group on the next Tab. Arrow keys move focus to the nearest node in that screen direction; Home and End move to the first and last node. Enter or Space selects the focused node, and Shift+Enter or Shift+Space toggles it. Escape clears the selection. Focused nodes outside the viewport are brought into view.
@@ -29,3 +40,7 @@ The nodes are options in a multi-select listbox, the role for a group of items p
 With `onNodeMove` in select mode, Shift+arrow moves the focused node or its selected group by 20 graph units in the arrow's screen direction. Zoom scales the visible distance. Focus stays on the node.
 
 Canvas is used without an OpenUI definition because it is interactive application chrome, not streamed content.
+
+## Credits
+
+Live flow motion takes inspiration from [UI Stacks](https://github.com/nazmijavier/uistacks) (MIT; Agent map idea only, no code copied).
