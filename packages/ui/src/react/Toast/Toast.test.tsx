@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createToaster, ToastRegion } from "./Toast.js";
+import { createToaster, toast, ToastRegion } from "./Toast.js";
 
 afterEach(cleanup);
 
@@ -13,6 +13,57 @@ beforeEach(() => {
 });
 
 describe("Toast", () => {
+	it.each(["global", "isolated"] as const)("runs the cancel callback and closes a %s notice", async (queue) => {
+		const onCancel = vi.fn();
+		const toaster = queue === "global" ? toast : createToaster();
+		render(<ToastRegion toaster={queue === "global" ? undefined : toaster} />);
+		act(() => {
+			toaster("Message archived", {
+				duration: Number.POSITIVE_INFINITY,
+				cancel: { label: "Keep archived", onCancel },
+			});
+		});
+		fireEvent.click(await screen.findByRole("button", { name: "Keep archived" }));
+		expect(onCancel).toHaveBeenCalledOnce();
+		expect(screen.queryByText("Message archived")).not.toBeInTheDocument();
+	});
+
+	it("keeps cancellation separate from the primary action and generic dismissal", async () => {
+		const onCancel = vi.fn();
+		const onAction = vi.fn();
+		const toaster = createToaster({ duration: Number.POSITIVE_INFINITY });
+		render(<ToastRegion toaster={toaster} />);
+		act(() => {
+			toaster("Message archived", {
+				action: { label: "Undo", onAction },
+				cancel: { label: "Keep archived", onCancel },
+			});
+		});
+		expect(await screen.findByRole("button", { name: "Keep archived" })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Undo" })).toBeInTheDocument();
+		fireEvent.click(screen.getByRole("button", { name: "Dismiss notice" }));
+		expect(onCancel).not.toHaveBeenCalled();
+		expect(onAction).not.toHaveBeenCalled();
+		expect(screen.queryByText("Message archived")).not.toBeInTheDocument();
+	});
+
+	it("shows cancellation when generic dismissal is disabled", async () => {
+		const onCancel = vi.fn();
+		const toaster = createToaster({ duration: Number.POSITIVE_INFINITY });
+		render(<ToastRegion toaster={toaster} />);
+		act(() => {
+			toaster("Message archived", {
+				dismissible: false,
+				cancel: { label: "Keep archived", onCancel },
+			});
+		});
+		const cancel = await screen.findByRole("button", { name: "Keep archived" });
+		expect(screen.queryByRole("button", { name: "Dismiss notice" })).not.toBeInTheDocument();
+		fireEvent.click(cancel);
+		expect(onCancel).toHaveBeenCalledOnce();
+		expect(screen.queryByText("Message archived")).not.toBeInTheDocument();
+	});
+
 	it("shows a notice with title, description, action, and close button", async () => {
 		const onUndo = vi.fn();
 		const toaster = createToaster({ duration: Number.POSITIVE_INFINITY });

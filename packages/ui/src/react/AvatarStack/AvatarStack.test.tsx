@@ -14,6 +14,27 @@ const members = [
 ];
 
 describe("AvatarStack", () => {
+	it.each(["en", "ar"] as const)("defaults every member's presence and applies max in %s", (locale) => {
+		const { container } = render(
+			<AvatarStack
+				items={[
+					{ id: "moe", initials: "MG" },
+					{ id: "yousef", initials: "YN" },
+				]}
+				max={1}
+				overflow={2}
+				size="sm"
+				locale={locale}
+				dir={locale === "ar" ? "rtl" : "ltr"}
+			/>,
+		);
+		expect(screen.getByText("MG")).toBeInTheDocument();
+		expect(screen.queryByText("YN")).not.toBeInTheDocument();
+		expect(screen.getByText(locale === "ar" ? "متصل" : "Online")).toBeInTheDocument();
+		expect(screen.getByText(locale === "ar" ? "٣ آخرون" : "3 more")).toBeInTheDocument();
+		expect(container.querySelector('[data-slot="avatar"]')).toHaveAttribute("data-size", "sm");
+	});
+
 	it("renders avatars with presence dots and computes overflow from max", () => {
 		render(<AvatarStack items={members} max={2} aria-label="Team" />);
 		expect(document.querySelectorAll('[data-slot="avatar"]')).toHaveLength(2);

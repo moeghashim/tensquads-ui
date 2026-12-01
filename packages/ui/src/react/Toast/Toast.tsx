@@ -106,6 +106,11 @@ export function ToastRegion({ locale = "en", closeLabel, className, children, ..
 						</div>
 						<div className="ts-toast__actions">
 							{item.action ? <ToastAction /> : null}
+							{item.cancel ? (
+								<ToastClose action={item.cancel.onCancel} className="ts-toast__cancel">
+									{item.cancel.label}
+								</ToastClose>
+							) : null}
 							{item.dismissible !== false ? (
 								<ToastClose aria-label={dismissLabel}>
 									<Icon name="close" size={14} />

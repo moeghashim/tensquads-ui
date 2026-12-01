@@ -256,6 +256,13 @@
 		color: var(--ts-text-emphasis);
 	}
 
+	[data-slot="toast-close"].ts-toast__close.ts-toast__cancel {
+		inline-size: auto;
+		padding-inline: var(--ts-space-3);
+		font: inherit;
+		white-space: nowrap;
+	}
+
 	[data-slot="toast-close"].ts-toast__close:active {
 		background: var(--ts-ghost-active);
 		scale: var(--motion-press-scale, 0.97);

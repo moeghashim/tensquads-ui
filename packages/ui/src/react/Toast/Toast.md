@@ -14,6 +14,8 @@ Toast has no OpenUI definition. Notices are triggered imperatively with timeouts
 
 Mount `<ToastRegion />` once near the app root to display notices from the exported `toast` queue. For an isolated queue, create it once with `useState(() => createToaster())` and pass it as `<ToastRegion toaster={toaster} />`. Call the queue from event handlers. Custom `children` replace the default notice renderer.
 
+Pass `cancel: { label, onCancel }` in the notice options to show a cancel button. It runs `onCancel` through `ToastClose.action` before closing, and waits for a returned promise. The generic dismiss button closes without running `onCancel`.
+
 Set `duration` in milliseconds in `toast(title, { duration })` or `createToaster({ duration })`. The default is 5000 ms. Use `Infinity` to keep a notice until dismissed. Loading notices stay until updated or dismissed.
 
 Press `F6` (or the region's `shortcut`) to move focus to the newest toast and back. Press `Escape` on a focused toast to dismiss it. Timers pause while the pointer or focus is inside the region, while the page is hidden, or while its window is inactive. Errors are announced assertively; other notices are announced politely. Set a notice's `priority` to override this.
