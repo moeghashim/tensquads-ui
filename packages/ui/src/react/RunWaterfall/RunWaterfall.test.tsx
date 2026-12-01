@@ -867,60 +867,52 @@ describe("RunWaterfall", () => {
 		expect(screen.getByText("Storefront CSV prices.")).toBeTruthy();
 	});
 
-	it("rejects OpenUI steps nested deeper than two levels instead of silently stripping them", () => {
-		const validTwoLevel = RunWaterfallOpenUI.props.safeParse({
-			title: "Market research",
-			state: "working",
-			scale: 20,
-			steps: [
-				{
-					id: "parent",
-					agent: "petra",
-					title: "Parent",
-					start: 0,
-					duration: 5,
-					status: "done",
-					children: [{ id: "child", agent: "rio", title: "Child", start: 1, duration: 2, status: "done" }],
-				},
-			],
-		});
-		expect(validTwoLevel.success).toBe(true);
+	it("accepts leaf fields on OpenUI child steps and rejects nesting deeper than two levels", () => {
+		const parseChild = (childExtras: Record<string, unknown>) =>
+			RunWaterfallOpenUI.props.safeParse({
+				title: "Market research",
+				state: "working",
+				scale: 20,
+				steps: [
+					{
+						id: "parent",
+						agent: "petra",
+						title: "Parent",
+						start: 0,
+						duration: 5,
+						status: "done",
+						children: [
+							{
+								id: "child",
+								agent: "rio",
+								title: "Child",
+								start: 1,
+								duration: 2,
+								status: "done",
+								...childExtras,
+							},
+						],
+					},
+				],
+			});
 
-		const invalidThreeLevel = RunWaterfallOpenUI.props.safeParse({
-			title: "Market research",
-			state: "working",
-			scale: 20,
-			steps: [
-				{
-					id: "parent",
-					agent: "petra",
-					title: "Parent",
-					start: 0,
-					duration: 5,
-					status: "done",
-					children: [
-						{
-							id: "child",
-							agent: "rio",
-							title: "Child",
-							start: 1,
-							duration: 2,
-							status: "done",
-							children: [
-								{
-									id: "grandchild",
-									agent: "zurich",
-									title: "Grandchild",
-									start: 2,
-									duration: 1,
-									status: "done",
-								},
-							],
-						},
-					],
-				},
-			],
-		});
-		expect(invalidThreeLevel.success).toBe(false);
+		expect(parseChild({}).success).toBe(true);
+		expect(parseChild({ children: [] }).success).toBe(true);
+		expect(parseChild({ defaultFolded: false }).success).toBe(true);
+		expect(parseChild({ defaultFolded: true }).success).toBe(true);
+		expect(
+			parseChild({
+				children: [
+					{
+						id: "grandchild",
+						agent: "zurich",
+						title: "Grandchild",
+						start: 2,
+						duration: 1,
+						status: "done",
+					},
+				],
+			}).success,
+		).toBe(false);
 	});
 });

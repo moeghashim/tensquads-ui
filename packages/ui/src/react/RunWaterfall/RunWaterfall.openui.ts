@@ -31,14 +31,17 @@ const stepFields = {
 	duration: z.number().nonnegative(),
 	durationLabel: z.string().min(1).nullable().optional(),
 	status: z.enum(["running", "paused", "done", "failed"]),
+	defaultFolded: z.boolean().optional(),
 	detail: detailSchema.nullable().optional(),
 };
 
-const childStepSchema = z.strictObject(stepFields);
+const childStepSchema = z.object({
+	...stepFields,
+	children: z.array(z.never()).max(0).optional(),
+});
 
 const stepSchema = z.object({
 	...stepFields,
-	defaultFolded: z.boolean().optional(),
 	children: z.array(childStepSchema).optional(),
 });
 
@@ -95,6 +98,7 @@ function normalizeStep(raw: z.infer<typeof stepSchema>): RunWaterfallStep {
 			duration: child.duration,
 			durationLabel: child.durationLabel ?? undefined,
 			status: child.status,
+			defaultFolded: child.defaultFolded,
 			detail: child.detail
 				? {
 						input: child.detail.input ?? undefined,
