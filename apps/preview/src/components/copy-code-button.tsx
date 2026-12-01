@@ -37,7 +37,10 @@ export function CopyCodeButton({ code, copyLabel, copiedLabel, failedLabel }: Co
 						<Icon name="check" size={14} />
 					</span>
 				</span>
-				{copied ? copiedLabel : copyLabel}
+				<span className="ts-motion-swap" aria-hidden="true">
+					<span data-ts-off={before}>{copyLabel}</span>
+					<span data-ts-off={after}>{copiedLabel}</span>
+				</span>
 			</Button>
 			<span role="status" aria-live="polite" className="copy-code-control__status">
 				{status === "failed" ? failedLabel : copied ? copiedLabel : ""}
