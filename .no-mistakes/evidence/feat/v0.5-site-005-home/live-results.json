@@ -1,0 +1,205 @@
+[
+  {
+    "name": "Home layout, mobile overflow, accessibility, and reduced motion in both locales and themes",
+    "result": "pass",
+    "details": [
+      {
+        "locale": "en",
+        "theme": "light",
+        "width": 1440,
+        "axeViolations": 0
+      },
+      {
+        "locale": "en",
+        "theme": "light",
+        "width": 390,
+        "axeViolations": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "width": 1440,
+        "axeViolations": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "width": 390,
+        "axeViolations": 0
+      },
+      {
+        "locale": "ar",
+        "theme": "light",
+        "width": 1440,
+        "axeViolations": 0
+      },
+      {
+        "locale": "ar",
+        "theme": "light",
+        "width": 390,
+        "axeViolations": 0
+      },
+      {
+        "locale": "ar",
+        "theme": "dark",
+        "width": 1440,
+        "axeViolations": 0
+      },
+      {
+        "locale": "ar",
+        "theme": "dark",
+        "width": 390,
+        "axeViolations": 0
+      }
+    ]
+  },
+  {
+    "name": "Copy install command to the real browser clipboard",
+    "result": "pass",
+    "details": [
+      {
+        "locale": "en",
+        "text": "npm install github:moeghashim/tensquads-ui#<commit-sha>"
+      },
+      {
+        "locale": "ar",
+        "text": "npm install github:moeghashim/tensquads-ui#<commit-sha>"
+      }
+    ]
+  },
+  {
+    "name": "Change wall switches, date preset, approval, and stop/resume using local sample data",
+    "result": "pass",
+    "details": "Both locales: policy switch toggled and chip restored it; Stop/Resume changed status and mascot; date preset became seven days; approval locked."
+  },
+  {
+    "name": "Browse all seven groups by pointer and keyboard, then open a component preserving URL state",
+    "result": "pass",
+    "details": [
+      {
+        "locale": "en",
+        "tab": "Actions\n5",
+        "cards": 5
+      },
+      {
+        "locale": "en",
+        "tab": "Forms\n5",
+        "cards": 5
+      },
+      {
+        "locale": "en",
+        "tab": "Feedback\n3",
+        "cards": 3
+      },
+      {
+        "locale": "en",
+        "tab": "Data and charts\n6",
+        "cards": 6
+      },
+      {
+        "locale": "en",
+        "tab": "Chat and agents\n6",
+        "cards": 6
+      },
+      {
+        "locale": "en",
+        "tab": "App shell\n5",
+        "cards": 5
+      },
+      {
+        "locale": "en",
+        "tab": "Workflow\n6",
+        "cards": 6
+      },
+      {
+        "locale": "ar",
+        "tab": "الإجراءات\n٥",
+        "cards": 5
+      },
+      {
+        "locale": "ar",
+        "tab": "النماذج\n٥",
+        "cards": 5
+      },
+      {
+        "locale": "ar",
+        "tab": "التغذية الراجعة\n٣",
+        "cards": 3
+      },
+      {
+        "locale": "ar",
+        "tab": "البيانات والرسوم البيانية\n٦",
+        "cards": 6
+      },
+      {
+        "locale": "ar",
+        "tab": "المحادثة والوكلاء\n٦",
+        "cards": 6
+      },
+      {
+        "locale": "ar",
+        "tab": "هيكل التطبيق\n٥",
+        "cards": 5
+      },
+      {
+        "locale": "ar",
+        "tab": "سير العمل\n٦",
+        "cards": 6
+      }
+    ]
+  },
+  {
+    "name": "Read home statistics and localized Markdown twin, and follow footer Credits",
+    "result": "pass",
+    "details": [
+      {
+        "locale": "en",
+        "numbers": [
+          "36",
+          "2",
+          "2",
+          "24"
+        ],
+        "href": "/index.md",
+        "status": 200
+      },
+      {
+        "locale": "ar",
+        "numbers": [
+          "٣٦",
+          "٢",
+          "٢",
+          "٢٤"
+        ],
+        "href": "/index.md?locale=ar",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "name": "Motion recipe page renders in both locales/themes with mobile accessibility and screenshots",
+    "result": "pass",
+    "details": [
+      {
+        "locale": "en",
+        "theme": "light",
+        "axeViolations": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "axeViolations": 0
+      },
+      {
+        "locale": "ar",
+        "theme": "light",
+        "axeViolations": 0
+      },
+      {
+        "locale": "ar",
+        "theme": "dark",
+        "axeViolations": 0
+      }
+    ]
+  }
+]
