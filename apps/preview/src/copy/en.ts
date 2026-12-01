@@ -194,6 +194,7 @@ const en = {
 			Chat: "Compose a conversation with an agent.",
 			ChatReply: "Render Markdown and inline OpenUI.",
 			ChatLauncher: "Open the assistant conversation.",
+			AgentRun: "Show an agent's steps, elapsed time, state, and action.",
 			ApprovalCard: "Ask for approval or rejection.",
 			OwnerMessageView: "Show updates from the platform.",
 			Squadmate: "Show a squadmate and its state.",

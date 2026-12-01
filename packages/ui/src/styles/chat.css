@@ -167,6 +167,39 @@
 	.ts-chat__attach > button { color: var(--ts-text-secondary); }
 
 	.ts-chat__assistant { color: var(--ts-text-emphasis); min-inline-size: 0; overflow-wrap: anywhere; }
+	.ts-chat__assistant--with-avatar {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--ts-space-3);
+		align-items: start;
+	}
+	.ts-chat__assistant-avatar { padding-block-start: var(--ts-space-0-5); }
+	.ts-chat__assistant-body { display: grid; gap: var(--ts-space-2); min-inline-size: 0; }
+	.ts-chat__assistant-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--ts-space-2); }
+	.ts-chat__author { color: var(--ts-text-emphasis); font-size: var(--ts-text-sm-font-size); line-height: var(--ts-text-sm-line-height); font-weight: 600; }
+	.ts-chat__attribution {
+		display: inline-flex;
+		align-items: center;
+		padding-inline: var(--ts-space-1-5);
+		block-size: var(--ts-space-5);
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-surface-secondary);
+		border: 1px solid var(--ts-border-subtle);
+		color: var(--ts-text-secondary);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-weight: 500;
+	}
+	.ts-chat__time {
+		color: var(--ts-text-secondary);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-variant-numeric: tabular-nums;
+		margin-inline-start: auto;
+	}
+	.ts-chat__assistant-text { min-inline-size: 0; overflow-wrap: anywhere; }
+	.ts-chat__run { margin-block-start: var(--ts-space-2); min-inline-size: 0; }
+	.ts-chat__assistant-body > .ts-chat__run { margin-block-start: 0; }
 
 	.ts-chat__working { align-items: center; color: var(--ts-text-emphasis); display: flex; gap: var(--ts-space-2); }
 	.ts-chat__working-glyph { display: inline-flex; flex: 0 0 auto; }
