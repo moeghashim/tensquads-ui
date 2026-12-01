@@ -2,6 +2,13 @@
 @import "./badge.css";
 @import "./input.css";
 @import "./field.css";
+@import "./checkbox.css";
+@import "./radio.css";
+@import "./select.css";
+@import "./combobox.css";
+@import "./autocomplete.css";
+@import "./slider.css";
+@import "./rating.css";
 @import "./date-range-picker.css";
 @import "./chip.css";
 @import "./menu.css";
@@ -31,3 +38,4 @@
 @import "./minimap.css";
 @import "./workflow-card.css";
 @import "./squadmate-motion.css";
+@import "./motion.css";

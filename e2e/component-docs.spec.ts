@@ -37,10 +37,17 @@ for (const locale of ["en", "ar"] as const) {
 			const usage = docs.getByRole("heading", { name: locale === "ar" ? "الاستخدام" : "Usage" });
 			if (
 				[
+					"Autocomplete",
+					"Checkbox",
+					"Combobox",
 					"Field",
 					"Input",
 					"Chat",
 					"ChatReply",
+					"Radio",
+					"Rating",
+					"Select",
+					"Slider",
 					"ThemeToggle",
 					"Toolbar",
 					"Node",

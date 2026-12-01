@@ -170,6 +170,17 @@
         "004-code-and-copy",
         "005-numbers-and-locale-inputs"
       ]
+    },
+    {
+      "id": "v0.5-site",
+      "status": "active",
+      "tasks": [
+        "001-site-comps",
+        "002-docs-structure",
+        "003-component-page",
+        "004-components-index",
+        "005-home"
+      ]
     }
   ]
 }

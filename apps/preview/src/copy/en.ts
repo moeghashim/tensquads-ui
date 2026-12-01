@@ -1,3 +1,5 @@
+import { motionCopy } from "../motion-copy";
+
 const en = {
 	adminDemo: {
 		allImagesCount: "All images ({visible} of {total})",
@@ -108,7 +110,6 @@ const en = {
 		download: "Download",
 		summary: "Weekly summary",
 		report: "View report",
-		motionPreview: "Preview motion",
 		typeSample: "The squad is ready.",
 		fontFamilies: "Font families",
 		styles: "Type styles",
@@ -116,8 +117,6 @@ const en = {
 		lineHeight: "Line height",
 		weight: "Weight",
 		tracking: "Letter spacing",
-		easing: "Easing",
-		duration: "Duration",
 		signal: "Signal",
 		wordmark: "Wordmark",
 		appIcons: "App icons",
@@ -175,9 +174,16 @@ const en = {
 			Tooltip: "Give a short hint on hover or focus.",
 			Chip: "Open an attached tool or schema.",
 			SegmentedControl: "Choose one of several options.",
+			Autocomplete: "Type text with inline suggestions.",
+			Checkbox: "Toggle one choice or a group of choices.",
+			Combobox: "Search and select an option from a list.",
 			DateRangePicker: "Choose a start and end date.",
 			Input: "Enter one line of text.",
 			Field: "Label an input and show guidance.",
+			Radio: "Choose one option from a short list.",
+			Rating: "Collect or display a star score.",
+			Select: "Choose an option from a dropdown list.",
+			Slider: "Pick a number or range along a track.",
 			Switch: "Turn a setting on or off.",
 			Form: "Collect values and submit them together.",
 			Badge: "Name a status in a small label.",
@@ -223,7 +229,7 @@ const en = {
 			spacing: { title: "Spacing", lead: "A spacing scale based on a 4 px unit." },
 			radius: { title: "Corner radius", lead: "Corner shapes for controls, panels and pills." },
 			shadow: { title: "Shadows", lead: "Elevation and rings for panels, menus and nodes." },
-			motion: { title: "Motion", lead: "Durations and easing curves for interface transitions." },
+			motion: { title: motionCopy.en.title, lead: motionCopy.en.lead },
 			logo: { title: "Logo", lead: "Download Signal, the wordmark and application icons." },
 			mascots: { title: "Mascots", lead: "Meet the squadmates and see their loop states." },
 		},

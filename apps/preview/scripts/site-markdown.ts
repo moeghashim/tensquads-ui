@@ -6,6 +6,7 @@ import { demoWorkflow, workflowIds } from "../src/components/nodes/demo-workflow
 import { catalogGroups, componentDocumentName } from "../src/catalog-groups";
 import { partPages } from "../src/chat-parts";
 import { siteCopy } from "../src/copy";
+import { credits, creditsTitles } from "../src/credits";
 import { demoCopy, storeHeader } from "../src/dashboard-copy";
 import arDashboard from "../src/fixtures/dashboard-data.fixture.ar.json";
 import enDashboard from "../src/fixtures/dashboard-data.fixture.en.json";
@@ -162,6 +163,8 @@ function routePages(locale: Locale): RoutePages {
 						item(copy.nav.dashboards, markdownPath("/dashboards/home", locale)),
 						item(design.admin, markdownPath("/dashboards/admin", locale)),
 					].join("\n"),
+					heading(2, creditsTitles[locale]),
+					credits.map(({name, url, ...description}) => item(name, url, description[locale])).join("\n"),
 				),
 			),
 		],

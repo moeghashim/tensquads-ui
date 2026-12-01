@@ -20,6 +20,7 @@ The library ships these components today. Each row links to its reference and it
 | Component | What it is | Live |
 |---|---|---|
 | [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md) | An approval request with approve and decline actions. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ApprovalCard) |
+| [Autocomplete](packages/ui/src/react/Autocomplete/Autocomplete.md) | A free-text input with inline typeahead suggestions. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Autocomplete) |
 | [Badge](packages/ui/src/react/Badge/Badge.md) | A non-interactive label that names a state. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Badge) |
 | [BarChart](packages/ui/src/react/BarChart/BarChart.md) | A vertical chart of values over time, with optional stacked series. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart) |
 | [Bars](packages/ui/src/react/Bars/Bars.md) | Ranked horizontal bars or compact progress rows. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars) |
@@ -29,7 +30,9 @@ The library ships these components today. Each row links to its reference and it
 | [Chat](packages/ui/src/react/Chat/Chat.md) | Chat parts build a chat surface: a scrolling log, user messages, agent replies, working and error lines, and a composer. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Chat) |
 | [ChatLauncher](packages/ui/src/react/ChatLauncher/ChatLauncher.md) | A floating button that opens the assistant chat. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ChatLauncher) |
 | [ChatReply](packages/ui/src/react/ChatReply/ChatReply.md) | ChatReply renders Markdown text and fenced `openui` blocks in reading order. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ChatReply) |
+| [Checkbox](packages/ui/src/react/Checkbox/Checkbox.md) | An accessible checkbox for toggling a choice. Inside a Form it submits its named boolean value. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Checkbox) |
 | [Chip](packages/ui/src/react/Chip/Chip.md) | A pill that opens an attached object such as an output schema or tool. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Chip) |
+| [Combobox](packages/ui/src/react/Combobox/Combobox.md) | A filterable combobox for searching and selecting an option from a list. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Combobox) |
 | [CommandPalette](packages/ui/src/react/CommandPalette/CommandPalette.md) | Provide flat groups, labels and an `onSelect` callback for each item. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/CommandPalette) |
 | [DataTable](packages/ui/src/react/DataTable/DataTable.md) | A selectable table of records with labelled columns. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/DataTable) |
 | [DateRangePicker](packages/ui/src/react/DateRangePicker/DateRangePicker.md) | A labeled picker for a start and end date. Give dates as Gregorian YYYY-MM-DD strings. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/DateRangePicker) |
@@ -46,8 +49,12 @@ The library ships these components today. Each row links to its reference and it
 | [OwnerMessageView](packages/ui/src/react/OwnerMessage/OwnerMessage.md) | Pass owner messages as `messages`. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/OwnerMessageView) |
 | [PageHeader](packages/ui/src/react/PageHeader/PageHeader.md) | A page heading with a title, one subtitle, optional metadata and actions. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/PageHeader) |
 | [Palette](packages/ui/src/react/Palette/Palette.md) | `Palette` lists workflow node kinds in named sections. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Palette) |
+| [Radio](packages/ui/src/react/Radio/Radio.md) | An accessible single-choice radio group. Inside a Form it submits the selected option by name. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Radio) |
+| [Rating](packages/ui/src/react/Rating/Rating.md) | An accessible star rating control with neutral stars for collecting or displaying a score. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Rating) |
 | [SegmentedControl](packages/ui/src/react/SegmentedControl/SegmentedControl.md) | An accessible exclusive selection control for two or more modes. Inside a Form it submits its selected value by name. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/SegmentedControl) |
+| [Select](packages/ui/src/react/Select/Select.md) | An accessible dropdown select for choosing one option from a list. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Select) |
 | [Sidebar](packages/ui/src/react/Sidebar/Sidebar.md) | `Sidebar` is app navigation and has no OpenUI definition because navigation belongs to application chrome, not streamed content. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Sidebar) |
+| [Slider](packages/ui/src/react/Slider/Slider.md) | An accessible range slider for choosing a numeric value within bounds. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Slider) |
 | [Squadmate](packages/ui/src/react/Squadmate/Squadmate.md) | An accessible image of a tensquads agent in a loop state. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Squadmate) |
 | [StatTile](packages/ui/src/react/StatTile/StatTile.md) | A headline metric with an optional delta, unit, footnote and trend sparkline. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile) |
 | [Switch](packages/ui/src/react/Switch/Switch.md) | An accessible switch for turning a setting on or off. Inside a Form it submits its named boolean value. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Switch) |
@@ -61,6 +68,10 @@ The library ships these components today. Each row links to its reference and it
 ## Site
 
 The home page introduces the design foundations and the shared UI library. Browse `/foundations` for the Design guide, tokens, Signal and the squadmates. The [Design guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/guide) serves [DESIGN.md](DESIGN.md) in English in both locales. The token and artwork pages read their values and assets from the synced design source.
+
+The [Motion page](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/motion) shows the motion recipes and their tokens in English and Arabic. Use Play on a recipe or Play all to run the examples. The Reduced motion switch previews the alternatives. When the system requests reduced motion, the switch stays on and is disabled. See [DESIGN.md](DESIGN.md#motion) for when to use each recipe.
+
+The footer's Credits link opens the home page's Credits section in the selected language. See [Credits](#credits) for the projects we build on.
 
 Coding agents can read the site's [page index](https://tensquads-ui-preview.mohanadgh.workers.dev/llms.txt) or [all pages in one file](https://tensquads-ui-preview.mohanadgh.workers.dev/llms-full.txt). Both files start with the Design guide, then follow the site's page groups. Both files stay in English. The repository's [llms.txt](llms.txt) starts with the guide, followed by the component contracts and templates.
 

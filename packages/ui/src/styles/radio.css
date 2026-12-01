@@ -1,0 +1,90 @@
+@layer tensquads {
+	[data-slot="radio-group"] {
+		display: grid;
+		gap: var(--ts-space-2);
+		min-inline-size: 0;
+	}
+
+	[data-slot="radio"].ts-radio {
+		box-sizing: border-box;
+		display: inline-grid;
+		place-items: center;
+		flex: none;
+		inline-size: var(--ts-icon-md);
+		block-size: var(--ts-icon-md);
+		padding: 0;
+		border: 1.5px solid var(--ts-text-tertiary);
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-surface);
+		cursor: pointer;
+		transition-property: border-color, var(--motion-press-property, scale);
+		transition-duration: var(--ts-duration-basic), var(--ts-duration-press);
+		transition-timing-function: var(--ts-ease-basic), var(--ts-ease-pop);
+	}
+
+	[data-slot="radio"].ts-radio:active:not(:disabled, [data-disabled], [data-readonly]) {
+		scale: var(--motion-press-scale, 0.97);
+	}
+
+	[data-slot="radio"].ts-radio[data-checked] {
+		border-color: var(--ts-primary-solid);
+	}
+
+	[data-slot="radio"].ts-radio:focus-visible {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+
+	[data-slot="radio"].ts-radio:is([aria-invalid="true"], [data-invalid]),
+	[data-slot="radio-group"]:is([aria-invalid="true"], [data-invalid]) [data-slot="radio"].ts-radio,
+	[data-slot="field"][data-invalid] [data-slot="radio"].ts-radio {
+		border-color: var(--ts-input-border-invalid);
+	}
+
+	[data-slot="radio"].ts-radio:is(:disabled, [data-disabled]) {
+		opacity: 0.45;
+		cursor: not-allowed;
+	}
+
+	[data-slot="radio-indicator"].ts-radio__indicator {
+		display: block;
+		inline-size: var(--ts-space-2);
+		block-size: var(--ts-space-2);
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-primary-solid);
+		opacity: 1;
+		scale: 1;
+		transition: var(
+			--motion-swap-transition,
+			opacity var(--ts-duration-basic) var(--ts-ease-basic),
+			scale var(--ts-duration-basic) var(--ts-ease-pop)
+		);
+	}
+
+	[data-slot="radio-indicator"].ts-radio__indicator:is([data-starting-style], [data-ending-style]) {
+		opacity: 0;
+		scale: var(--motion-icon-scale, 0.5);
+	}
+
+	.ts-radio-field {
+		display: grid;
+		gap: var(--ts-space-2);
+		min-inline-size: 0;
+	}
+
+	.ts-radio-option {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--ts-space-2-5);
+		color: var(--ts-text);
+		font-family: var(--ts-text-sm-font-family);
+		font-size: var(--ts-text-sm-font-size);
+		line-height: var(--ts-text-sm-line-height);
+		cursor: pointer;
+	}
+
+	.ts-radio-option:has([data-disabled]) {
+		color: var(--ts-text-disabled);
+		cursor: not-allowed;
+	}
+}

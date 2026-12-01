@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 import { createTensquadsLibrary, getRegisteredComponents } from "../../packages/ui/src/openui";
 
 test("every component fixture parses and renders", async ({ page }) => {
+	test.setTimeout(90_000);
 	for (const locale of ["en", "ar"] as const) {
 		for (const component of getRegisteredComponents()) {
 			const fixture = readFileSync(
@@ -97,6 +98,48 @@ test("every component fixture parses and renders", async ({ page }) => {
 			} else if (component.name === "Switch") {
 				await expect(
 					fixtureRegion.getByRole("switch", { name: locale === "en" ? "Product updates" : "تحديثات المنتج" }),
+				).toBeVisible();
+			} else if (component.name === "Checkbox") {
+				await expect(
+					fixtureRegion.getByRole("checkbox", {
+						name: locale === "en" ? "Auto-assign to Pisa" : "إسناد تلقائي إلى بيزا",
+					}),
+				).toBeVisible();
+			} else if (component.name === "Radio") {
+				await expect(
+					fixtureRegion.getByRole("radiogroup", {
+						name: locale === "en" ? "Fulfillment channel" : "قناة التنفيذ",
+					}),
+				).toBeVisible();
+			} else if (component.name === "Select") {
+				await expect(
+					fixtureRegion.getByRole("combobox", {
+						name: locale === "en" ? "Assigned squadmate" : "عضو الفريق المكلّف",
+					}),
+				).toBeVisible();
+			} else if (component.name === "Combobox") {
+				await expect(
+					fixtureRegion.getByRole("combobox", {
+						name: locale === "en" ? "Destination city" : "مدينة الشحن",
+					}),
+				).toBeVisible();
+			} else if (component.name === "Autocomplete") {
+				await expect(
+					fixtureRegion.getByRole("combobox", {
+						name: locale === "en" ? "Product SKU or title" : "رمز المنتج أو اسمه",
+					}),
+				).toBeVisible();
+			} else if (component.name === "Slider") {
+				await expect(
+					fixtureRegion.getByRole("slider", {
+						name: locale === "en" ? "Auto-approve threshold" : "حد الموافقة التلقائية",
+					}),
+				).toBeVisible();
+			} else if (component.name === "Rating") {
+				await expect(
+					fixtureRegion.getByRole("radiogroup", {
+						name: locale === "en" ? "Delivery experience" : "تجربة التوصيل",
+					}),
 				).toBeVisible();
 			} else if (component.name === "SegmentedControl") {
 				await expect(
