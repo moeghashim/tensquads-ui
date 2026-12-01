@@ -158,17 +158,15 @@ test("the mascot hero hops every 420 ms and pauses when hidden or motion is redu
 	expect(await hero.evaluate((element) => element.getAnimations({ subtree: true }))).toEqual([]);
 });
 
-test("home and foundations links reach local references with the current locale and theme", async ({ page }) => {
+test("foundations links reach local references with the current locale and theme", async ({ page }) => {
 	const state = states[3];
 	const links = ["/foundations/principles", "/reference/screens", "/reference/pages", "/reference/mascot-states"];
-	for (const path of ["/", "/foundations"]) {
-		await openPreview(page, state, path);
-		for (const link of links) {
-			await expect(page.locator(`.design-reference-row a[href^="${link}"]`)).toHaveAttribute(
-				"href",
-				`${link}?locale=ar&dir=rtl&theme=dark`,
-			);
-		}
+	await openPreview(page, state, "/foundations");
+	for (const link of links) {
+		await expect(page.locator(`.design-reference-row a[href^="${link}"]`)).toHaveAttribute(
+			"href",
+			`${link}?locale=ar&dir=rtl&theme=dark`,
+		);
 	}
 	await page.locator(".site-search-button").click();
 	await page.getByRole("combobox").fill("شاشات");

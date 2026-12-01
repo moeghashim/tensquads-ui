@@ -10,6 +10,8 @@ The `date-range/` and `list-detail/` folders hold English light, English dark an
 
 The `mascot-motion/` folder contains one motion guide comp. Run `node apps/preview/.impeccable/mocks/mascot-motion/mascot-motion.mjs` from the repository root to rebuild `mascot-motion.html` from the generated token CSS, bundled Inter fonts and library squadmate drawing source.
 
+The `site/` folder holds English light, English dark and Arabic light comps for the site redesign (D40): the three-column component page (`component-page.mjs`, using `ApprovalCard`), the components index (`components-index.mjs`), and the home page (`home.mjs`). Shared header, footer, catalog metadata and live preview specimens live in `site/parts.mjs`, which builds on `date-range/kit.mjs`.
+
 The `team-board/` folder contains English light, English dark and Arabic light comps for the Team board template and its six new components (`Avatar`, `AvatarStack`, `Progress`, `Timeline`, `Toast` and `AgentRun`). Run `node apps/preview/.impeccable/mocks/team-board/team-board.mjs` from the repository root to rebuild them from the shared kit, library styles and squadmate drawings.
 
 The `run-waterfall/` folder contains English light, English dark and Arabic light comps for `RunWaterfall` (D41), showing long background jobs inside the Team board live work pane, as stand-alone specimens across working, done, paused, folded and failed states, and in a 390 px stacked phone view with a step detail sheet. Run `node apps/preview/.impeccable/mocks/run-waterfall/run-waterfall.mjs` from the repository root to rebuild them from the shared kit, library styles and squadmate drawings.
@@ -35,5 +37,6 @@ The `sdk-wraps/` folder contains five batch generators (`choice.mjs`, `text-entr
 | `sdk-wraps/` | Choice, text entry, overlays, navigation, and status & feedback comps (D38) | v0.6-sdk-wraps 001–006 |
 | `motion/` | Motion recipes, tokens and their reduced-motion versions | v0.5-motion 001, 003, 004 |
 | `decision/` | Stream-to-screen home (D21) | v0.2-home |
+| `site/` | Site redesign: component page, components index and home (D40) | v0.5-site 001 |
 
 The comp wins on layout and copy. Component specs under `design/agent-ui/` win on component visuals.
