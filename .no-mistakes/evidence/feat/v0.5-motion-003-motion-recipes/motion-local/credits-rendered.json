@@ -1,0 +1,114 @@
+[
+  {
+    "locale": "en",
+    "theme": "light",
+    "url": "http://127.0.0.1:5189/?locale=en&dir=ltr&theme=light#credits",
+    "credits": "Credits\nUI SDK · Component behavior, accessibility and the agent bridge.\nAgent-UI · The tensquads design system supplies the tokens, component specs, icons and Squadmates.\nOpenUI · The language agents use to stream components.\nUI Stacks · Motion and component ideas. We build our own implementations from these ideas and copy no code.",
+    "links": [
+      {
+        "name": "UI SDK",
+        "href": "https://github.com/vercel-labs/ui"
+      },
+      {
+        "name": "Agent-UI",
+        "href": "https://github.com/moeghashim/tensquads-design-system"
+      },
+      {
+        "name": "OpenUI",
+        "href": "https://github.com/thesysdev/openui"
+      },
+      {
+        "name": "UI Stacks",
+        "href": "https://github.com/nazmijavier/uistacks"
+      }
+    ],
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "url": "http://127.0.0.1:5189/?locale=en&dir=ltr&theme=dark#credits",
+    "credits": "Credits\nUI SDK · Component behavior, accessibility and the agent bridge.\nAgent-UI · The tensquads design system supplies the tokens, component specs, icons and Squadmates.\nOpenUI · The language agents use to stream components.\nUI Stacks · Motion and component ideas. We build our own implementations from these ideas and copy no code.",
+    "links": [
+      {
+        "name": "UI SDK",
+        "href": "https://github.com/vercel-labs/ui"
+      },
+      {
+        "name": "Agent-UI",
+        "href": "https://github.com/moeghashim/tensquads-design-system"
+      },
+      {
+        "name": "OpenUI",
+        "href": "https://github.com/thesysdev/openui"
+      },
+      {
+        "name": "UI Stacks",
+        "href": "https://github.com/nazmijavier/uistacks"
+      }
+    ],
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "url": "http://127.0.0.1:5189/?locale=ar&dir=rtl&theme=light#credits",
+    "credits": "شكر وتقدير\nUI SDK · سلوك المكوّنات وإمكانية الوصول وجسر الوكلاء.\nAgent-UI · يوفّر نظام تصميم tensquads الرموز ومواصفات المكوّنات والأيقونات ورسومات الوكلاء.\nOpenUI · اللغة التي يستخدمها الوكلاء لبثّ المكوّنات.\nUI Stacks · أفكار للحركة والمكوّنات. ننفّذ هذه الأفكار بأنفسنا دون نسخ الشيفرة.",
+    "links": [
+      {
+        "name": "UI SDK",
+        "href": "https://github.com/vercel-labs/ui"
+      },
+      {
+        "name": "Agent-UI",
+        "href": "https://github.com/moeghashim/tensquads-design-system"
+      },
+      {
+        "name": "OpenUI",
+        "href": "https://github.com/thesysdev/openui"
+      },
+      {
+        "name": "UI Stacks",
+        "href": "https://github.com/nazmijavier/uistacks"
+      }
+    ],
+    "viewport": {
+      "width": 390,
+      "height": 900
+    }
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "url": "http://127.0.0.1:5189/?locale=ar&dir=rtl&theme=dark#credits",
+    "credits": "شكر وتقدير\nUI SDK · سلوك المكوّنات وإمكانية الوصول وجسر الوكلاء.\nAgent-UI · يوفّر نظام تصميم tensquads الرموز ومواصفات المكوّنات والأيقونات ورسومات الوكلاء.\nOpenUI · اللغة التي يستخدمها الوكلاء لبثّ المكوّنات.\nUI Stacks · أفكار للحركة والمكوّنات. ننفّذ هذه الأفكار بأنفسنا دون نسخ الشيفرة.",
+    "links": [
+      {
+        "name": "UI SDK",
+        "href": "https://github.com/vercel-labs/ui"
+      },
+      {
+        "name": "Agent-UI",
+        "href": "https://github.com/moeghashim/tensquads-design-system"
+      },
+      {
+        "name": "OpenUI",
+        "href": "https://github.com/thesysdev/openui"
+      },
+      {
+        "name": "UI Stacks",
+        "href": "https://github.com/nazmijavier/uistacks"
+      }
+    ],
+    "viewport": {
+      "width": 390,
+      "height": 900
+    }
+  }
+]
