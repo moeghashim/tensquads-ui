@@ -60,7 +60,7 @@ The library ships these components today. Each row links to its reference and it
 
 ## Site
 
-The home page introduces the design foundations and the shared UI library. Browse `/foundations` for the Design guide, tokens, Signal and the squadmates. The [Design guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/guide) serves [DESIGN.md](DESIGN.md) in English in both locales. The token and artwork pages read their values and assets from the synced design source.
+The home page shows a wall of working components with squadmates. Its hero displays the package version, and its stats count the catalog components, supported locales, themes and OpenUI components from their source definitions. Use the group tabs under “Browse by what you're building” to see component previews, then select a card to open its reference. Browse `/foundations` for the Design guide, tokens, Signal and the squadmates. The [Design guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/guide) serves [DESIGN.md](DESIGN.md) in English in both locales. The token and artwork pages read their values and assets from the synced design source.
 
 The [Motion page](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/motion) shows the motion recipes and their tokens in English and Arabic. Use Play on a recipe or Play all to run the examples. The Reduced motion switch previews the alternatives. When the system requests reduced motion, the switch stays on and is disabled. See [DESIGN.md](DESIGN.md#motion) for when to use each recipe.
 
