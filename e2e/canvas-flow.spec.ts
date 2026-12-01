@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
 
@@ -73,6 +74,99 @@ for (const locale of ["en", "ar"] as const) {
 		await expect.poll(() => busyDot.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
 		await expectAccessible(page);
 	});
+
+	for (const theme of ["light", "dark"] as const) {
+		test(`Dimmed canvas node labels keep WCAG AA contrast in ${locale} (${theme})`, async ({ page }) => {
+			await page.setViewportSize({ width: 1440, height: 900 });
+			await page.emulateMedia({ reducedMotion: "reduce" });
+			await openPreview(page, { locale, direction, theme }, "/nodes");
+
+			const canvas = page.locator('[data-slot="workflow-canvas"]');
+			const selected = canvas.locator('[data-node-id="refund"]');
+			const dimmed = canvas.locator('[data-node-id="faq"]');
+			await expect(selected).toHaveAttribute("aria-selected", "true");
+			await expect(selected).toHaveAttribute("data-path", "true");
+			await expect(dimmed).toHaveAttribute("data-dim", "true");
+			await expect(dimmed).toHaveCSS("opacity", "1");
+
+			const results = await new AxeBuilder({ page })
+				.include('[data-slot="workflow-canvas"]')
+				.withRules(["color-contrast"])
+				.analyze();
+			expect(results.violations).toEqual([]);
+
+			const contrasts = await canvas.evaluate((root) => {
+				const parseRgb = (value: string): [number, number, number, number] => {
+					const match = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+					if (!match) return [0, 0, 0, 0];
+					return [
+						Number(match[1]),
+						Number(match[2]),
+						Number(match[3]),
+						match[4] === undefined ? 1 : Number(match[4]),
+					];
+				};
+				const blend = (
+					fg: [number, number, number],
+					bg: [number, number, number],
+					alpha: number,
+				): [number, number, number] => [
+					fg[0] * alpha + bg[0] * (1 - alpha),
+					fg[1] * alpha + bg[1] * (1 - alpha),
+					fg[2] * alpha + bg[2] * (1 - alpha),
+				];
+				const luminance = ([r, g, b]: [number, number, number]) => {
+					const channel = (c: number) => {
+						const s = c / 255;
+						return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+					};
+					return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+				};
+				const canvasBg = parseRgb(getComputedStyle(root).backgroundColor);
+				const baseBg: [number, number, number] = [canvasBg[0], canvasBg[1], canvasBg[2]];
+				const labels = [
+					...root.querySelectorAll<HTMLElement>(".ts-node__title, .ts-node__meta, .ts-node__branch-label"),
+				];
+				return labels.map((label) => {
+					const fg = parseRgb(getComputedStyle(label).color);
+					let bg: [number, number, number] = baseBg;
+					let opacity = 1;
+					let current: HTMLElement | null = label;
+					let foundBg = false;
+					while (current && current !== root) {
+						const style = getComputedStyle(current);
+						opacity *= Number(style.opacity);
+						if (!foundBg) {
+							const parsed = parseRgb(style.backgroundColor);
+							if (parsed[3] > 0) {
+								bg = blend([parsed[0], parsed[1], parsed[2]], baseBg, parsed[3]);
+								foundBg = true;
+							}
+						}
+						current = current.parentElement;
+					}
+					const effectiveBg = blend(bg, baseBg, opacity);
+					const effectiveFg = blend([fg[0], fg[1], fg[2]], effectiveBg, fg[3] * opacity);
+					const l1 = luminance(effectiveFg);
+					const l2 = luminance(effectiveBg);
+					const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+					const nodeEl = label.closest<HTMLElement>("[data-node-id]");
+					return {
+						nodeId: nodeEl?.dataset.nodeId ?? "",
+						dimmed: nodeEl?.dataset.dim === "true",
+						role: label.className,
+						ratio: Number(ratio.toFixed(2)),
+					};
+				});
+			});
+
+			expect(contrasts.some((entry) => entry.dimmed && entry.role.includes("ts-node__title"))).toBe(true);
+			expect(contrasts.some((entry) => entry.dimmed && entry.role.includes("ts-node__meta"))).toBe(true);
+			for (const entry of contrasts) {
+				expect(entry.ratio, `${entry.nodeId} ${entry.role} (${theme})`).toBeGreaterThanOrEqual(4.5);
+			}
+		});
+	}
 
 	for (const motion of ["running", "paused", "reduced"] as const) {
 		test(`Busy dots follow live dragging while ${motion} in ${locale}`, async ({ page }) => {

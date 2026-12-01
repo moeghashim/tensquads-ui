@@ -83,9 +83,30 @@
 		position: absolute;
 		inline-size: max-content;
 		pointer-events: auto;
+	}
+	.ts-canvas__node > .ts-node {
+		transition: background-color var(--ts-duration-enter) var(--ts-ease-move), box-shadow var(--ts-duration-enter) var(--ts-ease-move);
+	}
+	.ts-canvas__node .ts-node__title {
+		transition: color var(--ts-duration-enter) var(--ts-ease-move);
+	}
+	.ts-canvas__node .ts-node__icon,
+	.ts-canvas__node .ts-node__port {
 		transition: opacity var(--ts-duration-enter) var(--ts-ease-move);
 	}
-	.ts-canvas__node[data-dim="true"] { opacity: 0.48; }
+	.ts-canvas__node[data-dim="true"] > .ts-node {
+		background-color: var(--ts-surface-secondary);
+		box-shadow: 0 0 0 1px var(--ts-border-subtle);
+	}
+	.ts-canvas__node[data-dim="true"] .ts-node__title {
+		color: var(--ts-text-secondary);
+	}
+	.ts-canvas__node[data-dim="true"] .ts-node__icon {
+		opacity: 0.5;
+	}
+	.ts-canvas__node[data-dim="true"] .ts-node__port {
+		opacity: 0.45;
+	}
 	.ts-canvas__needs-pill {
 		position: absolute;
 		inset-block-start: calc(-1 * var(--ts-space-3));
@@ -102,12 +123,18 @@
 	}
 	[data-ts-motion-reduced] .ts-canvas__flow-dot { animation: none; }
 	[data-ts-motion-reduced] .ts-canvas__edge,
-	[data-ts-motion-reduced] .ts-canvas__node { transition: none; }
+	[data-ts-motion-reduced] .ts-canvas__node > .ts-node,
+	[data-ts-motion-reduced] .ts-canvas__node .ts-node__title,
+	[data-ts-motion-reduced] .ts-canvas__node .ts-node__icon,
+	[data-ts-motion-reduced] .ts-canvas__node .ts-node__port { transition: none; }
 	[data-ts-motion-reduced] .ts-canvas__needs-pill { animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic) backwards; }
 	@media (prefers-reduced-motion: reduce) {
 		.ts-canvas__flow-dot { animation: none; }
 		.ts-canvas__edge,
-		.ts-canvas__node { transition: none; }
+		.ts-canvas__node > .ts-node,
+		.ts-canvas__node .ts-node__title,
+		.ts-canvas__node .ts-node__icon,
+		.ts-canvas__node .ts-node__port { transition: none; }
 		.ts-canvas__needs-pill { animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic) backwards; }
 	}
 	.ts-canvas[data-movable="true"][data-mode="select"] .ts-canvas__node { cursor: grab; }
