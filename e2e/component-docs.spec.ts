@@ -16,6 +16,7 @@ const registryOrder = [
 	"Palette",
 	"Inspector",
 	"MiniMap",
+	"Toast",
 ];
 
 test("component index lists every documented component", async ({ page }) => {
@@ -77,6 +78,8 @@ for (const locale of ["en", "ar"] as const) {
 				name === "MiniMap"
 			) {
 				await expect(page.getByText(/without an OpenUI definition/i)).toBeVisible();
+			} else if (name === "Toast") {
+				await expect(page.getByText(/has no OpenUI definition/i).first()).toBeVisible();
 			} else if (name !== "Sidebar") {
 				await expect(page.locator(".fixture-source summary")).toHaveText(
 					locale === "ar" ? "عرض مصدر العينة" : "Show fixture source",

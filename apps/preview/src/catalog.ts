@@ -18,5 +18,6 @@ export const reactOnlyComponents = [
 	"Palette",
 	"Sidebar",
 	"ThemeToggle",
+	"Toast",
 	"Toolbar",
 ] as const satisfies readonly ComponentName[];

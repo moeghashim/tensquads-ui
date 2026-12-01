@@ -22,6 +22,10 @@ import "../react/EmptyState/EmptyState.openui.js";
 import "../react/ApprovalCard/ApprovalCard.openui.js";
 import "../react/ChatLauncher/ChatLauncher.openui.js";
 import "../react/WorkflowCard/WorkflowCard.openui.js";
+import "../react/Avatar/Avatar.openui.js";
+import "../react/AvatarStack/AvatarStack.openui.js";
+import "../react/Progress/Progress.openui.js";
+import "../react/Timeline/Timeline.openui.js";
 import type { DefinedComponent } from "@openuidev/react-lang";
 import { getRegisteredDefinitions } from "./registration-store.js";
 
