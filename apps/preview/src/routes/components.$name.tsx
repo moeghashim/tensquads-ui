@@ -87,6 +87,7 @@ import { AGENT_ROLE_TO_SLUG, type AgentState } from "../../../../packages/ui/src
 import type { WorkflowGraph } from "../../../../packages/ui/src/schemas/workflow";
 import { AGENT_LOOP_STATES, SQUADMATES } from "../../../../packages/ui/src/squadmates";
 import { componentDocumentName } from "../catalog-groups";
+import { AgentRunPreview } from "../components/agent-run-preview";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
@@ -493,6 +494,7 @@ function ComponentExample() {
 	const { locale, direction } = getPreviewState(search);
 	const stream = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`];
 	if (name === "Node") return <NodePreview locale={locale} />;
+	if (name === "AgentRun") return <AgentRunPreview locale={locale} stream={stream ?? null} />;
 	if (name === "Avatar") return <AvatarPreview locale={locale} stream={stream ?? null} />;
 	if (name === "AvatarStack") return <AvatarStackPreview locale={locale} stream={stream ?? null} />;
 	if (name === "Progress") return <ProgressPreview locale={locale} stream={stream ?? null} />;

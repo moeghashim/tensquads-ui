@@ -1,5 +1,6 @@
 import { TensquadsRenderer } from "@tensquads/ui/openui";
 import {
+	AgentRun,
 	Avatar,
 	AvatarStack,
 	Badge,
@@ -94,6 +95,30 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 	const copy = siteCopy[locale].designSystem;
 	const fixture = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`] ?? null;
 	switch (name) {
+		case "AgentRun":
+			return (
+				<AgentRun
+					agent="kyoto"
+					title={locale === "ar" ? "إعداد تأكيد الشحن" : "Draft dispatch confirmation"}
+					state="done"
+					elapsed={locale === "ar" ? "٠٠:١١" : "00:11"}
+					compact
+					locale={locale}
+					steps={[
+						{
+							id: "read",
+							label: locale === "ar" ? "قراءة محادثة العميل" : "Read customer thread",
+							status: "done",
+						},
+						{
+							id: "receipt",
+							label: locale === "ar" ? "تجهيز الإيصال" : "Prepare receipt",
+							status: "done",
+						},
+					]}
+					action={{ label: locale === "ar" ? "إرسال" : "Ship" }}
+				/>
+			);
 		case "Avatar":
 			return (
 				<div className="catalog-sample-row">

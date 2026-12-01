@@ -172,6 +172,19 @@ test("every component fixture parses and renders", async ({ page }) => {
 					}),
 				).toBeVisible();
 				await expect(fixtureRegion.getByRole("listitem")).toHaveCount(3);
+			} else if (component.name === "AgentRun") {
+				await expect(
+					fixtureRegion.getByRole("article", {
+						name:
+							locale === "en"
+								? "Draft dispatch confirmation — Kyoto, Done"
+								: "إعداد رسالة تأكيد الشحن — كيوتو، تم",
+					}),
+				).toBeVisible();
+				await expect(fixtureRegion.getByRole("button", { name: locale === "en" ? "Ship" : "إرسال" })).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("button", { name: locale === "en" ? "View draft" : "عرض المسودة" }),
+				).toBeVisible();
 			} else {
 				const label =
 					component.name === "Input"

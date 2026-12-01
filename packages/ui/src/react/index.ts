@@ -1,4 +1,14 @@
 export type { ChatAction, ChatActionTurn, ChatTurn } from "../schemas/index.js";
+export type {
+	AgentRunAction,
+	AgentRunActionEvent,
+	AgentRunActionIcon,
+	AgentRunProps,
+	AgentRunState,
+	AgentRunStep,
+	AgentRunStepStatus,
+} from "./AgentRun/AgentRun.js";
+export { AgentRun } from "./AgentRun/AgentRun.js";
 export type { ApprovalCardLabels, ApprovalCardProps } from "./ApprovalCard/ApprovalCard.js";
 export { ApprovalCard } from "./ApprovalCard/ApprovalCard.js";
 export type {

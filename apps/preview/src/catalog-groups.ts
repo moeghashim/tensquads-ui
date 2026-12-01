@@ -7,6 +7,7 @@ export const catalogGroups = {
 		"Chat",
 		"ChatReply",
 		"ChatLauncher",
+		"AgentRun",
 		"ApprovalCard",
 		"OwnerMessageView",
 		"Squadmate",
