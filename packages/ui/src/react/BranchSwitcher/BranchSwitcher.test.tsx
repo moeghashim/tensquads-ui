@@ -56,7 +56,7 @@ describe("BranchSwitcher", () => {
 		expect(wrapper).toHaveTextContent("Draft 2");
 	});
 
-	it.each(["ltr", "rtl"])("keeps keyboard focus across both boundaries in %s", (direction) => {
+	it.each(["ltr", "rtl"] as const)("keeps keyboard focus across both boundaries in %s", (direction) => {
 		const { getByRole, getByText } = render(<BranchSwitcher defaultValue={2} total={3} style={{ direction }} />);
 		const previous = getByRole("button", { name: "Previous version" });
 		const next = getByRole("button", { name: "Next version" });
