@@ -278,9 +278,9 @@ Template: [Team board](https://tensquads-ui-preview.mohanadgh.workers.dev/templa
 | Region | Component | Spacing |
 |---|---|---|
 | Header | `PageHeader` with `AvatarStack` (presence dot on every avatar) and a `soft` `Button` | `--ts-space-6` after |
-| Thread | `Chat` with `ChatLog`, `Avatar`, `ChatAssistantMessage` (`invokedBy` attribution and inline `AgentRun`), and `ChatComposer` with an `@mention` listbox | grid gap `--ts-space-4` to the live work pane |
+| Thread | `Chat` with `ChatLog`, `Avatar`, `ChatAssistantMessage` (`invokedBy` attribution and inline `AgentRun`), and `ChatComposer` with an `@mention` `Menu` | grid gap `--ts-space-4` to the live work pane |
 | Live work pane | `Card` holding `RunWaterfall` for long background jobs and compact `AgentRun` cards for runs needing attention, plus a `Card` holding `Timeline` | `--ts-space-4` between cards |
-| Notices | `ToastRegion` for run actions (ship, pause, resume, retry) with optional Undo | — |
+| Notices | Isolated `ToastRegion`; see the [template action contract](templates/team-board/README.md#connect-your-data-and-actions) | — |
 
 At 1024 px and above, the thread and the live work pane sit side by side (`minmax(0, 1fr) minmax(20rem, 25rem)`). Below 1024 px, a `SegmentedControl` switches between `Thread` and `Live work`, and tapping a run's timeline action opens its `Timeline` in a bottom-sheet `Dialog`. Only one squadmate animates at a time (section 6).
 

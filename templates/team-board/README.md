@@ -34,11 +34,11 @@ The template takes plain data and emits actions. It knows nothing about a server
 - At 1024 px and above, the live work pane sits beside the thread with `RunWaterfall` for long jobs, compact `AgentRun` cards for runs needing attention, and the selected run's `Timeline`.
 - Below 1024 px, a `SegmentedControl` switches between `Thread` and `Live work`. Tapping a run's `Timeline` action opens its timeline in a bottom sheet.
 - Built-in sample data displays action notices through an isolated `ToastRegion`. When any data is supplied, the host reports action outcomes. Ship has no Undo action.
-- `onPost` receives complete member mentions as member IDs in `mentions`. Matching and highlighting use the supplied member names, including names with spaces.
+- `onPost` receives the distinct member IDs selected through the mention menu in `mentions`. Typing a name without selecting it does not add an ID. Matching and highlighting use the supplied member names, including names with spaces.
 
 ## Keyboard use
 
-- Type `@` or activate the `@` button in the composer to open the library `Menu`. Use `ArrowDown` and `ArrowUp` to move between members, `Enter` to insert the mention, and `Escape` to close the menu.
+- Type `@` or activate the `@` button in the composer to open the library `Menu`. Use `ArrowDown` and `ArrowUp` to move between members, `Enter` to insert the mention, and `Escape` to close the menu. Selecting a member returns focus to the composer, with the caret after the inserted mention and space.
 - `ChatLog` is focusable (`tabIndex={0}`) for keyboard scrolling.
 - `RunWaterfall` supports arrow navigation, `ArrowRight` / `ArrowLeft` (mirrored in RTL) to unfold and fold nested steps, `Enter` or `Space` to open step details, and `Escape` to close them.
 - `Timeline` supports arrow navigation between events. On phones, `Escape` closes the timeline bottom sheet and returns focus to the trigger.
