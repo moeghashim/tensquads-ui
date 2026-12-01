@@ -17,14 +17,14 @@ test("renders escaped union pipes inside their Markdown table cells", () => {
 
 	const rows = within(screen.getByRole("table")).getAllByRole("row");
 	expect(within(rows[0]).getAllByRole("columnheader")).toHaveLength(3);
-	expect(within(rows[1]).getAllByRole("cell").map((cell) => cell.textContent)).toEqual([
-		"locale",
-		'"en" | "ar"',
-		"Selects the language.",
-	]);
-	expect(within(rows[2]).getAllByRole("cell").map((cell) => cell.textContent)).toEqual([
-		"icon",
-		"ReactNode",
-		'Accepts "inbox" | "code" or a React node.',
-	]);
+	expect(
+		within(rows[1])
+			.getAllByRole("cell")
+			.map((cell) => cell.textContent),
+	).toEqual(["locale", '"en" | "ar"', "Selects the language."]);
+	expect(
+		within(rows[2])
+			.getAllByRole("cell")
+			.map((cell) => cell.textContent),
+	).toEqual(["icon", "ReactNode", 'Accepts "inbox" | "code" or a React node.']);
 });
