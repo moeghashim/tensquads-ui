@@ -126,6 +126,50 @@
         "005-agent-docs",
         "006-mascot-hero"
       ]
+    },
+    {
+      "id": "v0.5-motion",
+      "status": "active",
+      "tasks": [
+        "001-motion-comps",
+        "002-motion-tokens",
+        "003-motion-recipes",
+        "004-motion-existing-components"
+      ]
+    },
+    {
+      "id": "v0.5-team-board",
+      "status": "planned",
+      "tasks": [
+        "001-team-board-comps",
+        "002-status-components",
+        "003-agent-run-and-attribution",
+        "004-team-board-template",
+        "005-tenchefs-connector"
+      ]
+    },
+    {
+      "id": "v0.6-sdk-wraps",
+      "status": "planned",
+      "tasks": [
+        "001-design-comps",
+        "002-choice",
+        "003-text-entry",
+        "004-overlays",
+        "005-navigation",
+        "006-status-and-feedback"
+      ]
+    },
+    {
+      "id": "v0.6-ai-chat",
+      "status": "planned",
+      "tasks": [
+        "001-design-comps",
+        "002-chat-set",
+        "003-approval-upgrades",
+        "004-code-and-copy",
+        "005-numbers-and-locale-inputs"
+      ]
     }
   ]
 }
