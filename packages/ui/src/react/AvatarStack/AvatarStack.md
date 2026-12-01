@@ -10,7 +10,7 @@ Import `AvatarStack`, `AvatarStackProps`, and `AvatarStackItem` from `@tensquads
 | `size` | `"sm" \| "md" \| "lg"` | Applies a consistent diameter to every avatar and the overflow badge. Defaults to `"md"`. |
 | `locale` | `"en" \| "ar"` | Formats the overflow count and localizes squadmates and presence labels. Defaults to `"en"`. |
 
-You can also pass `Avatar` elements as `children` instead of `items` and set `overflow` for the trailing count.
+You can also pass `Avatar` elements as `children` instead of `items` and set `overflow` for the trailing count. In this mode, set each child's `presence`, `size`, and `locale` directly. `max` only limits `items`.
 
 On hover or focus within the stack, avatars spread along the inline axis using `--ts-duration-basic` and `--ts-ease-move`, mirroring in RTL. Under `prefers-reduced-motion`, the stack stays still.
 

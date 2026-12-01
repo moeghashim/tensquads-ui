@@ -88,3 +88,19 @@ for (const locale of ["en", "ar"] as const) {
 		});
 	}
 }
+
+test("status component prop tables keep union types in one cell on mobile", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	for (const component of ["Avatar", "AvatarStack", "Progress", "Timeline", "Toast"]) {
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/components/${component}`);
+		const table = page.locator(".markdown-document table");
+		await expect(table.getByRole("columnheader")).toHaveCount(3);
+		for (const row of await table.locator("tbody tr").all()) {
+			await expect(row.getByRole("cell")).toHaveCount(3);
+		}
+		if (component === "AvatarStack") {
+			await expect(table.getByRole("cell", { name: '"sm" | "md" | "lg"', exact: true })).toBeVisible();
+		}
+		await expectNoHorizontalScroll(page);
+	}
+});

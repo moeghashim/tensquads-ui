@@ -5,7 +5,7 @@ Import `Avatar`, `AvatarImage`, `AvatarFallback`, and their prop types from `@te
 | Prop | Type | Behaviour |
 | --- | --- | --- |
 | `src` | `string` | Image URL rendered in `AvatarImage`. Falls back to `initials` while loading or on error. |
-| `alt` | `string` | Accessible name for the person or agent. |
+| `alt` | `string` | Accessible name for the photo or initials fallback. A squadmate uses its localized library name. |
 | `initials` | `string` | Short initials shown when no image or squadmate is active. |
 | `squadmate` | `AgentSlug` | Renders the library `Squadmate` inside the avatar frame. |
 | `state` | `AgentState` | Agent loop state when `squadmate` is set. Defaults to `"idle"`. |
