@@ -1,0 +1,22 @@
+[
+  {
+    "text": "itemsreadonly AvatarStackItem[]List of members keyed by id. Each item renders an Avatar and defaults its presence to \"online\" so presence stays visible at a glance.",
+    "cells": 3
+  },
+  {
+    "text": "maxnumberCaps the number of rendered items and folds the remainder into the overflow badge.",
+    "cells": 3
+  },
+  {
+    "text": "overflownumberAdds an explicit overflow count to the trailing badge.",
+    "cells": 3
+  },
+  {
+    "text": "size`\"sm\" \\\"md\" \\\"lg\"`Applies a consistent diameter to every avatar and the overflow badge. Defaults to \"md\".",
+    "cells": 5
+  },
+  {
+    "text": "locale`\"en\" \\\"ar\"`Formats the overflow count and localizes squadmates and presence labels. Defaults to \"en\".",
+    "cells": 4
+  }
+]
