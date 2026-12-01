@@ -1,0 +1,166 @@
+@layer tensquads {
+	.ts-motion-press.ts-motion-press {
+		transition-property: background-color, color, border-color, var(--motion-press-property, scale);
+		transition-duration: var(--ts-duration-basic), var(--ts-duration-basic), var(--ts-duration-basic), var(--ts-duration-press);
+		transition-timing-function: var(--ts-ease-basic), var(--ts-ease-basic), var(--ts-ease-basic), var(--ts-ease-pop);
+	}
+	.ts-motion-press:is(:active, [data-ts-pressed]):not(:disabled, [data-disabled]) {
+		scale: var(--motion-press-scale, 0.97);
+	}
+	.ts-motion-press[data-ts-pressed]:not(:disabled, [data-disabled]) {
+		background-color: var(--ts-primary-solid-active);
+	}
+
+	.ts-motion-swap {
+		display: inline-grid;
+		place-items: center;
+	}
+	.ts-motion-swap > * {
+		grid-area: 1 / 1;
+		transition: var(--motion-swap-transition, opacity var(--ts-duration-basic) var(--ts-ease-basic),
+			scale var(--ts-duration-enter) var(--ts-ease-pop));
+	}
+	.ts-motion-swap > [data-ts-off] {
+		opacity: 0;
+		pointer-events: none;
+	}
+	.ts-motion-swap--icon > [data-ts-off] { scale: var(--motion-icon-scale, 0.5); }
+
+	.ts-motion-popup.ts-motion-popup {
+		opacity: 1;
+		transform: none;
+		transform-origin: var(--transform-origin, var(--motion-popup-origin, 0%) 0%);
+		transition: var(--motion-popup-transition, opacity var(--ts-duration-enter) var(--ts-ease-enter),
+			transform var(--ts-duration-enter) var(--ts-ease-enter));
+	}
+	.ts-motion-popup:dir(rtl) { --motion-popup-origin: 100%; }
+	.ts-motion-popup.ts-motion-popup:is([data-starting-style], [data-ending-style]) {
+		opacity: 0;
+		transform: var(--motion-popup-offset, scale(0.96) translateY(calc(-1 * var(--ts-space-1))));
+	}
+	.ts-motion-popup.ts-motion-popup[data-ending-style] {
+		transition-duration: var(--ts-duration-exit);
+		transition-timing-function: var(--ts-ease-exit);
+	}
+
+	:root[data-ts-layout-transition] { view-transition-name: none; }
+	:root[data-ts-layout-transition]::view-transition { pointer-events: none; }
+	:root[data-ts-layout-transition]::view-transition-group(*) {
+		animation-duration: var(--ts-duration-enter);
+		animation-timing-function: var(--ts-ease-move);
+	}
+
+	.ts-motion-mark [data-ts-stroke] {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 0;
+	}
+	.ts-motion-mark[data-ts-play] [data-ts-stroke] {
+		animation: var(--motion-mark-animation, ts-motion-draw)
+			var(--motion-mark-duration, calc(var(--ts-duration-enter) + var(--ts-duration-press)))
+			var(--ts-ease-enter) var(--motion-mark-delay, var(--ts-duration-exit)) backwards;
+	}
+	@keyframes ts-motion-draw { from { stroke-dashoffset: 1; } }
+	@keyframes ts-motion-fade { from { opacity: 0; } }
+
+	.ts-motion-rolling { position: relative; font-variant-numeric: tabular-nums; }
+	.ts-motion-sr-text {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.ts-motion-wheels { display: var(--motion-wheels-display, inline-flex); }
+	.ts-motion-wheel {
+		display: inline-block;
+		block-size: 1lh;
+		overflow: hidden;
+	}
+	.ts-motion-wheel > span {
+		display: grid;
+		text-align: center;
+		translate: 0 calc(var(--motion-digit) * -10%);
+		transition: translate calc(2 * var(--ts-duration-enter) + var(--ts-stagger)) var(--ts-ease-move)
+			calc(var(--motion-order) * var(--ts-stagger));
+	}
+	.ts-motion-wheel > span > span { block-size: 1lh; }
+	.ts-motion-rolling-fade { display: var(--motion-rolling-fade-display, none); }
+	.ts-motion-rolling-fade[data-ts-play] {
+		animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+
+	.ts-motion-reveal { transform-origin: 50% 100%; }
+	.ts-motion-reveal[data-ts-pending] { opacity: 0; }
+	.ts-motion-reveal[data-ts-play] {
+		animation: var(--motion-reveal-animation, ts-motion-grow)
+			var(--motion-reveal-duration, var(--ts-duration-enter)) var(--ts-ease-enter)
+			calc(var(--motion-order, 0) * var(--motion-stagger, var(--ts-stagger))) backwards;
+	}
+	@keyframes ts-motion-grow { from { scale: 1 0; } }
+
+	.ts-motion-resolve [data-ts-skeleton] {
+		opacity: 0;
+		pointer-events: none;
+		transition: var(--motion-skeleton-property, opacity) var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+	.ts-motion-resolve[data-ts-resolving] [data-ts-skeleton] { opacity: 1; transition: none; }
+	.ts-motion-resolve[data-ts-resolving] [data-ts-content] { visibility: hidden; }
+	.ts-motion-resolve[data-ts-resolved] [data-ts-content] {
+		animation: var(--motion-content-animation, ts-motion-unblur) var(--ts-duration-enter) var(--ts-ease-enter)
+			calc(var(--motion-order, 0) * var(--ts-stagger)) backwards;
+	}
+	.ts-motion-resolve[data-ts-resolved] {
+		animation: var(--motion-resolve-animation, none) var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+	@keyframes ts-motion-unblur { from { opacity: 0; filter: blur(var(--ts-space-1)); } }
+
+	.ts-motion-loading { animation: var(--motion-loading-animation, ts-motion-spin) calc(5 * var(--ts-duration-basic)) linear infinite; }
+	.ts-motion-loading[data-ts-off] { animation: none; }
+	@keyframes ts-motion-spin { to { rotate: 1turn; } }
+	@keyframes ts-motion-pulse { 50% { opacity: 0.4; } }
+
+	[data-ts-motion-reduced] {
+		--motion-press-property: opacity;
+		--motion-press-scale: none;
+		--motion-swap-transition: opacity var(--ts-duration-basic) var(--ts-ease-basic);
+		--motion-icon-scale: none;
+		--motion-popup-transition: opacity var(--ts-duration-enter) var(--ts-ease-enter);
+		--motion-popup-offset: none;
+		--motion-mark-animation: ts-motion-fade;
+		--motion-mark-duration: var(--ts-duration-basic);
+		--motion-mark-delay: 0s;
+		--motion-wheels-display: none;
+		--motion-rolling-fade-display: inline;
+		--motion-reveal-animation: ts-motion-fade;
+		--motion-reveal-duration: var(--ts-duration-basic);
+		--motion-stagger: 0s;
+		--motion-content-animation: none;
+		--motion-skeleton-property: none;
+		--motion-resolve-animation: ts-motion-fade;
+		--motion-loading-animation: ts-motion-pulse;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		:root {
+			--motion-press-property: opacity;
+			--motion-press-scale: none;
+			--motion-swap-transition: opacity var(--ts-duration-basic) var(--ts-ease-basic);
+			--motion-icon-scale: none;
+			--motion-popup-transition: opacity var(--ts-duration-enter) var(--ts-ease-enter);
+			--motion-popup-offset: none;
+			--motion-mark-animation: ts-motion-fade;
+			--motion-mark-duration: var(--ts-duration-basic);
+			--motion-mark-delay: 0s;
+			--motion-wheels-display: none;
+			--motion-rolling-fade-display: inline;
+			--motion-reveal-animation: ts-motion-fade;
+			--motion-reveal-duration: var(--ts-duration-basic);
+			--motion-stagger: 0s;
+			--motion-content-animation: none;
+			--motion-skeleton-property: none;
+			--motion-resolve-animation: ts-motion-fade;
+			--motion-loading-animation: ts-motion-pulse;
+		}
+		:root[data-ts-layout-transition]::view-transition-group(*) { animation: none; }
+	}
+}

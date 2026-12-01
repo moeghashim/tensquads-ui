@@ -369,15 +369,28 @@ Do not use the raw scales (`--ts-blue-*`, `--ts-gray-*`, `--ts-pink-*` and so on
 
 ### Motion
 
-| Use | Duration | Easing |
-|---|---|---|
-| Colour and fill changes (hover, press) | `--ts-duration-basic` | `--ts-ease-basic` |
-| Panels, menus, dialogs coming in | `--ts-duration-enter` | `--ts-ease-enter` |
-| Panels, menus, dialogs going out | `--ts-duration-exit` | `--ts-ease-exit` or `--ts-ease-exit-snappy` |
-| Thumbs, switches, moving nodes | `--ts-duration-basic` | `--ts-ease-move` |
-| Squadmates | See section 6 | — |
+Use motion to confirm an action or explain a change. Use the recipes in
+`packages/ui/src/styles/motion.css`. Play each example on the
+[Motion page](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/motion).
 
-Stop all motion under `prefers-reduced-motion: reduce`.
+| Recipe | Use it for | Avoid it for |
+|---|---|---|
+| Press | A control that confirms a press with a 0.97 scale. Use `--ts-duration-press` and `--ts-ease-pop`. | Hover, focus, or a disabled control. |
+| Icon swap | A state change such as Copy to Copied. Keep the icon and label slots the same size. Grow from 0.5 to 1 with `--ts-duration-enter` and `--ts-ease-pop`. | Actions whose meaning changes without a text or accessible name update. |
+| Enter and exit | A popup or panel tied to a trigger. Use the UI SDK starting and ending states with `--ts-duration-enter` and `--ts-ease-enter` on entry, then `--ts-duration-exit` and `--ts-ease-exit` on exit. | Static page sections or timed decoration. |
+| Sliding indicator | A selection that moves between adjacent controls. Use the internal layout helper with `--ts-duration-enter` and `--ts-ease-move`. | Distant or unrelated controls. |
+| Reorder | Existing rows that change position. Give each row a stable ID and use the same layout helper. | Large refreshes where the old and new rows have no useful correspondence. |
+| Drawn marks | A result that has landed. Draw the stroke once with `--ts-ease-enter`. | Waiting, errors that need immediate reading, or repeating signals. |
+| Rolling digits | A count or total that has updated. Roll only changed digits and stagger them from the end with `--ts-stagger` and `--ts-ease-move`. Read the full formatted value once. | IDs or values that change too often to read. |
+| Reveal once in view | A chart the reader reaches for the first time. Grow bars from their baseline with `--ts-duration-enter`, `--ts-ease-enter` and `--ts-stagger`. | Repeated scroll passes or later data refreshes. |
+| Content resolve | Content replacing a skeleton in the same space. Reveal its parts with `--ts-duration-enter`, `--ts-ease-enter` and `--ts-stagger`. | Already loaded content or skeletons that change the final layout. |
+
+Use `--ts-duration-basic` and `--ts-ease-basic` for colour feedback and short fades.
+Read the system motion preference after hydration. In reduced motion, keep the
+pressed colour and replace travel, scale, drawing and blur with fades. Fade
+resolved content as one block. Keep the meaning and final state in both modes.
+Follow the inline direction for horizontal travel so it mirrors in RTL. Only
+loading and the squadmate states in section 6 can loop.
 
 ---
 
