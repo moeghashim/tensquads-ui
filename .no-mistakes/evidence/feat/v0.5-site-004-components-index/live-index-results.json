@@ -1,0 +1,1031 @@
+{
+  "surface": "http://127.0.0.1:5194",
+  "oracle": "v0.5-site task 004; PLAN D32, D36, D40; public catalog inventory",
+  "checks": [
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "inventory": [
+        "Button",
+        "Menu",
+        "Tooltip",
+        "Chip",
+        "SegmentedControl",
+        "Input",
+        "Field",
+        "DateRangePicker",
+        "Switch",
+        "Form",
+        "Badge",
+        "Dialog",
+        "EmptyState",
+        "StatTile",
+        "BarChart",
+        "Bars",
+        "Distribution",
+        "DataTable",
+        "Card",
+        "Chat",
+        "ChatReply",
+        "ChatLauncher",
+        "ApprovalCard",
+        "OwnerMessageView",
+        "Squadmate",
+        "PageHeader",
+        "Sidebar",
+        "ThemeToggle",
+        "Toolbar",
+        "CommandPalette",
+        "Node",
+        "Canvas",
+        "Palette",
+        "Inspector",
+        "MiniMap",
+        "WorkflowCard"
+      ],
+      "dimensions": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "axeViolations": [],
+      "screenshot": "components-en-light-1440.png"
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "inventory": [
+        "Button",
+        "Menu",
+        "Tooltip",
+        "Chip",
+        "SegmentedControl",
+        "Input",
+        "Field",
+        "DateRangePicker",
+        "Switch",
+        "Form",
+        "Badge",
+        "Dialog",
+        "EmptyState",
+        "StatTile",
+        "BarChart",
+        "Bars",
+        "Distribution",
+        "DataTable",
+        "Card",
+        "Chat",
+        "ChatReply",
+        "ChatLauncher",
+        "ApprovalCard",
+        "OwnerMessageView",
+        "Squadmate",
+        "PageHeader",
+        "Sidebar",
+        "ThemeToggle",
+        "Toolbar",
+        "CommandPalette",
+        "Node",
+        "Canvas",
+        "Palette",
+        "Inspector",
+        "MiniMap",
+        "WorkflowCard"
+      ],
+      "dimensions": {
+        "width": 390,
+        "scroll": 390
+      },
+      "axeViolations": [],
+      "screenshot": "components-en-light-390.png"
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "groups": "all 7 memberships correct",
+      "search": "empty recovery and trimmed mixed-case match",
+      "destinations": [
+        {
+          "name": "Button",
+          "href": "http://127.0.0.1:5194/components/Button?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Menu",
+          "href": "http://127.0.0.1:5194/components/Menu?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Tooltip",
+          "href": "http://127.0.0.1:5194/components/Tooltip?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Chip",
+          "href": "http://127.0.0.1:5194/components/Chip?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "SegmentedControl",
+          "href": "http://127.0.0.1:5194/components/SegmentedControl?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Input",
+          "href": "http://127.0.0.1:5194/components/Input?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Field",
+          "href": "http://127.0.0.1:5194/components/Field?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "DateRangePicker",
+          "href": "http://127.0.0.1:5194/components/DateRangePicker?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Switch",
+          "href": "http://127.0.0.1:5194/components/Switch?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Form",
+          "href": "http://127.0.0.1:5194/components/Form?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Badge",
+          "href": "http://127.0.0.1:5194/components/Badge?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Dialog",
+          "href": "http://127.0.0.1:5194/components/Dialog?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "EmptyState",
+          "href": "http://127.0.0.1:5194/components/EmptyState?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "StatTile",
+          "href": "http://127.0.0.1:5194/components/StatTile?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "BarChart",
+          "href": "http://127.0.0.1:5194/components/BarChart?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Bars",
+          "href": "http://127.0.0.1:5194/components/Bars?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Distribution",
+          "href": "http://127.0.0.1:5194/components/Distribution?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "DataTable",
+          "href": "http://127.0.0.1:5194/components/DataTable?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Card",
+          "href": "http://127.0.0.1:5194/components/Card?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Chat",
+          "href": "http://127.0.0.1:5194/components/Chat?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "ChatReply",
+          "href": "http://127.0.0.1:5194/components/ChatReply?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "ChatLauncher",
+          "href": "http://127.0.0.1:5194/components/ChatLauncher?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "ApprovalCard",
+          "href": "http://127.0.0.1:5194/components/ApprovalCard?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "OwnerMessageView",
+          "href": "http://127.0.0.1:5194/components/OwnerMessageView?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Squadmate",
+          "href": "http://127.0.0.1:5194/components/Squadmate?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "PageHeader",
+          "href": "http://127.0.0.1:5194/components/PageHeader?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Sidebar",
+          "href": "http://127.0.0.1:5194/components/Sidebar?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "ThemeToggle",
+          "href": "http://127.0.0.1:5194/components/ThemeToggle?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Toolbar",
+          "href": "http://127.0.0.1:5194/components/Toolbar?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "CommandPalette",
+          "href": "http://127.0.0.1:5194/components/CommandPalette?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Node",
+          "href": "http://127.0.0.1:5194/components/Node?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Canvas",
+          "href": "http://127.0.0.1:5194/components/Canvas?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Palette",
+          "href": "http://127.0.0.1:5194/components/Palette?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "Inspector",
+          "href": "http://127.0.0.1:5194/components/Inspector?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "MiniMap",
+          "href": "http://127.0.0.1:5194/components/MiniMap?locale=en&dir=ltr&theme=light"
+        },
+        {
+          "name": "WorkflowCard",
+          "href": "http://127.0.0.1:5194/components/WorkflowCard?locale=en&dir=ltr&theme=light"
+        }
+      ],
+      "markdown": {
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8"
+      },
+      "credits": "four projects visible, locale and theme preserved",
+      "pageErrors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "inventory": [
+        "Button",
+        "Menu",
+        "Tooltip",
+        "Chip",
+        "SegmentedControl",
+        "Input",
+        "Field",
+        "DateRangePicker",
+        "Switch",
+        "Form",
+        "Badge",
+        "Dialog",
+        "EmptyState",
+        "StatTile",
+        "BarChart",
+        "Bars",
+        "Distribution",
+        "DataTable",
+        "Card",
+        "Chat",
+        "ChatReply",
+        "ChatLauncher",
+        "ApprovalCard",
+        "OwnerMessageView",
+        "Squadmate",
+        "PageHeader",
+        "Sidebar",
+        "ThemeToggle",
+        "Toolbar",
+        "CommandPalette",
+        "Node",
+        "Canvas",
+        "Palette",
+        "Inspector",
+        "MiniMap",
+        "WorkflowCard"
+      ],
+      "dimensions": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "axeViolations": [],
+      "screenshot": "components-en-dark-1440.png"
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "inventory": [
+        "Button",
+        "Menu",
+        "Tooltip",
+        "Chip",
+        "SegmentedControl",
+        "Input",
+        "Field",
+        "DateRangePicker",
+        "Switch",
+        "Form",
+        "Badge",
+        "Dialog",
+        "EmptyState",
+        "StatTile",
+        "BarChart",
+        "Bars",
+        "Distribution",
+        "DataTable",
+        "Card",
+        "Chat",
+        "ChatReply",
+        "ChatLauncher",
+        "ApprovalCard",
+        "OwnerMessageView",
+        "Squadmate",
+        "PageHeader",
+        "Sidebar",
+        "ThemeToggle",
+        "Toolbar",
+        "CommandPalette",
+        "Node",
+        "Canvas",
+        "Palette",
+        "Inspector",
+        "MiniMap",
+        "WorkflowCard"
+      ],
+      "dimensions": {
+        "width": 390,
+        "scroll": 390
+      },
+      "axeViolations": [],
+      "screenshot": "components-en-dark-390.png"
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "groups": "all 7 memberships correct",
+      "search": "empty recovery and trimmed mixed-case match",
+      "destinations": [
+        {
+          "name": "Button",
+          "href": "http://127.0.0.1:5194/components/Button?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Menu",
+          "href": "http://127.0.0.1:5194/components/Menu?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Tooltip",
+          "href": "http://127.0.0.1:5194/components/Tooltip?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Chip",
+          "href": "http://127.0.0.1:5194/components/Chip?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "SegmentedControl",
+          "href": "http://127.0.0.1:5194/components/SegmentedControl?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Input",
+          "href": "http://127.0.0.1:5194/components/Input?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Field",
+          "href": "http://127.0.0.1:5194/components/Field?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "DateRangePicker",
+          "href": "http://127.0.0.1:5194/components/DateRangePicker?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Switch",
+          "href": "http://127.0.0.1:5194/components/Switch?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Form",
+          "href": "http://127.0.0.1:5194/components/Form?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Badge",
+          "href": "http://127.0.0.1:5194/components/Badge?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Dialog",
+          "href": "http://127.0.0.1:5194/components/Dialog?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "EmptyState",
+          "href": "http://127.0.0.1:5194/components/EmptyState?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "StatTile",
+          "href": "http://127.0.0.1:5194/components/StatTile?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "BarChart",
+          "href": "http://127.0.0.1:5194/components/BarChart?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Bars",
+          "href": "http://127.0.0.1:5194/components/Bars?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Distribution",
+          "href": "http://127.0.0.1:5194/components/Distribution?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "DataTable",
+          "href": "http://127.0.0.1:5194/components/DataTable?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Card",
+          "href": "http://127.0.0.1:5194/components/Card?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Chat",
+          "href": "http://127.0.0.1:5194/components/Chat?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "ChatReply",
+          "href": "http://127.0.0.1:5194/components/ChatReply?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "ChatLauncher",
+          "href": "http://127.0.0.1:5194/components/ChatLauncher?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "ApprovalCard",
+          "href": "http://127.0.0.1:5194/components/ApprovalCard?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "OwnerMessageView",
+          "href": "http://127.0.0.1:5194/components/OwnerMessageView?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Squadmate",
+          "href": "http://127.0.0.1:5194/components/Squadmate?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "PageHeader",
+          "href": "http://127.0.0.1:5194/components/PageHeader?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Sidebar",
+          "href": "http://127.0.0.1:5194/components/Sidebar?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "ThemeToggle",
+          "href": "http://127.0.0.1:5194/components/ThemeToggle?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Toolbar",
+          "href": "http://127.0.0.1:5194/components/Toolbar?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "CommandPalette",
+          "href": "http://127.0.0.1:5194/components/CommandPalette?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Node",
+          "href": "http://127.0.0.1:5194/components/Node?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Canvas",
+          "href": "http://127.0.0.1:5194/components/Canvas?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Palette",
+          "href": "http://127.0.0.1:5194/components/Palette?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "Inspector",
+          "href": "http://127.0.0.1:5194/components/Inspector?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "MiniMap",
+          "href": "http://127.0.0.1:5194/components/MiniMap?locale=en&dir=ltr&theme=dark"
+        },
+        {
+          "name": "WorkflowCard",
+          "href": "http://127.0.0.1:5194/components/WorkflowCard?locale=en&dir=ltr&theme=dark"
+        }
+      ],
+      "markdown": {
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8"
+      },
+      "credits": "four projects visible, locale and theme preserved",
+      "pageErrors": []
+    },
+    {
+      "locale": "ar",
+      "theme": "light",
+      "width": 1440,
+      "inventory": [
+        "Button",
+        "Menu",
+        "Tooltip",
+        "Chip",
+        "SegmentedControl",
+        "Input",
+        "Field",
+        "DateRangePicker",
+        "Switch",
+        "Form",
+        "Badge",
+        "Dialog",
+        "EmptyState",
+        "StatTile",
+        "BarChart",
+        "Bars",
+        "Distribution",
+        "DataTable",
+        "Card",
+        "Chat",
+        "ChatReply",
+        "ChatLauncher",
+        "ApprovalCard",
+        "OwnerMessageView",
+        "Squadmate",
+        "PageHeader",
+        "Sidebar",
+        "ThemeToggle",
+        "Toolbar",
+        "CommandPalette",
+        "Node",
+        "Canvas",
+        "Palette",
+        "Inspector",
+        "MiniMap",
+        "WorkflowCard"
+      ],
+      "dimensions": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "axeViolations": [],
+      "screenshot": "components-ar-light-1440.png"
+    },
+    {
+      "locale": "ar",
+      "theme": "light",
+      "width": 390,
+      "inventory": [
+        "Button",
+        "Menu",
+        "Tooltip",
+        "Chip",
+        "SegmentedControl",
+        "Input",
+        "Field",
+        "DateRangePicker",
+        "Switch",
+        "Form",
+        "Badge",
+        "Dialog",
+        "EmptyState",
+        "StatTile",
+        "BarChart",
+        "Bars",
+        "Distribution",
+        "DataTable",
+        "Card",
+        "Chat",
+        "ChatReply",
+        "ChatLauncher",
+        "ApprovalCard",
+        "OwnerMessageView",
+        "Squadmate",
+        "PageHeader",
+        "Sidebar",
+        "ThemeToggle",
+        "Toolbar",
+        "CommandPalette",
+        "Node",
+        "Canvas",
+        "Palette",
+        "Inspector",
+        "MiniMap",
+        "WorkflowCard"
+      ],
+      "dimensions": {
+        "width": 390,
+        "scroll": 390
+      },
+      "axeViolations": [],
+      "screenshot": "components-ar-light-390.png"
+    },
+    {
+      "locale": "ar",
+      "theme": "light",
+      "groups": "all 7 memberships correct",
+      "search": "empty recovery and trimmed mixed-case match",
+      "destinations": [
+        {
+          "name": "Button",
+          "href": "http://127.0.0.1:5194/components/Button?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Menu",
+          "href": "http://127.0.0.1:5194/components/Menu?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Tooltip",
+          "href": "http://127.0.0.1:5194/components/Tooltip?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Chip",
+          "href": "http://127.0.0.1:5194/components/Chip?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "SegmentedControl",
+          "href": "http://127.0.0.1:5194/components/SegmentedControl?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Input",
+          "href": "http://127.0.0.1:5194/components/Input?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Field",
+          "href": "http://127.0.0.1:5194/components/Field?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "DateRangePicker",
+          "href": "http://127.0.0.1:5194/components/DateRangePicker?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Switch",
+          "href": "http://127.0.0.1:5194/components/Switch?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Form",
+          "href": "http://127.0.0.1:5194/components/Form?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Badge",
+          "href": "http://127.0.0.1:5194/components/Badge?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Dialog",
+          "href": "http://127.0.0.1:5194/components/Dialog?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "EmptyState",
+          "href": "http://127.0.0.1:5194/components/EmptyState?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "StatTile",
+          "href": "http://127.0.0.1:5194/components/StatTile?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "BarChart",
+          "href": "http://127.0.0.1:5194/components/BarChart?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Bars",
+          "href": "http://127.0.0.1:5194/components/Bars?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Distribution",
+          "href": "http://127.0.0.1:5194/components/Distribution?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "DataTable",
+          "href": "http://127.0.0.1:5194/components/DataTable?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Card",
+          "href": "http://127.0.0.1:5194/components/Card?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Chat",
+          "href": "http://127.0.0.1:5194/components/Chat?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "ChatReply",
+          "href": "http://127.0.0.1:5194/components/ChatReply?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "ChatLauncher",
+          "href": "http://127.0.0.1:5194/components/ChatLauncher?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "ApprovalCard",
+          "href": "http://127.0.0.1:5194/components/ApprovalCard?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "OwnerMessageView",
+          "href": "http://127.0.0.1:5194/components/OwnerMessageView?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Squadmate",
+          "href": "http://127.0.0.1:5194/components/Squadmate?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "PageHeader",
+          "href": "http://127.0.0.1:5194/components/PageHeader?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Sidebar",
+          "href": "http://127.0.0.1:5194/components/Sidebar?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "ThemeToggle",
+          "href": "http://127.0.0.1:5194/components/ThemeToggle?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Toolbar",
+          "href": "http://127.0.0.1:5194/components/Toolbar?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "CommandPalette",
+          "href": "http://127.0.0.1:5194/components/CommandPalette?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Node",
+          "href": "http://127.0.0.1:5194/components/Node?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Canvas",
+          "href": "http://127.0.0.1:5194/components/Canvas?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Palette",
+          "href": "http://127.0.0.1:5194/components/Palette?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "Inspector",
+          "href": "http://127.0.0.1:5194/components/Inspector?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "MiniMap",
+          "href": "http://127.0.0.1:5194/components/MiniMap?locale=ar&dir=rtl&theme=light"
+        },
+        {
+          "name": "WorkflowCard",
+          "href": "http://127.0.0.1:5194/components/WorkflowCard?locale=ar&dir=rtl&theme=light"
+        }
+      ],
+      "markdown": {
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8"
+      },
+      "credits": "four projects visible, locale and theme preserved",
+      "pageErrors": []
+    },
+    {
+      "locale": "ar",
+      "theme": "dark",
+      "width": 1440,
+      "inventory": [
+        "Button",
+        "Menu",
+        "Tooltip",
+        "Chip",
+        "SegmentedControl",
+        "Input",
+        "Field",
+        "DateRangePicker",
+        "Switch",
+        "Form",
+        "Badge",
+        "Dialog",
+        "EmptyState",
+        "StatTile",
+        "BarChart",
+        "Bars",
+        "Distribution",
+        "DataTable",
+        "Card",
+        "Chat",
+        "ChatReply",
+        "ChatLauncher",
+        "ApprovalCard",
+        "OwnerMessageView",
+        "Squadmate",
+        "PageHeader",
+        "Sidebar",
+        "ThemeToggle",
+        "Toolbar",
+        "CommandPalette",
+        "Node",
+        "Canvas",
+        "Palette",
+        "Inspector",
+        "MiniMap",
+        "WorkflowCard"
+      ],
+      "dimensions": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "axeViolations": [],
+      "screenshot": "components-ar-dark-1440.png"
+    },
+    {
+      "locale": "ar",
+      "theme": "dark",
+      "width": 390,
+      "inventory": [
+        "Button",
+        "Menu",
+        "Tooltip",
+        "Chip",
+        "SegmentedControl",
+        "Input",
+        "Field",
+        "DateRangePicker",
+        "Switch",
+        "Form",
+        "Badge",
+        "Dialog",
+        "EmptyState",
+        "StatTile",
+        "BarChart",
+        "Bars",
+        "Distribution",
+        "DataTable",
+        "Card",
+        "Chat",
+        "ChatReply",
+        "ChatLauncher",
+        "ApprovalCard",
+        "OwnerMessageView",
+        "Squadmate",
+        "PageHeader",
+        "Sidebar",
+        "ThemeToggle",
+        "Toolbar",
+        "CommandPalette",
+        "Node",
+        "Canvas",
+        "Palette",
+        "Inspector",
+        "MiniMap",
+        "WorkflowCard"
+      ],
+      "dimensions": {
+        "width": 390,
+        "scroll": 390
+      },
+      "axeViolations": [],
+      "screenshot": "components-ar-dark-390.png"
+    },
+    {
+      "locale": "ar",
+      "theme": "dark",
+      "groups": "all 7 memberships correct",
+      "search": "empty recovery and trimmed mixed-case match",
+      "destinations": [
+        {
+          "name": "Button",
+          "href": "http://127.0.0.1:5194/components/Button?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Menu",
+          "href": "http://127.0.0.1:5194/components/Menu?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Tooltip",
+          "href": "http://127.0.0.1:5194/components/Tooltip?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Chip",
+          "href": "http://127.0.0.1:5194/components/Chip?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "SegmentedControl",
+          "href": "http://127.0.0.1:5194/components/SegmentedControl?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Input",
+          "href": "http://127.0.0.1:5194/components/Input?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Field",
+          "href": "http://127.0.0.1:5194/components/Field?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "DateRangePicker",
+          "href": "http://127.0.0.1:5194/components/DateRangePicker?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Switch",
+          "href": "http://127.0.0.1:5194/components/Switch?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Form",
+          "href": "http://127.0.0.1:5194/components/Form?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Badge",
+          "href": "http://127.0.0.1:5194/components/Badge?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Dialog",
+          "href": "http://127.0.0.1:5194/components/Dialog?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "EmptyState",
+          "href": "http://127.0.0.1:5194/components/EmptyState?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "StatTile",
+          "href": "http://127.0.0.1:5194/components/StatTile?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "BarChart",
+          "href": "http://127.0.0.1:5194/components/BarChart?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Bars",
+          "href": "http://127.0.0.1:5194/components/Bars?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Distribution",
+          "href": "http://127.0.0.1:5194/components/Distribution?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "DataTable",
+          "href": "http://127.0.0.1:5194/components/DataTable?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Card",
+          "href": "http://127.0.0.1:5194/components/Card?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Chat",
+          "href": "http://127.0.0.1:5194/components/Chat?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "ChatReply",
+          "href": "http://127.0.0.1:5194/components/ChatReply?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "ChatLauncher",
+          "href": "http://127.0.0.1:5194/components/ChatLauncher?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "ApprovalCard",
+          "href": "http://127.0.0.1:5194/components/ApprovalCard?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "OwnerMessageView",
+          "href": "http://127.0.0.1:5194/components/OwnerMessageView?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Squadmate",
+          "href": "http://127.0.0.1:5194/components/Squadmate?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "PageHeader",
+          "href": "http://127.0.0.1:5194/components/PageHeader?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Sidebar",
+          "href": "http://127.0.0.1:5194/components/Sidebar?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "ThemeToggle",
+          "href": "http://127.0.0.1:5194/components/ThemeToggle?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Toolbar",
+          "href": "http://127.0.0.1:5194/components/Toolbar?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "CommandPalette",
+          "href": "http://127.0.0.1:5194/components/CommandPalette?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Node",
+          "href": "http://127.0.0.1:5194/components/Node?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Canvas",
+          "href": "http://127.0.0.1:5194/components/Canvas?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Palette",
+          "href": "http://127.0.0.1:5194/components/Palette?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "Inspector",
+          "href": "http://127.0.0.1:5194/components/Inspector?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "MiniMap",
+          "href": "http://127.0.0.1:5194/components/MiniMap?locale=ar&dir=rtl&theme=dark"
+        },
+        {
+          "name": "WorkflowCard",
+          "href": "http://127.0.0.1:5194/components/WorkflowCard?locale=ar&dir=rtl&theme=dark"
+        }
+      ],
+      "markdown": {
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8"
+      },
+      "credits": "four projects visible, locale and theme preserved",
+      "pageErrors": []
+    }
+  ],
+  "result": "pass"
+}

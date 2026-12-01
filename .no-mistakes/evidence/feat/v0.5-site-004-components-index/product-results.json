@@ -1,0 +1,1305 @@
+{
+  "results": [
+    {
+      "scenario": "layout and accessibility",
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "cards": 36,
+      "overflow": {
+        "viewport": 1440,
+        "content": 1440
+      },
+      "axeViolations": 0
+    },
+    {
+      "scenario": "layout and accessibility",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "cards": 36,
+      "overflow": {
+        "viewport": 390,
+        "content": 390
+      },
+      "axeViolations": 0
+    },
+    {
+      "scenario": "empty result and mixed case whitespace recovery",
+      "locale": "en",
+      "theme": "light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Button",
+      "url": "http://127.0.0.1:5187/components/Button?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Menu",
+      "url": "http://127.0.0.1:5187/components/Menu?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Tooltip",
+      "url": "http://127.0.0.1:5187/components/Tooltip?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Chip",
+      "url": "http://127.0.0.1:5187/components/Chip?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "SegmentedControl",
+      "url": "http://127.0.0.1:5187/components/SegmentedControl?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Input",
+      "url": "http://127.0.0.1:5187/components/Input?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Field",
+      "url": "http://127.0.0.1:5187/components/Field?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "DateRangePicker",
+      "url": "http://127.0.0.1:5187/components/DateRangePicker?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Switch",
+      "url": "http://127.0.0.1:5187/components/Switch?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Form",
+      "url": "http://127.0.0.1:5187/components/Form?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Badge",
+      "url": "http://127.0.0.1:5187/components/Badge?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Dialog",
+      "url": "http://127.0.0.1:5187/components/Dialog?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "EmptyState",
+      "url": "http://127.0.0.1:5187/components/EmptyState?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "StatTile",
+      "url": "http://127.0.0.1:5187/components/StatTile?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "BarChart",
+      "url": "http://127.0.0.1:5187/components/BarChart?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Bars",
+      "url": "http://127.0.0.1:5187/components/Bars?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Distribution",
+      "url": "http://127.0.0.1:5187/components/Distribution?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "DataTable",
+      "url": "http://127.0.0.1:5187/components/DataTable?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Card",
+      "url": "http://127.0.0.1:5187/components/Card?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Chat",
+      "url": "http://127.0.0.1:5187/components/Chat?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "ChatReply",
+      "url": "http://127.0.0.1:5187/components/ChatReply?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "ChatLauncher",
+      "url": "http://127.0.0.1:5187/components/ChatLauncher?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "ApprovalCard",
+      "url": "http://127.0.0.1:5187/components/ApprovalCard?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "OwnerMessageView",
+      "url": "http://127.0.0.1:5187/components/OwnerMessageView?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Squadmate",
+      "url": "http://127.0.0.1:5187/components/Squadmate?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "PageHeader",
+      "url": "http://127.0.0.1:5187/components/PageHeader?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Sidebar",
+      "url": "http://127.0.0.1:5187/components/Sidebar?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "ThemeToggle",
+      "url": "http://127.0.0.1:5187/components/ThemeToggle?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Toolbar",
+      "url": "http://127.0.0.1:5187/components/Toolbar?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "CommandPalette",
+      "url": "http://127.0.0.1:5187/components/CommandPalette?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Node",
+      "url": "http://127.0.0.1:5187/components/Node?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Canvas",
+      "url": "http://127.0.0.1:5187/components/Canvas?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Palette",
+      "url": "http://127.0.0.1:5187/components/Palette?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "Inspector",
+      "url": "http://127.0.0.1:5187/components/Inspector?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "MiniMap",
+      "url": "http://127.0.0.1:5187/components/MiniMap?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "light",
+      "name": "WorkflowCard",
+      "url": "http://127.0.0.1:5187/components/WorkflowCard?locale=en&dir=ltr&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "footer credits navigation",
+      "locale": "en",
+      "theme": "light",
+      "url": "http://127.0.0.1:5187/?locale=en&dir=ltr&theme=light#credits",
+      "result": "pass"
+    },
+    {
+      "scenario": "layout and accessibility",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "cards": 36,
+      "overflow": {
+        "viewport": 1440,
+        "content": 1440
+      },
+      "axeViolations": 0
+    },
+    {
+      "scenario": "layout and accessibility",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "cards": 36,
+      "overflow": {
+        "viewport": 390,
+        "content": 390
+      },
+      "axeViolations": 0
+    },
+    {
+      "scenario": "empty result and mixed case whitespace recovery",
+      "locale": "en",
+      "theme": "dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Button",
+      "url": "http://127.0.0.1:5187/components/Button?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Menu",
+      "url": "http://127.0.0.1:5187/components/Menu?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Tooltip",
+      "url": "http://127.0.0.1:5187/components/Tooltip?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Chip",
+      "url": "http://127.0.0.1:5187/components/Chip?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "SegmentedControl",
+      "url": "http://127.0.0.1:5187/components/SegmentedControl?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Input",
+      "url": "http://127.0.0.1:5187/components/Input?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Field",
+      "url": "http://127.0.0.1:5187/components/Field?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "DateRangePicker",
+      "url": "http://127.0.0.1:5187/components/DateRangePicker?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Switch",
+      "url": "http://127.0.0.1:5187/components/Switch?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Form",
+      "url": "http://127.0.0.1:5187/components/Form?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Badge",
+      "url": "http://127.0.0.1:5187/components/Badge?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Dialog",
+      "url": "http://127.0.0.1:5187/components/Dialog?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "EmptyState",
+      "url": "http://127.0.0.1:5187/components/EmptyState?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "StatTile",
+      "url": "http://127.0.0.1:5187/components/StatTile?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "BarChart",
+      "url": "http://127.0.0.1:5187/components/BarChart?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Bars",
+      "url": "http://127.0.0.1:5187/components/Bars?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Distribution",
+      "url": "http://127.0.0.1:5187/components/Distribution?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "DataTable",
+      "url": "http://127.0.0.1:5187/components/DataTable?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Card",
+      "url": "http://127.0.0.1:5187/components/Card?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Chat",
+      "url": "http://127.0.0.1:5187/components/Chat?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "ChatReply",
+      "url": "http://127.0.0.1:5187/components/ChatReply?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "ChatLauncher",
+      "url": "http://127.0.0.1:5187/components/ChatLauncher?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "ApprovalCard",
+      "url": "http://127.0.0.1:5187/components/ApprovalCard?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "OwnerMessageView",
+      "url": "http://127.0.0.1:5187/components/OwnerMessageView?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Squadmate",
+      "url": "http://127.0.0.1:5187/components/Squadmate?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "PageHeader",
+      "url": "http://127.0.0.1:5187/components/PageHeader?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Sidebar",
+      "url": "http://127.0.0.1:5187/components/Sidebar?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "ThemeToggle",
+      "url": "http://127.0.0.1:5187/components/ThemeToggle?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Toolbar",
+      "url": "http://127.0.0.1:5187/components/Toolbar?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "CommandPalette",
+      "url": "http://127.0.0.1:5187/components/CommandPalette?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Node",
+      "url": "http://127.0.0.1:5187/components/Node?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Canvas",
+      "url": "http://127.0.0.1:5187/components/Canvas?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Palette",
+      "url": "http://127.0.0.1:5187/components/Palette?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "Inspector",
+      "url": "http://127.0.0.1:5187/components/Inspector?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "MiniMap",
+      "url": "http://127.0.0.1:5187/components/MiniMap?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "en",
+      "theme": "dark",
+      "name": "WorkflowCard",
+      "url": "http://127.0.0.1:5187/components/WorkflowCard?locale=en&dir=ltr&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "footer credits navigation",
+      "locale": "en",
+      "theme": "dark",
+      "url": "http://127.0.0.1:5187/?locale=en&dir=ltr&theme=dark#credits",
+      "result": "pass"
+    },
+    {
+      "scenario": "layout and accessibility",
+      "locale": "ar",
+      "theme": "light",
+      "width": 1440,
+      "cards": 36,
+      "overflow": {
+        "viewport": 1440,
+        "content": 1440
+      },
+      "axeViolations": 0
+    },
+    {
+      "scenario": "layout and accessibility",
+      "locale": "ar",
+      "theme": "light",
+      "width": 390,
+      "cards": 36,
+      "overflow": {
+        "viewport": 390,
+        "content": 390
+      },
+      "axeViolations": 0
+    },
+    {
+      "scenario": "empty result and mixed case whitespace recovery",
+      "locale": "ar",
+      "theme": "light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Button",
+      "url": "http://127.0.0.1:5187/components/Button?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Menu",
+      "url": "http://127.0.0.1:5187/components/Menu?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Tooltip",
+      "url": "http://127.0.0.1:5187/components/Tooltip?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Chip",
+      "url": "http://127.0.0.1:5187/components/Chip?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "SegmentedControl",
+      "url": "http://127.0.0.1:5187/components/SegmentedControl?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Input",
+      "url": "http://127.0.0.1:5187/components/Input?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Field",
+      "url": "http://127.0.0.1:5187/components/Field?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "DateRangePicker",
+      "url": "http://127.0.0.1:5187/components/DateRangePicker?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Switch",
+      "url": "http://127.0.0.1:5187/components/Switch?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Form",
+      "url": "http://127.0.0.1:5187/components/Form?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Badge",
+      "url": "http://127.0.0.1:5187/components/Badge?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Dialog",
+      "url": "http://127.0.0.1:5187/components/Dialog?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "EmptyState",
+      "url": "http://127.0.0.1:5187/components/EmptyState?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "StatTile",
+      "url": "http://127.0.0.1:5187/components/StatTile?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "BarChart",
+      "url": "http://127.0.0.1:5187/components/BarChart?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Bars",
+      "url": "http://127.0.0.1:5187/components/Bars?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Distribution",
+      "url": "http://127.0.0.1:5187/components/Distribution?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "DataTable",
+      "url": "http://127.0.0.1:5187/components/DataTable?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Card",
+      "url": "http://127.0.0.1:5187/components/Card?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Chat",
+      "url": "http://127.0.0.1:5187/components/Chat?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "ChatReply",
+      "url": "http://127.0.0.1:5187/components/ChatReply?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "ChatLauncher",
+      "url": "http://127.0.0.1:5187/components/ChatLauncher?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "ApprovalCard",
+      "url": "http://127.0.0.1:5187/components/ApprovalCard?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "OwnerMessageView",
+      "url": "http://127.0.0.1:5187/components/OwnerMessageView?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Squadmate",
+      "url": "http://127.0.0.1:5187/components/Squadmate?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "PageHeader",
+      "url": "http://127.0.0.1:5187/components/PageHeader?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Sidebar",
+      "url": "http://127.0.0.1:5187/components/Sidebar?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "ThemeToggle",
+      "url": "http://127.0.0.1:5187/components/ThemeToggle?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Toolbar",
+      "url": "http://127.0.0.1:5187/components/Toolbar?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "CommandPalette",
+      "url": "http://127.0.0.1:5187/components/CommandPalette?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Node",
+      "url": "http://127.0.0.1:5187/components/Node?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Canvas",
+      "url": "http://127.0.0.1:5187/components/Canvas?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Palette",
+      "url": "http://127.0.0.1:5187/components/Palette?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "Inspector",
+      "url": "http://127.0.0.1:5187/components/Inspector?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "MiniMap",
+      "url": "http://127.0.0.1:5187/components/MiniMap?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "light",
+      "name": "WorkflowCard",
+      "url": "http://127.0.0.1:5187/components/WorkflowCard?locale=ar&dir=rtl&theme=light",
+      "result": "pass"
+    },
+    {
+      "scenario": "footer credits navigation",
+      "locale": "ar",
+      "theme": "light",
+      "url": "http://127.0.0.1:5187/?locale=ar&dir=rtl&theme=light#credits",
+      "result": "pass"
+    },
+    {
+      "scenario": "layout and accessibility",
+      "locale": "ar",
+      "theme": "dark",
+      "width": 1440,
+      "cards": 36,
+      "overflow": {
+        "viewport": 1440,
+        "content": 1440
+      },
+      "axeViolations": 0
+    },
+    {
+      "scenario": "layout and accessibility",
+      "locale": "ar",
+      "theme": "dark",
+      "width": 390,
+      "cards": 36,
+      "overflow": {
+        "viewport": 390,
+        "content": 390
+      },
+      "axeViolations": 0
+    },
+    {
+      "scenario": "empty result and mixed case whitespace recovery",
+      "locale": "ar",
+      "theme": "dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Button",
+      "url": "http://127.0.0.1:5187/components/Button?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Menu",
+      "url": "http://127.0.0.1:5187/components/Menu?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Tooltip",
+      "url": "http://127.0.0.1:5187/components/Tooltip?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Chip",
+      "url": "http://127.0.0.1:5187/components/Chip?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "SegmentedControl",
+      "url": "http://127.0.0.1:5187/components/SegmentedControl?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Input",
+      "url": "http://127.0.0.1:5187/components/Input?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Field",
+      "url": "http://127.0.0.1:5187/components/Field?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "DateRangePicker",
+      "url": "http://127.0.0.1:5187/components/DateRangePicker?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Switch",
+      "url": "http://127.0.0.1:5187/components/Switch?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Form",
+      "url": "http://127.0.0.1:5187/components/Form?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Badge",
+      "url": "http://127.0.0.1:5187/components/Badge?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Dialog",
+      "url": "http://127.0.0.1:5187/components/Dialog?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "EmptyState",
+      "url": "http://127.0.0.1:5187/components/EmptyState?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "StatTile",
+      "url": "http://127.0.0.1:5187/components/StatTile?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "BarChart",
+      "url": "http://127.0.0.1:5187/components/BarChart?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Bars",
+      "url": "http://127.0.0.1:5187/components/Bars?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Distribution",
+      "url": "http://127.0.0.1:5187/components/Distribution?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "DataTable",
+      "url": "http://127.0.0.1:5187/components/DataTable?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Card",
+      "url": "http://127.0.0.1:5187/components/Card?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Chat",
+      "url": "http://127.0.0.1:5187/components/Chat?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "ChatReply",
+      "url": "http://127.0.0.1:5187/components/ChatReply?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "ChatLauncher",
+      "url": "http://127.0.0.1:5187/components/ChatLauncher?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "ApprovalCard",
+      "url": "http://127.0.0.1:5187/components/ApprovalCard?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "OwnerMessageView",
+      "url": "http://127.0.0.1:5187/components/OwnerMessageView?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Squadmate",
+      "url": "http://127.0.0.1:5187/components/Squadmate?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "PageHeader",
+      "url": "http://127.0.0.1:5187/components/PageHeader?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Sidebar",
+      "url": "http://127.0.0.1:5187/components/Sidebar?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "ThemeToggle",
+      "url": "http://127.0.0.1:5187/components/ThemeToggle?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Toolbar",
+      "url": "http://127.0.0.1:5187/components/Toolbar?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "CommandPalette",
+      "url": "http://127.0.0.1:5187/components/CommandPalette?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Node",
+      "url": "http://127.0.0.1:5187/components/Node?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Canvas",
+      "url": "http://127.0.0.1:5187/components/Canvas?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Palette",
+      "url": "http://127.0.0.1:5187/components/Palette?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "Inspector",
+      "url": "http://127.0.0.1:5187/components/Inspector?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "MiniMap",
+      "url": "http://127.0.0.1:5187/components/MiniMap?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "card navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "name": "WorkflowCard",
+      "url": "http://127.0.0.1:5187/components/WorkflowCard?locale=ar&dir=rtl&theme=dark",
+      "result": "pass"
+    },
+    {
+      "scenario": "footer credits navigation",
+      "locale": "ar",
+      "theme": "dark",
+      "url": "http://127.0.0.1:5187/?locale=ar&dir=rtl&theme=dark#credits",
+      "result": "pass"
+    }
+  ],
+  "errors": []
+}

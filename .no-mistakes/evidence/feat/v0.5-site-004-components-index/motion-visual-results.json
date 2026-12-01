@@ -1,0 +1,69 @@
+{
+  "result": "pass",
+  "records": [
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "recipes": 9,
+      "axeViolations": [],
+      "overflow": false
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "recipes": 9,
+      "axeViolations": [],
+      "overflow": false
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "recipes": 9,
+      "axeViolations": [],
+      "overflow": false
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "recipes": 9,
+      "axeViolations": [],
+      "overflow": false
+    },
+    {
+      "locale": "ar",
+      "theme": "light",
+      "width": 1440,
+      "recipes": 9,
+      "axeViolations": [],
+      "overflow": false
+    },
+    {
+      "locale": "ar",
+      "theme": "light",
+      "width": 390,
+      "recipes": 9,
+      "axeViolations": [],
+      "overflow": false
+    },
+    {
+      "locale": "ar",
+      "theme": "dark",
+      "width": 1440,
+      "recipes": 9,
+      "axeViolations": [],
+      "overflow": false
+    },
+    {
+      "locale": "ar",
+      "theme": "dark",
+      "width": 390,
+      "recipes": 9,
+      "axeViolations": [],
+      "overflow": false
+    }
+  ]
+}

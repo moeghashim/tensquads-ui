@@ -1,0 +1,584 @@
+{
+  "config": {
+    "argv": [
+      "~/.local/share/mise/installs/node/26.13.1/bin/node",
+      "{run-worktree}/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      ".local-components.config.ts"
+    ],
+    "configFile": "{run-worktree}/.local-components.config.ts",
+    "rootDir": "{run-worktree}/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "~/.no-mistakes/evidence/01M8RG77NMF02R2RGXCB7GWZN9/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "preview.spec.ts",
+          ".local-components.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "~/.no-mistakes/evidence/01M8RG77NMF02R2RGXCB7GWZN9/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "snapshotDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "preview.spec.ts",
+          ".local-components.spec.ts"
+        ],
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5197",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "locale": "en-US",
+          "colorScheme": "light",
+          "launchOptions": {
+            "args": [
+              "--disable-lcd-text",
+              "--font-render-hinting=none"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "~/.no-mistakes/evidence/01M8RG77NMF02R2RGXCB7GWZN9/components-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run build:preview && npm --prefix apps/preview run preview",
+      "url": "http://127.0.0.1:5197",
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": ".local-components.spec.ts",
+      "file": ".local-components.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "index evidence responsive accessibility en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6106,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T10:13:08.984Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "214789d9f6b11bc15828-04a1a4816fcb7837f050",
+          "file": ".local-components.spec.ts",
+          "line": 7,
+          "column": 2
+        },
+        {
+          "title": "index evidence responsive accessibility en dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4696,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T10:13:15.270Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "214789d9f6b11bc15828-aea3c99e919ee5700b4c",
+          "file": ".local-components.spec.ts",
+          "line": 7,
+          "column": 2
+        },
+        {
+          "title": "index evidence responsive accessibility ar light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7062,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('status')\nExpected: \u001b[32m\"لا توجد مكونات تطابق بحث\u001b[7mك\u001b[27m.\"\u001b[39m\nReceived: \u001b[31m\"لا توجد مكو\u001b[7mّ\u001b[27mنات تطابق \u001b[7mال\u001b[27mبحث.\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\u001b[2m    14 × locator resolved to <p role=\"status\" class=\"idx-empty\">لا توجد مكوّنات تطابق البحث.</p>\u001b[22m\n\u001b[2m       - unexpected value \"لا توجد مكوّنات تطابق البحث.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('status')\nExpected: \u001b[32m\"لا توجد مكونات تطابق بحث\u001b[7mك\u001b[27m.\"\u001b[39m\nReceived: \u001b[31m\"لا توجد مكو\u001b[7mّ\u001b[27mنات تطابق \u001b[7mال\u001b[27mبحث.\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\u001b[2m    14 × locator resolved to <p role=\"status\" class=\"idx-empty\">لا توجد مكوّنات تطابق البحث.</p>\u001b[22m\n\u001b[2m       - unexpected value \"لا توجد مكوّنات تطابق البحث.\"\u001b[22m\n\n    at {run-worktree}/e2e/.local-components.spec.ts:24:43",
+                    "location": {
+                      "file": "{run-worktree}/e2e/.local-components.spec.ts",
+                      "column": 43,
+                      "line": 24
+                    },
+                    "snippet": "  22 |    await tabs.last().click(); await expect(page.locator('.component-card')).toHaveCount(6);\n  23 |    await page.getByRole('searchbox').fill('zz-no-component-004');\n> 24 |    await expect(page.getByRole('status')).toHaveText(locale==='ar'?/[\\u0600-\\u06ff]/:'No components match your search.');\n     |                                           ^\n  25 |    await expect(page.locator('.component-card')).toHaveCount(0);\n  26 |    await page.getByRole('searchbox').clear(); await expect(page.locator('.component-card')).toHaveCount(6);\n  27 |    await tabs.first().click(); await expect(page.locator('.component-card')).toHaveCount(36);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/.local-components.spec.ts",
+                        "column": 43,
+                        "line": 24
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('status')\nExpected: \u001b[32m\"لا توجد مكونات تطابق بحث\u001b[7mك\u001b[27m.\"\u001b[39m\nReceived: \u001b[31m\"لا توجد مكو\u001b[7mّ\u001b[27mنات تطابق \u001b[7mال\u001b[27mبحث.\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\u001b[2m    14 × locator resolved to <p role=\"status\" class=\"idx-empty\">لا توجد مكوّنات تطابق البحث.</p>\u001b[22m\n\u001b[2m       - unexpected value \"لا توجد مكوّنات تطابق البحث.\"\u001b[22m\n\n\n  22 |    await tabs.last().click(); await expect(page.locator('.component-card')).toHaveCount(6);\n  23 |    await page.getByRole('searchbox').fill('zz-no-component-004');\n> 24 |    await expect(page.getByRole('status')).toHaveText(locale==='ar'?/[\\u0600-\\u06ff]/:'No components match your search.');\n     |                                           ^\n  25 |    await expect(page.locator('.component-card')).toHaveCount(0);\n  26 |    await page.getByRole('searchbox').clear(); await expect(page.locator('.component-card')).toHaveCount(6);\n  27 |    await tabs.first().click(); await expect(page.locator('.component-card')).toHaveCount(36);\n    at {run-worktree}/e2e/.local-components.spec.ts:24:43"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T10:13:19.973Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M8RG77NMF02R2RGXCB7GWZN9/playwright/.local-components-index-ev-9acdd-sive-accessibility-ar-light/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/.local-components.spec.ts",
+                    "column": 43,
+                    "line": 24
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "214789d9f6b11bc15828-883edee3a2e485e9abfb",
+          "file": ".local-components.spec.ts",
+          "line": 7,
+          "column": 2
+        },
+        {
+          "title": "index evidence responsive accessibility ar dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7046,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('status')\nExpected: \u001b[32m\"لا توجد مكونات تطابق بحث\u001b[7mك\u001b[27m.\"\u001b[39m\nReceived: \u001b[31m\"لا توجد مكو\u001b[7mّ\u001b[27mنات تطابق \u001b[7mال\u001b[27mبحث.\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\u001b[2m    14 × locator resolved to <p role=\"status\" class=\"idx-empty\">لا توجد مكوّنات تطابق البحث.</p>\u001b[22m\n\u001b[2m       - unexpected value \"لا توجد مكوّنات تطابق البحث.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('status')\nExpected: \u001b[32m\"لا توجد مكونات تطابق بحث\u001b[7mك\u001b[27m.\"\u001b[39m\nReceived: \u001b[31m\"لا توجد مكو\u001b[7mّ\u001b[27mنات تطابق \u001b[7mال\u001b[27mبحث.\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\u001b[2m    14 × locator resolved to <p role=\"status\" class=\"idx-empty\">لا توجد مكوّنات تطابق البحث.</p>\u001b[22m\n\u001b[2m       - unexpected value \"لا توجد مكوّنات تطابق البحث.\"\u001b[22m\n\n    at {run-worktree}/e2e/.local-components.spec.ts:24:43",
+                    "location": {
+                      "file": "{run-worktree}/e2e/.local-components.spec.ts",
+                      "column": 43,
+                      "line": 24
+                    },
+                    "snippet": "  22 |    await tabs.last().click(); await expect(page.locator('.component-card')).toHaveCount(6);\n  23 |    await page.getByRole('searchbox').fill('zz-no-component-004');\n> 24 |    await expect(page.getByRole('status')).toHaveText(locale==='ar'?/[\\u0600-\\u06ff]/:'No components match your search.');\n     |                                           ^\n  25 |    await expect(page.locator('.component-card')).toHaveCount(0);\n  26 |    await page.getByRole('searchbox').clear(); await expect(page.locator('.component-card')).toHaveCount(6);\n  27 |    await tabs.first().click(); await expect(page.locator('.component-card')).toHaveCount(36);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/.local-components.spec.ts",
+                        "column": 43,
+                        "line": 24
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('status')\nExpected: \u001b[32m\"لا توجد مكونات تطابق بحث\u001b[7mك\u001b[27m.\"\u001b[39m\nReceived: \u001b[31m\"لا توجد مكو\u001b[7mّ\u001b[27mنات تطابق \u001b[7mال\u001b[27mبحث.\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\u001b[2m    14 × locator resolved to <p role=\"status\" class=\"idx-empty\">لا توجد مكوّنات تطابق البحث.</p>\u001b[22m\n\u001b[2m       - unexpected value \"لا توجد مكوّنات تطابق البحث.\"\u001b[22m\n\n\n  22 |    await tabs.last().click(); await expect(page.locator('.component-card')).toHaveCount(6);\n  23 |    await page.getByRole('searchbox').fill('zz-no-component-004');\n> 24 |    await expect(page.getByRole('status')).toHaveText(locale==='ar'?/[\\u0600-\\u06ff]/:'No components match your search.');\n     |                                           ^\n  25 |    await expect(page.locator('.component-card')).toHaveCount(0);\n  26 |    await page.getByRole('searchbox').clear(); await expect(page.locator('.component-card')).toHaveCount(6);\n  27 |    await tabs.first().click(); await expect(page.locator('.component-card')).toHaveCount(36);\n    at {run-worktree}/e2e/.local-components.spec.ts:24:43"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T10:13:27.262Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M8RG77NMF02R2RGXCB7GWZN9/playwright/.local-components-index-ev-8b5cd-nsive-accessibility-ar-dark/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/.local-components.spec.ts",
+                    "column": 43,
+                    "line": 24
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "214789d9f6b11bc15828-0f0931a8c30fba60288c",
+          "file": ".local-components.spec.ts",
+          "line": 7,
+          "column": 2
+        },
+        {
+          "title": "index evidence inventory links navigate to real docs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2906,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T10:13:34.588Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "214789d9f6b11bc15828-4e8b3272b017d00401c8",
+          "file": ".local-components.spec.ts",
+          "line": 32,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "preview.spec.ts",
+      "file": "preview.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "catalog filters and links without interactive specimens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 694,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T10:13:37.571Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f7191c1356a09079afd8-6b9fb97d0a6e281712b4",
+          "file": "preview.spec.ts",
+          "line": 210,
+          "column": 1
+        },
+        {
+          "title": "catalog group tabs switch groups by click and keyboard in en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2970,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T10:13:38.271Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f7191c1356a09079afd8-4e6888a1cfac2b4a983a",
+          "file": "preview.spec.ts",
+          "line": 237,
+          "column": 2
+        },
+        {
+          "title": "catalog group tabs switch groups by click and keyboard in en dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2953,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T10:13:41.249Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f7191c1356a09079afd8-aa4b79e66de0ae9e8946",
+          "file": "preview.spec.ts",
+          "line": 237,
+          "column": 2
+        },
+        {
+          "title": "catalog group tabs switch groups by click and keyboard in ar light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2893,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T10:13:44.212Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f7191c1356a09079afd8-0faed6e3d19e9bb2ae59",
+          "file": "preview.spec.ts",
+          "line": 237,
+          "column": 2
+        },
+        {
+          "title": "catalog group tabs switch groups by click and keyboard in ar dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2818,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T10:13:47.111Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f7191c1356a09079afd8-14f0aecb66e8bce7a858",
+          "file": "preview.spec.ts",
+          "line": 237,
+          "column": 2
+        },
+        {
+          "title": "catalog stages fit the full specimen at mobile and desktop widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 780,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T10:13:49.936Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f7191c1356a09079afd8-8f9f451237fb83912abd",
+          "file": "preview.spec.ts",
+          "line": 320,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-01T10:13:03.156Z",
+    "duration": 47605.85,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

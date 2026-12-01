@@ -1,0 +1,87 @@
+[WebServer] (node:54466) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Running 11 tests using 1 worker
+
+(node:54868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 e2e/.local-components.spec.ts:7:2 › index evidence responsive accessibility en light (6.1s)
+  ✓   2 e2e/.local-components.spec.ts:7:2 › index evidence responsive accessibility en dark (4.7s)
+  ✘   3 e2e/.local-components.spec.ts:7:2 › index evidence responsive accessibility ar light (7.1s)
+(node:68053) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   4 e2e/.local-components.spec.ts:7:2 › index evidence responsive accessibility ar dark (7.0s)
+(node:68202) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   5 e2e/.local-components.spec.ts:32:1 › index evidence inventory links navigate to real docs (2.9s)
+  ✓   6 e2e/preview.spec.ts:210:1 › catalog filters and links without interactive specimens (694ms)
+  ✓   7 e2e/preview.spec.ts:237:2 › catalog group tabs switch groups by click and keyboard in en light (3.0s)
+  ✓   8 e2e/preview.spec.ts:237:2 › catalog group tabs switch groups by click and keyboard in en dark (3.0s)
+  ✓   9 e2e/preview.spec.ts:237:2 › catalog group tabs switch groups by click and keyboard in ar light (2.9s)
+  ✓  10 e2e/preview.spec.ts:237:2 › catalog group tabs switch groups by click and keyboard in ar dark (2.8s)
+  ✓  11 e2e/preview.spec.ts:320:1 › catalog stages fit the full specimen at mobile and desktop widths (780ms)
+
+
+  1) e2e/.local-components.spec.ts:7:2 › index evidence responsive accessibility ar light ──────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('status')
+    Expected: "لا توجد مكونات تطابق بحثك."
+    Received: "لا توجد مكوّنات تطابق البحث."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('status') with timeout 5000ms
+      - waiting for getByRole('status')
+        14 × locator resolved to <p role="status" class="idx-empty">لا توجد مكوّنات تطابق البحث.</p>
+           - unexpected value "لا توجد مكوّنات تطابق البحث."
+
+
+      22 |    await tabs.last().click(); await expect(page.locator('.component-card')).toHaveCount(6);
+      23 |    await page.getByRole('searchbox').fill('zz-no-component-004');
+    > 24 |    await expect(page.getByRole('status')).toHaveText(locale==='ar'?/[\u0600-\u06ff]/:'No components match your search.');
+         |                                           ^
+      25 |    await expect(page.locator('.component-card')).toHaveCount(0);
+      26 |    await page.getByRole('searchbox').clear(); await expect(page.locator('.component-card')).toHaveCount(6);
+      27 |    await tabs.first().click(); await expect(page.locator('.component-card')).toHaveCount(36);
+        at {run-worktree}/e2e/.local-components.spec.ts:24:43
+
+    Error Context: ../../../evidence/01M8RG77NMF02R2RGXCB7GWZN9/playwright/.local-components-index-ev-9acdd-sive-accessibility-ar-light/error-context.md
+
+  2) e2e/.local-components.spec.ts:7:2 › index evidence responsive accessibility ar dark ───────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('status')
+    Expected: "لا توجد مكونات تطابق بحثك."
+    Received: "لا توجد مكوّنات تطابق البحث."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('status') with timeout 5000ms
+      - waiting for getByRole('status')
+        14 × locator resolved to <p role="status" class="idx-empty">لا توجد مكوّنات تطابق البحث.</p>
+           - unexpected value "لا توجد مكوّنات تطابق البحث."
+
+
+      22 |    await tabs.last().click(); await expect(page.locator('.component-card')).toHaveCount(6);
+      23 |    await page.getByRole('searchbox').fill('zz-no-component-004');
+    > 24 |    await expect(page.getByRole('status')).toHaveText(locale==='ar'?/[\u0600-\u06ff]/:'No components match your search.');
+         |                                           ^
+      25 |    await expect(page.locator('.component-card')).toHaveCount(0);
+      26 |    await page.getByRole('searchbox').clear(); await expect(page.locator('.component-card')).toHaveCount(6);
+      27 |    await tabs.first().click(); await expect(page.locator('.component-card')).toHaveCount(36);
+        at {run-worktree}/e2e/.local-components.spec.ts:24:43
+
+    Error Context: ../../../evidence/01M8RG77NMF02R2RGXCB7GWZN9/playwright/.local-components-index-ev-8b5cd-nsive-accessibility-ar-dark/error-context.md
+
+  2 failed
+    e2e/.local-components.spec.ts:7:2 › index evidence responsive accessibility ar light ───────────
+    e2e/.local-components.spec.ts:7:2 › index evidence responsive accessibility ar dark ────────────
+  9 passed (47.6s)
