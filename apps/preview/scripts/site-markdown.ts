@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import tokens from "../../../design/tokens.json";
 import { squadmateCharacterName } from "../../../packages/ui/src/react/Squadmate/Squadmate";
 import { AgentSlugSchema } from "../../../packages/ui/src/schemas";
 import { builderCopy } from "../src/components/nodes/copy";
@@ -159,8 +160,8 @@ function routePages(locale: Locale): RoutePages {
 					heading(2, home.statsHeading),
 					[
 						`- **${formatNumber(totalComponents, locale)}** — ${home.stats.components}`,
-						`- **${formatNumber(2, locale)}** — ${home.stats.languages}`,
-						`- **${formatNumber(2, locale)}** — ${home.stats.themes}`,
+						`- **${formatNumber(Object.keys(siteCopy).length, locale)}** — ${home.stats.languages}`,
+						`- **${formatNumber(tokens.color.themes.length, locale)}** — ${home.stats.themes}`,
 						`- **${formatNumber(openUICount, locale)}** — ${home.stats.openui}`,
 					].join("\n"),
 					heading(2, home.browseTitle),

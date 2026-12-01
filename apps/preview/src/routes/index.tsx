@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { Button } from "@tensquads/ui/react";
+import tokens from "../../../../design/tokens.json";
 import pkg from "../../../../package.json";
 import { catalogGroups, openUIComponents } from "../catalog";
 import { HomeBrowse } from "../components/home-browse";
@@ -26,8 +27,8 @@ function HomePage() {
 
 	const stats = [
 		{ id: "components", value: formatNumber(totalComponents, locale), label: home.stats.components },
-		{ id: "languages", value: formatNumber(2, locale), label: home.stats.languages },
-		{ id: "themes", value: formatNumber(2, locale), label: home.stats.themes },
+		{ id: "languages", value: formatNumber(Object.keys(siteCopy).length, locale), label: home.stats.languages },
+		{ id: "themes", value: formatNumber(tokens.color.themes.length, locale), label: home.stats.themes },
 		{ id: "openui", value: formatNumber(openUICount, locale), label: home.stats.openui },
 	];
 
