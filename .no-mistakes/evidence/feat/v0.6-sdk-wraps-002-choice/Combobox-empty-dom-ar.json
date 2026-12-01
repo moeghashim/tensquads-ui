@@ -1,0 +1,14 @@
+[
+  {
+    "html": "<div data-slot=\"combobox-item\" role=\"option\" id=\"ui-sdk-_r_0_-option-Alpha\" aria-selected=\"false\" hidden=\"\">Alpha</div>",
+    "display": "none"
+  },
+  {
+    "html": "<div data-slot=\"combobox-item\" role=\"option\" id=\"ui-sdk-_r_0_-option-Alpine\" aria-selected=\"false\" hidden=\"\">Alpine</div>",
+    "display": "none"
+  },
+  {
+    "html": "<div data-slot=\"combobox-item\" role=\"option\" id=\"ui-sdk-_r_0_-option-Beta\" aria-selected=\"false\" hidden=\"\">Beta</div>",
+    "display": "none"
+  }
+]

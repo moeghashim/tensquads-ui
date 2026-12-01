@@ -1,0 +1,16 @@
+[
+  {
+    "control": "Combobox",
+    "locale": "ar",
+    "reducedMotion": true,
+    "empty": "لا توجد نتائج.",
+    "countAnnouncement": "عدد النتائج: ٢"
+  },
+  {
+    "control": "Autocomplete",
+    "locale": "ar",
+    "reducedMotion": true,
+    "empty": "لا توجد نتائج.",
+    "countAnnouncement": "عدد النتائج: ٣"
+  }
+]

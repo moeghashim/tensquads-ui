@@ -1,0 +1,50 @@
+{
+  "type": "Save",
+  "params": {},
+  "humanFriendlyMessage": "Save",
+  "formState": {
+    "Test": {
+      "Notify": {
+        "value": false,
+        "componentType": "Checkbox"
+      },
+      "Channel": {
+        "value": "Pickup",
+        "componentType": "Radio"
+      },
+      "Owner": {
+        "value": "Petra",
+        "componentType": "Select"
+      },
+      "City": {
+        "value": "Riyadh",
+        "componentType": "Combobox"
+      },
+      "Product": {
+        "value": "Custom fabric",
+        "componentType": "Autocomplete"
+      },
+      "Amount": {
+        "value": "0.4",
+        "componentType": "Slider"
+      },
+      "Score": {
+        "value": "2",
+        "componentType": "Rating"
+      },
+      "Average": {
+        "value": "2.5",
+        "componentType": "Rating"
+      },
+      "Empty select": {
+        "value": "",
+        "componentType": "Select"
+      },
+      "Empty combo": {
+        "value": "",
+        "componentType": "Combobox"
+      }
+    }
+  },
+  "formName": "Test"
+}

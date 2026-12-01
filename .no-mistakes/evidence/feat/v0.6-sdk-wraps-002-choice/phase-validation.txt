@@ -1,0 +1,5 @@
+Targeted production preview build and e2e/choice.spec.ts: exit 0; 32 browser tests passed across en/ar, light/dark, keyboard, accessibility and mobile overflow.
+Disposable actual React/OpenUI consumer: node .test-phase/drive.mjs, final exit 0; defaults and edited payloads verified in en/ar, 13 invalid defaults omitted from form state, localized empty/count announcements verified, streaming controls disabled.
+Production preview manual supplement: node .test-phase/preview.mjs, final exit 0; seven disabled controls resist attempted events; unavailable radio skipped; read-only 4.5/5 rating named in Arabic; Arabic preview and streamed search announce empty/count results; reduced-motion Select has no transform and returns focus on Escape.
+Initial harness expectation and selector issues corrected; port 5187 collision resolved by running this worktree at 52987.
+Configured npm ci && npm run verify previously reported exit 1 by the outer executor; deliberately not rerun here because full-suite and static checks are outside this phase.

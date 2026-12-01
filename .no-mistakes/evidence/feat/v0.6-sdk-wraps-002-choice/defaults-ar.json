@@ -1,0 +1,50 @@
+{
+  "type": "Save",
+  "params": {},
+  "humanFriendlyMessage": "Save",
+  "formState": {
+    "Test": {
+      "Notify": {
+        "value": true,
+        "componentType": "Checkbox"
+      },
+      "Channel": {
+        "value": "Courier",
+        "componentType": "Radio"
+      },
+      "Owner": {
+        "value": "Pisa",
+        "componentType": "Select"
+      },
+      "City": {
+        "value": "Jeddah",
+        "componentType": "Combobox"
+      },
+      "Product": {
+        "value": "Linen",
+        "componentType": "Autocomplete"
+      },
+      "Amount": {
+        "value": "0.3",
+        "componentType": "Slider"
+      },
+      "Score": {
+        "value": "3",
+        "componentType": "Rating"
+      },
+      "Average": {
+        "value": "2.5",
+        "componentType": "Rating"
+      },
+      "Empty select": {
+        "value": "",
+        "componentType": "Select"
+      },
+      "Empty combo": {
+        "value": "",
+        "componentType": "Combobox"
+      }
+    }
+  },
+  "formName": "Test"
+}

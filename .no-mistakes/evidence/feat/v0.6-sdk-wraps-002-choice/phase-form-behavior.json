@@ -1,0 +1,291 @@
+[
+  {
+    "scenario": "OpenUI defaults and edits",
+    "locale": "en",
+    "initial": {
+      "Notify": {
+        "value": true,
+        "componentType": "Checkbox"
+      },
+      "Channel": {
+        "value": "Courier",
+        "componentType": "Radio"
+      },
+      "Owner": {
+        "value": "Pisa",
+        "componentType": "Select"
+      },
+      "City": {
+        "value": "Jeddah",
+        "componentType": "Combobox"
+      },
+      "Product": {
+        "value": "Alpha",
+        "componentType": "Autocomplete"
+      },
+      "Amount": {
+        "value": "0.3",
+        "componentType": "Slider"
+      },
+      "Default": {
+        "value": "50",
+        "componentType": "Slider"
+      },
+      "Score": {
+        "value": "3",
+        "componentType": "Rating"
+      },
+      "Average": {
+        "value": "2.5",
+        "componentType": "Rating"
+      },
+      "Empty select": {
+        "value": "",
+        "componentType": "Select"
+      },
+      "Empty combo": {
+        "value": "",
+        "componentType": "Combobox"
+      }
+    },
+    "edited": {
+      "Notify": {
+        "value": false,
+        "componentType": "Checkbox"
+      },
+      "Channel": {
+        "value": "Pickup",
+        "componentType": "Radio"
+      },
+      "Owner": {
+        "value": "Petra",
+        "componentType": "Select"
+      },
+      "City": {
+        "value": "Riyadh",
+        "componentType": "Combobox"
+      },
+      "Product": {
+        "value": "Custom SKU",
+        "componentType": "Autocomplete"
+      },
+      "Amount": {
+        "value": "0.4",
+        "componentType": "Slider"
+      },
+      "Default": {
+        "value": "50",
+        "componentType": "Slider"
+      },
+      "Score": {
+        "value": "1",
+        "componentType": "Rating"
+      },
+      "Average": {
+        "value": "2.5",
+        "componentType": "Rating"
+      },
+      "Empty select": {
+        "value": "",
+        "componentType": "Select"
+      },
+      "Empty combo": {
+        "value": "",
+        "componentType": "Combobox"
+      }
+    }
+  },
+  {
+    "scenario": "OpenUI defaults and edits",
+    "locale": "ar",
+    "initial": {
+      "Notify": {
+        "value": true,
+        "componentType": "Checkbox"
+      },
+      "Channel": {
+        "value": "Courier",
+        "componentType": "Radio"
+      },
+      "Owner": {
+        "value": "Pisa",
+        "componentType": "Select"
+      },
+      "City": {
+        "value": "Jeddah",
+        "componentType": "Combobox"
+      },
+      "Product": {
+        "value": "Alpha",
+        "componentType": "Autocomplete"
+      },
+      "Amount": {
+        "value": "0.3",
+        "componentType": "Slider"
+      },
+      "Default": {
+        "value": "50",
+        "componentType": "Slider"
+      },
+      "Score": {
+        "value": "3",
+        "componentType": "Rating"
+      },
+      "Average": {
+        "value": "2.5",
+        "componentType": "Rating"
+      },
+      "Empty select": {
+        "value": "",
+        "componentType": "Select"
+      },
+      "Empty combo": {
+        "value": "",
+        "componentType": "Combobox"
+      }
+    },
+    "edited": {
+      "Notify": {
+        "value": false,
+        "componentType": "Checkbox"
+      },
+      "Channel": {
+        "value": "Pickup",
+        "componentType": "Radio"
+      },
+      "Owner": {
+        "value": "Petra",
+        "componentType": "Select"
+      },
+      "City": {
+        "value": "Riyadh",
+        "componentType": "Combobox"
+      },
+      "Product": {
+        "value": "Custom SKU",
+        "componentType": "Autocomplete"
+      },
+      "Amount": {
+        "value": "0.4",
+        "componentType": "Slider"
+      },
+      "Default": {
+        "value": "50",
+        "componentType": "Slider"
+      },
+      "Score": {
+        "value": "1",
+        "componentType": "Rating"
+      },
+      "Average": {
+        "value": "2.5",
+        "componentType": "Rating"
+      },
+      "Empty select": {
+        "value": "",
+        "componentType": "Select"
+      },
+      "Empty combo": {
+        "value": "",
+        "componentType": "Combobox"
+      }
+    }
+  },
+  {
+    "scenario": "Reject invalid default",
+    "control": "Radio(\"Choice\", [\"Courier\", \"Pickup\"], \"Express\")",
+    "submitted": {}
+  },
+  {
+    "scenario": "Reject invalid default",
+    "control": "Radio(\"Choice\", [\"Courier\", \"Courier\"])",
+    "submitted": {}
+  },
+  {
+    "scenario": "Reject invalid default",
+    "control": "Select(\"Choice\", [\"Courier\", \"Pickup\"], \"Express\")",
+    "submitted": {}
+  },
+  {
+    "scenario": "Reject invalid default",
+    "control": "Select(\"Choice\", [\"Courier\", \"Courier\"])",
+    "submitted": {}
+  },
+  {
+    "scenario": "Reject invalid default",
+    "control": "Combobox(\"Choice\", [\"Courier\", \"Pickup\"], \"Express\")",
+    "submitted": {}
+  },
+  {
+    "scenario": "Reject invalid default",
+    "control": "Combobox(\"Choice\", [\"Courier\", \"Courier\"])",
+    "submitted": {}
+  },
+  {
+    "scenario": "Reject invalid default",
+    "control": "Slider(\"Choice\", 11, 0, 10, 1)",
+    "submitted": {}
+  },
+  {
+    "scenario": "Reject invalid default",
+    "control": "Slider(\"Choice\", -1, 0, 10, 1)",
+    "submitted": {}
+  },
+  {
+    "scenario": "Reject invalid default",
+    "control": "Slider(\"Choice\", 5, 10, 0, 1)",
+    "submitted": {}
+  },
+  {
+    "scenario": "Reject invalid default",
+    "control": "Slider(\"Choice\", 5, 0, 10, 2)",
+    "submitted": {}
+  },
+  {
+    "scenario": "Reject invalid default",
+    "control": "Slider(\"Choice\", 5, 0, 10, 0)",
+    "submitted": {}
+  },
+  {
+    "scenario": "Reject invalid default",
+    "control": "Rating(\"Choice\", 4, 3)",
+    "submitted": {}
+  },
+  {
+    "scenario": "Reject invalid default",
+    "control": "Rating(\"Choice\", 2.5, 5)",
+    "submitted": {}
+  },
+  {
+    "scenario": "Localized streamed search",
+    "component": "Combobox",
+    "locale": "en",
+    "empty": "No results",
+    "count": "2 results"
+  },
+  {
+    "scenario": "Localized streamed search",
+    "component": "Autocomplete",
+    "locale": "en",
+    "empty": "No results",
+    "count": "2 results"
+  },
+  {
+    "scenario": "Localized streamed search",
+    "component": "Combobox",
+    "locale": "ar",
+    "empty": "لا توجد نتائج.",
+    "count": "عدد النتائج: ٢"
+  },
+  {
+    "scenario": "Localized streamed search",
+    "component": "Autocomplete",
+    "locale": "ar",
+    "empty": "لا توجد نتائج.",
+    "count": "عدد النتائج: ٢"
+  },
+  {
+    "scenario": "Streaming form prevents interaction",
+    "result": "disabled"
+  }
+]

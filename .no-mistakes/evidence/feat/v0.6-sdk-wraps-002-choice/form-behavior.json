@@ -1,0 +1,5 @@
+[
+  {
+    "failure": "Error: en initial Notify\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: \"true\"\nReceived: true\n    at captureRawStack ({run-worktree}/node_modules/playwright/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep ({run-worktree}/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBe ({run-worktree}/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at {run-worktree}/.test-phase/drive.mjs:17:108"
+  }
+]

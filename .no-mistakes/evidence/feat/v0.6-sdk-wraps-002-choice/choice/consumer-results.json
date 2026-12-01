@@ -1,0 +1,205 @@
+{
+  "records": [
+    {
+      "scenario": "Valid defaults are submitted without interaction",
+      "state": {
+        "Automatic": {
+          "value": true,
+          "componentType": "Checkbox"
+        },
+        "Channel": {
+          "value": "Courier",
+          "componentType": "Radio"
+        },
+        "Owner": {
+          "value": "Pisa",
+          "componentType": "Select"
+        },
+        "City": {
+          "value": "Jeddah",
+          "componentType": "Combobox"
+        },
+        "Product": {
+          "value": "Linen",
+          "componentType": "Autocomplete"
+        },
+        "Amount": {
+          "value": "0.3",
+          "componentType": "Slider"
+        },
+        "Score": {
+          "value": "3",
+          "componentType": "Rating"
+        }
+      }
+    },
+    {
+      "scenario": "Edited choices and free text are submitted",
+      "state": {
+        "Automatic": {
+          "value": false,
+          "componentType": "Checkbox"
+        },
+        "Channel": {
+          "value": "Pickup",
+          "componentType": "Radio"
+        },
+        "Owner": {
+          "value": "Petra",
+          "componentType": "Select"
+        },
+        "City": {
+          "value": "Riyadh",
+          "componentType": "Combobox"
+        },
+        "Product": {
+          "value": "Custom product",
+          "componentType": "Autocomplete"
+        },
+        "Amount": {
+          "value": "0.4",
+          "componentType": "Slider"
+        },
+        "Score": {
+          "value": "4",
+          "componentType": "Rating"
+        }
+      }
+    },
+    {
+      "scenario": "Combobox rejects unmatched free text",
+      "state": {
+        "Automatic": {
+          "value": false,
+          "componentType": "Checkbox"
+        },
+        "Channel": {
+          "value": "Pickup",
+          "componentType": "Radio"
+        },
+        "Owner": {
+          "value": "Petra",
+          "componentType": "Select"
+        },
+        "City": {
+          "value": "Riyadh",
+          "componentType": "Combobox"
+        },
+        "Product": {
+          "value": "Custom product",
+          "componentType": "Autocomplete"
+        },
+        "Amount": {
+          "value": "0.4",
+          "componentType": "Slider"
+        },
+        "Score": {
+          "value": "4",
+          "componentType": "Rating"
+        }
+      }
+    },
+    {
+      "scenario": "Invalid initial choice omitted from form action",
+      "control": "Radio(\"Choice\", [\"Courier\", \"Pickup\"], \"Express\")",
+      "state": {}
+    },
+    {
+      "scenario": "Invalid initial choice omitted from form action",
+      "control": "Radio(\"Choice\", [\"Courier\", \"Courier\"])",
+      "state": {}
+    },
+    {
+      "scenario": "Invalid initial choice omitted from form action",
+      "control": "Select(\"Choice\", [\"Courier\", \"Pickup\"], \"Express\")",
+      "state": {}
+    },
+    {
+      "scenario": "Invalid initial choice omitted from form action",
+      "control": "Select(\"Choice\", [\"Courier\", \"Courier\"])",
+      "state": {}
+    },
+    {
+      "scenario": "Invalid initial choice omitted from form action",
+      "control": "Combobox(\"Choice\", [\"Courier\", \"Pickup\"], \"Express\")",
+      "state": {}
+    },
+    {
+      "scenario": "Invalid initial choice omitted from form action",
+      "control": "Combobox(\"Choice\", [\"Courier\", \"Courier\"])",
+      "state": {}
+    },
+    {
+      "scenario": "Invalid initial choice omitted from form action",
+      "control": "Slider(\"Choice\", 11, 0, 10, 1)",
+      "state": {}
+    },
+    {
+      "scenario": "Invalid initial choice omitted from form action",
+      "control": "Slider(\"Choice\", -1, 0, 10, 1)",
+      "state": {}
+    },
+    {
+      "scenario": "Invalid initial choice omitted from form action",
+      "control": "Slider(\"Choice\", 5, 10, 0, 1)",
+      "state": {}
+    },
+    {
+      "scenario": "Invalid initial choice omitted from form action",
+      "control": "Slider(\"Choice\", 5, 0, 10, 2)",
+      "state": {}
+    },
+    {
+      "scenario": "Invalid initial choice omitted from form action",
+      "control": "Slider(\"Choice\", 5, 0, 10, 0)",
+      "state": {}
+    },
+    {
+      "scenario": "Invalid initial choice omitted from form action",
+      "control": "Rating(\"Choice\", 4, 3)",
+      "state": {}
+    },
+    {
+      "scenario": "Invalid initial choice omitted from form action",
+      "control": "Rating(\"Choice\", 2.5, 5)",
+      "state": {}
+    },
+    {
+      "scenario": "Localized search no-results, result count and keyboard choice",
+      "locale": "en",
+      "control": "Combobox",
+      "emptyAnnouncement": "No results",
+      "countAnnouncement": "2 results",
+      "selected": "Alpha"
+    },
+    {
+      "scenario": "Localized search no-results, result count and keyboard choice",
+      "locale": "en",
+      "control": "Autocomplete",
+      "emptyAnnouncement": "No results",
+      "countAnnouncement": "2 results",
+      "selected": "Alpha"
+    },
+    {
+      "scenario": "Localized search no-results, result count and keyboard choice",
+      "locale": "ar",
+      "control": "Combobox",
+      "emptyAnnouncement": "لا توجد نتائج.",
+      "countAnnouncement": "عدد النتائج: ٢",
+      "selected": "Alpha"
+    },
+    {
+      "scenario": "Localized search no-results, result count and keyboard choice",
+      "locale": "ar",
+      "control": "Autocomplete",
+      "emptyAnnouncement": "لا توجد نتائج.",
+      "countAnnouncement": "عدد النتائج: ٢",
+      "selected": "Alpha"
+    },
+    {
+      "scenario": "All seven streamed controls disable interaction during streaming",
+      "result": "disabled"
+    }
+  ],
+  "errors": []
+}

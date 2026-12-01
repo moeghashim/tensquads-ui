@@ -1,0 +1,101 @@
+import {test,expect} from '@playwright/test';
+import {writeFile} from 'node:fs/promises';
+const evidence='~/.no-mistakes/evidence/01M8RG7ZFSAF3G9G1N8MKBAZA1';
+const controls='Checkbox("Notify", true), Radio("Channel", ["Courier", "Pickup"]), Select("Owner", ["Petra", "Pisa"], "Pisa"), Combobox("City", ["Riyadh", "Jeddah"], "Jeddah"), Autocomplete("Product", ["Linen", "Cotton"], "Linen"), Slider("Amount", 0.3, 0.1, 1, 0.1), Rating("Score", 3, 3), Rating("Average", 2.5, 3, true), Select("Empty select", ["Petra"]), Combobox("Empty combo", ["Riyadh"])';
+const form=(items:string)=>'root = Form("Test", ['+items+'], "Save", {type:"Save"})';
+async function open(page,stream,locale='en',streaming=false){
+ await page.goto('http://127.0.0.1:5188/?'+new URLSearchParams({stream,locale,streaming:String(streaming)}));
+ await expect(page.getByRole('heading',{name:'Choice controls consumer'})).toBeVisible();
+}
+async function submitted(page){return JSON.parse(await page.getByLabel('Submitted action').innerText());}
+for (const locale of ['en','ar']) {
+ test('OpenUI form submits defaults and all edited choices '+locale,async({page})=>{
+  await open(page,form(controls),locale);
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  let event=await submitted(page);
+  expect(Object.fromEntries(Object.entries(event.formState.Test).map(([k,v]:any)=>[k,v.value]))).toEqual({
+   Notify:true,Channel:'Courier',Owner:'Pisa',City:'Jeddah',Product:'Linen',Amount:'0.3',Score:'3',Average:'2.5','Empty select':'','Empty combo':''
+  });
+  await writeFile(evidence+'/defaults-'+locale+'.json',JSON.stringify(event,null,2));
+  await page.getByRole('checkbox',{name:'Notify'}).press('Space');
+  await page.getByRole('radio',{name:'Pickup',exact:true}).click();
+  const owner=page.getByRole('combobox',{name:'Owner',exact:true});
+  await owner.click();
+  await page.getByRole('option',{name:'Petra',exact:true}).click();
+  const city=page.getByRole('combobox',{name:'City',exact:true});
+  await city.fill('Riy');
+  await city.press('ArrowDown'); await city.press('Enter');
+  await expect(city).toHaveValue('Riyadh');
+  const product=page.getByRole('combobox',{name:'Product',exact:true});
+  await product.fill('Custom fabric'); await product.press('Escape');
+  const amount=page.getByRole('slider',{name:'Amount',exact:true});
+  await amount.press(locale==='ar'?'ArrowLeft':'ArrowRight');
+  await expect(amount).toHaveValue('0.4');
+  await page.getByRole('radiogroup',{name:'Score',exact:true}).getByRole('radio').nth(1).click();
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  event=await submitted(page);
+  expect(Object.fromEntries(Object.entries(event.formState.Test).map(([k,v]:any)=>[k,v.value]))).toEqual({
+   Notify:false,Channel:'Pickup',Owner:'Petra',City:'Riyadh',Product:'Custom fabric',Amount:'0.4',Score:'2',Average:'2.5','Empty select':'','Empty combo':''
+  });
+  await writeFile(evidence+'/edited-'+locale+'.json',JSON.stringify(event,null,2));
+  await page.screenshot({path:evidence+'/form-'+locale+'.png',fullPage:true});
+ });
+ test('Invalid completed OpenUI defaults never enter submitted form '+locale,async({page})=>{
+  const invalid=[
+   ...['Radio','Select','Combobox'].flatMap(c=>[c+'("'+c+' outside", ["Courier", "Pickup"], "Express")',c+'("'+c+' duplicates", ["Courier", "Courier"])']),
+   'Slider("Too high", 11, 0, 10, 1)','Slider("Too low", -1, 0, 10, 1)',
+   'Slider("Reversed", 5, 10, 0, 1)','Slider("Off step", 5, 0, 10, 2)','Slider("Zero step", 5, 0, 10, 0)',
+   'Rating("Too many stars", 4, 3)','Rating("Fractional interactive", 2.5, 5)'
+  ];
+  await open(page,form(['Checkbox("Keep", true)',...invalid].join(',')),locale);
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  const event=await submitted(page);
+  expect(event.formState.Test).toEqual({Keep:{value:true,componentType:'Checkbox'}});
+  await writeFile(evidence+'/rejected-defaults-'+locale+'.json',JSON.stringify({inputs:invalid,action:event},null,2));
+ });
+ test('Streaming controls prevent editing and submission '+locale,async({page})=>{
+  await open(page,form(controls),locale,true);
+  await expect(page.getByRole('button',{name:'Save',exact:true})).toBeDisabled();
+  await expect(page.getByRole('checkbox',{name:'Notify'})).toBeDisabled();
+  await expect(page.getByRole('combobox',{name:'Product',exact:true})).toBeDisabled();
+  await expect(page.getByRole('slider',{name:'Amount',exact:true})).toBeDisabled();
+  await expect(page.getByRole('radio',{name:'Pickup',exact:true})).toBeDisabled();
+  await expect(page.getByRole('combobox',{name:'Owner',exact:true})).toBeDisabled();
+  await expect(page.getByRole('combobox',{name:'City',exact:true})).toBeDisabled();
+  await expect(page.getByRole('radiogroup',{name:'Score',exact:true}).getByRole('radio').first()).toBeDisabled();
+  await expect(page.getByLabel('Submitted action')).toHaveText('null');
+  await page.screenshot({path:evidence+'/streaming-'+locale+'.png',fullPage:true});
+ });
+ for(const component of ['Combobox','Autocomplete']){
+  test(component+' announces zero and matching results in '+locale,async({page})=>{
+   await open(page,'root = '+component+'("Search", ["Alpha", "Alpine", "Beta"])',locale);
+   const input=page.getByRole('combobox',{name:'Search',exact:true});
+   await input.fill('zzzz');
+   await expect(page.locator('[data-ui-sdk-announcer]')).toHaveText(locale==='ar'?'لا توجد نتائج.':'No results');
+   if(component==='Combobox') await expect(page.getByText(locale==='ar'?'لا توجد نتائج مطابقة.':'No matches.',{exact:true})).toBeVisible();
+   await page.screenshot({path:evidence+'/'+component+'-empty-'+locale+'.png',fullPage:true});
+   await writeFile(evidence+'/'+component+'-empty-dom-'+locale+'.json', JSON.stringify(await page.locator('[role="option"]').evaluateAll(nodes=>nodes.map(n=>({html:n.outerHTML,display:getComputedStyle(n).display}))),null,2));
+   await expect(page.locator('[role="option"]:visible')).toHaveCount(0);
+   await input.fill('Al');
+   await expect(page.locator('[data-ui-sdk-announcer]')).toHaveText(locale==='ar'?'عدد النتائج: ٢':'2 results');
+   await expect(page.locator('[role="option"]:visible')).toHaveCount(2);
+   await writeFile(evidence+'/'+component+'-announcements-'+locale+'.json',JSON.stringify({query:'Al',announcer:await page.locator('[data-ui-sdk-announcer]').innerText(),options:await page.getByRole('option').allTextContents()},null,2));
+  });
+ }
+}
+test('Arabic preview search announcements and reduced motion popup interaction',async({page})=>{
+ for(const component of ['Combobox','Autocomplete']){
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('http://127.0.0.1:5187/components/'+component+'?locale=ar&dir=rtl&theme=dark');
+  const input=page.getByRole('region',{name:component==='Combobox'?'حالات قائمة البحث والاختيار':'حالات الإكمال التلقائي',exact:true}).getByRole('combobox').first();
+  await input.fill('zzzz');
+  await expect(page.locator('[data-ui-sdk-announcer]')).toHaveText('لا توجد نتائج.');
+  await input.fill(component==='Combobox'?'الرياض':'كتان');
+  await expect(page.locator('[data-ui-sdk-announcer]')).toHaveText(component==='Combobox'?'عدد النتائج: ٢':'عدد النتائج: ٣');
+  const popup=page.locator('[data-slot="'+component.toLowerCase()+'-content"]');
+  await expect(popup).toBeVisible();
+  await expect(popup).toHaveCSS('transform','none');
+  await page.screenshot({path:evidence+'/preview-'+component+'-arabic-reduced.png',fullPage:true});
+  await input.press('Escape'); await expect(input).toHaveAttribute('aria-expanded','false');
+ }
+});

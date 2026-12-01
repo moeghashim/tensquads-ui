@@ -1,0 +1,31 @@
+{
+  "inputs": [
+    "Radio(\"Radio outside\", [\"Courier\", \"Pickup\"], \"Express\")",
+    "Radio(\"Radio duplicates\", [\"Courier\", \"Courier\"])",
+    "Select(\"Select outside\", [\"Courier\", \"Pickup\"], \"Express\")",
+    "Select(\"Select duplicates\", [\"Courier\", \"Courier\"])",
+    "Combobox(\"Combobox outside\", [\"Courier\", \"Pickup\"], \"Express\")",
+    "Combobox(\"Combobox duplicates\", [\"Courier\", \"Courier\"])",
+    "Slider(\"Too high\", 11, 0, 10, 1)",
+    "Slider(\"Too low\", -1, 0, 10, 1)",
+    "Slider(\"Reversed\", 5, 10, 0, 1)",
+    "Slider(\"Off step\", 5, 0, 10, 2)",
+    "Slider(\"Zero step\", 5, 0, 10, 0)",
+    "Rating(\"Too many stars\", 4, 3)",
+    "Rating(\"Fractional interactive\", 2.5, 5)"
+  ],
+  "action": {
+    "type": "Save",
+    "params": {},
+    "humanFriendlyMessage": "Save",
+    "formState": {
+      "Test": {
+        "Keep": {
+          "value": true,
+          "componentType": "Checkbox"
+        }
+      }
+    },
+    "formName": "Test"
+  }
+}

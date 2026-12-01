@@ -1,0 +1,93 @@
+[
+  {
+    "component": "Checkbox",
+    "locale": "ar",
+    "theme": "dark",
+    "viewport": 390,
+    "reducedMotion": true,
+    "disabledBeforeAndAfter": {
+      "value": "",
+      "checked": "true",
+      "expanded": null
+    },
+    "other": "passed"
+  },
+  {
+    "component": "Radio",
+    "locale": "ar",
+    "theme": "dark",
+    "viewport": 390,
+    "reducedMotion": true,
+    "disabledBeforeAndAfter": {
+      "value": "",
+      "checked": "false",
+      "expanded": null
+    },
+    "other": "disabled option skipped"
+  },
+  {
+    "component": "Select",
+    "locale": "ar",
+    "theme": "dark",
+    "viewport": 390,
+    "reducedMotion": true,
+    "disabledBeforeAndAfter": {
+      "value": "",
+      "checked": null,
+      "expanded": "false"
+    },
+    "other": "popup has no transform and Escape returns focus"
+  },
+  {
+    "component": "Combobox",
+    "locale": "ar",
+    "theme": "dark",
+    "viewport": 390,
+    "reducedMotion": true,
+    "disabledBeforeAndAfter": {
+      "value": "riyadh",
+      "checked": null,
+      "expanded": "false"
+    },
+    "other": "passed"
+  },
+  {
+    "component": "Autocomplete",
+    "locale": "ar",
+    "theme": "dark",
+    "viewport": 390,
+    "reducedMotion": true,
+    "disabledBeforeAndAfter": {
+      "value": "غطاء كتان رملي",
+      "checked": null,
+      "expanded": "false"
+    },
+    "other": "passed"
+  },
+  {
+    "component": "Slider",
+    "locale": "ar",
+    "theme": "dark",
+    "viewport": 390,
+    "reducedMotion": true,
+    "disabledBeforeAndAfter": {
+      "value": "750",
+      "checked": null,
+      "expanded": null
+    },
+    "other": "passed"
+  },
+  {
+    "component": "Rating",
+    "locale": "ar",
+    "theme": "dark",
+    "viewport": 390,
+    "reducedMotion": true,
+    "disabledBeforeAndAfter": {
+      "value": "",
+      "checked": "false",
+      "expanded": null
+    },
+    "other": "read-only average accessible as ٤٫٥ من ٥"
+  }
+]

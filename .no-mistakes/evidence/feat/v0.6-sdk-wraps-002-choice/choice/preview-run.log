@@ -1,0 +1,53 @@
+[WebServer] (node:3543) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+
+Running 32 tests using 2 workers
+
+(node:3664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:3663) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/32] e2e/choice.spec.ts:43:2 › Radio supports keyboard navigation, accessibility, and responsive layout (en-ltr-light)
+[2/32] e2e/choice.spec.ts:21:2 › Checkbox supports keyboard toggle, indeterminate state, accessibility, and responsive layout (en-ltr-light)
+[3/32] e2e/choice.spec.ts:62:2 › Select opens via keyboard, selects option, and passes a11y and overflow (en-ltr-light)
+[4/32] e2e/choice.spec.ts:82:2 › Combobox filters options via keyboard and passes a11y and overflow (en-ltr-light)
+[5/32] e2e/choice.spec.ts:103:2 › Autocomplete suggests items via keyboard and passes a11y and overflow (en-ltr-light)
+[6/32] e2e/choice.spec.ts:123:2 › Slider fills from inline-start in LTR and RTL and responds to keyboard (en-ltr-light)
+[7/32] e2e/choice.spec.ts:152:2 › Rating renders neutral stars, supports keyboard selection, and passes a11y and overflow (en-ltr-light)
+[8/32] e2e/choice.spec.ts:21:2 › Checkbox supports keyboard toggle, indeterminate state, accessibility, and responsive layout (en-ltr-dark)
+[9/32] e2e/choice.spec.ts:43:2 › Radio supports keyboard navigation, accessibility, and responsive layout (en-ltr-dark)
+[10/32] e2e/choice.spec.ts:62:2 › Select opens via keyboard, selects option, and passes a11y and overflow (en-ltr-dark)
+[11/32] e2e/choice.spec.ts:82:2 › Combobox filters options via keyboard and passes a11y and overflow (en-ltr-dark)
+[12/32] e2e/choice.spec.ts:103:2 › Autocomplete suggests items via keyboard and passes a11y and overflow (en-ltr-dark)
+[13/32] e2e/choice.spec.ts:123:2 › Slider fills from inline-start in LTR and RTL and responds to keyboard (en-ltr-dark)
+[14/32] e2e/choice.spec.ts:152:2 › Rating renders neutral stars, supports keyboard selection, and passes a11y and overflow (en-ltr-dark)
+[15/32] e2e/choice.spec.ts:21:2 › Checkbox supports keyboard toggle, indeterminate state, accessibility, and responsive layout (ar-rtl-light)
+[16/32] e2e/choice.spec.ts:43:2 › Radio supports keyboard navigation, accessibility, and responsive layout (ar-rtl-light)
+[17/32] e2e/choice.spec.ts:62:2 › Select opens via keyboard, selects option, and passes a11y and overflow (ar-rtl-light)
+[18/32] e2e/choice.spec.ts:82:2 › Combobox filters options via keyboard and passes a11y and overflow (ar-rtl-light)
+[19/32] e2e/choice.spec.ts:103:2 › Autocomplete suggests items via keyboard and passes a11y and overflow (ar-rtl-light)
+[20/32] e2e/choice.spec.ts:123:2 › Slider fills from inline-start in LTR and RTL and responds to keyboard (ar-rtl-light)
+[21/32] e2e/choice.spec.ts:152:2 › Rating renders neutral stars, supports keyboard selection, and passes a11y and overflow (ar-rtl-light)
+[22/32] e2e/choice.spec.ts:21:2 › Checkbox supports keyboard toggle, indeterminate state, accessibility, and responsive layout (ar-rtl-dark)
+[23/32] e2e/choice.spec.ts:43:2 › Radio supports keyboard navigation, accessibility, and responsive layout (ar-rtl-dark)
+[24/32] e2e/choice.spec.ts:62:2 › Select opens via keyboard, selects option, and passes a11y and overflow (ar-rtl-dark)
+[25/32] e2e/choice.spec.ts:82:2 › Combobox filters options via keyboard and passes a11y and overflow (ar-rtl-dark)
+[26/32] e2e/choice.spec.ts:103:2 › Autocomplete suggests items via keyboard and passes a11y and overflow (ar-rtl-dark)
+[27/32] e2e/choice.spec.ts:123:2 › Slider fills from inline-start in LTR and RTL and responds to keyboard (ar-rtl-dark)
+[28/32] e2e/choice.spec.ts:152:2 › Rating renders neutral stars, supports keyboard selection, and passes a11y and overflow (ar-rtl-dark)
+[29/32] e2e/choice.spec.ts:173:3 › streamed Combobox hides unmatched options (en)
+[30/32] e2e/choice.spec.ts:173:3 › streamed Autocomplete hides unmatched options (en)
+[31/32] e2e/choice.spec.ts:173:3 › streamed Combobox hides unmatched options (ar)
+[32/32] e2e/choice.spec.ts:173:3 › streamed Autocomplete hides unmatched options (ar)
+  32 passed (28.6s)
