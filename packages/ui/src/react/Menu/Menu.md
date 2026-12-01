@@ -34,4 +34,4 @@ The OpenUI definition accepts a non-empty trigger `label` and an `items` array w
 
 OpenUI places the destructive action last, after a separator. For hand-built React menus, place a `MenuItem` with `destructive` last and add the separator yourself. Menu styles use Agent-UI surface, border, shadow, radius, motion, and danger color tokens. Popup placement and collision handling come from UI SDK and follow page direction.
 
-Motion recipes: Enter and exit on `MenuContent` and `MenuSubContent` (`--ts-duration-enter`, `--ts-ease-enter` on entry; `--ts-duration-exit`, `--ts-ease-exit` on exit) and Press on menu items (`--ts-duration-press`, `--ts-ease-pop`). Reduced motion replaces popup movement and item scale with fades. Motion recipes adapt ideas from UI Stacks.
+Motion recipes: Enter and exit on `MenuContent` and `MenuSubContent` (`--ts-duration-enter`, `--ts-ease-enter` on entry; `--ts-duration-exit`, `--ts-ease-exit` on exit) and Press on menu items (`--ts-duration-press`, `--ts-ease-pop`). Reduced motion replaces popup movement with a fade and removes item scale. Motion recipes adapt ideas from UI Stacks.
