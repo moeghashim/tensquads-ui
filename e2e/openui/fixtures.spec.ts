@@ -252,6 +252,12 @@ for (const locale of ["en", "ar"] as const) {
 				await expect(card.getByText(locale === "en" ? "Live" : "منشور", { exact: true })).toBeVisible();
 				await expect(card.getByRole("link")).toHaveCount(0);
 				await expect(card.getByRole("button")).toHaveCount(0);
+			} else if (component.name === "GoalCard") {
+				const card = fixtureRegion.getByRole("article");
+				await expect(
+					card.getByRole("meter", { name: locale === "en" ? "Goal progress" : "تقدم الهدف" }),
+				).toHaveAttribute("aria-valuenow", "61");
+				await expect(card.getByRole("button", { name: locale === "en" ? "Run now" : "تشغيل الآن" })).toBeVisible();
 			} else if (component.name === "ChatLauncher") {
 				await expect(
 					fixtureRegion.getByRole("button", {

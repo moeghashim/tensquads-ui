@@ -1,0 +1,192 @@
+import { readFileSync } from "node:fs";
+import { createParser } from "@openuidev/lang-core";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createTensquadsLibrary, TensquadsRenderer } from "../../openui/index.js";
+import { GoalCard, type GoalCardProps } from "./GoalCard.js";
+
+afterEach(cleanup);
+
+const baseProps: GoalCardProps = {
+	agent: "zurich",
+	due: "Nov 30",
+	goal: "Close November Mada settlements",
+	subGoals: [
+		{ id: "s1", label: "Match 4 Mada payout batches", progress: 1 },
+		{ id: "s2", label: "Verify Aramex COD deposits", progress: 1 },
+		{ id: "s3", label: "Reconcile fee variance on batch MADA-1128", progress: 0.45 },
+		{ id: "s4", label: "Export VAT summary for Moe", progress: 0 },
+	],
+	nextStep: "Post journal adjustment for SAR 1,420.00",
+	blockers: [
+		{
+			id: "b1",
+			title: "Waiting on Moe to approve variance",
+			detail: "Approval #APR-208 exceeds Zurich's auto-post limit.",
+		},
+	],
+};
+
+describe("GoalCard", () => {
+	it("computes overall progress as the average of sub-goals and exposes a meter role", () => {
+		render(<GoalCard {...baseProps} />);
+		const meter = screen.getByRole("meter", { name: "Goal progress" });
+		expect(meter).toHaveAttribute("aria-valuenow", "61");
+		expect(meter).toHaveAttribute("aria-valuemin", "0");
+		expect(meter).toHaveAttribute("aria-valuemax", "100");
+		expect(meter).toHaveAttribute("aria-valuetext", "61% done, 2 of 4 sub-goals");
+		expect(meter).toHaveAttribute("data-complete", "false");
+		expect(screen.getByText("2 of 4 sub-goals done")).toBeInTheDocument();
+		expect(screen.getByText("1 blocker")).toBeInTheDocument();
+		expect(screen.getByRole("progressbar", { name: "Reconcile fee variance on batch MADA-1128" })).toHaveAttribute(
+			"aria-valuenow",
+			"45",
+		);
+	});
+
+	it("marks the ring complete at 100% and renders the completion footer without a next step", () => {
+		render(
+			<GoalCard
+				agent="rio"
+				goal="Refresh bilingual product copy"
+				subGoals={[
+					{ id: "s1", label: "Audit 40 product pages", progress: 1 },
+					{ id: "s2", label: "Draft Arabic and English descriptions", progress: 1 },
+					{ id: "s3", label: "Publish approved copy to Store workspace", progress: 1 },
+				]}
+				completedText="All 3 sub-goals completed · Reviewed by Moe"
+			/>,
+		);
+		const meter = screen.getByRole("meter", { name: "Goal progress" });
+		expect(meter).toHaveAttribute("aria-valuenow", "100");
+		expect(meter).toHaveAttribute("data-complete", "true");
+		expect(screen.getByText("Done")).toBeInTheDocument();
+		expect(screen.getByText("All 3 sub-goals completed · Reviewed by Moe")).toBeInTheDocument();
+	});
+
+	it("shows Run now and Skip only when their handlers are set, and keeps Run now pending while unsettled", async () => {
+		const { rerender } = render(<GoalCard {...baseProps} />);
+		expect(screen.queryByRole("button", { name: /Run now/ })).not.toBeInTheDocument();
+		expect(screen.queryByRole("button", { name: /Skip/ })).not.toBeInTheDocument();
+
+		let settleRun!: () => void;
+		const onRunNow = vi.fn(
+			() =>
+				new Promise<void>((resolve) => {
+					settleRun = resolve;
+				}),
+		);
+		const onSkip = vi.fn();
+
+		rerender(<GoalCard {...baseProps} onRunNow={onRunNow} onSkip={onSkip} />);
+		const runButton = screen.getByRole("button", { name: /Run now/ });
+		const skipButton = screen.getByRole("button", { name: /Skip/ });
+
+		fireEvent.click(runButton);
+		expect(onRunNow).toHaveBeenCalledWith({ label: "Post journal adjustment for SAR 1,420.00" });
+		await waitFor(() => {
+			expect(runButton).toHaveAttribute("data-pending");
+		});
+		expect(skipButton).toBeDisabled();
+
+		settleRun();
+		await waitFor(() => {
+			expect(runButton).not.toHaveAttribute("data-pending");
+		});
+
+		fireEvent.click(skipButton);
+		expect(onSkip).toHaveBeenCalledWith({ label: "Post journal adjustment for SAR 1,420.00" });
+	});
+
+	it("folds away a blocker once onResolve settles and keeps it if vetoed", async () => {
+		const veto = vi.fn().mockResolvedValue(false);
+		const { rerender } = render(<GoalCard {...baseProps} onResolve={veto} />);
+
+		const reviewButton = screen.getByRole("button", { name: "Review" });
+		fireEvent.click(reviewButton);
+		await waitFor(() => {
+			expect(veto).toHaveBeenCalledTimes(1);
+		});
+		expect(screen.getByText("Waiting on Moe to approve variance")).toBeInTheDocument();
+
+		let settleResolve!: () => void;
+		const onResolve = vi.fn(
+			() =>
+				new Promise<void>((resolve) => {
+					settleResolve = resolve;
+				}),
+		);
+		rerender(<GoalCard {...baseProps} onResolve={onResolve} />);
+		fireEvent.click(screen.getByRole("button", { name: "Review" }));
+		await waitFor(() => {
+			expect(screen.getByRole("button", { name: "Review" })).toHaveAttribute("data-pending");
+		});
+
+		settleResolve();
+		await waitFor(() => {
+			expect(screen.queryByText("Waiting on Moe to approve variance")).not.toBeInTheDocument();
+		});
+		expect(screen.getByText("On track")).toBeInTheDocument();
+	});
+
+	it("animates the drawn check only for sub-goals that transition to done after mount", () => {
+		const { container, rerender } = render(<GoalCard {...baseProps} />);
+		expect(container.querySelectorAll(".ts-goal-card__sub-mark--done[data-ts-play]")).toHaveLength(0);
+
+		rerender(
+			<GoalCard
+				{...baseProps}
+				subGoals={[
+					{ id: "s1", label: "Match 4 Mada payout batches", progress: 1 },
+					{ id: "s2", label: "Verify Aramex COD deposits", progress: 1 },
+					{ id: "s3", label: "Reconcile fee variance on batch MADA-1128", progress: 1 },
+					{ id: "s4", label: "Export VAT summary for Moe", progress: 0 },
+				]}
+			/>,
+		);
+		expect(container.querySelectorAll(".ts-goal-card__sub-mark--done[data-ts-play]")).toHaveLength(1);
+	});
+
+	it("renders Arabic labels, Arabic-Indic numerals, and custom mark", () => {
+		render(
+			<GoalCard
+				agent="Custom Agent"
+				mark={<span data-testid="custom-mark">M</span>}
+				goal="إقفال تسويات مدى لشهر نوفمبر"
+				due="٣٠ نوفمبر"
+				locale="ar"
+				subGoals={[
+					{ id: "s1", label: "مطابقة ٤ دفعات", progress: 1 },
+					{ id: "s2", label: "معالجة فرق الرسوم", progress: 0.5 },
+				]}
+			/>,
+		);
+		expect(screen.getByTestId("custom-mark")).toBeInTheDocument();
+		expect(screen.getByText("Custom Agent")).toBeInTheDocument();
+		const meter = screen.getByRole("meter", { name: "تقدم الهدف" });
+		expect(meter).toHaveAttribute("aria-valuenow", "75");
+		expect(meter).toHaveAttribute("aria-valuetext", "اكتمل ٧٥٪، ١ من ٢ أهداف فرعية");
+		expect(screen.getByText("على المسار")).toBeInTheDocument();
+	});
+
+	it("parses and renders English and Arabic OpenUI fixtures and emits D23 actions", async () => {
+		for (const locale of ["en", "ar"] as const) {
+			const fixture = readFileSync(`packages/ui/src/react/GoalCard/GoalCard.fixture.${locale}.txt`, "utf8");
+			const parsed = createParser(createTensquadsLibrary(locale).toJSONSchema()).parse(fixture);
+			expect(parsed.root).toBeTruthy();
+			expect(parsed.meta.errors).toEqual([]);
+
+			const onAction = vi.fn();
+			render(<TensquadsRenderer stream={fixture} locale={locale} onAction={onAction} />);
+			const runButton = screen.getByRole("button", { name: locale === "ar" ? "تشغيل الآن" : "Run now" });
+			fireEvent.click(runButton);
+			expect(onAction).toHaveBeenCalledWith(
+				expect.objectContaining({
+					type: "GoalCardRunNow",
+					formName: "GoalCard",
+				}),
+			);
+			cleanup();
+		}
+	});
+});

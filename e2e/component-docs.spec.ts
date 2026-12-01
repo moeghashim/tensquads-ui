@@ -81,6 +81,7 @@ for (const locale of ["en", "ar"] as const) {
 					"CopyField",
 					"SplitButton",
 					"InlineEdit",
+					"GoalCard",
 				].includes(name)
 			)
 				await expect(usage).toBeVisible();

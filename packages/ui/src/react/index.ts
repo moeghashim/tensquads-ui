@@ -325,6 +325,15 @@ export {
 export type { FormProps } from "./Form/Form.js";
 export { Form } from "./Form/Form.js";
 export type {
+	GoalCardBlocker,
+	GoalCardLabels,
+	GoalCardNextStep,
+	GoalCardProps,
+	GoalCardSubGoal,
+	GoalCardSubGoalStatus,
+} from "./GoalCard/GoalCard.js";
+export { GoalCard } from "./GoalCard/GoalCard.js";
+export type {
 	HoverCardArrowProps,
 	HoverCardContentProps,
 	HoverCardProps,

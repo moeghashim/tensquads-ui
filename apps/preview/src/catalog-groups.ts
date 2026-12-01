@@ -45,6 +45,7 @@ export const catalogGroups = {
 		"ChatReply",
 		"Citation",
 		"Feedback",
+		"GoalCard",
 		"OwnerMessageView",
 		"RunWaterfall",
 		"Squadmate",

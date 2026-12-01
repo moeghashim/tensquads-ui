@@ -51,6 +51,7 @@ import "../react/Progress/Progress.openui.js";
 import "../react/RunWaterfall/RunWaterfall.openui.js";
 import "../react/Timeline/Timeline.openui.js";
 import "../react/AgentRun/AgentRun.openui.js";
+import "../react/GoalCard/GoalCard.openui.js";
 import type { DefinedComponent } from "@openuidev/react-lang";
 import { getRegisteredDefinitions } from "./registration-store.js";
 

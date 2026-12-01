@@ -280,4 +280,14 @@
 		inline-size: fit-content;
 	}
 	[dir="rtl"] .ts-toolbar [data-mirror="true"] { transform: scaleX(-1); }
+	.goal-card-preview,
+	.goal-card-preview__grid {
+		display: grid;
+		gap: var(--ts-space-4);
+		min-inline-size: 0;
+	}
+	.goal-card-preview__grid {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+		align-items: start;
+	}
 }
