@@ -72,7 +72,7 @@ Template: [App shell](https://tensquads-ui-preview.mohanadgh.workers.dev/templat
 | Part | Value | Source |
 |---|---|---|
 | Ground | `--ts-canvas` | `sidebar.css`, `styles.css` `.dashboard-window` |
-| Side navigation width | 248 px (measured; the Sidebar component sets it) | `sidebar.css` `.ts-sidebar` |
+| Side navigation width | 248 px, from `--ts-side-nav-width` (the Sidebar component sets it) | `sidebar.css` `.ts-sidebar` |
 | Side navigation padding | `--ts-space-3` | `sidebar.css` |
 | Gap between navigation groups | `--ts-space-4` | `sidebar.css` |
 | Content panel fill | `--ts-panel` | `styles.css` `.dashboard-panel` |
@@ -81,7 +81,7 @@ Template: [App shell](https://tensquads-ui-preview.mohanadgh.workers.dev/templat
 | Content max width | None. The panel fills the space beside the navigation. The dashboard demo and template frames fill the shared site wrapper. | `styles.css` |
 | Mobile | Below 960 px the Sidebar becomes a 56 px bar (measured) with a menu button that opens a sheet. Below 47.5rem the content panel loses its corners. | `sidebar.css`, `styles.css` |
 
-The Sidebar component does not use `--ts-side-nav-width` or `--ts-side-nav-collapsed`. See `design/tokens.json` for their values. Use the Sidebar component; do not set its width.
+The Sidebar takes its width from `--ts-side-nav-width` (248 px). It does not use `--ts-side-nav-collapsed`. Use the Sidebar component; do not set its width.
 
 ### Side navigation (Sidebar)
 
