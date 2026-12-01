@@ -1,8 +1,9 @@
 "use client";
 
 import { useFormName, useIsStreaming, useTriggerAction } from "@openuidev/react-lang";
-import { createElement, useContext } from "react";
+import { createElement, useContext, useRef, useState } from "react";
 import { z } from "zod/v4";
+import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
@@ -19,9 +20,12 @@ const alertBannerPropsSchema = z.object({
 
 function AlertBannerOpenUIView({ props }: { props: z.infer<typeof alertBannerPropsSchema> }) {
 	const locale = useContext(OpenUILocaleContext);
+	const onAction = useContext(ActionHandlerContext);
 	const triggerAction = useTriggerAction();
 	const formName = useFormName();
 	const isStreaming = useIsStreaming();
+	const [open, setOpen] = useState(true);
+	const pendingRef = useRef(false);
 	const label = props.actionLabel;
 	return createElement(AlertBanner, {
 		tone: props.tone,
@@ -45,11 +49,36 @@ function AlertBannerOpenUIView({ props }: { props: z.infer<typeof alertBannerPro
 					label,
 				)
 			: undefined,
+		open,
 		dismissible: props.dismissible && !isStreaming,
 		onDismiss: () => {
-			triggerAction(locale === "ar" ? "إغلاق" : "Dismiss", formName ?? "AlertBanner", {
+			if (pendingRef.current || !open) return;
+			const event = {
 				type: "AlertBannerDismiss",
-			});
+				params: {},
+				humanFriendlyMessage: locale === "ar" ? "إغلاق" : "Dismiss",
+				formName: formName ?? "AlertBanner",
+				formState: {},
+			};
+			try {
+				const result = onAction?.(event);
+				if (result && typeof result === "object" && "then" in result) {
+					pendingRef.current = true;
+					void Promise.resolve(result).then(
+						(accepted) => {
+							pendingRef.current = false;
+							if (accepted !== false) setOpen(false);
+						},
+						() => {
+							pendingRef.current = false;
+						},
+					);
+					return;
+				}
+				if (result !== false) setOpen(false);
+			} catch {
+				pendingRef.current = false;
+			}
 		},
 		locale,
 	});

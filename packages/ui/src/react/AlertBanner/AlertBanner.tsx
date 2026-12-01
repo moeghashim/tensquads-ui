@@ -185,7 +185,7 @@ export function AlertBanner({
 		<Root
 			{...props}
 			open={open}
-			defaultOpen={defaultOpen}
+			defaultOpen={open === undefined ? defaultOpen : undefined}
 			dismissible={dismissible}
 			onDismiss={onDismiss}
 			// biome-ignore lint/complexity/noUselessFragments: UI SDK render requires an element even when closed.

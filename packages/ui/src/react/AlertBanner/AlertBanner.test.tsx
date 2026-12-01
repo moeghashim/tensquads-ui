@@ -128,6 +128,70 @@ describe("AlertBanner", () => {
 		);
 	});
 
+	it("honours host acceptance, veto, and rejection for streamed AlertBannerDismiss", async () => {
+		const stream = 'root = AlertBanner("warning", "Low stock", "6 units left", null, true)';
+
+		// Sync veto (false) keeps the banner open and dismissible again; sync accept hides it.
+		let allow = false;
+		const syncAction = vi.fn(() => allow);
+		render(<TensquadsRenderer stream={stream} onAction={syncAction} />);
+		fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+		expect(syncAction).toHaveBeenCalledTimes(1);
+		expect(screen.getByRole("status")).toBeInTheDocument();
+
+		allow = true;
+		fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+		expect(syncAction).toHaveBeenCalledTimes(2);
+		expect(screen.queryByRole("status")).not.toBeInTheDocument();
+		cleanup();
+
+		// Async veto (Promise<false>) and async rejection keep the banner open; async accept hides it.
+		let resolveNext!: (value: boolean) => void;
+		let rejectNext!: (reason?: unknown) => void;
+		const asyncAction = vi
+			.fn<() => Promise<boolean>>()
+			.mockImplementationOnce(
+				() =>
+					new Promise<boolean>((resolve) => {
+						resolveNext = resolve;
+					}),
+			)
+			.mockImplementationOnce(
+				() =>
+					new Promise<boolean>((_, reject) => {
+						rejectNext = reject;
+					}),
+			)
+			.mockImplementationOnce(() => Promise.resolve(true));
+
+		render(<TensquadsRenderer stream={stream} onAction={asyncAction} />);
+
+		// First attempt: async veto (false); duplicate click while pending is ignored.
+		fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+		fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+		expect(asyncAction).toHaveBeenCalledTimes(1);
+		await act(async () => {
+			resolveNext(false);
+		});
+		expect(screen.getByRole("status")).toBeInTheDocument();
+
+		// Second attempt: async rejection keeps banner open and dismissible.
+		fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+		expect(asyncAction).toHaveBeenCalledTimes(2);
+		await act(async () => {
+			rejectNext(new Error("Network failure"));
+		});
+		expect(screen.getByRole("status")).toBeInTheDocument();
+
+		// Third attempt: async acceptance hides the banner.
+		fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+		expect(asyncAction).toHaveBeenCalledTimes(3);
+		await act(async () => {
+			await Promise.resolve();
+		});
+		expect(screen.queryByRole("status")).not.toBeInTheDocument();
+	});
+
 	it("keeps the default-hidden banner hidden", () => {
 		render(<AlertBanner title="Hidden notice" defaultOpen={false} dismissible />);
 		expect(screen.queryByRole("status")).not.toBeInTheDocument();

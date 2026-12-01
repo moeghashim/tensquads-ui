@@ -47,6 +47,10 @@
 		min-inline-size: 0;
 	}
 
+	[data-slot="skeleton-group"].ts-skeleton-group > [data-slot="skeleton"].ts-skeleton--text:not([data-tail]) {
+		inline-size: 100%;
+	}
+
 	[data-slot="skeleton-resolve"].ts-skeleton-resolve {
 		display: grid;
 		min-inline-size: 0;
