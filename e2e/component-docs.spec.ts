@@ -44,6 +44,7 @@ for (const locale of ["en", "ar"] as const) {
 			if (
 				[
 					"Accordion",
+					"AlertBanner",
 					"AlertDialog",
 					"Autocomplete",
 					"BranchSwitcher",
@@ -64,7 +65,9 @@ for (const locale of ["en", "ar"] as const) {
 					"HoverCard",
 					"InlineEdit",
 					"Input",
+					"Kbd",
 					"Menu",
+					"Meter",
 					"Node",
 					"NumberInput",
 					"OtpInput",
@@ -75,6 +78,7 @@ for (const locale of ["en", "ar"] as const) {
 					"Rating",
 					"RunWaterfall",
 					"Select",
+					"Skeleton",
 					"Slider",
 					"SplitButton",
 					"StarterCards",

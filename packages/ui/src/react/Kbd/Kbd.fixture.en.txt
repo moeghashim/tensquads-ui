@@ -1,0 +1,1 @@
+root = Kbd(["⌘", "K"], "Search orders")

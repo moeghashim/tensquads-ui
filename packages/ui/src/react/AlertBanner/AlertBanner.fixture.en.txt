@@ -1,0 +1,1 @@
+root = AlertBanner("warning", "Low stock on stoneware mugs", "Giza reports 6 units remaining at Riyadh North Hub.", "Restock", true)
