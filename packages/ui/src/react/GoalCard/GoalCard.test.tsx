@@ -46,7 +46,9 @@ describe("GoalCard", () => {
 			expect(screen.getByRole("meter")).toHaveAttribute("aria-valuenow", testCase.percent);
 			expect(screen.getByRole("meter")).toHaveAttribute("data-complete", String(testCase.done));
 			expect(screen.getByRole("article")).toHaveAttribute("data-complete", String(testCase.done));
-			expect(screen.getByText(testCase.done ? "1 of 1 sub-goals done" : "0 of 1 sub-goals done")).toBeInTheDocument();
+			expect(
+				screen.getByText(testCase.done ? "1 of 1 sub-goals done" : "0 of 1 sub-goals done"),
+			).toBeInTheDocument();
 			expect(screen.getByText(testCase.done ? "Done" : "On track")).toBeInTheDocument();
 			expect(screen.getByRole("img")).toHaveAccessibleName(`Rio, ${testCase.agentState}`);
 			if (testCase.done) {
@@ -111,7 +113,9 @@ describe("GoalCard", () => {
 		expect(meter).toHaveAttribute("data-complete", "false");
 		expect(screen.getByRole("article")).toHaveAttribute("data-complete", "false");
 		expect(screen.getByText(locale === "ar" ? "على المسار" : "On track")).toBeInTheDocument();
-		expect(screen.getByText(locale === "ar" ? "اكتمل ٠ من ١ أهداف فرعية" : "0 of 1 sub-goals done")).toBeInTheDocument();
+		expect(
+			screen.getByText(locale === "ar" ? "اكتمل ٠ من ١ أهداف فرعية" : "0 of 1 sub-goals done"),
+		).toBeInTheDocument();
 		expect(screen.getByRole("img")).toHaveAccessibleName(locale === "ar" ? "ريو، قيد العمل" : "Rio, Running skill");
 		expect(
 			screen.queryByText(locale === "ar" ? "اكتملت الأهداف الفرعية (١)" : "All 1 sub-goals completed"),
@@ -122,7 +126,9 @@ describe("GoalCard", () => {
 		expect(screen.getByRole("article")).toHaveAttribute("data-complete", "true");
 		expect(screen.getByText(locale === "ar" ? "تم" : "Done")).toBeInTheDocument();
 		expect(screen.getByRole("img")).toHaveAccessibleName(locale === "ar" ? "ريو، تم" : "Rio, Done");
-		expect(screen.getByText(locale === "ar" ? "اكتملت الأهداف الفرعية (١)" : "All 1 sub-goals completed")).toBeInTheDocument();
+		expect(
+			screen.getByText(locale === "ar" ? "اكتملت الأهداف الفرعية (١)" : "All 1 sub-goals completed"),
+		).toBeInTheDocument();
 	});
 
 	it("shows Run now and Skip only when their handlers are set, and keeps Run now pending while unsettled", async () => {

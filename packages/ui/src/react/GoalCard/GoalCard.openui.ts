@@ -81,23 +81,24 @@ export const GoalCardOpenUI = defineComponent({
 								formState: {},
 							})
 					: undefined,
-			onResolve: data.blockers?.length && onAction
-				? (blocker) =>
-						onAction({
-							type: "GoalCardResolveBlocker",
-							params: {
-								agent: data.agent,
-								goal: data.goal,
-								blockerId: blocker.id,
-								title: blocker.title,
-							},
-							humanFriendlyMessage:
-								blocker.actionLabel ??
-								(locale === "ar" ? `مراجعة: ${blocker.title}` : `Review: ${blocker.title}`),
-							formName: "GoalCard",
-							formState: {},
-						})
-				: undefined,
+			onResolve:
+				data.blockers?.length && onAction
+					? (blocker) =>
+							onAction({
+								type: "GoalCardResolveBlocker",
+								params: {
+									agent: data.agent,
+									goal: data.goal,
+									blockerId: blocker.id,
+									title: blocker.title,
+								},
+								humanFriendlyMessage:
+									blocker.actionLabel ??
+									(locale === "ar" ? `مراجعة: ${blocker.title}` : `Review: ${blocker.title}`),
+								formName: "GoalCard",
+								formState: {},
+							})
+					: undefined,
 		});
 	},
 });
