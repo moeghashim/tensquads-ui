@@ -1,0 +1,7 @@
+root = LiveRuns([
+  { id: "r1", agent: "zurich", title: "Reconcile Mada settlements", meta: "Zurich · Batch", reference: "MADA-2026-1128", state: "needs", durationSeconds: 78, mine: true },
+  { id: "r2", agent: "giza", title: "Sync stock across 3 warehouses", meta: "Giza · 148 SKUs checked", state: "running", durationSeconds: 42, mine: true },
+  { id: "r3", agent: "rio", title: "Write Arabic and English descriptions", meta: "Rio · 24 of 40 products", state: "running", durationSeconds: 19, mine: false },
+  { id: "r4", agent: "pisa", title: "Confirm Aramex pickup labels", meta: "Pisa · 18 parcels", state: "done", durationSeconds: 34, mine: true },
+  { id: "r5", agent: "kyoto", title: "Reply to late delivery tickets", meta: "Kyoto · Rate limit on carrier API", state: "failed", durationSeconds: 51, mine: false }
+])

@@ -1,0 +1,7 @@
+root = LiveRuns([
+  { id: "r1", agent: "zurich", title: "مطابقة تسويات مدى اليومية", meta: "زيورخ · الدفعة", reference: "MADA-2026-1128", state: "needs", durationSeconds: 78, mine: true },
+  { id: "r2", agent: "giza", title: "مزامنة المخزون عبر ٣ مستودعات", meta: "الجيزة · فحص ١٤٨ صنفًا", state: "running", durationSeconds: 42, mine: true },
+  { id: "r3", agent: "rio", title: "كتابة أوصاف المنتجات بالعربية والإنجليزية", meta: "ريو · ٢٤ من ٤٠ منتجًا", state: "running", durationSeconds: 19, mine: false },
+  { id: "r4", agent: "pisa", title: "تأكيد بوالص شحن أرامكس", meta: "بيزا · ١٨ طردًا", state: "done", durationSeconds: 34, mine: true },
+  { id: "r5", agent: "kyoto", title: "الرد على تذاكر تأخر التوصيل", meta: "كيوتو · تعذر الاتصال بواجهة الشحن", state: "failed", durationSeconds: 51, mine: false }
+])

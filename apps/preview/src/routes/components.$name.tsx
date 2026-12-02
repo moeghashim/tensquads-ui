@@ -87,6 +87,7 @@ import { AGENT_ROLE_TO_SLUG, type AgentState } from "../../../../packages/ui/src
 import type { WorkflowGraph } from "../../../../packages/ui/src/schemas/workflow";
 import { AGENT_LOOP_STATES, SQUADMATES } from "../../../../packages/ui/src/squadmates";
 import { componentDocumentName } from "../catalog-groups";
+import { LiveRunsPreview, TaskQueuePreview } from "../components/agent-ops-preview";
 import { AgentRunPreview } from "../components/agent-run-preview";
 import {
 	BranchSwitcherPreview,
@@ -566,6 +567,8 @@ function ComponentExample() {
 	if (name === "CopyField") return <CopyFieldPreview locale={locale} stream={stream ?? null} />;
 	if (name === "SplitButton") return <SplitButtonPreview locale={locale} stream={stream ?? null} />;
 	if (name === "InlineEdit") return <InlineEditPreview locale={locale} />;
+	if (name === "LiveRuns") return <LiveRunsPreview key={locale} locale={locale} stream={stream ?? null} />;
+	if (name === "TaskQueue") return <TaskQueuePreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Canvas") return <CanvasPreview locale={locale} direction={direction} />;
 	if (name === "Palette") return <PalettePreview locale={locale} direction={direction} />;
 	if (name === "MiniMap") return <MiniMapExample locale={locale} direction={direction} />;

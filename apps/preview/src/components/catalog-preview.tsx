@@ -25,6 +25,7 @@ import {
 	InlineEdit,
 	Input,
 	Inspector,
+	LiveRuns,
 	Node,
 	OtpInput,
 	OtpInputGroup,
@@ -44,6 +45,7 @@ import {
 	StatTile,
 	Switch,
 	SwitchThumb,
+	TaskQueue,
 	ThemeToggle,
 	Timeline,
 	TimelineConnector,
@@ -108,7 +110,13 @@ export function CatalogPreview({
 
 	return (
 		<div className="component-card__stage" data-component={name} inert aria-hidden="true" ref={stage}>
-			<div className="component-card__specimen" ref={specimen}>
+			<div
+				className="component-card__specimen"
+				ref={specimen}
+				style={
+					name === "LiveRuns" || name === "TaskQueue" ? { inlineSize: "26rem", maxInlineSize: "26rem" } : undefined
+				}
+			>
 				<Specimen key={`${name}-${locale}`} name={name} locale={locale} direction={direction} />
 			</div>
 		</div>
@@ -563,6 +571,51 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 						{copy.review}
 					</Button>
 				</div>
+			);
+		case "LiveRuns":
+			return (
+				<LiveRuns
+					locale={locale}
+					runs={[
+						{
+							id: "r1",
+							agent: "zurich",
+							title: locale === "ar" ? "مطابقة تسويات مدى" : "Reconcile Mada settlements",
+							state: "needs",
+							mine: true,
+						},
+						{
+							id: "r2",
+							agent: "giza",
+							title: locale === "ar" ? "مزامنة المخزون" : "Sync stock",
+							state: "running",
+							durationSeconds: 42,
+							mine: true,
+						},
+					]}
+				/>
+			);
+		case "TaskQueue":
+			return (
+				<TaskQueue
+					locale={locale}
+					tasks={[
+						{
+							id: "t1",
+							agent: "zurich",
+							title: locale === "ar" ? "مطابقة التسويات" : "Reconcile settlements",
+							step: locale === "ar" ? "١١٢ دفعة" : "112 payouts",
+							state: "running",
+							progress: 68,
+						},
+						{
+							id: "t2",
+							agent: "rio",
+							title: locale === "ar" ? "صور المنتجات" : "Product photos",
+							state: "queued",
+						},
+					]}
+				/>
 			);
 		default:
 			return <TensquadsRenderer stream={fixture} locale={locale} />;
