@@ -1,6 +1,6 @@
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import {
 	Timeline,
@@ -51,7 +51,7 @@ function TimelineOpenUIView({ props }: { props: z.infer<typeof timelinePropsSche
 	);
 }
 
-export const TimelineOpenUI = defineComponent({
+export const TimelineOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Timeline",
 	description: "A keyboard-navigable list of dated events with status tones and optional details.",
 	props: timelinePropsSchema,

@@ -2,7 +2,7 @@
 
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "./Accordion.js";
 
@@ -34,7 +34,7 @@ function StreamedAccordion({ props }: { props: z.infer<typeof accordionPropsSche
 	);
 }
 
-export const AccordionOpenUI = defineComponent({
+export const AccordionOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Accordion",
 	description: "Expandable rows with hairline borders and rotating chevrons for policies or answers.",
 	props: accordionPropsSchema,

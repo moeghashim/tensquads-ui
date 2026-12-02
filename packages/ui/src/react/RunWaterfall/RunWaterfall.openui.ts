@@ -2,7 +2,7 @@ import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext, useState } from "react";
 import { z } from "zod/v4";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { AgentSlugSchema, LocaleSchema } from "../../schemas/index.js";
@@ -177,7 +177,7 @@ function RunWaterfallOpenUIView({ props }: { props: z.infer<typeof runWaterfallP
 	});
 }
 
-export const RunWaterfallOpenUI = defineComponent({
+export const RunWaterfallOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "RunWaterfall",
 	description:
 		"A time-axis waterfall showing a background job's lanes, nested steps, live playhead, and step details.",

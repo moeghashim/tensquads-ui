@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { ICON_PATHS, type IconName } from "./icons.js";
 
 export type IconSize = 14 | 16 | 28;
@@ -7,7 +8,7 @@ export type IconProps = {
 	size?: IconSize;
 };
 
-export function Icon({ name, size = 16 }: IconProps) {
+export function Icon({ name, size = 16 }: IconProps): JSX.Element {
 	return (
 		<svg
 			viewBox="0 0 16 16"

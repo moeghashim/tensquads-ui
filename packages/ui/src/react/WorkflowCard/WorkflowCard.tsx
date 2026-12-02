@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { Icon } from "../../icons/Icon.js";
 import { WORKFLOW_KIND_FAMILY, type WorkflowGraph } from "../../schemas/workflow.js";
 import { Badge } from "../Badge/Badge.js";
@@ -94,7 +95,16 @@ const copy = {
 	},
 };
 
-export function WorkflowCard({ name, status, meta, stats, graph, href, onAction, locale = "en" }: WorkflowCardProps) {
+export function WorkflowCard({
+	name,
+	status,
+	meta,
+	stats,
+	graph,
+	href,
+	onAction,
+	locale = "en",
+}: WorkflowCardProps): JSX.Element {
 	const labels = copy[locale];
 	const live = status === "live";
 	const publishAction = live ? "unpublish" : "publish";

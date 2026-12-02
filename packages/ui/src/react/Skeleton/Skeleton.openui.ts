@@ -2,7 +2,7 @@
 
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Skeleton } from "./Skeleton.js";
 
@@ -14,7 +14,7 @@ const skeletonPropsSchema = z.object({
 	label: z.string().min(1).nullable().optional().describe("Optional accessible loading label"),
 });
 
-export const SkeletonOpenUI = defineComponent({
+export const SkeletonOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Skeleton",
 	description: "A loading placeholder bar, circle, or block with reduced-motion support.",
 	props: skeletonPropsSchema,

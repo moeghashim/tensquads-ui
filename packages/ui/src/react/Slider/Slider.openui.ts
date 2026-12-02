@@ -2,7 +2,7 @@
 
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
@@ -67,7 +67,7 @@ function StreamedSlider({ props }: { props: z.infer<typeof sliderProps> }) {
 	);
 }
 
-export const SliderOpenUI = defineComponent({
+export const SliderOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Slider",
 	description: "An accessible range slider for choosing a numeric value within bounds.",
 	props: sliderProps,

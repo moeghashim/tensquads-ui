@@ -1,7 +1,7 @@
 import { useFormName, useIsStreaming, useTriggerAction } from "@openuidev/react-lang";
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Button } from "./Button.js";
 
@@ -33,7 +33,7 @@ const buttonPropsSchema = z.object({
 		.describe("Action emitted when the button is pressed"),
 });
 
-export const ButtonOpenUI = defineComponent({
+export const ButtonOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Button",
 	description: "An accessible button that runs an action.",
 	props: buttonPropsSchema,

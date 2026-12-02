@@ -2,7 +2,7 @@
 
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "./Tabs.js";
 
@@ -36,7 +36,7 @@ function StreamedTabs({ props }: { props: z.infer<typeof tabsPropsSchema> }) {
 	);
 }
 
-export const TabsOpenUI = defineComponent({
+export const TabsOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Tabs",
 	description: "Underline tabs that switch between related panels with a sliding active indicator.",
 	props: tabsPropsSchema,

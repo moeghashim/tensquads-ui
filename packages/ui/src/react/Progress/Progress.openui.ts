@@ -1,6 +1,6 @@
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Progress } from "./Progress.js";
@@ -25,7 +25,7 @@ function ProgressOpenUIView({ props }: { props: z.infer<typeof progressPropsSche
 	});
 }
 
-export const ProgressOpenUI = defineComponent({
+export const ProgressOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Progress",
 	description: "A determinate or indeterminate progress bar for an ongoing task.",
 	props: progressPropsSchema,

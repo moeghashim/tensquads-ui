@@ -1,5 +1,4 @@
-import {
-	createAutocompleteController,
+import type {
 	Autocomplete as UiAutocomplete,
 	AutocompleteArrow as UiAutocompleteArrow,
 	AutocompleteClear as UiAutocompleteClear,
@@ -18,7 +17,7 @@ import {
 	AutocompleteStatus as UiAutocompleteStatus,
 	AutocompleteTrigger as UiAutocompleteTrigger,
 } from "@ui-sdk/react/autocomplete";
-import type { ComponentProps, ComponentType } from "react";
+import type { ComponentProps } from "react";
 
 export type AutocompleteProps = ComponentProps<typeof UiAutocomplete>;
 export type AutocompleteArrowProps = ComponentProps<typeof UiAutocompleteArrow>;
@@ -38,22 +37,23 @@ export type AutocompleteSeparatorProps = ComponentProps<typeof UiAutocompleteSep
 export type AutocompleteStatusProps = ComponentProps<typeof UiAutocompleteStatus>;
 export type AutocompleteTriggerProps = ComponentProps<typeof UiAutocompleteTrigger>;
 
-export { createAutocompleteController };
-
-export const Autocomplete = UiAutocomplete;
-export const AutocompleteArrow = UiAutocompleteArrow;
-export const AutocompleteClear = UiAutocompleteClear;
-export const AutocompleteContent = UiAutocompleteContent;
-export const AutocompleteEmpty = UiAutocompleteEmpty;
-export const AutocompleteGroup = UiAutocompleteGroup;
-export const AutocompleteGroupLabel = UiAutocompleteGroupLabel;
-export const AutocompleteInput = UiAutocompleteInput;
-export const AutocompleteItem = UiAutocompleteItem;
-export const AutocompleteItemIcon = UiAutocompleteItemIcon;
-export const AutocompleteItems = UiAutocompleteItems;
-export const AutocompleteItemText = UiAutocompleteItemText;
-export const AutocompleteLabel = UiAutocompleteLabel;
-export const AutocompleteList = UiAutocompleteList;
-export const AutocompleteSeparator: ComponentType<AutocompleteSeparatorProps> = UiAutocompleteSeparator;
-export const AutocompleteStatus = UiAutocompleteStatus;
-export const AutocompleteTrigger = UiAutocompleteTrigger;
+export {
+	Autocomplete,
+	AutocompleteArrow,
+	AutocompleteClear,
+	AutocompleteContent,
+	AutocompleteEmpty,
+	AutocompleteGroup,
+	AutocompleteGroupLabel,
+	AutocompleteInput,
+	AutocompleteItem,
+	AutocompleteItemIcon,
+	AutocompleteItems,
+	AutocompleteItemText,
+	AutocompleteLabel,
+	AutocompleteList,
+	AutocompleteSeparator,
+	AutocompleteStatus,
+	AutocompleteTrigger,
+	createAutocompleteController,
+} from "@ui-sdk/react/autocomplete";

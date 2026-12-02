@@ -2,7 +2,7 @@
 
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
@@ -59,7 +59,7 @@ function StreamedRating({ props }: { props: z.infer<typeof ratingProps> }) {
 	);
 }
 
-export const RatingOpenUI = defineComponent({
+export const RatingOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Rating",
 	description: "An accessible star rating control with neutral stars for collecting or displaying a score.",
 	props: ratingProps,

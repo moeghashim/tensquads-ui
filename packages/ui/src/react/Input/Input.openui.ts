@@ -1,11 +1,11 @@
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useTextField } from "../../openui/use-text-field.js";
 import { Input } from "./Input.js";
 
-export const InputOpenUI = defineComponent({
+export const InputOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Input",
 	description: "A named single-line text input.",
 	props: z.object({

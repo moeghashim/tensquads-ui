@@ -1,5 +1,4 @@
-import {
-	createSliderController,
+import type {
 	Slider as UiSlider,
 	SliderControl as UiSliderControl,
 	SliderIndicator as UiSliderIndicator,
@@ -16,11 +15,12 @@ export type SliderIndicatorProps = ComponentProps<typeof UiSliderIndicator>;
 export type SliderThumbProps = ComponentProps<typeof UiSliderThumb>;
 export type SliderValueProps = ComponentProps<typeof UiSliderValue>;
 
-export { createSliderController };
-
-export const Slider = UiSlider;
-export const SliderControl = UiSliderControl;
-export const SliderTrack = UiSliderTrack;
-export const SliderIndicator = UiSliderIndicator;
-export const SliderThumb = UiSliderThumb;
-export const SliderValue = UiSliderValue;
+export {
+	createSliderController,
+	Slider,
+	SliderControl,
+	SliderIndicator,
+	SliderThumb,
+	SliderTrack,
+	SliderValue,
+} from "@ui-sdk/react/slider";

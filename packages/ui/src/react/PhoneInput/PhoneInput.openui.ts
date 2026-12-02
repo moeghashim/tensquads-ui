@@ -1,6 +1,6 @@
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useTextField } from "../../openui/use-text-field.js";
 import { PhoneInput } from "./PhoneInput.js";
@@ -15,7 +15,7 @@ const propsSchema = z.object({
 	name: z.string().min(1).optional().describe("Form field name; defaults to the accessible label"),
 });
 
-export const PhoneInputOpenUI = defineComponent({
+export const PhoneInputOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "PhoneInput",
 	description: "A Saudi mobile phone input with a fixed +966 prefix that stays left to right in RTL.",
 	props: propsSchema,

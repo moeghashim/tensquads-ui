@@ -1,7 +1,7 @@
 import { useFormName, useIsStreaming, useTriggerAction } from "@openuidev/react-lang";
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { SplitButton } from "./SplitButton.js";
@@ -54,7 +54,7 @@ function OpenUISplitButton({ props }: { props: z.infer<typeof propsSchema> }) {
 	});
 }
 
-export const SplitButtonOpenUI = defineComponent({
+export const SplitButtonOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "SplitButton",
 	description: "A primary action button paired with an attached dropdown menu of up to six secondary options.",
 	props: propsSchema,
