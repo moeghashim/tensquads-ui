@@ -89,6 +89,7 @@ import { AGENT_LOOP_STATES, SQUADMATES } from "../../../../packages/ui/src/squad
 import { componentDocumentName } from "../catalog-groups";
 import { LiveRunsPreview, TaskQueuePreview } from "../components/agent-ops-preview";
 import { AgentRunPreview } from "../components/agent-run-preview";
+import { BulkGenerationPreview } from "../components/bulk-generation-preview";
 import {
 	BranchSwitcherPreview,
 	CitationPreview,
@@ -586,6 +587,7 @@ function ComponentExample() {
 		return <CompaniesPreview key={name} locale={locale} stream={stream ?? null} empty={name === "EmptyState"} />;
 	}
 	if (name === "ApprovalCard") return <ApprovalCardPreview locale={locale} stream={stream ?? null} />;
+	if (name === "BulkGeneration") return <BulkGenerationPreview locale={locale} stream={stream ?? null} />;
 	if (name === "OwnerMessageView") return <OwnerMessagePreview locale={locale} />;
 	if (["Card", "PageHeader", "StatTile"].includes(name)) {
 		const ar = locale === "ar";

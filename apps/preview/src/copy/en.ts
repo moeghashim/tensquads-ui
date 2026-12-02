@@ -224,6 +224,7 @@ const en = {
 			Feedback: "Rate a reply with an optional note.",
 			GoalCard: "Track a squadmate goal with sub-goals, next step, and blockers.",
 			GenerationQueue: "Track image, video and audio generation jobs.",
+			BulkGeneration: "Apply one instruction across many rows.",
 			OwnerMessageView: "Show updates from the platform.",
 			Squadmate: "Show a squadmate and its state.",
 			Avatar: "Show a person or squadmate with optional presence.",

@@ -239,6 +239,15 @@ for (const locale of ["en", "ar"] as const) {
 				await expect(
 					fixtureRegion.getByRole("button", { name: locale === "en" ? "Always allow" : "السماح دائمًا" }),
 				).toBeVisible();
+			} else if (component.name === "BulkGeneration") {
+				await expect(
+					fixtureRegion.getByRole("heading", {
+						name: locale === "en" ? "Product descriptions · AR + EN" : "أوصاف المنتجات · عربي وإنجليزي",
+					}),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("button", { name: locale === "en" ? "Apply 1" : "تطبيق ١" }),
+				).toBeVisible();
 			} else if (["BarChart", "Bars", "Distribution"].includes(component.name)) {
 				const slot = component.name === "BarChart" ? "bar-chart" : component.name.toLowerCase();
 				await expect(fixtureRegion.locator(`[data-slot="${slot}"]`)).toBeVisible();
