@@ -7,6 +7,8 @@ priority: medium
 files: ["templates/team-board/**", "apps/preview/**", "package.json", "package-lock.json", "e2e/**"]
 ---
 
+**Deferred** by Moe on 2026-12-01 ("Tenchef for later"). Tasks 001 to 004, 006 and 007 are merged; this milestone stays active until this task is done or Moe drops it.
+
 Moe approved the comps on 2026-12-01 (`apps/preview/.impeccable/mocks/team-board/`). Decisions: on phones the run timeline opens as a bottom sheet when a run is tapped; AvatarStack shows a presence dot on every avatar. Starts after task 004. `@ai-hero/cookout/sdk` is a dev dependency of `apps/preview` only (D37). Do not change the tenchefs repository.
 
 ## Acceptance criteria

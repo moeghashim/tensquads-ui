@@ -139,7 +139,7 @@
     },
     {
       "id": "v0.5-team-board",
-      "status": "done",
+      "status": "active",
       "tasks": [
         "001-team-board-comps",
         "002-status-components",
