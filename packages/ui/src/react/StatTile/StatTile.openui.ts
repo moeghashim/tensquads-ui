@@ -1,10 +1,10 @@
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { StatTile } from "./StatTile.js";
 
-export const StatTileOpenUI = defineComponent({
+export const StatTileOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "StatTile",
 	description: "A headline metric with an optional delta, unit, footnote and trend sparkline.",
 	props: z.object({

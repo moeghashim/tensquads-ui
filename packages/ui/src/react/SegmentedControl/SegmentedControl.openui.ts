@@ -2,7 +2,7 @@
 
 import { createElement, useEffect, useState } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "./SegmentedControl.js";
@@ -26,7 +26,7 @@ const segmentedProps = z
 
 const optionSlots = ["first", "second", "third", "fourth"] as const;
 
-export const SegmentedControlOpenUI = defineComponent({
+export const SegmentedControlOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "SegmentedControl",
 	description:
 		"An accessible exclusive selection control for two or more modes. Inside a Form it submits its selected value by name.",

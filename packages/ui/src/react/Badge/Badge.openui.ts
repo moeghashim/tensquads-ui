@@ -1,10 +1,10 @@
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Badge } from "./Badge.js";
 
-export const BadgeOpenUI = defineComponent({
+export const BadgeOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Badge",
 	description: "A non-interactive label that names a state.",
 	props: z.object({

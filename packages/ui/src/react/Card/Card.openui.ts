@@ -1,11 +1,11 @@
 import { useRenderNode } from "@openuidev/react-lang";
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Card } from "./Card.js";
 
-export const CardOpenUI = defineComponent({
+export const CardOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Card",
 	description: "A dashboard panel with a title, one body, optional count and footer.",
 	props: z.object({

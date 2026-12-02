@@ -2,7 +2,7 @@
 
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Meter } from "./Meter.js";
@@ -39,7 +39,7 @@ function MeterOpenUIView({ props }: { props: z.infer<typeof meterPropsSchema> })
 	});
 }
 
-export const MeterOpenUI = defineComponent({
+export const MeterOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Meter",
 	description: "A measurement bar within a known range with threshold-derived or overridden tone.",
 	props: meterPropsSchema,

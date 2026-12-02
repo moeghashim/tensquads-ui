@@ -1,7 +1,7 @@
 import { useIsStreaming, useTriggerAction } from "@openuidev/react-lang";
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { StarterCards } from "./StarterCards.js";
@@ -19,7 +19,7 @@ const propsSchema = z.object({
 	label: z.string().min(1).optional().describe("Accessible name for the starter cards group"),
 });
 
-export const StarterCardsOpenUI = defineComponent({
+export const StarterCardsOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "StarterCards",
 	description: "A grid of starting prompt cards for an empty chat that send the chosen prompt as a chat action turn.",
 	props: propsSchema,

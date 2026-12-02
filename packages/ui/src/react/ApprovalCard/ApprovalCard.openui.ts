@@ -2,7 +2,7 @@ import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { ApprovalCard } from "./ApprovalCard.js";
 
@@ -48,7 +48,7 @@ const propsSchema = z.object({
 	alwaysAllowHint: z.string().min(1).optional(),
 });
 
-export const ApprovalCardOpenUI = defineComponent({
+export const ApprovalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "ApprovalCard",
 	description:
 		"An approval request with optional risk level, expiry countdown, Allow once, Always allow, and Deny actions.",

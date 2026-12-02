@@ -2,7 +2,7 @@
 
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
 import {
@@ -85,7 +85,7 @@ function StreamedSelect({ props }: { props: z.infer<typeof selectProps> }) {
 	);
 }
 
-export const SelectOpenUI = defineComponent({
+export const SelectOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Select",
 	description: "An accessible dropdown select for choosing one option from a list.",
 	props: selectProps,

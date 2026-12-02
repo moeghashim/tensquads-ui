@@ -2,7 +2,7 @@ import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext, useRef, useState } from "react";
 import { z } from "zod/v4";
 import { type ActionHandler, ActionHandlerContext } from "../../openui/action-handler.js";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { AgentSlugSchema, type Locale } from "../../schemas/index.js";
@@ -67,7 +67,7 @@ function SyncedTaskQueue({
 	});
 }
 
-export const TaskQueueOpenUI = defineComponent({
+export const TaskQueueOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "TaskQueue",
 	description:
 		"A squadmate task queue split into running tasks with progress and pause or cancel controls, a reorderable queue, and finished tasks where failed or canceled work can retry.",

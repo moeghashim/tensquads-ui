@@ -2,7 +2,7 @@
 
 import { createElement, useState } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Tree, TreeItem, type TreeItemData, TreeItemIndicator, TreeItemLabel, visibleTreeRows } from "./Tree.js";
 
@@ -57,7 +57,7 @@ function StreamedTree({ props }: { props: z.infer<typeof treePropsSchema> }) {
 	);
 }
 
-export const TreeOpenUI = defineComponent({
+export const TreeOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Tree",
 	description: "Expandable hierarchy with inline-start indentation and RTL-mirrored chevrons.",
 	props: treePropsSchema,

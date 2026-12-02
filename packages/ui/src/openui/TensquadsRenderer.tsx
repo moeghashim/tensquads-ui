@@ -1,4 +1,5 @@
 import { Renderer, type RendererProps } from "@openuidev/react-lang";
+import type { JSX } from "react";
 import type { Locale } from "../schemas/index.js";
 import { type ActionHandler, ActionHandlerContext } from "./action-handler.js";
 import { createTensquadsLibrary } from "./library.js";
@@ -10,7 +11,7 @@ export type TensquadsRendererProps = Omit<RendererProps, "response" | "library" 
 	onAction?: ActionHandler;
 };
 
-export function TensquadsRenderer({ stream, locale = "en", onAction, ...props }: TensquadsRendererProps) {
+export function TensquadsRenderer({ stream, locale = "en", onAction, ...props }: TensquadsRendererProps): JSX.Element {
 	return (
 		<ActionHandlerContext value={onAction}>
 			<OpenUILocaleContext value={locale}>

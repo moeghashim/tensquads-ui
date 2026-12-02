@@ -3,14 +3,14 @@
 import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { DateRangePicker } from "./DateRangePicker.js";
 
 const range = z.object({ start: z.iso.date(), end: z.iso.date() });
 
-export const DateRangePickerOpenUI = defineComponent({
+export const DateRangePickerOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "DateRangePicker",
 	description: "A labeled picker for a start and end date. Give dates as Gregorian YYYY-MM-DD strings.",
 	props: z.object({

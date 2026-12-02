@@ -1,33 +1,32 @@
 import {
-	createComboboxController,
-	Combobox as UiCombobox,
-	ComboboxArrow as UiComboboxArrow,
-	ComboboxChip as UiComboboxChip,
-	ComboboxChipRemove as UiComboboxChipRemove,
-	ComboboxChips as UiComboboxChips,
-	ComboboxChipsOverflow as UiComboboxChipsOverflow,
-	ComboboxClear as UiComboboxClear,
-	ComboboxContent as UiComboboxContent,
-	ComboboxCreate as UiComboboxCreate,
-	ComboboxEmpty as UiComboboxEmpty,
-	ComboboxGroup as UiComboboxGroup,
-	ComboboxGroupLabel as UiComboboxGroupLabel,
-	ComboboxInput as UiComboboxInput,
-	ComboboxItem as UiComboboxItem,
-	ComboboxItemIcon as UiComboboxItemIcon,
+	type Combobox as UiCombobox,
+	type ComboboxArrow as UiComboboxArrow,
+	type ComboboxChip as UiComboboxChip,
+	type ComboboxChipRemove as UiComboboxChipRemove,
+	type ComboboxChips as UiComboboxChips,
+	type ComboboxChipsOverflow as UiComboboxChipsOverflow,
+	type ComboboxClear as UiComboboxClear,
+	type ComboboxContent as UiComboboxContent,
+	type ComboboxCreate as UiComboboxCreate,
+	type ComboboxEmpty as UiComboboxEmpty,
+	type ComboboxGroup as UiComboboxGroup,
+	type ComboboxGroupLabel as UiComboboxGroupLabel,
+	type ComboboxInput as UiComboboxInput,
+	type ComboboxItem as UiComboboxItem,
+	type ComboboxItemIcon as UiComboboxItemIcon,
 	ComboboxItemIndicator as UiComboboxItemIndicator,
-	ComboboxItems as UiComboboxItems,
-	ComboboxItemText as UiComboboxItemText,
-	ComboboxLabel as UiComboboxLabel,
-	ComboboxList as UiComboboxList,
-	ComboboxSelectAll as UiComboboxSelectAll,
-	ComboboxSeparator as UiComboboxSeparator,
-	ComboboxStatus as UiComboboxStatus,
-	ComboboxTrigger as UiComboboxTrigger,
-	ComboboxValue as UiComboboxValue,
-	ComboboxValueIcon as UiComboboxValueIcon,
+	type ComboboxItems as UiComboboxItems,
+	type ComboboxItemText as UiComboboxItemText,
+	type ComboboxLabel as UiComboboxLabel,
+	type ComboboxList as UiComboboxList,
+	type ComboboxSelectAll as UiComboboxSelectAll,
+	type ComboboxSeparator as UiComboboxSeparator,
+	type ComboboxStatus as UiComboboxStatus,
+	type ComboboxTrigger as UiComboboxTrigger,
+	type ComboboxValue as UiComboboxValue,
+	type ComboboxValueIcon as UiComboboxValueIcon,
 } from "@ui-sdk/react/combobox";
-import type { ComponentProps, ComponentType } from "react";
+import type { ComponentProps } from "react";
 
 export type ComboboxProps<T = string, Multiple extends boolean | undefined = false> = ComponentProps<
 	typeof UiCombobox<T, Multiple>
@@ -58,33 +57,34 @@ export type ComboboxTriggerProps = ComponentProps<typeof UiComboboxTrigger>;
 export type ComboboxValueProps = ComponentProps<typeof UiComboboxValue>;
 export type ComboboxValueIconProps = ComponentProps<typeof UiComboboxValueIcon>;
 
-export { createComboboxController };
-
-export const Combobox = UiCombobox;
-export const ComboboxArrow = UiComboboxArrow;
-export const ComboboxChip = UiComboboxChip;
-export const ComboboxChipRemove = UiComboboxChipRemove;
-export const ComboboxChips = UiComboboxChips;
-export const ComboboxChipsOverflow = UiComboboxChipsOverflow;
-export const ComboboxClear = UiComboboxClear;
-export const ComboboxContent = UiComboboxContent;
-export const ComboboxCreate = UiComboboxCreate;
-export const ComboboxEmpty = UiComboboxEmpty;
-export const ComboboxGroup = UiComboboxGroup;
-export const ComboboxGroupLabel = UiComboboxGroupLabel;
-export const ComboboxInput = UiComboboxInput;
-export const ComboboxItem = UiComboboxItem;
-export const ComboboxItemIcon = UiComboboxItemIcon;
-export const ComboboxItems = UiComboboxItems;
-export const ComboboxItemText = UiComboboxItemText;
-export const ComboboxLabel = UiComboboxLabel;
-export const ComboboxList = UiComboboxList;
-export const ComboboxSelectAll = UiComboboxSelectAll;
-export const ComboboxSeparator: ComponentType<ComboboxSeparatorProps> = UiComboboxSeparator;
-export const ComboboxStatus = UiComboboxStatus;
-export const ComboboxTrigger = UiComboboxTrigger;
-export const ComboboxValue = UiComboboxValue;
-export const ComboboxValueIcon = UiComboboxValueIcon;
+export {
+	Combobox,
+	ComboboxArrow,
+	ComboboxChip,
+	ComboboxChipRemove,
+	ComboboxChips,
+	ComboboxChipsOverflow,
+	ComboboxClear,
+	ComboboxContent,
+	ComboboxCreate,
+	ComboboxEmpty,
+	ComboboxGroup,
+	ComboboxGroupLabel,
+	ComboboxInput,
+	ComboboxItem,
+	ComboboxItemIcon,
+	ComboboxItems,
+	ComboboxItemText,
+	ComboboxLabel,
+	ComboboxList,
+	ComboboxSelectAll,
+	ComboboxSeparator,
+	ComboboxStatus,
+	ComboboxTrigger,
+	ComboboxValue,
+	ComboboxValueIcon,
+	createComboboxController,
+} from "@ui-sdk/react/combobox";
 
 export function ComboboxItemIndicator({ children, ...props }: ComboboxItemIndicatorProps) {
 	return (

@@ -2,7 +2,7 @@ import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext, useRef, useState } from "react";
 import { z } from "zod/v4";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { type GenerationJob, GenerationQueueContent } from "./GenerationQueue.js";
@@ -27,7 +27,7 @@ const propsSchema = z.object({
 	defaultFilter: z.enum(["all", "image", "video", "audio"]).optional(),
 });
 
-export const GenerationQueueOpenUI = defineComponent({
+export const GenerationQueueOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "GenerationQueue",
 	description:
 		"A gallery of image, video and audio generation jobs in their live states (queued, running, done, failed) with a type filter and cancel, retry and open actions.",
