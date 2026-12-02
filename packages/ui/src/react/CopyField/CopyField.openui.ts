@@ -1,6 +1,6 @@
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { CopyField } from "./CopyField.js";
@@ -13,7 +13,7 @@ const propsSchema = z.object({
 	copiedLabel: z.string().min(1).optional().describe("Label shown after copying"),
 });
 
-export const CopyFieldOpenUI = defineComponent({
+export const CopyFieldOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "CopyField",
 	description: "A labeled read-only monospace field with an integrated CopyButton for endpoints, secrets, and IDs.",
 	props: propsSchema,

@@ -2,7 +2,7 @@
 
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
@@ -48,7 +48,7 @@ function StreamedTimeInput({ props }: { props: z.infer<typeof timeInputProps> })
 	);
 }
 
-export const TimeInputOpenUI = defineComponent({
+export const TimeInputOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "TimeInput",
 	description: "A segmented time input for hours, minutes, and optional seconds or day period.",
 	props: timeInputProps,

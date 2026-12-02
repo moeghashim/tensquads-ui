@@ -2,7 +2,7 @@
 
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
 import { Field, FieldLabel } from "../Field/Field.js";
@@ -40,7 +40,7 @@ function StreamedTextarea({ props }: { props: z.infer<typeof textareaProps> }) {
 	);
 }
 
-export const TextareaOpenUI = defineComponent({
+export const TextareaOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Textarea",
 	description: "A multi-line text input for notes, instructions, and descriptions.",
 	props: textareaProps,

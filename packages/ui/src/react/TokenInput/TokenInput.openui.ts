@@ -2,7 +2,7 @@
 
 import { createElement, useMemo } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
 import { Field, FieldLabel } from "../Field/Field.js";
@@ -54,7 +54,7 @@ function StreamedTokenInput({ props }: { props: z.infer<typeof tokenInputProps> 
 	);
 }
 
-export const TokenInputOpenUI = defineComponent({
+export const TokenInputOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "TokenInput",
 	description: "A text input that mixes editable text with removable tag tokens.",
 	props: tokenInputProps,

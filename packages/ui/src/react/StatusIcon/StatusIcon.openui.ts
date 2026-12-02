@@ -1,6 +1,6 @@
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { StatusIcon, WORKFLOW_STATUSES } from "./StatusIcon.js";
@@ -12,7 +12,7 @@ const propsSchema = z.object({
 	showLabel: z.boolean().default(false).describe("Show the status word beside the icon"),
 });
 
-export const StatusIconOpenUI = defineComponent({
+export const StatusIconOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "StatusIcon",
 	description:
 		"A workflow status icon for backlog, todo, in-progress, in-review, ready, done, canceled, or blocked, with a localized screen-reader label.",

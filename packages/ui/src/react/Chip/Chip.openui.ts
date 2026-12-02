@@ -1,10 +1,10 @@
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Chip } from "./Chip.js";
 
-export const ChipOpenUI = defineComponent({
+export const ChipOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Chip",
 	description: "A pill that opens an attached object such as an output schema or tool.",
 	props: z.object({

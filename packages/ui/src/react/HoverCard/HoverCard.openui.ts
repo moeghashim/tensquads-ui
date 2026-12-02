@@ -1,6 +1,6 @@
 import { createElement, useEffect, useState } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 
 const hoverCardPropsSchema = z.object({
@@ -46,7 +46,7 @@ function HoverCardOpenUIView({ props }: { props: z.infer<typeof hoverCardPropsSc
 	);
 }
 
-export const HoverCardOpenUI = defineComponent({
+export const HoverCardOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "HoverCard",
 	description: "A read-only preview shown when hovering or focusing a link.",
 	props: hoverCardPropsSchema,

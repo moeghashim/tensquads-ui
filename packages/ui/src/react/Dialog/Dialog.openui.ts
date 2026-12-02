@@ -1,6 +1,6 @@
 import { createElement, useEffect, useState } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Button } from "../Button/Button.js";
 
@@ -64,7 +64,7 @@ function DialogOpenUIView({ props }: { props: z.infer<typeof dialogPropsSchema> 
 	);
 }
 
-export const DialogOpenUI = defineComponent({
+export const DialogOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Dialog",
 	description: "A focused modal window that explains a task and offers a clear action.",
 	props: dialogPropsSchema,

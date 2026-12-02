@@ -1,6 +1,6 @@
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
@@ -18,7 +18,7 @@ const propsSchema = z.object({
 	name: z.string().min(1).optional().describe("Form field name; defaults to the accessible label"),
 });
 
-export const CurrencyInputOpenUI = defineComponent({
+export const CurrencyInputOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "CurrencyInput",
 	description: "A locale-formatted currency input defaulting to SAR, with Arabic-Indic digits in Arabic.",
 	props: propsSchema,

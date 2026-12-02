@@ -1,6 +1,6 @@
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "./Menu.js";
 
@@ -16,7 +16,7 @@ const menuPropsSchema = z.object({
 	items: z.array(menuItemSchema).min(1).max(6).describe("Actions shown in the menu"),
 });
 
-export const MenuOpenUI = defineComponent({
+export const MenuOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Menu",
 	description:
 		"A button menu with up to six serializable actions. Each action has a label and value, with optional danger and disabled states. A destructive action is placed last after a separator.",

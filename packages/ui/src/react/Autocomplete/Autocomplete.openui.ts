@@ -2,7 +2,7 @@
 
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { arabicListAnnouncement } from "../../openui/list-announcement.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
@@ -16,7 +16,7 @@ import {
 	AutocompleteList,
 } from "./Autocomplete.js";
 
-export const AutocompleteOpenUI = defineComponent({
+export const AutocompleteOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Autocomplete",
 	description: "A free-text input with inline typeahead suggestions.",
 	props: z.object({

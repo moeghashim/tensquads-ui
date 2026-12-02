@@ -2,7 +2,7 @@
 
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { arabicListAnnouncement } from "../../openui/list-announcement.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
@@ -104,7 +104,7 @@ function StreamedCombobox({ props }: { props: z.infer<typeof comboboxProps> }) {
 	);
 }
 
-export const ComboboxOpenUI = defineComponent({
+export const ComboboxOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Combobox",
 	description: "A filterable combobox for searching and selecting an option from a list.",
 	props: comboboxProps,

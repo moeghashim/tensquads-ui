@@ -2,7 +2,7 @@ import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { AgentSlugSchema } from "../../schemas/index.js";
@@ -30,7 +30,7 @@ const propsSchema = z.object({
 	emptyDescription: z.string().min(1).optional(),
 });
 
-export const LiveRunsOpenUI = defineComponent({
+export const LiveRunsOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "LiveRuns",
 	description:
 		"A live ticker of squadmate runs happening now, newest first, with All, Mine and Needs you filters, rolling timers and an Open action for runs awaiting approval.",
