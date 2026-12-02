@@ -112,16 +112,20 @@ for (const [locale, direction] of [
 
 			const cards = main.locator(".tpl-grid .tpl-card");
 			await expect(cards).toHaveCount(6);
-			await expect.poll(() => cards.evaluateAll((items) =>
-				items.map((item) => new URL((item as HTMLAnchorElement).href).pathname).sort(),
-			)).toEqual([
-				"/templates/app-shell",
-				"/templates/chat",
-				"/templates/dashboard",
-				"/templates/list",
-				"/templates/list-detail",
-				"/templates/settings",
-			]);
+			await expect
+				.poll(() =>
+					cards.evaluateAll((items) =>
+						items.map((item) => new URL((item as HTMLAnchorElement).href).pathname).sort(),
+					),
+				)
+				.toEqual([
+					"/templates/app-shell",
+					"/templates/chat",
+					"/templates/dashboard",
+					"/templates/list",
+					"/templates/list-detail",
+					"/templates/settings",
+				]);
 
 			const boxes = await cards.evaluateAll((elements) =>
 				elements.map((element) => {
@@ -171,9 +175,13 @@ test("templates index group tabs filter cards, derive counts and sync with the U
 		await expect(page).toHaveURL(new RegExp(`[?&]group=${groupId}\\b`));
 		const cards = page.locator(".tpl-grid .tpl-card");
 		await expect(cards).toHaveCount(members.length);
-		await expect.poll(() => cards.evaluateAll((items) =>
-			items.map((item) => new URL((item as HTMLAnchorElement).href).pathname).sort(),
-		)).toEqual(members.map((name) => `/templates/${name}`).sort());
+		await expect
+			.poll(() =>
+				cards.evaluateAll((items) =>
+					items.map((item) => new URL((item as HTMLAnchorElement).href).pathname).sort(),
+				),
+			)
+			.toEqual(members.map((name) => `/templates/${name}`).sort());
 	}
 
 	await page.reload();
@@ -198,10 +206,14 @@ for (const [name, file, english, arabic] of templates) {
 				await openPreview(page, { locale, direction, theme }, `/templates/${name}`);
 				await expect(page.locator(".doc-head h1")).toHaveText(templateDocs[name][locale]);
 				const stage = page.locator(".stage-bar");
-				await stage.getByRole("radio", { name: locale === "ar" ? "المكوّنات المستخدمة" : "Components used", exact: true }).click();
+				await stage
+					.getByRole("radio", { name: locale === "ar" ? "المكوّنات المستخدمة" : "Components used", exact: true })
+					.click();
 				await expect(page.locator(".stage-box .doc-comp-link")).toHaveText([...templateDocs[name].components]);
 				await stage.getByRole("radio", { name: locale === "ar" ? "معاينة" : "Preview", exact: true }).click();
-				await expect(page.frameLocator(".stage-frame").getByRole("heading", { name: title, level: 1 })).toBeVisible();
+				await expect(
+					page.frameLocator(".stage-frame").getByRole("heading", { name: title, level: 1 }),
+				).toBeVisible();
 				await expect(page.getByRole("link", { name: /GitHub/ }).first()).toHaveAttribute(
 					"href",
 					`https://github.com/moeghashim/tensquads-ui/blob/main/templates/${name}/${file}`,
@@ -213,13 +225,12 @@ for (const [name, file, english, arabic] of templates) {
 							page
 								.frameLocator(".stage-frame")
 								.locator('[data-slot="timeline-item"]')
-								.evaluateAll(
-									(items) =>
-										items.every(
-											(item) =>
-												Number(getComputedStyle(item).opacity) === 1 &&
-												item.getAnimations().every((animation) => animation.playState === "finished"),
-										),
+								.evaluateAll((items) =>
+									items.every(
+										(item) =>
+											Number(getComputedStyle(item).opacity) === 1 &&
+											item.getAnimations().every((animation) => animation.playState === "finished"),
+									),
 								),
 						)
 						.toBe(true);
@@ -323,8 +334,11 @@ for (const [locale, direction, workTab, orderNumber, ordersTitle, phoneLabel] of
 					await preview.getByRole("radio", { name: new RegExp(workTab) }).click();
 					await expect(preview.getByRole("treegrid")).toBeVisible();
 				} else if (name === "list-detail") {
-					await preview.getByRole("table", { name: ordersTitle }).getByRole("row")
-						.filter({ hasText: orderNumber }).press("Enter");
+					await preview
+						.getByRole("table", { name: ordersTitle })
+						.getByRole("row")
+						.filter({ hasText: orderNumber })
+						.press("Enter");
 					await expect(preview.getByRole("dialog", { name: orderNumber })).toBeVisible();
 				} else {
 					await preview.locator(".template-shell__sidebar button").first().click();
@@ -373,13 +387,15 @@ for (const systemTheme of ["light", "dark"] as const) {
 		await page.goto("/templates/dashboard");
 		const controls = page.locator(".stage-bar");
 		const preview = page.frameLocator(".stage-frame");
-		await expect(controls.getByRole("radio", { name: systemTheme === "dark" ? "Dark" : "Light", exact: true }))
-			.toBeChecked();
+		await expect(
+			controls.getByRole("radio", { name: systemTheme === "dark" ? "Dark" : "Light", exact: true }),
+		).toBeChecked();
 		await expect(preview.locator("html")).toHaveAttribute("data-theme", systemTheme);
 		const other = systemTheme === "dark" ? "light" : "dark";
 		await page.emulateMedia({ colorScheme: other });
-		await expect(controls.getByRole("radio", { name: other === "dark" ? "Dark" : "Light", exact: true }))
-			.toBeChecked();
+		await expect(
+			controls.getByRole("radio", { name: other === "dark" ? "Dark" : "Light", exact: true }),
+		).toBeChecked();
 		await expect(preview.locator("html")).toHaveAttribute("data-theme", other);
 		await controls.getByRole("radio", { name: systemTheme === "dark" ? "Dark" : "Light", exact: true }).click();
 		await expect(preview.locator("html")).toHaveAttribute("data-theme", systemTheme);
@@ -471,10 +487,13 @@ test("chat submits an inline form and locks it until replay", async ({ page }) =
 
 test("the app shell supplies its text styles without the preview baseline", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "dark" }, "/templates/app-shell");
-	await page.frameLocator(".stage-frame").locator("html").evaluate((element) => {
-		element.style.fontFamily = "serif";
-		element.style.color = "black";
-	});
+	await page
+		.frameLocator(".stage-frame")
+		.locator("html")
+		.evaluate((element) => {
+			element.style.fontFamily = "serif";
+			element.style.color = "black";
+		});
 
 	const body = page.frameLocator(".stage-frame").getByText("Your squad handles orders, customer support and stock.");
 	await expect(body).toHaveCSS("font-family", /Inter.*IBM Plex Sans Arabic/);
@@ -482,7 +501,10 @@ test("the app shell supplies its text styles without the preview baseline", asyn
 
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.frameLocator(".stage-frame").getByRole("button", { name: "Open workspace navigation" }).click();
-	const sheet = page.frameLocator(".stage-frame").getByRole("dialog").getByRole("navigation", { name: "Workspace navigation" });
+	const sheet = page
+		.frameLocator(".stage-frame")
+		.getByRole("dialog")
+		.getByRole("navigation", { name: "Workspace navigation" });
 	await expect(sheet.getByText("Accounts")).toHaveCSS("font-family", /Inter.*IBM Plex Sans Arabic/);
 });
 
@@ -529,7 +551,11 @@ for (const [locale, direction, orderNumber, title] of [
 		test(`orders open a bottom sheet in ${locale} / ${theme}`, async ({ page }, testInfo) => {
 			await page.setViewportSize({ width: 390, height: 900 });
 			await openPreview(page, { locale, direction, theme }, "/templates/list-detail");
-			const row = page.frameLocator(".stage-frame").getByRole("table", { name: title }).getByRole("row").filter({ hasText: orderNumber });
+			const row = page
+				.frameLocator(".stage-frame")
+				.getByRole("table", { name: title })
+				.getByRole("row")
+				.filter({ hasText: orderNumber });
 			const sheet = page.frameLocator(".stage-frame").getByRole("dialog", { name: orderNumber });
 			await expect(sheet).toHaveCount(0);
 			await row.press("Enter");
@@ -627,7 +653,10 @@ for (const [locale, direction, composerLabel, triggerLabel, memberName] of [
 				await composer.fill("Ask ");
 				await page.frameLocator(".stage-frame").getByRole("button", { name: triggerLabel }).click();
 			}
-			await page.frameLocator(".stage-frame").getByRole("menuitem", { name: memberName, exact: true }).press("Enter");
+			await page
+				.frameLocator(".stage-frame")
+				.getByRole("menuitem", { name: memberName, exact: true })
+				.press("Enter");
 			await expect(composer).toBeFocused();
 			await expect(composer).toHaveValue(`Ask @${memberName} `);
 			await page.keyboard.type("please");

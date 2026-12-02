@@ -619,11 +619,13 @@ function TemplatePage() {
 							<iframe
 								title={`${localized.title} — ${copy.tabs.preview}`}
 								className={stageWidth === "phone" ? "stage-frame stage-frame--phone" : "stage-frame"}
-								src={router.buildLocation({
-									to: "/templates/$name",
-									params: { name },
-									search: { locale: previewLocale, theme: previewThemeValue, frame: true },
-								}).href}
+								src={
+									router.buildLocation({
+										to: "/templates/$name",
+										params: { name },
+										search: { locale: previewLocale, theme: previewThemeValue, frame: true },
+									}).href
+								}
 							/>
 						</div>
 					)}
