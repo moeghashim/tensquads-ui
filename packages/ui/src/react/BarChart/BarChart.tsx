@@ -51,8 +51,9 @@ export function BarChart({ points, keys = [], highlight, label, locale = "en", f
 				`${pointLabel}: ${format(value ?? segments?.reduce((sum, part) => sum + part.value, 0) ?? 0)}`,
 		)
 		.join(", ");
-	// Each column needs at least 1.5rem plus 0.5rem of spacing; wider plots grow the columns up to 2.25rem.
-	const chartColumns = `max-content minmax(calc(${points.length} * 2rem), 1fr) 2rem`;
+	// Up to 14 points fit in the card without clipping; longer series scroll within the viewport.
+	const chartColumns =
+		points.length <= 14 ? "max-content minmax(0, 1fr)" : `max-content minmax(calc(${points.length} * 1.75rem), 1fr)`;
 	const showTickLabel = (index: number) => points.length <= 14 || index % 5 === 0;
 	const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
 		const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
@@ -70,7 +71,15 @@ export function BarChart({ points, keys = [], highlight, label, locale = "en", f
 				{label ?? (locale === "ar" ? "رسم بياني" : "Chart")}: {summary}
 			</p>
 			<div className="ts-bar-chart__viewport">
-				<div className="ts-bar-chart__canvas" style={{ gridTemplateColumns: chartColumns }}>
+				<div
+					className="ts-bar-chart__canvas"
+					style={
+						{
+							gridTemplateColumns: chartColumns,
+							"--ts-bar-chart-count": Math.max(1, points.length),
+						} as CSSProperties
+					}
+				>
 					<div className="ts-bar-chart__plot">
 						{[0, 1, 2].map((line) => (
 							<div className="ts-bar-chart__gridline" key={line} style={{ gridRow: line + 1 }}>
@@ -145,7 +154,7 @@ export function BarChart({ points, keys = [], highlight, label, locale = "en", f
 					</div>
 					<div className="ts-bar-chart__ticks" aria-hidden="true">
 						{points.map((point, index) => (
-							<span className="ts-bar-chart__tick" key={point.label}>
+							<span className="ts-bar-chart__tick" key={`${point.label}-${index}`}>
 								{showTickLabel(index) ? point.label : null}
 							</span>
 						))}
