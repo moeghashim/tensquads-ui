@@ -163,11 +163,13 @@ npm install github:moeghashim/tensquads-ui#<commit-sha>
 
 The root package builds `packages/ui/dist` during installation. React and React DOM 19 are peer dependencies.
 
-With pnpm 10, add `@tensquads/ui` to `pnpm.onlyBuiltDependencies` in the application's `package.json` to allow the build script, then install the pinned commit:
+With pnpm 10, install the pinned commit:
 
 ```sh
 pnpm add github:moeghashim/tensquads-ui#<commit-sha>
 ```
+
+If pnpm reports `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`, copy the full dependency selector from its error into `onlyBuiltDependencies` in the application's `pnpm-workspace.yaml`, then retry. The selector identifies the Git source and pinned commit. The package name alone does not approve a Git dependency's build.
 
 The npm 11 warning about unreviewed install scripts and `allowScripts` is expected. The warning itself is informational.
 
