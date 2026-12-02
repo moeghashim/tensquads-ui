@@ -129,7 +129,7 @@ test.describe("existing components under reduced motion", () => {
 		).toBe("none");
 
 		await page.setViewportSize({ width: 390, height: 844 });
-		await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/components/Sidebar");
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/Sidebar");
 		await page.locator(".ts-sidebar-menu").first().click();
 		const sheet = page.locator(".ts-sidebar-dialog");
 		await expect(sheet).toBeVisible();

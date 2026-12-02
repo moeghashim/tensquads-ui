@@ -1,25 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { capturePreviewScreenshots, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
-
-for (const locale of ["en", "ar"] as const) {
-	const direction = locale === "en" ? "ltr" : "rtl";
-	for (const theme of ["light", "dark"] as const) {
-		test(`ThemeToggle screenshots ${locale} ${theme}`, async ({ page }, testInfo) => {
-			await openPreview(page, { locale, direction, theme }, "/components/ThemeToggle");
-			const name =
-				locale === "en"
-					? theme === "light"
-						? "Switch to dark theme"
-						: "Switch to light theme"
-					: theme === "light"
-						? "التبديل إلى المظهر الداكن"
-						: "التبديل إلى المظهر الفاتح";
-			await expect(page.getByRole("button", { name })).toBeVisible();
-			await capturePreviewScreenshots(page, testInfo, `theme-toggle-${locale}-${direction}-${theme}`);
-			await expectNoHorizontalScroll(page);
-		});
-	}
-}
+import { openPreview } from "./helpers/preview";
 
 for (const query of ["", "?theme=system"]) {
 	test(`ThemeToggle follows OS changes with ${query || "no theme parameter"}`, async ({ page }) => {

@@ -310,17 +310,16 @@ On the store owner dashboard, the first four metric tiles show weekly comparison
 
 ## Browser verification
 
-Switch and SegmentedControl screenshots capture their default preview states before keyboard interaction. See [e2e/switch-segmented-control.spec.ts](e2e/switch-segmented-control.spec.ts) for the state assertions and capture order.
+See [e2e/locale-theme-smoke.spec.ts](e2e/locale-theme-smoke.spec.ts) for route coverage and screenshot names. The [CI workflow](.github/workflows/ci.yml) defines the screenshot artifact names for each shard.
 
-Tooltip artifacts use `tooltip-<locale>-<direction>-<theme>-<side>-<width>.png`. Each side opens and is captured separately. Coverage includes both directions for each locale and theme, with assertions for the [Tooltip placement contract](packages/ui/src/react/Tooltip/Tooltip.md).
+State and keyboard assertions live in [e2e/switch-segmented-control.spec.ts](e2e/switch-segmented-control.spec.ts). Placement assertions for the [Tooltip placement contract](packages/ui/src/react/Tooltip/Tooltip.md) live in [e2e/tooltip.spec.ts](e2e/tooltip.spec.ts).
 
 ## Commands
 
-- `mise exec -- npm ci` installs root dependencies and builds the package.
+- `mise exec -- npm ci` installs all root workspace dependencies, including the preview app, and builds the package.
 - `mise exec -- npm run check` runs lint, types, design and generated-file checks, unit tests, and package checks.
-- `mise exec -- npm run check:git-install` checks git dependency installation with npm and pnpm 10. Set `GITHUB_WORKSPACE` to the repository root and `GIT_INSTALL_SHA` to the commit to test. The pnpm fixture places its store under `node_modules` and checks that installation builds the distribution. It uses pnpm 10 from PATH, or downloads it with `npx`.
+- `mise exec -- npm run check:git-install` checks git dependency installation with npm and pnpm 10. Set `GITHUB_WORKSPACE` to the repository root and `GIT_INSTALL_SHA` to the commit to test. The pnpm fixture places its store under `node_modules` and checks that installation builds the distribution. It runs pnpm 10.34.9 through `npx`, so the result does not depend on the local pnpm. Both fixtures also check that the final consumer `node_modules` contains no preview-only package.
 - `mise exec -- npm run icons` regenerates the internal icon paths from the synced `design/agent-ui/components/bundle.js`. Do not edit `packages/ui/src/icons/icons.ts` by hand. `npm run icons:check` checks for drift and runs as part of `npm run check`.
-- `mise exec -- npm run preview:install` installs the separate preview app dependencies.
 - `mise exec -- npm run verify` runs checks, preview checks, and browser tests.
 - `mise exec -- npm run docs` regenerates `llms.txt` and the component table above from component docs and OpenUI descriptions. Edit those sources rather than the generated output. `npm run docs:check` checks both outputs for drift. Both commands also reject unknown token names and family prefixes in `DESIGN.md` against the generated token CSS.
 - `mise exec -- npm run dev` starts the site locally.

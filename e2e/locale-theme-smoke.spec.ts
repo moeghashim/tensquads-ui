@@ -1,0 +1,120 @@
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import { catalogGroups } from "../apps/preview/src/catalog-groups";
+import { workflowIds } from "../apps/preview/src/components/nodes/demo-workflows";
+import { siteCopy } from "../apps/preview/src/copy";
+import { foundationNames, pageDesigns, productScreens } from "../apps/preview/src/reference";
+import { templates } from "../apps/preview/src/template-catalog";
+import { capturePreviewScreenshots, expectNoHorizontalScroll, openPreview, type PreviewState } from "./helpers/preview";
+
+const states: readonly PreviewState[] = [
+	{ locale: "en", direction: "ltr", theme: "light" },
+	{ locale: "en", direction: "ltr", theme: "dark" },
+	{ locale: "ar", direction: "rtl", theme: "light" },
+	{ locale: "ar", direction: "rtl", theme: "dark" },
+];
+
+type SmokeRoute = {
+	route: string;
+	kind: "site" | "component";
+};
+
+const routeFiles = readdirSync(join(process.cwd(), "apps/preview/src/routes"))
+	.filter((file) => file.endsWith(".tsx") && file !== "__root.tsx" && !file.startsWith("-"))
+	.sort();
+
+const dynamicRouteCatalogs: Record<string, readonly SmokeRoute[]> = {
+	"components.$name.tsx": Object.values(catalogGroups)
+		.flat()
+		.map((name) => ({ route: `/components/${name}`, kind: "component" })),
+	"foundations.$name.tsx": foundationNames.map((name) => ({ route: `/foundations/${name}`, kind: "site" })),
+	"templates.$name.tsx": Object.keys(templates)
+		.sort()
+		.map((name) => ({ route: `/templates/${name}`, kind: "site" })),
+	"nodes.$id.tsx": workflowIds.map((id) => ({ route: `/nodes/${id}`, kind: "site" })),
+	"reference.screens.$id.tsx": productScreens.map(({ id }) => ({ route: `/reference/screens/${id}`, kind: "site" })),
+	"reference.pages.$id.tsx": pageDesigns.map(({ id }) => ({ route: `/reference/pages/${id}`, kind: "site" })),
+};
+
+function discoverStaticSiteRoutes(): string[] {
+	return routeFiles
+		.filter((file) => !file.includes("$"))
+		.map((file) => {
+			const stem = file.replace(/\.tsx$/, "");
+			if (stem === "index") return "/";
+			const normalized = stem.replace(/\.index$/, "").replaceAll(".", "/");
+			return `/${normalized}`;
+		});
+}
+
+const smokeRoutes: readonly SmokeRoute[] = [
+	...discoverStaticSiteRoutes().map((route): SmokeRoute => ({ route, kind: "site" })),
+	...Object.values(dynamicRouteCatalogs).flat(),
+];
+
+test("every parameterized file route has matching smoke URLs", () => {
+	for (const file of routeFiles.filter((file) => file.includes("$"))) {
+		const segments = file.slice(0, -4).split(".");
+		const pattern = new RegExp(
+			`^/${segments
+				.map((segment) => (segment.startsWith("$") ? "[^/]+" : segment.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
+				.join("/")}$`,
+		);
+		expect(
+			smokeRoutes.some(({ route }) => pattern.test(route)),
+			`Missing smoke URL for ${file}`,
+		).toBe(true);
+		const routes = dynamicRouteCatalogs[file];
+		expect(routes, `Missing smoke catalog for ${file}`).toBeDefined();
+		for (const { route } of routes) {
+			expect(route, `Invalid smoke URL for ${file}`).toMatch(pattern);
+		}
+	}
+});
+
+const ARABIC_TEXT = /[\u0600-\u06FF]{2,}/;
+
+function screenshotSlug(route: string, state: PreviewState): string {
+	const normalized = route === "/" ? "home" : route.slice(1).replaceAll("/", "-").toLowerCase();
+	return `smoke-${normalized}-${state.locale}-${state.theme}`;
+}
+
+for (const entry of smokeRoutes) {
+	test(`smoke ${entry.route} renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots`, async ({
+		page,
+	}, testInfo) => {
+		test.setTimeout(90_000);
+		let englishHeading: string | null = null;
+
+		for (const state of states) {
+			await page.setViewportSize({ width: 1440, height: 900 });
+			await openPreview(page, state, entry.route);
+
+			const heading = page.locator("h1").first();
+			await expect(heading).toBeVisible();
+			const headingText = ((await heading.textContent()) ?? "").trim();
+
+			if (state.locale === "en" && state.theme === "light") {
+				englishHeading = headingText;
+			}
+
+			if (state.locale === "ar") {
+				if (entry.kind === "component") {
+					await expect(page.locator("main")).toContainText(ARABIC_TEXT);
+					await expect(page.locator("body")).toContainText(siteCopy.ar.designSystem.brand);
+				} else {
+					expect(headingText, `Expected Arabic h1 on ${entry.route}`).toMatch(ARABIC_TEXT);
+					if (englishHeading) {
+						expect(headingText, `Expected localized h1 on ${entry.route}`).not.toBe(englishHeading);
+					}
+				}
+			}
+
+			expect((await new AxeBuilder({ page }).exclude(".reference-viewer iframe").analyze()).violations).toEqual([]);
+			await capturePreviewScreenshots(page, testInfo, screenshotSlug(entry.route, state));
+			await expectNoHorizontalScroll(page);
+		}
+	});
+}
