@@ -13,7 +13,7 @@ function promoteQueued(list: TaskQueueItem[], concurrency: number): TaskQueueIte
 	return list.map((item) => {
 		if (item.state === "queued" && active < limit) {
 			active += 1;
-			return { ...item, state: "running" as const, progress: item.progress ?? 0 };
+			return { ...item, state: "running" as const };
 		}
 		return item;
 	});

@@ -150,10 +150,10 @@ describe("TaskQueue", () => {
 						: ((handler.mock.calls[0]![0] as Parameters<ActionHandler>[0]).params.tasks as TaskQueueItem[]);
 				const expected =
 					action === "cancel"
-						? [{ ...tasks[0]!, state: "canceled" }, tasks[1]!, { ...tasks[2]!, state: "running", progress: 0 }]
+						? [{ ...tasks[0]!, state: "canceled" }, tasks[1]!, { ...tasks[2]!, state: "running" }]
 						: [
 								tasks[0]!,
-								{ ...tasks[1]!, state: "running", progress: 0 },
+								{ ...tasks[1]!, state: "running" },
 								{ ...tasks[2]!, state: "queued", progress: 0 },
 							];
 				expect(emitted).toEqual(expected);
@@ -243,6 +243,55 @@ describe("TaskQueue", () => {
 		expect(screen.getByRole("progressbar", { name: "Generate studio product photos" })).toBeInTheDocument();
 	});
 
+	describe.each(["React", "OpenUI"] as const)("%s promotion progress", (surface) => {
+		it.each(["cancel", "retry"] as const)("preserves queued progress after %s", (action) => {
+			const queued: TaskQueueItem[] = [
+				{ id: "unknown", agent: "rio", title: "Unknown progress", state: "queued" },
+				{ id: "null", agent: "pisa", title: "Null progress", state: "queued", progress: null },
+				{ id: "known", agent: "giza", title: "Known progress", state: "queued", progress: 37 },
+			];
+			const target: TaskQueueItem = {
+				id: "target",
+				agent: "zurich",
+				title: "Target task",
+				state: action === "cancel" ? "running" : "failed",
+				progress: 68,
+			};
+			const tasks = [target, ...queued];
+			const handler = vi.fn((_value: TaskQueueItem[] | Parameters<ActionHandler>[0]) => true);
+			render(
+				surface === "React" ? (
+					<TaskQueue defaultTasks={tasks} concurrency={4} onTasksChange={handler} />
+				) : (
+					<TensquadsRenderer stream={`root = TaskQueue(${JSON.stringify(tasks)}, 4)`} onAction={handler} />
+				),
+			);
+			fireEvent.click(
+				screen.getByRole("button", { name: `${action === "cancel" ? "Cancel" : "Retry"}: Target task` }),
+			);
+			expect(handler).toHaveBeenCalledOnce();
+			const emitted =
+				surface === "React"
+					? (handler.mock.calls[0]![0] as TaskQueueItem[])
+					: ((handler.mock.calls[0]![0] as Parameters<ActionHandler>[0]).params.tasks as TaskQueueItem[]);
+			expect(emitted.find((task) => task.id === "unknown")).toEqual({ ...queued[0], state: "running" });
+			expect(emitted.find((task) => task.id === "unknown")).not.toHaveProperty("progress");
+			expect(emitted.find((task) => task.id === "null")).toEqual({ ...queued[1], state: "running" });
+			expect(emitted.find((task) => task.id === "known")).toEqual({ ...queued[2], state: "running" });
+			for (const title of ["Unknown progress", "Null progress"]) {
+				const bar = screen.getByRole("progressbar", { name: title });
+				expect(bar).toHaveAttribute("data-indeterminate");
+				expect(bar).not.toHaveAttribute("aria-valuenow");
+				expect(bar.querySelector('[data-slot="progress-value"]')).toBeNull();
+			}
+			expect(screen.getByRole("progressbar", { name: "Known progress" })).toHaveAttribute("aria-valuenow", "37");
+			if (action === "retry") {
+				expect(emitted.find((task) => task.id === "target")).toEqual({ ...target, state: "running", progress: 0 });
+				expect(screen.getByRole("progressbar", { name: "Target task" })).toHaveAttribute("aria-valuenow", "0");
+			}
+		});
+	});
+
 	it("emits cancellation and retry promotion states", () => {
 		const onAction = vi.fn();
 		const tasks = [sampleTasks[0]!, sampleTasks[2]!, sampleTasks[6]!];
@@ -250,14 +299,14 @@ describe("TaskQueue", () => {
 		fireEvent.click(screen.getByRole("button", { name: "Cancel: Reconcile Mada settlements" }));
 		expect(onAction.mock.calls.at(-1)![0].params.tasks).toEqual([
 			{ ...tasks[0], state: "canceled" },
-			{ ...tasks[1], state: "running", progress: 0 },
+			{ ...tasks[1], state: "running" },
 			tasks[2],
 		]);
 		fireEvent.click(screen.getByRole("button", { name: "Cancel: Generate studio product photos" }));
 		fireEvent.click(screen.getByRole("button", { name: "Retry: Export ZATCA VAT summary" }));
 		expect(onAction.mock.calls.at(-1)![0].params.tasks).toEqual([
 			{ ...tasks[0], state: "canceled" },
-			{ ...tasks[1], state: "canceled", progress: 0 },
+			{ ...tasks[1], state: "canceled" },
 			{ ...tasks[2], state: "running", progress: 0 },
 		]);
 	});
