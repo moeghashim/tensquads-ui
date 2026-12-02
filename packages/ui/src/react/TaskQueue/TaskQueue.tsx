@@ -2,13 +2,13 @@
 
 import type { StateOf } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/react/primitive";
-import { Progress, ProgressIndicator, ProgressTrack, ProgressValue } from "@ui-sdk/react/progress";
 import { type ComponentProps, useEffect, useLayoutEffect, useRef } from "react";
 import type { ActionHandler } from "../../openui/action-handler.js";
 import type { AgentSlug, Locale } from "../../schemas/index.js";
 import { Badge } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
 import { animateReorderedItems, measureOffsets, stopLayoutMotion } from "../internal/motion/layout.js";
+import { Progress, ProgressIndicator, ProgressTrack, ProgressValue } from "../Progress/Progress.js";
 import { Squadmate } from "../Squadmate/Squadmate.js";
 import { taskQueue } from "./task-queue.js";
 
@@ -192,8 +192,6 @@ function TaskQueueContent({
 		};
 	}, []);
 
-	const progressLocale = locale === "ar" ? "ar-EG-u-nu-arab" : "en-US";
-
 	return (
 		<>
 			<div className="ts-task-queue__head" data-slot="task-queue-header">
@@ -223,6 +221,7 @@ function TaskQueueContent({
 							<ul className="ts-task-queue__items">
 								{runningItems.map((item) => {
 									const paused = item.state === "paused";
+									const hasProgress = item.progress !== null && item.progress !== undefined;
 									const toggleLabel = paused
 										? `${copy.resume}: ${item.title}`
 										: `${copy.pause}: ${item.title}`;
@@ -319,12 +318,12 @@ function TaskQueueContent({
 												className="ts-task-queue__progress"
 												aria-label={item.title}
 												value={item.progress ?? null}
-												locale={progressLocale}
+												locale={locale}
 											>
 												<ProgressTrack className="ts-task-queue__track">
 													<ProgressIndicator className="ts-task-queue__indicator" />
 												</ProgressTrack>
-												<ProgressValue className="ts-task-queue__pct" />
+												{hasProgress && <ProgressValue className="ts-task-queue__pct" />}
 											</Progress>
 										</RunningItem>
 									);

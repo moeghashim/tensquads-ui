@@ -603,6 +603,53 @@ describe("TaskQueue", () => {
 		expect(screen.getByRole("button", { name: "عرض ١ إضافية" })).toBeInTheDocument();
 	});
 
+	it.each(["en", "ar"] as const)(
+		"renders indeterminate progress for running tasks without progress in %s",
+		(locale) => {
+			const tasks: TaskQueueItem[] = [
+				{
+					id: "undef",
+					agent: "zurich",
+					title: locale === "ar" ? "فحص الاتصال" : "Checking gateway",
+					state: "running",
+				},
+				{
+					id: "null",
+					agent: "giza",
+					title: locale === "ar" ? "مزامنة الفهرس" : "Syncing catalog",
+					state: "running",
+					progress: null,
+				},
+				{
+					id: "det",
+					agent: "rio",
+					title: locale === "ar" ? "تحديث الصور" : "Updating photos",
+					state: "running",
+					progress: 68,
+				},
+			];
+			render(<TaskQueue tasks={tasks} locale={locale} />);
+
+			for (const item of tasks.slice(0, 2)) {
+				const bar = screen.getByRole("progressbar", { name: item.title });
+				expect(bar).toHaveClass("ts-progress", "ts-task-queue__progress");
+				expect(bar).toHaveAttribute("data-indeterminate");
+				expect(bar).not.toHaveAttribute("aria-valuenow");
+				const indicator = bar.querySelector('[data-slot="progress-indicator"]');
+				expect(indicator).toHaveClass("ts-progress__indicator", "ts-task-queue__indicator");
+				expect(indicator).toHaveAttribute("data-indeterminate");
+				expect(bar.querySelector('[data-slot="progress-value"]')).toBeNull();
+			}
+
+			const determinate = screen.getByRole("progressbar", { name: tasks[2]!.title });
+			expect(determinate).toHaveAttribute("aria-valuenow", "68");
+			expect(determinate).not.toHaveAttribute("data-indeterminate");
+			expect(determinate.querySelector('[data-slot="progress-value"]')).toHaveTextContent(
+				locale === "ar" ? "٦٨٪" : "68%",
+			);
+		},
+	);
+
 	it.each(["en", "ar"] as const)("renders OpenUI fixture in %s without error", (locale) => {
 		const stream = readFileSync(
 			resolve(process.cwd(), `packages/ui/src/react/TaskQueue/TaskQueue.fixture.${locale}.txt`),

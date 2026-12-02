@@ -176,7 +176,6 @@ function initialTasks(locale: Locale): TaskQueueItem[] {
 				title: "مزامنة المخزون عبر القنوات",
 				step: "تحديث الكميات في سلة والمتجر",
 				state: "running",
-				progress: 41,
 			},
 			{
 				id: "t3",
@@ -244,7 +243,6 @@ function initialTasks(locale: Locale): TaskQueueItem[] {
 			title: "Sync stock across channels",
 			step: "Updating Salla and storefront counts",
 			state: "running",
-			progress: 41,
 		},
 		{
 			id: "t3",
