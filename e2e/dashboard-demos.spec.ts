@@ -282,19 +282,27 @@ for (const [locale, direction] of [
 						);
 						await expect(page.locator(".ts-stat-tile__sparkline").first()).toHaveCSS("color", expectedAccent);
 						const chartBounds = await page.locator(".ts-bar-chart").evaluate((chart) => {
-							const viewport = chart
-								.querySelector<HTMLElement>(".ts-bar-chart__viewport")!
-								.getBoundingClientRect();
+							const scroll = chart.querySelector<HTMLElement>(".ts-bar-chart__scroll")!;
+							const canvas = chart.querySelector<HTMLElement>(".ts-bar-chart__canvas")!.getBoundingClientRect();
 							const lastCol = chart
 								.querySelectorAll<HTMLElement>(".ts-bar-chart__column")[13]!
 								.getBoundingClientRect();
 							const ticks = Array.from(chart.querySelectorAll(".ts-bar-chart__tick"), (el) => el.textContent);
-							return { viewport, lastCol, tickCount: ticks.filter(Boolean).length };
+							return {
+								scrollable: scroll.scrollWidth > scroll.clientWidth,
+								canvas,
+								scroll: scroll.getBoundingClientRect(),
+								lastCol,
+								tickCount: ticks.filter(Boolean).length,
+							};
 						});
-						if (width === 1440) expect(chartBounds.tickCount).toBe(14);
-						expect(chartBounds.tickCount).toBeGreaterThan(0);
-						expect(chartBounds.lastCol.left).toBeGreaterThanOrEqual(chartBounds.viewport.left - 1);
-						expect(chartBounds.lastCol.right).toBeLessThanOrEqual(chartBounds.viewport.right + 1);
+						expect(chartBounds.tickCount).toBe(14);
+						expect(chartBounds.lastCol.left).toBeGreaterThanOrEqual(chartBounds.canvas.left - 1);
+						expect(chartBounds.lastCol.right).toBeLessThanOrEqual(chartBounds.canvas.right + 1);
+						if (!chartBounds.scrollable) {
+							expect(chartBounds.lastCol.left).toBeGreaterThanOrEqual(chartBounds.scroll.left - 1);
+							expect(chartBounds.lastCol.right).toBeLessThanOrEqual(chartBounds.scroll.right + 1);
+						}
 						if (width === 390) {
 							await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 							const [launcher, lastActions] = await Promise.all([

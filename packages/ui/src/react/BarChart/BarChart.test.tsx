@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getRegisteredComponents, TensquadsRenderer } from "../../openui";
-import { BarChart } from "./BarChart.js";
+import { BarChart, resolveTickLayout } from "./BarChart.js";
 
 afterEach(() => {
 	cleanup();
@@ -114,72 +114,147 @@ describe("BarChart", () => {
 		expect(container.querySelector(".ts-visually-hidden")).toHaveTextContent("Chart: Today: $3.00");
 	});
 
+	it("resolves full, compact, and scrolled tick layouts from measured widths", () => {
+		expect(
+			resolveTickLayout({
+				count: 14,
+				availableWidth: 640,
+				gap: 4,
+				paddingInline: 8,
+				fullLabelWidth: 40,
+				compactLabelWidth: 14,
+				canCompact: true,
+			}),
+		).toEqual({ compact: false, minPlotWidth: null });
+		expect(
+			resolveTickLayout({
+				count: 14,
+				availableWidth: 300,
+				gap: 4,
+				paddingInline: 8,
+				fullLabelWidth: 40,
+				compactLabelWidth: 14,
+				canCompact: true,
+			}),
+		).toEqual({ compact: true, minPlotWidth: null });
+		expect(
+			resolveTickLayout({
+				count: 14,
+				availableWidth: 200,
+				gap: 4,
+				paddingInline: 8,
+				fullLabelWidth: 40,
+				compactLabelWidth: 14,
+				canCompact: true,
+			}),
+		).toEqual({ compact: true, minPlotWidth: 256 });
+		expect(
+			resolveTickLayout({
+				count: 14,
+				availableWidth: 200,
+				gap: 4,
+				paddingInline: 8,
+				fullLabelWidth: 40,
+				compactLabelWidth: 40,
+				canCompact: false,
+			}),
+		).toEqual({ compact: false, minPlotWidth: 620 });
+		expect(
+			resolveTickLayout({
+				count: 0,
+				availableWidth: 200,
+				gap: 4,
+				paddingInline: 8,
+				fullLabelWidth: 40,
+				compactLabelWidth: 14,
+				canCompact: true,
+			}),
+		).toEqual({ compact: false, minPlotWidth: null });
+	});
+
 	it.each([
 		["en", 14],
 		["ar", 14],
 		["en", 30],
 		["ar", 30],
-	] as const)("adapts %s date labels to measured space for %i points", async (locale, length) => {
-		let resize = () => {};
-		let width = length * 50;
-		vi.stubGlobal(
-			"ResizeObserver",
-			class {
-				callback: () => void;
-				constructor(callback: () => void) {
-					this.callback = callback;
-				}
-				observe(element: Element) {
-					if (element.classList.contains("ts-bar-chart__ticks")) resize = this.callback;
-				}
-				disconnect() {}
-			},
-		);
-		vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-			return {
-				width: this.classList.contains("ts-bar-chart__ticks") ? width : this.hasAttribute("data-full") ? 40 : 12,
-			} as DOMRect;
-		});
-		const points = Array.from({ length }, (_, index) => ({
-			label: locale === "ar" ? `${new Intl.NumberFormat("ar-EG").format(index + 15)} أكتوبر` : `Oct ${index + 15}`,
-			value: 1,
-		}));
-		const { container, getAllByRole } = render(<BarChart points={points} locale={locale} />);
-		const labels = () => Array.from(container.querySelectorAll(".ts-bar-chart__tick"), (tick) => tick.textContent);
-		expect(labels()).toEqual(points.map((point) => point.label));
-		act(() => {
-			width = length * 17;
-			resize();
-		});
-		expect(labels()).toEqual(
-			points.map((_, index) =>
-				locale === "ar" ? new Intl.NumberFormat("ar-EG").format(index + 15) : String(index + 15),
-			),
-		);
-		expect(container.querySelector(".ts-bar-chart__month")).toHaveTextContent(locale === "ar" ? "أكتوبر" : "Oct");
-		act(() => {
-			width = length * 6;
-			resize();
-		});
-		expect(labels().filter(Boolean)).toHaveLength(Math.ceil(length / 5));
-		expect(labels()[1]).toBe("");
-		expect(getAllByRole("button").map((column) => column.getAttribute("aria-label"))).toEqual(
-			points.map((point) => `${point.label}: ${locale === "ar" ? "١" : "1"}`),
-		);
-		const column = getAllByRole("button")[1]!;
-		fireEvent.focus(column);
-		await waitFor(() => {
-			expect(document.getElementById(column.getAttribute("aria-describedby")!)).toHaveTextContent(
-				`${points[1]!.label}: ${locale === "ar" ? "١" : "1"}`,
+	] as const)(
+		"keeps every %s date label across widths for %i points and scrolls when narrow",
+		async (locale, length) => {
+			let resize = () => {};
+			let width = length * 50;
+			vi.stubGlobal(
+				"ResizeObserver",
+				class {
+					callback: () => void;
+					constructor(callback: () => void) {
+						this.callback = callback;
+					}
+					observe(element: Element) {
+						if (element.classList.contains("ts-bar-chart__scroll")) resize = this.callback;
+					}
+					disconnect() {}
+				},
 			);
-		});
-		act(() => {
-			width = length * 50;
-			resize();
-		});
-		expect(labels()).toEqual(points.map((point) => point.label));
-		expect(container.querySelector(".ts-bar-chart__month")).toBeNull();
-	});
+			vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+				return {
+					width: this.classList.contains("ts-bar-chart__scroll")
+						? width
+						: this.hasAttribute("data-full")
+							? 40
+							: 12,
+				} as DOMRect;
+			});
+			const points = Array.from({ length }, (_, index) => ({
+				label:
+					locale === "ar" ? `${new Intl.NumberFormat("ar-EG").format(index + 15)} أكتوبر` : `Oct ${index + 15}`,
+				value: 1,
+			}));
+			const compactLabels = points.map((_, index) =>
+				locale === "ar" ? new Intl.NumberFormat("ar-EG").format(index + 15) : String(index + 15),
+			);
+			const title = locale === "ar" ? "الإيرادات" : "Revenue";
+			const { container, getAllByRole, getByRole } = render(
+				<BarChart points={points} locale={locale} label={title} />,
+			);
+			const labels = () => Array.from(container.querySelectorAll(".ts-bar-chart__tick"), (tick) => tick.textContent);
+			const canvas = container.querySelector<HTMLElement>(".ts-bar-chart__canvas")!;
+			const scroll = getByRole("region", { name: title });
+			expect(scroll).toHaveAttribute("tabindex", "0");
+			expect(labels()).toEqual(points.map((point) => point.label));
+			expect(canvas.style.minInlineSize).toBe("");
+			act(() => {
+				width = length * 17;
+				resize();
+			});
+			expect(labels()).toEqual(compactLabels);
+			expect(container.querySelector(".ts-bar-chart__month")).toHaveTextContent(locale === "ar" ? "أكتوبر" : "Oct");
+			expect(canvas.style.minInlineSize).toBe("");
+			act(() => {
+				width = length * 6;
+				resize();
+			});
+			expect(labels()).toEqual(compactLabels);
+			expect(labels().filter(Boolean)).toHaveLength(length);
+			expect(canvas.style.minInlineSize).toBe(`${length * 12}px`);
+			expect(getAllByRole("button").map((column) => column.getAttribute("aria-label"))).toEqual(
+				points.map((point) => `${point.label}: ${locale === "ar" ? "١" : "1"}`),
+			);
+			const column = getAllByRole("button")[1]!;
+			fireEvent.focus(column);
+			await waitFor(() => {
+				expect(document.getElementById(column.getAttribute("aria-describedby")!)).toHaveTextContent(
+					`${points[1]!.label}: ${locale === "ar" ? "١" : "1"}`,
+				);
+			});
+			act(() => {
+				width = length * 50;
+				resize();
+			});
+			expect(labels()).toEqual(points.map((point) => point.label));
+			expect(container.querySelector(".ts-bar-chart__month")).toBeNull();
+			expect(canvas.style.minInlineSize).toBe("");
+		},
+	);
 
 	it.each(["en", "ar"] as const)("allocates the full fractional stack in %s", (locale) => {
 		const { container, getByRole } = render(
