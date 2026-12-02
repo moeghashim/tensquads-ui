@@ -41,8 +41,12 @@ export function Distribution({ parts, label, locale = "en" }: DistributionProps)
 				))}
 			</div>
 			<ul className="ts-distribution__key">
-				{folded.map((part) => (
+				{folded.map((part, index) => (
 					<li key={part.label}>
+						<span
+							className={`ts-distribution__swatch ts-distribution__segment--${Math.min(5, 5 - index)}`}
+							aria-hidden="true"
+						/>
 						<span>{part.label}</span>
 						<strong>{format(part.value)}</strong>
 						<span className="ts-visually-hidden">

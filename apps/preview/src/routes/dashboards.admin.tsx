@@ -141,7 +141,6 @@ function AdminDashboard() {
 			label,
 			value,
 			display: `${numberText(value)} ${adminCopy.companyUnit} · ${numberText(squads)} ${adminCopy.squadUnit}`,
-			tone: label === "Growth" ? ("info" as const) : undefined,
 		};
 	});
 	return (
@@ -206,12 +205,23 @@ function AdminDashboard() {
 									<BarChart
 										locale={locale}
 										label={adminCopy.companiesCreated}
-										keys={[{ key: "history", label: "", tone: "subtle" }]}
-										points={data.companiesChart.map((point, index, points) =>
-											index === points.length - 1
-												? point
-												: { label: point.label, segments: [{ key: "history", value: point.value ?? 0 }] },
-										)}
+										keys={[
+											{
+												key: "history",
+												label: locale === "ar" ? "الأسابيع السابقة" : "Prior weeks",
+												tone: "subtle",
+											},
+											{ key: "current", label: copy.thisWeek, tone: "strong" },
+										]}
+										points={data.companiesChart.map((point, index, points) => ({
+											label: point.label,
+											segments: [
+												{
+													key: index === points.length - 1 ? "current" : "history",
+													value: point.value ?? 0,
+												},
+											],
+										}))}
 									/>
 								</Card>
 								<Card title={copy.plansTitle} subtitle={copy.activePlans}>

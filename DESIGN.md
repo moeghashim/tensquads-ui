@@ -47,7 +47,7 @@ tensquads is a quiet, neutral workspace. Grey surfaces carry the interface. Colo
 | Principle | Rule |
 |---|---|
 | Neutral surfaces carry the interface | Every surface is a grey: `--ts-canvas`, `--ts-panel`, `--ts-surface`, `--ts-surface-secondary`. Do not tint a surface with a hue. |
-| Colour means status or family only | Use the status pairs (`--ts-success-*`, `--ts-danger-*`, `--ts-warning-*`, `--ts-caution-*`, `--ts-info-*`, `--ts-discovery-*`) for state. Use `--ts-tint-*` only for workflow node families. Nothing else gets a hue. |
+| Colour has defined roles | Use the status pairs (`--ts-success-*`, `--ts-danger-*`, `--ts-warning-*`, `--ts-caution-*`, `--ts-info-*`, `--ts-discovery-*`) for state. Use `--ts-tint-*` only for workflow node families. For chart data, follow `PLAN.md` D43. |
 | The primary is near-black, never blue | The one primary action uses `--ts-primary-solid` with `--ts-text-inverse`. Blue is only for links (`--ts-link`) and the focus ring (`--ts-ring`). |
 | One primary action per surface | One solid button per card, dialog or page header. Other actions are `soft`, `outline` or `ghost`. |
 | Layers by lightness, not by lines | The ground is `--ts-canvas`. The work area is a lighter `--ts-panel` with a hairline. Borders are thin ink alphas (`--ts-border-subtle`, `--ts-border`), never solid grey lines. |
@@ -355,7 +355,7 @@ The grid is 4 px (`--ts-space-1`).
 | Status dot or icon | `--ts-success-solid`, `--ts-danger-solid`, `--ts-warning-solid`, `--ts-info-solid` |
 | Destructive button | `--ts-danger-solid` |
 | Workflow node families only | `--ts-tint-agent`, `--ts-tint-logic`, `--ts-tint-end`, `--ts-tint-note`, `--ts-tint-tool`, `--ts-tint-data` |
-| Chart series | greys (`--ts-gray-*`); pass and fail only in `--ts-green-500` and `--ts-red-500` (`BarChart/README.md`) |
+| Chart series, sparklines and chart progress bars | Purple data accent under `PLAN.md` D43. See the component docs for [BarChart](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart), [Bars](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars), [Distribution](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Distribution) and [StatTile](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile). |
 | Modal backdrop | `--ts-backdrop` |
 
 Do not use the raw scales (`--ts-blue-*`, `--ts-gray-*`, `--ts-pink-*` and so on) for UI. The library uses them inside components. `--ts-pink-*` is unused; keep it unused.
@@ -487,7 +487,7 @@ The accessible name is the character name and the state, for example `Petra, Pla
 - Format numbers, money, percentages and dates with `Intl` for the locale. Do not build number strings by hand.
 - Use `ar-EG-u-nu-arab` for Arabic-Indic digits and `en-US` for English. The dashboard demos and template use these locales for metrics and counts. BarChart formats Arabic chart values by default. StatTile and Card display the text supplied by the caller.
 - Put units in the display string: `1.08 s`, `42.5 h`, `$19.22`.
-- Show the comparison with a delta: `+12% vs last week`. Colour the delta (`--ts-success-text` or `--ts-danger-text`), not the value.
+- For metric comparisons, follow the [StatTile delta and footnote guidance](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile). Colour the delta (`--ts-success-text` or `--ts-danger-text`), not the value.
 
 #### Arabic currency
 
@@ -558,7 +558,7 @@ These mistakes make a screen look generic, not like tensquads.
 | Raw hex, rgb or pixel values that a token covers | Use the `--ts-*` token. The check fails on unknown `--ts-*` names. |
 | Ad-hoc shadows on cards (`0 4px 12px ...`) | Cards have no shadow. Use the tokens in section 5. |
 | A blue primary button | `--ts-primary-solid` (near-black) |
-| Extra accent colours, gradients, coloured card headers | Grey surfaces. Hue only for status and node families. |
+| Extra accent colours, gradients, coloured card headers | Grey surfaces. Follow the [colour roles](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/colour). |
 | A centred hero layout on an app screen | Start-aligned PageHeader, then the stat row and card grid |
 | A top bar with a logo inside the app | Sidebar plus content panel |
 | Emoji or decorative illustrations | Library icons and squadmates |
@@ -566,7 +566,7 @@ These mistakes make a screen look generic, not like tensquads.
 | Wide paragraphs across the full panel | Keep prose under 75ch |
 | Custom buttons, inputs, cards or tables | `Button`, `Input`, `Card`, `DataTable` from the library |
 | Two solid buttons in one card or header | One solid; the rest soft, outline or ghost |
-| Charts coloured per category | Greys; status colours for pass and fail only |
+| Charts coloured per category | Follow the chart data colour rule in `PLAN.md` D43. |
 | Colour as the only signal | A word next to every colour |
 | Nested cards or two charts in one card | One question per card |
 | `left`, `right`, `margin-left` | Logical properties |

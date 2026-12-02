@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getRegisteredComponents, TensquadsRenderer } from "../../openui";
 import { Bars } from "./Bars.js";
@@ -41,6 +41,12 @@ describe("Bars", () => {
 		expect(container.querySelector(".ts-bars__fill")).toHaveStyle({ inlineSize: "0%" });
 		rerender(<Bars style={style} rows={[]} />);
 		expect(container.querySelectorAll(".ts-bars__fill")).toHaveLength(0);
+	});
+
+	it("shows bar label and value in a tooltip on keyboard focus", () => {
+		const { getByRole, getByText } = render(<Bars rows={[{ label: "Orders", value: 58, display: "58 tasks" }]} />);
+		fireEvent.focus(getByRole("button", { name: "Orders: 58 tasks" }));
+		expect(getByText("Orders: 58 tasks")).toBeInTheDocument();
 	});
 
 	it("round trips both locale fixtures", () => {

@@ -64,3 +64,71 @@ for (const locale of ["en", "ar"] as const) {
 		});
 	}
 }
+
+for (const locale of ["en", "ar"] as const) {
+	for (const theme of ["light", "dark"] as const) {
+		test(`StatTile row keeps equal heights, two-line label clamp, and unwrapped delta in ${locale} ${theme}`, async ({
+			page,
+		}) => {
+			const tiles = [
+				{
+					label: locale === "ar" ? "الإيرادات" : "Revenue",
+					value: locale === "ar" ? "٨٬٤٢٠" : "$8,420",
+					delta: { text: locale === "ar" ? "+١٢٪" : "+12%", tone: "positive" as const },
+					foot: locale === "ar" ? "مقارنة بالأسبوع الماضي" : "vs last week",
+					series: [1, 3, 2, 5],
+				},
+				{
+					label:
+						locale === "ar"
+							? "المهام المنجزة بواسطة الفرق خلال الأسبوع الحالي مع تفصيل طويل جدًا يتجاوز سطرين"
+							: "Tasks completed by autonomous squads across all storefronts this week with an extra long label",
+					value: locale === "ar" ? "١٨٦" : "186",
+					delta: { text: locale === "ar" ? "-١ نقطة" : "-1 pt", tone: "negative" as const },
+					foot: locale === "ar" ? "مقارنة بالأسبوع الماضي" : "vs last week",
+					series: [5, 4, 3, 2],
+				},
+				{
+					label: locale === "ar" ? "الساعات الموفرة" : "Hours saved",
+					value: locale === "ar" ? "٣٤" : "34",
+					unit: locale === "ar" ? "ساعة" : "hr",
+					foot: locale === "ar" ? "تقديري هذا الأسبوع" : "Estimated this week",
+					series: [2, 3, 4, 6],
+				},
+			]
+				.map((props) => renderToStaticMarkup(createElement(StatTile, props)))
+				.join("");
+			await page.setContent(
+				`<html lang="${locale}" dir="${locale === "ar" ? "rtl" : "ltr"}" data-theme="${theme}"><body><div class="ts-stat-grid">${tiles}</div></body></html>`,
+			);
+			await page.addStyleTag({ content: readFileSync("packages/ui/src/tokens/tokens.css", "utf8") });
+			await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/stat-tile.css", "utf8") });
+			await page.setViewportSize({ width: 1180, height: 900 });
+			const metrics = await page.locator(".ts-stat-tile").evaluateAll((elements) =>
+				elements.map((tile) => {
+					const label = tile.querySelector<HTMLElement>(".ts-stat-tile__label")!;
+					const labelStyle = getComputedStyle(label);
+					const delta = tile.querySelector<HTMLElement>(".ts-stat-tile__delta");
+					const spark = tile.querySelector<SVGElement>(".ts-stat-tile__sparkline");
+					return {
+						height: tile.getBoundingClientRect().height,
+						labelHeight: label.getBoundingClientRect().height,
+						labelLineHeight: Number.parseFloat(labelStyle.lineHeight),
+						deltaHeight: delta ? delta.getBoundingClientRect().height : null,
+						deltaLineHeight: delta ? Number.parseFloat(getComputedStyle(delta).lineHeight) : null,
+						sparkColor: spark ? getComputedStyle(spark).color : null,
+					};
+				}),
+			);
+			const expectedAccent = theme === "dark" ? "rgb(173, 123, 249)" : "rgb(128, 70, 217)";
+			for (const item of metrics) {
+				expect(item.height).toBeCloseTo(metrics[0]!.height, 0);
+				expect(item.labelHeight).toBeLessThanOrEqual(item.labelLineHeight * 2 + 2);
+				if (item.deltaHeight !== null && item.deltaLineHeight !== null) {
+					expect(item.deltaHeight).toBeLessThanOrEqual(item.deltaLineHeight * 1.4);
+				}
+				expect(item.sparkColor).toBe(expectedAccent);
+			}
+		});
+	}
+}
