@@ -598,8 +598,6 @@ export type { SuggestionItem, SuggestionsProps } from "./Suggestions/Suggestions
 export { Suggestions } from "./Suggestions/Suggestions.js";
 export type { SwitchProps, SwitchThumbProps } from "./Switch/Switch.js";
 export { Switch, SwitchThumb } from "./Switch/Switch.js";
-export type { TextareaProps } from "./Textarea/Textarea.js";
-export { createInputController, Textarea } from "./Textarea/Textarea.js";
 export type {
 	TaskQueueAction,
 	TaskQueueItem,
@@ -607,6 +605,8 @@ export type {
 	TaskQueueState,
 } from "./TaskQueue/TaskQueue.js";
 export { TaskQueue } from "./TaskQueue/TaskQueue.js";
+export type { TextareaProps } from "./Textarea/Textarea.js";
+export { createInputController, Textarea } from "./Textarea/Textarea.js";
 export type { ThemeToggleLabels, ThemeToggleProps } from "./ThemeToggle/ThemeToggle.js";
 export { ThemeToggle, themeInitScript, themePreference } from "./ThemeToggle/ThemeToggle.js";
 export type { TimeInputProps, TimeInputSegmentProps } from "./TimeInput/TimeInput.js";
