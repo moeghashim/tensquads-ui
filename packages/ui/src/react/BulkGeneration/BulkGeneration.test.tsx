@@ -208,11 +208,11 @@ describe("BulkGeneration", () => {
 	});
 
 	it.each([
-		["onPause", "running", "Pause", "paused"],
-		["onCancel", "running", "Cancel", "paused"],
-		["onResume", "paused", "Resume", "running"],
-		["onApply", "review", "Apply 2", "applied"],
-		["onUndo", "applied", "Undo", "review"],
+		["onPause", "running", "Pause"],
+		["onCancel", "running", "Cancel"],
+		["onResume", "paused", "Resume"],
+		["onApply", "review", "Apply 2"],
+		["onUndo", "applied", "Undo"],
 	] as const)("ignores superseded %s completions", async (handler, initial, button) => {
 		let resolve!: () => void;
 		const action = () =>
