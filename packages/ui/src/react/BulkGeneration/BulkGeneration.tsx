@@ -341,6 +341,10 @@ export function BulkGeneration({
 	const [pending, setPending] = useState(false);
 
 	const status = controlledStatus ?? uncontrolledStatus;
+	const lifecycle = useRef({ status, version: 0 });
+	if (lifecycle.current.status !== status) {
+		lifecycle.current = { status, version: lifecycle.current.version + 1 };
+	}
 	const excludedList = controlledExcludedIds ?? uncontrolledExcluded;
 	const excludedSet = new Set(excludedList);
 
@@ -412,6 +416,16 @@ export function BulkGeneration({
 
 	const runAction = (handler: (() => ActionResult) | undefined, nextStatus?: BulkGenerationStatus) => {
 		if (disabled || pending) return;
+		const started = lifecycle.current;
+		const complete = () => {
+			const current = lifecycle.current;
+			const applying =
+				started.status === "review" &&
+				nextStatus === "applied" &&
+				current.status === "applying" &&
+				current.version === started.version + 1;
+			if (current.version === started.version || applying) applyNextStatus(nextStatus);
+		};
 		let result: ActionResult;
 		try {
 			result = handler?.();
@@ -422,14 +436,14 @@ export function BulkGeneration({
 			setPending(true);
 			void Promise.resolve(result)
 				.then((resolved) => {
-					if (resolved !== false) applyNextStatus(nextStatus);
+					if (resolved !== false) complete();
 				})
 				.catch(() => undefined)
 				.finally(() => setPending(false));
 			return;
 		}
 		if (result === false) return;
-		applyNextStatus(nextStatus);
+		complete();
 	};
 
 	const handleIncludedChange = (nextIncluded: string[]) => {

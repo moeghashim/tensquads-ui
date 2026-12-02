@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/TensquadsRenderer.js";
-import { BulkGeneration, type BulkGenerationRow } from "./BulkGeneration.js";
+import { BulkGeneration, type BulkGenerationRow, type BulkGenerationStatus } from "./BulkGeneration.js";
 
 Object.defineProperty(Element.prototype, "getAnimations", { configurable: true, value: () => [] });
 
@@ -205,6 +205,115 @@ describe("BulkGeneration", () => {
 		expect(onStatusChange).toHaveBeenCalledWith("applied");
 		// Controlled status stays review until parent updates prop
 		expect(screen.getByRole("button", { name: "Apply 2" })).toBeInTheDocument();
+	});
+
+	it.each([
+		["onPause", "running", "Pause", "paused"],
+		["onCancel", "running", "Cancel", "paused"],
+		["onResume", "paused", "Resume", "running"],
+		["onApply", "review", "Apply 2", "applied"],
+		["onUndo", "applied", "Undo", "review"],
+	] as const)("ignores superseded %s completions", async (handler, initial, button) => {
+		let resolve!: () => void;
+		const action = () =>
+			new Promise<void>((accept) => {
+				resolve = accept;
+			});
+		const onStatusChange = vi.fn();
+		const view = (status: BulkGenerationStatus) => (
+			<BulkGeneration
+				title="Descriptions"
+				instruction="Short."
+				rows={sampleRows.slice(0, 3)}
+				status={status}
+				onStatusChange={onStatusChange}
+				{...{ [handler]: action }}
+			/>
+		);
+		const { rerender } = render(view(initial));
+		fireEvent.click(screen.getByRole("button", { name: button }));
+		rerender(view(initial === "review" ? "running" : "review"));
+		await act(async () => resolve());
+		expect(onStatusChange).not.toHaveBeenCalled();
+	});
+
+	it.each([
+		["onPause", "running", "Pause", "paused"],
+		["onCancel", "running", "Cancel", "paused"],
+		["onResume", "paused", "Resume", "running"],
+		["onApply", "review", "Apply 2", "applied"],
+		["onUndo", "applied", "Undo", "review"],
+	] as const)("completes an unchanged %s lifecycle", async (handler, initial, button, next) => {
+		const onStatusChange = vi.fn();
+		render(
+			<BulkGeneration
+				title="Descriptions"
+				instruction="Short."
+				rows={sampleRows.slice(0, 3)}
+				status={initial}
+				onStatusChange={onStatusChange}
+				{...{ [handler]: () => Promise.resolve(true) }}
+			/>,
+		);
+		await act(async () => {
+			fireEvent.click(screen.getByRole("button", { name: button }));
+		});
+		expect(onStatusChange).toHaveBeenCalledExactlyOnceWith(next);
+	});
+
+	it.each([false, true])("rejects stale pause after a round trip: %s", async (roundTrip) => {
+		let resolve!: () => void;
+		const onPause = () =>
+			new Promise<void>((accept) => {
+				resolve = accept;
+			});
+		const onStatusChange = vi.fn();
+		const view = (status: BulkGenerationStatus) => (
+			<BulkGeneration
+				title="Descriptions"
+				instruction="Short."
+				rows={sampleRows}
+				status={status}
+				onPause={onPause}
+				onStatusChange={onStatusChange}
+			/>
+		);
+		const { rerender } = render(view("running"));
+		fireEvent.click(screen.getByRole("button", { name: "Pause" }));
+		rerender(view("review"));
+		if (roundTrip) rerender(view("running"));
+		await act(async () => resolve());
+		expect(onStatusChange).not.toHaveBeenCalled();
+		expect(screen.getByRole("status")).toHaveTextContent(roundTrip ? "Running:" : "Review:");
+	});
+
+	it.each([false, true])("completes apply through applying only without supersession: %s", async (superseded) => {
+		let resolve!: () => void;
+		const onApply = () =>
+			new Promise<void>((accept) => {
+				resolve = accept;
+			});
+		const onStatusChange = vi.fn();
+		const view = (status: BulkGenerationStatus) => (
+			<BulkGeneration
+				title="Descriptions"
+				instruction="Short."
+				rows={sampleRows.slice(0, 3)}
+				status={status}
+				onApply={onApply}
+				onStatusChange={onStatusChange}
+			/>
+		);
+		const { rerender } = render(view("review"));
+		fireEvent.click(screen.getByRole("button", { name: "Apply 2" }));
+		rerender(view("applying"));
+		if (superseded) {
+			rerender(view("review"));
+			rerender(view("applying"));
+		}
+		await act(async () => resolve());
+		if (superseded) expect(onStatusChange).not.toHaveBeenCalled();
+		else expect(onStatusChange).toHaveBeenCalledExactlyOnceWith("applied");
 	});
 
 	it("renders Progress bar in applying status", () => {
