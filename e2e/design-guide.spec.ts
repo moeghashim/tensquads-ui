@@ -45,10 +45,16 @@ test("the Markdown twin serves the guide and its reference and live links resolv
 	}
 
 	await page.goto(route);
-	const links = await page
+	const rawLinks = await page
 		.getByRole("article")
 		.getByRole("link")
 		.evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute("href")));
+	const links = rawLinks.map((href) => {
+		expect(href).toBeTruthy();
+		const url = new URL(href ?? "", site);
+		expect(url.origin).toBe(site);
+		return url.pathname + url.search + url.hash;
+	});
 	const targets = new Set(
 		Array.from(source.matchAll(/\]\(([^)]+)\)/g), ([, href]) => {
 			const url = new URL(href, site);
