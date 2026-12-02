@@ -402,6 +402,19 @@ for (const systemTheme of ["light", "dark"] as const) {
 	});
 }
 
+for (const [locale, direction] of [
+	["en", "rtl"],
+	["ar", "ltr"],
+] as const) {
+	test(`template preview frame keeps explicit dir=${direction} for locale=${locale}`, async ({ page }) => {
+		await openPreview(page, { locale, direction, theme: "light" }, "/templates/dashboard");
+		const preview = page.frameLocator(".stage-frame");
+		await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+		await expect(preview.locator("html")).toHaveAttribute("lang", locale);
+		await expect(preview.locator("html")).toHaveAttribute("dir", direction);
+	});
+}
+
 test("templates are discoverable from the site navigation and the agent index", async ({ page, request }) => {
 	await openPreview(page, { locale: "ar", direction: "rtl", theme: "dark" }, "/components");
 	await page.getByRole("navigation").getByRole("link", { name: "القوالب", exact: true }).click();

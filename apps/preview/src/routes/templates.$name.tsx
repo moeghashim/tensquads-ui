@@ -391,6 +391,8 @@ function TemplatePage() {
 	}, [entry.group]);
 
 	const previewLocale = stageLocale ?? locale;
+	const explicitDir = search.dir === "rtl" || search.dir === "ltr" ? search.dir : undefined;
+	const previewDir = stageLocale === null ? explicitDir : undefined;
 	const [systemTheme, setSystemTheme] = useState<"light" | "dark">("light");
 	useEffect(() => {
 		const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -623,7 +625,12 @@ function TemplatePage() {
 									router.buildLocation({
 										to: "/templates/$name",
 										params: { name },
-										search: { locale: previewLocale, theme: previewThemeValue, frame: true },
+										search: {
+											locale: previewLocale,
+											theme: previewThemeValue,
+											...(previewDir ? { dir: previewDir } : {}),
+											frame: true,
+										},
 									}).href
 								}
 							/>
