@@ -383,6 +383,44 @@ describe("TaskQueue", () => {
 		expect(nextTasks.find((t: TaskQueueItem) => t.id === "t7")?.state).toBe("queued");
 	});
 
+	it.each(["en", "ar"] as const)(
+		"counts actual running and done states in the %s header while retaining list groups",
+		(locale) => {
+			const tasks: TaskQueueItem[] = [
+				{ id: "active", agent: "rio", title: "Active task", state: "running" },
+				{ id: "paused", agent: "rio", title: "Paused task", state: "paused" },
+				{ id: "queued", agent: "rio", title: "Queued task", state: "queued" },
+				{ id: "done", agent: "rio", title: "Completed task", state: "done" },
+				{ id: "failed", agent: "rio", title: "Failed task", state: "failed" },
+				{ id: "canceled", agent: "rio", title: "Canceled task", state: "canceled" },
+			];
+			const { container, rerender } = render(<TaskQueue tasks={tasks} locale={locale} />);
+			expect(
+				screen.getByText(
+					locale === "ar" ? "١ قيد العمل · ١ في الانتظار · ١ مكتملة" : "1 running · 1 queued · 1 done",
+				),
+			).toBeInTheDocument();
+			expect(container.querySelectorAll('[data-slot="task-queue-running-item"]')).toHaveLength(2);
+			expect(container.querySelectorAll('[data-slot="task-queue-finished-item"]')).toHaveLength(3);
+			rerender(
+				<TaskQueue
+					tasks={tasks.filter(
+						(task) => task.state === "paused" || task.state === "failed" || task.state === "canceled",
+					)}
+					locale={locale}
+				/>,
+			);
+			expect(
+				screen.getByText(
+					locale === "ar" ? "٠ قيد العمل · ٠ في الانتظار · ٠ مكتملة" : "0 running · 0 queued · 0 done",
+				),
+			).toBeInTheDocument();
+			expect(screen.getByText("Paused task")).toBeInTheDocument();
+			expect(screen.getByText("Failed task")).toBeInTheDocument();
+			expect(screen.getByText("Canceled task")).toBeInTheDocument();
+		},
+	);
+
 	it("renders empty state and Arabic localized copy", () => {
 		const { rerender } = render(<TaskQueue tasks={[]} locale="ar" />);
 		expect(screen.getByText("القائمة فارغة")).toBeInTheDocument();

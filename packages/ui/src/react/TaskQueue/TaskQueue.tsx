@@ -189,7 +189,11 @@ function TaskQueueContent({
 			<div className="ts-task-queue__head" data-slot="task-queue-header">
 				<h3 className="ts-task-queue__heading">{copy.title}</h3>
 				<span className="ts-task-queue__summary">
-					{copy.summary(runningItems.length, queuedItems.length, finishedItems.length)}
+					{copy.summary(
+						currentTasks.filter((item) => item.state === "running").length,
+						queuedItems.length,
+						currentTasks.filter((item) => item.state === "done").length,
+					)}
 				</span>
 			</div>
 
