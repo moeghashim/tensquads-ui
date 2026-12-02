@@ -295,6 +295,69 @@ test("chat 390px view shows chip row guide, keeps pins visible, and has no horiz
 
 for (const state of states) {
 	for (const theme of ["light", "dark"] as const) {
+		test(`chat latest interaction selects the part with hover and focus fallbacks in ${state.locale} ${theme}`, async ({
+			page,
+		}) => {
+			await openPreview(page, { ...state, theme }, "/chat");
+			await expect(page.getByRole("button", { name: state.approve })).toBeVisible();
+			for (const surface of ["pins", "desktop", "mobile"]) {
+				await page.setViewportSize({ width: surface === "mobile" ? 390 : 1440, height: 900 });
+				const control = (id: string) =>
+					surface === "pins"
+						? page.locator(`.chat-pin[data-pin="${id}"]`)
+						: surface === "desktop"
+							? page.locator(`.chat-guide__item[data-part="${id}"] a`).first()
+							: page.locator(`.chat-guide-chip[data-guide-chip="${id}"]`);
+				const plan = control("plan");
+				const steps = control("steps");
+				const expectSelected = async (id: "plan" | "steps") => {
+					await expect(page.locator('.chat-pin[data-active="true"]')).toHaveCount(1);
+					await expect(page.locator('.chat-pin[data-active="true"]')).toHaveAttribute("data-pin", id);
+					await expect(page.locator(`.chat-guide__item[data-part="${id}"]`)).toHaveAttribute(
+						"data-active",
+						"true",
+					);
+					await expect(page.locator(`.chat-guide-chip[data-guide-chip="${id}"]`)).toHaveAttribute(
+						"data-active",
+						"true",
+					);
+					await expect(page.locator(".chat-demo__plan")).toHaveCSS(
+						"outline-width",
+						id === "plan" ? "2px" : "0px",
+					);
+					await expect(page.locator(".chat-demo__steps")).toHaveCSS(
+						"outline-width",
+						id === "steps" ? "2px" : "0px",
+					);
+				};
+
+				await plan.hover();
+				await steps.focus();
+				await expectSelected("steps");
+				await steps.evaluate((element) => element.blur());
+				await expectSelected("plan");
+				await steps.focus();
+				await page.mouse.move(0, 0);
+				await expectSelected("steps");
+				await plan.hover();
+				await expectSelected("plan");
+				await page.mouse.move(0, 0);
+				await expectSelected("steps");
+
+				if (surface !== "desktop") {
+					await steps.click();
+					await plan.hover();
+					await plan.focus();
+					await expectSelected("steps");
+					await page.keyboard.press("Escape");
+				}
+				await plan.evaluate((element) => element.blur());
+				await steps.evaluate((element) => element.blur());
+				await page.mouse.move(0, 0);
+				await expect(page.locator('.chat-pin[data-active="true"]')).toHaveCount(0);
+			}
+		});
+
 		test(`chat mobile chips synchronize hover, focus, and click locks in ${state.locale} ${theme}`, async ({ page }) => {
 			await page.setViewportSize({ width: 390, height: 844 });
 			await openPreview(page, { ...state, theme }, "/chat");

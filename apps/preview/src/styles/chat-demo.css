@@ -401,15 +401,7 @@
 	/* Highlight ring on annotated chat regions (shape + ring, not colour-only) */
 	.chat-annotated[data-highlighted="true"],
 	.chat-demo__plan[data-fields-highlighted="true"] :is(.ts-field, .ts-switch-field, [data-slot="segmented-control"]),
-	.chat-demo__plan[data-approval-highlighted="true"] .ts-form [data-slot="button"],
-	.chat-demo-layout:has([data-part="reply"]:is(:hover, :focus-within)) .chat-demo__turn--opening,
-	.chat-demo-layout:has([data-part="steps"]:is(:hover, :focus-within)) .chat-demo__steps,
-	.chat-demo-layout:has([data-part="plan"]:is(:hover, :focus-within)) .chat-demo__plan,
-	.chat-demo-layout:has([data-part="fields"]:is(:hover, :focus-within))
-		.chat-demo__plan
-		:is(.ts-field, .ts-switch-field, [data-slot="segmented-control"]),
-	.chat-demo-layout:has([data-part="approval"]:is(:hover, :focus-within)) .chat-demo__plan .ts-form [data-slot="button"],
-	.chat-demo-layout:has([data-part="composer"]:is(:hover, :focus-within)) .chat-demo__compose {
+	.chat-demo__plan[data-approval-highlighted="true"] .ts-form [data-slot="button"] {
 		outline: 2px solid var(--ts-ring);
 		outline-offset: 2px;
 		border-radius: var(--ts-radius-lg);

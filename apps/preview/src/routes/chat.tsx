@@ -27,6 +27,7 @@ import { getPreviewState, type Theme } from "../state";
 
 type PartId = keyof typeof partPages;
 type ActivationSource = "hover" | "focus";
+type PartActivation = { partId: PartId; sequence: number };
 type DemoStep = { agent: "pisa" | "angkor" | "petra"; responseId: string; seconds: number };
 type ChatFixture = {
 	request: string;
@@ -81,8 +82,9 @@ function ChatExperience({
 	const fixture = scripts[locale];
 	const [replayNumber, setReplayNumber] = useState(0);
 	const [draft, setDraft] = useState("");
-	const [hoveredPart, setHoveredPart] = useState<PartId | null>(null);
-	const [focusedPart, setFocusedPart] = useState<PartId | null>(null);
+	const [hoveredPart, setHoveredPart] = useState<PartActivation | null>(null);
+	const [focusedPart, setFocusedPart] = useState<PartActivation | null>(null);
+	const activationSequence = useRef(0);
 	const [lockedPart, setLockedPart] = useState<PartId | null>(null);
 	const [systemTheme, setSystemTheme] = useState<"light" | "dark">("light");
 	const composer = useRef<HTMLTextAreaElement>(null);
@@ -108,17 +110,23 @@ function ChatExperience({
 		return () => window.removeEventListener("keydown", onKeyDown);
 	}, [lockedPart]);
 
-	const activePart = hoveredPart ?? focusedPart ?? lockedPart;
+	const latestPart =
+		hoveredPart && focusedPart
+			? hoveredPart.sequence > focusedPart.sequence
+				? hoveredPart
+				: focusedPart
+			: (hoveredPart ?? focusedPart);
+	const activePart = lockedPart ?? latestPart?.partId ?? null;
 	const resolvedTheme = theme === "system" ? systemTheme : theme;
 
 	const activateTransient = useCallback((partId: PartId, source: ActivationSource) => {
 		const setPart = source === "hover" ? setHoveredPart : setFocusedPart;
-		setPart(partId);
+		setPart({ partId, sequence: ++activationSequence.current });
 	}, []);
 	const clearTransient = useCallback(
 		(partId: PartId, source: ActivationSource) => {
 			const setPart = source === "hover" ? setHoveredPart : setFocusedPart;
-			setPart((current) => (current === partId ? null : current));
+			setPart((current) => (current?.partId === partId ? null : current));
 		},
 		[],
 	);
