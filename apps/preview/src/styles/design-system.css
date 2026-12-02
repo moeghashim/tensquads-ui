@@ -51,6 +51,12 @@
 		color: var(--ts-text-emphasis);
 		background: var(--ts-primary-soft);
 	}
+	.site-nav a[aria-current="page"] { font-weight: 500; }
+	.site-nav a:focus:not(:focus-visible) { outline: none; }
+	.site-nav a:focus-visible {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
 	.site-controls { justify-self: end; }
 	.site-controls [data-slot="button"] { white-space: nowrap; }
 	.site-controls svg, .stream-demo__controls svg {

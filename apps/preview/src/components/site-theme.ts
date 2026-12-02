@@ -5,6 +5,16 @@ type ResolvedTheme = "light" | "dark";
 
 export const BuilderTheme = createContext<ResolvedTheme>("light");
 
+export interface SiteControlsContextValue {
+	theme: Theme;
+	change: (key: "locale" | "theme", value: string) => void;
+}
+
+export const SiteControlsContext = createContext<SiteControlsContextValue>({
+	theme: "system",
+	change: () => {},
+});
+
 export function useSiteTheme(search: PreviewSearch, builder: boolean) {
 	const { theme: urlTheme } = getPreviewState(search);
 	const [saved, setSaved] = useState<ResolvedTheme | null>(null);
