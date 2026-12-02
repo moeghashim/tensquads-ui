@@ -76,7 +76,7 @@ Use the checklist in PLAN.md §12. Each component has four files: `X.tsx`, `X.op
 ## Commands
 
 - `npm run check` runs Biome, type checking, design and generated-file checks, unit tests, and package checks.
-- `npm run verify` runs `check`, preview installation and checks, then end-to-end tests.
+- `npm run verify` runs `check`, the preview checks, then end-to-end tests. `apps/preview` is part of the root npm workspace, so one `npm ci` installs everything (PLAN.md D47).
 - Before you push a change to a page or component, run its matching Playwright spec locally, for example `npx playwright test e2e/chat-demo.spec.ts`. Report the command and its exit code.
 - Assert state in Playwright through roles, accessible names, ARIA attributes (`aria-pressed`, `aria-selected`, `aria-expanded`, `aria-current`), `data-*` state attributes, focus and visibility. Do not assert computed CSS such as pixel widths, outlines, colours or shadows to stand in for state; routine visual polish breaks those checks. The exceptions are layout invariants (`direction`, overflow, visibility) and the focus-ring spec, which tests the §12 focus-ring rule. Interaction specs run once in `en` and light; the locale and theme smoke spec covers `ar`, RTL and dark (PLAN.md D47).
 - `npm run e2e` runs Playwright behavior, accessibility, focus-ring, overflow, RTL and OpenUI round-trip checks. It also takes full-page screenshots and attaches them to the run; CI uploads them as the `screenshots` artifact. There are no pixel comparisons and no committed baselines (PLAN.md D20). Never add `toHaveScreenshot`.

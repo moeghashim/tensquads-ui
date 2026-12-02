@@ -318,9 +318,9 @@ Tooltip artifacts use `tooltip-<locale>-<direction>-<theme>-<side>-<width>.png`.
 
 - `mise exec -- npm ci` installs root dependencies and builds the package.
 - `mise exec -- npm run check` runs lint, types, design and generated-file checks, unit tests, and package checks.
-- `mise exec -- npm run check:git-install` checks git dependency installation with npm and pnpm 10. Set `GITHUB_WORKSPACE` to the repository root and `GIT_INSTALL_SHA` to the commit to test. The pnpm fixture places its store under `node_modules` and checks that installation builds the distribution. It uses pnpm 10 from PATH, or downloads it with `npx`.
+- `mise exec -- npm run check:git-install` checks git dependency installation with npm and pnpm 10. Set `GITHUB_WORKSPACE` to the repository root and `GIT_INSTALL_SHA` to the commit to test. The pnpm fixture places its store under `node_modules` and checks that installation builds the distribution. It runs pnpm 10.34.9 through `npx`, so the result does not depend on the local pnpm. Both fixtures also check that no preview-only package is installed.
 - `mise exec -- npm run icons` regenerates the internal icon paths from the synced `design/agent-ui/components/bundle.js`. Do not edit `packages/ui/src/icons/icons.ts` by hand. `npm run icons:check` checks for drift and runs as part of `npm run check`.
-- `mise exec -- npm run preview:install` installs the separate preview app dependencies.
+- The preview app is part of the root npm workspace, so `mise exec -- npm ci` installs its dependencies too.
 - `mise exec -- npm run verify` runs checks, preview checks, and browser tests.
 - `mise exec -- npm run docs` regenerates `llms.txt` and the component table above from component docs and OpenUI descriptions. Edit those sources rather than the generated output. `npm run docs:check` checks both outputs for drift. Both commands also reject unknown token names and family prefixes in `DESIGN.md` against the generated token CSS.
 - `mise exec -- npm run dev` starts the site locally.
