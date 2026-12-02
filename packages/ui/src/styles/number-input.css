@@ -24,8 +24,14 @@
 			background-color var(--ts-duration-basic) var(--ts-ease-basic);
 	}
 
-	[data-slot="number-input-group"].ts-number-input__group:focus-within {
+	[data-slot="number-input-group"].ts-number-input__group:has(:focus-visible) {
 		border-color: var(--ts-input-border-focus);
+	}
+
+	@supports not selector(:has(*)) {
+		[data-slot="number-input-group"].ts-number-input__group:focus-within {
+			border-color: var(--ts-input-border-focus);
+		}
 	}
 
 	[data-slot="number-input-group"].ts-number-input__group:is([data-invalid], :has([aria-invalid="true"])),

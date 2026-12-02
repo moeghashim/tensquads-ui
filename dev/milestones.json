@@ -129,7 +129,7 @@
     },
     {
       "id": "v0.5-motion",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-motion-comps",
         "002-motion-tokens",
@@ -139,7 +139,7 @@
     },
     {
       "id": "v0.5-team-board",
-      "status": "planned",
+      "status": "active",
       "tasks": [
         "001-team-board-comps",
         "002-status-components",
@@ -152,7 +152,7 @@
     },
     {
       "id": "v0.6-sdk-wraps",
-      "status": "planned",
+      "status": "done",
       "tasks": [
         "001-design-comps",
         "002-choice",
@@ -164,7 +164,7 @@
     },
     {
       "id": "v0.6-ai-chat",
-      "status": "planned",
+      "status": "done",
       "tasks": [
         "001-design-comps",
         "002-chat-set",
@@ -187,7 +187,7 @@
     },
     {
       "id": "v0.7-agent-ops",
-      "status": "planned",
+      "status": "done",
       "tasks": [
         "001-design-comps",
         "002-live-runs-and-task-queue",
@@ -195,6 +195,17 @@
         "004-bulk-generation",
         "005-generation-queue",
         "006-canvas-flow-motion"
+      ]
+    },
+    {
+      "id": "v0.8-site-polish",
+      "status": "active",
+      "tasks": [
+        "001-design-comps",
+        "002-templates-pages",
+        "003-chart-data-colour",
+        "004-nodes-app-header",
+        "005-chat-page"
       ]
     }
   ]

@@ -47,7 +47,7 @@ tensquads is a quiet, neutral workspace. Grey surfaces carry the interface. Colo
 | Principle | Rule |
 |---|---|
 | Neutral surfaces carry the interface | Every surface is a grey: `--ts-canvas`, `--ts-panel`, `--ts-surface`, `--ts-surface-secondary`. Do not tint a surface with a hue. |
-| Colour means status or family only | Use the status pairs (`--ts-success-*`, `--ts-danger-*`, `--ts-warning-*`, `--ts-caution-*`, `--ts-info-*`, `--ts-discovery-*`) for state. Use `--ts-tint-*` only for workflow node families. Nothing else gets a hue. |
+| Colour has defined roles | Use the status pairs (`--ts-success-*`, `--ts-danger-*`, `--ts-warning-*`, `--ts-caution-*`, `--ts-info-*`, `--ts-discovery-*`) for state. Use `--ts-tint-*` only for workflow node families. For chart data, follow `PLAN.md` D43. |
 | The primary is near-black, never blue | The one primary action uses `--ts-primary-solid` with `--ts-text-inverse`. Blue is only for links (`--ts-link`) and the focus ring (`--ts-ring`). |
 | One primary action per surface | One solid button per card, dialog or page header. Other actions are `soft`, `outline` or `ghost`. |
 | Layers by lightness, not by lines | The ground is `--ts-canvas`. The work area is a lighter `--ts-panel` with a hairline. Borders are thin ink alphas (`--ts-border-subtle`, `--ts-border`), never solid grey lines. |
@@ -110,7 +110,7 @@ From top to bottom:
 | Between rows and between cards | `--ts-space-4` |
 | Inside a card | `--ts-space-5` |
 
-The site header and footer share the page frame. The Nodes canvas fills the viewport width. Its header uses the shared gutters.
+The site header and footer share the page frame. For the full-width Nodes header and canvas, see section 4.6.
 
 ### Chat launcher
 
@@ -218,28 +218,28 @@ Form rules (`design/agent-ui/components/Input/README.md`, `Inspector/README.md`)
 
 ### 4.5 Chat
 
-Reference: [Chat.dc.html](/design/screens/Chat.dc.html). Live: [/chat](https://tensquads-ui-preview.mohanadgh.workers.dev/chat).
-Template: [Chat](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/chat)
+Reference: [Chat.dc.html](/design/screens/Chat.dc.html).
+Template: [Chat](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/chat). The layout below describes the reusable workspace template in `templates/chat/`. See the [annotated chat demo](https://tensquads-ui-preview.mohanadgh.workers.dev/chat) for the site layout.
 
 ```
 | Sidebar | Chat surface (8fr)                   | Side panel (4fr)  |
-|         |  header: Squadmate + name + action   |  hand-offs/guide  |
+|         |  header: Squadmate + name + action   |  hand-offs        |
 |         |  ChatLog                             |                   |
 |         |  suggestions + ChatComposer          |                   |
 ```
 
 | Region | Component | Spacing |
 |---|---|---|
-| Surface | `Chat`, `--ts-surface` fill, `--ts-radius-3xl`, `--ts-border-subtle` border, `--ts-shadow-100` (`chat-demo.css`) | grid gap `--ts-space-8` to the side panel |
+| Surface | `Chat`, `--ts-surface` fill, `--ts-radius-3xl`, `--ts-border-subtle` border, `--ts-shadow-100` (`templates/chat/chat.css`) | grid gap `--ts-space-8` to the side panel |
 | Header | `Squadmate` (36 px) with the agent name and role; one `soft` pill `Button` (`sm`) | padding-inline `--ts-space-5` |
 | Log | `ChatLog`, padding `--ts-space-6`, gap `--ts-space-4` between turns | — |
 | User turn | `ChatUserMessage`: `--ts-primary-solid` fill, `--ts-text-inverse`, max `min(85%, 36rem)` (measured, `chat.css`) | — |
 | Agent turn | A 32 px `Squadmate`, then `ChatStep` rows and `ChatReply`. No bubble for the agent. | gap `--ts-space-3` |
 | Working | `ChatWorking` with a 24 px squadmate in `planning` | — |
 | Composer | Suggestion `Button`s (soft, pill, gap `--ts-space-2`), then `ChatComposer` | padding `--ts-space-3` / `--ts-space-6` / `--ts-space-5` |
-| Side panel | Hand-offs or a guide list (4fr) | — |
+| Side panel | Hand-offs (4fr) | — |
 
-The library log and composer cap at 48rem (measured, `chat.css`). At 56.25rem and below the side panel moves under the chat (measured, `chat-demo.css`).
+The library log and composer cap at 48rem (measured, `chat.css`). At 56.25rem and below the template side panel moves under the chat (measured, `templates/chat/chat.css`). The demo overrides the library width caps; use `apps/preview/src/styles/chat-demo.css` for its compact layout measurements.
 
 ### 4.6 Builder
 
@@ -247,7 +247,7 @@ Reference: the builder spec in `design/agent-ui/README.md` ("Layout of the build
 Template: [Workflow builder demo](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes)
 
 ```
-| header: back · workflow name · status badge ·          actions |
+| header: site menu · logo · breadcrumb · status ·       actions |
 | Palette |              Canvas (dot grid)            | Inspector |
 |         |                                           |           |
 |         |              Toolbar (bottom centre)      |           |
@@ -255,15 +255,15 @@ Template: [Workflow builder demo](https://tensquads-ui-preview.mohanadgh.workers
 
 | Region | Component | Value |
 |---|---|---|
-| Header | Workflow name (`--ts-panel-title-font-weight`), status `Badge`, actions | minimum height `--ts-header-height`, shared site page frame (see Gutters above), `--ts-border-subtle` rule under it (`nodes-builder.css`) |
+| Header | One full-width app row: site menu, logo, breadcrumb with workflow name (`--ts-panel-title-font-weight`), status `Badge`, actions | height `--ts-header-height`, inline padding `--ts-space-4` (`--ts-space-3` at 40rem and below), `--ts-border-subtle` rule under it (`nodes-builder.css`) |
 | Canvas | `Canvas` with `Node` and `BranchNode` | fills the rest; ground `--ts-canvas`, grid `--ts-dot-grid` |
-| Palette | `Palette` in a floating panel | width `--ts-palette-width` + `--ts-space-4`; inline-start offset `--ts-page-gutter`; top offset `--ts-space-5`; `--ts-panel`, `--ts-radius-2xl`, `--ts-shadow-overlay` |
-| Inspector | `Inspector` | width `--ts-inspector-width`; offset `--ts-space-5` from the inline-end and top |
+| Palette | `Palette` in a floating panel | width `--ts-palette-width` + `--ts-space-4`; inline-start and top offsets `--builder-panel-gap`; `--ts-panel`, `--ts-radius-2xl`, `--ts-shadow-overlay` |
+| Inspector | `Inspector` | width `--ts-inspector-width`; offset `--builder-panel-gap` from the inline-end and top |
 | Toolbar | `Toolbar` | bottom centre, 56 px minimum height (measured, `toolbar.css`), `--ts-toolbar-bg`, `--ts-shadow-toolbar` |
 | MiniMap | `MiniMap` | bottom inline-end by default; the demo uses inline-start (`nodes/builder.tsx`). The map appears only when the graph is larger than the view. |
-| Commands | `CommandPalette` on `⌘K` | — |
+| Commands | `CommandPalette` | The builder owns `⌘K` / `Ctrl+K` for search, including site pages and Add a step. `A` focuses the Palette when not typing. |
 
-When the canvas is shown, panels float over it without pushing it. At 71rem and below the inspector becomes a sheet (measured, `nodes-builder.css`). On phones, a vertical step summary replaces the canvas.
+When the canvas is shown, panels float over it without pushing it. Their `--builder-panel-gap` is `--ts-space-4`, reduced to `--ts-space-3` at 71rem and below, where the inspector becomes a sheet (measured, `nodes-builder.css`). At 56rem and below, header actions collapse into a menu. At 40rem and below, the logo and parent breadcrumbs are hidden. On phones, a vertical step summary replaces the canvas.
 
 ### 4.7 Team board
 
@@ -308,7 +308,7 @@ One family: `--ts-font-sans` (Inter, then IBM Plex Sans Arabic for Arabic). Code
 | Builder chrome | `--ts-node-title-*`, `--ts-node-meta-*`, `--ts-palette-item-*`, `--ts-palette-section-*`, `--ts-branch-label-*`, `--ts-panel-description-*` | — |
 | Code | `--ts-code-*` | — |
 
-Rules: nothing in the app is smaller than `--ts-text-2xs-font-size` (10 px). Numbers that line up (stats, tables, counts) use `font-variant-numeric: tabular-nums`. Keep prose under 75ch (built: `design-system.css` `.reference-prose`); page leads under 58ch (`chat-demo.css`).
+Rules: nothing in the app is smaller than `--ts-text-2xs-font-size` (10 px). Numbers that line up (stats, tables, counts) use `font-variant-numeric: tabular-nums`. Keep prose under 75ch (built: `design-system.css` `.reference-prose`); the chat demo lead caps at 62ch (`chat-demo.css` `.chat-hero__lead`).
 
 ### Spacing
 
@@ -321,8 +321,8 @@ The grid is 4 px (`--ts-space-1`).
 | Items in a list, nav item gap, card head to body (inset) | `--ts-space-3` |
 | Between cards and rows on a page | `--ts-space-4` |
 | Card padding | `--ts-space-5` |
-| Page header to first row; chat log padding | `--ts-space-6` |
-| Content panel padding; chat-to-side-panel gap | `--ts-space-8` |
+| Page header to first row; chat template log padding | `--ts-space-6` |
+| Content panel padding; gap from chat template to side panel | `--ts-space-8` |
 | Top of a site page | `--ts-space-12` |
 | Builder panel inset | `--ts-page-gutter` and `--ts-space-5` |
 | Fixed control heights | `--ts-control-3xs` (22) to `--ts-control-3xl` (48). Buttons: `--ts-control-sm`, `--ts-control-md`, `--ts-control-lg`. |
@@ -349,13 +349,13 @@ The grid is 4 px (`--ts-space-1`).
 | Secondary action | `--ts-primary-soft` (hover `--ts-primary-soft-hover`) |
 | Ghost hover and press | `--ts-ghost-hover`, `--ts-ghost-active` |
 | Links | `--ts-link`, `--ts-link-hover` |
-| Focus ring | `--ts-ring`, 2 px outline, 2 px offset |
+| Focus ring | `--ts-ring`, 2 px outline, 2 px offset; show only for `:focus-visible` |
 | Status badge or note | `--ts-success-surface` with `--ts-success-surface-text`; the same pair for `danger`, `warning`, `caution`, `info` and `discovery` |
 | Status text on a page (deltas) | `--ts-success-text`, `--ts-danger-text` |
 | Status dot or icon | `--ts-success-solid`, `--ts-danger-solid`, `--ts-warning-solid`, `--ts-info-solid` |
 | Destructive button | `--ts-danger-solid` |
 | Workflow node families only | `--ts-tint-agent`, `--ts-tint-logic`, `--ts-tint-end`, `--ts-tint-note`, `--ts-tint-tool`, `--ts-tint-data` |
-| Chart series | greys (`--ts-gray-*`); pass and fail only in `--ts-green-500` and `--ts-red-500` (`BarChart/README.md`) |
+| Chart series, sparklines and chart progress bars | Purple data accent under `PLAN.md` D43. See the component docs for [BarChart](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart), [Bars](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars), [Distribution](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Distribution) and [StatTile](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile). |
 | Modal backdrop | `--ts-backdrop` |
 
 Do not use the raw scales (`--ts-blue-*`, `--ts-gray-*`, `--ts-pink-*` and so on) for UI. The library uses them inside components. `--ts-pink-*` is unused; keep it unused.
@@ -423,9 +423,9 @@ Squadmates are the drawn agents. Petra (`petra`) is the lead. Each squad role ha
 |---|---|---|
 | Side navigation, featured agent | 40 px | `Sidebar.tsx` |
 | Side navigation, squad rows | 28 px | `Sidebar.tsx` |
-| Chat header | 36 px | `routes/chat.tsx` |
-| Chat agent turn | 32 px | `routes/chat.tsx` |
-| Chat step rows | 28 px | `routes/chat.tsx` |
+| Chat demo header | 32 px | `routes/chat.tsx` |
+| Chat demo agent turn | 30 px; 24 px at phone widths | `routes/chat.tsx`, `chat-demo.css` |
+| Chat demo step rows | 24 px | `routes/chat.tsx` |
 | Chat "working" row | 24 px | `routes/chat.tsx` |
 | Chat launcher, ApprovalCard meta | small, inside the component | `ChatLauncher`, `ApprovalCard` |
 | Agent detail header, before the title | 48 px (measured) | [AgentDetail.dc.html](/design/screens/AgentDetail.dc.html) |
@@ -487,7 +487,7 @@ The accessible name is the character name and the state, for example `Petra, Pla
 - Format numbers, money, percentages and dates with `Intl` for the locale. Do not build number strings by hand.
 - Use `ar-EG-u-nu-arab` for Arabic-Indic digits and `en-US` for English. The dashboard demos and template use these locales for metrics and counts. BarChart formats Arabic chart values by default. StatTile and Card display the text supplied by the caller.
 - Put units in the display string: `1.08 s`, `42.5 h`, `$19.22`.
-- Show the comparison with a delta: `+12% vs last week`. Colour the delta (`--ts-success-text` or `--ts-danger-text`), not the value.
+- For metric comparisons, follow the [StatTile delta and footnote guidance](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile). Colour the delta (`--ts-success-text` or `--ts-danger-text`), not the value.
 
 #### Arabic currency
 
@@ -558,7 +558,7 @@ These mistakes make a screen look generic, not like tensquads.
 | Raw hex, rgb or pixel values that a token covers | Use the `--ts-*` token. The check fails on unknown `--ts-*` names. |
 | Ad-hoc shadows on cards (`0 4px 12px ...`) | Cards have no shadow. Use the tokens in section 5. |
 | A blue primary button | `--ts-primary-solid` (near-black) |
-| Extra accent colours, gradients, coloured card headers | Grey surfaces. Hue only for status and node families. |
+| Extra accent colours, gradients, coloured card headers | Grey surfaces. Follow the [colour roles](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/colour). |
 | A centred hero layout on an app screen | Start-aligned PageHeader, then the stat row and card grid |
 | A top bar with a logo inside the app | Sidebar plus content panel |
 | Emoji or decorative illustrations | Library icons and squadmates |
@@ -566,7 +566,7 @@ These mistakes make a screen look generic, not like tensquads.
 | Wide paragraphs across the full panel | Keep prose under 75ch |
 | Custom buttons, inputs, cards or tables | `Button`, `Input`, `Card`, `DataTable` from the library |
 | Two solid buttons in one card or header | One solid; the rest soft, outline or ghost |
-| Charts coloured per category | Greys; status colours for pass and fail only |
+| Charts coloured per category | Follow the chart data colour rule in `PLAN.md` D43. |
 | Colour as the only signal | A word next to every colour |
 | Nested cards or two charts in one card | One question per card |
 | `left`, `right`, `margin-left` | Logical properties |
