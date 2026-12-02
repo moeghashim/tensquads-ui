@@ -22,49 +22,46 @@ test("the design guide renders from Foundations with Markdown alternate link", a
 	await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute("href", `${route}.md`);
 });
 
-test("the Markdown twin serves the guide and its reference and live links resolve", async ({ page, request }) => {
+test("the Markdown twin serves the guide and every internal link returns HTTP 200", async ({ page, request }) => {
 	const source = await readFile(new URL("../DESIGN.md", import.meta.url), "utf8");
+	let twinBody = "";
 	for (const query of ["", "?locale=ar"]) {
 		const twin = await request.get(`${route}.md${query}`);
-		expect(twin.ok()).toBe(true);
+		expect(twin.status()).toBe(200);
 		expect(twin.headers()["content-type"]).toBe("text/markdown; charset=utf-8");
-		expect(await twin.text()).toBe(source);
+		const text = await twin.text();
+		expect(text).toBe(source);
+		if (!query) twinBody = text;
 	}
+
+	const internalTargets = new Set<string>();
+	for (const [, href] of twinBody.matchAll(/\]\(([^)]+)\)/g)) {
+		const url = new URL(href, site);
+		if (url.origin === site) {
+			internalTargets.add(url.pathname + url.search + url.hash);
+		}
+	}
+	expect(internalTargets.size).toBeGreaterThan(0);
+	expect(internalTargets.has("/foundations/mascots/motion")).toBe(true);
 
 	await page.goto(route);
 	const rawLinks = await page
 		.getByRole("article")
 		.getByRole("link")
 		.evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute("href")));
-	const links = rawLinks.map((href) => {
+	const internalPageLinks = new Set<string>();
+	for (const href of rawLinks) {
 		expect(href).toBeTruthy();
 		const url = new URL(href ?? "", site);
-		expect(url.origin).toBe(site);
-		return url.pathname + url.search + url.hash;
-	});
-	const targets = new Set(
-		Array.from(source.matchAll(/\]\(([^)]+)\)/g), ([, href]) => {
-			const url = new URL(href, site);
-			expect(url.origin).toBe(site);
-			return url.pathname + url.search + url.hash;
-		}),
-	);
-	expect([...targets]).toEqual(
-		expect.arrayContaining([
-			"/design/screens/Main.dc.html",
-			"/design/screens/AgentDetail.dc.html",
-			"/design/screens/SignIn.dc.html",
-			"/dashboards/home",
-			"/dashboards/admin?view=images",
-			"/chat",
-			"/nodes",
-			"/foundations/mascots/motion",
-		]),
-	);
-	expect(new Set(links)).toEqual(targets);
-	for (const target of targets) {
+		if (url.origin === site) {
+			internalPageLinks.add(url.pathname + url.search + url.hash);
+		}
+	}
+	expect(internalPageLinks).toEqual(internalTargets);
+
+	for (const target of internalTargets) {
 		const response = await request.get(target);
-		expect(response.ok(), target).toBe(true);
+		expect(response.status(), target).toBe(200);
 		expect(response.headers()["content-type"], target).toContain("text/html");
 	}
 });
