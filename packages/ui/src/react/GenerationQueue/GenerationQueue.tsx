@@ -582,7 +582,19 @@ export function GenerationQueueContent({
 		const next = measureLayout(grid);
 		animateLayoutChanges(grid, previousLayout.current);
 		previousLayout.current = next;
-		return () => stopLayoutMotion(grid);
+		let size = grid.getBoundingClientRect();
+		const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(() => {
+			const resized = grid.getBoundingClientRect();
+			if (resized.width === size.width && resized.height === size.height) return;
+			stopLayoutMotion(grid);
+			previousLayout.current = measureLayout(grid);
+			size = resized;
+		});
+		observer?.observe(grid);
+		return () => {
+			observer?.disconnect();
+			stopLayoutMotion(grid);
+		};
 	}, [orderKey]);
 	const liveSummary = formatLiveSummary(runningCount, queuedCount, failedCount, locale);
 

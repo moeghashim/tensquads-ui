@@ -261,6 +261,65 @@ describe("GenerationQueue", () => {
 		]);
 	});
 
+	it.each([
+		["cancel", "ltr"], ["cancel", "rtl"],
+		["filter", "ltr"], ["filter", "rtl"],
+		["insert", "ltr"], ["insert", "rtl"],
+	] as const)("uses mobile geometry after resizing before %s in %s", (action, dir) => {
+		let viewport = 1440;
+		const observers: Array<{ callback: ResizeObserverCallback; disconnect: ReturnType<typeof vi.fn> }> = [];
+		vi.stubGlobal("ResizeObserver", class {
+			observe = vi.fn();
+			disconnect = vi.fn();
+			constructor(callback: ResizeObserverCallback) { observers.push({ callback, disconnect: this.disconnect }); }
+		});
+		vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+			const mobile = viewport === 390;
+			const columns = mobile ? 1 : 3;
+			const index = this.tagName === "ARTICLE" ? Array.from(this.parentElement!.children).indexOf(this) : 0;
+			return {
+				x: (index % columns) * 300 * (dir === "rtl" ? -1 : 1),
+				y: Math.floor(index / columns) * (mobile ? 250 : 200),
+				width: this.tagName === "ARTICLE" ? (mobile ? 390 : 300) : viewport,
+				height: mobile ? 250 : 200,
+			} as DOMRect;
+		});
+		const jobs: GenerationJob[] = [
+			{ id: "a", type: "video", prompt: "First", status: "queued" },
+			{ id: "b", type: "image", prompt: "Second", status: "queued" },
+			{ id: "c", type: "image", prompt: "Third", status: "queued" },
+		];
+		const view = (items: GenerationJob[]) => (
+			<div dir={dir}>
+				<GenerationQueue jobs={items} onCancel={(job) => rerender(view(jobs.filter((item) => item.id !== job.id)))} />
+			</div>
+		);
+		const { rerender, unmount } = render(view(jobs));
+		const animate = vi.fn((_frames: Keyframe[], _options: KeyframeAnimationOptions) => (
+			{ cancel: vi.fn(), finished: Promise.resolve() } as unknown as Animation
+		));
+		Object.defineProperty(screen.getByRole("article", { name: "Third" }), "animate", { value: animate });
+		viewport = 390;
+		fireEvent.resize(window);
+		act(() => {
+			for (const observer of observers) observer.callback([], {} as ResizeObserver);
+		});
+		if (action === "cancel") {
+			fireEvent.click(within(screen.getByRole("article", { name: "First" })).getByRole("button", { name: "Cancel" }));
+		} else if (action === "filter") {
+			fireEvent.click(screen.getByRole("radio", { name: /Images/ }));
+		} else {
+			rerender(view([{ id: "new", type: "audio", prompt: "New", status: "queued" }, ...jobs]));
+		}
+		expect(animate).toHaveBeenCalledOnce();
+		expect(animate.mock.calls[0]?.[0]).toEqual([
+			{ transform: `translate(0px, ${action === "insert" ? -250 : 250}px) scale(1, 1)`, transformOrigin: "0 0" },
+			{ transform: "none", transformOrigin: "0 0" },
+		]);
+		unmount();
+		for (const observer of observers) expect(observer.disconnect).toHaveBeenCalled();
+	});
+
 	it.each(["Cancel", "Retry", "Open"])("locks %s immediately and unlocks on veto or rejection", async (name) => {
 		const fixture = readFileSync("packages/ui/src/react/GenerationQueue/GenerationQueue.fixture.en.txt", "utf8");
 		let resolve!: (value: boolean) => void;
