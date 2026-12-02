@@ -11,6 +11,7 @@
 | `finishedLimit` | `number` | Number of finished tasks shown before the `"Show N more"` button. Defaults to `3`. |
 | `title` | `string` | Card heading. Defaults to `"Agent tasks"` in English and `"مهام الفريق"` in Arabic. |
 | `locale` | `"en" \| "ar"` | Controls copy and localized digits (`en-US` or `ar-EG-u-nu-arab`). |
+| `disabled` | `boolean` | Blocks Pause, Resume, Cancel, Retry, and keyboard or drag reorder. Controls stay focusable with `aria-disabled`. Defaults to `false`. |
 | `emptyTitle` | `string` | Heading shown when there are no tasks. |
 | `emptyDescription` | `string` | Description shown when there are no tasks. |
 
@@ -41,6 +42,8 @@ Paused tasks stay in the running group and occupy a concurrency slot. Cancel and
 ## OpenUI
 
 Use `TaskQueue(tasks, concurrency, finishedLimit, title, emptyTitle, emptyDescription)`. Actions emit a `TaskQueueChange` chat action with `action`, `id`, `count`, the resulting `order` of task IDs, and the resulting `tasks`, including promotions. Local state changes after host acceptance. Incoming task updates replace the local result; unchanged input preserves accepted interactions.
+
+While streaming or when the containing [ChatReply block is locked](../ChatReply/ChatReply.md), the renderer sets `disabled` as described above and blocks action dispatch.
 
 ```tsx
 import { TaskQueue } from "@tensquads/ui/react";

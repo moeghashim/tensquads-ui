@@ -10,6 +10,7 @@
 | `defaultFilter` | `"all" \| "mine" \| "needs"` | Initial filter when uncontrolled. Defaults to `"all"`. |
 | `onFilterChange` | `(filter) => void` | Called when the user selects a filter. |
 | `onOpen` | `(run) => void` | Called when the user activates Open on a run in `"needs"` state. |
+| `disabled` | `boolean` | Blocks Open actions. Open buttons stay focusable with `aria-disabled`; filters remain available. Defaults to `false`. |
 | `title` | `string` | Card heading. Defaults to `"Live runs"` in English and `"العمليات الحية"` in Arabic. |
 | `locale` | `"en" \| "ar"` | Controls copy and localized digits (`en-US` or `ar-EG-u-nu-arab`). |
 | `emptyTitle` | `string` | Heading shown when no runs match the active filter. |
@@ -40,6 +41,8 @@ Optional `startedAt` and `endedAt` use the same timestamp format as `now`. Runni
 ## OpenUI
 
 Use `LiveRuns(runs, now, defaultFilter, title, emptyTitle, emptyDescription)`. Selecting Open emits an `OpenRun` chat action with `{ runId, title }`.
+
+While streaming or when the containing [ChatReply block is locked](../ChatReply/ChatReply.md), the renderer sets `disabled` as described above and blocks action dispatch.
 
 ```tsx
 import { LiveRuns } from "@tensquads/ui/react";
