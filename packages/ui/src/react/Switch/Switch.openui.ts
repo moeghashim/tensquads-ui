@@ -2,12 +2,12 @@
 
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
 import { Switch, SwitchThumb } from "./Switch.js";
 
-export const SwitchOpenUI = defineComponent({
+export const SwitchOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Switch",
 	description:
 		"An accessible switch for turning a setting on or off. Inside a Form it submits its named boolean value.",

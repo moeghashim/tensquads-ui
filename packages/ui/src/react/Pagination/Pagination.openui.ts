@@ -2,7 +2,7 @@
 
 import { createElement, Fragment } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import {
 	Pagination,
@@ -51,7 +51,7 @@ function StreamedPagination({ props }: { props: z.infer<typeof paginationPropsSc
 	);
 }
 
-export const PaginationOpenUI = defineComponent({
+export const PaginationOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Pagination",
 	description: "Page navigation with a sliding active pill and RTL-mirrored step controls.",
 	props: paginationPropsSchema,

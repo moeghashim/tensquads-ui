@@ -1,6 +1,6 @@
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { AgentSlugSchema, AgentStateSchema } from "../../schemas/index.js";
@@ -30,7 +30,7 @@ function AvatarOpenUIView({ props }: { props: z.infer<typeof avatarPropsSchema> 
 	});
 }
 
-export const AvatarOpenUI = defineComponent({
+export const AvatarOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Avatar",
 	description: "An image, squadmate, or initials badge for a person or agent, with optional presence.",
 	props: avatarPropsSchema,

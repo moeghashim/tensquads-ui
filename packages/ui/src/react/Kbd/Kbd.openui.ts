@@ -2,7 +2,7 @@
 
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Kbd, KbdGroup } from "./Kbd.js";
 
@@ -11,7 +11,7 @@ const kbdPropsSchema = z.object({
 	label: z.string().min(1).nullable().optional().describe("Optional accessible label describing the shortcut"),
 });
 
-export const KbdOpenUI = defineComponent({
+export const KbdOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Kbd",
 	description: "A left-to-right isolated keyboard shortcut keycap or key combination.",
 	props: kbdPropsSchema,

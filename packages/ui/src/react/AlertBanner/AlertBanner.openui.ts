@@ -4,7 +4,7 @@ import { useFormName, useGetFieldValue, useIsStreaming, useTriggerAction } from 
 import { createElement, useContext, useRef, useState } from "react";
 import { z } from "zod/v4";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Button } from "../Button/Button.js";
@@ -85,7 +85,7 @@ function AlertBannerOpenUIView({ props }: { props: z.infer<typeof alertBannerPro
 	});
 }
 
-export const AlertBannerOpenUI = defineComponent({
+export const AlertBannerOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "AlertBanner",
 	description:
 		"An inline status or alert banner with tone, title, description, optional action, and optional dismiss.",

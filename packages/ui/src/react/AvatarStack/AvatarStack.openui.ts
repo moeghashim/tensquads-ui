@@ -1,6 +1,6 @@
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { AgentSlugSchema, AgentStateSchema } from "../../schemas/index.js";
@@ -44,7 +44,7 @@ function AvatarStackOpenUIView({ props }: { props: z.infer<typeof avatarStackPro
 	});
 }
 
-export const AvatarStackOpenUI = defineComponent({
+export const AvatarStackOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "AvatarStack",
 	description: "An overlapping row of avatars with presence dots and an overflow count.",
 	props: avatarStackPropsSchema,

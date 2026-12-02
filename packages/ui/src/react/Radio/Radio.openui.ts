@@ -2,7 +2,7 @@
 
 import { createElement, useId } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
 import { Radio, RadioGroup, RadioIndicator } from "./Radio.js";
@@ -58,7 +58,7 @@ function StreamedRadio({ props }: { props: z.infer<typeof radioProps> }) {
 	);
 }
 
-export const RadioOpenUI = defineComponent({
+export const RadioOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Radio",
 	description: "An accessible single-choice radio group. Inside a Form it submits the selected option by name.",
 	props: radioProps,

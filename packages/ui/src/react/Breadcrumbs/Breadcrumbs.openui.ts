@@ -2,7 +2,7 @@
 
 import { createElement, Fragment } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import {
 	Breadcrumbs,
@@ -51,7 +51,7 @@ function StreamedBreadcrumbs({ props }: { props: z.infer<typeof breadcrumbsProps
 	);
 }
 
-export const BreadcrumbsOpenUI = defineComponent({
+export const BreadcrumbsOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Breadcrumbs",
 	description: "Hierarchical page trail with aria-current on the active page and RTL-mirrored separators.",
 	props: breadcrumbsPropsSchema,

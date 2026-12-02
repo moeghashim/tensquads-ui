@@ -1,6 +1,6 @@
 import { createElement, useEffect, useState } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Button } from "../Button/Button.js";
 
@@ -56,7 +56,7 @@ function PopoverOpenUIView({ props }: { props: z.infer<typeof popoverPropsSchema
 	);
 }
 
-export const PopoverOpenUI = defineComponent({
+export const PopoverOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Popover",
 	description: "An anchored floating panel for inline controls and quick edits.",
 	props: popoverPropsSchema,

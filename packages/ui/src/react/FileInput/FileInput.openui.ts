@@ -2,7 +2,7 @@
 
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
@@ -118,7 +118,7 @@ function StreamedFileInput({ props }: { props: z.infer<typeof fileInputProps> })
 	);
 }
 
-export const FileInputOpenUI = defineComponent({
+export const FileInputOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "FileInput",
 	description: "A file dropzone with a keyboard trigger and removable file list.",
 	props: fileInputProps,

@@ -167,6 +167,14 @@ npm install github:moeghashim/tensquads-ui#<commit-sha>
 
 The root package builds `packages/ui/dist` during installation. React and React DOM 19 are peer dependencies.
 
+With pnpm 10, install the pinned commit:
+
+```sh
+pnpm add github:moeghashim/tensquads-ui#<commit-sha>
+```
+
+If pnpm reports `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`, copy the full dependency selector from its error into `onlyBuiltDependencies` in the application's `pnpm-workspace.yaml`, then retry. The selector identifies the Git source and pinned commit. The package name alone does not approve a Git dependency's build.
+
 The npm 11 warning about unreviewed install scripts and `allowScripts` is expected. The warning itself is informational.
 
 ## Styles, locale, and theme
@@ -310,6 +318,7 @@ Tooltip artifacts use `tooltip-<locale>-<direction>-<theme>-<side>-<width>.png`.
 
 - `mise exec -- npm ci` installs root dependencies and builds the package.
 - `mise exec -- npm run check` runs lint, types, design and generated-file checks, unit tests, and package checks.
+- `mise exec -- npm run check:git-install` checks git dependency installation with npm and pnpm 10. Set `GITHUB_WORKSPACE` to the repository root and `GIT_INSTALL_SHA` to the commit to test. The pnpm fixture places its store under `node_modules` and checks that installation builds the distribution. It uses pnpm 10 from PATH, or downloads it with `npx`.
 - `mise exec -- npm run icons` regenerates the internal icon paths from the synced `design/agent-ui/components/bundle.js`. Do not edit `packages/ui/src/icons/icons.ts` by hand. `npm run icons:check` checks for drift and runs as part of `npm run check`.
 - `mise exec -- npm run preview:install` installs the separate preview app dependencies.
 - `mise exec -- npm run verify` runs checks, preview checks, and browser tests.

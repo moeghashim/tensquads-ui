@@ -1,19 +1,14 @@
 "use client";
 
 import {
-	createTreeController,
 	type TreeMode,
-	toggleTreeChecked,
-	treeCheckedStates,
-	treeFromPaths,
 	Tree as UiTree,
-	TreeGroup as UiTreeGroup,
+	type TreeGroup as UiTreeGroup,
 	TreeItem as UiTreeItem,
 	TreeItemCheckbox as UiTreeItemCheckbox,
 	TreeItemIndicator as UiTreeItemIndicator,
 	TreeItemLabel as UiTreeItemLabel,
-	TreeItems as UiTreeItems,
-	visibleTreeRows,
+	type TreeItems as UiTreeItems,
 } from "@ui-sdk/react/tree";
 import type { ComponentProps } from "react";
 
@@ -24,7 +19,15 @@ function classes<State>(className: string | ((state: State) => string | undefine
 }
 
 export type { TreeItemData, TreeMode } from "@ui-sdk/react/tree";
-export { createTreeController, toggleTreeChecked, treeCheckedStates, treeFromPaths, visibleTreeRows };
+export {
+	createTreeController,
+	TreeGroup,
+	TreeItems,
+	toggleTreeChecked,
+	treeCheckedStates,
+	treeFromPaths,
+	visibleTreeRows,
+} from "@ui-sdk/react/tree";
 
 export type TreeProps<Mode extends TreeMode = "single"> = ComponentProps<typeof UiTree<Mode>>;
 export function Tree<Mode extends TreeMode = "single">({ className, ...props }: TreeProps<Mode>) {
@@ -92,7 +95,4 @@ export function TreeItemCheckbox({ className, children, ...props }: TreeItemChec
 }
 
 export type TreeGroupProps = ComponentProps<typeof UiTreeGroup>;
-export const TreeGroup = UiTreeGroup;
-
 export type TreeItemsProps = ComponentProps<typeof UiTreeItems>;
-export const TreeItems = UiTreeItems;

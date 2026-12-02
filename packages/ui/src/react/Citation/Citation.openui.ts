@@ -1,6 +1,6 @@
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Citation } from "./Citation.js";
@@ -14,7 +14,7 @@ const propsSchema = z.object({
 	linkLabel: z.string().min(1).optional().describe("Label for the source link"),
 });
 
-export const CitationOpenUI = defineComponent({
+export const CitationOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Citation",
 	description: "An inline numbered source pill that opens a popover with source details.",
 	props: propsSchema,

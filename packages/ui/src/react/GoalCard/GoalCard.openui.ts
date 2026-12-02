@@ -2,7 +2,7 @@ import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext, useRef, useState } from "react";
 import { z } from "zod/v4";
 import { type ActionHandler, ActionHandlerContext } from "../../openui/action-handler.js";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { GoalCard } from "./GoalCard.js";
@@ -32,7 +32,7 @@ const propsSchema = z.object({
 	allowSkip: z.boolean().optional(),
 });
 
-export const GoalCardOpenUI = defineComponent({
+export const GoalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "GoalCard",
 	description:
 		"A squadmate goal card with a progress ring, sub-goals, optional blockers, and a next step with Run now and Skip actions.",

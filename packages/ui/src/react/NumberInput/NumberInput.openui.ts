@@ -2,7 +2,7 @@
 
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
@@ -72,7 +72,7 @@ function StreamedNumberInput({ props }: { props: z.infer<typeof numberInputProps
 	);
 }
 
-export const NumberInputOpenUI = defineComponent({
+export const NumberInputOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "NumberInput",
 	description: "A numeric input with tabular digits and decrement and increment stepper buttons.",
 	props: numberInputProps,

@@ -1,6 +1,6 @@
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { RollingNumber } from "./RollingNumber.js";
@@ -26,7 +26,7 @@ const propsSchema = z
 		{ message: "Minimum fraction digits must not exceed maximum fraction digits", path: ["minimumFractionDigits"] },
 	);
 
-export const RollingNumberOpenUI = defineComponent({
+export const RollingNumberOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "RollingNumber",
 	description:
 		"A tabular number that rolls changed digits vertically when its value updates, formatted for the locale.",

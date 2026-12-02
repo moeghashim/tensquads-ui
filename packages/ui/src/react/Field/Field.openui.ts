@@ -1,12 +1,12 @@
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useTextField } from "../../openui/use-text-field.js";
 import { Input } from "../Input/Input.js";
 import { Field, FieldDescription, FieldError, FieldLabel } from "./Field.js";
 
-export const FieldOpenUI = defineComponent({
+export const FieldOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Field",
 	description: "A labeled text input with optional description and validation message.",
 	props: z.object({

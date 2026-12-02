@@ -1,12 +1,12 @@
 import { FormNameContext, useIsStreaming, useRenderNode, useTriggerAction } from "@openuidev/react-lang";
 import { createElement } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Button } from "../Button/Button.js";
 import { Form } from "./Form.js";
 
-export const FormOpenUI = defineComponent({
+export const FormOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Form",
 	description:
 		"A named form of text fields, switches, segmented controls, and optional action buttons. Submit sends their current values as a chat action.",

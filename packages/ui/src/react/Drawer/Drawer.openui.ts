@@ -1,6 +1,6 @@
 import { createElement, useEffect, useState } from "react";
 import { z } from "zod/v4";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Button } from "../Button/Button.js";
 
@@ -56,7 +56,7 @@ function DrawerOpenUIView({ props }: { props: z.infer<typeof drawerPropsSchema> 
 	);
 }
 
-export const DrawerOpenUI = defineComponent({
+export const DrawerOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "Drawer",
 	description: "A sliding side panel on desktop that becomes a bottom sheet on phones.",
 	props: drawerPropsSchema,

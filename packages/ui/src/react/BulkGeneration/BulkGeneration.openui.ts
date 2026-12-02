@@ -2,7 +2,7 @@ import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext, useRef, useState } from "react";
 import { z } from "zod/v4";
 import { type ActionHandler, ActionHandlerContext } from "../../openui/action-handler.js";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { AgentSlugSchema } from "../../schemas/index.js";
 import { BulkGeneration } from "./BulkGeneration.js";
@@ -30,7 +30,7 @@ const propsSchema = z.object({
 	appliedSummary: z.string().optional(),
 });
 
-export const BulkGenerationOpenUI = defineComponent({
+export const BulkGenerationOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "BulkGeneration",
 	description:
 		"A bulk generation job showing row status map, counts, SAR cost, review selection, retry, apply and undo.",

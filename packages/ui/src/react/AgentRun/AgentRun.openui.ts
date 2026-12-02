@@ -2,7 +2,7 @@ import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext } from "react";
 import { z } from "zod/v4";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
-import { defineComponent } from "../../openui/define-component.js";
+import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { AgentSlugSchema } from "../../schemas/index.js";
@@ -69,7 +69,7 @@ function AgentRunOpenUIView({ props }: { props: z.infer<typeof agentRunPropsSche
 	});
 }
 
-export const AgentRunOpenUI = defineComponent({
+export const AgentRunOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "AgentRun",
 	description: "A live run card showing a squadmate's steps, elapsed time, state, and optional action.",
 	props: agentRunPropsSchema,
