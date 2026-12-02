@@ -349,7 +349,7 @@ The grid is 4 px (`--ts-space-1`).
 | Secondary action | `--ts-primary-soft` (hover `--ts-primary-soft-hover`) |
 | Ghost hover and press | `--ts-ghost-hover`, `--ts-ghost-active` |
 | Links | `--ts-link`, `--ts-link-hover` |
-| Focus ring | `--ts-ring`, 2 px outline, 2 px offset |
+| Focus ring | `--ts-ring`, 2 px outline, 2 px offset; show only for `:focus-visible` |
 | Status badge or note | `--ts-success-surface` with `--ts-success-surface-text`; the same pair for `danger`, `warning`, `caution`, `info` and `discovery` |
 | Status text on a page (deltas) | `--ts-success-text`, `--ts-danger-text` |
 | Status dot or icon | `--ts-success-solid`, `--ts-danger-solid`, `--ts-warning-solid`, `--ts-info-solid` |
