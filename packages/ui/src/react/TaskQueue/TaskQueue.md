@@ -16,7 +16,7 @@
 
 The queue uses an `@ui-sdk/core` primitive for task transitions, host acceptance, keyboard and drag reorder, and finished-list expansion. While approval is pending, the root is busy and controls stay focusable with `aria-disabled` and reject activation. In uncontrolled mode, acceptance commits the exact proposed array unless the task list was replaced during approval; veto or rejection leaves tasks unchanged. In controlled mode, the host applies accepted changes through `tasks`.
 
-### Task data
+## Task data
 
 `TaskQueueItem` requires `id`, `agent` (an `AgentSlug`), `title`, and `state` (`"running"`, `"paused"`, `"queued"`, `"done"`, `"failed"`, or `"canceled"`). Use a stable, unique `id` for each task. Optional `step` appears on running and paused tasks; optional `meta` appears on queued and finished tasks. Optional `progress` is a percentage from 0 to 100; omit it or pass `null` for indeterminate progress.
 

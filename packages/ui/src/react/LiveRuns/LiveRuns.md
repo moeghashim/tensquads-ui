@@ -17,7 +17,7 @@
 
 The filter state uses an `@ui-sdk/core` primitive.
 
-### Run data
+## Run data
 
 `LiveRun` requires `id`, `agent` (an `AgentSlug`), `title`, and `state` (`"running"`, `"needs"`, `"done"`, or `"failed"`). Use a stable, unique `id` for each run. Optional `meta` and `reference` add secondary text. Set `mine: true` to include a run in the Mine filter; Needs you includes runs in `"needs"` state.
 
