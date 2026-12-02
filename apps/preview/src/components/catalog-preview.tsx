@@ -13,6 +13,7 @@ import {
 	BreadcrumbsList,
 	BreadcrumbsPage,
 	BreadcrumbsSeparator,
+	BulkGeneration,
 	Button,
 	Canvas,
 	Card,
@@ -28,9 +29,11 @@ import {
 	FieldControl,
 	FieldLabel,
 	Form,
+	GenerationQueue,
 	InlineEdit,
 	Input,
 	Inspector,
+	LiveRuns,
 	Node,
 	OtpInput,
 	OtpInputGroup,
@@ -51,6 +54,7 @@ import {
 	StatTile,
 	Switch,
 	SwitchThumb,
+	TaskQueue,
 	ThemeToggle,
 	Timeline,
 	TimelineConnector,
@@ -115,7 +119,15 @@ export function CatalogPreview({
 
 	return (
 		<div className="component-card__stage" data-component={name} inert aria-hidden="true" ref={stage}>
-			<div className="component-card__specimen" ref={specimen}>
+			<div
+				className="component-card__specimen"
+				ref={specimen}
+				style={
+					name === "LiveRuns" || name === "TaskQueue" || name === "GenerationQueue" || name === "BulkGeneration"
+						? { inlineSize: "26rem", maxInlineSize: "26rem" }
+						: undefined
+				}
+			>
 				<Specimen key={`${name}-${locale}`} name={name} locale={locale} direction={direction} />
 			</div>
 		</div>
@@ -603,6 +615,103 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 						{copy.review}
 					</Button>
 				</div>
+			);
+		case "LiveRuns":
+			return (
+				<LiveRuns
+					locale={locale}
+					runs={[
+						{
+							id: "r1",
+							agent: "zurich",
+							title: locale === "ar" ? "مطابقة تسويات مدى" : "Reconcile Mada settlements",
+							state: "needs",
+							mine: true,
+						},
+						{
+							id: "r2",
+							agent: "giza",
+							title: locale === "ar" ? "مزامنة المخزون" : "Sync stock",
+							state: "running",
+							durationSeconds: 42,
+							mine: true,
+						},
+					]}
+				/>
+			);
+		case "GenerationQueue":
+			return (
+				<GenerationQueue
+					title={locale === "ar" ? "طابور استوديو الكتالوج" : "Catalog studio queue"}
+					locale={locale}
+					jobs={[
+						{
+							id: "g1",
+							type: "image",
+							prompt: locale === "ar" ? "إبريق خزفي لقطة استوديو" : "Ceramic kettle studio angle",
+							status: "running",
+							progress: 64,
+						},
+						{
+							id: "g2",
+							type: "video",
+							prompt: locale === "ar" ? "مقطع قصير لصبّ القهوة" : "Pour-over steam reel",
+							status: "queued",
+							position: 2,
+						},
+						{
+							id: "g3",
+							type: "audio",
+							prompt: locale === "ar" ? "تعليق صوتي عربي للمنتج" : "Product intro voiceover",
+							status: "done",
+							seconds: 14,
+						},
+					]}
+				/>
+			);
+		case "BulkGeneration":
+			return (
+				<BulkGeneration
+					locale={locale}
+					title={locale === "ar" ? "أوصاف المنتجات" : "Product descriptions"}
+					instruction={locale === "ar" ? "جملتان لكل منتج بأسلوب واضح." : "Two plain sentences per product."}
+					costPerRow={0.22}
+					agent="rio"
+					rows={[
+						{
+							id: "sku-1042",
+							name: locale === "ar" ? "إبريق ترشيح خزفي" : "Ceramic pour-over kettle",
+							status: "done",
+						},
+						{
+							id: "sku-1048",
+							name: locale === "ar" ? "مفرش طاولة كتان" : "Linen table runner",
+							status: "running",
+						},
+					]}
+				/>
+			);
+		case "TaskQueue":
+			return (
+				<TaskQueue
+					locale={locale}
+					tasks={[
+						{
+							id: "t1",
+							agent: "zurich",
+							title: locale === "ar" ? "مطابقة التسويات" : "Reconcile settlements",
+							step: locale === "ar" ? "١١٢ دفعة" : "112 payouts",
+							state: "running",
+							progress: 68,
+						},
+						{
+							id: "t2",
+							agent: "rio",
+							title: locale === "ar" ? "صور المنتجات" : "Product photos",
+							state: "queued",
+						},
+					]}
+				/>
 			);
 		default:
 			return <TensquadsRenderer stream={fixture} locale={locale} />;

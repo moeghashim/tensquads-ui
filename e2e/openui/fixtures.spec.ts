@@ -271,6 +271,15 @@ for (const locale of ["en", "ar"] as const) {
 				await expect(
 					fixtureRegion.getByRole("button", { name: locale === "en" ? "Always allow" : "السماح دائمًا" }),
 				).toBeVisible();
+			} else if (component.name === "BulkGeneration") {
+				await expect(
+					fixtureRegion.getByRole("heading", {
+						name: locale === "en" ? "Product descriptions · AR + EN" : "أوصاف المنتجات · عربي وإنجليزي",
+					}),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("button", { name: locale === "en" ? "Apply 1" : "تطبيق ١" }),
+				).toBeVisible();
 			} else if (["BarChart", "Bars", "Distribution"].includes(component.name)) {
 				const slot = component.name === "BarChart" ? "bar-chart" : component.name.toLowerCase();
 				await expect(fixtureRegion.locator(`[data-slot="${slot}"]`)).toBeVisible();
@@ -284,6 +293,23 @@ for (const locale of ["en", "ar"] as const) {
 				await expect(card.getByText(locale === "en" ? "Live" : "منشور", { exact: true })).toBeVisible();
 				await expect(card.getByRole("link")).toHaveCount(0);
 				await expect(card.getByRole("button")).toHaveCount(0);
+			} else if (component.name === "GoalCard") {
+				const card = fixtureRegion.getByRole("article");
+				await expect(
+					card.getByRole("meter", { name: locale === "en" ? "Goal progress" : "تقدم الهدف" }),
+				).toHaveAttribute("aria-valuenow", "61");
+				await expect(card.getByRole("button", { name: locale === "en" ? "Run now" : "تشغيل الآن" })).toHaveCount(0);
+				await expect(card.getByRole("button", { name: locale === "en" ? "Skip" : "تخطي" })).toHaveCount(0);
+				await expect(card.getByRole("button", { name: locale === "en" ? "Review" : "مراجعة" })).toHaveCount(0);
+				await expect(
+					card.getByText(
+						locale === "en" ? "Waiting on Moe to approve variance" : "بانتظار موافقة مو على فرق الرسوم",
+					),
+				).toBeVisible();
+			} else if (component.name === "LiveRuns") {
+				await expect(fixtureRegion.locator("[data-slot='live-runs']")).toBeVisible();
+			} else if (component.name === "TaskQueue") {
+				await expect(fixtureRegion.locator("[data-slot='task-queue']")).toBeVisible();
 			} else if (component.name === "ChatLauncher") {
 				await expect(
 					fixtureRegion.getByRole("button", {
@@ -369,6 +395,17 @@ for (const locale of ["en", "ar"] as const) {
 				await expect(
 					fixtureRegion.getByRole("button", {
 						name: locale === "en" ? /Review this week's revenue/ : /مراجعة إيرادات الأسبوع/,
+					}),
+				).toBeVisible();
+			} else if (component.name === "GenerationQueue") {
+				await expect(
+					fixtureRegion.getByRole("heading", {
+						name: locale === "en" ? "Catalog studio queue" : "طابور استوديو الكتالوج",
+					}),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("radiogroup", {
+						name: locale === "en" ? "Filter by media type" : "تصفية حسب نوع الوسائط",
 					}),
 				).toBeVisible();
 			} else if (component.name === "Meter") {

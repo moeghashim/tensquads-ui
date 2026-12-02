@@ -20,6 +20,8 @@ The `ai-chat/` folder holds four sets of English light, English dark and Arabic 
 
 The `sdk-wraps/` folder contains five batch generators (`choice.mjs`, `text-entry.mjs`, `overlays.mjs`, `navigation.mjs` and `status-and-feedback.mjs`, sharing `parts.mjs` and `date-range/kit.mjs`). Each writes English light, English dark and Arabic light comps covering all 27 components of `v0.6-sdk-wraps` (tasks 002–006), their states, D36 motion notes and store-operations examples.
 
+The `agent-ops/` folder contains static HTML design comps for the six D42 agent operations surfaces: `LiveRuns`, `TaskQueue`, `GoalCard`, `BulkGeneration`, `GenerationQueue` and `Canvas flow motion`. Each script (`live-runs.mjs`, `task-queue.mjs`, `goal-card.mjs`, `bulk-generation.mjs`, `generation-queue.mjs`, `canvas-flow.mjs`) reuses `agent-ops/parts.mjs` and `date-range/kit.mjs` to write English light, English dark and Arabic light comps showing all states, a Store workspace context example, a 390 px phone view and D36 motion captions.
+
 | Folder | What | Task |
 |---|---|---|
 | `design-system/` | Design system home, catalog, foundations, agent docs (D32) | v0.3-design-system 001–003 |
@@ -36,6 +38,7 @@ The `sdk-wraps/` folder contains five batch generators (`choice.mjs`, `text-entr
 | `ai-chat/` | Chat set, ApprovalCard upgrades, CodeBlock/Copy/Split/InlineEdit, RollingNumber/CurrencyInput/PhoneInput/StatusIcon (D38) | v0.6-ai-chat 001–005 |
 | `sdk-wraps/` | Choice, text entry, overlays, navigation, and status & feedback comps (D38) | v0.6-sdk-wraps 001–006 |
 | `motion/` | Motion recipes, tokens and their reduced-motion versions | v0.5-motion 001, 003, 004 |
+| `agent-ops/` | LiveRuns, TaskQueue, GoalCard, BulkGeneration, GenerationQueue and Canvas flow motion (D42) | v0.7-agent-ops 001 |
 | `decision/` | Stream-to-screen home (D21) | v0.2-home |
 | `site/` | Site redesign: component page, components index and home (D40) | v0.5-site 001 |
 

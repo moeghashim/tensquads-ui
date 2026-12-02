@@ -22,7 +22,7 @@ function hasDigits(value: string) {
 	return /[0-9٠-٩۰-۹]/.test(value);
 }
 
-export function RollingDigits({ value }: { value: string }) {
+export function RollingDigits({ value, live = "polite" }: { value: string; live?: "polite" | "off" }) {
 	const [frame, setFrame] = useState({ value, previous: value });
 	if (frame.value !== value) setFrame({ value, previous: frame.value });
 
@@ -83,7 +83,11 @@ export function RollingDigits({ value }: { value: string }) {
 
 	return (
 		<span className="ts-motion-rolling">
-			<span className="ts-motion-rolling-text" aria-live="polite" aria-atomic="true">
+			<span
+				className="ts-motion-rolling-text"
+				aria-live={live === "polite" ? "polite" : undefined}
+				aria-atomic={live === "polite" ? "true" : undefined}
+			>
 				<bdi key={value} data-ts-play={frame.previous !== value ? "" : undefined}>
 					{value}
 				</bdi>

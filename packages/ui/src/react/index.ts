@@ -138,9 +138,24 @@ export {
 	BreadcrumbsPage,
 	BreadcrumbsSeparator,
 } from "./Breadcrumbs/Breadcrumbs.js";
+export type {
+	BulkGenerationLabels,
+	BulkGenerationProps,
+	BulkGenerationRow,
+	BulkGenerationRowStatus,
+	BulkGenerationStatus,
+} from "./BulkGeneration/BulkGeneration.js";
+export { BulkGeneration } from "./BulkGeneration/BulkGeneration.js";
 export type { ButtonProps, ButtonSize, ButtonVariant } from "./Button/Button.js";
 export { Button } from "./Button/Button.js";
-export type { CanvasConnection, CanvasHandle, CanvasProps, CanvasSelection, CanvasViewport } from "./Canvas/Canvas.js";
+export type {
+	CanvasConnection,
+	CanvasHandle,
+	CanvasNodeState,
+	CanvasProps,
+	CanvasSelection,
+	CanvasViewport,
+} from "./Canvas/Canvas.js";
 export { Canvas } from "./Canvas/Canvas.js";
 export type { CardLegendItem, CardProps } from "./Card/Card.js";
 export { Card } from "./Card/Card.js";
@@ -355,6 +370,23 @@ export {
 export type { FormProps } from "./Form/Form.js";
 export { Form } from "./Form/Form.js";
 export type {
+	GenerationFilter,
+	GenerationJob,
+	GenerationJobStatus,
+	GenerationJobType,
+	GenerationQueueLabels,
+	GenerationQueueProps,
+} from "./GenerationQueue/GenerationQueue.js";
+export { GenerationQueue } from "./GenerationQueue/GenerationQueue.js";
+export type {
+	GoalCardBlocker,
+	GoalCardLabels,
+	GoalCardNextStep,
+	GoalCardProps,
+	GoalCardSubGoal,
+} from "./GoalCard/GoalCard.js";
+export { GoalCard } from "./GoalCard/GoalCard.js";
+export type {
 	HoverCardArrowProps,
 	HoverCardContentProps,
 	HoverCardProps,
@@ -375,6 +407,8 @@ export type { InspectorAction, InspectorField, InspectorProps } from "./Inspecto
 export { Inspector } from "./Inspector/Inspector.js";
 export type { KbdGroupProps, KbdProps } from "./Kbd/Kbd.js";
 export { Kbd, KbdGroup } from "./Kbd/Kbd.js";
+export type { LiveRun, LiveRunState, LiveRunsFilter, LiveRunsProps } from "./LiveRuns/LiveRuns.js";
+export { LiveRuns } from "./LiveRuns/LiveRuns.js";
 export type {
 	MenuCheckboxItemProps,
 	MenuContentProps,
@@ -678,6 +712,13 @@ export {
 	TabsTab,
 	TabsTabIcon,
 } from "./Tabs/Tabs.js";
+export type {
+	TaskQueueAction,
+	TaskQueueItem,
+	TaskQueueProps,
+	TaskQueueState,
+} from "./TaskQueue/TaskQueue.js";
+export { TaskQueue } from "./TaskQueue/TaskQueue.js";
 export type { TextareaProps } from "./Textarea/Textarea.js";
 export { createInputController, Textarea } from "./Textarea/Textarea.js";
 export type { ThemeToggleLabels, ThemeToggleProps } from "./ThemeToggle/ThemeToggle.js";

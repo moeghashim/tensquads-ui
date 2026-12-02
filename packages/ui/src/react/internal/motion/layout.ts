@@ -83,13 +83,54 @@ export function animateLayout(scope: HTMLElement, update: () => void, reduceAnim
 		return;
 	}
 
-	const first = new Map(Array.from(before, ([key, element]) => [key, element.getBoundingClientRect()]));
+	const first = measureLayout(scope);
 	stopLayoutMotion(scope);
 	flushSync(update);
+	animateLayoutChanges(scope, first, reduceAnimation);
+}
+
+function layoutPosition(element: HTMLElement) {
+	let x = 0;
+	let y = 0;
+	for (let current: HTMLElement | null = element; current; current = current.offsetParent as HTMLElement | null) {
+		x += current.offsetLeft;
+		y += current.offsetTop;
+	}
+	return { x, y };
+}
+
+export function measureLayout(scope: HTMLElement) {
+	const base = layoutPosition(scope);
+	return new Map(
+		Array.from(items(scope), ([key, element]) => {
+			const position = layoutPosition(element);
+			return [
+				key,
+				{
+					x: position.x - base.x,
+					y: position.y - base.y,
+					width: element.offsetWidth,
+					height: element.offsetHeight,
+				},
+			];
+		}),
+	);
+}
+
+export function animateLayoutChanges(
+	scope: HTMLElement,
+	first: ReturnType<typeof measureLayout>,
+	reduceAnimation = false,
+) {
+	const preference = scope.ownerDocument.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)");
+	const reduced =
+		reduceAnimation || (preference?.matches ?? false) || Boolean(scope.closest("[data-ts-motion-reduced]"));
+	stopLayoutMotion(scope);
+	const current = measureLayout(scope);
 	const moves = Array.from(items(scope), ([key, element]) => ({
 		element,
 		from: first.get(key),
-		to: element.getBoundingClientRect(),
+		to: current.get(key),
 	}));
 	const style = getComputedStyle(scope);
 	const timing = {
@@ -98,7 +139,7 @@ export function animateLayout(scope: HTMLElement, update: () => void, reduceAnim
 	};
 	const animations: Animation[] = [];
 	for (const { element, from, to } of moves) {
-		if (!from || !to.width || !to.height || typeof element.animate !== "function") continue;
+		if (!from || !to?.width || !to.height || typeof element.animate !== "function") continue;
 		const x = from.x - to.x;
 		const y = from.y - to.y;
 		const width = from.width / to.width;

@@ -1,0 +1,261 @@
+@layer tensquads {
+	.ts-live-runs {
+		min-inline-size: 0;
+		border: 1px solid var(--ts-border-subtle);
+		border-radius: var(--ts-radius-2xl);
+		background: var(--ts-panel);
+		overflow: hidden;
+	}
+
+	.ts-live-runs__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--ts-space-3);
+		padding: var(--ts-space-4) var(--ts-space-4) var(--ts-space-3);
+		border-block-end: 1px solid var(--ts-border-subtle);
+	}
+
+	.ts-live-runs__title-group {
+		display: flex;
+		align-items: center;
+		gap: var(--ts-space-2-5);
+		min-inline-size: 0;
+	}
+
+	.ts-live-runs__icon {
+		display: grid;
+		place-items: center;
+		inline-size: var(--ts-control-lg);
+		block-size: var(--ts-control-lg);
+		border-radius: var(--ts-radius-lg);
+		border: 1px solid var(--ts-border-subtle);
+		background: var(--ts-surface-secondary);
+		color: var(--ts-text-emphasis);
+		flex: none;
+	}
+
+	.ts-live-runs__copy {
+		min-inline-size: 0;
+	}
+
+	.ts-live-runs__heading {
+		margin: 0;
+		color: var(--ts-text-emphasis);
+		font-size: var(--ts-text-sm-font-size);
+		line-height: var(--ts-text-sm-line-height);
+		font-weight: 600;
+	}
+
+	.ts-live-runs__subtitle {
+		margin: 0;
+		color: var(--ts-text-secondary);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.ts-live-runs__filters {
+		padding: var(--ts-space-3) var(--ts-space-4);
+		border-block-end: 1px solid var(--ts-border-subtle);
+		background: var(--ts-surface-secondary);
+	}
+
+	.ts-live-runs__filters .ts-segmented-control {
+		max-inline-size: 100%;
+		flex-wrap: wrap;
+	}
+
+	.ts-live-runs__filter-count {
+		margin-inline-start: var(--ts-space-1-5);
+		color: var(--ts-text-secondary);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.ts-live-runs__filters .ts-segmented-control__item[data-checked] .ts-live-runs__filter-count {
+		color: var(--ts-text-secondary);
+	}
+
+	.ts-live-runs__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+	}
+
+	.ts-live-runs__row {
+		display: flex;
+		align-items: center;
+		gap: var(--ts-space-3);
+		padding: var(--ts-space-3) var(--ts-space-4);
+		border-block-end: 1px solid var(--ts-border-subtle);
+		background: var(--ts-panel);
+	}
+
+	.ts-live-runs__row:last-child {
+		border-block-end: 0;
+	}
+
+	.ts-live-runs__row[data-ts-entering] {
+		animation: var(--ts-live-runs-enter, ts-live-runs-slide) var(--ts-duration-enter) var(--ts-ease-enter) backwards;
+	}
+
+	.ts-live-runs__avatar {
+		display: inline-grid;
+		place-items: center;
+		flex: none;
+		inline-size: calc(var(--ts-control-sm) + var(--ts-space-0-5));
+		block-size: calc(var(--ts-control-sm) + var(--ts-space-0-5));
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-surface-secondary);
+		border: 1px solid var(--ts-border-subtle);
+		overflow: hidden;
+	}
+
+	.ts-live-runs__main {
+		min-inline-size: 0;
+		flex: 1;
+		display: grid;
+		gap: var(--ts-space-0-5);
+	}
+
+	.ts-live-runs__row-title {
+		margin: 0;
+		color: var(--ts-text-emphasis);
+		font-size: var(--ts-text-sm-font-size);
+		line-height: var(--ts-text-sm-line-height);
+		font-weight: 500;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.ts-live-runs__row[data-state="done"] .ts-live-runs__row-title {
+		color: var(--ts-text);
+	}
+
+	.ts-live-runs__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--ts-space-1-5);
+		color: var(--ts-text-secondary);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+	}
+
+	.ts-live-runs__ref {
+		font-family: var(--ts-font-mono);
+		font-size: var(--ts-text-xs-font-size);
+	}
+
+	.ts-live-runs__end {
+		display: flex;
+		align-items: center;
+		gap: var(--ts-space-2);
+		flex: none;
+	}
+
+	.ts-live-runs__timer {
+		color: var(--ts-text-secondary);
+		font-size: var(--ts-text-xs-font-size);
+		font-family: var(--ts-font-mono);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.ts-live-runs__row[data-state="running"] .ts-live-runs__timer {
+		color: var(--ts-text-emphasis);
+		font-weight: 500;
+	}
+
+	.ts-live-runs__spinner {
+		display: inline-block;
+		inline-size: var(--ts-icon-sm);
+		block-size: var(--ts-icon-sm);
+		border-radius: var(--ts-radius-full);
+		border: 2px solid var(--ts-border);
+		border-inline-start-color: var(--ts-info-solid);
+		flex: none;
+	}
+
+	.ts-live-runs__check {
+		display: inline-grid;
+		place-items: center;
+		inline-size: var(--ts-icon-lg);
+		block-size: var(--ts-icon-lg);
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-success-surface);
+		color: var(--ts-success-surface-text);
+		flex: none;
+	}
+
+	.ts-live-runs__check svg {
+		inline-size: var(--ts-icon-xs);
+		block-size: var(--ts-icon-xs);
+	}
+
+	.ts-live-runs__fail-mark {
+		display: inline-grid;
+		place-items: center;
+		inline-size: var(--ts-icon-lg);
+		block-size: var(--ts-icon-lg);
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-danger-surface);
+		color: var(--ts-danger-surface-text);
+		flex: none;
+	}
+
+	.ts-live-runs__fail-mark svg {
+		inline-size: var(--ts-icon-xs);
+		block-size: var(--ts-icon-xs);
+	}
+
+	.ts-live-runs__empty {
+		display: grid;
+		place-items: center;
+		gap: var(--ts-space-2);
+		padding: var(--ts-space-10) var(--ts-space-4);
+		text-align: center;
+		color: var(--ts-text-secondary);
+		font-size: var(--ts-text-sm-font-size);
+		line-height: var(--ts-text-sm-line-height);
+	}
+
+	.ts-live-runs__empty strong {
+		color: var(--ts-text-emphasis);
+		font-weight: 600;
+	}
+
+	@keyframes ts-live-runs-slide {
+		from {
+			opacity: 0;
+			transform: translateY(calc(-1 * var(--ts-space-2)));
+		}
+	}
+
+	@media (max-width: 30rem) {
+		.ts-live-runs__filters {
+			padding: var(--ts-space-2-5) var(--ts-space-3);
+		}
+
+		.ts-live-runs__row {
+			flex-wrap: wrap;
+			padding: var(--ts-space-3);
+		}
+
+		.ts-live-runs__row-title {
+			white-space: normal;
+		}
+	}
+
+	[data-ts-motion-reduced] .ts-live-runs {
+		--ts-live-runs-enter: ts-motion-fade;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ts-live-runs {
+			--ts-live-runs-enter: ts-motion-fade;
+		}
+	}
+}

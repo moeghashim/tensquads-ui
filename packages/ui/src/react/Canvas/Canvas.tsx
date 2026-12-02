@@ -22,14 +22,23 @@ import { createParts, type PartProps } from "@ui-sdk/react/primitive";
 import type { ReactNode, Ref } from "react";
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import type { WorkflowGraph } from "../../schemas/workflow.js";
+import { Badge } from "../Badge/Badge.js";
 import { Node } from "../Node/Node.js";
 import { CanvasContext, type CanvasPan } from "../workflow/canvas-context.js";
 import { canConnect } from "../workflow/connect.js";
+import {
+	type CanvasNodeState,
+	flowDotCount,
+	flowDotDurationSeconds,
+	flowDotStaticOffset,
+	resolveFlowPath,
+} from "../workflow/flow.js";
 import { edgePath, portPosition } from "../workflow/geometry.js";
 import { connectionsLabel, hiddenKind, kindLabel } from "../workflow/labels.js";
 import { DEFAULT_NODE_WIDTH, type NodeSize } from "../workflow/tidy.js";
 import { type CanvasViewport, toLogical, toPhysical } from "../workflow/viewport.js";
 
+export type { CanvasNodeState } from "../workflow/flow.js";
 export type { CanvasViewport } from "../workflow/viewport.js";
 export type CanvasSelection = { nodes: string[]; edges: string[] };
 export type CanvasConnection = { from: string; fromPort?: number; to: string };
@@ -55,6 +64,10 @@ export type CanvasProps = Omit<
 	mode?: "select" | "pan";
 	locale?: "en" | "ar";
 	dir?: "ltr" | "rtl";
+	highlightPath?: boolean;
+	edgeActivity?: Record<string, number>;
+	nodeStates?: Record<string, CanvasNodeState>;
+	paused?: boolean;
 	children?: ReactNode;
 	ref?: Ref<CanvasHandle>;
 };
@@ -576,6 +589,7 @@ const canvas = definePrimitive({
 		}),
 		path: slot<{
 			value: string;
+			flow?: { duration: number; delay: string; offset: number };
 			from: string;
 			to: string;
 			dx1: number;
@@ -585,6 +599,7 @@ const canvas = definePrimitive({
 		}>({
 			props: {
 				value: "string",
+				flow: "value",
 				from: "string",
 				to: "string",
 				dx1: "number",
@@ -592,7 +607,7 @@ const canvas = definePrimitive({
 				dx2: "number",
 				dy2: "number",
 			},
-			direct: direct(["d"]),
+			direct: direct(["d", "style"]),
 			attrs: (state, { props, api }) => {
 				const draft = state.moving;
 				const fromDragged = !!draft?.keys.includes(props.from);
@@ -607,7 +622,17 @@ const canvas = definePrimitive({
 					props.dx2 +
 					(toDragged && draft ? (api.rtl() ? -draft.dx : draft.dx) : 0);
 				const y2 = (state.positions[props.to]?.y ?? 0) + props.dy2 + (toDragged && draft ? draft.dy : 0);
-				return { d: edgePath(x1, y1, x2, y2) };
+				const d = edgePath(x1, y1, x2, y2);
+				return props.flow
+					? {
+							style: css({
+								"--ts-flow-path": `path("${d}")`,
+								"--ts-flow-duration": `${props.flow.duration}s`,
+								"--ts-flow-delay": `${props.flow.delay}s`,
+								"--ts-flow-static-offset": `${props.flow.offset}%`,
+							}),
+						}
+					: { d };
 			},
 		}),
 		connection: slot({
@@ -717,6 +742,10 @@ export function Canvas({
 	mode = "select",
 	locale = "en",
 	dir,
+	highlightPath,
+	edgeActivity,
+	nodeStates,
+	paused,
 	children,
 	ref,
 	...props
@@ -771,6 +800,11 @@ export function Canvas({
 	}, [graph.nodes]);
 	const nodeById = new Map(graph.nodes.map((node) => [node.id, node]));
 	const resolvedDir = dir ?? (locale === "ar" ? "rtl" : "ltr");
+	const flowPath = useMemo(
+		() => resolveFlowPath(graph, highlightPath, selectedIds.nodes),
+		[graph, highlightPath, selectedIds.nodes],
+	);
+	const isPaused = paused === true;
 	return (
 		<Root
 			controller={controller}
@@ -801,6 +835,7 @@ export function Canvas({
 				if (selection === undefined && !details.canceled) setInternalSelection(next);
 			}}
 			data-grid={grid ? "true" : "false"}
+			data-paused={isPaused ? "true" : undefined}
 			locale={locale}
 			direction={resolvedDir}
 			className={["ts-canvas", props.className].filter(Boolean).join(" ")}
@@ -820,13 +855,22 @@ export function Canvas({
 									sizes.current[from.id]?.width ?? DEFAULT_NODE_WIDTH,
 								);
 							const end = to && portPosition(to, "in", sizes.current[to.id]?.width ?? DEFAULT_NODE_WIDTH);
-							return start && end ? (
+							if (!start || !end) return null;
+							const onPath = flowPath ? flowPath.edges.has(edge.id) : false;
+							const dimmed = Boolean(flowPath && !isPaused && !onPath);
+							const cpm = edgeActivity?.[edge.id];
+							const dotCount = flowDotCount(cpm);
+							const duration = dotCount > 0 && cpm !== undefined ? flowDotDurationSeconds(cpm) : undefined;
+							return (
 								<g
 									key={edge.id}
 									data-edge-from={edge.from}
 									data-edge-id={edge.id}
 									data-edge-to={edge.to}
 									data-selected={selectedIds.edges.includes(edge.id) ? "true" : undefined}
+									data-path={!isPaused && onPath ? "true" : undefined}
+									data-dim={dimmed ? "true" : undefined}
+									data-paused={isPaused ? "true" : undefined}
 									data-edge-from-port={edge.fromPort ?? 0}
 								>
 									<Path
@@ -849,13 +893,44 @@ export function Canvas({
 										dy2={end.y - to.position.y}
 										className="ts-canvas__edge-hit"
 									/>
+									{duration !== undefined
+										? Array.from({ length: dotCount }, (_, dotIndex) => {
+												const staticOffset = flowDotStaticOffset(dotIndex, dotCount);
+												const delay = -((dotIndex / dotCount) * duration);
+												return (
+													<Path
+														render={<g />}
+														flow={{ duration, delay: delay.toFixed(2), offset: staticOffset }}
+														value={`${edge.id}:dot:${staticOffset}`}
+														from={from.id}
+														to={to.id}
+														dx1={start.x - from.position.x}
+														dy1={start.y - from.position.y}
+														dx2={end.x - to.position.x}
+														dy2={end.y - to.position.y}
+														key={`${edge.id}:dot:${staticOffset}`}
+														className="ts-canvas__flow-dot"
+														data-flow-dot=""
+														data-edge-dot={edge.id}
+														data-paused={isPaused ? "true" : undefined}
+													>
+														<circle className="ts-canvas__flow-dot-ring" r="6" />
+														<circle className="ts-canvas__flow-dot-core" r="3" />
+													</Path>
+												);
+											})
+										: null}
 								</g>
-							) : null;
+							);
 						})}
 					</g>
 				</svg>
 				{graph.nodes.map((node, index) => {
 					const kind = hiddenKind(node, locale);
+					const nodeState = nodeStates?.[node.id];
+					const needsYou = nodeState === "needs-you";
+					const onPath = flowPath ? flowPath.nodes.has(node.id) : false;
+					const dimmed = Boolean(flowPath && !isPaused && !onPath && !needsYou);
 					return (
 						<NodePart
 							key={node.id}
@@ -863,12 +938,23 @@ export function Canvas({
 							index={index}
 							description={connectionsLabel(node, graph, locale)}
 							data-node-id={node.id}
+							data-path={!isPaused && onPath ? "true" : undefined}
+							data-dim={dimmed ? "true" : undefined}
+							data-state={nodeState}
+							data-paused={isPaused ? "true" : undefined}
 							ref={(element) => {
 								if (element) nodeElements.current.set(node.id, element);
 								else nodeElements.current.delete(node.id);
 							}}
 							className="ts-canvas__node"
 						>
+							{needsYou && (
+								<>
+									<span className="ts-canvas__needs-pill" data-node-state-badge="needs-you">
+										<Badge tone="warning">{locale === "ar" ? "بانتظارك" : "Needs you"}</Badge>
+									</span>{" "}
+								</>
+							)}
 							{kind && <span className="ts-visually-hidden">{`${kind}: `}</span>}
 							<Node
 								kind={node.kind}
@@ -876,6 +962,9 @@ export function Canvas({
 								meta={node.meta}
 								branches={node.branches}
 								selected={selectedIds.nodes.includes(node.id)}
+								state={nodeState}
+								data-path={!isPaused && onPath ? "true" : undefined}
+								data-paused={isPaused ? "true" : undefined}
 							/>
 						</NodePart>
 					);

@@ -56,6 +56,7 @@
 @import "./data-charts.css";
 @import "./data-table.css";
 @import "./approval-card.css";
+@import "./bulk-generation.css";
 @import "./owner-message.css";
 @import "./sidebar.css";
 @import "./theme-toggle.css";
@@ -77,5 +78,16 @@
 @import "./toast.css";
 @import "./agent-run.css";
 @import "./run-waterfall.css";
+@import "./goal-card.css";
+@import "./live-runs.css";
+@import "./task-queue.css";
+@import "./generation-queue.css";
 @import "./squadmate-motion.css";
 @import "./motion.css";
+
+@layer tensquads {
+	.component-card__stage[data-component="GenerationQueue"] .component-card__specimen {
+		inline-size: 26rem;
+		max-inline-size: 26rem;
+	}
+}

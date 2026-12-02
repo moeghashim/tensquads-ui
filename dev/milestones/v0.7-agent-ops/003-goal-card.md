@@ -7,7 +7,7 @@ priority: high
 files: ["packages/ui/src/react/**", "packages/ui/src/styles/**", "packages/ui/src/openui/**", "packages/ui/src/index.ts", "apps/preview/**", "e2e/**", "llms.txt"]
 ---
 
-Starts after the comps are approved.
+Moe approved the comps on 2026-12-01 (`apps/preview/.impeccable/mocks/agent-ops/`). Decisions: running and writing-now states use the info (blue) colour everywhere; on phones the canvas flow shows as a vertical step summary; the GoalCard ring uses the primary ink while in progress and turns success at 100%. Starts after the comps are approved.
 
 ## Acceptance criteria
 - [ ] GoalCard as D42 describes: progress ring as a meter, sub-goals with drawn checks, next step with Run now and Skip (each shown only when its handler is set), blockers that fold away after `onResolve` settles.

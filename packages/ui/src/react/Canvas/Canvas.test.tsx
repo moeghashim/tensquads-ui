@@ -796,4 +796,174 @@ describe("Canvas", () => {
 		rerender(<Canvas ref={ref} graph={{ nodes: [graph.nodes[1]!], edges: [] }} label="Workflow" />);
 		expect(ref.current?.getNodeSizes()).not.toHaveProperty("start");
 	});
+
+	it("keeps existing markup unchanged when flow props are omitted", () => {
+		const html = renderToStaticMarkup(<Canvas graph={graph} label="Workflow" />);
+		expect(html).not.toContain("data-path=");
+		expect(html).not.toContain("data-dim=");
+		expect(html).not.toContain("data-paused=");
+		expect(html).not.toContain("data-state=");
+		expect(html).not.toContain("data-flow-dot");
+		expect(html).not.toContain("data-node-state-badge");
+	});
+
+	it("highlights the full upstream and downstream path on selection and keyboard selection", () => {
+		const branching: WorkflowGraph = {
+			nodes: [
+				{ id: "start", kind: "start", title: "Start", position: { x: 20, y: 100 } },
+				{
+					id: "classify",
+					kind: "classify",
+					title: "Classify",
+					position: { x: 220, y: 100 },
+					branches: ["Refund", "FAQ", "Approval"],
+				},
+				{ id: "refund", kind: "agent", title: "Refund", position: { x: 420, y: 20 } },
+				{ id: "faq", kind: "agent", title: "FAQ", position: { x: 420, y: 100 } },
+				{ id: "approval", kind: "user-approval", title: "Ask Moe", position: { x: 420, y: 180 } },
+				{ id: "end", kind: "end", title: "End", position: { x: 620, y: 100 } },
+			],
+			edges: [
+				{ id: "e-sc", from: "start", to: "classify" },
+				{ id: "e-cr", from: "classify", fromPort: 0, to: "refund" },
+				{ id: "e-cf", from: "classify", fromPort: 1, to: "faq" },
+				{ id: "e-ca", from: "classify", fromPort: 2, to: "approval" },
+				{ id: "e-re", from: "refund", to: "end" },
+				{ id: "e-fe", from: "faq", to: "end" },
+				{ id: "e-ae", from: "approval", to: "end" },
+			],
+		};
+		const { container, getByRole } = render(
+			<Canvas
+				graph={branching}
+				label="Workflow"
+				highlightPath
+				nodeStates={{ refund: "running", approval: "needs-you" }}
+			/>,
+		);
+		const nodeEl = (id: string) => container.querySelector(`[data-node-id="${id}"]`) as HTMLElement;
+		const edgeEl = (id: string) => container.querySelector(`[data-edge-id="${id}"]`) as SVGGElement;
+
+		// Before selection, nothing is highlighted or dimmed.
+		expect(nodeEl("start")).not.toHaveAttribute("data-path");
+		expect(nodeEl("faq")).not.toHaveAttribute("data-dim");
+
+		// Select refund via keyboard Enter.
+		nodeEl("refund").focus();
+		fireEvent.keyDown(nodeEl("refund"), { key: "Enter" });
+		expect(nodeEl("refund")).toHaveAttribute("aria-selected", "true");
+		for (const id of ["start", "classify", "refund", "end"]) {
+			expect(nodeEl(id)).toHaveAttribute("data-path", "true");
+			expect(nodeEl(id)).not.toHaveAttribute("data-dim");
+		}
+		expect(nodeEl("faq")).toHaveAttribute("data-dim", "true");
+		// Needs-you node stays undimmed and announces Needs you in its accessible name.
+		expect(nodeEl("approval")).not.toHaveAttribute("data-dim");
+		expect(nodeEl("approval")).toHaveAttribute("data-state", "needs-you");
+		expect(getByRole("option", { name: /Needs you.*Ask Moe/i })).toBe(nodeEl("approval"));
+
+		for (const id of ["e-sc", "e-cr", "e-re"]) {
+			expect(edgeEl(id)).toHaveAttribute("data-path", "true");
+		}
+		for (const id of ["e-cf", "e-fe", "e-ca", "e-ae"]) {
+			expect(edgeEl(id)).toHaveAttribute("data-dim", "true");
+		}
+
+		// Select faq via Space; path switches to start -> classify -> faq -> end.
+		nodeEl("faq").focus();
+		fireEvent.keyDown(nodeEl("faq"), { key: " " });
+		expect(nodeEl("faq")).toHaveAttribute("data-path", "true");
+		expect(nodeEl("refund")).toHaveAttribute("data-dim", "true");
+		expect(edgeEl("e-cf")).toHaveAttribute("data-path", "true");
+		expect(edgeEl("e-cr")).toHaveAttribute("data-dim", "true");
+	});
+
+	for (const dir of ["ltr", "rtl"] as const) {
+		for (const nodes of [["start"], ["end"], ["start", "end"]]) {
+			it(`keeps busy dots aligned during ${dir} drag of ${nodes.join(", ")}`, async () => {
+				const onNodeMove = vi.fn();
+				const { container, getByRole } = render(
+					<Canvas
+						graph={graph}
+						label="Workflow"
+						dir={dir}
+						paused
+						selection={{ nodes, edges: [] }}
+						onNodeMove={onNodeMove}
+						edgeActivity={{ edge: 24 }}
+					/>,
+				);
+				const node = getByRole("option", { name: nodes[0] === "start" ? "Start" : "End" });
+				const path = container.querySelector(".ts-canvas__edge")!;
+				const before = path.getAttribute("d");
+				const assertAligned = () => {
+					const dots = container.querySelectorAll<SVGElement>("[data-flow-dot]");
+					expect(dots).toHaveLength(2);
+					for (const dot of dots) {
+						expect(dot.style.getPropertyValue("--ts-flow-path")).toBe(`path("${path.getAttribute("d")}")`);
+						expect(dot.style.getPropertyValue("--ts-flow-duration")).toBe("2.4s");
+					}
+				};
+				assertAligned();
+				fireEvent.pointerDown(node, {
+					pointerId: 1,
+					button: 0,
+					isPrimary: true,
+					pointerType: "mouse",
+					clientX: 10,
+					clientY: 10,
+				});
+				fireEvent.pointerMove(document, {
+					pointerId: 1,
+					pointerType: "mouse",
+					buttons: 1,
+					clientX: 40,
+					clientY: 50,
+				});
+				await act(async () => new Promise((resolve) => requestAnimationFrame(() => resolve(undefined))));
+				expect(path.getAttribute("d")).not.toBe(before);
+				expect(onNodeMove).not.toHaveBeenCalled();
+				assertAligned();
+				fireEvent.keyDown(node, { key: "Escape" });
+				expect(path.getAttribute("d")).toBe(before);
+				assertAligned();
+			});
+		}
+	}
+
+	it("renders travelling dots from calls per minute and pauses cleanly in LTR and RTL", () => {
+		const { container, rerender, getByRole } = render(
+			<Canvas
+				graph={graph}
+				label="Workflow"
+				selection={{ nodes: ["start"], edges: [] }}
+				highlightPath
+				edgeActivity={{ edge: 24 }}
+				nodeStates={{ end: "needs-you" }}
+				locale="ar"
+			/>,
+		);
+		const root = container.querySelector('[data-slot="workflow-canvas"]') as HTMLElement;
+		expect(root).toHaveAttribute("dir", "rtl");
+		expect(container.querySelector("svg g")?.getAttribute("transform")).toBe("scale(-1 1)");
+		expect(container.querySelectorAll('[data-edge-dot="edge"]')).toHaveLength(2);
+		expect(getByRole("option", { name: /بانتظارك/ })).toBeTruthy();
+
+		rerender(
+			<Canvas
+				graph={graph}
+				label="Workflow"
+				selection={{ nodes: ["start"], edges: [] }}
+				highlightPath
+				edgeActivity={{ edge: 24 }}
+				nodeStates={{ end: "needs-you" }}
+				paused
+				locale="ar"
+			/>,
+		);
+		expect(root).toHaveAttribute("data-paused", "true");
+		expect(container.querySelector('[data-edge-id="edge"]')).toHaveAttribute("data-paused", "true");
+		expect(container.querySelector('[data-edge-id="edge"]')).not.toHaveAttribute("data-path");
+		expect(container.querySelectorAll('[data-edge-dot="edge"][data-paused="true"]')).toHaveLength(2);
+	});
 });

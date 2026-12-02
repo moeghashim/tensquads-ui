@@ -14,6 +14,9 @@
 		color: var(--ts-text-emphasis);
 	}
 	.ts-node[data-selected="true"] { box-shadow: var(--ts-shadow-node-selected); }
+	.ts-node[data-path="true"] { box-shadow: 0 0 0 2px var(--ts-info-solid); }
+	.ts-node[data-state="needs-you"] { box-shadow: 0 0 0 2px var(--ts-warning-solid); }
+	.ts-node[data-paused="true"] { box-shadow: 0 0 0 1.5px var(--ts-border-strong); }
 	:is(.ts-node, .ts-workflow-graph-node)[data-family="agent"] { --ts-node-tint: var(--ts-tint-agent); }
 	:is(.ts-node, .ts-workflow-graph-node)[data-family="logic"] { --ts-node-tint: var(--ts-tint-logic); }
 	:is(.ts-node, .ts-workflow-graph-node)[data-family="end"] { --ts-node-tint: var(--ts-tint-end); }

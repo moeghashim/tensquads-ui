@@ -87,7 +87,9 @@ import { AGENT_ROLE_TO_SLUG, type AgentState } from "../../../../packages/ui/src
 import type { WorkflowGraph } from "../../../../packages/ui/src/schemas/workflow";
 import { AGENT_LOOP_STATES, SQUADMATES } from "../../../../packages/ui/src/squadmates";
 import { componentDocumentName } from "../catalog-groups";
+import { LiveRunsPreview, TaskQueuePreview } from "../components/agent-ops-preview";
 import { AgentRunPreview } from "../components/agent-run-preview";
+import { BulkGenerationPreview } from "../components/bulk-generation-preview";
 import {
 	BranchSwitcherPreview,
 	CitationPreview,
@@ -114,6 +116,8 @@ import {
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
+import { GenerationQueuePreview } from "../components/generation-queue-preview";
+import { GoalCardExample } from "../components/goal-card-example";
 import {
 	AccordionPreview,
 	BreadcrumbsPreview,
@@ -583,6 +587,10 @@ function ComponentExample() {
 	if (name === "CopyField") return <CopyFieldPreview locale={locale} stream={stream ?? null} />;
 	if (name === "SplitButton") return <SplitButtonPreview locale={locale} stream={stream ?? null} />;
 	if (name === "InlineEdit") return <InlineEditPreview locale={locale} />;
+	if (name === "LiveRuns") return <LiveRunsPreview key={locale} locale={locale} stream={stream ?? null} />;
+	if (name === "TaskQueue") return <TaskQueuePreview key={locale} locale={locale} stream={stream ?? null} />;
+	if (name === "GenerationQueue")
+		return <GenerationQueuePreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "RollingNumber") return <RollingNumberPreview locale={locale} stream={stream ?? null} />;
 	if (name === "CurrencyInput") return <CurrencyInputPreview locale={locale} stream={stream ?? null} />;
 	if (name === "PhoneInput") return <PhoneInputPreview locale={locale} stream={stream ?? null} />;
@@ -591,6 +599,7 @@ function ComponentExample() {
 	if (name === "Palette") return <PalettePreview locale={locale} direction={direction} />;
 	if (name === "MiniMap") return <MiniMapExample locale={locale} direction={direction} />;
 	if (name === "WorkflowCard") return <WorkflowCardExample locale={locale} stream={stream ?? null} />;
+	if (name === "GoalCard") return <GoalCardExample key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;
 	if (name === "ThemeToggle") return <ThemeTogglePreview locale={locale} />;
@@ -600,6 +609,7 @@ function ComponentExample() {
 		return <CompaniesPreview key={name} locale={locale} stream={stream ?? null} empty={name === "EmptyState"} />;
 	}
 	if (name === "ApprovalCard") return <ApprovalCardPreview locale={locale} stream={stream ?? null} />;
+	if (name === "BulkGeneration") return <BulkGenerationPreview locale={locale} stream={stream ?? null} />;
 	if (name === "OwnerMessageView") return <OwnerMessagePreview locale={locale} />;
 	if (["Card", "PageHeader", "StatTile"].includes(name)) {
 		const ar = locale === "ar";

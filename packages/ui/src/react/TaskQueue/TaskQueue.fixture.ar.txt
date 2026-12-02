@@ -1,0 +1,9 @@
+root = TaskQueue([
+  { id: "t1", agent: "zurich", title: "مطابقة تسويات مدى اليومية", step: "مطابقة ١١٢ دفعة مع كشف الحساب البنكي", state: "running", progress: 68 },
+  { id: "t2", agent: "giza", title: "مزامنة المخزون عبر القنوات", step: "تحديث الكميات في سلة والمتجر", state: "running", progress: 41 },
+  { id: "t3", agent: "rio", title: "توليد صور المنتجات للاستوديو", meta: "ريو · ١٢ صنفًا · بعد مزامنة المخزون", state: "queued" },
+  { id: "t4", agent: "pisa", title: "تجهيز كشف شحن أرامكس", meta: "بيزا · ٢٦ طلبًا", state: "queued" },
+  { id: "t5", agent: "pisa", title: "إرسال تحديثات شحن الطلبات", meta: "بيزا · اكتملت خلال ٤٨ ث", state: "done" },
+  { id: "t6", agent: "zurich", title: "تصدير ملخص ضريبة القيمة المضافة", meta: "زيورخ · فشل: انتهت مهلة البوابة", state: "failed" },
+  { id: "t7", agent: "giza", title: "استيراد قائمة أسعار المورّد", meta: "الجيزة · ألغاها مو", state: "canceled" }
+], 2, 3, "مساحة عمل المتجر · مهام الفريق")
