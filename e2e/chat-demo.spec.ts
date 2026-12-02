@@ -112,7 +112,7 @@ test("chat replay stays in its reserved panel and typed messages get the local s
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/chat");
 	const surface = page.locator(".chat-demo__surface");
 	const initialBounds = await surface.boundingBox();
-	await page.getByRole("button", { name: "Replay", exact: true }).click();
+	await page.locator(".chat-demo__header").getByRole("button", { name: "Replay", exact: true }).click();
 	await expect(page.getByRole("button", { name: "Approve plan" })).toBeVisible();
 	expect(await surface.boundingBox()).toMatchObject({ height: initialBounds?.height });
 	const message = page.getByRole("textbox", { name: "Try a message" });
@@ -174,28 +174,123 @@ for (const state of states) {
 		}
 		await page.getByRole("button", { name: state.approve }).click();
 		await expect(field).toBeDisabled();
-		await page.getByRole("button", { name: state.locale === "en" ? "Replay" : "إعادة العرض", exact: true }).click();
+		await page
+			.locator(".chat-hero")
+			.getByRole("button", { name: state.locale === "en" ? "Replay" : "إعادة العرض", exact: true })
+			.click();
 		await expect(page.getByRole("button", { name: state.approve })).toBeEnabled();
 		await expect(page.locator(".chat-demo__steps")).toHaveCount(1);
 		await expect(page.locator(".ts-chat__user-message")).toHaveCount(1);
 	});
 }
 
-test("chat guide highlights the matching part on hover and focus", async ({ page }) => {
+test("chat guide and pins link bidirectionally on hover, focus, and keyboard", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/chat");
 	await expectThemeFocusRing(page, "light");
 	await expect(page.getByRole("button", { name: "Approve plan" })).toBeVisible();
+
+	await expect(page.locator(".chat-pin")).toHaveText(["1", "2", "3", "4", "5", "6"]);
 	const guide = page.getByRole("complementary", { name: "In this screen" });
 	const plan = guide.getByRole("link", { name: "OpenUI block" });
+
 	await guide.getByRole("link", { name: "ChatReply" }).hover();
 	await expect(page.locator(".chat-demo__turn--opening")).toHaveCSS("outline-width", "2px");
+	await expect(page.locator('.chat-pin[data-pin="reply"]')).toHaveAttribute("data-active", "true");
+
 	await plan.hover();
 	await expect(page.locator(".chat-demo__plan")).toHaveCSS("outline-width", "2px");
+	await expect(page.locator('.chat-pin[data-pin="plan"]')).toHaveAttribute("data-active", "true");
+
 	await guide.getByRole("link", { name: "Step rows" }).focus();
 	await expect(page.locator(".chat-demo__steps")).toHaveCSS("outline-width", "2px");
+	await expect(page.locator('.chat-pin[data-pin="steps"]')).toHaveAttribute("data-active", "true");
+
+	const stepsPin = page.locator('.chat-pin[data-pin="steps"]');
+	await stepsPin.focus();
+	await expect(guide.locator('[data-part="steps"]')).toHaveAttribute("data-active", "true");
+	await expect(page.locator(".chat-demo__steps")).toHaveCSS("outline-width", "2px");
+	await stepsPin.click();
+	await expect(stepsPin).toHaveAttribute("aria-pressed", "true");
+	await page.keyboard.press("Escape");
+	await expect(stepsPin).toHaveAttribute("aria-pressed", "false");
+
 	await plan.click();
 	await expect(page).toHaveURL(/\/components\/Form\?locale=en&dir=ltr&theme=light$/);
+});
+
+test("chat 1440x900 layout shows hero controls, reply, plan, approval actions, and pinned composer above the fold", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/chat");
+	await expect(page.getByRole("button", { name: "Approve plan" })).toBeVisible();
+
+	const hero = page.locator(".chat-hero");
+	await expect(hero.locator(".chat-hero__pill")).toHaveText("Scripted demo · no live model");
+	await expect(hero.getByRole("radiogroup", { name: "Language" })).toBeVisible();
+	await expect(hero.getByRole("radiogroup", { name: "Theme" })).toBeVisible();
+	await expect(hero.getByRole("button", { name: "Replay", exact: true })).toBeVisible();
+
+	const surfaceBox = await page.locator(".chat-demo__surface").boundingBox();
+	const proseBox = await page.locator(".chat-demo__turn--opening .ts-chat-reply__markdown").boundingBox();
+	const planBox = await page.locator(".chat-demo__plan").boundingBox();
+	const approveBox = await page.getByRole("button", { name: "Approve plan" }).boundingBox();
+	const sendBackBox = await page.getByRole("button", { name: "Send back" }).boundingBox();
+	const composerBox = await page.locator(".chat-demo__compose").boundingBox();
+
+	expect(surfaceBox).not.toBeNull();
+	expect(proseBox).not.toBeNull();
+	expect(planBox).not.toBeNull();
+	expect(approveBox).not.toBeNull();
+	expect(sendBackBox).not.toBeNull();
+	expect(composerBox).not.toBeNull();
+
+	expect(proseBox!.y).toBeGreaterThanOrEqual(surfaceBox!.y);
+	expect(planBox!.y + planBox!.height).toBeLessThanOrEqual(composerBox!.y + 2);
+	expect(approveBox!.y + approveBox!.height).toBeLessThanOrEqual(900);
+	expect(sendBackBox!.y + sendBackBox!.height).toBeLessThanOrEqual(900);
+	expect(composerBox!.y + composerBox!.height).toBeLessThanOrEqual(900);
+});
+
+test("chat Arabic uses Arabic-Indic numerals on pins and hero controls switch locale and theme", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/chat");
+	await expect(page.getByRole("button", { name: "اعتماد الخطة" })).toBeVisible();
+	await expect(page.locator(".chat-hero__pill")).toHaveText("عرض معدّ مسبقًا · بلا نموذج مباشر");
+	await expect(page.locator(".chat-pin")).toHaveText(["١", "٢", "٣", "٤", "٥", "٦"]);
+
+	await page.locator(".chat-hero").getByRole("radio", { name: "داكنة" }).click();
+	await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+	await page.locator(".chat-hero").getByRole("radio", { name: "EN" }).click();
+	await expect(page.locator("html")).toHaveAttribute("lang", "en");
+	await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+});
+
+test("chat 390px view shows chip row guide, keeps pins visible, and has no horizontal overflow", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/chat");
+	await expect(page.getByRole("button", { name: "Approve plan" })).toBeVisible();
+
+	await expect(page.locator(".chat-guide")).toBeHidden();
+	const mobileGuide = page.locator(".chat-guide-mobile");
+	await expect(mobileGuide).toBeVisible();
+	await expect(mobileGuide.locator(".chat-guide-chip")).toHaveCount(6);
+	await expect(page.locator(".chat-pin")).toHaveCount(6);
+	for (let i = 0; i < 6; i++) {
+		await expect(page.locator(".chat-pin").nth(i)).toBeVisible();
+	}
+
+	await mobileGuide.locator('.chat-guide-chip[data-guide-chip="plan"]').click();
+	const detail = mobileGuide.locator('[data-mobile-detail="true"]');
+	await expect(detail).toBeVisible();
+	await expect(detail.getByRole("link", { name: "OpenUI block" })).toBeVisible();
+	await mobileGuide.getByRole("button", { name: "Close details" }).click();
+	await expect(detail).toBeHidden();
+
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page);
 });
 
 test("chat suggestions fill the composer and Send back locks the plan", async ({ page }) => {
