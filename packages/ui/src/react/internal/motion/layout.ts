@@ -183,3 +183,52 @@ export function animateReorderedItems(
 		if (layoutRuns.get(scope) === run) layoutRuns.delete(scope);
 	});
 }
+
+export function animateLayoutFromRect(
+	element: HTMLElement,
+	from: DOMRect,
+	scope: HTMLElement = element,
+	reduceAnimation = false,
+) {
+	if (typeof element.animate !== "function") return;
+	const document = scope.ownerDocument;
+	const preference = document.defaultView?.matchMedia("(prefers-reduced-motion: reduce)");
+	const reduced =
+		reduceAnimation || (preference?.matches ?? false) || Boolean(scope.closest("[data-ts-motion-reduced]"));
+	const to = element.getBoundingClientRect();
+	if (!to.width || !to.height || !from.width || !from.height) return;
+	const x = from.x - to.x;
+	const y = from.y - to.y;
+	const width = from.width / to.width;
+	const height = from.height / to.height;
+	if (x === 0 && y === 0 && width === 1 && height === 1) return;
+	stopLayoutMotion(scope);
+	const style = getComputedStyle(scope);
+	const timing = {
+		duration: duration(style, "--ts-duration-basic") || 150,
+		easing: style.getPropertyValue(reduced ? "--ts-ease-basic" : "--ts-ease-move").trim() || undefined,
+	};
+	const frames = reduced
+		? [{ opacity: 0 }, { opacity: 1 }]
+		: [
+				{ transform: `translate(${x}px, ${y}px) scale(${width}, ${height})`, transformOrigin: "0 0" },
+				{ transform: "none", transformOrigin: "0 0" },
+			];
+	const animation = element.animate(frames, timing);
+	const run = { stop: () => animation.cancel() };
+	const onPreference = (event: MediaQueryListEvent) => {
+		if (event.matches && !reduced) run.stop();
+	};
+	preference?.addEventListener("change", onPreference);
+	layoutRuns.set(scope, run);
+	void animation.finished.then(
+		() => {
+			preference?.removeEventListener("change", onPreference);
+			if (layoutRuns.get(scope) === run) layoutRuns.delete(scope);
+		},
+		() => {
+			preference?.removeEventListener("change", onPreference);
+			if (layoutRuns.get(scope) === run) layoutRuns.delete(scope);
+		},
+	);
+}

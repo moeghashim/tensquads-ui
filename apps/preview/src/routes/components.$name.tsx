@@ -115,6 +115,13 @@ import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
 import {
+	AccordionPreview,
+	BreadcrumbsPreview,
+	PaginationPreview,
+	TabsPreview,
+	TreePreview,
+} from "../components/navigation-previews";
+import {
 	CurrencyInputPreview,
 	PhoneInputPreview,
 	RollingNumberPreview,
@@ -122,6 +129,7 @@ import {
 } from "../components/numbers-and-inputs-preview";
 import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } from "../components/overlay-previews";
 import { RunWaterfallPreview } from "../components/run-waterfall-preview";
+import { AlertBannerPreview, KbdPreview, MeterPreview, SkeletonPreview } from "../components/status-feedback-previews";
 import {
 	AvatarPreview,
 	AvatarStackPreview,
@@ -543,6 +551,10 @@ function ComponentExample() {
 	if (name === "Avatar") return <AvatarPreview locale={locale} stream={stream ?? null} />;
 	if (name === "AvatarStack") return <AvatarStackPreview locale={locale} stream={stream ?? null} />;
 	if (name === "Progress") return <ProgressPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Meter") return <MeterPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Skeleton") return <SkeletonPreview locale={locale} stream={stream ?? null} />;
+	if (name === "Kbd") return <KbdPreview locale={locale} stream={stream ?? null} />;
+	if (name === "AlertBanner") return <AlertBannerPreview locale={locale} stream={stream ?? null} />;
 	if (name === "RunWaterfall") return <RunWaterfallPreview locale={locale} stream={stream ?? null} />;
 	if (name === "Timeline") return <TimelinePreview locale={locale} stream={stream ?? null} />;
 	if (name === "Toast") return <ToastPreview locale={locale} />;
@@ -715,10 +727,15 @@ function ComponentExample() {
 			</div>
 		);
 	}
+	if (name === "Accordion") return <AccordionPreview locale={locale} search={search} stream={stream} />;
 	if (name === "AlertDialog") return <AlertDialogPreview locale={locale} search={search} stream={stream} />;
+	if (name === "Breadcrumbs") return <BreadcrumbsPreview locale={locale} search={search} stream={stream} />;
 	if (name === "Drawer") return <DrawerPreview locale={locale} search={search} stream={stream} />;
 	if (name === "HoverCard") return <HoverCardPreview locale={locale} search={search} stream={stream} />;
+	if (name === "Pagination") return <PaginationPreview locale={locale} search={search} stream={stream} />;
 	if (name === "Popover") return <PopoverPreview locale={locale} search={search} stream={stream} />;
+	if (name === "Tabs") return <TabsPreview locale={locale} search={search} stream={stream} />;
+	if (name === "Tree") return <TreePreview locale={locale} search={search} stream={stream} />;
 	if (name === "Dialog") {
 		const ar = locale === "ar";
 		const copy = ar

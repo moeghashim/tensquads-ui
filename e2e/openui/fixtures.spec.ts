@@ -124,6 +124,38 @@ for (const locale of ["en", "ar"] as const) {
 				const link = fixtureRegion.getByRole("link", { name: locale === "en" ? "Pisa" : "بيزا" });
 				await expect(link).toBeVisible();
 				await expect(link).toHaveAttribute("href", "#pisa");
+			} else if (component.name === "Tabs") {
+				await expect(
+					fixtureRegion.getByRole("tablist", { name: locale === "en" ? "Catalog sections" : "أقسام الكتالوج" }),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("tab", { name: locale === "en" ? "Overview" : "نظرة عامة" }),
+				).toHaveAttribute("aria-selected", "true");
+			} else if (component.name === "Accordion") {
+				await expect(
+					fixtureRegion.getByRole("button", {
+						name: locale === "en" ? "Same-day Riyadh delivery rules" : "قواعد التوصيل في اليوم نفسه بالرياض",
+					}),
+				).toHaveAttribute("aria-expanded", "true");
+			} else if (component.name === "Pagination") {
+				await expect(
+					fixtureRegion.getByRole("navigation", {
+						name: locale === "en" ? "Orders pagination" : "ترقيم صفحات الطلبات",
+					}),
+				).toBeVisible();
+				await expect(fixtureRegion.getByRole("button", { name: "3" })).toHaveAttribute("aria-current", "page");
+			} else if (component.name === "Tree") {
+				await expect(
+					fixtureRegion.getByRole("tree", { name: locale === "en" ? "Store catalog" : "كتالوج المتجر" }),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("treeitem", { name: locale === "en" ? "Stoneware mugs" : "الأكواب الفخارية" }),
+				).toHaveAttribute("aria-selected", "true");
+			} else if (component.name === "Breadcrumbs") {
+				await expect(
+					fixtureRegion.getByRole("navigation", { name: locale === "en" ? "Breadcrumb" : "مسار التنقل" }),
+				).toBeVisible();
+				await expect(fixtureRegion.getByText("#1044")).toHaveAttribute("aria-current", "page");
 			} else if (component.name === "DateRangePicker") {
 				const ar = locale === "ar";
 				const picker = fixtureRegion.getByRole("button", { name: ar ? "نطاق تاريخ الطلبات" : "Orders date range" });
@@ -339,6 +371,45 @@ for (const locale of ["en", "ar"] as const) {
 						name: locale === "en" ? /Review this week's revenue/ : /مراجعة إيرادات الأسبوع/,
 					}),
 				).toBeVisible();
+			} else if (component.name === "Meter") {
+				const meter = fixtureRegion.getByRole("meter", {
+					name: locale === "en" ? "Same-day SLA compliance" : "الالتزام بتوصيل اليوم نفسه",
+				});
+				await expect(meter).toBeVisible();
+				await expect(meter).toHaveAttribute("aria-valuenow", "94");
+			} else if (component.name === "Skeleton") {
+				const status = fixtureRegion.getByRole("status", {
+					name: locale === "en" ? "Loading order summary" : "جاري تحميل ملخص الطلب",
+				});
+				await expect(status).toBeVisible();
+				await expect(status).toHaveAttribute("aria-busy", "true");
+			} else if (component.name === "Kbd") {
+				const group = fixtureRegion.locator("[data-slot='kbd-group']");
+				await expect(group).toBeVisible();
+				await expect(group).toHaveAttribute("dir", "ltr");
+				await expect(group.locator("kbd")).toHaveCount(2);
+			} else if (component.name === "AlertBanner") {
+				const banner = fixtureRegion.locator('[data-slot="alert-banner"]');
+				await expect(banner).toBeVisible();
+				await expect(banner).toHaveAttribute("data-tone", "warning");
+				const label = locale === "en" ? "Restock" : "إعادة التخزين";
+				await banner.getByRole("button", { name: label }).click();
+				const actions = fixtureRegion.getByRole("status", {
+					name: locale === "en" ? "Banner actions" : "إجراءات التنبيه",
+				});
+				await expect
+					.poll(async () => JSON.parse((await actions.textContent()) ?? "[]"))
+					.toEqual([
+						expect.objectContaining({ type: "AlertBannerAction", params: { label }, formName: "AlertBanner" }),
+					]);
+				await banner.getByRole("button", { name: locale === "en" ? "Dismiss" : "إغلاق" }).click();
+				await expect(banner).not.toBeVisible();
+				await expect
+					.poll(async () => JSON.parse((await actions.textContent()) ?? "[]"))
+					.toEqual([
+						expect.objectContaining({ type: "AlertBannerAction", params: { label } }),
+						expect.objectContaining({ type: "AlertBannerDismiss", formName: "AlertBanner" }),
+					]);
 			} else if (component.name === "RollingNumber") {
 				await expect(fixtureRegion.locator('[data-slot="rolling-number"] [aria-live="polite"]')).toContainText(
 					locale === "en" ? "14,820.50" : "١٤٬٨٢٠٫٥٠",

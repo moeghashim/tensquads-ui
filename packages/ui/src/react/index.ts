@@ -1,5 +1,20 @@
 export type { ChatAction, ChatActionTurn, ChatTurn } from "../schemas/index.js";
 export type {
+	AccordionHeaderProps,
+	AccordionItemProps,
+	AccordionPanelProps,
+	AccordionProps,
+	AccordionTriggerProps,
+} from "./Accordion/Accordion.js";
+export {
+	Accordion,
+	AccordionHeader,
+	AccordionItem,
+	AccordionPanel,
+	AccordionTrigger,
+	createAccordionController,
+} from "./Accordion/Accordion.js";
+export type {
 	AgentRunAction,
 	AgentRunActionEvent,
 	AgentRunActionIcon,
@@ -9,6 +24,8 @@ export type {
 	AgentRunStepStatus,
 } from "./AgentRun/AgentRun.js";
 export { AgentRun } from "./AgentRun/AgentRun.js";
+export type { AlertBannerProps, AlertBannerTone } from "./AlertBanner/AlertBanner.js";
+export { AlertBanner } from "./AlertBanner/AlertBanner.js";
 export type {
 	AlertDialogBackdropProps,
 	AlertDialogCloseProps,
@@ -103,6 +120,24 @@ export type {
 	BranchSwitcherProps,
 } from "./BranchSwitcher/BranchSwitcher.js";
 export { BranchSwitcher, BranchSwitcherContent } from "./BranchSwitcher/BranchSwitcher.js";
+export type {
+	BreadcrumbsEllipsisProps,
+	BreadcrumbsItemProps,
+	BreadcrumbsLinkProps,
+	BreadcrumbsListProps,
+	BreadcrumbsPageProps,
+	BreadcrumbsProps,
+	BreadcrumbsSeparatorProps,
+} from "./Breadcrumbs/Breadcrumbs.js";
+export {
+	Breadcrumbs,
+	BreadcrumbsEllipsis,
+	BreadcrumbsItem,
+	BreadcrumbsLink,
+	BreadcrumbsList,
+	BreadcrumbsPage,
+	BreadcrumbsSeparator,
+} from "./Breadcrumbs/Breadcrumbs.js";
 export type { ButtonProps, ButtonSize, ButtonVariant } from "./Button/Button.js";
 export { Button } from "./Button/Button.js";
 export type { CanvasConnection, CanvasHandle, CanvasProps, CanvasSelection, CanvasViewport } from "./Canvas/Canvas.js";
@@ -338,6 +373,8 @@ export type { InputClearProps, InputGroupProps, InputProps, InputVariant } from 
 export { Input, InputClear, InputGroup } from "./Input/Input.js";
 export type { InspectorAction, InspectorField, InspectorProps } from "./Inspector/Inspector.js";
 export { Inspector } from "./Inspector/Inspector.js";
+export type { KbdGroupProps, KbdProps } from "./Kbd/Kbd.js";
+export { Kbd, KbdGroup } from "./Kbd/Kbd.js";
 export type {
 	MenuCheckboxItemProps,
 	MenuContentProps,
@@ -378,6 +415,15 @@ export {
 	MenuSubTrigger,
 	MenuTrigger,
 } from "./Menu/Menu.js";
+export type {
+	MeterIndicatorProps,
+	MeterLabelProps,
+	MeterProps,
+	MeterTone,
+	MeterTrackProps,
+	MeterValueProps,
+} from "./Meter/Meter.js";
+export { Meter, MeterIndicator, MeterLabel, MeterTrack, MeterValue } from "./Meter/Meter.js";
 export type { MiniMapProps } from "./MiniMap/MiniMap.js";
 export { MiniMap } from "./MiniMap/MiniMap.js";
 export type { NodeProps } from "./Node/Node.js";
@@ -423,6 +469,30 @@ export type { OwnerMessageViewProps } from "./OwnerMessage/OwnerMessage.js";
 export { approvalDecisions, OwnerMessageView, pendingQuestion } from "./OwnerMessage/OwnerMessage.js";
 export type { PageHeaderProps } from "./PageHeader/PageHeader.js";
 export { PageHeader } from "./PageHeader/PageHeader.js";
+export type {
+	PaginationEllipsisProps,
+	PaginationFirstProps,
+	PaginationItemProps,
+	PaginationLastProps,
+	PaginationLinkProps,
+	PaginationListProps,
+	PaginationNextProps,
+	PaginationPreviousProps,
+	PaginationProps,
+} from "./Pagination/Pagination.js";
+export {
+	createPaginationController,
+	Pagination,
+	PaginationEllipsis,
+	PaginationFirst,
+	PaginationItem,
+	PaginationLast,
+	PaginationLink,
+	PaginationList,
+	PaginationNext,
+	PaginationPrevious,
+	paginationRange,
+} from "./Pagination/Pagination.js";
 export type { PaletteInsertDetails, PaletteItem, PaletteProps, PaletteSection } from "./Palette/Palette.js";
 export { DEFAULT_PALETTE_SECTIONS, Palette } from "./Palette/Palette.js";
 export type {
@@ -553,6 +623,8 @@ export type {
 	SidebarUserProps,
 } from "./Sidebar/Sidebar.js";
 export { Sidebar, SidebarAgent, SidebarBrand, SidebarItem, SidebarSection, SidebarUser } from "./Sidebar/Sidebar.js";
+export type { SkeletonProps, SkeletonResolveProps, SkeletonVariant } from "./Skeleton/Skeleton.js";
+export { Skeleton, SkeletonResolve } from "./Skeleton/Skeleton.js";
 export type {
 	SliderControlProps,
 	SliderIndicatorProps,
@@ -589,6 +661,23 @@ export type { SuggestionItem, SuggestionsProps } from "./Suggestions/Suggestions
 export { Suggestions } from "./Suggestions/Suggestions.js";
 export type { SwitchProps, SwitchThumbProps } from "./Switch/Switch.js";
 export { Switch, SwitchThumb } from "./Switch/Switch.js";
+export type {
+	TabsIndicatorProps,
+	TabsListProps,
+	TabsPanelProps,
+	TabsProps,
+	TabsTabIconProps,
+	TabsTabProps,
+} from "./Tabs/Tabs.js";
+export {
+	createTabsController,
+	Tabs,
+	TabsIndicator,
+	TabsList,
+	TabsPanel,
+	TabsTab,
+	TabsTabIcon,
+} from "./Tabs/Tabs.js";
 export type { TextareaProps } from "./Textarea/Textarea.js";
 export { createInputController, Textarea } from "./Textarea/Textarea.js";
 export type { ThemeToggleLabels, ThemeToggleProps } from "./ThemeToggle/ThemeToggle.js";
@@ -670,6 +759,31 @@ export type {
 	TooltipTriggerProps,
 } from "./Tooltip/Tooltip.js";
 export { Tooltip, TooltipArrow, TooltipContent, TooltipShortcut, TooltipTrigger } from "./Tooltip/Tooltip.js";
+export type {
+	TreeGroupProps,
+	TreeItemCheckboxProps,
+	TreeItemData,
+	TreeItemIndicatorProps,
+	TreeItemLabelProps,
+	TreeItemProps,
+	TreeItemsProps,
+	TreeMode,
+	TreeProps,
+} from "./Tree/Tree.js";
+export {
+	createTreeController,
+	Tree,
+	TreeGroup,
+	TreeItem,
+	TreeItemCheckbox,
+	TreeItemIndicator,
+	TreeItemLabel,
+	TreeItems,
+	toggleTreeChecked,
+	treeCheckedStates,
+	treeFromPaths,
+	visibleTreeRows,
+} from "./Tree/Tree.js";
 export type { WorkflowCardAction, WorkflowCardProps, WorkflowCardStat } from "./WorkflowCard/WorkflowCard.js";
 export { WorkflowCard } from "./WorkflowCard/WorkflowCard.js";
 export { edgePath, NODE_METRICS, portPosition } from "./workflow/geometry.js";

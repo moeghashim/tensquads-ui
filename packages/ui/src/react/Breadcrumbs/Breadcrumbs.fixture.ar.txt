@@ -1,0 +1,1 @@
+root = Breadcrumbs("مسار التنقل", [{ label: "مساحة عمل المتجر", href: "#workspace" }, { label: "الطلبات", href: "#orders" }, { label: "#1044", current: true }])

@@ -1,0 +1,1 @@
+root = Accordion([{ value: "delivery", title: "Same-day Riyadh delivery rules", content: "Orders placed before 17:00 ship the same day with Pisa assigning the nearest hub courier." }, { value: "refunds", title: "Refund approval threshold", content: "Refunds above SAR 500 wait for confirmation before Zurich releases the payout." }], ["delivery"], false)

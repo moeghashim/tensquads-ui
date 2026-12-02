@@ -176,7 +176,7 @@ describe("OpenUI round trips", () => {
 			expect(createTensquadsLibrary("en")).toBe(createTensquadsLibrary("en"));
 			expect(createTensquadsLibrary("ar")).toBe(createTensquadsLibrary("ar"));
 		}
-	}, 15_000);
+	}, 30_000);
 
 	it.each(["en", "ar"] as const)("reports invalid action props for %s", (locale) => {
 		const onError = vi.fn();

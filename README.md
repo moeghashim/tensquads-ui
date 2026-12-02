@@ -19,7 +19,9 @@ The library ships these components today. Each row links to its reference and it
 
 | Component | What it is | Live |
 |---|---|---|
+| [Accordion](packages/ui/src/react/Accordion/Accordion.md) | Expandable rows with hairline borders and rotating chevrons for policies or answers. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Accordion) |
 | [AgentRun](packages/ui/src/react/AgentRun/AgentRun.md) | A live run card showing a squadmate's steps, elapsed time, state, and optional action. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AgentRun) |
+| [AlertBanner](packages/ui/src/react/AlertBanner/AlertBanner.md) | An inline status or alert banner with tone, title, description, optional action, and optional dismiss. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AlertBanner) |
 | [AlertDialog](packages/ui/src/react/AlertDialog/AlertDialog.md) | A modal confirmation dialog that waits for an explicit answer before continuing. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AlertDialog) |
 | [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md) | An approval request with optional risk level, expiry countdown, Allow once, Always allow, and Deny actions. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ApprovalCard) |
 | [Autocomplete](packages/ui/src/react/Autocomplete/Autocomplete.md) | A free-text input with inline typeahead suggestions. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Autocomplete) |
@@ -29,6 +31,7 @@ The library ships these components today. Each row links to its reference and it
 | [BarChart](packages/ui/src/react/BarChart/BarChart.md) | A vertical chart of values over time, with optional stacked series. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart) |
 | [Bars](packages/ui/src/react/Bars/Bars.md) | Ranked horizontal bars or compact progress rows. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars) |
 | [BranchSwitcher](packages/ui/src/react/BranchSwitcher/BranchSwitcher.md) | Previous and next version controls with a localized counter (`2 of 3` / `٢ من ٣`) for switching between reply branches. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BranchSwitcher) |
+| [Breadcrumbs](packages/ui/src/react/Breadcrumbs/Breadcrumbs.md) | Hierarchical page trail with aria-current on the active page and RTL-mirrored separators. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Breadcrumbs) |
 | [Button](packages/ui/src/react/Button/Button.md) | An accessible button that runs an action. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Button) |
 | [Canvas](packages/ui/src/react/Canvas/Canvas.md) | `Canvas` renders a workflow graph in a pannable and zoomable surface. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Canvas) |
 | [Card](packages/ui/src/react/Card/Card.md) | A dashboard panel with a title, one body, optional count and footer. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Card) |
@@ -58,13 +61,16 @@ The library ships these components today. Each row links to its reference and it
 | [InlineEdit](packages/ui/src/react/InlineEdit/InlineEdit.md) | Turns plain text into a single-line text input in place with Save and Cancel controls, validation, and keyboard commit or cancel. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/InlineEdit) |
 | [Input](packages/ui/src/react/Input/Input.md) | A named single-line text input. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Input) |
 | [Inspector](packages/ui/src/react/Inspector/Inspector.md) | `Inspector` is a panel for editing the selected workflow node. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Inspector) |
+| [Kbd](packages/ui/src/react/Kbd/Kbd.md) | A left-to-right isolated keyboard shortcut keycap or key combination. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Kbd) |
 | [Menu](packages/ui/src/react/Menu/Menu.md) | A button menu with up to six serializable actions. Each action has a label and value, with optional danger and disabled states. A destructive action is placed last after a separator. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Menu) |
+| [Meter](packages/ui/src/react/Meter/Meter.md) | A measurement bar within a known range with threshold-derived or overridden tone. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Meter) |
 | [MiniMap](packages/ui/src/react/MiniMap/MiniMap.md) | `MiniMap` shows the shape of a workflow that is larger than the visible Canvas. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/MiniMap) |
 | [Node](packages/ui/src/react/Node/Node.md) | `Node` displays one workflow step. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Node) |
 | [NumberInput](packages/ui/src/react/NumberInput/NumberInput.md) | A numeric input with tabular digits and decrement and increment stepper buttons. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/NumberInput) |
 | [OtpInput](packages/ui/src/react/OtpInput/OtpInput.md) | They wrap `@ui-sdk/react/otp-input` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, `onValueCommit`, and forwarded props. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/OtpInput) |
 | [OwnerMessageView](packages/ui/src/react/OwnerMessage/OwnerMessage.md) | Pass owner messages as `messages`. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/OwnerMessageView) |
 | [PageHeader](packages/ui/src/react/PageHeader/PageHeader.md) | A page heading with a title, one subtitle, optional metadata and actions. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/PageHeader) |
+| [Pagination](packages/ui/src/react/Pagination/Pagination.md) | Page navigation with a sliding active pill and RTL-mirrored step controls. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Pagination) |
 | [Palette](packages/ui/src/react/Palette/Palette.md) | `Palette` lists workflow node kinds in named sections. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Palette) |
 | [PasswordInput](packages/ui/src/react/PasswordInput/PasswordInput.md) | They wrap `@ui-sdk/react/password-input` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, `visible` and `onVisibleChange`, and forwarded props. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/PasswordInput) |
 | [PhoneInput](packages/ui/src/react/PhoneInput/PhoneInput.md) | A Saudi mobile phone input with a fixed +966 prefix that stays left to right in RTL. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/PhoneInput) |
@@ -77,6 +83,7 @@ The library ships these components today. Each row links to its reference and it
 | [SegmentedControl](packages/ui/src/react/SegmentedControl/SegmentedControl.md) | An accessible exclusive selection control for two or more modes. Inside a Form it submits its selected value by name. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/SegmentedControl) |
 | [Select](packages/ui/src/react/Select/Select.md) | An accessible dropdown select for choosing one option from a list. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Select) |
 | [Sidebar](packages/ui/src/react/Sidebar/Sidebar.md) | `Sidebar` is app navigation and has no OpenUI definition because navigation belongs to application chrome, not streamed content. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Sidebar) |
+| [Skeleton](packages/ui/src/react/Skeleton/Skeleton.md) | A loading placeholder bar, circle, or block with reduced-motion support. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Skeleton) |
 | [Slider](packages/ui/src/react/Slider/Slider.md) | An accessible range slider for choosing a numeric value within bounds. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Slider) |
 | [SplitButton](packages/ui/src/react/SplitButton/SplitButton.md) | A primary action button paired with an attached dropdown menu of up to six secondary options. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/SplitButton) |
 | [Squadmate](packages/ui/src/react/Squadmate/Squadmate.md) | An accessible image of a tensquads agent in a loop state. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Squadmate) |
@@ -85,6 +92,7 @@ The library ships these components today. Each row links to its reference and it
 | [StatusIcon](packages/ui/src/react/StatusIcon/StatusIcon.md) | A workflow status icon for backlog, todo, in-progress, in-review, ready, done, canceled, or blocked, with a localized screen-reader label. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatusIcon) |
 | [Suggestions](packages/ui/src/react/Suggestions/Suggestions.md) | A row of follow-up prompt pills that send the chosen prompt as a chat action turn. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Suggestions) |
 | [Switch](packages/ui/src/react/Switch/Switch.md) | An accessible switch for turning a setting on or off. Inside a Form it submits its named boolean value. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Switch) |
+| [Tabs](packages/ui/src/react/Tabs/Tabs.md) | Underline tabs that switch between related panels with a sliding active indicator. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tabs) |
 | [Textarea](packages/ui/src/react/Textarea/Textarea.md) | A multi-line text input for notes, instructions, and descriptions. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Textarea) |
 | [ThemeToggle](packages/ui/src/react/ThemeToggle/ThemeToggle.md) | It switches between light and dark themes. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ThemeToggle) |
 | [TimeInput](packages/ui/src/react/TimeInput/TimeInput.md) | A segmented time input for hours, minutes, and optional seconds or day period. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/TimeInput) |
@@ -93,6 +101,7 @@ The library ships these components today. Each row links to its reference and it
 | [TokenInput](packages/ui/src/react/TokenInput/TokenInput.md) | A text input that mixes editable text with removable tag tokens. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/TokenInput) |
 | [Toolbar](packages/ui/src/react/Toolbar/Toolbar.md) | It groups up to six icon controls in a floating toolbar. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Toolbar) |
 | [Tooltip](packages/ui/src/react/Tooltip/Tooltip.md) | A short hint shown when a control receives focus or hover. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tooltip) |
+| [Tree](packages/ui/src/react/Tree/Tree.md) | Expandable hierarchy with inline-start indentation and RTL-mirrored chevrons. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tree) |
 | [WorkflowCard](packages/ui/src/react/WorkflowCard/WorkflowCard.md) | A workflow summary with a graph thumbnail and three stats in order: runs in the last seven days, grader pass rate, and last run. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/WorkflowCard) |
 
 <!-- components:end -->

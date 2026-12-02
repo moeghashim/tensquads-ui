@@ -1,0 +1,30 @@
+@layer tensquads {
+	[data-slot="kbd"].ts-kbd {
+		box-sizing: border-box;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-inline-size: var(--ts-control-3xs);
+		block-size: var(--ts-control-3xs);
+		padding-inline: var(--ts-space-1-5);
+		border: 1px solid var(--ts-border);
+		border-radius: var(--ts-radius-xs);
+		background: var(--ts-surface-secondary);
+		box-shadow: 0 1px 0 var(--ts-border);
+		color: var(--ts-text-emphasis);
+		font-family: var(--ts-font-mono);
+		font-size: var(--ts-text-xs-font-size);
+		font-weight: 500;
+		line-height: 1;
+		direction: ltr;
+		unicode-bidi: isolate;
+	}
+
+	[data-slot="kbd-group"].ts-kbd-group {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--ts-space-1);
+		direction: ltr;
+		unicode-bidi: isolate;
+	}
+}

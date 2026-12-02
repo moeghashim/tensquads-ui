@@ -1,0 +1,1 @@
+root = Breadcrumbs("Breadcrumb", [{ label: "Store workspace", href: "#workspace" }, { label: "Orders", href: "#orders" }, { label: "#1044", current: true }])
