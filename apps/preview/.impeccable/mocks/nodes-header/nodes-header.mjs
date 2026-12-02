@@ -1,5 +1,5 @@
-// Nodes builder app-mode header design comps (v0.5-site, D30 / D36 / D40 / D42).
-// Compares Option A (merged single bar, recommended) and Option B (compact site bar + full-bleed builder bar).
+// Nodes builder app-mode header design comps (v0.8-site-polish 001).
+// See PLAN.md D44 for the approved direction; both comparison options remain here.
 // Run from repo root: node apps/preview/.impeccable/mocks/nodes-header/nodes-header.mjs
 import { writeFileSync } from "node:fs";
 import { icons, logoDarkUri, logoLightUri, mate, page, sharedSiteCss } from "../site/parts.mjs";
