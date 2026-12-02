@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { BarChart } from "../packages/ui/src/react/BarChart/BarChart";
+import { openPreview } from "./helpers/preview";
 
 for (const direction of ["ltr", "rtl"] as const) {
 	test(`BarChart reserves formatted axis space in ${direction}`, async ({ page }) => {
@@ -48,4 +49,31 @@ for (const direction of ["ltr", "rtl"] as const) {
 			}
 		}
 	});
+}
+
+for (const locale of ["en", "ar"] as const) {
+	for (const theme of ["light", "dark"] as const) {
+		test(`BarChart fixture keeps date labels readable in ${locale} ${theme}`, async ({ page }) => {
+			await page.setViewportSize({ width: 390, height: 900 });
+			await openPreview(page, { locale, direction: locale === "ar" ? "rtl" : "ltr", theme }, "/components/BarChart");
+			const chart = page
+				.getByRole("region", { name: locale === "ar" ? "عينة OpenUI" : "OpenUI fixture" })
+				.locator(".ts-bar-chart");
+			await expect(chart.locator(".ts-bar-chart__column")).toHaveCount(14);
+			await expect(chart.locator(".ts-bar-chart__month")).toHaveText(locale === "ar" ? "أكتوبر" : "Oct");
+			for (const width of [390, 1440, 390]) {
+				await page.setViewportSize({ width, height: 900 });
+				await expect
+					.poll(() => chart.locator(".ts-bar-chart__tick > span").evaluateAll((labels) => {
+						const bounds = labels.map((label) => label.getBoundingClientRect()).sort((a, b) => a.left - b.left);
+						return bounds.length > 0 && bounds.every((box, index) => index === 0 || bounds[index - 1]!.right <= box.left);
+					}))
+					.toBe(true);
+			}
+			const first = chart.getByRole("button").first();
+			await expect(first).toHaveAccessibleName(locale === "ar" ? "١٥ أكتوبر: ١٢" : "Oct 15: 12");
+			await first.focus();
+			await expect(page.getByRole("tooltip")).toContainText(locale === "ar" ? "١٥ أكتوبر: ١٢" : "Oct 15: 12");
+		});
+	}
 }

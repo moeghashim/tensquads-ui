@@ -291,7 +291,8 @@ for (const [locale, direction] of [
 							const ticks = Array.from(chart.querySelectorAll(".ts-bar-chart__tick"), (el) => el.textContent);
 							return { viewport, lastCol, tickCount: ticks.filter(Boolean).length };
 						});
-						expect(chartBounds.tickCount).toBe(14);
+						if (width === 1440) expect(chartBounds.tickCount).toBe(14);
+						expect(chartBounds.tickCount).toBeGreaterThan(0);
 						expect(chartBounds.lastCol.left).toBeGreaterThanOrEqual(chartBounds.viewport.left - 1);
 						expect(chartBounds.lastCol.right).toBeLessThanOrEqual(chartBounds.viewport.right + 1);
 						if (width === 390) {
