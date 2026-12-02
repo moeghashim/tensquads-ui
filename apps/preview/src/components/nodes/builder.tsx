@@ -157,6 +157,7 @@ function Builder({
 	const stage = useRef<HTMLDivElement>(null);
 	const canvas = useRef<CanvasHandle>(null);
 	const guideButton = useRef<HTMLButtonElement>(null);
+	const overflowButton = useRef<HTMLButtonElement>(null);
 	const palettePanel = useRef<HTMLDivElement>(null);
 	const inspectorPanel = useRef<HTMLDivElement>(null);
 	const mobileControls = useRef<HTMLDivElement>(null);
@@ -774,6 +775,7 @@ function Builder({
 										size="sm"
 										variant="soft"
 										className="builder-icon-btn"
+										ref={overflowButton}
 										aria-label={copy.moreActions}
 										title={copy.moreActions}
 									/>
@@ -954,7 +956,7 @@ function Builder({
 							phone={isPhone}
 							onHide={() => {
 								setGuideOpen(false);
-								guideButton.current?.focus();
+								(guideButton.current?.getClientRects().length ? guideButton.current : overflowButton.current)?.focus();
 							}}
 						/>
 					</div>
