@@ -434,4 +434,24 @@ describe("BulkGeneration", () => {
 		expect(await screen.findByRole("button", { name: "Resume" })).toBeDisabled();
 		expect(onAction).toHaveBeenCalledTimes(2);
 	});
+
+	it("renders nothing while streaming partial BulkGeneration statements and renders once complete", () => {
+		const partialNoRows = 'root = BulkGeneration("Descriptions", "Short."';
+		const partialIncompleteRow = 'root = BulkGeneration("Descriptions", "Short.", [{id: "r1", name: "Kettle"';
+		const complete =
+			'root = BulkGeneration("Descriptions", "Short.", [{id: "r1", name: "Kettle", output: "Matte kettle.", status: "done"}], "review")';
+
+		const { container, rerender } = render(<TensquadsRenderer stream={partialNoRows} isStreaming />);
+		expect(container.querySelector('[data-slot="bulk-generation"]')).toBeNull();
+		expect(screen.queryByText("Descriptions")).toBeNull();
+
+		rerender(<TensquadsRenderer stream={partialIncompleteRow} isStreaming />);
+		expect(container.querySelector('[data-slot="bulk-generation"]')).toBeNull();
+		expect(screen.queryByText("Kettle")).toBeNull();
+
+		rerender(<TensquadsRenderer stream={complete} isStreaming={false} />);
+		expect(screen.getByText("Descriptions")).toBeInTheDocument();
+		expect(screen.getByText("Kettle")).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Apply 1" })).toBeEnabled();
+	});
 });
