@@ -58,13 +58,19 @@ for (const [locale, direction] of [
 				for (const width of widths) {
 					await page.setViewportSize({ width, height });
 					const context = `${path}, ${width}px, ${direction}`;
-					await expect.poll(() => inlineEdges(frame), { message: context }).toEqual(expected.get(width));
-					expect(await inlineEdges(page.locator(".site-header__inner")), `Header on ${context}`).toEqual(
-						expected.get(width),
-					);
 					if (builder) {
+						await expect(page.locator(".site-header"), `No site header on ${context}`).toHaveCount(0);
+						await expect
+							.poll(async () => (await main.locator(".builder-header").boundingBox())?.width, {
+								message: context,
+							})
+							.toBe(width);
 						expect((await main.boundingBox())?.width, `Canvas on ${context}`).toBe(width);
 					} else {
+						await expect.poll(() => inlineEdges(frame), { message: context }).toEqual(expected.get(width));
+						expect(await inlineEdges(page.locator(".site-header__inner")), `Header on ${context}`).toEqual(
+							expected.get(width),
+						);
 						expect(await inlineEdges(page.locator(".site-footer__inner")), `Footer on ${context}`).toEqual(
 							expected.get(width),
 						);

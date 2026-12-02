@@ -110,7 +110,7 @@ From top to bottom:
 | Between rows and between cards | `--ts-space-4` |
 | Inside a card | `--ts-space-5` |
 
-The site header and footer share the page frame. The Nodes canvas fills the viewport width. Its header uses the shared gutters.
+The site header and footer share the page frame. For the full-width Nodes header and canvas, see section 4.6.
 
 ### Chat launcher
 
@@ -247,7 +247,7 @@ Reference: the builder spec in `design/agent-ui/README.md` ("Layout of the build
 Template: [Workflow builder demo](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes)
 
 ```
-| header: back · workflow name · status badge ·          actions |
+| header: site menu · logo · breadcrumb · status ·       actions |
 | Palette |              Canvas (dot grid)            | Inspector |
 |         |                                           |           |
 |         |              Toolbar (bottom centre)      |           |
@@ -255,15 +255,15 @@ Template: [Workflow builder demo](https://tensquads-ui-preview.mohanadgh.workers
 
 | Region | Component | Value |
 |---|---|---|
-| Header | Workflow name (`--ts-panel-title-font-weight`), status `Badge`, actions | minimum height `--ts-header-height`, shared site page frame (see Gutters above), `--ts-border-subtle` rule under it (`nodes-builder.css`) |
+| Header | One full-width app row: site menu, logo, breadcrumb with workflow name (`--ts-panel-title-font-weight`), status `Badge`, actions | height `--ts-header-height`, inline padding `--ts-space-4` (`--ts-space-3` at 40rem and below), `--ts-border-subtle` rule under it (`nodes-builder.css`) |
 | Canvas | `Canvas` with `Node` and `BranchNode` | fills the rest; ground `--ts-canvas`, grid `--ts-dot-grid` |
-| Palette | `Palette` in a floating panel | width `--ts-palette-width` + `--ts-space-4`; inline-start offset `--ts-page-gutter`; top offset `--ts-space-5`; `--ts-panel`, `--ts-radius-2xl`, `--ts-shadow-overlay` |
-| Inspector | `Inspector` | width `--ts-inspector-width`; offset `--ts-space-5` from the inline-end and top |
+| Palette | `Palette` in a floating panel | width `--ts-palette-width` + `--ts-space-4`; inline-start and top offsets `--builder-panel-gap`; `--ts-panel`, `--ts-radius-2xl`, `--ts-shadow-overlay` |
+| Inspector | `Inspector` | width `--ts-inspector-width`; offset `--builder-panel-gap` from the inline-end and top |
 | Toolbar | `Toolbar` | bottom centre, 56 px minimum height (measured, `toolbar.css`), `--ts-toolbar-bg`, `--ts-shadow-toolbar` |
 | MiniMap | `MiniMap` | bottom inline-end by default; the demo uses inline-start (`nodes/builder.tsx`). The map appears only when the graph is larger than the view. |
-| Commands | `CommandPalette` on `⌘K` | — |
+| Commands | `CommandPalette` | The builder owns `⌘K` / `Ctrl+K` for search, including site pages and Add a step. `A` focuses the Palette when not typing. |
 
-When the canvas is shown, panels float over it without pushing it. At 71rem and below the inspector becomes a sheet (measured, `nodes-builder.css`). On phones, a vertical step summary replaces the canvas.
+When the canvas is shown, panels float over it without pushing it. Their `--builder-panel-gap` is `--ts-space-4`, reduced to `--ts-space-3` at 71rem and below, where the inspector becomes a sheet (measured, `nodes-builder.css`). At 56rem and below, header actions collapse into a menu. At 40rem and below, the logo and parent breadcrumbs are hidden. On phones, a vertical step summary replaces the canvas.
 
 ### 4.7 Team board
 
@@ -349,7 +349,7 @@ The grid is 4 px (`--ts-space-1`).
 | Secondary action | `--ts-primary-soft` (hover `--ts-primary-soft-hover`) |
 | Ghost hover and press | `--ts-ghost-hover`, `--ts-ghost-active` |
 | Links | `--ts-link`, `--ts-link-hover` |
-| Focus ring | `--ts-ring`, 2 px outline, 2 px offset |
+| Focus ring | `--ts-ring`, 2 px outline, 2 px offset; show only for `:focus-visible` |
 | Status badge or note | `--ts-success-surface` with `--ts-success-surface-text`; the same pair for `danger`, `warning`, `caution`, `info` and `discovery` |
 | Status text on a page (deltas) | `--ts-success-text`, `--ts-danger-text` |
 | Status dot or icon | `--ts-success-solid`, `--ts-danger-solid`, `--ts-warning-solid`, `--ts-info-solid` |

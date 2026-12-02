@@ -210,10 +210,18 @@ for (const locale of ["en", "ar"] as const) {
 	test(`Phone commands reveal added and offscreen steps at 390px in ${locale}`, async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await openPreview(page, { locale, direction, theme: "light" }, "/nodes");
-		const search = page.locator(".builder-header").getByRole("button", { name: ar ? /بحث/ : /Search/ });
+		const moreActions = page.getByRole("button", {
+			name: ar ? "إجراءات مسار العمل" : "Workflow actions",
+			exact: true,
+		});
 		const dialog = page.getByRole("dialog");
+		const openSearch = async () => {
+			await moreActions.click();
+			await page.getByRole("menuitem", { name: ar ? /بحث/ : /Search/ }).click();
+			await expect(dialog).toBeVisible();
+		};
 		const addAgent = async () => {
-			await search.click();
+			await openSearch();
 			await dialog
 				.getByRole("option", { name: ar ? "وكيل" : "Agent", exact: true })
 				.first()
@@ -226,12 +234,12 @@ for (const locale of ["en", "ar"] as const) {
 		await expect(last).toBeInViewport({ ratio: 1 });
 		const first = page.locator('.builder-phone-step[data-node-id="start"]');
 		await expect(first).not.toBeInViewport();
-		await search.click();
+		await openSearch();
 		await dialog.getByRole("option", { name: (await first.locator("strong").textContent())!, exact: true }).click();
 		await expect(dialog).toBeHidden();
 		await expect(first).toHaveAttribute("aria-pressed", "true");
 		await expect(first).toBeInViewport({ ratio: 1 });
-		await search.click();
+		await openSearch();
 		await dialog
 			.getByRole("option", { name: ar ? "وكيل" : "Agent", exact: true })
 			.last()
