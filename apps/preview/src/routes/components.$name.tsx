@@ -89,6 +89,7 @@ import { AGENT_LOOP_STATES, SQUADMATES } from "../../../../packages/ui/src/squad
 import { componentDocumentName } from "../catalog-groups";
 import { LiveRunsPreview, TaskQueuePreview } from "../components/agent-ops-preview";
 import { AgentRunPreview } from "../components/agent-run-preview";
+import { BulkGenerationPreview } from "../components/bulk-generation-preview";
 import {
 	BranchSwitcherPreview,
 	CitationPreview,
@@ -112,7 +113,6 @@ import {
 	InlineEditPreview,
 	SplitButtonPreview,
 } from "../components/code-and-copy-preview";
-import { BulkGenerationPreview } from "../components/bulk-generation-preview";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
