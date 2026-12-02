@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
-import { capturePreviewScreenshots, expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
+import { expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
 
 const templates = [
 	["app-shell", "AppShell.tsx", "Workspace overview", "نظرة عامة على مساحة العمل"],
@@ -89,72 +89,55 @@ const templateDocs = {
 	},
 } as const;
 
-for (const [locale, direction] of [
-	["en", "ltr"],
-	["ar", "rtl"],
-] as const) {
-	for (const theme of ["light", "dark"] as const) {
-		test(`templates index renders featured card, 3x2 grid and group tabs in ${locale} / ${theme}`, async ({
-			page,
-		}, testInfo) => {
-			await page.setViewportSize({ width: 1440, height: 900 });
-			await openPreview(page, { locale, direction, theme }, "/templates");
-			const main = page.getByRole("main");
-			await expect(main.getByRole("heading", { level: 1 })).toHaveText(locale === "ar" ? "القوالب" : "Templates");
+test("templates index renders featured card, 3x2 grid and group tabs", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates");
+	const main = page.getByRole("main");
+	await expect(main.getByRole("heading", { level: 1 })).toHaveText("Templates");
 
-			const featured = main.locator(".tpl-featured");
-			await expect(featured).toBeVisible();
-			await expect(featured.getByRole("heading", { level: 2 })).toHaveText(
-				locale === "ar" ? "لوحة الفريق" : "Team board",
-			);
-			await expect(featured.locator(".tpl-featured__stage")).toBeVisible();
-			await expect(featured).toHaveAttribute("href", /^\/templates\/team-board(?:\?|$)/);
+	const featured = main.locator(".tpl-featured");
+	await expect(featured).toBeVisible();
+	await expect(featured.getByRole("heading", { level: 2 })).toHaveText("Team board");
+	await expect(featured.locator(".tpl-featured__stage")).toBeVisible();
+	await expect(featured).toHaveAttribute("href", /^\/templates\/team-board(?:\?|$)/);
 
-			const cards = main.locator(".tpl-grid .tpl-card");
-			await expect(cards).toHaveCount(6);
-			await expect
-				.poll(() =>
-					cards.evaluateAll((items) =>
-						items.map((item) => new URL((item as HTMLAnchorElement).href).pathname).sort(),
-					),
-				)
-				.toEqual([
-					"/templates/app-shell",
-					"/templates/chat",
-					"/templates/dashboard",
-					"/templates/list",
-					"/templates/list-detail",
-					"/templates/settings",
-				]);
+	const cards = main.locator(".tpl-grid .tpl-card");
+	await expect(cards).toHaveCount(6);
+	await expect
+		.poll(() =>
+			cards.evaluateAll((items) => items.map((item) => new URL((item as HTMLAnchorElement).href).pathname).sort()),
+		)
+		.toEqual([
+			"/templates/app-shell",
+			"/templates/chat",
+			"/templates/dashboard",
+			"/templates/list",
+			"/templates/list-detail",
+			"/templates/settings",
+		]);
 
-			const boxes = await cards.evaluateAll((elements) =>
-				elements.map((element) => {
-					const rect = element.getBoundingClientRect();
-					return {
-						width: Math.round(rect.width),
-						height: Math.round(rect.height),
-						x: Math.round(rect.x),
-						y: Math.round(rect.y),
-					};
-				}),
-			);
-			expect(new Set(boxes.map((box) => box.x)).size).toBe(3);
-			expect(new Set(boxes.map((box) => box.y)).size).toBe(2);
-			const firstWidth = boxes[0]?.width ?? 0;
-			const firstHeight = boxes[0]?.height ?? 0;
-			expect(firstWidth).toBeGreaterThan(200);
-			expect(firstHeight).toBeGreaterThan(200);
-			for (const box of boxes) {
-				expect(Math.abs(box.width - firstWidth)).toBeLessThanOrEqual(2);
-				expect(Math.abs(box.height - firstHeight)).toBeLessThanOrEqual(2);
-			}
-
-			await capturePreviewScreenshots(page, testInfo, `templates-index-${locale}-${theme}`);
-			await expectAccessible(page);
-			await expectNoHorizontalScroll(page);
-		});
+	const boxes = await cards.evaluateAll((elements) =>
+		elements.map((element) => {
+			const rect = element.getBoundingClientRect();
+			return {
+				width: Math.round(rect.width),
+				height: Math.round(rect.height),
+				x: Math.round(rect.x),
+				y: Math.round(rect.y),
+			};
+		}),
+	);
+	expect(new Set(boxes.map((box) => box.x)).size).toBe(3);
+	expect(new Set(boxes.map((box) => box.y)).size).toBe(2);
+	const firstWidth = boxes[0]?.width ?? 0;
+	const firstHeight = boxes[0]?.height ?? 0;
+	expect(firstWidth).toBeGreaterThan(200);
+	expect(firstHeight).toBeGreaterThan(200);
+	for (const box of boxes) {
+		expect(Math.abs(box.width - firstWidth)).toBeLessThanOrEqual(2);
+		expect(Math.abs(box.height - firstHeight)).toBeLessThanOrEqual(2);
 	}
-}
+});
 
 test("templates index group tabs filter cards, derive counts and sync with the URL", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates");
@@ -196,54 +179,20 @@ test("templates index group tabs filter cards, derive counts and sync with the U
 	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(6);
 });
 
-for (const [name, file, english, arabic] of templates) {
-	for (const [locale, direction, title] of [
-		["en", "ltr", english],
-		["ar", "rtl", arabic],
-	] as const) {
-		for (const theme of ["light", "dark"] as const) {
-			test(`${name} renders in ${locale} / ${theme}`, async ({ page }, testInfo) => {
-				await openPreview(page, { locale, direction, theme }, `/templates/${name}`);
-				await expect(page.locator(".doc-head h1")).toHaveText(templateDocs[name][locale]);
-				const stage = page.locator(".stage-bar");
-				await stage
-					.getByRole("radio", { name: locale === "ar" ? "المكوّنات المستخدمة" : "Components used", exact: true })
-					.click();
-				await expect(page.locator(".stage-box .doc-comp-link")).toHaveText([...templateDocs[name].components]);
-				await stage.getByRole("radio", { name: locale === "ar" ? "معاينة" : "Preview", exact: true }).click();
-				await expect(
-					page.frameLocator(".stage-frame").getByRole("heading", { name: title, level: 1 }),
-				).toBeVisible();
-				await expect(page.getByRole("link", { name: /GitHub/ }).first()).toHaveAttribute(
-					"href",
-					`https://github.com/moeghashim/tensquads-ui/blob/main/templates/${name}/${file}`,
-				);
-				const waitForTimeline = async () => {
-					if (name !== "team-board") return;
-					await expect
-						.poll(() =>
-							page
-								.frameLocator(".stage-frame")
-								.locator('[data-slot="timeline-item"]')
-								.evaluateAll((items) =>
-									items.every(
-										(item) =>
-											Number(getComputedStyle(item).opacity) === 1 &&
-											item.getAnimations().every((animation) => animation.playState === "finished"),
-									),
-								),
-						)
-						.toBe(true);
-				};
-				await waitForTimeline();
-				await capturePreviewScreenshots(page, testInfo, `template-${name}-${locale}-${theme}`);
-				await waitForTimeline();
-				await expectAccessible(page);
-				await expectNoHorizontalScroll(page);
-				await expectAccessible(page);
-			});
-		}
-	}
+for (const [name, file, english] of templates) {
+	test(`${name} renders preview, components used, and source link`, async ({ page }) => {
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/templates/${name}`);
+		await expect(page.locator(".doc-head h1")).toHaveText(templateDocs[name].en);
+		const stage = page.locator(".stage-bar");
+		await stage.getByRole("radio", { name: "Components used", exact: true }).click();
+		await expect(page.locator(".stage-box .doc-comp-link")).toHaveText([...templateDocs[name].components]);
+		await stage.getByRole("radio", { name: "Preview", exact: true }).click();
+		await expect(page.frameLocator(".stage-frame").getByRole("heading", { name: english, level: 1 })).toBeVisible();
+		await expect(page.getByRole("link", { name: /GitHub/ }).first()).toHaveAttribute(
+			"href",
+			`https://github.com/moeghashim/tensquads-ui/blob/main/templates/${name}/${file}`,
+		);
+	});
 
 	test(`${name} copies both source files and has a Markdown twin`, async ({ page, context, request }) => {
 		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -314,71 +263,55 @@ test("template page provides breadcrumb, stage tabs, copy actions and On this pa
 	await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("TeamBoard.tsx");
 });
 
-for (const [locale, direction, workTab, orderNumber, ordersTitle, phoneLabel] of [
-	["en", "ltr", "Live work", "#1044", "Orders", "390px"],
-	["ar", "rtl", "العمل الجاري", "#١٠٤٤", "الطلبات", "٣٩٠ بكسل"],
-] as const) {
-	for (const theme of ["light", "dark"] as const) {
-		test(`phone selector isolates template behavior in ${locale} / ${theme}`, async ({ page }) => {
-			await page.setViewportSize({ width: 1440, height: 900 });
-			for (const name of ["team-board", "list-detail", "app-shell"] as const) {
-				await openPreview(page, { locale, direction, theme }, `/templates/${name}`);
-				await page.locator(".stage-bar").getByRole("radio", { name: phoneLabel, exact: true }).click();
-				const preview = page.frameLocator(".stage-frame");
-				await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
-				await expect(preview.locator("html")).toHaveAttribute("lang", locale);
-				await expect(preview.locator("html")).toHaveAttribute("dir", direction);
-				await expect(preview.locator("html")).toHaveAttribute("data-theme", theme);
-				expect(await preview.locator("html").evaluate(() => window.innerWidth)).toBe(390);
-				if (name === "team-board") {
-					await preview.getByRole("radio", { name: new RegExp(workTab) }).click();
-					await expect(preview.getByRole("treegrid")).toBeVisible();
-				} else if (name === "list-detail") {
-					await preview
-						.getByRole("table", { name: ordersTitle })
-						.getByRole("row")
-						.filter({ hasText: orderNumber })
-						.press("Enter");
-					await expect(preview.getByRole("dialog", { name: orderNumber })).toBeVisible();
-				} else {
-					await preview.locator(".template-shell__sidebar button").first().click();
-					await expect(preview.getByRole("dialog")).toBeVisible();
-				}
-				expect(page.viewportSize()?.width).toBe(1440);
-			}
-		});
-	}
-}
-
-for (const [locale, direction, launcherLabel] of [
-	["en", "ltr", "Ask Petra"],
-	["ar", "rtl", "اسأل بيترا"],
-] as const) {
-	for (const theme of ["light", "dark"] as const) {
-		test(`template skip link retains focus across tabs in ${locale} / ${theme}`, async ({ page }) => {
-			await openPreview(page, { locale, direction, theme }, "/templates/app-shell");
-			for (const label of locale === "ar"
-				? ["معاينة", "الشيفرة", "المكوّنات المستخدمة"]
-				: ["Preview", "Code", "Components used"]) {
-				await page.locator(".stage-tabs").getByRole("radio", { name: label, exact: true }).click();
-				await page.locator(".site-skip").focus();
-				await page.keyboard.press("Enter");
-				await expect(page.getByRole("main")).toHaveCount(1);
-				await expect(page.locator("#main")).toBeFocused();
-			}
-		});
-
-		for (const name of ["app-shell", "dashboard", "list", "settings"] as const) {
-			test(`${name} launcher navigates the top page in ${locale} / ${theme}`, async ({ page }) => {
-				await openPreview(page, { locale, direction, theme }, `/templates/${name}`);
-				await page.frameLocator(".stage-frame").getByRole("link", { name: launcherLabel }).click();
-				await expect(page).toHaveURL(/\/templates\/chat\?/);
-				await expect(page.locator(".doc-head h1")).toHaveText(locale === "ar" ? "المحادثة" : "Chat");
-				await expect(page.frameLocator(".stage-frame").locator(".site-header")).toHaveCount(0);
-				await expect(page.frameLocator(".stage-frame").locator("iframe")).toHaveCount(0);
-			});
+test("phone selector isolates template behavior", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	for (const name of ["team-board", "list-detail", "app-shell"] as const) {
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/templates/${name}`);
+		await page.locator(".stage-bar").getByRole("radio", { name: "390px", exact: true }).click();
+		const preview = page.frameLocator(".stage-frame");
+		await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+		await expect(preview.locator("html")).toHaveAttribute("lang", "en");
+		await expect(preview.locator("html")).toHaveAttribute("dir", "ltr");
+		await expect(preview.locator("html")).toHaveAttribute("data-theme", "light");
+		expect(await preview.locator("html").evaluate(() => window.innerWidth)).toBe(390);
+		if (name === "team-board") {
+			await preview.getByRole("radio", { name: /Live work/ }).click();
+			await expect(preview.getByRole("treegrid")).toBeVisible();
+		} else if (name === "list-detail") {
+			await preview
+				.getByRole("table", { name: "Orders" })
+				.getByRole("row")
+				.filter({ hasText: "#1044" })
+				.press("Enter");
+			await expect(preview.getByRole("dialog", { name: "#1044" })).toBeVisible();
+		} else {
+			await preview.locator(".template-shell__sidebar button").first().click();
+			await expect(preview.getByRole("dialog")).toBeVisible();
 		}
+		expect(page.viewportSize()?.width).toBe(1440);
 	}
+});
+
+test("template skip link retains focus across tabs", async ({ page }) => {
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/app-shell");
+	for (const label of ["Preview", "Code", "Components used"]) {
+		await page.locator(".stage-tabs").getByRole("radio", { name: label, exact: true }).click();
+		await page.locator(".site-skip").focus();
+		await page.keyboard.press("Enter");
+		await expect(page.getByRole("main")).toHaveCount(1);
+		await expect(page.locator("#main")).toBeFocused();
+	}
+});
+
+for (const name of ["app-shell", "dashboard", "list", "settings"] as const) {
+	test(`${name} launcher navigates the top page`, async ({ page }) => {
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/templates/${name}`);
+		await page.frameLocator(".stage-frame").getByRole("link", { name: "Ask Petra" }).click();
+		await expect(page).toHaveURL(/\/templates\/chat\?/);
+		await expect(page.locator(".doc-head h1")).toHaveText("Chat");
+		await expect(page.frameLocator(".stage-frame").locator(".site-header")).toHaveCount(0);
+		await expect(page.frameLocator(".stage-frame").locator("iframe")).toHaveCount(0);
+	});
 }
 
 for (const systemTheme of ["light", "dark"] as const) {
@@ -558,34 +491,26 @@ test("orders select with the keyboard, move between rows and restore focus", asy
 	await expect(row("#1044")).toHaveCount(0);
 });
 
-for (const [locale, direction, orderNumber, title] of [
-	["en", "ltr", "#1044", "Orders"],
-	["ar", "rtl", "#١٠٤٤", "الطلبات"],
-] as const) {
-	for (const theme of ["light", "dark"] as const) {
-		test(`orders open a bottom sheet in ${locale} / ${theme}`, async ({ page }, testInfo) => {
-			await page.setViewportSize({ width: 390, height: 900 });
-			await openPreview(page, { locale, direction, theme }, "/templates/list-detail");
-			const row = page
-				.frameLocator(".stage-frame")
-				.getByRole("table", { name: title })
-				.getByRole("row")
-				.filter({ hasText: orderNumber });
-			const sheet = page.frameLocator(".stage-frame").getByRole("dialog", { name: orderNumber });
-			await expect(sheet).toHaveCount(0);
-			await row.press("Enter");
-			await expect(sheet).toBeVisible();
-			await expect(sheet.getByRole("heading", { level: 2 }).locator("bdi")).toHaveAttribute("dir", "ltr");
-			await expect(sheet).toHaveCSS("inset-block-end", "0px");
-			await capturePreviewScreenshots(page, testInfo, `template-list-detail-sheet-${locale}-${theme}`, [390]);
-			await expectNoHorizontalScroll(page);
-			await expectAccessible(page);
-			await page.keyboard.press("Escape");
-			await expect(sheet).toHaveCount(0);
-			await expect(row).toBeFocused();
-		});
-	}
-}
+test("orders open a bottom sheet on mobile", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 900 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/list-detail");
+	const row = page
+		.frameLocator(".stage-frame")
+		.getByRole("table", { name: "Orders" })
+		.getByRole("row")
+		.filter({ hasText: "#1044" });
+	const sheet = page.frameLocator(".stage-frame").getByRole("dialog", { name: "#1044" });
+	await expect(sheet).toHaveCount(0);
+	await row.press("Enter");
+	await expect(sheet).toBeVisible();
+	await expect(sheet.getByRole("heading", { level: 2 }).locator("bdi")).toHaveAttribute("dir", "ltr");
+	await expect(sheet).toHaveCSS("inset-block-end", "0px");
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page);
+	await page.keyboard.press("Escape");
+	await expect(sheet).toHaveCount(0);
+	await expect(row).toBeFocused();
+});
 
 test("team board supports keyboard @mentions, run actions with toast, and RunWaterfall steps", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });

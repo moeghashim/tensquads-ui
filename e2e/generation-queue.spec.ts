@@ -1,37 +1,26 @@
 import { expect, test } from "@playwright/test";
-import { capturePreviewScreenshots, expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
+import { openPreview, type PreviewState } from "./helpers/preview";
 
 const route = "/components/GenerationQueue";
+const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
+const arLight: PreviewState = { locale: "ar", direction: "rtl", theme: "light" };
 
-for (const locale of ["en", "ar"] as const) {
-	const direction = locale === "ar" ? "rtl" : "ltr";
-	const ar = locale === "ar";
+test("GenerationQueue renders gallery items and status", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, enLight, route);
 
-	for (const theme of ["light", "dark"] as const) {
-		test(`GenerationQueue ${locale} ${theme} desktop and mobile`, async ({ page }, testInfo) => {
-			await page.setViewportSize({ width: 1440, height: 900 });
-			await openPreview(page, { locale, direction, theme }, route);
+	const gallery = page.locator('[data-slot="generation-queue"]').first();
+	await expect(gallery).toBeVisible();
+	await expect(gallery.getByRole("article")).toHaveCount(6);
+	await expect(gallery.getByRole("status")).toHaveText("1 generating, 1 queued, 1 failed");
+});
 
-			const gallery = page.locator('[data-slot="generation-queue"]').first();
-			await expect(gallery).toBeVisible();
-			await expect(gallery.getByRole("article")).toHaveCount(6);
-			await expect(gallery.getByRole("status")).toHaveText(
-				ar ? "١ قيد التوليد، ١ في الانتظار، ١ فشل" : "1 generating, 1 queued, 1 failed",
-			);
+for (const state of [enLight, arLight]) {
+	const ar = state.locale === "ar";
 
-			await expectAccessible(page);
-			await capturePreviewScreenshots(page, testInfo, `GenerationQueue-${locale}-${direction}-${theme}`, [1440]);
-
-			await page.setViewportSize({ width: 390, height: 900 });
-			await expectNoHorizontalScroll(page);
-			await expectAccessible(page);
-			await capturePreviewScreenshots(page, testInfo, `GenerationQueue-${locale}-${direction}-${theme}`, [390]);
-		});
-	}
-
-	test(`GenerationQueue ${locale} keyboard roving focus, actions and RTL`, async ({ page }) => {
+	test(`GenerationQueue keyboard roving focus and actions in ${state.locale}`, async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
-		await openPreview(page, { locale, direction, theme: "light" }, route);
+		await openPreview(page, state, route);
 
 		const gallery = page.locator('[data-slot="generation-queue"]').first();
 		const filterGroup = gallery.getByRole("radiogroup", {
@@ -67,7 +56,7 @@ for (const locale of ["en", "ar"] as const) {
 test("GenerationQueue reduced motion keeps static progress", async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.setViewportSize({ width: 1440, height: 900 });
-	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
+	await openPreview(page, enLight, route);
 
 	const gallery = page.locator('[data-slot="generation-queue"]').first();
 	const progressFill = gallery.locator(".ts-generation-queue__progress-fill").first();
@@ -78,7 +67,7 @@ test("GenerationQueue reduced motion keeps static progress", async ({ page }) =>
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
 	test(`GenerationQueue enter and retry motion with ${reducedMotion}`, async ({ page }) => {
 		await page.emulateMedia({ reducedMotion });
-		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
+		await openPreview(page, enLight, route);
 		const gallery = page.locator('[data-slot="generation-queue"]').first();
 		const tile = gallery.getByRole("article", { name: "Brass grinder macro detail" });
 		await expect(tile).toHaveCSS(

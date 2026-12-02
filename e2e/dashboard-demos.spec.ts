@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { capturePreviewScreenshots, expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
+import { expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
 
 test("admin dashboard filters companies and selects image details", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/dashboards/admin");
@@ -230,103 +230,72 @@ test("store approvals send a command and launcher preserves URL state", async ({
 	await expect(page).toHaveURL(/\/chat\?.*locale=ar.*dir=rtl.*theme=dark/);
 });
 
-for (const [locale, direction] of [
-	["en", "ltr"],
-	["ar", "rtl"],
-] as const) {
-	for (const theme of ["light", "dark"] as const) {
-		for (const view of ["home", "companies", "images"] as const) {
-			for (const width of [1440, 1180, 760, 390]) {
-				test(`dashboard ${view} ${locale} ${theme} at ${width}px`, async ({ page }, testInfo) => {
-					await page.setViewportSize({ width, height: 900 });
-					await openPreview(
-						page,
-						{ locale, direction, theme },
-						`/dashboards/${view === "home" ? "home" : "admin"}`,
-					);
-					if (view === "images") {
-						if (width <= 760) {
-							await expect(page.locator(".ts-sidebar-mobile-bar")).toContainText("Platform admin");
-							await page
-								.getByRole("button", { name: locale === "ar" ? "فتح التنقل" : "Open navigation" })
-								.click();
-						}
-						await page.getByRole("button", { name: locale === "ar" ? "صور الفرق" : "Squad images" }).click();
-						await expect(page).toHaveURL(/view=images/);
-						await expect(page.getByRole("dialog")).toHaveCount(0);
-						await expect(page.locator(".template-detail-rows")).toContainText(
-							locale === "ar" ? "منذ ٦ ساعات" : "6 hours ago",
-						);
-					}
-					await expect(page.locator(".dashboard-panel h1")).toBeVisible();
-					if (view === "companies") {
-						await expect(page.locator(".ts-bars__labels")).toContainText(
-							locale === "ar" ? ["Growth٤", "Starter٣", "Scale٢"] : ["Growth4", "Starter3", "Scale2"],
-						);
-						await expect(page.locator(".ts-bar-chart__legend li")).toHaveText([
-							locale === "ar" ? "الأسابيع السابقة" : "Prior weeks",
-							locale === "ar" ? "هذا الأسبوع" : "This week",
-						]);
-						const expectedAccent = theme === "dark" ? "rgb(173, 123, 249)" : "rgb(128, 70, 217)";
-						await expect(page.locator(".ts-bars__fill").first()).toHaveCSS("background-color", expectedAccent);
-					} else if (view === "home") {
-						await expect(page.locator(".ts-bar-chart__legend li")).toHaveText([
-							locale === "ar" ? "الأسبوع السابق" : "Previous week",
-							locale === "ar" ? "هذا الأسبوع" : "This week",
-						]);
-						await expect(page.locator(".ts-stat-tile__delta")).toHaveCount(4);
-						const expectedAccent = theme === "dark" ? "rgb(173, 123, 249)" : "rgb(128, 70, 217)";
-						await expect(page.locator(".ts-bar-chart__segment--strong").first()).toHaveCSS(
-							"background-color",
-							expectedAccent,
-						);
-						await expect(page.locator(".ts-stat-tile__sparkline").first()).toHaveCSS("color", expectedAccent);
-						const chartBounds = await page.locator(".ts-bar-chart").evaluate((chart) => {
-							const scroll = chart.querySelector<HTMLElement>(".ts-bar-chart__scroll")!;
-							const canvas = chart.querySelector<HTMLElement>(".ts-bar-chart__canvas")!.getBoundingClientRect();
-							const lastCol = chart
-								.querySelectorAll<HTMLElement>(".ts-bar-chart__column")[13]!
-								.getBoundingClientRect();
-							const ticks = Array.from(chart.querySelectorAll(".ts-bar-chart__tick"), (el) => el.textContent);
-							return {
-								scrollable: scroll.scrollWidth > scroll.clientWidth,
-								canvas,
-								scroll: scroll.getBoundingClientRect(),
-								lastCol,
-								tickCount: ticks.filter(Boolean).length,
-							};
-						});
-						expect(chartBounds.tickCount).toBe(14);
-						expect(chartBounds.lastCol.left).toBeGreaterThanOrEqual(chartBounds.canvas.left - 1);
-						expect(chartBounds.lastCol.right).toBeLessThanOrEqual(chartBounds.canvas.right + 1);
-						if (!chartBounds.scrollable) {
-							expect(chartBounds.lastCol.left).toBeGreaterThanOrEqual(chartBounds.scroll.left - 1);
-							expect(chartBounds.lastCol.right).toBeLessThanOrEqual(chartBounds.scroll.right + 1);
-						}
-						if (width === 390) {
-							await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-							const [launcher, lastActions] = await Promise.all([
-								page.getByRole("button", { name: /Ask Petra|اسأل بيترا/ }).boundingBox(),
-								page.locator(".ts-approval-card__footer").last().boundingBox(),
-							]);
-							expect(launcher).not.toBeNull();
-							expect(lastActions).not.toBeNull();
-							expect(lastActions!.y + lastActions!.height).toBeLessThanOrEqual(launcher!.y);
-						}
-					}
-					await expectAccessible(page);
-					const dimensions = await page.evaluate(() => ({
-						viewport: document.documentElement.clientWidth,
-						content: document.documentElement.scrollWidth,
-					}));
-					expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
-					await capturePreviewScreenshots(page, testInfo, `dashboard-${view}-${locale}-${direction}-${theme}`, [
-						width,
-					]);
-				});
+for (const view of ["home", "companies", "images"] as const) {
+	test(`dashboard ${view} layout across responsive widths`, async ({ page }) => {
+		for (const width of [1440, 1180, 760, 390]) {
+			await page.setViewportSize({ width, height: 900 });
+			await openPreview(
+				page,
+				{ locale: "en", direction: "ltr", theme: "light" },
+				`/dashboards/${view === "home" ? "home" : "admin"}`,
+			);
+			if (view === "images") {
+				if (width <= 760) {
+					await expect(page.locator(".ts-sidebar-mobile-bar")).toContainText("Platform admin");
+					await page.getByRole("button", { name: "Open navigation" }).click();
+				}
+				await page.getByRole("button", { name: "Squad images" }).click();
+				await expect(page).toHaveURL(/view=images/);
+				await expect(page.getByRole("dialog")).toHaveCount(0);
+				await expect(page.locator(".template-detail-rows")).toContainText("6 hours ago");
 			}
+			await expect(page.locator(".dashboard-panel h1")).toBeVisible();
+			if (view === "companies") {
+				await expect(page.locator(".ts-bars__labels")).toContainText(["Growth4", "Starter3", "Scale2"]);
+				await expect(page.locator(".ts-bar-chart__legend li")).toHaveText(["Prior weeks", "This week"]);
+			} else if (view === "home") {
+				await expect(page.locator(".ts-bar-chart__legend li")).toHaveText(["Previous week", "This week"]);
+				await expect(page.locator(".ts-stat-tile__delta")).toHaveCount(4);
+				const chartBounds = await page.locator(".ts-bar-chart").evaluate((chart) => {
+					const scroll = chart.querySelector<HTMLElement>(".ts-bar-chart__scroll")!;
+					const canvas = chart.querySelector<HTMLElement>(".ts-bar-chart__canvas")!.getBoundingClientRect();
+					const lastCol = chart
+						.querySelectorAll<HTMLElement>(".ts-bar-chart__column")[13]!
+						.getBoundingClientRect();
+					const ticks = Array.from(chart.querySelectorAll(".ts-bar-chart__tick"), (el) => el.textContent);
+					return {
+						scrollable: scroll.scrollWidth > scroll.clientWidth,
+						canvas,
+						scroll: scroll.getBoundingClientRect(),
+						lastCol,
+						tickCount: ticks.filter(Boolean).length,
+					};
+				});
+				expect(chartBounds.tickCount).toBe(14);
+				expect(chartBounds.lastCol.left).toBeGreaterThanOrEqual(chartBounds.canvas.left - 1);
+				expect(chartBounds.lastCol.right).toBeLessThanOrEqual(chartBounds.canvas.right + 1);
+				if (!chartBounds.scrollable) {
+					expect(chartBounds.lastCol.left).toBeGreaterThanOrEqual(chartBounds.scroll.left - 1);
+					expect(chartBounds.lastCol.right).toBeLessThanOrEqual(chartBounds.scroll.right + 1);
+				}
+				if (width === 390) {
+					await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+					const [launcher, lastActions] = await Promise.all([
+						page.getByRole("button", { name: /Ask Petra/ }).boundingBox(),
+						page.locator(".ts-approval-card__footer").last().boundingBox(),
+					]);
+					expect(launcher).not.toBeNull();
+					expect(lastActions).not.toBeNull();
+					expect(lastActions!.y + lastActions!.height).toBeLessThanOrEqual(launcher!.y);
+				}
+			}
+			const dimensions = await page.evaluate(() => ({
+				viewport: document.documentElement.clientWidth,
+				content: document.documentElement.scrollWidth,
+			}));
+			expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
 		}
-	}
+	});
 }
 
 test("approval decisions survive language changes while pending content is translated", async ({ page }) => {

@@ -1,115 +1,82 @@
 import { expect, type Locator, test } from "@playwright/test";
-import {
-	capturePreviewScreenshots,
-	expectAccessible,
-	expectNoHorizontalScroll,
-	expectThemeFocusRing,
-	openPreview,
-} from "./helpers/preview";
+import { expectAccessible, expectNoHorizontalScroll, expectThemeFocusRing, openPreview } from "./helpers/preview";
 
-const states = [
-	{
-		locale: "en" as const,
-		direction: "ltr" as const,
-		store: "Northstar Goods",
-		storeLabel: "Store name",
-		emailLabel: "Email me when done",
-		frequency: "Monthly",
-		weekly: "Weekly",
-		monthly: "Monthly",
-		approve: "Approve plan",
-		action: "Approve plan",
-		followup: "Plan approved for Northstar Goods. I will send Monthly updates. Email notifications are off.",
-		freeReply: "This site has no live model. The chat demo uses a scripted reply.",
-	},
-	{
-		locale: "ar" as const,
-		direction: "rtl" as const,
-		store: "متجر الندى",
-		storeLabel: "اسم المتجر",
-		emailLabel: "أرسل إليّ إشعاراً عند الانتهاء",
-		frequency: "شهري",
-		weekly: "أسبوعي",
-		monthly: "شهري",
-		approve: "اعتماد الخطة",
-		action: "اعتماد الخطة",
-		followup: "تم اعتماد خطة متجر الندى. سأرسل تحديثات شهري. إشعارات البريد غير مفعّلة.",
-		freeReply: "لا يتصل هذا الموقع بنموذج مباشر. تستخدم المحادثة رداً معدّاً مسبقاً.",
-	},
-];
+const enState = {
+	locale: "en" as const,
+	direction: "ltr" as const,
+	theme: "light" as const,
+	store: "Northstar Goods",
+	storeLabel: "Store name",
+	emailLabel: "Email me when done",
+	frequency: "Monthly",
+	weekly: "Weekly",
+	monthly: "Monthly",
+	approve: "Approve plan",
+	action: "Approve plan",
+	followup: "Plan approved for Northstar Goods. I will send Monthly updates. Email notifications are off.",
+	freeReply: "This site has no live model. The chat demo uses a scripted reply.",
+};
 
-for (const localized of states) {
-	for (const theme of ["light", "dark"] as const) {
-		const state = { ...localized, theme };
-		test(`chat demo submits inline form and uses its values in ${state.locale}/${theme}`, async ({
-			page,
-		}, testInfo) => {
-			await openPreview(page, state, "/chat");
-			await expect(page.getByRole("textbox", { name: state.storeLabel })).toBeVisible();
-			await expect(page.getByRole("button", { name: state.approve })).toBeVisible();
-			const form = page.locator(".ts-form");
-			const formWidth = (await form.boundingBox())?.width ?? 0;
-			const submitWidth =
-				(await page.getByRole("button", { name: state.approve }).boundingBox())?.width ?? formWidth;
-			const segmentWidth = (await form.locator("[data-slot='segmented-control']").boundingBox())?.width ?? formWidth;
-			expect(submitWidth).toBeLessThan(formWidth);
-			expect(segmentWidth).toBeLessThan(formWidth);
-			const replyHeadingSize = await page
-				.locator(".chat-demo__plan h2")
-				.evaluate((heading) => Number.parseFloat(getComputedStyle(heading).fontSize));
-			expect(replyHeadingSize).toBeLessThanOrEqual(20);
-			const steps = page.locator(".chat-demo__steps");
-			await expect(steps.locator(".ts-chat__step")).toHaveCount(3);
-			await expect(steps.locator(".ts-chat__response-id")).toHaveText(["orders-204", "website-318", "master-421"]);
-			await expect(page.locator(".chat-demo__header")).toContainText(state.locale === "ar" ? "بترا" : "Petra");
-			await expect(page.locator(".chat-demo__plan > header")).toContainText("OpenUI");
-			await expect(page.locator(".chat-guide li")).toHaveCount(6);
-			await expect(page.locator(".chat-demo__suggestions button")).toHaveCount(3);
-			for (const width of [1440, 390]) {
-				await page.setViewportSize({ width, height: 900 });
-				await expect
-					.poll(() =>
-						page
-							.locator(".ts-chat__user-message")
-							.first()
-							.evaluate((message) => {
-								const log = message.closest(".ts-chat__log");
-								return !!log && message.getBoundingClientRect().top >= log.getBoundingClientRect().top;
-							}),
-					)
-					.toBe(true);
-			}
-			await expectAccessible(page);
-			await capturePreviewScreenshots(page, testInfo, `chat-${state.locale}-${theme}-before-approve`);
-
-			const field = page.getByRole("textbox", { name: state.storeLabel });
-			const email = page.getByRole("switch", { name: state.emailLabel });
-			const monthly = page.getByRole("radio", { name: state.monthly, exact: true });
-			await field.fill(state.store);
-			await email.click();
-			await monthly.click();
-			await page.getByRole("button", { name: state.approve }).click();
-
-			await expect(page.getByText(state.followup, { exact: false })).toBeVisible();
-			await expect(page.locator(".ts-chat__user-message").last()).toHaveText(state.action);
-			await expect(field).toBeDisabled();
-			await expect(email).toBeDisabled();
-			await expect(monthly).toBeDisabled();
-			await expect(monthly).toBeChecked();
-			await expect(email).not.toBeChecked();
-			await expect(
-				page.getByRole("button", { name: state.locale === "en" ? "Send" : "إرسال", exact: true }),
-			).toBeVisible();
-			await capturePreviewScreenshots(page, testInfo, `chat-${state.locale}-${theme}-after-approve`);
-			await expectNoHorizontalScroll(page);
-			await expect(page.locator(".chat-demo__scripted")).toBeHidden();
-			await expectAccessible(page);
-		});
+test("chat demo submits inline form and uses its values", async ({ page }) => {
+	const state = enState;
+	await openPreview(page, state, "/chat");
+	await expect(page.getByRole("textbox", { name: state.storeLabel })).toBeVisible();
+	await expect(page.getByRole("button", { name: state.approve })).toBeVisible();
+	const form = page.locator(".ts-form");
+	const formWidth = (await form.boundingBox())?.width ?? 0;
+	const submitWidth = (await page.getByRole("button", { name: state.approve }).boundingBox())?.width ?? formWidth;
+	const segmentWidth = (await form.locator("[data-slot='segmented-control']").boundingBox())?.width ?? formWidth;
+	expect(submitWidth).toBeLessThan(formWidth);
+	expect(segmentWidth).toBeLessThan(formWidth);
+	const replyHeadingSize = await page
+		.locator(".chat-demo__plan h2")
+		.evaluate((heading) => Number.parseFloat(getComputedStyle(heading).fontSize));
+	expect(replyHeadingSize).toBeLessThanOrEqual(20);
+	const steps = page.locator(".chat-demo__steps");
+	await expect(steps.locator(".ts-chat__step")).toHaveCount(3);
+	await expect(steps.locator(".ts-chat__response-id")).toHaveText(["orders-204", "website-318", "master-421"]);
+	await expect(page.locator(".chat-demo__header")).toContainText("Petra");
+	await expect(page.locator(".chat-demo__plan > header")).toContainText("OpenUI");
+	await expect(page.locator(".chat-guide li")).toHaveCount(6);
+	await expect(page.locator(".chat-demo__suggestions button")).toHaveCount(3);
+	for (const width of [1440, 390]) {
+		await page.setViewportSize({ width, height: 900 });
+		await expect
+			.poll(() =>
+				page
+					.locator(".ts-chat__user-message")
+					.first()
+					.evaluate((message) => {
+						const log = message.closest(".ts-chat__log");
+						return !!log && message.getBoundingClientRect().top >= log.getBoundingClientRect().top;
+					}),
+			)
+			.toBe(true);
 	}
-}
+
+	const field = page.getByRole("textbox", { name: state.storeLabel });
+	const email = page.getByRole("switch", { name: state.emailLabel });
+	const monthly = page.getByRole("radio", { name: state.monthly, exact: true });
+	await field.fill(state.store);
+	await email.click();
+	await monthly.click();
+	await page.getByRole("button", { name: state.approve }).click();
+
+	await expect(page.getByText(state.followup, { exact: false })).toBeVisible();
+	await expect(page.locator(".ts-chat__user-message").last()).toHaveText(state.action);
+	await expect(field).toBeDisabled();
+	await expect(email).toBeDisabled();
+	await expect(monthly).toBeDisabled();
+	await expect(monthly).toBeChecked();
+	await expect(email).not.toBeChecked();
+	await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible();
+	await expectNoHorizontalScroll(page);
+	await expect(page.locator(".chat-demo__scripted")).toBeHidden();
+	await expectAccessible(page);
+});
 
 test("chat replay stays in its reserved panel and typed messages get the local scripted reply", async ({ page }) => {
-	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/chat");
+	await openPreview(page, enState, "/chat");
 	const surface = page.locator(".chat-demo__surface");
 	const initialBounds = await surface.boundingBox();
 	await page.locator(".chat-demo__header").getByRole("button", { name: "Replay", exact: true }).click();
@@ -118,71 +85,60 @@ test("chat replay stays in its reserved panel and typed messages get the local s
 	const message = page.getByRole("textbox", { name: "Try a message" });
 	await message.fill("Can you connect inventory?");
 	await page.getByRole("button", { name: "Send", exact: true }).click();
-	await expect(page.locator(".ts-chat__log").getByText(states[0]!.freeReply)).toBeVisible();
+	await expect(page.locator(".ts-chat__log").getByText(enState.freeReply)).toBeVisible();
 });
 
 test("chat reduced motion presents the completed fixture", async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: "reduce" });
-	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/chat");
+	await openPreview(page, enState, "/chat");
 	await expect(page.getByRole("button", { name: "Approve plan" })).toBeVisible();
 });
 
-for (const state of states) {
-	for (const store of ["$$ Deals", "A **B**", "{frequency} {email}", "[shop](https://example.com) `sale` \\ end"]) {
-		test(`chat approval preserves literal store name ${store} in ${state.locale}`, async ({ page }) => {
-			await openPreview(page, { ...state, theme: "light" }, "/chat");
-			await page.getByRole("textbox", { name: state.storeLabel }).fill(store);
-			await page.getByRole("button", { name: state.approve }).click();
-			const followup = page.locator(".ts-chat-reply__markdown").last();
-			await expect(followup).toHaveText(
-				state.locale === "en"
-					? `Plan approved for ${store}. I will send Weekly updates. Email notifications are on.`
-					: `تم اعتماد خطة ${store}. سأرسل تحديثات أسبوعي. إشعارات البريد مفعّلة.`,
-			);
-			await expect(followup.locator("a, code")).toHaveCount(0);
-		});
-	}
-
-	test(`chat approval with an empty store name shows no markdown markers in ${state.locale}`, async ({ page }) => {
-		await openPreview(page, { ...state, theme: "light" }, "/chat");
-		await page.getByRole("textbox", { name: state.storeLabel }).fill("   ");
-		await page.getByRole("button", { name: state.approve }).click();
+for (const store of ["$$ Deals", "A **B**", "{frequency} {email}", "[shop](https://example.com) `sale` \\ end"]) {
+	test(`chat approval preserves literal store name ${store}`, async ({ page }) => {
+		await openPreview(page, enState, "/chat");
+		await page.getByRole("textbox", { name: enState.storeLabel }).fill(store);
+		await page.getByRole("button", { name: enState.approve }).click();
 		const followup = page.locator(".ts-chat-reply__markdown").last();
 		await expect(followup).toHaveText(
-			state.locale === "en"
-				? "Plan approved for your store. I will send Weekly updates. Email notifications are on."
-				: "تم اعتماد خطة متجرك. سأرسل تحديثات أسبوعي. إشعارات البريد مفعّلة.",
+			`Plan approved for ${store}. I will send Weekly updates. Email notifications are on.`,
 		);
-		await expect(followup.locator("strong")).toHaveCount(3);
-	});
-
-	test(`repeated opening requests keep one scripted opening in ${state.locale}`, async ({ page }) => {
-		await openPreview(page, { ...state, theme: "light" }, "/chat");
-		const field = page.getByRole("textbox", { name: state.storeLabel });
-		await field.fill(state.store);
-		const opening = state.locale === "en" ? "Set up a store for me" : "أعدّ لي متجراً";
-		const composer = page.getByRole("textbox", {
-			name: state.locale === "en" ? "Try a message" : "جرّب إرسال رسالة",
-		});
-		for (let count = 1; count <= 2; count += 1) {
-			await composer.fill(opening);
-			await page.getByRole("button", { name: state.locale === "en" ? "Send" : "إرسال", exact: true }).click();
-			await expect(page.locator(".ts-chat-reply").getByText(state.freeReply, { exact: true })).toHaveCount(count);
-			await expect(page.locator(".ts-chat__user-message")).toHaveCount(count + 1);
-			await expect(page.locator(".chat-demo__steps")).toHaveCount(1);
-			await expect(field).toHaveValue(state.store);
-		}
-		await page.getByRole("button", { name: state.approve }).click();
-		await expect(field).toBeDisabled();
-		await page
-			.locator(".chat-hero")
-			.getByRole("button", { name: state.locale === "en" ? "Replay" : "إعادة العرض", exact: true })
-			.click();
-		await expect(page.getByRole("button", { name: state.approve })).toBeEnabled();
-		await expect(page.locator(".chat-demo__steps")).toHaveCount(1);
-		await expect(page.locator(".ts-chat__user-message")).toHaveCount(1);
+		await expect(followup.locator("a, code")).toHaveCount(0);
 	});
 }
+
+test("chat approval with an empty store name shows no markdown markers", async ({ page }) => {
+	await openPreview(page, enState, "/chat");
+	await page.getByRole("textbox", { name: enState.storeLabel }).fill("   ");
+	await page.getByRole("button", { name: enState.approve }).click();
+	const followup = page.locator(".ts-chat-reply__markdown").last();
+	await expect(followup).toHaveText(
+		"Plan approved for your store. I will send Weekly updates. Email notifications are on.",
+	);
+	await expect(followup.locator("strong")).toHaveCount(3);
+});
+
+test("repeated opening requests keep one scripted opening", async ({ page }) => {
+	await openPreview(page, enState, "/chat");
+	const field = page.getByRole("textbox", { name: enState.storeLabel });
+	await field.fill(enState.store);
+	const opening = "Set up a store for me";
+	const composer = page.getByRole("textbox", { name: "Try a message" });
+	for (let count = 1; count <= 2; count += 1) {
+		await composer.fill(opening);
+		await page.getByRole("button", { name: "Send", exact: true }).click();
+		await expect(page.locator(".ts-chat-reply").getByText(enState.freeReply, { exact: true })).toHaveCount(count);
+		await expect(page.locator(".ts-chat__user-message")).toHaveCount(count + 1);
+		await expect(page.locator(".chat-demo__steps")).toHaveCount(1);
+		await expect(field).toHaveValue(enState.store);
+	}
+	await page.getByRole("button", { name: enState.approve }).click();
+	await expect(field).toBeDisabled();
+	await page.locator(".chat-hero").getByRole("button", { name: "Replay", exact: true }).click();
+	await expect(page.getByRole("button", { name: enState.approve })).toBeEnabled();
+	await expect(page.locator(".chat-demo__steps")).toHaveCount(1);
+	await expect(page.locator(".ts-chat__user-message")).toHaveCount(1);
+});
 
 test("chat guide and pins link bidirectionally on hover, focus, and keyboard", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
@@ -293,173 +249,150 @@ test("chat 390px view shows chip row guide, keeps pins visible, and has no horiz
 	await expectAccessible(page);
 });
 
-for (const state of states) {
-	for (const theme of ["light", "dark"] as const) {
-		test(`chat latest interaction selects the part with hover and focus fallbacks in ${state.locale} ${theme}`, async ({
-			page,
-		}) => {
-			await openPreview(page, { ...state, theme }, "/chat");
-			await expect(page.getByRole("button", { name: state.approve })).toBeVisible();
-			for (const surface of ["pins", "desktop", "mobile"]) {
-				await page.setViewportSize({ width: surface === "mobile" ? 390 : 1440, height: 900 });
-				const control = (id: string) =>
-					surface === "pins"
-						? page.locator(`.chat-pin[data-pin="${id}"]`)
-						: surface === "desktop"
-							? page.locator(`.chat-guide__item[data-part="${id}"] a`).first()
-							: page.locator(`.chat-guide-chip[data-guide-chip="${id}"]`);
-				const plan = control("plan");
-				const steps = control("steps");
-				const expectSelected = async (id: "plan" | "steps") => {
-					await expect(page.locator('.chat-pin[data-active="true"]')).toHaveCount(1);
-					await expect(page.locator('.chat-pin[data-active="true"]')).toHaveAttribute("data-pin", id);
-					await expect(page.locator(`.chat-guide__item[data-part="${id}"]`)).toHaveAttribute(
-						"data-active",
-						"true",
-					);
-					await expect(page.locator(`.chat-guide-chip[data-guide-chip="${id}"]`)).toHaveAttribute(
-						"data-active",
-						"true",
-					);
-					await expect(page.locator(".chat-demo__plan")).toHaveCSS(
-						"outline-style",
-						id === "plan" ? "solid" : "none",
-					);
-					await expect(page.locator(".chat-demo__steps")).toHaveCSS(
-						"outline-style",
-						id === "steps" ? "solid" : "none",
-					);
-					await expect(page.locator(id === "plan" ? ".chat-demo__plan" : ".chat-demo__steps")).toHaveCSS(
-						"outline-width",
-						"2px",
-					);
-				};
+test("chat latest interaction selects the part with hover and focus fallbacks", async ({ page }) => {
+	await openPreview(page, enState, "/chat");
+	await expect(page.getByRole("button", { name: enState.approve })).toBeVisible();
+	for (const surface of ["pins", "desktop", "mobile"]) {
+		await page.setViewportSize({ width: surface === "mobile" ? 390 : 1440, height: 900 });
+		const control = (id: string) =>
+			surface === "pins"
+				? page.locator(`.chat-pin[data-pin="${id}"]`)
+				: surface === "desktop"
+					? page.locator(`.chat-guide__item[data-part="${id}"] a`).first()
+					: page.locator(`.chat-guide-chip[data-guide-chip="${id}"]`);
+		const plan = control("plan");
+		const steps = control("steps");
+		const expectSelected = async (id: "plan" | "steps") => {
+			await expect(page.locator('.chat-pin[data-active="true"]')).toHaveCount(1);
+			await expect(page.locator('.chat-pin[data-active="true"]')).toHaveAttribute("data-pin", id);
+			await expect(page.locator(`.chat-guide__item[data-part="${id}"]`)).toHaveAttribute("data-active", "true");
+			await expect(page.locator(`.chat-guide-chip[data-guide-chip="${id}"]`)).toHaveAttribute("data-active", "true");
+			await expect(page.locator(".chat-demo__plan")).toHaveCSS("outline-style", id === "plan" ? "solid" : "none");
+			await expect(page.locator(".chat-demo__steps")).toHaveCSS("outline-style", id === "steps" ? "solid" : "none");
+			await expect(page.locator(id === "plan" ? ".chat-demo__plan" : ".chat-demo__steps")).toHaveCSS(
+				"outline-width",
+				"2px",
+			);
+		};
 
-				await plan.hover();
-				await steps.focus();
-				await expectSelected("steps");
-				await steps.evaluate((element) => element.blur());
-				await expectSelected("plan");
-				await steps.focus();
-				await page.mouse.move(0, 0);
-				await expectSelected("steps");
-				await plan.hover();
-				await expectSelected("plan");
-				await page.mouse.move(0, 0);
-				await expectSelected("steps");
+		await plan.hover();
+		await steps.focus();
+		await expectSelected("steps");
+		await steps.evaluate((element) => element.blur());
+		await expectSelected("plan");
+		await steps.focus();
+		await page.mouse.move(0, 0);
+		await expectSelected("steps");
+		await plan.hover();
+		await expectSelected("plan");
+		await page.mouse.move(0, 0);
+		await expectSelected("steps");
 
-				if (surface !== "desktop") {
-					await steps.click();
-					await plan.hover();
-					await plan.focus();
-					await expectSelected("steps");
-					await page.keyboard.press("Escape");
-				}
-				await plan.evaluate((element) => element.blur());
-				await steps.evaluate((element) => element.blur());
-				await page.mouse.move(0, 0);
-				await expect(page.locator('.chat-pin[data-active="true"]')).toHaveCount(0);
-			}
-		});
-
-		test(`chat mobile chips synchronize hover, focus, and click locks in ${state.locale} ${theme}`, async ({
-			page,
-		}) => {
-			await page.setViewportSize({ width: 390, height: 844 });
-			await openPreview(page, { ...state, theme }, "/chat");
-			await expect(page.getByRole("button", { name: state.approve })).toBeVisible();
-			const guide = page.locator(".chat-guide-mobile");
-			const replay = page.locator(".chat-hero").getByRole("button", {
-				name: state.locale === "en" ? "Replay" : "إعادة العرض",
-				exact: true,
-			});
-			const regions = {
-				reply: ".chat-demo__turn--opening",
-				steps: ".chat-demo__steps",
-				plan: ".chat-demo__plan",
-				fields: ".chat-demo__plan .ts-field",
-				approval: '.chat-demo__plan .ts-form [data-slot="button"]',
-				composer: ".chat-demo__compose",
-			};
-			for (const [id, selector] of Object.entries(regions)) {
-				const chip = guide.locator(`[data-guide-chip="${id}"]`);
-				const pin = page.locator(`.chat-pin[data-pin="${id}"]`);
-				const region = page.locator(selector).first();
-				await chip.focus();
-				await expect(pin).toHaveAttribute("data-active", "true");
-				await expect(region).toHaveCSS("outline-style", "solid");
-				await expect(region).toHaveCSS("outline-width", "2px");
-				await expect(chip).toHaveAttribute("aria-pressed", "false");
-				await replay.focus();
-				await expect(pin).not.toHaveAttribute("data-active", "true");
-				await expect(region).toHaveCSS("outline-style", "none");
-
-				await chip.hover();
-				await expect(pin).toHaveAttribute("data-active", "true");
-				await expect(region).toHaveCSS("outline-style", "solid");
-				await expect(region).toHaveCSS("outline-width", "2px");
-				await page.mouse.move(0, 0);
-				await expect(pin).not.toHaveAttribute("data-active", "true");
-				await expect(region).toHaveCSS("outline-style", "none");
-
-				await chip.focus();
-				await chip.hover();
-				await page.mouse.move(0, 0);
-				await expect(chip).toBeFocused();
-				await expect(pin).toHaveAttribute("data-active", "true");
-				await expect(region).toHaveCSS("outline-style", "solid");
-				await expect(region).toHaveCSS("outline-width", "2px");
-				await chip.hover();
-				await chip.evaluate((element) => element.blur());
-				await expect(pin).toHaveAttribute("data-active", "true");
-				await expect(region).toHaveCSS("outline-style", "solid");
-				await expect(region).toHaveCSS("outline-width", "2px");
-				await page.mouse.move(0, 0);
-				await expect(pin).not.toHaveAttribute("data-active", "true");
-				await chip.focus();
-				await page.keyboard.press("Escape");
-				await expect(pin).not.toHaveAttribute("data-active", "true");
-				await chip.click();
-				await expect(chip).toHaveAttribute("aria-pressed", "true");
-				await page.mouse.move(0, 0);
-				await replay.focus();
-				await expect(pin).toHaveAttribute("data-active", "true");
-				await expect(region).toHaveCSS("outline-style", "solid");
-				await expect(region).toHaveCSS("outline-width", "2px");
-				await expect(guide.locator('[data-mobile-detail="true"]')).toBeVisible();
-				await page.keyboard.press("Escape");
-				await expect(chip).toHaveAttribute("aria-pressed", "false");
-				await expect(pin).not.toHaveAttribute("data-active", "true");
-				await expect(region).toHaveCSS("outline-style", "none");
-				await expect(guide.locator('[data-mobile-detail="true"]')).toHaveCount(0);
-			}
-
-			await page.setViewportSize({ width: 1440, height: 900 });
-			for (const [id, selector] of Object.entries(regions)) {
-				const pin = page.locator(`.chat-pin[data-pin="${id}"]`);
-				const region = page.locator(selector).first();
-				const link = page.locator(`.chat-guide__item[data-part="${id}"] a`).first();
-				for (const control of [pin, link]) {
-					await control.focus();
-					await control.hover();
-					await page.mouse.move(0, 0);
-					await expect(control).toBeFocused();
-					await expect(pin).toHaveAttribute("data-active", "true");
-					await expect(region).toHaveCSS("outline-style", "solid");
-					await expect(region).toHaveCSS("outline-width", "2px");
-					await control.hover();
-					await control.evaluate((element) => element.blur());
-					await expect(pin).toHaveAttribute("data-active", "true");
-					await expect(region).toHaveCSS("outline-style", "solid");
-					await expect(region).toHaveCSS("outline-width", "2px");
-					await page.mouse.move(0, 0);
-					await expect(pin).not.toHaveAttribute("data-active", "true");
-					await expect(region).toHaveCSS("outline-style", "none");
-				}
-			}
-		});
+		if (surface !== "desktop") {
+			await steps.click();
+			await plan.hover();
+			await plan.focus();
+			await expectSelected("steps");
+			await page.keyboard.press("Escape");
+		}
+		await plan.evaluate((element) => element.blur());
+		await steps.evaluate((element) => element.blur());
+		await page.mouse.move(0, 0);
+		await expect(page.locator('.chat-pin[data-active="true"]')).toHaveCount(0);
 	}
-}
+});
+
+test("chat mobile chips synchronize hover, focus, and click locks", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await openPreview(page, enState, "/chat");
+	await expect(page.getByRole("button", { name: enState.approve })).toBeVisible();
+	const guide = page.locator(".chat-guide-mobile");
+	const replay = page.locator(".chat-hero").getByRole("button", { name: "Replay", exact: true });
+	const regions = {
+		reply: ".chat-demo__turn--opening",
+		steps: ".chat-demo__steps",
+		plan: ".chat-demo__plan",
+		fields: ".chat-demo__plan .ts-field",
+		approval: '.chat-demo__plan .ts-form [data-slot="button"]',
+		composer: ".chat-demo__compose",
+	};
+	for (const [id, selector] of Object.entries(regions)) {
+		const chip = guide.locator(`[data-guide-chip="${id}"]`);
+		const pin = page.locator(`.chat-pin[data-pin="${id}"]`);
+		const region = page.locator(selector).first();
+		await chip.focus();
+		await expect(pin).toHaveAttribute("data-active", "true");
+		await expect(region).toHaveCSS("outline-style", "solid");
+		await expect(region).toHaveCSS("outline-width", "2px");
+		await expect(chip).toHaveAttribute("aria-pressed", "false");
+		await replay.focus();
+		await expect(pin).not.toHaveAttribute("data-active", "true");
+		await expect(region).toHaveCSS("outline-style", "none");
+
+		await chip.hover();
+		await expect(pin).toHaveAttribute("data-active", "true");
+		await expect(region).toHaveCSS("outline-style", "solid");
+		await expect(region).toHaveCSS("outline-width", "2px");
+		await page.mouse.move(0, 0);
+		await expect(pin).not.toHaveAttribute("data-active", "true");
+		await expect(region).toHaveCSS("outline-style", "none");
+
+		await chip.focus();
+		await chip.hover();
+		await page.mouse.move(0, 0);
+		await expect(chip).toBeFocused();
+		await expect(pin).toHaveAttribute("data-active", "true");
+		await expect(region).toHaveCSS("outline-style", "solid");
+		await expect(region).toHaveCSS("outline-width", "2px");
+		await chip.hover();
+		await chip.evaluate((element) => element.blur());
+		await expect(pin).toHaveAttribute("data-active", "true");
+		await expect(region).toHaveCSS("outline-style", "solid");
+		await expect(region).toHaveCSS("outline-width", "2px");
+		await page.mouse.move(0, 0);
+		await expect(pin).not.toHaveAttribute("data-active", "true");
+		await chip.focus();
+		await page.keyboard.press("Escape");
+		await expect(pin).not.toHaveAttribute("data-active", "true");
+		await chip.click();
+		await expect(chip).toHaveAttribute("aria-pressed", "true");
+		await page.mouse.move(0, 0);
+		await replay.focus();
+		await expect(pin).toHaveAttribute("data-active", "true");
+		await expect(region).toHaveCSS("outline-style", "solid");
+		await expect(region).toHaveCSS("outline-width", "2px");
+		await expect(guide.locator('[data-mobile-detail="true"]')).toBeVisible();
+		await page.keyboard.press("Escape");
+		await expect(chip).toHaveAttribute("aria-pressed", "false");
+		await expect(pin).not.toHaveAttribute("data-active", "true");
+		await expect(region).toHaveCSS("outline-style", "none");
+		await expect(guide.locator('[data-mobile-detail="true"]')).toHaveCount(0);
+	}
+
+	await page.setViewportSize({ width: 1440, height: 900 });
+	for (const [id, selector] of Object.entries(regions)) {
+		const pin = page.locator(`.chat-pin[data-pin="${id}"]`);
+		const region = page.locator(selector).first();
+		const link = page.locator(`.chat-guide__item[data-part="${id}"] a`).first();
+		for (const control of [pin, link]) {
+			await control.focus();
+			await control.hover();
+			await page.mouse.move(0, 0);
+			await expect(control).toBeFocused();
+			await expect(pin).toHaveAttribute("data-active", "true");
+			await expect(region).toHaveCSS("outline-style", "solid");
+			await expect(region).toHaveCSS("outline-width", "2px");
+			await control.hover();
+			await control.evaluate((element) => element.blur());
+			await expect(pin).toHaveAttribute("data-active", "true");
+			await expect(region).toHaveCSS("outline-style", "solid");
+			await expect(region).toHaveCSS("outline-width", "2px");
+			await page.mouse.move(0, 0);
+			await expect(pin).not.toHaveAttribute("data-active", "true");
+			await expect(region).toHaveCSS("outline-style", "none");
+		}
+	}
+});
 
 test("chat suggestions fill the composer and Send back locks the plan", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/chat");

@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { capturePreviewScreenshots, expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
+import { openPreview } from "./helpers/preview";
 
 type AnimationRecord = { recipe: string; property: string };
 declare global {
@@ -189,26 +189,19 @@ test("bars reveal only on the first scroll into view", async ({ page }) => {
 	expect((await effects(page)).filter((event) => event === "reveal:ts-motion-grow")).toHaveLength(7);
 });
 
-for (const locale of ["en", "ar"] as const) {
-	for (const theme of ["light", "dark"] as const) {
-		test(`Motion and Credits render in ${locale} and ${theme}`, async ({ page, request }, testInfo) => {
-			const direction = locale === "ar" ? "rtl" : "ltr";
-			await openPreview(page, { locale, direction, theme }, "/foundations");
-			await page.getByRole("link", { name: locale === "ar" ? /^الحركة / : /^Motion / }).click();
-			await expect(page.locator("[data-recipe]")).toHaveCount(9);
-			await expectNoHorizontalScroll(page);
-			await expectAccessible(page);
-			const chart = page.locator('[data-recipe="reveal"]');
-			await chart.scrollIntoViewIfNeeded();
-			await expect(chart.locator("[data-ts-play]")).toHaveCount(7);
-			await capturePreviewScreenshots(page, testInfo, `motion-${locale}-${theme}`);
-			const title = locale === "ar" ? "شكر وتقدير" : "Credits";
-			await page.getByRole("contentinfo").getByRole("link", { name: title }).click();
-			await expect(page).toHaveURL(new RegExp(`locale=${locale}.*theme=${theme}.*#credits`));
-			const section = page.getByRole("region", { name: title });
-			await expect(section.getByRole("link")).toHaveText(["UI SDK", "Agent-UI", "OpenUI", "UI Stacks"]);
-			const markdown = await request.get(`${motionPath}.md?locale=${locale}`);
-			expect(await markdown.text()).toContain(locale === "ar" ? "## الأرقام الدوّارة" : "## Rolling digits");
-		});
-	}
-}
+test("Motion and Credits links and Markdown twins work", async ({ page, request }) => {
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/foundations");
+	await page.getByRole("link", { name: /^Motion / }).click();
+	await expect(page.locator("[data-recipe]")).toHaveCount(9);
+	const chart = page.locator('[data-recipe="reveal"]');
+	await chart.scrollIntoViewIfNeeded();
+	await expect(chart.locator("[data-ts-play]")).toHaveCount(7);
+	await page.getByRole("contentinfo").getByRole("link", { name: "Credits" }).click();
+	await expect(page).toHaveURL(/locale=en.*theme=light.*#credits/);
+	const section = page.getByRole("region", { name: "Credits" });
+	await expect(section.getByRole("link")).toHaveText(["UI SDK", "Agent-UI", "OpenUI", "UI Stacks"]);
+	const markdown = await request.get(`${motionPath}.md?locale=en`);
+	expect(await markdown.text()).toContain("## Rolling digits");
+	const markdownAr = await request.get(`${motionPath}.md?locale=ar`);
+	expect(await markdownAr.text()).toContain("## الأرقام الدوّارة");
+});

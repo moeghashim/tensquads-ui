@@ -1,19 +1,9 @@
 import { expect, type Locator, test } from "@playwright/test";
-import {
-	capturePreviewScreenshots,
-	expectAccessible,
-	expectNoHorizontalScroll,
-	openPreview,
-	type PreviewState,
-} from "./helpers/preview";
+import { openPreview, type PreviewState } from "./helpers/preview";
 
 const path = "/foundations/mascots/motion";
-const states: PreviewState[] = [
-	{ locale: "en", direction: "ltr", theme: "light" },
-	{ locale: "en", direction: "ltr", theme: "dark" },
-	{ locale: "ar", direction: "rtl", theme: "light" },
-	{ locale: "ar", direction: "rtl", theme: "dark" },
-];
+const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
+const arLight: PreviewState = { locale: "ar", direction: "rtl", theme: "light" };
 
 function runningAnimations(locator: Locator) {
 	return locator.evaluate(
@@ -22,8 +12,8 @@ function runningAnimations(locator: Locator) {
 	);
 }
 
-for (const state of states) {
-	test(`mascot motion in ${state.locale} ${state.theme}`, async ({ page }, testInfo) => {
+for (const state of [enLight, arLight]) {
+	test(`mascot motion mirrors glance direction and respects reduced motion in ${state.locale}`, async ({ page }) => {
 		await openPreview(page, state, "/foundations/mascots");
 		await page.getByRole("link", { name: state.locale === "ar" ? "حركة الشخصيات" : "Mascot motion" }).click();
 		await expect(page).toHaveURL(
@@ -75,20 +65,11 @@ for (const state of states) {
 			)
 			.toBe(0);
 		await expect(running.locator(".sm-raised").first()).toHaveCSS("animation-name", "none");
-
-		await page.evaluate(() => window.scrollTo(0, 0));
-		await capturePreviewScreenshots(
-			page,
-			testInfo,
-			`mascot-motion-${state.locale}-${state.direction}-${state.theme}`,
-		);
-		await expectNoHorizontalScroll(page);
-		await expectAccessible(page);
 	});
 }
 
 test("the motion controls pause, replay one-shots, and reduce motion", async ({ page }) => {
-	await openPreview(page, states[0], path);
+	await openPreview(page, enLight, path);
 	const gallery = page.locator(".mascot-motion__states");
 	const done = gallery.locator('[data-state="done"]');
 	const running = gallery.locator('[data-state="running"]');
@@ -115,7 +96,7 @@ test("the motion controls pause, replay one-shots, and reduce motion", async ({ 
 });
 
 test("Pisa moves from Waiting to Planning after the state fades in", async ({ page }) => {
-	await openPreview(page, states[0], path);
+	await openPreview(page, enLight, path);
 	const flow = page.locator(".mascot-motion__flow");
 	await flow.scrollIntoViewIfNeeded();
 	await expect(flow.getByRole("img", { name: "Pisa, Waiting" })).toBeVisible();

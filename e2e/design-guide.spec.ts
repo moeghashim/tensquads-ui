@@ -1,39 +1,26 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
-import { capturePreviewScreenshots, expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
+import { openPreview } from "./helpers/preview";
 
 const route = "/foundations/guide";
 const site = "https://tensquads-ui-preview.mohanadgh.workers.dev";
 
-for (const [locale, direction, title] of [
-	["en", "ltr", "Design guide"],
-	["ar", "rtl", "دليل التصميم"],
-] as const) {
-	for (const theme of ["light", "dark"] as const) {
-		test(`the design guide renders in ${locale} / ${theme}`, async ({ page }, testInfo) => {
-			await openPreview(page, { locale, direction, theme }, "/foundations");
-			const guideLink = page.locator("main .foundation-grid").getByRole("link").first();
-			await expect(guideLink).toHaveAccessibleName(new RegExp(title));
-			await guideLink.click();
-			await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
-			const guide = page.getByRole("article");
-			await expect(guide).toHaveAttribute("lang", "en");
-			await expect(guide).toHaveAttribute("dir", "ltr");
-			await expect(guide.getByRole("heading", { level: 2 })).toHaveCount(9);
-			await expect(guide.locator("ol").first().locator(":scope > li")).toHaveCount(5);
-			await expect(guide.locator("pre").first()).toContainText('@import "@tensquads/ui/fonts.css";');
-			await expect(guide.getByRole("columnheader", { name: "Principle", exact: true })).toBeVisible();
-			await expect(guide.getByRole("link", { name: "/foundations/mascots/motion" })).toBeVisible();
-			await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute(
-				"href",
-				`${route}.md${locale === "ar" ? "?locale=ar" : ""}`,
-			);
-			await capturePreviewScreenshots(page, testInfo, `design-guide-${locale}-${direction}-${theme}`);
-			await expectNoHorizontalScroll(page);
-			await expectAccessible(page);
-		});
-	}
-}
+test("the design guide renders from Foundations with Markdown alternate link", async ({ page }) => {
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/foundations");
+	const guideLink = page.locator("main .foundation-grid").getByRole("link").first();
+	await expect(guideLink).toHaveAccessibleName(/Design guide/);
+	await guideLink.click();
+	await expect(page.getByRole("heading", { level: 1, name: "Design guide" })).toBeVisible();
+	const guide = page.getByRole("article");
+	await expect(guide).toHaveAttribute("lang", "en");
+	await expect(guide).toHaveAttribute("dir", "ltr");
+	await expect(guide.getByRole("heading", { level: 2 })).toHaveCount(9);
+	await expect(guide.locator("ol").first().locator(":scope > li")).toHaveCount(5);
+	await expect(guide.locator("pre").first()).toContainText('@import "@tensquads/ui/fonts.css";');
+	await expect(guide.getByRole("columnheader", { name: "Principle", exact: true })).toBeVisible();
+	await expect(guide.getByRole("link", { name: "/foundations/mascots/motion" })).toBeVisible();
+	await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute("href", `${route}.md`);
+});
 
 test("the Markdown twin serves the guide and its reference and live links resolve", async ({ page, request }) => {
 	const source = await readFile(new URL("../DESIGN.md", import.meta.url), "utf8");

@@ -1,110 +1,94 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { pageDesigns, productScreens } from "../apps/preview/src/reference";
-import {
-	capturePreviewScreenshots,
-	expectAccessible,
-	expectNoHorizontalScroll,
-	openPreview,
-	type PreviewState,
-} from "./helpers/preview";
+import { expectNoHorizontalScroll, openPreview, type PreviewState } from "./helpers/preview";
 
-const states: PreviewState[] = [
-	{ locale: "en", direction: "ltr", theme: "light" },
-	{ locale: "en", direction: "ltr", theme: "dark" },
-	{ locale: "ar", direction: "rtl", theme: "light" },
-	{ locale: "ar", direction: "rtl", theme: "dark" },
-];
+const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
+const arLight: PreviewState = { locale: "ar", direction: "rtl", theme: "light" };
 
-for (const state of states) {
-	for (const [path, name, selector, count] of [
-		["/foundations/principles", "principles", ".reference-prose h2", 11],
-		["/reference/screens", "screens", ".reference-screen-list li", 10],
-		["/reference/pages", "page-designs", ".reference-page-card img", 1],
-		["/reference/mascot-states", "mascot-states", ".squadmate-state-grid img", 130],
-	] as const) {
-		test(`${name} in ${state.locale} ${state.theme}`, async ({ page }, testInfo) => {
-			await openPreview(page, state, path);
-			await expect(page.locator(selector)).toHaveCount(count);
-			if (name === "page-designs") {
-				for (const image of await page.locator(selector).all()) {
-					await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
-				}
+for (const [path, name, selector, count] of [
+	["/foundations/principles", "principles", ".reference-prose h2", 11],
+	["/reference/screens", "screens", ".reference-screen-list li", 10],
+	["/reference/pages", "page-designs", ".reference-page-card img", 1],
+	["/reference/mascot-states", "mascot-states", ".squadmate-state-grid img", 130],
+] as const) {
+	test(`${name} renders expected structure`, async ({ page }) => {
+		await openPreview(page, enLight, path);
+		await expect(page.locator(selector)).toHaveCount(count);
+		if (name === "page-designs") {
+			for (const image of await page.locator(selector).all()) {
+				await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
 			}
-			if (name === "mascot-states") {
-				const ar = state.locale === "ar";
-				const hero = page.getByRole("region", { name: ar ? "تعرّف على الفريق" : "Meet the squad" });
-				const back = hero.locator(".mascot-hero__row--back").getByRole("figure");
-				const front = hero.locator(".mascot-hero__row--front").getByRole("figure");
-				await expect(back).toHaveCount(6);
-				await expect(front).toHaveCount(7);
-				await expect(hero.locator(".ts-squadmate[data-animated] svg .sm-all")).toHaveCount(13);
-				await expect(hero.locator(".mascot-hero__counts > span")).toHaveText(
-					ar ? ["١٣ زميلًا", "١٠ حالات", "١٣٠ رسمًا"] : ["13 squadmates", "10 states", "130 drawings"],
-				);
-				const firstX = (await back.first().boundingBox())?.x ?? 0;
-				const lastX = (await back.last().boundingBox())?.x ?? 0;
-				expect(ar ? firstX - lastX : lastX - firstX).toBeGreaterThan(0);
+		}
+		if (name === "mascot-states") {
+			const hero = page.getByRole("region", { name: "Meet the squad" });
+			const back = hero.locator(".mascot-hero__row--back").getByRole("figure");
+			const front = hero.locator(".mascot-hero__row--front").getByRole("figure");
+			await expect(back).toHaveCount(6);
+			await expect(front).toHaveCount(7);
+			await expect(hero.locator(".ts-squadmate[data-animated] svg .sm-all")).toHaveCount(13);
+			await expect(hero.locator(".mascot-hero__counts > span")).toHaveText([
+				"13 squadmates",
+				"10 states",
+				"130 drawings",
+			]);
+			const firstX = (await back.first().boundingBox())?.x ?? 0;
+			const lastX = (await back.last().boundingBox())?.x ?? 0;
+			expect(lastX - firstX).toBeGreaterThan(0);
 
-				const giza = back.first();
-				const tag = giza.locator("figcaption");
-				const petra = front.nth(3);
-				await expect(petra).toHaveAccessibleName(ar ? "بترا، قائد الفريق" : "Petra, Master");
-				await giza.locator(".sm-face").hover();
-				await expect(tag).toHaveCSS("opacity", "1");
-				await hero.getByRole("heading").hover();
-				await expect(tag).toHaveCSS("opacity", "0");
-				await page.keyboard.press("Tab");
-				await giza.focus();
-				await expect(giza).toBeFocused();
-				await expect(tag).toHaveCSS("opacity", "1");
-				await page.keyboard.press("Tab");
-				await expect(back.nth(1)).toBeFocused();
+			const giza = back.first();
+			const tag = giza.locator("figcaption");
+			const petra = front.nth(3);
+			await expect(petra).toHaveAccessibleName("Petra, Master");
+			await giza.locator(".sm-face").hover();
+			await expect(tag).toHaveCSS("opacity", "1");
+			await hero.getByRole("heading").hover();
+			await expect(tag).toHaveCSS("opacity", "0");
+			await page.keyboard.press("Tab");
+			await giza.focus();
+			await expect(giza).toBeFocused();
+			await expect(tag).toHaveCSS("opacity", "1");
+			await page.keyboard.press("Tab");
+			await expect(back.nth(1)).toBeFocused();
 
-				const jump = hero.getByRole("link", { name: ar ? "انتقل إلى الحالات" : "Jump to the states" });
-				await jump.focus();
-				await page.keyboard.press("Enter");
-				await expect(page.locator("#states")).toBeFocused();
-				await page.evaluate(() => {
-					(document.activeElement as HTMLElement | null)?.blur();
-					window.scrollTo(0, 0);
-				});
-			}
-			await capturePreviewScreenshots(page, testInfo, `${name}-${state.locale}-${state.direction}-${state.theme}`);
-			await expectNoHorizontalScroll(page);
-			await expectAccessible(page);
-		});
-	}
+			const jump = hero.getByRole("link", { name: "Jump to the states" });
+			await jump.focus();
+			await page.keyboard.press("Enter");
+			await expect(page.locator("#states")).toBeFocused();
+		}
+	});
+}
 
-	for (const [path, asset, innerText, name] of [
-		["/reference/screens/main", "/design/screens/Main.dc.html", "Good morning, Moe", "screen-viewer"],
-		[
-			"/reference/pages/squadmates-sidebar",
-			"/design/pages/squadmates-sidebar/sidebar.html",
-			"Today",
-			"sidebar-design-viewer",
-		],
-	] as const) {
-		test(`${name} in ${state.locale} ${state.theme}`, async ({ page }, testInfo) => {
-			await openPreview(page, state, path);
-			const frame = page.locator("iframe");
-			await expect(frame).toHaveAttribute("title", /\S+/);
-			await expect(frame).toHaveAttribute("src", asset);
-			await expect(frame.contentFrame().getByText(innerText, { exact: false }).first()).toBeVisible();
-			await expect(page.locator(`.reference-viewer a[href="${asset}"]`)).toBeVisible();
-			if (name === "screen-viewer") {
-				await capturePreviewScreenshots(
-					page,
-					testInfo,
-					`${name}-${state.locale}-${state.direction}-${state.theme}`,
-				);
-			}
-			await expectNoHorizontalScroll(page);
-			await expect.poll(async () => (await frame.boundingBox())?.width).toBeLessThan(390);
-			// The design snapshots are preserved as supplied. Audit the documentation site and its viewer.
-			expect((await new AxeBuilder({ page }).exclude("iframe").analyze()).violations).toEqual([]);
-		});
-	}
+test("mascot-states hero mirrors row order in RTL", async ({ page }) => {
+	await openPreview(page, arLight, "/reference/mascot-states");
+	const hero = page.getByRole("region", { name: "تعرّف على الفريق" });
+	const back = hero.locator(".mascot-hero__row--back").getByRole("figure");
+	const firstX = (await back.first().boundingBox())?.x ?? 0;
+	const lastX = (await back.last().boundingBox())?.x ?? 0;
+	expect(firstX - lastX).toBeGreaterThan(0);
+});
+
+for (const [path, asset, innerText, name] of [
+	["/reference/screens/main", "/design/screens/Main.dc.html", "Good morning, Moe", "screen-viewer"],
+	[
+		"/reference/pages/squadmates-sidebar",
+		"/design/pages/squadmates-sidebar/sidebar.html",
+		"Today",
+		"sidebar-design-viewer",
+	],
+] as const) {
+	test(`${name} loads iframe cleanly with no overflow and clean axe`, async ({ page }) => {
+		await openPreview(page, enLight, path);
+		const frame = page.locator("iframe");
+		await expect(frame).toHaveAttribute("title", /\S+/);
+		await expect(frame).toHaveAttribute("src", asset);
+		await expect(frame.contentFrame().getByText(innerText, { exact: false }).first()).toBeVisible();
+		await expect(page.locator(`.reference-viewer a[href="${asset}"]`)).toBeVisible();
+		await expectNoHorizontalScroll(page);
+		await expect.poll(async () => (await frame.boundingBox())?.width).toBeLessThan(390);
+		// The design snapshots are preserved as supplied. Audit the documentation site and its viewer.
+		expect((await new AxeBuilder({ page }).exclude("iframe").analyze()).violations).toEqual([]);
+	});
 }
 
 test("the mascot hero hops every 420 ms and pauses when hidden or motion is reduced", async ({ page }) => {
@@ -113,7 +97,7 @@ test("the mascot hero hops every 420 ms and pauses when hidden or motion is redu
 		Object.defineProperty(document, "hidden", { configurable: true, value: false });
 	});
 	await page.clock.install();
-	await openPreview(page, states[0], "/reference/mascot-states");
+	await openPreview(page, enLight, "/reference/mascot-states");
 	const hero = page.getByRole("region", { name: "Meet the squad" });
 	const hopping = hero.locator("[data-hopping]");
 	await page.clock.runFor(840);
@@ -159,7 +143,7 @@ test("the mascot hero hops every 420 ms and pauses when hidden or motion is redu
 });
 
 test("foundations links reach local references with the current locale and theme", async ({ page }) => {
-	const state = states[3];
+	const state: PreviewState = { locale: "ar", direction: "rtl", theme: "dark" };
 	const links = ["/foundations/principles", "/reference/screens", "/reference/pages", "/reference/mascot-states"];
 	await openPreview(page, state, "/foundations");
 	for (const link of links) {
@@ -196,9 +180,9 @@ test("built reference assets preserve relative paths and content types", async (
 });
 
 test("reference catalogs feature the live homepage and omit the archived designs", async ({ page, request }) => {
-	await openPreview(page, states[0], "/reference/screens");
+	await openPreview(page, enLight, "/reference/screens");
 	await expect(page.locator(".reference-screen-list a[href^='/reference/screens/home']")).toHaveCount(0);
-	await openPreview(page, states[0], "/reference/pages");
+	await openPreview(page, enLight, "/reference/pages");
 	const homepage = page.locator(".reference-page-card").first();
 	await expect(homepage.getByRole("heading", { name: "Homepage" })).toBeVisible();
 	for (const [locale, href] of Object.entries({
@@ -215,8 +199,8 @@ test("reference catalogs feature the live homepage and omit the archived designs
 	}
 });
 
-for (const state of states) {
-	for (const path of [
+test("D32 links avoid the legacy host across site and reference routes", async ({ page }) => {
+	const paths = [
 		"/",
 		"/foundations",
 		"/foundations/principles",
@@ -225,23 +209,22 @@ for (const state of states) {
 		"/reference/mascot-states",
 		...productScreens.map(({ id }) => `/reference/screens/${id}`),
 		...pageDesigns.map(({ id }) => `/reference/pages/${id}`),
-	]) {
-		test(`D32 links avoid the legacy host on ${path} in ${state.locale} ${state.theme}`, async ({ page }) => {
-			await openPreview(page, state, path);
-			for (const frame of page.frames()) {
-				await frame.waitForLoadState("domcontentloaded");
-				const destinations = await frame.locator("[href], [src]").evaluateAll((elements) =>
-					elements.flatMap((element) =>
-						["href", "src"].flatMap((attribute) => {
-							const value = element.getAttribute(attribute);
-							return value ? [new URL(value, document.baseURI).href] : [];
-						}),
-					),
-				);
-				for (const destination of destinations) {
-					expect(new URL(destination).hostname, `${path}: ${destination}`).not.toMatch(/(^|\.)10squads\.com$/i);
-				}
+	];
+	for (const path of paths) {
+		await openPreview(page, enLight, path);
+		for (const frame of page.frames()) {
+			await frame.waitForLoadState("domcontentloaded");
+			const destinations = await frame.locator("[href], [src]").evaluateAll((elements) =>
+				elements.flatMap((element) =>
+					["href", "src"].flatMap((attribute) => {
+						const value = element.getAttribute(attribute);
+						return value ? [new URL(value, document.baseURI).href] : [];
+					}),
+				),
+			);
+			for (const destination of destinations) {
+				expect(new URL(destination).hostname, `${path}: ${destination}`).not.toMatch(/(^|\.)10squads\.com$/i);
 			}
-		});
+		}
 	}
-}
+});

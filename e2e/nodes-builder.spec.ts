@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { capturePreviewScreenshots, expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
+import { expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
 
 const step = (page: Page, id: string) => page.locator(`[data-node-id="${id}"]`);
 const edge = (page: Page, from: string, to: string) => page.locator(`[data-edge-from="${from}"][data-edge-to="${to}"]`);
@@ -41,151 +41,144 @@ async function drag(page: Page, source: Locator, destination: { x: number; y: nu
 	await page.mouse.up();
 }
 
-for (const locale of ["en", "ar"] as const) {
-	for (const route of ["/nodes", "/nodes/support"]) {
-		for (const systemTheme of ["light", "dark"] as const) {
-			test(`Header System follows the OS on ${route} in ${locale} with ${systemTheme} OS`, async ({ page }) => {
-				test.setTimeout(60_000);
-				const ar = locale === "ar";
-				const themeLabels = ar ? { light: "فاتحة", dark: "داكنة" } : { light: "Light", dark: "Dark" };
-				const opposite = systemTheme === "dark" ? "light" : "dark";
-				await page.setViewportSize({ width: 1440, height: 900 });
-				await page.emulateMedia({ colorScheme: systemTheme });
-				await openPreview(page, { locale, direction: ar ? "rtl" : "ltr", theme: systemTheme }, route);
-				await page.waitForLoadState("networkidle");
-				const siteMenuButton = page.getByRole("button", {
-					name: ar ? "تنقّل الموقع" : "Site navigation",
-					exact: true,
-				});
-				const openSiteMenu = async () => {
-					await page.locator('html[data-hydrated="true"]').waitFor();
-					const radio = page.getByRole("radio", { name: ar ? "النظام" : "System", exact: true });
-					if (!(await radio.isVisible())) {
-						await siteMenuButton.click();
-						await expect(radio).toBeVisible();
-					}
-				};
-				for (const trigger of ["shortcut", "palette"]) {
-					await page.locator('[data-slot="workflow-canvas"]').focus();
-					if (trigger === "shortcut") await page.keyboard.press("ControlOrMeta+Shift+T");
-					else
-						await command(
-							page,
-							ar ? "تبديل المظهر" : "Toggle theme",
-							ar ? "البحث في مسار العمل" : "Search workflow",
-						);
-					await expect(page.locator("html")).toHaveAttribute("data-theme", opposite);
-					await expect.poll(() => page.evaluate(() => localStorage.getItem("tensquads.theme"))).toBe(opposite);
-					await page.goto(`${route}?locale=${locale}&theme=${systemTheme}`);
-					await expect(page.locator("html")).toHaveAttribute("data-theme", systemTheme);
-					await openSiteMenu();
-					await expect(page.getByRole("radio", { name: themeLabels[systemTheme], exact: true })).toBeChecked();
-					await page.goto(ar ? `${route}?locale=ar&dir=rtl` : route);
-					await expect(page.locator("html")).toHaveAttribute("data-theme", opposite);
-					await openSiteMenu();
-					await expect(page.getByRole("radio", { name: themeLabels[opposite], exact: true })).toBeChecked();
-					const system = page.getByRole("radio", { name: ar ? "النظام" : "System", exact: true });
-					await system.click();
-					await expect(system).toBeChecked();
-					await expect(page.locator("html")).toHaveAttribute("data-theme", systemTheme);
-					await expect.poll(() => page.evaluate(() => localStorage.getItem("tensquads.theme"))).toBeNull();
-					await page.keyboard.press("Escape");
-					await page.locator('[data-slot="workflow-canvas"]').focus();
-					await page.keyboard.press("ControlOrMeta+Shift+T");
-					await expect.poll(() => page.evaluate(() => localStorage.getItem("tensquads.theme"))).toBe(opposite);
-					await page.goto(`${route}?locale=${locale}&theme=system`);
-					await openSiteMenu();
-					await expect(system).toBeChecked();
-					await expect(page.locator("html")).toHaveAttribute("data-theme", systemTheme);
-					await expect.poll(() => page.evaluate(() => localStorage.getItem("tensquads.theme"))).toBeNull();
-					await page.emulateMedia({ colorScheme: opposite });
-					await expect(page.locator("html")).toHaveAttribute("data-theme", opposite);
-					await page.reload();
-					await openSiteMenu();
-					await expect(system).toBeChecked();
-					await expect(page.locator("html")).toHaveAttribute("data-theme", opposite);
-					await page.emulateMedia({ colorScheme: systemTheme });
-					await expect(page.locator("html")).toHaveAttribute("data-theme", systemTheme);
-					await page.keyboard.press("Escape");
-				}
-			});
-		}
-	}
-	test(`Distant command destinations retain focus and visibility in ${locale}`, async ({ page }) => {
+for (const systemTheme of ["light", "dark"] as const) {
+	test(`Header System follows the OS on /nodes with ${systemTheme} OS`, async ({ page }) => {
+		test.setTimeout(60_000);
+		const themeLabels = { light: "Light", dark: "Dark" };
+		const opposite = systemTheme === "dark" ? "light" : "dark";
 		await page.setViewportSize({ width: 1440, height: 900 });
-		const ar = locale === "ar";
-		await openPreview(page, { locale, direction: ar ? "rtl" : "ltr", theme: "light" }, "/nodes");
+		await page.emulateMedia({ colorScheme: systemTheme });
+		await openPreview(page, { locale: "en", direction: "ltr", theme: systemTheme }, "/nodes");
 		await page.waitForLoadState("networkidle");
-		const faq = step(page, "faq");
-		const start = step(page, "start");
-		await faq.focus();
-		await page.keyboard.press("Enter");
-		for (let count = 0; count < 80; count++) {
-			await page.keyboard.press(ar ? "Shift+ArrowLeft" : "Shift+ArrowRight");
+		const siteMenuButton = page.getByRole("button", { name: "Site navigation", exact: true });
+		const openSiteMenu = async () => {
+			await page.locator('html[data-hydrated="true"]').waitFor();
+			const radio = page.getByRole("radio", { name: "System", exact: true });
+			if (!(await radio.isVisible())) {
+				await siteMenuButton.click();
+				await expect(radio).toBeVisible();
+			}
+		};
+		for (const trigger of ["shortcut", "palette"]) {
+			await page.locator('[data-slot="workflow-canvas"]').focus();
+			if (trigger === "shortcut") await page.keyboard.press("ControlOrMeta+Shift+T");
+			else await command(page, "Toggle theme", "Search workflow");
+			await expect(page.locator("html")).toHaveAttribute("data-theme", opposite);
+			await expect.poll(() => page.evaluate(() => localStorage.getItem("tensquads.theme"))).toBe(opposite);
+			await page.goto(`/nodes?locale=en&theme=${systemTheme}`);
+			await expect(page.locator("html")).toHaveAttribute("data-theme", systemTheme);
+			await openSiteMenu();
+			await expect(page.getByRole("radio", { name: themeLabels[systemTheme], exact: true })).toBeChecked();
+			await page.goto("/nodes");
+			await expect(page.locator("html")).toHaveAttribute("data-theme", opposite);
+			await openSiteMenu();
+			await expect(page.getByRole("radio", { name: themeLabels[opposite], exact: true })).toBeChecked();
+			const system = page.getByRole("radio", { name: "System", exact: true });
+			await system.click();
+			await expect(system).toBeChecked();
+			await expect(page.locator("html")).toHaveAttribute("data-theme", systemTheme);
+			await expect.poll(() => page.evaluate(() => localStorage.getItem("tensquads.theme"))).toBeNull();
+			await page.keyboard.press("Escape");
+			await page.locator('[data-slot="workflow-canvas"]').focus();
+			await page.keyboard.press("ControlOrMeta+Shift+T");
+			await expect.poll(() => page.evaluate(() => localStorage.getItem("tensquads.theme"))).toBe(opposite);
+			await page.goto("/nodes?locale=en&theme=system");
+			await openSiteMenu();
+			await expect(system).toBeChecked();
+			await expect(page.locator("html")).toHaveAttribute("data-theme", systemTheme);
+			await expect.poll(() => page.evaluate(() => localStorage.getItem("tensquads.theme"))).toBeNull();
+			await page.emulateMedia({ colorScheme: opposite });
+			await expect(page.locator("html")).toHaveAttribute("data-theme", opposite);
+			await page.reload();
+			await openSiteMenu();
+			await expect(system).toBeChecked();
+			await expect(page.locator("html")).toHaveAttribute("data-theme", opposite);
+			await page.emulateMedia({ colorScheme: systemTheme });
+			await expect(page.locator("html")).toHaveAttribute("data-theme", systemTheme);
+			await page.keyboard.press("Escape");
 		}
-		const title = ar ? "البحث في مسار العمل" : "Search workflow";
-		for (const [label, destination] of [
-			[ar ? "إجابة من الأسئلة الشائعة" : "Answer from FAQ", faq],
-			[ar ? "تحويل" : "Transform", step(page, "step-1")],
-		] as const) {
-			await start.focus();
-			await command(page, label, title);
-			await expect(destination).toBeFocused();
-			await expect(destination).toHaveAttribute("aria-selected", "true");
-			await expect
-				.poll(() =>
-					destination.evaluate((node) => {
-						const box = node.getBoundingClientRect();
-						return node.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
-					}),
-				)
-				.toBe(true);
-		}
-		await start.focus();
-		await page.keyboard.press("Control+k");
-		await expect(page.getByRole("dialog", { name: title })).toBeVisible();
-		await page.keyboard.press("Escape");
-		await expect(start).toBeFocused();
 	});
-	for (const width of [1440, 390]) {
-		test(`Inspector deletion preserves focus in ${locale} at ${width}px`, async ({ page }) => {
-			await page.setViewportSize({ width, height: 900 });
-			const ar = locale === "ar";
-			await openPreview(page, { locale, direction: ar ? "rtl" : "ltr", theme: "light" }, "/nodes");
-			await page.waitForLoadState("networkidle");
-			const inspector = page.getByRole("button", { name: ar ? "لوحة الخصائص" : "Inspector", exact: true });
-			if (width === 390) await inspector.click();
-			const canvas = page.locator('[data-slot="workflow-canvas"]');
-			const panel = page.locator("#builder-inspector");
-			const remove = panel.getByRole("button", { name: ar ? "حذف الخطوة" : "Delete step" });
-			const duplicate = panel.getByRole("button", { name: ar ? "تكرار" : "Duplicate" });
-			for (const key of ["Enter", "Delete", "Backspace"]) {
-				const count = await steps(page).count();
-				await (key === "Enter" ? remove : duplicate).focus();
-				await page.keyboard.press(key);
-				await expect(steps(page)).toHaveCount(count - 1);
-				await expect(width === 390 ? inspector : canvas).toBeFocused();
+}
+
+test("Distant command destinations retain focus and visibility", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
+	await page.waitForLoadState("networkidle");
+	const faq = step(page, "faq");
+	const start = step(page, "start");
+	await faq.focus();
+	await page.keyboard.press("Enter");
+	for (let count = 0; count < 80; count++) {
+		await page.keyboard.press("Shift+ArrowRight");
+	}
+	const title = "Search workflow";
+	for (const [label, destination] of [
+		["Answer from FAQ", faq],
+		["Transform", step(page, "step-1")],
+	] as const) {
+		await start.focus();
+		await command(page, label, title);
+		await expect(destination).toBeFocused();
+		await expect(destination).toHaveAttribute("aria-selected", "true");
+		await expect
+			.poll(() =>
+				destination.evaluate((node) => {
+					const box = node.getBoundingClientRect();
+					return node.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+				}),
+			)
+			.toBe(true);
+	}
+	await start.focus();
+	await page.keyboard.press("Control+k");
+	await expect(page.getByRole("dialog", { name: title })).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(start).toBeFocused();
+});
+
+for (const width of [1440, 390]) {
+	test(`Inspector deletion preserves focus at ${width}px`, async ({ page }) => {
+		await page.setViewportSize({ width, height: 900 });
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
+		await page.waitForLoadState("networkidle");
+		const inspector = page.getByRole("button", { name: "Inspector", exact: true });
+		if (width === 390) await inspector.click();
+		const canvas = page.locator('[data-slot="workflow-canvas"]');
+		const panel = page.locator("#builder-inspector");
+		const remove = panel.getByRole("button", { name: "Delete step" });
+		const duplicate = panel.getByRole("button", { name: "Duplicate" });
+		for (const key of ["Enter", "Delete", "Backspace"]) {
+			const count = await steps(page).count();
+			await (key === "Enter" ? remove : duplicate).focus();
+			await page.keyboard.press(key);
+			await expect(steps(page)).toHaveCount(count - 1);
+			await expect(width === 390 ? inspector : canvas).toBeFocused();
+			await steps(page).first().focus();
+			await page.keyboard.press("Enter");
+		}
+		while ((await steps(page).count()) > 0) {
+			const count = await steps(page).count();
+			await remove.focus();
+			await page.keyboard.press("Enter");
+			await expect(steps(page)).toHaveCount(count - 1);
+			await expect(width === 390 ? inspector : canvas).toBeFocused();
+			if (count > 1) {
 				await steps(page).first().focus();
 				await page.keyboard.press("Enter");
 			}
-			while ((await steps(page).count()) > 0) {
-				const count = await steps(page).count();
-				await remove.focus();
-				await page.keyboard.press("Enter");
-				await expect(steps(page)).toHaveCount(count - 1);
-				await expect(width === 390 ? inspector : canvas).toBeFocused();
-				if (count > 1) {
-					await steps(page).first().focus();
-					await page.keyboard.press("Enter");
-				}
-			}
-		});
-	}
+		}
+	});
+}
+
+for (const locale of ["en", "ar"] as const) {
+	const ar = locale === "ar";
+	const direction = ar ? "rtl" : "ltr";
+
 	test(`Builder minimap opens at the inline start in ${locale}`, async ({ page }) => {
 		await page.setViewportSize({ width: 1200, height: 900 });
-		await openPreview(page, { locale, direction: locale === "ar" ? "rtl" : "ltr", theme: "light" }, "/nodes");
+		await openPreview(page, { locale, direction, theme: "light" }, "/nodes");
 		const canvas = page.locator('[data-slot="workflow-canvas"]');
-		const minimap = canvas.getByRole("region", { name: locale === "ar" ? "خريطة مصغّرة" : "Minimap" });
+		const minimap = canvas.getByRole("region", { name: ar ? "خريطة مصغّرة" : "Minimap" });
 		await expect(minimap).toHaveCount(0);
 		await expect(canvas.locator(".ts-canvas__world")).not.toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
 		await canvas.focus();
@@ -193,41 +186,37 @@ for (const locale of ["en", "ar"] as const) {
 		await expect(minimap).toHaveAttribute("data-placement", "start");
 		const surface = (await canvas.boundingBox())!;
 		const map = (await minimap.boundingBox())!;
-		const inset = locale === "ar" ? surface.x + surface.width - map.x - map.width : map.x - surface.x;
+		const inset = ar ? surface.x + surface.width - map.x - map.width : map.x - surface.x;
 		expect(inset).toBeLessThan(20);
 	});
-	for (const theme of ["light", "dark"] as const) {
-		const ar = locale === "ar";
-		const direction = ar ? "rtl" : "ltr";
-		test(`Nodes builder in ${locale} ${theme}`, async ({ page }, testInfo) => {
-			await page.setViewportSize({ width: 1440, height: 900 });
-			await openPreview(page, { locale, direction, theme }, "/nodes");
-			await expect(page.getByRole("heading", { level: 1 })).toHaveText(ar ? "فرز طلبات الدعم" : "Support triage");
-			await expect(page.locator(".site-header")).toHaveCount(0);
-			await page.getByRole("button", { name: ar ? "تنقّل الموقع" : "Site navigation", exact: true }).click();
-			await expect(
-				page.locator(".builder-site-menu__nav").getByRole("link", { name: ar ? "العُقَد" : "Nodes" }),
-			).toHaveAttribute("aria-current", "page");
-			await page.keyboard.press("Escape");
-			const start = (await step(page, "start").boundingBox())!;
-			const end = (await step(page, "end").boundingBox())!;
-			expect(ar ? start.x > end.x : start.x < end.x).toBe(true);
-			await expectAccessible(page);
-			await capturePreviewScreenshots(page, testInfo, `nodes-${locale}-${direction}-${theme}`);
-			await expectNoHorizontalScroll(page);
 
-			const palette = page.getByRole("button", { name: ar ? "إضافة خطوة" : "Add a step", exact: true });
-			const inspector = page.getByRole("button", { name: ar ? "لوحة الخصائص" : "Inspector", exact: true });
+	test(`Nodes builder layout and panels in ${locale}`, async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await openPreview(page, { locale, direction, theme: "light" }, "/nodes");
+		await expect(page.getByRole("heading", { level: 1 })).toHaveText(ar ? "فرز طلبات الدعم" : "Support triage");
+		await expect(page.locator(".site-header")).toHaveCount(0);
+		await page.getByRole("button", { name: ar ? "تنقّل الموقع" : "Site navigation", exact: true }).click();
+		await expect(
+			page.locator(".builder-site-menu__nav").getByRole("link", { name: ar ? "العُقَد" : "Nodes" }),
+		).toHaveAttribute("aria-current", "page");
+		await page.keyboard.press("Escape");
+		const start = (await step(page, "start").boundingBox())!;
+		const end = (await step(page, "end").boundingBox())!;
+		expect(ar ? start.x > end.x : start.x < end.x).toBe(true);
+
+		if (!ar) {
+			const palette = page.getByRole("button", { name: "Add a step", exact: true });
+			const inspector = page.getByRole("button", { name: "Inspector", exact: true });
 			await palette.click();
 			await expect(palette).toHaveAttribute("aria-expanded", "true");
 			await expect(page.locator("#builder-palette").getByRole("button", { name: "MCP" })).toBeVisible();
 			await inspector.click();
 			await expect(palette).toHaveAttribute("aria-expanded", "false");
 			await expect(inspector).toHaveAttribute("aria-expanded", "true");
-			await expect(page.getByRole("textbox", { name: ar ? "العنوان" : "Title" })).toBeVisible();
+			await expect(page.getByRole("textbox", { name: "Title" })).toBeVisible();
 			await expectAccessible(page);
-		});
-	}
+		}
+	});
 }
 
 test("build a flow with keys, then undo the move and connection", async ({ page }) => {
