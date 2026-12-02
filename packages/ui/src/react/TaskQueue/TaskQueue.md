@@ -14,13 +14,14 @@
 | `emptyTitle` | `string` | Heading shown when there are no tasks. |
 | `emptyDescription` | `string` | Description shown when there are no tasks. |
 
-The queue uses an `@ui-sdk/core` primitive for task transitions, host acceptance, keyboard and drag reorder, and finished-list expansion. While approval is pending, the root is busy and controls are disabled. Acceptance commits the exact proposed array; veto or rejection leaves tasks unchanged.
+The queue uses an `@ui-sdk/core` primitive for task transitions, host acceptance, keyboard and drag reorder, and finished-list expansion. While approval is pending, the root is busy and controls stay focusable with `aria-disabled` and reject activation. Acceptance commits the exact proposed array; veto or rejection leaves tasks unchanged.
 
 ## Keyboard and accessibility
 
 - Each running task uses `@ui-sdk/react/progress` with the task title as its accessible name.
 - Every Pause, Resume, Cancel and Retry button names its task so assistive technology and the UI SDK agent bridge can identify each control.
 - Queued rows include a focusable grip button. Press `ArrowUp`, `ArrowDown`, `Home`, or `End` on the grip button to reorder without dragging; focus stays on the moved task's grip button.
+- Focus stays on controls during approval. If an action removes the focused control, focus moves to a control for the same task, another queue control, or the root.
 - A polite `role="status"` live region announces reorders and task actions.
 
 ## Motion

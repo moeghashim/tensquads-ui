@@ -158,7 +158,7 @@ describe("TaskQueue", () => {
 							];
 				expect(emitted).toEqual(expected);
 				expect(screen.getByRole("region")).toHaveAttribute("aria-busy", "true");
-				for (const button of screen.getAllByRole("button")) expect(button).toBeDisabled();
+				for (const button of screen.getAllByRole("button")) expect(button).toHaveAttribute("aria-disabled", "true");
 				rerender(queue(1));
 				expect(screen.getByRole("region")).toHaveAttribute("aria-busy", "true");
 				await act(async () => {
@@ -179,7 +179,8 @@ describe("TaskQueue", () => {
 					else expect(screen.getByText(task.title).closest("li")).toHaveAttribute("data-state", task.state);
 				}
 				expect(handler).toHaveBeenCalledOnce();
-				for (const button of screen.getAllByRole("button")) expect(button).not.toBeDisabled();
+				for (const button of screen.getAllByRole("button"))
+					expect(button).not.toHaveAttribute("aria-disabled", "true");
 			},
 		);
 	});
@@ -301,7 +302,8 @@ describe("TaskQueue", () => {
 				});
 				expect(onAction).toHaveBeenCalledOnce();
 				expect(screen.getByRole("region")).not.toHaveAttribute("aria-busy", "true");
-				for (const button of screen.getAllByRole("button")) expect(button).not.toBeDisabled();
+				for (const button of screen.getAllByRole("button"))
+					expect(button).not.toHaveAttribute("aria-disabled", "true");
 				expect(snapshot(container)).toEqual(before);
 				expect(screen.getByRole("status")).toBeEmptyDOMElement();
 			},
@@ -318,7 +320,7 @@ describe("TaskQueue", () => {
 			const before = snapshot(container);
 			trigger();
 			expect(screen.getByRole("region")).toHaveAttribute("aria-busy", "true");
-			for (const button of screen.getAllByRole("button")) expect(button).toBeDisabled();
+			for (const button of screen.getAllByRole("button")) expect(button).toHaveAttribute("aria-disabled", "true");
 			fireEvent.keyDown(screen.getByRole("button", { name: /Reorder Prepare Aramex/ }), { key: "ArrowUp" });
 			const rows = container.querySelectorAll('[data-slot="task-queue-queued-item"]');
 			const dataTransfer = { effectAllowed: "", dropEffect: "", setData: vi.fn(), getData: () => "t4" };
@@ -370,6 +372,102 @@ describe("TaskQueue", () => {
 		expect(nextTasks.find((t: TaskQueueItem) => t.id === "t2")?.state).toBe("canceled");
 		expect(nextTasks.find((t: TaskQueueItem) => t.id === "t3")?.state).toBe("running");
 		expect(nextTasks.filter((t: TaskQueueItem) => t.state === "running")).toHaveLength(2);
+	});
+
+	describe.each(["React", "OpenUI"] as const)("%s keyboard focus during approval", (surface) => {
+		it.each(["accept", "veto", "reject"] as const)(
+			"keeps the grip focused and can move again after %s",
+			async (outcome) => {
+				let settle!: () => void;
+				const handler = vi.fn(
+					(_value: TaskQueueItem[] | Parameters<ActionHandler>[0]) =>
+						new Promise<boolean>((resolve, reject) => {
+							settle = () =>
+								outcome === "reject" ? reject(new Error("Host refused")) : resolve(outcome === "accept");
+						}),
+				);
+				const { container } = render(
+					surface === "React" ? (
+						<TaskQueue defaultTasks={sampleTasks} onTasksChange={handler} />
+					) : (
+						<TensquadsRenderer stream={`root = TaskQueue(${JSON.stringify(sampleTasks)})`} onAction={handler} />
+					),
+				);
+				const grip = screen.getByRole("button", { name: /Reorder Draft return policy replies/ });
+				grip.focus();
+				fireEvent.keyDown(grip, { key: "ArrowUp" });
+				expect(grip).toHaveFocus();
+				expect(grip).not.toBeDisabled();
+				expect(grip).toHaveAttribute("aria-disabled", "true");
+				fireEvent.keyDown(grip, { key: "ArrowUp" });
+				expect(handler).toHaveBeenCalledOnce();
+				await act(async () => {
+					settle();
+				});
+				expect(grip).toHaveFocus();
+				expect(grip).not.toHaveAttribute("aria-disabled", "true");
+				fireEvent.keyDown(grip, { key: "ArrowUp" });
+				expect(handler).toHaveBeenCalledTimes(2);
+				expect(grip).toHaveFocus();
+				await act(async () => {
+					settle();
+				});
+				expect(
+					Array.from(container.querySelectorAll(".ts-task-queue__qrow-title"), (item) => item.textContent),
+				).toEqual(
+					outcome === "accept"
+						? ["Draft return policy replies", "Generate studio product photos", "Prepare Aramex manifest"]
+						: ["Generate studio product photos", "Prepare Aramex manifest", "Draft return policy replies"],
+				);
+			},
+		);
+	});
+
+	it.each(["pause", "resume", "cancel", "retry"] as const)(
+		"preserves a focus destination after asynchronous %s",
+		async (action) => {
+			let approve!: (accepted: boolean) => void;
+			const onTasksChange = () =>
+				new Promise<boolean>((resolve) => {
+					approve = resolve;
+				});
+			const tasks =
+				action === "resume"
+					? sampleTasks.map((task) => (task.id === "t1" ? { ...task, state: "paused" as const } : task))
+					: sampleTasks;
+			render(<TaskQueue defaultTasks={tasks} onTasksChange={onTasksChange} finishedLimit={20} />);
+			const button = screen.getByRole("button", {
+				name:
+					action === "retry"
+						? "Retry: Export ZATCA VAT summary"
+						: `${action[0]!.toUpperCase()}${action.slice(1)}: Reconcile Mada settlements`,
+			});
+			button.focus();
+			fireEvent.click(button);
+			expect(button).toHaveFocus();
+			expect(button).not.toBeDisabled();
+			expect(button).toHaveAttribute("aria-disabled", "true");
+			await act(async () => {
+				approve(true);
+				await new Promise((resolve) => setTimeout(resolve, 0));
+			});
+			if (action === "cancel")
+				expect(screen.getByRole("button", { name: "Retry: Reconcile Mada settlements" })).toHaveFocus();
+			else if (action === "retry")
+				expect(screen.getByRole("button", { name: /Reorder Export ZATCA VAT summary/ })).toHaveFocus();
+			else expect(button).toHaveFocus();
+		},
+	);
+
+	it("recovers focus when finished expansion removes its button", async () => {
+		render(<TaskQueue defaultTasks={sampleTasks} />);
+		const button = screen.getByRole("button", { name: "Show 1 more" });
+		button.focus();
+		await act(async () => {
+			fireEvent.click(button);
+			await new Promise((resolve) => setTimeout(resolve, 0));
+		});
+		expect(screen.getByRole("button", { name: "Pause: Reconcile Mada settlements" })).toHaveFocus();
 	});
 
 	it("reorders queued tasks by keyboard (ArrowUp, ArrowDown, Home, End) and preserves focus", () => {

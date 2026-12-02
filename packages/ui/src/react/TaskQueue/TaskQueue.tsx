@@ -53,7 +53,17 @@ const {
 	Root,
 	QueuedItem: Row,
 	Grip,
-} = createParts(taskQueue, { root: "section", "queued-item": "li", grip: "button" });
+	RunningItem,
+	FinishedItem,
+	Expansion,
+} = createParts(taskQueue, {
+	root: "section",
+	"queued-item": "li",
+	grip: "button",
+	"running-item": "li",
+	"finished-item": "li",
+	expansion: "div",
+});
 
 export function TaskQueue({
 	tasks,
@@ -217,10 +227,10 @@ function TaskQueueContent({
 										? `${copy.resume}: ${item.title}`
 										: `${copy.pause}: ${item.title}`;
 									return (
-										<li
+										<RunningItem
 											key={item.id}
 											className="ts-task-queue__running"
-											data-slot="task-queue-running-item"
+											id={item.id}
 											data-state={item.state}
 										>
 											<div className="ts-task-queue__running-top">
@@ -240,9 +250,11 @@ function TaskQueueContent({
 													{paused && <Badge tone="default">{copy.pausedTag}</Badge>}
 													<Button
 														disabled={state.pending}
+														focusableWhenDisabled
 														variant="ghost"
 														size="sm"
 														iconOnly
+														data-task-id={item.id}
 														aria-label={toggleLabel}
 														onClick={() => state.act(paused ? "resume" : "pause", item.id)}
 													>
@@ -280,9 +292,11 @@ function TaskQueueContent({
 													</Button>
 													<Button
 														disabled={state.pending}
+														focusableWhenDisabled
 														variant="ghost"
 														size="sm"
 														iconOnly
+														data-task-id={item.id}
 														aria-label={`${copy.cancel}: ${item.title}`}
 														onClick={() => state.act("cancel", item.id)}
 													>
@@ -312,7 +326,7 @@ function TaskQueueContent({
 												</ProgressTrack>
 												<ProgressValue className="ts-task-queue__pct" />
 											</Progress>
-										</li>
+										</RunningItem>
 									);
 								})}
 							</ul>
@@ -367,10 +381,10 @@ function TaskQueueContent({
 							</div>
 							<ul className="ts-task-queue__finished-list">
 								{visibleFinished.map((item) => (
-									<li
+									<FinishedItem
 										key={item.id}
 										className="ts-task-queue__done"
-										data-slot="task-queue-finished-item"
+										id={item.id}
 										data-state={item.state}
 									>
 										{item.state === "done" ? (
@@ -412,8 +426,10 @@ function TaskQueueContent({
 												</Badge>
 												<Button
 													disabled={state.pending}
+													focusableWhenDisabled
 													variant="soft"
 													size="sm"
+													data-task-id={item.id}
 													aria-label={`${copy.retry}: ${item.title}`}
 													onClick={() => state.act("retry", item.id)}
 												>
@@ -435,19 +451,22 @@ function TaskQueueContent({
 												</Button>
 											</div>
 										)}
-									</li>
+									</FinishedItem>
 								))}
 							</ul>
 							{hiddenFinishedCount > 0 && (
 								<div className="ts-task-queue__more">
-									<Button
-										disabled={state.pending}
-										variant="ghost"
-										size="sm"
-										onClick={() => state.showFinished()}
-									>
-										{copy.showMore(hiddenFinishedCount)}
-									</Button>
+									<Expansion id="finished-expansion">
+										<Button
+											disabled={state.pending}
+											focusableWhenDisabled
+											variant="ghost"
+											size="sm"
+											onClick={() => state.showFinished()}
+										>
+											{copy.showMore(hiddenFinishedCount)}
+										</Button>
+									</Expansion>
 								</div>
 							)}
 						</div>

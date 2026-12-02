@@ -1,4 +1,4 @@
-import { createChange, definePrimitive } from "@ui-sdk/core";
+import { createChange, createFocusRecovery, definePrimitive } from "@ui-sdk/core";
 import type { Locale } from "../../schemas/index.js";
 import type { TaskQueueAction, TaskQueueItem, TaskQueueProps, TaskQueueState } from "./TaskQueue.js";
 
@@ -100,6 +100,19 @@ export const taskQueue = definePrimitive({
 	sync: (options) => (options.tasks !== undefined ? { tasks: options.tasks } : {}),
 	api: (context) => {
 		const change = createChange(context);
+		const recovery = createFocusRecovery<{ id: string }>({
+			fallback: (lost) => {
+				const root = context.element("root");
+				if (!root) return;
+				return (
+					Array.from(root.querySelectorAll<HTMLButtonElement>("button[data-task-id]")).find(
+						(button) => button.dataset.taskId === lost.props.id,
+					) ??
+					root.querySelector<HTMLButtonElement>("button") ??
+					root
+				);
+			},
+		});
 		let lastConcurrency = context.options().concurrency;
 		context.onOptions((options) => {
 			if (options.concurrency === lastConcurrency) return;
@@ -170,6 +183,7 @@ export const taskQueue = definePrimitive({
 			);
 		};
 		return {
+			recovery,
 			act,
 			showFinished: () => !context.store.get().pending && change("showAllFinished", true, { reason: "press" }),
 			drag: (draggedId: string | null, dropTargetId: string | null = null) =>
@@ -178,14 +192,26 @@ export const taskQueue = definePrimitive({
 	},
 	slots: (slot) => ({
 		root: slot({
-			attrs: (state) => ({ "aria-busy": state.pending ? "true" : undefined }),
+			attrs: (state) => ({ "aria-busy": state.pending ? "true" : undefined, tabindex: "-1" }),
 			state: (state, { api }) => ({ ...state, act: api.act, showFinished: api.showFinished }),
+		}),
+		"running-item": slot<{ id: string }>({
+			props: { id: "string" },
+			bind: (el, part) => part.api.recovery.bind(el, part),
+		}),
+		"finished-item": slot<{ id: string }>({
+			props: { id: "string" },
+			bind: (el, part) => part.api.recovery.bind(el, part),
+		}),
+		expansion: slot<{ id: string }>({
+			props: { id: "string" },
+			bind: (el, part) => part.api.recovery.bind(el, part),
 		}),
 		grip: slot<{ taskId: string }>({
 			props: { taskId: "string" },
 			attrs: (state, { props }) => ({
 				type: "button",
-				disabled: state.pending ? "" : undefined,
+				"aria-disabled": state.pending ? "true" : undefined,
 				"data-task-grip": "",
 				"data-task-id": props.taskId,
 			}),
@@ -213,6 +239,7 @@ export const taskQueue = definePrimitive({
 		}),
 		"queued-item": slot<{ id: string }>({
 			props: { id: "string" },
+			bind: (el, part) => part.api.recovery.bind(el, part),
 			attrs: (state, { props }) => ({
 				draggable: state.pending ? "false" : "true",
 				"data-dragging": state.draggedId === props.id ? "" : undefined,
