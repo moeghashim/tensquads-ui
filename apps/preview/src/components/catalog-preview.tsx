@@ -7,6 +7,7 @@ import {
 	BarChart,
 	Bars,
 	BranchSwitcher,
+	BulkGeneration,
 	Button,
 	Canvas,
 	Card,
@@ -115,7 +116,7 @@ export function CatalogPreview({
 				className="component-card__specimen"
 				ref={specimen}
 				style={
-					name === "LiveRuns" || name === "TaskQueue" || name === "GenerationQueue"
+					name === "LiveRuns" || name === "TaskQueue" || name === "GenerationQueue" || name === "BulkGeneration"
 						? { inlineSize: "26rem", maxInlineSize: "26rem" }
 						: undefined
 				}
@@ -624,6 +625,28 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 							prompt: locale === "ar" ? "تعليق صوتي عربي للمنتج" : "Product intro voiceover",
 							status: "done",
 							seconds: 14,
+						},
+					]}
+				/>
+			);
+		case "BulkGeneration":
+			return (
+				<BulkGeneration
+					locale={locale}
+					title={locale === "ar" ? "أوصاف المنتجات" : "Product descriptions"}
+					instruction={locale === "ar" ? "جملتان لكل منتج بأسلوب واضح." : "Two plain sentences per product."}
+					costPerRow={0.22}
+					agent="rio"
+					rows={[
+						{
+							id: "sku-1042",
+							name: locale === "ar" ? "إبريق ترشيح خزفي" : "Ceramic pour-over kettle",
+							status: "done",
+						},
+						{
+							id: "sku-1048",
+							name: locale === "ar" ? "مفرش طاولة كتان" : "Linen table runner",
+							status: "running",
 						},
 					]}
 				/>
