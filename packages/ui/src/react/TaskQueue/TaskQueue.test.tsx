@@ -5,6 +5,7 @@ import { createAgent } from "@ui-sdk/react/agent";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ActionHandler } from "../../openui/action-handler.js";
 import { TensquadsRenderer } from "../../openui/TensquadsRenderer.js";
+import { ChatReply } from "../ChatReply/ChatReply.js";
 import { TaskQueue, type TaskQueueItem } from "./TaskQueue.js";
 import { taskQueue } from "./task-queue.js";
 
@@ -709,4 +710,44 @@ describe("TaskQueue", () => {
 			}),
 		).toBeInTheDocument();
 	});
+
+	it.each(["streaming", "locked"] as const)(
+		"disables actions with aria-disabled and blocks dispatch when %s",
+		(mode) => {
+			const onAction = vi.fn();
+			const stream = `root = TaskQueue(${JSON.stringify(sampleTasks)})`;
+			const { container } = render(
+				mode === "streaming" ? (
+					<TensquadsRenderer stream={stream} isStreaming onAction={onAction} />
+				) : (
+					<ChatReply reply={`\`\`\`openui\n${stream}\n\`\`\``} locked onAction={onAction} />
+				),
+			);
+
+			const pauseButton = screen.getByRole("button", { name: "Pause: Reconcile Mada settlements" });
+			const cancelButton = screen.getByRole("button", { name: "Cancel: Reconcile Mada settlements" });
+			const retryButton = screen.getByRole("button", { name: "Retry: Export ZATCA VAT summary" });
+			const gripButton = screen.getByRole("button", { name: /Reorder Prepare Aramex/ });
+
+			for (const control of [pauseButton, cancelButton, retryButton, gripButton]) {
+				expect(control).not.toBeDisabled();
+				expect(control).toHaveAttribute("aria-disabled", "true");
+				control.focus();
+				expect(control).toHaveFocus();
+			}
+
+			fireEvent.click(pauseButton);
+			fireEvent.click(cancelButton);
+			fireEvent.click(retryButton);
+			fireEvent.keyDown(gripButton, { key: "ArrowUp" });
+
+			const rows = container.querySelectorAll('[data-slot="task-queue-queued-item"]');
+			expect(rows[1]).toHaveAttribute("draggable", "false");
+			const dataTransfer = { effectAllowed: "", dropEffect: "", setData: vi.fn(), getData: () => "t4" };
+			fireEvent.dragStart(rows[1]!, { dataTransfer });
+			fireEvent.drop(rows[0]!, { dataTransfer });
+
+			expect(onAction).not.toHaveBeenCalled();
+		},
+	);
 });

@@ -54,7 +54,9 @@ The progress ring wraps UI SDK `Meter` (`role="meter"`) with localized value tex
 
 The OpenUI definition accepts `agent`, `goal`, `subGoals`, and optional `due`, `nextStep`, `blockers`, `completedText`, `allowRun`, and `allowSkip`. It requires at least one sub-goal and accepts only a nonempty string for `nextStep`.
 
-Actions follow PLAN.md D23 and emit `GoalCardRunNow`, `GoalCardSkip`, and `GoalCardResolveBlocker` through `ActionHandlerContext`. Supply `TensquadsRenderer.onAction`, or `ChatReply.onAction` when rendering a mixed reply, to show action controls. Without a host handler, Run now, Skip, and blocker resolve controls are absent. With a handler, `allowRun` and `allowSkip` default to `true`; set either to `false` to hide its next-step action. Controls are disabled while streaming. Return the host acceptance result from the handler so a `false` result or rejection keeps a blocker visible, following the `onResolve` contract above.
+Actions follow PLAN.md D23 and emit `GoalCardRunNow`, `GoalCardSkip`, and `GoalCardResolveBlocker` through `ActionHandlerContext`. Supply `TensquadsRenderer.onAction`, or `ChatReply.onAction` when rendering a mixed reply, to show action controls. Without a host handler, Run now, Skip, and blocker resolve controls are absent. With a handler, `allowRun` and `allowSkip` default to `true`; set either to `false` to hide its next-step action.
+
+Controls are disabled while streaming or when the containing [ChatReply block is locked](../ChatReply/ChatReply.md). Starting any action locks all Run now, Skip, and blocker resolve controls while the host handler settles. Return the host acceptance result: any result other than `false`, including `undefined`, accepts and keeps this OpenUI card instance locked until it unmounts. Returning `false`, throwing, or rejecting releases the action lock so the user can retry. Blocker resolution follows the `onResolve` contract above.
 
 ## Motion
 

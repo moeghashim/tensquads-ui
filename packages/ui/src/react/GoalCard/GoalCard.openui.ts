@@ -1,7 +1,7 @@
 import { useIsStreaming } from "@openuidev/react-lang";
-import { createElement, useContext } from "react";
+import { createElement, useContext, useRef, useState } from "react";
 import { z } from "zod/v4";
-import { ActionHandlerContext } from "../../openui/action-handler.js";
+import { type ActionHandler, ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
@@ -41,6 +41,8 @@ export const GoalCardOpenUI = defineComponent({
 		const locale = useContext(OpenUILocaleContext);
 		const onAction = useContext(ActionHandlerContext);
 		const streaming = useIsStreaming();
+		const lock = useRef(false);
+		const [locked, setLocked] = useState(false);
 		const parsed = propsSchema.safeParse(props);
 		if (!parsed.success) {
 			if (streaming) return null;
@@ -49,6 +51,18 @@ export const GoalCardOpenUI = defineComponent({
 		const data = parsed.data;
 		const allowRun = data.allowRun !== false;
 		const allowSkip = data.allowSkip !== false;
+		const dispatch = async (event: Parameters<ActionHandler>[0]) => {
+			if (streaming || lock.current || !onAction) return false;
+			lock.current = true;
+			setLocked(true);
+			try {
+				const accepted = await onAction(event);
+				if (accepted !== false) return true;
+			} catch {}
+			lock.current = false;
+			setLocked(false);
+			return false;
+		};
 		return createElement(GoalCard, {
 			agent: data.agent,
 			goal: data.goal,
@@ -58,11 +72,11 @@ export const GoalCardOpenUI = defineComponent({
 			blockers: data.blockers,
 			completedText: data.completedText,
 			locale,
-			disabled: streaming,
+			disabled: streaming || locked,
 			onRunNow:
 				data.nextStep && allowRun && onAction
 					? (step) =>
-							onAction({
+							dispatch({
 								type: "GoalCardRunNow",
 								params: { agent: data.agent, goal: data.goal, step: step.label },
 								humanFriendlyMessage: locale === "ar" ? `تشغيل الآن: ${step.label}` : `Run now: ${step.label}`,
@@ -73,7 +87,7 @@ export const GoalCardOpenUI = defineComponent({
 			onSkip:
 				data.nextStep && allowSkip && onAction
 					? (step) =>
-							onAction({
+							dispatch({
 								type: "GoalCardSkip",
 								params: { agent: data.agent, goal: data.goal, step: step.label },
 								humanFriendlyMessage: locale === "ar" ? `تخطي: ${step.label}` : `Skip: ${step.label}`,
@@ -84,7 +98,7 @@ export const GoalCardOpenUI = defineComponent({
 			onResolve:
 				data.blockers?.length && onAction
 					? (blocker) =>
-							onAction({
+							dispatch({
 								type: "GoalCardResolveBlocker",
 								params: {
 									agent: data.agent,

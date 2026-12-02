@@ -4,6 +4,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { createAgent } from "@ui-sdk/react/agent";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/TensquadsRenderer.js";
+import { ChatReply } from "../ChatReply/ChatReply.js";
 import { type LiveRun, LiveRuns } from "./LiveRuns.js";
 
 afterEach(() => {
@@ -239,5 +240,26 @@ describe("LiveRuns", () => {
 		expect(
 			screen.getByRole("region", { name: locale === "ar" ? "العمليات الحية" : "Live runs" }),
 		).toBeInTheDocument();
+	});
+
+	it.each(["streaming", "locked"] as const)("disables Open with aria-disabled and blocks dispatch when %s", (mode) => {
+		const onAction = vi.fn();
+		const stream = `root = LiveRuns(${JSON.stringify(sampleRuns)}, ${baseNow})`;
+		render(
+			mode === "streaming" ? (
+				<TensquadsRenderer stream={stream} isStreaming onAction={onAction} />
+			) : (
+				<ChatReply reply={`\`\`\`openui\n${stream}\n\`\`\``} locked onAction={onAction} />
+			),
+		);
+
+		const openButton = screen.getByRole("button", { name: "Open: Reconcile Mada settlements" });
+		expect(openButton).not.toBeDisabled();
+		expect(openButton).toHaveAttribute("aria-disabled", "true");
+		openButton.focus();
+		expect(openButton).toHaveFocus();
+
+		fireEvent.click(openButton);
+		expect(onAction).not.toHaveBeenCalled();
 	});
 });

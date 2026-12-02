@@ -47,7 +47,9 @@ export const LiveRunsOpenUI = defineComponent({
 		return createElement(LiveRuns, {
 			...parsed.data,
 			locale,
+			disabled: streaming,
 			onOpen: async (run) => {
+				if (streaming) return;
 				try {
 					await onAction?.({
 						type: "OpenRun",
