@@ -1,4 +1,4 @@
-import { type CSSProperties, type KeyboardEvent, useRef, useState } from "react";
+import { type CSSProperties, type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 import { useRevealOnce } from "../internal/motion/useRevealOnce.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../Tooltip/Tooltip.js";
@@ -27,11 +27,110 @@ function niceAxisMaximum(value: number) {
 	return 10 * magnitude;
 }
 
+function compactDateLabel(label: string) {
+	const match = label.match(/^(?:([\p{L}.]+) (\p{Nd}{1,2})|(\p{Nd}{1,2}) ([\p{L}.]+))$/u);
+	return match ? { day: match[2] ?? match[3]!, month: match[1] ?? match[4]! } : null;
+}
+
+export type TickLayoutInput = {
+	count: number;
+	availableWidth: number;
+	gap: number;
+	paddingInline: number;
+	fullLabelWidth: number;
+	compactLabelWidth: number;
+	canCompact: boolean;
+};
+
+export type TickLayout = {
+	compact: boolean;
+	minPlotWidth: number | null;
+};
+
+export function resolveTickLayout({
+	count,
+	availableWidth,
+	gap,
+	paddingInline,
+	fullLabelWidth,
+	compactLabelWidth,
+	canCompact,
+}: TickLayoutInput): TickLayout {
+	if (count <= 0 || availableWidth <= 0) return { compact: false, minPlotWidth: null };
+	const requiredWidth = (labelWidth: number) =>
+		Math.ceil(count * labelWidth + gap * Math.max(0, count - 1) + paddingInline);
+	const fullRequired = requiredWidth(fullLabelWidth);
+	if (fullRequired <= availableWidth) return { compact: false, minPlotWidth: null };
+	if (canCompact) {
+		const compactRequired = requiredWidth(compactLabelWidth);
+		return {
+			compact: true,
+			minPlotWidth: compactRequired > availableWidth ? compactRequired : null,
+		};
+	}
+	return {
+		compact: false,
+		minPlotWidth: fullRequired > availableWidth ? fullRequired : null,
+	};
+}
+
+function useTickLayout(points: BarChartPoint[]) {
+	const scrollRef = useRef<HTMLElement>(null);
+	const ticksRef = useRef<HTMLDivElement>(null);
+	const measureRef = useRef<HTMLDivElement>(null);
+	const dates = useMemo(() => points.map((point) => compactDateLabel(point.label)), [points]);
+	const [layout, setLayout] = useState<TickLayout>({ compact: false, minPlotWidth: null });
+	useEffect(() => {
+		const scroll = scrollRef.current;
+		const ticks = ticksRef.current;
+		const measure = measureRef.current;
+		if (!scroll || !ticks || !measure || typeof ResizeObserver === "undefined") return;
+		let cancelled = false;
+		const update = () => {
+			if (cancelled || !points.length) return;
+			const style = getComputedStyle(ticks);
+			const gap = Number.parseFloat(style.columnGap) || 0;
+			const paddingInline =
+				(Number.parseFloat(style.paddingInlineStart) || 0) + (Number.parseFloat(style.paddingInlineEnd) || 0);
+			const availableWidth = scroll.clientWidth || scroll.getBoundingClientRect().width;
+			if (availableWidth <= 0) return;
+			const widest = (selector: string) =>
+				Math.max(
+					0,
+					...Array.from(measure.querySelectorAll(selector), (element) => element.getBoundingClientRect().width),
+				);
+			const next = resolveTickLayout({
+				count: points.length,
+				availableWidth,
+				gap,
+				paddingInline,
+				fullLabelWidth: widest("[data-full]"),
+				compactLabelWidth: widest("[data-compact]"),
+				canCompact: dates.every(Boolean),
+			});
+			setLayout((previous) =>
+				previous.compact === next.compact && previous.minPlotWidth === next.minPlotWidth ? previous : next,
+			);
+		};
+		const observer = new ResizeObserver(update);
+		observer.observe(scroll);
+		update();
+		void document.fonts?.ready.then(update);
+		return () => {
+			cancelled = true;
+			observer.disconnect();
+		};
+	}, [points, dates]);
+	return { scrollRef, ticksRef, measureRef, dates, ...layout };
+}
+
 export function BarChart({ points, keys = [], highlight, label, locale = "en", formatValue }: BarChartProps) {
+	const { scrollRef, ticksRef, measureRef, dates, compact, minPlotWidth } = useTickLayout(points);
 	const [active, setActive] = useState(0);
 	const activeIndex = Math.min(active, Math.max(0, points.length - 1));
 	const refs = useRef<Array<HTMLButtonElement | null>>([]);
 	const { ref: revealRef, pending, visible } = useRevealOnce<HTMLDivElement>();
+	const chartLabel = label ?? (locale === "ar" ? "رسم بياني" : "Chart");
 	const dataMax = Math.max(
 		1,
 		...points.map((point) => point.value ?? point.segments?.reduce((sum, part) => sum + part.value, 0) ?? 0),
@@ -51,9 +150,6 @@ export function BarChart({ points, keys = [], highlight, label, locale = "en", f
 				`${pointLabel}: ${format(value ?? segments?.reduce((sum, part) => sum + part.value, 0) ?? 0)}`,
 		)
 		.join(", ");
-	// Each column needs at least 1.5rem plus 0.5rem of spacing; wider plots grow the columns up to 2.25rem.
-	const chartColumns = `max-content minmax(calc(${points.length} * 2rem), 1fr) 2rem`;
-	const showTickLabel = (index: number) => points.length <= 14 || index % 5 === 0;
 	const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
 		const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
 		if (step) {
@@ -67,90 +163,124 @@ export function BarChart({ points, keys = [], highlight, label, locale = "en", f
 	return (
 		<div className="ts-bar-chart" data-slot="bar-chart">
 			<p className="ts-visually-hidden">
-				{label ?? (locale === "ar" ? "رسم بياني" : "Chart")}: {summary}
+				{chartLabel}: {summary}
 			</p>
 			<div className="ts-bar-chart__viewport">
-				<div className="ts-bar-chart__canvas" style={{ gridTemplateColumns: chartColumns }}>
-					<div className="ts-bar-chart__plot">
-						{[0, 1, 2].map((line) => (
-							<div className="ts-bar-chart__gridline" key={line} style={{ gridRow: line + 1 }}>
-								<span>{format((max * (2 - line)) / 2)}</span>
-							</div>
-						))}
-						<div ref={revealRef} className="ts-bar-chart__columns">
-							{points.map((point, index) => {
-								const parts = point.segments?.length
-									? point.segments
-									: [{ key: "value", value: point.value ?? 0 }];
-								const total = parts.reduce((sum, part) => sum + part.value, 0);
-								const isHighlighted = highlight
-									? index >= highlight[0] && index <= highlight[1]
-									: index === points.length - 1;
-								const accessibleName = `${point.label}: ${format(total)}`;
-								return (
-									<Tooltip key={`${point.label}-${index}`}>
-										<TooltipTrigger
-											render={
-												<button
-													ref={(element) => {
-														refs.current[index] = element;
-													}}
-													type="button"
-													className="ts-bar-chart__column"
-													aria-label={accessibleName}
-													tabIndex={index === activeIndex ? 0 : -1}
-													onFocus={() => setActive(index)}
-													onKeyDown={(event) => onKeyDown(event, index)}
-												/>
-											}
-										>
-											<span
-												className="ts-bar-chart__stack ts-motion-reveal"
-												aria-hidden="true"
-												data-ts-pending={pending ? "" : undefined}
-												data-ts-play={visible ? "" : undefined}
-												style={
-													{
-														blockSize: `${(total / max) * 100}%`,
-														"--motion-order": index,
-													} as CSSProperties
+				<div className="ts-bar-chart__axis" aria-hidden="true">
+					{[0, 1, 2].map((line) => (
+						<div className="ts-bar-chart__gridline" key={line} style={{ gridRow: line + 1 }}>
+							<span>{format((max * (2 - line)) / 2)}</span>
+						</div>
+					))}
+				</div>
+				{/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to scroll the plot horizontally when narrow. */}
+				<section ref={scrollRef} className="ts-bar-chart__scroll" aria-label={chartLabel} tabIndex={0}>
+					<div
+						className="ts-bar-chart__canvas"
+						style={
+							{
+								minInlineSize: minPlotWidth ? `${minPlotWidth}px` : undefined,
+								"--ts-bar-chart-count": Math.max(1, points.length),
+							} as CSSProperties
+						}
+					>
+						<div className="ts-bar-chart__plot">
+							{[0, 1, 2].map((line) => (
+								<div
+									className="ts-bar-chart__rule"
+									key={line}
+									style={{ gridRow: line + 1 }}
+									aria-hidden="true"
+								/>
+							))}
+							<div ref={revealRef} className="ts-bar-chart__columns">
+								{points.map((point, index) => {
+									const parts = point.segments?.length
+										? point.segments
+										: [{ key: "value", value: point.value ?? 0 }];
+									const total = parts.reduce((sum, part) => sum + part.value, 0);
+									const isHighlighted = highlight
+										? index >= highlight[0] && index <= highlight[1]
+										: index === points.length - 1;
+									const accessibleName = `${point.label}: ${format(total)}`;
+									return (
+										<Tooltip key={`${point.label}-${index}`}>
+											<TooltipTrigger
+												render={
+													<button
+														ref={(element) => {
+															refs.current[index] = element;
+														}}
+														type="button"
+														className="ts-bar-chart__column"
+														aria-label={accessibleName}
+														tabIndex={index === activeIndex ? 0 : -1}
+														onFocus={() => setActive(index)}
+														onKeyDown={(event) => onKeyDown(event, index)}
+													/>
 												}
 											>
-												{parts
-													.filter((part) => part.value !== 0)
-													.map((part) => (
-														<span
-															key={part.key}
-															className={`ts-bar-chart__segment ts-bar-chart__segment--${keys.find((item) => item.key === part.key)?.tone ?? (isHighlighted ? "strong" : "muted")}`}
-															style={{ flexGrow: (part.value / total) * 100 }}
-														/>
+												<span
+													className="ts-bar-chart__stack ts-motion-reveal"
+													aria-hidden="true"
+													data-ts-pending={pending ? "" : undefined}
+													data-ts-play={visible ? "" : undefined}
+													style={
+														{
+															blockSize: `${(total / max) * 100}%`,
+															"--motion-order": index,
+														} as CSSProperties
+													}
+												>
+													{parts
+														.filter((part) => part.value !== 0)
+														.map((part) => (
+															<span
+																key={part.key}
+																className={`ts-bar-chart__segment ts-bar-chart__segment--${keys.find((item) => item.key === part.key)?.tone ?? (isHighlighted ? "strong" : "muted")}`}
+																style={{ flexGrow: (part.value / total) * 100 }}
+															/>
+														))}
+												</span>
+											</TooltipTrigger>
+											<TooltipContent>
+												{point.label}: {format(total)}
+												{parts.length > 1 &&
+													parts.map((part) => (
+														<span key={part.key}>
+															{" "}
+															· {keys.find((item) => item.key === part.key)?.label ?? part.key}:{" "}
+															{format(part.value)}
+														</span>
 													))}
-											</span>
-										</TooltipTrigger>
-										<TooltipContent>
-											{point.label}: {format(total)}
-											{parts.length > 1 &&
-												parts.map((part) => (
-													<span key={part.key}>
-														{" "}
-														· {keys.find((item) => item.key === part.key)?.label ?? part.key}:{" "}
-														{format(part.value)}
-													</span>
-												))}
-										</TooltipContent>
-									</Tooltip>
-								);
-							})}
+											</TooltipContent>
+										</Tooltip>
+									);
+								})}
+							</div>
+						</div>
+						<div ref={ticksRef} className="ts-bar-chart__ticks" aria-hidden="true">
+							{points.map((point, index) => (
+								<span className="ts-bar-chart__tick" key={`${point.label}-${index}`}>
+									<span>{compact ? dates[index]?.day : point.label}</span>
+								</span>
+							))}
 						</div>
 					</div>
-					<div className="ts-bar-chart__ticks" aria-hidden="true">
-						{points.map((point, index) => (
-							<span className="ts-bar-chart__tick" key={point.label}>
-								{showTickLabel(index) ? point.label : null}
-							</span>
-						))}
+				</section>
+				{compact && points.length > 0 && (
+					<div className="ts-bar-chart__month" aria-hidden="true">
+						{[...new Set(dates.map((date) => date?.month))].join(" / ")}
 					</div>
-				</div>
+				)}
+			</div>
+			<div ref={measureRef} className="ts-bar-chart__measure" aria-hidden="true">
+				{points.map((point, index) => (
+					<span key={`${point.label}-${index}`}>
+						<span data-full>{point.label}</span>
+						<span data-compact>{dates[index]?.day ?? point.label}</span>
+					</span>
+				))}
 			</div>
 			{keys.length > 1 && (
 				<ul className="ts-bar-chart__legend">

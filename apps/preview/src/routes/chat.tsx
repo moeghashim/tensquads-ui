@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
 	Button,
 	Chat,
@@ -12,16 +12,22 @@ import {
 	ChatUserMessage,
 	ChatWorking,
 	OwnerMessageView,
+	SegmentedControl,
+	SegmentedControlIndicator,
+	SegmentedControlItem,
 	squadmateCharacterName,
 	useChat,
 } from "@tensquads/ui/react";
 import type { ChatActionTurn, ChatTurn, Direction, Locale } from "@tensquads/ui/schemas";
 import { Squadmate } from "@tensquads/ui/squadmates";
-import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
+import { type CSSProperties, Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { partPages } from "../chat-parts";
 import { siteCopy } from "../copy";
-import { getPreviewState } from "../state";
+import { getPreviewState, type Theme } from "../state";
 
+type PartId = keyof typeof partPages;
+type ActivationSource = "hover" | "focus";
+type PartActivation = { partId: PartId; sequence: number };
 type DemoStep = { agent: "pisa" | "angkor" | "petra"; responseId: string; seconds: number };
 type ChatFixture = {
 	request: string;
@@ -31,6 +37,9 @@ type ChatFixture = {
 	revision: string;
 	freeReply: string;
 };
+
+const partEntries = Object.entries(partPages) as [PartId, readonly string[]][];
+const partNumbers = Object.fromEntries(partEntries.map(([id], index) => [id, index + 1])) as Record<PartId, number>;
 
 const fixtures = import.meta.glob<string>("../fixtures/chat-demo.fixture.*.txt", {
 	eager: true,
@@ -42,31 +51,111 @@ const scripts = {
 	ar: JSON.parse(fixtures["../fixtures/chat-demo.fixture.ar.txt"] ?? "{}") as ChatFixture,
 };
 
+function formatNumber(value: number, locale: Locale): string {
+	return new Intl.NumberFormat(
+		locale === "ar" ? "ar-EG" : "en",
+		locale === "ar" ? { numberingSystem: "arab" } : undefined,
+	).format(value);
+}
+
 export const Route = createFileRoute("/chat")({ component: ChatPage });
 
 function ChatPage() {
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
-	const { locale, direction } = getPreviewState(search);
-	return <ChatExperience key={locale} locale={locale} direction={direction} search={search} />;
+	const { locale, direction, theme } = getPreviewState(search);
+	return <ChatExperience key={locale} locale={locale} direction={direction} theme={theme} search={search} />;
 }
 
 function ChatExperience({
 	locale,
 	direction,
+	theme,
 	search,
 }: {
 	locale: Locale;
 	direction: Direction;
+	theme: Theme;
 	search: Record<string, unknown>;
 }) {
+	const navigate = useNavigate();
 	const copy = siteCopy[locale].chat;
 	const fixture = scripts[locale];
 	const [replayNumber, setReplayNumber] = useState(0);
 	const [draft, setDraft] = useState("");
+	const [hoveredPart, setHoveredPart] = useState<PartActivation | null>(null);
+	const [focusedPart, setFocusedPart] = useState<PartActivation | null>(null);
+	const activationSequence = useRef(0);
+	const [lockedPart, setLockedPart] = useState<PartId | null>(null);
+	const [systemTheme, setSystemTheme] = useState<"light" | "dark">("light");
 	const composer = useRef<HTMLTextAreaElement>(null);
+	const workspaceRef = useRef<HTMLDivElement>(null);
 	const startedRun = useRef<string | null>(null);
 	const turnIds = useRef(new WeakMap<ChatTurn, number>());
 	const nextTurnId = useRef(0);
+
+	useEffect(() => {
+		const media = window.matchMedia("(prefers-color-scheme: dark)");
+		const sync = () => setSystemTheme(media.matches ? "dark" : "light");
+		sync();
+		media.addEventListener("change", sync);
+		return () => media.removeEventListener("change", sync);
+	}, []);
+
+	useEffect(() => {
+		if (!lockedPart) return;
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key === "Escape") setLockedPart(null);
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [lockedPart]);
+
+	const latestPart =
+		hoveredPart && focusedPart
+			? hoveredPart.sequence > focusedPart.sequence
+				? hoveredPart
+				: focusedPart
+			: (hoveredPart ?? focusedPart);
+	const activePart = lockedPart ?? latestPart?.partId ?? null;
+	const resolvedTheme = theme === "system" ? systemTheme : theme;
+
+	const activateTransient = useCallback((partId: PartId, source: ActivationSource) => {
+		const setPart = source === "hover" ? setHoveredPart : setFocusedPart;
+		setPart({ partId, sequence: ++activationSequence.current });
+	}, []);
+	const clearTransient = useCallback((partId: PartId, source: ActivationSource) => {
+		const setPart = source === "hover" ? setHoveredPart : setFocusedPart;
+		setPart((current) => (current?.partId === partId ? null : current));
+	}, []);
+
+	const changeSetting = (key: "locale" | "theme", value: string) => {
+		const nextSearch = { ...search, [key]: value };
+		if (key === "locale") nextSearch.dir = value === "ar" ? "rtl" : "ltr";
+		void navigate({ to: ".", search: nextSearch as never });
+	};
+
+	const scrollPartIntoView = useCallback((partId: PartId) => {
+		const container = workspaceRef.current;
+		if (!container) return;
+		const selector =
+			partId === "fields" || partId === "approval" ? '[data-part-target="plan"]' : `[data-part-target="${partId}"]`;
+		const target = container.querySelector<HTMLElement>(selector);
+		if (!target) return;
+		const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		target.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+	}, []);
+
+	const toggleLock = useCallback(
+		(partId: PartId) => {
+			setLockedPart((current) => {
+				const next = current === partId ? null : partId;
+				if (next) scrollPartIntoView(next);
+				return next;
+			});
+		},
+		[scrollPartIntoView],
+	);
+
 	const transport = useCallback<ChatTransport>(
 		(request, { signal }) => scriptedTransport(request.turns, request.locale, signal),
 		[],
@@ -77,6 +166,7 @@ function ChatExperience({
 	const replay = () => {
 		chat.reset();
 		setDraft("");
+		setLockedPart(null);
 		setReplayNumber((number) => number + 1);
 	};
 
@@ -90,18 +180,109 @@ function ChatExperience({
 	const firstReply = chat.turns[1];
 	const plan = firstReply?.role === "assistant" && firstReply.content ? splitScriptedPlan(firstReply.content) : null;
 
+	const renderPin = (partId: PartId, className?: string) => {
+		const num = formatNumber(partNumbers[partId], locale);
+		const title = copy.parts[partId].title;
+		const label = copy.pinLabel.replace("{num}", num).replace("{title}", title);
+		const isActive = activePart === partId;
+		return (
+			<button
+				type="button"
+				className={className ? `chat-pin ${className}` : "chat-pin"}
+				data-pin={partId}
+				data-active={isActive ? "true" : undefined}
+				aria-label={label}
+				aria-pressed={lockedPart === partId}
+				title={title}
+				onMouseEnter={() => activateTransient(partId, "hover")}
+				onMouseLeave={() => clearTransient(partId, "hover")}
+				onFocus={() => activateTransient(partId, "focus")}
+				onBlur={() => clearTransient(partId, "focus")}
+				onClick={(event) => {
+					event.stopPropagation();
+					toggleLock(partId);
+				}}
+			>
+				{num}
+			</button>
+		);
+	};
+
 	return (
 		<main id="main" className="design-wrap chat-page" dir={direction}>
-			<header className="chat-page__intro">
-				<p className="eyebrow">{copy.eyebrow}</p>
-				<h1>{copy.title}</h1>
-				<p className="chat-page__lead">{copy.intro}</p>
-			</header>
-			<div className="chat-demo-layout">
+			<section className="chat-hero" aria-labelledby="chat-hero-title">
+				<div className="chat-hero__copy">
+					<div className="chat-hero__meta">
+						<span className="chat-hero__eyebrow">{copy.eyebrow}</span>
+						<span className="chat-hero__pill">{copy.scriptedPill}</span>
+					</div>
+					<h1 id="chat-hero-title">{copy.title}</h1>
+					<p className="chat-hero__lead">{copy.intro}</p>
+				</div>
+				<fieldset className="chat-hero__controls" aria-label={copy.controlsLabel}>
+					<SegmentedControl
+						className="chat-hero__seg"
+						aria-label={siteCopy[locale].localeLabel}
+						value={locale}
+						onValueChange={(next) => {
+							if (next === "en" || next === "ar") changeSetting("locale", next);
+						}}
+					>
+						<SegmentedControlIndicator />
+						<SegmentedControlItem value="en" lang="en">
+							EN
+						</SegmentedControlItem>
+						<SegmentedControlItem value="ar" lang="ar">
+							العربية
+						</SegmentedControlItem>
+					</SegmentedControl>
+					<SegmentedControl
+						className="chat-hero__seg"
+						aria-label={siteCopy[locale].themeLabel}
+						value={resolvedTheme}
+						onValueChange={(next) => {
+							if (next === "light" || next === "dark") changeSetting("theme", next);
+						}}
+					>
+						<SegmentedControlIndicator />
+						<SegmentedControlItem
+							value="light"
+							aria-label={siteCopy[locale].theme.light}
+							title={siteCopy[locale].theme.light}
+						>
+							<SunIcon />
+						</SegmentedControlItem>
+						<SegmentedControlItem
+							value="dark"
+							aria-label={siteCopy[locale].theme.dark}
+							title={siteCopy[locale].theme.dark}
+						>
+							<MoonIcon />
+						</SegmentedControlItem>
+					</SegmentedControl>
+					<Button variant="soft" size="sm" pill onClick={replay}>
+						<ReplayIcon />
+						{copy.newChat}
+					</Button>
+				</fieldset>
+			</section>
+
+			<MobileGuideBar
+				locale={locale}
+				search={search}
+				activePart={activePart}
+				lockedPart={lockedPart}
+				onActivatePart={activateTransient}
+				onClearPart={clearTransient}
+				onToggleLock={toggleLock}
+				onCloseDetail={() => setLockedPart(null)}
+			/>
+
+			<div className="chat-demo-layout" ref={workspaceRef}>
 				<Chat className="chat-demo__surface" lang={locale} dir={direction} aria-label={copy.eyebrow}>
 					<header className="chat-demo__header">
-						<span aria-hidden="true">
-							<Squadmate agent="petra" state="idle" size={36} locale={locale} />
+						<span className="chat-demo__avatar" aria-hidden="true">
+							<Squadmate agent="petra" state={waiting ? "planning" : "idle"} size={32} locale={locale} />
 						</span>
 						<div className="chat-demo__identity">
 							<strong>{squadmateCharacterName("petra", locale)}</strong>
@@ -109,9 +290,7 @@ function ChatExperience({
 						</div>
 						<span className="chat-demo__scripted">{copy.scripted}</span>
 						<Button variant="soft" size="sm" pill onClick={replay}>
-							<svg aria-hidden="true" viewBox="0 0 16 16">
-								<path d="M13 8a5 5 0 1 1-1.5-3.6M13 3v3h-3" />
-							</svg>
+							<ReplayIcon />
 							{copy.newChat}
 						</Button>
 					</header>
@@ -131,12 +310,25 @@ function ChatExperience({
 							}
 							if (position === 1) {
 								return (
-									<ChatAssistantMessage key={turnId} className="chat-demo__turn chat-demo__turn--opening">
-										<span aria-hidden="true">
-											<Squadmate agent="petra" state="idle" size={32} locale={locale} />
-										</span>
+									<ChatAssistantMessage
+										key={turnId}
+										className="chat-demo__turn chat-demo__turn--opening chat-annotated"
+										data-part-target="reply"
+										data-highlighted={activePart === "reply" ? "true" : undefined}
+									>
+										<div className="chat-demo__turn-rail">
+											<span className="chat-demo__turn-avatar" aria-hidden="true">
+												<Squadmate agent="petra" state="idle" size={30} locale={locale} />
+											</span>
+											{renderPin("reply", "chat-pin--inline")}
+										</div>
 										<div className="chat-demo__turn-body">
-											<RoutedSteps steps={fixture.steps} locale={locale} />
+											<RoutedSteps
+												steps={fixture.steps}
+												locale={locale}
+												highlighted={activePart === "steps"}
+												pin={renderPin("steps")}
+											/>
 											{plan && (
 												<ChatReply
 													reply={plan.prose}
@@ -146,12 +338,19 @@ function ChatExperience({
 											)}
 											{plan?.stream && (
 												<section
-													className="chat-demo__plan"
+													className="chat-demo__plan chat-annotated"
+													data-part-target="plan"
+													data-highlighted={activePart === "plan" ? "true" : undefined}
+													data-fields-highlighted={activePart === "fields" ? "true" : undefined}
+													data-approval-highlighted={activePart === "approval" ? "true" : undefined}
 													aria-labelledby="chat-plan-title"
 													style={
 														{ "--chat-cadence-label": JSON.stringify(copy.frequency) } as CSSProperties
 													}
 												>
+													{renderPin("plan", "chat-pin--plan")}
+													{renderPin("fields", "chat-pin--fields")}
+													{renderPin("approval", "chat-pin--approval")}
 													<header>
 														<h2 id="chat-plan-title">{copy.launchPlan}</h2>
 														<span lang="en">OpenUI</span>
@@ -172,8 +371,8 @@ function ChatExperience({
 							if (!turn.content) return null;
 							return (
 								<div className="chat-demo__turn" key={turnId}>
-									<span aria-hidden="true">
-										<Squadmate agent="petra" state="idle" size={32} locale={locale} />
+									<span className="chat-demo__turn-avatar" aria-hidden="true">
+										<Squadmate agent="petra" state="done" size={30} locale={locale} />
 									</span>
 									{turn.content === fixture.freeReply ? (
 										<OwnerMessageView
@@ -211,7 +410,12 @@ function ChatExperience({
 							</ChatError>
 						)}
 					</ChatLog>
-					<div className="chat-demo__compose">
+					<div
+						className="chat-demo__compose chat-annotated"
+						data-part-target="composer"
+						data-highlighted={activePart === "composer" ? "true" : undefined}
+					>
+						{renderPin("composer", "chat-pin--composer")}
 						<fieldset className="chat-demo__suggestions" aria-label={copy.suggestionsLabel}>
 							{copy.suggestions.map((suggestion) => (
 								<Button
@@ -238,10 +442,16 @@ function ChatExperience({
 							placeholder={copy.placeholder}
 							textareaProps={{ "aria-label": copy.composer, ref: composer }}
 						/>
-						<p className="chat-page__note">{copy.localOnly}</p>
 					</div>
 				</Chat>
-				<ChatGuide locale={locale} search={search} direction={direction} />
+				<ChatGuide
+					locale={locale}
+					search={search}
+					direction={direction}
+					activePart={activePart}
+					onActivatePart={activateTransient}
+					onClearPart={clearTransient}
+				/>
 			</div>
 		</main>
 	);
@@ -258,26 +468,135 @@ function splitScriptedPlan(content: string) {
 			};
 }
 
-function RoutedSteps({ steps, locale }: { steps: DemoStep[]; locale: Locale }) {
+function RoutedSteps({
+	steps,
+	locale,
+	highlighted,
+	pin,
+}: {
+	steps: DemoStep[];
+	locale: Locale;
+	highlighted: boolean;
+	pin: React.ReactNode;
+}) {
 	const copy = siteCopy[locale].chat;
 	const roles = { pisa: copy.ordersRole, angkor: copy.websiteRole, petra: copy.leadRole };
-	const number = new Intl.NumberFormat(locale);
 	return (
-		<section className="chat-demo__steps" aria-label={copy.workSteps}>
+		<section
+			className="chat-demo__steps chat-annotated"
+			data-part-target="steps"
+			data-highlighted={highlighted ? "true" : undefined}
+			aria-label={copy.workSteps}
+		>
+			{pin}
 			<header>
-				<span>{copy.worked.replace("{count}", number.format(steps.length))}</span>
+				<span>{copy.worked.replace("{count}", formatNumber(steps.length, locale))}</span>
 				<span className="chat-demo__done">{copy.done}</span>
 			</header>
-			{steps.map((step) => (
-				<ChatStep
+			{steps.map((step, index) => (
+				<div
 					key={step.responseId}
-					name={squadmateCharacterName(step.agent, locale)}
-					glyph={<Squadmate agent={step.agent} state="done" size={28} locale={locale} />}
-					status={roles[step.agent]}
-					responseId={step.responseId}
-					reply={copy.duration.replace("{seconds}", number.format(step.seconds))}
-				/>
+					className="chat-demo__step-wrap"
+					style={{ "--step-index": index } as CSSProperties}
+				>
+					<ChatStep
+						name={squadmateCharacterName(step.agent, locale)}
+						glyph={<Squadmate agent={step.agent} state="done" size={24} locale={locale} />}
+						status={roles[step.agent]}
+						responseId={step.responseId}
+						reply={copy.duration.replace("{seconds}", formatNumber(step.seconds, locale))}
+					/>
+				</div>
 			))}
+		</section>
+	);
+}
+
+function MobileGuideBar({
+	locale,
+	search,
+	activePart,
+	lockedPart,
+	onActivatePart,
+	onClearPart,
+	onToggleLock,
+	onCloseDetail,
+}: {
+	locale: Locale;
+	search: Record<string, unknown>;
+	activePart: PartId | null;
+	lockedPart: PartId | null;
+	onActivatePart: (partId: PartId, source: ActivationSource) => void;
+	onClearPart: (partId: PartId, source: ActivationSource) => void;
+	onToggleLock: (partId: PartId) => void;
+	onCloseDetail: () => void;
+}) {
+	const copy = siteCopy[locale].chat;
+	const lockedNames = lockedPart ? partPages[lockedPart] : null;
+	return (
+		<section className="chat-guide-mobile" aria-label={copy.mobilePartsLabel}>
+			<ul className="chat-guide-mobile__chips">
+				{partEntries.map(([id], index) => {
+					const isActive = activePart === id;
+					return (
+						<li key={id}>
+							<button
+								type="button"
+								className="chat-guide-chip"
+								data-guide-chip={id}
+								data-active={isActive ? "true" : undefined}
+								aria-pressed={lockedPart === id}
+								onPointerEnter={() => onActivatePart(id, "hover")}
+								onPointerLeave={() => onClearPart(id, "hover")}
+								onFocus={() => onActivatePart(id, "focus")}
+								onBlur={() => onClearPart(id, "focus")}
+								onKeyDown={(event) => {
+									if (event.key === "Escape") {
+										onClearPart(id, "hover");
+										onClearPart(id, "focus");
+										onCloseDetail();
+									}
+								}}
+								onClick={() => onToggleLock(id)}
+							>
+								<span className="chat-guide-chip__num" aria-hidden="true">
+									{formatNumber(index + 1, locale)}
+								</span>
+								<span>{copy.parts[id].title}</span>
+							</button>
+						</li>
+					);
+				})}
+			</ul>
+			{lockedPart && lockedNames && (
+				<div className="chat-guide-mobile__detail" data-mobile-detail="true">
+					<div className="chat-guide-mobile__detail-body">
+						<div className="chat-guide-mobile__detail-links">
+							{lockedNames.map((name, index) => (
+								<Fragment key={name}>
+									{index > 0 && (
+										<span className="chat-guide__sep" aria-hidden="true">
+											·
+										</span>
+									)}
+									<Link to="/components/$name" params={{ name }} search={search}>
+										{lockedPart === "fields" ? <bdi>{name}</bdi> : copy.parts[lockedPart].title}
+									</Link>
+								</Fragment>
+							))}
+						</div>
+						<p>{copy.parts[lockedPart].detail}</p>
+					</div>
+					<button
+						type="button"
+						className="chat-guide-mobile__close"
+						aria-label={copy.mobileDetailsClose}
+						onClick={onCloseDetail}
+					>
+						<CloseIcon />
+					</button>
+				</div>
+			)}
 		</section>
 	);
 }
@@ -286,29 +605,56 @@ function ChatGuide({
 	locale,
 	search,
 	direction,
+	activePart,
+	onActivatePart,
+	onClearPart,
 }: {
 	locale: Locale;
 	search: Record<string, unknown>;
 	direction: Direction;
+	activePart: PartId | null;
+	onActivatePart: (partId: PartId, source: ActivationSource) => void;
+	onClearPart: (partId: PartId, source: ActivationSource) => void;
 }) {
 	const copy = siteCopy[locale].chat;
-	const number = new Intl.NumberFormat(locale);
-	const parts = Object.entries(partPages) as [keyof typeof partPages, readonly string[]][];
 	return (
 		<aside className="chat-guide" aria-labelledby="chat-guide-title">
-			<h2 id="chat-guide-title">{copy.sideHeading}</h2>
-			<ol>
-				{parts.map(([id, names], index) => (
-					<li key={id} data-part={id}>
+			<div className="chat-guide__head">
+				<h2 id="chat-guide-title">{copy.sideHeading}</h2>
+				<span className="chat-guide__hint">{copy.sideHint}</span>
+			</div>
+			<ol className="chat-guide__list">
+				{partEntries.map(([id, names], index) => (
+					<li
+						key={id}
+						className="chat-guide__item"
+						data-part={id}
+						data-active={activePart === id ? "true" : undefined}
+						onMouseEnter={() => onActivatePart(id, "hover")}
+						onMouseLeave={() => onClearPart(id, "hover")}
+						onFocus={() => onActivatePart(id, "focus")}
+						onBlur={(event) => {
+							if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+								onClearPart(id, "focus");
+							}
+						}}
+					>
 						<span className="chat-guide__number" aria-hidden="true">
-							{number.format(index + 1)}
+							{formatNumber(index + 1, locale)}
 						</span>
-						<div>
+						<div className="chat-guide__body">
 							<div className="chat-guide__links">
-								{names.map((name) => (
-									<Link to="/components/$name" params={{ name }} search={search} key={name}>
-										{id === "fields" ? <bdi>{name}</bdi> : copy.parts[id].title}
-									</Link>
+								{names.map((name, linkIndex) => (
+									<Fragment key={name}>
+										{linkIndex > 0 && (
+											<span className="chat-guide__sep" aria-hidden="true">
+												·
+											</span>
+										)}
+										<Link to="/components/$name" params={{ name }} search={search}>
+											{id === "fields" ? <bdi>{name}</bdi> : copy.parts[id].title}
+										</Link>
+									</Fragment>
 								))}
 							</div>
 							<p>{copy.parts[id].detail}</p>
@@ -316,10 +662,45 @@ function ChatGuide({
 					</li>
 				))}
 			</ol>
-			<Link className="chat-guide__browse" to="/components" search={search}>
-				{siteCopy[locale].browse} <span aria-hidden="true">{direction === "rtl" ? "←" : "→"}</span>
-			</Link>
+			<div className="chat-guide__foot">
+				<Link className="chat-guide__browse" to="/components" search={search}>
+					{siteCopy[locale].browse} <span aria-hidden="true">{direction === "rtl" ? "←" : "→"}</span>
+				</Link>
+			</div>
 		</aside>
+	);
+}
+
+function ReplayIcon() {
+	return (
+		<svg aria-hidden="true" viewBox="0 0 16 16" className="chat-icon">
+			<path d="M13 8a5 5 0 1 1-1.5-3.6M13 3v3h-3" />
+		</svg>
+	);
+}
+
+function SunIcon() {
+	return (
+		<svg aria-hidden="true" viewBox="0 0 16 16" className="chat-icon">
+			<circle cx="8" cy="8" r="3" />
+			<path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" />
+		</svg>
+	);
+}
+
+function MoonIcon() {
+	return (
+		<svg aria-hidden="true" viewBox="0 0 16 16" className="chat-icon">
+			<path d="M13 9.7A5.2 5.2 0 0 1 6.3 3a5.2 5.2 0 1 0 6.7 6.7Z" />
+		</svg>
+	);
+}
+
+function CloseIcon() {
+	return (
+		<svg aria-hidden="true" viewBox="0 0 16 16" className="chat-icon">
+			<path d="M4 4l8 8M12 4l-8 8" />
+		</svg>
 	);
 }
 

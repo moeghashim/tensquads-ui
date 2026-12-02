@@ -25,6 +25,9 @@ describe("Distribution", () => {
 		expect(getAllByRole("listitem")).toHaveLength(6);
 		expect(getByText("Other")).toBeInTheDocument();
 		expect(getByText("Other").parentElement?.querySelector("strong")).toHaveTextContent("3");
+		expect(getByText("Other").parentElement?.querySelector(".ts-distribution__swatch")).toHaveClass(
+			"ts-distribution__segment--0",
+		);
 	});
 
 	it.each(["en", "ar"] as const)("fills the distribution proportionally for fractional %s values", (locale) => {

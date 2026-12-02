@@ -1,82 +1,1196 @@
+import type { ComponentName } from "./catalog-groups";
+import type { Locale } from "./state";
+
+export type TemplateGroupId = "workspace" | "data" | "conversation";
+
+export type TemplateComponentUsage = {
+	name: ComponentName;
+	role: Record<Locale, string>;
+};
+
+export type TemplateDocSection = {
+	whenToUse: readonly string[];
+	whenNotToUse: readonly { text: string; alternative?: string }[];
+	layoutRows: readonly [string, string][];
+	motionRows: readonly [string, string, string][];
+	motionNote: string;
+};
+
+export type TemplateEntry = {
+	file: string;
+	group: TemplateGroupId;
+	highlightComponents: readonly ComponentName[];
+	components: readonly TemplateComponentUsage[];
+	en: {
+		title: string;
+		description: string;
+		docs: TemplateDocSection;
+	};
+	ar: {
+		title: string;
+		description: string;
+		docs: TemplateDocSection;
+	};
+};
+
+export const templateGroupOrder: readonly TemplateGroupId[] = ["workspace", "data", "conversation"];
+
+export const templateGroupCopy: Record<Locale, Record<TemplateGroupId, string>> = {
+	en: {
+		workspace: "Workspace",
+		data: "Data",
+		conversation: "Conversation",
+	},
+	ar: {
+		workspace: "مساحة العمل",
+		data: "البيانات",
+		conversation: "المحادثة",
+	},
+};
+
 export const templates = {
-	"app-shell": {
-		file: "AppShell.tsx",
-		en: { title: "App shell", description: "Lay out a workspace with side navigation and a content panel." },
-		ar: { title: "هيكل التطبيق", description: "أنشئ مساحة عمل بقائمة جانبية ولوحة محتوى." },
-	},
-	dashboard: {
-		file: "Dashboard.tsx",
-		en: { title: "Dashboard", description: "Show headline metrics, a trend, a breakdown and recent activity." },
-		ar: { title: "لوحة المؤشرات", description: "اعرض المؤشرات الرئيسية والاتجاهات وتوزيع العمل وآخر الأنشطة." },
-	},
-	list: {
-		file: "List.tsx",
-		en: {
-			title: "List and table",
-			description: "Make a set of records searchable and show an empty state when needed.",
-		},
-		ar: { title: "القائمة والجدول", description: "أتح البحث في السجلات واعرض حالة فارغة عند الحاجة." },
-	},
-	"list-detail": {
-		file: "ListDetail.tsx",
-		en: { title: "List and detail", description: "Filter a table and show the selected order’s details." },
-		ar: { title: "القائمة والتفاصيل", description: "صفِّ الطلبات واعرض تفاصيل الطلب المحدد." },
-	},
-	settings: {
-		file: "Settings.tsx",
-		en: { title: "Settings", description: "Show existing rules, a form to add a rule and workspace limits." },
-		ar: { title: "الإعدادات", description: "اعرض القواعد الحالية ونموذج إضافة قاعدة وحدود مساحة العمل." },
-	},
-	chat: {
-		file: "ChatPage.tsx",
-		en: { title: "Chat", description: "Show a conversation with Petra, an inline form and squad hand-offs." },
-		ar: { title: "المحادثة", description: "اعرض محادثة مع بترا ونموذجًا ضمن الرد والمهام المحالة إلى الفريق." },
-	},
 	"team-board": {
 		file: "TeamBoard.tsx",
+		group: "conversation",
+		highlightComponents: ["Chat", "AgentRun", "RunWaterfall", "AvatarStack", "Timeline"],
+		components: [
+			{
+				name: "Sidebar",
+				role: {
+					en: "Workspace chrome with navigation links and the online squad list via AppShell.",
+					ar: "هيكل مساحة العمل مع روابط التنقل وقائمة أعضاء الفريق المتصلين عبر AppShell.",
+				},
+			},
+			{
+				name: "PageHeader",
+				role: {
+					en: "Board title, subtitle, AvatarStack presence summary and Board rules action.",
+					ar: "عنوان اللوحة والوصف ومجموعة صور الحضور AvatarStack وزر قواعد اللوحة.",
+				},
+			},
+			{
+				name: "Avatar",
+				role: {
+					en: "Person and squadmate avatars with live presence dots in the thread.",
+					ar: "صور الأشخاص وأعضاء الفريق مع مؤشرات الحضور الحي في المحادثة.",
+				},
+			},
+			{
+				name: "AvatarStack",
+				role: {
+					en: "Overlapping presence summary of online people and squadmates in the header.",
+					ar: "ملخص متداخل لحضور الأشخاص وأعضاء الفريق المتصلين في الترويسة.",
+				},
+			},
+			{
+				name: "Chat",
+				role: {
+					en: "Shared message stream with @mention menu and reply composition.",
+					ar: "سجل الرسائل المشترك مع قائمة الإشارة @mention وكتابة الردود.",
+				},
+			},
+			{
+				name: "AgentRun",
+				role: {
+					en: "Inline step-by-step run card inside squadmate replies and attention queue.",
+					ar: "بطاقة خطوات المهمة داخل ردود الفريق وقائمة المهام الجارية.",
+				},
+			},
+			{
+				name: "RunWaterfall",
+				role: {
+					en: "Multi-lane timeline for long background jobs with playhead and step details.",
+					ar: "مسار زمني متعدد المسارات للمهام الطويلة مع مؤشر الوقت وتفاصيل الخطوات.",
+				},
+			},
+			{
+				name: "Timeline",
+				role: {
+					en: "Chronological event log for the selected run.",
+					ar: "سجل زمني مرتّب لأحداث المهمة المحددة.",
+				},
+			},
+			{
+				name: "SegmentedControl",
+				role: {
+					en: "Switches between Thread and Live work on phones.",
+					ar: "التبديل بين المحادثة والعمل الجاري على الهاتف.",
+				},
+			},
+			{
+				name: "Dialog",
+				role: {
+					en: "Opens the run Timeline in a bottom sheet on phones.",
+					ar: "يعرض السجل الزمني للمهمة في لوحة سفلية على الهاتف.",
+				},
+			},
+			{
+				name: "Card",
+				role: {
+					en: "Structured panels for live work, attention runs and timeline.",
+					ar: "حاويات منظمة للعمل الجاري والمهام التي تحتاج مراجعة والسجل الزمني.",
+				},
+			},
+			{
+				name: "Badge",
+				role: {
+					en: "Online presence and run state indicators.",
+					ar: "شارات حالة الاتصال وحالة المهام.",
+				},
+			},
+			{
+				name: "Button",
+				role: {
+					en: "Board rules, mention trigger and run actions.",
+					ar: "أزرار قواعد اللوحة والإشارة وإجراءات المهام.",
+				},
+			},
+			{
+				name: "Menu",
+				role: {
+					en: "Keyboard-accessible @mention picker for people and squadmates.",
+					ar: "قائمة @mention قابلة للتنقل بلوحة المفاتيح للأشخاص وأعضاء الفريق.",
+				},
+			},
+			{
+				name: "Toast",
+				role: {
+					en: "Isolated action confirmations for sample run actions.",
+					ar: "إشعارات معزولة لتأكيد إجراءات المهام التجريبية.",
+				},
+			},
+		],
 		en: {
 			title: "Team board",
 			description:
 				"People and squadmates in one live thread, with presence, AgentRuns and a RunWaterfall work pane.",
+			docs: {
+				whenToUse: [
+					"People and multiple squadmates collaborate in one shared thread and need to inspect background jobs beside the chat.",
+					"Reviewers need live presence, @mention hand-offs, inline AgentRun progress and a RunWaterfall timeline in one workspace.",
+				],
+				whenNotToUse: [
+					{
+						text: "For a 1-on-1 conversation with Petra and inline OpenUI forms, use Chat instead.",
+						alternative: "Chat",
+					},
+					{
+						text: "For reviewing metrics, trends and completed tasks without a live thread, use Dashboard instead.",
+						alternative: "Dashboard",
+					},
+				],
+				layoutRows: [
+					[
+						"Desktop (>= 1024 px)",
+						"Thread and Live work pane sit side by side (minmax(0, 1fr) minmax(20rem, 25rem)).",
+					],
+					[
+						"Phone (< 1024 px)",
+						"SegmentedControl switches between Thread and Live work; Timeline opens in a bottom-sheet Dialog.",
+					],
+					[
+						"Right to left (ar)",
+						"Sidebar, thread alignment, RunWaterfall time axis and directional icons mirror automatically.",
+					],
+				],
+				motionRows: [
+					[
+						"Squadmate",
+						"One performer at a time",
+						"Only the active running squadmate animates; others stay still.",
+					],
+					["Press", "--ts-duration-press (100ms)", "Action buttons scale to 0.97 with --ts-ease-pop on press."],
+					[
+						"Enter and exit",
+						"--ts-duration-enter (240ms)",
+						"Bottom-sheet Dialog and @mention Menu enter with --ts-ease-enter.",
+					],
+				],
+				motionNote:
+					"Under prefers-reduced-motion: reduce, squadmates stay still, waterfall growth stops, and transitions fade.",
+			},
 		},
 		ar: {
 			title: "لوحة الفريق",
 			description: "أشخاص وأعضاء الفريق في محادثة واحدة مع حالة الحضور وبطاقات المهام ولوحة العمل الجاري.",
+			docs: {
+				whenToUse: [
+					"يتعاون أشخاص وعدة وكلاء من الفريق في محادثة واحدة مع متابعة المهام الخلفية بجانبها.",
+					"يحتاج المراجعون إلى رؤية الحضور الحي والإشارات (@mention) وتقدّم AgentRun ومسار RunWaterfall معًا.",
+				],
+				whenNotToUse: [
+					{
+						text: "لمحادثة فردية مع بترا ونماذج OpenUI المضمنة، استخدم قالب المحادثة بدلًا منه.",
+						alternative: "المحادثة",
+					},
+					{
+						text: "لمتابعة المؤشرات والاتجاهات والمهام المكتملة دون محادثة حية، استخدم لوحة المؤشرات بدلًا منه.",
+						alternative: "لوحة المؤشرات",
+					},
+				],
+				layoutRows: [
+					[
+						"سطح المكتب (>= ١٠٢٤ بكسل)",
+						"تجاور المحادثة ولوحة العمل الجاري بنمط minmax(0, 1fr) minmax(20rem, 25rem).",
+					],
+					[
+						"الهاتف (< ١٠٢٤ بكسل)",
+						"يتبدل SegmentedControl بين المحادثة والعمل الجاري ويفتح Timeline في لوحة سفلية.",
+					],
+					[
+						"من اليمين إلى اليسار (ar)",
+						"تنعكس القائمة الجانبية والمحادثة ومحور الزمن في RunWaterfall وأيقونات الاتجاه تلقائيًا.",
+					],
+				],
+				motionRows: [
+					["Squadmate", "شخصية متحركة واحدة", "تتحرك شخصية الوكيل النشط فقط وتبقى بقية الشخصيات ساكنة."],
+					[
+						"الضغط (Press)",
+						"--ts-duration-press (١٠٠ مللي ثانية)",
+						"تتقلّص أزرار الإجراءات إلى ٠٫٩٧ بمنحنى --ts-ease-pop عند الضغط.",
+					],
+					[
+						"الدخول والخروج",
+						"--ts-duration-enter (٢٤٠ مللي ثانية)",
+						"تظهر اللوحة السفلية وقائمة @mention بمنحنى --ts-ease-enter.",
+					],
+				],
+				motionNote:
+					"عند تفعيل prefers-reduced-motion: reduce تتوقف حركة الشخصيات ونمو الأشرطة وتُستبدل الانتقالات بتلاشي.",
+			},
 		},
 	},
-};
+	"app-shell": {
+		file: "AppShell.tsx",
+		group: "workspace",
+		highlightComponents: ["Sidebar", "PageHeader", "ChatLauncher"],
+		components: [
+			{
+				name: "Sidebar",
+				role: {
+					en: "Workspace navigation, squad list and signed-in account footer.",
+					ar: "التنقل في مساحة العمل وقائمة الفريق وتذييل الحساب المسجّل.",
+				},
+			},
+			{
+				name: "PageHeader",
+				role: {
+					en: "Top heading and subtitle inside the workspace content panel.",
+					ar: "العنوان الرئيسي والوصف أعلى لوحة المحتوى.",
+				},
+			},
+			{
+				name: "Card",
+				role: {
+					en: "Default content surface inside the workspace panel.",
+					ar: "مساحة المحتوى الافتراضية داخل لوحة مساحة العمل.",
+				},
+			},
+			{
+				name: "ChatLauncher",
+				role: {
+					en: "Floating Ask Petra trigger anchored at the inline end of the panel.",
+					ar: "زر عائم لفتح محادثة بترا مثبت عند نهاية اللوحة.",
+				},
+			},
+		],
+		en: {
+			title: "App shell",
+			description: "Lay out a workspace with side navigation and a content panel.",
+			docs: {
+				whenToUse: [
+					"Starting any signed-in tensquads workspace screen that needs persistent navigation and squad status.",
+					"Wrapping Dashboard, List, Settings, or a custom detail page in one shared frame.",
+				],
+				whenNotToUse: [
+					{
+						text: "For a full-bleed workflow editor canvas, use the Nodes builder layout instead.",
+						alternative: "Nodes",
+					},
+					{
+						text: "For a public documentation or marketing page, use the site layout instead.",
+						alternative: "Site shell",
+					},
+				],
+				layoutRows: [
+					[
+						"Desktop (>= 960 px)",
+						"Sidebar sits beside the rounded content panel with ChatLauncher at the inline end.",
+					],
+					["Phone (< 960 px)", "Sidebar collapses into a top drawer trigger button; panel spans full width."],
+					["Right to left (ar)", "Sidebar, panel border radii and ChatLauncher placement mirror via logical CSS."],
+				],
+				motionRows: [
+					["Press", "--ts-duration-press (100ms)", "Navigation items and ChatLauncher scale softly on press."],
+					[
+						"Enter and exit",
+						"--ts-duration-enter (240ms)",
+						"Mobile navigation sheet slides in from inline-start.",
+					],
+				],
+				motionNote: "Under prefers-reduced-motion: reduce, the mobile sheet fades in without sliding.",
+			},
+		},
+		ar: {
+			title: "هيكل التطبيق",
+			description: "أنشئ مساحة عمل بقائمة جانبية ولوحة محتوى.",
+			docs: {
+				whenToUse: [
+					"عند بدء أي شاشة مساحة عمل مسجّلة تحتاج إلى تنقّل ثابت وحالة الفريق.",
+					"لتغليف لوحة المؤشرات أو القوائم أو الإعدادات أو صفحة تفاصيل داخل إطار موحّد.",
+				],
+				whenNotToUse: [
+					{
+						text: "لمحرر سير العمل بملء الشاشة، استخدم تخطيط منشئ العقد بدلًا منه.",
+						alternative: "العقد",
+					},
+					{
+						text: "لصفحات التوثيق العامة، استخدم هيكل الموقع بدلًا منه.",
+						alternative: "هيكل الموقع",
+					},
+				],
+				layoutRows: [
+					[
+						"سطح المكتب (>= ٩٦٠ بكسل)",
+						"تظهر القائمة الجانبية بجانب لوحة المحتوى مع زر بترا العائم في الطرف النهائي.",
+					],
+					["الهاتف (< ٩٦٠ بكسل)", "تنطوي القائمة الجانبية إلى زر فتح في الأعلى وتمتد اللوحة بعرض الشاشة."],
+					["من اليمين إلى اليسار (ar)", "تنعكس القائمة الجانبية وزوايا اللوحة وموضع ChatLauncher تلقائيًا."],
+				],
+				motionRows: [
+					[
+						"الضغط (Press)",
+						"--ts-duration-press (١٠٠ مللي ثانية)",
+						"تتجاوب عناصر التنقل وزر المحادثة بتقليص خفيف عند الضغط.",
+					],
+					["الدخول والخروج", "--ts-duration-enter (٢٤٠ مللي ثانية)", "تنسدل قائمة الجوال من بداية السطر."],
+				],
+				motionNote: "عند تفعيل prefers-reduced-motion: reduce تظهر قائمة الجوال بتلاشي دون انزلاق.",
+			},
+		},
+	},
+	dashboard: {
+		file: "Dashboard.tsx",
+		group: "data",
+		highlightComponents: ["StatTile", "BarChart", "Bars", "DataTable"],
+		components: [
+			{
+				name: "PageHeader",
+				role: {
+					en: "Overview title, subtitle and Sample data badge.",
+					ar: "عنوان النظرة العامة والوصف وشارة البيانات التجريبية.",
+				},
+			},
+			{
+				name: "Badge",
+				role: {
+					en: "Marks sample figures clearly in the header.",
+					ar: "توضّح أن الأرقام المعروضة تجريبية في الترويسة.",
+				},
+			},
+			{
+				name: "StatTile",
+				role: {
+					en: "Six headline metrics with comparison deltas and trend sparklines.",
+					ar: "ست بطاقات مؤشرات رئيسية مع نسب التغيير وخطوط الاتجاه.",
+				},
+			},
+			{
+				name: "Card",
+				role: {
+					en: "Frames the revenue chart, squad breakdown and recent activity table.",
+					ar: "تؤطّر مخطط الإيرادات وتوزيع العمل وجدول الأنشطة الأخيرة.",
+				},
+			},
+			{
+				name: "BarChart",
+				role: {
+					en: "14-day daily revenue trend.",
+					ar: "اتجاه الإيرادات اليومية لآخر ١٤ يومًا.",
+				},
+			},
+			{
+				name: "Bars",
+				role: {
+					en: "Ranked horizontal bars of tasks completed by squad.",
+					ar: "أشرطة أفقية مرتّبة للمهام المنجزة حسب كل فريق.",
+				},
+			},
+			{
+				name: "DataTable",
+				role: {
+					en: "Recent squad activity with status cells.",
+					ar: "جدول أحدث أنشطة الفريق مع خلايا الحالة.",
+				},
+			},
+			{
+				name: "EmptyState",
+				role: {
+					en: "Quiet placeholder when no recent tasks exist.",
+					ar: "حالة فارغة هادئة عند عدم وجود مهام حديثة.",
+				},
+			},
+		],
+		en: {
+			title: "Dashboard",
+			description: "Show headline metrics, a trend, a breakdown and recent activity.",
+			docs: {
+				whenToUse: [
+					"Summarizing store health at a glance with headline KPIs, a time-series trend and a squad breakdown.",
+					"Pairing high-level metrics with a short recent activity table.",
+				],
+				whenNotToUse: [
+					{
+						text: "For searching, filtering and inspecting individual records, use List and detail instead.",
+						alternative: "List and detail",
+					},
+					{
+						text: "For live squad collaboration and running jobs, use Team board instead.",
+						alternative: "Team board",
+					},
+				],
+				layoutRows: [
+					[
+						"Desktop (>= 960 px)",
+						"3-column stat grid above a 3:2 chart and breakdown row, followed by full-width activity.",
+					],
+					[
+						"Phone (< 960 px)",
+						"Stat tiles stack cleanly and charts switch to single-column cards with no overflow.",
+					],
+					["Right to left (ar)", "Stat alignment, horizontal bars and table columns mirror automatically."],
+				],
+				motionRows: [
+					["Reveal once", "--ts-duration-enter (240ms)", "BarChart and Bars animate into view once when entered."],
+				],
+				motionNote: "Under prefers-reduced-motion: reduce, charts render at their final values immediately.",
+			},
+		},
+		ar: {
+			title: "لوحة المؤشرات",
+			description: "اعرض المؤشرات الرئيسية والاتجاهات وتوزيع العمل وآخر الأنشطة.",
+			docs: {
+				whenToUse: [
+					"لتلخيص أداء المتجر بنظرة سريعة عبر المؤشرات الرئيسية ومخطط الاتجاه وتوزيع المهام.",
+					"لربط المؤشرات العامة بجدول مختصر لأحدث الأنشطة.",
+				],
+				whenNotToUse: [
+					{
+						text: "للبحث والتصفية ومعاينة تفاصيل كل سجل، استخدم القائمة والتفاصيل بدلًا منها.",
+						alternative: "القائمة والتفاصيل",
+					},
+					{
+						text: "للتعاون الحي مع الفريق ومتابعة المهام الجارية، استخدم لوحة الفريق بدلًا منها.",
+						alternative: "لوحة الفريق",
+					},
+				],
+				layoutRows: [
+					["سطح المكتب (>= ٩٦٠ بكسل)", "شبكة مؤشرات من ٣ أعمدة فوق صف ٣:٢ للمخطط والتوزيع ثم جدول النشاط."],
+					["الهاتف (< ٩٦٠ بكسل)", "تتراص البطاقات في عمود واحد دون أي تمرير أفقي."],
+					["من اليمين إلى اليسار (ar)", "تنعكس محاذاة الأرقام والأشرطة الأفقية وأعمدة الجدول تلقائيًا."],
+				],
+				motionRows: [
+					[
+						"الظهور مرة واحدة",
+						"--ts-duration-enter (٢٤٠ مللي ثانية)",
+						"تظهر أشرطة BarChart وBars مرة واحدة عند دخولها الشاشة.",
+					],
+				],
+				motionNote: "عند تفعيل prefers-reduced-motion: reduce تظهر المخططات بقيمها النهائية مباشرة.",
+			},
+		},
+	},
+	list: {
+		file: "List.tsx",
+		group: "data",
+		highlightComponents: ["DataTable", "Card", "Input"],
+		components: [
+			{
+				name: "Sidebar",
+				role: {
+					en: "Workspace navigation frame via AppShell.",
+					ar: "إطار التنقل في مساحة العمل عبر AppShell.",
+				},
+			},
+			{
+				name: "PageHeader",
+				role: {
+					en: "Accounts heading and short subtitle.",
+					ar: "عنوان الحسابات والوصف المختصر.",
+				},
+			},
+			{
+				name: "Card",
+				role: {
+					en: "Flush table card with search and filter controls in its header.",
+					ar: "بطاقة جدول بحواف ممتدة تضم البحث والتصفية في ترويستها.",
+				},
+			},
+			{
+				name: "Input",
+				role: {
+					en: "Search box to filter companies by name or domain.",
+					ar: "حقل بحث لتصفية الشركات حسب الاسم أو النطاق.",
+				},
+			},
+			{
+				name: "Button",
+				role: {
+					en: "Active-only toggle and Clear filters recovery action.",
+					ar: "زر تصفية النشطة فقط وزر مسح عوامل التصفية.",
+				},
+			},
+			{
+				name: "DataTable",
+				role: {
+					en: "Tabular list with EntityCell and StatusCell.",
+					ar: "جدول سجلات مع EntityCell وStatusCell.",
+				},
+			},
+			{
+				name: "EmptyState",
+				role: {
+					en: "Distinct states for no records yet and no search matches.",
+					ar: "حالتان واضحتان لعدم وجود سجلات أو عدم تطابق البحث.",
+				},
+			},
+		],
+		en: {
+			title: "List and table",
+			description: "Make a set of records searchable and show an empty state when needed.",
+			docs: {
+				whenToUse: [
+					"Displaying a searchable directory of accounts, stores, or items that do not need a side detail pane.",
+					"Providing clear empty-state recovery when combined filters return zero rows.",
+				],
+				whenNotToUse: [
+					{
+						text: "When users inspect and act on a selected row beside the table, use List and detail instead.",
+						alternative: "List and detail",
+					},
+				],
+				layoutRows: [
+					["Desktop (>= 960 px)", "Card header keeps search and filter inline beside the table title."],
+					[
+						"Phone (< 960 px)",
+						"Toolbar controls wrap neatly and DataTable scrolls only inside its own container if needed.",
+					],
+					["Right to left (ar)", "Table alignment, search input and numeric columns mirror automatically."],
+				],
+				motionRows: [
+					[
+						"Press",
+						"--ts-duration-press (100ms)",
+						"Filter toggle and Clear filters button use the standard press scale.",
+					],
+				],
+				motionNote:
+					"Under prefers-reduced-motion: reduce, press scale is disabled while focus and hover remain clear.",
+			},
+		},
+		ar: {
+			title: "القائمة والجدول",
+			description: "أتح البحث في السجلات واعرض حالة فارغة عند الحاجة.",
+			docs: {
+				whenToUse: [
+					"لعرض دليل قابل للبحث للحسابات أو المتاجر لا يحتاج إلى لوحة تفاصيل جانبية.",
+					"لتوفير حالة فارغة واضحة مع زر استعادة عند عدم تطابق البحث.",
+				],
+				whenNotToUse: [
+					{
+						text: "عند الحاجة لمعاينة الصف المحدد واتخاذ إجراءات عليه بجانب الجدول، استخدم القائمة والتفاصيل بدلًا منه.",
+						alternative: "القائمة والتفاصيل",
+					},
+				],
+				layoutRows: [
+					["سطح المكتب (>= ٩٦٠ بكسل)", "تبقى أدوات البحث والتصفية على سطر واحد مع عنوان البطاقة."],
+					["الهاتف (< ٩٦٠ بكسل)", "تلتف أدوات التصفية بسلاسة دون تمرير أفقي للصفحة."],
+					["من اليمين إلى اليسار (ar)", "تنعكس محاذاة الجدول وحقل البحث والأعمدة الرقمية تلقائيًا."],
+				],
+				motionRows: [
+					[
+						"الضغط (Press)",
+						"--ts-duration-press (١٠٠ مللي ثانية)",
+						"يستخدم زر التصفية وزر المسح تقليص الضغط القياسي.",
+					],
+				],
+				motionNote: "عند تفعيل prefers-reduced-motion: reduce يتعطّل التقليص مع بقاء إشارات التركيز والتمرير.",
+			},
+		},
+	},
+	"list-detail": {
+		file: "ListDetail.tsx",
+		group: "data",
+		highlightComponents: ["DataTable", "DateRangePicker", "Dialog"],
+		components: [
+			{
+				name: "Sidebar",
+				role: {
+					en: "Workspace navigation frame via AppShell.",
+					ar: "إطار التنقل في مساحة العمل عبر AppShell.",
+				},
+			},
+			{
+				name: "PageHeader",
+				role: {
+					en: "Orders title, subtitle and CSV Export action.",
+					ar: "عنوان الطلبات والوصف وزر التصدير بصيغة CSV.",
+				},
+			},
+			{
+				name: "Card",
+				role: {
+					en: "Containers for the orders table and sticky detail summary.",
+					ar: "حاويات لجدول الطلبات ولوحة التفاصيل المثبّتة.",
+				},
+			},
+			{
+				name: "Input",
+				role: {
+					en: "Order number and customer search field.",
+					ar: "حقل البحث برقم الطلب أو اسم العميل.",
+				},
+			},
+			{
+				name: "Menu",
+				role: {
+					en: "Status filter dropdown using MenuRadioGroup.",
+					ar: "قائمة تصفية الحالة باستخدام MenuRadioGroup.",
+				},
+			},
+			{
+				name: "DateRangePicker",
+				role: {
+					en: "Filters orders by Gregorian date range with presets.",
+					ar: "تصفية الطلبات حسب نطاق التاريخ الميلادي مع خيارات سريعة.",
+				},
+			},
+			{
+				name: "DataTable",
+				role: {
+					en: "Keyboard-selectable orders table with arrow-key navigation.",
+					ar: "جدول طلبات قابل للتحديد والتنقل بلوحة المفاتيح.",
+				},
+			},
+			{
+				name: "Dialog",
+				role: {
+					en: "Bottom-sheet order detail drawer on viewports below 1024 px.",
+					ar: "لوحة تفاصيل سفلية للطلب على الشاشات الأصغر من ١٠٢٤ بكسل.",
+				},
+			},
+			{
+				name: "Button",
+				role: {
+					en: "Pagination, Export, Contact and agent-confirmed Refund actions.",
+					ar: "أزرار التنقل بين الصفحات والتصدير والتواصل والاسترداد.",
+				},
+			},
+			{
+				name: "Squadmate",
+				role: {
+					en: "Shows the assigned squadmate handling the selected order.",
+					ar: "يعرض عضو الفريق المسؤول عن معالجة الطلب المحدد.",
+				},
+			},
+			{
+				name: "EmptyState",
+				role: {
+					en: "One-click Clear filters state when no orders match.",
+					ar: "حالة فارغة مع مسح التصفية بنقرة واحدة عند عدم وجود نتائج.",
+				},
+			},
+		],
+		en: {
+			title: "List and detail",
+			description: "Filter a table and show the selected order’s details.",
+			docs: {
+				whenToUse: [
+					"Reviewing operational queues like orders, refunds, or tickets where users inspect details beside the list.",
+					"Combining search, status menu, date range filtering and keyboard row selection.",
+				],
+				whenNotToUse: [
+					{
+						text: "For a simple searchable directory without a detail panel, use List and table instead.",
+						alternative: "List and table",
+					},
+				],
+				layoutRows: [
+					[
+						"Desktop (>= 1024 px)",
+						"Table and sticky detail panel sit side by side; Escape closes the panel and restores row focus.",
+					],
+					[
+						"Phone (< 1024 px)",
+						"Selecting a row opens a bottom-sheet Dialog; Escape dismisses it and returns focus to the row.",
+					],
+					[
+						"Right to left (ar)",
+						"List and detail columns, pagination chevrons and currency formatting mirror automatically.",
+					],
+				],
+				motionRows: [
+					[
+						"Enter and exit",
+						"--ts-duration-enter (240ms)",
+						"Status Menu, DateRangePicker popup and mobile bottom sheet animate cleanly.",
+					],
+					[
+						"Press",
+						"--ts-duration-press (100ms)",
+						"Filter and order action buttons use the standard press recipe.",
+					],
+				],
+				motionNote:
+					"Under prefers-reduced-motion: reduce, popups and the mobile bottom sheet cross-fade without translation.",
+			},
+		},
+		ar: {
+			title: "القائمة والتفاصيل",
+			description: "صفِّ الطلبات واعرض تفاصيل الطلب المحدد.",
+			docs: {
+				whenToUse: [
+					"لمراجعة قوائم التشغيل مثل الطلبات أو الاستردادات حيث يعاين المستخدم التفاصيل بجانب الجدول.",
+					"للجمع بين البحث وقائمة الحالة ونطاق التاريخ والتحديد بلوحة المفاتيح.",
+				],
+				whenNotToUse: [
+					{
+						text: "لدليل بسيط قابل للبحث دون لوحة تفاصيل، استخدم القائمة والجدول بدلًا منه.",
+						alternative: "القائمة والجدول",
+					},
+				],
+				layoutRows: [
+					[
+						"سطح المكتب (>= ١٠٢٤ بكسل)",
+						"يتجاور الجدول ولوحة التفاصيل المثبّتة؛ زر Escape يغلق اللوحة ويعيد التركيز للصف.",
+					],
+					["الهاتف (< ١٠٢٤ بكسل)", "يفتح تحديد الصف لوحة سفلية ويعيد Escape التركيز إلى الصف."],
+					["من اليمين إلى اليسار (ar)", "تنعكس الأعمدة وأسهم الترقيم وتنسيق العملة تلقائيًا."],
+				],
+				motionRows: [
+					[
+						"الدخول والخروج",
+						"--ts-duration-enter (٢٤٠ مللي ثانية)",
+						"تظهر قائمة الحالة ومنتقي التاريخ واللوحة السفلية بسلاسة.",
+					],
+					[
+						"الضغط (Press)",
+						"--ts-duration-press (١٠٠ مللي ثانية)",
+						"تستخدم أزرار التصفية وإجراءات الطلب وصفة الضغط القياسية.",
+					],
+				],
+				motionNote:
+					"عند تفعيل prefers-reduced-motion: reduce تتلاشى النوافذ المنبثقة واللوحة السفلية دون حركة انتقال.",
+			},
+		},
+	},
+	settings: {
+		file: "Settings.tsx",
+		group: "workspace",
+		highlightComponents: ["Form", "Field", "Switch"],
+		components: [
+			{
+				name: "PageHeader",
+				role: {
+					en: "Rules title and workspace policy description.",
+					ar: "عنوان القواعد ووصف سياسات مساحة العمل.",
+				},
+			},
+			{
+				name: "Card",
+				role: {
+					en: "Groups existing rules, the New rule form and workspace limits.",
+					ar: "تنظّم القواعد الحالية ونموذج إضافة قاعدة وحدود مساحة العمل.",
+				},
+			},
+			{
+				name: "Switch",
+				role: {
+					en: "Enables or pauses each rule in place.",
+					ar: "لتفعيل أو إيقاف كل قاعدة مباشرة.",
+				},
+			},
+			{
+				name: "Form",
+				role: {
+					en: "Accessible form container for creating a new rule.",
+					ar: "حاوية نموذج مهيأة لإضافة قاعدة جديدة.",
+				},
+			},
+			{
+				name: "Field",
+				role: {
+					en: "Labeled input wrapper for the rule name.",
+					ar: "غلاف مسمى لحقل اسم القاعدة.",
+				},
+			},
+			{
+				name: "Input",
+				role: {
+					en: "Single-line text entry for the rule title.",
+					ar: "حقل نصي من سطر واحد لعنوان القاعدة.",
+				},
+			},
+			{
+				name: "SegmentedControl",
+				role: {
+					en: "Chooses between Ask me first and Within limit approval modes.",
+					ar: "لاختيار وضع الموافقة بين اسألني أولًا وضمن الحد.",
+				},
+			},
+			{
+				name: "Button",
+				role: {
+					en: "Submits the new rule form.",
+					ar: "يحفظ القاعدة الجديدة.",
+				},
+			},
+			{
+				name: "Badge",
+				role: {
+					en: "Confirms when a rule has been saved.",
+					ar: "تؤكّد حفظ القاعدة بنجاح.",
+				},
+			},
+			{
+				name: "EmptyState",
+				role: {
+					en: "Guides the user when no rules are configured yet.",
+					ar: "يرشد المستخدم عند عدم وجود قواعد مضافة بعد.",
+				},
+			},
+		],
+		en: {
+			title: "Settings",
+			description: "Show existing rules, a form to add a rule and workspace limits.",
+			docs: {
+				whenToUse: [
+					"Managing workspace rules, approval thresholds and toggleable automation policies.",
+					"Combining a live list of toggles with a creation form and read-only limits summary.",
+				],
+				whenNotToUse: [
+					{
+						text: "For browsing large searchable tables of records, use List and table instead.",
+						alternative: "List and table",
+					},
+				],
+				layoutRows: [
+					["Desktop (>= 960 px)", "Rulebook card above a two-column form and operating limits row."],
+					["Phone (< 960 px)", "All cards stack into one column with full-width controls."],
+					["Right to left (ar)", "Rule rows, switches, segmented controls and labels mirror automatically."],
+				],
+				motionRows: [
+					[
+						"Sliding indicator",
+						"--ts-duration-basic",
+						"SegmentedControl indicator glides between approval modes.",
+					],
+					[
+						"Press",
+						"--ts-duration-press (100ms)",
+						"Switch thumbs and Save rule button respond with tactile feedback.",
+					],
+				],
+				motionNote: "Under prefers-reduced-motion: reduce, the indicator snaps cleanly and switches cross-fade.",
+			},
+		},
+		ar: {
+			title: "الإعدادات",
+			description: "اعرض القواعد الحالية ونموذج إضافة قاعدة وحدود مساحة العمل.",
+			docs: {
+				whenToUse: [
+					"لإدارة قواعد مساحة العمل وحدود الموافقة وسياسات الأتمتة القابلة للتفعيل.",
+					"للجمع بين قائمة مفاتيح تشغيل ونموذج إضافة وملخص للحدود التشغيلية.",
+				],
+				whenNotToUse: [
+					{
+						text: "لتصفح جداول كبيرة قابلة للبحث، استخدم القائمة والجدول بدلًا منها.",
+						alternative: "القائمة والجدول",
+					},
+				],
+				layoutRows: [
+					["سطح المكتب (>= ٩٦٠ بكسل)", "بطاقة القواعد فوق صف من عمودين للنموذج والحدود التشغيلية."],
+					["الهاتف (< ٩٦٠ بكسل)", "تتراص البطاقات في عمود واحد مع عناصر تحكم بعرض كامل."],
+					["من اليمين إلى اليسار (ar)", "تنعكس صفوف القواعد والمفاتيح وأدوات الاختيار تلقائيًا."],
+				],
+				motionRows: [
+					["المؤشر المنزلق", "--ts-duration-basic", "ينزلق مؤشر SegmentedControl بين خيارات الموافقة."],
+					["الضغط (Press)", "--ts-duration-press (١٠٠ مللي ثانية)", "تستجيب المفاتيح وزر الحفظ بحركة ضغط خفيفة."],
+				],
+				motionNote: "عند تفعيل prefers-reduced-motion: reduce ينتقل المؤشر فورًا دون انزلاق.",
+			},
+		},
+	},
+	chat: {
+		file: "ChatPage.tsx",
+		group: "conversation",
+		highlightComponents: ["Chat", "ChatReply", "Squadmate"],
+		components: [
+			{
+				name: "Chat",
+				role: {
+					en: "Full conversation container with log, messages, steps and composer.",
+					ar: "حاوية المحادثة الكاملة مع السجل والرسائل والخطوات ومربع الكتابة.",
+				},
+			},
+			{
+				name: "ChatReply",
+				role: {
+					en: "Renders Markdown text alongside fenced inline OpenUI forms.",
+					ar: "يعرض نص Markdown مع نماذج OpenUI المضمنة بالترتيب.",
+				},
+			},
+			{
+				name: "Squadmate",
+				role: {
+					en: "Displays Petra in the header and squadmates in the hand-off panel.",
+					ar: "يعرض بترا في الترويسة وأعضاء الفريق في لوحة الإحالات.",
+				},
+			},
+			{
+				name: "Card",
+				role: {
+					en: "Side panel listing squad hand-offs and follow-up suggestions.",
+					ar: "اللوحة الجانبية التي تعرض المهام المحالة والاقتراحات.",
+				},
+			},
+			{
+				name: "Button",
+				role: {
+					en: "Replay conversation, suggestion pills and inline form submission.",
+					ar: "زر إعادة التشغيل واقتراحات البدء وإرسال النموذج المضمن.",
+				},
+			},
+		],
+		en: {
+			title: "Chat",
+			description: "Show a conversation with Petra, an inline form and squad hand-offs.",
+			docs: {
+				whenToUse: [
+					"Building a 1-on-1 assistant workspace with Petra, inline OpenUI action forms and squad hand-offs.",
+					"Demonstrating D22 mixed Markdown + OpenUI replies and D23 action turns that lock after submit.",
+				],
+				whenNotToUse: [
+					{
+						text: "For multi-person threads with live presence and RunWaterfall jobs, use Team board instead.",
+						alternative: "Team board",
+					},
+				],
+				layoutRows: [
+					["Desktop (>= 960 px)", "Main chat stream sits beside the squad hand-offs card."],
+					["Phone (< 960 px)", "Chat stream appears first with hand-offs stacked cleanly below."],
+					["Right to left (ar)", "Message alignment, send arrow and side panel mirror automatically."],
+				],
+				motionRows: [
+					[
+						"Press",
+						"--ts-duration-press (100ms)",
+						"Replay, suggestion buttons and send button respond with press scale.",
+					],
+					[
+						"Enter and exit",
+						"--ts-duration-enter (240ms)",
+						"New action turns and replies appear smoothly in the log.",
+					],
+				],
+				motionNote: "Under prefers-reduced-motion: reduce, message entries fade in without vertical shift.",
+			},
+		},
+		ar: {
+			title: "المحادثة",
+			description: "اعرض محادثة مع بترا ونموذجًا ضمن الرد والمهام المحالة إلى الفريق.",
+			docs: {
+				whenToUse: [
+					"لبناء محادثة فردية مع بترا تضم نماذج OpenUI مضمنة ومهام محالة إلى الفريق.",
+					"لعرض ردود Markdown الممزوجة مع OpenUI وإجراءات الدورات التي تُقفل بعد الإرسال.",
+				],
+				whenNotToUse: [
+					{
+						text: "لمحادثات جماعية تضم الحضور الحي ومسار RunWaterfall، استخدم لوحة الفريق بدلًا منها.",
+						alternative: "لوحة الفريق",
+					},
+				],
+				layoutRows: [
+					["سطح المكتب (>= ٩٦٠ بكسل)", "تجاور المحادثة الرئيسية بطاقة المهام المحالة للفريق."],
+					["الهاتف (< ٩٦٠ بكسل)", "تظهر المحادثة أولًا وتليها بطاقة المهام المحالة."],
+					["من اليمين إلى اليسار (ar)", "تنعكس محاذاة الرسائل وسهم الإرسال واللوحة الجانبية تلقائيًا."],
+				],
+				motionRows: [
+					[
+						"الضغط (Press)",
+						"--ts-duration-press (١٠٠ مللي ثانية)",
+						"تستجيب أزرار الإعادة والاقتراحات والإرسال بتقليص خفيف.",
+					],
+					[
+						"الدخول والخروج",
+						"--ts-duration-enter (٢٤٠ مللي ثانية)",
+						"تظهر الرسائل والردود الجديدة بسلاسة في السجل.",
+					],
+				],
+				motionNote: "عند تفعيل prefers-reduced-motion: reduce تظهر الرسائل بتلاشي دون إزاحة عمودية.",
+			},
+		},
+	},
+} as const satisfies Record<string, TemplateEntry>;
 
 export type TemplateName = keyof typeof templates;
 export const templateNames = Object.keys(templates) as TemplateName[];
 
+export const featuredTemplateName = "team-board" as const;
+
+export const gridTemplateNames: readonly TemplateName[] = templateNames.filter((name) => name !== featuredTemplateName);
+
+export function templatesByGroup(group: TemplateGroupId): readonly TemplateName[] {
+	return templateNames.filter((name) => templates[name].group === group);
+}
+
 export function isTemplate(name: string): name is TemplateName {
 	return Object.hasOwn(templates, name);
+}
+
+export function isTemplateGroup(value: unknown): value is TemplateGroupId {
+	return typeof value === "string" && templateGroupOrder.includes(value as TemplateGroupId);
 }
 
 export function templatePath(name: TemplateName) {
 	return `templates/${name}`;
 }
 
+export function formatTemplateNumber(value: number, locale: Locale): string {
+	return new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US").format(value);
+}
+
+export function formatComponentCount(count: number, locale: Locale): string {
+	const num = formatTemplateNumber(count, locale);
+	if (locale === "ar") {
+		return count >= 3 && count <= 10 ? `${num} مكوّنات` : `${num} مكوّنًا`;
+	}
+	return count === 1 ? `${num} component` : `${num} components`;
+}
+
 export const templateCopy = {
 	en: {
 		title: "Templates",
 		lead: "Copy a page layout and its styles to start a tensquads screen.",
+		all: "All",
+		allTemplates: "All templates",
+		templatesMenu: "Templates",
+		groupsLabel: "Template groups",
+		catalogLabel: "Template catalog",
+		breadcrumbLabel: "Breadcrumb",
+		guide: "Design guide",
+		featured: "Featured",
+		openTemplate: "Open template",
 		files: "Template files",
 		source: "Copy source",
 		styles: "Copy styles",
-		github: "View source on GitHub",
+		copyPage: "Copy page",
+		github: "View on GitHub",
 		copyFailed: "Could not copy. Open the Markdown page to select either file.",
+		tabs: {
+			preview: "Preview",
+			code: "Code",
+			components: "Components used",
+		},
+		previewLanguage: "Preview language",
+		previewTheme: "Preview theme",
+		previewWidth: "Preview width",
+		previewRegion: "Live template preview",
+		light: "Light",
+		dark: "Dark",
+		widthFit: "Fit",
+		widthPhone: "390px",
+		onPage: "On this page",
+		toc: {
+			overview: "Overview",
+			whenToUse: "When to use",
+			componentsUsed: "Components used",
+			code: "Code",
+			layout: "Layout",
+			motion: "Motion",
+		},
+		askTitle: "Ask your agent",
+		askLead: (name: string) => `Paste the prompt into your coding agent to copy ${name} and wire your live data.`,
+		copyPrompt: "Copy prompt",
+		copyCode: "Copy",
+		whenTitle: "When to use",
+		whenLead: (title: string) => `What ${title} is built for, and when another template fits better.`,
+		useTitle: "Use it when",
+		notTitle: "When not to use",
+		compTitle: "Components used",
+		compLead: (file: string) =>
+			`Every piece of ${file} comes from @tensquads/ui/react with no external UI libraries.`,
+		compCols: ["Component", "Role in template"] as const,
+		codeTitle: "Code",
+		codeLead: (file: string, css: string) => `Copy ${file} and ${css} into your app, then pass your live data.`,
+		layoutTitle: "Layout and responsive behavior",
+		layoutLead: "Responsive breakpoints and automatic logical mirroring in RTL.",
+		layoutCols: ["Breakpoint", "Behavior"] as const,
+		motionTitle: "Motion",
+		motionLead: "Follows D36 motion recipes and D33 squadmate rules.",
+		motionCols: ["Recipe (D36)", "Token", "Behavior"] as const,
 		detail: "Build a detail page",
 		detailBody: "Use the app shell for navigation, then add a page header, summary, key numbers and history.",
 	},
 	ar: {
 		title: "القوالب",
 		lead: "انسخ تخطيط الصفحة وأنماطها لتبدأ بناء شاشة لفريقك.",
+		all: "الكل",
+		allTemplates: "كل القوالب",
+		templatesMenu: "القوالب",
+		groupsLabel: "مجموعات القوالب",
+		catalogLabel: "فهرس القوالب",
+		breadcrumbLabel: "مسار التنقل",
+		guide: "دليل التصميم",
+		featured: "مميز",
+		openTemplate: "فتح القالب",
 		files: "ملفات القالب",
 		source: "نسخ المصدر",
 		styles: "نسخ الأنماط",
-		github: "عرض المصدر على GitHub",
+		copyPage: "نسخ الصفحة",
+		github: "عرض على GitHub",
 		copyFailed: "تعذّر النسخ. افتح صفحة Markdown لتحديد الملف المطلوب.",
+		tabs: {
+			preview: "معاينة",
+			code: "الشيفرة",
+			components: "المكوّنات المستخدمة",
+		},
+		previewLanguage: "لغة المعاينة",
+		previewTheme: "مظهر المعاينة",
+		previewWidth: "عرض المعاينة",
+		previewRegion: "معاينة القالب الحية",
+		light: "فاتح",
+		dark: "داكن",
+		widthFit: "ملاءمة",
+		widthPhone: "٣٩٠ بكسل",
+		onPage: "في هذه الصفحة",
+		toc: {
+			overview: "نظرة عامة",
+			whenToUse: "متى تستخدمه",
+			componentsUsed: "المكوّنات المستخدمة",
+			code: "الشيفرة",
+			layout: "التخطيط",
+			motion: "الحركة",
+		},
+		askTitle: "اطلب من وكيلك",
+		askLead: (name: string) => `الصق التوجيه في وكيل البرمجة لنسخ ${name} وربطه ببياناتك الحية.`,
+		copyPrompt: "نسخ التوجيه",
+		copyCode: "نسخ",
+		whenTitle: "متى تستخدمه",
+		whenLead: (title: string) => `الحالات التي صُمّم لها قالب ${title}، ومتى يناسب قالب آخر.`,
+		useTitle: "استخدمه عندما",
+		notTitle: "متى لا تستخدمه",
+		compTitle: "المكوّنات المستخدمة",
+		compLead: (file: string) => `كل جزء في ${file} مبني من @tensquads/ui/react دون مكتبات واجهة خارجية.`,
+		compCols: ["المكوّن", "الدور في القالب"] as const,
+		codeTitle: "الشيفرة",
+		codeLead: (file: string, css: string) => `انسخ ${file} و${css} إلى تطبيقك ثم مرّر بياناتك الحية.`,
+		layoutTitle: "التخطيط والاستجابة",
+		layoutLead: "نقاط التوقف المستجيبة والانعكاس المنطقي التلقائي في RTL.",
+		layoutCols: ["نقطة التوقف", "السلوك"] as const,
+		motionTitle: "الحركة",
+		motionLead: "يتبع وصفات الحركة D36 وقواعد حركة شخصيات الفريق D33.",
+		motionCols: ["الوصفة (D36)", "الرمز", "السلوك"] as const,
 		detail: "بناء صفحة تفاصيل",
 		detailBody: "استخدم هيكل التطبيق للتنقّل، ثم أضف عنوان الصفحة والملخّص والمؤشرات الرئيسية والسجل.",
 	},

@@ -1,4 +1,4 @@
-import { createRootRoute, HeadContent, Scripts, useRouterState } from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Outlet, Scripts, useRouterState } from "@tanstack/react-router";
 import { type ReactNode, useEffect } from "react";
 import "../layers.css";
 import "@tensquads/ui/fonts.css";
@@ -29,10 +29,15 @@ export const Route = createRootRoute({
 });
 
 function RootPage() {
+	const frame = useRouterState({
+		select: (state) =>
+			/^\/templates\/[^/]+$/.test(state.location.pathname) &&
+			(state.location.search as Record<string, unknown>).frame === true,
+	});
 	useEffect(() => {
 		document.documentElement.dataset.hydrated = "true";
 	}, []);
-	return <SiteShell />;
+	return frame ? <Outlet /> : <SiteShell />;
 }
 
 function Document({ children }: { readonly children: ReactNode }) {
@@ -43,6 +48,7 @@ function Document({ children }: { readonly children: ReactNode }) {
 		<html lang={attributes.lang} dir={attributes.dir} data-theme={attributes["data-theme"]}>
 			<head>
 				<HeadContent />
+				{search.frame === true && <base target="_top" />}
 				{markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
 			</head>
 			<body>

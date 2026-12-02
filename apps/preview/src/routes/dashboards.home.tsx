@@ -42,13 +42,18 @@ function StoreDashboard() {
 	const homeCopy = siteCopy[locale].dashboardHome;
 	const numberLocale = dashboardNumberLocale(locale);
 	const number = new Intl.NumberFormat(numberLocale);
+	const currency = new Intl.NumberFormat(numberLocale, {
+		style: "currency",
+		currency: "USD",
+		maximumFractionDigits: 0,
+	});
 	const percent = new Intl.NumberFormat(numberLocale, { style: "percent", signDisplay: "always" });
 	const pointDelta = number.format(-1);
 	const statDeltas = [
-		{ text: `${percent.format(0.12)} ${homeCopy.vsLastWeek}`, tone: "positive" },
-		{ text: `${percent.format(0.08)} ${homeCopy.vsLastWeek}`, tone: "positive" },
-		{ text: `${percent.format(0.04)} ${homeCopy.vsLastWeek}`, tone: "positive" },
-		{ text: `${pointDelta} ${ar ? "نقطة" : "pt"} ${homeCopy.vsLastWeek}`, tone: "negative" },
+		{ text: percent.format(0.12), tone: "positive" },
+		{ text: percent.format(0.08), tone: "positive" },
+		{ text: percent.format(0.04), tone: "positive" },
+		{ text: `${pointDelta} ${ar ? "نقطة" : "pt"}`, tone: "negative" },
 		// The last two tiles have no prior period; their foot line says what the number covers.
 		null,
 		null,
@@ -142,7 +147,12 @@ function StoreDashboard() {
 					/>
 					<div className="ts-stat-grid dashboard-stats">
 						{dashboardData[locale].stats.home.map((stat, index) => (
-							<StatTile key={stat.label} {...stat} delta={statDeltas[index]} />
+							<StatTile
+								key={stat.label}
+								{...stat}
+								delta={statDeltas[index]}
+								foot={statDeltas[index] ? homeCopy.vsLastWeek : stat.foot}
+							/>
 						))}
 					</div>
 					<div className="dashboard-grid dashboard-grid--3-2">
@@ -151,6 +161,7 @@ function StoreDashboard() {
 								locale={locale}
 								label={c.revenueChartTitle}
 								points={dashboardData[locale].revenueChart}
+								formatValue={(value) => currency.format(value)}
 								keys={[
 									{ key: "previous", label: c.previousWeek, tone: "subtle" },
 									{ key: "current", label: c.thisWeek, tone: "strong" },

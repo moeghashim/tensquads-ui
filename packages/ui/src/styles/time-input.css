@@ -21,8 +21,14 @@
 			background-color var(--ts-duration-basic) var(--ts-ease-basic);
 	}
 
-	[data-slot="time-input"].ts-time-input:focus-within {
+	[data-slot="time-input"].ts-time-input:has(:focus-visible) {
 		border-color: var(--ts-input-border-focus);
+	}
+
+	@supports not selector(:has(*)) {
+		[data-slot="time-input"].ts-time-input:focus-within {
+			border-color: var(--ts-input-border-focus);
+		}
 	}
 
 	[data-slot="time-input"].ts-time-input:is([data-invalid], [aria-invalid="true"]),

@@ -263,12 +263,46 @@ for (const [locale, direction] of [
 						await expect(page.locator(".ts-bars__labels")).toContainText(
 							locale === "ar" ? ["Growth٤", "Starter٣", "Scale٢"] : ["Growth4", "Starter3", "Scale2"],
 						);
+						await expect(page.locator(".ts-bar-chart__legend li")).toHaveText([
+							locale === "ar" ? "الأسابيع السابقة" : "Prior weeks",
+							locale === "ar" ? "هذا الأسبوع" : "This week",
+						]);
+						const expectedAccent = theme === "dark" ? "rgb(173, 123, 249)" : "rgb(128, 70, 217)";
+						await expect(page.locator(".ts-bars__fill").first()).toHaveCSS("background-color", expectedAccent);
 					} else if (view === "home") {
 						await expect(page.locator(".ts-bar-chart__legend li")).toHaveText([
 							locale === "ar" ? "الأسبوع السابق" : "Previous week",
 							locale === "ar" ? "هذا الأسبوع" : "This week",
 						]);
 						await expect(page.locator(".ts-stat-tile__delta")).toHaveCount(4);
+						const expectedAccent = theme === "dark" ? "rgb(173, 123, 249)" : "rgb(128, 70, 217)";
+						await expect(page.locator(".ts-bar-chart__segment--strong").first()).toHaveCSS(
+							"background-color",
+							expectedAccent,
+						);
+						await expect(page.locator(".ts-stat-tile__sparkline").first()).toHaveCSS("color", expectedAccent);
+						const chartBounds = await page.locator(".ts-bar-chart").evaluate((chart) => {
+							const scroll = chart.querySelector<HTMLElement>(".ts-bar-chart__scroll")!;
+							const canvas = chart.querySelector<HTMLElement>(".ts-bar-chart__canvas")!.getBoundingClientRect();
+							const lastCol = chart
+								.querySelectorAll<HTMLElement>(".ts-bar-chart__column")[13]!
+								.getBoundingClientRect();
+							const ticks = Array.from(chart.querySelectorAll(".ts-bar-chart__tick"), (el) => el.textContent);
+							return {
+								scrollable: scroll.scrollWidth > scroll.clientWidth,
+								canvas,
+								scroll: scroll.getBoundingClientRect(),
+								lastCol,
+								tickCount: ticks.filter(Boolean).length,
+							};
+						});
+						expect(chartBounds.tickCount).toBe(14);
+						expect(chartBounds.lastCol.left).toBeGreaterThanOrEqual(chartBounds.canvas.left - 1);
+						expect(chartBounds.lastCol.right).toBeLessThanOrEqual(chartBounds.canvas.right + 1);
+						if (!chartBounds.scrollable) {
+							expect(chartBounds.lastCol.left).toBeGreaterThanOrEqual(chartBounds.scroll.left - 1);
+							expect(chartBounds.lastCol.right).toBeLessThanOrEqual(chartBounds.scroll.right + 1);
+						}
 						if (width === 390) {
 							await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 							const [launcher, lastActions] = await Promise.all([
@@ -325,9 +359,10 @@ test("Arabic dashboard metrics, counts and chart labels use Arabic-Indic digits"
 		["/templates/dashboard", "١٨٦", ".ts-bars__labels"],
 	] as const) {
 		await openPreview(page, state, path);
-		const values = page.locator(".ts-stat-tile__value");
+		const surface = path.startsWith("/templates/") ? page.frameLocator(".stage-frame") : page;
+		const values = surface.locator(".ts-stat-tile__value");
 		await expect(values.getByText(expectedMetric, { exact: true }).first()).toBeVisible();
-		const numbers = page.locator(
+		const numbers = surface.locator(
 			`.ts-stat-tile__value, .ts-bar-chart__gridline, .ts-bar-chart__tick, ${additionalValues}`,
 		);
 		for (const value of await numbers.allTextContents()) {
