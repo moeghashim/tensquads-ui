@@ -1,0 +1,7 @@
+@layer tensquads {
+	[data-slot="rolling-number"].ts-rolling-number {
+		display: inline-flex;
+		align-items: baseline;
+		font-variant-numeric: tabular-nums;
+	}
+}

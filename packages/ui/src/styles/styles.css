@@ -27,6 +27,11 @@
 @import "./popover.css";
 @import "./hover-card.css";
 @import "./tooltip.css";
+@import "./tabs.css";
+@import "./accordion.css";
+@import "./pagination.css";
+@import "./tree.css";
+@import "./breadcrumbs.css";
 @import "./chat.css";
 @import "./chat-launcher.css";
 @import "./chat-reply.css";
@@ -40,6 +45,10 @@
 @import "./copy-field.css";
 @import "./inline-edit.css";
 @import "./split-button.css";
+@import "./currency-input.css";
+@import "./phone-input.css";
+@import "./rolling-number.css";
+@import "./status-icon.css";
 @import "./form.css";
 @import "./card.css";
 @import "./page-header.css";
@@ -61,6 +70,10 @@
 @import "./workflow-card.css";
 @import "./avatar.css";
 @import "./progress.css";
+@import "./meter.css";
+@import "./skeleton.css";
+@import "./kbd.css";
+@import "./alert-banner.css";
 @import "./timeline.css";
 @import "./toast.css";
 @import "./agent-run.css";

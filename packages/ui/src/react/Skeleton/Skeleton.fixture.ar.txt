@@ -1,0 +1,1 @@
+root = Skeleton("text", 2, null, null, "جاري تحميل ملخص الطلب")

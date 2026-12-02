@@ -1,6 +1,8 @@
-import { Button as UiButton } from "@ui-sdk/react/button";
-import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
-import { useLayoutEffect, useRef, useState } from "react";
+"use client";
+
+import { type ChangeDetails, createChange, definePrimitive, isRTL } from "@ui-sdk/core";
+import { createParts } from "@ui-sdk/react/primitive";
+import type { ComponentProps, ReactNode } from "react";
 import type { Locale } from "../../schemas/index.js";
 
 export type BranchDirection = "prev" | "next";
@@ -26,6 +28,22 @@ export type BranchSwitcherProps = Omit<ComponentProps<"div">, "defaultValue" | "
 	labels?: BranchSwitcherLabels;
 };
 
+type BranchSwitcherReason = "arrow-key" | "click" | "imperative";
+
+type BranchSwitcherPrimitiveOptions = {
+	value?: number;
+	defaultValue?: number;
+	total: number;
+	disabled?: boolean;
+	onValueChange?: (value: number, details: ChangeDetails<BranchSwitcherReason> & BranchChangeDetails) => void;
+};
+
+type BranchSwitcherState = {
+	value: number;
+	total: number;
+	disabled: boolean;
+};
+
 function clamp(value: number, total: number): number {
 	const safeTotal = Math.max(1, Math.floor(total));
 	return Math.min(safeTotal, Math.max(1, Math.floor(value)));
@@ -34,6 +52,164 @@ function clamp(value: number, total: number): number {
 function formatNumber(value: number, locale: Locale): string {
 	return new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US").format(value);
 }
+
+function isSideDisabled(state: BranchSwitcherState, side: BranchDirection): boolean {
+	const current = clamp(state.value, state.total);
+	return state.disabled || (side === "prev" ? current <= 1 : current >= state.total);
+}
+
+const branchSwitcher = definePrimitive({
+	name: "branch-switcher",
+	options: {
+		value: "number",
+		defaultValue: "number",
+		total: "number",
+		disabled: "boolean",
+		onValueChange: "callback",
+	},
+	controlled: ["value"],
+	state: (options: BranchSwitcherPrimitiveOptions): BranchSwitcherState => {
+		const total = Math.max(1, Math.floor(options.total));
+		return {
+			value: clamp(options.value ?? options.defaultValue ?? 1, total),
+			total,
+			disabled: options.disabled ?? false,
+		};
+	},
+	sync: (options: BranchSwitcherPrimitiveOptions) => {
+		const total = Math.max(1, Math.floor(options.total));
+		return {
+			total,
+			disabled: options.disabled ?? false,
+			...(options.value === undefined ? {} : { value: clamp(options.value, total) }),
+		};
+	},
+	api: (context) => {
+		const change = createChange(context);
+		let focusedSide: BranchDirection | null = null;
+
+		const recoverFocus = () => {
+			if (!focusedSide) return;
+			const state = context.store.get();
+			if (!isSideDisabled(state, focusedSide)) return;
+			const lostSide = focusedSide;
+			focusedSide = null;
+			const lostEl = context.element(lostSide) as HTMLButtonElement | undefined;
+			if (!lostEl) return;
+			const doc = lostEl.ownerDocument;
+			if (doc.activeElement !== lostEl && doc.activeElement !== doc.body) return;
+			const otherSide: BranchDirection = lostSide === "prev" ? "next" : "prev";
+			if (isSideDisabled(state, otherSide)) return;
+			const otherEl = context.element(otherSide) as HTMLButtonElement | undefined;
+			if (otherEl) {
+				otherEl.disabled = false;
+				otherEl.focus();
+			}
+		};
+
+		const unsubscribe = context.store.subscribe(recoverFocus);
+		context.onDestroy(unsubscribe);
+
+		const step = (direction: BranchDirection, reason: BranchSwitcherReason, event?: Event) => {
+			const state = context.store.get();
+			if (state.disabled) return false;
+			const current = clamp(state.value, state.total);
+			const next = direction === "prev" ? current - 1 : current + 1;
+			if (next < 1 || next > state.total) return false;
+			return change("value", next, { reason, event, direction });
+		};
+
+		return {
+			step,
+			previous: (event?: Event) => step("prev", "imperative", event),
+			next: (event?: Event) => step("next", "imperative", event),
+			trackFocus: (side: BranchDirection) => {
+				focusedSide = side;
+			},
+			trackBlur: (side: BranchDirection, el?: HTMLButtonElement) => {
+				if (focusedSide === side && !el?.disabled) {
+					focusedSide = null;
+				}
+			},
+		};
+	},
+	slots: (slot) => ({
+		root: slot<{ label: string }>({
+			props: { label: "string" },
+			role: "group",
+			attrs: (_state, { props }) => ({
+				"aria-label": props.label,
+			}),
+			on: {
+				keydown: (event, { el, api, store }) => {
+					if (!el || event.defaultPrevented || store.get().disabled) return;
+					if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+					if (event.altKey || event.ctrlKey || event.metaKey) return;
+					const prevKey = isRTL(el) ? "ArrowRight" : "ArrowLeft";
+					event.preventDefault();
+					api.step(event.key === prevKey ? "prev" : "next", "arrow-key", event);
+				},
+			},
+		}),
+		prev: slot<{ label: string }>({
+			props: { label: "string" },
+			attrs: (state, { props }) => ({
+				type: "button",
+				disabled: isSideDisabled(state, "prev") ? "" : undefined,
+				"aria-label": props.label,
+			}),
+			press: ({ api }, event) => {
+				api.step("prev", "click", event);
+			},
+			on: {
+				focus: (_event, { api }) => {
+					api.trackFocus("prev");
+				},
+				blur: (_event, { el, api }) => {
+					api.trackBlur("prev", el as HTMLButtonElement | undefined);
+				},
+			},
+		}),
+		count: slot<Record<never, never>, { current: number; total: number }>({
+			state: (state) => ({
+				current: clamp(state.value, state.total),
+				total: state.total,
+			}),
+			attrs: () => ({
+				"aria-live": "polite",
+			}),
+		}),
+		next: slot<{ label: string }>({
+			props: { label: "string" },
+			attrs: (state, { props }) => ({
+				type: "button",
+				disabled: isSideDisabled(state, "next") ? "" : undefined,
+				"aria-label": props.label,
+			}),
+			press: ({ api }, event) => {
+				api.step("next", "click", event);
+			},
+			on: {
+				focus: (_event, { api }) => {
+					api.trackFocus("next");
+				},
+				blur: (_event, { el, api }) => {
+					api.trackBlur("next", el as HTMLButtonElement | undefined);
+				},
+			},
+		}),
+	}),
+	agent: {
+		actions: ["previous", "next"],
+	},
+});
+
+const { Root, Prev, Count, Next } = createParts(branchSwitcher, {
+	root: "div",
+	prev: "button",
+	count: "span",
+	next: "button",
+});
 
 function ChevronPrev() {
 	return (
@@ -68,7 +244,7 @@ function ChevronNext() {
 }
 
 export function BranchSwitcher({
-	value: controlledValue,
+	value,
 	defaultValue = 1,
 	total,
 	onValueChange,
@@ -76,104 +252,42 @@ export function BranchSwitcher({
 	locale = "en",
 	labels,
 	className,
-	onKeyDown,
+	"aria-label": ariaLabel,
 	...props
 }: BranchSwitcherProps) {
-	const safeTotal = Math.max(1, Math.floor(total));
-	const [uncontrolledValue, setUncontrolledValue] = useState(() => clamp(defaultValue, safeTotal));
-	const current = clamp(controlledValue ?? uncontrolledValue, safeTotal);
-	const previousButton = useRef<HTMLButtonElement>(null);
-	const nextButton = useRef<HTMLButtonElement>(null);
-	const focusedButton = useRef<HTMLButtonElement | null>(null);
-
-	useLayoutEffect(() => {
-		const focused = focusedButton.current;
-		if (!focused?.disabled) return;
-		focusedButton.current = null;
-		const document = focused.ownerDocument;
-		if (document.activeElement !== focused && document.activeElement !== document.body) return;
-		const available = focused === previousButton.current ? nextButton.current : previousButton.current;
-		if (available && !available.disabled) available.focus();
-	});
-
 	const ar = locale === "ar";
-	const copy = {
-		group: labels?.group ?? (ar ? "نسخ الرد" : "Reply versions"),
-		previous: labels?.previous ?? (ar ? "النسخة السابقة" : "Previous version"),
-		next: labels?.next ?? (ar ? "النسخة التالية" : "Next version"),
-		count:
-			labels?.formatCount?.(current, safeTotal) ??
-			(ar
-				? `${formatNumber(current, locale)} من ${formatNumber(safeTotal, locale)}`
-				: `${formatNumber(current, locale)} of ${formatNumber(safeTotal, locale)}`),
-	};
-
-	const step = (direction: BranchDirection) => {
-		if (disabled) return;
-		const next = direction === "prev" ? current - 1 : current + 1;
-		if (next < 1 || next > safeTotal) return;
-		if (controlledValue === undefined) setUncontrolledValue(next);
-		onValueChange?.(next, { direction });
-	};
-
-	const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-		onKeyDown?.(event);
-		if (event.defaultPrevented || disabled) return;
-		if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-		const isRtl = typeof window !== "undefined" && window.getComputedStyle(event.currentTarget).direction === "rtl";
-		const prevKey = isRtl ? "ArrowRight" : "ArrowLeft";
-		event.preventDefault();
-		step(event.key === prevKey ? "prev" : "next");
-	};
+	const groupLabel = ariaLabel ?? labels?.group ?? (ar ? "نسخ الرد" : "Reply versions");
+	const previousLabel = labels?.previous ?? (ar ? "النسخة السابقة" : "Previous version");
+	const nextLabel = labels?.next ?? (ar ? "النسخة التالية" : "Next version");
 
 	return (
-		// biome-ignore lint/a11y/useSemanticElements: Non-form button group uses ARIA group role.
-		<div
+		<Root
 			{...props}
-			role="group"
-			aria-label={props["aria-label"] ?? copy.group}
-			data-slot="branch-switcher"
+			value={value}
+			defaultValue={value === undefined ? defaultValue : undefined}
+			total={total}
+			disabled={disabled}
+			onValueChange={
+				onValueChange ? (next, details) => onValueChange(next, { direction: details.direction }) : undefined
+			}
+			label={groupLabel}
 			className={["ts-branch-switcher", className].filter(Boolean).join(" ")}
-			onKeyDown={handleKeyDown}
 		>
-			<UiButton
-				ref={previousButton}
-				type="button"
-				disabled={disabled || current <= 1}
-				aria-label={copy.previous}
-				data-slot="branch-prev"
-				className="ts-branch-switcher__btn ts-motion-press"
-				onClick={() => step("prev")}
-				onFocus={(event) => {
-					focusedButton.current = event.currentTarget;
-				}}
-				onBlur={(event) => {
-					if (!event.currentTarget.disabled) focusedButton.current = null;
-				}}
-			>
+			<Prev label={previousLabel} className="ts-branch-switcher__btn ts-motion-press">
 				<ChevronPrev />
-			</UiButton>
-			<span className="ts-branch-switcher__count" aria-live="polite" data-slot="branch-count">
-				{copy.count}
-			</span>
-			<UiButton
-				ref={nextButton}
-				type="button"
-				disabled={disabled || current >= safeTotal}
-				aria-label={copy.next}
-				data-slot="branch-next"
-				className="ts-branch-switcher__btn ts-motion-press"
-				onClick={() => step("next")}
-				onFocus={(event) => {
-					focusedButton.current = event.currentTarget;
-				}}
-				onBlur={(event) => {
-					if (!event.currentTarget.disabled) focusedButton.current = null;
-				}}
-			>
+			</Prev>
+			<Count className="ts-branch-switcher__count">
+				{({ current, total: safeTotal }) =>
+					labels?.formatCount?.(current, safeTotal) ??
+					(ar
+						? `${formatNumber(current, locale)} من ${formatNumber(safeTotal, locale)}`
+						: `${formatNumber(current, locale)} of ${formatNumber(safeTotal, locale)}`)
+				}
+			</Count>
+			<Next label={nextLabel} className="ts-branch-switcher__btn ts-motion-press">
 				<ChevronNext />
-			</UiButton>
-		</div>
+			</Next>
+		</Root>
 	);
 }
 
