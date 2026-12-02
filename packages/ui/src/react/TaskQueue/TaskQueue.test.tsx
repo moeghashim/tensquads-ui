@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { createAgent } from "@ui-sdk/react/agent";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { ActionHandler } from "../../openui/action-handler.js";
 import { TensquadsRenderer } from "../../openui/TensquadsRenderer.js";
 import { TaskQueue, type TaskQueueItem } from "./TaskQueue.js";
 
@@ -36,6 +38,174 @@ const sampleTasks: TaskQueueItem[] = [
 ];
 
 describe("TaskQueue", () => {
+	it.each(["en", "ar"] as const)("synchronizes streamed input and retains accepted actions in %s", (locale) => {
+		const stream = (tasks: TaskQueueItem[]) => `root = TaskQueue(${JSON.stringify(tasks)})`;
+		const tasks = sampleTasks.slice(0, 1);
+		const { rerender } = render(<TensquadsRenderer stream={stream(tasks)} locale={locale} />);
+		const pause = locale === "ar" ? "إيقاف مؤقت" : "Pause";
+		const resume = locale === "ar" ? "استئناف" : "Resume";
+		fireEvent.click(screen.getByRole("button", { name: `${pause}: ${tasks[0]!.title}` }));
+		expect(screen.getByRole("button", { name: `${resume}: ${tasks[0]!.title}` })).toBeInTheDocument();
+		rerender(<TensquadsRenderer stream={stream(tasks)} locale={locale} />);
+		expect(screen.getByRole("button", { name: `${resume}: ${tasks[0]!.title}` })).toBeInTheDocument();
+		const updated = [{ ...tasks[0]!, progress: 90 }, sampleTasks[2]!];
+		rerender(<TensquadsRenderer stream={stream(updated)} locale={locale} />);
+		expect(screen.getByRole("progressbar", { name: tasks[0]!.title })).toHaveAttribute("aria-valuenow", "90");
+		expect(screen.getByText(sampleTasks[2]!.title)).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: `${pause}: ${tasks[0]!.title}` })).toBeInTheDocument();
+		rerender(<TensquadsRenderer stream={stream([{ ...tasks[0]!, state: "done" }])} locale={locale} />);
+		expect(screen.queryByRole("progressbar")).toBeNull();
+		rerender(<TensquadsRenderer stream={stream(tasks)} locale={locale} />);
+		expect(screen.getByRole("button", { name: `${pause}: ${tasks[0]!.title}` })).toBeInTheDocument();
+	});
+
+	it.each(["keyboard", "drag"] as const)("emits reconstructible queue order for %s moves", (method) => {
+		const onAction = vi.fn();
+		const { container } = render(
+			<TensquadsRenderer stream={`root = TaskQueue(${JSON.stringify(sampleTasks)})`} onAction={onAction} />,
+		);
+		if (method === "keyboard")
+			fireEvent.keyDown(screen.getByRole("button", { name: /Reorder Prepare Aramex/ }), { key: "ArrowUp" });
+		else {
+			const rows = container.querySelectorAll('[data-slot="task-queue-queued-item"]');
+			const dataTransfer = { effectAllowed: "", dropEffect: "", setData: vi.fn(), getData: () => "t4" };
+			fireEvent.dragStart(rows[1]!, { dataTransfer });
+			fireEvent.drop(rows[0]!, { dataTransfer });
+		}
+		expect(onAction).toHaveBeenLastCalledWith(
+			expect.objectContaining({
+				params: expect.objectContaining({
+					action: "reorder",
+					order: ["t1", "t2", "t4", "t3", "t5", "t6", "t7", "t8", "t9"],
+				}),
+			}),
+		);
+	});
+
+	it("accepts asynchronous OpenUI actions and discards superseded requests", async () => {
+		let resolve!: (accepted: boolean) => void;
+		const onAction = vi.fn(
+			() =>
+				new Promise<boolean>((done) => {
+					resolve = done;
+				}),
+		);
+		const stream = (progress: number) =>
+			`root = TaskQueue(${JSON.stringify([{ ...sampleTasks[0]!, progress }, sampleTasks[2]!])}, 1)`;
+		const { rerender } = render(<TensquadsRenderer stream={stream(68)} onAction={onAction} />);
+		fireEvent.click(screen.getByRole("button", { name: "Cancel: Reconcile Mada settlements" }));
+		expect(screen.getByRole("progressbar", { name: "Reconcile Mada settlements" })).toBeInTheDocument();
+		await act(async () => {
+			resolve(true);
+		});
+		expect(screen.queryByRole("progressbar", { name: "Reconcile Mada settlements" })).toBeNull();
+		expect(screen.getByRole("progressbar", { name: "Generate studio product photos" })).toBeInTheDocument();
+		rerender(<TensquadsRenderer stream={stream(80)} onAction={onAction} />);
+		fireEvent.click(screen.getByRole("button", { name: "Cancel: Reconcile Mada settlements" }));
+		rerender(<TensquadsRenderer stream={stream(90)} onAction={onAction} />);
+		await act(async () => {
+			resolve(true);
+		});
+		expect(screen.getByRole("progressbar", { name: "Reconcile Mada settlements" })).toHaveAttribute(
+			"aria-valuenow",
+			"90",
+		);
+		expect(screen.getByRole("button", { name: /Reorder Generate studio/ })).toBeInTheDocument();
+	});
+	it("emits cancellation and retry promotion states", () => {
+		const onAction = vi.fn();
+		const tasks = [sampleTasks[0]!, sampleTasks[2]!, sampleTasks[6]!];
+		render(<TensquadsRenderer stream={`root = TaskQueue(${JSON.stringify(tasks)}, 1)`} onAction={onAction} />);
+		fireEvent.click(screen.getByRole("button", { name: "Cancel: Reconcile Mada settlements" }));
+		expect(onAction.mock.calls.at(-1)![0].params.tasks).toEqual([
+			{ ...tasks[0], state: "canceled" },
+			{ ...tasks[1], state: "running", progress: 0 },
+			tasks[2],
+		]);
+		fireEvent.click(screen.getByRole("button", { name: "Cancel: Generate studio product photos" }));
+		fireEvent.click(screen.getByRole("button", { name: "Retry: Export ZATCA VAT summary" }));
+		expect(onAction.mock.calls.at(-1)![0].params.tasks).toEqual([
+			{ ...tasks[0], state: "canceled" },
+			{ ...tasks[1], state: "canceled", progress: 0 },
+			{ ...tasks[2], state: "running", progress: 0 },
+		]);
+	});
+
+	describe.each(["pause", "resume", "cancel", "retry", "reorder"] as const)("%s acceptance", (action) => {
+		const tasks = [sampleTasks[0]!, sampleTasks[1]!, sampleTasks[2]!, sampleTasks[3]!, sampleTasks[6]!].map(
+			(task, index) => (index === 0 && action === "resume" ? { ...task, state: "paused" as const } : task),
+		);
+		const trigger = () => {
+			if (action === "reorder")
+				fireEvent.keyDown(screen.getByRole("button", { name: /Reorder Prepare Aramex/ }), { key: "ArrowUp" });
+			else
+				fireEvent.click(
+					screen.getByRole("button", {
+						name:
+							action === "retry"
+								? "Retry: Export ZATCA VAT summary"
+								: `${action[0]!.toUpperCase()}${action.slice(1)}: Reconcile Mada settlements`,
+					}),
+				);
+		};
+		const snapshot = (container: HTMLElement) =>
+			Array.from(container.querySelectorAll("[data-state], .ts-task-queue__qrow-title"), (element) => [
+				element.getAttribute("data-state"),
+				element.textContent,
+			]);
+		it.each(["false", "throw", "async false", "reject"])(
+			"keeps state and announcements unchanged on %s",
+			async (mode) => {
+				const onAction: ActionHandler = vi.fn(() => {
+					if (mode === "throw") throw new Error("Refused");
+					if (mode === "reject") return Promise.reject(new Error("Refused"));
+					if (mode === "async false") return Promise.resolve(false);
+					return false;
+				});
+				const { container } = render(
+					<TensquadsRenderer stream={`root = TaskQueue(${JSON.stringify(tasks)})`} onAction={onAction} />,
+				);
+				const before = snapshot(container);
+				await act(async () => {
+					trigger();
+				});
+				expect(onAction).toHaveBeenCalledOnce();
+				expect(snapshot(container)).toEqual(before);
+				expect(screen.getByRole("status")).toBeEmptyDOMElement();
+			},
+		);
+		it("waits for asynchronous acceptance", async () => {
+			let resolve!: (accepted: boolean) => void;
+			const onTasksChange = vi.fn(
+				() =>
+					new Promise<boolean>((done) => {
+						resolve = done;
+					}),
+			);
+			const { container } = render(<TaskQueue defaultTasks={tasks} onTasksChange={onTasksChange} />);
+			const before = snapshot(container);
+			trigger();
+			expect(snapshot(container)).toEqual(before);
+			expect(screen.getByRole("status")).toBeEmptyDOMElement();
+			await act(async () => {
+				resolve(true);
+			});
+			expect(snapshot(container)).not.toEqual(before);
+			expect(screen.getByRole("status")).not.toBeEmptyDOMElement();
+		});
+	});
+
+	it("exposes queue transitions through its primitive to an agent", async () => {
+		const agent = createAgent();
+		render(<TaskQueue defaultTasks={sampleTasks} />);
+		await act(async () => {
+			const result = await agent.act({ steps: [{ ref: "Agent tasks", action: "act", args: ["cancel", "t1"] }] });
+			expect(result.ok).toBe(true);
+		});
+		expect(screen.queryByRole("progressbar", { name: "Reconcile Mada settlements" })).toBeNull();
+		expect(screen.getByRole("progressbar", { name: "Generate studio product photos" })).toBeInTheDocument();
+	});
+
 	it("renders running progress bars, pauses/resumes, and cancels with concurrency promotion", () => {
 		const onTasksChange = vi.fn();
 		render(<TaskQueue defaultTasks={sampleTasks} concurrency={2} onTasksChange={onTasksChange} />);

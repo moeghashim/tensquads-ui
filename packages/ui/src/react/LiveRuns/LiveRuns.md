@@ -4,7 +4,7 @@
 
 | Prop | Type | Behaviour |
 | --- | --- | --- |
-| `runs` | `readonly LiveRun[]` | Runs to display. Runs with `startedAt` sort newest first. |
+| `runs` | `readonly LiveRun[]` | Runs to display. Runs with `startedAt` sort newest first, followed by undated runs in input order. |
 | `now` | `string \| number` | Current timestamp supplied by the host for live elapsed timers. The component creates no timers. |
 | `filter` | `"all" \| "mine" \| "needs"` | Controlled active filter. |
 | `defaultFilter` | `"all" \| "mine" \| "needs"` | Initial filter when uncontrolled. Defaults to `"all"`. |
@@ -14,6 +14,8 @@
 | `locale` | `"en" \| "ar"` | Controls copy and localized digits (`en-US` or `ar-EG-u-nu-arab`). |
 | `emptyTitle` | `string` | Heading shown when no runs match the active filter. |
 | `emptyDescription` | `string` | Description shown when no runs match the active filter. |
+
+The filter state uses an `@ui-sdk/core` primitive. Completed durations use `durationSeconds` or the difference between `startedAt` and `endedAt`; advancing `now` does not change them.
 
 ## Keyboard and accessibility
 

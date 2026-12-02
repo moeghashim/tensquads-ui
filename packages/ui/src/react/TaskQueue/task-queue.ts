@@ -1,0 +1,216 @@
+import { createChange, definePrimitive } from "@ui-sdk/core";
+import type { Locale } from "../../schemas/index.js";
+import type { TaskQueueAction, TaskQueueItem, TaskQueueProps, TaskQueueState } from "./TaskQueue.js";
+
+function isRunningGroup(state: TaskQueueState): boolean {
+	return state === "running" || state === "paused";
+}
+
+function promoteQueued(list: TaskQueueItem[], concurrency: number): TaskQueueItem[] {
+	const limit = Math.max(1, Math.floor(concurrency));
+	let active = list.filter((item) => isRunningGroup(item.state)).length;
+	if (active >= limit) return list;
+	return list.map((item) => {
+		if (item.state === "queued" && active < limit) {
+			active += 1;
+			return { ...item, state: "running" as const, progress: item.progress ?? 0 };
+		}
+		return item;
+	});
+}
+
+function reorderQueuedTasks(list: readonly TaskQueueItem[], fromIndex: number, toIndex: number): TaskQueueItem[] {
+	const queuedIndices: number[] = [];
+	for (let i = 0; i < list.length; i += 1) {
+		if (list[i]?.state === "queued") queuedIndices.push(i);
+	}
+	const queuedItems = queuedIndices.map((idx) => list[idx]!);
+	const [moved] = queuedItems.splice(fromIndex, 1);
+	queuedItems.splice(toIndex, 0, moved!);
+	const next = [...list];
+	for (let i = 0; i < queuedIndices.length; i += 1) {
+		next[queuedIndices[i]!] = queuedItems[i]!;
+	}
+	return next;
+}
+
+type QueueOptions = Pick<TaskQueueProps, "tasks" | "defaultTasks" | "onTasksChange"> & {
+	concurrency: number;
+	locale: Locale;
+};
+
+export const taskQueue = definePrimitive({
+	name: "task-queue",
+	options: { tasks: "list", defaultTasks: "list", onTasksChange: "action", concurrency: "number", locale: "string" },
+	controlled: ["tasks"],
+	state: (options: QueueOptions) => ({
+		tasks: options.tasks ?? options.defaultTasks ?? [],
+		showAllFinished: false,
+		draggedId: null as string | null,
+		dropTargetId: null as string | null,
+		announcement: "",
+	}),
+	sync: (options) => (options.tasks !== undefined ? { tasks: options.tasks } : {}),
+	api: (context) => {
+		const change = createChange(context);
+		let pending = false;
+		let alive = true;
+		context.onDestroy(() => {
+			alive = false;
+		});
+		const commit = (next: TaskQueueItem[], action: TaskQueueAction, id: string, message: string) => {
+			if (pending) return;
+			const previous = context.store.get().tasks;
+			const accept = (accepted: unknown) => {
+				if (!alive || accepted === false || context.store.get().tasks !== previous) return;
+				if (context.options().tasks === undefined) context.store.set({ tasks: next });
+				context.store.set({ announcement: message });
+			};
+			try {
+				const result = context.options().onTasksChange?.(next, action, id);
+				if (result instanceof Promise) {
+					pending = true;
+					void result
+						.then(accept, () => {})
+						.finally(() => {
+							pending = false;
+						});
+				} else accept(result);
+			} catch {}
+		};
+		const message = (action: TaskQueueAction, item: TaskQueueItem, position?: number, total?: number) => {
+			if (context.options().locale === "ar") {
+				const number = (n: number) => new Intl.NumberFormat("ar-EG-u-nu-arab").format(n);
+				if (action === "reorder")
+					return `تم نقل ${item.title} إلى الموقع ${number(position!)} من ${number(total!)}`;
+				return {
+					pause: `تم إيقاف ${item.title} مؤقتًا`,
+					resume: `تم استئناف ${item.title}`,
+					cancel: `تم إلغاء ${item.title}`,
+					retry: `تمت إعادة ${item.title} إلى القائمة`,
+				}[action];
+			}
+			if (action === "reorder") return `Moved ${item.title} to position ${position} of ${total}`;
+			return {
+				pause: `Paused ${item.title}`,
+				resume: `Resumed ${item.title}`,
+				cancel: `Canceled ${item.title}`,
+				retry: `Retried ${item.title}`,
+			}[action];
+		};
+		const act = (action: TaskQueueAction, id: string, destination?: number) => {
+			const tasks = context.store.get().tasks;
+			const item = tasks.find((task) => task.id === id);
+			if (!item || pending) return;
+			let next: TaskQueueItem[];
+			const queued = tasks.filter((task) => task.state === "queued");
+			if (action === "reorder") {
+				const from = queued.findIndex((task) => task.id === id);
+				if (
+					from < 0 ||
+					destination === undefined ||
+					!Number.isInteger(destination) ||
+					destination < 0 ||
+					destination >= queued.length ||
+					from === destination
+				)
+					return;
+				next = reorderQueuedTasks(tasks, from, destination);
+			} else if (action === "cancel") {
+				if (!isRunningGroup(item.state)) return;
+				next = promoteQueued(
+					tasks.map((task) => (task.id === id ? { ...task, state: "canceled" } : task)),
+					context.options().concurrency,
+				);
+			} else if (action === "retry") {
+				if (item.state !== "failed" && item.state !== "canceled") return;
+				next = promoteQueued(
+					[...tasks.filter((task) => task.id !== id), { ...item, state: "queued", progress: 0 }],
+					context.options().concurrency,
+				);
+			} else {
+				if (action !== "pause" && action !== "resume") return;
+				if (item.state !== (action === "pause" ? "running" : "paused")) return;
+				next = tasks.map((task) =>
+					task.id === id ? { ...task, state: action === "pause" ? "paused" : "running" } : task,
+				);
+			}
+			commit(
+				next,
+				action,
+				id,
+				message(action, item, destination === undefined ? undefined : destination + 1, queued.length),
+			);
+		};
+		return {
+			act,
+			showFinished: () => change("showAllFinished", true, { reason: "press" }),
+			drag: (draggedId: string | null, dropTargetId: string | null = null) =>
+				context.store.set({ draggedId, dropTargetId }),
+		};
+	},
+	slots: (slot) => ({
+		root: slot({ state: (state, { api }) => ({ ...state, act: api.act, showFinished: api.showFinished }) }),
+		grip: slot<{ taskId: string }>({
+			props: { taskId: "string" },
+			attrs: (_state, { props }) => ({ type: "button", "data-task-grip": "", "data-task-id": props.taskId }),
+			on: {
+				keydown: (event, { api, store }) => {
+					const grip =
+						event.target instanceof Element
+							? event.target.closest<HTMLButtonElement>("button[data-task-grip]")
+							: null;
+					if (!grip) return;
+					const queued = store.get().tasks.filter((task) => task.state === "queued");
+					const index = queued.findIndex((task) => task.id === grip.dataset.taskId);
+					const destinations: Readonly<Record<string, number>> = {
+						ArrowUp: index - 1,
+						ArrowDown: index + 1,
+						Home: 0,
+						End: queued.length - 1,
+					};
+					const destination = destinations[event.key];
+					if (destination === undefined) return;
+					event.preventDefault();
+					api.act("reorder", grip.dataset.taskId!, destination);
+				},
+			},
+		}),
+		"queued-item": slot<{ id: string }>({
+			props: { id: "string" },
+			attrs: (state, { props }) => ({
+				draggable: "true",
+				"data-dragging": state.draggedId === props.id ? "" : undefined,
+				"data-drop-target": state.dropTargetId === props.id && state.draggedId !== props.id ? "" : undefined,
+			}),
+			on: {
+				dragstart: (event, { api, props }) => {
+					api.drag(props.id);
+					event.dataTransfer!.effectAllowed = "move";
+					event.dataTransfer!.setData("text/plain", props.id);
+				},
+				dragover: (event, { api, store, props }) => {
+					event.preventDefault();
+					event.dataTransfer!.dropEffect = "move";
+					api.drag(store.get().draggedId, props.id);
+				},
+				dragleave: (_event, { api, store }) => api.drag(store.get().draggedId),
+				drop: (event, { api, store, props }) => {
+					event.preventDefault();
+					const id = store.get().draggedId ?? event.dataTransfer!.getData("text/plain");
+					api.drag(null);
+					api.act(
+						"reorder",
+						id,
+						store
+							.get()
+							.tasks.filter((task) => task.state === "queued")
+							.findIndex((task) => task.id === props.id),
+					);
+				},
+				dragend: (_event, { api }) => api.drag(null),
+			},
+		}),
+	}),
+	agent: { actions: ["act", "showFinished"] },
+});

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { createAgent } from "@ui-sdk/react/agent";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/TensquadsRenderer.js";
 import { type LiveRun, LiveRuns } from "./LiveRuns.js";
@@ -53,6 +54,53 @@ const sampleRuns: LiveRun[] = [
 ];
 
 describe("LiveRuns", () => {
+	it.each(["all", "mine", "needs"] as const)("sorts mixed timestamps consistently in %s", (filter) => {
+		const runs: LiveRun[] = [
+			{ id: "old", title: "Old", agent: "rio", state: "needs", mine: true, startedAt: 1000 },
+			{ id: "undated", title: "Undated", agent: "rio", state: "needs", mine: true },
+			{ id: "new", title: "New", agent: "rio", state: "needs", mine: true, startedAt: 3000 },
+			{ id: "undated2", title: "Undated second", agent: "rio", state: "needs", mine: true },
+		];
+		const { container } = render(<LiveRuns runs={runs} defaultFilter={filter} />);
+		expect(
+			Array.from(container.querySelectorAll(".ts-live-runs__row-title"), (element) => element.textContent),
+		).toEqual(["New", "Old", "Undated", "Undated second"]);
+	});
+
+	it.each(["en", "ar"] as const)("keeps terminal durations independent of the host clock in %s", (locale) => {
+		const runs: LiveRun[] = [
+			{ id: "missing", title: "No end", agent: "rio", state: "done", startedAt: 0 },
+			{ id: "ended", title: "Has end", agent: "rio", state: "done", startedAt: 0, endedAt: 45000 },
+			{ id: "duration", title: "Has duration", agent: "rio", state: "done", startedAt: 0, durationSeconds: 30 },
+			{ id: "failed", title: "Failed", agent: "rio", state: "failed", startedAt: 0 },
+		];
+		const { container, rerender } = render(<LiveRuns runs={runs} now={60000} locale={locale} />);
+		const timers = () =>
+			Array.from(container.querySelectorAll(".ts-live-runs__timer"), (element) => element.textContent);
+		expect(timers()).toEqual(locale === "ar" ? ["٠:٤٥", "٠:٣٠"] : ["0:45", "0:30"]);
+		rerender(<LiveRuns runs={runs} now={120000} locale={locale} />);
+		expect(timers()).toEqual(locale === "ar" ? ["٠:٤٥", "٠:٣٠"] : ["0:45", "0:30"]);
+	});
+
+	it("keeps controlled filters host-owned and supports primitive agent selection", async () => {
+		const agent = createAgent();
+		const onFilterChange = vi.fn();
+		const { rerender } = render(<LiveRuns runs={sampleRuns} filter="all" onFilterChange={onFilterChange} />);
+		fireEvent.click(screen.getByRole("radio", { name: /Mine/ }));
+		expect(onFilterChange).toHaveBeenLastCalledWith("mine");
+		expect(screen.getByRole("radio", { name: /All/ })).toBeChecked();
+		rerender(<LiveRuns runs={sampleRuns} filter="mine" onFilterChange={onFilterChange} />);
+		expect(screen.getByRole("radio", { name: /Mine/ })).toBeChecked();
+		cleanup();
+		render(<LiveRuns runs={sampleRuns} />);
+		await act(async () => {
+			const result = await agent.act({ steps: [{ ref: "Live runs", action: "setFilter", args: ["needs"] }] });
+			expect(result.ok).toBe(true);
+		});
+		expect(screen.getByRole("radio", { name: /Needs you/ })).toBeChecked();
+		expect(screen.queryByText("Sync stock across 3 warehouses")).toBeNull();
+	});
+
 	it("sorts newest first, computes elapsed timers from host now, and never announces timer ticks", () => {
 		const { container, rerender } = render(<LiveRuns runs={sampleRuns} now={baseNow} />);
 		const titles = Array.from(container.querySelectorAll(".ts-live-runs__row-title"), (el) => el.textContent);

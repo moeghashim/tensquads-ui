@@ -1,3 +1,7 @@
+"use client";
+
+import { createChange, definePrimitive } from "@ui-sdk/core";
+import { createParts, usePart, usePrimitive } from "@ui-sdk/react/primitive";
 import { type ComponentProps, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
 import { Badge } from "../Badge/Badge.js";
@@ -77,27 +81,75 @@ function elapsedSeconds(run: LiveRun, nowMs: number | null): number | null {
 	}
 	if (run.durationSeconds !== undefined) return run.durationSeconds;
 	if (startMs !== null && endMs !== null) return Math.max(0, Math.floor((endMs - startMs) / 1000));
-	if (startMs !== null && nowMs !== null) return Math.max(0, Math.floor((nowMs - startMs) / 1000));
 	return null;
 }
 
-export function LiveRuns({
+const liveRuns = definePrimitive({
+	name: "live-runs",
+	options: { filter: "string", defaultFilter: "string", onFilterChange: "callback" },
+	controlled: ["filter"],
+	state: (options: Pick<LiveRunsProps, "filter" | "defaultFilter" | "onFilterChange">) => ({
+		filter: options.filter ?? options.defaultFilter ?? "all",
+	}),
+	sync: (options) => (options.filter !== undefined ? { filter: options.filter } : {}),
+	api: (context) => {
+		const change = createChange(context);
+		return {
+			setFilter: (filter: string | null) => {
+				if (filter !== "all" && filter !== "mine" && filter !== "needs") return false;
+				return change("filter", filter, { reason: "item-press" });
+			},
+		};
+	},
+	slots: (slot) => ({ root: slot({ state: (state) => state }), list: slot({}) }),
+	agent: { actions: ["setFilter"] },
+});
+const { List } = createParts(liveRuns, { list: "ul" });
+
+export function LiveRuns({ filter, defaultFilter, onFilterChange, ...props }: LiveRunsProps) {
+	const handle = usePrimitive(liveRuns, { filter, defaultFilter, onFilterChange: (next) => onFilterChange?.(next) });
+	const { runs, now, onOpen, title, locale = "en", emptyTitle, emptyDescription, ...elementProps } = props;
+	return usePart(
+		handle,
+		"root",
+		{},
+		{
+			...elementProps,
+			"aria-label": elementProps["aria-label"] ?? title ?? (locale === "ar" ? "العمليات الحية" : "Live runs"),
+			className: ["ts-live-runs", elementProps.className].filter(Boolean).join(" "),
+			children: (state) => (
+				<LiveRunsContent
+					runs={runs}
+					now={now}
+					onOpen={onOpen}
+					title={title}
+					locale={locale}
+					emptyTitle={emptyTitle}
+					emptyDescription={emptyDescription}
+					activeFilter={state.filter}
+					onFilterChange={handle.api.setFilter}
+				/>
+			),
+		},
+		"section",
+	);
+}
+
+function LiveRunsContent({
 	runs,
 	now,
-	filter,
-	defaultFilter = "all",
+	activeFilter,
 	onFilterChange,
 	onOpen,
 	title,
 	locale = "en",
 	emptyTitle,
 	emptyDescription,
-	className,
-	...props
-}: LiveRunsProps) {
+}: Omit<LiveRunsProps, "filter" | "defaultFilter" | "onFilterChange"> & {
+	activeFilter: LiveRunsFilter;
+	onFilterChange: (filter: string | null) => boolean;
+}) {
 	const ar = locale === "ar";
-	const [localFilter, setLocalFilter] = useState<LiveRunsFilter>(defaultFilter);
-	const activeFilter = filter ?? localFilter;
 
 	const listRef = useRef<HTMLUListElement | null>(null);
 	const previousOffsetsRef = useRef<ReadonlyMap<string, number>>(new Map());
@@ -159,6 +211,8 @@ export function LiveRuns({
 			if (a.startMs !== null && b.startMs !== null && a.startMs !== b.startMs) {
 				return b.startMs - a.startMs;
 			}
+			if (a.startMs === null && b.startMs !== null) return 1;
+			if (a.startMs !== null && b.startMs === null) return -1;
 			return a.index - b.index;
 		});
 		return indexed.map(({ run }) => run);
@@ -246,19 +300,8 @@ export function LiveRuns({
 
 	const nowMs = toMillis(now);
 
-	const handleFilterChange = (next: string | null) => {
-		if (next !== "all" && next !== "mine" && next !== "needs") return;
-		if (filter === undefined) setLocalFilter(next);
-		onFilterChange?.(next);
-	};
-
 	return (
-		<section
-			{...props}
-			data-slot="live-runs"
-			aria-label={props["aria-label"] ?? copy.title}
-			className={["ts-live-runs", className].filter(Boolean).join(" ")}
-		>
+		<>
 			<div className="ts-live-runs__head" data-slot="live-runs-header">
 				<div className="ts-live-runs__title-group">
 					<span className="ts-live-runs__icon" aria-hidden="true">
@@ -286,7 +329,7 @@ export function LiveRuns({
 			</div>
 
 			<div className="ts-live-runs__filters" data-slot="live-runs-filters">
-				<SegmentedControl aria-label={copy.filterLabel} value={activeFilter} onValueChange={handleFilterChange}>
+				<SegmentedControl aria-label={copy.filterLabel} value={activeFilter} onValueChange={onFilterChange}>
 					<SegmentedControlIndicator />
 					<SegmentedControlItem value="all">
 						{copy.all}
@@ -309,7 +352,7 @@ export function LiveRuns({
 					<span>{copy.emptyDescription}</span>
 				</div>
 			) : (
-				<ul className="ts-live-runs__list" data-slot="live-runs-list" ref={listRef}>
+				<List className="ts-live-runs__list" ref={listRef}>
 					{visibleRuns.map((run) => {
 						const seconds = elapsedSeconds(run, nowMs);
 						const timerText = seconds !== null ? formatDuration(seconds, locale) : null;
@@ -416,12 +459,12 @@ export function LiveRuns({
 							</li>
 						);
 					})}
-				</ul>
+				</List>
 			)}
 
 			<div className="ts-motion-sr-text" role="status" aria-live="polite" aria-atomic="true">
 				{announcement}
 			</div>
-		</section>
+		</>
 	);
 }

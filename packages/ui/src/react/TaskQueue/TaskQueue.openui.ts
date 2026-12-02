@@ -1,11 +1,11 @@
 import { useIsStreaming } from "@openuidev/react-lang";
-import { createElement, useContext } from "react";
+import { createElement, useContext, useRef, useState } from "react";
 import { z } from "zod/v4";
-import { ActionHandlerContext } from "../../openui/action-handler.js";
+import { type ActionHandler, ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
-import { AgentSlugSchema } from "../../schemas/index.js";
+import { AgentSlugSchema, type Locale } from "../../schemas/index.js";
 import { TaskQueue } from "./TaskQueue.js";
 
 const taskSchema = z.object({
@@ -27,6 +27,42 @@ const propsSchema = z.object({
 	emptyDescription: z.string().min(1).optional(),
 });
 
+function SyncedTaskQueue({
+	data,
+	locale,
+	onAction,
+}: {
+	data: z.infer<typeof propsSchema>;
+	locale: Locale;
+	onAction: ActionHandler | undefined;
+}) {
+	const signature = JSON.stringify(data.tasks);
+	const [local, setLocal] = useState({ signature, tasks: data.tasks });
+	const currentSignature = useRef(signature);
+	currentSignature.current = signature;
+	if (local.signature !== signature) setLocal({ signature, tasks: data.tasks });
+	return createElement(TaskQueue, {
+		...data,
+		tasks: local.signature === signature ? local.tasks : data.tasks,
+		locale,
+		onTasksChange: (tasks, action, id) => {
+			const accept = (accepted: unknown) => {
+				if (accepted === false || currentSignature.current !== signature) return false;
+				setLocal({ signature, tasks });
+				return true;
+			};
+			const result = onAction?.({
+				type: "TaskQueueChange",
+				params: { action, id, count: tasks.length, order: tasks.map((task) => task.id), tasks },
+				humanFriendlyMessage: `${action} ${id}`,
+				formName: "TaskQueue",
+				formState: {},
+			});
+			return result instanceof Promise ? result.then(accept) : accept(result);
+		},
+	});
+}
+
 export const TaskQueueOpenUI = defineComponent({
 	name: "TaskQueue",
 	description:
@@ -41,24 +77,7 @@ export const TaskQueueOpenUI = defineComponent({
 			if (streaming) return null;
 			throw parsed.error;
 		}
-		return createElement(TaskQueue, {
-			defaultTasks: parsed.data.tasks,
-			concurrency: parsed.data.concurrency,
-			finishedLimit: parsed.data.finishedLimit,
-			title: parsed.data.title,
-			emptyTitle: parsed.data.emptyTitle,
-			emptyDescription: parsed.data.emptyDescription,
-			locale,
-			onTasksChange: (nextTasks, action, id) => {
-				void onAction?.({
-					type: "TaskQueueChange",
-					params: { action, id, count: nextTasks.length },
-					humanFriendlyMessage: `${action} ${id}`,
-					formName: "TaskQueue",
-					formState: {},
-				});
-			},
-		});
+		return createElement(SyncedTaskQueue, { data: parsed.data, locale, onAction });
 	},
 });
 

@@ -6,13 +6,15 @@
 | --- | --- | --- |
 | `tasks` | `readonly TaskQueueItem[]` | Controlled list of tasks across all states. |
 | `defaultTasks` | `readonly TaskQueueItem[]` | Initial tasks when uncontrolled. |
-| `onTasksChange` | `(tasks, action, id) => void` | Single callback for `"pause"`, `"resume"`, `"cancel"`, `"retry"`, and `"reorder"`. |
+| `onTasksChange` | `(tasks, action, id) => void \| boolean \| Promise<void \| boolean>` | Return `false`, throw, or reject to veto before local state changes. Single callback for `"pause"`, `"resume"`, `"cancel"`, `"retry"`, and `"reorder"`. |
 | `concurrency` | `number` | Maximum concurrent active tasks when promoting queued tasks after cancel or retry. Defaults to `2`. |
 | `finishedLimit` | `number` | Number of finished tasks shown before the `"Show N more"` button. Defaults to `3`. |
 | `title` | `string` | Card heading. Defaults to `"Agent tasks"` in English and `"مهام الفريق"` in Arabic. |
 | `locale` | `"en" \| "ar"` | Controls copy and localized digits (`en-US` or `ar-EG-u-nu-arab`). |
 | `emptyTitle` | `string` | Heading shown when there are no tasks. |
 | `emptyDescription` | `string` | Description shown when there are no tasks. |
+
+The queue uses an `@ui-sdk/core` primitive for task transitions, host acceptance, keyboard and drag reorder, and finished-list expansion.
 
 ## Keyboard and accessibility
 
@@ -30,7 +32,7 @@
 
 ## OpenUI
 
-Use `TaskQueue(tasks, concurrency, finishedLimit, title, emptyTitle, emptyDescription)`. Actions update local state and emit a `TaskQueueChange` chat action.
+Use `TaskQueue(tasks, concurrency, finishedLimit, title, emptyTitle, emptyDescription)`. Actions emit a `TaskQueueChange` chat action with `action`, `id`, `count`, the resulting `order` of task IDs, and the resulting `tasks`, including promotions. Local state changes after host acceptance. Incoming task updates replace the local result; unchanged input preserves accepted interactions.
 
 ```tsx
 import { TaskQueue } from "@tensquads/ui/react";
