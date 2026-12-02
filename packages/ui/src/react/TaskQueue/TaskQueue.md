@@ -14,7 +14,13 @@
 | `emptyTitle` | `string` | Heading shown when there are no tasks. |
 | `emptyDescription` | `string` | Description shown when there are no tasks. |
 
-The queue uses an `@ui-sdk/core` primitive for task transitions, host acceptance, keyboard and drag reorder, and finished-list expansion. While approval is pending, the root is busy and controls stay focusable with `aria-disabled` and reject activation. Acceptance commits the exact proposed array; veto or rejection leaves tasks unchanged.
+The queue uses an `@ui-sdk/core` primitive for task transitions, host acceptance, keyboard and drag reorder, and finished-list expansion. While approval is pending, the root is busy and controls stay focusable with `aria-disabled` and reject activation. In uncontrolled mode, acceptance commits the exact proposed array unless the task list was replaced during approval; veto or rejection leaves tasks unchanged. In controlled mode, the host applies accepted changes through `tasks`.
+
+### Task data
+
+`TaskQueueItem` requires `id`, `agent` (an `AgentSlug`), `title`, and `state` (`"running"`, `"paused"`, `"queued"`, `"done"`, `"failed"`, or `"canceled"`). Use a stable, unique `id` for each task. Optional `step` appears on running and paused tasks; optional `meta` appears on queued and finished tasks. Optional `progress` is a percentage from 0 to 100; omit it or pass `null` for indeterminate progress.
+
+Paused tasks stay in the running group and occupy a concurrency slot. Cancel and retry promote queued tasks in list order when slots are available. Retry resets progress to zero and appends the retried task to the queue. The component does not schedule work on mount or reduce running tasks when the limit falls; the host owns execution. The header counts only the individual running, queued, and done states, while group counts include paused, failed, and canceled tasks in their respective groups.
 
 ## Keyboard and accessibility
 

@@ -5,7 +5,7 @@
 | Prop | Type | Behaviour |
 | --- | --- | --- |
 | `runs` | `readonly LiveRun[]` | Runs to display. Runs with `startedAt` sort newest first, followed by undated runs in input order. |
-| `now` | `string \| number` | Current timestamp supplied by the host for live elapsed timers. The component creates no timers. |
+| `now` | `string \| number` | Optional current timestamp supplied by the host for live elapsed timers. Numbers are Unix milliseconds; strings must be parseable by `Date.parse`. The component creates no timers. |
 | `filter` | `"all" \| "mine" \| "needs"` | Controlled active filter. |
 | `defaultFilter` | `"all" \| "mine" \| "needs"` | Initial filter when uncontrolled. Defaults to `"all"`. |
 | `onFilterChange` | `(filter) => void` | Called when the user selects a filter. |
@@ -15,7 +15,13 @@
 | `emptyTitle` | `string` | Heading shown when no runs match the active filter. |
 | `emptyDescription` | `string` | Description shown when no runs match the active filter. |
 
-The filter state uses an `@ui-sdk/core` primitive. Completed durations use `durationSeconds` or the difference between `startedAt` and `endedAt`; advancing `now` does not change them.
+The filter state uses an `@ui-sdk/core` primitive.
+
+### Run data
+
+`LiveRun` requires `id`, `agent` (an `AgentSlug`), `title`, and `state` (`"running"`, `"needs"`, `"done"`, or `"failed"`). Use a stable, unique `id` for each run. Optional `meta` and `reference` add secondary text. Set `mine: true` to include a run in the Mine filter; Needs you includes runs in `"needs"` state.
+
+Optional `startedAt` and `endedAt` use the same timestamp format as `now`. Running timers use `now - startedAt` when both timestamps are valid, otherwise they use optional `durationSeconds`. Completed durations use `durationSeconds` or the difference between `startedAt` and `endedAt`; advancing `now` does not change them. Without duration data, the timer is omitted. The host handles `onOpen` by opening the run's approval or confirmation UI.
 
 ## Keyboard and accessibility
 
