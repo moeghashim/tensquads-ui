@@ -1,4 +1,4 @@
-// Chat demo page redesign comp (v0.5-site, D40 + D22/D23 + D36).
+// Chat demo page redesign comp (v0.8-site-polish 001, D45 + D22/D23 + D36).
 // Run: node apps/preview/.impeccable/mocks/chat-page/chat-page.mjs
 // Writes chat-page-{en-light,en-dark,ar-light}.html.
 import { writeFileSync } from "node:fs";
