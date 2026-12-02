@@ -144,7 +144,7 @@ describe("BarChart", () => {
 			label: locale === "ar" ? `${new Intl.NumberFormat("ar-EG").format(index + 15)} أكتوبر` : `Oct ${index + 15}`,
 			value: 1,
 		}));
-		const { container, getAllByRole } = render(<BarChart points={points} locale={locale} />);
+		const { container, getAllByRole, getByRole } = render(<BarChart points={points} locale={locale} />);
 		const labels = () => Array.from(container.querySelectorAll(".ts-bar-chart__tick"), (tick) => tick.textContent);
 		expect(labels()).toEqual(points.map((point) => point.label));
 		act(() => {
@@ -167,9 +167,7 @@ describe("BarChart", () => {
 			points.map((point) => `${point.label}: ${locale === "ar" ? "١" : "1"}`),
 		);
 		fireEvent.focus(getAllByRole("button")[1]!);
-		expect(document.querySelector("[role=tooltip]")).toHaveTextContent(
-			`${points[1]!.label}: ${locale === "ar" ? "١" : "1"}`,
-		);
+		expect(getByRole("tooltip")).toHaveTextContent(`${points[1]!.label}: ${locale === "ar" ? "١" : "1"}`);
 		act(() => {
 			width = length * 50;
 			resize();
