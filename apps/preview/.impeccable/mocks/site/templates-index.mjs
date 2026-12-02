@@ -1,4 +1,4 @@
-// Templates index (/templates) redesign comp (v0.5-site, D40).
+// Templates index (/templates) redesign comp; see ../README.md for its task.
 //
 // Layout choice & justification:
 // Seven templates in a plain 2- or 3-column grid leave an orphan card on the last row.

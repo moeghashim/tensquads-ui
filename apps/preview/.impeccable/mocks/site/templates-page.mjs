@@ -1,4 +1,4 @@
-// Template detail page (/templates/team-board) redesign comp (v0.5-site, D40).
+// Template detail page (/templates/team-board) redesign comp; see ../README.md for its task.
 // Mirrors the three-column component page layout (component-page.mjs): left templates
 // catalog sidebar, middle content with breadcrumb, title, description, action bar,
 // live preview stage (Preview / Code / Components used), structured sections, and right
