@@ -7,7 +7,7 @@
 | `tasks` | `readonly TaskQueueItem[]` | Controlled list of tasks across all states. |
 | `defaultTasks` | `readonly TaskQueueItem[]` | Initial tasks when uncontrolled. |
 | `onTasksChange` | `(tasks, action, id) => void \| boolean \| Promise<void \| boolean>` | Return `false`, throw, or reject to veto before local state changes. Single callback for `"pause"`, `"resume"`, `"cancel"`, `"retry"`, and `"reorder"`. |
-| `concurrency` | `number` | Maximum concurrent active tasks when promoting queued tasks after cancel or retry. Defaults to `2`. |
+| `concurrency` | `number` | Maximum concurrent active tasks when promoting queued tasks after cancel or retry. Defaults to `2`. Promotions use the limit at acceptance. |
 | `finishedLimit` | `number` | Number of finished tasks shown before the `"Show N more"` button. Defaults to `3`. |
 | `title` | `string` | Card heading. Defaults to `"Agent tasks"` in English and `"مهام الفريق"` in Arabic. |
 | `locale` | `"en" \| "ar"` | Controls copy and localized digits (`en-US` or `ar-EG-u-nu-arab`). |

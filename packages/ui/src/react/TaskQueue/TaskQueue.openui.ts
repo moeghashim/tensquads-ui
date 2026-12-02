@@ -7,6 +7,7 @@ import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { AgentSlugSchema, type Locale } from "../../schemas/index.js";
 import { TaskQueue } from "./TaskQueue.js";
+import { applyTaskQueueAction } from "./task-queue.js";
 
 const taskSchema = z.object({
 	id: z.string().min(1),
@@ -36,19 +37,29 @@ function SyncedTaskQueue({
 	locale: Locale;
 	onAction: ActionHandler | undefined;
 }) {
-	const signature = JSON.stringify(data.tasks);
-	const [local, setLocal] = useState({ signature, tasks: data.tasks });
-	const currentSignature = useRef(signature);
-	currentSignature.current = signature;
-	if (local.signature !== signature) setLocal({ signature, tasks: data.tasks });
+	const incomingTasks = JSON.stringify(data.tasks);
+	const concurrency = data.concurrency ?? 2;
+	const signature = JSON.stringify([incomingTasks, concurrency]);
+	const [local, setLocal] = useState({ incomingTasks, signature, tasks: data.tasks });
+	const currentTasks = local.incomingTasks === incomingTasks ? local.tasks : data.tasks;
+	const current = useRef({ incomingTasks, signature, tasks: currentTasks, concurrency });
+	current.current = { incomingTasks, signature, tasks: currentTasks, concurrency };
+	if (local.signature !== signature) setLocal({ incomingTasks, signature, tasks: currentTasks });
 	return createElement(TaskQueue, {
 		...data,
-		tasks: local.signature === signature ? local.tasks : data.tasks,
+		tasks: currentTasks,
 		locale,
 		onTasksChange: (tasks, action, id) => {
+			const destination =
+				action === "reorder"
+					? tasks.filter((task) => task.state === "queued").findIndex((task) => task.id === id)
+					: undefined;
 			const accept = (accepted: unknown) => {
-				if (accepted === false || currentSignature.current !== signature) return false;
-				setLocal({ signature, tasks });
+				const latest = current.current;
+				if (accepted === false || latest.incomingTasks !== incomingTasks) return false;
+				const next = applyTaskQueueAction(latest.tasks, action, id, latest.concurrency, destination);
+				if (!next) return false;
+				setLocal({ incomingTasks: latest.incomingTasks, signature: latest.signature, tasks: next });
 				return true;
 			};
 			const result = onAction?.({

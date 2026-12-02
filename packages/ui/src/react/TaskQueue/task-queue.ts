@@ -34,6 +34,51 @@ function reorderQueuedTasks(list: readonly TaskQueueItem[], fromIndex: number, t
 	return next;
 }
 
+export function applyTaskQueueAction(
+	tasks: readonly TaskQueueItem[],
+	action: TaskQueueAction,
+	id: string,
+	concurrency: number,
+	destination?: number,
+): TaskQueueItem[] | null {
+	const item = tasks.find((task) => task.id === id);
+	if (!item) return null;
+	let next: TaskQueueItem[];
+	const queued = tasks.filter((task) => task.state === "queued");
+	if (action === "reorder") {
+		const from = queued.findIndex((task) => task.id === id);
+		if (
+			from < 0 ||
+			destination === undefined ||
+			!Number.isInteger(destination) ||
+			destination < 0 ||
+			destination >= queued.length ||
+			from === destination
+		)
+			return null;
+		next = reorderQueuedTasks(tasks, from, destination);
+	} else if (action === "cancel") {
+		if (!isRunningGroup(item.state)) return null;
+		next = promoteQueued(
+			tasks.map((task) => (task.id === id ? { ...task, state: "canceled" } : task)),
+			concurrency,
+		);
+	} else if (action === "retry") {
+		if (item.state !== "failed" && item.state !== "canceled") return null;
+		next = promoteQueued(
+			[...tasks.filter((task) => task.id !== id), { ...item, state: "queued", progress: 0 }],
+			concurrency,
+		);
+	} else {
+		if (action !== "pause" && action !== "resume") return null;
+		if (item.state !== (action === "pause" ? "running" : "paused")) return null;
+		next = tasks.map((task) =>
+			task.id === id ? { ...task, state: action === "pause" ? "paused" : "running" } : task,
+		);
+	}
+	return next;
+}
+
 type QueueOptions = Pick<TaskQueueProps, "tasks" | "defaultTasks" | "onTasksChange"> & {
 	concurrency: number;
 	locale: Locale;
@@ -58,16 +103,26 @@ export const taskQueue = definePrimitive({
 		context.onDestroy(() => {
 			alive = false;
 		});
-		const commit = (next: TaskQueueItem[], action: TaskQueueAction, id: string, message: string) => {
+		const commit = (action: TaskQueueAction, id: string, message: string, destination?: number) => {
 			if (pending) return;
 			const previous = context.store.get().tasks;
 			const accept = (accepted: unknown) => {
 				if (!alive || accepted === false || context.store.get().tasks !== previous) return;
+				const next = applyTaskQueueAction(
+					context.store.get().tasks,
+					action,
+					id,
+					context.options().concurrency,
+					destination,
+				);
+				if (!next) return;
 				if (context.options().tasks === undefined) context.store.set({ tasks: next });
 				context.store.set({ announcement: message });
 			};
 			try {
-				const result = context.options().onTasksChange?.(next, action, id);
+				const proposed = applyTaskQueueAction(previous, action, id, context.options().concurrency, destination);
+				if (!proposed) return;
+				const result = context.options().onTasksChange?.(proposed, action, id);
 				if (result instanceof Promise) {
 					pending = true;
 					void result
@@ -102,44 +157,12 @@ export const taskQueue = definePrimitive({
 			const tasks = context.store.get().tasks;
 			const item = tasks.find((task) => task.id === id);
 			if (!item || pending) return;
-			let next: TaskQueueItem[];
 			const queued = tasks.filter((task) => task.state === "queued");
-			if (action === "reorder") {
-				const from = queued.findIndex((task) => task.id === id);
-				if (
-					from < 0 ||
-					destination === undefined ||
-					!Number.isInteger(destination) ||
-					destination < 0 ||
-					destination >= queued.length ||
-					from === destination
-				)
-					return;
-				next = reorderQueuedTasks(tasks, from, destination);
-			} else if (action === "cancel") {
-				if (!isRunningGroup(item.state)) return;
-				next = promoteQueued(
-					tasks.map((task) => (task.id === id ? { ...task, state: "canceled" } : task)),
-					context.options().concurrency,
-				);
-			} else if (action === "retry") {
-				if (item.state !== "failed" && item.state !== "canceled") return;
-				next = promoteQueued(
-					[...tasks.filter((task) => task.id !== id), { ...item, state: "queued", progress: 0 }],
-					context.options().concurrency,
-				);
-			} else {
-				if (action !== "pause" && action !== "resume") return;
-				if (item.state !== (action === "pause" ? "running" : "paused")) return;
-				next = tasks.map((task) =>
-					task.id === id ? { ...task, state: action === "pause" ? "paused" : "running" } : task,
-				);
-			}
 			commit(
-				next,
 				action,
 				id,
 				message(action, item, destination === undefined ? undefined : destination + 1, queued.length),
+				destination,
 			);
 		};
 		return {

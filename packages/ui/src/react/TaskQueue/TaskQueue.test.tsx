@@ -112,6 +112,71 @@ describe("TaskQueue", () => {
 		);
 		expect(screen.getByRole("button", { name: /Reorder Generate studio/ })).toBeInTheDocument();
 	});
+	describe.each(["React", "OpenUI"] as const)("%s approval with changed concurrency", (surface) => {
+		it.each(["cancel", "retry"] as const)(
+			"applies %s with the current concurrency limit after approval",
+			async (action) => {
+				const tasks =
+					action === "cancel"
+						? [sampleTasks[0]!, sampleTasks[1]!, sampleTasks[2]!]
+						: [sampleTasks[0]!, sampleTasks[2]!, sampleTasks[6]!];
+				let approve!: (accepted: boolean) => void;
+				const handler = vi.fn(
+					() =>
+						new Promise<boolean>((resolve) => {
+							approve = resolve;
+						}),
+				);
+				const queue = (concurrency: number) =>
+					surface === "React" ? (
+						<TaskQueue defaultTasks={tasks} concurrency={concurrency} onTasksChange={handler} />
+					) : (
+						<TensquadsRenderer
+							stream={`root = TaskQueue(${JSON.stringify(tasks)}, ${concurrency})`}
+							onAction={handler}
+						/>
+					);
+				const { rerender } = render(queue(2));
+				fireEvent.click(
+					screen.getByRole("button", {
+						name: action === "cancel" ? "Cancel: Reconcile Mada settlements" : "Retry: Export ZATCA VAT summary",
+					}),
+				);
+				expect(handler).toHaveBeenCalledOnce();
+				rerender(queue(1));
+				await act(async () => {
+					approve(true);
+				});
+				expect(screen.getAllByRole("progressbar")).toHaveLength(1);
+				expect(
+					screen.getByRole("progressbar", {
+						name: action === "cancel" ? "Sync stock across channels" : "Reconcile Mada settlements",
+					}),
+				).toBeInTheDocument();
+				expect(screen.getByRole("button", { name: /Reorder Generate studio product photos/ })).toBeInTheDocument();
+				if (action === "cancel") {
+					expect(screen.queryByRole("button", { name: "Cancel: Reconcile Mada settlements" })).toBeNull();
+					expect(screen.getByRole("button", { name: "Retry: Reconcile Mada settlements" })).toBeInTheDocument();
+				} else {
+					expect(screen.queryByRole("button", { name: "Retry: Export ZATCA VAT summary" })).toBeNull();
+					expect(screen.getByRole("button", { name: /Reorder Export ZATCA VAT summary/ })).toBeInTheDocument();
+				}
+			},
+		);
+	});
+
+	it("preserves accepted OpenUI interactions when only concurrency changes", () => {
+		const tasks = [sampleTasks[0]!, sampleTasks[2]!];
+		const queue = (concurrency: number) => (
+			<TensquadsRenderer stream={`root = TaskQueue(${JSON.stringify(tasks)}, ${concurrency})`} />
+		);
+		const { rerender } = render(queue(1));
+		fireEvent.click(screen.getByRole("button", { name: "Cancel: Reconcile Mada settlements" }));
+		rerender(queue(2));
+		expect(screen.getByRole("button", { name: "Retry: Reconcile Mada settlements" })).toBeInTheDocument();
+		expect(screen.getByRole("progressbar", { name: "Generate studio product photos" })).toBeInTheDocument();
+	});
+
 	it("emits cancellation and retry promotion states", () => {
 		const onAction = vi.fn();
 		const tasks = [sampleTasks[0]!, sampleTasks[2]!, sampleTasks[6]!];
