@@ -64,10 +64,17 @@ for (const locale of ["en", "ar"] as const) {
 			for (const width of [390, 1440, 390]) {
 				await page.setViewportSize({ width, height: 900 });
 				await expect
-					.poll(() => chart.locator(".ts-bar-chart__tick > span").evaluateAll((labels) => {
-						const bounds = labels.map((label) => label.getBoundingClientRect()).sort((a, b) => a.left - b.left);
-						return bounds.length > 0 && bounds.every((box, index) => index === 0 || bounds[index - 1]!.right <= box.left);
-					}))
+					.poll(() =>
+						chart.locator(".ts-bar-chart__tick > span").evaluateAll((labels) => {
+							const bounds = labels
+								.map((label) => label.getBoundingClientRect())
+								.sort((a, b) => a.left - b.left);
+							return (
+								bounds.length > 0 &&
+								bounds.every((box, index) => index === 0 || bounds[index - 1]!.right <= box.left)
+							);
+						}),
+					)
 					.toBe(true);
 			}
 			const first = chart.getByRole("button").first();

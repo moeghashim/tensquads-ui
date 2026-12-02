@@ -122,7 +122,8 @@ export function BarChart({ points, keys = [], highlight, label, locale = "en", f
 					className="ts-bar-chart__canvas"
 					style={
 						{
-							gridTemplateColumns: "max-content minmax(calc(var(--ts-bar-chart-count) * var(--ts-space-2)), 1fr)",
+							gridTemplateColumns:
+								"max-content minmax(calc(var(--ts-bar-chart-count) * var(--ts-space-2)), 1fr)",
 							"--ts-bar-chart-count": Math.max(1, points.length),
 						} as CSSProperties
 					}

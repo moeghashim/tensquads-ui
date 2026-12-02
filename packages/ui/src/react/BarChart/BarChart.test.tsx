@@ -114,19 +114,31 @@ describe("BarChart", () => {
 		expect(container.querySelector(".ts-visually-hidden")).toHaveTextContent("Chart: Today: $3.00");
 	});
 
-	it.each([["en", 14], ["ar", 14], ["en", 30], ["ar", 30]] as const)("adapts %s date labels to measured space for %i points", (locale, length) => {
+	it.each([
+		["en", 14],
+		["ar", 14],
+		["en", 30],
+		["ar", 30],
+	] as const)("adapts %s date labels to measured space for %i points", (locale, length) => {
 		let resize = () => {};
 		let width = length * 50;
-		vi.stubGlobal("ResizeObserver", class {
-			callback: () => void;
-			constructor(callback: () => void) { this.callback = callback; }
-			observe(element: Element) {
-				if (element.classList.contains("ts-bar-chart__ticks")) resize = this.callback;
-			}
-			disconnect() {}
-		});
+		vi.stubGlobal(
+			"ResizeObserver",
+			class {
+				callback: () => void;
+				constructor(callback: () => void) {
+					this.callback = callback;
+				}
+				observe(element: Element) {
+					if (element.classList.contains("ts-bar-chart__ticks")) resize = this.callback;
+				}
+				disconnect() {}
+			},
+		);
 		vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-			return { width: this.classList.contains("ts-bar-chart__ticks") ? width : this.hasAttribute("data-full") ? 40 : 12 } as DOMRect;
+			return {
+				width: this.classList.contains("ts-bar-chart__ticks") ? width : this.hasAttribute("data-full") ? 40 : 12,
+			} as DOMRect;
 		});
 		const points = Array.from({ length }, (_, index) => ({
 			label: locale === "ar" ? `${new Intl.NumberFormat("ar-EG").format(index + 15)} أكتوبر` : `Oct ${index + 15}`,
@@ -135,16 +147,33 @@ describe("BarChart", () => {
 		const { container, getAllByRole } = render(<BarChart points={points} locale={locale} />);
 		const labels = () => Array.from(container.querySelectorAll(".ts-bar-chart__tick"), (tick) => tick.textContent);
 		expect(labels()).toEqual(points.map((point) => point.label));
-		act(() => { width = length * 17; resize(); });
-		expect(labels()).toEqual(points.map((_, index) => locale === "ar" ? new Intl.NumberFormat("ar-EG").format(index + 15) : String(index + 15)));
+		act(() => {
+			width = length * 17;
+			resize();
+		});
+		expect(labels()).toEqual(
+			points.map((_, index) =>
+				locale === "ar" ? new Intl.NumberFormat("ar-EG").format(index + 15) : String(index + 15),
+			),
+		);
 		expect(container.querySelector(".ts-bar-chart__month")).toHaveTextContent(locale === "ar" ? "أكتوبر" : "Oct");
-		act(() => { width = length * 6; resize(); });
+		act(() => {
+			width = length * 6;
+			resize();
+		});
 		expect(labels().filter(Boolean)).toHaveLength(Math.ceil(length / 5));
 		expect(labels()[1]).toBe("");
-		expect(getAllByRole("button").map((column) => column.getAttribute("aria-label"))).toEqual(points.map((point) => `${point.label}: ${locale === "ar" ? "١" : "1"}`));
+		expect(getAllByRole("button").map((column) => column.getAttribute("aria-label"))).toEqual(
+			points.map((point) => `${point.label}: ${locale === "ar" ? "١" : "1"}`),
+		);
 		fireEvent.focus(getAllByRole("button")[1]!);
-		expect(document.querySelector("[role=tooltip]")).toHaveTextContent(`${points[1]!.label}: ${locale === "ar" ? "١" : "1"}`);
-		act(() => { width = length * 50; resize(); });
+		expect(document.querySelector("[role=tooltip]")).toHaveTextContent(
+			`${points[1]!.label}: ${locale === "ar" ? "١" : "1"}`,
+		);
+		act(() => {
+			width = length * 50;
+			resize();
+		});
 		expect(labels()).toEqual(points.map((point) => point.label));
 		expect(container.querySelector(".ts-bar-chart__month")).toBeNull();
 	});
