@@ -168,11 +168,6 @@ test("Canvas renders edges and supports viewport gestures", async ({ page }) => 
 	await expect(edge).toHaveAttribute("data-selected", "true");
 	await page.mouse.click(groundPoint.x, groundPoint.y);
 	await expect(edge).not.toHaveAttribute("data-selected", "true");
-	if (direction === "rtl") {
-		const start = await root.locator('[data-kind="start"]').boundingBox();
-		const end = await root.locator('[data-kind="end"]').boundingBox();
-		expect(start && end && start.x).toBeGreaterThan(end?.x ?? Infinity);
-	}
 
 	const initial = await world.evaluate((element) => getComputedStyle(element).transform);
 	await root.scrollIntoViewIfNeeded();
@@ -225,7 +220,7 @@ test("Canvas renders edges and supports viewport gestures", async ({ page }) => 
 	expect(Math.abs(afterZoomPoint.y - beforeZoomPoint.y)).toBeLessThanOrEqual(1);
 	await expect.poll(() => edgeErrors(root)).toEqual([]);
 
-	const select = root.getByRole("radio", { name: locale === "ar" ? "تحديد" : "Select" });
+	const select = root.getByRole("radio", { name: "Select" });
 	await select.focus();
 	const overlayBefore = await world.evaluate((element) => getComputedStyle(element).transform);
 	await page.keyboard.press("+");

@@ -21,6 +21,7 @@ test("Popover covers open/closed states, overflow, and axe", async ({ page }) =>
 		const popover = page.getByRole("dialog", { name: "Dispatch settings" });
 		await expect(popover).toBeVisible();
 		await expect(popover).not.toHaveAttribute("data-starting-style");
+		await page.evaluate(() => Promise.allSettled(document.getAnimations().map((animation) => animation.finished)));
 		const axe = await new AxeBuilder({ page }).analyze();
 		expect(axe.violations).toEqual([]);
 		const dimensions = await page.evaluate(() => ({
@@ -109,6 +110,7 @@ test("AlertDialog focuses safe action, carries data-agent-confirm, and passes ax
 		const dialog = page.getByRole("alertdialog", { name: "Refund order #1044?" });
 		await expect(dialog).toBeVisible();
 		await expect(dialog).not.toHaveAttribute("data-starting-style");
+		await page.evaluate(() => Promise.allSettled(document.getAnimations().map((animation) => animation.finished)));
 		const safeButton = dialog.getByRole("button", { name: "Keep order" });
 		const confirmButton = dialog.getByRole("button", { name: "Confirm refund" });
 		await expect(safeButton).toBeFocused();

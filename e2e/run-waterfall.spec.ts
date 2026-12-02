@@ -57,6 +57,9 @@ for (const state of [enLight, arLight]) {
 			await narrowRow.click();
 			const sideSheet = page.locator('[data-sheet-kind="side-sheet"]');
 			await expect(sideSheet).toBeVisible();
+			await sideSheet.evaluate((el) =>
+				Promise.allSettled(el.getAnimations().map((animation) => animation.finished)),
+			);
 			await expectAccessible(page);
 			await page.keyboard.press("Escape");
 			await expect(sideSheet).toHaveCount(0);
@@ -71,6 +74,9 @@ for (const state of [enLight, arLight]) {
 			await expect(bottomSheet).toHaveCount(0);
 			await planRow.click();
 			await expect(bottomSheet).toBeVisible();
+			await bottomSheet.evaluate((el) =>
+				Promise.allSettled(el.getAnimations().map((animation) => animation.finished)),
+			);
 			await expect(page.evaluate(() => document.documentElement.scrollWidth)).resolves.toBe(390);
 			await expectAccessible(page);
 			await page.keyboard.press("Escape");

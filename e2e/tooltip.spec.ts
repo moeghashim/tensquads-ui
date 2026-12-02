@@ -25,6 +25,7 @@ for (const state of states) {
 			left: state.direction === "rtl" ? "right" : "left",
 		} as const;
 
+		await page.keyboard.press("Tab");
 		for (const [index, side] of sides.entries()) {
 			const trigger = preview.getByRole("button", { name: triggerName }).nth(index);
 			await trigger.focus();

@@ -24,7 +24,10 @@ test("Dialog covers closed and open states, axe, and viewport bounds", async ({ 
 			await expect(dialog).toBeVisible();
 			await expect(dialog).toHaveAttribute("data-open");
 			await expect(dialog).not.toHaveAttribute("data-starting-style");
-			await page.evaluate(() => document.fonts.ready);
+			await page.evaluate(async () => {
+				await document.fonts.ready;
+				await Promise.allSettled(document.getAnimations().map((animation) => animation.finished));
+			});
 			if (example.id === "form") {
 				await expect(dialog.getByRole("textbox", { name: "Project name" })).toBeVisible();
 			}

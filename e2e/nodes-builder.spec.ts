@@ -205,6 +205,7 @@ for (const locale of ["en", "ar"] as const) {
 		expect(ar ? start.x > end.x : start.x < end.x).toBe(true);
 
 		if (!ar) {
+			await page.setViewportSize({ width: 390, height: 844 });
 			const palette = page.getByRole("button", { name: "Add a step", exact: true });
 			const inspector = page.getByRole("button", { name: "Inspector", exact: true });
 			await palette.click();

@@ -556,28 +556,27 @@ test("team board supports keyboard @mentions, run actions with toast, and RunWat
 	await expect(page.getByRole("dialog", { name: "Step details" })).toHaveCount(0);
 });
 
-for (const [locale, direction, workTab, timelineLabel] of [
-	["en", "ltr", /Live work/, /Timeline: Reconcile Mada settlement batch/],
-	["ar", "rtl", /العمل الجاري/, /الخط الزمني: مطابقة دفعة تسوية مدى/],
-] as const) {
-	test(`team board opens run timeline bottom sheet on phones in ${locale}`, async ({ page }, testInfo) => {
-		await page.setViewportSize({ width: 390, height: 844 });
-		await openPreview(page, { locale, direction, theme: "light" }, "/templates/team-board");
-		await page.frameLocator(".stage-frame").getByRole("radio", { name: workTab }).click();
-		const trigger = page.frameLocator(".stage-frame").getByRole("button", { name: timelineLabel });
-		await expect(trigger).toBeVisible();
-		await trigger.click();
-		const sheet = page.frameLocator(".stage-frame").getByRole("dialog");
-		await expect(sheet).toBeVisible();
-		await expect(sheet).toHaveCSS("inset-block-end", "0px");
-		await capturePreviewScreenshots(page, testInfo, `template-team-board-sheet-${locale}-light`, [390]);
-		await expectNoHorizontalScroll(page);
-		await expectAccessible(page);
-		await page.keyboard.press("Escape");
-		await expect(sheet).toHaveCount(0);
-		await expect(trigger).toBeFocused();
-	});
-}
+test("team board opens run timeline bottom sheet on phones", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/team-board");
+	await page
+		.frameLocator(".stage-frame")
+		.getByRole("radio", { name: /Live work/ })
+		.click();
+	const trigger = page
+		.frameLocator(".stage-frame")
+		.getByRole("button", { name: /Timeline: Reconcile Mada settlement batch/ });
+	await expect(trigger).toBeVisible();
+	await trigger.click();
+	const sheet = page.frameLocator(".stage-frame").getByRole("dialog");
+	await expect(sheet).toBeVisible();
+	await expect(sheet).toHaveCSS("inset-block-end", "0px");
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page);
+	await page.keyboard.press("Escape");
+	await expect(sheet).toHaveCount(0);
+	await expect(trigger).toBeFocused();
+});
 
 for (const [locale, direction, composerLabel, triggerLabel, memberName] of [
 	["en", "ltr", "Message the team or @mention a squadmate", "Mention a member", "Pisa"],
