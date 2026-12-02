@@ -62,7 +62,10 @@ test("every parameterized file route has matching smoke URLs", () => {
 				.map((segment) => (segment.startsWith("$") ? "[^/]+" : segment.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
 				.join("/")}$`,
 		);
-		expect(smokeRoutes.some(({ route }) => pattern.test(route)), `Missing smoke URL for ${file}`).toBe(true);
+		expect(
+			smokeRoutes.some(({ route }) => pattern.test(route)),
+			`Missing smoke URL for ${file}`,
+		).toBe(true);
 		const routes = dynamicRouteCatalogs[file];
 		expect(routes, `Missing smoke catalog for ${file}`).toBeDefined();
 		for (const { route } of routes) {
