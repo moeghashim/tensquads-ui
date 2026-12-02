@@ -174,7 +174,7 @@ export function AppShell({
 				)}
 				{showLauncher && current !== "chat" && links.chat && (
 					<div className="template-shell__launcher">
-						<ChatLauncher locale={locale} onClick={() => window.location.assign(links.chat ?? "")} />
+						<ChatLauncher locale={locale} render={<a href={links.chat} />} />
 					</div>
 				)}
 			</main>

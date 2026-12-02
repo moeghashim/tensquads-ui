@@ -1,6 +1,5 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
-import { templates as templateCatalog } from "../apps/preview/src/template-catalog";
 import { capturePreviewScreenshots, expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
 
 const templates = [
@@ -12,6 +11,83 @@ const templates = [
 	["chat", "ChatPage.tsx", "Petra", "بترا"],
 	["team-board", "TeamBoard.tsx", "Team board", "لوحة الفريق"],
 ] as const;
+
+const templateDocs = {
+	"app-shell": {
+		en: "App shell",
+		ar: "هيكل التطبيق",
+		components: ["Sidebar", "PageHeader", "Card", "ChatLauncher"],
+	},
+	dashboard: {
+		en: "Dashboard",
+		ar: "لوحة المؤشرات",
+		components: ["PageHeader", "Badge", "StatTile", "Card", "BarChart", "Bars", "DataTable", "EmptyState"],
+	},
+	list: {
+		en: "List and table",
+		ar: "القائمة والجدول",
+		components: ["Sidebar", "PageHeader", "Card", "Input", "Button", "DataTable", "EmptyState"],
+	},
+	"list-detail": {
+		en: "List and detail",
+		ar: "القائمة والتفاصيل",
+		components: [
+			"Sidebar",
+			"PageHeader",
+			"Card",
+			"Input",
+			"Menu",
+			"DateRangePicker",
+			"DataTable",
+			"Dialog",
+			"Button",
+			"Squadmate",
+			"EmptyState",
+		],
+	},
+	settings: {
+		en: "Settings",
+		ar: "الإعدادات",
+		components: [
+			"PageHeader",
+			"Card",
+			"Switch",
+			"Form",
+			"Field",
+			"Input",
+			"SegmentedControl",
+			"Button",
+			"Badge",
+			"EmptyState",
+		],
+	},
+	chat: {
+		en: "Chat",
+		ar: "المحادثة",
+		components: ["Chat", "ChatReply", "Squadmate", "Card", "Button"],
+	},
+	"team-board": {
+		en: "Team board",
+		ar: "لوحة الفريق",
+		components: [
+			"Sidebar",
+			"PageHeader",
+			"Avatar",
+			"AvatarStack",
+			"Chat",
+			"AgentRun",
+			"RunWaterfall",
+			"Timeline",
+			"SegmentedControl",
+			"Dialog",
+			"Card",
+			"Badge",
+			"Button",
+			"Menu",
+			"Toast",
+		],
+	},
+} as const;
 
 for (const [locale, direction] of [
 	["en", "ltr"],
@@ -120,7 +196,11 @@ for (const [name, file, english, arabic] of templates) {
 		for (const theme of ["light", "dark"] as const) {
 			test(`${name} renders in ${locale} / ${theme}`, async ({ page }, testInfo) => {
 				await openPreview(page, { locale, direction, theme }, `/templates/${name}`);
-				await expect(page.locator(".doc-head h1")).toHaveText(templateCatalog[name][locale].title);
+				await expect(page.locator(".doc-head h1")).toHaveText(templateDocs[name][locale]);
+				const stage = page.locator(".stage-bar");
+				await stage.getByRole("radio", { name: locale === "ar" ? "المكوّنات المستخدمة" : "Components used", exact: true }).click();
+				await expect(page.locator(".stage-box .doc-comp-link")).toHaveText([...templateDocs[name].components]);
+				await stage.getByRole("radio", { name: locale === "ar" ? "معاينة" : "Preview", exact: true }).click();
 				await expect(page.frameLocator(".stage-frame").getByRole("heading", { name: title, level: 1 })).toBeVisible();
 				await expect(page.getByRole("link", { name: /GitHub/ }).first()).toHaveAttribute(
 					"href",
@@ -212,9 +292,7 @@ test("template page provides breadcrumb, stage tabs, copy actions and On this pa
 	await expect(page.locator(".stage-box .code-file.is-active")).toHaveText("TeamBoard.tsx");
 
 	await stageBar.getByRole("radio", { name: "Components used", exact: true }).click();
-	await expect(page.locator(".stage-box .doc-table tbody tr")).toHaveCount(
-		templateCatalog["team-board"].components.length,
-	);
+	await expect(page.locator(".stage-box .doc-comp-link")).toHaveText([...templateDocs["team-board"].components]);
 
 	await stageBar.getByRole("radio", { name: "Preview", exact: true }).click();
 	await expect(page.locator(".stage-frame")).toBeVisible();
@@ -225,16 +303,16 @@ test("template page provides breadcrumb, stage tabs, copy actions and On this pa
 	await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("TeamBoard.tsx");
 });
 
-for (const [locale, direction, workTab, orderNumber, ordersTitle] of [
-	["en", "ltr", "Live work", "#1044", "Orders"],
-	["ar", "rtl", "العمل الجاري", "#١٠٤٤", "الطلبات"],
+for (const [locale, direction, workTab, orderNumber, ordersTitle, phoneLabel] of [
+	["en", "ltr", "Live work", "#1044", "Orders", "390px"],
+	["ar", "rtl", "العمل الجاري", "#١٠٤٤", "الطلبات", "٣٩٠ بكسل"],
 ] as const) {
 	for (const theme of ["light", "dark"] as const) {
 		test(`phone selector isolates template behavior in ${locale} / ${theme}`, async ({ page }) => {
 			await page.setViewportSize({ width: 1440, height: 900 });
 			for (const name of ["team-board", "list-detail", "app-shell"] as const) {
 				await openPreview(page, { locale, direction, theme }, `/templates/${name}`);
-				await page.locator(".stage-bar").getByRole("radio", { name: "390px" }).click();
+				await page.locator(".stage-bar").getByRole("radio", { name: phoneLabel, exact: true }).click();
 				const preview = page.frameLocator(".stage-frame");
 				await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
 				await expect(preview.locator("html")).toHaveAttribute("lang", locale);
@@ -255,6 +333,37 @@ for (const [locale, direction, workTab, orderNumber, ordersTitle] of [
 				expect(page.viewportSize()?.width).toBe(1440);
 			}
 		});
+	}
+}
+
+for (const [locale, direction, launcherLabel] of [
+	["en", "ltr", "Ask Petra"],
+	["ar", "rtl", "اسأل بيترا"],
+] as const) {
+	for (const theme of ["light", "dark"] as const) {
+		test(`template skip link retains focus across tabs in ${locale} / ${theme}`, async ({ page }) => {
+			await openPreview(page, { locale, direction, theme }, "/templates/app-shell");
+			for (const label of locale === "ar"
+				? ["معاينة", "الشيفرة", "المكوّنات المستخدمة"]
+				: ["Preview", "Code", "Components used"]) {
+				await page.locator(".stage-tabs").getByRole("radio", { name: label, exact: true }).click();
+				await page.locator(".site-skip").focus();
+				await page.keyboard.press("Enter");
+				await expect(page.getByRole("main")).toHaveCount(1);
+				await expect(page.locator("#main")).toBeFocused();
+			}
+		});
+
+		for (const name of ["app-shell", "dashboard", "list", "settings"] as const) {
+			test(`${name} launcher navigates the top page in ${locale} / ${theme}`, async ({ page }) => {
+				await openPreview(page, { locale, direction, theme }, `/templates/${name}`);
+				await page.frameLocator(".stage-frame").getByRole("link", { name: launcherLabel }).click();
+				await expect(page).toHaveURL(/\/templates\/chat\?/);
+				await expect(page.locator(".doc-head h1")).toHaveText(locale === "ar" ? "المحادثة" : "Chat");
+				await expect(page.frameLocator(".stage-frame").locator(".site-header")).toHaveCount(0);
+				await expect(page.frameLocator(".stage-frame").locator("iframe")).toHaveCount(0);
+			});
+		}
 	}
 }
 

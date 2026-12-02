@@ -465,7 +465,7 @@ function TemplatePage() {
 				/>
 			</aside>
 
-			<div className="doc-main">
+			<main id="main" className="doc-main" tabIndex={-1}>
 				<section className="doc-mobile-bar" aria-label={copy.templatesMenu}>
 					<Dialog open={mobileOpen} onOpenChange={setMobileOpen}>
 						<DialogTrigger render={<Button variant="soft" size="sm" />}>
@@ -629,7 +629,7 @@ function TemplatePage() {
 					)}
 
 					{stageTab === "code" && (
-						<main id="main" className="stage-panel--inset">
+						<div className="stage-panel--inset">
 							<TemplateCodeCard
 								tsxFile={entry.file}
 								cssFile={cssFilename}
@@ -641,11 +641,11 @@ function TemplatePage() {
 								copiedLabel={clipboard.copied}
 								failedLabel={copy.copyFailed}
 							/>
-						</main>
+						</div>
 					)}
 
 					{stageTab === "components" && (
-						<main id="main" className="stage-panel--inset">
+						<div className="stage-panel--inset">
 							<div className="doc-table-wrap">
 								<table className="doc-table">
 									<thead>
@@ -674,7 +674,7 @@ function TemplatePage() {
 									</tbody>
 								</table>
 							</div>
-						</main>
+						</div>
 					)}
 				</div>
 
@@ -818,7 +818,7 @@ function TemplatePage() {
 					</div>
 					<p className="doc-motion-note">{localized.docs.motionNote}</p>
 				</section>
-			</div>
+			</main>
 
 			<aside className="doc-right" aria-label={copy.onPage}>
 				<div className="doc-toc">
