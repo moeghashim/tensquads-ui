@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/TensquadsRenderer.js";
 import { BulkGeneration, type BulkGenerationRow } from "./BulkGeneration.js";
@@ -72,7 +72,9 @@ describe("BulkGeneration", () => {
 		expect(screen.getByText("1 failed")).toBeInTheDocument();
 		expect(container.querySelector(".ts-bulk-generation__cost-value")).toHaveTextContent(/SAR\s*1\.00/);
 
-		const liveRegions = container.querySelectorAll('[role="status"]');
+		const liveRegions = container.querySelectorAll(
+			'[aria-live]:not([aria-live="off"]), [role="status"], [role="alert"]',
+		);
 		expect(liveRegions).toHaveLength(1);
 		expect(liveRegions[0]).toHaveAttribute("aria-live", "polite");
 		expect(liveRegions[0]).toHaveTextContent("Running: 2 of 5 done, 1 failed");
@@ -242,26 +244,85 @@ describe("BulkGeneration", () => {
 		expect(resolved).toHaveTextContent("Stackable kiln-fired cups.");
 	});
 
-	it("emits D23 actions from OpenUI stream", () => {
+	it.each(["retry", "apply"])("emits the %s D23 action from OpenUI stream", (action) => {
 		const onAction = vi.fn();
 		const stream =
 			'root = BulkGeneration("Descriptions", "Short.", [{id: "r1", name: "Kettle", output: "Matte kettle.", status: "done"}, {id: "r2", name: "Grinder", status: "failed", error: "Missing specs."}], "review", 0.25, "rio", "en")';
 		render(<TensquadsRenderer stream={stream} locale="en" onAction={onAction} />);
 
-		fireEvent.click(screen.getByRole("button", { name: "Retry 1 failed" }));
+		fireEvent.click(screen.getByRole("button", { name: action === "retry" ? "Retry 1 failed" : "Apply 1" }));
 		expect(onAction).toHaveBeenCalledWith(
 			expect.objectContaining({
-				type: "BulkGenerationRetryFailed",
-				params: { title: "Descriptions", rowIds: ["r2"] },
+				type: action === "retry" ? "BulkGenerationRetryFailed" : "BulkGenerationApply",
+				params: { title: "Descriptions", rowIds: [action === "retry" ? "r2" : "r1"] },
 			}),
 		);
+	});
 
-		fireEvent.click(screen.getByRole("button", { name: "Apply 1" }));
-		expect(onAction).toHaveBeenCalledWith(
-			expect.objectContaining({
-				type: "BulkGenerationApply",
-				params: { title: "Descriptions", rowIds: ["r1"] },
-			}),
+	it("reconciles trailing stream status and exclusions and preserves local selection", () => {
+		const rows = '[{id: "r1", name: "Kettle", status: "done"}, {id: "r2", name: "Cup", status: "done"}]';
+		const prefix = `root = BulkGeneration("Descriptions", "Short.", ${rows}`;
+		const { rerender } = render(<TensquadsRenderer stream={`${prefix}, "running")`} />);
+		expect(screen.getByRole("button", { name: "Pause" })).toBeInTheDocument();
+		const completed = `${prefix}, "review", 0.25, "rio", "en", ["r2"])`;
+		rerender(<TensquadsRenderer stream={completed} />);
+		expect(screen.getByRole("checkbox", { name: "Include Cup" })).toHaveAttribute("aria-checked", "false");
+		expect(screen.getByRole("button", { name: "Apply 1" })).toBeInTheDocument();
+		fireEvent.click(screen.getByRole("checkbox", { name: "Include Kettle" }));
+		rerender(<TensquadsRenderer stream={completed} />);
+		expect(screen.getByRole("button", { name: "Apply 0" })).toBeDisabled();
+	});
+
+	it("locks retry before dispatch and keeps it locked after acceptance", async () => {
+		let accept!: (value: boolean) => void;
+		const onAction = vi.fn(
+			() =>
+				new Promise<boolean>((resolve) => {
+					accept = resolve;
+				}),
 		);
+		const stream =
+			'root = BulkGeneration("Descriptions", "Short.", [{id: "r1", name: "Kettle", status: "failed"}], "review")';
+		render(<TensquadsRenderer stream={stream} onAction={onAction} />);
+		const retry = screen.getByRole("button", { name: "Retry 1 failed" });
+		fireEvent.click(retry);
+		fireEvent.click(retry);
+		expect(onAction).toHaveBeenCalledTimes(1);
+		await act(async () => accept(true));
+		fireEvent.click(retry);
+		expect(retry).toBeDisabled();
+		expect(onAction).toHaveBeenCalledTimes(1);
+	});
+
+	it("keeps the consumed card locked through apply and subsequent stream transitions", async () => {
+		const onAction = vi.fn(() => true);
+		const prefix = 'root = BulkGeneration("Descriptions", "Short.", [{id: "r1", name: "Kettle", status: "done"}]';
+		const { rerender } = render(<TensquadsRenderer stream={`${prefix}, "review")`} onAction={onAction} />);
+		fireEvent.click(screen.getByRole("button", { name: "Apply 1" }));
+		const undo = await screen.findByRole("button", { name: "Undo" });
+		fireEvent.click(undo);
+		expect(undo).toBeDisabled();
+		rerender(<TensquadsRenderer stream={`${prefix}, "applied")`} onAction={onAction} />);
+		rerender(<TensquadsRenderer stream={`${prefix}, "review")`} onAction={onAction} />);
+		fireEvent.click(screen.getByRole("button", { name: "Apply 1" }));
+		expect(onAction).toHaveBeenCalledTimes(1);
+	});
+
+	it.each(["veto", "reject", "throw"])("unlocks after a host %s", async (failure) => {
+		const onAction = vi
+			.fn()
+			.mockImplementationOnce(() => {
+				if (failure === "throw") throw new Error("Host error");
+				return failure === "veto" ? false : Promise.reject(new Error("Host error"));
+			})
+			.mockResolvedValue(true);
+		const stream =
+			'root = BulkGeneration("Descriptions", "Short.", [{id: "r1", name: "Kettle", status: "done"}], "running")';
+		render(<TensquadsRenderer stream={stream} onAction={onAction} />);
+		fireEvent.click(screen.getByRole("button", { name: "Pause" }));
+		await waitFor(() => expect(screen.getByRole("button", { name: "Pause" })).toBeEnabled());
+		fireEvent.click(screen.getByRole("button", { name: "Pause" }));
+		expect(await screen.findByRole("button", { name: "Resume" })).toBeDisabled();
+		expect(onAction).toHaveBeenCalledTimes(2);
 	});
 });

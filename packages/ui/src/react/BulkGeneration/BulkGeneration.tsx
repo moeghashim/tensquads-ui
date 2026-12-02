@@ -485,7 +485,7 @@ export function BulkGeneration({
 			<div className="ts-bulk-generation__stats">
 				<div className="ts-bulk-generation__count">
 					<strong className="ts-bulk-generation__count-num">
-						<RollingDigits value={formattedDone} />
+						<RollingDigits value={formattedDone} live="off" />
 					</strong>
 					<span className="ts-bulk-generation__count-total">{labels.ofTotal(formattedTotal)}</span>
 				</div>
@@ -497,7 +497,7 @@ export function BulkGeneration({
 						<span className="ts-bulk-generation__cost">
 							{labels.cost}:{" "}
 							<b className="ts-bulk-generation__cost-value">
-								<RollingDigits value={costDisplay} />
+								<RollingDigits value={costDisplay} live="off" />
 							</b>
 						</span>
 					)}
