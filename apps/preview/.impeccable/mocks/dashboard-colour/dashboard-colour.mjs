@@ -283,7 +283,7 @@ function sparklineSvg(series, label) {
 	const pointString = points.map(([x, y]) => `${x},${y}`).join(" ");
 	const last = points.at(-1);
 	return `<svg class="ts-stat-tile__sparkline dc-sparkline" viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}">
-	<g class="ts-motion-reveal ts-motion-reveal--inline ts-stat-tile__sparkline-plot" data-ts-play="">
+	<g class="ts-motion-reveal ts-motion-reveal--inline ts-stat-tile__sparkline-plot">
 		<polygon points="0,${height} ${pointString} ${width},${height}" />
 		<polyline points="${pointString}" />
 		<circle cx="${last[0]}" cy="${last[1]}" r="2.5" />
@@ -327,7 +327,7 @@ function revenueChartHtml(locale) {
 		const barClass = isCurrent ? "dc-bar--current" : "dc-bar--previous";
 		const tooltipAlign = index <= 2 ? " is-tip-start" : index >= 11 ? " is-tip-end" : "";
 		return `<button type="button" class="dc-col${tooltipAlign}" aria-label="${dateLabel}: ${formattedVal} (${periodLabel})">
-			<span class="dc-bar ts-motion-reveal ${barClass}" data-ts-play="" style="block-size:${pct}%;--motion-order:${index}" aria-hidden="true"></span>
+			<span class="dc-bar ts-motion-reveal ${barClass}" style="block-size:${pct}%;--motion-order:${index}" aria-hidden="true"></span>
 			<span class="dc-tooltip" role="tooltip">
 				<strong>${dateLabel}</strong>
 				<span>${formattedVal} · ${periodLabel}</span>
@@ -382,7 +382,7 @@ function workBySquadHtml(locale, variant) {
 				<span class="dc-bars__val">${display}</span>
 			</div>
 			<div class="ts-bars__track dc-bars__track" title="${name}: ${display}">
-				<span class="ts-bars__fill ts-motion-reveal ts-motion-reveal--inline ${fillClass}" data-ts-play="" style="inline-size:${pct}%;--motion-order:${index}"></span>
+				<span class="ts-bars__fill ts-motion-reveal ts-motion-reveal--inline ${fillClass}" style="inline-size:${pct}%;--motion-order:${index}"></span>
 			</div>
 		</li>`;
 	}).join("");
@@ -496,16 +496,29 @@ ${siteFooter({ locale })}
 	const reducedInput = document.getElementById("dc-reduced");
 	const reducedTrack = document.getElementById("dc-reduced-track");
 	const thumb = reducedTrack?.querySelector(".ts-switch__thumb");
+	const charts = document.querySelectorAll('.dc-sparkline, .dc-chart, [data-slot="bars"]');
+	const observer = new IntersectionObserver((entries) => {
+		for (const entry of entries) {
+			if (!entry.isIntersecting) continue;
+			for (const el of entry.target.querySelectorAll(".ts-motion-reveal")) {
+				el.removeAttribute("data-ts-pending");
+				el.setAttribute("data-ts-play", "");
+			}
+			observer.unobserve(entry.target);
+		}
+	});
 	function replay() {
-		const nodes = document.querySelectorAll(".ts-motion-reveal");
-		for (const el of nodes) {
-			el.removeAttribute("data-ts-play");
+		observer.disconnect();
+		for (const chart of charts) {
+			for (const el of chart.querySelectorAll(".ts-motion-reveal")) {
+				el.removeAttribute("data-ts-play");
+				el.setAttribute("data-ts-pending", "");
+			}
 		}
 		void document.body.offsetWidth;
-		for (const el of nodes) {
-			el.setAttribute("data-ts-play", "");
-		}
+		for (const chart of charts) observer.observe(chart);
 	}
+	replay();
 	replayBtn?.addEventListener("click", replay);
 	reducedInput?.addEventListener("change", () => {
 		const on = reducedInput.checked;
