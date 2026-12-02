@@ -31,10 +31,12 @@ function SyncedTaskQueue({
 	data,
 	locale,
 	onAction,
+	disabled,
 }: {
 	data: z.infer<typeof propsSchema>;
 	locale: Locale;
 	onAction: ActionHandler | undefined;
+	disabled: boolean;
 }) {
 	const signature = JSON.stringify(data.tasks);
 	const [local, setLocal] = useState({ signature, tasks: data.tasks });
@@ -45,7 +47,9 @@ function SyncedTaskQueue({
 		...data,
 		tasks: local.signature === signature ? local.tasks : data.tasks,
 		locale,
+		disabled,
 		onTasksChange: (tasks, action, id) => {
+			if (disabled) return false;
 			const accept = (accepted: unknown) => {
 				if (accepted === false || currentSignature.current !== signature) return false;
 				setLocal({ signature, tasks });
@@ -77,7 +81,7 @@ export const TaskQueueOpenUI = defineComponent({
 			if (streaming) return null;
 			throw parsed.error;
 		}
-		return createElement(SyncedTaskQueue, { data: parsed.data, locale, onAction });
+		return createElement(SyncedTaskQueue, { data: parsed.data, locale, onAction, disabled: streaming });
 	},
 });
 

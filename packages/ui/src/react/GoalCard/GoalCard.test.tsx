@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { createParser } from "@openuidev/lang-core";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createTensquadsLibrary, TensquadsRenderer } from "../../openui/index.js";
 import { ChatReply } from "../ChatReply/ChatReply.js";
@@ -283,5 +283,97 @@ describe("GoalCard", () => {
 			);
 			cleanup();
 		}
+	});
+
+	it("locks Run now, Skip, and Review after OpenUI acceptance", async () => {
+		const fixture = readFileSync("packages/ui/src/react/GoalCard/GoalCard.fixture.en.txt", "utf8");
+		const onAction = vi.fn(() => true);
+		render(<TensquadsRenderer stream={fixture} locale="en" onAction={onAction} />);
+
+		const runButton = screen.getByRole("button", { name: "Run now" });
+		const skipButton = screen.getByRole("button", { name: "Skip" });
+		const reviewButton = screen.getByRole("button", { name: "Review" });
+
+		await act(async () => {
+			fireEvent.click(runButton);
+		});
+
+		expect(onAction).toHaveBeenCalledTimes(1);
+		expect(runButton).toBeDisabled();
+		expect(skipButton).toBeDisabled();
+		expect(reviewButton).toBeDisabled();
+
+		fireEvent.click(runButton);
+		fireEvent.click(skipButton);
+		fireEvent.click(reviewButton);
+		expect(onAction).toHaveBeenCalledTimes(1);
+	});
+
+	it.each(["veto", "async-veto", "reject", "throw"] as const)(
+		"releases the OpenUI action lock after host %s",
+		async (mode) => {
+			const fixture = readFileSync("packages/ui/src/react/GoalCard/GoalCard.fixture.en.txt", "utf8");
+			const onAction = vi
+				.fn()
+				.mockImplementationOnce(() => {
+					if (mode === "throw") throw new Error("Host error");
+					if (mode === "reject") return Promise.reject(new Error("Host error"));
+					if (mode === "async-veto") return Promise.resolve(false);
+					return false;
+				})
+				.mockResolvedValue(true);
+
+			render(<TensquadsRenderer stream={fixture} locale="en" onAction={onAction} />);
+			const runButton = screen.getByRole("button", { name: "Run now" });
+			const skipButton = screen.getByRole("button", { name: "Skip" });
+
+			await act(async () => {
+				fireEvent.click(runButton);
+			});
+
+			await waitFor(() => {
+				expect(runButton).toBeEnabled();
+				expect(skipButton).toBeEnabled();
+			});
+
+			await act(async () => {
+				fireEvent.click(skipButton);
+			});
+
+			expect(onAction).toHaveBeenCalledTimes(2);
+			expect(onAction).toHaveBeenLastCalledWith(expect.objectContaining({ type: "GoalCardSkip" }));
+			expect(runButton).toBeDisabled();
+			expect(skipButton).toBeDisabled();
+		},
+	);
+
+	it("dispatches once on synchronous double click with async acceptance", async () => {
+		const fixture = readFileSync("packages/ui/src/react/GoalCard/GoalCard.fixture.en.txt", "utf8");
+		let accept!: (value: boolean) => void;
+		const onAction = vi.fn(
+			() =>
+				new Promise<boolean>((resolve) => {
+					accept = resolve;
+				}),
+		);
+
+		render(<TensquadsRenderer stream={fixture} locale="en" onAction={onAction} />);
+		const runButton = screen.getByRole("button", { name: "Run now" });
+		const skipButton = screen.getByRole("button", { name: "Skip" });
+
+		fireEvent.click(runButton);
+		fireEvent.click(runButton);
+		fireEvent.click(skipButton);
+		expect(onAction).toHaveBeenCalledTimes(1);
+
+		await act(async () => {
+			accept(true);
+		});
+
+		expect(runButton).toBeDisabled();
+		expect(skipButton).toBeDisabled();
+		fireEvent.click(runButton);
+		fireEvent.click(skipButton);
+		expect(onAction).toHaveBeenCalledTimes(1);
 	});
 });

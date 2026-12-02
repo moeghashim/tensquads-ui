@@ -38,6 +38,7 @@ export type LiveRunsProps = Omit<ComponentProps<"section">, "title"> & {
 	defaultFilter?: LiveRunsFilter;
 	onFilterChange?: (filter: LiveRunsFilter) => void;
 	onOpen?: (run: LiveRun) => void;
+	disabled?: boolean;
 	title?: string;
 	locale?: Locale;
 	emptyTitle?: string;
@@ -108,7 +109,17 @@ const { List } = createParts(liveRuns, { list: "ul" });
 
 export function LiveRuns({ filter, defaultFilter, onFilterChange, ...props }: LiveRunsProps) {
 	const handle = usePrimitive(liveRuns, { filter, defaultFilter, onFilterChange: (next) => onFilterChange?.(next) });
-	const { runs, now, onOpen, title, locale = "en", emptyTitle, emptyDescription, ...elementProps } = props;
+	const {
+		runs,
+		now,
+		onOpen,
+		disabled = false,
+		title,
+		locale = "en",
+		emptyTitle,
+		emptyDescription,
+		...elementProps
+	} = props;
 	return usePart(
 		handle,
 		"root",
@@ -122,6 +133,7 @@ export function LiveRuns({ filter, defaultFilter, onFilterChange, ...props }: Li
 					runs={runs}
 					now={now}
 					onOpen={onOpen}
+					disabled={disabled}
 					title={title}
 					locale={locale}
 					emptyTitle={emptyTitle}
@@ -141,6 +153,7 @@ function LiveRunsContent({
 	activeFilter,
 	onFilterChange,
 	onOpen,
+	disabled = false,
 	title,
 	locale = "en",
 	emptyTitle,
@@ -404,8 +417,13 @@ function LiveRunsContent({
 											<Button
 												variant="solid"
 												size="sm"
+												disabled={disabled}
+												focusableWhenDisabled
 												aria-label={`${copy.open}: ${run.title}`}
-												onClick={() => onOpen?.(run)}
+												onClick={() => {
+													if (disabled) return;
+													onOpen?.(run);
+												}}
 											>
 												{copy.open}
 											</Button>

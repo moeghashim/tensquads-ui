@@ -33,6 +33,7 @@ export type TaskQueueProps = Omit<ComponentProps<"section">, "title"> & {
 	finishedLimit?: number;
 	title?: string;
 	locale?: Locale;
+	disabled?: boolean;
 	emptyTitle?: string;
 	emptyDescription?: string;
 };
@@ -71,6 +72,7 @@ export function TaskQueue({
 	onTasksChange,
 	concurrency = 2,
 	locale = "en",
+	disabled = false,
 	finishedLimit,
 	title,
 	emptyTitle,
@@ -85,6 +87,7 @@ export function TaskQueue({
 			onTasksChange={onTasksChange}
 			concurrency={concurrency}
 			locale={locale}
+			disabled={disabled}
 			aria-label={props["aria-label"] ?? title ?? (locale === "ar" ? "مهام الفريق" : "Agent tasks")}
 			className={["ts-task-queue", props.className].filter(Boolean).join(" ")}
 		>
@@ -114,6 +117,7 @@ function TaskQueueContent({
 }) {
 	const ar = locale === "ar";
 	const { tasks: currentTasks, showAllFinished, announcement } = state;
+	const actionsDisabled = state.pending || state.disabled;
 	const queueListRef = useRef<HTMLOListElement | null>(null);
 	const previousOffsetsRef = useRef<ReadonlyMap<string, number>>(new Map());
 	const previousQueueOrderRef = useRef("");
@@ -248,7 +252,7 @@ function TaskQueueContent({
 												<div className="ts-task-queue__running-acts">
 													{paused && <Badge tone="default">{copy.pausedTag}</Badge>}
 													<Button
-														disabled={state.pending}
+														disabled={actionsDisabled}
 														focusableWhenDisabled
 														variant="ghost"
 														size="sm"
@@ -290,7 +294,7 @@ function TaskQueueContent({
 														</span>
 													</Button>
 													<Button
-														disabled={state.pending}
+														disabled={actionsDisabled}
 														focusableWhenDisabled
 														variant="ghost"
 														size="sm"
@@ -424,7 +428,7 @@ function TaskQueueContent({
 													{item.state === "failed" ? copy.failedTag : copy.canceledTag}
 												</Badge>
 												<Button
-													disabled={state.pending}
+													disabled={actionsDisabled}
 													focusableWhenDisabled
 													variant="soft"
 													size="sm"
