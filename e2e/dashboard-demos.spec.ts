@@ -359,9 +359,10 @@ test("Arabic dashboard metrics, counts and chart labels use Arabic-Indic digits"
 		["/templates/dashboard", "١٨٦", ".ts-bars__labels"],
 	] as const) {
 		await openPreview(page, state, path);
-		const values = page.locator(".ts-stat-tile__value");
+		const surface = path.startsWith("/templates/") ? page.frameLocator(".stage-frame") : page;
+		const values = surface.locator(".ts-stat-tile__value");
 		await expect(values.getByText(expectedMetric, { exact: true }).first()).toBeVisible();
-		const numbers = page.locator(
+		const numbers = surface.locator(
 			`.ts-stat-tile__value, .ts-bar-chart__gridline, .ts-bar-chart__tick, ${additionalValues}`,
 		);
 		for (const value of await numbers.allTextContents()) {
