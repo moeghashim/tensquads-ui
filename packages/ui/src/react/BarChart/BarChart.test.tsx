@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { act, cleanup, fireEvent, render } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getRegisteredComponents, TensquadsRenderer } from "../../openui";
 import { BarChart } from "./BarChart.js";
@@ -119,7 +119,7 @@ describe("BarChart", () => {
 		["ar", 14],
 		["en", 30],
 		["ar", 30],
-	] as const)("adapts %s date labels to measured space for %i points", (locale, length) => {
+	] as const)("adapts %s date labels to measured space for %i points", async (locale, length) => {
 		let resize = () => {};
 		let width = length * 50;
 		vi.stubGlobal(
@@ -144,7 +144,7 @@ describe("BarChart", () => {
 			label: locale === "ar" ? `${new Intl.NumberFormat("ar-EG").format(index + 15)} أكتوبر` : `Oct ${index + 15}`,
 			value: 1,
 		}));
-		const { container, getAllByRole, getByRole } = render(<BarChart points={points} locale={locale} />);
+		const { container, getAllByRole } = render(<BarChart points={points} locale={locale} />);
 		const labels = () => Array.from(container.querySelectorAll(".ts-bar-chart__tick"), (tick) => tick.textContent);
 		expect(labels()).toEqual(points.map((point) => point.label));
 		act(() => {
@@ -166,8 +166,13 @@ describe("BarChart", () => {
 		expect(getAllByRole("button").map((column) => column.getAttribute("aria-label"))).toEqual(
 			points.map((point) => `${point.label}: ${locale === "ar" ? "١" : "1"}`),
 		);
-		fireEvent.focus(getAllByRole("button")[1]!);
-		expect(getByRole("tooltip")).toHaveTextContent(`${points[1]!.label}: ${locale === "ar" ? "١" : "1"}`);
+		const column = getAllByRole("button")[1]!;
+		fireEvent.focus(column);
+		await waitFor(() => {
+			expect(document.getElementById(column.getAttribute("aria-describedby")!)).toHaveTextContent(
+				`${points[1]!.label}: ${locale === "ar" ? "١" : "1"}`,
+			);
+		});
 		act(() => {
 			width = length * 50;
 			resize();
