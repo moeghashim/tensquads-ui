@@ -20,11 +20,11 @@ The queue uses an `@ui-sdk/core` primitive for task transitions, host acceptance
 
 `TaskQueueItem` requires `id`, `agent` (an `AgentSlug`), `title`, and `state` (`"running"`, `"paused"`, `"queued"`, `"done"`, `"failed"`, or `"canceled"`). Use a stable, unique `id` for each task. Optional `step` appears on running and paused tasks; optional `meta` appears on queued and finished tasks. Optional `progress` is a percentage from 0 to 100; omit it or pass `null` for indeterminate progress.
 
-Paused tasks stay in the running group and occupy a concurrency slot. Cancel and retry promote queued tasks in list order when slots are available. Retry resets progress to zero and appends the retried task to the queue. The component does not schedule work on mount or reduce running tasks when the limit falls; the host owns execution. The header counts only the individual running, queued, and done states, while group counts include paused, failed, and canceled tasks in their respective groups.
+Paused tasks stay in the running group and occupy a concurrency slot. Cancel and retry promote queued tasks in list order when slots are available, preserving each promoted task's progress, including missing or null values. Retry resets only the retried task's progress to zero and appends it to the queue. The component does not schedule work on mount or reduce running tasks when the limit falls; the host owns execution. The header counts only the individual running, queued, and done states, while group counts include paused, failed, and canceled tasks in their respective groups.
 
 ## Keyboard and accessibility
 
-- Each running task uses `@ui-sdk/react/progress` with the task title as its accessible name.
+- Running and paused tasks use the library's [Progress](../Progress/Progress.md) with the task title as its accessible name. Indeterminate bars omit the percentage and `aria-valuenow`.
 - Every Pause, Resume, Cancel and Retry button names its task so assistive technology and the UI SDK agent bridge can identify each control.
 - Queued rows include a focusable grip button. Press `ArrowUp`, `ArrowDown`, `Home`, or `End` on the grip button to reorder without dragging; focus stays on the moved task's grip button.
 - Focus stays on controls during approval. If an action removes the focused control, focus moves to a control for the same task, another queue control, or the root.
@@ -34,8 +34,9 @@ Paused tasks stay in the running group and occupy a concurrency slot. Cancel and
 
 - Queue reordering animates moved rows with the shared layout helper (`--ts-duration-enter`, `--ts-ease-move`).
 - Progress bars ease width changes (`--ts-duration-enter`, `--ts-ease-move`).
+- Indeterminate bars use Progress's inline sweep, mirrored in RTL. Pausing stops the sweep and leaves a static bar.
 - Pause and Resume swap icons with `ts-motion-swap` (`--ts-duration-press`, `--ts-ease-pop`).
-- Under reduced motion, row reordering cross-fades and progress width updates directly.
+- Under reduced motion, row reordering cross-fades, progress width updates directly, and indeterminate bars stay static.
 
 ## OpenUI
 
