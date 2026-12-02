@@ -956,7 +956,10 @@ function Builder({
 							phone={isPhone}
 							onHide={() => {
 								setGuideOpen(false);
-								(guideButton.current?.getClientRects().length ? guideButton.current : overflowButton.current)?.focus();
+								(guideButton.current?.getClientRects().length
+									? guideButton.current
+									: overflowButton.current
+								)?.focus();
 							}}
 						/>
 					</div>
