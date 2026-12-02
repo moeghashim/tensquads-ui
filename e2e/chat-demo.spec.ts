@@ -321,10 +321,7 @@ for (const state of states) {
 						"data-active",
 						"true",
 					);
-					await expect(page.locator(".chat-demo__plan")).toHaveCSS(
-						"outline-width",
-						id === "plan" ? "2px" : "0px",
-					);
+					await expect(page.locator(".chat-demo__plan")).toHaveCSS("outline-width", id === "plan" ? "2px" : "0px");
 					await expect(page.locator(".chat-demo__steps")).toHaveCSS(
 						"outline-width",
 						id === "steps" ? "2px" : "0px",
@@ -358,7 +355,9 @@ for (const state of states) {
 			}
 		});
 
-		test(`chat mobile chips synchronize hover, focus, and click locks in ${state.locale} ${theme}`, async ({ page }) => {
+		test(`chat mobile chips synchronize hover, focus, and click locks in ${state.locale} ${theme}`, async ({
+			page,
+		}) => {
 			await page.setViewportSize({ width: 390, height: 844 });
 			await openPreview(page, { ...state, theme }, "/chat");
 			await expect(page.getByRole("button", { name: state.approve })).toBeVisible();

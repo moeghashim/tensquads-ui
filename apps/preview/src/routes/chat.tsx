@@ -123,13 +123,10 @@ function ChatExperience({
 		const setPart = source === "hover" ? setHoveredPart : setFocusedPart;
 		setPart({ partId, sequence: ++activationSequence.current });
 	}, []);
-	const clearTransient = useCallback(
-		(partId: PartId, source: ActivationSource) => {
-			const setPart = source === "hover" ? setHoveredPart : setFocusedPart;
-			setPart((current) => (current?.partId === partId ? null : current));
-		},
-		[],
-	);
+	const clearTransient = useCallback((partId: PartId, source: ActivationSource) => {
+		const setPart = source === "hover" ? setHoveredPart : setFocusedPart;
+		setPart((current) => (current?.partId === partId ? null : current));
+	}, []);
 
 	const changeSetting = (key: "locale" | "theme", value: string) => {
 		const nextSearch = { ...search, [key]: value };
