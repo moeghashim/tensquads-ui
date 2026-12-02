@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ActionHandler } from "../../openui/action-handler.js";
 import { TensquadsRenderer } from "../../openui/TensquadsRenderer.js";
 import { TaskQueue, type TaskQueueItem } from "./TaskQueue.js";
+import { taskQueue } from "./task-queue.js";
 
 afterEach(() => {
 	cleanup();
@@ -114,7 +115,7 @@ describe("TaskQueue", () => {
 	});
 	describe.each(["React", "OpenUI"] as const)("%s approval with changed concurrency", (surface) => {
 		it.each(["cancel", "retry"] as const)(
-			"applies %s with the current concurrency limit after approval",
+			"locks %s to the emitted result and ignores concurrency changes during approval",
 			async (action) => {
 				const tasks =
 					action === "cancel"
@@ -122,7 +123,7 @@ describe("TaskQueue", () => {
 						: [sampleTasks[0]!, sampleTasks[2]!, sampleTasks[6]!];
 				let approve!: (accepted: boolean) => void;
 				const handler = vi.fn(
-					() =>
+					(_value: TaskQueueItem[] | Parameters<ActionHandler>[0]) =>
 						new Promise<boolean>((resolve) => {
 							approve = resolve;
 						}),
@@ -143,27 +144,91 @@ describe("TaskQueue", () => {
 					}),
 				);
 				expect(handler).toHaveBeenCalledOnce();
+				const emitted: TaskQueueItem[] =
+					surface === "React"
+						? (handler.mock.calls[0]![0] as TaskQueueItem[])
+						: ((handler.mock.calls[0]![0] as Parameters<ActionHandler>[0]).params.tasks as TaskQueueItem[]);
+				const expected =
+					action === "cancel"
+						? [{ ...tasks[0]!, state: "canceled" }, tasks[1]!, { ...tasks[2]!, state: "running", progress: 0 }]
+						: [
+								tasks[0]!,
+								{ ...tasks[1]!, state: "running", progress: 0 },
+								{ ...tasks[2]!, state: "queued", progress: 0 },
+							];
+				expect(emitted).toEqual(expected);
+				expect(screen.getByRole("region")).toHaveAttribute("aria-busy", "true");
+				for (const button of screen.getAllByRole("button")) expect(button).toBeDisabled();
 				rerender(queue(1));
+				expect(screen.getByRole("region")).toHaveAttribute("aria-busy", "true");
 				await act(async () => {
 					approve(true);
 				});
-				expect(screen.getAllByRole("progressbar")).toHaveLength(1);
+				expect(screen.getByRole("region")).not.toHaveAttribute("aria-busy", "true");
+				expect(screen.getAllByRole("progressbar")).toHaveLength(2);
+				expect(screen.getByRole("progressbar", { name: "Generate studio product photos" })).toBeInTheDocument();
 				expect(
 					screen.getByRole("progressbar", {
 						name: action === "cancel" ? "Sync stock across channels" : "Reconcile Mada settlements",
 					}),
 				).toBeInTheDocument();
-				expect(screen.getByRole("button", { name: /Reorder Generate studio product photos/ })).toBeInTheDocument();
-				if (action === "cancel") {
-					expect(screen.queryByRole("button", { name: "Cancel: Reconcile Mada settlements" })).toBeNull();
-					expect(screen.getByRole("button", { name: "Retry: Reconcile Mada settlements" })).toBeInTheDocument();
-				} else {
-					expect(screen.queryByRole("button", { name: "Retry: Export ZATCA VAT summary" })).toBeNull();
-					expect(screen.getByRole("button", { name: /Reorder Export ZATCA VAT summary/ })).toBeInTheDocument();
+				expect(emitted.filter((task) => task.state === "running").length).toBeLessThanOrEqual(2);
+				for (const task of emitted) {
+					if (task.state === "queued")
+						expect(screen.getByRole("button", { name: new RegExp(`Reorder ${task.title}`) })).toBeInTheDocument();
+					else expect(screen.getByText(task.title).closest("li")).toHaveAttribute("data-state", task.state);
 				}
+				expect(handler).toHaveBeenCalledOnce();
+				for (const button of screen.getAllByRole("button")) expect(button).not.toBeDisabled();
 			},
 		);
 	});
+
+	it.each(["cancel", "retry"] as const)(
+		"commits the identical %s array and ignores pending concurrency options",
+		async (action) => {
+			const tasks =
+				action === "cancel"
+					? [sampleTasks[0]!, sampleTasks[1]!, sampleTasks[2]!]
+					: [sampleTasks[0]!, sampleTasks[2]!, sampleTasks[6]!];
+			let approve!: (accepted: boolean) => void;
+			const onTasksChange = vi.fn(
+				(_tasks: TaskQueueItem[]) =>
+					new Promise<boolean>((resolve) => {
+						approve = resolve;
+					}),
+			);
+			const options = {
+				id: "queue-approval",
+				defaultTasks: tasks,
+				concurrency: 2,
+				locale: "en" as const,
+				onTasksChange,
+			};
+			const queue = taskQueue(options);
+			try {
+				queue.api.act(action, action === "cancel" ? "t1" : "t7");
+				const emitted = onTasksChange.mock.calls[0]![0];
+				queue.setOptions({ ...options, concurrency: 1 });
+				expect(queue.get().concurrency).toBe(2);
+				expect(queue.get().pending).toBe(true);
+				queue.api.act("pause", "t1");
+				expect(onTasksChange).toHaveBeenCalledOnce();
+				await act(async () => {
+					approve(true);
+				});
+				expect(queue.get().tasks).toBe(emitted);
+				expect(queue.get().pending).toBe(false);
+				expect(queue.get().tasks.filter((task) => task.state === "running")).toHaveLength(2);
+				queue.setOptions({ ...options, concurrency: 1 });
+				expect(queue.get().concurrency).toBe(2);
+				queue.setOptions({ ...options, concurrency: 3 });
+				expect(queue.get().concurrency).toBe(3);
+			} finally {
+				queue.destroy();
+			}
+		},
+	);
 
 	it("preserves accepted OpenUI interactions when only concurrency changes", () => {
 		const tasks = [sampleTasks[0]!, sampleTasks[2]!];
@@ -235,6 +300,8 @@ describe("TaskQueue", () => {
 					trigger();
 				});
 				expect(onAction).toHaveBeenCalledOnce();
+				expect(screen.getByRole("region")).not.toHaveAttribute("aria-busy", "true");
+				for (const button of screen.getAllByRole("button")) expect(button).not.toBeDisabled();
 				expect(snapshot(container)).toEqual(before);
 				expect(screen.getByRole("status")).toBeEmptyDOMElement();
 			},
@@ -250,6 +317,14 @@ describe("TaskQueue", () => {
 			const { container } = render(<TaskQueue defaultTasks={tasks} onTasksChange={onTasksChange} />);
 			const before = snapshot(container);
 			trigger();
+			expect(screen.getByRole("region")).toHaveAttribute("aria-busy", "true");
+			for (const button of screen.getAllByRole("button")) expect(button).toBeDisabled();
+			fireEvent.keyDown(screen.getByRole("button", { name: /Reorder Prepare Aramex/ }), { key: "ArrowUp" });
+			const rows = container.querySelectorAll('[data-slot="task-queue-queued-item"]');
+			const dataTransfer = { effectAllowed: "", dropEffect: "", setData: vi.fn(), getData: () => "t4" };
+			fireEvent.dragStart(rows[1]!, { dataTransfer });
+			fireEvent.drop(rows[0]!, { dataTransfer });
+			expect(onTasksChange).toHaveBeenCalledOnce();
 			expect(snapshot(container)).toEqual(before);
 			expect(screen.getByRole("status")).toBeEmptyDOMElement();
 			await act(async () => {

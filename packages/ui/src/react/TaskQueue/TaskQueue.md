@@ -7,14 +7,14 @@
 | `tasks` | `readonly TaskQueueItem[]` | Controlled list of tasks across all states. |
 | `defaultTasks` | `readonly TaskQueueItem[]` | Initial tasks when uncontrolled. |
 | `onTasksChange` | `(tasks, action, id) => void \| boolean \| Promise<void \| boolean>` | Return `false`, throw, or reject to veto before local state changes. Single callback for `"pause"`, `"resume"`, `"cancel"`, `"retry"`, and `"reorder"`. |
-| `concurrency` | `number` | Maximum concurrent active tasks when promoting queued tasks after cancel or retry. Defaults to `2`. Promotions use the limit at acceptance. |
+| `concurrency` | `number` | Maximum concurrent active tasks when promoting queued tasks after cancel or retry. Defaults to `2`. Promotions use the limit when the action starts. Concurrency changes during approval are ignored; send a distinct value after settlement to change the limit. |
 | `finishedLimit` | `number` | Number of finished tasks shown before the `"Show N more"` button. Defaults to `3`. |
 | `title` | `string` | Card heading. Defaults to `"Agent tasks"` in English and `"مهام الفريق"` in Arabic. |
 | `locale` | `"en" \| "ar"` | Controls copy and localized digits (`en-US` or `ar-EG-u-nu-arab`). |
 | `emptyTitle` | `string` | Heading shown when there are no tasks. |
 | `emptyDescription` | `string` | Description shown when there are no tasks. |
 
-The queue uses an `@ui-sdk/core` primitive for task transitions, host acceptance, keyboard and drag reorder, and finished-list expansion.
+The queue uses an `@ui-sdk/core` primitive for task transitions, host acceptance, keyboard and drag reorder, and finished-list expansion. While approval is pending, the root is busy and controls are disabled. Acceptance commits the exact proposed array; veto or rejection leaves tasks unchanged.
 
 ## Keyboard and accessibility
 

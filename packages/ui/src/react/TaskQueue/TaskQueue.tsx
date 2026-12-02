@@ -239,6 +239,7 @@ function TaskQueueContent({
 												<div className="ts-task-queue__running-acts">
 													{paused && <Badge tone="default">{copy.pausedTag}</Badge>}
 													<Button
+														disabled={state.pending}
 														variant="ghost"
 														size="sm"
 														iconOnly
@@ -278,6 +279,7 @@ function TaskQueueContent({
 														</span>
 													</Button>
 													<Button
+														disabled={state.pending}
 														variant="ghost"
 														size="sm"
 														iconOnly
@@ -409,6 +411,7 @@ function TaskQueueContent({
 													{item.state === "failed" ? copy.failedTag : copy.canceledTag}
 												</Badge>
 												<Button
+													disabled={state.pending}
 													variant="soft"
 													size="sm"
 													aria-label={`${copy.retry}: ${item.title}`}
@@ -437,7 +440,12 @@ function TaskQueueContent({
 							</ul>
 							{hiddenFinishedCount > 0 && (
 								<div className="ts-task-queue__more">
-									<Button variant="ghost" size="sm" onClick={() => state.showFinished()}>
+									<Button
+										disabled={state.pending}
+										variant="ghost"
+										size="sm"
+										onClick={() => state.showFinished()}
+									>
 										{copy.showMore(hiddenFinishedCount)}
 									</Button>
 								</div>

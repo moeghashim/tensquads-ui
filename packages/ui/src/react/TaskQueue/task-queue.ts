@@ -34,7 +34,7 @@ function reorderQueuedTasks(list: readonly TaskQueueItem[], fromIndex: number, t
 	return next;
 }
 
-export function applyTaskQueueAction(
+function applyTaskQueueAction(
 	tasks: readonly TaskQueueItem[],
 	action: TaskQueueAction,
 	id: string,
@@ -91,6 +91,8 @@ export const taskQueue = definePrimitive({
 	state: (options: QueueOptions) => ({
 		tasks: options.tasks ?? options.defaultTasks ?? [],
 		showAllFinished: false,
+		pending: false,
+		concurrency: options.concurrency,
 		draggedId: null as string | null,
 		dropTargetId: null as string | null,
 		announcement: "",
@@ -98,40 +100,42 @@ export const taskQueue = definePrimitive({
 	sync: (options) => (options.tasks !== undefined ? { tasks: options.tasks } : {}),
 	api: (context) => {
 		const change = createChange(context);
-		let pending = false;
+		let lastConcurrency = context.options().concurrency;
+		context.onOptions((options) => {
+			if (options.concurrency === lastConcurrency) return;
+			lastConcurrency = options.concurrency;
+			if (!context.store.get().pending) context.store.set({ concurrency: options.concurrency });
+		});
 		let alive = true;
 		context.onDestroy(() => {
 			alive = false;
 		});
 		const commit = (action: TaskQueueAction, id: string, message: string, destination?: number) => {
-			if (pending) return;
-			const previous = context.store.get().tasks;
+			const state = context.store.get();
+			if (state.pending) return;
+			const previous = state.tasks;
+			const proposed = applyTaskQueueAction(previous, action, id, state.concurrency, destination);
+			if (!proposed) return;
 			const accept = (accepted: unknown) => {
 				if (!alive || accepted === false || context.store.get().tasks !== previous) return;
-				const next = applyTaskQueueAction(
-					context.store.get().tasks,
-					action,
-					id,
-					context.options().concurrency,
-					destination,
-				);
-				if (!next) return;
-				if (context.options().tasks === undefined) context.store.set({ tasks: next });
+				if (context.options().tasks === undefined) context.store.set({ tasks: proposed });
 				context.store.set({ announcement: message });
 			};
+			const unlock = () => {
+				if (alive) context.store.set({ pending: false });
+			};
+			context.store.set({ pending: true, draggedId: null, dropTargetId: null });
 			try {
-				const proposed = applyTaskQueueAction(previous, action, id, context.options().concurrency, destination);
-				if (!proposed) return;
 				const result = context.options().onTasksChange?.(proposed, action, id);
 				if (result instanceof Promise) {
-					pending = true;
-					void result
-						.then(accept, () => {})
-						.finally(() => {
-							pending = false;
-						});
-				} else accept(result);
-			} catch {}
+					void result.then(accept, () => {}).finally(unlock);
+				} else {
+					accept(result);
+					unlock();
+				}
+			} catch {
+				unlock();
+			}
 		};
 		const message = (action: TaskQueueAction, item: TaskQueueItem, position?: number, total?: number) => {
 			if (context.options().locale === "ar") {
@@ -156,7 +160,7 @@ export const taskQueue = definePrimitive({
 		const act = (action: TaskQueueAction, id: string, destination?: number) => {
 			const tasks = context.store.get().tasks;
 			const item = tasks.find((task) => task.id === id);
-			if (!item || pending) return;
+			if (!item || context.store.get().pending) return;
 			const queued = tasks.filter((task) => task.state === "queued");
 			commit(
 				action,
@@ -167,16 +171,24 @@ export const taskQueue = definePrimitive({
 		};
 		return {
 			act,
-			showFinished: () => change("showAllFinished", true, { reason: "press" }),
+			showFinished: () => !context.store.get().pending && change("showAllFinished", true, { reason: "press" }),
 			drag: (draggedId: string | null, dropTargetId: string | null = null) =>
-				context.store.set({ draggedId, dropTargetId }),
+				!context.store.get().pending && context.store.set({ draggedId, dropTargetId }),
 		};
 	},
 	slots: (slot) => ({
-		root: slot({ state: (state, { api }) => ({ ...state, act: api.act, showFinished: api.showFinished }) }),
+		root: slot({
+			attrs: (state) => ({ "aria-busy": state.pending ? "true" : undefined }),
+			state: (state, { api }) => ({ ...state, act: api.act, showFinished: api.showFinished }),
+		}),
 		grip: slot<{ taskId: string }>({
 			props: { taskId: "string" },
-			attrs: (_state, { props }) => ({ type: "button", "data-task-grip": "", "data-task-id": props.taskId }),
+			attrs: (state, { props }) => ({
+				type: "button",
+				disabled: state.pending ? "" : undefined,
+				"data-task-grip": "",
+				"data-task-id": props.taskId,
+			}),
 			on: {
 				keydown: (event, { api, store }) => {
 					const grip =
@@ -202,12 +214,16 @@ export const taskQueue = definePrimitive({
 		"queued-item": slot<{ id: string }>({
 			props: { id: "string" },
 			attrs: (state, { props }) => ({
-				draggable: "true",
+				draggable: state.pending ? "false" : "true",
 				"data-dragging": state.draggedId === props.id ? "" : undefined,
 				"data-drop-target": state.dropTargetId === props.id && state.draggedId !== props.id ? "" : undefined,
 			}),
 			on: {
-				dragstart: (event, { api, props }) => {
+				dragstart: (event, { api, props, store }) => {
+					if (store.get().pending) {
+						event.preventDefault();
+						return;
+					}
 					api.drag(props.id);
 					event.dataTransfer!.effectAllowed = "move";
 					event.dataTransfer!.setData("text/plain", props.id);
