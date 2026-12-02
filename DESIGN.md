@@ -261,7 +261,7 @@ Template: [Workflow builder demo](https://tensquads-ui-preview.mohanadgh.workers
 | Inspector | `Inspector` | width `--ts-inspector-width`; offset `--builder-panel-gap` from the inline-end and top |
 | Toolbar | `Toolbar` | bottom centre, 56 px minimum height (measured, `toolbar.css`), `--ts-toolbar-bg`, `--ts-shadow-toolbar` |
 | MiniMap | `MiniMap` | bottom inline-end by default; the demo uses inline-start (`nodes/builder.tsx`). The map appears only when the graph is larger than the view. |
-| Commands | `CommandPalette` | See the [site guide](README.md#site) for builder search and shortcuts. |
+| Commands | `CommandPalette` | The builder owns `⌘K` / `Ctrl+K` for search, including site pages and Add a step. `A` focuses the Palette when not typing. |
 
 When the canvas is shown, panels float over it without pushing it. Their `--builder-panel-gap` is `--ts-space-4`, reduced to `--ts-space-3` at 71rem and below, where the inspector becomes a sheet (measured, `nodes-builder.css`). At 56rem and below, header actions collapse into a menu. At 40rem and below, the logo and parent breadcrumbs are hidden. On phones, a vertical step summary replaces the canvas.
 
