@@ -80,6 +80,9 @@ for (const locale of ["en", "ar"] as const) {
 			const first = chart.getByRole("button").first();
 			await expect(first).toHaveAccessibleName(locale === "ar" ? "١٥ أكتوبر: ١٢" : "Oct 15: 12");
 			await first.focus();
+			await page.keyboard.press("Shift+Tab");
+			await page.keyboard.press("Tab");
+			await expect(first).toBeFocused();
 			await expect(page.getByRole("tooltip")).toContainText(locale === "ar" ? "١٥ أكتوبر: ١٢" : "Oct 15: 12");
 		});
 	}
