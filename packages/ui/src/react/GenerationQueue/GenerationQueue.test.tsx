@@ -5,7 +5,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createTensquadsLibrary, TensquadsRenderer } from "../../openui/index.js";
 import { type GenerationJob, GenerationQueue } from "./GenerationQueue.js";
 
-afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+afterEach(() => {
+	cleanup();
+	vi.restoreAllMocks();
+	vi.unstubAllGlobals();
+});
 
 const sampleJobs: GenerationJob[] = [
 	{
@@ -143,34 +147,36 @@ describe("GenerationQueue", () => {
 		expect(within(audioTile).queryByRole("button", { name: /Play|Pause/ })).toBeNull();
 		expect(audioTile.querySelector("audio")).toBeNull();
 		expect(audioTile.querySelectorAll(".ts-generation-queue__wave--done i")).toHaveLength(12);
-
 	});
 
-	it.each(["image", "video"] as const)("resolves %s when transitioning from running to done without progress announcements", (type) => {
-		const { rerender } = render(
-			<GenerationQueue
-				jobs={[{ id: "img-1", type, prompt: "Studio kettle", status: "running", progress: 20, eta: 15 }]}
-			/>,
-		);
+	it.each(["image", "video"] as const)(
+		"resolves %s when transitioning from running to done without progress announcements",
+		(type) => {
+			const { rerender } = render(
+				<GenerationQueue
+					jobs={[{ id: "img-1", type, prompt: "Studio kettle", status: "running", progress: 20, eta: 15 }]}
+				/>,
+			);
 
-		const live = screen.getByRole("status");
-		expect(live.textContent).toBe("1 generating, 0 queued, 0 failed");
-		const media = screen
-			.getByRole("article", { name: "Studio kettle" })
-			.querySelector('[data-slot="generation-queue-media"]');
-		expect(media?.hasAttribute("data-ts-resolving")).toBe(true);
+			const live = screen.getByRole("status");
+			expect(live.textContent).toBe("1 generating, 0 queued, 0 failed");
+			const media = screen
+				.getByRole("article", { name: "Studio kettle" })
+				.querySelector('[data-slot="generation-queue-media"]');
+			expect(media?.hasAttribute("data-ts-resolving")).toBe(true);
 
-		rerender(
-			<GenerationQueue
-				jobs={[{ id: "img-1", type, prompt: "Studio kettle", status: "running", progress: 75, eta: 4 }]}
-			/>,
-		);
-		expect(live.textContent).toBe("1 generating, 0 queued, 0 failed");
+			rerender(
+				<GenerationQueue
+					jobs={[{ id: "img-1", type, prompt: "Studio kettle", status: "running", progress: 75, eta: 4 }]}
+				/>,
+			);
+			expect(live.textContent).toBe("1 generating, 0 queued, 0 failed");
 
-		rerender(<GenerationQueue jobs={[{ id: "img-1", type, prompt: "Studio kettle", status: "done" }]} />);
-		expect(live.textContent).toBe("No active generations");
-		expect(media?.hasAttribute("data-ts-resolved")).toBe(true);
-	});
+			rerender(<GenerationQueue jobs={[{ id: "img-1", type, prompt: "Studio kettle", status: "done" }]} />);
+			expect(live.textContent).toBe("No active generations");
+			expect(media?.hasAttribute("data-ts-resolved")).toBe(true);
+		},
+	);
 
 	it.each(["image", "video", "audio"] as const)("swaps the retry icon when %s returns to queued", (type) => {
 		const failed: GenerationJob = { id: "retry", type, prompt: "Retry media", status: "failed" };
@@ -185,74 +191,99 @@ describe("GenerationQueue", () => {
 
 	for (const scenario of ["scroll", "resize", "entrance"] as const) {
 		for (const action of ["cancel", "filter", "insert"] as const) {
-			it.each([["ltr", false], ["rtl", false], ["ltr", true], ["rtl", true]] as const)(
-				`${scenario} before ${action} uses current untransformed layout in %s with reduced motion %s`, (dir, reduced) => {
-				let viewport = 1440;
-				let scroll = 0;
-				let entranceOffset = 8;
-				const indexOf = (element: HTMLElement) => element.tagName === "ARTICLE"
-					? Array.from(element.parentElement!.children).indexOf(element) : 0;
-				vi.spyOn(HTMLElement.prototype, "offsetParent", "get").mockImplementation(function (this: HTMLElement) {
-					return this.tagName === "ARTICLE" ? this.parentElement : null;
-				});
-				vi.spyOn(HTMLElement.prototype, "offsetLeft", "get").mockImplementation(function (this: HTMLElement) {
-					return viewport === 390 ? 0 : (indexOf(this) % 2) * 300 * (dir === "rtl" ? -1 : 1);
-				});
-				vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockImplementation(function (this: HTMLElement) {
-					return viewport === 390 ? indexOf(this) * 250 : Math.floor(indexOf(this) / 2) * 200;
-				});
-				vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(() => viewport === 390 ? 390 : 300);
-				vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(() => viewport === 390 ? 250 : 200);
-				vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-					return {
-						x: this.offsetLeft,
-						y: this.offsetTop - scroll + (this.tagName === "ARTICLE" ? entranceOffset : 0),
-						width: this.offsetWidth,
-						height: this.offsetHeight,
-					} as DOMRect;
-				});
-				const jobs: GenerationJob[] = [
-					{ id: "a", type: "image", prompt: "First", status: "queued" },
-					{ id: "b", type: "video", prompt: "Second", status: "queued" },
-					{ id: "c", type: "image", prompt: "Third", status: "queued" },
-				];
-				const view = (items: GenerationJob[]) => (
-					<div dir={dir} data-ts-motion-reduced={reduced ? "" : undefined}>
-						<GenerationQueue jobs={items} onCancel={(job) => rerender(view(jobs.filter((item) => item.id !== job.id)))} />
-					</div>
-				);
-				const { rerender } = render(view(jobs));
-				const animate = vi.fn((_frames: Keyframe[], _options: KeyframeAnimationOptions) => (
-					{ cancel: vi.fn(), finished: Promise.resolve() } as unknown as Animation
-				));
-				const stationary = vi.fn(() => ({ cancel: vi.fn(), finished: Promise.resolve() }) as unknown as Animation);
-				Object.defineProperty(screen.getByRole("article", { name: "Third" }), "animate", { value: animate });
-				Object.defineProperty(screen.getByRole("article", { name: "First" }), "animate", { value: stationary });
-				if (scenario === "scroll") {
-					scroll = 400;
-					fireEvent.scroll(window);
-				} else if (scenario === "resize") {
-					viewport = 390;
-					fireEvent.resize(window);
-				} else {
-					entranceOffset = 0;
-				}
-				if (action === "cancel") {
-					fireEvent.click(within(screen.getByRole("article", { name: "First" })).getByRole("button", { name: "Cancel" }));
-				} else if (action === "filter") {
-					fireEvent.click(screen.getByRole("radio", { name: /Images/ }));
-					expect(stationary).not.toHaveBeenCalled();
-				} else {
-					rerender(view([{ id: "new", type: "audio", prompt: "New", status: "queued" }, ...jobs]));
-				}
-				expect(animate).toHaveBeenCalledOnce();
-				const x = viewport === 390 ? 0 : (dir === "rtl" ? 300 : -300);
-				const y = viewport === 390 ? (action === "insert" ? -250 : 250) : (action === "insert" ? 0 : 200);
-				expect(animate.mock.calls[0]?.[0]).toEqual(reduced ? [{ opacity: 0 }, { opacity: 1 }] : [
-					{ transform: `translate(${x}px, ${y}px) scale(1, 1)`, transformOrigin: "0 0" },
-					{ transform: "none", transformOrigin: "0 0" },
-				]);
-			});
+			it.each([
+				["ltr", false],
+				["rtl", false],
+				["ltr", true],
+				["rtl", true],
+			] as const)(
+				`${scenario} before ${action} uses current untransformed layout in %s with reduced motion %s`,
+				(dir, reduced) => {
+					let viewport = 1440;
+					let scroll = 0;
+					let entranceOffset = 8;
+					const indexOf = (element: HTMLElement) =>
+						element.tagName === "ARTICLE" ? Array.from(element.parentElement!.children).indexOf(element) : 0;
+					vi.spyOn(HTMLElement.prototype, "offsetParent", "get").mockImplementation(function (this: HTMLElement) {
+						return this.tagName === "ARTICLE" ? this.parentElement : null;
+					});
+					vi.spyOn(HTMLElement.prototype, "offsetLeft", "get").mockImplementation(function (this: HTMLElement) {
+						return viewport === 390 ? 0 : (indexOf(this) % 2) * 300 * (dir === "rtl" ? -1 : 1);
+					});
+					vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockImplementation(function (this: HTMLElement) {
+						return viewport === 390 ? indexOf(this) * 250 : Math.floor(indexOf(this) / 2) * 200;
+					});
+					vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(() =>
+						viewport === 390 ? 390 : 300,
+					);
+					vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(() =>
+						viewport === 390 ? 250 : 200,
+					);
+					vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+						this: HTMLElement,
+					) {
+						return {
+							x: this.offsetLeft,
+							y: this.offsetTop - scroll + (this.tagName === "ARTICLE" ? entranceOffset : 0),
+							width: this.offsetWidth,
+							height: this.offsetHeight,
+						} as DOMRect;
+					});
+					const jobs: GenerationJob[] = [
+						{ id: "a", type: "image", prompt: "First", status: "queued" },
+						{ id: "b", type: "video", prompt: "Second", status: "queued" },
+						{ id: "c", type: "image", prompt: "Third", status: "queued" },
+					];
+					const view = (items: GenerationJob[]) => (
+						<div dir={dir} data-ts-motion-reduced={reduced ? "" : undefined}>
+							<GenerationQueue
+								jobs={items}
+								onCancel={(job) => rerender(view(jobs.filter((item) => item.id !== job.id)))}
+							/>
+						</div>
+					);
+					const { rerender } = render(view(jobs));
+					const animate = vi.fn(
+						(_frames: Keyframe[], _options: KeyframeAnimationOptions) =>
+							({ cancel: vi.fn(), finished: Promise.resolve() }) as unknown as Animation,
+					);
+					const stationary = vi.fn(
+						() => ({ cancel: vi.fn(), finished: Promise.resolve() }) as unknown as Animation,
+					);
+					Object.defineProperty(screen.getByRole("article", { name: "Third" }), "animate", { value: animate });
+					Object.defineProperty(screen.getByRole("article", { name: "First" }), "animate", { value: stationary });
+					if (scenario === "scroll") {
+						scroll = 400;
+						fireEvent.scroll(window);
+					} else if (scenario === "resize") {
+						viewport = 390;
+						fireEvent.resize(window);
+					} else {
+						entranceOffset = 0;
+					}
+					if (action === "cancel") {
+						fireEvent.click(
+							within(screen.getByRole("article", { name: "First" })).getByRole("button", { name: "Cancel" }),
+						);
+					} else if (action === "filter") {
+						fireEvent.click(screen.getByRole("radio", { name: /Images/ }));
+						expect(stationary).not.toHaveBeenCalled();
+					} else {
+						rerender(view([{ id: "new", type: "audio", prompt: "New", status: "queued" }, ...jobs]));
+					}
+					expect(animate).toHaveBeenCalledOnce();
+					const x = viewport === 390 ? 0 : dir === "rtl" ? 300 : -300;
+					const y = viewport === 390 ? (action === "insert" ? -250 : 250) : action === "insert" ? 0 : 200;
+					expect(animate.mock.calls[0]?.[0]).toEqual(
+						reduced
+							? [{ opacity: 0 }, { opacity: 1 }]
+							: [
+									{ transform: `translate(${x}px, ${y}px) scale(1, 1)`, transformOrigin: "0 0" },
+									{ transform: "none", transformOrigin: "0 0" },
+								],
+					);
+				},
+			);
 		}
 	}
 
@@ -260,15 +291,27 @@ describe("GenerationQueue", () => {
 		const fixture = readFileSync("packages/ui/src/react/GenerationQueue/GenerationQueue.fixture.en.txt", "utf8");
 		let resolve!: (value: boolean) => void;
 		let reject!: (error: Error) => void;
-		const onAction = vi.fn(() => new Promise<boolean>((done, fail) => { resolve = done; reject = fail; }));
+		const onAction = vi.fn(
+			() =>
+				new Promise<boolean>((done, fail) => {
+					resolve = done;
+					reject = fail;
+				}),
+		);
 		render(<TensquadsRenderer stream={fixture} locale="en" onAction={onAction} />);
 		const button = screen.getAllByRole("button", { name })[0]!;
 		for (const outcome of ["veto", "reject", "accept"]) {
 			const before = onAction.mock.calls.length;
-			act(() => { fireEvent.click(button); fireEvent.click(button); });
+			act(() => {
+				fireEvent.click(button);
+				fireEvent.click(button);
+			});
 			expect(onAction).toHaveBeenCalledTimes(before + 1);
 			expect(button).toBeDisabled();
-			await act(async () => { if (outcome === "reject") reject(new Error("host failed")); else resolve(outcome === "accept"); });
+			await act(async () => {
+				if (outcome === "reject") reject(new Error("host failed"));
+				else resolve(outcome === "accept");
+			});
 			if (outcome === "accept") expect(button).toBeDisabled();
 			else expect(button).not.toBeDisabled();
 		}

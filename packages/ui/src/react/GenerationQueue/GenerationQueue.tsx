@@ -3,7 +3,16 @@ import {
 	ProgressIndicator as UiProgressIndicator,
 	ProgressTrack as UiProgressTrack,
 } from "@ui-sdk/react/progress";
-import { Component, type ComponentPropsWithoutRef, createRef, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import {
+	Component,
+	type ComponentPropsWithoutRef,
+	createRef,
+	type ReactNode,
+	useEffect,
+	useId,
+	useRef,
+	useState,
+} from "react";
 import type { Locale } from "../../schemas/index.js";
 import { Badge } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
@@ -290,8 +299,8 @@ function GenerationTile({ job, locale, labels, disabled, resolvedFromRunning, on
 
 	const progressValue = job.progress !== undefined ? Math.max(0, Math.min(100, job.progress)) : null;
 	const filledFrames = progressValue !== null ? Math.round((progressValue / 100) * 4) : 2;
-	const litBars = job.status === "done" ? 7 : progressValue !== null
-		? Math.round((progressValue / 100) * WAVE_HEIGHTS.length) : 6;
+	const litBars =
+		job.status === "done" ? 7 : progressValue !== null ? Math.round((progressValue / 100) * WAVE_HEIGHTS.length) : 6;
 	const isVisualMedia = job.type === "image" || job.type === "video";
 	const isMediaResolve = isVisualMedia && (job.status === "running" || job.status === "done");
 
@@ -313,8 +322,12 @@ function GenerationTile({ job, locale, labels, disabled, resolvedFromRunning, on
 			>
 				<span className="ts-generation-queue__tag" data-slot="generation-queue-tag">
 					<span className="ts-motion-swap ts-motion-swap--icon" aria-hidden="true">
-						<span data-ts-off={job.status === "failed" ? undefined : ""}><RetryIcon /></span>
-						<span data-ts-off={job.status === "failed" ? "" : undefined}><MediaIcon type={job.type} /></span>
+						<span data-ts-off={job.status === "failed" ? undefined : ""}>
+							<RetryIcon />
+						</span>
+						<span data-ts-off={job.status === "failed" ? "" : undefined}>
+							<MediaIcon type={job.type} />
+						</span>
 					</span>
 					{tagText}
 				</span>
@@ -363,7 +376,6 @@ function GenerationTile({ job, locale, labels, disabled, resolvedFromRunning, on
 								/>
 							))}
 						</div>
-
 					</div>
 				)}
 
@@ -527,7 +539,11 @@ class GenerationGrid extends Component<GridProps, Record<string, never>, GridSna
 	}
 
 	render() {
-		return <div ref={this.gridRef} className="ts-generation-queue__grid" data-slot="generation-queue-grid">{this.props.children}</div>;
+		return (
+			<div ref={this.gridRef} className="ts-generation-queue__grid" data-slot="generation-queue-grid">
+				{this.props.children}
+			</div>
+		);
 	}
 }
 

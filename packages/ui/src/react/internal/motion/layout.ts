@@ -101,15 +101,20 @@ function layoutPosition(element: HTMLElement) {
 
 export function measureLayout(scope: HTMLElement) {
 	const base = layoutPosition(scope);
-	return new Map(Array.from(items(scope), ([key, element]) => {
-		const position = layoutPosition(element);
-		return [key, {
-			x: position.x - base.x,
-			y: position.y - base.y,
-			width: element.offsetWidth,
-			height: element.offsetHeight,
-		}];
-	}));
+	return new Map(
+		Array.from(items(scope), ([key, element]) => {
+			const position = layoutPosition(element);
+			return [
+				key,
+				{
+					x: position.x - base.x,
+					y: position.y - base.y,
+					width: element.offsetWidth,
+					height: element.offsetHeight,
+				},
+			];
+		}),
+	);
 }
 
 export function animateLayoutChanges(
@@ -118,7 +123,8 @@ export function animateLayoutChanges(
 	reduceAnimation = false,
 ) {
 	const preference = scope.ownerDocument.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)");
-	const reduced = reduceAnimation || (preference?.matches ?? false) || Boolean(scope.closest("[data-ts-motion-reduced]"));
+	const reduced =
+		reduceAnimation || (preference?.matches ?? false) || Boolean(scope.closest("[data-ts-motion-reduced]"));
 	stopLayoutMotion(scope);
 	const current = measureLayout(scope);
 	const moves = Array.from(items(scope), ([key, element]) => ({
@@ -133,7 +139,7 @@ export function animateLayoutChanges(
 	};
 	const animations: Animation[] = [];
 	for (const { element, from, to } of moves) {
-		if (!from || !to || !to.width || !to.height || typeof element.animate !== "function") continue;
+		if (!from || !to?.width || !to.height || typeof element.animate !== "function") continue;
 		const x = from.x - to.x;
 		const y = from.y - to.y;
 		const width = from.width / to.width;
