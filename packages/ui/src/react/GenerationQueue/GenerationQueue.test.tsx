@@ -184,16 +184,21 @@ describe("GenerationQueue", () => {
 	});
 
 	it.each([["ltr", false], ["rtl", false], ["ltr", true], ["rtl", true]] as const)(
-		"reorders both grid axes in %s with reduced motion %s", (dir, reduced) => {
+		"reorders both grid axes after scrolling in %s with reduced motion %s", (dir, reduced) => {
+		let scrollX = 0;
+		let scrollY = 0;
 		vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
 			const index = this.tagName === "ARTICLE" ? Array.from(this.parentElement!.children).indexOf(this) : 0;
-			return { x: (index % 2) * (dir === "rtl" ? -100 : 100), y: Math.floor(index / 2) * 80, width: 100, height: 80 } as DOMRect;
+			return { x: (index % 2) * (dir === "rtl" ? -100 : 100) - scrollX, y: Math.floor(index / 2) * 80 - scrollY, width: 100, height: 80 } as DOMRect;
 		});
 		const animate = vi.fn((_frames: Keyframe[], _options: KeyframeAnimationOptions) => ({ cancel: vi.fn(), finished: Promise.resolve() }) as unknown as Animation);
 		const view = (jobs: GenerationJob[]) => <div dir={dir} data-ts-motion-reduced={reduced ? "" : undefined}><GenerationQueue jobs={jobs} /></div>;
 		const jobs = sampleJobs.slice(0, 2);
 		const { rerender } = render(view(jobs));
 		for (const tile of screen.getAllByRole("article")) Object.defineProperty(tile, "animate", { value: animate });
+		scrollX = 50;
+		scrollY = 400;
+		fireEvent.scroll(window);
 		rerender(view([{ id: "new", type: "audio", prompt: "New clip", status: "queued" }, ...jobs]));
 		expect(screen.getAllByRole("article")[0]).toHaveAccessibleName("New clip");
 		expect(animate).toHaveBeenCalledTimes(2);
@@ -204,6 +209,54 @@ describe("GenerationQueue", () => {
 		]);
 		expect(animate.mock.calls[1]?.[0]).toEqual(reduced ? [{ opacity: 0 }, { opacity: 1 }] : [
 			{ transform: `translate(${-delta}px, -80px) scale(1, 1)`, transformOrigin: "0 0" },
+			{ transform: "none", transformOrigin: "0 0" },
+		]);
+	});
+
+	it.each([
+		["cancel", "ltr", false], ["cancel", "rtl", false],
+		["filter", "ltr", false], ["filter", "rtl", false],
+		["cancel", "ltr", true], ["cancel", "rtl", true],
+		["filter", "ltr", true], ["filter", "rtl", true],
+	] as const)("ignores scrolling before %s in %s with reduced motion %s", (action, dir, reduced) => {
+		let scrollX = 0;
+		let scrollY = 0;
+		vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+			const index = this.tagName === "ARTICLE" ? Array.from(this.parentElement!.children).indexOf(this) : 0;
+			return {
+				x: 200 - scrollX + (index % 2) * (dir === "rtl" ? -100 : 100),
+				y: 600 - scrollY + Math.floor(index / 2) * 80,
+				width: 100,
+				height: 80,
+			} as DOMRect;
+		});
+		const jobs: GenerationJob[] = [
+			{ id: "a", type: "image", prompt: "First", status: "queued" },
+			{ id: "b", type: "video", prompt: "Second", status: "queued" },
+			{ id: "c", type: "image", prompt: "Third", status: "queued" },
+		];
+		const view = (items: GenerationJob[]) => (
+			<div dir={dir} data-ts-motion-reduced={reduced ? "" : undefined}>
+				<GenerationQueue jobs={items} onCancel={(job) => rerender(view(jobs.filter((item) => item.id !== job.id)))} />
+			</div>
+		);
+		const { rerender } = render(view(jobs));
+		const animate = vi.fn((_frames: Keyframe[], _options: KeyframeAnimationOptions) => (
+			{ cancel: vi.fn(), finished: Promise.resolve() } as unknown as Animation
+		));
+		Object.defineProperty(screen.getByRole("article", { name: "Third" }), "animate", { value: animate });
+		scrollX = 50;
+		scrollY = 400;
+		fireEvent.scroll(window);
+		if (action === "cancel") {
+			fireEvent.click(within(screen.getByRole("article", { name: "First" })).getByRole("button", { name: "Cancel" }));
+		} else {
+			fireEvent.click(screen.getByRole("radio", { name: /Images/ }));
+		}
+		expect(screen.getAllByRole("article")).toHaveLength(2);
+		expect(animate).toHaveBeenCalledOnce();
+		expect(animate.mock.calls[0]?.[0]).toEqual(reduced ? [{ opacity: 0 }, { opacity: 1 }] : [
+			{ transform: `translate(${dir === "rtl" ? 100 : -100}px, 80px) scale(1, 1)`, transformOrigin: "0 0" },
 			{ transform: "none", transformOrigin: "0 0" },
 		]);
 	});

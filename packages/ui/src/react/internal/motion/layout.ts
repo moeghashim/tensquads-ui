@@ -90,7 +90,16 @@ export function animateLayout(scope: HTMLElement, update: () => void, reduceAnim
 }
 
 export function measureLayout(scope: HTMLElement) {
-	return new Map(Array.from(items(scope), ([key, element]) => [key, element.getBoundingClientRect()]));
+	const base = scope.getBoundingClientRect();
+	return new Map(Array.from(items(scope), ([key, element]) => {
+		const rect = element.getBoundingClientRect();
+		return [key, {
+			x: rect.x - base.x + scope.scrollLeft,
+			y: rect.y - base.y + scope.scrollTop,
+			width: rect.width,
+			height: rect.height,
+		}];
+	}));
 }
 
 export function animateLayoutChanges(
@@ -101,10 +110,11 @@ export function animateLayoutChanges(
 	const preference = scope.ownerDocument.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)");
 	const reduced = reduceAnimation || (preference?.matches ?? false) || Boolean(scope.closest("[data-ts-motion-reduced]"));
 	stopLayoutMotion(scope);
+	const current = measureLayout(scope);
 	const moves = Array.from(items(scope), ([key, element]) => ({
 		element,
 		from: first.get(key),
-		to: element.getBoundingClientRect(),
+		to: current.get(key),
 	}));
 	const style = getComputedStyle(scope);
 	const timing = {
@@ -113,7 +123,7 @@ export function animateLayoutChanges(
 	};
 	const animations: Animation[] = [];
 	for (const { element, from, to } of moves) {
-		if (!from || !to.width || !to.height || typeof element.animate !== "function") continue;
+		if (!from || !to || !to.width || !to.height || typeof element.animate !== "function") continue;
 		const x = from.x - to.x;
 		const y = from.y - to.y;
 		const width = from.width / to.width;
