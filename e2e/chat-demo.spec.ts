@@ -332,6 +332,18 @@ for (const state of states) {
 				await expect(region).toHaveCSS("outline-width", "0px");
 
 				await chip.focus();
+				await chip.hover();
+				await page.mouse.move(0, 0);
+				await expect(chip).toBeFocused();
+				await expect(pin).toHaveAttribute("data-active", "true");
+				await expect(region).toHaveCSS("outline-width", "2px");
+				await chip.hover();
+				await chip.evaluate((element) => element.blur());
+				await expect(pin).toHaveAttribute("data-active", "true");
+				await expect(region).toHaveCSS("outline-width", "2px");
+				await page.mouse.move(0, 0);
+				await expect(pin).not.toHaveAttribute("data-active", "true");
+				await chip.focus();
 				await page.keyboard.press("Escape");
 				await expect(pin).not.toHaveAttribute("data-active", "true");
 				await chip.click();
@@ -346,6 +358,28 @@ for (const state of states) {
 				await expect(pin).not.toHaveAttribute("data-active", "true");
 				await expect(region).toHaveCSS("outline-width", "0px");
 				await expect(guide.locator('[data-mobile-detail="true"]')).toHaveCount(0);
+			}
+
+			await page.setViewportSize({ width: 1440, height: 900 });
+			for (const [id, selector] of Object.entries(regions)) {
+				const pin = page.locator(`.chat-pin[data-pin="${id}"]`);
+				const region = page.locator(selector).first();
+				const link = page.locator(`.chat-guide__item[data-part="${id}"] a`).first();
+				for (const control of [pin, link]) {
+					await control.focus();
+					await control.hover();
+					await page.mouse.move(0, 0);
+					await expect(control).toBeFocused();
+					await expect(pin).toHaveAttribute("data-active", "true");
+					await expect(region).toHaveCSS("outline-width", "2px");
+					await control.hover();
+					await control.evaluate((element) => element.blur());
+					await expect(pin).toHaveAttribute("data-active", "true");
+					await expect(region).toHaveCSS("outline-width", "2px");
+					await page.mouse.move(0, 0);
+					await expect(pin).not.toHaveAttribute("data-active", "true");
+					await expect(region).toHaveCSS("outline-width", "0px");
+				}
 			}
 		});
 	}

@@ -26,6 +26,7 @@ import { siteCopy } from "../copy";
 import { getPreviewState, type Theme } from "../state";
 
 type PartId = keyof typeof partPages;
+type ActivationSource = "hover" | "focus";
 type DemoStep = { agent: "pisa" | "angkor" | "petra"; responseId: string; seconds: number };
 type ChatFixture = {
 	request: string;
@@ -80,7 +81,8 @@ function ChatExperience({
 	const fixture = scripts[locale];
 	const [replayNumber, setReplayNumber] = useState(0);
 	const [draft, setDraft] = useState("");
-	const [transientPart, setTransientPart] = useState<PartId | null>(null);
+	const [hoveredPart, setHoveredPart] = useState<PartId | null>(null);
+	const [focusedPart, setFocusedPart] = useState<PartId | null>(null);
 	const [lockedPart, setLockedPart] = useState<PartId | null>(null);
 	const [systemTheme, setSystemTheme] = useState<"light" | "dark">("light");
 	const composer = useRef<HTMLTextAreaElement>(null);
@@ -106,12 +108,18 @@ function ChatExperience({
 		return () => window.removeEventListener("keydown", onKeyDown);
 	}, [lockedPart]);
 
-	const activePart = transientPart ?? lockedPart;
+	const activePart = hoveredPart ?? focusedPart ?? lockedPart;
 	const resolvedTheme = theme === "system" ? systemTheme : theme;
 
-	const activateTransient = useCallback((partId: PartId) => setTransientPart(partId), []);
+	const activateTransient = useCallback((partId: PartId, source: ActivationSource) => {
+		const setPart = source === "hover" ? setHoveredPart : setFocusedPart;
+		setPart(partId);
+	}, []);
 	const clearTransient = useCallback(
-		(partId: PartId) => setTransientPart((current) => (current === partId ? null : current)),
+		(partId: PartId, source: ActivationSource) => {
+			const setPart = source === "hover" ? setHoveredPart : setFocusedPart;
+			setPart((current) => (current === partId ? null : current));
+		},
 		[],
 	);
 
@@ -181,10 +189,10 @@ function ChatExperience({
 				aria-label={label}
 				aria-pressed={lockedPart === partId}
 				title={title}
-				onMouseEnter={() => activateTransient(partId)}
-				onMouseLeave={() => clearTransient(partId)}
-				onFocus={() => activateTransient(partId)}
-				onBlur={() => clearTransient(partId)}
+				onMouseEnter={() => activateTransient(partId, "hover")}
+				onMouseLeave={() => clearTransient(partId, "hover")}
+				onFocus={() => activateTransient(partId, "focus")}
+				onBlur={() => clearTransient(partId, "focus")}
 				onClick={(event) => {
 					event.stopPropagation();
 					toggleLock(partId);
@@ -513,8 +521,8 @@ function MobileGuideBar({
 	search: Record<string, unknown>;
 	activePart: PartId | null;
 	lockedPart: PartId | null;
-	onActivatePart: (partId: PartId) => void;
-	onClearPart: (partId: PartId) => void;
+	onActivatePart: (partId: PartId, source: ActivationSource) => void;
+	onClearPart: (partId: PartId, source: ActivationSource) => void;
 	onToggleLock: (partId: PartId) => void;
 	onCloseDetail: () => void;
 }) {
@@ -533,13 +541,14 @@ function MobileGuideBar({
 								data-guide-chip={id}
 								data-active={isActive ? "true" : undefined}
 								aria-pressed={lockedPart === id}
-								onPointerEnter={() => onActivatePart(id)}
-								onPointerLeave={() => onClearPart(id)}
-								onFocus={() => onActivatePart(id)}
-								onBlur={() => onClearPart(id)}
+								onPointerEnter={() => onActivatePart(id, "hover")}
+								onPointerLeave={() => onClearPart(id, "hover")}
+								onFocus={() => onActivatePart(id, "focus")}
+								onBlur={() => onClearPart(id, "focus")}
 								onKeyDown={(event) => {
 									if (event.key === "Escape") {
-										onClearPart(id);
+										onClearPart(id, "hover");
+										onClearPart(id, "focus");
 										onCloseDetail();
 									}
 								}}
@@ -599,8 +608,8 @@ function ChatGuide({
 	search: Record<string, unknown>;
 	direction: Direction;
 	activePart: PartId | null;
-	onActivatePart: (partId: PartId) => void;
-	onClearPart: (partId: PartId) => void;
+	onActivatePart: (partId: PartId, source: ActivationSource) => void;
+	onClearPart: (partId: PartId, source: ActivationSource) => void;
 }) {
 	const copy = siteCopy[locale].chat;
 	return (
@@ -616,12 +625,12 @@ function ChatGuide({
 						className="chat-guide__item"
 						data-part={id}
 						data-active={activePart === id ? "true" : undefined}
-						onMouseEnter={() => onActivatePart(id)}
-						onMouseLeave={() => onClearPart(id)}
-						onFocus={() => onActivatePart(id)}
+						onMouseEnter={() => onActivatePart(id, "hover")}
+						onMouseLeave={() => onClearPart(id, "hover")}
+						onFocus={() => onActivatePart(id, "focus")}
 						onBlur={(event) => {
 							if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-								onClearPart(id);
+								onClearPart(id, "focus");
 							}
 						}}
 					>
