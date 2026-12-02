@@ -57,6 +57,7 @@ for (const packageName of ["@ui-sdk/core", "@ui-sdk/react"]) {
 				.filter((entry) => packageExports.has(entry)),
 		]);
 		if (docs.includes(`${packageName}\n`)) entries.add(".");
+		if (docs.includes("(./agents.md)") && packageExports.has("./agent")) entries.add("./agent");
 	} catch {
 		entries = packageExports;
 	}
