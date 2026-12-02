@@ -7,12 +7,7 @@ import { workflowIds } from "../apps/preview/src/components/nodes/demo-workflows
 import { siteCopy } from "../apps/preview/src/copy";
 import { foundationNames, pageDesigns, productScreens } from "../apps/preview/src/reference";
 import { templates } from "../apps/preview/src/template-catalog";
-import {
-	capturePreviewScreenshots,
-	expectNoHorizontalScroll,
-	openPreview,
-	type PreviewState,
-} from "./helpers/preview";
+import { capturePreviewScreenshots, expectNoHorizontalScroll, openPreview, type PreviewState } from "./helpers/preview";
 
 const states: readonly PreviewState[] = [
 	{ locale: "en", direction: "ltr", theme: "light" },
