@@ -22,6 +22,8 @@ The `sdk-wraps/` folder contains five batch generators (`choice.mjs`, `text-entr
 
 The `agent-ops/` folder contains static HTML design comps for the six D42 agent operations surfaces: `LiveRuns`, `TaskQueue`, `GoalCard`, `BulkGeneration`, `GenerationQueue` and `Canvas flow motion`. Each script (`live-runs.mjs`, `task-queue.mjs`, `goal-card.mjs`, `bulk-generation.mjs`, `generation-queue.mjs`, `canvas-flow.mjs`) reuses `agent-ops/parts.mjs` and `date-range/kit.mjs` to write English light, English dark and Arabic light comps showing all states, a Store workspace context example, a 390 px phone view and D36 motion captions.
 
+The `dashboard-colour/` folder contains English light, English dark and Arabic light comps (`dashboard-colour.mjs`, reusing `site/parts.mjs`) comparing two accessible chart colour directions side by side for the store owner dashboard top section (Option A single purple accent vs Option B ordered categorical palette for Work by squad), alongside equal-height stat tiles, unclipped 14-day revenue bars with legend and hover tooltips, and D36 reveal motion.
+
 | Folder | What | Task |
 |---|---|---|
 | `design-system/` | Design system home, catalog, foundations, agent docs (D32) | v0.3-design-system 001–003 |
@@ -43,5 +45,6 @@ The `agent-ops/` folder contains static HTML design comps for the six D42 agent 
 | `site/` | Site redesign: component page, components index and home (D40) | v0.5-site 001 |
 | `site/templates-index-*.html` | Templates index with visual miniatures, featured Team board, states/D36 motion and 390 px phone frame (D45) | v0.8-site-polish 001 |
 | `site/templates-page-*.html` | Template detail page (`templates/team-board`) in the three-column docs layout (D45) | v0.8-site-polish 001 |
+| `dashboard-colour/` | Store dashboard chart colour options: Option A single accent vs Option B categorical | v0.5-site chart colour |
 
 The comp wins on layout and copy. Component specs under `design/agent-ui/` win on component visuals.
