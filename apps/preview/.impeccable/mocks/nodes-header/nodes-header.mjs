@@ -944,7 +944,7 @@ const css = `${sharedSiteCss()}
 	inset-inline: 256px 344px;
 	max-inline-size: 37rem;
 	margin-inline: auto;
-	padding: var(--ts-space-3) var(--ts-space-3-5);
+	padding: var(--ts-space-3) var(--ts-space-4);
 	background: var(--ts-surface-elevated);
 }
 .nh-guide__head {
@@ -1008,7 +1008,7 @@ const css = `${sharedSiteCss()}
 	display: flex;
 	align-items: center;
 	gap: var(--ts-space-2-5);
-	padding: var(--ts-space-3-5) var(--ts-space-4);
+	padding: var(--ts-space-3) var(--ts-space-4);
 	border-block-end: 1px solid var(--ts-border-subtle);
 }
 .nh-insp__head strong {
@@ -1024,7 +1024,7 @@ const css = `${sharedSiteCss()}
 }
 .nh-insp__body {
 	flex: 1;
-	padding: var(--ts-space-3-5) var(--ts-space-4);
+	padding: var(--ts-space-3) var(--ts-space-4);
 	display: flex;
 	flex-direction: column;
 	gap: var(--ts-space-3);
@@ -1210,7 +1210,7 @@ const css = `${sharedSiteCss()}
 }
 .nh-table th,
 .nh-table td {
-	padding: var(--ts-space-2-5) var(--ts-space-3-5);
+	padding: var(--ts-space-2-5) var(--ts-space-3);
 	border-block-end: 1px solid var(--ts-border-subtle);
 	vertical-align: top;
 }
@@ -1242,7 +1242,7 @@ const css = `${sharedSiteCss()}
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--ts-space-2);
-	padding: var(--ts-space-2-5) var(--ts-space-3-5);
+	padding: var(--ts-space-2-5) var(--ts-space-3);
 	border: 1px solid var(--ts-border-subtle);
 	border-radius: var(--ts-radius-xl);
 	background: var(--ts-surface);
