@@ -12,6 +12,8 @@ The `mascot-motion/` folder contains one motion guide comp. Run `node apps/previ
 
 The `site/` folder holds English light, English dark and Arabic light comps for the site redesign and polish: the three-column component page (`component-page.mjs`, using `ApprovalCard`), the components index (`components-index.mjs`), the home page (`home.mjs`), the Templates index (`templates-index.mjs`), and the template detail page (`templates-page.mjs`, using `Team board`). Shared header, footer, catalog metadata and live preview specimens live in `site/parts.mjs`, which builds on `date-range/kit.mjs`.
 
+The `nodes-header/` folder holds English light, English dark and Arabic light comps comparing two app-mode header options for the Nodes builder (`nodes-header.mjs`): Option A (merged single 54 px bar, recommended) and Option B (compact 44 px site bar + full-bleed 48 px builder bar), with a single shortcut map (`⌘K` command palette, `A` Add a step), active vs `:focus-visible` states, Running/Paused states, 390 px phone views and D36 motion notes.
+
 The `team-board/` folder contains English light, English dark and Arabic light comps for the Team board template and its six new components (`Avatar`, `AvatarStack`, `Progress`, `Timeline`, `Toast` and `AgentRun`). Run `node apps/preview/.impeccable/mocks/team-board/team-board.mjs` from the repository root to rebuild them from the shared kit, library styles and squadmate drawings.
 
 The `run-waterfall/` folder contains English light, English dark and Arabic light comps for `RunWaterfall` (D41), showing long background jobs inside the Team board live work pane, as stand-alone specimens across working, done, paused, folded and failed states, and in a 390 px stacked phone view with a step detail sheet. Run `node apps/preview/.impeccable/mocks/run-waterfall/run-waterfall.mjs` from the repository root to rebuild them from the shared kit, library styles and squadmate drawings.
@@ -46,5 +48,6 @@ The `dashboard-colour/` folder contains English light, English dark and Arabic l
 | `site/templates-index-*.html` | Templates index with visual miniatures, featured Team board, states/D36 motion and 390 px phone frame (D45) | v0.8-site-polish 001 |
 | `site/templates-page-*.html` | Template detail page (`templates/team-board`) in the three-column docs layout (D45) | v0.8-site-polish 001 |
 | `dashboard-colour/` | Store dashboard chart colour comparison. See PLAN.md D43 for the approved direction. | v0.8-site-polish 001 |
+| `nodes-header/` | Nodes builder app-mode header options A & B (Option A chosen, D44), single shortcut map, focus states and 390 px phone layout (D30, D36, D40, D42) | v0.8-site-polish 001 |
 
 The comp wins on layout and copy. Component specs under `design/agent-ui/` win on component visuals.
