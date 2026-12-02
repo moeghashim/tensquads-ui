@@ -14,6 +14,8 @@ The `site/` folder holds English light, English dark and Arabic light comps for 
 
 The `nodes-header/` folder holds English light, English dark and Arabic light comps comparing two app-mode header options for the Nodes builder (`nodes-header.mjs`). It includes shortcut, focus and Running/Paused specimens, 390 px phone views and D36 motion notes. See [PLAN.md D44](../../../../PLAN.md#13-decisions-log) for the approved direction and header contract.
 
+The `chat-page/` folder holds English light, English dark and Arabic light comps for the redesigned `/chat` demo page (`chat-page.mjs`, reusing `site/parts.mjs`): full-width hero with quick controls, fixed-height app-like chat frame with pinned composer, numbered annotation pins linked bidirectionally to the sticky "In this screen" guide (collapsing to a horizontal chip row at 390 px), and D36 replay motion notes.
+
 The `team-board/` folder contains English light, English dark and Arabic light comps for the Team board template and its six new components (`Avatar`, `AvatarStack`, `Progress`, `Timeline`, `Toast` and `AgentRun`). Run `node apps/preview/.impeccable/mocks/team-board/team-board.mjs` from the repository root to rebuild them from the shared kit, library styles and squadmate drawings.
 
 The `run-waterfall/` folder contains English light, English dark and Arabic light comps for `RunWaterfall` (D41), showing long background jobs inside the Team board live work pane, as stand-alone specimens across working, done, paused, folded and failed states, and in a 390 px stacked phone view with a step detail sheet. Run `node apps/preview/.impeccable/mocks/run-waterfall/run-waterfall.mjs` from the repository root to rebuild them from the shared kit, library styles and squadmate drawings.
@@ -49,5 +51,6 @@ The `dashboard-colour/` folder contains English light, English dark and Arabic l
 | `site/templates-page-*.html` | Template detail page (`templates/team-board`) in the three-column docs layout (D45) | v0.8-site-polish 001 |
 | `dashboard-colour/` | Store dashboard chart colour comparison. See PLAN.md D43 for the approved direction. | v0.8-site-polish 001 |
 | `nodes-header/` | Nodes builder header comparison. See [PLAN.md D44](../../../../PLAN.md#13-decisions-log) for the approved direction. | v0.8-site-polish 001 |
+| `chat-page/` | Redesigned `/chat` demo page: annotated chat frame, sticky guide and D36 replay motion (D40) | v0.5-site |
 
 The comp wins on layout and copy. Component specs under `design/agent-ui/` win on component visuals.
