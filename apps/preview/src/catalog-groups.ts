@@ -46,6 +46,7 @@ export const catalogGroups = {
 		"Citation",
 		"Feedback",
 		"GoalCard",
+		"GenerationQueue",
 		"OwnerMessageView",
 		"RunWaterfall",
 		"Squadmate",

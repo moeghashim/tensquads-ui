@@ -115,6 +115,7 @@ import {
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { MarkdownDocument } from "../components/docs/markdown-document";
+import { GenerationQueuePreview } from "../components/generation-queue-preview";
 import { GoalCardExample } from "../components/goal-card-example";
 import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } from "../components/overlay-previews";
 import { RunWaterfallPreview } from "../components/run-waterfall-preview";
@@ -569,6 +570,8 @@ function ComponentExample() {
 	if (name === "InlineEdit") return <InlineEditPreview locale={locale} />;
 	if (name === "LiveRuns") return <LiveRunsPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "TaskQueue") return <TaskQueuePreview key={locale} locale={locale} stream={stream ?? null} />;
+	if (name === "GenerationQueue")
+		return <GenerationQueuePreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Canvas") return <CanvasPreview locale={locale} direction={direction} />;
 	if (name === "Palette") return <PalettePreview locale={locale} direction={direction} />;
 	if (name === "MiniMap") return <MiniMapExample locale={locale} direction={direction} />;

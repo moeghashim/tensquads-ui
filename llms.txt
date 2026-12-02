@@ -1,6 +1,6 @@
 # tensquads UI component index
 
-@tensquads/ui is a React component library with 74 documented components. Live gallery: https://tensquads-ui-preview.mohanadgh.workers.dev/components. Install and setup: README.md. Agent skill: .agents/skills/tensquads-ui/SKILL.md.
+@tensquads/ui is a React component library with 75 documented components. Live gallery: https://tensquads-ui-preview.mohanadgh.workers.dev/components. Install and setup: README.md. Agent skill: .agents/skills/tensquads-ui/SKILL.md.
 
 ## Start here
 
@@ -42,6 +42,7 @@
 - [Field](packages/ui/src/react/Field/Field.md): Import `Field`, `FieldLabel`, `FieldControl`, `FieldDescription`, `FieldError`, and their prop types from `@tensquads/ui/react`. These parts wrap UI SDK's field entry and preserve its root, label, control, description, and error slots, `render` props, state, and forwarded props. Place `Input` inside the field so UI SDK connects the label, description, and validation state to it. The default layout puts the label and control side by side.
 - [FileInput](packages/ui/src/react/FileInput/FileInput.md): Import `FileInput`, `FileInputDropzone`, `FileInputTrigger`, `FileInputList`, `FileInputItem`, `FileInputItemRemove`, `createFileInputController`, `formatFileSize`, and `relativePath` from `@tensquads/ui/react`. They wrap `@ui-sdk/react/file-input` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, `onReject`, and forwarded props.
 - [Form](packages/ui/src/react/Form/Form.md): Import `Form` and `FormProps` from `@tensquads/ui/react`. Form composes a native form and the library FieldSet. It prevents page navigation on submit, forwards native form props, and calls `onSubmit` when enabled. `disabled` disables the field set and blocks submission. In OpenUI forms, supported controls participate in form state and submit together. Name the form with `aria-label` or `aria-labelledby`. Compose its fields and submit button from the library.
+- [GenerationQueue](packages/ui/src/react/GenerationQueue/GenerationQueue.md): A gallery of image, video and audio generation jobs in their live states, with a type filter and cancel, retry and open actions.
 - [GoalCard](packages/ui/src/react/GoalCard/GoalCard.md): `GoalCard` displays one goal a squadmate is working toward. It combines a progress ring (`role="meter"`), sub-goals with easing progress bars and drawn checks, an optional next step with Run now and Skip actions, and blockers that fold away once resolved.
 - [HoverCard](packages/ui/src/react/HoverCard/HoverCard.md): Import `HoverCard`, its parts, `createHoverCardController`, and the matching prop types from `@tensquads/ui/react`. HoverCard wraps UI SDK's `@ui-sdk/react/hover-card` parts: `HoverCard`, `HoverCardTrigger`, `HoverCardContent`, and `HoverCardArrow`. Each part keeps its UI SDK `data-slot`, `render` prop, open-state API, and forwarded props.
 - [InlineEdit](packages/ui/src/react/InlineEdit/InlineEdit.md): Turns plain text into a single-line text input in place with Save and Cancel controls, validation, and keyboard commit or cancel.

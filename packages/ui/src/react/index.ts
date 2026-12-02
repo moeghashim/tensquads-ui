@@ -325,6 +325,15 @@ export {
 export type { FormProps } from "./Form/Form.js";
 export { Form } from "./Form/Form.js";
 export type {
+	GenerationFilter,
+	GenerationJob,
+	GenerationJobStatus,
+	GenerationJobType,
+	GenerationQueueLabels,
+	GenerationQueueProps,
+} from "./GenerationQueue/GenerationQueue.js";
+export { GenerationQueue } from "./GenerationQueue/GenerationQueue.js";
+export type {
 	GoalCardBlocker,
 	GoalCardLabels,
 	GoalCardNextStep,

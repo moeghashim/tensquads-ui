@@ -356,6 +356,17 @@ for (const locale of ["en", "ar"] as const) {
 						name: locale === "en" ? /Review this week's revenue/ : /مراجعة إيرادات الأسبوع/,
 					}),
 				).toBeVisible();
+			} else if (component.name === "GenerationQueue") {
+				await expect(
+					fixtureRegion.getByRole("heading", {
+						name: locale === "en" ? "Catalog studio queue" : "طابور استوديو الكتالوج",
+					}),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("radiogroup", {
+						name: locale === "en" ? "Filter by media type" : "تصفية حسب نوع الوسائط",
+					}),
+				).toBeVisible();
 			} else {
 				const label =
 					component.name === "Input"

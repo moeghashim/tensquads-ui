@@ -22,6 +22,7 @@ import {
 	FieldControl,
 	FieldLabel,
 	Form,
+	GenerationQueue,
 	InlineEdit,
 	Input,
 	Inspector,
@@ -114,7 +115,9 @@ export function CatalogPreview({
 				className="component-card__specimen"
 				ref={specimen}
 				style={
-					name === "LiveRuns" || name === "TaskQueue" ? { inlineSize: "26rem", maxInlineSize: "26rem" } : undefined
+					name === "LiveRuns" || name === "TaskQueue" || name === "GenerationQueue"
+						? { inlineSize: "26rem", maxInlineSize: "26rem" }
+						: undefined
 				}
 			>
 				<Specimen key={`${name}-${locale}`} name={name} locale={locale} direction={direction} />
@@ -591,6 +594,36 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 							state: "running",
 							durationSeconds: 42,
 							mine: true,
+						},
+					]}
+				/>
+			);
+		case "GenerationQueue":
+			return (
+				<GenerationQueue
+					title={locale === "ar" ? "طابور استوديو الكتالوج" : "Catalog studio queue"}
+					locale={locale}
+					jobs={[
+						{
+							id: "g1",
+							type: "image",
+							prompt: locale === "ar" ? "إبريق خزفي لقطة استوديو" : "Ceramic kettle studio angle",
+							status: "running",
+							progress: 64,
+						},
+						{
+							id: "g2",
+							type: "video",
+							prompt: locale === "ar" ? "مقطع قصير لصبّ القهوة" : "Pour-over steam reel",
+							status: "queued",
+							position: 2,
+						},
+						{
+							id: "g3",
+							type: "audio",
+							prompt: locale === "ar" ? "تعليق صوتي عربي للمنتج" : "Product intro voiceover",
+							status: "done",
+							seconds: 14,
 						},
 					]}
 				/>
