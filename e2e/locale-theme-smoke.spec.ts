@@ -54,10 +54,20 @@ const smokeRoutes: readonly SmokeRoute[] = [
 	...Object.values(dynamicRouteCatalogs).flat(),
 ];
 
-test("every parameterized file route has a smoke catalog", () => {
-	expect(Object.keys(dynamicRouteCatalogs).sort()).toEqual(routeFiles.filter((file) => file.includes("$")));
-	for (const routes of Object.values(dynamicRouteCatalogs)) {
-		expect(routes.length).toBeGreaterThan(0);
+test("every parameterized file route has matching smoke URLs", () => {
+	for (const file of routeFiles.filter((file) => file.includes("$"))) {
+		const segments = file.slice(0, -4).split(".");
+		const pattern = new RegExp(
+			`^/${segments
+				.map((segment) => (segment.startsWith("$") ? "[^/]+" : segment.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
+				.join("/")}$`,
+		);
+		expect(smokeRoutes.some(({ route }) => pattern.test(route)), `Missing smoke URL for ${file}`).toBe(true);
+		const routes = dynamicRouteCatalogs[file];
+		expect(routes, `Missing smoke catalog for ${file}`).toBeDefined();
+		for (const { route } of routes) {
+			expect(route, `Invalid smoke URL for ${file}`).toMatch(pattern);
+		}
 	}
 });
 
