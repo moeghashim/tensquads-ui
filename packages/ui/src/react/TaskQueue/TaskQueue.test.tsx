@@ -151,11 +151,7 @@ describe("TaskQueue", () => {
 				const expected =
 					action === "cancel"
 						? [{ ...tasks[0]!, state: "canceled" }, tasks[1]!, { ...tasks[2]!, state: "running" }]
-						: [
-								tasks[0]!,
-								{ ...tasks[1]!, state: "running" },
-								{ ...tasks[2]!, state: "queued", progress: 0 },
-							];
+						: [tasks[0]!, { ...tasks[1]!, state: "running" }, { ...tasks[2]!, state: "queued", progress: 0 }];
 				expect(emitted).toEqual(expected);
 				expect(screen.getByRole("region")).toHaveAttribute("aria-busy", "true");
 				for (const button of screen.getAllByRole("button")) expect(button).toHaveAttribute("aria-disabled", "true");
