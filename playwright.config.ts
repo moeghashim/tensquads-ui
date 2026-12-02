@@ -17,7 +17,7 @@ export default defineConfig({
 		},
 	},
 	webServer: {
-		command: "npm run build:preview && npm --prefix apps/preview run preview",
+		command: "npm run build:preview && npm -w @tensquads/preview run preview",
 		url: baseURL,
 		reuseExistingServer: false,
 		timeout: 120_000,

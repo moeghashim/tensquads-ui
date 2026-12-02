@@ -8,7 +8,8 @@
 		"packages/ui/dist/**"
 	],
 	"workspaces": [
-		"packages/*"
+		"packages/*",
+		"apps/preview"
 	],
 	"engines": {
 		"node": "26.x",
@@ -49,11 +50,10 @@
 		}
 	},
 	"scripts": {
-		"preview:install": "npm --prefix apps/preview ci",
-		"dev": "npm --prefix apps/preview run dev",
-		"build:preview": "npm --prefix apps/preview run build",
-		"deploy:preview": "npm --prefix apps/preview run deploy",
-		"check:preview": "npm --prefix apps/preview run check",
+		"dev": "npm -w @tensquads/preview run dev",
+		"build:preview": "npm -w @tensquads/preview run build",
+		"deploy:preview": "npm -w @tensquads/preview run deploy",
+		"check:preview": "npm -w @tensquads/preview run check",
 		"e2e": "playwright test",
 		"build": "node scripts/build.mjs",
 		"prepare": "npm run build",
@@ -69,7 +69,7 @@
 		"icons:check": "node scripts/build-icons.mjs --check",
 		"check": "biome check . && npm run typecheck && npm run design:check && npm run tokens:check && npm run icons:check && npm run docs:check && npm run check:css-tokens && npm run check:ui-sdk-usage && npm run test && npm run check:pack",
 		"check:css-tokens": "node scripts/check-css-tokens.mjs",
-		"verify": "npm run check && npm run preview:install && npm run check:preview && npm run e2e",
+		"verify": "npm run check && npm run check:preview && npm run e2e",
 		"tokens": "node scripts/build-tokens.mjs",
 		"tokens:check": "node scripts/build-tokens.mjs --check",
 		"docs": "node scripts/build-llms.mjs",

@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -11,10 +11,40 @@ if (!workspace || !commit) {
 }
 const gitDependency = `git+file://${workspace}#${commit}`;
 
+const previewOnlyPackages = [
+	"wrangler",
+	"vite",
+	"@tanstack/react-start",
+	"@tanstack/react-router",
+	"@cloudflare/vite-plugin",
+	"@vitejs/plugin-react",
+];
+
 const runIn = (cwd, command, args) => {
 	const result = spawnSync(command, args, { cwd, stdio: "inherit", env: process.env });
 	if (result.status !== 0) process.exit(result.status ?? 1);
 };
+
+async function assertNoPreviewPackages(fixtureDir, label) {
+	const nodeModulesDir = join(fixtureDir, "node_modules");
+	for (const pkg of previewOnlyPackages) {
+		const exists = await stat(join(nodeModulesDir, pkg)).then(
+			() => true,
+			() => false,
+		);
+		if (exists) {
+			throw new Error(`${label} installed preview-only package "${pkg}" into consumer node_modules.`);
+		}
+	}
+	const pnpmStoreDir = join(nodeModulesDir, ".pnpm");
+	const pnpmEntries = await readdir(pnpmStoreDir).catch(() => []);
+	for (const pkg of previewOnlyPackages) {
+		const prefix = `${pkg.replace("/", "+")}@`;
+		if (pnpmEntries.some((entry) => entry.startsWith(prefix))) {
+			throw new Error(`${label} installed preview-only package "${pkg}" into consumer .pnpm store.`);
+		}
+	}
+}
 
 const fixture = await mkdtemp(join(tmpdir(), "tensquads-ui-git-install-"));
 const run = (command, args) => runIn(fixture, command, args);
@@ -26,6 +56,7 @@ try {
 	const packageJson = JSON.parse(await readFile(packageJsonPath, "utf8"));
 	const distPath = join(fixture, "node_modules/@tensquads/ui/packages/ui/dist");
 	await stat(distPath);
+	await assertNoPreviewPackages(fixture, "npm");
 	const sdkList = spawnSync("npm", ["ls", "@anthropic-ai/sdk", "--all", "--json", "--long"], {
 		cwd: fixture,
 		encoding: "utf8",
@@ -53,7 +84,7 @@ try {
 	}
 	run("npm", ["install", "@anthropic-ai/sdk@1.10.0"]);
 	run(process.execPath, ["--input-type=module", "-e", 'await import("@tensquads/ui/openui/server/anthropic");']);
-	console.log("Git dependency install built dist and resolved every public subpath.");
+	console.log("Git dependency install built dist, omitted preview-only packages, and resolved every public subpath.");
 } finally {
 	await rm(fixture, { recursive: true, force: true });
 }
@@ -83,15 +114,12 @@ try {
 	const storeParent = join(pnpmFixture, "store-root/node_modules/.bin");
 	await mkdir(storeParent, { recursive: true });
 	const storeDir = join(storeParent, "store");
-	const pnpmCheck = spawnSync("pnpm", ["--version"], { cwd: pnpmFixture, encoding: "utf8", env: process.env });
-	const hasPnpm10 = pnpmCheck.status === 0 && pnpmCheck.stdout.trim().startsWith("10.");
-	const pnpmCommand = hasPnpm10 ? "pnpm" : "npx";
-	const pnpmArgs = hasPnpm10
-		? ["add", gitDependency, "--store-dir", storeDir]
-		: ["--yes", "pnpm@10", "add", gitDependency, "--store-dir", storeDir];
-	runIn(pnpmFixture, pnpmCommand, pnpmArgs);
+	runIn(pnpmFixture, "npx", ["--yes", "pnpm@10.34.9", "add", gitDependency, "--store-dir", storeDir]);
 	await stat(join(pnpmFixture, "node_modules/@tensquads/ui/packages/ui/dist"));
-	console.log("pnpm 10 git dependency install built dist under a node_modules store path.");
+	await assertNoPreviewPackages(pnpmFixture, "pnpm");
+	console.log(
+		"pnpm 10.34.9 git dependency install built dist under a node_modules store path with no preview packages.",
+	);
 } finally {
 	await rm(pnpmFixture, { recursive: true, force: true });
 }

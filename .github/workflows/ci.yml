@@ -36,14 +36,11 @@ jobs:
         with:
           node-version: 26.13.1
           cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            apps/preview/package-lock.json
+          cache-dependency-path: package-lock.json
       - name: Use npm 11
         run: npm install --global npm@11.20.0
       - run: npm ci
       - run: npm run check
-      - run: npm run preview:install
       - run: npm run check:preview
       - name: Check git dependency install
         run: npm run check:git-install
@@ -68,13 +65,10 @@ jobs:
         with:
           node-version: 26.13.1
           cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            apps/preview/package-lock.json
+          cache-dependency-path: package-lock.json
       - name: Use npm 11
         run: npm install --global npm@11.20.0
       - run: npm ci
-      - run: npm run preview:install
       - run: npx playwright install --with-deps chromium
       - name: Run Playwright shard ${{ matrix.shard }}/4
         run: npx playwright test --shard=${{ matrix.shard }}/4
