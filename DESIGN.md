@@ -218,28 +218,28 @@ Form rules (`design/agent-ui/components/Input/README.md`, `Inspector/README.md`)
 
 ### 4.5 Chat
 
-Reference: [Chat.dc.html](/design/screens/Chat.dc.html). Live: [/chat](https://tensquads-ui-preview.mohanadgh.workers.dev/chat).
-Template: [Chat](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/chat)
+Reference: [Chat.dc.html](/design/screens/Chat.dc.html).
+Template: [Chat](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/chat). The layout below describes the reusable workspace template in `templates/chat/`. See the [annotated chat demo](https://tensquads-ui-preview.mohanadgh.workers.dev/chat) for the site layout.
 
 ```
 | Sidebar | Chat surface (8fr)                   | Side panel (4fr)  |
-|         |  header: Squadmate + name + action   |  hand-offs/guide  |
+|         |  header: Squadmate + name + action   |  hand-offs        |
 |         |  ChatLog                             |                   |
 |         |  suggestions + ChatComposer          |                   |
 ```
 
 | Region | Component | Spacing |
 |---|---|---|
-| Surface | `Chat`, `--ts-surface` fill, `--ts-radius-3xl`, `--ts-border-subtle` border, `--ts-shadow-100` (`chat-demo.css`) | grid gap `--ts-space-8` to the side panel |
+| Surface | `Chat`, `--ts-surface` fill, `--ts-radius-3xl`, `--ts-border-subtle` border, `--ts-shadow-100` (`templates/chat/chat.css`) | grid gap `--ts-space-8` to the side panel |
 | Header | `Squadmate` (36 px) with the agent name and role; one `soft` pill `Button` (`sm`) | padding-inline `--ts-space-5` |
 | Log | `ChatLog`, padding `--ts-space-6`, gap `--ts-space-4` between turns | — |
 | User turn | `ChatUserMessage`: `--ts-primary-solid` fill, `--ts-text-inverse`, max `min(85%, 36rem)` (measured, `chat.css`) | — |
 | Agent turn | A 32 px `Squadmate`, then `ChatStep` rows and `ChatReply`. No bubble for the agent. | gap `--ts-space-3` |
 | Working | `ChatWorking` with a 24 px squadmate in `planning` | — |
 | Composer | Suggestion `Button`s (soft, pill, gap `--ts-space-2`), then `ChatComposer` | padding `--ts-space-3` / `--ts-space-6` / `--ts-space-5` |
-| Side panel | Hand-offs or a guide list (4fr) | — |
+| Side panel | Hand-offs (4fr) | — |
 
-The library log and composer cap at 48rem (measured, `chat.css`). At 56.25rem and below the side panel moves under the chat (measured, `chat-demo.css`).
+The library log and composer cap at 48rem (measured, `chat.css`). At 56.25rem and below the template side panel moves under the chat (measured, `templates/chat/chat.css`). The demo overrides the library width caps; use `apps/preview/src/styles/chat-demo.css` for its compact layout measurements.
 
 ### 4.6 Builder
 
@@ -308,7 +308,7 @@ One family: `--ts-font-sans` (Inter, then IBM Plex Sans Arabic for Arabic). Code
 | Builder chrome | `--ts-node-title-*`, `--ts-node-meta-*`, `--ts-palette-item-*`, `--ts-palette-section-*`, `--ts-branch-label-*`, `--ts-panel-description-*` | — |
 | Code | `--ts-code-*` | — |
 
-Rules: nothing in the app is smaller than `--ts-text-2xs-font-size` (10 px). Numbers that line up (stats, tables, counts) use `font-variant-numeric: tabular-nums`. Keep prose under 75ch (built: `design-system.css` `.reference-prose`); page leads under 58ch (`chat-demo.css`).
+Rules: nothing in the app is smaller than `--ts-text-2xs-font-size` (10 px). Numbers that line up (stats, tables, counts) use `font-variant-numeric: tabular-nums`. Keep prose under 75ch (built: `design-system.css` `.reference-prose`); the chat demo lead caps at 62ch (`chat-demo.css` `.chat-hero__lead`).
 
 ### Spacing
 
@@ -321,8 +321,8 @@ The grid is 4 px (`--ts-space-1`).
 | Items in a list, nav item gap, card head to body (inset) | `--ts-space-3` |
 | Between cards and rows on a page | `--ts-space-4` |
 | Card padding | `--ts-space-5` |
-| Page header to first row; chat log padding | `--ts-space-6` |
-| Content panel padding; chat-to-side-panel gap | `--ts-space-8` |
+| Page header to first row; chat template log padding | `--ts-space-6` |
+| Content panel padding; gap from chat template to side panel | `--ts-space-8` |
 | Top of a site page | `--ts-space-12` |
 | Builder panel inset | `--ts-page-gutter` and `--ts-space-5` |
 | Fixed control heights | `--ts-control-3xs` (22) to `--ts-control-3xl` (48). Buttons: `--ts-control-sm`, `--ts-control-md`, `--ts-control-lg`. |
@@ -423,9 +423,9 @@ Squadmates are the drawn agents. Petra (`petra`) is the lead. Each squad role ha
 |---|---|---|
 | Side navigation, featured agent | 40 px | `Sidebar.tsx` |
 | Side navigation, squad rows | 28 px | `Sidebar.tsx` |
-| Chat header | 36 px | `routes/chat.tsx` |
-| Chat agent turn | 32 px | `routes/chat.tsx` |
-| Chat step rows | 28 px | `routes/chat.tsx` |
+| Chat demo header | 32 px | `routes/chat.tsx` |
+| Chat demo agent turn | 30 px; 24 px at phone widths | `routes/chat.tsx`, `chat-demo.css` |
+| Chat demo step rows | 24 px | `routes/chat.tsx` |
 | Chat "working" row | 24 px | `routes/chat.tsx` |
 | Chat launcher, ApprovalCard meta | small, inside the component | `ChatLauncher`, `ApprovalCard` |
 | Agent detail header, before the title | 48 px (measured) | [AgentDetail.dc.html](/design/screens/AgentDetail.dc.html) |
