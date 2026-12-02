@@ -38,10 +38,22 @@ const copy = {
 		monthly: "Monthly",
 		sendBack: "Send back",
 		approve: "Approve plan",
-		approvedAction: "Approved launch plan · Bannaa Market · Weekly",
-		approvedReply: "Plan approved for Bannaa Market. Weekly updates and email notifications are set.",
-		approvedBadge: "Plan approved",
-		lockedNote: "Plan locked after approval (D23 action turn).",
+		planActions: {
+			approve: {
+				action: "Approved launch plan",
+				reply: "Plan approved:",
+				badge: "Plan approved",
+				lockedNote: "Plan locked after approval (D23 action turn).",
+			},
+			revise: {
+				action: "Sent back launch plan",
+				reply: "Plan sent back for revision:",
+				badge: "Sent back",
+				lockedNote: "Plan locked after sending back (D23 action turn).",
+			},
+		},
+		emailEnabled: "Email notifications enabled",
+		emailDisabled: "Email notifications disabled",
 		placeholder: "Ask Petra anything",
 		sendLabel: "Send message",
 		suggestionsLabel: "Suggested messages",
@@ -199,10 +211,22 @@ const copy = {
 		monthly: "شهري",
 		sendBack: "إعادة للمراجعة",
 		approve: "اعتماد الخطة",
-		approvedAction: "تم اعتماد خطة الإطلاق · متجر بنّاء · أسبوعي",
-		approvedReply: "تم اعتماد خطة متجر بنّاء. سأرسل تحديثات أسبوعية مع إشعارات البريد.",
-		approvedBadge: "تم اعتماد الخطة",
-		lockedNote: "أُقفلت الخطة بعد الاعتماد (إجراء كدور مستخدم D23).",
+		planActions: {
+			approve: {
+				action: "تم اعتماد خطة الإطلاق",
+				reply: "تم اعتماد الخطة:",
+				badge: "تم اعتماد الخطة",
+				lockedNote: "أُقفلت الخطة بعد الاعتماد (إجراء كدور مستخدم D23).",
+			},
+			revise: {
+				action: "أُعيدت خطة الإطلاق للمراجعة",
+				reply: "أُعيدت الخطة للمراجعة:",
+				badge: "أُعيدت للمراجعة",
+				lockedNote: "أُقفلت الخطة بعد إعادتها للمراجعة (إجراء كدور مستخدم D23).",
+			},
+		},
+		emailEnabled: "إشعارات البريد مفعّلة",
+		emailDisabled: "إشعارات البريد معطّلة",
 		placeholder: "رسالة إلى بترا",
 		sendLabel: "إرسال الرسالة",
 		suggestionsLabel: "رسائل مقترحة",
@@ -479,7 +503,7 @@ function chatFrame(locale) {
 
 						<footer class="chat-plan__actions chat-annotated" data-part-target="approval" data-replay-stage="4">
 							${pinButton(pById.approval, locale)}
-							<span class="chat-plan__locked-msg" data-locked-note hidden>${c.lockedNote}</span>
+							<span class="chat-plan__locked-msg" data-locked-note hidden></span>
 							<div class="chat-plan__btns">
 								<button type="button" data-slot="button" class="ts-button ts-button--soft ts-button--sm ts-button--pill" data-plan-action="revise">${c.sendBack}</button>
 								<button type="button" data-slot="button" class="ts-button ts-button--solid ts-button--sm ts-button--pill" data-plan-action="approve">${c.approve}</button>
@@ -489,12 +513,12 @@ function chatFrame(locale) {
 				</div>
 			</div>
 
-			<div class="ts-chat__user-message chat-frame__user" data-approved-turn hidden>${c.approvedAction}</div>
+			<div class="ts-chat__user-message chat-frame__user" data-approved-turn hidden></div>
 			<div class="chat-frame__turn" data-approved-reply hidden>
 				<span class="chat-frame__turn-avatar" aria-hidden="true">${mate("petra", 30, "done")}</span>
 				<div class="chat-frame__turn-body">
-					<p class="chat-frame__prose">${c.approvedReply}</p>
-					<div><span data-slot="badge" class="ts-badge ts-badge--success ts-badge--soft">${c.approvedBadge}</span></div>
+					<p class="chat-frame__prose"></p>
+					<div><span data-slot="badge" class="ts-badge ts-badge--soft"></span></div>
 				</div>
 			</div>
 		</div>
@@ -749,6 +773,19 @@ function interactionScript(locale) {
 	document.querySelectorAll("[data-plan-action]").forEach((btn) => {
 		btn.addEventListener("click", () => {
 			if (!planEl) return;
+			const outcome = ${JSON.stringify(copy[locale].planActions)}[btn.dataset.planAction];
+			const storeName = planEl.querySelector("#demo-store-name").value;
+			const cadence = planEl.querySelector('.chat-plan__seg [aria-checked="true"]').textContent;
+			const emailEnabled = planEl.querySelector(".chat-plan__switch").getAttribute("aria-checked") === "true";
+			const email = emailEnabled ? ${JSON.stringify(copy[locale].emailEnabled)} : ${JSON.stringify(copy[locale].emailDisabled)};
+			const values = storeName + " · " + cadence + " · " + email;
+			approvedTurn.textContent = outcome.action + " · " + values;
+			approvedReply.querySelector(".chat-frame__prose").textContent = outcome.reply + " " + values + ".";
+			const badge = approvedReply.querySelector(".ts-badge");
+			badge.textContent = outcome.badge;
+			badge.classList.toggle("ts-badge--success", btn.dataset.planAction === "approve");
+			badge.classList.toggle("ts-badge--default", btn.dataset.planAction === "revise");
+			lockedNote.textContent = outcome.lockedNote;
 			planEl.classList.add("is-locked");
 			planEl.querySelectorAll("input, button").forEach((c) => { c.disabled = true; });
 			if (lockedNote) lockedNote.hidden = false;
