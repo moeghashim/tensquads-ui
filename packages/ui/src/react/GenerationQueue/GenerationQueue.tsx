@@ -3,7 +3,7 @@ import {
 	ProgressIndicator as UiProgressIndicator,
 	ProgressTrack as UiProgressTrack,
 } from "@ui-sdk/react/progress";
-import { type ComponentPropsWithoutRef, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { Component, type ComponentPropsWithoutRef, createRef, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 import { Badge } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
@@ -508,6 +508,29 @@ function GenerationTile({ job, locale, labels, disabled, resolvedFromRunning, on
 	);
 }
 
+type GridProps = { children: ReactNode };
+type GridSnapshot = ReturnType<typeof measureLayout>;
+
+class GenerationGrid extends Component<GridProps, Record<string, never>, GridSnapshot> {
+	private gridRef = createRef<HTMLDivElement>();
+
+	getSnapshotBeforeUpdate() {
+		return measureLayout(this.gridRef.current!);
+	}
+
+	componentDidUpdate(_previousProps: GridProps, _previousState: Record<string, never>, first: GridSnapshot) {
+		animateLayoutChanges(this.gridRef.current!, first);
+	}
+
+	componentWillUnmount() {
+		stopLayoutMotion(this.gridRef.current!);
+	}
+
+	render() {
+		return <div ref={this.gridRef} className="ts-generation-queue__grid" data-slot="generation-queue-grid">{this.props.children}</div>;
+	}
+}
+
 export function GenerationQueue(props: GenerationQueueProps) {
 	return <GenerationQueueContent {...props} />;
 }
@@ -570,32 +593,6 @@ export function GenerationQueueContent({
 	}
 
 	const visibleJobs = activeFilter === "all" ? jobs : jobs.filter((job) => job.type === activeFilter);
-	const gridRef = useRef<HTMLDivElement>(null);
-	const previousLayout = useRef<ReturnType<typeof measureLayout>>(new Map());
-	const orderKey = JSON.stringify(visibleJobs.map((job) => job.id));
-	useLayoutEffect(() => {
-		const grid = gridRef.current;
-		if (!grid) {
-			previousLayout.current = new Map();
-			return;
-		}
-		const next = measureLayout(grid);
-		animateLayoutChanges(grid, previousLayout.current);
-		previousLayout.current = next;
-		let size = grid.getBoundingClientRect();
-		const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(() => {
-			const resized = grid.getBoundingClientRect();
-			if (resized.width === size.width && resized.height === size.height) return;
-			stopLayoutMotion(grid);
-			previousLayout.current = measureLayout(grid);
-			size = resized;
-		});
-		observer?.observe(grid);
-		return () => {
-			observer?.disconnect();
-			stopLayoutMotion(grid);
-		};
-	}, [orderKey]);
 	const liveSummary = formatLiveSummary(runningCount, queuedCount, failedCount, locale);
 
 	const filterOptions: readonly { value: GenerationFilter; label: string; count: number }[] = [
@@ -655,7 +652,7 @@ export function GenerationQueueContent({
 			</div>
 
 			{visibleJobs.length > 0 ? (
-				<div ref={gridRef} className="ts-generation-queue__grid" data-slot="generation-queue-grid">
+				<GenerationGrid>
 					{visibleJobs.map((job) => (
 						<GenerationTile
 							key={job.id}
@@ -669,7 +666,7 @@ export function GenerationQueueContent({
 							onOpen={onOpen}
 						/>
 					))}
-				</div>
+				</GenerationGrid>
 			) : (
 				<div className="ts-generation-queue__empty" data-slot="generation-queue-empty">
 					<strong>{labels.emptyTitle}</strong>

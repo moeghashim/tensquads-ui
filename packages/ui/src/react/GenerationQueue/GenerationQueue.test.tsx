@@ -183,142 +183,78 @@ describe("GenerationQueue", () => {
 		expect(icon?.children[1]).not.toHaveAttribute("data-ts-off");
 	});
 
-	it.each([["ltr", false], ["rtl", false], ["ltr", true], ["rtl", true]] as const)(
-		"reorders both grid axes after scrolling in %s with reduced motion %s", (dir, reduced) => {
-		let scrollX = 0;
-		let scrollY = 0;
-		vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-			const index = this.tagName === "ARTICLE" ? Array.from(this.parentElement!.children).indexOf(this) : 0;
-			return { x: (index % 2) * (dir === "rtl" ? -100 : 100) - scrollX, y: Math.floor(index / 2) * 80 - scrollY, width: 100, height: 80 } as DOMRect;
-		});
-		const animate = vi.fn((_frames: Keyframe[], _options: KeyframeAnimationOptions) => ({ cancel: vi.fn(), finished: Promise.resolve() }) as unknown as Animation);
-		const view = (jobs: GenerationJob[]) => <div dir={dir} data-ts-motion-reduced={reduced ? "" : undefined}><GenerationQueue jobs={jobs} /></div>;
-		const jobs = sampleJobs.slice(0, 2);
-		const { rerender } = render(view(jobs));
-		for (const tile of screen.getAllByRole("article")) Object.defineProperty(tile, "animate", { value: animate });
-		scrollX = 50;
-		scrollY = 400;
-		fireEvent.scroll(window);
-		rerender(view([{ id: "new", type: "audio", prompt: "New clip", status: "queued" }, ...jobs]));
-		expect(screen.getAllByRole("article")[0]).toHaveAccessibleName("New clip");
-		expect(animate).toHaveBeenCalledTimes(2);
-		const delta = dir === "rtl" ? 100 : -100;
-		expect(animate.mock.calls[0]?.[0]).toEqual(reduced ? [{ opacity: 0 }, { opacity: 1 }] : [
-			{ transform: `translate(${delta}px, 0px) scale(1, 1)`, transformOrigin: "0 0" },
-			{ transform: "none", transformOrigin: "0 0" },
-		]);
-		expect(animate.mock.calls[1]?.[0]).toEqual(reduced ? [{ opacity: 0 }, { opacity: 1 }] : [
-			{ transform: `translate(${-delta}px, -80px) scale(1, 1)`, transformOrigin: "0 0" },
-			{ transform: "none", transformOrigin: "0 0" },
-		]);
-	});
-
-	it.each([
-		["cancel", "ltr", false], ["cancel", "rtl", false],
-		["filter", "ltr", false], ["filter", "rtl", false],
-		["cancel", "ltr", true], ["cancel", "rtl", true],
-		["filter", "ltr", true], ["filter", "rtl", true],
-	] as const)("ignores scrolling before %s in %s with reduced motion %s", (action, dir, reduced) => {
-		let scrollX = 0;
-		let scrollY = 0;
-		vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-			const index = this.tagName === "ARTICLE" ? Array.from(this.parentElement!.children).indexOf(this) : 0;
-			return {
-				x: 200 - scrollX + (index % 2) * (dir === "rtl" ? -100 : 100),
-				y: 600 - scrollY + Math.floor(index / 2) * 80,
-				width: 100,
-				height: 80,
-			} as DOMRect;
-		});
-		const jobs: GenerationJob[] = [
-			{ id: "a", type: "image", prompt: "First", status: "queued" },
-			{ id: "b", type: "video", prompt: "Second", status: "queued" },
-			{ id: "c", type: "image", prompt: "Third", status: "queued" },
-		];
-		const view = (items: GenerationJob[]) => (
-			<div dir={dir} data-ts-motion-reduced={reduced ? "" : undefined}>
-				<GenerationQueue jobs={items} onCancel={(job) => rerender(view(jobs.filter((item) => item.id !== job.id)))} />
-			</div>
-		);
-		const { rerender } = render(view(jobs));
-		const animate = vi.fn((_frames: Keyframe[], _options: KeyframeAnimationOptions) => (
-			{ cancel: vi.fn(), finished: Promise.resolve() } as unknown as Animation
-		));
-		Object.defineProperty(screen.getByRole("article", { name: "Third" }), "animate", { value: animate });
-		scrollX = 50;
-		scrollY = 400;
-		fireEvent.scroll(window);
-		if (action === "cancel") {
-			fireEvent.click(within(screen.getByRole("article", { name: "First" })).getByRole("button", { name: "Cancel" }));
-		} else {
-			fireEvent.click(screen.getByRole("radio", { name: /Images/ }));
+	for (const scenario of ["scroll", "resize", "entrance"] as const) {
+		for (const action of ["cancel", "filter", "insert"] as const) {
+			it.each([["ltr", false], ["rtl", false], ["ltr", true], ["rtl", true]] as const)(
+				`${scenario} before ${action} uses current untransformed layout in %s with reduced motion %s`, (dir, reduced) => {
+				let viewport = 1440;
+				let scroll = 0;
+				let entranceOffset = 8;
+				const indexOf = (element: HTMLElement) => element.tagName === "ARTICLE"
+					? Array.from(element.parentElement!.children).indexOf(element) : 0;
+				vi.spyOn(HTMLElement.prototype, "offsetParent", "get").mockImplementation(function (this: HTMLElement) {
+					return this.tagName === "ARTICLE" ? this.parentElement : null;
+				});
+				vi.spyOn(HTMLElement.prototype, "offsetLeft", "get").mockImplementation(function (this: HTMLElement) {
+					return viewport === 390 ? 0 : (indexOf(this) % 2) * 300 * (dir === "rtl" ? -1 : 1);
+				});
+				vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockImplementation(function (this: HTMLElement) {
+					return viewport === 390 ? indexOf(this) * 250 : Math.floor(indexOf(this) / 2) * 200;
+				});
+				vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(() => viewport === 390 ? 390 : 300);
+				vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(() => viewport === 390 ? 250 : 200);
+				vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+					return {
+						x: this.offsetLeft,
+						y: this.offsetTop - scroll + (this.tagName === "ARTICLE" ? entranceOffset : 0),
+						width: this.offsetWidth,
+						height: this.offsetHeight,
+					} as DOMRect;
+				});
+				const jobs: GenerationJob[] = [
+					{ id: "a", type: "image", prompt: "First", status: "queued" },
+					{ id: "b", type: "video", prompt: "Second", status: "queued" },
+					{ id: "c", type: "image", prompt: "Third", status: "queued" },
+				];
+				const view = (items: GenerationJob[]) => (
+					<div dir={dir} data-ts-motion-reduced={reduced ? "" : undefined}>
+						<GenerationQueue jobs={items} onCancel={(job) => rerender(view(jobs.filter((item) => item.id !== job.id)))} />
+					</div>
+				);
+				const { rerender } = render(view(jobs));
+				const animate = vi.fn((_frames: Keyframe[], _options: KeyframeAnimationOptions) => (
+					{ cancel: vi.fn(), finished: Promise.resolve() } as unknown as Animation
+				));
+				const stationary = vi.fn(() => ({ cancel: vi.fn(), finished: Promise.resolve() }) as unknown as Animation);
+				Object.defineProperty(screen.getByRole("article", { name: "Third" }), "animate", { value: animate });
+				Object.defineProperty(screen.getByRole("article", { name: "First" }), "animate", { value: stationary });
+				if (scenario === "scroll") {
+					scroll = 400;
+					fireEvent.scroll(window);
+				} else if (scenario === "resize") {
+					viewport = 390;
+					fireEvent.resize(window);
+				} else {
+					entranceOffset = 0;
+				}
+				if (action === "cancel") {
+					fireEvent.click(within(screen.getByRole("article", { name: "First" })).getByRole("button", { name: "Cancel" }));
+				} else if (action === "filter") {
+					fireEvent.click(screen.getByRole("radio", { name: /Images/ }));
+					expect(stationary).not.toHaveBeenCalled();
+				} else {
+					rerender(view([{ id: "new", type: "audio", prompt: "New", status: "queued" }, ...jobs]));
+				}
+				expect(animate).toHaveBeenCalledOnce();
+				const x = viewport === 390 ? 0 : (dir === "rtl" ? 300 : -300);
+				const y = viewport === 390 ? (action === "insert" ? -250 : 250) : (action === "insert" ? 0 : 200);
+				expect(animate.mock.calls[0]?.[0]).toEqual(reduced ? [{ opacity: 0 }, { opacity: 1 }] : [
+					{ transform: `translate(${x}px, ${y}px) scale(1, 1)`, transformOrigin: "0 0" },
+					{ transform: "none", transformOrigin: "0 0" },
+				]);
+			});
 		}
-		expect(screen.getAllByRole("article")).toHaveLength(2);
-		expect(animate).toHaveBeenCalledOnce();
-		expect(animate.mock.calls[0]?.[0]).toEqual(reduced ? [{ opacity: 0 }, { opacity: 1 }] : [
-			{ transform: `translate(${dir === "rtl" ? 100 : -100}px, 80px) scale(1, 1)`, transformOrigin: "0 0" },
-			{ transform: "none", transformOrigin: "0 0" },
-		]);
-	});
-
-	it.each([
-		["cancel", "ltr"], ["cancel", "rtl"],
-		["filter", "ltr"], ["filter", "rtl"],
-		["insert", "ltr"], ["insert", "rtl"],
-	] as const)("uses mobile geometry after resizing before %s in %s", (action, dir) => {
-		let viewport = 1440;
-		const observers: Array<{ callback: ResizeObserverCallback; disconnect: ReturnType<typeof vi.fn> }> = [];
-		vi.stubGlobal("ResizeObserver", class {
-			observe = vi.fn();
-			disconnect = vi.fn();
-			constructor(callback: ResizeObserverCallback) { observers.push({ callback, disconnect: this.disconnect }); }
-		});
-		vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-			const mobile = viewport === 390;
-			const columns = mobile ? 1 : 3;
-			const index = this.tagName === "ARTICLE" ? Array.from(this.parentElement!.children).indexOf(this) : 0;
-			return {
-				x: (index % columns) * 300 * (dir === "rtl" ? -1 : 1),
-				y: Math.floor(index / columns) * (mobile ? 250 : 200),
-				width: this.tagName === "ARTICLE" ? (mobile ? 390 : 300) : viewport,
-				height: mobile ? 250 : 200,
-			} as DOMRect;
-		});
-		const jobs: GenerationJob[] = [
-			{ id: "a", type: "video", prompt: "First", status: "queued" },
-			{ id: "b", type: "image", prompt: "Second", status: "queued" },
-			{ id: "c", type: "image", prompt: "Third", status: "queued" },
-		];
-		const view = (items: GenerationJob[]) => (
-			<div dir={dir}>
-				<GenerationQueue jobs={items} onCancel={(job) => rerender(view(jobs.filter((item) => item.id !== job.id)))} />
-			</div>
-		);
-		const { rerender, unmount } = render(view(jobs));
-		const animate = vi.fn((_frames: Keyframe[], _options: KeyframeAnimationOptions) => (
-			{ cancel: vi.fn(), finished: Promise.resolve() } as unknown as Animation
-		));
-		Object.defineProperty(screen.getByRole("article", { name: "Third" }), "animate", { value: animate });
-		viewport = 390;
-		fireEvent.resize(window);
-		act(() => {
-			for (const observer of observers) observer.callback([], {} as ResizeObserver);
-		});
-		if (action === "cancel") {
-			fireEvent.click(within(screen.getByRole("article", { name: "First" })).getByRole("button", { name: "Cancel" }));
-		} else if (action === "filter") {
-			fireEvent.click(screen.getByRole("radio", { name: /Images/ }));
-		} else {
-			rerender(view([{ id: "new", type: "audio", prompt: "New", status: "queued" }, ...jobs]));
-		}
-		expect(animate).toHaveBeenCalledOnce();
-		expect(animate.mock.calls[0]?.[0]).toEqual([
-			{ transform: `translate(0px, ${action === "insert" ? -250 : 250}px) scale(1, 1)`, transformOrigin: "0 0" },
-			{ transform: "none", transformOrigin: "0 0" },
-		]);
-		unmount();
-		for (const observer of observers) expect(observer.disconnect).toHaveBeenCalled();
-	});
+	}
 
 	it.each(["Cancel", "Retry", "Open"])("locks %s immediately and unlocks on veto or rejection", async (name) => {
 		const fixture = readFileSync("packages/ui/src/react/GenerationQueue/GenerationQueue.fixture.en.txt", "utf8");

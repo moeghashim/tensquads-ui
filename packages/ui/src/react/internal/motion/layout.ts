@@ -89,15 +89,25 @@ export function animateLayout(scope: HTMLElement, update: () => void, reduceAnim
 	animateLayoutChanges(scope, first, reduceAnimation);
 }
 
+function layoutPosition(element: HTMLElement) {
+	let x = 0;
+	let y = 0;
+	for (let current: HTMLElement | null = element; current; current = current.offsetParent as HTMLElement | null) {
+		x += current.offsetLeft;
+		y += current.offsetTop;
+	}
+	return { x, y };
+}
+
 export function measureLayout(scope: HTMLElement) {
-	const base = scope.getBoundingClientRect();
+	const base = layoutPosition(scope);
 	return new Map(Array.from(items(scope), ([key, element]) => {
-		const rect = element.getBoundingClientRect();
+		const position = layoutPosition(element);
 		return [key, {
-			x: rect.x - base.x + scope.scrollLeft,
-			y: rect.y - base.y + scope.scrollTop,
-			width: rect.width,
-			height: rect.height,
+			x: position.x - base.x,
+			y: position.y - base.y,
+			width: element.offsetWidth,
+			height: element.offsetHeight,
 		}];
 	}));
 }
