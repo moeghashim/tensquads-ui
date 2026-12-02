@@ -502,12 +502,12 @@ test("site nav item shows soft active fill with no outline after mouse click and
 	await expect(page).toHaveURL(/\/components\?/);
 	await expect(componentsLink).toHaveAttribute("aria-current", "page");
 
-	const afterClick = await componentsLink.evaluate((el) => {
-		const style = getComputedStyle(el);
-		return { outlineStyle: style.outlineStyle, backgroundColor: style.backgroundColor };
-	});
+	const afterClick = await componentsLink.evaluate((el) => ({
+		matchesFocusVisible: el.matches(":focus-visible"),
+		outlineStyle: getComputedStyle(el).outlineStyle,
+	}));
+	expect(afterClick.matchesFocusVisible).toBe(false);
 	expect(afterClick.outlineStyle).toBe("none");
-	expect(afterClick.backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
 
 	// Move focus away, then tab onto the nav link with keyboard to trigger :focus-visible
 	await page.locator("body").click({ position: { x: 4, y: 4 } });

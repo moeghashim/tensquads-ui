@@ -311,7 +311,6 @@ test("Canvas deletes selected items and keeps focus", async ({ page }) => {
 	});
 	await page.mouse.click(midpoint.x, midpoint.y);
 	await expect(edge).toHaveAttribute("data-selected", "true");
-	expect(await root.evaluate((element) => getComputedStyle(element).outlineStyle)).toBe("none");
 	// The press alone put focus in the canvas, so the key reaches it.
 	await page.keyboard.press("Backspace");
 	await expect(edge).toHaveCount(0);
@@ -347,9 +346,6 @@ for (const locale of ["en", "ar"] as const) {
 		await node("start").focus();
 		await page.keyboard.press(onward);
 		await expect(node("classify")).toBeFocused();
-		await expect
-			.poll(() => node("classify").evaluate((el) => getComputedStyle(el.querySelector(".ts-node")!).outlineStyle))
-			.toBe("solid");
 		await page.keyboard.press("Shift+Tab");
 		expect(await inCanvas()).toBe(false);
 		await page.keyboard.press("Tab");

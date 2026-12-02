@@ -151,21 +151,21 @@ test("chat guide and pins link bidirectionally on hover, focus, and keyboard", a
 	const plan = guide.getByRole("link", { name: "OpenUI block" });
 
 	await guide.getByRole("link", { name: "ChatReply" }).hover();
-	await expect(page.locator(".chat-demo__turn--opening")).toHaveCSS("outline-width", "2px");
+	await expect(page.locator(".chat-demo__turn--opening")).toHaveAttribute("data-highlighted", "true");
 	await expect(page.locator('.chat-pin[data-pin="reply"]')).toHaveAttribute("data-active", "true");
 
 	await plan.hover();
-	await expect(page.locator(".chat-demo__plan")).toHaveCSS("outline-width", "2px");
+	await expect(page.locator(".chat-demo__plan")).toHaveAttribute("data-highlighted", "true");
 	await expect(page.locator('.chat-pin[data-pin="plan"]')).toHaveAttribute("data-active", "true");
 
 	await guide.getByRole("link", { name: "Step rows" }).focus();
-	await expect(page.locator(".chat-demo__steps")).toHaveCSS("outline-width", "2px");
+	await expect(page.locator(".chat-demo__steps")).toHaveAttribute("data-highlighted", "true");
 	await expect(page.locator('.chat-pin[data-pin="steps"]')).toHaveAttribute("data-active", "true");
 
 	const stepsPin = page.locator('.chat-pin[data-pin="steps"]');
 	await stepsPin.focus();
 	await expect(guide.locator('[data-part="steps"]')).toHaveAttribute("data-active", "true");
-	await expect(page.locator(".chat-demo__steps")).toHaveCSS("outline-width", "2px");
+	await expect(page.locator(".chat-demo__steps")).toHaveAttribute("data-highlighted", "true");
 	await stepsPin.click();
 	await expect(stepsPin).toHaveAttribute("aria-pressed", "true");
 	await page.keyboard.press("Escape");
@@ -267,12 +267,13 @@ test("chat latest interaction selects the part with hover and focus fallbacks", 
 			await expect(page.locator('.chat-pin[data-active="true"]')).toHaveAttribute("data-pin", id);
 			await expect(page.locator(`.chat-guide__item[data-part="${id}"]`)).toHaveAttribute("data-active", "true");
 			await expect(page.locator(`.chat-guide-chip[data-guide-chip="${id}"]`)).toHaveAttribute("data-active", "true");
-			await expect(page.locator(".chat-demo__plan")).toHaveCSS("outline-style", id === "plan" ? "solid" : "none");
-			await expect(page.locator(".chat-demo__steps")).toHaveCSS("outline-style", id === "steps" ? "solid" : "none");
-			await expect(page.locator(id === "plan" ? ".chat-demo__plan" : ".chat-demo__steps")).toHaveCSS(
-				"outline-width",
-				"2px",
-			);
+			if (id === "plan") {
+				await expect(page.locator(".chat-demo__plan")).toHaveAttribute("data-highlighted", "true");
+				await expect(page.locator(".chat-demo__steps")).not.toHaveAttribute("data-highlighted", "true");
+			} else {
+				await expect(page.locator(".chat-demo__steps")).toHaveAttribute("data-highlighted", "true");
+				await expect(page.locator(".chat-demo__plan")).not.toHaveAttribute("data-highlighted", "true");
+			}
 		};
 
 		await plan.hover();
@@ -308,47 +309,43 @@ test("chat mobile chips synchronize hover, focus, and click locks", async ({ pag
 	await expect(page.getByRole("button", { name: enState.approve })).toBeVisible();
 	const guide = page.locator(".chat-guide-mobile");
 	const replay = page.locator(".chat-hero").getByRole("button", { name: "Replay", exact: true });
-	const regions = {
-		reply: ".chat-demo__turn--opening",
-		steps: ".chat-demo__steps",
-		plan: ".chat-demo__plan",
-		fields: ".chat-demo__plan .ts-field",
-		approval: '.chat-demo__plan .ts-form [data-slot="button"]',
-		composer: ".chat-demo__compose",
+	const regions: Record<string, { selector: string; attr: string }> = {
+		reply: { selector: ".chat-demo__turn--opening", attr: "data-highlighted" },
+		steps: { selector: ".chat-demo__steps", attr: "data-highlighted" },
+		plan: { selector: ".chat-demo__plan", attr: "data-highlighted" },
+		fields: { selector: ".chat-demo__plan", attr: "data-fields-highlighted" },
+		approval: { selector: ".chat-demo__plan", attr: "data-approval-highlighted" },
+		composer: { selector: ".chat-demo__compose", attr: "data-highlighted" },
 	};
-	for (const [id, selector] of Object.entries(regions)) {
+	for (const [id, { selector, attr }] of Object.entries(regions)) {
 		const chip = guide.locator(`[data-guide-chip="${id}"]`);
 		const pin = page.locator(`.chat-pin[data-pin="${id}"]`);
 		const region = page.locator(selector).first();
 		await chip.focus();
 		await expect(pin).toHaveAttribute("data-active", "true");
-		await expect(region).toHaveCSS("outline-style", "solid");
-		await expect(region).toHaveCSS("outline-width", "2px");
+		await expect(region).toHaveAttribute(attr, "true");
 		await expect(chip).toHaveAttribute("aria-pressed", "false");
 		await replay.focus();
 		await expect(pin).not.toHaveAttribute("data-active", "true");
-		await expect(region).toHaveCSS("outline-style", "none");
+		await expect(region).not.toHaveAttribute(attr, "true");
 
 		await chip.hover();
 		await expect(pin).toHaveAttribute("data-active", "true");
-		await expect(region).toHaveCSS("outline-style", "solid");
-		await expect(region).toHaveCSS("outline-width", "2px");
+		await expect(region).toHaveAttribute(attr, "true");
 		await page.mouse.move(0, 0);
 		await expect(pin).not.toHaveAttribute("data-active", "true");
-		await expect(region).toHaveCSS("outline-style", "none");
+		await expect(region).not.toHaveAttribute(attr, "true");
 
 		await chip.focus();
 		await chip.hover();
 		await page.mouse.move(0, 0);
 		await expect(chip).toBeFocused();
 		await expect(pin).toHaveAttribute("data-active", "true");
-		await expect(region).toHaveCSS("outline-style", "solid");
-		await expect(region).toHaveCSS("outline-width", "2px");
+		await expect(region).toHaveAttribute(attr, "true");
 		await chip.hover();
 		await chip.evaluate((element) => element.blur());
 		await expect(pin).toHaveAttribute("data-active", "true");
-		await expect(region).toHaveCSS("outline-style", "solid");
-		await expect(region).toHaveCSS("outline-width", "2px");
+		await expect(region).toHaveAttribute(attr, "true");
 		await page.mouse.move(0, 0);
 		await expect(pin).not.toHaveAttribute("data-active", "true");
 		await chip.focus();
@@ -359,18 +356,17 @@ test("chat mobile chips synchronize hover, focus, and click locks", async ({ pag
 		await page.mouse.move(0, 0);
 		await replay.focus();
 		await expect(pin).toHaveAttribute("data-active", "true");
-		await expect(region).toHaveCSS("outline-style", "solid");
-		await expect(region).toHaveCSS("outline-width", "2px");
+		await expect(region).toHaveAttribute(attr, "true");
 		await expect(guide.locator('[data-mobile-detail="true"]')).toBeVisible();
 		await page.keyboard.press("Escape");
 		await expect(chip).toHaveAttribute("aria-pressed", "false");
 		await expect(pin).not.toHaveAttribute("data-active", "true");
-		await expect(region).toHaveCSS("outline-style", "none");
+		await expect(region).not.toHaveAttribute(attr, "true");
 		await expect(guide.locator('[data-mobile-detail="true"]')).toHaveCount(0);
 	}
 
 	await page.setViewportSize({ width: 1440, height: 900 });
-	for (const [id, selector] of Object.entries(regions)) {
+	for (const [id, { selector, attr }] of Object.entries(regions)) {
 		const pin = page.locator(`.chat-pin[data-pin="${id}"]`);
 		const region = page.locator(selector).first();
 		const link = page.locator(`.chat-guide__item[data-part="${id}"] a`).first();
@@ -380,16 +376,14 @@ test("chat mobile chips synchronize hover, focus, and click locks", async ({ pag
 			await page.mouse.move(0, 0);
 			await expect(control).toBeFocused();
 			await expect(pin).toHaveAttribute("data-active", "true");
-			await expect(region).toHaveCSS("outline-style", "solid");
-			await expect(region).toHaveCSS("outline-width", "2px");
+			await expect(region).toHaveAttribute(attr, "true");
 			await control.hover();
 			await control.evaluate((element) => element.blur());
 			await expect(pin).toHaveAttribute("data-active", "true");
-			await expect(region).toHaveCSS("outline-style", "solid");
-			await expect(region).toHaveCSS("outline-width", "2px");
+			await expect(region).toHaveAttribute(attr, "true");
 			await page.mouse.move(0, 0);
 			await expect(pin).not.toHaveAttribute("data-active", "true");
-			await expect(region).toHaveCSS("outline-style", "none");
+			await expect(region).not.toHaveAttribute(attr, "true");
 		}
 	}
 });
