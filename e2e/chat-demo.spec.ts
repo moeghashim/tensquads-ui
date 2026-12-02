@@ -321,11 +321,11 @@ for (const state of states) {
 						"data-active",
 						"true",
 					);
-					await expect(page.locator(".chat-demo__plan")).toHaveCSS("outline-width", id === "plan" ? "2px" : "0px");
-					await expect(page.locator(".chat-demo__steps")).toHaveCSS(
-						"outline-width",
-						id === "steps" ? "2px" : "0px",
-					);
+					for (const part of ["plan", "steps"]) {
+						const region = page.locator(`.chat-demo__${part}`);
+						await expect(region).toHaveCSS("outline-style", id === part ? "solid" : "none");
+						if (id === part) await expect(region).toHaveCSS("outline-width", "2px");
+					}
 				};
 
 				await plan.hover();
@@ -384,14 +384,14 @@ for (const state of states) {
 				await expect(chip).toHaveAttribute("aria-pressed", "false");
 				await replay.focus();
 				await expect(pin).not.toHaveAttribute("data-active", "true");
-				await expect(region).toHaveCSS("outline-width", "0px");
+				await expect(region).toHaveCSS("outline-style", "none");
 
 				await chip.hover();
 				await expect(pin).toHaveAttribute("data-active", "true");
 				await expect(region).toHaveCSS("outline-width", "2px");
 				await page.mouse.move(0, 0);
 				await expect(pin).not.toHaveAttribute("data-active", "true");
-				await expect(region).toHaveCSS("outline-width", "0px");
+				await expect(region).toHaveCSS("outline-style", "none");
 
 				await chip.focus();
 				await chip.hover();
@@ -418,7 +418,7 @@ for (const state of states) {
 				await page.keyboard.press("Escape");
 				await expect(chip).toHaveAttribute("aria-pressed", "false");
 				await expect(pin).not.toHaveAttribute("data-active", "true");
-				await expect(region).toHaveCSS("outline-width", "0px");
+				await expect(region).toHaveCSS("outline-style", "none");
 				await expect(guide.locator('[data-mobile-detail="true"]')).toHaveCount(0);
 			}
 
@@ -440,7 +440,7 @@ for (const state of states) {
 					await expect(region).toHaveCSS("outline-width", "2px");
 					await page.mouse.move(0, 0);
 					await expect(pin).not.toHaveAttribute("data-active", "true");
-					await expect(region).toHaveCSS("outline-width", "0px");
+					await expect(region).toHaveCSS("outline-style", "none");
 				}
 			}
 		});

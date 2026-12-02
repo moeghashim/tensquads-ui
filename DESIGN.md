@@ -219,7 +219,7 @@ Form rules (`design/agent-ui/components/Input/README.md`, `Inspector/README.md`)
 ### 4.5 Chat
 
 Reference: [Chat.dc.html](/design/screens/Chat.dc.html).
-Template: [Chat](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/chat). The layout below describes the reusable workspace template in `templates/chat/`. For the annotated `/chat` demo, see the [site guide](README.md#site).
+Template: [Chat](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/chat). The layout below describes the reusable workspace template in `templates/chat/`. See the [annotated chat demo](https://tensquads-ui-preview.mohanadgh.workers.dev/chat) for the site layout.
 
 ```
 | Sidebar | Chat surface (8fr)                   | Side panel (4fr)  |
