@@ -1,13 +1,14 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { catalogGroups } from "../apps/preview/src/catalog-groups";
+import { workflowIds } from "../apps/preview/src/components/nodes/demo-workflows";
 import { siteCopy } from "../apps/preview/src/copy";
-import { foundationNames } from "../apps/preview/src/reference";
+import { foundationNames, pageDesigns, productScreens } from "../apps/preview/src/reference";
 import { templates } from "../apps/preview/src/template-catalog";
 import {
 	capturePreviewScreenshots,
-	expectAccessible,
 	expectNoHorizontalScroll,
 	openPreview,
 	type PreviewState,
@@ -25,29 +26,45 @@ type SmokeRoute = {
 	kind: "site" | "component";
 };
 
+const routeFiles = readdirSync(join(process.cwd(), "apps/preview/src/routes"))
+	.filter((file) => file.endsWith(".tsx") && file !== "__root.tsx" && !file.startsWith("-"))
+	.sort();
+
+const dynamicRouteCatalogs: Record<string, readonly SmokeRoute[]> = {
+	"components.$name.tsx": Object.values(catalogGroups)
+		.flat()
+		.map((name) => ({ route: `/components/${name}`, kind: "component" })),
+	"foundations.$name.tsx": foundationNames.map((name) => ({ route: `/foundations/${name}`, kind: "site" })),
+	"templates.$name.tsx": Object.keys(templates)
+		.sort()
+		.map((name) => ({ route: `/templates/${name}`, kind: "site" })),
+	"nodes.$id.tsx": workflowIds.map((id) => ({ route: `/nodes/${id}`, kind: "site" })),
+	"reference.screens.$id.tsx": productScreens.map(({ id }) => ({ route: `/reference/screens/${id}`, kind: "site" })),
+	"reference.pages.$id.tsx": pageDesigns.map(({ id }) => ({ route: `/reference/pages/${id}`, kind: "site" })),
+};
+
 function discoverStaticSiteRoutes(): string[] {
-	const routesDir = join(process.cwd(), "apps/preview/src/routes");
-	return readdirSync(routesDir)
-		.filter((file) => file.endsWith(".tsx") && file !== "__root.tsx" && !file.startsWith("-") && !file.includes("$"))
+	return routeFiles
+		.filter((file) => !file.includes("$"))
 		.map((file) => {
 			const stem = file.replace(/\.tsx$/, "");
 			if (stem === "index") return "/";
 			const normalized = stem.replace(/\.index$/, "").replaceAll(".", "/");
 			return `/${normalized}`;
-		})
-		.sort();
+		});
 }
 
 const smokeRoutes: readonly SmokeRoute[] = [
 	...discoverStaticSiteRoutes().map((route): SmokeRoute => ({ route, kind: "site" })),
-	...foundationNames.map((name): SmokeRoute => ({ route: `/foundations/${name}`, kind: "site" })),
-	...Object.keys(templates)
-		.sort()
-		.map((name): SmokeRoute => ({ route: `/templates/${name}`, kind: "site" })),
-	...Object.values(catalogGroups)
-		.flat()
-		.map((name): SmokeRoute => ({ route: `/components/${name}`, kind: "component" })),
+	...Object.values(dynamicRouteCatalogs).flat(),
 ];
+
+test("every parameterized file route has a smoke catalog", () => {
+	expect(Object.keys(dynamicRouteCatalogs).sort()).toEqual(routeFiles.filter((file) => file.includes("$")));
+	for (const routes of Object.values(dynamicRouteCatalogs)) {
+		expect(routes.length).toBeGreaterThan(0);
+	}
+});
 
 const ARABIC_TEXT = /[\u0600-\u06FF]{2,}/;
 
@@ -87,7 +104,7 @@ for (const entry of smokeRoutes) {
 				}
 			}
 
-			await expectAccessible(page);
+			expect((await new AxeBuilder({ page }).exclude(".reference-viewer iframe").analyze()).violations).toEqual([]);
 			await capturePreviewScreenshots(page, testInfo, screenshotSlug(entry.route, state));
 			await expectNoHorizontalScroll(page);
 		}
