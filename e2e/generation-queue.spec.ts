@@ -15,43 +15,37 @@ test("GenerationQueue renders gallery items and status", async ({ page }) => {
 	await expect(gallery.getByRole("status")).toHaveText("1 generating, 1 queued, 1 failed");
 });
 
-for (const state of [enLight, arLight]) {
-	const ar = state.locale === "ar";
+test("GenerationQueue keyboard roving focus and actions in en", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, enLight, route);
 
-	test(`GenerationQueue keyboard roving focus and actions in ${state.locale}`, async ({ page }) => {
-		await page.setViewportSize({ width: 1440, height: 900 });
-		await openPreview(page, state, route);
-
-		const gallery = page.locator('[data-slot="generation-queue"]').first();
-		const filterGroup = gallery.getByRole("radiogroup", {
-			name: ar ? "تصفية حسب نوع الوسائط" : "Filter by media type",
-		});
-		const radios = filterGroup.getByRole("radio");
-		await expect(radios).toHaveCount(4);
-
-		const firstRadio = radios.nth(0);
-		const secondRadio = radios.nth(1);
-		const firstBox = await firstRadio.boundingBox();
-		const secondBox = await secondRadio.boundingBox();
-		expect(firstBox && secondBox && (ar ? firstBox.x > secondBox.x : firstBox.x < secondBox.x)).toBe(true);
-
-		await firstRadio.focus();
-		await page.keyboard.press(ar ? "ArrowLeft" : "ArrowRight");
-		await expect(secondRadio).toBeFocused();
-		await expect(secondRadio).toHaveAttribute("aria-checked", "true");
-		await expect(gallery.getByRole("article")).toHaveCount(3);
-
-		await page.keyboard.press(ar ? "ArrowRight" : "ArrowLeft");
-		await expect(firstRadio).toBeFocused();
-		await expect(gallery.getByRole("article")).toHaveCount(6);
-
-		const retryButton = gallery.getByRole("button", { name: ar ? "إعادة المحاولة" : "Retry" });
-		await retryButton.click();
-		await expect(gallery.getByRole("status")).toHaveText(
-			ar ? "٢ قيد التوليد، ١ في الانتظار، ٠ فشل" : "2 generating, 1 queued, 0 failed",
-		);
+	const gallery = page.locator('[data-slot="generation-queue"]').first();
+	const filterGroup = gallery.getByRole("radiogroup", {
+		name: "Filter by media type",
 	});
-}
+	const radios = filterGroup.getByRole("radio");
+	await expect(radios).toHaveCount(4);
+
+	const firstRadio = radios.nth(0);
+	const secondRadio = radios.nth(1);
+	const firstBox = await firstRadio.boundingBox();
+	const secondBox = await secondRadio.boundingBox();
+	expect(firstBox && secondBox && firstBox.x < secondBox.x).toBe(true);
+
+	await firstRadio.focus();
+	await page.keyboard.press("ArrowRight");
+	await expect(secondRadio).toBeFocused();
+	await expect(secondRadio).toHaveAttribute("aria-checked", "true");
+	await expect(gallery.getByRole("article")).toHaveCount(3);
+
+	await page.keyboard.press("ArrowLeft");
+	await expect(firstRadio).toBeFocused();
+	await expect(gallery.getByRole("article")).toHaveCount(6);
+
+	const retryButton = gallery.getByRole("button", { name: "Retry" });
+	await retryButton.click();
+	await expect(gallery.getByRole("status")).toHaveText("2 generating, 1 queued, 0 failed");
+});
 
 test("GenerationQueue reduced motion keeps static progress", async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: "reduce" });
@@ -84,3 +78,11 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 		await expect(tile).toHaveAttribute("data-state", "running");
 	});
 }
+
+test("GenerationQueue filter keys mirror in RTL", async ({ page }) => {
+	await openPreview(page, arLight, route);
+	const radios = page.locator('[data-slot="generation-queue"]').first().getByRole("radiogroup").getByRole("radio");
+	await radios.nth(0).focus();
+	await page.keyboard.press("ArrowLeft");
+	await expect(radios.nth(1)).toBeChecked();
+});

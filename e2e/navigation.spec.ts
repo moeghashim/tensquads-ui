@@ -4,29 +4,27 @@ import { openPreview, type PreviewState } from "./helpers/preview";
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
 const arLight: PreviewState = { locale: "ar", direction: "rtl", theme: "light" };
 
-for (const state of [enLight, arLight]) {
-	test(`Tabs supports keyboard navigation in ${state.locale}`, async ({ page }) => {
-		await openPreview(page, state, "/components/Tabs");
-		const ar = state.locale === "ar";
-		const region = page.getByRole("region", { name: ar ? "أمثلة التبويبات" : "Tabs examples" });
-		const first = region.getByRole("tab", { name: ar ? "نظرة عامة" : "Overview" });
-		const second = region.getByRole("tab", { name: ar ? "التنفيذ" : "Fulfillment" });
-		const disabled = region.getByRole("tab", { name: ar ? "سجل التدقيق" : "Audit log" });
+test("Tabs supports keyboard navigation in en", async ({ page }) => {
+	await openPreview(page, enLight, "/components/Tabs");
 
-		await expect(first).toHaveAttribute("aria-selected", "true");
-		await expect(disabled).toHaveAttribute("aria-disabled", "true");
+	const region = page.getByRole("region", { name: "Tabs examples" });
+	const first = region.getByRole("tab", { name: "Overview" });
+	const second = region.getByRole("tab", { name: "Fulfillment" });
+	const disabled = region.getByRole("tab", { name: "Audit log" });
 
-		await expect(async () => {
-			await first.focus();
-			await page.keyboard.press(ar ? "ArrowLeft" : "ArrowRight");
-			await expect(second).toBeFocused({ timeout: 750 });
-			await expect(second).toHaveAttribute("aria-selected", "true", { timeout: 750 });
-		}).toPass({ timeout: 5_000 });
-		const activePanel = region.locator('[data-slot="tabs-panel"][data-selected]');
-		await expect(activePanel).toBeVisible();
-		await expect(activePanel).not.toHaveAttribute("data-starting-style");
-	});
-}
+	await expect(first).toHaveAttribute("aria-selected", "true");
+	await expect(disabled).toHaveAttribute("aria-disabled", "true");
+
+	await expect(async () => {
+		await first.focus();
+		await page.keyboard.press("ArrowRight");
+		await expect(second).toBeFocused({ timeout: 750 });
+		await expect(second).toHaveAttribute("aria-selected", "true", { timeout: 750 });
+	}).toPass({ timeout: 5_000 });
+	const activePanel = region.locator('[data-slot="tabs-panel"][data-selected]');
+	await expect(activePanel).toBeVisible();
+	await expect(activePanel).not.toHaveAttribute("data-starting-style");
+});
 
 test("Tabs indicator stays aligned with first-row tab when wrapped", async ({ page }) => {
 	await page.setViewportSize({ width: 280, height: 844 });
@@ -103,36 +101,34 @@ test("Pagination steps pages and disables ends", async ({ page }) => {
 	}).toPass({ timeout: 5_000 });
 });
 
-for (const state of [enLight, arLight]) {
-	test(`Tree expands branches and mirrors arrows in ${state.locale}`, async ({ page }) => {
-		await openPreview(page, state, "/components/Tree");
-		const ar = state.locale === "ar";
-		const tree = page.getByRole("tree", { name: ar ? "شجرة الكتالوج التفاعلية" : "Interactive catalog tree" });
-		const home = tree.getByRole("treeitem", { name: ar ? "منسوجات المنزل" : "Home textiles" });
-		const mugs = tree.getByRole("treeitem", { name: ar ? "الأكواب الفخارية" : "Stoneware mugs" });
-		const archived = tree.getByRole("treeitem", {
-			name: ar ? "موسمي مؤرشف (معطّل)" : "Archived seasonal (disabled)",
-		});
+test("Tree expands branches and mirrors arrows in en", async ({ page }) => {
+	await openPreview(page, enLight, "/components/Tree");
 
-		await expect(mugs).toHaveAttribute("aria-selected", "true");
-		await expect(archived).toHaveAttribute("aria-disabled", "true");
-		await expect(home).toHaveAttribute("aria-expanded", "false");
-
-		await mugs.focus();
-		await page.keyboard.press("Shift+Tab");
-		await page.keyboard.press("Tab");
-		await expect(mugs).toBeFocused();
-
-		await expect(async () => {
-			if ((await home.getAttribute("aria-expanded")) !== "true") {
-				await home.focus();
-				await page.keyboard.press(ar ? "ArrowLeft" : "ArrowRight");
-			}
-			await expect(home).toHaveAttribute("aria-expanded", "true", { timeout: 750 });
-		}).toPass({ timeout: 5_000 });
-		await expect(home).toBeFocused();
+	const tree = page.getByRole("tree", { name: "Interactive catalog tree" });
+	const home = tree.getByRole("treeitem", { name: "Home textiles" });
+	const mugs = tree.getByRole("treeitem", { name: "Stoneware mugs" });
+	const archived = tree.getByRole("treeitem", {
+		name: "Archived seasonal (disabled)",
 	});
-}
+
+	await expect(mugs).toHaveAttribute("aria-selected", "true");
+	await expect(archived).toHaveAttribute("aria-disabled", "true");
+	await expect(home).toHaveAttribute("aria-expanded", "false");
+
+	await mugs.focus();
+	await page.keyboard.press("Shift+Tab");
+	await page.keyboard.press("Tab");
+	await expect(mugs).toBeFocused();
+
+	await expect(async () => {
+		if ((await home.getAttribute("aria-expanded")) !== "true") {
+			await home.focus();
+			await page.keyboard.press("ArrowRight");
+		}
+		await expect(home).toHaveAttribute("aria-expanded", "true", { timeout: 750 });
+	}).toPass({ timeout: 5_000 });
+	await expect(home).toBeFocused();
+});
 
 test("Breadcrumbs marks current page and renders separators", async ({ page }) => {
 	await openPreview(page, enLight, "/components/Breadcrumbs");
@@ -141,4 +137,24 @@ test("Breadcrumbs marks current page and renders separators", async ({ page }) =
 	await expect(nav.locator("ol")).toHaveCount(1);
 	await expect(nav.getByText("#1044").locator("..")).toHaveAttribute("aria-current", "page");
 	await expect(nav.locator('[data-slot="breadcrumbs-separator"][aria-hidden="true"]')).toHaveCount(2);
+});
+
+test("Tabs advance with ArrowLeft in RTL", async ({ page }) => {
+	await openPreview(page, arLight, "/components/Tabs");
+	const region = page.getByRole("region", { name: "أمثلة التبويبات" });
+	await region.getByRole("tab", { name: "نظرة عامة" }).focus();
+	await page.keyboard.press("ArrowLeft");
+	await expect(region.getByRole("tab", { name: "التنفيذ" })).toBeFocused();
+});
+
+test("Tree expands with ArrowLeft and collapses with ArrowRight in RTL", async ({ page }) => {
+	await openPreview(page, arLight, "/components/Tree");
+	const item = page
+		.getByRole("tree", { name: "شجرة الكتالوج التفاعلية" })
+		.getByRole("treeitem", { name: "منسوجات المنزل" });
+	await item.focus();
+	await page.keyboard.press("ArrowLeft");
+	await expect(item).toHaveAttribute("aria-expanded", "true");
+	await page.keyboard.press("ArrowRight");
+	await expect(item).toHaveAttribute("aria-expanded", "false");
 });

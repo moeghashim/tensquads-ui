@@ -143,19 +143,19 @@ test("the mascot hero hops every 420 ms and pauses when hidden or motion is redu
 });
 
 test("foundations links reach local references with the current locale and theme", async ({ page }) => {
-	const state: PreviewState = { locale: "ar", direction: "rtl", theme: "dark" };
+	const state = enLight;
 	const links = ["/foundations/principles", "/reference/screens", "/reference/pages", "/reference/mascot-states"];
 	await openPreview(page, state, "/foundations");
 	for (const link of links) {
 		await expect(page.locator(`.design-reference-row a[href^="${link}"]`)).toHaveAttribute(
 			"href",
-			`${link}?locale=ar&dir=rtl&theme=dark`,
+			`${link}?locale=en&dir=ltr&theme=light`,
 		);
 	}
 	await page.locator(".site-search-button").click();
-	await page.getByRole("combobox").fill("شاشات");
-	await page.getByRole("option", { name: "شاشات المنتج" }).click();
-	await expect(page).toHaveURL(/\/reference\/screens\?locale=ar&dir=rtl&theme=dark$/);
+	await page.getByRole("combobox").fill("screens");
+	await page.getByRole("option", { name: "Product screens" }).click();
+	await expect(page).toHaveURL(/\/reference\/screens\?locale=en&dir=ltr&theme=light$/);
 });
 
 test("built reference assets preserve relative paths and content types", async ({ request }) => {

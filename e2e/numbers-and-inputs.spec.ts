@@ -28,23 +28,17 @@ test("CurrencyInput keyboard stepping", async ({ page }) => {
 	await expect(preview.getByRole("status")).toContainText("1250.51");
 });
 
-for (const state of [enLight, arLight]) {
-	const ar = state.locale === "ar";
-
-	test(`PhoneInput stays LTR inside ${state.locale} and validates length`, async ({ page }) => {
-		await openPreview(page, state, "/components/PhoneInput");
-		const preview = page.locator(".component-preview");
-		const group = preview.locator('[data-slot="input-group"].ts-phone-input').first();
-		await expect(group).toHaveAttribute("dir", "ltr");
-		await expect(group).toHaveCSS("direction", "ltr");
-		const input = preview.getByRole("textbox", { name: ar ? "رقم الجوال" : "Mobile number" }).first();
-		await expect(input).toHaveValue("55 412 8890");
-		await input.fill("55412");
-		await expect(preview.getByRole("status")).toContainText(
-			ar ? "أدخل رقم جوال سعودي مكوّن من ٩ أرقام." : "Enter a 9-digit Saudi mobile number.",
-		);
-	});
-}
+test("PhoneInput stays LTR inside en and validates length", async ({ page }) => {
+	await openPreview(page, enLight, "/components/PhoneInput");
+	const preview = page.locator(".component-preview");
+	const group = preview.locator('[data-slot="input-group"].ts-phone-input').first();
+	await expect(group).toHaveAttribute("dir", "ltr");
+	await expect(group).toHaveCSS("direction", "ltr");
+	const input = preview.getByRole("textbox", { name: "Mobile number" }).first();
+	await expect(input).toHaveValue("55 412 8890");
+	await input.fill("55412");
+	await expect(preview.getByRole("status")).toContainText("Enter a 9-digit Saudi mobile number.");
+});
 
 test("StatusIcon cycles workflow statuses", async ({ page }) => {
 	await openPreview(page, enLight, "/components/StatusIcon");
@@ -57,4 +51,12 @@ test("StatusIcon cycles workflow statuses", async ({ page }) => {
 		}
 		await expect(firstIcon).toHaveAttribute("data-status", "in-review", { timeout: 750 });
 	}).toPass({ timeout: 5_000 });
+});
+
+test("PhoneInput remains LTR on an RTL page", async ({ page }) => {
+	await openPreview(page, arLight, "/components/PhoneInput");
+	await expect(page.locator('.component-preview [data-slot="input-group"].ts-phone-input').first()).toHaveCSS(
+		"direction",
+		"ltr",
+	);
 });

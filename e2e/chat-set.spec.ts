@@ -71,33 +71,39 @@ test("Suggestions and StarterCards keyboard selection", async ({ page }) => {
 	}).toPass({ timeout: 5_000 });
 });
 
-for (const state of [enLight, arLight]) {
-	const ar = state.locale === "ar";
+test("BranchSwitcher keyboard and boundaries in en", async ({ page }) => {
+	await openPreview(page, enLight, "/components/BranchSwitcher");
+	const interactive = page.getByRole("group", { name: "Reply versions" }).first();
+	await expect(interactive).toContainText("2 of 3");
+	const nextBtn = interactive.getByRole("button", { name: "Next version" });
+	const prevBtn = interactive.getByRole("button", { name: "Previous version" });
 
-	test(`BranchSwitcher keyboard and boundaries in ${state.locale}`, async ({ page }) => {
-		await openPreview(page, state, "/components/BranchSwitcher");
-		const interactive = page.getByRole("group", { name: ar ? "نسخ الرد" : "Reply versions" }).first();
-		await expect(interactive).toContainText(ar ? "٢ من ٣" : "2 of 3");
-		const nextBtn = interactive.getByRole("button", { name: ar ? "النسخة التالية" : "Next version" });
-		const prevBtn = interactive.getByRole("button", { name: ar ? "النسخة السابقة" : "Previous version" });
+	await expect(async () => {
+		if (await nextBtn.isEnabled()) {
+			await nextBtn.focus();
+			await page.keyboard.press("ArrowRight");
+		}
+		await expect(interactive).toContainText("3 of 3", { timeout: 750 });
+	}).toPass({ timeout: 5_000 });
+	await expect(nextBtn).toBeDisabled();
+	await expect(prevBtn).toBeFocused();
 
-		await expect(async () => {
-			if (await nextBtn.isEnabled()) {
-				await nextBtn.focus();
-				await page.keyboard.press(ar ? "ArrowLeft" : "ArrowRight");
-			}
-			await expect(interactive).toContainText(ar ? "٣ من ٣" : "3 of 3", { timeout: 750 });
-		}).toPass({ timeout: 5_000 });
-		await expect(nextBtn).toBeDisabled();
-		await expect(prevBtn).toBeFocused();
+	await page.keyboard.press("ArrowLeft");
+	await expect(interactive).toContainText("2 of 3");
+	await page.keyboard.press("ArrowLeft");
+	await expect(interactive).toContainText("1 of 3");
+	await expect(prevBtn).toBeDisabled();
+	await expect(nextBtn).toBeFocused();
+	await page.keyboard.press("ArrowRight");
+	await expect(interactive).toContainText("2 of 3");
+});
 
-		await page.keyboard.press(ar ? "ArrowRight" : "ArrowLeft");
-		await expect(interactive).toContainText(ar ? "٢ من ٣" : "2 of 3");
-		await page.keyboard.press(ar ? "ArrowRight" : "ArrowLeft");
-		await expect(interactive).toContainText(ar ? "١ من ٣" : "1 of 3");
-		await expect(prevBtn).toBeDisabled();
-		await expect(nextBtn).toBeFocused();
-		await page.keyboard.press(ar ? "ArrowLeft" : "ArrowRight");
-		await expect(interactive).toContainText(ar ? "٢ من ٣" : "2 of 3");
-	});
-}
+test("BranchSwitcher reverses its arrow keys in RTL", async ({ page }) => {
+	await openPreview(page, arLight, "/components/BranchSwitcher");
+	const group = page.getByRole("group", { name: "نسخ الرد" }).first();
+	await group.getByRole("button", { name: "النسخة التالية" }).focus();
+	await page.keyboard.press("ArrowLeft");
+	await expect(group).toContainText("٣ من ٣");
+	await page.keyboard.press("ArrowRight");
+	await expect(group).toContainText("٢ من ٣");
+});

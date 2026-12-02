@@ -12,61 +12,55 @@ function runningAnimations(locator: Locator) {
 	);
 }
 
-for (const state of [enLight, arLight]) {
-	test(`mascot motion mirrors glance direction and respects reduced motion in ${state.locale}`, async ({ page }) => {
-		await openPreview(page, state, "/foundations/mascots");
-		await page.getByRole("link", { name: state.locale === "ar" ? "حركة الشخصيات" : "Mascot motion" }).click();
-		await expect(page).toHaveURL(
-			new RegExp(`${path}\\?locale=${state.locale}&dir=${state.direction}&theme=${state.theme}$`),
-		);
+test("mascot motion respects reduced motion in en", async ({ page }) => {
+	await openPreview(page, enLight, "/foundations/mascots");
+	await page.getByRole("link", { name: "Mascot motion" }).click();
+	await expect(page).toHaveURL(new RegExp(`${path}\\?locale=en&dir=ltr&theme=light$`));
 
-		const gallery = page.locator(".mascot-motion__states");
-		const mascots = gallery.locator("[data-animated]");
-		await expect(mascots).toHaveCount(10);
-		expect(
-			await mascots.evaluateAll((elements) => elements.map((element) => element.getAttribute("data-state"))),
-		).toEqual([
-			"idle",
-			"waiting",
-			"planning",
-			"running",
-			"checking",
-			"done",
-			"sentback",
-			"blocked",
-			"escalated",
-			"dropped",
-		]);
+	const gallery = page.locator(".mascot-motion__states");
+	const mascots = gallery.locator("[data-animated]");
+	await expect(mascots).toHaveCount(10);
+	expect(
+		await mascots.evaluateAll((elements) => elements.map((element) => element.getAttribute("data-state"))),
+	).toEqual([
+		"idle",
+		"waiting",
+		"planning",
+		"running",
+		"checking",
+		"done",
+		"sentback",
+		"blocked",
+		"escalated",
+		"dropped",
+	]);
 
-		const running = gallery.locator('[data-state="running"]');
-		await running.scrollIntoViewIfNeeded();
-		await expect.poll(() => runningAnimations(running)).toBeGreaterThan(0);
-		await expect(running.locator(".sm-raised").first()).toHaveCSS("animation-name", "ts-sm-raised-wave");
+	const running = gallery.locator('[data-state="running"]');
+	await running.scrollIntoViewIfNeeded();
+	await expect.poll(() => runningAnimations(running)).toBeGreaterThan(0);
+	await expect(running.locator(".sm-raised").first()).toHaveCSS("animation-name", "ts-sm-raised-wave");
 
-		const waitingFace = gallery.locator('[data-state="waiting"] .sm-face');
-		const glance = await waitingFace.evaluate((face) => {
-			const animation = face.getAnimations()[0];
-			animation.pause();
-			animation.currentTime = 3000;
-			return new DOMMatrixReadOnly(getComputedStyle(face).transform).m41;
-		});
-		expect(glance).toBe(state.direction === "rtl" ? 7 : -7);
-
-		const small = page.locator('.mascot-motion__sizes [data-state="escalated"][data-size="24"]');
-		await small.scrollIntoViewIfNeeded();
-		await expect(small.locator(".sm-all")).toHaveCSS("animation-name", "none");
-		await expect(small.locator(".sm-arm-l").first()).toHaveCSS("animation-name", "none");
-		await expect.poll(() => runningAnimations(small)).toBe(1);
-
-		await page.emulateMedia({ reducedMotion: "reduce" });
-		await expect
-			.poll(() =>
-				page.locator(".mascot-motion").evaluate((element) => element.getAnimations({ subtree: true }).length),
-			)
-			.toBe(0);
-		await expect(running.locator(".sm-raised").first()).toHaveCSS("animation-name", "none");
+	const waitingFace = gallery.locator('[data-state="waiting"] .sm-face');
+	const glance = await waitingFace.evaluate((face) => {
+		const animation = face.getAnimations()[0];
+		animation.pause();
+		animation.currentTime = 3000;
+		return new DOMMatrixReadOnly(getComputedStyle(face).transform).m41;
 	});
-}
+	expect(glance).toBe(-7);
+
+	const small = page.locator('.mascot-motion__sizes [data-state="escalated"][data-size="24"]');
+	await small.scrollIntoViewIfNeeded();
+	await expect(small.locator(".sm-all")).toHaveCSS("animation-name", "none");
+	await expect(small.locator(".sm-arm-l").first()).toHaveCSS("animation-name", "none");
+	await expect.poll(() => runningAnimations(small)).toBe(1);
+
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await expect
+		.poll(() => page.locator(".mascot-motion").evaluate((element) => element.getAnimations({ subtree: true }).length))
+		.toBe(0);
+	await expect(running.locator(".sm-raised").first()).toHaveCSS("animation-name", "none");
+});
 
 test("the motion controls pause, replay one-shots, and reduce motion", async ({ page }) => {
 	await openPreview(page, enLight, path);
@@ -104,4 +98,17 @@ test("Pisa moves from Waiting to Planning after the state fades in", async ({ pa
 	await expect(planning).toBeVisible();
 	await expect(flow.locator('[aria-current="step"]')).toHaveText("Planning");
 	await expect.poll(() => runningAnimations(planning)).toBeGreaterThan(0);
+});
+
+test("mascot glance moves toward inline-start in RTL", async ({ page }) => {
+	await openPreview(page, arLight, path);
+	const face = page.locator('.mascot-motion__states [data-state="waiting"] .sm-face');
+	await face.scrollIntoViewIfNeeded();
+	const glance = await face.evaluate((element) => {
+		const animation = element.getAnimations()[0];
+		animation.pause();
+		animation.currentTime = 3000;
+		return new DOMMatrixReadOnly(getComputedStyle(element).transform).m41;
+	});
+	expect(glance).toBe(7);
 });

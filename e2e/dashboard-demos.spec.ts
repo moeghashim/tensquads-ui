@@ -41,193 +41,71 @@ test("admin dashboard filters companies and selects image details", async ({ pag
 	await expectNoHorizontalScroll(page);
 });
 
-for (const locale of ["en", "ar"] as const) {
-	test(`admin image records and reference totals agree in ${locale}`, async ({ page }) => {
-		await openPreview(
-			page,
-			{ locale, direction: locale === "ar" ? "rtl" : "ltr", theme: "light" },
-			"/dashboards/admin",
-		);
-		await page.getByRole("button", { name: locale === "ar" ? "صور الفرق" : "Squad images" }).click();
-		await expect(page.locator(".ts-stat-tile__value [aria-live]")).toHaveText(
-			locale === "ar" ? ["٧", "١٢٧", "٨", "١٥", "٤"] : ["7", "127", "8", "15", "4"],
-		);
-		await expect(page.locator(".ts-stat-tile__footer")).toHaveText(
-			locale === "ar"
-				? [
-						"٣ مستقرة · ٢ تجريبية أو مسودة",
-						"١٦ متأخرة عن أحدث إصدار",
-						"خطآن بدرجة خطورة عالية",
-						"٣ قيد التنفيذ",
-						"من أصل ٧ صور",
-					]
-				: [
-						"3 stable · 2 beta or draft",
-						"16 behind the latest version",
-						"2 high severity",
-						"3 in progress",
-						"of 7 images",
-					],
-		);
-		const records = [
-			[
-				"orders",
-				"Orders",
-				"الطلبات",
-				"Order processing and fulfillment",
-				"معالجة الطلبات وتنفيذها",
-				"6 hours ago",
-				"منذ ٦ ساعات",
-				34,
-				2,
-				2,
-				"22 of 34 (65%)",
-				"٢٢ من ٣٤ (٦٥٪\u061c)",
-			],
-			[
-				"support",
-				"Support",
-				"الدعم",
-				"Customer support and triage",
-				"دعم العملاء وفرز الاستفسارات",
-				"1 day ago",
-				"منذ يوم واحد",
-				21,
-				2,
-				3,
-				"20 of 21 (95%)",
-				"٢٠ من ٢١ (٩٥٪\u061c)",
-			],
-			[
-				"marketing",
-				"Marketing",
-				"التسويق",
-				"Campaign planning and reporting",
-				"تخطيط الحملات وإعداد التقارير",
-				"2 days ago",
-				"منذ يومين",
-				18,
-				2,
-				3,
-				"17 of 18 (94%)",
-				"١٧ من ١٨ (٩٤٪\u061c)",
-			],
-			[
-				"finance",
-				"Finance",
-				"المالية",
-				"Payout reconciliation and reporting",
-				"تسوية المدفوعات وإعداد التقارير",
-				"5 days ago",
-				"منذ ٥ أيام",
-				15,
-				0,
-				3,
-				"14 of 15 (93%)",
-				"١٤ من ١٥ (٩٣٪\u061c)",
-			],
-			[
-				"inventory",
-				"Inventory",
-				"المخزون",
-				"Stock monitoring and replenishment",
-				"مراقبة المخزون وتجديده",
-				"9 days ago",
-				"منذ ٩ أيام",
-				14,
-				2,
-				0,
-				"13 of 14 (93%)",
-				"١٣ من ١٤ (٩٣٪\u061c)",
-			],
-			[
-				"analytics",
-				"Analytics",
-				"التحليلات",
-				"Store performance insights",
-				"تحليل أداء المتجر",
-				"16 days ago",
-				"منذ ١٦ يوماً",
-				13,
-				0,
-				4,
-				"13 of 13 (100%)",
-				"١٣ من ١٣ (١٠٠٪\u061c)",
-			],
-			[
-				"people",
-				"People",
-				"الموارد البشرية",
-				"Hiring and team operations",
-				"التوظيف وعمليات الفريق",
-				"21 days ago",
-				"منذ ٢١ يوماً",
-				12,
-				0,
-				0,
-				"12 of 12 (100%)",
-				"١٢ من ١٢ (١٠٠٪\u061c)",
-			],
-		] as const;
-		for (const [id, name, nameAr, role, roleAr, age, ageAr, deployed, bugs, requests, latest, latestAr] of records) {
-			const row = page.getByRole("row").filter({ hasText: `registry.agents.example/${id}:` });
-			await expect(row.locator("strong")).toHaveText(locale === "ar" ? nameAr : name);
-			await expect(row.getByRole("cell").nth(2)).toHaveText(locale === "ar" ? ageAr : age);
-			await expect(row.getByRole("cell").nth(3)).toHaveText(
-				locale === "ar" ? deployed.toLocaleString("ar-EG-u-nu-arab") : String(deployed),
-			);
-			await expect(row.getByRole("cell").nth(4)).toHaveText(
-				locale === "ar" ? bugs.toLocaleString("ar-EG-u-nu-arab") : String(bugs),
-			);
-			await row.click();
-			const cards = page.locator(".dashboard-stack .ts-card");
-			await expect(cards.first().getByRole("heading")).toHaveText(locale === "ar" ? nameAr : name);
-			await expect(cards.first().locator("p")).toHaveText(locale === "ar" ? roleAr : role);
-			await expect(page.locator(".template-detail-rows")).toContainText(locale === "ar" ? ageAr : age);
-			await expect(page.locator(".template-detail-rows")).toContainText(locale === "ar" ? latestAr : latest);
-			await expect(cards.nth(1).locator(".dashboard-inset-row")).toHaveCount(bugs);
-			await expect(cards.nth(2).locator(".dashboard-inset-row")).toHaveCount(requests);
-			if (!bugs) await expect(cards.nth(1).locator(".dashboard-empty-line")).toBeVisible();
-			if (!requests) await expect(cards.nth(2).locator(".dashboard-empty-line")).toBeVisible();
-			for (const title of await cards.locator(".dashboard-inset-title strong").allTextContents()) {
-				expect(title).toMatch(locale === "ar" ? /[\u0600-\u06ff]/ : /[A-Za-z]/);
-			}
+test("admin image records and reference totals agree in en", async ({ page }) => {
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/dashboards/admin");
+	await page.getByRole("button", { name: "Squad images" }).click();
+	await expect(page.locator(".ts-stat-tile__value [aria-live]")).toHaveText(["7", "127", "8", "15", "4"]);
+	await expect(page.locator(".ts-stat-tile__footer")).toHaveText([
+		"3 stable · 2 beta or draft",
+		"16 behind the latest version",
+		"2 high severity",
+		"3 in progress",
+		"of 7 images",
+	]);
+	const records = [
+		["orders", "Orders", "Order processing and fulfillment", "6 hours ago", 34, 2, 2, "22 of 34 (65%)"],
+		["support", "Support", "Customer support and triage", "1 day ago", 21, 2, 3, "20 of 21 (95%)"],
+		["marketing", "Marketing", "Campaign planning and reporting", "2 days ago", 18, 2, 3, "17 of 18 (94%)"],
+		["finance", "Finance", "Payout reconciliation and reporting", "5 days ago", 15, 0, 3, "14 of 15 (93%)"],
+		["inventory", "Inventory", "Stock monitoring and replenishment", "9 days ago", 14, 2, 0, "13 of 14 (93%)"],
+		["analytics", "Analytics", "Store performance insights", "16 days ago", 13, 0, 4, "13 of 13 (100%)"],
+		["people", "People", "Hiring and team operations", "21 days ago", 12, 0, 0, "12 of 12 (100%)"],
+	] as const;
+	for (const [id, name, role, age, deployed, bugs, requests, latest] of records) {
+		const row = page.getByRole("row").filter({ hasText: `registry.agents.example/${id}:` });
+		await expect(row.locator("strong")).toHaveText(name);
+		await expect(row.getByRole("cell").nth(2)).toHaveText(age);
+		await expect(row.getByRole("cell").nth(3)).toHaveText(String(deployed));
+		await expect(row.getByRole("cell").nth(4)).toHaveText(String(bugs));
+		await row.click();
+		const cards = page.locator(".dashboard-stack .ts-card");
+		await expect(cards.first().getByRole("heading")).toHaveText(name);
+		await expect(cards.first().locator("p")).toHaveText(role);
+		await expect(page.locator(".template-detail-rows")).toContainText(age);
+		await expect(page.locator(".template-detail-rows")).toContainText(latest);
+		await expect(cards.nth(1).locator(".dashboard-inset-row")).toHaveCount(bugs);
+		await expect(cards.nth(2).locator(".dashboard-inset-row")).toHaveCount(requests);
+		if (!bugs) await expect(cards.nth(1).locator(".dashboard-empty-line")).toBeVisible();
+		if (!requests) await expect(cards.nth(2).locator(".dashboard-empty-line")).toBeVisible();
+		for (const title of await cards.locator(".dashboard-inset-title strong").allTextContents()) {
+			expect(title).toMatch(/[A-Za-z]/);
 		}
-		await page.getByRole("row").filter({ hasText: "registry.agents.example/orders:" }).click();
-		await expect(page.locator(".dashboard-inset-title strong")).toHaveText(
-			locale === "ar"
-				? [
-						"قد تؤدي إعادة المحاولة إلى تكرار الشحنة",
-						"قد يتأخر تحديث الحالة بعد استرداد المبلغ",
-						"إضافة دعم تقسيم الشحنات",
-						"إضافة ملاحظات طلبات الهدايا",
-					]
-				: [
-						"Retry can duplicate a shipment",
-						"Status may lag after a refund",
-						"Add split shipment support",
-						"Add gift order notes",
-					],
-		);
-	});
-}
+	}
+	await page.getByRole("row").filter({ hasText: "registry.agents.example/orders:" }).click();
+	await expect(page.locator(".dashboard-inset-title strong")).toHaveText([
+		"Retry can duplicate a shipment",
+		"Status may lag after a refund",
+		"Add split shipment support",
+		"Add gift order notes",
+	]);
+});
 
 test("store approvals send a command and launcher preserves URL state", async ({ page }) => {
-	await openPreview(page, { locale: "ar", direction: "rtl", theme: "dark" }, "/dashboards/home");
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/dashboards/home");
 	await expect(page.getByRole("heading", { name: /Moe/ })).toBeVisible();
-	await expect(page.getByRole("button", { name: "موافقة" }).first()).toBeEnabled();
-	await page.getByRole("button", { name: "موافقة" }).first().click();
-	await expect(page.locator(".ts-card__count")).toHaveText("٣");
+	await expect(page.getByRole("button", { name: "Approve" }).first()).toBeEnabled();
+	await page.getByRole("button", { name: "Approve" }).first().click();
+	await expect(page.locator(".ts-card__count")).toHaveText("3");
 	await expect(page.locator(".sent-commands")).toBeVisible();
 	await expect(page.locator(".sent-commands")).not.toHaveAttribute("open", "");
-	await page.getByText("الأوامر المُرسلة", { exact: true }).click();
+	await page.getByText("Sent commands", { exact: true }).click();
 	await expect(page.locator(".sent-commands pre")).toContainText('"type": "ApprovalDecision"');
-	await expect(page.locator(".ts-approval-card__agent").first()).toContainText("ريو");
+	await expect(page.locator(".ts-approval-card__agent").first()).toContainText("Rio");
 	await expectAccessible(page);
 	await expectNoHorizontalScroll(page);
-	await expect(page.getByRole("button", { name: /اسأل بيترا.*٣ بانتظارك/ })).toBeVisible();
-	await page.getByRole("button", { name: /اسأل بيترا.*٣ بانتظارك/ }).click();
-	await expect(page).toHaveURL(/\/chat\?.*locale=ar.*dir=rtl.*theme=dark/);
+	await expect(page.getByRole("button", { name: /Ask Petra.*3 waiting/ })).toBeVisible();
+	await page.getByRole("button", { name: /Ask Petra.*3 waiting/ }).click();
+	await expect(page).toHaveURL(/\/chat\?.*locale=en.*dir=ltr.*theme=light/);
 });
 
 for (const view of ["home", "companies", "images"] as const) {

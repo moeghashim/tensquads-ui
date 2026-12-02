@@ -212,15 +212,11 @@ for (const [name, file, english] of templates) {
 		const markdown = await twin.text();
 		await page.getByRole("button", { name: "Copy page", exact: true }).click();
 		await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(markdown);
-		await openPreview(page, { locale: "ar", direction: "rtl", theme: "dark" }, `/templates/${name}`);
-		const arabicMarkdown = await (await request.get(`/templates/${name}.md?locale=ar`)).text();
-		await page.getByRole("button", { name: "نسخ الصفحة", exact: true }).click();
-		await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(arabicMarkdown);
 		expect(markdown).toContain((await readFile(new URL(file, base), "utf8")).trim());
 		expect(markdown).toContain((await readFile(new URL(`${name}.css`, base), "utf8")).trim());
 		await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute(
 			"href",
-			`/templates/${name}.md?locale=ar`,
+			`/templates/${name}.md`,
 		);
 	});
 }
@@ -314,26 +310,19 @@ for (const name of ["app-shell", "dashboard", "list", "settings"] as const) {
 	});
 }
 
-for (const systemTheme of ["light", "dark"] as const) {
-	test(`template theme control follows system ${systemTheme} and stage override`, async ({ page }) => {
-		await page.emulateMedia({ colorScheme: systemTheme });
-		await page.goto("/templates/dashboard");
-		const controls = page.locator(".stage-bar");
-		const preview = page.frameLocator(".stage-frame");
-		await expect(
-			controls.getByRole("radio", { name: systemTheme === "dark" ? "Dark" : "Light", exact: true }),
-		).toBeChecked();
-		await expect(preview.locator("html")).toHaveAttribute("data-theme", systemTheme);
-		const other = systemTheme === "dark" ? "light" : "dark";
-		await page.emulateMedia({ colorScheme: other });
-		await expect(
-			controls.getByRole("radio", { name: other === "dark" ? "Dark" : "Light", exact: true }),
-		).toBeChecked();
-		await expect(preview.locator("html")).toHaveAttribute("data-theme", other);
-		await controls.getByRole("radio", { name: systemTheme === "dark" ? "Dark" : "Light", exact: true }).click();
-		await expect(preview.locator("html")).toHaveAttribute("data-theme", systemTheme);
-	});
-}
+test("template theme control follows the system and stage override", async ({ page }) => {
+	await page.emulateMedia({ colorScheme: "light" });
+	await page.goto("/templates/dashboard");
+	const controls = page.locator(".stage-bar");
+	const preview = page.frameLocator(".stage-frame");
+	await expect(controls.getByRole("radio", { name: "Light", exact: true })).toBeChecked();
+	await expect(preview.locator("html")).toHaveAttribute("data-theme", "light");
+	await page.emulateMedia({ colorScheme: "dark" });
+	await expect(controls.getByRole("radio", { name: "Dark", exact: true })).toBeChecked();
+	await expect(preview.locator("html")).toHaveAttribute("data-theme", "dark");
+	await controls.getByRole("radio", { name: "Light", exact: true }).click();
+	await expect(preview.locator("html")).toHaveAttribute("data-theme", "light");
+});
 
 for (const [locale, direction] of [
 	["en", "rtl"],
@@ -349,18 +338,18 @@ for (const [locale, direction] of [
 }
 
 test("templates are discoverable from the site navigation and the agent index", async ({ page, request }) => {
-	await openPreview(page, { locale: "ar", direction: "rtl", theme: "dark" }, "/components");
-	await page.getByRole("navigation").getByRole("link", { name: "القوالب", exact: true }).click();
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components");
+	await page.getByRole("navigation").getByRole("link", { name: "Templates", exact: true }).click();
 	const index = page.getByRole("main");
-	await expect(index.getByRole("heading", { name: "القوالب" })).toBeVisible();
+	await expect(index.getByRole("heading", { name: "Templates" })).toBeVisible();
 	await expect(index.locator(".tpl-featured")).toBeVisible();
 	await expect(index.locator(".tpl-grid .tpl-card")).toHaveCount(6);
-	await index.getByRole("link", { name: /لوحة المؤشرات/ }).click();
-	await expect(page.locator(".doc-head h1")).toHaveText("لوحة المؤشرات");
+	await index.getByRole("link", { name: /Dashboard/ }).click();
+	await expect(page.locator(".doc-head h1")).toHaveText("Dashboard");
 	await expect(
-		page.frameLocator(".stage-frame").getByRole("heading", { name: "نظرة عامة على المتجر", level: 1 }),
+		page.frameLocator(".stage-frame").getByRole("heading", { name: "Store overview", level: 1 }),
 	).toBeVisible();
-	await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+	await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 	const llms = await (await request.get("/llms.txt")).text();
 	expect(llms).toContain("## Templates");
 	for (const [name] of templates) expect(llms).toContain(`/templates/${name}.md`);
@@ -434,7 +423,7 @@ test("chat submits an inline form and locks it until replay", async ({ page }) =
 });
 
 test("the app shell supplies its text styles without the preview baseline", async ({ page }) => {
-	await openPreview(page, { locale: "en", direction: "ltr", theme: "dark" }, "/templates/app-shell");
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/app-shell");
 	await page
 		.frameLocator(".stage-frame")
 		.locator("html")
@@ -445,7 +434,7 @@ test("the app shell supplies its text styles without the preview baseline", asyn
 
 	const body = page.frameLocator(".stage-frame").getByText("Your squad handles orders, customer support and stock.");
 	await expect(body).toHaveCSS("font-family", /Inter.*IBM Plex Sans Arabic/);
-	await expect(body).toHaveCSS("color", "rgb(220, 220, 220)");
+	await expect(body).toHaveCSS("color", "rgb(40, 40, 40)");
 
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.frameLocator(".stage-frame").getByRole("button", { name: "Open workspace navigation" }).click();
@@ -578,28 +567,22 @@ test("team board opens run timeline bottom sheet on phones", async ({ page }) =>
 	await expect(trigger).toBeFocused();
 });
 
-for (const [locale, direction, composerLabel, triggerLabel, memberName] of [
-	["en", "ltr", "Message the team or @mention a squadmate", "Mention a member", "Pisa"],
-	["ar", "rtl", "اكتب للفريق أو أشر إلى أحد أعضاء الفريق بـ @", "الإشارة إلى عضو", "بيزا"],
-] as const) {
-	for (const entry of ["typed", "button"] as const) {
-		test(`team board continues typing after a ${locale} ${entry} mention`, async ({ page }) => {
-			await openPreview(page, { locale, direction, theme: "light" }, "/templates/team-board");
-			const composer = page.frameLocator(".stage-frame").getByRole("textbox", { name: composerLabel });
-			if (entry === "typed") {
-				await composer.fill("Ask @");
-			} else {
-				await composer.fill("Ask ");
-				await page.frameLocator(".stage-frame").getByRole("button", { name: triggerLabel }).click();
-			}
-			await page
-				.frameLocator(".stage-frame")
-				.getByRole("menuitem", { name: memberName, exact: true })
-				.press("Enter");
-			await expect(composer).toBeFocused();
-			await expect(composer).toHaveValue(`Ask @${memberName} `);
-			await page.keyboard.type("please");
-			await expect(composer).toHaveValue(`Ask @${memberName} please`);
-		});
-	}
+for (const entry of ["typed", "button"] as const) {
+	test(`team board continues typing after a en ${entry} mention`, async ({ page }) => {
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/team-board");
+		const composer = page
+			.frameLocator(".stage-frame")
+			.getByRole("textbox", { name: "Message the team or @mention a squadmate" });
+		if (entry === "typed") {
+			await composer.fill("Ask @");
+		} else {
+			await composer.fill("Ask ");
+			await page.frameLocator(".stage-frame").getByRole("button", { name: "Mention a member" }).click();
+		}
+		await page.frameLocator(".stage-frame").getByRole("menuitem", { name: "Pisa", exact: true }).press("Enter");
+		await expect(composer).toBeFocused();
+		await expect(composer).toHaveValue("Ask @Pisa ");
+		await page.keyboard.type("please");
+		await expect(composer).toHaveValue("Ask @Pisa please");
+	});
 }

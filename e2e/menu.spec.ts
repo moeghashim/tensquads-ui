@@ -54,33 +54,40 @@ test("Menu settings show checked, focused and disabled states", async ({ page })
 test("Menu opens with Enter, Space, and ArrowDown, aligns with direction, and returns focus on Escape", async ({
 	page,
 }) => {
-	for (const direction of ["ltr", "rtl"] as const) {
-		const state: PreviewState = { locale: direction === "rtl" ? "ar" : "en", direction, theme: "light" };
-		await openPreview(page, state, "/components/Menu");
-		const trigger = page.locator('[data-slot="menu-trigger"]').first();
-		for (const key of ["Enter", " ", "ArrowDown"]) {
-			await trigger.focus();
-			await page.keyboard.press(key);
-			const first = page
-				.getByRole("menuitem", { name: state.locale === "en" ? "Open project" : "فتح المشروع" })
-				.first();
-			await expect(first).toBeFocused();
-			const content = page.locator('[data-slot="menu-content"][data-open]').first();
-			await expect(content).toHaveAttribute("data-align", "start");
-			const [triggerBounds, contentBounds] = await Promise.all([trigger.boundingBox(), content.boundingBox()]);
-			expect(triggerBounds).not.toBeNull();
-			expect(contentBounds).not.toBeNull();
-			if (triggerBounds && contentBounds) {
-				const triggerEdge = direction === "ltr" ? triggerBounds.x : triggerBounds.x + triggerBounds.width;
-				const contentEdge = direction === "ltr" ? contentBounds.x : contentBounds.x + contentBounds.width;
-				expect(contentEdge).toBeCloseTo(triggerEdge, 0);
-			}
-			await page.keyboard.press("ArrowDown");
-			await expect(
-				page.getByRole("menuitem", { name: state.locale === "en" ? "Duplicate" : "نسخ المشروع" }).first(),
-			).toBeFocused();
-			await page.keyboard.press("Escape");
-			await expect(trigger).toBeFocused();
+	await openPreview(page, enLight, "/components/Menu");
+	const trigger = page.locator('[data-slot="menu-trigger"]').first();
+	for (const key of ["Enter", " ", "ArrowDown"]) {
+		await trigger.focus();
+		await page.keyboard.press(key);
+		const first = page.getByRole("menuitem", { name: "Open project" }).first();
+		await expect(first).toBeFocused();
+		const content = page.locator('[data-slot="menu-content"][data-open]').first();
+		await expect(content).toHaveAttribute("data-align", "start");
+		const [triggerBounds, contentBounds] = await Promise.all([trigger.boundingBox(), content.boundingBox()]);
+		expect(triggerBounds).not.toBeNull();
+		expect(contentBounds).not.toBeNull();
+		if (triggerBounds && contentBounds) {
+			const triggerEdge = triggerBounds.x;
+			const contentEdge = contentBounds.x;
+			expect(contentEdge).toBeCloseTo(triggerEdge, 0);
 		}
+		await page.keyboard.press("ArrowDown");
+		await expect(page.getByRole("menuitem", { name: "Duplicate" }).first()).toBeFocused();
+		await page.keyboard.press("Escape");
+		await expect(trigger).toBeFocused();
 	}
+});
+
+test("Menu start alignment follows RTL", async ({ page }) => {
+	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/components/Menu");
+	const trigger = page.locator('[data-slot="menu-trigger"]').first();
+	await trigger.press("Enter");
+	const content = page.locator('[data-slot="menu-content"][data-open]').first();
+	await expect
+		.poll(async () => {
+			const anchor = await trigger.boundingBox();
+			const popup = await content.boundingBox();
+			return anchor && popup ? Math.abs(anchor.x + anchor.width - popup.x - popup.width) : Infinity;
+		})
+		.toBeLessThanOrEqual(1);
 });

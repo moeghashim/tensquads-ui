@@ -155,7 +155,7 @@ for (const name of registryOrder) {
 }
 
 test("component code examples copy and show confirmation", async ({ page }) => {
-	await openPreview(page, { locale: "ar", direction: "rtl", theme: "dark" }, "/components/Dialog");
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/Dialog");
 	await page.evaluate(() => {
 		Object.defineProperty(navigator, "clipboard", {
 			configurable: true,
@@ -164,10 +164,10 @@ test("component code examples copy and show confirmation", async ({ page }) => {
 	});
 	const code = page.locator(".dialog-preview__item .copyable-code").first();
 	const content = await code.locator("pre code").textContent();
-	const button = code.getByRole("button", { name: "نسخ" });
+	const button = code.getByRole("button");
 	await button.click();
-	await expect(button).toHaveAccessibleName("تم النسخ");
-	await expect(code.getByRole("status")).toHaveText("تم النسخ");
+	await expect(button).toHaveAccessibleName("Copied");
+	await expect(code.getByRole("status")).toHaveText("Copied");
 	expect(await page.evaluate(() => sessionStorage.getItem("copied-code"))).toBe(content);
 });
 

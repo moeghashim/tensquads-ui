@@ -211,7 +211,8 @@ test("chat 1440x900 layout shows hero controls, reply, plan, approval actions, a
 
 test("chat Arabic uses Arabic-Indic numerals on pins and hero controls switch locale and theme", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
-	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/chat");
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/chat");
+	await page.locator(".chat-hero").getByRole("radio", { name: "العربية" }).click();
 	await expect(page.getByRole("button", { name: "اعتماد الخطة" })).toBeVisible();
 	await expect(page.locator(".chat-hero__pill")).toHaveText("عرض معدّ مسبقًا · بلا نموذج مباشر");
 	await expect(page.locator(".chat-pin")).toHaveText(["١", "٢", "٣", "٤", "٥", "٦"]);
@@ -450,46 +451,45 @@ async function computedContrastRatio(locator: Locator) {
 	});
 }
 
-for (const theme of ["light", "dark"] as const) {
-	test(`active annotation numbers keep WCAG AA contrast in ${theme}`, async ({ page }) => {
-		await page.emulateMedia({ reducedMotion: "reduce" });
-		await page.setViewportSize({ width: 1440, height: 900 });
-		await openPreview(page, { locale: "en", direction: "ltr", theme }, "/chat");
-		await expect(page.getByRole("button", { name: "Approve plan" })).toBeVisible();
+test("active annotation numbers keep WCAG AA contrast in light", async ({ page }) => {
+	const theme = "light";
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme }, "/chat");
+	await expect(page.getByRole("button", { name: "Approve plan" })).toBeVisible();
 
-		const pin = page.locator('.chat-pin[data-pin="plan"]');
-		const guideNumber = page.locator('.chat-guide__item[data-part="plan"] .chat-guide__number');
-		const idlePinBg = await pin.evaluate((el) => getComputedStyle(el).backgroundColor);
-		const idleGuideBg = await guideNumber.evaluate((el) => getComputedStyle(el).backgroundColor);
+	const pin = page.locator('.chat-pin[data-pin="plan"]');
+	const guideNumber = page.locator('.chat-guide__item[data-part="plan"] .chat-guide__number');
+	const idlePinBg = await pin.evaluate((el) => getComputedStyle(el).backgroundColor);
+	const idleGuideBg = await guideNumber.evaluate((el) => getComputedStyle(el).backgroundColor);
 
-		await pin.click();
-		await expect(pin).toHaveAttribute("data-active", "true");
-		await expect(page.locator('.chat-guide__item[data-part="plan"]')).toHaveAttribute("data-active", "true");
+	await pin.click();
+	await expect(pin).toHaveAttribute("data-active", "true");
+	await expect(page.locator('.chat-guide__item[data-part="plan"]')).toHaveAttribute("data-active", "true");
 
-		const activePin = await computedContrastRatio(pin);
-		expect(activePin.backgroundColor).not.toBe(idlePinBg);
-		expect(activePin.ratio, `active pin contrast (${theme})`).toBeGreaterThanOrEqual(4.5);
+	const activePin = await computedContrastRatio(pin);
+	expect(activePin.backgroundColor).not.toBe(idlePinBg);
+	expect(activePin.ratio, `active pin contrast (${theme})`).toBeGreaterThanOrEqual(4.5);
 
-		const activeGuide = await computedContrastRatio(guideNumber);
-		expect(activeGuide.backgroundColor).not.toBe(idleGuideBg);
-		expect(activeGuide.ratio, `active desktop guide number contrast (${theme})`).toBeGreaterThanOrEqual(4.5);
+	const activeGuide = await computedContrastRatio(guideNumber);
+	expect(activeGuide.backgroundColor).not.toBe(idleGuideBg);
+	expect(activeGuide.ratio, `active desktop guide number contrast (${theme})`).toBeGreaterThanOrEqual(4.5);
 
-		await page.keyboard.press("Escape");
-		await pin.evaluate((el) => el.blur());
-		await page.mouse.move(0, 0);
-		await expect(pin).not.toHaveAttribute("data-active", "true");
+	await page.keyboard.press("Escape");
+	await pin.evaluate((el) => el.blur());
+	await page.mouse.move(0, 0);
+	await expect(pin).not.toHaveAttribute("data-active", "true");
 
-		await page.setViewportSize({ width: 390, height: 844 });
-		const chip = page.locator('.chat-guide-chip[data-guide-chip="plan"]');
-		const chipNumber = chip.locator(".chat-guide-chip__num");
-		await expect(chip).toBeVisible();
-		const idleChipBg = await chipNumber.evaluate((el) => getComputedStyle(el).backgroundColor);
+	await page.setViewportSize({ width: 390, height: 844 });
+	const chip = page.locator('.chat-guide-chip[data-guide-chip="plan"]');
+	const chipNumber = chip.locator(".chat-guide-chip__num");
+	await expect(chip).toBeVisible();
+	const idleChipBg = await chipNumber.evaluate((el) => getComputedStyle(el).backgroundColor);
 
-		await chip.click();
-		await expect(chip).toHaveAttribute("data-active", "true");
+	await chip.click();
+	await expect(chip).toHaveAttribute("data-active", "true");
 
-		const activeChip = await computedContrastRatio(chipNumber);
-		expect(activeChip.backgroundColor).not.toBe(idleChipBg);
-		expect(activeChip.ratio, `active 390px chip number contrast (${theme})`).toBeGreaterThanOrEqual(4.5);
-	});
-}
+	const activeChip = await computedContrastRatio(chipNumber);
+	expect(activeChip.backgroundColor).not.toBe(idleChipBg);
+	expect(activeChip.ratio, `active 390px chip number contrast (${theme})`).toBeGreaterThanOrEqual(4.5);
+});

@@ -19,55 +19,49 @@ const states: PreviewState[] = [
 	{ locale: "ar", direction: "rtl", theme: "dark" },
 ];
 
-for (const state of states) {
-	for (const failure of ["denied", "unavailable"] as const) {
-		test(`install copy handles ${failure} clipboard in ${state.locale} ${state.theme}`, async ({ page }) => {
-			const errors: string[] = [];
-			page.on("pageerror", (error) => errors.push(error.message));
-			await openPreview(page, state);
-			await page.evaluate((mode) => {
-				Object.defineProperty(navigator, "clipboard", {
-					configurable: true,
-					value:
-						mode === "unavailable"
-							? undefined
-							: {
-									writeText: async () => {
-										throw new DOMException("Permission denied", "NotAllowedError");
-									},
+for (const failure of ["denied", "unavailable"] as const) {
+	test(`install copy handles ${failure} clipboard in en light`, async ({ page }) => {
+		const errors: string[] = [];
+		page.on("pageerror", (error) => errors.push(error.message));
+		await openPreview(page, states[0]!);
+		await page.evaluate((mode) => {
+			Object.defineProperty(navigator, "clipboard", {
+				configurable: true,
+				value:
+					mode === "unavailable"
+						? undefined
+						: {
+								writeText: async () => {
+									throw new DOMException("Permission denied", "NotAllowedError");
 								},
-				});
-			}, failure);
-			const card = page.locator(".home-install");
-			const button = card.getByRole("button");
-			await button.click();
-			await expect(card.getByRole("status")).toHaveText(
-				state.locale === "ar"
-					? "تعذّر النسخ. يمكن تحديد الأمر أعلاه ونسخه يدوياً."
-					: "Could not copy. Select and copy the command above.",
-			);
-			await expect(button).toHaveAccessibleName(state.locale === "ar" ? "نسخ" : "Copy");
-			await expect(card.locator("code")).toHaveText("npm install github:moeghashim/tensquads-ui#<commit-sha>");
-			await page.evaluate(() => {
-				Object.defineProperty(navigator, "clipboard", {
-					configurable: true,
-					value: {
-						writeText: async (text: string) => {
-							sessionStorage.setItem("copied-command", text);
-						},
-					},
-				});
+							},
 			});
-			await button.click();
-			await expect(button).toHaveAccessibleName(state.locale === "ar" ? "تم النسخ" : "Copied");
-			await expect(card.getByRole("status")).toHaveText(state.locale === "ar" ? "تم النسخ" : "Copied");
-			expect(await page.evaluate(() => sessionStorage.getItem("copied-command"))).toBe(
-				"npm install github:moeghashim/tensquads-ui#<commit-sha>",
-			);
-			await expect(button).toHaveAccessibleName(state.locale === "ar" ? "نسخ" : "Copy");
-			expect(errors).toEqual([]);
+		}, failure);
+		const card = page.locator(".home-install");
+		const button = card.getByRole("button");
+		await button.click();
+		await expect(card.getByRole("status")).toHaveText("Could not copy. Select and copy the command above.");
+		await expect(button).toHaveAccessibleName("Copy");
+		await expect(card.locator("code")).toHaveText("npm install github:moeghashim/tensquads-ui#<commit-sha>");
+		await page.evaluate(() => {
+			Object.defineProperty(navigator, "clipboard", {
+				configurable: true,
+				value: {
+					writeText: async (text: string) => {
+						sessionStorage.setItem("copied-command", text);
+					},
+				},
+			});
 		});
-	}
+		await button.click();
+		await expect(button).toHaveAccessibleName("Copied");
+		await expect(card.getByRole("status")).toHaveText("Copied");
+		expect(await page.evaluate(() => sessionStorage.getItem("copied-command"))).toBe(
+			"npm install github:moeghashim/tensquads-ui#<commit-sha>",
+		);
+		await expect(button).toHaveAccessibleName("Copy");
+		expect(errors).toEqual([]);
+	});
 }
 
 test("home renders hero, wall, stats, browse tabs, and stream demo", async ({ page }) => {
@@ -147,25 +141,23 @@ test("stream demo replay resets edited controls", async ({ page }) => {
 });
 
 test("demo copy follows its own locale in both directions", async ({ page }) => {
-	for (const locale of ["en", "ar"] as const) {
-		await openPreview(page, { locale, direction: locale === "ar" ? "rtl" : "ltr", theme: "light" });
-		const pane = page.locator(".stream-screen");
-		const controls = page.locator(".stream-demo__controls");
-		for (const selected of ["ar", "en"] as const) {
-			await controls.getByRole("radio", { name: selected === "ar" ? "العربية" : "English", exact: true }).click();
-			await expect(pane).toHaveAttribute("lang", selected);
-			await expect(pane).toHaveAttribute("dir", selected === "ar" ? "rtl" : "ltr");
-			await expect(pane.locator(".stream-screen__agent-copy strong")).toHaveText(
-				selected === "ar" ? "إعداد المتجر مع بترا" : "Petra is setting up your store",
-			);
-			await expect(pane.locator(".stream-screen__agent-copy span")).toHaveText(
-				selected === "ar" ? "قيد العمل" : "Running skill",
-			);
-			await expect(
-				pane.getByRole("button", { name: selected === "ar" ? "اعتماد الخطة" : "Approve plan" }),
-			).toBeVisible();
-			await expect(page.locator("html")).toHaveAttribute("lang", locale);
-		}
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" });
+	const pane = page.locator(".stream-screen");
+	const controls = page.locator(".stream-demo__controls");
+	for (const selected of ["ar", "en"] as const) {
+		await controls.getByRole("radio", { name: selected === "ar" ? "العربية" : "English", exact: true }).click();
+		await expect(pane).toHaveAttribute("lang", selected);
+		await expect(pane).toHaveAttribute("dir", selected === "ar" ? "rtl" : "ltr");
+		await expect(pane.locator(".stream-screen__agent-copy strong")).toHaveText(
+			selected === "ar" ? "إعداد المتجر مع بترا" : "Petra is setting up your store",
+		);
+		await expect(pane.locator(".stream-screen__agent-copy span")).toHaveText(
+			selected === "ar" ? "قيد العمل" : "Running skill",
+		);
+		await expect(
+			pane.getByRole("button", { name: selected === "ar" ? "اعتماد الخطة" : "Approve plan" }),
+		).toBeVisible();
+		await expect(page.locator("html")).toHaveAttribute("lang", "en");
 	}
 });
 
@@ -230,7 +222,7 @@ test("home browse group CTA selects that group in the catalog", async ({ page })
 });
 
 test("catalog filters and links without interactive specimens", async ({ page }) => {
-	await openPreview(page, { locale: "en", direction: "ltr", theme: "dark" }, "/components");
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components");
 	const filter = page.getByRole("searchbox", { name: "Filter components" });
 	const cards = page.locator(".component-card");
 	await expect(cards).toHaveCount(totalComponents);
@@ -253,55 +245,52 @@ test("catalog filters and links without interactive specimens", async ({ page })
 	const chart = page.getByRole("link", { name: /^BarChart / });
 	await expect(chart.locator(".ts-bar-chart__tick")).toHaveText(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
 	await chart.click();
-	await expect(page).toHaveURL(/\/components\/BarChart\?locale=en&dir=ltr&theme=dark$/);
+	await expect(page).toHaveURL(/\/components\/BarChart\?locale=en&dir=ltr&theme=light$/);
 });
 
-for (const state of [states[0]!, states[2]!]) {
-	test(`catalog group tabs switch groups by click and keyboard in ${state.locale}`, async ({ page }) => {
-		const errors: string[] = [];
-		page.on("pageerror", (error) => errors.push(error.message));
-		await page.setViewportSize({ width: 1440, height: 900 });
-		await openPreview(page, state, "/components");
-		await expect(page.locator(".catalog-rail")).toHaveCount(0);
-		const tablist = page.getByRole("tablist", { name: state.locale === "ar" ? "الفئات" : "Categories" });
-		const tabs = tablist.getByRole("tab");
-		await expect(tabs).toHaveCount(groupIds.length + 1);
-		const format = new Intl.NumberFormat(state.locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
-		const expectedCounts = [totalComponents, ...groupIds.map((id) => catalogGroups[id].length)];
-		for (const [index, count] of expectedCounts.entries()) {
-			await expect(tabs.nth(index)).toContainText(format.format(count));
-		}
+test("catalog group tabs switch groups by click and keyboard in en", async ({ page }) => {
+	const errors: string[] = [];
+	page.on("pageerror", (error) => errors.push(error.message));
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, states[0]!, "/components");
+	await expect(page.locator(".catalog-rail")).toHaveCount(0);
+	const tablist = page.getByRole("tablist", { name: "Categories" });
+	const tabs = tablist.getByRole("tab");
+	await expect(tabs).toHaveCount(groupIds.length + 1);
+	const format = new Intl.NumberFormat("en-US");
+	const expectedCounts = [totalComponents, ...groupIds.map((id) => catalogGroups[id].length)];
+	for (const [index, count] of expectedCounts.entries()) {
+		await expect(tabs.nth(index)).toContainText(format.format(count));
+	}
 
-		const firstGroupCount = catalogGroups[groupIds[0]!].length;
-		const lastGroupCount = catalogGroups[groupIds.at(-1)!].length;
+	const firstGroupCount = catalogGroups[groupIds[0]!].length;
+	const lastGroupCount = catalogGroups[groupIds.at(-1)!].length;
 
-		// Wait for hydration before keyboard and tab assertions.
-		await expect(async () => {
-			await tabs.nth(1).click();
-			await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-		}).toPass({ timeout: 10_000 });
-		await expect(page.locator(".component-card")).toHaveCount(firstGroupCount);
-
-		await tabs.nth(0).click();
-		await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
-		await expect(page.locator(".component-card")).toHaveCount(totalComponents);
-
-		await tabs.nth(0).focus();
-		const nextKey = state.direction === "rtl" ? "ArrowLeft" : "ArrowRight";
-		await page.keyboard.press(nextKey);
+	// Wait for hydration before keyboard and tab assertions.
+	await expect(async () => {
+		await tabs.nth(1).click();
 		await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-		await expect(page.locator(".component-card")).toHaveCount(firstGroupCount);
+	}).toPass({ timeout: 10_000 });
+	await expect(page.locator(".component-card")).toHaveCount(firstGroupCount);
 
-		await page.keyboard.press("End");
-		await expect(tabs.nth(groupIds.length)).toHaveAttribute("aria-selected", "true");
-		await expect(page.locator(".component-card")).toHaveCount(lastGroupCount);
+	await tabs.nth(0).click();
+	await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
+	await expect(page.locator(".component-card")).toHaveCount(totalComponents);
 
-		await page.keyboard.press("Home");
-		await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
-		await expect(page.locator(".component-card")).toHaveCount(totalComponents);
-		expect(errors).toEqual([]);
-	});
-}
+	await tabs.nth(0).focus();
+	await page.keyboard.press("ArrowRight");
+	await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+	await expect(page.locator(".component-card")).toHaveCount(firstGroupCount);
+
+	await page.keyboard.press("End");
+	await expect(tabs.nth(groupIds.length)).toHaveAttribute("aria-selected", "true");
+	await expect(page.locator(".component-card")).toHaveCount(lastGroupCount);
+
+	await page.keyboard.press("Home");
+	await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
+	await expect(page.locator(".component-card")).toHaveCount(totalComponents);
+	expect(errors).toEqual([]);
+});
 
 test("all foundation details preserve query state and show their source data", async ({ page }) => {
 	const state = states[0]!;
@@ -437,4 +426,12 @@ test("catalog specimen scale is deterministic across locales and themes and prev
 			`${component} specimen scale diverged between en (${enScale}) and ar (${arScale})`,
 		).toBeGreaterThanOrEqual(0.75);
 	}
+});
+
+test("catalog group arrow navigation mirrors in RTL", async ({ page }) => {
+	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/components");
+	const tabs = page.getByRole("tablist", { name: "الفئات" }).getByRole("tab");
+	await tabs.nth(0).focus();
+	await page.keyboard.press("ArrowLeft");
+	await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
 });

@@ -60,41 +60,37 @@ test("HoverCard opens on hover/focus, passes axe, and avoids overflow", async ({
 	}
 });
 
-for (const state of [enLight, arLight]) {
-	test(`Drawer opens inline-end on desktop, mirrors in RTL, and becomes a bottom sheet on phones in ${state.locale}`, async ({
-		page,
-	}) => {
-		await openPreview(page, state, "/components/Drawer");
-		const ar = state.locale === "ar";
-		const trigger = page.getByRole("button", { name: ar ? "عرض تفاصيل الطلب" : "View order details", exact: true });
-		const fixtureTrigger = page
-			.getByRole("region", { name: ar ? "عينة OpenUI" : "OpenUI fixture" })
-			.getByRole("button", { name: ar ? "تفاصيل الطلب" : "Order details" });
-		await expect(trigger).toBeVisible();
-		await expect(fixtureTrigger).toBeVisible();
-		for (const width of [1440, 390]) {
-			await page.setViewportSize({ width, height: 900 });
-			await trigger.click();
-			const drawer = page.getByRole("dialog", { name: ar ? "الطلب #1044" : "Order #1044" });
-			await expect(drawer).toBeVisible();
-			if (width === 1440) {
-				await expect(drawer).toHaveAttribute("data-side", ar ? "left" : "right");
-			} else {
-				await expect(drawer).toHaveAttribute("data-side", "bottom");
-			}
-			const axe = await new AxeBuilder({ page }).analyze();
-			expect(axe.violations).toEqual([]);
-			const dimensions = await page.evaluate(() => ({
-				viewport: document.documentElement.clientWidth,
-				content: document.documentElement.scrollWidth,
-			}));
-			expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
-			await page.keyboard.press("Escape");
-			await expect(drawer).toHaveCount(0);
-			await expect(trigger).toBeFocused();
+test("Drawer opens inline-end on desktop and as a bottom sheet on phones", async ({ page }) => {
+	await openPreview(page, enLight, "/components/Drawer");
+
+	const trigger = page.getByRole("button", { name: "View order details", exact: true });
+	const fixtureTrigger = page
+		.getByRole("region", { name: "OpenUI fixture" })
+		.getByRole("button", { name: "Order details" });
+	await expect(trigger).toBeVisible();
+	await expect(fixtureTrigger).toBeVisible();
+	for (const width of [1440, 390]) {
+		await page.setViewportSize({ width, height: 900 });
+		await trigger.click();
+		const drawer = page.getByRole("dialog", { name: "Order #1044" });
+		await expect(drawer).toBeVisible();
+		if (width === 1440) {
+			await expect(drawer).toHaveAttribute("data-side", "right");
+		} else {
+			await expect(drawer).toHaveAttribute("data-side", "bottom");
 		}
-	});
-}
+		const axe = await new AxeBuilder({ page }).analyze();
+		expect(axe.violations).toEqual([]);
+		const dimensions = await page.evaluate(() => ({
+			viewport: document.documentElement.clientWidth,
+			content: document.documentElement.scrollWidth,
+		}));
+		expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+		await page.keyboard.press("Escape");
+		await expect(drawer).toHaveCount(0);
+		await expect(trigger).toBeFocused();
+	}
+});
 
 test("AlertDialog focuses safe action, carries data-agent-confirm, and passes axe", async ({ page }) => {
 	await openPreview(page, enLight, "/components/AlertDialog");
@@ -172,4 +168,11 @@ test("Drawer traps Tab inside and returns focus on Escape", async ({ page }) => 
 	await page.keyboard.press("Escape");
 	await expect(drawer).toHaveCount(0);
 	await expect(trigger).toBeFocused();
+});
+
+test("Drawer opens on the left in RTL", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, arLight, "/components/Drawer");
+	await page.getByRole("button", { name: "عرض تفاصيل الطلب", exact: true }).click();
+	await expect(page.getByRole("dialog", { name: "الطلب #1044" })).toHaveAttribute("data-side", "left");
 });

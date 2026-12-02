@@ -23,20 +23,18 @@ test("Switch previews on, off, disabled, keyboard and focus states", async ({ pa
 	await expect(notificationsOff).toHaveAttribute("aria-checked", "true");
 });
 
-test("SegmentedControl follows UI SDK arrow navigation in LTR and RTL", async ({ page }) => {
-	for (const state of [enLight, arLight]) {
-		await openPreview(page, state, "/components/SegmentedControl");
-		const section = page.getByRole("region", { name: state.locale === "ar" ? "أوضاع العرض" : "View modes" });
-		const group = section.getByRole("radiogroup", { name: state.locale === "ar" ? "طريقة العرض" : "View" });
-		const grid = group.getByRole("radio", { name: state.locale === "ar" ? "شبكة" : "Grid" });
-		const list = group.getByRole("radio", { name: state.locale === "ar" ? "قائمة" : "List" });
-		await expect(grid).toHaveAttribute("aria-checked", "true");
-		await expect(list).toHaveAttribute("aria-checked", "false");
-		await grid.focus();
-		await page.keyboard.press(state.direction === "ltr" ? "ArrowLeft" : "ArrowRight");
-		await expect(list).toHaveAttribute("aria-checked", "true");
-		await expect(group).toBeVisible();
-	}
+test("SegmentedControl follows UI SDK arrow navigation in LTR", async ({ page }) => {
+	await openPreview(page, enLight, "/components/SegmentedControl");
+	const section = page.getByRole("region", { name: "View modes" });
+	const group = section.getByRole("radiogroup", { name: "View" });
+	const grid = group.getByRole("radio", { name: "Grid" });
+	const list = group.getByRole("radio", { name: "List" });
+	await expect(grid).toHaveAttribute("aria-checked", "true");
+	await expect(list).toHaveAttribute("aria-checked", "false");
+	await grid.focus();
+	await page.keyboard.press("ArrowLeft");
+	await expect(list).toHaveAttribute("aria-checked", "true");
+	await expect(group).toBeVisible();
 });
 
 test("SegmentedControl Space selects and Enter submits its form", async ({ page }) => {
@@ -63,4 +61,12 @@ test("SegmentedControl Space selects and Enter submits its form", async ({ page 
 	await page.keyboard.press("Enter");
 	await expect(group.locator("..")).toHaveAttribute("data-submissions", "1");
 	await expect(list).toHaveAttribute("aria-checked", "true");
+});
+
+test("SegmentedControl arrow navigation mirrors in RTL", async ({ page }) => {
+	await openPreview(page, arLight, "/components/SegmentedControl");
+	const group = page.getByRole("region", { name: "أوضاع العرض" }).getByRole("radiogroup", { name: "طريقة العرض" });
+	await group.getByRole("radio", { name: "شبكة" }).focus();
+	await page.keyboard.press("ArrowRight");
+	await expect(group.getByRole("radio", { name: "قائمة" })).toBeChecked();
 });

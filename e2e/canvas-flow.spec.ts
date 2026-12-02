@@ -5,65 +5,55 @@ import { expectAccessible, expectNoHorizontalScroll, openPreview, type PreviewSt
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
 const arLight: PreviewState = { locale: "ar", direction: "rtl", theme: "light" };
 
-for (const state of [enLight, arLight]) {
-	const ar = state.locale === "ar";
+test("Canvas flow highlights path and stops dots when paused", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await openPreview(page, enLight, "/nodes");
 
-	test(`Canvas flow highlights path, stops dots when paused, and mirrors in ${state.locale}`, async ({ page }) => {
-		await page.setViewportSize({ width: 1440, height: 900 });
-		await page.emulateMedia({ reducedMotion: "no-preference" });
-		await openPreview(page, state, "/nodes");
+	const canvas = page.locator('[data-slot="workflow-canvas"]');
+	await expect(canvas).toHaveAttribute("dir", "ltr");
 
-		const canvas = page.locator('[data-slot="workflow-canvas"]');
-		await expect(canvas).toHaveAttribute("dir", state.direction);
-		if (ar) {
-			await expect(canvas.locator("svg > g")).toHaveAttribute("transform", "scale(-1 1)");
-		}
+	// Initial selection is refund: its upstream and downstream path is highlighted.
+	for (const id of ["start", "classify", "refund", "end"]) {
+		await expect(canvas.locator(`[data-node-id="${id}"]`)).toHaveAttribute("data-path", "true");
+	}
+	await expect(canvas.locator('[data-node-id="faq"]')).toHaveAttribute("data-dim", "true");
 
-		// Initial selection is refund: its upstream and downstream path is highlighted.
-		for (const id of ["start", "classify", "refund", "end"]) {
-			await expect(canvas.locator(`[data-node-id="${id}"]`)).toHaveAttribute("data-path", "true");
-		}
-		await expect(canvas.locator('[data-node-id="faq"]')).toHaveAttribute("data-dim", "true");
+	// Needs you node is undimmed and announces Needs you in its option name.
+	const approval = canvas.locator('[data-node-id="approval"]');
+	await expect(approval).toHaveAttribute("data-state", "needs-you");
+	await expect(approval).not.toHaveAttribute("data-dim", "true");
+	await expect(canvas.getByRole("option", { name: /Needs you/ })).toHaveAttribute("data-node-id", "approval");
 
-		// Needs you node is undimmed and announces Needs you in its option name.
-		const approval = canvas.locator('[data-node-id="approval"]');
-		await expect(approval).toHaveAttribute("data-state", "needs-you");
-		await expect(approval).not.toHaveAttribute("data-dim", "true");
-		await expect(canvas.getByRole("option", { name: ar ? /بانتظارك/ : /Needs you/ })).toHaveAttribute(
-			"data-node-id",
-			"approval",
-		);
+	// Keyboard selection switches the highlighted path.
+	const faq = canvas.locator('[data-node-id="faq"]');
+	await faq.focus();
+	await page.keyboard.press("Enter");
+	await expect(faq).toHaveAttribute("aria-selected", "true");
+	await expect(faq).toHaveAttribute("data-path", "true");
+	await expect(canvas.locator('[data-node-id="refund"]')).toHaveAttribute("data-dim", "true");
+	await expect(canvas.locator('[data-edge-id="classify-faq"]')).toHaveAttribute("data-path", "true");
+	await expect(canvas.locator('[data-edge-id="classify-refund"]')).toHaveAttribute("data-dim", "true");
 
-		// Keyboard selection switches the highlighted path.
-		const faq = canvas.locator('[data-node-id="faq"]');
-		await faq.focus();
-		await page.keyboard.press("Enter");
-		await expect(faq).toHaveAttribute("aria-selected", "true");
-		await expect(faq).toHaveAttribute("data-path", "true");
-		await expect(canvas.locator('[data-node-id="refund"]')).toHaveAttribute("data-dim", "true");
-		await expect(canvas.locator('[data-edge-id="classify-faq"]')).toHaveAttribute("data-path", "true");
-		await expect(canvas.locator('[data-edge-id="classify-refund"]')).toHaveAttribute("data-dim", "true");
+	// Busy edges carry animated travelling dots.
+	const busyDot = canvas.locator('[data-edge-dot="start-classify"]').first();
+	await expect(busyDot).toHaveCount(1);
+	await expect(canvas.locator('[data-edge-dot="start-classify"]')).toHaveCount(2);
+	await expect.poll(() => busyDot.evaluate((el) => getComputedStyle(el).animationName)).toBe("ts-canvas-flow");
 
-		// Busy edges carry animated travelling dots.
-		const busyDot = canvas.locator('[data-edge-dot="start-classify"]').first();
-		await expect(busyDot).toHaveCount(1);
-		await expect(canvas.locator('[data-edge-dot="start-classify"]')).toHaveCount(2);
-		await expect.poll(() => busyDot.evaluate((el) => getComputedStyle(el).animationName)).toBe("ts-canvas-flow");
+	// Pausing stops dots and switches edges to paused state.
+	const pauseButton = page.getByRole("button", { name: "Pause", exact: true });
+	await pauseButton.click();
+	await expect(canvas).toHaveAttribute("data-paused", "true");
+	await expect(page.getByText("Paused", { exact: true })).toBeVisible();
+	await expect.poll(() => busyDot.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
 
-		// Pausing stops dots and switches edges to paused state.
-		const pauseButton = page.getByRole("button", { name: ar ? "إيقاف مؤقت" : "Pause", exact: true });
-		await pauseButton.click();
-		await expect(canvas).toHaveAttribute("data-paused", "true");
-		await expect(page.getByText(ar ? "متوقف مؤقتًا" : "Paused", { exact: true })).toBeVisible();
-		await expect.poll(() => busyDot.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
-
-		// Resuming restarts dots.
-		const resumeButton = page.getByRole("button", { name: ar ? "استئناف" : "Resume", exact: true });
-		await resumeButton.click();
-		await expect(canvas).not.toHaveAttribute("data-paused", "true");
-		await expect.poll(() => busyDot.evaluate((el) => getComputedStyle(el).animationName)).toBe("ts-canvas-flow");
-	});
-}
+	// Resuming restarts dots.
+	const resumeButton = page.getByRole("button", { name: "Resume", exact: true });
+	await resumeButton.click();
+	await expect(canvas).not.toHaveAttribute("data-paused", "true");
+	await expect.poll(() => busyDot.evaluate((el) => getComputedStyle(el).animationName)).toBe("ts-canvas-flow");
+});
 
 test("Canvas flow stops travelling dots under reduced motion", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
@@ -280,4 +270,9 @@ test("Nodes builder guide shows phone copy at 390px and desktop copy at 1440px",
 	await expect(guide).toContainText("Drag a step from the palette, or press it");
 	await expect(guide).toContainText("Drag from the dot on a step’s edge to the next step");
 	await expect(guide).toContainText("Drag a step, or nudge it with the keyboard");
+});
+
+test("Canvas flow mirrors its graph in RTL", async ({ page }) => {
+	await openPreview(page, arLight, "/nodes");
+	await expect(page.locator('[data-slot="workflow-canvas"] svg > g')).toHaveAttribute("transform", "scale(-1 1)");
 });
