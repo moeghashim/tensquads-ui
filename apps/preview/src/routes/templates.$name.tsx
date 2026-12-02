@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
 import {
 	Button,
 	CopyButton,
@@ -21,6 +22,7 @@ import { ListDetail, type ListDetailProps, type Order } from "../../../../templa
 import { Settings, type SettingsProps, settingsCopy } from "../../../../templates/settings/Settings";
 import { TeamBoard } from "../../../../templates/team-board/TeamBoard";
 import { siteCopy } from "../copy";
+import { markdownPath } from "../markdown-path";
 import { getPreviewState, type Locale } from "../state";
 import {
 	formatComponentCount,
@@ -46,16 +48,26 @@ import "../../../../templates/team-board/team-board.css";
 import "../styles/components-index.css";
 import "../styles/templates.css";
 
-const sources = import.meta.glob<string>("../../../../templates/*/*.{tsx,css,md}", {
+const sources = import.meta.glob<string>("../../../../templates/*/*.{tsx,css}", {
 	query: "?raw",
 	import: "default",
 	eager: true,
 });
 
+const getTemplateMarkdown = createServerFn({ method: "GET" })
+	.inputValidator((input: { name: TemplateName; locale: Locale }) => input)
+	.handler(async ({ data }) => {
+		const { default: files } = await import("virtual:agent-docs");
+		const markdown = files[markdownPath(`/templates/${data.name}`, data.locale)];
+		if (markdown === undefined) throw notFound();
+		return markdown;
+	});
+
 export const Route = createFileRoute("/templates/$name")({
-	loader: ({ params: { name } }) => {
+	loaderDeps: ({ search }) => ({ locale: getPreviewState(search).locale }),
+	loader: async ({ params: { name }, deps }) => {
 		if (!isTemplate(name)) throw notFound();
-		return { name };
+		return { name, markdown: await getTemplateMarkdown({ data: { name, locale: deps.locale } }) };
 	},
 	component: TemplatePage,
 });
@@ -348,7 +360,7 @@ function TemplateCodeCard({
 }
 
 function TemplatePage() {
-	const { name } = Route.useLoaderData();
+	const { name, markdown } = Route.useLoaderData();
 	const search = Route.useSearch();
 	const router = useRouter();
 	const { locale, theme } = getPreviewState(search);
@@ -360,10 +372,8 @@ function TemplatePage() {
 	const file = `${path}/${entry.file}`;
 	const cssFilename = `${name}.css`;
 	const styleFile = `${path}/${cssFilename}`;
-	const readmeFile = `${path}/README.md`;
 	const source = sources[`../../../../${file}`];
 	const styles = sources[`../../../../${styleFile}`];
-	const readme = sources[`../../../../${readmeFile}`] ?? "";
 	if (source === undefined || styles === undefined) throw new Error(`Missing source for template ${name}`);
 
 	const [openGroups, setOpenGroups] = useState<Set<TemplateGroupId>>(() => new Set([entry.group]));
@@ -381,11 +391,22 @@ function TemplatePage() {
 	}, [entry.group]);
 
 	const previewLocale = stageLocale ?? locale;
-	const previewThemeAttr = stageTheme ?? (theme === "system" ? undefined : theme);
-	const previewThemeValue = stageTheme ?? (theme === "dark" ? "dark" : "light");
+	const [systemTheme, setSystemTheme] = useState<"light" | "dark">("light");
+	useEffect(() => {
+		const media = window.matchMedia("(prefers-color-scheme: dark)");
+		const update = () => setSystemTheme(media.matches ? "dark" : "light");
+		update();
+		media.addEventListener("change", update);
+		return () => media.removeEventListener("change", update);
+	}, []);
+	const previewThemeValue = stageTheme ?? (theme === "system" ? systemTheme : theme);
 
 	const href = (target: TemplateName) =>
-		router.buildLocation({ to: "/templates/$name", params: { name: target }, search }).href;
+		router.buildLocation({
+			to: "/templates/$name",
+			params: { name: target },
+			search: { ...search, frame: undefined },
+		}).href;
 	const links = {
 		overview: href(name === "app-shell" ? "app-shell" : "dashboard"),
 		accounts: href("list"),
@@ -395,7 +416,6 @@ function TemplatePage() {
 	const Page = name === "app-shell" || name === "list-detail" || name === "team-board" ? null : pages[name];
 	const clipboard = siteCopy[locale].getStartedPage;
 
-	const markdownCopy = `# ${localized.title}\n\n${localized.description}\n\n${readme.trim()}\n\n## ${entry.file}\n\n\`\`\`tsx\n${source.trim()}\n\`\`\`\n\n## ${cssFilename}\n\n\`\`\`css\n${styles.trim()}\n\`\`\``;
 	const agentPrompt =
 		locale === "ar"
 			? `انسخ قالب ${localized.title} من ${file} و${styleFile} في مستودع tensquads-ui، واستبدل البيانات التجريبية ببيانات تطبيقي مع الحفاظ على رموز --ts-* ودعم RTL.`
@@ -418,6 +438,20 @@ function TemplatePage() {
 		{ id: "layout", label: copy.toc.layout },
 		{ id: "motion", label: copy.toc.motion },
 	];
+
+	if (search.frame === true) {
+		if (name === "list-detail") {
+			return <ListDetailPreview locale={locale} links={{ ...links, orders: href(name) }} />;
+		}
+		if (name === "team-board") {
+			return <TeamBoard locale={locale} links={{ ...links, board: href(name) }} />;
+		}
+		return (
+			<AppShell current={destinations[name]} locale={locale} links={links}>
+				{Page && <Page key={`${name}-${locale}`} locale={locale} />}
+			</AppShell>
+		);
+	}
 
 	return (
 		<div className="design-wrap doc-shell template-preview">
@@ -491,7 +525,7 @@ function TemplatePage() {
 							labels={{ copy: copy.styles, copied: clipboard.copied, failed: copy.copyFailed }}
 						/>
 						<CopyButton
-							value={markdownCopy}
+							value={markdown}
 							variant="outline"
 							size="sm"
 							pill
@@ -582,30 +616,15 @@ function TemplatePage() {
 
 					{stageTab === "preview" && (
 						<div className="stage-canvas--template">
-							<div
+							<iframe
+								title={`${localized.title} — ${copy.tabs.preview}`}
 								className={stageWidth === "phone" ? "stage-frame stage-frame--phone" : "stage-frame"}
-								lang={previewLocale}
-								dir={previewLocale === "ar" ? "rtl" : "ltr"}
-								data-theme={previewThemeAttr}
-							>
-								{name === "list-detail" ? (
-									<ListDetailPreview
-										key={previewLocale}
-										locale={previewLocale}
-										links={{ ...links, orders: href(name) }}
-									/>
-								) : name === "team-board" ? (
-									<TeamBoard
-										key={previewLocale}
-										locale={previewLocale}
-										links={{ ...links, board: href(name) }}
-									/>
-								) : (
-									<AppShell current={destinations[name]} locale={previewLocale} links={links}>
-										{Page && <Page key={`${name}-${previewLocale}`} locale={previewLocale} />}
-									</AppShell>
-								)}
-							</div>
+								src={router.buildLocation({
+									to: "/templates/$name",
+									params: { name },
+									search: { locale: previewLocale, theme: previewThemeValue, frame: true },
+								}).href}
+							/>
 						</div>
 					)}
 

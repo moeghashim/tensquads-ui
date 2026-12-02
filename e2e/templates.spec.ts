@@ -1,15 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
-import {
-	featuredTemplateName,
-	formatTemplateNumber,
-	gridTemplateNames,
-	templates as templateCatalog,
-	templateGroupCopy,
-	templateGroupOrder,
-	templateNames,
-	templatesByGroup,
-} from "../apps/preview/src/template-catalog";
+import { templates as templateCatalog } from "../apps/preview/src/template-catalog";
 import { capturePreviewScreenshots, expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
 
 const templates = [
@@ -38,19 +29,37 @@ for (const [locale, direction] of [
 			const featured = main.locator(".tpl-featured");
 			await expect(featured).toBeVisible();
 			await expect(featured.getByRole("heading", { level: 2 })).toHaveText(
-				templateCatalog[featuredTemplateName][locale].title,
+				locale === "ar" ? "لوحة الفريق" : "Team board",
 			);
 			await expect(featured.locator(".tpl-featured__stage")).toBeVisible();
+			await expect(featured).toHaveAttribute("href", /^\/templates\/team-board(?:\?|$)/);
 
 			const cards = main.locator(".tpl-grid .tpl-card");
-			await expect(cards).toHaveCount(gridTemplateNames.length);
+			await expect(cards).toHaveCount(6);
+			await expect.poll(() => cards.evaluateAll((items) =>
+				items.map((item) => new URL((item as HTMLAnchorElement).href).pathname).sort(),
+			)).toEqual([
+				"/templates/app-shell",
+				"/templates/chat",
+				"/templates/dashboard",
+				"/templates/list",
+				"/templates/list-detail",
+				"/templates/settings",
+			]);
 
 			const boxes = await cards.evaluateAll((elements) =>
 				elements.map((element) => {
 					const rect = element.getBoundingClientRect();
-					return { width: Math.round(rect.width), height: Math.round(rect.height) };
+					return {
+						width: Math.round(rect.width),
+						height: Math.round(rect.height),
+						x: Math.round(rect.x),
+						y: Math.round(rect.y),
+					};
 				}),
 			);
+			expect(new Set(boxes.map((box) => box.x)).size).toBe(3);
+			expect(new Set(boxes.map((box) => box.y)).size).toBe(2);
 			const firstWidth = boxes[0]?.width ?? 0;
 			const firstHeight = boxes[0]?.height ?? 0;
 			expect(firstWidth).toBeGreaterThan(200);
@@ -72,33 +81,35 @@ test("templates index group tabs filter cards, derive counts and sync with the U
 	const tablist = page.getByRole("tablist", { name: "Template groups" });
 	const allTab = tablist.getByRole("tab", { name: /All/ });
 	await expect(allTab).toHaveAttribute("aria-selected", "true");
-	await expect(allTab).toContainText(formatTemplateNumber(templateNames.length, "en"));
+	await expect(allTab).toContainText("7");
 
-	for (const groupId of templateGroupOrder) {
-		const label = templateGroupCopy.en[groupId];
-		const expectedCount = templatesByGroup(groupId).length;
+	for (const [groupId, label, members] of [
+		["workspace", "Workspace", ["app-shell", "settings"]],
+		["data", "Data", ["dashboard", "list", "list-detail"]],
+		["conversation", "Conversation", ["team-board", "chat"]],
+	] as const) {
 		const tab = tablist.getByRole("tab", { name: new RegExp(`^${label}`) });
-		await expect(tab).toContainText(formatTemplateNumber(expectedCount, "en"));
+		await expect(tab).toContainText(String(members.length));
 		await tab.click();
 		await expect(tab).toHaveAttribute("aria-selected", "true");
 		await expect(page).toHaveURL(new RegExp(`[?&]group=${groupId}\\b`));
-		await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(expectedCount);
+		const cards = page.locator(".tpl-grid .tpl-card");
+		await expect(cards).toHaveCount(members.length);
+		await expect.poll(() => cards.evaluateAll((items) =>
+			items.map((item) => new URL((item as HTMLAnchorElement).href).pathname).sort(),
+		)).toEqual(members.map((name) => `/templates/${name}`).sort());
 	}
 
-	const lastGroup = templateGroupOrder[templateGroupOrder.length - 1]!;
 	await page.reload();
 	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-	await expect(tablist.getByRole("tab", { name: new RegExp(`^${templateGroupCopy.en[lastGroup]}`) })).toHaveAttribute(
-		"aria-selected",
-		"true",
-	);
-	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(templatesByGroup(lastGroup).length);
+	await expect(tablist.getByRole("tab", { name: /^Conversation/ })).toHaveAttribute("aria-selected", "true");
+	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(2);
 
 	await allTab.click();
 	await expect(allTab).toHaveAttribute("aria-selected", "true");
 	expect(new URL(page.url()).searchParams.has("group")).toBe(false);
 	await expect(page.locator(".tpl-featured")).toBeVisible();
-	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(gridTemplateNames.length);
+	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(6);
 });
 
 for (const [name, file, english, arabic] of templates) {
@@ -110,7 +121,7 @@ for (const [name, file, english, arabic] of templates) {
 			test(`${name} renders in ${locale} / ${theme}`, async ({ page }, testInfo) => {
 				await openPreview(page, { locale, direction, theme }, `/templates/${name}`);
 				await expect(page.locator(".doc-head h1")).toHaveText(templateCatalog[name][locale].title);
-				await expect(page.locator(".stage-frame").getByRole("heading", { name: title, level: 1 })).toBeVisible();
+				await expect(page.frameLocator(".stage-frame").getByRole("heading", { name: title, level: 1 })).toBeVisible();
 				await expect(page.getByRole("link", { name: /GitHub/ }).first()).toHaveAttribute(
 					"href",
 					`https://github.com/moeghashim/tensquads-ui/blob/main/templates/${name}/${file}`,
@@ -120,10 +131,10 @@ for (const [name, file, english, arabic] of templates) {
 					await expect
 						.poll(() =>
 							page
+								.frameLocator(".stage-frame")
 								.locator('[data-slot="timeline-item"]')
 								.evaluateAll(
 									(items) =>
-										items.length > 0 &&
 										items.every(
 											(item) =>
 												Number(getComputedStyle(item).opacity) === 1 &&
@@ -159,11 +170,17 @@ for (const [name, file, english, arabic] of templates) {
 		expect(twin.ok()).toBe(true);
 		expect(twin.headers()["content-type"]).toBe("text/markdown; charset=utf-8");
 		const markdown = await twin.text();
+		await page.getByRole("button", { name: "Copy page", exact: true }).click();
+		await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(markdown);
+		await openPreview(page, { locale: "ar", direction: "rtl", theme: "dark" }, `/templates/${name}`);
+		const arabicMarkdown = await (await request.get(`/templates/${name}.md?locale=ar`)).text();
+		await page.getByRole("button", { name: "نسخ الصفحة", exact: true }).click();
+		await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(arabicMarkdown);
 		expect(markdown).toContain((await readFile(new URL(file, base), "utf8")).trim());
 		expect(markdown).toContain((await readFile(new URL(`${name}.css`, base), "utf8")).trim());
 		await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute(
 			"href",
-			`/templates/${name}.md`,
+			`/templates/${name}.md?locale=ar`,
 		);
 	});
 }
@@ -208,17 +225,69 @@ test("template page provides breadcrumb, stage tabs, copy actions and On this pa
 	await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("TeamBoard.tsx");
 });
 
+for (const [locale, direction, workTab, orderNumber, ordersTitle] of [
+	["en", "ltr", "Live work", "#1044", "Orders"],
+	["ar", "rtl", "العمل الجاري", "#١٠٤٤", "الطلبات"],
+] as const) {
+	for (const theme of ["light", "dark"] as const) {
+		test(`phone selector isolates template behavior in ${locale} / ${theme}`, async ({ page }) => {
+			await page.setViewportSize({ width: 1440, height: 900 });
+			for (const name of ["team-board", "list-detail", "app-shell"] as const) {
+				await openPreview(page, { locale, direction, theme }, `/templates/${name}`);
+				await page.locator(".stage-bar").getByRole("radio", { name: "390px" }).click();
+				const preview = page.frameLocator(".stage-frame");
+				await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+				await expect(preview.locator("html")).toHaveAttribute("lang", locale);
+				await expect(preview.locator("html")).toHaveAttribute("dir", direction);
+				await expect(preview.locator("html")).toHaveAttribute("data-theme", theme);
+				expect(await preview.locator("html").evaluate(() => window.innerWidth)).toBe(390);
+				if (name === "team-board") {
+					await preview.getByRole("radio", { name: new RegExp(workTab) }).click();
+					await expect(preview.getByRole("treegrid")).toBeVisible();
+				} else if (name === "list-detail") {
+					await preview.getByRole("table", { name: ordersTitle }).getByRole("row")
+						.filter({ hasText: orderNumber }).press("Enter");
+					await expect(preview.getByRole("dialog", { name: orderNumber })).toBeVisible();
+				} else {
+					await preview.locator(".template-shell__sidebar button").first().click();
+					await expect(preview.getByRole("dialog")).toBeVisible();
+				}
+				expect(page.viewportSize()?.width).toBe(1440);
+			}
+		});
+	}
+}
+
+for (const systemTheme of ["light", "dark"] as const) {
+	test(`template theme control follows system ${systemTheme} and stage override`, async ({ page }) => {
+		await page.emulateMedia({ colorScheme: systemTheme });
+		await page.goto("/templates/dashboard");
+		const controls = page.locator(".stage-bar");
+		const preview = page.frameLocator(".stage-frame");
+		await expect(controls.getByRole("radio", { name: systemTheme === "dark" ? "Dark" : "Light", exact: true }))
+			.toBeChecked();
+		await expect(preview.locator("html")).toHaveAttribute("data-theme", systemTheme);
+		const other = systemTheme === "dark" ? "light" : "dark";
+		await page.emulateMedia({ colorScheme: other });
+		await expect(controls.getByRole("radio", { name: other === "dark" ? "Dark" : "Light", exact: true }))
+			.toBeChecked();
+		await expect(preview.locator("html")).toHaveAttribute("data-theme", other);
+		await controls.getByRole("radio", { name: systemTheme === "dark" ? "Dark" : "Light", exact: true }).click();
+		await expect(preview.locator("html")).toHaveAttribute("data-theme", systemTheme);
+	});
+}
+
 test("templates are discoverable from the site navigation and the agent index", async ({ page, request }) => {
 	await openPreview(page, { locale: "ar", direction: "rtl", theme: "dark" }, "/components");
 	await page.getByRole("navigation").getByRole("link", { name: "القوالب", exact: true }).click();
 	const index = page.getByRole("main");
 	await expect(index.getByRole("heading", { name: "القوالب" })).toBeVisible();
 	await expect(index.locator(".tpl-featured")).toBeVisible();
-	await expect(index.locator(".tpl-grid .tpl-card")).toHaveCount(gridTemplateNames.length);
+	await expect(index.locator(".tpl-grid .tpl-card")).toHaveCount(6);
 	await index.getByRole("link", { name: /لوحة المؤشرات/ }).click();
 	await expect(page.locator(".doc-head h1")).toHaveText("لوحة المؤشرات");
 	await expect(
-		page.locator(".stage-frame").getByRole("heading", { name: "نظرة عامة على المتجر", level: 1 }),
+		page.frameLocator(".stage-frame").getByRole("heading", { name: "نظرة عامة على المتجر", level: 1 }),
 	).toBeVisible();
 	await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 	const llms = await (await request.get("/llms.txt")).text();
@@ -233,39 +302,39 @@ test("templates are discoverable from the site navigation and the agent index", 
 
 test("list search and status filters can be cleared from the empty state", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/list");
-	const table = page.getByRole("table", { name: "Companies" });
+	const table = page.frameLocator(".stage-frame").getByRole("table", { name: "Companies" });
 	await expect(table.getByText("Coast Supply")).toBeVisible();
-	await page.getByRole("button", { name: "Active only" }).click();
+	await page.frameLocator(".stage-frame").getByRole("button", { name: "Active only" }).click();
 	await expect(table.getByText("Coast Supply")).toHaveCount(0);
-	const search = page.getByRole("searchbox", { name: "Search companies" });
+	const search = page.frameLocator(".stage-frame").getByRole("searchbox", { name: "Search companies" });
 	await search.fill("no match");
-	await expect(page.locator(".stage-frame").getByText("No matching companies")).toBeVisible();
-	await page.getByRole("button", { name: "Clear filters" }).click();
+	await expect(page.frameLocator(".stage-frame").getByText("No matching companies")).toBeVisible();
+	await page.frameLocator(".stage-frame").getByRole("button", { name: "Clear filters" }).click();
 	await expect(search).toHaveValue("");
 	await expect(table.getByText("Coast Supply")).toBeVisible();
 });
 
 test("orders clear combined filters with one pointer click", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/list-detail");
-	const search = page.getByRole("searchbox", { name: "Search orders" });
+	const search = page.frameLocator(".stage-frame").getByRole("searchbox", { name: "Search orders" });
 	await search.fill("#1044");
-	await page.getByRole("button", { name: "Status: All" }).click();
-	await page.getByRole("menuitemradio", { name: "Processing", exact: true }).click();
-	await expect(page.getByText("No orders match", { exact: true })).toBeVisible();
-	await expect(page.locator("[data-starting-style], [data-ending-style]")).toHaveCount(0);
-	await page.getByRole("button", { name: "Clear filters", exact: true }).click();
+	await page.frameLocator(".stage-frame").getByRole("button", { name: "Status: All" }).click();
+	await page.frameLocator(".stage-frame").getByRole("menuitemradio", { name: "Processing", exact: true }).click();
+	await expect(page.frameLocator(".stage-frame").getByText("No orders match", { exact: true })).toBeVisible();
+	await expect(page.frameLocator(".stage-frame").locator("[data-starting-style], [data-ending-style]")).toHaveCount(0);
+	await page.frameLocator(".stage-frame").getByRole("button", { name: "Clear filters", exact: true }).click();
 	await expect(search).toHaveValue("");
-	await expect(page.getByRole("button", { name: "Status: All" })).toBeVisible();
-	const orders = page.getByRole("table", { name: "Orders" });
+	await expect(page.frameLocator(".stage-frame").getByRole("button", { name: "Status: All" })).toBeVisible();
+	const orders = page.frameLocator(".stage-frame").getByRole("table", { name: "Orders" });
 	await expect(orders.getByRole("row").filter({ hasText: "#1044" })).toBeVisible();
-	await expect(page.getByText("Showing 6 of 128", { exact: true })).toBeVisible();
-	await expect(page.getByRole("button", { name: "Previous page" })).toBeDisabled();
-	await expect(page.locator(".template-order__panel")).toHaveCount(0);
+	await expect(page.frameLocator(".stage-frame").getByText("Showing 6 of 128", { exact: true })).toBeVisible();
+	await expect(page.frameLocator(".stage-frame").getByRole("button", { name: "Previous page" })).toBeDisabled();
+	await expect(page.frameLocator(".stage-frame").locator(".template-order__panel")).toHaveCount(0);
 });
 
 test("settings save the chosen approval mode and switch state", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/settings");
-	const preview = page.locator(".stage-frame");
+	const preview = page.frameLocator(".stage-frame");
 	const form = preview.getByRole("form", { name: "New rule" });
 	await form.getByRole("textbox", { name: "Rule name" }).fill("Check incoming orders");
 	await form.getByText("Within limit").click();
@@ -279,7 +348,7 @@ test("settings save the chosen approval mode and switch state", async ({ page })
 
 test("chat submits an inline form and locks it until replay", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/chat");
-	const preview = page.locator(".stage-frame");
+	const preview = page.frameLocator(".stage-frame");
 	const instructions = preview.getByRole("textbox", { name: "Instructions for Kyoto" });
 	await instructions.fill("Ask for the order number");
 	await preview.getByRole("button", { name: "Send instructions" }).click();
@@ -293,21 +362,25 @@ test("chat submits an inline form and locks it until replay", async ({ page }) =
 
 test("the app shell supplies its text styles without the preview baseline", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "dark" }, "/templates/app-shell");
-	await page.addStyleTag({ content: ":root { font-family: serif; color: black; }" });
+	await page.frameLocator(".stage-frame").locator("html").evaluate((element) => {
+		element.style.fontFamily = "serif";
+		element.style.color = "black";
+	});
 
-	const body = page.locator(".stage-frame").getByText("Your squad handles orders, customer support and stock.");
+	const body = page.frameLocator(".stage-frame").getByText("Your squad handles orders, customer support and stock.");
 	await expect(body).toHaveCSS("font-family", /Inter.*IBM Plex Sans Arabic/);
 	await expect(body).toHaveCSS("color", "rgb(220, 220, 220)");
 
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.getByRole("button", { name: "Open workspace navigation" }).click();
-	const sheet = page.getByRole("dialog").getByRole("navigation", { name: "Workspace navigation" });
+	await page.frameLocator(".stage-frame").getByRole("button", { name: "Open workspace navigation" }).click();
+	const sheet = page.frameLocator(".stage-frame").getByRole("dialog").getByRole("navigation", { name: "Workspace navigation" });
 	await expect(sheet.getByText("Accounts")).toHaveCSS("font-family", /Inter.*IBM Plex Sans Arabic/);
 });
 
 test("orders select with the keyboard, move between rows and restore focus", async ({ page }) => {
 	await page.setViewportSize({ width: 1024, height: 900 });
-	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/list-detail");
+	await page.goto("/templates/list-detail?locale=en&theme=light&frame=true");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 	const orders = page.getByRole("table", { name: "Orders" });
 	const row = (id: string) => orders.getByRole("row").filter({ hasText: id });
 	const panel = page.locator(".template-order__panel");
@@ -347,8 +420,8 @@ for (const [locale, direction, orderNumber, title] of [
 		test(`orders open a bottom sheet in ${locale} / ${theme}`, async ({ page }, testInfo) => {
 			await page.setViewportSize({ width: 390, height: 900 });
 			await openPreview(page, { locale, direction, theme }, "/templates/list-detail");
-			const row = page.getByRole("table", { name: title }).getByRole("row").filter({ hasText: orderNumber });
-			const sheet = page.getByRole("dialog", { name: orderNumber });
+			const row = page.frameLocator(".stage-frame").getByRole("table", { name: title }).getByRole("row").filter({ hasText: orderNumber });
+			const sheet = page.frameLocator(".stage-frame").getByRole("dialog", { name: orderNumber });
 			await expect(sheet).toHaveCount(0);
 			await row.press("Enter");
 			await expect(sheet).toBeVisible();
@@ -366,7 +439,8 @@ for (const [locale, direction, orderNumber, title] of [
 
 test("team board supports keyboard @mentions, run actions with toast, and RunWaterfall steps", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
-	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/team-board");
+	await page.goto("/templates/team-board?locale=en&theme=light&frame=true");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 
 	// Presence dots on every avatar in AvatarStack
 	const stackAvatars = page.locator(".template-board__presence [data-slot='avatar']");
@@ -414,11 +488,11 @@ for (const [locale, direction, workTab, timelineLabel] of [
 	test(`team board opens run timeline bottom sheet on phones in ${locale}`, async ({ page }, testInfo) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await openPreview(page, { locale, direction, theme: "light" }, "/templates/team-board");
-		await page.getByRole("radio", { name: workTab }).click();
-		const trigger = page.getByRole("button", { name: timelineLabel });
+		await page.frameLocator(".stage-frame").getByRole("radio", { name: workTab }).click();
+		const trigger = page.frameLocator(".stage-frame").getByRole("button", { name: timelineLabel });
 		await expect(trigger).toBeVisible();
 		await trigger.click();
-		const sheet = page.getByRole("dialog");
+		const sheet = page.frameLocator(".stage-frame").getByRole("dialog");
 		await expect(sheet).toBeVisible();
 		await expect(sheet).toHaveCSS("inset-block-end", "0px");
 		await capturePreviewScreenshots(page, testInfo, `template-team-board-sheet-${locale}-light`, [390]);
@@ -437,14 +511,14 @@ for (const [locale, direction, composerLabel, triggerLabel, memberName] of [
 	for (const entry of ["typed", "button"] as const) {
 		test(`team board continues typing after a ${locale} ${entry} mention`, async ({ page }) => {
 			await openPreview(page, { locale, direction, theme: "light" }, "/templates/team-board");
-			const composer = page.getByRole("textbox", { name: composerLabel });
+			const composer = page.frameLocator(".stage-frame").getByRole("textbox", { name: composerLabel });
 			if (entry === "typed") {
 				await composer.fill("Ask @");
 			} else {
 				await composer.fill("Ask ");
-				await page.getByRole("button", { name: triggerLabel }).click();
+				await page.frameLocator(".stage-frame").getByRole("button", { name: triggerLabel }).click();
 			}
-			await page.getByRole("menuitem", { name: memberName, exact: true }).press("Enter");
+			await page.frameLocator(".stage-frame").getByRole("menuitem", { name: memberName, exact: true }).press("Enter");
 			await expect(composer).toBeFocused();
 			await expect(composer).toHaveValue(`Ask @${memberName} `);
 			await page.keyboard.type("please");

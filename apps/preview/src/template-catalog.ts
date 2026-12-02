@@ -19,7 +19,6 @@ export type TemplateDocSection = {
 export type TemplateEntry = {
 	file: string;
 	group: TemplateGroupId;
-	featured?: boolean;
 	highlightComponents: readonly ComponentName[];
 	components: readonly TemplateComponentUsage[];
 	en: {
@@ -53,7 +52,6 @@ export const templates = {
 	"team-board": {
 		file: "TeamBoard.tsx",
 		group: "conversation",
-		featured: true,
 		highlightComponents: ["Chat", "AgentRun", "RunWaterfall", "AvatarStack", "Timeline"],
 		components: [
 			{
@@ -1038,8 +1036,7 @@ export const templates = {
 export type TemplateName = keyof typeof templates;
 export const templateNames = Object.keys(templates) as TemplateName[];
 
-export const featuredTemplateName: TemplateName =
-	templateNames.find((name) => "featured" in templates[name] && templates[name].featured) ?? "team-board";
+export const featuredTemplateName = "team-board" as const;
 
 export const gridTemplateNames: readonly TemplateName[] = templateNames.filter((name) => name !== featuredTemplateName);
 
