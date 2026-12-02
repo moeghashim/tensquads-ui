@@ -440,11 +440,13 @@ test("list search and status filters can be cleared from the empty state", async
 });
 
 test("orders clear combined filters with one pointer click", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/list-detail");
 	const search = page.frameLocator(".stage-frame").getByRole("searchbox", { name: "Search orders" });
 	await search.fill("#1044");
 	await page.frameLocator(".stage-frame").getByRole("button", { name: "Status: All" }).click();
 	await page.frameLocator(".stage-frame").getByRole("menuitemradio", { name: "Processing", exact: true }).click();
+	await page.keyboard.press("Escape");
 	await expect(page.frameLocator(".stage-frame").getByText("No orders match", { exact: true })).toBeVisible();
 	await expect(page.frameLocator(".stage-frame").locator("[data-starting-style], [data-ending-style]")).toHaveCount(0);
 	await page.frameLocator(".stage-frame").getByRole("button", { name: "Clear filters", exact: true }).click();

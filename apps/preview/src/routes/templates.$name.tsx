@@ -55,7 +55,7 @@ const sources = import.meta.glob<string>("../../../../templates/*/*.{tsx,css}", 
 });
 
 const getTemplateMarkdown = createServerFn({ method: "GET" })
-	.inputValidator((input: { name: TemplateName; locale: Locale }) => input)
+	.validator((input: { name: TemplateName; locale: Locale }) => input)
 	.handler(async ({ data }) => {
 		const { default: files } = await import("virtual:agent-docs");
 		const markdown = files[markdownPath(`/templates/${data.name}`, data.locale)];
@@ -361,7 +361,7 @@ function TemplateCodeCard({
 
 function TemplatePage() {
 	const { name, markdown } = Route.useLoaderData();
-	const search = Route.useSearch();
+	const search = Route.useSearch() as Record<string, unknown>;
 	const router = useRouter();
 	const { locale, theme } = getPreviewState(search);
 	const copy = templateCopy[locale];
@@ -465,7 +465,7 @@ function TemplatePage() {
 				/>
 			</aside>
 
-			<main id="main" className="doc-main" tabIndex={-1}>
+			<main id="main" className="doc-main" tabIndex={-1} aria-label={localized.title}>
 				<section className="doc-mobile-bar" aria-label={copy.templatesMenu}>
 					<Dialog open={mobileOpen} onOpenChange={setMobileOpen}>
 						<DialogTrigger render={<Button variant="soft" size="sm" />}>
