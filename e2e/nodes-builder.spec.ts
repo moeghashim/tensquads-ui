@@ -428,29 +428,40 @@ for (const locale of ["en", "ar"] as const) {
 	});
 }
 
-test("⌘K opens the builder palette on builder pages and the site palette elsewhere", async ({ page }) => {
-	await page.setViewportSize({ width: 1440, height: 900 });
-	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes/support");
+for (const route of ["/nodes", "/nodes/support"]) {
+	test(`⌘K opens the builder palette on ${route} and the site palette elsewhere`, async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
 
-	const shortcut = await page.evaluate(() =>
-		/Mac|iPhone|iPad|iPod/.test(navigator.platform) ? "Meta+k" : "Control+k",
-	);
-	await page.keyboard.press(shortcut);
-	const builderDialog = page.getByRole("dialog", { name: "Search workflow" });
-	await expect(builderDialog).toBeVisible();
-	await expect(page.getByRole("dialog", { name: "Search", exact: true })).toHaveCount(0);
-	await expect(builderDialog.getByRole("option", { name: /Add a step/ })).toBeVisible();
-	await expect(builderDialog.getByRole("option", { name: "Components", exact: true })).toBeVisible();
-	await page.keyboard.press("Escape");
-	await expect(builderDialog).toBeHidden();
+		const shortcut = await page.evaluate(() =>
+			/Mac|iPhone|iPad|iPod/.test(navigator.platform) ? "Meta+k" : "Control+k",
+		);
+		const builderDialog = page.getByRole("dialog", { name: "Search workflow" });
+		// The root hydration marker can precede the route's keyboard listener.
+		await page.getByRole("button", { name: "Search ⌘K", exact: true }).click();
+		await expect(builderDialog).toBeVisible();
+		await page.keyboard.press("Escape");
+		await expect(builderDialog).toBeHidden();
+		await page.keyboard.press(shortcut);
+		await expect(builderDialog).toBeVisible();
+		await expect(page.getByRole("dialog", { name: "Search", exact: true })).toHaveCount(0);
+		await expect(builderDialog.getByRole("option", { name: /Add a step/ })).toBeVisible();
+		await expect(builderDialog.getByRole("option", { name: "Components", exact: true })).toBeVisible();
+		await page.keyboard.press("Escape");
+		await expect(builderDialog).toBeHidden();
 
-	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/");
-	await page.keyboard.press(shortcut);
-	const siteDialog = page.getByRole("dialog", { name: "Search", exact: true });
-	await expect(siteDialog).toBeVisible();
-	await expect(page.getByRole("dialog", { name: "Search workflow" })).toHaveCount(0);
-	await page.keyboard.press("Escape");
-});
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/");
+		const siteDialog = page.getByRole("dialog", { name: "Search", exact: true });
+		await page.getByRole("button", { name: "Search ⌘K", exact: true }).click();
+		await expect(siteDialog).toBeVisible();
+		await page.keyboard.press("Escape");
+		await expect(siteDialog).toBeHidden();
+		await page.keyboard.press(shortcut);
+		await expect(siteDialog).toBeVisible();
+		await expect(page.getByRole("dialog", { name: "Search workflow" })).toHaveCount(0);
+		await page.keyboard.press("Escape");
+	});
+}
 
 test("A opens Add a step and is ignored while typing in inputs, textareas, and comboboxes", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
