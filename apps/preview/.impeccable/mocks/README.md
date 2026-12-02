@@ -45,6 +45,6 @@ The `dashboard-colour/` folder contains English light, English dark and Arabic l
 | `site/` | Site redesign: component page, components index and home (D40) | v0.5-site 001 |
 | `site/templates-index-*.html` | Templates index with visual miniatures, featured Team board, states/D36 motion and 390 px phone frame (D45) | v0.8-site-polish 001 |
 | `site/templates-page-*.html` | Template detail page (`templates/team-board`) in the three-column docs layout (D45) | v0.8-site-polish 001 |
-| `dashboard-colour/` | Store dashboard chart colour options: Option A single accent vs Option B categorical. Option A chosen (D43) | v0.5-site chart colour |
+| `dashboard-colour/` | Store dashboard chart colour comparison. See PLAN.md D43 for the approved direction. | v0.8-site-polish 001 |
 
 The comp wins on layout and copy. Component specs under `design/agent-ui/` win on component visuals.
