@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import { createParser } from "@openuidev/lang-core";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createTensquadsLibrary, TensquadsRenderer } from "../../openui/index.js";
 import { type GenerationJob, GenerationQueue } from "./GenerationQueue.js";
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 const sampleJobs: GenerationJob[] = [
 	{
@@ -116,7 +116,7 @@ describe("GenerationQueue", () => {
 		expect(screen.getByText("No generations yet")).toBeTruthy();
 	});
 
-	it("invokes cancel, retry, open and toggles audio playback", () => {
+	it("invokes cancel, retry and open while completed audio stays static", () => {
 		const onCancel = vi.fn();
 		const onRetry = vi.fn();
 		const onOpen = vi.fn();
@@ -140,19 +140,16 @@ describe("GenerationQueue", () => {
 		expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ id: "g1" }));
 
 		const audioTile = screen.getByRole("article", { name: "Product intro voiceover" });
-		const playButton = within(audioTile).getByRole("button", { name: "Play" });
-		expect(playButton.getAttribute("aria-pressed")).toBe("false");
-		fireEvent.click(playButton);
-		const pauseButton = within(audioTile).getByRole("button", { name: "Pause" });
-		expect(pauseButton.getAttribute("aria-pressed")).toBe("true");
-		fireEvent.click(pauseButton);
-		expect(within(audioTile).getByRole("button", { name: "Play" }).getAttribute("aria-pressed")).toBe("false");
+		expect(within(audioTile).queryByRole("button", { name: /Play|Pause/ })).toBeNull();
+		expect(audioTile.querySelector("audio")).toBeNull();
+		expect(audioTile.querySelectorAll(".ts-generation-queue__wave--done i")).toHaveLength(12);
+
 	});
 
-	it("marks an image tile as resolved when transitioning from running to done without changing live region on progress", () => {
+	it.each(["image", "video"] as const)("resolves %s when transitioning from running to done without progress announcements", (type) => {
 		const { rerender } = render(
 			<GenerationQueue
-				jobs={[{ id: "img-1", type: "image", prompt: "Studio kettle", status: "running", progress: 20, eta: 15 }]}
+				jobs={[{ id: "img-1", type, prompt: "Studio kettle", status: "running", progress: 20, eta: 15 }]}
 			/>,
 		);
 
@@ -165,14 +162,70 @@ describe("GenerationQueue", () => {
 
 		rerender(
 			<GenerationQueue
-				jobs={[{ id: "img-1", type: "image", prompt: "Studio kettle", status: "running", progress: 75, eta: 4 }]}
+				jobs={[{ id: "img-1", type, prompt: "Studio kettle", status: "running", progress: 75, eta: 4 }]}
 			/>,
 		);
 		expect(live.textContent).toBe("1 generating, 0 queued, 0 failed");
 
-		rerender(<GenerationQueue jobs={[{ id: "img-1", type: "image", prompt: "Studio kettle", status: "done" }]} />);
+		rerender(<GenerationQueue jobs={[{ id: "img-1", type, prompt: "Studio kettle", status: "done" }]} />);
 		expect(live.textContent).toBe("No active generations");
 		expect(media?.hasAttribute("data-ts-resolved")).toBe(true);
+	});
+
+	it.each(["image", "video", "audio"] as const)("swaps the retry icon when %s returns to queued", (type) => {
+		const failed: GenerationJob = { id: "retry", type, prompt: "Retry media", status: "failed" };
+		const { rerender } = render(<GenerationQueue jobs={[failed]} />);
+		const icon = screen.getByRole("article").querySelector(".ts-motion-swap--icon");
+		expect(icon?.children[0]).not.toHaveAttribute("data-ts-off");
+		expect(icon?.children[1]).toHaveAttribute("data-ts-off");
+		rerender(<GenerationQueue jobs={[{ ...failed, status: "queued" }]} />);
+		expect(icon?.children[0]).toHaveAttribute("data-ts-off");
+		expect(icon?.children[1]).not.toHaveAttribute("data-ts-off");
+	});
+
+	it.each([["ltr", false], ["rtl", false], ["ltr", true], ["rtl", true]] as const)(
+		"reorders both grid axes in %s with reduced motion %s", (dir, reduced) => {
+		vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+			const index = this.tagName === "ARTICLE" ? Array.from(this.parentElement!.children).indexOf(this) : 0;
+			return { x: (index % 2) * (dir === "rtl" ? -100 : 100), y: Math.floor(index / 2) * 80, width: 100, height: 80 } as DOMRect;
+		});
+		const animate = vi.fn((_frames: Keyframe[], _options: KeyframeAnimationOptions) => ({ cancel: vi.fn(), finished: Promise.resolve() }) as unknown as Animation);
+		const view = (jobs: GenerationJob[]) => <div dir={dir} data-ts-motion-reduced={reduced ? "" : undefined}><GenerationQueue jobs={jobs} /></div>;
+		const jobs = sampleJobs.slice(0, 2);
+		const { rerender } = render(view(jobs));
+		for (const tile of screen.getAllByRole("article")) Object.defineProperty(tile, "animate", { value: animate });
+		rerender(view([{ id: "new", type: "audio", prompt: "New clip", status: "queued" }, ...jobs]));
+		expect(screen.getAllByRole("article")[0]).toHaveAccessibleName("New clip");
+		expect(animate).toHaveBeenCalledTimes(2);
+		const delta = dir === "rtl" ? 100 : -100;
+		expect(animate.mock.calls[0]?.[0]).toEqual(reduced ? [{ opacity: 0 }, { opacity: 1 }] : [
+			{ transform: `translate(${delta}px, 0px) scale(1, 1)`, transformOrigin: "0 0" },
+			{ transform: "none", transformOrigin: "0 0" },
+		]);
+		expect(animate.mock.calls[1]?.[0]).toEqual(reduced ? [{ opacity: 0 }, { opacity: 1 }] : [
+			{ transform: `translate(${-delta}px, -80px) scale(1, 1)`, transformOrigin: "0 0" },
+			{ transform: "none", transformOrigin: "0 0" },
+		]);
+	});
+
+	it.each(["Cancel", "Retry", "Open"])("locks %s immediately and unlocks on veto or rejection", async (name) => {
+		const fixture = readFileSync("packages/ui/src/react/GenerationQueue/GenerationQueue.fixture.en.txt", "utf8");
+		let resolve!: (value: boolean) => void;
+		let reject!: (error: Error) => void;
+		const onAction = vi.fn(() => new Promise<boolean>((done, fail) => { resolve = done; reject = fail; }));
+		render(<TensquadsRenderer stream={fixture} locale="en" onAction={onAction} />);
+		const button = screen.getAllByRole("button", { name })[0]!;
+		for (const outcome of ["veto", "reject", "accept"]) {
+			const before = onAction.mock.calls.length;
+			act(() => { fireEvent.click(button); fireEvent.click(button); });
+			expect(onAction).toHaveBeenCalledTimes(before + 1);
+			expect(button).toBeDisabled();
+			await act(async () => { if (outcome === "reject") reject(new Error("host failed")); else resolve(outcome === "accept"); });
+			if (outcome === "accept") expect(button).toBeDisabled();
+			else expect(button).not.toBeDisabled();
+		}
+		const other = screen.getAllByRole("button", { name: name === "Retry" ? "Open" : "Retry" })[0]!;
+		expect(other).not.toBeDisabled();
 	});
 
 	it("formats Arabic digits, labels and live region", () => {

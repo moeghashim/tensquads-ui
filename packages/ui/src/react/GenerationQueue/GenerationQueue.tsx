@@ -3,10 +3,11 @@ import {
 	ProgressIndicator as UiProgressIndicator,
 	ProgressTrack as UiProgressTrack,
 } from "@ui-sdk/react/progress";
-import { type ComponentPropsWithoutRef, useEffect, useId, useRef, useState } from "react";
+import { type ComponentPropsWithoutRef, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 import { Badge } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
+import { animateLayoutChanges, measureLayout, stopLayoutMotion } from "../internal/motion/layout.js";
 import {
 	SegmentedControl,
 	SegmentedControlIndicator,
@@ -48,8 +49,6 @@ export type GenerationQueueLabels = {
 	cancel: string;
 	retry: string;
 	open: string;
-	play: string;
-	pause: string;
 	emptyTitle: string;
 	emptyBody: string;
 };
@@ -88,8 +87,6 @@ const DEFAULTS: Record<Locale, GenerationQueueLabels> = {
 		cancel: "Cancel",
 		retry: "Retry",
 		open: "Open",
-		play: "Play",
-		pause: "Pause",
 		emptyTitle: "No generations yet",
 		emptyBody: "New image, video and audio jobs will appear here.",
 	},
@@ -110,8 +107,6 @@ const DEFAULTS: Record<Locale, GenerationQueueLabels> = {
 		cancel: "إلغاء",
 		retry: "إعادة المحاولة",
 		open: "فتح",
-		play: "تشغيل",
-		pause: "إيقاف مؤقت",
 		emptyTitle: "لا توجد عمليات توليد بعد",
 		emptyBody: "ستظهر عمليات توليد الصور والفيديو والصوت الجديدة هنا.",
 	},
@@ -233,23 +228,6 @@ function PlayIcon() {
 	);
 }
 
-function PauseIcon() {
-	return (
-		<svg
-			viewBox="0 0 24 24"
-			width="14"
-			height="14"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth="1.9"
-			strokeLinecap="round"
-			aria-hidden="true"
-		>
-			<path d="M9 6v12M15 6v12" />
-		</svg>
-	);
-}
-
 function ClockIcon() {
 	return (
 		<svg
@@ -301,15 +279,6 @@ type TileProps = {
 
 function GenerationTile({ job, locale, labels, disabled, resolvedFromRunning, onCancel, onRetry, onOpen }: TileProps) {
 	const titleId = useId();
-	const audioRef = useRef<HTMLAudioElement | null>(null);
-	const [playing, setPlaying] = useState(false);
-
-	useEffect(() => {
-		if (job.status !== "done" || job.type !== "audio") {
-			setPlaying(false);
-		}
-	}, [job.status, job.type]);
-
 	const typeLabel =
 		job.type === "image" ? labels.typeImage : job.type === "video" ? labels.typeVideo : labels.typeAudio;
 	const tagText =
@@ -321,52 +290,32 @@ function GenerationTile({ job, locale, labels, disabled, resolvedFromRunning, on
 
 	const progressValue = job.progress !== undefined ? Math.max(0, Math.min(100, job.progress)) : null;
 	const filledFrames = progressValue !== null ? Math.round((progressValue / 100) * 4) : 2;
-	const litBars =
-		job.status === "done"
-			? playing
-				? WAVE_HEIGHTS.length
-				: 7
-			: progressValue !== null
-				? Math.round((progressValue / 100) * WAVE_HEIGHTS.length)
-				: 6;
-
-	const toggleAudio = () => {
-		const element = audioRef.current;
-		if (element) {
-			if (playing) {
-				element.pause();
-				setPlaying(false);
-			} else {
-				setPlaying(true);
-				const result = element.play?.();
-				if (result && typeof result.catch === "function") {
-					result.catch(() => {});
-				}
-			}
-		} else {
-			setPlaying((current) => !current);
-		}
-	};
-
-	const isImageResolve = job.type === "image" && (job.status === "running" || job.status === "done");
+	const litBars = job.status === "done" ? 7 : progressValue !== null
+		? Math.round((progressValue / 100) * WAVE_HEIGHTS.length) : 6;
+	const isVisualMedia = job.type === "image" || job.type === "video";
+	const isMediaResolve = isVisualMedia && (job.status === "running" || job.status === "done");
 
 	return (
 		<article
 			className="ts-generation-queue__tile"
 			data-slot="generation-queue-tile"
+			data-ts-layout-key={job.id}
 			data-type={job.type}
 			data-state={job.status}
 			aria-labelledby={titleId}
 		>
 			<div
-				className={["ts-generation-queue__media", isImageResolve && "ts-motion-resolve"].filter(Boolean).join(" ")}
+				className={["ts-generation-queue__media", isMediaResolve && "ts-motion-resolve"].filter(Boolean).join(" ")}
 				data-slot="generation-queue-media"
 				data-state={job.status}
-				data-ts-resolving={job.type === "image" && job.status === "running" ? "" : undefined}
-				data-ts-resolved={job.type === "image" && job.status === "done" && resolvedFromRunning ? "" : undefined}
+				data-ts-resolving={isVisualMedia && job.status === "running" ? "" : undefined}
+				data-ts-resolved={isVisualMedia && job.status === "done" && resolvedFromRunning ? "" : undefined}
 			>
 				<span className="ts-generation-queue__tag" data-slot="generation-queue-tag">
-					<MediaIcon type={job.type} />
+					<span className="ts-motion-swap ts-motion-swap--icon" aria-hidden="true">
+						<span data-ts-off={job.status === "failed" ? undefined : ""}><RetryIcon /></span>
+						<span data-ts-off={job.status === "failed" ? "" : undefined}><MediaIcon type={job.type} /></span>
+					</span>
 					{tagText}
 				</span>
 
@@ -384,7 +333,7 @@ function GenerationTile({ job, locale, labels, disabled, resolvedFromRunning, on
 
 				{job.status === "done" && job.type === "video" && (
 					<>
-						<div className="ts-generation-queue__art ts-generation-queue__art--photo">
+						<div className="ts-generation-queue__art ts-generation-queue__art--photo" data-ts-content="">
 							{job.src ? (
 								<img className="ts-generation-queue__img" src={job.src} alt={job.prompt} />
 							) : (
@@ -405,17 +354,6 @@ function GenerationTile({ job, locale, labels, disabled, resolvedFromRunning, on
 
 				{job.status === "done" && job.type === "audio" && (
 					<div className="ts-generation-queue__audio-done">
-						{job.src && (
-							// biome-ignore lint/a11y/useMediaCaption: Host-supplied generated audio clips have no caption track; the tile displays the prompt text.
-							<audio
-								ref={audioRef}
-								src={job.src}
-								preload="none"
-								onEnded={() => setPlaying(false)}
-								onPause={() => setPlaying(false)}
-								onPlay={() => setPlaying(true)}
-							/>
-						)}
 						<div className="ts-generation-queue__wave ts-generation-queue__wave--done" aria-hidden="true">
 							{WAVE_HEIGHTS.map((height, index) => (
 								<i
@@ -425,18 +363,7 @@ function GenerationTile({ job, locale, labels, disabled, resolvedFromRunning, on
 								/>
 							))}
 						</div>
-						<Button
-							size="sm"
-							variant="outline"
-							pill
-							aria-pressed={playing}
-							aria-describedby={titleId}
-							disabled={disabled}
-							onClick={toggleAudio}
-						>
-							{playing ? <PauseIcon /> : <PlayIcon />}
-							<span>{playing ? labels.pause : labels.play}</span>
-						</Button>
+
 					</div>
 				)}
 
@@ -447,7 +374,7 @@ function GenerationTile({ job, locale, labels, disabled, resolvedFromRunning, on
 				)}
 
 				{job.status === "running" && job.type === "video" && (
-					<div className="ts-generation-queue__filmstrip" aria-hidden="true">
+					<div className="ts-generation-queue__filmstrip" data-ts-skeleton="" aria-hidden="true">
 						{[0, 1, 2, 3].map((frame) => (
 							<span key={frame} data-filled={frame < filledFrames ? "true" : "false"} />
 						))}
@@ -581,7 +508,12 @@ function GenerationTile({ job, locale, labels, disabled, resolvedFromRunning, on
 	);
 }
 
-export function GenerationQueue({
+export function GenerationQueue(props: GenerationQueueProps) {
+	return <GenerationQueueContent {...props} />;
+}
+
+export function GenerationQueueContent({
+	lockedJobIds,
 	jobs,
 	title,
 	filter,
@@ -595,7 +527,7 @@ export function GenerationQueue({
 	labels: labelOverrides,
 	className,
 	...props
-}: GenerationQueueProps) {
+}: GenerationQueueProps & { lockedJobIds?: ReadonlySet<string> }) {
 	const headingId = useId();
 	const [localFilter, setLocalFilter] = useState<GenerationFilter>(defaultFilter);
 	const activeFilter = filter ?? localFilter;
@@ -638,6 +570,20 @@ export function GenerationQueue({
 	}
 
 	const visibleJobs = activeFilter === "all" ? jobs : jobs.filter((job) => job.type === activeFilter);
+	const gridRef = useRef<HTMLDivElement>(null);
+	const previousLayout = useRef<ReturnType<typeof measureLayout>>(new Map());
+	const orderKey = JSON.stringify(visibleJobs.map((job) => job.id));
+	useLayoutEffect(() => {
+		const grid = gridRef.current;
+		if (!grid) {
+			previousLayout.current = new Map();
+			return;
+		}
+		const next = measureLayout(grid);
+		animateLayoutChanges(grid, previousLayout.current);
+		previousLayout.current = next;
+		return () => stopLayoutMotion(grid);
+	}, [orderKey]);
 	const liveSummary = formatLiveSummary(runningCount, queuedCount, failedCount, locale);
 
 	const filterOptions: readonly { value: GenerationFilter; label: string; count: number }[] = [
@@ -697,14 +643,14 @@ export function GenerationQueue({
 			</div>
 
 			{visibleJobs.length > 0 ? (
-				<div className="ts-generation-queue__grid" data-slot="generation-queue-grid">
+				<div ref={gridRef} className="ts-generation-queue__grid" data-slot="generation-queue-grid">
 					{visibleJobs.map((job) => (
 						<GenerationTile
 							key={job.id}
 							job={job}
 							locale={locale}
 							labels={labels}
-							disabled={disabled}
+							disabled={disabled || Boolean(lockedJobIds?.has(job.id))}
 							resolvedFromRunning={resolvedIdsRef.current.has(job.id)}
 							onCancel={onCancel}
 							onRetry={onRetry}

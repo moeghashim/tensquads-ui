@@ -83,9 +83,24 @@ export function animateLayout(scope: HTMLElement, update: () => void, reduceAnim
 		return;
 	}
 
-	const first = new Map(Array.from(before, ([key, element]) => [key, element.getBoundingClientRect()]));
+	const first = measureLayout(scope);
 	stopLayoutMotion(scope);
 	flushSync(update);
+	animateLayoutChanges(scope, first, reduceAnimation);
+}
+
+export function measureLayout(scope: HTMLElement) {
+	return new Map(Array.from(items(scope), ([key, element]) => [key, element.getBoundingClientRect()]));
+}
+
+export function animateLayoutChanges(
+	scope: HTMLElement,
+	first: ReturnType<typeof measureLayout>,
+	reduceAnimation = false,
+) {
+	const preference = scope.ownerDocument.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)");
+	const reduced = reduceAnimation || (preference?.matches ?? false) || Boolean(scope.closest("[data-ts-motion-reduced]"));
+	stopLayoutMotion(scope);
 	const moves = Array.from(items(scope), ([key, element]) => ({
 		element,
 		from: first.get(key),

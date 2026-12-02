@@ -17,11 +17,11 @@ Pass `jobs` in newest-first order. Each job has an `id`, `type` (`"image"`, `"vi
 | `disabled` | `boolean` | Disables interactive tile actions. |
 | `labels` | `Partial<GenerationQueueLabels>` | Optional overrides for default UI strings. |
 
-Queued tiles show their place in line and a Cancel button. Running tiles use the info colour (`--ts-info-solid`, `--ts-info-surface`) for progress, percentage, time left, and a Cancel button; running images resolve with the content-resolve recipe when they finish, video shows a four-frame filmstrip, and audio shows a calm waveform. Done tiles show the completed image thumbnail with an Open button, a video poster with duration, or an audio waveform with a Play and Pause control. Failed tiles show the error message on a danger surface with a Retry button and a Failed badge.
+Queued tiles show their place in line and a Cancel button. Running tiles use the info colour (`--ts-info-solid`, `--ts-info-surface`) for progress, percentage, time left, and a Cancel button; running images and videos resolve with the content-resolve recipe when they finish, video shows a four-frame filmstrip, and audio shows a calm waveform. Done tiles show the completed image thumbnail with an Open button, a video poster with duration, or a static audio waveform. Failed tiles show the error message on a danger surface with a Retry button and a Failed badge.
 
 The type filter uses `SegmentedControl` (`role="radiogroup"` with `role="radio"` items and roving focus). Arrow keys move between All, Images, Video, and Audio, following the document direction in RTL. Every control has an accessible name and links to its tile prompt through `aria-describedby`. A polite live region (`role="status"`) announces generating, queued, and failed counts when counts change, never on per-frame progress updates.
 
-Under `prefers-reduced-motion: reduce`, progress bars update without transitions, spinning indicators pulse calmly, and completed images fade in without blur.
+Under `prefers-reduced-motion: reduce`, progress bars update without transitions, spinning indicators pulse calmly, and completed images and videos fade in without blur. New tiles enter while existing tiles reorder in both grid axes. Retry swaps the failed tile icon back to its media icon. Reduced motion replaces tile movement and icon scaling with fades.
 
 ```tsx
 import { GenerationQueue } from "@tensquads/ui/react";
@@ -46,6 +46,6 @@ export function StudioQueue() {
 
 ## OpenUI
 
-`GenerationQueue` accepts `title`, `jobs`, and optional `defaultFilter`. Cancel, Retry, and Open emit chat actions (`"cancel"`, `"retry"`, `"open"`) with `{ id, type, status, prompt }` and lock after use unless vetoed by `onAction`.
+`GenerationQueue` accepts `title`, `jobs`, and optional `defaultFilter`. Cancel, Retry, and Open emit chat actions (`"cancel"`, `"retry"`, `"open"`) with `{ id, type, status, prompt }` and lock that tile immediately while pending and after acceptance; a veto or failure unlocks it.
 
 Credits: UI Stacks (MIT; idea only, no code copied).

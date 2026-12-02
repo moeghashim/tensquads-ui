@@ -1,11 +1,11 @@
 import { useIsStreaming } from "@openuidev/react-lang";
-import { createElement, useContext, useState } from "react";
+import { createElement, useContext, useRef, useState } from "react";
 import { z } from "zod/v4";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
-import { type GenerationJob, GenerationQueue } from "./GenerationQueue.js";
+import { type GenerationJob, GenerationQueueContent } from "./GenerationQueue.js";
 
 const jobSchema = z.object({
 	id: z.string().min(1),
@@ -36,7 +36,8 @@ export const GenerationQueueOpenUI = defineComponent({
 		const locale = useContext(OpenUILocaleContext);
 		const onAction = useContext(ActionHandlerContext);
 		const streaming = useIsStreaming();
-		const [locked, setLocked] = useState(false);
+		const locks = useRef(new Set<string>());
+		const [locked, setLocked] = useState<ReadonlySet<string>>(new Set());
 
 		const parsed = propsSchema.safeParse(props);
 		if (!parsed.success) {
@@ -45,7 +46,9 @@ export const GenerationQueueOpenUI = defineComponent({
 		}
 
 		const sendAction = async (type: "cancel" | "retry" | "open", job: GenerationJob) => {
-			if (streaming || locked) return;
+			if (streaming || locks.current.has(job.id)) return;
+			locks.current.add(job.id);
+			setLocked(new Set(locks.current));
 			const verb =
 				type === "cancel"
 					? locale === "ar"
@@ -58,22 +61,27 @@ export const GenerationQueueOpenUI = defineComponent({
 						: locale === "ar"
 							? "فتح"
 							: "Open";
-			const result = await onAction?.({
-				type,
-				params: { id: job.id, type: job.type, status: job.status, prompt: job.prompt },
-				humanFriendlyMessage: `${verb}: ${job.prompt}`,
-				formName: "GenerationQueue",
-				formState: {},
-			});
-			if (result !== false) setLocked(true);
+			try {
+				const result = await onAction?.({
+					type,
+					params: { id: job.id, type: job.type, status: job.status, prompt: job.prompt },
+					humanFriendlyMessage: `${verb}: ${job.prompt}`,
+					formName: "GenerationQueue",
+					formState: {},
+				});
+				if (result !== false) return;
+			} catch {}
+			locks.current.delete(job.id);
+			setLocked(new Set(locks.current));
 		};
 
-		return createElement(GenerationQueue, {
+		return createElement(GenerationQueueContent, {
 			title: parsed.data.title,
 			jobs: parsed.data.jobs,
 			defaultFilter: parsed.data.defaultFilter,
 			locale,
-			disabled: streaming || locked,
+			disabled: streaming,
+			lockedJobIds: locked,
 			onCancel: (job) => void sendAction("cancel", job),
 			onRetry: (job) => void sendAction("retry", job),
 			onOpen: (job) => void sendAction("open", job),

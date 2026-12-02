@@ -74,3 +74,21 @@ test("GenerationQueue reduced motion keeps static progress", async ({ page }) =>
 	await expect(progressFill).toBeVisible();
 	await expect(progressFill).toHaveCSS("transition-duration", "0s");
 });
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+	test(`GenerationQueue enter and retry motion with ${reducedMotion}`, async ({ page }) => {
+		await page.emulateMedia({ reducedMotion });
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
+		const gallery = page.locator('[data-slot="generation-queue"]').first();
+		const tile = gallery.getByRole("article", { name: "Brass grinder macro detail" });
+		await expect(tile).toHaveCSS("animation-name", reducedMotion === "reduce" ? "ts-motion-fade" : "ts-generation-enter");
+		const icons = tile.locator('[data-slot="generation-queue-tag"] .ts-motion-swap--icon > span');
+		await expect(icons.nth(0)).toHaveCSS("opacity", "1");
+		await expect(icons.nth(1)).toHaveCSS("opacity", "0");
+		await tile.getByRole("button", { name: "Retry" }).click();
+		await expect(icons.nth(0)).toHaveCSS("opacity", "0");
+		await expect(icons.nth(1)).toHaveCSS("opacity", "1");
+		await expect(icons.nth(0)).toHaveCSS("scale", reducedMotion === "reduce" ? "none" : "0.5");
+		await expect(tile).toHaveAttribute("data-state", "running");
+	});
+}
