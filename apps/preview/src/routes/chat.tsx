@@ -259,6 +259,8 @@ function ChatExperience({
 				search={search}
 				activePart={activePart}
 				lockedPart={lockedPart}
+				onActivatePart={activateTransient}
+				onClearPart={clearTransient}
 				onToggleLock={toggleLock}
 				onCloseDetail={() => setLockedPart(null)}
 			/>
@@ -502,6 +504,8 @@ function MobileGuideBar({
 	search,
 	activePart,
 	lockedPart,
+	onActivatePart,
+	onClearPart,
 	onToggleLock,
 	onCloseDetail,
 }: {
@@ -509,6 +513,8 @@ function MobileGuideBar({
 	search: Record<string, unknown>;
 	activePart: PartId | null;
 	lockedPart: PartId | null;
+	onActivatePart: (partId: PartId) => void;
+	onClearPart: (partId: PartId) => void;
 	onToggleLock: (partId: PartId) => void;
 	onCloseDetail: () => void;
 }) {
@@ -527,6 +533,16 @@ function MobileGuideBar({
 								data-guide-chip={id}
 								data-active={isActive ? "true" : undefined}
 								aria-pressed={lockedPart === id}
+								onPointerEnter={() => onActivatePart(id)}
+								onPointerLeave={() => onClearPart(id)}
+								onFocus={() => onActivatePart(id)}
+								onBlur={() => onClearPart(id)}
+								onKeyDown={(event) => {
+									if (event.key === "Escape") {
+										onClearPart(id);
+										onCloseDetail();
+									}
+								}}
 								onClick={() => onToggleLock(id)}
 							>
 								<span className="chat-guide-chip__num" aria-hidden="true">

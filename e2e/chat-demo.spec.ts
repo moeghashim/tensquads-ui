@@ -293,6 +293,64 @@ test("chat 390px view shows chip row guide, keeps pins visible, and has no horiz
 	await expectAccessible(page);
 });
 
+for (const state of states) {
+	for (const theme of ["light", "dark"] as const) {
+		test(`chat mobile chips synchronize hover, focus, and click locks in ${state.locale} ${theme}`, async ({ page }) => {
+			await page.setViewportSize({ width: 390, height: 844 });
+			await openPreview(page, { ...state, theme }, "/chat");
+			await expect(page.getByRole("button", { name: state.approve })).toBeVisible();
+			const guide = page.locator(".chat-guide-mobile");
+			const replay = page.locator(".chat-hero").getByRole("button", {
+				name: state.locale === "en" ? "Replay" : "إعادة العرض",
+				exact: true,
+			});
+			const regions = {
+				reply: ".chat-demo__turn--opening",
+				steps: ".chat-demo__steps",
+				plan: ".chat-demo__plan",
+				fields: ".chat-demo__plan .ts-field",
+				approval: '.chat-demo__plan .ts-form [data-slot="button"]',
+				composer: ".chat-demo__compose",
+			};
+			for (const [id, selector] of Object.entries(regions)) {
+				const chip = guide.locator(`[data-guide-chip="${id}"]`);
+				const pin = page.locator(`.chat-pin[data-pin="${id}"]`);
+				const region = page.locator(selector).first();
+				await chip.focus();
+				await expect(pin).toHaveAttribute("data-active", "true");
+				await expect(region).toHaveCSS("outline-width", "2px");
+				await expect(chip).toHaveAttribute("aria-pressed", "false");
+				await replay.focus();
+				await expect(pin).not.toHaveAttribute("data-active", "true");
+				await expect(region).toHaveCSS("outline-width", "0px");
+
+				await chip.hover();
+				await expect(pin).toHaveAttribute("data-active", "true");
+				await expect(region).toHaveCSS("outline-width", "2px");
+				await page.mouse.move(0, 0);
+				await expect(pin).not.toHaveAttribute("data-active", "true");
+				await expect(region).toHaveCSS("outline-width", "0px");
+
+				await chip.focus();
+				await page.keyboard.press("Escape");
+				await expect(pin).not.toHaveAttribute("data-active", "true");
+				await chip.click();
+				await expect(chip).toHaveAttribute("aria-pressed", "true");
+				await page.mouse.move(0, 0);
+				await replay.focus();
+				await expect(pin).toHaveAttribute("data-active", "true");
+				await expect(region).toHaveCSS("outline-width", "2px");
+				await expect(guide.locator('[data-mobile-detail="true"]')).toBeVisible();
+				await page.keyboard.press("Escape");
+				await expect(chip).toHaveAttribute("aria-pressed", "false");
+				await expect(pin).not.toHaveAttribute("data-active", "true");
+				await expect(region).toHaveCSS("outline-width", "0px");
+				await expect(guide.locator('[data-mobile-detail="true"]')).toHaveCount(0);
+			}
+		});
+	}
+}
+
 test("chat suggestions fill the composer and Send back locks the plan", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/chat");
 	const sendBack = page.getByRole("button", { name: "Send back" });
