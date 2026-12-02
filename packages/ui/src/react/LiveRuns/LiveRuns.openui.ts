@@ -47,14 +47,16 @@ export const LiveRunsOpenUI = defineComponent({
 		return createElement(LiveRuns, {
 			...parsed.data,
 			locale,
-			onOpen: (run) => {
-				void onAction?.({
-					type: "OpenRun",
-					params: { runId: run.id, title: run.title },
-					humanFriendlyMessage: locale === "ar" ? `فتح ${run.title}` : `Open ${run.title}`,
-					formName: "LiveRuns",
-					formState: {},
-				});
+			onOpen: async (run) => {
+				try {
+					await onAction?.({
+						type: "OpenRun",
+						params: { runId: run.id, title: run.title },
+						humanFriendlyMessage: locale === "ar" ? `فتح ${run.title}` : `Open ${run.title}`,
+						formName: "LiveRuns",
+						formState: {},
+					});
+				} catch {}
 			},
 		});
 	},

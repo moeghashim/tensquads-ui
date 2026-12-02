@@ -149,6 +149,43 @@ describe("LiveRuns", () => {
 		expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ id: "r-needs" }));
 	});
 
+	it.each(["en", "ar"] as const)("contains rejected OpenUI actions and permits another Open in %s", async (locale) => {
+		const onAction = vi.fn().mockRejectedValueOnce(new Error("Host refused Open")).mockResolvedValue(true);
+		const onError = vi.fn();
+		render(
+			<TensquadsRenderer
+				stream={`root = LiveRuns(${JSON.stringify(sampleRuns)}, ${baseNow})`}
+				locale={locale}
+				onAction={onAction}
+				onError={onError}
+			/>,
+		);
+		const button = screen.getByRole("button", {
+			name: `${locale === "ar" ? "فتح" : "Open"}: Reconcile Mada settlements`,
+		});
+		await act(async () => {
+			fireEvent.click(button);
+			await new Promise((resolve) => setTimeout(resolve, 0));
+		});
+		expect(onAction).toHaveBeenCalledExactlyOnceWith(
+			expect.objectContaining({
+				type: "OpenRun",
+				params: { runId: "r-needs", title: "Reconcile Mada settlements" },
+			}),
+		);
+		expect(button).toBeEnabled();
+		expect(button.closest("li")).toHaveAttribute("data-state", "needs");
+		expect(screen.getAllByRole("listitem")).toHaveLength(4);
+		expect(screen.getByRole("radio", { name: locale === "ar" ? /الكل/ : /All/ })).toBeChecked();
+		expect(screen.getByRole("status")).toBeEmptyDOMElement();
+		expect(onError.mock.calls.flatMap((call) => call[0] ?? [])).toEqual([]);
+		await act(async () => {
+			fireEvent.click(button);
+		});
+		expect(onAction).toHaveBeenCalledTimes(2);
+		expect(button.closest("li")).toHaveAttribute("data-state", "needs");
+	});
+
 	it("announces new runs and status changes in the polite live region and draws check on settle", () => {
 		const { container, rerender } = render(<LiveRuns runs={sampleRuns} now={baseNow} />);
 		// Initially-done run does not play drawn check animation
