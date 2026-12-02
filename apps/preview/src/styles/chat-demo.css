@@ -388,9 +388,9 @@
 	.chat-pin:hover,
 	.chat-pin:focus-visible,
 	.chat-pin[data-active="true"] {
-		background: var(--ts-blue-500);
+		background: var(--ts-primary-solid);
 		border-color: var(--ts-ring);
-		color: var(--ts-gray-0);
+		color: var(--ts-text-inverse);
 		box-shadow: 0 0 0 2px var(--ts-surface), 0 0 0 4px var(--ts-ring);
 	}
 	.chat-pin:focus-visible {
@@ -480,8 +480,8 @@
 	.chat-guide__item:hover .chat-guide__number,
 	.chat-guide__item:focus-within .chat-guide__number,
 	.chat-guide__item[data-active="true"] .chat-guide__number {
-		background: var(--ts-blue-500);
-		color: var(--ts-gray-0);
+		background: var(--ts-primary-solid);
+		color: var(--ts-text-inverse);
 	}
 	.chat-guide__body {
 		min-inline-size: 0;
@@ -641,8 +641,8 @@
 		}
 		.chat-guide-chip[data-active="true"] .chat-guide-chip__num,
 		.chat-guide-chip[aria-pressed="true"] .chat-guide-chip__num {
-			background: var(--ts-blue-500);
-			color: var(--ts-gray-0);
+			background: var(--ts-primary-solid);
+			color: var(--ts-text-inverse);
 		}
 		.chat-guide-mobile__detail {
 			display: flex;

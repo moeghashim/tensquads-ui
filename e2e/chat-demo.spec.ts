@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 import {
 	capturePreviewScreenshots,
 	expectAccessible,
@@ -321,11 +321,18 @@ for (const state of states) {
 						"data-active",
 						"true",
 					);
-					for (const part of ["plan", "steps"]) {
-						const region = page.locator(`.chat-demo__${part}`);
-						await expect(region).toHaveCSS("outline-style", id === part ? "solid" : "none");
-						if (id === part) await expect(region).toHaveCSS("outline-width", "2px");
-					}
+					await expect(page.locator(".chat-demo__plan")).toHaveCSS(
+						"outline-style",
+						id === "plan" ? "solid" : "none",
+					);
+					await expect(page.locator(".chat-demo__steps")).toHaveCSS(
+						"outline-style",
+						id === "steps" ? "solid" : "none",
+					);
+					await expect(page.locator(id === "plan" ? ".chat-demo__plan" : ".chat-demo__steps")).toHaveCSS(
+						"outline-width",
+						"2px",
+					);
 				};
 
 				await plan.hover();
@@ -380,6 +387,7 @@ for (const state of states) {
 				const region = page.locator(selector).first();
 				await chip.focus();
 				await expect(pin).toHaveAttribute("data-active", "true");
+				await expect(region).toHaveCSS("outline-style", "solid");
 				await expect(region).toHaveCSS("outline-width", "2px");
 				await expect(chip).toHaveAttribute("aria-pressed", "false");
 				await replay.focus();
@@ -388,6 +396,7 @@ for (const state of states) {
 
 				await chip.hover();
 				await expect(pin).toHaveAttribute("data-active", "true");
+				await expect(region).toHaveCSS("outline-style", "solid");
 				await expect(region).toHaveCSS("outline-width", "2px");
 				await page.mouse.move(0, 0);
 				await expect(pin).not.toHaveAttribute("data-active", "true");
@@ -398,10 +407,12 @@ for (const state of states) {
 				await page.mouse.move(0, 0);
 				await expect(chip).toBeFocused();
 				await expect(pin).toHaveAttribute("data-active", "true");
+				await expect(region).toHaveCSS("outline-style", "solid");
 				await expect(region).toHaveCSS("outline-width", "2px");
 				await chip.hover();
 				await chip.evaluate((element) => element.blur());
 				await expect(pin).toHaveAttribute("data-active", "true");
+				await expect(region).toHaveCSS("outline-style", "solid");
 				await expect(region).toHaveCSS("outline-width", "2px");
 				await page.mouse.move(0, 0);
 				await expect(pin).not.toHaveAttribute("data-active", "true");
@@ -413,6 +424,7 @@ for (const state of states) {
 				await page.mouse.move(0, 0);
 				await replay.focus();
 				await expect(pin).toHaveAttribute("data-active", "true");
+				await expect(region).toHaveCSS("outline-style", "solid");
 				await expect(region).toHaveCSS("outline-width", "2px");
 				await expect(guide.locator('[data-mobile-detail="true"]')).toBeVisible();
 				await page.keyboard.press("Escape");
@@ -433,10 +445,12 @@ for (const state of states) {
 					await page.mouse.move(0, 0);
 					await expect(control).toBeFocused();
 					await expect(pin).toHaveAttribute("data-active", "true");
+					await expect(region).toHaveCSS("outline-style", "solid");
 					await expect(region).toHaveCSS("outline-width", "2px");
 					await control.hover();
 					await control.evaluate((element) => element.blur());
 					await expect(pin).toHaveAttribute("data-active", "true");
+					await expect(region).toHaveCSS("outline-style", "solid");
 					await expect(region).toHaveCSS("outline-width", "2px");
 					await page.mouse.move(0, 0);
 					await expect(pin).not.toHaveAttribute("data-active", "true");
@@ -459,3 +473,96 @@ test("chat suggestions fill the composer and Send back locks the plan", async ({
 	await expect(field).toHaveValue("Add a returns policy");
 	await expect(field).toBeFocused();
 });
+
+async function computedContrastRatio(locator: Locator) {
+	return locator.evaluate((element) => {
+		const parseRgb = (value: string): [number, number, number, number] => {
+			const match = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+			if (!match) return [0, 0, 0, 0];
+			return [Number(match[1]), Number(match[2]), Number(match[3]), match[4] === undefined ? 1 : Number(match[4])];
+		};
+		const blend = (
+			fg: [number, number, number],
+			bg: [number, number, number],
+			alpha: number,
+		): [number, number, number] => [
+			fg[0] * alpha + bg[0] * (1 - alpha),
+			fg[1] * alpha + bg[1] * (1 - alpha),
+			fg[2] * alpha + bg[2] * (1 - alpha),
+		];
+		const luminance = ([r, g, b]: [number, number, number]) => {
+			const channel = (c: number) => {
+				const s = c / 255;
+				return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+			};
+			return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+		};
+		const layers: [number, number, number, number][] = [];
+		let current: Element | null = element;
+		while (current) {
+			const bg = parseRgb(getComputedStyle(current).backgroundColor);
+			if (bg[3] > 0) layers.push(bg);
+			current = current.parentElement;
+		}
+		let effectiveBg: [number, number, number] = [255, 255, 255];
+		for (let i = layers.length - 1; i >= 0; i -= 1) {
+			const layer = layers[i]!;
+			effectiveBg = blend([layer[0], layer[1], layer[2]], effectiveBg, layer[3]);
+		}
+		const style = getComputedStyle(element);
+		const fg = parseRgb(style.color);
+		const effectiveFg = blend([fg[0], fg[1], fg[2]], effectiveBg, fg[3]);
+		const l1 = luminance(effectiveFg);
+		const l2 = luminance(effectiveBg);
+		const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+		return {
+			ratio: Number(ratio.toFixed(2)),
+			backgroundColor: style.backgroundColor,
+			color: style.color,
+		};
+	});
+}
+
+for (const theme of ["light", "dark"] as const) {
+	test(`active annotation numbers keep WCAG AA contrast in ${theme}`, async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await openPreview(page, { locale: "en", direction: "ltr", theme }, "/chat");
+		await expect(page.getByRole("button", { name: "Approve plan" })).toBeVisible();
+
+		const pin = page.locator('.chat-pin[data-pin="plan"]');
+		const guideNumber = page.locator('.chat-guide__item[data-part="plan"] .chat-guide__number');
+		const idlePinBg = await pin.evaluate((el) => getComputedStyle(el).backgroundColor);
+		const idleGuideBg = await guideNumber.evaluate((el) => getComputedStyle(el).backgroundColor);
+
+		await pin.click();
+		await expect(pin).toHaveAttribute("data-active", "true");
+		await expect(page.locator('.chat-guide__item[data-part="plan"]')).toHaveAttribute("data-active", "true");
+
+		const activePin = await computedContrastRatio(pin);
+		expect(activePin.backgroundColor).not.toBe(idlePinBg);
+		expect(activePin.ratio, `active pin contrast (${theme})`).toBeGreaterThanOrEqual(4.5);
+
+		const activeGuide = await computedContrastRatio(guideNumber);
+		expect(activeGuide.backgroundColor).not.toBe(idleGuideBg);
+		expect(activeGuide.ratio, `active desktop guide number contrast (${theme})`).toBeGreaterThanOrEqual(4.5);
+
+		await page.keyboard.press("Escape");
+		await pin.evaluate((el) => el.blur());
+		await page.mouse.move(0, 0);
+		await expect(pin).not.toHaveAttribute("data-active", "true");
+
+		await page.setViewportSize({ width: 390, height: 844 });
+		const chip = page.locator('.chat-guide-chip[data-guide-chip="plan"]');
+		const chipNumber = chip.locator(".chat-guide-chip__num");
+		await expect(chip).toBeVisible();
+		const idleChipBg = await chipNumber.evaluate((el) => getComputedStyle(el).backgroundColor);
+
+		await chip.click();
+		await expect(chip).toHaveAttribute("data-active", "true");
+
+		const activeChip = await computedContrastRatio(chipNumber);
+		expect(activeChip.backgroundColor).not.toBe(idleChipBg);
+		expect(activeChip.ratio, `active 390px chip number contrast (${theme})`).toBeGreaterThanOrEqual(4.5);
+	});
+}
