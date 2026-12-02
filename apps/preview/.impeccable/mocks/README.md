@@ -10,7 +10,7 @@ The `date-range/` and `list-detail/` folders hold English light, English dark an
 
 The `mascot-motion/` folder contains one motion guide comp. Run `node apps/preview/.impeccable/mocks/mascot-motion/mascot-motion.mjs` from the repository root to rebuild `mascot-motion.html` from the generated token CSS, bundled Inter fonts and library squadmate drawing source.
 
-The `site/` folder holds English light, English dark and Arabic light comps for the site redesign (D40): the three-column component page (`component-page.mjs`, using `ApprovalCard`), the components index (`components-index.mjs`), and the home page (`home.mjs`). Shared header, footer, catalog metadata and live preview specimens live in `site/parts.mjs`, which builds on `date-range/kit.mjs`.
+The `site/` folder holds English light, English dark and Arabic light comps for the site redesign (D40): the three-column component page (`component-page.mjs`, using `ApprovalCard`), the components index (`components-index.mjs`), the home page (`home.mjs`), the Templates index (`templates-index.mjs`), and the template detail page (`templates-page.mjs`, using `Team board`). Shared header, footer, catalog metadata and live preview specimens live in `site/parts.mjs`, which builds on `date-range/kit.mjs`.
 
 The `team-board/` folder contains English light, English dark and Arabic light comps for the Team board template and its six new components (`Avatar`, `AvatarStack`, `Progress`, `Timeline`, `Toast` and `AgentRun`). Run `node apps/preview/.impeccable/mocks/team-board/team-board.mjs` from the repository root to rebuild them from the shared kit, library styles and squadmate drawings.
 
@@ -41,5 +41,7 @@ The `agent-ops/` folder contains static HTML design comps for the six D42 agent 
 | `agent-ops/` | LiveRuns, TaskQueue, GoalCard, BulkGeneration, GenerationQueue and Canvas flow motion (D42) | v0.7-agent-ops 001 |
 | `decision/` | Stream-to-screen home (D21) | v0.2-home |
 | `site/` | Site redesign: component page, components index and home (D40) | v0.5-site 001 |
+| `site/templates-index-*.html` | Templates index with visual miniatures, featured Team board, states/D36 motion and 390 px phone frame (D40) | v0.5-site |
+| `site/templates-page-*.html` | Template detail page (`templates/team-board`) in the three-column docs layout (D40) | v0.5-site |
 
 The comp wins on layout and copy. Component specs under `design/agent-ui/` win on component visuals.
