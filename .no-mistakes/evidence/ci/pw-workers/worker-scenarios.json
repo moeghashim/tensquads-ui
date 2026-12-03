@@ -1,0 +1,361 @@
+[
+  {
+    "name": "playwright-local-oracle",
+    "CI": null,
+    "PLAYWRIGHT_WORKERS": null,
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      ".worker-phase-probe/default.config.ts"
+    ],
+    "exit_code": 0,
+    "resolved_workers": 5,
+    "worker_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "executed_tasks": 12,
+    "expected_workers": 5,
+    "passed": true
+  },
+  {
+    "name": "ci-unset",
+    "CI": "1",
+    "PLAYWRIGHT_WORKERS": null,
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      ".worker-phase-probe/target.config.ts"
+    ],
+    "exit_code": 0,
+    "resolved_workers": 3,
+    "worker_indices": [
+      0,
+      1,
+      2
+    ],
+    "executed_tasks": 12,
+    "expected_workers": 3,
+    "passed": true
+  },
+  {
+    "name": "ci-empty",
+    "CI": "1",
+    "PLAYWRIGHT_WORKERS": "",
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      ".worker-phase-probe/target.config.ts"
+    ],
+    "exit_code": 0,
+    "resolved_workers": 3,
+    "worker_indices": [
+      0,
+      1,
+      2
+    ],
+    "executed_tasks": 12,
+    "expected_workers": 3,
+    "passed": true
+  },
+  {
+    "name": "ci-whitespace",
+    "CI": "true",
+    "PLAYWRIGHT_WORKERS": "  \t ",
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      ".worker-phase-probe/target.config.ts"
+    ],
+    "exit_code": 0,
+    "resolved_workers": 3,
+    "worker_indices": [
+      0,
+      1,
+      2
+    ],
+    "executed_tasks": 12,
+    "expected_workers": 3,
+    "passed": true
+  },
+  {
+    "name": "local-unset",
+    "CI": null,
+    "PLAYWRIGHT_WORKERS": null,
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      ".worker-phase-probe/target.config.ts"
+    ],
+    "exit_code": 0,
+    "resolved_workers": 5,
+    "worker_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "executed_tasks": 12,
+    "expected_workers": 5,
+    "passed": true
+  },
+  {
+    "name": "local-empty",
+    "CI": "",
+    "PLAYWRIGHT_WORKERS": "",
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      ".worker-phase-probe/target.config.ts"
+    ],
+    "exit_code": 0,
+    "resolved_workers": 5,
+    "worker_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "executed_tasks": 12,
+    "expected_workers": 5,
+    "passed": true
+  },
+  {
+    "name": "local-whitespace",
+    "CI": null,
+    "PLAYWRIGHT_WORKERS": "  \t ",
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      ".worker-phase-probe/target.config.ts"
+    ],
+    "exit_code": 0,
+    "resolved_workers": 5,
+    "worker_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "executed_tasks": 12,
+    "expected_workers": 5,
+    "passed": true
+  },
+  {
+    "name": "ci-override",
+    "CI": "1",
+    "PLAYWRIGHT_WORKERS": "2",
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      ".worker-phase-probe/target.config.ts"
+    ],
+    "exit_code": 0,
+    "resolved_workers": 2,
+    "worker_indices": [
+      0,
+      1
+    ],
+    "executed_tasks": 12,
+    "expected_workers": 2,
+    "passed": true
+  },
+  {
+    "name": "local-override",
+    "CI": null,
+    "PLAYWRIGHT_WORKERS": "2",
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      ".worker-phase-probe/target.config.ts"
+    ],
+    "exit_code": 0,
+    "resolved_workers": 2,
+    "worker_indices": [
+      0,
+      1
+    ],
+    "executed_tasks": 12,
+    "expected_workers": 2,
+    "passed": true
+  },
+  {
+    "name": "trimmed-override",
+    "CI": "1",
+    "PLAYWRIGHT_WORKERS": " 1 ",
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      ".worker-phase-probe/target.config.ts"
+    ],
+    "exit_code": 0,
+    "resolved_workers": 1,
+    "worker_indices": [
+      0
+    ],
+    "executed_tasks": 12,
+    "expected_workers": 1,
+    "passed": true
+  },
+  {
+    "name": "invalid-zero",
+    "CI": "1",
+    "PLAYWRIGHT_WORKERS": "0",
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      ".worker-phase-probe/target.config.ts"
+    ],
+    "exit_code": 1,
+    "passed": true,
+    "error": "Error: Invalid PLAYWRIGHT_WORKERS value: 0"
+  },
+  {
+    "name": "invalid-negative",
+    "CI": null,
+    "PLAYWRIGHT_WORKERS": "-1",
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      ".worker-phase-probe/target.config.ts"
+    ],
+    "exit_code": 1,
+    "passed": true,
+    "error": "Error: Invalid PLAYWRIGHT_WORKERS value: -1"
+  },
+  {
+    "name": "invalid-fraction",
+    "CI": "1",
+    "PLAYWRIGHT_WORKERS": "1.5",
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      ".worker-phase-probe/target.config.ts"
+    ],
+    "exit_code": 1,
+    "passed": true,
+    "error": "Error: Invalid PLAYWRIGHT_WORKERS value: 1.5"
+  },
+  {
+    "name": "invalid-text",
+    "CI": null,
+    "PLAYWRIGHT_WORKERS": "abc",
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      ".worker-phase-probe/target.config.ts"
+    ],
+    "exit_code": 1,
+    "passed": true,
+    "error": "Error: Invalid PLAYWRIGHT_WORKERS value: abc"
+  },
+  {
+    "name": "invalid-infinity",
+    "CI": "1",
+    "PLAYWRIGHT_WORKERS": "Infinity",
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      ".worker-phase-probe/target.config.ts"
+    ],
+    "exit_code": 1,
+    "passed": true,
+    "error": "Error: Invalid PLAYWRIGHT_WORKERS value: Infinity"
+  }
+]

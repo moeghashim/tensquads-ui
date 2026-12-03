@@ -1,0 +1,12 @@
+Error: Invalid PLAYWRIGHT_WORKERS value: Infinity
+    at resolveWorkers (file://{run-worktree}/playwright.config.ts:14:10)
+    at file://{run-worktree}/playwright.config.ts:24:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at node:internal/modules/esm/loader:650:26
+    at requireOrImport ({run-worktree}/node_modules/.pnpm/playwright@1.64.1/node_modules/playwright/lib/common/index.js:1096:12)
+    at loadUserConfig ({run-worktree}/node_modules/.pnpm/playwright@1.64.1/node_modules/playwright/lib/common/index.js:1283:46)
+    at loadConfig ({run-worktree}/node_modules/.pnpm/playwright@1.64.1/node_modules/playwright/lib/common/index.js:1290:22)
+    at Object.loadConfigFromFile ({run-worktree}/node_modules/.pnpm/playwright@1.64.1/node_modules/playwright/lib/common/index.js:1508:10)
+    at runTests ({run-worktree}/node_modules/.pnpm/playwright@1.64.1/node_modules/playwright/lib/cli/testActions.js:44:18)
+    at _Command.<anonymous> ({run-worktree}/node_modules/.pnpm/playwright@1.64.1/node_modules/playwright/lib/program.js:55:7)
