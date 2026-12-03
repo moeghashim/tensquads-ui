@@ -3,9 +3,17 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import {
+	getSmokeSlice,
+	SMOKE_COVERAGE_TEST_TITLE,
+	SMOKE_SLICE_COUNT,
+	smokeRoutes,
+	smokeTestTitle,
+} from "../e2e/helpers/locale-theme-smoke";
 
 const shardsScript = resolve("scripts/e2e-shards.mjs");
 const durationsScript = resolve("scripts/e2e-durations.mjs");
+const playwrightCli = resolve("node_modules/@playwright/test/cli.js");
 const tempDirs: string[] = [];
 
 async function createTempDir(prefix: string) {
@@ -302,5 +310,133 @@ describe("e2e-durations script", () => {
 				"e2e/openui/fixtures.spec.ts": 4.32,
 			},
 		});
+	});
+
+	it("attributes helper-registered tests to their top-level spec file", async () => {
+		const dir = await createTempDir("e2e-durations-helper-");
+		const reportPath = join(dir, "playwright-report.json");
+		await writeFile(
+			reportPath,
+			JSON.stringify({
+				suites: [
+					{
+						title: "locale-theme-smoke-1.spec.ts",
+						file: "locale-theme-smoke-1.spec.ts",
+						specs: [
+							{
+								title: SMOKE_COVERAGE_TEST_TITLE,
+								file: "helpers/locale-theme-smoke.ts",
+								tests: [{ results: [{ duration: 50 }] }],
+							},
+						],
+						suites: [
+							{
+								title: "locale and theme smoke (1/8)",
+								file: "helpers/locale-theme-smoke.ts",
+								specs: [
+									{
+										title: smokeTestTitle("/"),
+										file: "helpers/locale-theme-smoke.ts",
+										tests: [{ results: [{ duration: 4200 }] }],
+									},
+								],
+							},
+						],
+					},
+				],
+			}),
+		);
+
+		const outPath = join(dir, "durations.json");
+		const result = spawnSync(
+			process.execPath,
+			[durationsScript, reportPath, "--run-id", "47085759879", "--date", "2026-12-03", "--out", outPath],
+			{ encoding: "utf8" },
+		);
+
+		expect(result.status).toBe(0);
+		const written = JSON.parse(await readFile(outPath, "utf8"));
+		expect(written.durations).toEqual({
+			"e2e/locale-theme-smoke-1.spec.ts": 4.25,
+		});
+	});
+});
+
+type PlaywrightListSuite = {
+	file?: string;
+	specs?: Array<{ title: string; file?: string }>;
+	suites?: PlaywrightListSuite[];
+};
+
+describe("locale-theme-smoke slices", () => {
+	it("partitions all smokeRoutes across slice files 1..N with no duplicates and one coverage test", async () => {
+		const entries = await readdir(resolve("e2e"), { withFileTypes: true });
+		const diskSliceFiles = entries
+			.filter((entry) => entry.isFile() && /^locale-theme-smoke.*\.spec\.ts$/.test(entry.name))
+			.map((entry) => entry.name)
+			.sort();
+
+		const expectedSliceFiles = Array.from(
+			{ length: SMOKE_SLICE_COUNT },
+			(_, index) => `locale-theme-smoke-${index + 1}.spec.ts`,
+		);
+		expect(diskSliceFiles).toEqual(expectedSliceFiles);
+
+		const slicePaths = expectedSliceFiles.map((name) => `e2e/${name}`);
+		const listResult = spawnSync(process.execPath, [playwrightCli, "test", "--list", "--reporter=json", ...slicePaths], {
+			encoding: "utf8",
+			maxBuffer: 20 * 1024 * 1024,
+		});
+		expect(listResult.status, listResult.stderr).toBe(0);
+
+		const parsed = JSON.parse(listResult.stdout) as { suites: PlaywrightListSuite[] };
+		const titlesBySlice = new Map<string, string[]>();
+
+		function collectTitles(suite: PlaywrightListSuite, topFile: string) {
+			const file = topFile || suite.file || "";
+			for (const spec of suite.specs ?? []) {
+				const list = titlesBySlice.get(file) ?? [];
+				list.push(spec.title);
+				titlesBySlice.set(file, list);
+			}
+			for (const child of suite.suites ?? []) {
+				collectTitles(child, file);
+			}
+		}
+
+		for (const suite of parsed.suites ?? []) {
+			collectTitles(suite, "");
+		}
+
+		const allTitles: string[] = [];
+		const allRegisteredRoutes: string[] = [];
+		let coverageCount = 0;
+
+		for (let slice = 0; slice < SMOKE_SLICE_COUNT; slice += 1) {
+			const fileName = `locale-theme-smoke-${slice + 1}.spec.ts`;
+			const titles = titlesBySlice.get(fileName) ?? [];
+			const expectedRoutes = getSmokeSlice(slice, SMOKE_SLICE_COUNT).map((entry) => entry.route);
+			expect(expectedRoutes.length).toBeGreaterThan(0);
+
+			const routeTitles: string[] = [];
+			for (const title of titles) {
+				allTitles.push(title);
+				if (title === SMOKE_COVERAGE_TEST_TITLE) {
+					coverageCount += 1;
+				} else {
+					routeTitles.push(title);
+					const match = /^smoke (\S+) renders in /.exec(title);
+					expect(match, `Unexpected smoke test title: ${title}`).not.toBeNull();
+					allRegisteredRoutes.push(match![1]!);
+				}
+			}
+
+			expect(routeTitles).toEqual(expectedRoutes.map(smokeTestTitle));
+		}
+
+		expect(coverageCount).toBe(1);
+		expect(new Set(allTitles).size).toBe(allTitles.length);
+		expect(new Set(allRegisteredRoutes).size).toBe(allRegisteredRoutes.length);
+		expect([...allRegisteredRoutes].sort()).toEqual(smokeRoutes.map((entry) => entry.route).sort());
 	});
 });

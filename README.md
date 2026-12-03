@@ -314,7 +314,7 @@ On the store owner dashboard, the first four metric tiles show weekly comparison
 
 Browser runs write an HTML report to `playwright-report/` and a JSON report to `test-results/playwright-report.json`.
 
-See [e2e/locale-theme-smoke.spec.ts](e2e/locale-theme-smoke.spec.ts) for route coverage and screenshot names. The [CI workflow](.github/workflows/ci.yml) defines the Playwright container and screenshot artifact names for each shard.
+See [e2e/helpers/locale-theme-smoke.ts](e2e/helpers/locale-theme-smoke.ts) (run across `e2e/locale-theme-smoke-1.spec.ts` through `e2e/locale-theme-smoke-8.spec.ts`) for route coverage and screenshot names. The [CI workflow](.github/workflows/ci.yml) defines the Playwright container and screenshot artifact names for each shard.
 
 State and keyboard assertions live in [e2e/switch-segmented-control.spec.ts](e2e/switch-segmented-control.spec.ts). Placement assertions for the [Tooltip placement contract](packages/ui/src/react/Tooltip/Tooltip.md) live in [e2e/tooltip.spec.ts](e2e/tooltip.spec.ts).
 

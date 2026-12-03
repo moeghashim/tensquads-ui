@@ -23,11 +23,11 @@ export function extractDurationsFromReport(report, e2eDir = "e2e") {
 	const totalsMs = new Map();
 
 	function visitSuite(suite, inheritedFile) {
-		const suiteFile = typeof suite.file === "string" && suite.file.length > 0 ? suite.file : inheritedFile;
+		const suiteFile = inheritedFile || (typeof suite.file === "string" && suite.file.length > 0 ? suite.file : "");
 
 		if (Array.isArray(suite.specs)) {
 			for (const spec of suite.specs) {
-				const rawFile = typeof spec.file === "string" && spec.file.length > 0 ? spec.file : suiteFile;
+				const rawFile = suiteFile || (typeof spec.file === "string" && spec.file.length > 0 ? spec.file : "");
 				if (!rawFile) continue;
 				const specPath = normalizeSpecPath(rawFile, e2eDir);
 				let specMs = 0;
