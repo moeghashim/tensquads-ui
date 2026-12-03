@@ -9,7 +9,7 @@ const webServerCommand =
 export default defineConfig({
 	testDir: "./e2e",
 	fullyParallel: true,
-	reporter: "html",
+	reporter: [["html"], ["json", { outputFile: "test-results/playwright-report.json" }]],
 	use: {
 		baseURL,
 		...devices["Desktop Chrome"],
