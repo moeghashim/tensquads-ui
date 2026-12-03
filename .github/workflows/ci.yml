@@ -237,6 +237,7 @@ jobs:
         if: needs.e2e-plan.outputs.mode != 'none' && steps.shard-files.outputs.has_files == 'true'
         run: pnpm run build:preview
       - name: Run Playwright shard ${{ matrix.shard }}/4
+        shell: bash
         if: needs.e2e-plan.outputs.mode != 'none' && steps.shard-files.outputs.has_files == 'true'
         env:
           PREVIEW_PREBUILT: "1"

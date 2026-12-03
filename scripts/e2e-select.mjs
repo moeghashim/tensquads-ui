@@ -88,6 +88,7 @@ const SHARED_CORE_EXACT = new Set([
 	"packages/ui/src/react/index.ts",
 	"apps/preview/src/routes/__root.tsx",
 	"apps/preview/src/routes/components.$name.tsx",
+	"apps/preview/src/routes/templates.$name.tsx",
 	"apps/preview/src/router.tsx",
 	"apps/preview/src/routeTree.gen.ts",
 	"apps/preview/src/client.tsx",
@@ -394,13 +395,11 @@ function buildImportGraph(rootDir) {
 		...walkFiles(rootDir, "e2e", (f) => /\.(ts|tsx|css)$/.test(f)),
 	];
 
-	const forward = new Map();
 	const reverse = new Map();
 	const wildcardImporters = new Set();
 
 	for (const file of sourceFiles) {
 		const { targets, wildcardReact } = extractImports(rootDir, file, reactBarrelExports);
-		forward.set(file, new Set(targets));
 		if (wildcardReact) wildcardImporters.add(file);
 		for (const target of targets) {
 			let list = reverse.get(target);
@@ -412,7 +411,7 @@ function buildImportGraph(rootDir) {
 		}
 	}
 
-	return { forward, reverse, wildcardImporters };
+	return { reverse, wildcardImporters };
 }
 
 function componentFromFile(file) {
@@ -584,7 +583,7 @@ export function selectE2E({
 	const { nameToDir, openUIComponents } = discoverComponents(rootDir);
 	const knownComponentNames = new Set(nameToDir.keys());
 	const { dynamicRoutes, allSmokeRoutes } = discoverRouteCatalog(rootDir, nameToDir);
-	const { forward, reverse } = buildImportGraph(rootDir);
+	const { reverse } = buildImportGraph(rootDir);
 
 	const selectedSpecs = new Set();
 	const affectedComponents = new Set();
@@ -596,8 +595,6 @@ export function selectE2E({
 	const BARRIER_FILES = new Set([
 		"packages/ui/src/react/index.ts",
 		"packages/ui/src/openui/registry.ts",
-		"apps/preview/src/routes/components.$name.tsx",
-		"apps/preview/src/routes/templates.$name.tsx",
 		"apps/preview/src/routeTree.gen.ts",
 		"apps/preview/src/router.tsx",
 	]);
@@ -775,42 +772,10 @@ export function selectE2E({
 				};
 			}
 
-			// If only imported by components.$name.tsx, map via its forward component imports
-			if (visited.has("apps/preview/src/routes/components.$name.tsx")) {
-				const forwardTargets = forward.get(file) ?? new Set();
-				let mappedAny = false;
-				for (const target of forwardTargets) {
-					const targetComp = componentFromFile(target);
-					if (targetComp) {
-						affectedComponents.add(targetComp);
-						affectedRoutes.add(`/components/${targetComp}`);
-						mappedAny = true;
-					}
-				}
-				if (!mappedAny) {
-					return {
-						mode: "full",
-						specs: allSpecs,
-						smokeRoutes: [],
-						reasons: [`Preview helper ${file} is used by components.$name.tsx but maps to no specific component`],
-						predictedSeconds: round2(totalSeconds),
-						totalSeconds: round2(totalSeconds),
-					};
-				}
-			}
-
-			// If only imported by templates.$name.tsx, map to all template routes
-			if (visited.has("apps/preview/src/routes/templates.$name.tsx")) {
-				for (const r of dynamicRoutes.get("templates.$name.tsx") ?? []) {
-					affectedRoutes.add(r);
-				}
-			}
-
-			const reachedAnyRouteOrSpec =
-				affectedRoutes.size > 0 ||
-				selectedSpecs.size > 0 ||
-				visited.has("apps/preview/src/routes/components.$name.tsx") ||
-				visited.has("apps/preview/src/routes/templates.$name.tsx");
+			const reachedAnyRouteOrSpec = [...visited].some(
+				(importer) =>
+					(routesFromPreviewRouteFile(importer, dynamicRoutes)?.length ?? 0) > 0 || allSpecs.includes(importer),
+			);
 
 			if (!reachedAnyRouteOrSpec) {
 				return {
@@ -846,19 +811,15 @@ export function selectE2E({
 			selectedSpecs.add("e2e/component-docs.spec.ts");
 		}
 	}
-	if (docsChanged && allSpecs.includes("e2e/agent-docs.spec.ts")) {
+	if ((docsChanged || affectedRoutes.size > 0) && allSpecs.includes("e2e/agent-docs.spec.ts")) {
 		selectedSpecs.add("e2e/agent-docs.spec.ts");
 	}
 
 	if (affectedRoutes.size > 0) {
+		if (allSpecs.includes("e2e/page-width.spec.ts")) selectedSpecs.add("e2e/page-width.spec.ts");
 		for (const spec of allSpecs) {
 			if (SMOKE_SLICE_RE.test(spec)) continue;
-			if (
-				spec === "e2e/component-docs.spec.ts" ||
-				spec === "e2e/openui/fixtures.spec.ts" ||
-				spec === "e2e/page-width.spec.ts" ||
-				spec === "e2e/agent-docs.spec.ts"
-			) {
+			if (spec === "e2e/component-docs.spec.ts" || spec === "e2e/openui/fixtures.spec.ts") {
 				continue;
 			}
 			const { routes, prefixes } = parseSpecRoutes(rootDir, spec, knownComponentNames);
@@ -939,7 +900,6 @@ function parseArgs(argv) {
 	let headRef = "HEAD";
 	let eventName = null;
 	let githubOutput = null;
-	let readStdin = false;
 	const files = [];
 
 	for (let i = 0; i < argv.length; i += 1) {
@@ -952,14 +912,10 @@ function parseArgs(argv) {
 			headRef = argv[++i];
 		} else if (arg === "--event") {
 			eventName = argv[++i];
-		} else if (arg === "--file") {
-			files.push(argv[++i]);
 		} else if (arg === "--files-json") {
 			const parsed = JSON.parse(argv[++i]);
 			if (!Array.isArray(parsed)) throw new Error("--files-json must be a JSON array.");
 			files.push(...parsed);
-		} else if (arg === "--stdin") {
-			readStdin = true;
 		} else if (arg === "--github-output") {
 			githubOutput = argv[++i];
 		} else {
@@ -967,7 +923,7 @@ function parseArgs(argv) {
 		}
 	}
 
-	return { rootDir, baseSha, headRef, eventName, githubOutput, readStdin, files };
+	return { rootDir, baseSha, headRef, eventName, githubOutput, files };
 }
 
 function getGitChangedFiles(rootDir, baseSha, headRef) {
@@ -982,18 +938,8 @@ function getGitChangedFiles(rootDir, baseSha, headRef) {
 }
 
 function main() {
-	const { rootDir, baseSha, headRef, eventName, githubOutput, readStdin, files } = parseArgs(process.argv.slice(2));
+	const { rootDir, baseSha, headRef, eventName, githubOutput, files } = parseArgs(process.argv.slice(2));
 	let changedFiles = [...files];
-
-	if (readStdin) {
-		const stdin = readFileSync(0, "utf8");
-		changedFiles.push(
-			...stdin
-				.split(/\r?\n/)
-				.map((line) => line.trim())
-				.filter(Boolean),
-		);
-	}
 
 	if (baseSha && (!eventName || eventName === "pull_request")) {
 		changedFiles = getGitChangedFiles(rootDir, baseSha, headRef);

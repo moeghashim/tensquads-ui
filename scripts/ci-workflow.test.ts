@@ -4,6 +4,8 @@ import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 
 interface WorkflowStep {
+	name?: string;
+	shell?: string;
 	if?: string;
 	run?: string;
 }
@@ -114,6 +116,8 @@ function parseWorkflowJobs(yamlText: string): Record<string, WorkflowJob> {
 				} else {
 					currentStep.run = value;
 				}
+			} else if (rest.startsWith("name:")) {
+				currentStep.name = rest.slice("name:".length).trim();
 			} else if (rest.startsWith("if:")) {
 				currentStep.if = rest.slice("if:".length).trim();
 			}
@@ -121,7 +125,9 @@ function parseWorkflowJobs(yamlText: string): Record<string, WorkflowJob> {
 		}
 
 		if (indent === 8 && currentStep) {
-			if (trimmed.startsWith("run:")) {
+			if (trimmed.startsWith("shell:")) {
+				currentStep.shell = trimmed.slice("shell:".length).trim();
+			} else if (trimmed.startsWith("run:")) {
 				const value = trimmed.slice("run:".length).trim();
 				if (value === "|" || value === ">") {
 					blockScalarIndent = indent;
@@ -233,6 +239,15 @@ function expandJobCommands(
 }
 
 describe("CI workflow coverage", () => {
+	it("uses the Bash interpreter for Playwright shard execution in the container", () => {
+		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
+		const shardStep = jobs.e2e?.steps.find((step) => step.name === "Run Playwright shard ${{ matrix.shard }}/4");
+
+		expect(shardStep).toBeDefined();
+		expect(shardStep?.shell).toBe("bash");
+	});
+
+
 	it("covers every check in pnpm run check and check:preview and every Vitest shard without drops", () => {
 		const workflowText = readFileSync(resolve(".github/workflows/ci.yml"), "utf8");
 		const jobs = parseWorkflowJobs(workflowText);

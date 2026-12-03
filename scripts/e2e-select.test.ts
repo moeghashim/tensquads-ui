@@ -45,84 +45,54 @@ afterEach(async () => {
 });
 
 describe("e2e-select script", () => {
-	it("matches an independent hand-written oracle for GoalCard (isolated OpenUI component)", () => {
-		// Hand-written oracle from reading packages/ui/src/react/GoalCard, apps/preview/src, and e2e/*.spec.ts:
-		// GoalCard is rendered on /components/GoalCard (e2e/goal-card.spec.ts), registered in OpenUI
-		// (e2e/openui/fixtures.spec.ts), documented in e2e/component-docs.spec.ts, and smoke-tested on
-		// /components/GoalCard (e2e/locale-theme-smoke-1.spec.ts). It is NOT in catalog-preview.tsx or any template.
-		const plan = selectForFiles(["packages/ui/src/react/GoalCard/GoalCard.tsx"]);
+	it("selects GoalCard documentation consumers from the published route contract", () => {
+		const plan = selectForFiles(["packages/ui/src/react/GoalCard/GoalCard.md"]);
 
 		expect(plan.mode).toBe("selected");
 		expect(plan.specs).toEqual([
+			"e2e/agent-docs.spec.ts",
 			"e2e/component-docs.spec.ts",
 			"e2e/goal-card.spec.ts",
 			"e2e/locale-theme-smoke-1.spec.ts",
-			"e2e/openui/fixtures.spec.ts",
+			"e2e/page-width.spec.ts",
 		]);
 		expect(plan.smokeRoutes).toEqual(["/components/GoalCard"]);
-		// Must not pull in unrelated component or route specs
-		expect(plan.specs).not.toContain("e2e/button.spec.ts");
-		expect(plan.specs).not.toContain("e2e/canvas-flow.spec.ts");
-		expect(plan.specs).not.toContain("e2e/templates.spec.ts");
 	});
 
-	it("matches an independent hand-written oracle for Timeline (component used in TeamBoard template and catalog preview)", () => {
-		// Hand-written oracle from reading packages/ui/src/react/Timeline, templates/team-board/TeamBoard.tsx,
-		// apps/preview/src/components/catalog-preview.tsx, and e2e/*.spec.ts:
-		// Timeline is rendered on /components/Timeline (e2e/status-components.spec.ts),
-		// /templates/team-board (e2e/templates.spec.ts), /components and / via catalog-preview.tsx (e2e/preview.spec.ts),
-		// registered in OpenUI (e2e/openui/fixtures.spec.ts), documented (e2e/component-docs.spec.ts),
-		// and smoke-tested on those 4 routes.
-		const plan = selectForFiles(["packages/ui/src/react/Timeline/Timeline.tsx"]);
+	it.each([
+		"packages/ui/src/react/Input/Input.tsx",
+		"packages/ui/src/react/GoalCard/GoalCard.tsx",
+		"packages/ui/src/react/Timeline/Timeline.tsx",
+		"packages/ui/src/react/Badge/Badge.tsx",
+		"templates/team-board/TeamBoard.tsx",
+		"apps/preview/src/components/goal-card-example.tsx",
+		"apps/preview/src/components/overlay-previews.tsx",
+	])("runs full when %s reaches a dispatcher with unresolved rendering branches", (file) => {
+		const plan = selectForFiles([file]);
 
-		expect(plan.mode).toBe("selected");
-		expect(plan.smokeRoutes).toEqual(["/", "/components", "/components/Timeline", "/templates/team-board"]);
-		expect(plan.specs).toEqual(
-			expect.arrayContaining([
-				"e2e/component-docs.spec.ts",
-				"e2e/locale-theme-smoke-1.spec.ts",
-				"e2e/openui/fixtures.spec.ts",
-				"e2e/preview.spec.ts",
-				"e2e/status-components.spec.ts",
-				"e2e/templates.spec.ts",
-			]),
-		);
-		// Must not pull in unrelated component specs
-		expect(plan.specs).not.toContain("e2e/button.spec.ts");
-		expect(plan.specs).not.toContain("e2e/date-range-picker.spec.ts");
-		expect(plan.specs).not.toContain("e2e/bar-chart-layout.spec.ts");
-		expect(plan.specs).not.toContain("e2e/dialog.spec.ts");
+		expect(plan.mode).toBe("full");
+		expect(plan.specs).toContain("e2e/dialog.spec.ts");
+		expect(plan.specs).toContain("e2e/templates.spec.ts");
+		expect(plan.smokeRoutes).toEqual([]);
+		expect(plan.reasons.some((reason) => reason.includes("shared core"))).toBe(true);
 	});
 
-	it("follows reverse imports for a component imported by many components (Badge) and includes all their specs", () => {
-		const plan = selectForFiles(["packages/ui/src/react/Badge/Badge.tsx"]);
+	it.each(["DESIGN.md", "apps/preview/src/routes/chat.tsx"])(
+		"does not let coverage from %s hide an unmapped preview file",
+		(knownFile) => {
+			const plan = selectForFiles([knownFile, "apps/preview/src/server.ts"]);
+
+			expect(plan.mode).toBe("full");
+			expect(plan.reasons).toEqual(["Unmapped preview file: apps/preview/src/server.ts"]);
+		},
+	);
+
+	it("keeps published-page consumers for a static route change", () => {
+		const plan = selectForFiles(["apps/preview/src/routes/chat.tsx"]);
 
 		expect(plan.mode).toBe("selected");
-		// Badge is imported by AgentRun, ApprovalCard, BulkGeneration, Canvas, DataTable, GenerationQueue,
-		// GoalCard, LiveRuns, RunWaterfall, Sidebar, TaskQueue, WorkflowCard, and multiple templates/dashboards.
-		expect(plan.specs).toEqual(
-			expect.arrayContaining([
-				"e2e/agent-run.spec.ts",
-				"e2e/approval-sizing.spec.ts",
-				"e2e/badge.spec.ts",
-				"e2e/bulk-generation.spec.ts",
-				"e2e/canvas.spec.ts",
-				"e2e/data-table-empty-state.spec.ts",
-				"e2e/generation-queue.spec.ts",
-				"e2e/goal-card.spec.ts",
-				"e2e/live-runs.spec.ts",
-				"e2e/run-waterfall.spec.ts",
-				"e2e/sidebar.spec.ts",
-				"e2e/task-queue.spec.ts",
-				"e2e/templates.spec.ts",
-				"e2e/workflow-components.spec.ts",
-				"e2e/locale-theme-smoke-1.spec.ts",
-			]),
-		);
-		expect(plan.smokeRoutes).toEqual(
-			expect.arrayContaining(["/components/Badge", "/components/AgentRun", "/components/GoalCard", "/templates/dashboard"]),
-		);
-		expect(plan.specs).not.toContain("e2e/date-range-picker.spec.ts");
+		expect(plan.specs).toEqual(expect.arrayContaining(["e2e/agent-docs.spec.ts", "e2e/page-width.spec.ts"]));
+		expect(plan.smokeRoutes).toEqual(["/chat"]);
 	});
 
 	it("returns full when a component is imported by the shared site shell (Button)", () => {
