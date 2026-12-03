@@ -54,7 +54,12 @@ test("mascot motion respects reduced motion in en", async ({ page }) => {
 	const small = page.locator('.mascot-motion__sizes [data-state="escalated"][data-size="24"]');
 	await small.scrollIntoViewIfNeeded();
 	expect(await small.locator(".sm-all").evaluate((element) => element.getAnimations().length)).toBe(0);
-	expect(await small.locator(".sm-arm-l").first().evaluate((element) => element.getAnimations().length)).toBe(0);
+	expect(
+		await small
+			.locator(".sm-arm-l")
+			.first()
+			.evaluate((element) => element.getAnimations().length),
+	).toBe(0);
 	await expect.poll(() => runningAnimations(small)).toBe(1);
 
 	await page.emulateMedia({ reducedMotion: "reduce" });

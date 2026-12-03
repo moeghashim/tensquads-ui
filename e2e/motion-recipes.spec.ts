@@ -23,9 +23,12 @@ async function recordMotion(page: Page, fallback = false) {
 		document.addEventListener("transitionrun", (event) => {
 			const recipe = event.target instanceof Element ? recipeFor(event.target) : null;
 			if (recipe && event.target instanceof Element) {
-				const animation = event.target.getAnimations().find(
-					(animation) => animation instanceof CSSTransition && animation.transitionProperty === event.propertyName,
-				);
+				const animation = event.target
+					.getAnimations()
+					.find(
+						(animation) =>
+							animation instanceof CSSTransition && animation.transitionProperty === event.propertyName,
+					);
 				if (!animation) return;
 				window.motionRecords.push({
 					recipe,

@@ -99,7 +99,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 				}
 				window.queueSwapProperties = event.target
 					.getAnimations()
-					.flatMap((animation) => animation instanceof CSSTransition ? [animation.transitionProperty] : [])
+					.flatMap((animation) => (animation instanceof CSSTransition ? [animation.transitionProperty] : []))
 					.sort();
 			});
 		});
@@ -107,10 +107,12 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 		await openPreview(page, enLight, route);
 		const gallery = page.locator('[data-slot="generation-queue"]').first();
 		const tile = gallery.getByRole("article", { name: "Brass grinder macro detail" });
-		await expect.poll(() => page.evaluate(() => window.queueEntries)).toContainEqual({
-			id: "g6",
-			name: reducedMotion === "reduce" ? "ts-motion-fade" : "ts-generation-enter",
-		});
+		await expect
+			.poll(() => page.evaluate(() => window.queueEntries))
+			.toContainEqual({
+				id: "g6",
+				name: reducedMotion === "reduce" ? "ts-motion-fade" : "ts-generation-enter",
+			});
 		const icons = tile.locator('[data-slot="generation-queue-tag"] .ts-motion-swap--icon > span');
 		await expect(icons.nth(0)).not.toHaveAttribute("data-ts-off");
 		await expect(icons.nth(1)).toHaveAttribute("data-ts-off", "");

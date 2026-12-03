@@ -43,7 +43,9 @@ for (const [path, name, selector, count] of [
 			await giza.locator(".sm-face").hover();
 			await expect.poll(() => tag.evaluate((element) => element.checkVisibility({ checkOpacity: true }))).toBe(true);
 			await hero.getByRole("heading").hover();
-			await expect.poll(() => tag.evaluate((element) => element.checkVisibility({ checkOpacity: true }))).toBe(false);
+			await expect
+				.poll(() => tag.evaluate((element) => element.checkVisibility({ checkOpacity: true })))
+				.toBe(false);
 			await page.keyboard.press("Tab");
 			await giza.focus();
 			await expect(giza).toBeFocused();
@@ -130,9 +132,11 @@ test("the mascot hero hops every 420 ms and pauses when hidden or motion is redu
 	await expect(hero).toHaveAttribute("data-hop-starts", "1");
 	await expect(hopping).toHaveCount(1);
 	await expect
-		.poll(() => hopping.evaluate((element) =>
-			element.getAnimations().filter((animation) => animation.playState === "running").length,
-		))
+		.poll(() =>
+			hopping.evaluate(
+				(element) => element.getAnimations().filter((animation) => animation.playState === "running").length,
+			),
+		)
 		.toBe(1);
 	await page.clock.runFor(420);
 	await expect(hero).toHaveAttribute("data-hop-starts", "2");
