@@ -1,3 +1,4 @@
+import { realpathSync } from "node:fs";
 import { isBuiltin } from "node:module";
 import { join } from "node:path";
 import { render } from "@testing-library/react";
@@ -209,8 +210,8 @@ describe("OpenUI server helpers", () => {
 		expect(modules.length).toBeGreaterThan(0);
 		expect(modules.filter((id) => /node_modules\/react-dom\//.test(id)).sort()).toEqual(
 			[
-				join(process.cwd(), "node_modules/react-dom/cjs/react-dom.production.js"),
-				join(process.cwd(), "node_modules/react-dom/index.js"),
+				realpathSync(join(process.cwd(), "node_modules/react-dom/cjs/react-dom.production.js")),
+				realpathSync(join(process.cwd(), "node_modules/react-dom/index.js")),
 			].sort(),
 		);
 	});

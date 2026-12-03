@@ -31,8 +31,8 @@ The website's marketing sections (round-table hero, pricing, nav) are **not** in
 | Layer | Choice | Why |
 |---|---|---|
 | Language | TypeScript 7.0.2, strict | Matches the tensquads app |
-| Runtime | Node 26.x (26.13.1 LTS, npm 11.20.0), pinned per repo with mise | D19; the app and website move to 26 as well |
-| Package manager | npm 11 workspaces | Matches the app; the consumer installs a git dependency with npm |
+| Runtime | Node 26.x (26.13.1 LTS) and pnpm 10.34.9, pinned per repo with mise (D48) | D19; the app and website move to 26 as well |
+| Package manager | pnpm 10 workspace (`pnpm-workspace.yaml`, `pnpm-lock.yaml`) for development and CI (D48) | Faster installs. Consumers still install the git dependency with npm or pnpm |
 | UI | React 19 | Both consumers use React 19 |
 | Behaviors | `@ui-sdk/react`, `@ui-sdk/core`, exact pin on the newest release, moved forward automatically (§14) | Decisions D4, D14. Renders no styles, so no library defaults show through (app AGENTS.md rule) |
 | Styling | Plain CSS on Agent-UI custom properties, `@layer ui-sdk, tensquads;` | Decision D11. Styled from `data-slot` and state attributes |
@@ -70,7 +70,7 @@ tensquads-ui/
 │           │   └── server/     buildSystemPrompt(), stream helpers; providers/anthropic.ts is the only vendor import, served at its own subpath (D29)
 │           └── schemas/        zod contracts shared by frontend and backend (AgentSlug, AgentState, Locale, …)
 ├── apps/
-│   └── preview/                TanStack Start gallery: every component × {en/ltr, ar/rtl} × {light, dark}; a root npm workspace (D47)
+│   └── preview/                TanStack Start gallery: every component × {en/ltr, ar/rtl} × {light, dark}; a pnpm workspace package (D47, D48)
 ├── e2e/                        Playwright: screenshots 1440/390, axe, RTL pass, OpenUI round trip
 ├── scripts/
 │   ├── sync-design.mjs         pull design files at the pinned commit, write MANIFEST.json
@@ -90,20 +90,20 @@ Headline:
 
 | Command | Does |
 |---|---|
-| `npm run dev` | Preview app on localhost |
-| `npm run check` | Biome, typecheck, `design:check`, unit tests |
-| `npm run e2e` | Playwright screenshots, axe, RTL, OpenUI round trip |
-| `npm run verify` | `check` then `e2e`. Exit 0 is the only definition of done |
+| `pnpm run dev` | Preview app on localhost |
+| `pnpm run check` | Biome, typecheck, `design:check`, unit tests |
+| `pnpm run e2e` | Playwright screenshots, axe, RTL, OpenUI round trip |
+| `pnpm run verify` | `check` then `e2e`. Exit 0 is the only definition of done |
 
 Auxiliary:
 
 | Command | Does |
 |---|---|
-| `npm run design:sync -- <commit>` | Re-pull design files at a new commit. Its own PR only |
-| `npm run design:check` | Hash check against `design/MANIFEST.json` |
-| `npm run tokens` | Rebuild `src/tokens/` from `design/tokens.json` |
-| `npm run docs` | Rebuild `llms.txt` |
-| `npm run deploy:preview` | Build and deploy the preview Worker |
+| `pnpm run design:sync -- <commit>` | Re-pull design files at a new commit. Its own PR only |
+| `pnpm run design:check` | Hash check against `design/MANIFEST.json` |
+| `pnpm run tokens` | Rebuild `src/tokens/` from `design/tokens.json` |
+| `pnpm run docs` | Rebuild `llms.txt` |
+| `pnpm run deploy:preview` | Build and deploy the preview Worker |
 
 ## 6. Consumer onboarding
 
@@ -197,7 +197,7 @@ All eleven locked by Moe on 2026-11-17.
 - [ ] Only Agent-UI tokens in its CSS (a lint script checks for raw colour literals).
 - [ ] OpenUI round-trip fixture renders in both locales.
 - [ ] `llms.txt` lists it.
-- [ ] `npm run verify` exits 0 in CI.
+- [ ] `pnpm run verify` exits 0 in CI.
 
 ## 13. Decisions log
 
@@ -217,7 +217,7 @@ All eleven locked by Moe on 2026-11-17.
 | D12 | Brand names | English `tensquads` (always lowercase); Arabic `بنّاء`. No free-trial wording anywhere | Carried from website thread |
 | D13 | Distribution shape of the git dependency | Root `package.json` is the package `@tensquads/ui`; `exports` point at `packages/ui/dist`; `prepare` builds it on git install; `dist/` git-ignored; a pack-and-install check proves every subpath. No `dist` branch | Proposed by implementer (Q1), signed off by Opus 2026-11-17 |
 | D15 | Merge authority | Opus merges (squash) after its sign-off and green checks, without asking Moe. This includes the daily UI SDK update PRs that pass verify. A red update PR is fixed first, never merged red | Locked by user 2026-11-17 |
-| D16 | Preview app install | Superseded by D47 (2026-12-02): `apps/preview` is in the root npm workspace, with one lockfile and one `npm ci`; root scripts use `npm -w @tensquads/preview`. It still reads `packages/ui/src` through a Vite alias. | Opus, task 004 escalation, 2026-11-17 |
+| D16 | Preview app install | Superseded by D47 and D48: `apps/preview` is a package of the root pnpm workspace, with one lockfile and one `pnpm install`; root scripts use `pnpm --filter @tensquads/preview`. It still reads `packages/ui/src` through a Vite alias. | Opus, task 004 escalation, 2026-11-17 |
 | D17 | Fonts | `@tensquads/ui/fonts.css` self-hosts Inter (Latin UI), IBM Plex Sans Arabic (Arabic UI) and JetBrains Mono (code), all SIL OFL 1.1, the same faces the website loads. The `sans` stack is Inter, then IBM Plex Sans Arabic, then system fallbacks. Consumers import `fonts.css` before `tokens.css`. Task 020 | Opus, Q2, 2026-11-17 (matches the website) |
 | D18 | Arabic agent-state labels | Gender-neutral nouns for all 13 agents: waiting بانتظارك، planning تخطيط، running قيد العمل، checking قيد التحقق، done تم، sentback إعادة للتعديل، blocked معلّق، escalated بانتظار قرارك، dropped أُلغي، idle في استراحة | Locked by user 2026-11-18 |
 | D19 | Node version | Node 26 LTS (26.13.1, npm 11.20.0) for tensquads-ui, pinned with `mise.toml`; engines `26.x`. The website switched in its own repo (tensquad-website PR #1, merged 2026-11-18). The tensquads app is not built yet (Moe, 2026-11-18), so it has nothing to switch. Task 021 | Locked by user 2026-11-18 |
@@ -249,6 +249,7 @@ All eleven locked by Moe on 2026-11-17.
 | D45 | Templates and Chat pages | Moe, 2026-12-02: the Templates index shows a featured Team board card and a 3×2 grid of equal-height cards. Each card leads with a static miniature of the template layout; group tabs (Workspace, Data, Conversation) filter it. A template page follows the component page layout (D40). The Chat demo uses a full-width hero, a chat window that fits one 1440×900 screen with the composer pinned, and numbered pins tied to the "In this screen" guide. Approved comps: `apps/preview/.impeccable/mocks/site/templates-*` and `apps/preview/.impeccable/mocks/chat-page/`. | Decided by Moe 2026-12-02 |
 | D46 | Review decisions, v0.5 to v0.7 | Opus, 2026-12-01 to 2026-12-02, made while reviewing the gate and Codex findings. **Credentials**: PasswordInput and OtpInput have no OpenUI definition, so secrets never pass through chat or model requests. **Streamed depth**: streamed Tree and RunWaterfall keep a documented depth limit and reject deeper data instead of dropping it; the React API takes any depth. **Plain elements**: Skeleton and Kbd are presentational and use semantic elements; the rule to build on `@ui-sdk/core` applies to behaviour. **Host acceptance**: a streamed action locks its element on press and commits only after the host accepts; veto or failure releases it (D23). **TaskQueue**: the queue locks while an action waits for acceptance, so the task list sent to the host and the one committed are the same and concurrency is never exceeded. **Catalog groups**: RollingNumber and StatusIcon are in Data; they display values. | Recorded by Opus 2026-12-02 |
 | D47 | E2E coverage shape | Moe, 2026-12-02, after CI runs 46861531040 and 46866723526 failed on change-detector assertions. Run 46861531040 had 978 tests and took 16.0 min unsharded. **Interaction specs** run once, in `en` and light. A data-driven **locale and theme smoke spec** visits every catalog and site route in `en`/`ar` × light/dark. It checks `dir`, the theme attribute, rendered Arabic copy, no horizontal scroll at 390 px and axe, and it takes the D20 screenshots at 1440 and 390 px. This keeps every §12 coverage item. **State** is asserted through roles, ARIA, `data-*` attributes, focus and visibility. Computed CSS stands in for state only for layout invariants and the §12 focus-ring rule. **Link checks** read links from the rendered pages and request each one. They keep no duplicate route list. **CI** runs a fast `check` job and four Playwright shards, then an aggregate job still named `verify`. **Install**: `apps/preview` joins the root npm workspace, so CI and `verify` install once. Moe accepted one cost on 2026-12-02. npm's temporary prepare install for a git dependency also downloads the preview toolchain, so consumers' git installs are slower. Their final `node_modules` must still contain no preview package. The npm and pnpm 10.34.9 git-install checks prove it. Baseline: run 46861531040 ran 978 tests in one job and took 18 m 40 s. After (PR #180): 553 tests, a 2 m 38 s `check` job, four shards (the longest 8 m 51 s) and 8 m 59 s in all. | Decided by Moe 2026-12-02 |
+| D48 | pnpm workspace | Moe, 2026-12-03, as step 1 of the CI speed work. Development and CI use pnpm 10.34.9 (pinned in `packageManager` and `mise.toml`). `pnpm-workspace.yaml` lists `packages/*` and `apps/preview`; `pnpm-lock.yaml` replaces `package-lock.json` with the same resolved versions. Commands are `pnpm install --frozen-lockfile` and `pnpm run <script>`; the preview app runs through `pnpm --filter @tensquads/preview`. This replaces the npm parts of D16, D19, D39 and D47. The root `package.json` no longer has an npm `workspaces` field. npm's temporary prepare install for a git dependency therefore installs only the root package's dependencies, not the preview app's. A pnpm consumer's prepare install can still read `pnpm-workspace.yaml`; the cost Moe accepted in D47 stays accepted for that case. Consumers still install `@tensquads/ui` from git with npm or pnpm; `check:git-install` proves both. Before: run 46920756471, `check` 145 s. After: run 47050528176, `check` 140 s; the install step went from 13 s (`npm ci`) to 6 s. | Decided by Moe 2026-12-03 |
 | D14 | UI SDK compatibility | Track every UI SDK release: exact same-version pins of `@ui-sdk/core` + `@ui-sdk/react` on the newest release (`beta` tag until 1.0, then `latest`); daily update job pushes a verified update branch (Opus opens the PR) with release notes and a refreshed ui-sdk skill; wrap, do not fork; public-entry usage check; upgrade playbook in AGENTS.md (§14). Task 019, run right after task 005 | Locked by user 2026-11-17 ("always up to date") |
 
 ## 14. Staying current with UI SDK

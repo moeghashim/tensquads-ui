@@ -32,18 +32,17 @@ jobs:
       - name: Resolve checked-out commit
         id: checkout-commit
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 26.13.1
-          cache: npm
-          cache-dependency-path: package-lock.json
-      - name: Use npm 11
-        run: npm install --global npm@11.20.0
-      - run: npm ci
-      - run: npm run check
-      - run: npm run check:preview
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run check
+      - run: pnpm run check:preview
       - name: Check git dependency install
-        run: npm run check:git-install
+        run: pnpm run check:git-install
         env:
           GIT_INSTALL_SHA: ${{ steps.checkout-commit.outputs.sha }}
 
@@ -61,17 +60,16 @@ jobs:
           ref: ${{ inputs.branch || github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
           filter: blob:none
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 26.13.1
-          cache: npm
-          cache-dependency-path: package-lock.json
-      - name: Use npm 11
-        run: npm install --global npm@11.20.0
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
       - name: Run Playwright shard ${{ matrix.shard }}/4
-        run: npx playwright test --shard=${{ matrix.shard }}/4
+        run: pnpm exec playwright test --shard=${{ matrix.shard }}/4
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

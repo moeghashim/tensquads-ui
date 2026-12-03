@@ -4,7 +4,7 @@
 	"type": "module",
 	"engines": {
 		"node": "26.x",
-		"npm": "11.x"
+		"pnpm": "10.x"
 	},
 	"scripts": {
 		"dev": "vite dev",

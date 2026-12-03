@@ -185,7 +185,7 @@ async function main() {
 	const packageJson = JSON.parse(await readFile(packagePath, "utf8"));
 	for (const name of ["@ui-sdk/core", "@ui-sdk/react"]) packageJson.dependencies[name] = data.version;
 	await writeFile(packagePath, `${JSON.stringify(packageJson, null, "\t")}\n`);
-	execFileSync("npm", ["install", "--package-lock-only", "--ignore-scripts"], { cwd: root, stdio: "inherit" });
+	execFileSync("pnpm", ["install", "--lockfile-only", "--ignore-scripts"], { cwd: root, stdio: "inherit" });
 	await installSkill(data.tag ?? `@ui-sdk/react@${data.version}`);
 	await writeFile(join(root, "ui-sdk-update-body.md"), body);
 	if (process.env.GITHUB_OUTPUT)

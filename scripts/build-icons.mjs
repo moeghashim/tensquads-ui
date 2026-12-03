@@ -97,7 +97,7 @@ export async function buildIcons({ check = false, root = fileURLToPath(new URL("
 			/* Missing output is stale. */
 		}
 		if (current !== output) {
-			console.error("packages/ui/src/icons/icons.ts is stale. Run npm run icons.");
+			console.error("packages/ui/src/icons/icons.ts is stale. Run pnpm run icons.");
 			return true;
 		}
 		return false;

@@ -10,7 +10,7 @@ Use this order when sources disagree:
 
 1. The Decisions log in `PLAN.md`.
 2. The task file for the work.
-3. Files under `design/`, which are synced reference files. Never edit them by hand. Only `npm run design:sync` writes `design/`.
+3. Files under `design/`, which are synced reference files. Never edit them by hand. Only `pnpm run design:sync` writes `design/`.
 
 `PLAN.md` defines architecture and shared rules. The task file defines the approved scope. Stop and record an open question when the task and Decisions log conflict.
 
@@ -24,12 +24,12 @@ At the start of every session, read:
 4. `README.md`, `.agents/skills/ui-sdk/SKILL.md`, and `.agents/skills/tensquads-ui/SKILL.md` before component work.
 5. The files named by the task.
 
-Before changing code, send a receipt listing the files read and the output of `npm run check`. State any conflicts or questions. If a decision is required, stop and wait for the owner.
+Before changing code, send a receipt listing the files read and the output of `pnpm run check`. State any conflicts or questions. If a decision is required, stop and wait for the owner.
 
 ## Workflow
 
 - Work on one task, one branch, and one pull request. Name the branch `feat/<milestone>-NNN-slug`, using hyphens. Git cannot create a task branch nested under a milestone branch with the same prefix.
-- If Opus gives you a worktree under `.worktrees/`, work only in that folder (PLAN.md D39). Run `npm ci` there, and set a `PREVIEW_PORT` of your own (for example `PREVIEW_PORT=5180 npm run verify`) so your e2e run does not collide with another agent's.
+- If Opus gives you a worktree under `.worktrees/`, work only in that folder (PLAN.md D39). Run `pnpm install --frozen-lockfile` there, and set a `PREVIEW_PORT` of your own (for example `PREVIEW_PORT=5180 pnpm run verify`) so your e2e run does not collide with another agent's.
 - Start every run with `no-mistakes axi run --base-branch <milestone branch> --intent "<one line>"` and drive it to an `outcome:` before pushing.
 - Set the PR base to the milestone branch when opening it. Do not open it against `main`; that makes the DCO check include the full milestone history.
 - Use Conventional Commit messages and sign off every commit with the required DCO identity. Do not amend or rewrite commits during a run. A rewrite can strand the branch in the gate.
@@ -56,7 +56,7 @@ Do not resolve escalations by guessing. Keep work within the assigned task.
 
 ## Protected files and boundaries
 
-Do not edit `PLAN.md`, `AGENTS.md`, `dev/**`, or `design/**` as part of routine implementation. Task and plan files define scope; report a gap instead. Design files are generated from the design-system source and only `npm run design:sync` writes them.
+Do not edit `PLAN.md`, `AGENTS.md`, `dev/**`, or `design/**` as part of routine implementation. Task and plan files define scope; report a gap instead. Design files are generated from the design-system source and only `pnpm run design:sync` writes them.
 
 - Import UI SDK only from its public per-component entries. Never import `internal/*`.
 - Wrap UI SDK components; do not fork or copy their source. Keep their part names, slots, `render` prop, value-change shape, and forwarded props. Use `@ui-sdk/core` primitives for behaviors it does not provide.
@@ -67,25 +67,25 @@ Do not edit `PLAN.md`, `AGENTS.md`, `dev/**`, or `design/**` as part of routine 
 
 ## UI SDK updates
 
-Follow PLAN.md §14. Keep `@ui-sdk/core` and `@ui-sdk/react` on the same exact newest version: use the `beta` tag before 1.0 and `latest` after 1.0. The daily update job refreshes both packages and the installed UI SDK skill, runs `npm run verify`, and pushes the branch `bot/ui-sdk-update` with the PR body in the run summary. GitHub Actions may not open PRs here; Opus opens the PR from that branch. Only the bot rewrites `bot/ui-sdk-update`: it regenerates the branch when the base or the release changes and leaves it alone otherwise. Review upstream release notes, fix breaks in the smallest change, and never pin back without an open question. If UI SDK adds a component we built from core primitives, open a task to replace the local implementation. The bot's CI gate is the exception to pushing through `no-mistakes`.
+Follow PLAN.md §14. Keep `@ui-sdk/core` and `@ui-sdk/react` on the same exact newest version: use the `beta` tag before 1.0 and `latest` after 1.0. The daily update job refreshes both packages and the installed UI SDK skill, runs `pnpm run verify`, and pushes the branch `bot/ui-sdk-update` with the PR body in the run summary. GitHub Actions may not open PRs here; Opus opens the PR from that branch. Only the bot rewrites `bot/ui-sdk-update`: it regenerates the branch when the base or the release changes and leaves it alone otherwise. Review upstream release notes, fix breaks in the smallest change, and never pin back without an open question. If UI SDK adds a component we built from core primitives, open a task to replace the local implementation. The bot's CI gate is the exception to pushing through `no-mistakes`.
 
 ## Component completion
 
-Use the checklist in PLAN.md §12. Each component has four files: `X.tsx`, `X.openui.ts`, `X.test.tsx`, and `X.md`. If it has no OpenUI definition, explain why in `X.md`. Add English and Arabic fixture files (`X.fixture.en.txt` and `X.fixture.ar.txt`) and a registry line. Check keyboard and focus behavior, documented states, preview coverage in both directions and themes, screenshots attached to CI for review (no baselines, PLAN.md D20), mobile overflow, accessibility, token-only styles, round-trip fixtures, and `llms.txt`. `npm run verify` must pass in CI.
+Use the checklist in PLAN.md §12. Each component has four files: `X.tsx`, `X.openui.ts`, `X.test.tsx`, and `X.md`. If it has no OpenUI definition, explain why in `X.md`. Add English and Arabic fixture files (`X.fixture.en.txt` and `X.fixture.ar.txt`) and a registry line. Check keyboard and focus behavior, documented states, preview coverage in both directions and themes, screenshots attached to CI for review (no baselines, PLAN.md D20), mobile overflow, accessibility, token-only styles, round-trip fixtures, and `llms.txt`. `pnpm run verify` must pass in CI.
 
 ## Commands
 
-- `npm run check` runs Biome, type checking, design and generated-file checks, unit tests, and package checks.
-- `npm run verify` runs `check`, the preview checks, then end-to-end tests. `apps/preview` is part of the root npm workspace, so one `npm ci` installs everything (PLAN.md D47).
-- Before you push a change to a page or component, run its matching Playwright spec locally, for example `npx playwright test e2e/chat-demo.spec.ts`. Report the command and its exit code.
+- `pnpm run check` runs Biome, type checking, design and generated-file checks, unit tests, and package checks.
+- `pnpm run verify` runs `check`, the preview checks, then end-to-end tests. `apps/preview` is a package of the root pnpm workspace, so one `pnpm install --frozen-lockfile` installs everything (PLAN.md D47, D48). Use pnpm for every repository command; do not add `package-lock.json`.
+- Before you push a change to a page or component, run its matching Playwright spec locally, for example `pnpm exec playwright test e2e/chat-demo.spec.ts`. Report the command and its exit code.
 - Assert state in Playwright through roles, accessible names, ARIA attributes (`aria-pressed`, `aria-selected`, `aria-expanded`, `aria-current`), `data-*` state attributes, focus and visibility. Do not assert computed CSS such as pixel widths, outlines, colours or shadows to stand in for state; routine visual polish breaks those checks. The exceptions are layout invariants (`direction`, overflow, visibility) and the focus-ring spec, which tests the §12 focus-ring rule. Interaction specs run once in `en` and light; the locale and theme smoke spec covers `ar`, RTL and dark (PLAN.md D47).
-- `npm run e2e` runs Playwright behavior, accessibility, focus-ring, overflow, RTL and OpenUI round-trip checks. It also takes full-page screenshots and attaches them to the run; CI uploads them from each Playwright shard as artifacts named in `.github/workflows/ci.yml`. There are no pixel comparisons and no committed baselines (PLAN.md D20). Never add `toHaveScreenshot`.
-- `npm run docs` rebuilds `llms.txt` from component docs.
-- `npm run tokens` rebuilds token CSS and TypeScript from `design/tokens.json`.
-- `npm run icons` rebuilds `packages/ui/src/icons/icons.ts` from `design/agent-ui/components/bundle.js`; `npm run icons:check` checks for drift and runs in `npm run check`. Never edit `icons.ts` by hand.
-- `npm run design:check` verifies synced design files against their manifest.
-- `npm run design:sync -- <commit>` syncs design files at the specified commit and updates the manifest. Use a full commit SHA. This change needs its own PR.
-- `npm run ui-sdk:update` checks for a newer UI SDK release and prepares the package and skill update.
+- `pnpm run e2e` runs Playwright behavior, accessibility, focus-ring, overflow, RTL and OpenUI round-trip checks. It also takes full-page screenshots and attaches them to the run; CI uploads them from each Playwright shard as artifacts named in `.github/workflows/ci.yml`. There are no pixel comparisons and no committed baselines (PLAN.md D20). Never add `toHaveScreenshot`.
+- `pnpm run docs` rebuilds `llms.txt` from component docs.
+- `pnpm run tokens` rebuilds token CSS and TypeScript from `design/tokens.json`.
+- `pnpm run icons` rebuilds `packages/ui/src/icons/icons.ts` from `design/agent-ui/components/bundle.js`; `pnpm run icons:check` checks for drift and runs in `pnpm run check`. Never edit `icons.ts` by hand.
+- `pnpm run design:check` verifies synced design files against their manifest.
+- `pnpm run design:sync -- <commit>` syncs design files at the specified commit and updates the manifest. Use a full commit SHA. This change needs its own PR.
+- `pnpm run ui-sdk:update` checks for a newer UI SDK release and prepares the package and skill update.
 
 ## Pull request
 

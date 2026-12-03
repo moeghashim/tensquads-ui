@@ -7,15 +7,11 @@
 	"files": [
 		"packages/ui/dist/**"
 	],
-	"workspaces": [
-		"packages/*",
-		"apps/preview"
-	],
 	"engines": {
 		"node": "26.x",
-		"npm": "11.x"
+		"pnpm": "10.x"
 	},
-	"packageManager": "npm@11.20.0",
+	"packageManager": "pnpm@10.34.9",
 	"exports": {
 		"./tokens": {
 			"types": "./packages/ui/dist/tokens/index.d.ts",
@@ -50,13 +46,13 @@
 		}
 	},
 	"scripts": {
-		"dev": "npm -w @tensquads/preview run dev",
-		"build:preview": "npm -w @tensquads/preview run build",
-		"deploy:preview": "npm -w @tensquads/preview run deploy",
-		"check:preview": "npm -w @tensquads/preview run check",
+		"dev": "pnpm --filter @tensquads/preview run dev",
+		"build:preview": "pnpm --filter @tensquads/preview run build",
+		"deploy:preview": "pnpm --filter @tensquads/preview run deploy",
+		"check:preview": "pnpm --filter @tensquads/preview run check",
 		"e2e": "playwright test",
 		"build": "node scripts/build.mjs",
-		"prepare": "npm run build",
+		"prepare": "node scripts/build.mjs",
 		"typecheck": "tsc --noEmit -p tsconfig.json",
 		"test": "vitest run",
 		"check:pack": "node scripts/check-pack.mjs",
@@ -67,9 +63,9 @@
 		"design:sync": "node scripts/sync-design.mjs",
 		"icons": "node scripts/build-icons.mjs",
 		"icons:check": "node scripts/build-icons.mjs --check",
-		"check": "biome check . && npm run typecheck && npm run design:check && npm run tokens:check && npm run icons:check && npm run docs:check && npm run check:css-tokens && npm run check:ui-sdk-usage && npm run test && npm run check:pack",
+		"check": "biome check . && pnpm run typecheck && pnpm run design:check && pnpm run tokens:check && pnpm run icons:check && pnpm run docs:check && pnpm run check:css-tokens && pnpm run check:ui-sdk-usage && pnpm run test && pnpm run check:pack",
 		"check:css-tokens": "node scripts/check-css-tokens.mjs",
-		"verify": "npm run check && npm run check:preview && npm run e2e",
+		"verify": "pnpm run check && pnpm run check:preview && pnpm run e2e",
 		"tokens": "node scripts/build-tokens.mjs",
 		"tokens:check": "node scripts/build-tokens.mjs --check",
 		"docs": "node scripts/build-llms.mjs",
