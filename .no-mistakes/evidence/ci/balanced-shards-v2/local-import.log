@@ -1,0 +1,5 @@
+
+> @tensquads/ui@0.1.0 e2e:durations {run-worktree}
+> node scripts/e2e-durations.mjs -- {run-worktree}/test-results/playwright-report.json --run-id local-prebuilt-button --out ~/.no-mistakes/evidence/01M8XPBVXYJQX1DA62PF75KE3T/local-imported-durations.json
+
+Wrote 1 spec durations (0.52s total) to ~/.no-mistakes/evidence/01M8XPBVXYJQX1DA62PF75KE3T/local-imported-durations.json

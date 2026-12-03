@@ -1,0 +1,7 @@
+{
+	"sourceRunId": "local-prebuilt-button",
+	"recordedAt": "2026-12-03",
+	"durations": {
+		"e2e/button.spec.ts": 0.52
+	}
+}

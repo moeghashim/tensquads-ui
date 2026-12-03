@@ -1,0 +1,14 @@
+{
+  "container": {
+    "image": "mcr.microsoft.com/playwright:v1.64.1-noble",
+    "options": "--ipc=host"
+  },
+  "shard_step": {
+    "name": "Run Playwright shard ${{ matrix.shard }}/4",
+    "env": {
+      "PREVIEW_PREBUILT": "1"
+    },
+    "run": "pnpm exec playwright test $(node scripts/e2e-shards.mjs --shard ${{ matrix.shard }}/4)"
+  },
+  "checks": "Container and matrix unchanged from base; PREVIEW_PREBUILT=1 retained; no protected files or existing e2e specs edited."
+}

@@ -1,0 +1,26 @@
+> @tensquads/ui@0.1.0 e2e:durations {run-worktree}
+> node scripts/e2e-durations.mjs -- .local-test/reports --run-id 47082451217 --date 2026-12-03 --out ~/.no-mistakes/evidence/01M8XPBVXYJQX1DA62PF75KE3T/regenerated-durations.json
+
+Wrote 65 spec durations (1208.55s total) to ~/.no-mistakes/evidence/01M8XPBVXYJQX1DA62PF75KE3T/regenerated-durations.json
+
+Exact semantic match to committed map: source run 47082451217, 65 measured spec files.
+
+Shard 1/4: 1 specs, 135 Playwright tests, 692.86s measured weight. Files: e2e/locale-theme-smoke.spec.ts
+
+Shard 2/4: 22 specs, 87 Playwright tests, 171.91s measured weight. Files: e2e/button.spec.ts, e2e/chat-reply.spec.ts, e2e/command-palette.spec.ts, e2e/dashboard-components.spec.ts, e2e/data-table-empty-state.spec.ts, e2e/design-guide.spec.ts, e2e/design-reference.spec.ts, e2e/dialog.spec.ts, e2e/form.spec.ts, e2e/menu.spec.ts, e2e/motion-recipes.spec.ts, e2e/navigation.spec.ts, e2e/node.spec.ts, e2e/openui/fixtures.spec.ts, e2e/overlays.spec.ts, e2e/page-width.spec.ts, e2e/run-waterfall.spec.ts, e2e/stat-tile-layout.spec.ts, e2e/status-components.spec.ts, e2e/switch-segmented-control.spec.ts, e2e/tooltip.spec.ts, e2e/workflow-components.spec.ts
+
+Shard 3/4: 21 specs, 130 Playwright tests, 171.79s measured weight. Files: e2e/agent-docs.spec.ts, e2e/agent-run.spec.ts, e2e/badge.spec.ts, e2e/canvas-flow.spec.ts, e2e/chat-arrow.spec.ts, e2e/chat-composer.spec.ts, e2e/chat-set.spec.ts, e2e/chat.spec.ts, e2e/chip.spec.ts, e2e/dashboard-demos.spec.ts, e2e/date-range-picker.spec.ts, e2e/get-started.spec.ts, e2e/goal-card.spec.ts, e2e/live-runs.spec.ts, e2e/mascot-motion.spec.ts, e2e/palette.spec.ts, e2e/preview.spec.ts, e2e/status-and-feedback.spec.ts, e2e/task-queue.spec.ts, e2e/templates.spec.ts, e2e/text-entry.spec.ts
+
+Shard 4/4: 21 specs, 195 Playwright tests, 171.99s measured weight. Files: e2e/approval-sizing.spec.ts, e2e/bar-chart-layout.spec.ts, e2e/bulk-generation.spec.ts, e2e/canvas.spec.ts, e2e/chat-demo.spec.ts, e2e/choice.spec.ts, e2e/code-and-copy.spec.ts, e2e/component-docs.spec.ts, e2e/component-motion.spec.ts, e2e/copy-code.spec.ts, e2e/focus-regressions.spec.ts, e2e/generation-queue.spec.ts, e2e/input-field.spec.ts, e2e/inspector.spec.ts, e2e/nodes-builder.spec.ts, e2e/numbers-and-inputs.spec.ts, e2e/platform-messages.spec.ts, e2e/sidebar.spec.ts, e2e/squadmate.spec.ts, e2e/theme-toggle.spec.ts, e2e/toolbar.spec.ts
+
+Playwright consumer confirms exact partition of 547 tests, no drops or duplication; repeated CLI calls deterministic.
+
+Synthetic new-spec boundary: weights 10,6,2 and one unmeasured spec select [heavy, light] and [medium, nested/new], 12s each (median fallback=6).
+
+Invalid --shard 0/4: exit 1; Shard "0/4" is out of range. Expected 1 <= K <= N.
+
+Invalid --shard 5/4: exit 1; Shard "5/4" is out of range. Expected 1 <= K <= N.
+
+Invalid --shard abc: exit 1; Invalid --shard value "abc". Expected format K/N (for example 3/4).
+
+Invalid --shard 1/0: exit 1; Shard "1/0" is out of range. Expected 1 <= K <= N.
