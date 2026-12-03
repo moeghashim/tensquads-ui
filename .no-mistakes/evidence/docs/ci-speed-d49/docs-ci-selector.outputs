@@ -1,0 +1,7 @@
+mode=none
+specs=[]
+smoke_routes=[]
+openui_components=[]
+shards=[]
+shard_count=0
+reasons=["Only non-e2e files changed (2 files)."]
