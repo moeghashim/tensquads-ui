@@ -312,6 +312,8 @@ On the store owner dashboard, the first four metric tiles show weekly comparison
 
 `mise exec -- pnpm run e2e` builds the preview app before starting the preview server and browser tests. To use an existing build, first run `mise exec -- pnpm run build:preview`, then run `PREVIEW_PREBUILT=1 mise exec -- pnpm run e2e`. Only the value `1` skips the build; rebuild after source changes.
 
+Browser runs write an HTML report to `playwright-report/` and a JSON report to `test-results/playwright-report.json`.
+
 See [e2e/locale-theme-smoke.spec.ts](e2e/locale-theme-smoke.spec.ts) for route coverage and screenshot names. The [CI workflow](.github/workflows/ci.yml) defines the Playwright container and screenshot artifact names for each shard.
 
 State and keyboard assertions live in [e2e/switch-segmented-control.spec.ts](e2e/switch-segmented-control.spec.ts). Placement assertions for the [Tooltip placement contract](packages/ui/src/react/Tooltip/Tooltip.md) live in [e2e/tooltip.spec.ts](e2e/tooltip.spec.ts).
@@ -328,7 +330,7 @@ State and keyboard assertions live in [e2e/switch-segmented-control.spec.ts](e2e
 - `mise exec -- pnpm run check:git-install` checks git dependency installation with npm and pnpm 10. Set `GITHUB_WORKSPACE` to the repository root and `GIT_INSTALL_SHA` to the commit to test. The pnpm fixture places its store under `node_modules` and checks that installation builds the distribution. It runs pnpm 10.34.9 through `npx`, so the result does not depend on the local pnpm. Both fixtures also check that the final consumer `node_modules` contains no preview-only package.
 - `mise exec -- pnpm run icons` regenerates the internal icon paths from the synced `design/agent-ui/components/bundle.js`. Do not edit `packages/ui/src/icons/icons.ts` by hand. `pnpm run icons:check` checks for drift and runs as part of `pnpm run check`.
 - `mise exec -- pnpm run verify` runs `check:all`, then browser tests if all checks pass.
-- `mise exec -- pnpm run e2e:durations -- <report-dir> --run-id <ci-run-id>` regenerates `e2e/durations.json` from downloaded Playwright JSON shard reports (`playwright-json-shard-*` CI artifacts). CI shards use `scripts/e2e-shards.mjs` with `e2e/durations.json` to balance spec files across shards.
+- `mise exec -- pnpm run e2e:durations -- <report-dir> --run-id <ci-run-id>` regenerates `e2e/durations.json` from downloaded Playwright JSON shard reports. Download all JSON artifacts from one complete CI run into separate subdirectories of `<report-dir>` so their report files do not overwrite each other. Keep only those reports in that directory; the command reads JSON files recursively and sums test durations per spec in seconds. Review and commit the generated map; CI uploads reports but does not refresh the map. CI uses `scripts/e2e-shards.mjs` to assign whole spec files, longest first, to the shard with the smallest total duration (LPT). Unmeasured specs use the median recorded duration, or an equal weight of one second when no measurements exist. The initial committed map has no measurements.
 - `mise exec -- pnpm run docs` regenerates `llms.txt` and the component table above from component docs and OpenUI descriptions. Edit those sources rather than the generated output. `pnpm run docs:check` checks both outputs for drift. Both commands also reject unknown token names and family prefixes in `DESIGN.md` against the generated token CSS.
 - `mise exec -- pnpm run dev` starts the site locally.
 
