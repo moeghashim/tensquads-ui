@@ -1,0 +1,82 @@
+[
+  {
+    "case": "Base local Playwright default",
+    "exit": 0,
+    "workers": 5
+  },
+  {
+    "case": "CI defaults to four",
+    "exit": 0,
+    "workers": 4
+  },
+  {
+    "case": "CI empty override defaults to four",
+    "exit": 0,
+    "workers": 4
+  },
+  {
+    "case": "CI whitespace override defaults to four",
+    "exit": 0,
+    "workers": 4
+  },
+  {
+    "case": "Nonempty CI=0 defaults to four",
+    "exit": 0,
+    "workers": 4
+  },
+  {
+    "case": "Local default preserved",
+    "exit": 0,
+    "workers": 5
+  },
+  {
+    "case": "Empty CI and blank override preserve local default",
+    "exit": 0,
+    "workers": 5
+  },
+  {
+    "case": "CI explicit override takes priority",
+    "exit": 0,
+    "workers": 2
+  },
+  {
+    "case": "Local explicit override",
+    "exit": 0,
+    "workers": 3
+  },
+  {
+    "case": "Whitespace trimmed from override",
+    "exit": 0,
+    "workers": 2
+  },
+  {
+    "case": "Reject invalid override 0",
+    "exit": 1,
+    "workers": "configuration rejected"
+  },
+  {
+    "case": "Reject invalid override -1",
+    "exit": 1,
+    "workers": "configuration rejected"
+  },
+  {
+    "case": "Reject invalid override 1.5",
+    "exit": 1,
+    "workers": "configuration rejected"
+  },
+  {
+    "case": "Reject invalid override nope",
+    "exit": 1,
+    "workers": "configuration rejected"
+  },
+  {
+    "case": "Reject invalid override Infinity",
+    "exit": 1,
+    "workers": "configuration rejected"
+  },
+  {
+    "case": "Reject invalid override 1e309",
+    "exit": 1,
+    "workers": "configuration rejected"
+  }
+]
