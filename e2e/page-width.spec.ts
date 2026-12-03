@@ -1,14 +1,7 @@
-import { expect, type Locator, test } from "@playwright/test";
-import { openPreview } from "./helpers/preview";
+import { expect, test } from "@playwright/test";
+import { expectSharedInlineEdges, type InlineEdges, inlineEdges, openPreview } from "./helpers/preview";
 
 const widths = [1440, 1024, 390] as const;
-
-function inlineEdges(locator: Locator) {
-	return locator.evaluate((element) => {
-		const { left, right } = element.getBoundingClientRect();
-		return getComputedStyle(element).direction === "rtl" ? { start: right, end: left } : { start: left, end: right };
-	});
-}
 
 const state = { locale: "en", direction: "ltr", theme: "light" } as const;
 
@@ -27,7 +20,7 @@ for (const [group, matches] of [
 		expect(paths.length).toBeGreaterThan(0);
 
 		const height = 900;
-		const expected = new Map<number, Awaited<ReturnType<typeof inlineEdges>>>();
+		const expected = new Map<number, InlineEdges>();
 		await openPreview(page, state, "/components");
 		for (const width of widths) {
 			await page.setViewportSize({ width, height });
@@ -45,37 +38,13 @@ for (const [group, matches] of [
 
 		for (const path of paths) {
 			await openPreview(page, state, path);
-			const builder = path === "/nodes" || path.startsWith("/nodes/");
-			const main = page.getByRole("main");
-			const frame = builder
-				? main.locator(".builder-header")
-				: path.startsWith("/templates/")
-					? page.locator(".template-preview")
-					: main;
 			for (const width of widths) {
 				await page.setViewportSize({ width, height });
-				const context = `${path}, ${width}px, ltr`;
-				if (builder) {
-					await expect(page.locator(".site-header"), `No site header on ${context}`).toHaveCount(0);
-					await expect
-						.poll(async () => (await main.locator(".builder-header").boundingBox())?.width, {
-							message: context,
-						})
-						.toBe(width);
-					expect((await main.boundingBox())?.width, `Canvas on ${context}`).toBe(width);
-				} else {
-					await expect.poll(() => inlineEdges(frame), { message: context }).toEqual(expected.get(width));
-					expect(await inlineEdges(page.locator(".site-header__inner")), `Header on ${context}`).toEqual(
-						expected.get(width),
-					);
-					expect(await inlineEdges(page.locator(".site-footer__inner")), `Footer on ${context}`).toEqual(
-						expected.get(width),
-					);
-				}
+				await expectSharedInlineEdges(page, path, width, state.direction, expected.get(width)!);
 				if (width === 390) {
 					expect(
 						await page.evaluate(() => document.documentElement.scrollWidth),
-						`Horizontal overflow on ${context}`,
+						`Horizontal overflow on ${path}, ${width}px, ltr`,
 					).toBeLessThanOrEqual(width);
 				}
 			}

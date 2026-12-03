@@ -7,7 +7,15 @@ import { workflowIds } from "../apps/preview/src/components/nodes/demo-workflows
 import { siteCopy } from "../apps/preview/src/copy";
 import { foundationNames, pageDesigns, productScreens } from "../apps/preview/src/reference";
 import { templates } from "../apps/preview/src/template-catalog";
-import { capturePreviewScreenshots, expectNoHorizontalScroll, openPreview, type PreviewState } from "./helpers/preview";
+import {
+	capturePreviewScreenshots,
+	expectNoHorizontalScroll,
+	expectSharedInlineEdges,
+	type InlineEdges,
+	inlineEdges,
+	openPreview,
+	type PreviewState,
+} from "./helpers/preview";
 
 const states: readonly PreviewState[] = [
 	{ locale: "en", direction: "ltr", theme: "light" },
@@ -81,40 +89,77 @@ function screenshotSlug(route: string, state: PreviewState): string {
 	return `smoke-${normalized}-${state.locale}-${state.theme}`;
 }
 
-for (const entry of smokeRoutes) {
-	test(`smoke ${entry.route} renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots`, async ({
-		page,
-	}, testInfo) => {
-		test.setTimeout(90_000);
-		let englishHeading: string | null = null;
+const rtlEdgeWidths = [1440, 390] as const;
 
-		for (const state of states) {
-			await page.setViewportSize({ width: 1440, height: 900 });
-			await openPreview(page, state, entry.route);
+test.describe("locale and theme smoke", () => {
+	const rtlCatalogEdges = new Map<number, InlineEdges>();
 
-			const heading = page.locator("h1").first();
-			await expect(heading).toBeVisible();
-			const headingText = ((await heading.textContent()) ?? "").trim();
-
-			if (state.locale === "en" && state.theme === "light") {
-				englishHeading = headingText;
+	test.beforeAll(async ({ browser, baseURL }) => {
+		const page = await browser.newPage({ baseURL });
+		try {
+			await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/components");
+			for (const width of rtlEdgeWidths) {
+				await page.setViewportSize({ width, height: 900 });
+				const catalog = page.getByRole("main");
+				await expect(catalog).toBeVisible();
+				await expect
+					.poll(async () => {
+						const edges = await inlineEdges(catalog);
+						if (edges.start === edges.end) return false;
+						rtlCatalogEdges.set(width, edges);
+						return true;
+					})
+					.toBe(true);
 			}
-
-			if (state.locale === "ar") {
-				if (entry.kind === "component") {
-					await expect(page.locator("main")).toContainText(ARABIC_TEXT);
-					await expect(page.locator("body")).toContainText(siteCopy.ar.designSystem.brand);
-				} else {
-					expect(headingText, `Expected Arabic h1 on ${entry.route}`).toMatch(ARABIC_TEXT);
-					if (englishHeading) {
-						expect(headingText, `Expected localized h1 on ${entry.route}`).not.toBe(englishHeading);
-					}
-				}
-			}
-
-			expect((await new AxeBuilder({ page }).exclude(".reference-viewer iframe").analyze()).violations).toEqual([]);
-			await capturePreviewScreenshots(page, testInfo, screenshotSlug(entry.route, state));
-			await expectNoHorizontalScroll(page);
+		} finally {
+			await page.close();
 		}
 	});
-}
+
+	for (const entry of smokeRoutes) {
+		test(`smoke ${entry.route} renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots`, async ({
+			page,
+		}, testInfo) => {
+			test.setTimeout(90_000);
+			let englishHeading: string | null = null;
+
+			for (const state of states) {
+				await page.setViewportSize({ width: 1440, height: 900 });
+				await openPreview(page, state, entry.route);
+
+				const heading = page.locator("h1").first();
+				await expect(heading).toBeVisible();
+				const headingText = ((await heading.textContent()) ?? "").trim();
+
+				if (state.locale === "en" && state.theme === "light") {
+					englishHeading = headingText;
+				}
+
+				if (state.locale === "ar") {
+					if (entry.kind === "component") {
+						await expect(page.locator("main")).toContainText(ARABIC_TEXT);
+						await expect(page.locator("body")).toContainText(siteCopy.ar.designSystem.brand);
+					} else {
+						expect(headingText, `Expected Arabic h1 on ${entry.route}`).toMatch(ARABIC_TEXT);
+						if (englishHeading) {
+							expect(headingText, `Expected localized h1 on ${entry.route}`).not.toBe(englishHeading);
+						}
+					}
+					if (state.theme === "light") {
+						await expectSharedInlineEdges(page, entry.route, 1440, state.direction, rtlCatalogEdges.get(1440)!);
+					}
+				}
+
+				expect((await new AxeBuilder({ page }).exclude(".reference-viewer iframe").analyze()).violations).toEqual(
+					[],
+				);
+				await capturePreviewScreenshots(page, testInfo, screenshotSlug(entry.route, state));
+				await expectNoHorizontalScroll(page);
+				if (state.locale === "ar" && state.theme === "light") {
+					await page.setViewportSize({ width: 390, height: 900 });
+					await expectSharedInlineEdges(page, entry.route, 390, state.direction, rtlCatalogEdges.get(390)!);
+				}
+			}
+		});
+	}
+});

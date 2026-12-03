@@ -13,6 +13,7 @@ const documentedComponents = readdirSync(componentDocsRoot, { withFileTypes: tru
 	.sort();
 
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
+const arDark: PreviewState = { locale: "ar", direction: "rtl", theme: "dark" };
 
 for (const failure of ["denied", "unavailable"] as const) {
 	test(`install copy handles ${failure} clipboard in en light`, async ({ page }) => {
@@ -348,52 +349,69 @@ test("catalog stages fit the full specimen at mobile and desktop widths", async 
 	}
 });
 
-test("catalog specimens scale cleanly and previews show dialog, tooltip, and clean copy", async ({ page }) => {
+test("catalog specimen scale is deterministic across locale and theme and previews show dialog, tooltip, and clean copy", async ({
+	page,
+}) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
-	await openPreview(page, enLight, "/components");
-	await expect
-		.poll(() =>
-			page
-				.locator(".component-card__specimen")
-				.evaluateAll(
-					(elements, expected) =>
-						elements.length === expected &&
-						elements.every((element) => element.getAttribute("data-scaled") === "true"),
-					totalComponents,
-				),
-		)
-		.toBe(true);
+	const scalesByState: Record<string, Record<string, number>> = {};
 
-	await expect(page.locator("[data-component='Dialog'] .catalog-dialog [data-slot='dialog-title']")).toBeVisible();
-	await expect(
-		page.locator("[data-component='Dialog'] .catalog-dialog [data-slot='dialog-actions'] button"),
-	).toHaveCount(2);
-	await expect(
-		page.locator("[data-component='Tooltip'] .catalog-tooltip [data-slot='tooltip-content']"),
-	).toBeVisible();
-	await expect(page.locator("[data-component='Tooltip'] .catalog-tooltip button")).toBeVisible();
+	for (const state of [enLight, arDark] as const) {
+		await openPreview(page, state, "/components");
+		await expect
+			.poll(() =>
+				page
+					.locator(".component-card__specimen")
+					.evaluateAll(
+						(elements, expected) =>
+							elements.length === expected &&
+							elements.every((element) => element.getAttribute("data-scaled") === "true"),
+						totalComponents,
+					),
+			)
+			.toBe(true);
 
-	const previewCopy = await page.locator(".component-card__stage").evaluateAll((stages) =>
-		stages.map((stage) => {
-			const inputs = Array.from(stage.querySelectorAll("input"), (input) => input.value).join(" ");
-			return `${stage.textContent ?? ""} ${inputs}`;
-		}),
-	);
-	expect(previewCopy.join(" ")).not.toMatch(/Northstar|Acme/i);
+		await expect(page.locator("[data-component='Dialog'] .catalog-dialog [data-slot='dialog-title']")).toBeVisible();
+		await expect(
+			page.locator("[data-component='Dialog'] .catalog-dialog [data-slot='dialog-actions'] button"),
+		).toHaveCount(2);
+		await expect(
+			page.locator("[data-component='Tooltip'] .catalog-tooltip [data-slot='tooltip-content']"),
+		).toBeVisible();
+		await expect(page.locator("[data-component='Tooltip'] .catalog-tooltip button")).toBeVisible();
 
-	const scales = await page
-		.locator(".component-card__specimen")
-		.evaluateAll((elements) =>
-			Object.fromEntries(
-				elements.map((element) => [
-					element.parentElement?.dataset.component ?? "",
-					Number.parseFloat(getComputedStyle(element).getPropertyValue("--specimen-scale").trim()),
-				]),
-			),
+		const previewCopy = await page.locator(".component-card__stage").evaluateAll((stages) =>
+			stages.map((stage) => {
+				const inputs = Array.from(stage.querySelectorAll("input"), (input) => input.value).join(" ");
+				return `${stage.textContent ?? ""} ${inputs}`;
+			}),
 		);
+		expect(previewCopy.join(" ")).not.toMatch(/Northstar|Acme/i);
 
-	for (const [component, scale] of Object.entries(scales)) {
-		expect(scale, `${component} scale in en-light`).toBeGreaterThan(0.3);
+		const key = `${state.locale}-${state.theme}`;
+		scalesByState[key] = await page
+			.locator(".component-card__specimen")
+			.evaluateAll((elements) =>
+				Object.fromEntries(
+					elements.map((element) => [
+						element.parentElement?.dataset.component ?? "",
+						Number.parseFloat(getComputedStyle(element).getPropertyValue("--specimen-scale").trim()),
+					]),
+				),
+			);
+	}
+
+	const enLightScales = scalesByState["en-light"]!;
+	const arDarkScales = scalesByState["ar-dark"]!;
+	expect(Object.keys(arDarkScales).sort()).toEqual(Object.keys(enLightScales).sort());
+	for (const [component, enScale] of Object.entries(enLightScales)) {
+		const arScale = arDarkScales[component]!;
+		expect(enScale, `${component} scale in en-light`).toBeGreaterThan(0.3);
+		expect(arScale, `${component} scale in ar-dark`).toBeGreaterThan(0.3);
+		const ratio = Math.min(enScale, arScale) / Math.max(enScale, arScale);
+		expect(
+			ratio,
+			`${component} specimen scale diverged between en-light (${enScale}) and ar-dark (${arScale})`,
+		).toBeGreaterThanOrEqual(0.75);
 	}
 });
 
