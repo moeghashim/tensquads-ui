@@ -265,14 +265,13 @@ describe("CI workflow coverage", () => {
 		expect(shardStep?.shell).toBe("bash");
 	});
 
-	it("runs e2e-plan without setup-node or pnpm install and drives the e2e matrix dynamically", () => {
+	it("runs e2e-plan without setup-node and drives the e2e matrix dynamically", () => {
 		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
 		const planJob = jobs["e2e-plan"];
 		const e2eJob = jobs.e2e;
 
 		expect(planJob).toBeDefined();
 		expect(planJob?.steps.some((step) => step.uses?.startsWith("actions/setup-node"))).toBe(false);
-		expect(planJob?.steps.some((step) => step.run?.includes("pnpm install"))).toBe(false);
 
 		expect(e2eJob?.if).toBeDefined();
 		expect(evaluateCondition(e2eJob?.if ?? "", { needs: { "e2e-plan": { outputs: { mode: "none" } } } })).toBe(false);

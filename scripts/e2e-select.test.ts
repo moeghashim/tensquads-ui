@@ -127,6 +127,21 @@ describe("e2e-select script", () => {
 		},
 	);
 
+	it.each([
+		"packages/ui/src/react/Button/Button.fixture.en.txt",
+		"packages/ui/src/react/Button/Button.fixture.ar.txt",
+		"packages/ui/src/react/Button/Button.openui.ts",
+	])("includes catalog smoke coverage for the explicit fixture consumer of %s", (file) => {
+		const plan = selectForFiles([file]);
+
+		expect(plan.mode).toBe("selected");
+		expect(plan.smokeRoutes).toEqual(expect.arrayContaining(["/components", "/components/Button"]));
+		expect(plan.specs).toEqual(
+			expect.arrayContaining(["e2e/locale-theme-smoke-1.spec.ts", "e2e/openui/fixtures.spec.ts"]),
+		);
+		expect(plan.openuiComponents).toContain("Button");
+	});
+
 	it("discovers chat demo OpenUI stream consumers when Form.openui.ts changes", () => {
 		const plan = selectForFiles(["packages/ui/src/react/Form/Form.openui.ts"]);
 

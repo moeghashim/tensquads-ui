@@ -735,13 +735,15 @@ function narrowExportedSymbolsUsingTarget(rootDir, helperFile, importedSymbolsFr
 	return matchingExports.size > 0 ? matchingExports : null;
 }
 
-function parseCatalogPreviewExplicitCases(rootDir) {
+function parseCatalogPreviewFixtureIndependentCases(rootDir) {
 	const fullPath = resolve(rootDir, CATALOG_PREVIEW_FILE);
 	const cases = new Set();
 	if (!existsSync(fullPath)) return cases;
 	const source = readFileSync(fullPath, "utf8");
-	for (const match of source.matchAll(/case\s+["']([A-Z][A-Za-z0-9]+)["']\s*:/g)) {
-		cases.add(match[1]);
+	for (const match of source.matchAll(
+		/case\s+["']([A-Z][A-Za-z0-9]+)["']\s*:([\s\S]*?)(?=\bcase\s+["']|\bdefault\s*:|$)/g,
+	)) {
+		if (!collectIdentifiers(match[2]).has("fixture")) cases.add(match[1]);
 	}
 	return cases;
 }
@@ -984,7 +986,7 @@ export function selectE2E({
 	const { dynamicRoutes, allSmokeRoutes } = discoverRouteCatalog(rootDir, nameToDir);
 	const { reverse, fileTargetSymbols } = buildImportGraph(rootDir);
 	const { symbolToComponents } = analyzeComponentsDispatcher(rootDir, knownComponentNames, fileTargetSymbols);
-	const catalogPreviewExplicitCases = parseCatalogPreviewExplicitCases(rootDir);
+	const catalogPreviewFixtureIndependentCases = parseCatalogPreviewFixtureIndependentCases(rootDir);
 	const { fixtureHostsByOpenUI, previewFilesByOpenUI } = buildOpenUIStreamIndex(rootDir, openUIComponents);
 
 	const selectedSpecs = new Set();
@@ -1288,7 +1290,7 @@ export function selectE2E({
 
 		// Preview fixtures / streams that call this OpenUI component (e.g. home-demo -> /, chat-demo -> /chat)
 		const previewConsumers = [...(previewFilesByOpenUI.get(openUIName) ?? [])];
-		if (!catalogPreviewExplicitCases.has(compName)) {
+		if (!catalogPreviewFixtureIndependentCases.has(compName)) {
 			previewConsumers.push(CATALOG_PREVIEW_FILE);
 		}
 		if (previewConsumers.length > 0) {
