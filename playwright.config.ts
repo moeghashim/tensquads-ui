@@ -15,7 +15,7 @@ function resolveWorkers(): number | undefined {
 		}
 		return parsed;
 	}
-	return process.env.CI ? 3 : undefined;
+	return process.env.CI ? 4 : undefined;
 }
 
 export default defineConfig({
