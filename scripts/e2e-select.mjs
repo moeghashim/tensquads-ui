@@ -7,6 +7,15 @@ import { computeMedian, discoverSpecFiles, loadDurations } from "./e2e-shards.mj
 const DEFAULT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SMOKE_SLICE_RE = /^e2e\/locale-theme-smoke-\d+\.spec\.ts$/;
 const SMOKE_RUNNER_SPEC = "e2e/locale-theme-smoke-1.spec.ts";
+const OPENUI_FIXTURES_SPEC = "e2e/openui/fixtures.spec.ts";
+const COMPONENTS_ROUTE_FILE = "apps/preview/src/routes/components.$name.tsx";
+const TEMPLATES_ROUTE_FILE = "apps/preview/src/routes/templates.$name.tsx";
+const CATALOG_PREVIEW_FILE = "apps/preview/src/components/catalog-preview.tsx";
+const REACT_BARREL_FILE = "packages/ui/src/react/index.ts";
+const COMPONENT_FIXTURE_RE = /^packages\/ui\/src\/react\/([^/]+)\/[^/]+\.fixture\.[^/]+\.txt$/;
+const COMPONENT_OPENUI_RE = /^packages\/ui\/src\/react\/([^/]+)\/[^/]+\.openui\.ts$/;
+const MAX_SHARDS = 4;
+const TARGET_SHARD_SECONDS = 45;
 
 function compareStrings(a, b) {
 	if (a < b) return -1;
@@ -85,10 +94,10 @@ const SHARED_CORE_EXACT = new Set([
 	"apps/preview/tsconfig.json",
 	"apps/preview/vite.config.ts",
 	"apps/preview/wrangler.jsonc",
-	"packages/ui/src/react/index.ts",
+	REACT_BARREL_FILE,
 	"apps/preview/src/routes/__root.tsx",
-	"apps/preview/src/routes/components.$name.tsx",
-	"apps/preview/src/routes/templates.$name.tsx",
+	COMPONENTS_ROUTE_FILE,
+	TEMPLATES_ROUTE_FILE,
 	"apps/preview/src/router.tsx",
 	"apps/preview/src/routeTree.gen.ts",
 	"apps/preview/src/client.tsx",
@@ -127,8 +136,6 @@ const SHARED_CORE_PREFIXES = [
 
 function isSharedCoreFile(file) {
 	if (SHARED_CORE_EXACT.has(file)) return true;
-	if (/^packages\/ui\/src\/react\/.+\.openui\.ts$/.test(file)) return true;
-	if (/^packages\/ui\/src\/react\/[^/]+\/[^/]+\.fixture\.[^/]*\.txt$/.test(file)) return true;
 	for (const prefix of SHARED_CORE_PREFIXES) {
 		if (file.startsWith(prefix)) return true;
 	}
@@ -142,6 +149,7 @@ function isSharedCoreFile(file) {
 }
 
 function componentNameFromDir(dirName) {
+	if (dirName === "internal") return null;
 	return dirName === "OwnerMessage" ? "OwnerMessageView" : dirName;
 }
 
@@ -150,24 +158,32 @@ function discoverComponents(rootDir) {
 	const dirToName = new Map();
 	const nameToDir = new Map();
 	const openUIComponents = new Set();
+	const openUINameToComponent = new Map();
+	const componentToOpenUIName = new Map();
 
 	if (!existsSync(reactDir)) {
-		return { dirToName, nameToDir, openUIComponents };
+		return { dirToName, nameToDir, openUIComponents, openUINameToComponent, componentToOpenUIName };
 	}
 
 	for (const entry of readdirSync(reactDir, { withFileTypes: true })) {
 		if (!entry.isDirectory()) continue;
 		const dirName = entry.name;
 		const name = componentNameFromDir(dirName);
+		if (!name) continue;
 		dirToName.set(dirName, name);
 		nameToDir.set(name, dirName);
 		const openuiPath = join(reactDir, dirName, `${dirName}.openui.ts`);
 		if (existsSync(openuiPath)) {
-			openUIComponents.add(name);
+			const src = readFileSync(openuiPath, "utf8");
+			const nameMatch = /defineComponent\(\s*\{[\s\S]*?\bname:\s*["']([^"']+)["']/.exec(src);
+			const openUIName = nameMatch ? nameMatch[1] : name;
+			openUIComponents.add(openUIName);
+			openUINameToComponent.set(openUIName, name);
+			componentToOpenUIName.set(name, openUIName);
 		}
 	}
 
-	return { dirToName, nameToDir, openUIComponents };
+	return { dirToName, nameToDir, openUIComponents, openUINameToComponent, componentToOpenUIName };
 }
 
 function parseConstStringArray(source, constName) {
@@ -298,8 +314,23 @@ function resolveImportTarget(rootDir, fromFile, rawSpecifier) {
 	return null;
 }
 
+function resolveGlobTargets(rootDir, fromFile, rawPattern) {
+	const pattern = rawPattern.split("?")[0];
+	if (!pattern.startsWith(".")) return [];
+	// Only expand preview-local fixture globs (avoid expanding all component fixtures into components.$name.tsx)
+	const resolvedPattern = relative(rootDir, resolve(rootDir, dirname(fromFile), pattern))
+		.split("\\")
+		.join("/");
+	if (!resolvedPattern.startsWith("apps/preview/src/fixtures/")) return [];
+	const dir = dirname(resolvedPattern);
+	const fileGlob = resolvedPattern.slice(dir.length + 1);
+	const escaped = fileGlob.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]+");
+	const re = new RegExp(`^${escaped}$`);
+	return walkFiles(rootDir, dir, (rel) => re.test(rel.slice(dir.length + 1)));
+}
+
 function parseReactBarrelExports(rootDir) {
-	const barrelPath = resolve(rootDir, "packages/ui/src/react/index.ts");
+	const barrelPath = resolve(rootDir, REACT_BARREL_FILE);
 	const symbolToFile = new Map();
 	if (!existsSync(barrelPath)) return symbolToFile;
 	const source = readFileSync(barrelPath, "utf8");
@@ -308,7 +339,7 @@ function parseReactBarrelExports(rootDir) {
 		const isTypeOnly = Boolean(match[1]);
 		if (isTypeOnly) continue;
 		const specifiers = match[2];
-		const target = resolveImportTarget(rootDir, "packages/ui/src/react/index.ts", match[3]);
+		const target = resolveImportTarget(rootDir, REACT_BARREL_FILE, match[3]);
 		if (!target) continue;
 		for (const part of specifiers.split(",")) {
 			const cleaned = part.trim();
@@ -323,18 +354,55 @@ function parseReactBarrelExports(rootDir) {
 	return symbolToFile;
 }
 
+function parseClauseLocalNames(clause) {
+	const names = [];
+	const brace = /\{([\s\S]*?)\}/.exec(clause);
+	if (brace) {
+		for (const part of brace[1].split(",")) {
+			const cleaned = part.trim();
+			if (!cleaned || cleaned.startsWith("type ")) continue;
+			const asMatch = /^(\w+)\s+as\s+(\w+)$/.exec(cleaned);
+			names.push(asMatch ? asMatch[2] : cleaned);
+		}
+	}
+	const withoutBraces = clause.replace(/\{[\s\S]*?\}/, "").trim();
+	for (const token of withoutBraces.split(",")) {
+		const t = token.trim();
+		if (!t || t.startsWith("type ")) continue;
+		const nsMatch = /^\*\s+as\s+(\w+)$/.exec(t);
+		if (nsMatch) {
+			names.push(nsMatch[1]);
+		} else if (/^\w+$/.test(t)) {
+			names.push(t);
+		}
+	}
+	return names;
+}
+
 function extractImports(rootDir, file, reactBarrelExports) {
 	const fullPath = resolve(rootDir, file);
-	if (!existsSync(fullPath)) return [];
+	if (!existsSync(fullPath)) return { targets: [], targetSymbols: new Map() };
 	const source = readFileSync(fullPath, "utf8");
 	const targets = new Set();
+	const targetSymbols = new Map();
+
+	const addTargetSymbol = (target, sym) => {
+		targets.add(target);
+		if (!sym) return;
+		let set = targetSymbols.get(target);
+		if (!set) {
+			set = new Set();
+			targetSymbols.set(target, set);
+		}
+		set.add(sym);
+	};
 
 	if (file.endsWith(".css")) {
 		for (const match of source.matchAll(/@import\s+(?:url\()?["']([^"']+)["']\)?/g)) {
 			const resolved = resolveImportTarget(rootDir, file, match[1]);
 			if (resolved) targets.add(resolved);
 		}
-		return [...targets];
+		return { targets: [...targets], targetSymbols };
 	}
 
 	// Named/default/namespace imports & re-exports
@@ -349,14 +417,24 @@ function extractImports(rootDir, file, reactBarrelExports) {
 				for (const part of brace[1].split(",")) {
 					const cleaned = part.trim();
 					if (!cleaned || cleaned.startsWith("type ")) continue;
-					const importedName = cleaned.split(/\s+as\s+/)[0].trim();
+					const asMatch = /^(\w+)\s+as\s+(\w+)$/.exec(cleaned);
+					const importedName = asMatch ? asMatch[1] : cleaned;
+					const localName = asMatch ? asMatch[2] : cleaned;
 					const target = reactBarrelExports.get(importedName);
-					if (target) targets.add(target);
+					if (target) addTargetSymbol(target, localName);
 				}
+			} else {
+				// Namespace or default import from barrel -> conservative barrel target
+				targets.add(REACT_BARREL_FILE);
 			}
 		} else if (spec.startsWith(".")) {
 			const resolved = resolveImportTarget(rootDir, file, spec);
-			if (resolved) targets.add(resolved);
+			if (resolved) {
+				targets.add(resolved);
+				for (const localName of parseClauseLocalNames(clause)) {
+					addTargetSymbol(resolved, localName);
+				}
+			}
 		}
 	}
 
@@ -372,6 +450,13 @@ function extractImports(rootDir, file, reactBarrelExports) {
 		if (resolved) targets.add(resolved);
 	}
 
+	// import.meta.glob("../fixtures/...")
+	for (const match of source.matchAll(/import\.meta\.glob(?:<[^>]*>)?\(\s*["']([^"']+)["']/g)) {
+		for (const globTarget of resolveGlobTargets(rootDir, file, match[1])) {
+			targets.add(globTarget);
+		}
+	}
+
 	// Playwright spec referencing e2e/fixtures/<dir>
 	if (file.startsWith("e2e/") && file.endsWith(".spec.ts")) {
 		for (const match of source.matchAll(/["']\.\/fixtures\/([^"'/]+)["']/g)) {
@@ -380,7 +465,7 @@ function extractImports(rootDir, file, reactBarrelExports) {
 		}
 	}
 
-	return [...targets];
+	return { targets: [...targets], targetSymbols };
 }
 
 function buildImportGraph(rootDir) {
@@ -393,9 +478,11 @@ function buildImportGraph(rootDir) {
 	];
 
 	const reverse = new Map();
+	const fileTargetSymbols = new Map();
 
 	for (const file of sourceFiles) {
-		const targets = extractImports(rootDir, file, reactBarrelExports);
+		const { targets, targetSymbols } = extractImports(rootDir, file, reactBarrelExports);
+		fileTargetSymbols.set(file, targetSymbols);
 		for (const target of targets) {
 			let list = reverse.get(target);
 			if (!list) {
@@ -406,7 +493,322 @@ function buildImportGraph(rootDir) {
 		}
 	}
 
-	return { reverse };
+	return { reverse, fileTargetSymbols, reactBarrelExports };
+}
+
+function extractTopLevelFunctions(source) {
+	const functions = new Map();
+	const lines = source.split("\n");
+	let i = 0;
+	while (i < lines.length) {
+		const match = /^(?:export\s+)?function\s+(\w+)\s*\(/.exec(lines[i]);
+		if (!match) {
+			i += 1;
+			continue;
+		}
+		const fnName = match[1];
+		const start = i;
+		let depth = 0;
+		let seenOpen = false;
+		while (i < lines.length) {
+			const line = lines[i];
+			for (let c = 0; c < line.length; c += 1) {
+				const ch = line[c];
+				if (ch === "{") {
+					depth += 1;
+					seenOpen = true;
+				} else if (ch === "}") {
+					depth -= 1;
+				}
+			}
+			i += 1;
+			if (seenOpen && depth <= 0) break;
+		}
+		functions.set(fnName, lines.slice(start, i).join("\n"));
+	}
+	return functions;
+}
+
+function collectIdentifiers(code) {
+	const ids = new Set();
+	for (const m of code.matchAll(/\b([A-Za-z_$][A-Za-z0-9_$]*)\b/g)) {
+		ids.add(m[1]);
+	}
+	return ids;
+}
+
+function extractConditionComponentNames(cond, knownComponentNames) {
+	const names = [];
+	for (const m of cond.matchAll(/["']([A-Z][A-Za-z0-9]+)["']/g)) {
+		if (knownComponentNames.has(m[1])) {
+			names.push(m[1]);
+		}
+	}
+	return names;
+}
+
+function analyzeComponentsDispatcher(rootDir, knownComponentNames, fileTargetSymbols) {
+	const fullPath = resolve(rootDir, COMPONENTS_ROUTE_FILE);
+	const symbolToComponents = new Map(); // symbol -> Set<componentName> | "ALL"
+	if (!existsSync(fullPath)) return { symbolToComponents };
+
+	const source = readFileSync(fullPath, "utf8");
+	const targetSymbols = fileTargetSymbols.get(COMPONENTS_ROUTE_FILE) ?? new Map();
+	const allImportedSymbols = new Set();
+	for (const syms of targetSymbols.values()) {
+		for (const s of syms) allImportedSymbols.add(s);
+	}
+
+	const functions = extractTopLevelFunctions(source);
+
+	// For each local helper function, compute transitive set of imported symbols it references
+	const fnUsedSymbols = new Map();
+	for (const [fnName, body] of functions) {
+		const ids = collectIdentifiers(body);
+		const directImported = new Set();
+		const directHelpers = new Set();
+		for (const id of ids) {
+			if (allImportedSymbols.has(id)) directImported.add(id);
+			if (id !== fnName && functions.has(id)) directHelpers.add(id);
+		}
+		fnUsedSymbols.set(fnName, { directImported, directHelpers });
+	}
+
+	function resolveHelperSymbols(fnName, seen = new Set()) {
+		if (seen.has(fnName)) return new Set();
+		seen.add(fnName);
+		const info = fnUsedSymbols.get(fnName);
+		if (!info) return new Set();
+		const result = new Set(info.directImported);
+		for (const child of info.directHelpers) {
+			for (const sym of resolveHelperSymbols(child, seen)) {
+				result.add(sym);
+			}
+		}
+		return result;
+	}
+
+	const addMapping = (sym, compNames) => {
+		if (symbolToComponents.get(sym) === "ALL") return;
+		if (compNames === "ALL") {
+			symbolToComponents.set(sym, "ALL");
+			return;
+		}
+		let set = symbolToComponents.get(sym);
+		if (!set) {
+			set = new Set();
+			symbolToComponents.set(sym, set);
+		}
+		for (const c of compNames) set.add(c);
+	};
+
+	// Parse ComponentExample() branches: each top-level `if (...)` inside ComponentExample
+	const exampleBody = functions.get("ComponentExample") ?? "";
+	if (exampleBody) {
+		const lines = exampleBody.split("\n");
+		let i = 1; // skip signature line
+		let braceDepth = 1;
+		while (i < lines.length) {
+			const line = lines[i];
+			const ifMatch = /^\tif\s*\((.+)\)/.exec(line);
+			if (braceDepth === 1 && ifMatch) {
+				const cond = ifMatch[1];
+				const branchComponents = extractConditionComponentNames(cond, knownComponentNames);
+				const branchLines = [line];
+				let localDepth = 0;
+				let sawBrace = false;
+				for (const ch of line) {
+					if (ch === "{") {
+						localDepth += 1;
+						sawBrace = true;
+					} else if (ch === "}") {
+						localDepth -= 1;
+					}
+				}
+				i += 1;
+				if (sawBrace && localDepth > 0) {
+					while (i < lines.length && localDepth > 0) {
+						const bl = lines[i];
+						branchLines.push(bl);
+						for (const ch of bl) {
+							if (ch === "{") localDepth += 1;
+							else if (ch === "}") localDepth -= 1;
+						}
+						i += 1;
+					}
+				} else if (!sawBrace && !line.trim().endsWith(";")) {
+					// Multi-line single-statement `if (...) \n return ...;`
+					while (i < lines.length) {
+						const bl = lines[i];
+						branchLines.push(bl);
+						i += 1;
+						if (bl.trim().endsWith(";")) break;
+					}
+				}
+				const branchText = branchLines.join("\n");
+				const ids = collectIdentifiers(branchText);
+				const targetComps = branchComponents.length > 0 ? branchComponents : "ALL";
+				for (const id of ids) {
+					if (allImportedSymbols.has(id)) {
+						addMapping(id, targetComps);
+					}
+					if (functions.has(id) && id !== "ComponentExample") {
+						for (const sym of resolveHelperSymbols(id)) {
+							addMapping(sym, targetComps);
+						}
+					}
+				}
+				continue;
+			}
+			for (const ch of line) {
+				if (ch === "{") braceDepth += 1;
+				else if (ch === "}") braceDepth -= 1;
+			}
+			i += 1;
+		}
+	}
+
+	// Check ComponentPage() for symbols used outside `name ===` guards (like MarkdownDocument, CopyCodeButton)
+	const pageBody = functions.get("ComponentPage") ?? "";
+	if (pageBody) {
+		const pageIds = collectIdentifiers(pageBody);
+		for (const id of pageIds) {
+			if (id === "ComponentExample") continue;
+			if (id === "ChatActionExample") {
+				for (const sym of resolveHelperSymbols("ChatActionExample")) {
+					addMapping(sym, ["Chat", "ChatReply"]);
+				}
+				continue;
+			}
+			if (allImportedSymbols.has(id)) {
+				addMapping(id, "ALL");
+			}
+		}
+	}
+
+	return { symbolToComponents };
+}
+
+function narrowExportedSymbolsUsingTarget(rootDir, helperFile, importedSymbolsFromChild) {
+	const fullPath = resolve(rootDir, helperFile);
+	if (!existsSync(fullPath) || !importedSymbolsFromChild || importedSymbolsFromChild.size === 0) {
+		return null;
+	}
+	const source = readFileSync(fullPath, "utf8");
+	const functions = extractTopLevelFunctions(source);
+	const exportedFns = new Set();
+	for (const m of source.matchAll(/^export\s+function\s+(\w+)\s*\(/gm)) {
+		exportedFns.add(m[1]);
+	}
+	if (exportedFns.size <= 1) return null;
+
+	// Build local helper call graph inside helperFile
+	const fnRefsChild = new Map();
+	const fnCalls = new Map();
+	for (const [fnName, body] of functions) {
+		const ids = collectIdentifiers(body);
+		let usesChild = false;
+		const calls = new Set();
+		for (const id of ids) {
+			if (importedSymbolsFromChild.has(id)) usesChild = true;
+			if (id !== fnName && functions.has(id)) calls.add(id);
+		}
+		fnRefsChild.set(fnName, usesChild);
+		fnCalls.set(fnName, calls);
+	}
+
+	const reachesChild = (fnName, seen = new Set()) => {
+		if (seen.has(fnName)) return false;
+		seen.add(fnName);
+		if (fnRefsChild.get(fnName)) return true;
+		for (const callee of fnCalls.get(fnName) ?? []) {
+			if (reachesChild(callee, seen)) return true;
+		}
+		return false;
+	};
+
+	const matchingExports = new Set();
+	for (const expFn of exportedFns) {
+		if (reachesChild(expFn)) matchingExports.add(expFn);
+	}
+
+	return matchingExports.size > 0 ? matchingExports : null;
+}
+
+function parseCatalogPreviewExplicitCases(rootDir) {
+	const fullPath = resolve(rootDir, CATALOG_PREVIEW_FILE);
+	const cases = new Set();
+	if (!existsSync(fullPath)) return cases;
+	const source = readFileSync(fullPath, "utf8");
+	for (const match of source.matchAll(/case\s+["']([A-Z][A-Za-z0-9]+)["']\s*:/g)) {
+		cases.add(match[1]);
+	}
+	return cases;
+}
+
+function buildOpenUIStreamIndex(rootDir, openUIComponents) {
+	const fixtureHostsByOpenUI = new Map(); // openUIName -> Set<hostComponentName>
+	const previewFilesByOpenUI = new Map(); // openUIName -> Set<previewFile>
+
+	const addToMap = (map, key, value) => {
+		let set = map.get(key);
+		if (!set) {
+			set = new Set();
+			map.set(key, set);
+		}
+		set.add(value);
+	};
+
+	const extractOpenUICalls = (text) => {
+		const found = new Set();
+		for (const match of text.matchAll(/\b([A-Z][A-Za-z0-9]*)\s*\(/g)) {
+			if (openUIComponents.has(match[1])) {
+				found.add(match[1]);
+			}
+		}
+		return found;
+	};
+
+	// 1. Component fixtures: packages/ui/src/react/<Dir>/<Dir>.fixture.*.txt
+	const componentFixtures = walkFiles(rootDir, "packages/ui/src/react", (f) => COMPONENT_FIXTURE_RE.test(f));
+	for (const file of componentFixtures) {
+		const match = COMPONENT_FIXTURE_RE.exec(file);
+		if (!match) continue;
+		const hostComp = componentNameFromDir(match[1]);
+		if (!hostComp) continue;
+		const text = readFileSync(resolve(rootDir, file), "utf8");
+		for (const called of extractOpenUICalls(text)) {
+			addToMap(fixtureHostsByOpenUI, called, hostComp);
+		}
+	}
+
+	// 2. Preview fixtures & source files containing OpenUI streams
+	const previewFixtures = walkFiles(rootDir, "apps/preview/src/fixtures", (f) => /\.(txt|json)$/.test(f));
+	for (const file of previewFixtures) {
+		const text = readFileSync(resolve(rootDir, file), "utf8");
+		if (!text.includes("root =") && !text.includes("```openui")) continue;
+		for (const called of extractOpenUICalls(text)) {
+			addToMap(previewFilesByOpenUI, called, file);
+		}
+	}
+
+	const previewSources = walkFiles(rootDir, "apps/preview/src", (f) => /\.(ts|tsx)$/.test(f) && !isUnitTestFile(f));
+	for (const file of previewSources) {
+		const text = readFileSync(resolve(rootDir, file), "utf8");
+		if (!text.includes("```openui") && !text.includes("root = ")) continue;
+		for (const block of text.matchAll(/```openui[\s\S]*?```/g)) {
+			for (const called of extractOpenUICalls(block[0])) {
+				addToMap(previewFilesByOpenUI, called, file);
+			}
+		}
+		for (const lineMatch of text.matchAll(/root\s*=\s*([A-Z][A-Za-z0-9]*)\s*\(/g)) {
+			if (openUIComponents.has(lineMatch[1])) {
+				addToMap(previewFilesByOpenUI, lineMatch[1], file);
+			}
+		}
+	}
+
+	return { fixtureHostsByOpenUI, previewFilesByOpenUI };
 }
 
 function componentFromFile(file) {
@@ -508,6 +910,34 @@ function estimateSpecDurations(allSpecs, durations) {
 	return { durationFor, totalSeconds, totalSmokeSeconds };
 }
 
+function fullResult(allSpecs, reasons, totalSeconds, round2) {
+	return {
+		mode: "full",
+		specs: allSpecs,
+		smokeRoutes: [],
+		openuiComponents: [],
+		shards: [1, 2, 3, 4],
+		shardCount: MAX_SHARDS,
+		reasons,
+		predictedSeconds: round2(totalSeconds),
+		totalSeconds: round2(totalSeconds),
+	};
+}
+
+function noneResult(reasons, totalSeconds, round2) {
+	return {
+		mode: "none",
+		specs: [],
+		smokeRoutes: [],
+		openuiComponents: [],
+		shards: [],
+		shardCount: 0,
+		reasons,
+		predictedSeconds: 0,
+		totalSeconds: round2(totalSeconds),
+	};
+}
+
 export function selectE2E({
 	rootDir = DEFAULT_ROOT,
 	changedFiles = [],
@@ -520,26 +950,12 @@ export function selectE2E({
 	const round2 = (n) => Math.round(n * 100) / 100;
 
 	if (eventName && eventName !== "pull_request") {
-		return {
-			mode: "full",
-			specs: allSpecs,
-			smokeRoutes: [],
-			reasons: [`Event is ${eventName}; running full suite.`],
-			predictedSeconds: round2(totalSeconds),
-			totalSeconds: round2(totalSeconds),
-		};
+		return fullResult(allSpecs, [`Event is ${eventName}; running full suite.`], totalSeconds, round2);
 	}
 
 	const normalizedFiles = [...new Set(changedFiles.map(normalizePath).filter(Boolean))].sort(compareStrings);
 	if (normalizedFiles.length === 0) {
-		return {
-			mode: "none",
-			specs: [],
-			smokeRoutes: [],
-			reasons: ["No changed files."],
-			predictedSeconds: 0,
-			totalSeconds: round2(totalSeconds),
-		};
+		return noneResult(["No changed files."], totalSeconds, round2);
 	}
 
 	// Step 1: Check for shared core files -> full immediately.
@@ -550,68 +966,114 @@ export function selectE2E({
 		}
 	}
 	if (fullReasons.length > 0) {
-		return {
-			mode: "full",
-			specs: allSpecs,
-			smokeRoutes: [],
-			reasons: fullReasons,
-			predictedSeconds: round2(totalSeconds),
-			totalSeconds: round2(totalSeconds),
-		};
+		return fullResult(allSpecs, fullReasons, totalSeconds, round2);
 	}
 
 	// Step 2: Filter out files e2e cannot observe.
 	const relevantFiles = normalizedFiles.filter((file) => !isNoneFile(file));
 	if (relevantFiles.length === 0) {
-		return {
-			mode: "none",
-			specs: [],
-			smokeRoutes: [],
-			reasons: [
-				`Only non-e2e files changed (${normalizedFiles.length} file${normalizedFiles.length === 1 ? "" : "s"}).`,
-			],
-			predictedSeconds: 0,
-			totalSeconds: round2(totalSeconds),
-		};
+		return noneResult(
+			[`Only non-e2e files changed (${normalizedFiles.length} file${normalizedFiles.length === 1 ? "" : "s"}).`],
+			totalSeconds,
+			round2,
+		);
 	}
 
-	const { nameToDir, openUIComponents } = discoverComponents(rootDir);
+	const { nameToDir, openUIComponents, openUINameToComponent, componentToOpenUIName } = discoverComponents(rootDir);
 	const knownComponentNames = new Set(nameToDir.keys());
 	const { dynamicRoutes, allSmokeRoutes } = discoverRouteCatalog(rootDir, nameToDir);
-	const { reverse } = buildImportGraph(rootDir);
+	const { reverse, fileTargetSymbols } = buildImportGraph(rootDir);
+	const { symbolToComponents } = analyzeComponentsDispatcher(rootDir, knownComponentNames, fileTargetSymbols);
+	const catalogPreviewExplicitCases = parseCatalogPreviewExplicitCases(rootDir);
+	const { fixtureHostsByOpenUI, previewFilesByOpenUI } = buildOpenUIStreamIndex(rootDir, openUIComponents);
 
 	const selectedSpecs = new Set();
 	const affectedComponents = new Set();
+	const affectedOpenUIComponents = new Set();
 	const affectedRoutes = new Set();
 	const reasons = [];
 	let docsChanged = false;
-	let openUIRelevant = false;
 
 	const BARRIER_FILES = new Set([
-		"packages/ui/src/react/index.ts",
+		REACT_BARREL_FILE,
+		COMPONENTS_ROUTE_FILE,
+		TEMPLATES_ROUTE_FILE,
 		"apps/preview/src/routeTree.gen.ts",
 		"apps/preview/src/router.tsx",
 	]);
 
+	function handleComponentsDispatcherEdge(prevFile, narrowedExports) {
+		const importedFromPrev = fileTargetSymbols.get(COMPONENTS_ROUTE_FILE)?.get(prevFile);
+		const allCompRoutes = dynamicRoutes.get("components.$name.tsx") ?? [];
+		if (!importedFromPrev || importedFromPrev.size === 0) {
+			for (const r of allCompRoutes) affectedRoutes.add(r);
+			return;
+		}
+		const symbolsToCheck =
+			narrowedExports && narrowedExports.size > 0
+				? [...importedFromPrev].filter((s) => narrowedExports.has(s))
+				: [...importedFromPrev];
+		const effectiveSymbols = symbolsToCheck.length > 0 ? symbolsToCheck : [...importedFromPrev];
+
+		for (const sym of effectiveSymbols) {
+			const mapped = symbolToComponents.get(sym);
+			if (!mapped || mapped === "ALL") {
+				for (const r of allCompRoutes) affectedRoutes.add(r);
+				return;
+			}
+			for (const compName of mapped) {
+				affectedComponents.add(compName);
+				affectedRoutes.add(`/components/${compName}`);
+			}
+		}
+	}
+
+	function handleTemplatesDispatcherEdge(prevFile) {
+		const slug = templateSlugFromFile(prevFile);
+		if (slug) {
+			affectedRoutes.add(`/templates/${slug}`);
+			return;
+		}
+		for (const r of dynamicRoutes.get("templates.$name.tsx") ?? []) {
+			affectedRoutes.add(r);
+		}
+	}
+
 	function traceReverseImporters(startFiles) {
 		const visited = new Set();
-		const queue = [...startFiles];
+		const queue = startFiles.map((file) => ({ file, prevFile: null, narrowedExports: null }));
+		const startSet = new Set(startFiles);
+		let reachedDispatcherRoute = false;
+
 		while (queue.length > 0) {
-			const current = queue.shift();
+			const { file: current, prevFile, narrowedExports } = queue.shift();
+
+			if (current === COMPONENTS_ROUTE_FILE && prevFile) {
+				handleComponentsDispatcherEdge(prevFile, narrowedExports);
+				reachedDispatcherRoute = true;
+				continue;
+			}
+			if (current === TEMPLATES_ROUTE_FILE && prevFile) {
+				handleTemplatesDispatcherEdge(prevFile);
+				reachedDispatcherRoute = true;
+				continue;
+			}
+
 			if (visited.has(current)) continue;
 			visited.add(current);
 
 			// If reverse propagation hits a shared core preview file (e.g. site-shell.tsx, __root.tsx) -> full!
-			if (isSharedCoreFile(current) && !BARRIER_FILES.has(current)) {
-				return { hitSharedCore: current, visited };
+			if (isSharedCoreFile(current) && !BARRIER_FILES.has(current) && !startSet.has(current)) {
+				return { hitSharedCore: current, visited, reachedDispatcherRoute };
 			}
 
 			const comp = componentFromFile(current);
 			if (comp) {
 				affectedComponents.add(comp);
 				affectedRoutes.add(`/components/${comp}`);
-				if (openUIComponents.has(comp)) {
-					openUIRelevant = true;
+				const openUIName = componentToOpenUIName.get(comp);
+				if (openUIName) {
+					affectedOpenUIComponents.add(openUIName);
 				}
 			}
 
@@ -632,12 +1094,23 @@ export function selectE2E({
 				const importers = reverse.get(current);
 				if (importers) {
 					for (const importer of importers) {
-						if (!visited.has(importer)) queue.push(importer);
+						if (importer === COMPONENTS_ROUTE_FILE) {
+							let nextNarrowed = null;
+							if (prevFile && !startSet.has(current)) {
+								const symsFromPrev = fileTargetSymbols.get(current)?.get(prevFile);
+								nextNarrowed = narrowExportedSymbolsUsingTarget(rootDir, current, symsFromPrev);
+							}
+							queue.push({ file: importer, prevFile: current, narrowedExports: nextNarrowed });
+						} else if (importer === TEMPLATES_ROUTE_FILE) {
+							queue.push({ file: importer, prevFile: current, narrowedExports: null });
+						} else if (!visited.has(importer)) {
+							queue.push({ file: importer, prevFile: current, narrowedExports: null });
+						}
 					}
 				}
 			}
 		}
-		return { hitSharedCore: null, visited };
+		return { hitSharedCore: null, visited, reachedDispatcherRoute };
 	}
 
 	for (const file of relevantFiles) {
@@ -647,15 +1120,7 @@ export function selectE2E({
 				selectedSpecs.add(file);
 				reasons.push(`Changed spec file: ${file}`);
 			} else {
-				// Deleted or unknown spec -> safe fallback to full
-				return {
-					mode: "full",
-					specs: allSpecs,
-					smokeRoutes: [],
-					reasons: [`Unrecognized or removed spec file: ${file}`],
-					predictedSeconds: round2(totalSeconds),
-					totalSeconds: round2(totalSeconds),
-				};
+				return fullResult(allSpecs, [`Unrecognized or removed spec file: ${file}`], totalSeconds, round2);
 			}
 			continue;
 		}
@@ -678,30 +1143,62 @@ export function selectE2E({
 				reasons.push(`Component docs changed: ${file} -> /components/${comp}`);
 				continue;
 			}
-			if (/\.(ts|tsx|css)$/.test(file)) {
-				if (openUIComponents.has(comp)) openUIRelevant = true;
+			if (COMPONENT_FIXTURE_RE.test(file)) {
+				const openUIName = componentToOpenUIName.get(comp) ?? comp;
+				if (openUIComponents.has(openUIName)) {
+					affectedOpenUIComponents.add(openUIName);
+				}
+				reasons.push(`Component fixture changed: ${file} -> ${comp}`);
+				continue;
+			}
+			if (COMPONENT_OPENUI_RE.test(file)) {
+				const openUIName = componentToOpenUIName.get(comp) ?? comp;
+				if (openUIComponents.has(openUIName)) {
+					affectedOpenUIComponents.add(openUIName);
+				}
 				const { hitSharedCore } = traceReverseImporters([file]);
 				if (hitSharedCore) {
-					return {
-						mode: "full",
-						specs: allSpecs,
-						smokeRoutes: [],
-						reasons: [`${file} is imported by shared core file ${hitSharedCore}`],
-						predictedSeconds: round2(totalSeconds),
-						totalSeconds: round2(totalSeconds),
-					};
+					return fullResult(
+						allSpecs,
+						[`${file} is imported by shared core file ${hitSharedCore}`],
+						totalSeconds,
+						round2,
+					);
+				}
+				reasons.push(`Component OpenUI definition changed: ${file} -> ${comp}`);
+				continue;
+			}
+			if (/\.(ts|tsx|css)$/.test(file)) {
+				const openUIName = componentToOpenUIName.get(comp);
+				if (openUIName) affectedOpenUIComponents.add(openUIName);
+				const { hitSharedCore } = traceReverseImporters([file]);
+				if (hitSharedCore) {
+					return fullResult(
+						allSpecs,
+						[`${file} is imported by shared core file ${hitSharedCore}`],
+						totalSeconds,
+						round2,
+					);
 				}
 				reasons.push(`Component changed: ${file} -> ${comp}`);
 				continue;
 			}
-			return {
-				mode: "full",
-				specs: allSpecs,
-				smokeRoutes: [],
-				reasons: [`Unmapped file in component directory: ${file}`],
-				predictedSeconds: round2(totalSeconds),
-				totalSeconds: round2(totalSeconds),
-			};
+			return fullResult(allSpecs, [`Unmapped file in component directory: ${file}`], totalSeconds, round2);
+		}
+
+		// Case 3b: Internal shared React helpers under packages/ui/src/react/internal/**
+		if (file.startsWith("packages/ui/src/react/internal/") && /\.(ts|tsx|css)$/.test(file)) {
+			const { hitSharedCore } = traceReverseImporters([file]);
+			if (hitSharedCore) {
+				return fullResult(
+					allSpecs,
+					[`${file} is imported by shared core file ${hitSharedCore}`],
+					totalSeconds,
+					round2,
+				);
+			}
+			reasons.push(`Internal UI helper changed: ${file}`);
+			continue;
 		}
 
 		// Case 4: Template files under templates/<slug>/**
@@ -716,31 +1213,21 @@ export function selectE2E({
 			if (/\.(ts|tsx|css)$/.test(file)) {
 				const { hitSharedCore } = traceReverseImporters([file]);
 				if (hitSharedCore) {
-					return {
-						mode: "full",
-						specs: allSpecs,
-						smokeRoutes: [],
-						reasons: [`${file} is imported by shared core file ${hitSharedCore}`],
-						predictedSeconds: round2(totalSeconds),
-						totalSeconds: round2(totalSeconds),
-					};
+					return fullResult(
+						allSpecs,
+						[`${file} is imported by shared core file ${hitSharedCore}`],
+						totalSeconds,
+						round2,
+					);
 				}
 				reasons.push(`Template changed: ${file} -> /templates/${slug}`);
 				continue;
 			}
-			return {
-				mode: "full",
-				specs: allSpecs,
-				smokeRoutes: [],
-				reasons: [`Unmapped template file: ${file}`],
-				predictedSeconds: round2(totalSeconds),
-				totalSeconds: round2(totalSeconds),
-			};
+			return fullResult(allSpecs, [`Unmapped template file: ${file}`], totalSeconds, round2);
 		}
 
 		// Case 5: Preview routes / components / styles under apps/preview/src/**
 		if (file.startsWith("apps/preview/src/") && /\.(ts|tsx|css)$/.test(file)) {
-			// Direct route file (like templates.$name.tsx, chat.tsx, nodes.index.tsx)
 			const directRoutes = routesFromPreviewRouteFile(file, dynamicRoutes);
 			if (directRoutes) {
 				for (const r of directRoutes) affectedRoutes.add(r);
@@ -748,52 +1235,79 @@ export function selectE2E({
 				continue;
 			}
 
-			// Preview helper/component/style: trace reverse importers
-			const { hitSharedCore, visited } = traceReverseImporters([file]);
+			const { hitSharedCore, visited, reachedDispatcherRoute } = traceReverseImporters([file]);
 			if (hitSharedCore) {
-				return {
-					mode: "full",
-					specs: allSpecs,
-					smokeRoutes: [],
-					reasons: [`${file} is imported by shared core file ${hitSharedCore}`],
-					predictedSeconds: round2(totalSeconds),
-					totalSeconds: round2(totalSeconds),
-				};
+				return fullResult(
+					allSpecs,
+					[`${file} is imported by shared core file ${hitSharedCore}`],
+					totalSeconds,
+					round2,
+				);
 			}
 
-			const reachedAnyRouteOrSpec = [...visited].some(
-				(importer) =>
-					(routesFromPreviewRouteFile(importer, dynamicRoutes)?.length ?? 0) > 0 || allSpecs.includes(importer),
-			);
+			const reachedAnyRouteOrSpec =
+				reachedDispatcherRoute ||
+				[...visited].some(
+					(importer) =>
+						(routesFromPreviewRouteFile(importer, dynamicRoutes)?.length ?? 0) > 0 || allSpecs.includes(importer),
+				);
 
 			if (!reachedAnyRouteOrSpec) {
-				return {
-					mode: "full",
-					specs: allSpecs,
-					smokeRoutes: [],
-					reasons: [`Unmapped preview file: ${file}`],
-					predictedSeconds: round2(totalSeconds),
-					totalSeconds: round2(totalSeconds),
-				};
+				return fullResult(allSpecs, [`Unmapped preview file: ${file}`], totalSeconds, round2);
 			}
 			reasons.push(`Preview module changed: ${file}`);
 			continue;
 		}
 
 		// Anything else cannot be mapped safely -> full!
-		return {
-			mode: "full",
-			specs: allSpecs,
-			smokeRoutes: [],
-			reasons: [`Unmapped file: ${file}`],
-			predictedSeconds: round2(totalSeconds),
-			totalSeconds: round2(totalSeconds),
-		};
+		return fullResult(allSpecs, [`Unmapped file: ${file}`], totalSeconds, round2);
+	}
+
+	// Step 2b: Propagate affected OpenUI components to nested fixtures, preview streams, and CatalogPreview default renderer.
+	const openUIQueue = [...affectedOpenUIComponents];
+	const processedOpenUI = new Set();
+	while (openUIQueue.length > 0) {
+		const openUIName = openUIQueue.shift();
+		if (processedOpenUI.has(openUIName)) continue;
+		processedOpenUI.add(openUIName);
+
+		const compName = openUINameToComponent.get(openUIName) ?? openUIName;
+		affectedComponents.add(compName);
+		affectedRoutes.add(`/components/${compName}`);
+
+		// Nested component fixtures that call this OpenUI component (e.g. Form.fixture calls Field() / Switch())
+		for (const hostComp of fixtureHostsByOpenUI.get(openUIName) ?? []) {
+			affectedComponents.add(hostComp);
+			affectedRoutes.add(`/components/${hostComp}`);
+			const hostOpenUI = componentToOpenUIName.get(hostComp);
+			if (hostOpenUI && !processedOpenUI.has(hostOpenUI)) {
+				affectedOpenUIComponents.add(hostOpenUI);
+				openUIQueue.push(hostOpenUI);
+			}
+		}
+
+		// Preview fixtures / streams that call this OpenUI component (e.g. home-demo -> /, chat-demo -> /chat)
+		const previewConsumers = [...(previewFilesByOpenUI.get(openUIName) ?? [])];
+		if (!catalogPreviewExplicitCases.has(compName)) {
+			previewConsumers.push(CATALOG_PREVIEW_FILE);
+		}
+		if (previewConsumers.length > 0) {
+			const { hitSharedCore } = traceReverseImporters(previewConsumers);
+			if (hitSharedCore) {
+				return fullResult(
+					allSpecs,
+					[`OpenUI component ${openUIName} is consumed by shared core file ${hitSharedCore}`],
+					totalSeconds,
+					round2,
+				);
+			}
+		}
 	}
 
 	// Step 3: Match affected routes & components to e2e specs.
-	if (openUIRelevant && allSpecs.includes("e2e/openui/fixtures.spec.ts")) {
-		selectedSpecs.add("e2e/openui/fixtures.spec.ts");
+	const sortedOpenUIComponents = [...affectedOpenUIComponents].sort(compareStrings);
+	if (sortedOpenUIComponents.length > 0 && allSpecs.includes(OPENUI_FIXTURES_SPEC)) {
+		selectedSpecs.add(OPENUI_FIXTURES_SPEC);
 	}
 	if ((docsChanged || affectedComponents.size > 0) && allSpecs.includes("e2e/component-docs.spec.ts")) {
 		if (affectedComponents.size > 0) {
@@ -808,7 +1322,7 @@ export function selectE2E({
 		if (allSpecs.includes("e2e/page-width.spec.ts")) selectedSpecs.add("e2e/page-width.spec.ts");
 		for (const spec of allSpecs) {
 			if (SMOKE_SLICE_RE.test(spec)) continue;
-			if (spec === "e2e/component-docs.spec.ts" || spec === "e2e/openui/fixtures.spec.ts") {
+			if (spec === "e2e/component-docs.spec.ts" || spec === OPENUI_FIXTURES_SPEC) {
 				continue;
 			}
 			const { routes, prefixes } = parseSpecRoutes(rootDir, spec, knownComponentNames);
@@ -838,14 +1352,12 @@ export function selectE2E({
 
 	// Step 5: Safety check — if nothing was selected for relevant files, fall back to full.
 	if (selectedSpecs.size === 0) {
-		return {
-			mode: "full",
-			specs: allSpecs,
-			smokeRoutes: [],
-			reasons: ["No e2e specs could be mapped to changed files; falling back to full suite."],
-			predictedSeconds: round2(totalSeconds),
-			totalSeconds: round2(totalSeconds),
-		};
+		return fullResult(
+			allSpecs,
+			["No e2e specs could be mapped to changed files; falling back to full suite."],
+			totalSeconds,
+			round2,
+		);
 	}
 
 	// Step 6: Estimate predicted duration and enforce 50% cap.
@@ -855,28 +1367,40 @@ export function selectE2E({
 		if (spec === SMOKE_RUNNER_SPEC && smokeRoutes.length > 0 && allSmokeRoutes.size > 0) {
 			const proportional = (smokeRoutes.length / allSmokeRoutes.size) * totalSmokeSeconds;
 			predictedSeconds += Math.max(5, Math.min(totalSmokeSeconds, proportional));
+		} else if (spec === OPENUI_FIXTURES_SPEC && sortedOpenUIComponents.length > 0 && openUIComponents.size > 0) {
+			const fullFixturesSeconds = durationFor(OPENUI_FIXTURES_SPEC);
+			const proportional = (sortedOpenUIComponents.length / openUIComponents.size) * fullFixturesSeconds;
+			predictedSeconds += Math.max(2, Math.min(fullFixturesSeconds, proportional));
 		} else {
 			predictedSeconds += durationFor(spec);
 		}
 	}
 
 	if (totalSeconds > 0 && predictedSeconds > totalSeconds * maxDurationRatio) {
-		return {
-			mode: "full",
-			specs: allSpecs,
-			smokeRoutes: [],
-			reasons: [
+		return fullResult(
+			allSpecs,
+			[
 				`Selected specs (${round2(predictedSeconds)}s) exceed ${Math.round(maxDurationRatio * 100)}% of full suite (${round2(totalSeconds)}s); running full suite.`,
 			],
-			predictedSeconds: round2(totalSeconds),
-			totalSeconds: round2(totalSeconds),
-		};
+			totalSeconds,
+			round2,
+		);
 	}
+
+	const shardCount = Math.min(
+		MAX_SHARDS,
+		sortedSpecs.length,
+		Math.max(1, Math.ceil(predictedSeconds / TARGET_SHARD_SECONDS)),
+	);
+	const shards = Array.from({ length: shardCount }, (_, index) => index + 1);
 
 	return {
 		mode: "selected",
 		specs: sortedSpecs,
 		smokeRoutes,
+		openuiComponents: sortedOpenUIComponents,
+		shards,
+		shardCount,
 		reasons,
 		predictedSeconds: round2(predictedSeconds),
 		totalSeconds: round2(totalSeconds),
@@ -935,6 +1459,9 @@ function main() {
 			`mode=${plan.mode}`,
 			`specs=${JSON.stringify(plan.specs)}`,
 			`smoke_routes=${JSON.stringify(plan.smokeRoutes)}`,
+			`openui_components=${JSON.stringify(plan.openuiComponents)}`,
+			`shards=${JSON.stringify(plan.shards)}`,
+			`shard_count=${plan.shardCount}`,
 			`reasons=${JSON.stringify(plan.reasons)}`,
 		];
 		appendFileSync(githubOutput, `${lines.join("\n")}\n`, "utf8");

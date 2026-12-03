@@ -3,10 +3,24 @@ import { createParser } from "@openuidev/lang-core";
 import { expect, test } from "@playwright/test";
 import { createTensquadsLibrary, getRegisteredComponents } from "../../packages/ui/src/openui";
 
+function parseOpenUIComponentsEnv(raw: string | undefined = process.env.OPENUI_COMPONENTS): ReadonlySet<string> | null {
+	if (!raw?.trim()) return null;
+	const parsed: unknown = JSON.parse(raw);
+	if (!Array.isArray(parsed) || !parsed.every((item) => typeof item === "string")) {
+		throw new Error("OPENUI_COMPONENTS must be a JSON array of component names.");
+	}
+	return new Set(parsed);
+}
+
+const selectedOpenUIComponents = parseOpenUIComponentsEnv();
+const componentsToVerify = selectedOpenUIComponents
+	? getRegisteredComponents().filter((component) => selectedOpenUIComponents.has(component.name))
+	: getRegisteredComponents();
+
 for (const locale of ["en", "ar"] as const) {
 	test(`every component fixture parses and renders in ${locale}`, async ({ page }) => {
 		test.setTimeout(120_000);
-		for (const component of getRegisteredComponents()) {
+		for (const component of componentsToVerify) {
 			const fixture = readFileSync(
 				`packages/ui/src/react/${component.name}/${component.name}.fixture.${locale}.txt`,
 				"utf8",

@@ -13,6 +13,9 @@ type SelectPlan = {
 	mode: "full" | "selected" | "none";
 	specs: string[];
 	smokeRoutes: string[];
+	openuiComponents: string[];
+	shards: number[];
+	shardCount: number;
 	reasons: string[];
 	predictedSeconds: number;
 	totalSeconds: number;
@@ -57,63 +60,137 @@ describe("e2e-select script", () => {
 			"e2e/page-width.spec.ts",
 		]);
 		expect(plan.smokeRoutes).toEqual(["/components/GoalCard"]);
+		expect(plan.openuiComponents).toEqual([]);
+	});
+
+	it("selects Timeline.tsx consumers (component page, catalog/home, team-board template, OpenUI fixture)", () => {
+		const plan = selectForFiles(["packages/ui/src/react/Timeline/Timeline.tsx"]);
+
+		expect(plan.mode).toBe("selected");
+		expect(plan.specs).toEqual([
+			"e2e/agent-docs.spec.ts",
+			"e2e/command-palette.spec.ts",
+			"e2e/component-docs.spec.ts",
+			"e2e/dashboard-demos.spec.ts",
+			"e2e/design-reference.spec.ts",
+			"e2e/locale-theme-smoke-1.spec.ts",
+			"e2e/nodes-builder.spec.ts",
+			"e2e/openui/fixtures.spec.ts",
+			"e2e/page-width.spec.ts",
+			"e2e/preview.spec.ts",
+			"e2e/status-components.spec.ts",
+			"e2e/templates.spec.ts",
+		]);
+		expect(plan.smokeRoutes).toEqual(["/", "/components", "/components/Timeline", "/templates/team-board"]);
+		expect(plan.openuiComponents).toEqual(["Timeline"]);
+		expect(plan.shards).toEqual([1, 2, 3, 4]);
 	});
 
 	it.each([
-		"packages/ui/src/react/Input/Input.tsx",
-		"packages/ui/src/react/GoalCard/GoalCard.tsx",
-		"packages/ui/src/react/Timeline/Timeline.tsx",
-		"packages/ui/src/react/Badge/Badge.tsx",
-		"templates/team-board/TeamBoard.tsx",
-		"apps/preview/src/components/goal-card-example.tsx",
-		"apps/preview/src/components/overlay-previews.tsx",
-	])("runs full when %s reaches a dispatcher with unresolved rendering branches", (file) => {
+		"packages/ui/src/react/Timeline/Timeline.openui.ts",
+		"packages/ui/src/react/Timeline/Timeline.fixture.ar.txt",
+		"packages/ui/src/react/Timeline/Timeline.fixture.en.txt",
+	])("scopes %s to Timeline without escalating to full", (file) => {
 		const plan = selectForFiles([file]);
 
-		expect(plan.mode).toBe("full");
-		expect(plan.specs).toContain("e2e/dialog.spec.ts");
-		expect(plan.specs).toContain("e2e/templates.spec.ts");
-		expect(plan.smokeRoutes).toEqual([]);
-		expect(plan.reasons.some((reason) => reason.includes("shared core"))).toBe(true);
+		expect(plan.mode).toBe("selected");
+		expect(plan.specs).toEqual([
+			"e2e/agent-docs.spec.ts",
+			"e2e/component-docs.spec.ts",
+			"e2e/locale-theme-smoke-1.spec.ts",
+			"e2e/openui/fixtures.spec.ts",
+			"e2e/page-width.spec.ts",
+			"e2e/status-components.spec.ts",
+		]);
+		expect(plan.smokeRoutes).toEqual(["/components/Timeline"]);
+		expect(plan.openuiComponents).toEqual(["Timeline"]);
+		expect(plan.shards).toEqual([1, 2, 3]);
 	});
 
-	it.each(["Form", "Button", "Field", "Switch", "SegmentedControl"])(
-		"runs full for the shared %s OpenUI definition, including chat and home consumers",
-		(component) => {
-			const file = `packages/ui/src/react/${component}/${component}.openui.ts`;
+	it.each(["packages/ui/src/react/GoalCard/GoalCard.tsx", "packages/ui/src/react/GoalCard/GoalCard.css"])(
+		"selects GoalCard consumers consistently for %s",
+		(file) => {
 			const plan = selectForFiles([file]);
 
-			expect(plan.mode).toBe("full");
+			expect(plan.mode).toBe("selected");
 			expect(plan.specs).toEqual(
 				expect.arrayContaining([
-					"e2e/chat-demo.spec.ts",
-					"e2e/preview.spec.ts",
+					"e2e/goal-card.spec.ts",
 					"e2e/openui/fixtures.spec.ts",
 					"e2e/locale-theme-smoke-1.spec.ts",
-					"e2e/locale-theme-smoke-8.spec.ts",
+					"e2e/component-docs.spec.ts",
+					"e2e/preview.spec.ts",
 				]),
 			);
-			expect(plan.smokeRoutes).toEqual([]);
-			expect(plan.reasons).toEqual([`Shared core file changed: ${file}`]);
+			expect(plan.smokeRoutes).toEqual(["/", "/components", "/components/GoalCard"]);
+			expect(plan.openuiComponents).toEqual(["GoalCard"]);
 		},
 	);
 
-	it.each(["en", "ar"])("runs full for shared %s fixtures consumed by catalog and home previews", (locale) => {
-		for (const component of ["GoalCard", "Form", "Timeline"]) {
-			const file = `packages/ui/src/react/${component}/${component}.fixture.${locale}.txt`;
-			const plan = selectForFiles([file]);
+	it("discovers chat demo OpenUI stream consumers when Form.openui.ts changes", () => {
+		const plan = selectForFiles(["packages/ui/src/react/Form/Form.openui.ts"]);
 
-			expect(plan.mode).toBe("full");
-			expect(plan.specs).toEqual(
-				expect.arrayContaining([
-					"e2e/preview.spec.ts",
-					"e2e/openui/fixtures.spec.ts",
-					...Array.from({ length: 8 }, (_, index) => `e2e/locale-theme-smoke-${index + 1}.spec.ts`),
-				]),
-			);
-			expect(plan.smokeRoutes).toEqual([]);
-			expect(plan.reasons).toEqual([`Shared core file changed: ${file}`]);
-		}
+		expect(plan.mode).toBe("selected");
+		expect(plan.smokeRoutes).toEqual(["/chat", "/components/Form"]);
+		expect(plan.openuiComponents).toEqual(["Form"]);
+		expect(plan.specs).toEqual(
+			expect.arrayContaining([
+				"e2e/chat-demo.spec.ts",
+				"e2e/form.spec.ts",
+				"e2e/openui/fixtures.spec.ts",
+				"e2e/locale-theme-smoke-1.spec.ts",
+			]),
+		);
+	});
+
+	it("selects shared primitives not in the app shell (Input, Field) without false shared-core escalation", () => {
+		const inputPlan = selectForFiles(["packages/ui/src/react/Input/Input.tsx"]);
+		expect(inputPlan.mode).toBe("selected");
+		expect(inputPlan.specs).toEqual(
+			expect.arrayContaining(["e2e/input-field.spec.ts", "e2e/form.spec.ts", "e2e/chat-demo.spec.ts"]),
+		);
+		expect(inputPlan.openuiComponents).toEqual(expect.arrayContaining(["Input", "Field", "Form"]));
+
+		const fieldPlan = selectForFiles(["packages/ui/src/react/Field/Field.tsx"]);
+		expect(fieldPlan.mode).toBe("selected");
+		expect(fieldPlan.specs).toEqual(
+			expect.arrayContaining(["e2e/input-field.spec.ts", "e2e/form.spec.ts", "e2e/chat-demo.spec.ts"]),
+		);
+	});
+
+	it("scopes preview helpers and templates through dispatchers instead of escalating to full", () => {
+		const overlayPlan = selectForFiles(["apps/preview/src/components/overlay-previews.tsx"]);
+		expect(overlayPlan.mode).toBe("selected");
+		expect(overlayPlan.smokeRoutes).toEqual([
+			"/components/AlertDialog",
+			"/components/Drawer",
+			"/components/HoverCard",
+			"/components/Popover",
+		]);
+		expect(overlayPlan.specs).toContain("e2e/overlays.spec.ts");
+
+		const teamBoardPlan = selectForFiles(["templates/team-board/TeamBoard.tsx"]);
+		expect(teamBoardPlan.mode).toBe("selected");
+		expect(teamBoardPlan.smokeRoutes).toEqual(["/templates/team-board"]);
+		expect(teamBoardPlan.specs).toContain("e2e/templates.spec.ts");
+	});
+
+	it("returns full for Button.tsx because the app shell (site-shell.tsx) renders Button on every route", () => {
+		const plan = selectForFiles(["packages/ui/src/react/Button/Button.tsx"]);
+
+		expect(plan.mode).toBe("full");
+		expect(plan.smokeRoutes).toEqual([]);
+		expect(plan.specs).toEqual(expect.arrayContaining(["e2e/dialog.spec.ts", "e2e/chat-demo.spec.ts"]));
+		expect(plan.reasons).toEqual([
+			"packages/ui/src/react/Button/Button.tsx is imported by shared core file apps/preview/src/components/site-shell.tsx",
+		]);
+	});
+
+	it("falls back to full via the 50% duration cap for very widely used components like Badge", () => {
+		const plan = selectForFiles(["packages/ui/src/react/Badge/Badge.tsx"]);
+
+		expect(plan.mode).toBe("full");
+		expect(plan.reasons[0]).toContain("exceed 50% of full suite");
 	});
 
 	it.each(["DESIGN.md", "apps/preview/src/routes/chat.tsx"])(
@@ -134,15 +211,7 @@ describe("e2e-select script", () => {
 		expect(plan.smokeRoutes).toEqual(["/chat"]);
 	});
 
-	it("returns full for Button shared by preview consumers", () => {
-		const plan = selectForFiles(["packages/ui/src/react/Button/Button.tsx"]);
-
-		expect(plan.mode).toBe("full");
-		expect(plan.smokeRoutes).toEqual([]);
-		expect(plan.specs).toEqual(expect.arrayContaining(["e2e/dialog.spec.ts", "e2e/chat-demo.spec.ts"]));
-	});
-
-	it("returns full for shared core files (tokens, styles, __root, lockfile, workflow, helpers, design)", () => {
+	it("returns full for shared core files (tokens, styles, __root, site-shell, OpenUI core, lockfile, workflow, helpers, design)", () => {
 		const sharedCoreCases = [
 			"packages/ui/src/tokens/tokens.css",
 			"packages/ui/src/styles/button.css",
@@ -156,6 +225,8 @@ describe("e2e-select script", () => {
 			"scripts/e2e-shards.mjs",
 			"design/tokens.json",
 			"packages/ui/src/openui/registry.ts",
+			"packages/ui/src/openui/TensquadsRenderer.tsx",
+			"packages/ui/src/openui/library.ts",
 		];
 
 		for (const file of sharedCoreCases) {
@@ -163,6 +234,8 @@ describe("e2e-select script", () => {
 			expect(plan.mode, `Expected full for ${file}`).toBe("full");
 			expect(plan.specs.length, `Expected all specs for ${file}`).toBeGreaterThan(50);
 			expect(plan.smokeRoutes).toEqual([]);
+			expect(plan.shards).toEqual([1, 2, 3, 4]);
+			expect(plan.shardCount).toBe(4);
 		}
 	});
 
@@ -172,7 +245,7 @@ describe("e2e-select script", () => {
 		expect(plan.reasons.some((reason) => reason.includes("Unmapped file"))).toBe(true);
 	});
 
-	it("returns none for docs-only, dev-only, design-mock, and unit-test-only changes", () => {
+	it("returns none with empty shards for docs-only, dev-only, design-mock, and unit-test-only changes", () => {
 		const noneCases = [
 			["README.md"],
 			["PLAN.md", "AGENTS.md"],
@@ -187,15 +260,25 @@ describe("e2e-select script", () => {
 			expect(plan.mode, `Expected none for ${files.join(", ")}`).toBe("none");
 			expect(plan.specs).toEqual([]);
 			expect(plan.smokeRoutes).toEqual([]);
+			expect(plan.openuiComponents).toEqual([]);
+			expect(plan.shards).toEqual([]);
+			expect(plan.shardCount).toBe(0);
 			expect(plan.predictedSeconds).toBe(0);
 		}
 	});
 
-	it("selects only the changed spec for a spec-only change", () => {
+	it("selects only the changed spec for a spec-only change and sizes shards to avoid empty containers", () => {
 		const plan = selectForFiles(["e2e/canvas-flow.spec.ts", "e2e/preview.spec.ts"]);
 		expect(plan.mode).toBe("selected");
 		expect(plan.specs).toEqual(["e2e/canvas-flow.spec.ts", "e2e/preview.spec.ts"]);
 		expect(plan.smokeRoutes).toEqual([]);
+		expect(plan.shards).toEqual([1, 2]);
+		expect(plan.shardCount).toBe(2);
+
+		const singlePlan = selectForFiles(["e2e/button.spec.ts"]);
+		expect(singlePlan.mode).toBe("selected");
+		expect(singlePlan.shards).toEqual([1]);
+		expect(singlePlan.shardCount).toBe(1);
 	});
 
 	it("maps DESIGN.md to design-guide, agent-docs, and the /foundations/guide smoke route", () => {
@@ -216,6 +299,7 @@ describe("e2e-select script", () => {
 			const plan = selectForFiles(["README.md"], ["--event", eventName]);
 			expect(plan.mode).toBe("full");
 			expect(plan.specs.length).toBeGreaterThan(50);
+			expect(plan.shards).toEqual([1, 2, 3, 4]);
 			expect(plan.reasons[0]).toContain(eventName);
 		}
 	});
@@ -227,7 +311,7 @@ describe("e2e-select script", () => {
 			"--event",
 			"pull_request",
 			"--files-json",
-			JSON.stringify(["e2e/button.spec.ts"]),
+			JSON.stringify(["packages/ui/src/react/Timeline/Timeline.openui.ts"]),
 			"--github-output",
 			outputFile,
 		]);
@@ -235,12 +319,14 @@ describe("e2e-select script", () => {
 
 		const text = await readFile(outputFile, "utf8");
 		expect(text).toContain("mode=selected\n");
-		expect(text).toContain('specs=["e2e/button.spec.ts"]\n');
-		expect(text).toContain("smoke_routes=[]\n");
+		expect(text).toContain('smoke_routes=["/components/Timeline"]\n');
+		expect(text).toContain('openui_components=["Timeline"]\n');
+		expect(text).toContain("shards=[1,2,3]\n");
+		expect(text).toContain("shard_count=3\n");
 	});
 });
 
-describe("selective sharding and SMOKE_ROUTES filtering", () => {
+describe("selective sharding, SMOKE_ROUTES, and OPENUI_COMPONENTS filtering", () => {
 	it("bin-packs --files-json into only as many shards as needed and leaves unused shards empty", () => {
 		const files = ["e2e/canvas-flow.spec.ts", "e2e/preview.spec.ts"];
 		const assigned: string[][] = [];
@@ -303,5 +389,27 @@ describe("selective sharding and SMOKE_ROUTES filtering", () => {
 		// Playwright exits 1 with "No tests found" when a spec registers zero tests (slice 2 is never passed in CI).
 		const parsed2 = list2.stdout.trim() ? JSON.parse(list2.stdout) : { suites: [] };
 		expect(parsed2.suites ?? []).toEqual([]);
+	});
+
+	it("accepts OPENUI_COMPONENTS in e2e/openui/fixtures.spec.ts without breaking test registration", () => {
+		const list = spawnSync(
+			process.execPath,
+			[playwrightCli, "test", "--list", "--reporter=json", "e2e/openui/fixtures.spec.ts"],
+			{
+				encoding: "utf8",
+				env: { ...process.env, OPENUI_COMPONENTS: JSON.stringify(["Timeline"]) },
+				maxBuffer: 10 * 1024 * 1024,
+			},
+		);
+		expect(list.status, list.stderr).toBe(0);
+		const parsed = JSON.parse(list.stdout) as {
+			suites: Array<{ specs?: Array<{ title: string }> }>;
+		};
+		const titles = parsed.suites.flatMap((s) => (s.specs ?? []).map((sp) => sp.title));
+		expect(titles).toEqual([
+			"every component fixture parses and renders in en",
+			"every component fixture parses and renders in ar",
+			"home demo fixture lines parse in both locales",
+		]);
 	});
 });
