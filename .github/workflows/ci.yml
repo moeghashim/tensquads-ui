@@ -28,10 +28,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ inputs.branch || github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 0
-      - name: Resolve checked-out commit
-        id: checkout-commit
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fetch-depth: 1
+          filter: blob:none
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -40,7 +38,71 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm run check:all
+
+  git-install:
+    name: git-install
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ inputs.branch || github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+      - name: Decide whether git-install is required
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            echo "Event is $EVENT_NAME; running check:git-install."
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git fetch --no-tags --depth=1 origin "$PR_BASE_SHA"
+          changed_files="$(git -c core.quotepath=false diff --name-only "$PR_BASE_SHA" HEAD)"
+          matched=false
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            case "$file" in
+              package.json|\
+              pnpm-lock.yaml|\
+              pnpm-workspace.yaml|\
+              tsconfig.build.json|\
+              tsconfig.json|\
+              packages/ui/*|\
+              scripts/build.mjs|\
+              scripts/check-git-install.mjs|\
+              scripts/check-pack.mjs|\
+              .github/workflows/ci.yml)
+                echo "Matched relevant path: $file"
+                matched=true
+                ;;
+            esac
+          done <<< "$changed_files"
+
+          if [ "$matched" = "true" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Skip git-install
+        if: steps.scope.outputs.run != 'true'
+        run: |
+          echo "Skipping check:git-install: PR does not touch package.json, pnpm-lock.yaml, pnpm-workspace.yaml, tsconfig.build.json, tsconfig.json, packages/ui/**, scripts/build.mjs, scripts/check-git-install.mjs, scripts/check-pack.mjs, or .github/workflows/ci.yml."
+      - name: Resolve checked-out commit
+        id: checkout-commit
+        if: steps.scope.outputs.run == 'true'
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: steps.scope.outputs.run == 'true'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.scope.outputs.run == 'true'
+        with:
+          node-version: 26.13.1
       - name: Check git dependency install
+        if: steps.scope.outputs.run == 'true'
         run: pnpm run check:git-install
         env:
           GIT_INSTALL_SHA: ${{ steps.checkout-commit.outputs.sha }}
@@ -88,10 +150,10 @@ jobs:
   verify:
     name: verify
     if: ${{ always() }}
-    needs: [check, e2e]
+    needs: [check, git-install, e2e]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Require check and e2e jobs to pass
-        if: ${{ needs.check.result != 'success' || needs.e2e.result != 'success' }}
+      - name: Require check, git-install, and e2e jobs to pass
+        if: ${{ needs.check.result != 'success' || needs.git-install.result != 'success' || needs.e2e.result != 'success' }}
         run: exit 1
