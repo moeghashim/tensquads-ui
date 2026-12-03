@@ -37,7 +37,34 @@ jobs:
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run check:all
+      - run: pnpm run check:static
+
+  unit:
+    name: unit (${{ matrix.shard }}/3)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ inputs.branch || github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          filter: blob:none
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 26.13.1
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - name: Run unit test shard ${{ matrix.shard }}/3
+        run: pnpm exec vitest run --shard=${{ matrix.shard }}/3
+      - name: Run preview unit tests
+        if: matrix.shard == 3
+        run: pnpm run test:preview
 
   git-install:
     name: git-install
@@ -164,10 +191,10 @@ jobs:
   verify:
     name: verify
     if: ${{ always() }}
-    needs: [check, git-install, e2e]
+    needs: [check, unit, git-install, e2e]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Require check, git-install, and e2e jobs to pass
-        if: ${{ needs.check.result != 'success' || needs.git-install.result != 'success' || needs.e2e.result != 'success' }}
+      - name: Require check, unit, git-install, and e2e jobs to pass
+        if: ${{ needs.check.result != 'success' || needs.unit.result != 'success' || needs.git-install.result != 'success' || needs.e2e.result != 'success' }}
         run: exit 1
