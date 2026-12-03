@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { openPreview } from "./helpers/preview";
 
-type AnimationRecord = { recipe: string; property: string };
+type AnimationRecord = { recipe: string; property: string; duration?: number };
 declare global {
 	interface Window {
 		motionRecords: AnimationRecord[];
@@ -22,7 +22,16 @@ async function recordMotion(page: Page, fallback = false) {
 
 		document.addEventListener("transitionrun", (event) => {
 			const recipe = event.target instanceof Element ? recipeFor(event.target) : null;
-			if (recipe) window.motionRecords.push({ recipe, property: event.propertyName });
+			if (recipe && event.target instanceof Element) {
+				const animation = event.target.getAnimations().find(
+					(animation) => animation instanceof CSSTransition && animation.transitionProperty === event.propertyName,
+				);
+				window.motionRecords.push({
+					recipe,
+					property: event.propertyName,
+					duration: Number(animation?.effect?.getTiming().duration),
+				});
+			}
 		});
 		document.addEventListener("animationstart", (event) => {
 			const recipe = event.target instanceof Element ? recipeFor(event.target) : null;
@@ -77,29 +86,20 @@ test("all nine recipes play and the menu exits with its shorter transition", asy
 		);
 
 	const popup = page.getByRole("menu");
-	const enterDurations = await popup.evaluate((element) =>
-		getComputedStyle(element)
-			.transitionDuration.split(",")
-			.map((value) => Number.parseFloat(value.trim())),
-	);
-	expect(enterDurations.every((duration) => duration > 0)).toBe(true);
-	const exitDurations = await popup.evaluate(
-		(element) =>
-			new Promise<number[]>((resolve) => {
-				element.addEventListener(
-					"transitionrun",
-					() =>
-						resolve(
-							getComputedStyle(element)
-								.transitionDuration.split(",")
-								.map((value) => Number.parseFloat(value.trim())),
-						),
-					{ once: true },
-				);
-				element.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-			}),
-	);
-	expect(exitDurations.every((duration, index) => duration > 0 && duration < (enterDurations[index] ?? 0))).toBe(true);
+	const transitions = () => page.evaluate(() => window.motionRecords.filter(({ recipe }) => recipe === "enter"));
+	await expect
+		.poll(async () => (await transitions()).map(({ property }) => property).sort())
+		.toEqual(["opacity", "transform"]);
+	const entering = await transitions();
+	expect(entering.every(({ duration }) => Number(duration) > 0)).toBe(true);
+	await popup.dispatchEvent("keydown", { key: "Escape", bubbles: true });
+	await expect.poll(async () => (await transitions()).length).toBe(entering.length * 2);
+	const exiting = (await transitions()).slice(entering.length);
+	expect(exiting.map(({ property }) => property).sort()).toEqual(entering.map(({ property }) => property).sort());
+	for (const { property, duration } of exiting) {
+		expect(duration).toBeGreaterThan(0);
+		expect(duration).toBeLessThan(Number(entering.find((entry) => entry.property === property)?.duration));
+	}
 	await expect(popup).toHaveCount(0);
 });
 
