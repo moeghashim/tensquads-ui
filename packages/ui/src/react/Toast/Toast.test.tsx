@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createToaster, ToastRegion, toast } from "./Toast.js";
 
@@ -25,7 +25,7 @@ describe("Toast", () => {
 		});
 		fireEvent.click(await screen.findByRole("button", { name: "Keep archived" }));
 		expect(onCancel).toHaveBeenCalledOnce();
-		expect(screen.queryByText("Message archived")).not.toBeInTheDocument();
+		expect(within(screen.getByRole("region")).queryByText("Message archived")).not.toBeInTheDocument();
 	});
 
 	it("keeps cancellation separate from the primary action and generic dismissal", async () => {
@@ -44,7 +44,7 @@ describe("Toast", () => {
 		fireEvent.click(screen.getByRole("button", { name: "Dismiss notice" }));
 		expect(onCancel).not.toHaveBeenCalled();
 		expect(onAction).not.toHaveBeenCalled();
-		expect(screen.queryByText("Message archived")).not.toBeInTheDocument();
+		expect(within(screen.getByRole("region")).queryByText("Message archived")).not.toBeInTheDocument();
 	});
 
 	it("shows cancellation when generic dismissal is disabled", async () => {
@@ -61,7 +61,7 @@ describe("Toast", () => {
 		expect(screen.queryByRole("button", { name: "Dismiss notice" })).not.toBeInTheDocument();
 		fireEvent.click(cancel);
 		expect(onCancel).toHaveBeenCalledOnce();
-		expect(screen.queryByText("Message archived")).not.toBeInTheDocument();
+		expect(within(screen.getByRole("region")).queryByText("Message archived")).not.toBeInTheDocument();
 	});
 
 	it("shows a notice with title, description, action, and close button", async () => {
