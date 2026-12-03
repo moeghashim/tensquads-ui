@@ -1,0 +1,27 @@
+[
+  {
+    "case": "local-default",
+    "retries": 0,
+    "timeout": 30000
+  },
+  {
+    "case": "ci-default",
+    "retries": 0,
+    "timeout": 30000
+  },
+  {
+    "case": "local-override",
+    "retries": 0,
+    "timeout": 30000
+  },
+  {
+    "case": "ci-override",
+    "retries": 0,
+    "timeout": 30000
+  },
+  {
+    "case": "ci-blank",
+    "retries": 0,
+    "timeout": 30000
+  }
+]
