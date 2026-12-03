@@ -23,18 +23,26 @@ function stubDesktop(matches: boolean) {
 	Element.prototype.scrollIntoView = () => {};
 	Element.prototype.checkVisibility = () => true;
 	if (!document.querySelector("style[data-team-board-test]")) {
-		document.head.append(
-			Object.assign(document.createElement("style"), {
-				textContent: "[popover] { display: block !important }",
-				"data-team-board-test": "",
-			}),
-		);
+		const style = document.createElement("style");
+		style.textContent = "[popover] { display: block !important }";
+		style.setAttribute("data-team-board-test", "");
+		document.head.append(style);
 	}
 }
 
 afterEach(() => {
 	cleanup();
 	vi.unstubAllGlobals();
+});
+
+test("installs the popover override only once", () => {
+	stubDesktop(true);
+	stubDesktop(false);
+	expect(
+		Array.from(document.head.querySelectorAll("style")).filter(
+			(style) => style.textContent === "[popover] { display: block !important }",
+		),
+	).toHaveLength(1);
 });
 
 test("renders TeamBoard with attribution, presence dots, AgentRuns, and RunWaterfall", () => {
