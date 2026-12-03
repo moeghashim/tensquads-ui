@@ -1,0 +1,7 @@
+mode=full
+specs=[]
+smoke_routes=[]
+openui_components=[]
+shards=[1,2,3,4]
+shard_count=4
+reasons=["Event is workflow_dispatch; running full suite."]

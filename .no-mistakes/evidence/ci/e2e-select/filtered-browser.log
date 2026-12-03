@@ -1,0 +1,282 @@
+[WebServer] (node:45293) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 7 tests using 2 workers
+
+(node:45514) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:45513) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/7] e2e/helpers/locale-theme-smoke.ts:157:4 › locale and theme smoke (1/8) › smoke /chat renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[2/7] e2e/helpers/locale-theme-smoke.ts:97:2 › every parameterized file route has matching smoke URLs
+[3/7] e2e/helpers/locale-theme-smoke.ts:157:4 › locale and theme smoke (1/8) › smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+  1) e2e/helpers/locale-theme-smoke.ts:157:4 › locale and theme smoke (1/8) › smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 233
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    +     "help": "Elements must meet minimum color contrast ratio thresholds",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#212121",
+    +               "contrastRatio": 3.85,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#7c7c7c",
+    +               "fontSize": "10.5pt (14px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 3.85 (foreground color: #7c7c7c, background color: #212121, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"component-list\">",
+    +                 "target": Array [
+    +                   ".ts-card__body > .component-list",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.85 (foreground color: #7c7c7c, background color: #212121, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +         "html": "<div class=\"ts-timeline__title\" data-slot=\"timeline-title\" id=\"ui-sdk-_R_6cr2q_-title-retry\" data-complete=\"\" data-orientation=\"vertical\">Courier API retry</div>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "#ui-sdk-_R_6cr2q_-title-retry",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#212121",
+    +               "contrastRatio": 2.37,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#5b5b5b",
+    +               "fontSize": "9.0pt (12px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.37 (foreground color: #5b5b5b, background color: #212121, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"component-list\">",
+    +                 "target": Array [
+    +                   ".ts-card__body > .component-list",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.37 (foreground color: #5b5b5b, background color: #212121, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +         "html": "<time datetime=\"2026-12-01T09:42:14\" class=\"ts-timeline__time\" data-slot=\"timeline-time\" id=\"ui-sdk-_R_6cr2q_-time-retry\" data-complete=\"\" data-orientation=\"vertical\">09:42:14</time>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "#ui-sdk-_R_6cr2q_-time-retry",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#212121",
+    +               "contrastRatio": 2.37,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#5b5b5b",
+    +               "fontSize": "9.0pt (12px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.37 (foreground color: #5b5b5b, background color: #212121, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"component-list\">",
+    +                 "target": Array [
+    +                   ".ts-card__body > .component-list",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.37 (foreground color: #5b5b5b, background color: #212121, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +         "html": "<div class=\"ts-timeline__description\" data-slot=\"timeline-description\" id=\"ui-sdk-_R_6cr2q_-description-retry\" data-complete=\"\" data-orientation=\"vertical\">Retried after 2 s</div>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "#ui-sdk-_R_6cr2q_-description-retry",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#212121",
+    +               "contrastRatio": 3.85,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#7c7c7c",
+    +               "fontSize": "10.5pt (14px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 3.85 (foreground color: #7c7c7c, background color: #212121, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<section class=\"component-list\" aria-label=\"OpenUI fixture\">",
+    +                 "target": Array [
+    +                   "section[aria-label=\"OpenUI fixture\"]",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.85 (foreground color: #7c7c7c, background color: #212121, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +         "html": "<div class=\"ts-timeline__title\" data-slot=\"timeline-title\" id=\"ui-sdk-_R_2kr2q_-title-waybill\" data-current=\"\" data-orientation=\"vertical\">Generating waybill</div>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "#ui-sdk-_R_2kr2q_-title-waybill",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#212121",
+    +               "contrastRatio": 2.37,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#5b5b5b",
+    +               "fontSize": "9.0pt (12px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.37 (foreground color: #5b5b5b, background color: #212121, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<section class=\"component-list\" aria-label=\"OpenUI fixture\">",
+    +                 "target": Array [
+    +                   "section[aria-label=\"OpenUI fixture\"]",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.37 (foreground color: #5b5b5b, background color: #212121, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +         "html": "<time datetime=\"2026-12-01T09:42:18\" class=\"ts-timeline__time\" data-slot=\"timeline-time\" id=\"ui-sdk-_R_2kr2q_-time-waybill\" data-current=\"\" data-orientation=\"vertical\">09:42:18</time>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "#ui-sdk-_R_2kr2q_-time-waybill",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#212121",
+    +               "contrastRatio": 2.37,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#5b5b5b",
+    +               "fontSize": "9.0pt (12px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.37 (foreground color: #5b5b5b, background color: #212121, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<section class=\"component-list\" aria-label=\"OpenUI fixture\">",
+    +                 "target": Array [
+    +                   "section[aria-label=\"OpenUI fixture\"]",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.37 (foreground color: #5b5b5b, background color: #212121, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +         "html": "<div class=\"ts-timeline__description\" data-slot=\"timeline-description\" id=\"ui-sdk-_R_2kr2q_-description-waybill\" data-current=\"\" data-orientation=\"vertical\">Aramex express label</div>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "#ui-sdk-_R_2kr2q_-description-waybill",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.color",
+    +       "wcag2aa",
+    +       "wcag143",
+    +       "TTv5",
+    +       "TT13.c",
+    +       "EN-301-549",
+    +       "EN-9.1.4.3",
+    +       "ACT",
+    +       "RGAAv4",
+    +       "RGAA-3.2.1",
+    +     ],
+    +   },
+    + ]
+
+      194 | 					expect(
+      195 | 						(await new AxeBuilder({ page }).exclude(".reference-viewer iframe").analyze()).violations,
+    > 196 | 					).toEqual([]);
+          | 					  ^
+      197 | 					await capturePreviewScreenshots(page, testInfo, screenshotSlug(entry.route, state));
+      198 | 					await expectNoHorizontalScroll(page);
+      199 | 					if (state.locale === "ar" && state.theme === "light") {
+        at {run-worktree}/e2e/helpers/locale-theme-smoke.ts:196:8
+
+    Error Context: test-results/locale-theme-smoke-1-local-6b75c-0px-fit-and-D20-screenshots/error-context.md
+
+
+(node:45530) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[4/7] e2e/openui/fixtures.spec.ts:21:2 › every component fixture parses and renders in en
+[5/7] e2e/openui/fixtures.spec.ts:21:2 › every component fixture parses and renders in ar
+[6/7] e2e/openui/fixtures.spec.ts:496:1 › home demo fixture lines parse in both locales
+[7/7] e2e/helpers/locale-theme-smoke.ts:157:4 › locale and theme smoke (1/8) › smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+  1 failed
+    e2e/helpers/locale-theme-smoke.ts:157:4 › locale and theme smoke (1/8) › smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots 
+  6 passed (11.1s)

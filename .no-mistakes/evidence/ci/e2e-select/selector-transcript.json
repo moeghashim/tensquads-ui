@@ -1,0 +1,1323 @@
+[
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"packages/ui/src/react/Timeline/Timeline.openui.ts\"]"
+    ],
+    "plan": {
+      "mode": "selected",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/status-components.spec.ts"
+      ],
+      "smokeRoutes": [
+        "/components/Timeline"
+      ],
+      "openuiComponents": [
+        "Timeline"
+      ],
+      "shards": [
+        1,
+        2,
+        3
+      ],
+      "shardCount": 3,
+      "reasons": [
+        "Component OpenUI definition changed: packages/ui/src/react/Timeline/Timeline.openui.ts -> Timeline"
+      ],
+      "predictedSeconds": 124.21,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"packages/ui/src/react/Timeline/Timeline.fixture.en.txt\"]"
+    ],
+    "plan": {
+      "mode": "selected",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/status-components.spec.ts"
+      ],
+      "smokeRoutes": [
+        "/components/Timeline"
+      ],
+      "openuiComponents": [
+        "Timeline"
+      ],
+      "shards": [
+        1,
+        2,
+        3
+      ],
+      "shardCount": 3,
+      "reasons": [
+        "Component fixture changed: packages/ui/src/react/Timeline/Timeline.fixture.en.txt -> Timeline"
+      ],
+      "predictedSeconds": 124.21,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"packages/ui/src/react/Timeline/Timeline.fixture.ar.txt\"]"
+    ],
+    "plan": {
+      "mode": "selected",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/status-components.spec.ts"
+      ],
+      "smokeRoutes": [
+        "/components/Timeline"
+      ],
+      "openuiComponents": [
+        "Timeline"
+      ],
+      "shards": [
+        1,
+        2,
+        3
+      ],
+      "shardCount": 3,
+      "reasons": [
+        "Component fixture changed: packages/ui/src/react/Timeline/Timeline.fixture.ar.txt -> Timeline"
+      ],
+      "predictedSeconds": 124.21,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"packages/ui/src/react/Button/Button.openui.ts\"]"
+    ],
+    "plan": {
+      "mode": "selected",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/button.spec.ts",
+        "e2e/chat-demo.spec.ts",
+        "e2e/chat-reply.spec.ts",
+        "e2e/command-palette.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/component-motion.spec.ts",
+        "e2e/copy-code.spec.ts",
+        "e2e/design-reference.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/nodes-builder.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/preview.spec.ts",
+        "e2e/templates.spec.ts"
+      ],
+      "smokeRoutes": [
+        "/",
+        "/chat",
+        "/components",
+        "/components/Button",
+        "/components/ChatReply"
+      ],
+      "openuiComponents": [
+        "Button"
+      ],
+      "shards": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shardCount": 4,
+      "reasons": [
+        "Component OpenUI definition changed: packages/ui/src/react/Button/Button.openui.ts -> Button"
+      ],
+      "predictedSeconds": 369.12,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"packages/ui/src/react/Button/Button.fixture.en.txt\"]"
+    ],
+    "plan": {
+      "mode": "selected",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/button.spec.ts",
+        "e2e/chat-demo.spec.ts",
+        "e2e/chat-reply.spec.ts",
+        "e2e/command-palette.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/component-motion.spec.ts",
+        "e2e/copy-code.spec.ts",
+        "e2e/design-reference.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/nodes-builder.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/preview.spec.ts",
+        "e2e/templates.spec.ts"
+      ],
+      "smokeRoutes": [
+        "/",
+        "/chat",
+        "/components",
+        "/components/Button",
+        "/components/ChatReply"
+      ],
+      "openuiComponents": [
+        "Button"
+      ],
+      "shards": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shardCount": 4,
+      "reasons": [
+        "Component fixture changed: packages/ui/src/react/Button/Button.fixture.en.txt -> Button"
+      ],
+      "predictedSeconds": 369.12,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"packages/ui/src/react/Button/Button.fixture.ar.txt\"]"
+    ],
+    "plan": {
+      "mode": "selected",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/button.spec.ts",
+        "e2e/chat-demo.spec.ts",
+        "e2e/chat-reply.spec.ts",
+        "e2e/command-palette.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/component-motion.spec.ts",
+        "e2e/copy-code.spec.ts",
+        "e2e/design-reference.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/nodes-builder.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/preview.spec.ts",
+        "e2e/templates.spec.ts"
+      ],
+      "smokeRoutes": [
+        "/",
+        "/chat",
+        "/components",
+        "/components/Button",
+        "/components/ChatReply"
+      ],
+      "openuiComponents": [
+        "Button"
+      ],
+      "shards": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shardCount": 4,
+      "reasons": [
+        "Component fixture changed: packages/ui/src/react/Button/Button.fixture.ar.txt -> Button"
+      ],
+      "predictedSeconds": 369.12,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"packages/ui/src/react/Form/Form.openui.ts\"]"
+    ],
+    "plan": {
+      "mode": "selected",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/chat-demo.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/component-motion.spec.ts",
+        "e2e/form.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/page-width.spec.ts"
+      ],
+      "smokeRoutes": [
+        "/chat",
+        "/components/Form"
+      ],
+      "openuiComponents": [
+        "Form"
+      ],
+      "shards": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shardCount": 4,
+      "reasons": [
+        "Component OpenUI definition changed: packages/ui/src/react/Form/Form.openui.ts -> Form"
+      ],
+      "predictedSeconds": 174.82,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"templates/team-board/TeamBoard.tsx\"]"
+    ],
+    "plan": {
+      "mode": "selected",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/dashboard-demos.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/templates.spec.ts"
+      ],
+      "smokeRoutes": [
+        "/templates/team-board"
+      ],
+      "openuiComponents": [],
+      "shards": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shardCount": 4,
+      "reasons": [
+        "Template changed: templates/team-board/TeamBoard.tsx -> /templates/team-board"
+      ],
+      "predictedSeconds": 150.5,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"packages/ui/src/react/Input/Input.tsx\"]"
+    ],
+    "plan": {
+      "mode": "selected",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/badge.spec.ts",
+        "e2e/canvas-flow.spec.ts",
+        "e2e/chat-demo.spec.ts",
+        "e2e/chat-set.spec.ts",
+        "e2e/code-and-copy.spec.ts",
+        "e2e/command-palette.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/component-motion.spec.ts",
+        "e2e/dashboard-demos.spec.ts",
+        "e2e/data-table-empty-state.spec.ts",
+        "e2e/design-reference.spec.ts",
+        "e2e/dialog.spec.ts",
+        "e2e/focus-regressions.spec.ts",
+        "e2e/form.spec.ts",
+        "e2e/get-started.spec.ts",
+        "e2e/input-field.spec.ts",
+        "e2e/inspector.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/nodes-builder.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/overlays.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/preview.spec.ts",
+        "e2e/templates.spec.ts"
+      ],
+      "smokeRoutes": [
+        "/",
+        "/chat",
+        "/components",
+        "/components/CopyField",
+        "/components/DataTable",
+        "/components/Dialog",
+        "/components/EmptyState",
+        "/components/Feedback",
+        "/components/Field",
+        "/components/Form",
+        "/components/InlineEdit",
+        "/components/Input",
+        "/components/Inspector",
+        "/components/Popover",
+        "/dashboards/admin",
+        "/get-started",
+        "/nodes",
+        "/nodes/onboarding",
+        "/nodes/orders",
+        "/nodes/support",
+        "/templates/list",
+        "/templates/list-detail",
+        "/templates/settings"
+      ],
+      "openuiComponents": [
+        "CopyField",
+        "Field",
+        "Form",
+        "Input"
+      ],
+      "shards": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shardCount": 4,
+      "reasons": [
+        "Component changed: packages/ui/src/react/Input/Input.tsx -> Input"
+      ],
+      "predictedSeconds": 549.65,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"apps/preview/src/routes/chat.tsx\",\"apps/preview/src/server.ts\"]"
+    ],
+    "plan": {
+      "mode": "full",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/agent-run.spec.ts",
+        "e2e/approval-sizing.spec.ts",
+        "e2e/badge.spec.ts",
+        "e2e/bar-chart-layout.spec.ts",
+        "e2e/bulk-generation.spec.ts",
+        "e2e/button.spec.ts",
+        "e2e/canvas-flow.spec.ts",
+        "e2e/canvas.spec.ts",
+        "e2e/chat-arrow.spec.ts",
+        "e2e/chat-composer.spec.ts",
+        "e2e/chat-demo.spec.ts",
+        "e2e/chat-reply.spec.ts",
+        "e2e/chat-set.spec.ts",
+        "e2e/chat.spec.ts",
+        "e2e/chip.spec.ts",
+        "e2e/choice.spec.ts",
+        "e2e/code-and-copy.spec.ts",
+        "e2e/command-palette.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/component-motion.spec.ts",
+        "e2e/copy-code.spec.ts",
+        "e2e/dashboard-components.spec.ts",
+        "e2e/dashboard-demos.spec.ts",
+        "e2e/data-table-empty-state.spec.ts",
+        "e2e/date-range-picker.spec.ts",
+        "e2e/design-guide.spec.ts",
+        "e2e/design-reference.spec.ts",
+        "e2e/dialog.spec.ts",
+        "e2e/focus-regressions.spec.ts",
+        "e2e/form.spec.ts",
+        "e2e/generation-queue.spec.ts",
+        "e2e/get-started.spec.ts",
+        "e2e/goal-card.spec.ts",
+        "e2e/input-field.spec.ts",
+        "e2e/inspector.spec.ts",
+        "e2e/live-runs.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/locale-theme-smoke-2.spec.ts",
+        "e2e/locale-theme-smoke-3.spec.ts",
+        "e2e/locale-theme-smoke-4.spec.ts",
+        "e2e/locale-theme-smoke-5.spec.ts",
+        "e2e/locale-theme-smoke-6.spec.ts",
+        "e2e/locale-theme-smoke-7.spec.ts",
+        "e2e/locale-theme-smoke-8.spec.ts",
+        "e2e/mascot-motion.spec.ts",
+        "e2e/menu.spec.ts",
+        "e2e/motion-recipes.spec.ts",
+        "e2e/navigation.spec.ts",
+        "e2e/node.spec.ts",
+        "e2e/nodes-builder.spec.ts",
+        "e2e/numbers-and-inputs.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/overlays.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/palette.spec.ts",
+        "e2e/platform-messages.spec.ts",
+        "e2e/preview.spec.ts",
+        "e2e/run-waterfall.spec.ts",
+        "e2e/sidebar.spec.ts",
+        "e2e/squadmate.spec.ts",
+        "e2e/stat-tile-layout.spec.ts",
+        "e2e/status-and-feedback.spec.ts",
+        "e2e/status-components.spec.ts",
+        "e2e/switch-segmented-control.spec.ts",
+        "e2e/task-queue.spec.ts",
+        "e2e/templates.spec.ts",
+        "e2e/text-entry.spec.ts",
+        "e2e/theme-toggle.spec.ts",
+        "e2e/toolbar.spec.ts",
+        "e2e/tooltip.spec.ts",
+        "e2e/workflow-components.spec.ts"
+      ],
+      "smokeRoutes": [],
+      "openuiComponents": [],
+      "shards": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shardCount": 4,
+      "reasons": [
+        "Unmapped preview file: apps/preview/src/server.ts"
+      ],
+      "predictedSeconds": 1286.86,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"apps/preview/src/server.ts\",\"apps/preview/src/routes/chat.tsx\"]"
+    ],
+    "plan": {
+      "mode": "full",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/agent-run.spec.ts",
+        "e2e/approval-sizing.spec.ts",
+        "e2e/badge.spec.ts",
+        "e2e/bar-chart-layout.spec.ts",
+        "e2e/bulk-generation.spec.ts",
+        "e2e/button.spec.ts",
+        "e2e/canvas-flow.spec.ts",
+        "e2e/canvas.spec.ts",
+        "e2e/chat-arrow.spec.ts",
+        "e2e/chat-composer.spec.ts",
+        "e2e/chat-demo.spec.ts",
+        "e2e/chat-reply.spec.ts",
+        "e2e/chat-set.spec.ts",
+        "e2e/chat.spec.ts",
+        "e2e/chip.spec.ts",
+        "e2e/choice.spec.ts",
+        "e2e/code-and-copy.spec.ts",
+        "e2e/command-palette.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/component-motion.spec.ts",
+        "e2e/copy-code.spec.ts",
+        "e2e/dashboard-components.spec.ts",
+        "e2e/dashboard-demos.spec.ts",
+        "e2e/data-table-empty-state.spec.ts",
+        "e2e/date-range-picker.spec.ts",
+        "e2e/design-guide.spec.ts",
+        "e2e/design-reference.spec.ts",
+        "e2e/dialog.spec.ts",
+        "e2e/focus-regressions.spec.ts",
+        "e2e/form.spec.ts",
+        "e2e/generation-queue.spec.ts",
+        "e2e/get-started.spec.ts",
+        "e2e/goal-card.spec.ts",
+        "e2e/input-field.spec.ts",
+        "e2e/inspector.spec.ts",
+        "e2e/live-runs.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/locale-theme-smoke-2.spec.ts",
+        "e2e/locale-theme-smoke-3.spec.ts",
+        "e2e/locale-theme-smoke-4.spec.ts",
+        "e2e/locale-theme-smoke-5.spec.ts",
+        "e2e/locale-theme-smoke-6.spec.ts",
+        "e2e/locale-theme-smoke-7.spec.ts",
+        "e2e/locale-theme-smoke-8.spec.ts",
+        "e2e/mascot-motion.spec.ts",
+        "e2e/menu.spec.ts",
+        "e2e/motion-recipes.spec.ts",
+        "e2e/navigation.spec.ts",
+        "e2e/node.spec.ts",
+        "e2e/nodes-builder.spec.ts",
+        "e2e/numbers-and-inputs.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/overlays.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/palette.spec.ts",
+        "e2e/platform-messages.spec.ts",
+        "e2e/preview.spec.ts",
+        "e2e/run-waterfall.spec.ts",
+        "e2e/sidebar.spec.ts",
+        "e2e/squadmate.spec.ts",
+        "e2e/stat-tile-layout.spec.ts",
+        "e2e/status-and-feedback.spec.ts",
+        "e2e/status-components.spec.ts",
+        "e2e/switch-segmented-control.spec.ts",
+        "e2e/task-queue.spec.ts",
+        "e2e/templates.spec.ts",
+        "e2e/text-entry.spec.ts",
+        "e2e/theme-toggle.spec.ts",
+        "e2e/toolbar.spec.ts",
+        "e2e/tooltip.spec.ts",
+        "e2e/workflow-components.spec.ts"
+      ],
+      "smokeRoutes": [],
+      "openuiComponents": [],
+      "shards": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shardCount": 4,
+      "reasons": [
+        "Unmapped preview file: apps/preview/src/server.ts"
+      ],
+      "predictedSeconds": 1286.86,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"packages/ui/src/react/Button/Button.tsx\"]"
+    ],
+    "plan": {
+      "mode": "full",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/agent-run.spec.ts",
+        "e2e/approval-sizing.spec.ts",
+        "e2e/badge.spec.ts",
+        "e2e/bar-chart-layout.spec.ts",
+        "e2e/bulk-generation.spec.ts",
+        "e2e/button.spec.ts",
+        "e2e/canvas-flow.spec.ts",
+        "e2e/canvas.spec.ts",
+        "e2e/chat-arrow.spec.ts",
+        "e2e/chat-composer.spec.ts",
+        "e2e/chat-demo.spec.ts",
+        "e2e/chat-reply.spec.ts",
+        "e2e/chat-set.spec.ts",
+        "e2e/chat.spec.ts",
+        "e2e/chip.spec.ts",
+        "e2e/choice.spec.ts",
+        "e2e/code-and-copy.spec.ts",
+        "e2e/command-palette.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/component-motion.spec.ts",
+        "e2e/copy-code.spec.ts",
+        "e2e/dashboard-components.spec.ts",
+        "e2e/dashboard-demos.spec.ts",
+        "e2e/data-table-empty-state.spec.ts",
+        "e2e/date-range-picker.spec.ts",
+        "e2e/design-guide.spec.ts",
+        "e2e/design-reference.spec.ts",
+        "e2e/dialog.spec.ts",
+        "e2e/focus-regressions.spec.ts",
+        "e2e/form.spec.ts",
+        "e2e/generation-queue.spec.ts",
+        "e2e/get-started.spec.ts",
+        "e2e/goal-card.spec.ts",
+        "e2e/input-field.spec.ts",
+        "e2e/inspector.spec.ts",
+        "e2e/live-runs.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/locale-theme-smoke-2.spec.ts",
+        "e2e/locale-theme-smoke-3.spec.ts",
+        "e2e/locale-theme-smoke-4.spec.ts",
+        "e2e/locale-theme-smoke-5.spec.ts",
+        "e2e/locale-theme-smoke-6.spec.ts",
+        "e2e/locale-theme-smoke-7.spec.ts",
+        "e2e/locale-theme-smoke-8.spec.ts",
+        "e2e/mascot-motion.spec.ts",
+        "e2e/menu.spec.ts",
+        "e2e/motion-recipes.spec.ts",
+        "e2e/navigation.spec.ts",
+        "e2e/node.spec.ts",
+        "e2e/nodes-builder.spec.ts",
+        "e2e/numbers-and-inputs.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/overlays.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/palette.spec.ts",
+        "e2e/platform-messages.spec.ts",
+        "e2e/preview.spec.ts",
+        "e2e/run-waterfall.spec.ts",
+        "e2e/sidebar.spec.ts",
+        "e2e/squadmate.spec.ts",
+        "e2e/stat-tile-layout.spec.ts",
+        "e2e/status-and-feedback.spec.ts",
+        "e2e/status-components.spec.ts",
+        "e2e/switch-segmented-control.spec.ts",
+        "e2e/task-queue.spec.ts",
+        "e2e/templates.spec.ts",
+        "e2e/text-entry.spec.ts",
+        "e2e/theme-toggle.spec.ts",
+        "e2e/toolbar.spec.ts",
+        "e2e/tooltip.spec.ts",
+        "e2e/workflow-components.spec.ts"
+      ],
+      "smokeRoutes": [],
+      "openuiComponents": [],
+      "shards": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shardCount": 4,
+      "reasons": [
+        "packages/ui/src/react/Button/Button.tsx is imported by shared core file apps/preview/src/components/site-shell.tsx"
+      ],
+      "predictedSeconds": 1286.86,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"pnpm-lock.yaml\"]"
+    ],
+    "plan": {
+      "mode": "full",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/agent-run.spec.ts",
+        "e2e/approval-sizing.spec.ts",
+        "e2e/badge.spec.ts",
+        "e2e/bar-chart-layout.spec.ts",
+        "e2e/bulk-generation.spec.ts",
+        "e2e/button.spec.ts",
+        "e2e/canvas-flow.spec.ts",
+        "e2e/canvas.spec.ts",
+        "e2e/chat-arrow.spec.ts",
+        "e2e/chat-composer.spec.ts",
+        "e2e/chat-demo.spec.ts",
+        "e2e/chat-reply.spec.ts",
+        "e2e/chat-set.spec.ts",
+        "e2e/chat.spec.ts",
+        "e2e/chip.spec.ts",
+        "e2e/choice.spec.ts",
+        "e2e/code-and-copy.spec.ts",
+        "e2e/command-palette.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/component-motion.spec.ts",
+        "e2e/copy-code.spec.ts",
+        "e2e/dashboard-components.spec.ts",
+        "e2e/dashboard-demos.spec.ts",
+        "e2e/data-table-empty-state.spec.ts",
+        "e2e/date-range-picker.spec.ts",
+        "e2e/design-guide.spec.ts",
+        "e2e/design-reference.spec.ts",
+        "e2e/dialog.spec.ts",
+        "e2e/focus-regressions.spec.ts",
+        "e2e/form.spec.ts",
+        "e2e/generation-queue.spec.ts",
+        "e2e/get-started.spec.ts",
+        "e2e/goal-card.spec.ts",
+        "e2e/input-field.spec.ts",
+        "e2e/inspector.spec.ts",
+        "e2e/live-runs.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/locale-theme-smoke-2.spec.ts",
+        "e2e/locale-theme-smoke-3.spec.ts",
+        "e2e/locale-theme-smoke-4.spec.ts",
+        "e2e/locale-theme-smoke-5.spec.ts",
+        "e2e/locale-theme-smoke-6.spec.ts",
+        "e2e/locale-theme-smoke-7.spec.ts",
+        "e2e/locale-theme-smoke-8.spec.ts",
+        "e2e/mascot-motion.spec.ts",
+        "e2e/menu.spec.ts",
+        "e2e/motion-recipes.spec.ts",
+        "e2e/navigation.spec.ts",
+        "e2e/node.spec.ts",
+        "e2e/nodes-builder.spec.ts",
+        "e2e/numbers-and-inputs.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/overlays.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/palette.spec.ts",
+        "e2e/platform-messages.spec.ts",
+        "e2e/preview.spec.ts",
+        "e2e/run-waterfall.spec.ts",
+        "e2e/sidebar.spec.ts",
+        "e2e/squadmate.spec.ts",
+        "e2e/stat-tile-layout.spec.ts",
+        "e2e/status-and-feedback.spec.ts",
+        "e2e/status-components.spec.ts",
+        "e2e/switch-segmented-control.spec.ts",
+        "e2e/task-queue.spec.ts",
+        "e2e/templates.spec.ts",
+        "e2e/text-entry.spec.ts",
+        "e2e/theme-toggle.spec.ts",
+        "e2e/toolbar.spec.ts",
+        "e2e/tooltip.spec.ts",
+        "e2e/workflow-components.spec.ts"
+      ],
+      "smokeRoutes": [],
+      "openuiComponents": [],
+      "shards": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shardCount": 4,
+      "reasons": [
+        "Shared core file changed: pnpm-lock.yaml"
+      ],
+      "predictedSeconds": 1286.86,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"not-a-known-file.ts\"]"
+    ],
+    "plan": {
+      "mode": "full",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/agent-run.spec.ts",
+        "e2e/approval-sizing.spec.ts",
+        "e2e/badge.spec.ts",
+        "e2e/bar-chart-layout.spec.ts",
+        "e2e/bulk-generation.spec.ts",
+        "e2e/button.spec.ts",
+        "e2e/canvas-flow.spec.ts",
+        "e2e/canvas.spec.ts",
+        "e2e/chat-arrow.spec.ts",
+        "e2e/chat-composer.spec.ts",
+        "e2e/chat-demo.spec.ts",
+        "e2e/chat-reply.spec.ts",
+        "e2e/chat-set.spec.ts",
+        "e2e/chat.spec.ts",
+        "e2e/chip.spec.ts",
+        "e2e/choice.spec.ts",
+        "e2e/code-and-copy.spec.ts",
+        "e2e/command-palette.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/component-motion.spec.ts",
+        "e2e/copy-code.spec.ts",
+        "e2e/dashboard-components.spec.ts",
+        "e2e/dashboard-demos.spec.ts",
+        "e2e/data-table-empty-state.spec.ts",
+        "e2e/date-range-picker.spec.ts",
+        "e2e/design-guide.spec.ts",
+        "e2e/design-reference.spec.ts",
+        "e2e/dialog.spec.ts",
+        "e2e/focus-regressions.spec.ts",
+        "e2e/form.spec.ts",
+        "e2e/generation-queue.spec.ts",
+        "e2e/get-started.spec.ts",
+        "e2e/goal-card.spec.ts",
+        "e2e/input-field.spec.ts",
+        "e2e/inspector.spec.ts",
+        "e2e/live-runs.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/locale-theme-smoke-2.spec.ts",
+        "e2e/locale-theme-smoke-3.spec.ts",
+        "e2e/locale-theme-smoke-4.spec.ts",
+        "e2e/locale-theme-smoke-5.spec.ts",
+        "e2e/locale-theme-smoke-6.spec.ts",
+        "e2e/locale-theme-smoke-7.spec.ts",
+        "e2e/locale-theme-smoke-8.spec.ts",
+        "e2e/mascot-motion.spec.ts",
+        "e2e/menu.spec.ts",
+        "e2e/motion-recipes.spec.ts",
+        "e2e/navigation.spec.ts",
+        "e2e/node.spec.ts",
+        "e2e/nodes-builder.spec.ts",
+        "e2e/numbers-and-inputs.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/overlays.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/palette.spec.ts",
+        "e2e/platform-messages.spec.ts",
+        "e2e/preview.spec.ts",
+        "e2e/run-waterfall.spec.ts",
+        "e2e/sidebar.spec.ts",
+        "e2e/squadmate.spec.ts",
+        "e2e/stat-tile-layout.spec.ts",
+        "e2e/status-and-feedback.spec.ts",
+        "e2e/status-components.spec.ts",
+        "e2e/switch-segmented-control.spec.ts",
+        "e2e/task-queue.spec.ts",
+        "e2e/templates.spec.ts",
+        "e2e/text-entry.spec.ts",
+        "e2e/theme-toggle.spec.ts",
+        "e2e/toolbar.spec.ts",
+        "e2e/tooltip.spec.ts",
+        "e2e/workflow-components.spec.ts"
+      ],
+      "smokeRoutes": [],
+      "openuiComponents": [],
+      "shards": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shardCount": 4,
+      "reasons": [
+        "Unmapped file: not-a-known-file.ts"
+      ],
+      "predictedSeconds": 1286.86,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"README.md\"]",
+      "--event",
+      "push"
+    ],
+    "plan": {
+      "mode": "full",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/agent-run.spec.ts",
+        "e2e/approval-sizing.spec.ts",
+        "e2e/badge.spec.ts",
+        "e2e/bar-chart-layout.spec.ts",
+        "e2e/bulk-generation.spec.ts",
+        "e2e/button.spec.ts",
+        "e2e/canvas-flow.spec.ts",
+        "e2e/canvas.spec.ts",
+        "e2e/chat-arrow.spec.ts",
+        "e2e/chat-composer.spec.ts",
+        "e2e/chat-demo.spec.ts",
+        "e2e/chat-reply.spec.ts",
+        "e2e/chat-set.spec.ts",
+        "e2e/chat.spec.ts",
+        "e2e/chip.spec.ts",
+        "e2e/choice.spec.ts",
+        "e2e/code-and-copy.spec.ts",
+        "e2e/command-palette.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/component-motion.spec.ts",
+        "e2e/copy-code.spec.ts",
+        "e2e/dashboard-components.spec.ts",
+        "e2e/dashboard-demos.spec.ts",
+        "e2e/data-table-empty-state.spec.ts",
+        "e2e/date-range-picker.spec.ts",
+        "e2e/design-guide.spec.ts",
+        "e2e/design-reference.spec.ts",
+        "e2e/dialog.spec.ts",
+        "e2e/focus-regressions.spec.ts",
+        "e2e/form.spec.ts",
+        "e2e/generation-queue.spec.ts",
+        "e2e/get-started.spec.ts",
+        "e2e/goal-card.spec.ts",
+        "e2e/input-field.spec.ts",
+        "e2e/inspector.spec.ts",
+        "e2e/live-runs.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/locale-theme-smoke-2.spec.ts",
+        "e2e/locale-theme-smoke-3.spec.ts",
+        "e2e/locale-theme-smoke-4.spec.ts",
+        "e2e/locale-theme-smoke-5.spec.ts",
+        "e2e/locale-theme-smoke-6.spec.ts",
+        "e2e/locale-theme-smoke-7.spec.ts",
+        "e2e/locale-theme-smoke-8.spec.ts",
+        "e2e/mascot-motion.spec.ts",
+        "e2e/menu.spec.ts",
+        "e2e/motion-recipes.spec.ts",
+        "e2e/navigation.spec.ts",
+        "e2e/node.spec.ts",
+        "e2e/nodes-builder.spec.ts",
+        "e2e/numbers-and-inputs.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/overlays.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/palette.spec.ts",
+        "e2e/platform-messages.spec.ts",
+        "e2e/preview.spec.ts",
+        "e2e/run-waterfall.spec.ts",
+        "e2e/sidebar.spec.ts",
+        "e2e/squadmate.spec.ts",
+        "e2e/stat-tile-layout.spec.ts",
+        "e2e/status-and-feedback.spec.ts",
+        "e2e/status-components.spec.ts",
+        "e2e/switch-segmented-control.spec.ts",
+        "e2e/task-queue.spec.ts",
+        "e2e/templates.spec.ts",
+        "e2e/text-entry.spec.ts",
+        "e2e/theme-toggle.spec.ts",
+        "e2e/toolbar.spec.ts",
+        "e2e/tooltip.spec.ts",
+        "e2e/workflow-components.spec.ts"
+      ],
+      "smokeRoutes": [],
+      "openuiComponents": [],
+      "shards": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shardCount": 4,
+      "reasons": [
+        "Event is push; running full suite."
+      ],
+      "predictedSeconds": 1286.86,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"README.md\"]",
+      "--event",
+      "workflow_dispatch"
+    ],
+    "plan": {
+      "mode": "full",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/agent-run.spec.ts",
+        "e2e/approval-sizing.spec.ts",
+        "e2e/badge.spec.ts",
+        "e2e/bar-chart-layout.spec.ts",
+        "e2e/bulk-generation.spec.ts",
+        "e2e/button.spec.ts",
+        "e2e/canvas-flow.spec.ts",
+        "e2e/canvas.spec.ts",
+        "e2e/chat-arrow.spec.ts",
+        "e2e/chat-composer.spec.ts",
+        "e2e/chat-demo.spec.ts",
+        "e2e/chat-reply.spec.ts",
+        "e2e/chat-set.spec.ts",
+        "e2e/chat.spec.ts",
+        "e2e/chip.spec.ts",
+        "e2e/choice.spec.ts",
+        "e2e/code-and-copy.spec.ts",
+        "e2e/command-palette.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/component-motion.spec.ts",
+        "e2e/copy-code.spec.ts",
+        "e2e/dashboard-components.spec.ts",
+        "e2e/dashboard-demos.spec.ts",
+        "e2e/data-table-empty-state.spec.ts",
+        "e2e/date-range-picker.spec.ts",
+        "e2e/design-guide.spec.ts",
+        "e2e/design-reference.spec.ts",
+        "e2e/dialog.spec.ts",
+        "e2e/focus-regressions.spec.ts",
+        "e2e/form.spec.ts",
+        "e2e/generation-queue.spec.ts",
+        "e2e/get-started.spec.ts",
+        "e2e/goal-card.spec.ts",
+        "e2e/input-field.spec.ts",
+        "e2e/inspector.spec.ts",
+        "e2e/live-runs.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/locale-theme-smoke-2.spec.ts",
+        "e2e/locale-theme-smoke-3.spec.ts",
+        "e2e/locale-theme-smoke-4.spec.ts",
+        "e2e/locale-theme-smoke-5.spec.ts",
+        "e2e/locale-theme-smoke-6.spec.ts",
+        "e2e/locale-theme-smoke-7.spec.ts",
+        "e2e/locale-theme-smoke-8.spec.ts",
+        "e2e/mascot-motion.spec.ts",
+        "e2e/menu.spec.ts",
+        "e2e/motion-recipes.spec.ts",
+        "e2e/navigation.spec.ts",
+        "e2e/node.spec.ts",
+        "e2e/nodes-builder.spec.ts",
+        "e2e/numbers-and-inputs.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/overlays.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/palette.spec.ts",
+        "e2e/platform-messages.spec.ts",
+        "e2e/preview.spec.ts",
+        "e2e/run-waterfall.spec.ts",
+        "e2e/sidebar.spec.ts",
+        "e2e/squadmate.spec.ts",
+        "e2e/stat-tile-layout.spec.ts",
+        "e2e/status-and-feedback.spec.ts",
+        "e2e/status-components.spec.ts",
+        "e2e/switch-segmented-control.spec.ts",
+        "e2e/task-queue.spec.ts",
+        "e2e/templates.spec.ts",
+        "e2e/text-entry.spec.ts",
+        "e2e/theme-toggle.spec.ts",
+        "e2e/toolbar.spec.ts",
+        "e2e/tooltip.spec.ts",
+        "e2e/workflow-components.spec.ts"
+      ],
+      "smokeRoutes": [],
+      "openuiComponents": [],
+      "shards": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shardCount": 4,
+      "reasons": [
+        "Event is workflow_dispatch; running full suite."
+      ],
+      "predictedSeconds": 1286.86,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"README.md\",\"scripts/e2e-select.test.ts\"]"
+    ],
+    "plan": {
+      "mode": "none",
+      "specs": [],
+      "smokeRoutes": [],
+      "openuiComponents": [],
+      "shards": [],
+      "shardCount": 0,
+      "reasons": [
+        "Only non-e2e files changed (2 files)."
+      ],
+      "predictedSeconds": 0,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"e2e/button.spec.ts\"]"
+    ],
+    "plan": {
+      "mode": "selected",
+      "specs": [
+        "e2e/button.spec.ts"
+      ],
+      "smokeRoutes": [],
+      "openuiComponents": [],
+      "shards": [
+        1
+      ],
+      "shardCount": 1,
+      "reasons": [
+        "Changed spec file: e2e/button.spec.ts"
+      ],
+      "predictedSeconds": 1.95,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--shard",
+      "1/1",
+      "--files-json",
+      "[\"e2e/button.spec.ts\"]"
+    ],
+    "output": "e2e/button.spec.ts\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--files-json",
+      "[\"e2e/canvas-flow.spec.ts\",\"e2e/preview.spec.ts\"]"
+    ],
+    "plan": {
+      "mode": "selected",
+      "specs": [
+        "e2e/canvas-flow.spec.ts",
+        "e2e/preview.spec.ts"
+      ],
+      "smokeRoutes": [],
+      "openuiComponents": [],
+      "shards": [
+        1,
+        2
+      ],
+      "shardCount": 2,
+      "reasons": [
+        "Changed spec file: e2e/canvas-flow.spec.ts",
+        "Changed spec file: e2e/preview.spec.ts"
+      ],
+      "predictedSeconds": 96.55,
+      "totalSeconds": 1286.86
+    }
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--shard",
+      "1/2",
+      "--files-json",
+      "[\"e2e/canvas-flow.spec.ts\",\"e2e/preview.spec.ts\"]"
+    ],
+    "output": "e2e/preview.spec.ts\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--shard",
+      "2/2",
+      "--files-json",
+      "[\"e2e/canvas-flow.spec.ts\",\"e2e/preview.spec.ts\"]"
+    ],
+    "output": "e2e/canvas-flow.spec.ts\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-select.mjs",
+      "--event",
+      "pull_request",
+      "--base",
+      "d43672608ce7c9137f477ff925e70a20f4a47098"
+    ],
+    "plan": {
+      "mode": "full",
+      "specs": [
+        "e2e/agent-docs.spec.ts",
+        "e2e/agent-run.spec.ts",
+        "e2e/approval-sizing.spec.ts",
+        "e2e/badge.spec.ts",
+        "e2e/bar-chart-layout.spec.ts",
+        "e2e/bulk-generation.spec.ts",
+        "e2e/button.spec.ts",
+        "e2e/canvas-flow.spec.ts",
+        "e2e/canvas.spec.ts",
+        "e2e/chat-arrow.spec.ts",
+        "e2e/chat-composer.spec.ts",
+        "e2e/chat-demo.spec.ts",
+        "e2e/chat-reply.spec.ts",
+        "e2e/chat-set.spec.ts",
+        "e2e/chat.spec.ts",
+        "e2e/chip.spec.ts",
+        "e2e/choice.spec.ts",
+        "e2e/code-and-copy.spec.ts",
+        "e2e/command-palette.spec.ts",
+        "e2e/component-docs.spec.ts",
+        "e2e/component-motion.spec.ts",
+        "e2e/copy-code.spec.ts",
+        "e2e/dashboard-components.spec.ts",
+        "e2e/dashboard-demos.spec.ts",
+        "e2e/data-table-empty-state.spec.ts",
+        "e2e/date-range-picker.spec.ts",
+        "e2e/design-guide.spec.ts",
+        "e2e/design-reference.spec.ts",
+        "e2e/dialog.spec.ts",
+        "e2e/focus-regressions.spec.ts",
+        "e2e/form.spec.ts",
+        "e2e/generation-queue.spec.ts",
+        "e2e/get-started.spec.ts",
+        "e2e/goal-card.spec.ts",
+        "e2e/input-field.spec.ts",
+        "e2e/inspector.spec.ts",
+        "e2e/live-runs.spec.ts",
+        "e2e/locale-theme-smoke-1.spec.ts",
+        "e2e/locale-theme-smoke-2.spec.ts",
+        "e2e/locale-theme-smoke-3.spec.ts",
+        "e2e/locale-theme-smoke-4.spec.ts",
+        "e2e/locale-theme-smoke-5.spec.ts",
+        "e2e/locale-theme-smoke-6.spec.ts",
+        "e2e/locale-theme-smoke-7.spec.ts",
+        "e2e/locale-theme-smoke-8.spec.ts",
+        "e2e/mascot-motion.spec.ts",
+        "e2e/menu.spec.ts",
+        "e2e/motion-recipes.spec.ts",
+        "e2e/navigation.spec.ts",
+        "e2e/node.spec.ts",
+        "e2e/nodes-builder.spec.ts",
+        "e2e/numbers-and-inputs.spec.ts",
+        "e2e/openui/fixtures.spec.ts",
+        "e2e/overlays.spec.ts",
+        "e2e/page-width.spec.ts",
+        "e2e/palette.spec.ts",
+        "e2e/platform-messages.spec.ts",
+        "e2e/preview.spec.ts",
+        "e2e/run-waterfall.spec.ts",
+        "e2e/sidebar.spec.ts",
+        "e2e/squadmate.spec.ts",
+        "e2e/stat-tile-layout.spec.ts",
+        "e2e/status-and-feedback.spec.ts",
+        "e2e/status-components.spec.ts",
+        "e2e/switch-segmented-control.spec.ts",
+        "e2e/task-queue.spec.ts",
+        "e2e/templates.spec.ts",
+        "e2e/text-entry.spec.ts",
+        "e2e/theme-toggle.spec.ts",
+        "e2e/toolbar.spec.ts",
+        "e2e/tooltip.spec.ts",
+        "e2e/workflow-components.spec.ts"
+      ],
+      "smokeRoutes": [],
+      "openuiComponents": [],
+      "shards": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shardCount": 4,
+      "reasons": [
+        "Shared core file changed: .github/workflows/ci.yml",
+        "Shared core file changed: e2e/helpers/locale-theme-smoke.ts",
+        "Shared core file changed: scripts/e2e-select.mjs",
+        "Shared core file changed: scripts/e2e-shards.mjs"
+      ],
+      "predictedSeconds": 1286.86,
+      "totalSeconds": 1286.86
+    }
+  }
+]

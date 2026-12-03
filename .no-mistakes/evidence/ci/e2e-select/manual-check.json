@@ -1,0 +1,16 @@
+{
+  "surface": "production-built preview on http://127.0.0.1:5193",
+  "initial_browser_exit": 1,
+  "initial_failure": "Timeline dark theme color-contrast: 3.85 and 2.37 against expected 4.5; see filtered-browser.log",
+  "timeline_only_retry_exit": 0,
+  "separate_dark_audit": {
+    "hydration": "waited for data-hydrated=true",
+    "fonts": "awaited document.fonts.ready",
+    "animations": "screenshot with animations disabled before Axe",
+    "violations": []
+  },
+  "classification": "Timing-dependent smoke failure; stable dark audit and unchanged-spec retry pass. No source repair applied.",
+  "targeted_vitest_exit": 0,
+  "production_preview_build_exit": 0,
+  "workflow_plan_shell_exit": 0
+}

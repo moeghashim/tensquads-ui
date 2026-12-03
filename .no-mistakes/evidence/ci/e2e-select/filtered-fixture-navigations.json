@@ -1,0 +1,22 @@
+[
+  {
+    "trace": "~/.no-mistakes/evidence/01M8XW5APMRNBTT4AET60XYCK7/fixture-traces/openui-fixtures-every-comp-15ec3-re-parses-and-renders-in-en/trace.zip",
+    "navigations": [
+      "/components/Button?locale=en&dir=ltr&theme=light",
+      "/components/Form?locale=en&dir=ltr&theme=light",
+      "/components/Timeline?locale=en&dir=ltr&theme=light"
+    ]
+  },
+  {
+    "trace": "~/.no-mistakes/evidence/01M8XW5APMRNBTT4AET60XYCK7/fixture-traces/openui-fixtures-every-comp-5eeb6-re-parses-and-renders-in-ar/trace.zip",
+    "navigations": [
+      "/components/Button?locale=ar&dir=rtl&theme=light",
+      "/components/Form?locale=ar&dir=rtl&theme=light",
+      "/components/Timeline?locale=ar&dir=rtl&theme=light"
+    ]
+  },
+  {
+    "trace": "~/.no-mistakes/evidence/01M8XW5APMRNBTT4AET60XYCK7/fixture-traces/openui-fixtures-home-demo--ca2b6-lines-parse-in-both-locales/trace.zip",
+    "navigations": []
+  }
+]
