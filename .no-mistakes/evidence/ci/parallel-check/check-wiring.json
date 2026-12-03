@@ -1,0 +1,25 @@
+{
+  "method": "Parsed package script command lists and YAML semantic models, compared with base commit. No checks executed or mocked.",
+  "root_check_leaves_preserved": [
+    "biome check .",
+    "typecheck",
+    "design:check",
+    "tokens:check",
+    "icons:check",
+    "docs:check",
+    "check:css-tokens",
+    "check:ui-sdk-usage",
+    "test",
+    "check:pack"
+  ],
+  "preview_check_leaves_preserved": [
+    "tsc --noEmit -p tsconfig.json",
+    "vitest run --config vitest.config.ts"
+  ],
+  "check_all_children": [
+    "check",
+    "check:preview"
+  ],
+  "ci_only_semantic_change": "Replace adjacent check and check:preview steps with check:all",
+  "protected_paths_changed": false
+}
