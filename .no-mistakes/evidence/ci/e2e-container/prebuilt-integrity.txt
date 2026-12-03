@@ -1,0 +1,1 @@
+PREVIEW_PREBUILT=1 served the real preview and passed the Button keyboard interaction test. All 558 compiled files retained their timestamps and sizes. Only Wrangler runtime-state files changed; no compiled output was rebuilt.

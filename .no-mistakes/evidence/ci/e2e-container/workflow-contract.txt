@@ -1,0 +1,1 @@
+Semantic workflow contract verified: official image matches package pin 1.64.1; Node 26.13.1; four shards, timeout, uploads and non-e2e workflow unchanged; pnpm cache path matches store env; no browser install step. This is configuration validation, not a live GitHub Actions run.

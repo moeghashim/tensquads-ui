@@ -1,0 +1,2 @@
+docker info --format {{.OSType}}
+No daemon response within 10 seconds; probe terminated. No container was launched.

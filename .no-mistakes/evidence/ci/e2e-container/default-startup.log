@@ -1,0 +1,1018 @@
+
+> @tensquads/ui@0.1.0 e2e {run-worktree}
+> playwright test e2e/button.spec.ts --grep 'Button previews' --config .test-tools/startup.config.ts
+
+2026-12-03T07:08:37.130Z pw:webserver HTTP GET: http://127.0.0.1:5197/
+2026-12-03T07:08:37.138Z pw:webserver Error while checking if http://127.0.0.1:5197/ is available: connect ECONNREFUSED 127.0.0.1:5197
+2026-12-03T07:08:37.138Z pw:webserver Starting WebServer process pnpm run build:preview && pnpm --filter @tensquads/preview run preview...
+2026-12-03T07:08:37.139Z pw:webserver Process started
+2026-12-03T07:08:37.139Z pw:webserver Waiting for availability...
+2026-12-03T07:08:37.139Z pw:webserver HTTP GET: http://127.0.0.1:5197/
+2026-12-03T07:08:37.140Z pw:webserver Error while checking if http://127.0.0.1:5197/ is available: connect ECONNREFUSED 127.0.0.1:5197
+2026-12-03T07:08:37.140Z pw:webserver Waiting 100ms
+2026-12-03T07:08:37.244Z pw:webserver HTTP GET: http://127.0.0.1:5197/
+2026-12-03T07:08:37.245Z pw:webserver Error while checking if http://127.0.0.1:5197/ is available: connect ECONNREFUSED 127.0.0.1:5197
+2026-12-03T07:08:37.245Z pw:webserver Waiting 250ms
+[WebServer] (node:77477) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] 
+[WebServer] > @tensquads/ui@0.1.0 build:preview {run-worktree}
+[WebServer] > pnpm --filter @tensquads/preview run build
+[WebServer] 
+
+2026-12-03T07:08:37.497Z pw:webserver HTTP GET: http://127.0.0.1:5197/
+2026-12-03T07:08:37.498Z pw:webserver Error while checking if http://127.0.0.1:5197/ is available: connect ECONNREFUSED 127.0.0.1:5197
+2026-12-03T07:08:37.498Z pw:webserver Waiting 500ms
+[WebServer] (node:77499) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] 
+[WebServer] > @tensquads/preview@ build {run-worktree}/apps/preview
+[WebServer] > vite build
+[WebServer] 
+
+[WebServer] (node:77524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+2026-12-03T07:08:37.998Z pw:webserver HTTP GET: http://127.0.0.1:5197/
+2026-12-03T07:08:37.999Z pw:webserver Error while checking if http://127.0.0.1:5197/ is available: connect ECONNREFUSED 127.0.0.1:5197
+2026-12-03T07:08:37.999Z pw:webserver Waiting 1000ms
+2026-12-03T07:08:39.001Z pw:webserver HTTP GET: http://127.0.0.1:5197/
+2026-12-03T07:08:39.002Z pw:webserver Error while checking if http://127.0.0.1:5197/ is available: connect ECONNREFUSED 127.0.0.1:5197
+2026-12-03T07:08:39.002Z pw:webserver Waiting 1000ms
+[WebServer] vite v8.0.0 building client environment for production...
+
+[WebServer] transforming...
+
+2026-12-03T07:08:40.004Z pw:webserver HTTP GET: http://127.0.0.1:5197/
+2026-12-03T07:08:40.005Z pw:webserver Error while checking if http://127.0.0.1:5197/ is available: connect ECONNREFUSED 127.0.0.1:5197
+2026-12-03T07:08:40.005Z pw:webserver Waiting 1000ms
+[WebServer] ✓ 1353 modules transformed.
+
+2026-12-03T07:08:41.007Z pw:webserver HTTP GET: http://127.0.0.1:5197/
+2026-12-03T07:08:41.007Z pw:webserver Error while checking if http://127.0.0.1:5197/ is available: connect ECONNREFUSED 127.0.0.1:5197
+2026-12-03T07:08:41.007Z pw:webserver Waiting 1000ms
+[WebServer] rendering chunks...
+
+[WebServer] computing gzip size...
+
+[WebServer] dist/client/.assetsignore                                         0.02 kB
+[WebServer] dist/client/design/screens/Agents.dc.html                         0.46 kB │ gzip:   0.32 kB
+[WebServer] dist/client/design/screens/Accounts.dc.html                       0.47 kB │ gzip:   0.32 kB
+[WebServer] dist/client/design/screens/Traffic.dc.html                        0.47 kB │ gzip:   0.33 kB
+[WebServer] dist/client/design/screens/AgentImages.dc.html                    0.47 kB │ gzip:   0.33 kB
+[WebServer] dist/client/design/screens/Rules.dc.html                          0.47 kB │ gzip:   0.33 kB
+[WebServer] dist/client/design/screens/Chat.dc.html                           0.48 kB │ gzip:   0.33 kB
+[WebServer] dist/client/design/screens/AgentDetail.dc.html                    0.50 kB │ gzip:   0.33 kB
+[WebServer] dist/client/design/logo/favicon.svg                               0.63 kB │ gzip:   0.36 kB
+[WebServer] dist/client/design/logo/logo-dark.svg                             0.67 kB │ gzip:   0.39 kB
+[WebServer] dist/client/design/logo/logo.svg                                  0.67 kB │ gzip:   0.39 kB
+[WebServer] dist/client/design/logo/favicon-32.png                            1.02 kB
+[WebServer] dist/client/design/screens/MANIFEST.json                          1.49 kB │ gzip:   0.89 kB
+[WebServer] dist/client/design/screens/canvas.json                            1.87 kB │ gzip:   0.60 kB
+[WebServer] dist/client/assets/apple-touch-icon-D_IcXCV8.png                  5.22 kB
+[WebServer] dist/client/design/logo/apple-touch-icon.png                      5.22 kB
+[WebServer] dist/client/assets/wordmark-BvhlJkVK.svg                          6.16 kB │ gzip:   2.70 kB
+[WebServer] dist/client/assets/wordmark-dark-CGSOhXhc.svg                     6.16 kB │ gzip:   2.70 kB
+[WebServer] dist/client/design/logo/wordmark-dark.svg                         6.16 kB │ gzip:   2.70 kB
+[WebServer] dist/client/design/logo/wordmark.svg                              6.16 kB │ gzip:   2.70 kB
+[WebServer] dist/client/design/screens/support.js                             7.14 kB
+[WebServer] dist/client/design/mascots/avatars/machu-dropped.svg              9.31 kB │ gzip:   1.77 kB
+[WebServer] dist/client/design/mascots/avatars/machu-blocked.svg              9.36 kB │ gzip:   1.73 kB
+[WebServer] dist/client/design/mascots/avatars/rio-dropped.svg                9.38 kB │ gzip:   1.77 kB
+[WebServer] dist/client/assets/machu-dropped-BQpf70de.svg                     9.41 kB │ gzip:   1.80 kB
+[WebServer] dist/client/design/mascots/avatars/rio-blocked.svg                9.42 kB │ gzip:   1.74 kB
+[WebServer] dist/client/design/mascots/avatars/machu-done.svg                 9.43 kB │ gzip:   1.79 kB
+[WebServer] dist/client/design/mascots/avatars/machu-checking.svg             9.44 kB │ gzip:   1.82 kB
+[WebServer] dist/client/assets/machu-blocked-SfNcMmLS.svg                     9.46 kB │ gzip:   1.77 kB
+[WebServer] dist/client/assets/rio-dropped-RJrZcaT4.svg                       9.47 kB │ gzip:   1.81 kB
+[WebServer] dist/client/design/mascots/avatars/giza-dropped.svg               9.49 kB │ gzip:   1.81 kB
+[WebServer] dist/client/design/mascots/avatars/rio-done.svg                   9.50 kB │ gzip:   1.79 kB
+[WebServer] dist/client/design/mascots/avatars/rio-checking.svg               9.50 kB │ gzip:   1.82 kB
+[WebServer] dist/client/assets/rio-blocked-BhwubxvV.svg                       9.52 kB │ gzip:   1.77 kB
+[WebServer] dist/client/assets/machu-done-C4NdjjCZ.svg                        9.53 kB │ gzip:   1.82 kB
+[WebServer] dist/client/assets/machu-checking-ClmUWHat.svg                    9.54 kB │ gzip:   1.85 kB
+[WebServer] dist/client/design/mascots/avatars/giza-blocked.svg               9.54 kB │ gzip:   1.78 kB
+[WebServer] dist/client/design/mascots/avatars/machu-running.svg              9.58 kB │ gzip:   1.75 kB
+[WebServer] dist/client/assets/giza-dropped-XC9-EFeS.svg                      9.59 kB │ gzip:   1.86 kB
+[WebServer] dist/client/assets/rio-done-Bey4w70x.svg                          9.59 kB │ gzip:   1.83 kB
+[WebServer] dist/client/assets/rio-checking-ywm4kS9d.svg                      9.59 kB │ gzip:   1.86 kB
+[WebServer] dist/client/design/mascots/avatars/machu-sentback.svg             9.60 kB │ gzip:   1.76 kB
+[WebServer] dist/client/design/mascots/avatars/giza-done.svg                  9.61 kB │ gzip:   1.84 kB
+[WebServer] dist/client/design/mascots/avatars/giza-checking.svg              9.61 kB │ gzip:   1.87 kB
+[WebServer] dist/client/assets/giza-blocked-DmatJCzD.svg                      9.64 kB │ gzip:   1.82 kB
+[WebServer] dist/client/design/mascots/avatars/rio-running.svg                9.64 kB │ gzip:   1.76 kB
+[WebServer] dist/client/assets/machu-CQSSjrWt.svg                             9.65 kB │ gzip:   1.83 kB
+[WebServer] dist/client/design/mascots/svg/machu.svg                          9.65 kB │ gzip:   1.83 kB
+[WebServer] dist/client/design/mascots/avatars/rio-sentback.svg               9.65 kB │ gzip:   1.76 kB
+[WebServer] dist/client/design/mascots/avatars/machu-idle.svg                 9.68 kB │ gzip:   1.80 kB
+[WebServer] dist/client/assets/machu-running-BlQicWED.svg                     9.68 kB │ gzip:   1.78 kB
+[WebServer] dist/client/design/mascots/avatars/machu-waiting.svg              9.68 kB │ gzip:   1.81 kB
+[WebServer] dist/client/assets/machu-sentback-hNIP-lEO.svg                    9.70 kB │ gzip:   1.79 kB
+[WebServer] dist/client/assets/giza-done-CdaCLi94.svg                         9.71 kB │ gzip:   1.88 kB
+[WebServer] dist/client/design/mascots/avatars/greenwich-dropped.svg          9.71 kB │ gzip:   1.84 kB
+[WebServer] dist/client/assets/giza-checking-DVU9BRWt.svg                     9.71 kB │ gzip:   1.91 kB
+[WebServer] dist/client/design/mascots/avatars/rio-idle.svg                   9.73 kB │ gzip:   1.81 kB
+[WebServer] dist/client/assets/rio-running-BOD-oPYX.svg                       9.74 kB │ gzip:   1.79 kB
+[WebServer] dist/client/design/mascots/avatars/rio-waiting.svg                9.74 kB │ gzip:   1.81 kB
+[WebServer] dist/client/design/mascots/avatars/machu-escalated.svg            9.74 kB │ gzip:   1.81 kB
+[WebServer] dist/client/assets/rio-sentback-CbNoNn_8.svg                      9.75 kB │ gzip:   1.80 kB
+[WebServer] dist/client/design/mascots/avatars/greenwich-blocked.svg          9.76 kB │ gzip:   1.81 kB
+[WebServer] dist/client/design/mascots/avatars/giza-running.svg               9.76 kB │ gzip:   1.80 kB
+[WebServer] dist/client/design/mascots/avatars/giza-sentback.svg              9.77 kB │ gzip:   1.80 kB
+[WebServer] dist/client/assets/machu-idle-vIdq6UJP.svg                        9.78 kB │ gzip:   1.84 kB
+[WebServer] dist/client/design/mascots/avatars/kyoto-dropped.svg              9.78 kB │ gzip:   1.81 kB
+[WebServer] dist/client/assets/machu-waiting-DT8iYDZp.svg                     9.78 kB │ gzip:   1.84 kB
+[WebServer] dist/client/design/mascots/avatars/machu-planning.svg             9.80 kB │ gzip:   1.86 kB
+[WebServer] dist/client/design/mascots/avatars/rio-escalated.svg              9.80 kB │ gzip:   1.81 kB
+[WebServer] dist/client/design/mascots/avatars/petra-dropped.svg              9.81 kB │ gzip:   1.82 kB
+[WebServer] dist/client/assets/greenwich-dropped-BRVxDbVh.svg                 9.81 kB │ gzip:   1.88 kB
+[WebServer] dist/client/design/mascots/avatars/kyoto-blocked.svg              9.83 kB │ gzip:   1.78 kB
+[WebServer] dist/client/design/mascots/avatars/greenwich-done.svg             9.83 kB │ gzip:   1.86 kB
+[WebServer] dist/client/assets/rio-idle-m6ZLvfot.svg                          9.83 kB │ gzip:   1.84 kB
+[WebServer] dist/client/assets/rio-waiting-CP1zxcy8.svg                       9.84 kB │ gzip:   1.85 kB
+[WebServer] dist/client/assets/machu-escalated-DuxnY3sV.svg                   9.84 kB │ gzip:   1.84 kB
+[WebServer] dist/client/design/mascots/avatars/greenwich-checking.svg         9.84 kB │ gzip:   1.90 kB
+[WebServer] dist/client/assets/rio-_gGaJ4VI.svg                               9.85 kB │ gzip:   1.84 kB
+[WebServer] dist/client/design/mascots/avatars/petra-blocked.svg              9.85 kB │ gzip:   1.78 kB
+[WebServer] dist/client/design/mascots/svg/rio.svg                            9.85 kB │ gzip:   1.84 kB
+[WebServer] dist/client/design/mascots/avatars/giza-idle.svg                  9.85 kB │ gzip:   1.85 kB
+[WebServer] dist/client/design/mascots/avatars/rio-planning.svg               9.85 kB │ gzip:   1.85 kB
+[WebServer] dist/client/assets/giza-running-SFPUUWy-.svg                      9.86 kB │ gzip:   1.84 kB
+[WebServer] dist/client/assets/greenwich-blocked-B-kw1UQS.svg                 9.86 kB │ gzip:   1.84 kB
+[WebServer] dist/client/design/mascots/avatars/giza-waiting.svg               9.86 kB │ gzip:   1.86 kB
+[WebServer] dist/client/assets/giza-sentback-CSBAfcGA.svg                     9.87 kB │ gzip:   1.84 kB
+[WebServer] dist/client/assets/kyoto-dropped-IATYNcxY.svg                     9.88 kB │ gzip:   1.85 kB
+[WebServer] dist/client/assets/machu-planning-BYmg4kxk.svg                    9.90 kB │ gzip:   1.89 kB
+[WebServer] dist/client/assets/rio-escalated-C07AC8Nd.svg                     9.90 kB │ gzip:   1.85 kB
+[WebServer] dist/client/design/mascots/avatars/kyoto-done.svg                 9.90 kB │ gzip:   1.84 kB
+[WebServer] dist/client/design/mascots/avatars/kyoto-checking.svg             9.91 kB │ gzip:   1.86 kB
+[WebServer] dist/client/assets/petra-dropped-CPlALRBD.svg                     9.91 kB │ gzip:   1.85 kB
+[WebServer] dist/client/design/mascots/avatars/giza-escalated.svg             9.92 kB │ gzip:   1.86 kB
+[WebServer] dist/client/assets/greenwich-DOA-S3az.svg                         9.93 kB │ gzip:   1.91 kB
+[WebServer] dist/client/assets/kyoto-blocked-hyhFdisv.svg                     9.93 kB │ gzip:   1.82 kB
+[WebServer] dist/client/design/mascots/avatars/petra-done.svg                 9.93 kB │ gzip:   1.84 kB
+[WebServer] dist/client/design/mascots/svg/greenwich.svg                      9.93 kB │ gzip:   1.91 kB
+[WebServer] dist/client/design/mascots/avatars/petra-checking.svg             9.93 kB │ gzip:   1.87 kB
+[WebServer] dist/client/assets/greenwich-done-DWZyrv53.svg                    9.93 kB │ gzip:   1.90 kB
+[WebServer] dist/client/assets/giza-DXWzZCc0.svg                              9.94 kB │ gzip:   1.88 kB
+[WebServer] dist/client/design/mascots/svg/giza.svg                           9.94 kB │ gzip:   1.88 kB
+[WebServer] dist/client/assets/greenwich-checking-kkRJUSY9.svg                9.95 kB │ gzip:   1.93 kB
+[WebServer] dist/client/assets/giza-idle-BCgH7WX7.svg                         9.95 kB │ gzip:   1.89 kB
+[WebServer] dist/client/assets/petra-blocked-D5Iqu6g_.svg                     9.95 kB │ gzip:   1.82 kB
+[WebServer] dist/client/assets/rio-planning-DKcjiM-A.svg                      9.95 kB │ gzip:   1.89 kB
+[WebServer] dist/client/assets/giza-waiting-BVFMVCVh.svg                      9.96 kB │ gzip:   1.90 kB
+[WebServer] dist/client/design/mascots/avatars/giza-planning.svg              9.97 kB │ gzip:   1.90 kB
+[WebServer] dist/client/design/mascots/avatars/greenwich-running.svg         10.00 kB │ gzip:   1.83 kB
+[WebServer] dist/client/assets/kyoto-done-DRtSp95N.svg                       10.00 kB │ gzip:   1.87 kB
+[WebServer] dist/client/assets/kyoto-checking-IsbGzPwv.svg                   10.01 kB │ gzip:   1.90 kB
+[WebServer] dist/client/design/mascots/avatars/greenwich-sentback.svg        10.01 kB │ gzip:   1.83 kB
+[WebServer] dist/client/assets/giza-escalated-ChS3gYHk.svg                   10.02 kB │ gzip:   1.90 kB
+[WebServer] dist/client/assets/petra-done-COf1Uw0S.svg                       10.03 kB │ gzip:   1.87 kB
+[WebServer] dist/client/assets/petra-checking-D14r8O3_.svg                   10.03 kB │ gzip:   1.90 kB
+[WebServer] dist/client/design/mascots/avatars/kyoto-running.svg             10.05 kB │ gzip:   1.80 kB
+[WebServer] dist/client/design/mascots/avatars/kyoto-sentback.svg            10.07 kB │ gzip:   1.80 kB
+[WebServer] dist/client/assets/giza-planning-CXI5Cg5D.svg                    10.07 kB │ gzip:   1.94 kB
+[WebServer] dist/client/design/mascots/avatars/petra-running.svg             10.08 kB │ gzip:   1.80 kB
+[WebServer] dist/client/design/mascots/avatars/petra-sentback.svg            10.09 kB │ gzip:   1.81 kB
+[WebServer] dist/client/design/mascots/avatars/greenwich-idle.svg            10.09 kB │ gzip:   1.88 kB
+[WebServer] dist/client/design/mascots/avatars/greenwich-waiting.svg         10.10 kB │ gzip:   1.89 kB
+[WebServer] dist/client/assets/greenwich-running-Cd2fTgRy.svg                10.10 kB │ gzip:   1.87 kB
+[WebServer] dist/client/assets/petra-sK2ZunJp.svg                            10.11 kB │ gzip:   1.88 kB
+[WebServer] dist/client/design/mascots/svg/petra.svg                         10.11 kB │ gzip:   1.88 kB
+[WebServer] dist/client/assets/greenwich-sentback-OflRCXqC.svg               10.12 kB │ gzip:   1.87 kB
+[WebServer] dist/client/design/mascots/avatars/venice-dropped.svg            10.14 kB │ gzip:   1.93 kB
+[WebServer] dist/client/assets/kyoto-_7skysYX.svg                            10.14 kB │ gzip:   1.87 kB
+[WebServer] dist/client/design/mascots/svg/kyoto.svg                         10.14 kB │ gzip:   1.87 kB
+[WebServer] dist/client/design/mascots/avatars/kyoto-idle.svg                10.15 kB │ gzip:   1.85 kB
+[WebServer] dist/client/assets/kyoto-running-B_s4CZDb.svg                    10.15 kB │ gzip:   1.83 kB
+[WebServer] dist/client/design/mascots/avatars/kyoto-waiting.svg             10.15 kB │ gzip:   1.85 kB
+[WebServer] dist/client/design/mascots/avatars/greenwich-escalated.svg       10.16 kB │ gzip:   1.89 kB
+[WebServer] dist/client/assets/kyoto-sentback-CB4PSDM7.svg                   10.17 kB │ gzip:   1.83 kB
+[WebServer] dist/client/design/mascots/avatars/petra-idle.svg                10.17 kB │ gzip:   1.85 kB
+[WebServer] dist/client/assets/petra-running-BMkwwkzU.svg                    10.18 kB │ gzip:   1.84 kB
+[WebServer] dist/client/design/mascots/avatars/petra-waiting.svg             10.18 kB │ gzip:   1.86 kB
+[WebServer] dist/client/design/mascots/avatars/venice-blocked.svg            10.19 kB │ gzip:   1.89 kB
+[WebServer] dist/client/assets/petra-sentback-Q-GdKnYZ.svg                   10.19 kB │ gzip:   1.84 kB
+[WebServer] dist/client/assets/greenwich-idle-DT2HkoxX.svg                   10.20 kB │ gzip:   1.92 kB
+[WebServer] dist/client/assets/greenwich-waiting-QywxTSX0.svg                10.20 kB │ gzip:   1.92 kB
+[WebServer] dist/client/design/mascots/avatars/greenwich-planning.svg        10.21 kB │ gzip:   1.93 kB
+[WebServer] dist/client/design/mascots/avatars/kyoto-escalated.svg           10.21 kB │ gzip:   1.85 kB
+[WebServer] dist/client/design/mascots/avatars/angkor-dropped.svg            10.22 kB │ gzip:   1.85 kB
+[WebServer] dist/client/design/mascots/avatars/petra-escalated.svg           10.24 kB │ gzip:   1.86 kB
+[WebServer] dist/client/assets/venice-dropped-Gy6583uu.svg                   10.24 kB │ gzip:   1.97 kB
+[WebServer] dist/client/assets/kyoto-idle-B9FJdGIP.svg                       10.25 kB │ gzip:   1.88 kB
+[WebServer] dist/client/assets/kyoto-waiting-BeYTa2YS.svg                    10.25 kB │ gzip:   1.89 kB
+[WebServer] dist/client/design/mascots/avatars/venice-done.svg               10.26 kB │ gzip:   1.95 kB
+[WebServer] dist/client/assets/greenwich-escalated-DWCPKxOE.svg              10.26 kB │ gzip:   1.93 kB
+[WebServer] dist/client/design/mascots/avatars/angkor-blocked.svg            10.26 kB │ gzip:   1.82 kB
+[WebServer] dist/client/design/mascots/avatars/kyoto-planning.svg            10.27 kB │ gzip:   1.89 kB
+[WebServer] dist/client/design/mascots/avatars/venice-checking.svg           10.27 kB │ gzip:   1.98 kB
+[WebServer] dist/client/assets/petra-idle-BqHhti-3.svg                       10.27 kB │ gzip:   1.89 kB
+[WebServer] dist/client/assets/petra-waiting-ChpYBj9K.svg                    10.28 kB │ gzip:   1.89 kB
+[WebServer] dist/client/assets/venice-blocked-DiJ5VkIx.svg                   10.29 kB │ gzip:   1.93 kB
+[WebServer] dist/client/design/mascots/avatars/petra-planning.svg            10.29 kB │ gzip:   1.90 kB
+[WebServer] dist/client/assets/kyoto-escalated-BUq_moKv.svg                  10.31 kB │ gzip:   1.89 kB
+[WebServer] dist/client/assets/greenwich-planning-CCNuTv4u.svg               10.32 kB │ gzip:   1.96 kB
+[WebServer] dist/client/assets/angkor-dropped-C5C6d289.svg                   10.32 kB │ gzip:   1.89 kB
+[WebServer] dist/client/design/mascots/avatars/angkor-done.svg               10.34 kB │ gzip:   1.88 kB
+[WebServer] dist/client/assets/petra-escalated-B8gm2d7l.svg                  10.34 kB │ gzip:   1.89 kB
+[WebServer] dist/client/design/mascots/avatars/angkor-checking.svg           10.35 kB │ gzip:   1.91 kB
+[WebServer] dist/client/assets/venice-done-eEgNgfJm.svg                      10.36 kB │ gzip:   1.98 kB
+[WebServer] dist/client/assets/angkor-blocked-DOUg3UHG.svg                   10.37 kB │ gzip:   1.86 kB
+[WebServer] dist/client/assets/kyoto-planning-DB8EyJt-.svg                   10.37 kB │ gzip:   1.93 kB
+[WebServer] dist/client/assets/venice-checking-Bkj19jyD.svg                  10.37 kB │ gzip:   2.01 kB
+[WebServer] dist/client/assets/petra-planning-B2e0E1Fj.svg                   10.39 kB │ gzip:   1.93 kB
+[WebServer] dist/client/design/mascots/avatars/venice-running.svg            10.42 kB │ gzip:   1.91 kB
+[WebServer] dist/client/design/mascots/avatars/venice-sentback.svg           10.43 kB │ gzip:   1.92 kB
+[WebServer] dist/client/assets/angkor-done-B8jUD4Mx.svg                      10.44 kB │ gzip:   1.91 kB
+[WebServer] dist/client/assets/angkor-checking-LXsvfmes.svg                  10.45 kB │ gzip:   1.94 kB
+[WebServer] dist/client/design/mascots/avatars/angkor-running.svg            10.50 kB │ gzip:   1.84 kB
+[WebServer] dist/client/assets/venice-BdfBB8yc.svg                           10.50 kB │ gzip:   1.99 kB
+[WebServer] dist/client/design/mascots/svg/venice.svg                        10.50 kB │ gzip:   1.99 kB
+[WebServer] dist/client/design/mascots/avatars/angkor-sentback.svg           10.51 kB │ gzip:   1.84 kB
+[WebServer] dist/client/design/mascots/avatars/venice-idle.svg               10.51 kB │ gzip:   1.96 kB
+[WebServer] dist/client/assets/venice-running-CDXdkjVg.svg                   10.52 kB │ gzip:   1.95 kB
+[WebServer] dist/client/design/mascots/avatars/venice-waiting.svg            10.52 kB │ gzip:   1.97 kB
+[WebServer] dist/client/assets/venice-sentback-C_uahfcl.svg                  10.53 kB │ gzip:   1.95 kB
+[WebServer] dist/client/assets/angkor-Dtu3n5xb.svg                           10.54 kB │ gzip:   1.92 kB
+[WebServer] dist/client/design/mascots/svg/angkor.svg                        10.54 kB │ gzip:   1.92 kB
+[WebServer] dist/client/design/mascots/avatars/venice-escalated.svg          10.58 kB │ gzip:   1.97 kB
+[WebServer] dist/client/design/mascots/avatars/angkor-idle.svg               10.59 kB │ gzip:   1.89 kB
+[WebServer] dist/client/assets/angkor-running-Mn5nwOHZ.svg                   10.60 kB │ gzip:   1.88 kB
+[WebServer] dist/client/design/mascots/avatars/angkor-waiting.svg            10.60 kB │ gzip:   1.90 kB
+[WebServer] dist/client/assets/angkor-sentback-49oDZr7U.svg                  10.61 kB │ gzip:   1.88 kB
+[WebServer] dist/client/assets/venice-idle-DikcnlX3.svg                      10.61 kB │ gzip:   2.00 kB
+[WebServer] dist/client/assets/venice-waiting-GI78fxYI.svg                   10.62 kB │ gzip:   2.01 kB
+[WebServer] dist/client/design/mascots/avatars/venice-planning.svg           10.63 kB │ gzip:   2.01 kB
+[WebServer] dist/client/design/mascots/avatars/pisa-dropped.svg              10.65 kB │ gzip:   1.90 kB
+[WebServer] dist/client/design/mascots/avatars/angkor-escalated.svg          10.66 kB │ gzip:   1.90 kB
+[WebServer] dist/client/assets/venice-escalated-h5zGJbYR.svg                 10.68 kB │ gzip:   2.01 kB
+[WebServer] dist/client/assets/angkor-idle-CHvFJyrA.svg                      10.69 kB │ gzip:   1.93 kB
+[WebServer] dist/client/design/mascots/avatars/alexandria-dropped.svg        10.69 kB │ gzip:   1.92 kB
+[WebServer] dist/client/assets/angkor-waiting-BZIVXonY.svg                   10.70 kB │ gzip:   1.94 kB
+[WebServer] dist/client/design/mascots/avatars/pisa-blocked.svg              10.70 kB │ gzip:   1.86 kB
+[WebServer] dist/client/design/mascots/avatars/angkor-planning.svg           10.71 kB │ gzip:   1.94 kB
+[WebServer] dist/client/assets/venice-planning-B2_n80xr.svg                  10.73 kB │ gzip:   2.04 kB
+[WebServer] dist/client/design/mascots/avatars/alexandria-blocked.svg        10.74 kB │ gzip:   1.88 kB
+[WebServer] dist/client/assets/pisa-dropped-DeTpV3I4.svg                     10.75 kB │ gzip:   1.93 kB
+[WebServer] dist/client/assets/angkor-escalated-DzBsxaTI.svg                 10.76 kB │ gzip:   1.93 kB
+[WebServer] dist/client/design/mascots/avatars/pisa-done.svg                 10.77 kB │ gzip:   1.92 kB
+[WebServer] dist/client/design/mascots/avatars/pisa-checking.svg             10.78 kB │ gzip:   1.95 kB
+[WebServer] dist/client/assets/pisa-blocked-BsMXmTt1.svg                     10.80 kB │ gzip:   1.89 kB
+[WebServer] dist/client/assets/alexandria-dropped-CG09AckF.svg               10.80 kB │ gzip:   1.95 kB
+[WebServer] dist/client/assets/angkor-planning-DfIapAog.svg                  10.81 kB │ gzip:   1.98 kB
+[WebServer] dist/client/design/mascots/avatars/alexandria-done.svg           10.81 kB │ gzip:   1.94 kB
+[WebServer] dist/client/design/mascots/avatars/alexandria-checking.svg       10.83 kB │ gzip:   1.97 kB
+[WebServer] dist/client/assets/alexandria-blocked-BSKstl2-.svg               10.84 kB │ gzip:   1.92 kB
+[WebServer] dist/client/assets/pisa-done-Xs31Yw5D.svg                        10.87 kB │ gzip:   1.94 kB
+[WebServer] dist/client/assets/pisa-checking-CrcFG7FW.svg                    10.87 kB │ gzip:   1.97 kB
+[WebServer] dist/client/design/mascots/avatars/sydney-dropped.svg            10.88 kB │ gzip:   2.08 kB
+[WebServer] dist/client/assets/alexandria-done-CYCb-TzV.svg                  10.92 kB │ gzip:   1.97 kB
+[WebServer] dist/client/assets/alexandria-BtB2UxhB.svg                       10.92 kB │ gzip:   1.98 kB
+[WebServer] dist/client/design/mascots/svg/alexandria.svg                    10.92 kB │ gzip:   1.98 kB
+[WebServer] dist/client/design/mascots/avatars/pisa-running.svg              10.92 kB │ gzip:   1.88 kB
+[WebServer] dist/client/design/mascots/avatars/sydney-blocked.svg            10.92 kB │ gzip:   2.05 kB
+[WebServer] dist/client/assets/alexandria-checking-B7oYCPTx.svg              10.93 kB │ gzip:   2.01 kB
+[WebServer] dist/client/design/mascots/avatars/pisa-sentback.svg             10.94 kB │ gzip:   1.88 kB
+[WebServer] dist/client/assets/sydney-dropped-Cq33HAAA.svg                   10.98 kB │ gzip:   2.12 kB
+[WebServer] dist/client/assets/pisa-DBTmBMUm.svg                             10.98 kB │ gzip:   1.95 kB
+[WebServer] dist/client/design/mascots/svg/pisa.svg                          10.98 kB │ gzip:   1.95 kB
+[WebServer] dist/client/design/mascots/avatars/alexandria-running.svg        10.99 kB │ gzip:   1.90 kB
+[WebServer] dist/client/design/mascots/avatars/sydney-done.svg               11.00 kB │ gzip:   2.10 kB
+[WebServer] dist/client/design/mascots/avatars/alexandria-sentback.svg       11.00 kB │ gzip:   1.90 kB
+[WebServer] dist/client/design/mascots/avatars/sydney-checking.svg           11.00 kB │ gzip:   2.13 kB
+[WebServer] dist/client/design/mascots/avatars/zurich-dropped.svg            11.01 kB │ gzip:   1.83 kB
+[WebServer] dist/client/design/mascots/avatars/pisa-idle.svg                 11.02 kB │ gzip:   1.93 kB
+[WebServer] dist/client/assets/pisa-running-DWI7hv-R.svg                     11.02 kB │ gzip:   1.91 kB
+[WebServer] dist/client/assets/sydney-blocked-NuoLXS1-.svg                   11.02 kB │ gzip:   2.09 kB
+[WebServer] dist/client/design/mascots/avatars/pisa-waiting.svg              11.02 kB │ gzip:   1.94 kB
+[WebServer] dist/client/assets/pisa-sentback-DSfGTT5p.svg                    11.03 kB │ gzip:   1.91 kB
+[WebServer] dist/client/assets/sydney-DD2eNjj-.svg                           11.04 kB │ gzip:   2.14 kB
+[WebServer] dist/client/design/mascots/svg/sydney.svg                        11.04 kB │ gzip:   2.14 kB
+[WebServer] dist/client/design/mascots/avatars/zurich-blocked.svg            11.05 kB │ gzip:   1.79 kB
+[WebServer] dist/client/design/mascots/avatars/alexandria-idle.svg           11.08 kB │ gzip:   1.95 kB
+[WebServer] dist/client/design/mascots/avatars/pisa-escalated.svg            11.08 kB │ gzip:   1.94 kB
+[WebServer] dist/client/design/mascots/avatars/alexandria-waiting.svg        11.09 kB │ gzip:   1.96 kB
+[WebServer] dist/client/assets/alexandria-running-Donum33m.svg               11.09 kB │ gzip:   1.94 kB
+[WebServer] dist/client/assets/sydney-done-BlFxOCBT.svg                      11.10 kB │ gzip:   2.14 kB
+[WebServer] dist/client/assets/sydney-checking-Bt4cETet.svg                  11.10 kB │ gzip:   2.17 kB
+[WebServer] dist/client/assets/alexandria-sentback-DktmbTtp.svg              11.10 kB │ gzip:   1.94 kB
+[WebServer] dist/client/assets/zurich-dropped-Bb1Yu90s.svg                   11.11 kB │ gzip:   1.87 kB
+[WebServer] dist/client/assets/pisa-idle-D-6LTJ2X.svg                        11.11 kB │ gzip:   1.96 kB
+[WebServer] dist/client/assets/pisa-waiting-YSQ4nhac.svg                     11.12 kB │ gzip:   1.97 kB
+[WebServer] dist/client/design/mascots/avatars/zurich-done.svg               11.13 kB │ gzip:   1.85 kB
+[WebServer] dist/client/design/mascots/avatars/zurich-checking.svg           11.14 kB │ gzip:   1.88 kB
+[WebServer] dist/client/design/mascots/avatars/pisa-planning.svg             11.14 kB │ gzip:   1.98 kB
+[WebServer] dist/client/design/mascots/avatars/alexandria-escalated.svg      11.15 kB │ gzip:   1.96 kB
+[WebServer] dist/client/design/mascots/avatars/sydney-running.svg            11.15 kB │ gzip:   2.06 kB
+[WebServer] dist/client/assets/zurich-blocked-dbP3UB4e.svg                   11.16 kB │ gzip:   1.83 kB
+[WebServer] dist/client/design/mascots/avatars/sydney-sentback.svg           11.17 kB │ gzip:   2.07 kB
+[WebServer] dist/client/assets/pisa-escalated-CVdmlSVR.svg                   11.18 kB │ gzip:   1.97 kB
+[WebServer] dist/client/assets/alexandria-idle-CotQQGtg.svg                  11.18 kB │ gzip:   1.99 kB
+[WebServer] dist/client/assets/alexandria-waiting-C04D8yDc.svg               11.19 kB │ gzip:   2.00 kB
+[WebServer] dist/client/design/mascots/avatars/alexandria-planning.svg       11.20 kB │ gzip:   2.00 kB
+[WebServer] dist/client/assets/zurich-done-CdzvgXZj.svg                      11.23 kB │ gzip:   1.89 kB
+[WebServer] dist/client/assets/pisa-planning-Bo_JkDA8.svg                    11.23 kB │ gzip:   2.00 kB
+[WebServer] dist/client/assets/zurich-checking-ByE9yCv9.svg                  11.24 kB │ gzip:   1.91 kB
+[WebServer] dist/client/design/mascots/avatars/sydney-idle.svg               11.25 kB │ gzip:   2.11 kB
+[WebServer] dist/client/assets/alexandria-escalated-COVP6PVW.svg             11.25 kB │ gzip:   2.00 kB
+[WebServer] dist/client/assets/sydney-running-c0wfdsB9.svg                   11.25 kB │ gzip:   2.10 kB
+[WebServer] dist/client/design/mascots/avatars/sydney-waiting.svg            11.26 kB │ gzip:   2.12 kB
+[WebServer] dist/client/assets/sydney-sentback-BU1PT99G.svg                  11.27 kB │ gzip:   2.11 kB
+[WebServer] dist/client/design/mascots/avatars/zurich-running.svg            11.29 kB │ gzip:   1.82 kB
+[WebServer] dist/client/design/mascots/avatars/zurich-sentback.svg           11.30 kB │ gzip:   1.82 kB
+[WebServer] dist/client/assets/alexandria-planning-Btr2JNd3.svg              11.30 kB │ gzip:   2.04 kB
+[WebServer] dist/client/design/mascots/avatars/sydney-escalated.svg          11.31 kB │ gzip:   2.12 kB
+[WebServer] dist/client/assets/zurich-CsUuciey.svg                           11.34 kB │ gzip:   1.89 kB
+[WebServer] dist/client/design/mascots/svg/zurich.svg                        11.34 kB │ gzip:   1.89 kB
+[WebServer] dist/client/assets/sydney-idle-BHVvEE2w.svg                      11.35 kB │ gzip:   2.15 kB
+[WebServer] dist/client/assets/sydney-waiting-C1mm7CZI.svg                   11.35 kB │ gzip:   2.16 kB
+[WebServer] dist/client/design/mascots/avatars/sydney-planning.svg           11.37 kB │ gzip:   2.16 kB
+[WebServer] dist/client/design/mascots/avatars/zurich-idle.svg               11.38 kB │ gzip:   1.86 kB
+[WebServer] dist/client/assets/zurich-running-CdZgtsZU.svg                   11.39 kB │ gzip:   1.85 kB
+[WebServer] dist/client/design/mascots/avatars/zurich-waiting.svg            11.39 kB │ gzip:   1.87 kB
+[WebServer] dist/client/assets/zurich-sentback-B8Etc8PX.svg                  11.40 kB │ gzip:   1.85 kB
+[WebServer] dist/client/assets/sydney-escalated-ClGintpQ.svg                 11.41 kB │ gzip:   2.15 kB
+[WebServer] dist/client/design/mascots/avatars/zurich-escalated.svg          11.45 kB │ gzip:   1.87 kB
+[WebServer] dist/client/assets/sydney-planning-Bn-gv4tP.svg                  11.47 kB │ gzip:   2.20 kB
+[WebServer] dist/client/assets/zurich-idle-D8UkJpOP.svg                      11.48 kB │ gzip:   1.90 kB
+[WebServer] dist/client/assets/zurich-waiting-DmKwfcn6.svg                   11.49 kB │ gzip:   1.90 kB
+[WebServer] dist/client/design/mascots/avatars/zurich-planning.svg           11.50 kB │ gzip:   1.91 kB
+[WebServer] dist/client/assets/zurich-escalated-DH-T2nKi.svg                 11.55 kB │ gzip:   1.91 kB
+[WebServer] dist/client/assets/zurich-planning-DZVXlBtJ.svg                  11.60 kB │ gzip:   1.95 kB
+[WebServer] dist/client/design/screens/SignIn.dc.html                        11.98 kB │ gzip:   4.80 kB
+[WebServer] dist/client/design/mascots/avatars/delphi-dropped.svg            12.35 kB │ gzip:   1.91 kB
+[WebServer] dist/client/design/mascots/avatars/delphi-blocked.svg            12.39 kB │ gzip:   1.87 kB
+[WebServer] dist/client/assets/delphi-dropped-C0djCtD7.svg                   12.45 kB │ gzip:   1.95 kB
+[WebServer] dist/client/design/mascots/avatars/delphi-done.svg               12.47 kB │ gzip:   1.93 kB
+[WebServer] dist/client/design/mascots/avatars/delphi-checking.svg           12.47 kB │ gzip:   1.96 kB
+[WebServer] dist/client/assets/delphi-blocked-cWYY6VjS.svg                   12.49 kB │ gzip:   1.91 kB
+[WebServer] dist/client/assets/delphi-done-B-5ES1kr.svg                      12.57 kB │ gzip:   1.97 kB
+[WebServer] dist/client/assets/delphi-checking-B56S1Z3v.svg                  12.57 kB │ gzip:   2.00 kB
+[WebServer] dist/client/design/mascots/avatars/delphi-running.svg            12.62 kB │ gzip:   1.90 kB
+[WebServer] dist/client/design/mascots/avatars/delphi-sentback.svg           12.64 kB │ gzip:   1.90 kB
+[WebServer] dist/client/design/mascots/avatars/delphi-idle.svg               12.72 kB │ gzip:   1.95 kB
+[WebServer] dist/client/assets/delphi-running-Djyz-Nz7.svg                   12.72 kB │ gzip:   1.94 kB
+[WebServer] dist/client/design/mascots/avatars/delphi-waiting.svg            12.72 kB │ gzip:   1.95 kB
+[WebServer] dist/client/assets/delphi-sentback-n2PkTd6W.svg                  12.74 kB │ gzip:   1.94 kB
+[WebServer] dist/client/assets/delphi-2AvHu_xN.svg                           12.75 kB │ gzip:   1.98 kB
+[WebServer] dist/client/design/mascots/svg/delphi.svg                        12.75 kB │ gzip:   1.98 kB
+[WebServer] dist/client/design/mascots/avatars/delphi-escalated.svg          12.78 kB │ gzip:   1.96 kB
+[WebServer] dist/client/assets/delphi-idle-C0lM0het.svg                      12.82 kB │ gzip:   1.99 kB
+[WebServer] dist/client/assets/delphi-waiting-CFNedKYJ.svg                   12.83 kB │ gzip:   2.00 kB
+[WebServer] dist/client/design/mascots/avatars/delphi-planning.svg           12.84 kB │ gzip:   2.00 kB
+[WebServer] dist/client/assets/delphi-escalated-B85nW9P5.svg                 12.88 kB │ gzip:   2.00 kB
+[WebServer] dist/client/assets/delphi-planning-c1280Pb8.svg                  12.94 kB │ gzip:   2.04 kB
+[WebServer] dist/client/assets/logo-dark-512-DlMihZBj.png                    14.17 kB
+[WebServer] dist/client/design/logo/logo-dark-512.png                        14.17 kB
+[WebServer] dist/client/assets/logo-512-C5XInnA1.png                         15.47 kB
+[WebServer] dist/client/design/logo/logo-512.png                             15.47 kB
+[WebServer] dist/client/design/screens/Onboarding.dc.html                    31.96 kB │ gzip:   9.38 kB
+[WebServer] dist/client/design/pages/squadmates-sidebar/sidebar.png          36.70 kB
+[WebServer] dist/client/design/screens/Home.dc.html                          44.14 kB │ gzip:  10.79 kB
+[WebServer] dist/client/design/screens/ds/agent-ui/tokens.json               58.93 kB │ gzip:   8.00 kB
+[WebServer] dist/client/design/pages/squadmates-sidebar/sidebar.html         59.15 kB │ gzip:   5.59 kB
+[WebServer] dist/client/assets/IBMPlexSansArabic-Regular-B2a76lLF.woff2      71.90 kB
+[WebServer] dist/client/assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2       75.93 kB
+[WebServer] dist/client/assets/IBMPlexSansArabic-SemiBold-FtXILkUg.woff2     76.40 kB
+[WebServer] dist/client/assets/JetBrainsMono-Regular-BQaDgvhP.woff2          92.16 kB
+[WebServer] dist/client/assets/Inter-Regular-COLGFB3M.woff2                 111.26 kB
+[WebServer] dist/client/assets/Inter-Medium-CDhBSFyE.woff2                  114.34 kB
+[WebServer] dist/client/assets/Inter-SemiBold-BAEEcJ4E.woff2                114.81 kB
+[WebServer] dist/client/design/screens/Main.dc.html                         133.29 kB │ gzip:  27.67 kB
+[WebServer] dist/client/assets/foundations-BQltN-QL.css                       6.70 kB │ gzip:   1.46 kB
+[WebServer] dist/client/assets/components-index-BpLhKqVW.css                  7.06 kB │ gzip:   1.65 kB
+[WebServer] dist/client/assets/reference-BBwW5Yia.css                         8.25 kB │ gzip:   2.00 kB
+[WebServer] dist/client/assets/templates-DdE2oPw_.css                        33.48 kB │ gzip:   4.75 kB
+[WebServer] dist/client/assets/index-BY0t_QNU.css                           500.72 kB │ gzip:  60.54 kB
+[WebServer] dist/client/assets/squadmates-BfCjvfky.js                         0.05 kB │ gzip:   0.07 kB
+[WebServer] dist/client/assets/catalog-DXNNb2OA.js                            0.10 kB │ gzip:   0.12 kB
+[WebServer] dist/client/assets/modal-attribute-DveA8TiB.js                    0.18 kB │ gzip:   0.12 kB
+[WebServer] dist/client/assets/HoverCard-CAJdk7cr.js                          0.24 kB │ gzip:   0.17 kB
+[WebServer] dist/client/assets/useNavigate--VUSVmOl.js                        0.26 kB │ gzip:   0.21 kB
+[WebServer] dist/client/assets/Dialog-BB5RbFRd.js                             0.27 kB │ gzip:   0.19 kB
+[WebServer] dist/client/assets/Popover-BagxFFHf.js                            0.34 kB │ gzip:   0.21 kB
+[WebServer] dist/client/assets/Drawer-D5UoL4yT.js                             0.38 kB │ gzip:   0.23 kB
+[WebServer] dist/client/assets/squadmate-states-Bs1-I5tV.js                   0.45 kB │ gzip:   0.29 kB
+[WebServer] dist/client/assets/nodes.index-BcrrrLpW.js                        0.45 kB │ gzip:   0.29 kB
+[WebServer] dist/client/assets/AlertDialog-B36-WmGp.js                        0.47 kB │ gzip:   0.25 kB
+[WebServer] dist/client/assets/nodes._id-D0XInuGr.js                          0.50 kB │ gzip:   0.32 kB
+[WebServer] dist/client/assets/foundations.index-BKba8NQ1.js                  0.71 kB │ gzip:   0.40 kB
+[WebServer] dist/client/assets/reference.pages._id-CvOY4lyV.js                0.85 kB │ gzip:   0.49 kB
+[WebServer] dist/client/assets/reference.screens._id--h89hhyC.js              0.89 kB │ gzip:   0.52 kB
+[WebServer] dist/client/assets/reference-viewer-DCKKH98E.js                   0.91 kB │ gzip:   0.52 kB
+[WebServer] dist/client/assets/announce-FzPYAAPI.js                           0.91 kB │ gzip:   0.55 kB
+[WebServer] dist/client/assets/reference.screens.index-RH5Z3ai-.js            0.94 kB │ gzip:   0.50 kB
+[WebServer] dist/client/assets/workflows-Z50mWy0q.js                          0.97 kB │ gzip:   0.56 kB
+[WebServer] dist/client/assets/AlertDialog-8d816sVk.js                        1.20 kB │ gzip:   0.44 kB
+[WebServer] dist/client/assets/catalog-groups-B039jYux.js                     1.40 kB │ gzip:   0.70 kB
+[WebServer] dist/client/assets/Dialog-CqQaPfAx.js                             1.42 kB │ gzip:   0.64 kB
+[WebServer] dist/client/assets/keyboard-jd6FiWwG.js                           1.46 kB │ gzip:   0.68 kB
+[WebServer] dist/client/assets/get-started-examples-CVr0lDT_.js               1.83 kB │ gzip:   0.82 kB
+[WebServer] dist/client/assets/sheet-presentation-r9_Lrmtk.js                 1.89 kB │ gzip:   1.00 kB
+[WebServer] dist/client/assets/reference.pages.index-0YIJ4eJQ.js              1.92 kB │ gzip:   0.76 kB
+[WebServer] dist/client/assets/HoverCard-CuIJWmtt.js                          2.51 kB │ gzip:   1.08 kB
+[WebServer] dist/client/assets/sides-Dn5cnjHh.js                              2.64 kB │ gzip:   1.32 kB
+[WebServer] dist/client/assets/dialog-parts-C-v4pIA1.js                       3.36 kB │ gzip:   1.66 kB
+[WebServer] dist/client/assets/demo-workflows-DZAjqPJi.js                     3.42 kB │ gzip:   1.61 kB
+[WebServer] dist/client/assets/lazyRouteComponent-CDCD30j6.js                 3.58 kB │ gzip:   1.29 kB
+[WebServer] dist/client/assets/link-8ZiOI0TQ.js                               4.16 kB │ gzip:   2.14 kB
+[WebServer] dist/client/assets/Popover-Bqhz7CMD.js                            4.23 kB │ gzip:   1.75 kB
+[WebServer] dist/client/assets/design-reference-BtCNHbQu.js                   4.49 kB │ gzip:   1.71 kB
+[WebServer] dist/client/assets/components.index-Bj5b_G6l.js                   4.50 kB │ gzip:   1.61 kB
+[WebServer] dist/client/assets/get-started-BOYMhz-Q.js                        4.53 kB │ gzip:   1.13 kB
+[WebServer] dist/client/assets/markdown-document-ChDjd8UC.js                  4.75 kB │ gzip:   1.78 kB
+[WebServer] dist/client/assets/copy-CMgbM26H.js                               5.12 kB │ gzip:   2.11 kB
+[WebServer] dist/client/assets/reference.mascot-states-IASswSzw.js            5.51 kB │ gzip:   2.52 kB
+[WebServer] dist/client/assets/dialog-parts-CSVkuVPt.js                       5.82 kB │ gzip:   2.49 kB
+[WebServer] dist/client/assets/foundations.mascots.motion-CSqUdVov.js         5.99 kB │ gzip:   1.91 kB
+[WebServer] dist/client/assets/shortcut-slot-a47bpF3p.js                      6.04 kB │ gzip:   2.79 kB
+[WebServer] dist/client/assets/dashboards.home-Bs3b0qj8.js                    7.84 kB │ gzip:   2.67 kB
+[WebServer] dist/client/assets/foundations.principles-BooDGsU4.js             8.30 kB │ gzip:   3.97 kB
+[WebServer] dist/client/assets/jsx-runtime-DtMjs_G5.js                        8.52 kB │ gzip:   3.25 kB
+[WebServer] dist/client/assets/mascot-motion-copy-ChLHAcWF.js                12.83 kB │ gzip:   5.14 kB
+[WebServer] dist/client/assets/-dashboards.shared-BtpcCat0.js                12.87 kB │ gzip:   4.11 kB
+[WebServer] dist/client/assets/Drawer-CYYVGfRJ.js                            15.03 kB │ gzip:   5.59 kB
+[WebServer] dist/client/assets/templates.index-D0gANBhZ.js                   15.56 kB │ gzip:   2.68 kB
+[WebServer] dist/client/assets/chat-yh4n7ezY.js                              17.83 kB │ gzip:   5.98 kB
+[WebServer] dist/client/assets/builder-Djh2zvmd.js                           23.12 kB │ gzip:   7.98 kB
+[WebServer] dist/client/assets/foundations._name-BpI2M9Ca.js                 23.73 kB │ gzip:   7.48 kB
+[WebServer] dist/client/assets/routes-BWgHcNlr.js                            27.11 kB │ gzip:   8.68 kB
+[WebServer] dist/client/assets/catalog-preview-C2X635ma.js                   27.84 kB │ gzip:   7.31 kB
+[WebServer] dist/client/assets/dashboards.admin-D5f6z-VE.js                  29.93 kB │ gzip:   7.66 kB
+[WebServer] dist/client/assets/template-catalog-Caj0LZtK.js                  36.48 kB │ gzip:  10.91 kB
+[WebServer] dist/client/assets/sheet-CclCEros.js                             38.33 kB │ gzip:  13.88 kB
+[WebServer] dist/client/assets/foundations.guide-CvkFFzH0.js                 41.47 kB │ gzip:  14.45 kB
+[WebServer] dist/client/assets/tokens-CL3Or6Ex.js                            44.84 kB │ gzip:   7.96 kB
+[WebServer] dist/client/assets/copy-gUjkBhlP.js                              45.50 kB │ gzip:  16.12 kB
+[WebServer] dist/client/assets/workflow-examples-DOaHmz6X.js                 48.07 kB │ gzip:  15.09 kB
+[WebServer] dist/client/assets/state-DnoQ_J-N.js                             62.11 kB │ gzip:  22.04 kB
+[WebServer] dist/client/assets/popup-C3Xt3PfL.js                             99.43 kB │ gzip:  36.86 kB
+[WebServer] dist/client/assets/components._name-33C71Bzk.js                 192.37 kB │ gzip:  47.31 kB
+[WebServer] dist/client/assets/templates._name-D2bYo3h_.js                  204.74 kB │ gzip:  56.35 kB
+[WebServer] dist/client/assets/index-CqtAieAY.js                            502.94 kB │ gzip: 157.92 kB
+[WebServer] dist/client/assets/react-D98CvB7K.js                          1,036.37 kB │ gzip: 321.14 kB
+[WebServer] 
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+[WebServer] ✓ built in 1.97s
+
+[WebServer] vite v8.0.0 building ssr environment for production...
+
+[WebServer] 
+
+[WebServer] transforming...
+
+2026-12-03T07:08:42.011Z pw:webserver HTTP GET: http://127.0.0.1:5197/
+2026-12-03T07:08:42.011Z pw:webserver Error while checking if http://127.0.0.1:5197/ is available: connect ECONNREFUSED 127.0.0.1:5197
+2026-12-03T07:08:42.011Z pw:webserver Waiting 1000ms
+[WebServer] ✓ 1398 modules transformed.
+
+[WebServer] rendering chunks...
+
+2026-12-03T07:08:43.013Z pw:webserver HTTP GET: http://127.0.0.1:5197/
+2026-12-03T07:08:43.014Z pw:webserver Error while checking if http://127.0.0.1:5197/ is available: connect ECONNREFUSED 127.0.0.1:5197
+2026-12-03T07:08:43.014Z pw:webserver Waiting 1000ms
+[WebServer] computing gzip size...
+
+[WebServer] dist/server/wrangler.json                                                 1.43 kB │ gzip:   0.72 kB
+[WebServer] dist/server/assets/apple-touch-icon-D_IcXCV8.png                          5.22 kB
+[WebServer] dist/server/assets/wordmark-BvhlJkVK.svg                                  6.16 kB │ gzip:   2.70 kB
+[WebServer] dist/server/assets/wordmark-dark-CGSOhXhc.svg                             6.16 kB │ gzip:   2.70 kB
+[WebServer] dist/server/assets/machu-dropped-BQpf70de.svg                             9.41 kB │ gzip:   1.80 kB
+[WebServer] dist/server/assets/machu-blocked-SfNcMmLS.svg                             9.46 kB │ gzip:   1.77 kB
+[WebServer] dist/server/assets/rio-dropped-RJrZcaT4.svg                               9.47 kB │ gzip:   1.81 kB
+[WebServer] dist/server/assets/rio-blocked-BhwubxvV.svg                               9.52 kB │ gzip:   1.77 kB
+[WebServer] dist/server/assets/machu-done-C4NdjjCZ.svg                                9.53 kB │ gzip:   1.82 kB
+[WebServer] dist/server/assets/machu-checking-ClmUWHat.svg                            9.54 kB │ gzip:   1.85 kB
+[WebServer] dist/server/assets/giza-dropped-XC9-EFeS.svg                              9.59 kB │ gzip:   1.86 kB
+[WebServer] dist/server/assets/rio-done-Bey4w70x.svg                                  9.59 kB │ gzip:   1.83 kB
+[WebServer] dist/server/assets/rio-checking-ywm4kS9d.svg                              9.59 kB │ gzip:   1.86 kB
+[WebServer] dist/server/assets/giza-blocked-DmatJCzD.svg                              9.64 kB │ gzip:   1.82 kB
+[WebServer] dist/server/assets/machu-CQSSjrWt.svg                                     9.65 kB │ gzip:   1.83 kB
+[WebServer] dist/server/assets/machu-running-BlQicWED.svg                             9.68 kB │ gzip:   1.78 kB
+[WebServer] dist/server/assets/machu-sentback-hNIP-lEO.svg                            9.70 kB │ gzip:   1.79 kB
+[WebServer] dist/server/assets/giza-done-CdaCLi94.svg                                 9.71 kB │ gzip:   1.88 kB
+[WebServer] dist/server/assets/giza-checking-DVU9BRWt.svg                             9.71 kB │ gzip:   1.91 kB
+[WebServer] dist/server/assets/rio-running-BOD-oPYX.svg                               9.74 kB │ gzip:   1.79 kB
+[WebServer] dist/server/assets/rio-sentback-CbNoNn_8.svg                              9.75 kB │ gzip:   1.80 kB
+[WebServer] dist/server/assets/machu-idle-vIdq6UJP.svg                                9.78 kB │ gzip:   1.84 kB
+[WebServer] dist/server/assets/machu-waiting-DT8iYDZp.svg                             9.78 kB │ gzip:   1.84 kB
+[WebServer] dist/server/assets/greenwich-dropped-BRVxDbVh.svg                         9.81 kB │ gzip:   1.88 kB
+[WebServer] dist/server/assets/rio-idle-m6ZLvfot.svg                                  9.83 kB │ gzip:   1.84 kB
+[WebServer] dist/server/assets/rio-waiting-CP1zxcy8.svg                               9.84 kB │ gzip:   1.85 kB
+[WebServer] dist/server/assets/machu-escalated-DuxnY3sV.svg                           9.84 kB │ gzip:   1.84 kB
+[WebServer] dist/server/assets/rio-_gGaJ4VI.svg                                       9.85 kB │ gzip:   1.84 kB
+[WebServer] dist/server/assets/giza-running-SFPUUWy-.svg                              9.86 kB │ gzip:   1.84 kB
+[WebServer] dist/server/assets/greenwich-blocked-B-kw1UQS.svg                         9.86 kB │ gzip:   1.84 kB
+[WebServer] dist/server/assets/giza-sentback-CSBAfcGA.svg                             9.87 kB │ gzip:   1.84 kB
+[WebServer] dist/server/assets/kyoto-dropped-IATYNcxY.svg                             9.88 kB │ gzip:   1.85 kB
+[WebServer] dist/server/assets/machu-planning-BYmg4kxk.svg                            9.90 kB │ gzip:   1.89 kB
+[WebServer] dist/server/assets/rio-escalated-C07AC8Nd.svg                             9.90 kB │ gzip:   1.85 kB
+[WebServer] dist/server/assets/petra-dropped-CPlALRBD.svg                             9.91 kB │ gzip:   1.85 kB
+[WebServer] dist/server/assets/greenwich-DOA-S3az.svg                                 9.93 kB │ gzip:   1.91 kB
+[WebServer] dist/server/assets/kyoto-blocked-hyhFdisv.svg                             9.93 kB │ gzip:   1.82 kB
+[WebServer] dist/server/assets/greenwich-done-DWZyrv53.svg                            9.93 kB │ gzip:   1.90 kB
+[WebServer] dist/server/assets/giza-DXWzZCc0.svg                                      9.94 kB │ gzip:   1.88 kB
+[WebServer] dist/server/assets/greenwich-checking-kkRJUSY9.svg                        9.95 kB │ gzip:   1.93 kB
+[WebServer] dist/server/assets/giza-idle-BCgH7WX7.svg                                 9.95 kB │ gzip:   1.89 kB
+[WebServer] dist/server/assets/petra-blocked-D5Iqu6g_.svg                             9.95 kB │ gzip:   1.82 kB
+[WebServer] dist/server/assets/rio-planning-DKcjiM-A.svg                              9.95 kB │ gzip:   1.89 kB
+[WebServer] dist/server/assets/giza-waiting-BVFMVCVh.svg                              9.96 kB │ gzip:   1.90 kB
+[WebServer] dist/server/assets/kyoto-done-DRtSp95N.svg                               10.00 kB │ gzip:   1.87 kB
+[WebServer] dist/server/assets/kyoto-checking-IsbGzPwv.svg                           10.01 kB │ gzip:   1.90 kB
+[WebServer] dist/server/assets/giza-escalated-ChS3gYHk.svg                           10.02 kB │ gzip:   1.90 kB
+[WebServer] dist/server/assets/petra-done-COf1Uw0S.svg                               10.03 kB │ gzip:   1.87 kB
+[WebServer] dist/server/assets/petra-checking-D14r8O3_.svg                           10.03 kB │ gzip:   1.90 kB
+[WebServer] dist/server/assets/giza-planning-CXI5Cg5D.svg                            10.07 kB │ gzip:   1.94 kB
+[WebServer] dist/server/assets/greenwich-running-Cd2fTgRy.svg                        10.10 kB │ gzip:   1.87 kB
+[WebServer] dist/server/assets/petra-sK2ZunJp.svg                                    10.11 kB │ gzip:   1.88 kB
+[WebServer] dist/server/assets/greenwich-sentback-OflRCXqC.svg                       10.12 kB │ gzip:   1.87 kB
+[WebServer] dist/server/assets/kyoto-_7skysYX.svg                                    10.14 kB │ gzip:   1.87 kB
+[WebServer] dist/server/assets/kyoto-running-B_s4CZDb.svg                            10.15 kB │ gzip:   1.83 kB
+[WebServer] dist/server/assets/kyoto-sentback-CB4PSDM7.svg                           10.17 kB │ gzip:   1.83 kB
+[WebServer] dist/server/assets/petra-running-BMkwwkzU.svg                            10.18 kB │ gzip:   1.84 kB
+[WebServer] dist/server/assets/petra-sentback-Q-GdKnYZ.svg                           10.19 kB │ gzip:   1.84 kB
+[WebServer] dist/server/assets/greenwich-idle-DT2HkoxX.svg                           10.20 kB │ gzip:   1.92 kB
+[WebServer] dist/server/assets/greenwich-waiting-QywxTSX0.svg                        10.20 kB │ gzip:   1.92 kB
+[WebServer] dist/server/assets/venice-dropped-Gy6583uu.svg                           10.24 kB │ gzip:   1.97 kB
+[WebServer] dist/server/assets/kyoto-idle-B9FJdGIP.svg                               10.25 kB │ gzip:   1.88 kB
+[WebServer] dist/server/assets/kyoto-waiting-BeYTa2YS.svg                            10.25 kB │ gzip:   1.89 kB
+[WebServer] dist/server/assets/greenwich-escalated-DWCPKxOE.svg                      10.26 kB │ gzip:   1.93 kB
+[WebServer] dist/server/assets/petra-idle-BqHhti-3.svg                               10.27 kB │ gzip:   1.89 kB
+[WebServer] dist/server/assets/petra-waiting-ChpYBj9K.svg                            10.28 kB │ gzip:   1.89 kB
+[WebServer] dist/server/assets/venice-blocked-DiJ5VkIx.svg                           10.29 kB │ gzip:   1.93 kB
+[WebServer] dist/server/assets/kyoto-escalated-BUq_moKv.svg                          10.31 kB │ gzip:   1.89 kB
+[WebServer] dist/server/assets/greenwich-planning-CCNuTv4u.svg                       10.32 kB │ gzip:   1.96 kB
+[WebServer] dist/server/assets/angkor-dropped-C5C6d289.svg                           10.32 kB │ gzip:   1.89 kB
+[WebServer] dist/server/assets/petra-escalated-B8gm2d7l.svg                          10.34 kB │ gzip:   1.89 kB
+[WebServer] dist/server/assets/venice-done-eEgNgfJm.svg                              10.36 kB │ gzip:   1.98 kB
+[WebServer] dist/server/assets/angkor-blocked-DOUg3UHG.svg                           10.37 kB │ gzip:   1.86 kB
+[WebServer] dist/server/assets/kyoto-planning-DB8EyJt-.svg                           10.37 kB │ gzip:   1.93 kB
+[WebServer] dist/server/assets/venice-checking-Bkj19jyD.svg                          10.37 kB │ gzip:   2.01 kB
+[WebServer] dist/server/assets/petra-planning-B2e0E1Fj.svg                           10.39 kB │ gzip:   1.93 kB
+[WebServer] dist/server/assets/angkor-done-B8jUD4Mx.svg                              10.44 kB │ gzip:   1.91 kB
+[WebServer] dist/server/assets/angkor-checking-LXsvfmes.svg                          10.45 kB │ gzip:   1.94 kB
+[WebServer] dist/server/assets/venice-BdfBB8yc.svg                                   10.50 kB │ gzip:   1.99 kB
+[WebServer] dist/server/assets/venice-running-CDXdkjVg.svg                           10.52 kB │ gzip:   1.95 kB
+[WebServer] dist/server/assets/venice-sentback-C_uahfcl.svg                          10.53 kB │ gzip:   1.95 kB
+[WebServer] dist/server/assets/angkor-Dtu3n5xb.svg                                   10.54 kB │ gzip:   1.92 kB
+[WebServer] dist/server/assets/angkor-running-Mn5nwOHZ.svg                           10.60 kB │ gzip:   1.88 kB
+[WebServer] dist/server/assets/angkor-sentback-49oDZr7U.svg                          10.61 kB │ gzip:   1.88 kB
+[WebServer] dist/server/assets/venice-idle-DikcnlX3.svg                              10.61 kB │ gzip:   2.00 kB
+[WebServer] dist/server/assets/venice-waiting-GI78fxYI.svg                           10.62 kB │ gzip:   2.01 kB
+[WebServer] dist/server/assets/venice-escalated-h5zGJbYR.svg                         10.68 kB │ gzip:   2.01 kB
+[WebServer] dist/server/assets/angkor-idle-CHvFJyrA.svg                              10.69 kB │ gzip:   1.93 kB
+[WebServer] dist/server/assets/angkor-waiting-BZIVXonY.svg                           10.70 kB │ gzip:   1.94 kB
+[WebServer] dist/server/assets/venice-planning-B2_n80xr.svg                          10.73 kB │ gzip:   2.04 kB
+[WebServer] dist/server/assets/pisa-dropped-DeTpV3I4.svg                             10.75 kB │ gzip:   1.93 kB
+[WebServer] dist/server/assets/angkor-escalated-DzBsxaTI.svg                         10.76 kB │ gzip:   1.93 kB
+[WebServer] dist/server/assets/pisa-blocked-BsMXmTt1.svg                             10.80 kB │ gzip:   1.89 kB
+[WebServer] dist/server/assets/alexandria-dropped-CG09AckF.svg                       10.80 kB │ gzip:   1.95 kB
+[WebServer] dist/server/assets/angkor-planning-DfIapAog.svg                          10.81 kB │ gzip:   1.98 kB
+[WebServer] dist/server/assets/alexandria-blocked-BSKstl2-.svg                       10.84 kB │ gzip:   1.92 kB
+[WebServer] dist/server/assets/pisa-done-Xs31Yw5D.svg                                10.87 kB │ gzip:   1.94 kB
+[WebServer] dist/server/assets/pisa-checking-CrcFG7FW.svg                            10.87 kB │ gzip:   1.97 kB
+[WebServer] dist/server/assets/alexandria-done-CYCb-TzV.svg                          10.92 kB │ gzip:   1.97 kB
+[WebServer] dist/server/assets/alexandria-BtB2UxhB.svg                               10.92 kB │ gzip:   1.98 kB
+[WebServer] dist/server/assets/alexandria-checking-B7oYCPTx.svg                      10.93 kB │ gzip:   2.01 kB
+[WebServer] dist/server/assets/sydney-dropped-Cq33HAAA.svg                           10.98 kB │ gzip:   2.12 kB
+[WebServer] dist/server/assets/pisa-DBTmBMUm.svg                                     10.98 kB │ gzip:   1.95 kB
+[WebServer] dist/server/assets/pisa-running-DWI7hv-R.svg                             11.02 kB │ gzip:   1.91 kB
+[WebServer] dist/server/assets/sydney-blocked-NuoLXS1-.svg                           11.02 kB │ gzip:   2.09 kB
+[WebServer] dist/server/assets/pisa-sentback-DSfGTT5p.svg                            11.03 kB │ gzip:   1.91 kB
+[WebServer] dist/server/assets/sydney-DD2eNjj-.svg                                   11.04 kB │ gzip:   2.14 kB
+[WebServer] dist/server/assets/alexandria-running-Donum33m.svg                       11.09 kB │ gzip:   1.94 kB
+[WebServer] dist/server/assets/sydney-done-BlFxOCBT.svg                              11.10 kB │ gzip:   2.14 kB
+[WebServer] dist/server/assets/sydney-checking-Bt4cETet.svg                          11.10 kB │ gzip:   2.17 kB
+[WebServer] dist/server/assets/alexandria-sentback-DktmbTtp.svg                      11.10 kB │ gzip:   1.94 kB
+[WebServer] dist/server/assets/zurich-dropped-Bb1Yu90s.svg                           11.11 kB │ gzip:   1.87 kB
+[WebServer] dist/server/assets/pisa-idle-D-6LTJ2X.svg                                11.11 kB │ gzip:   1.96 kB
+[WebServer] dist/server/assets/pisa-waiting-YSQ4nhac.svg                             11.12 kB │ gzip:   1.97 kB
+[WebServer] dist/server/assets/zurich-blocked-dbP3UB4e.svg                           11.16 kB │ gzip:   1.83 kB
+[WebServer] dist/server/assets/pisa-escalated-CVdmlSVR.svg                           11.18 kB │ gzip:   1.97 kB
+[WebServer] dist/server/assets/alexandria-idle-CotQQGtg.svg                          11.18 kB │ gzip:   1.99 kB
+[WebServer] dist/server/assets/alexandria-waiting-C04D8yDc.svg                       11.19 kB │ gzip:   2.00 kB
+[WebServer] dist/server/assets/zurich-done-CdzvgXZj.svg                              11.23 kB │ gzip:   1.89 kB
+[WebServer] dist/server/assets/pisa-planning-Bo_JkDA8.svg                            11.23 kB │ gzip:   2.00 kB
+[WebServer] dist/server/assets/zurich-checking-ByE9yCv9.svg                          11.24 kB │ gzip:   1.91 kB
+[WebServer] dist/server/assets/alexandria-escalated-COVP6PVW.svg                     11.25 kB │ gzip:   2.00 kB
+[WebServer] dist/server/assets/sydney-running-c0wfdsB9.svg                           11.25 kB │ gzip:   2.10 kB
+[WebServer] dist/server/assets/sydney-sentback-BU1PT99G.svg                          11.27 kB │ gzip:   2.11 kB
+[WebServer] dist/server/assets/alexandria-planning-Btr2JNd3.svg                      11.30 kB │ gzip:   2.04 kB
+[WebServer] dist/server/assets/zurich-CsUuciey.svg                                   11.34 kB │ gzip:   1.89 kB
+[WebServer] dist/server/assets/sydney-idle-BHVvEE2w.svg                              11.35 kB │ gzip:   2.15 kB
+[WebServer] dist/server/assets/sydney-waiting-C1mm7CZI.svg                           11.35 kB │ gzip:   2.16 kB
+[WebServer] dist/server/assets/zurich-running-CdZgtsZU.svg                           11.39 kB │ gzip:   1.85 kB
+[WebServer] dist/server/assets/zurich-sentback-B8Etc8PX.svg                          11.40 kB │ gzip:   1.85 kB
+[WebServer] dist/server/assets/sydney-escalated-ClGintpQ.svg                         11.41 kB │ gzip:   2.15 kB
+[WebServer] dist/server/assets/sydney-planning-Bn-gv4tP.svg                          11.47 kB │ gzip:   2.20 kB
+[WebServer] dist/server/assets/zurich-idle-D8UkJpOP.svg                              11.48 kB │ gzip:   1.90 kB
+[WebServer] dist/server/assets/zurich-waiting-DmKwfcn6.svg                           11.49 kB │ gzip:   1.90 kB
+[WebServer] dist/server/assets/zurich-escalated-DH-T2nKi.svg                         11.55 kB │ gzip:   1.91 kB
+[WebServer] dist/server/assets/zurich-planning-DZVXlBtJ.svg                          11.60 kB │ gzip:   1.95 kB
+[WebServer] dist/server/assets/delphi-dropped-C0djCtD7.svg                           12.45 kB │ gzip:   1.95 kB
+[WebServer] dist/server/assets/delphi-blocked-cWYY6VjS.svg                           12.49 kB │ gzip:   1.91 kB
+[WebServer] dist/server/assets/delphi-done-B-5ES1kr.svg                              12.57 kB │ gzip:   1.97 kB
+[WebServer] dist/server/assets/delphi-checking-B56S1Z3v.svg                          12.57 kB │ gzip:   2.00 kB
+[WebServer] dist/server/assets/delphi-running-Djyz-Nz7.svg                           12.72 kB │ gzip:   1.94 kB
+[WebServer] dist/server/assets/delphi-sentback-n2PkTd6W.svg                          12.74 kB │ gzip:   1.94 kB
+[WebServer] dist/server/assets/delphi-2AvHu_xN.svg                                   12.75 kB │ gzip:   1.98 kB
+[WebServer] dist/server/assets/delphi-idle-C0lM0het.svg                              12.82 kB │ gzip:   1.99 kB
+[WebServer] dist/server/assets/delphi-waiting-CFNedKYJ.svg                           12.83 kB │ gzip:   2.00 kB
+[WebServer] dist/server/assets/delphi-escalated-B85nW9P5.svg                         12.88 kB │ gzip:   2.00 kB
+[WebServer] dist/server/assets/delphi-planning-c1280Pb8.svg                          12.94 kB │ gzip:   2.04 kB
+[WebServer] dist/server/assets/logo-dark-512-DlMihZBj.png                            14.17 kB
+[WebServer] dist/server/assets/logo-512-C5XInnA1.png                                 15.47 kB
+[WebServer] dist/server/assets/IBMPlexSansArabic-Regular-B2a76lLF.woff2              71.90 kB
+[WebServer] dist/server/assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2               75.93 kB
+[WebServer] dist/server/assets/IBMPlexSansArabic-SemiBold-FtXILkUg.woff2             76.40 kB
+[WebServer] dist/server/assets/JetBrainsMono-Regular-BQaDgvhP.woff2                  92.16 kB
+[WebServer] dist/server/assets/Inter-Regular-COLGFB3M.woff2                         111.26 kB
+[WebServer] dist/server/assets/Inter-Medium-CDhBSFyE.woff2                          114.34 kB
+[WebServer] dist/server/assets/Inter-SemiBold-BAEEcJ4E.woff2                        114.81 kB
+[WebServer] dist/server/assets/mascot-motion-Dk5wCrmq.css                             5.24 kB │ gzip:   1.18 kB
+[WebServer] dist/server/assets/foundations-BQltN-QL.css                               6.70 kB │ gzip:   1.46 kB
+[WebServer] dist/server/assets/list-detail-oLaqdoIL.css                               6.91 kB │ gzip:   1.58 kB
+[WebServer] dist/server/assets/components-index-BpLhKqVW.css                          7.06 kB │ gzip:   1.65 kB
+[WebServer] dist/server/assets/reference-BBwW5Yia.css                                 8.25 kB │ gzip:   2.00 kB
+[WebServer] dist/server/assets/team-board-DYMpvUFq.css                               10.66 kB │ gzip:   2.08 kB
+[WebServer] dist/server/assets/home-CSPklwhR.css                                     14.29 kB │ gzip:   2.52 kB
+[WebServer] dist/server/assets/templates-DdE2oPw_.css                                33.48 kB │ gzip:   4.75 kB
+[WebServer] dist/server/assets/router-Cpi8MsuA.css                                  463.65 kB │ gzip:  55.66 kB
+[WebServer] dist/server/assets/squadmates-CTNpI_Gt.js                                 0.22 kB │ gzip:   0.17 kB │ map:     0.86 kB
+[WebServer] dist/server/assets/markdown-path-7MK25KzW.js                              0.26 kB │ gzip:   0.21 kB │ map:     0.48 kB
+[WebServer] dist/server/assets/catalog-BvZd69lA.js                                    0.29 kB │ gzip:   0.21 kB │ map:     0.51 kB
+[WebServer] dist/server/assets/chat-parts-BWQlWSyW.js                                 0.30 kB │ gzip:   0.22 kB │ map:     0.51 kB
+[WebServer] dist/server/assets/start-x41cYSdY.js                                      0.33 kB │ gzip:   0.24 kB │ map:     0.41 kB
+[WebServer] dist/server/assets/empty-plugin-adapters-B9nmqKgK.js                      0.34 kB │ gzip:   0.22 kB │ map:     0.56 kB
+[WebServer] dist/server/assets/workflows-BmVThNUx.js                                  0.40 kB │ gzip:   0.25 kB │ map:     1.65 kB
+[WebServer] dist/server/assets/nodes.index-C2F4bg1u.js                                0.60 kB │ gzip:   0.36 kB │ map:     0.51 kB
+[WebServer] dist/server/assets/nodes._id-B_D3UF8n.js                                  0.62 kB │ gzip:   0.36 kB │ map:     0.87 kB
+[WebServer] dist/server/assets/utils-BaIITfbS.js                                      0.64 kB │ gzip:   0.41 kB │ map:     0.86 kB
+[WebServer] dist/server/assets/nodes._id-B_WDJA_C.js                                  0.66 kB │ gzip:   0.38 kB │ map:     0.75 kB
+[WebServer] dist/server/assets/state-BorwZMaR.js                                      0.67 kB │ gzip:   0.32 kB │ map:     1.49 kB
+[WebServer] dist/server/assets/foundations._name-CArQ1P6-.js                          0.71 kB │ gzip:   0.39 kB │ map:    12.57 kB
+[WebServer] dist/server/assets/reference.pages._id-D3L93ok6.js                        0.71 kB │ gzip:   0.40 kB │ map:     1.75 kB
+[WebServer] dist/server/assets/reference.screens._id-8qcWkLu_.js                      0.72 kB │ gzip:   0.40 kB │ map:     1.90 kB
+[WebServer] dist/server/assets/templates.index-DZe1TlZa.js                            0.74 kB │ gzip:   0.40 kB │ map:    16.71 kB
+[WebServer] dist/server/assets/components.index-DNNNSZK5.js                           0.78 kB │ gzip:   0.43 kB │ map:    16.38 kB
+[WebServer] dist/server/assets/__23tanstack-start-server-fn-resolver-ncPo2TT9.js      0.79 kB │ gzip:   0.43 kB
+[WebServer] dist/server/assets/squadmate-states-D8gj_ArZ.js                           1.01 kB │ gzip:   0.49 kB │ map:     1.42 kB
+[WebServer] dist/server/assets/useNavigate-DtLE_gUt.js                                1.20 kB │ gzip:   0.67 kB │ map:     2.24 kB
+[WebServer] dist/server/assets/useRouterState-DgvQRdO7.js                             1.23 kB │ gzip:   0.64 kB │ map:     1.84 kB
+[WebServer] dist/server/assets/home-yv6cnW6K.js                                       1.30 kB │ gzip:   0.71 kB │ map:     1.70 kB
+[WebServer] dist/server/assets/reference.pages._id-DAutgT8x.js                        1.48 kB │ gzip:   0.65 kB │ map:     2.18 kB
+[WebServer] dist/server/assets/foundations.index-BHwGj6uO.js                          1.52 kB │ gzip:   0.64 kB │ map:     2.04 kB
+[WebServer] dist/server/assets/templates._name-CJecpHLN.js                            1.57 kB │ gzip:   0.76 kB │ map:    33.60 kB
+[WebServer] dist/server/assets/reference.screens._id-Kelo9Whz.js                      1.60 kB │ gzip:   0.71 kB │ map:     2.45 kB
+[WebServer] dist/server/assets/workflows-CwHkRvjk.js                                  1.63 kB │ gzip:   0.72 kB │ map:     2.46 kB
+[WebServer] dist/server/assets/templates._name-BkaS2KVb.js                            1.73 kB │ gzip:   0.88 kB │ map:    36.92 kB
+[WebServer] dist/server/assets/announce-BqQJGxXc.js                                   1.76 kB │ gzip:   0.81 kB │ map:     2.76 kB
+[WebServer] dist/server/assets/reference-viewer-DblOnrHl.js                           1.77 kB │ gzip:   0.78 kB │ map:     2.44 kB
+[WebServer] dist/server/assets/catalog-groups-DKFbhzKW.js                             1.98 kB │ gzip:   0.84 kB │ map:     3.39 kB
+[WebServer] dist/server/assets/site-theme-JbS5bKzE.js                                 1.99 kB │ gzip:   0.85 kB │ map:     3.52 kB
+[WebServer] dist/server/assets/reference.screens.index--MkAgXJd.js                    2.01 kB │ gzip:   0.79 kB │ map:     2.96 kB
+[WebServer] dist/server/assets/get-started-examples-CnRD1CsV.js                       2.15 kB │ gzip:   0.93 kB │ map:     2.29 kB
+[WebServer] dist/server/assets/redirect-Dxkhp6ew.js                                   2.75 kB │ gzip:   1.13 kB │ map:     3.79 kB
+[WebServer] dist/server/assets/sheet-presentation-DqKTSofb.js                         3.42 kB │ gzip:   1.43 kB │ map:     6.22 kB
+[WebServer] dist/server/assets/reference.pages.index-DsfruUbO.js                      3.55 kB │ gzip:   1.00 kB │ map:     4.55 kB
+[WebServer] dist/server/assets/demo-workflows-DwlM8an8.js                             5.02 kB │ gzip:   1.97 kB │ map:     9.28 kB
+[WebServer] dist/server/assets/link-BiOw2jbd.js                                       6.04 kB │ gzip:   2.26 kB │ map:    17.43 kB
+[WebServer] dist/server/assets/copy-UukmfNXf.js                                       6.24 kB │ gzip:   2.30 kB │ map:     8.64 kB
+[WebServer] dist/server/assets/react-dom-Bj6lUEzt.js                                  6.68 kB │ gzip:   1.98 kB │ map:    12.20 kB
+[WebServer] dist/server/assets/design-reference-CwixdC59.js                           7.72 kB │ gzip:   2.21 kB │ map:    10.70 kB
+[WebServer] dist/server/assets/get-started-DPb_hG4A.js                                8.53 kB │ gzip:   1.47 kB │ map:    10.58 kB
+[WebServer] dist/server/assets/_tanstack-start-manifest_v-CBe7oDKA.js                 8.59 kB │ gzip:   1.69 kB
+[WebServer] dist/server/assets/components.index-D6PBW09Z.js                           8.97 kB │ gzip:   2.22 kB │ map:    13.76 kB
+[WebServer] dist/server/assets/foundations.principles-BQG8jUmv.js                     9.04 kB │ gzip:   4.18 kB │ map:     9.68 kB
+[WebServer] dist/server/assets/reference.mascot-states-BY1qaLzo.js                    9.28 kB │ gzip:   3.22 kB │ map:    13.77 kB
+[WebServer] dist/server/assets/markdown-document-K5ZJxdhE.js                          9.79 kB │ gzip:   2.47 kB │ map:    17.30 kB
+[WebServer] dist/server/assets/foundations.mascots.motion-C1gGLp2-.js                12.35 kB │ gzip:   2.67 kB │ map:    18.20 kB
+[WebServer] dist/server/assets/dashboards.home-Df1xa5TY.js                           12.39 kB │ gzip:   3.33 kB │ map:    18.49 kB
+[WebServer] dist/server/assets/lazyRouteComponent-nizDkWFw.js                        12.59 kB │ gzip:   3.06 kB │ map:    27.65 kB
+[WebServer] dist/server/assets/mascot-motion-copy-wzmkVdVZ.js                        14.43 kB │ gzip:   5.37 kB │ map:    19.79 kB
+[WebServer] dist/server/assets/Match-CM2yCgDN.js                                     15.46 kB │ gzip:   4.06 kB │ map:    28.76 kB
+[WebServer] dist/server/assets/createServerFn-B17a1fnd.js                            15.68 kB │ gzip:   4.75 kB │ map:    35.04 kB
+[WebServer] dist/server/assets/-dashboards.shared-BZZo9GTi.js                        19.09 kB │ gzip:   4.64 kB │ map:    29.30 kB
+[WebServer] dist/server/assets/templates.index-cHKjwhNR.js                           32.75 kB │ gzip:   3.76 kB │ map:    39.88 kB
+[WebServer] dist/server/assets/chat-_FaCj9YC.js                                      33.24 kB │ gzip:   7.89 kB │ map:    52.79 kB
+[WebServer] dist/server/assets/design-assets-Dt2YgqyL.js                             36.47 kB │ gzip:   6.18 kB │ map:    25.62 kB
+[WebServer] dist/server/assets/router-C-PIXn4s.js                                    40.12 kB │ gzip:   9.80 kB │ map:   177.56 kB
+[WebServer] dist/server/assets/foundations._name-Drfl0u8h.js                         41.95 kB │ gzip:   9.46 kB │ map:    59.59 kB
+[WebServer] dist/server/assets/foundations.guide-CK59Yw1e.js                         42.38 kB │ gzip:  14.71 kB │ map:    43.74 kB
+[WebServer] dist/server/assets/template-catalog-Buq-tsYy.js                          42.84 kB │ gzip:  11.50 kB │ map:    62.35 kB
+[WebServer] dist/server/assets/dashboards.admin-CF4H7hwZ.js                          46.56 kB │ gzip:   9.21 kB │ map:    70.19 kB
+[WebServer] dist/server/assets/routes-DACvUHwF.js                                    47.09 kB │ gzip:  10.90 kB │ map:    61.95 kB
+[WebServer] dist/server/assets/builder-yl_HOUF0.js                                   47.74 kB │ gzip:  11.08 kB │ map:    77.69 kB
+[WebServer] dist/server/assets/catalog-preview-Cwt99D58.js                           48.72 kB │ gzip:   9.13 kB │ map:    35.81 kB
+[WebServer] dist/server/assets/copy-CjeA6ny2.js                                      51.46 kB │ gzip:  17.19 kB │ map:    68.33 kB
+[WebServer] dist/server/assets/tokens-D8nQHrK-.js                                    53.76 kB │ gzip:   8.30 kB │ map:    67.83 kB
+[WebServer] dist/server/assets/workflow-examples-DlnTDh5E.js                         78.06 kB │ gzip:  17.77 kB │ map:    79.21 kB
+[WebServer] dist/server/assets/sheet-BfvlNgSh.js                                     86.37 kB │ gzip:  21.88 kB │ map:   165.27 kB
+[WebServer] dist/server/assets/useMatch-D9gOGpfa.js                                 152.27 kB │ gzip:  38.63 kB │ map:   316.35 kB
+[WebServer] dist/server/assets/components._name-yRt6T7Yr.js                         244.63 kB │ gzip:  72.92 kB │ map:   454.05 kB
+[WebServer] dist/server/assets/templates._name-sXVUYwpC.js                          279.37 kB │ gzip:  64.90 kB │ map:   397.27 kB
+[WebServer] dist/server/assets/components._name-NiphZPEk.js                         331.55 kB │ gzip:  59.47 kB │ map:   432.83 kB
+[WebServer] dist/server/index.js                                                    703.17 kB │ gzip: 149.43 kB │ map: 1,298.21 kB
+[WebServer] dist/server/assets/_virtual_agent-docs-Dvg-MN3n.js                    1,538.56 kB │ gzip: 427.10 kB
+[WebServer] dist/server/assets/react-V2DBbubD.js                                  2,176.91 kB │ gzip: 520.77 kB │ map: 4,475.24 kB
+[WebServer] 
+
+[WebServer] ✓ built in 1.97s
+
+[WebServer] (node:77562) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] 
+[WebServer] > @tensquads/preview@ preview {run-worktree}/apps/preview
+[WebServer] > wrangler dev --config dist/server/wrangler.json --ip 127.0.0.1 --port ${PREVIEW_PORT:-5173}
+[WebServer] 
+
+2026-12-03T07:08:44.017Z pw:webserver HTTP GET: http://127.0.0.1:5197/
+2026-12-03T07:08:44.018Z pw:webserver Error while checking if http://127.0.0.1:5197/ is available: connect ECONNREFUSED 127.0.0.1:5197
+2026-12-03T07:08:44.018Z pw:webserver Waiting 1000ms
+[WebServer] 
+[WebServer]  ⛅️ wrangler 4.163.0
+[WebServer] ────────────────────
+
+[WebServer] Attaching additional modules:
+
+[WebServer] ┌──────────────────────────────────────────────────────────┬──────┬─────────────┐
+[WebServer] │ Name                                                     │ Type │ Size        │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/-dashboards.shared-BZZo9GTi.js                    │ esm  │ 18.64 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/Match-CM2yCgDN.js                                 │ esm  │ 15.10 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/__23tanstack-start-server-fn-resolver-ncPo2TT9.js │ esm  │ 0.77 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/_tanstack-start-manifest_v-CBe7oDKA.js            │ esm  │ 8.39 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/_virtual_agent-docs-Dvg-MN3n.js                   │ esm  │ 1502.50 KiB │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/announce-BqQJGxXc.js                              │ esm  │ 1.72 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/builder-yl_HOUF0.js                               │ esm  │ 46.62 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/catalog-BvZd69lA.js                               │ esm  │ 0.29 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/catalog-groups-DKFbhzKW.js                        │ esm  │ 1.94 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/catalog-preview-Cwt99D58.js                       │ esm  │ 47.58 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/chat-_FaCj9YC.js                                  │ esm  │ 32.46 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/chat-parts-BWQlWSyW.js                            │ esm  │ 0.30 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/components._name-NiphZPEk.js                      │ esm  │ 323.78 KiB  │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/components._name-yRt6T7Yr.js                      │ esm  │ 238.90 KiB  │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/components.index-D6PBW09Z.js                      │ esm  │ 8.76 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/components.index-DNNNSZK5.js                      │ esm  │ 0.77 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/copy-CjeA6ny2.js                                  │ esm  │ 50.26 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/copy-UukmfNXf.js                                  │ esm  │ 6.10 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/createServerFn-B17a1fnd.js                        │ esm  │ 15.31 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/dashboards.admin-CF4H7hwZ.js                      │ esm  │ 45.48 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/dashboards.home-Df1xa5TY.js                       │ esm  │ 12.10 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/demo-workflows-DwlM8an8.js                        │ esm  │ 4.91 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/design-assets-Dt2YgqyL.js                         │ esm  │ 35.62 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/design-reference-CwixdC59.js                      │ esm  │ 7.54 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/empty-plugin-adapters-B9nmqKgK.js                 │ esm  │ 0.34 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/foundations._name-CArQ1P6-.js                     │ esm  │ 0.69 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/foundations._name-Drfl0u8h.js                     │ esm  │ 40.97 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/foundations.guide-CK59Yw1e.js                     │ esm  │ 41.39 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/foundations.index-BHwGj6uO.js                     │ esm  │ 1.49 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/foundations.mascots.motion-C1gGLp2-.js            │ esm  │ 12.07 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/foundations.principles-BQG8jUmv.js                │ esm  │ 8.84 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/get-started-DPb_hG4A.js                           │ esm  │ 8.34 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/get-started-examples-CnRD1CsV.js                  │ esm  │ 2.10 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/home-yv6cnW6K.js                                  │ esm  │ 1.27 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/lazyRouteComponent-nizDkWFw.js                    │ esm  │ 12.29 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/link-BiOw2jbd.js                                  │ esm  │ 5.91 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/markdown-document-K5ZJxdhE.js                     │ esm  │ 9.57 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/markdown-path-7MK25KzW.js                         │ esm  │ 0.26 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/mascot-motion-copy-wzmkVdVZ.js                    │ esm  │ 14.09 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/nodes._id-B_D3UF8n.js                             │ esm  │ 0.61 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/nodes._id-B_WDJA_C.js                             │ esm  │ 0.65 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/nodes.index-C2F4bg1u.js                           │ esm  │ 0.59 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/react-V2DBbubD.js                                 │ esm  │ 2125.90 KiB │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/react-dom-Bj6lUEzt.js                             │ esm  │ 6.52 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/redirect-Dxkhp6ew.js                              │ esm  │ 2.69 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/reference-viewer-DblOnrHl.js                      │ esm  │ 1.74 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/reference.mascot-states-BY1qaLzo.js               │ esm  │ 9.07 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/reference.pages._id-D3L93ok6.js                   │ esm  │ 0.70 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/reference.pages._id-DAutgT8x.js                   │ esm  │ 1.45 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/reference.pages.index-DsfruUbO.js                 │ esm  │ 3.47 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/reference.screens._id-8qcWkLu_.js                 │ esm  │ 0.71 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/reference.screens._id-Kelo9Whz.js                 │ esm  │ 1.57 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/reference.screens.index--MkAgXJd.js               │ esm  │ 1.97 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/router-C-PIXn4s.js                                │ esm  │ 39.18 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/routes-DACvUHwF.js                                │ esm  │ 45.99 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/sheet-BfvlNgSh.js                                 │ esm  │ 84.35 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/sheet-presentation-DqKTSofb.js                    │ esm  │ 3.34 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/site-theme-JbS5bKzE.js                            │ esm  │ 1.95 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/squadmate-states-D8gj_ArZ.js                      │ esm  │ 0.99 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/squadmates-CTNpI_Gt.js                            │ esm  │ 0.22 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/start-x41cYSdY.js                                 │ esm  │ 0.33 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/state-BorwZMaR.js                                 │ esm  │ 0.65 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/template-catalog-Buq-tsYy.js                      │ esm  │ 41.84 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/templates._name-BkaS2KVb.js                       │ esm  │ 1.70 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/templates._name-CJecpHLN.js                       │ esm  │ 1.54 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/templates._name-sXVUYwpC.js                       │ esm  │ 272.82 KiB  │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/templates.index-DZe1TlZa.js                       │ esm  │ 0.73 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/templates.index-cHKjwhNR.js                       │ esm  │ 31.98 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/tokens-D8nQHrK-.js                                │ esm  │ 52.51 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/useMatch-D9gOGpfa.js                              │ esm  │ 148.71 KiB  │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/useNavigate-DtLE_gUt.js                           │ esm  │ 1.18 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/useRouterState-DgvQRdO7.js                        │ esm  │ 1.21 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/utils-BaIITfbS.js                                 │ esm  │ 0.63 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/workflow-examples-DlnTDh5E.js                     │ esm  │ 76.23 KiB   │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/workflows-BmVThNUx.js                             │ esm  │ 0.40 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ assets/workflows-CwHkRvjk.js                             │ esm  │ 1.60 KiB    │
+[WebServer] ├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+[WebServer] │ Total (76 modules)                                       │      │ 5553.21 KiB │
+[WebServer] └──────────────────────────────────────────────────────────┴──────┴─────────────┘
+
+[WebServer] ⎔ Starting local server...
+
+[WebServer] Wrangler detected this dev session is running in an AI agent.
+[WebServer] The Local Explorer API is available at http://127.0.0.1:5197/cdn-cgi/local/explorer/api
+[WebServer] Useful routes:
+[WebServer]   GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/local/workers - local Workers and bindings
+[WebServer]   POST http://127.0.0.1:5197/cdn-cgi/local/explorer/api/local/scheduled?worker=<name> - invoke a Worker's scheduled handler; cron is required (see the OpenAPI schema for the full request)
+[WebServer]   GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/storage/kv/namespaces - KV namespaces
+[WebServer]   GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/d1/database - D1 databases
+[WebServer]   GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/r2/buckets - R2 buckets
+[WebServer]   GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/workers/durable_objects/namespaces - Durable Object namespaces
+[WebServer]   GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/workflows - Workflows
+[WebServer]   POST http://127.0.0.1:5197/cdn-cgi/local/explorer/api/local/observability/query - run a read-only SQL query (SELECT/WITH only) over captured request traces and console logs. Tables: spans, logs (read attributes via json(attributes)). Example:
+[WebServer]     curl -X POST http://127.0.0.1:5197/cdn-cgi/local/explorer/api/local/observability/query -H 'Content-Type: application/json' -d '{"sql":"SELECT service, name, outcome, duration_ms FROM spans WHERE parent_id IS NULL LIMIT 20"}'
+[WebServer]   POST http://127.0.0.1:5197/cdn-cgi/local/explorer/api/local/observability/clear - clear all captured traces and logs
+[WebServer] If the routes above don't cover what you need, fetch the full OpenAPI schema (large - use only as a last resort):
+[WebServer]   GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api - OpenAPI schema
+
+2026-12-03T07:08:45.019Z pw:webserver HTTP GET: http://127.0.0.1:5197/
+[WebServer] [wrangler:info] Ready on http://127.0.0.1:5197
+
+2026-12-03T07:08:45.448Z pw:webserver HTTP Status: 200
+2026-12-03T07:08:45.448Z pw:webserver WebServer available
+[WebServer] [wrangler:info] GET / 200 OK (427ms)
+
+
+Running 1 test using 1 worker
+
+(node:77602) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/1] e2e/button.spec.ts:6:1 › Button previews variants, sizes, and interaction states
+[WebServer] [wrangler:info] GET /components/Button 200 OK (17ms)
+
+[WebServer] [wrangler:info] GET /assets/index-BY0t_QNU.css 200 OK (8ms)
+
+[WebServer] [wrangler:info] GET /assets/components-index-BpLhKqVW.css 200 OK (13ms)
+
+[WebServer] [wrangler:info] GET /assets/templates-DdE2oPw_.css 200 OK (14ms)
+
+[WebServer] [wrangler:info] GET /assets/index-CqtAieAY.js 200 OK (14ms)
+
+[WebServer] [wrangler:info] GET /assets/jsx-runtime-DtMjs_G5.js 200 OK (14ms)
+
+[WebServer] [wrangler:info] GET /assets/popup-C3Xt3PfL.js 200 OK (14ms)
+
+[WebServer] [wrangler:info] GET /assets/sides-Dn5cnjHh.js 200 OK (7ms)
+
+[WebServer] [wrangler:info] GET /assets/catalog-groups-B039jYux.js 200 OK (7ms)
+[WebServer] [wrangler:info] GET /assets/catalog-DXNNb2OA.js 200 OK (6ms)
+
+[WebServer] [wrangler:info] GET /assets/react-D98CvB7K.js 200 OK (7ms)
+
+[WebServer] [wrangler:info] GET /assets/dialog-parts-C-v4pIA1.js 200 OK (6ms)
+
+[WebServer] [wrangler:info] GET /assets/dialog-parts-CSVkuVPt.js 200 OK (6ms)
+
+[WebServer] [wrangler:info] GET /assets/Dialog-CqQaPfAx.js 200 OK (8ms)
+
+[WebServer] [wrangler:info] GET /assets/modal-attribute-DveA8TiB.js 200 OK (7ms)
+
+[WebServer] [wrangler:info] GET /assets/keyboard-jd6FiWwG.js 200 OK (13ms)
+[WebServer] [wrangler:info] GET /assets/shortcut-slot-a47bpF3p.js 200 OK (12ms)
+[WebServer] [wrangler:info] GET /assets/Drawer-CYYVGfRJ.js 200 OK (9ms)
+
+[WebServer] [wrangler:info] GET /assets/sheet-CclCEros.js 200 OK (10ms)
+
+[WebServer] [wrangler:info] GET /assets/announce-FzPYAAPI.js 200 OK (11ms)
+
+[WebServer] [wrangler:info] GET /assets/Popover-Bqhz7CMD.js 200 OK (12ms)
+
+[WebServer] [wrangler:info] GET /assets/HoverCard-CuIJWmtt.js 200 OK (12ms)
+
+[WebServer] [wrangler:info] GET /assets/design-reference-BtCNHbQu.js 200 OK (11ms)
+
+[WebServer] [wrangler:info] GET /assets/link-8ZiOI0TQ.js 200 OK (14ms)
+
+[WebServer] [wrangler:info] GET /assets/state-DnoQ_J-N.js 200 OK (14ms)
+
+[WebServer] [wrangler:info] GET /assets/copy-gUjkBhlP.js 200 OK (15ms)
+
+[WebServer] [wrangler:info] GET /assets/demo-workflows-DZAjqPJi.js 200 OK (20ms)
+
+[WebServer] [wrangler:info] GET /assets/template-catalog-Caj0LZtK.js 200 OK (20ms)
+
+[WebServer] [wrangler:info] GET /assets/JetBrainsMono-Regular-BQaDgvhP.woff2 200 OK (15ms)
+
+[WebServer] [wrangler:info] GET /assets/lazyRouteComponent-CDCD30j6.js 200 OK (16ms)
+
+[WebServer] [wrangler:info] GET /assets/Inter-Regular-COLGFB3M.woff2 200 OK (17ms)
+
+[WebServer] [wrangler:info] GET /assets/Inter-SemiBold-BAEEcJ4E.woff2 200 OK (18ms)
+
+[WebServer] [wrangler:info] GET /assets/Inter-Medium-CDhBSFyE.woff2 200 OK (17ms)
+
+[WebServer] [wrangler:info] GET /assets/useNavigate--VUSVmOl.js 200 OK (23ms)
+
+[WebServer] [wrangler:info] GET /assets/markdown-document-ChDjd8UC.js 200 OK (15ms)
+
+[WebServer] [wrangler:info] GET /assets/AlertDialog-8d816sVk.js 200 OK (17ms)
+
+[WebServer] [wrangler:info] GET /assets/components._name-33C71Bzk.js 200 OK (17ms)
+
+[WebServer] [wrangler:info] GET /assets/workflow-examples-DOaHmz6X.js 200 OK (16ms)
+
+[WebServer] [wrangler:info] GET /assets/squadmates-BfCjvfky.js 200 OK (17ms)
+
+[WebServer] [wrangler:info] GET /assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2 200 OK (9ms)
+
+2026-12-03T07:08:46.675Z pw:webserver Terminating the WebServer
+2026-12-03T07:08:46.685Z pw:webserver Terminated the WebServer
+  1 passed (9.6s)
