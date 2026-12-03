@@ -319,10 +319,12 @@ State and keyboard assertions live in [e2e/switch-segmented-control.spec.ts](e2e
 ## Commands
 
 - `mise exec -- pnpm install --frozen-lockfile` installs all root workspace dependencies, including the preview app, and builds the package.
-- `mise exec -- pnpm run check` runs lint, types, design and generated-file checks, unit tests, and package checks.
+- `mise exec -- pnpm run check` runs lint, types, design and generated-file checks, unit tests, and package checks in parallel.
+- `mise exec -- pnpm run check:preview` runs preview type checking and unit tests in parallel.
+- `mise exec -- pnpm run check:all` runs `check` and `check:preview` concurrently. CI uses this command in its `check` job. The parallel runner waits for every check to finish and exits non-zero if any check fails.
 - `mise exec -- pnpm run check:git-install` checks git dependency installation with npm and pnpm 10. Set `GITHUB_WORKSPACE` to the repository root and `GIT_INSTALL_SHA` to the commit to test. The pnpm fixture places its store under `node_modules` and checks that installation builds the distribution. It runs pnpm 10.34.9 through `npx`, so the result does not depend on the local pnpm. Both fixtures also check that the final consumer `node_modules` contains no preview-only package.
 - `mise exec -- pnpm run icons` regenerates the internal icon paths from the synced `design/agent-ui/components/bundle.js`. Do not edit `packages/ui/src/icons/icons.ts` by hand. `pnpm run icons:check` checks for drift and runs as part of `pnpm run check`.
-- `mise exec -- pnpm run verify` runs checks, preview checks, and browser tests.
+- `mise exec -- pnpm run verify` runs `check:all`, then browser tests if all checks pass.
 - `mise exec -- pnpm run docs` regenerates `llms.txt` and the component table above from component docs and OpenUI descriptions. Edit those sources rather than the generated output. `pnpm run docs:check` checks both outputs for drift. Both commands also reject unknown token names and family prefixes in `DESIGN.md` against the generated token CSS.
 - `mise exec -- pnpm run dev` starts the site locally.
 
