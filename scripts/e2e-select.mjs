@@ -128,6 +128,7 @@ const SHARED_CORE_PREFIXES = [
 function isSharedCoreFile(file) {
 	if (SHARED_CORE_EXACT.has(file)) return true;
 	if (/^packages\/ui\/src\/react\/.+\.openui\.ts$/.test(file)) return true;
+	if (/^packages\/ui\/src\/react\/[^/]+\/[^/]+\.fixture\.[^/]*\.txt$/.test(file)) return true;
 	for (const prefix of SHARED_CORE_PREFIXES) {
 		if (file.startsWith(prefix)) return true;
 	}
@@ -675,11 +676,6 @@ export function selectE2E({
 			if (file.endsWith(".md")) {
 				docsChanged = true;
 				reasons.push(`Component docs changed: ${file} -> /components/${comp}`);
-				continue;
-			}
-			if (/\.fixture\.(en|ar)\.txt$/.test(file)) {
-				openUIRelevant = true;
-				reasons.push(`Component fixture changed: ${file} -> /components/${comp}`);
 				continue;
 			}
 			if (/\.(ts|tsx|css)$/.test(file)) {

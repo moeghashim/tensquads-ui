@@ -98,6 +98,24 @@ describe("e2e-select script", () => {
 		},
 	);
 
+	it.each(["en", "ar"])("runs full for shared %s fixtures consumed by catalog and home previews", (locale) => {
+		for (const component of ["GoalCard", "Form", "Timeline"]) {
+			const file = `packages/ui/src/react/${component}/${component}.fixture.${locale}.txt`;
+			const plan = selectForFiles([file]);
+
+			expect(plan.mode).toBe("full");
+			expect(plan.specs).toEqual(
+				expect.arrayContaining([
+					"e2e/preview.spec.ts",
+					"e2e/openui/fixtures.spec.ts",
+					...Array.from({ length: 8 }, (_, index) => `e2e/locale-theme-smoke-${index + 1}.spec.ts`),
+				]),
+			);
+			expect(plan.smokeRoutes).toEqual([]);
+			expect(plan.reasons).toEqual([`Shared core file changed: ${file}`]);
+		}
+	});
+
 	it.each(["DESIGN.md", "apps/preview/src/routes/chat.tsx"])(
 		"does not let coverage from %s hide an unmapped preview file",
 		(knownFile) => {
