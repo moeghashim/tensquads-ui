@@ -1,0 +1,77 @@
+{
+  "command": "MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" PREVIEW_PORT=5197 PREVIEW_PREBUILT=1 PLAYWRIGHT_HTML_OPEN=never mise exec -- pnpm exec playwright test e2e/badge.spec.ts e2e/canvas-flow.spec.ts e2e/locale-theme-smoke.spec.ts --grep 'Badge previews every tone|Busy dots follow live dragging while (running|reduced)|smoke /components/Timeline ' --workers=1",
+  "exitCode": 1,
+  "stats": {
+    "startTime": "2026-12-03T09:34:40.869Z",
+    "duration": 14275.806,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "file": "badge.spec.ts",
+      "title": "Badge previews every tone",
+      "status": "expected",
+      "durationsMs": [
+        175
+      ],
+      "errors": []
+    },
+    {
+      "file": "canvas-flow.spec.ts",
+      "title": "Busy dots follow live dragging while running",
+      "status": "unexpected",
+      "durationsMs": [
+        5606
+      ],
+      "errors": [
+        {
+          "location": {
+            "file": "{run-worktree}/e2e/canvas-flow.spec.ts",
+            "column": 26,
+            "line": 195
+          },
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-edge-id=\"start-classify\"]').locator('.ts-canvas__edge')\nExpected: \u001b[32m\"M\u001b[7m472,372.5 C460,372.5 460\u001b[27m,330.5 448,330.5\"\u001b[39m\nReceived: \u001b[31m\"M\u001b[7m380.84375,372.5 C414.421875,372.5 414.421875\u001b[27m,330.5 448,330.5\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('[data-edge-id=\"start-classify\"]').locator('.ts-canvas__edge') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-edge-id=\"start-classify\"]').locator('.ts-canvas__edge')\u001b[22m\n\u001b[2m    14 × locator resolved to <path class=\"ts-canvas__edge\" data-slot=\"workflow-canvas-path\" d=\"M380.84375,372.5 C414.421875,372.5 414.421875,330.5 448,330.5\"></path>\u001b[22m\n\u001b[2m       - unexpected value \"M380.84375,372.5 C414.421875,372.5 414.421875,330.5 448,330.5\"\u001b[22m\n\n\n  193 | \t\t\tawait page.keyboard.press(\"Escape\");\n  194 | \t\t\tawait page.mouse.up();\n> 195 | \t\t\tawait expect(visible).toHaveAttribute(\"d\", before!);\n      | \t\t\t                      ^\n  196 | \t\t}\n  197 | \t});\n  198 | }\n    at {run-worktree}/e2e/canvas-flow.spec.ts:195:26"
+        }
+      ]
+    },
+    {
+      "file": "canvas-flow.spec.ts",
+      "title": "Busy dots follow live dragging while reduced",
+      "status": "unexpected",
+      "durationsMs": [
+        5456
+      ],
+      "errors": [
+        {
+          "location": {
+            "file": "{run-worktree}/e2e/canvas-flow.spec.ts",
+            "column": 26,
+            "line": 195
+          },
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-edge-id=\"start-classify\"]').locator('.ts-canvas__edge')\nExpected: \u001b[32m\"M\u001b[7m472,372.5 C460,372.5 460\u001b[27m,330.5 448,330.5\"\u001b[39m\nReceived: \u001b[31m\"M\u001b[7m380.84375,372.5 C414.421875,372.5 414.421875\u001b[27m,330.5 448,330.5\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('[data-edge-id=\"start-classify\"]').locator('.ts-canvas__edge') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-edge-id=\"start-classify\"]').locator('.ts-canvas__edge')\u001b[22m\n\u001b[2m    14 × locator resolved to <path class=\"ts-canvas__edge\" data-slot=\"workflow-canvas-path\" d=\"M380.84375,372.5 C414.421875,372.5 414.421875,330.5 448,330.5\"></path>\u001b[22m\n\u001b[2m       - unexpected value \"M380.84375,372.5 C414.421875,372.5 414.421875,330.5 448,330.5\"\u001b[22m\n\n\n  193 | \t\t\tawait page.keyboard.press(\"Escape\");\n  194 | \t\t\tawait page.mouse.up();\n> 195 | \t\t\tawait expect(visible).toHaveAttribute(\"d\", before!);\n      | \t\t\t                      ^\n  196 | \t\t}\n  197 | \t});\n  198 | }\n    at {run-worktree}/e2e/canvas-flow.spec.ts:195:26"
+        }
+      ]
+    },
+    {
+      "file": "locale-theme-smoke.spec.ts",
+      "title": "smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+      "status": "unexpected",
+      "durationsMs": [
+        525
+      ],
+      "errors": [
+        {
+          "location": {
+            "file": "{run-worktree}/e2e/locale-theme-smoke.spec.ts",
+            "column": 103,
+            "line": 153
+          },
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 93\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"description\": \"Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds\",\u001b[39m\n\u001b[31m+     \"help\": \"Elements must meet minimum color contrast ratio thresholds\",\u001b[39m\n\u001b[31m+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright\",\u001b[39m\n\u001b[31m+     \"id\": \"color-contrast\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"all\": Array [],\u001b[39m\n\u001b[31m+         \"any\": Array [\u001b[39m\n\u001b[31m+           Object {\u001b[39m\n\u001b[31m+             \"data\": Object {\u001b[39m\n\u001b[31m+               \"bgColor\": \"#ffffff\",\u001b[39m\n\u001b[31m+               \"contrastRatio\": 2.55,\u001b[39m\n\u001b[31m+               \"expectedContrastRatio\": \"4.5:1\",\u001b[39m\n\u001b[31m+               \"fgColor\": \"#a2a2a2\",\u001b[39m\n\u001b[31m+               \"fontSize\": \"9.0pt (12px)\",\u001b[39m\n\u001b[31m+               \"fontWeight\": \"normal\",\u001b[39m\n\u001b[31m+               \"messageKey\": null,\u001b[39m\n\u001b[31m+             },\u001b[39m\n\u001b[31m+             \"id\": \"color-contrast\",\u001b[39m\n\u001b[31m+             \"impact\": \"serious\",\u001b[39m\n\u001b[31m+             \"message\": \"Element has insufficient color contrast of 2.55 (foreground color: #a2a2a2, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1\",\u001b[39m\n\u001b[31m+             \"relatedNodes\": Array [\u001b[39m\n\u001b[31m+               Object {\u001b[39m\n\u001b[31m+                 \"html\": \"<div class=\\\"component-list\\\">\",\u001b[39m\n\u001b[31m+                 \"target\": Array [\u001b[39m\n\u001b[31m+                   \".ts-card__body > .component-list\",\u001b[39m\n\u001b[31m+                 ],\u001b[39m\n\u001b[31m+               },\u001b[39m\n\u001b[31m+             ],\u001b[39m\n\u001b[31m+           },\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+         \"failureSummary\": \"Fix any of the following:\u001b[39m\n\u001b[31m+   Element has insufficient color contrast of 2.55 (foreground color: #a2a2a2, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1\",\u001b[39m\n\u001b[31m+         \"html\": \"<time datetime=\\\"2026-12-01T09:42:18\\\" class=\\\"ts-timeline__time\\\" data-slot=\\\"timeline-time\\\" id=\\\"ui-sdk-_R_6cr2q_-time-waybill\\\" data-current=\\\"\\\" data-orientation=\\\"vertical\\\">09:42:18</time>\",\u001b[39m\n\u001b[31m+         \"impact\": \"serious\",\u001b[39m\n\u001b[31m+         \"none\": Array [],\u001b[39m\n\u001b[31m+         \"target\": Array [\u001b[39m\n\u001b[31m+           \"#ui-sdk-_R_6cr2q_-time-waybill\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"all\": Array [],\u001b[39m\n\u001b[31m+         \"any\": Array [\u001b[39m\n\u001b[31m+           Object {\u001b[39m\n\u001b[31m+             \"data\": Object {\u001b[39m\n\u001b[31m+               \"bgColor\": \"#ffffff\",\u001b[39m\n\u001b[31m+               \"contrastRatio\": 2.55,\u001b[39m\n\u001b[31m+               \"expectedContrastRatio\": \"4.5:1\",\u001b[39m\n\u001b[31m+               \"fgColor\": \"#a2a2a2\",\u001b[39m\n\u001b[31m+               \"fontSize\": \"9.0pt (12px)\",\u001b[39m\n\u001b[31m+               \"fontWeight\": \"normal\",\u001b[39m\n\u001b[31m+               \"messageKey\": null,\u001b[39m\n\u001b[31m+             },\u001b[39m\n\u001b[31m+             \"id\": \"color-contrast\",\u001b[39m\n\u001b[31m+             \"impact\": \"serious\",\u001b[39m\n\u001b[31m+             \"message\": \"Element has insufficient color contrast of 2.55 (foreground color: #a2a2a2, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1\",\u001b[39m\n\u001b[31m+             \"relatedNodes\": Array [\u001b[39m\n\u001b[31m+               Object {\u001b[39m\n\u001b[31m+                 \"html\": \"<div class=\\\"component-list\\\">\",\u001b[39m\n\u001b[31m+                 \"target\": Array [\u001b[39m\n\u001b[31m+                   \".ts-card__body > .component-list\",\u001b[39m\n\u001b[31m+                 ],\u001b[39m\n\u001b[31m+               },\u001b[39m\n\u001b[31m+             ],\u001b[39m\n\u001b[31m+           },\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+         \"failureSummary\": \"Fix any of the following:\u001b[39m\n\u001b[31m+   Element has insufficient color contrast of 2.55 (foreground color: #a2a2a2, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1\",\u001b[39m\n\u001b[31m+         \"html\": \"<div class=\\\"ts-timeline__description\\\" data-slot=\\\"timeline-description\\\" id=\\\"ui-sdk-_R_6cr2q_-description-waybill\\\" data-current=\\\"\\\" data-orientation=\\\"vertical\\\">Aramex express label</div>\",\u001b[39m\n\u001b[31m+         \"impact\": \"serious\",\u001b[39m\n\u001b[31m+         \"none\": Array [],\u001b[39m\n\u001b[31m+         \"target\": Array [\u001b[39m\n\u001b[31m+           \"#ui-sdk-_R_6cr2q_-description-waybill\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"tags\": Array [\u001b[39m\n\u001b[31m+       \"cat.color\",\u001b[39m\n\u001b[31m+       \"wcag2aa\",\u001b[39m\n\u001b[31m+       \"wcag143\",\u001b[39m\n\u001b[31m+       \"TTv5\",\u001b[39m\n\u001b[31m+       \"TT13.c\",\u001b[39m\n\u001b[31m+       \"EN-301-549\",\u001b[39m\n\u001b[31m+       \"EN-9.1.4.3\",\u001b[39m\n\u001b[31m+       \"ACT\",\u001b[39m\n\u001b[31m+       \"RGAAv4\",\u001b[39m\n\u001b[31m+       \"RGAA-3.2.1\",\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  151 | \t\t\t\t}\n  152 |\n> 153 | \t\t\t\texpect((await new AxeBuilder({ page }).exclude(\".reference-viewer iframe\").analyze()).violations).toEqual(\n      | \t\t\t\t                                                                                                  ^\n  154 | \t\t\t\t\t[],\n  155 | \t\t\t\t);\n  156 | \t\t\t\tawait capturePreviewScreenshots(page, testInfo, screenshotSlug(entry.route, state));\n    at {run-worktree}/e2e/locale-theme-smoke.spec.ts:153:103"
+        }
+      ]
+    }
+  ]
+}

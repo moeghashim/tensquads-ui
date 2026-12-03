@@ -1,0 +1,79 @@
+{
+  "conversionCommand": [
+    "mise",
+    "exec",
+    "--",
+    "pnpm",
+    "run",
+    "e2e:durations",
+    "--",
+    "{run-worktree}/.phase-report-roundtrip/reports",
+    "--run-id",
+    "local-focused-round2",
+    "--date",
+    "2026-12-03",
+    "--out",
+    "~/.no-mistakes/evidence/01M8XKMR6QF7D23G4J87BZ0EPN/round2-measured-durations.json"
+  ],
+  "conversionExit": 0,
+  "stdout": "\n> @tensquads/ui@0.1.0 e2e:durations {run-worktree}\n> node scripts/e2e-durations.mjs -- {run-worktree}/.phase-report-roundtrip/reports --run-id local-focused-round2 --date 2026-12-03 --out ~/.no-mistakes/evidence/01M8XKMR6QF7D23G4J87BZ0EPN/round2-measured-durations.json\n\nWrote 2 spec durations (15.07s total) to ~/.no-mistakes/evidence/01M8XKMR6QF7D23G4J87BZ0EPN/round2-measured-durations.json\n",
+  "independentSumsMilliseconds": {
+    "e2e/canvas-flow.spec.ts": 11197,
+    "e2e/locale-theme-smoke.spec.ts": 3866
+  },
+  "generatedSeconds": {
+    "e2e/canvas-flow.spec.ts": 11.2,
+    "e2e/locale-theme-smoke.spec.ts": 3.87
+  },
+  "measuredMapPartitions": [
+    [
+      "e2e/canvas-flow.spec.ts"
+    ],
+    [
+      "e2e/locale-theme-smoke.spec.ts"
+    ]
+  ],
+  "browserStats": {
+    "startTime": "2026-12-03T09:44:04.410Z",
+    "duration": 17504.828999999998,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "file": "e2e/canvas-flow.spec.ts",
+      "title": "Busy dots follow live dragging while running",
+      "status": "unexpected",
+      "durationsMs": [
+        5421
+      ]
+    },
+    {
+      "file": "e2e/canvas-flow.spec.ts",
+      "title": "Busy dots follow live dragging while reduced",
+      "status": "unexpected",
+      "durationsMs": [
+        5776
+      ]
+    },
+    {
+      "file": "e2e/locale-theme-smoke.spec.ts",
+      "title": "smoke /components/Badge renders in en/ar \u00d7 light/dark with RTL, a11y, 390px fit and D20 screenshots",
+      "status": "expected",
+      "durationsMs": [
+        3336
+      ]
+    },
+    {
+      "file": "e2e/locale-theme-smoke.spec.ts",
+      "title": "smoke /components/Timeline renders in en/ar \u00d7 light/dark with RTL, a11y, 390px fit and D20 screenshots",
+      "status": "unexpected",
+      "durationsMs": [
+        530
+      ]
+    }
+  ],
+  "screenshotsAvailable": 8
+}

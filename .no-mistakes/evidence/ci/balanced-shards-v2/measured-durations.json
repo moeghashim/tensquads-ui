@@ -1,0 +1,9 @@
+{
+	"sourceRunId": "local-focused-live",
+	"recordedAt": "2026-12-03",
+	"durations": {
+		"e2e/badge.spec.ts": 0.18,
+		"e2e/canvas-flow.spec.ts": 11.06,
+		"e2e/locale-theme-smoke.spec.ts": 0.53
+	}
+}

@@ -1,0 +1,28 @@
+{
+  "input": "Actual focused Playwright report suites split into artifact-shaped directories; no test results fabricated.",
+  "mergeCommand": "pnpm run e2e:durations -- .local-shard-validation/reports --run-id local-split-real-results --out .local-shard-validation/merged-durations.json",
+  "exitCode": 0,
+  "stdout": "\n> @tensquads/ui@0.1.0 e2e:durations {run-worktree}\n> node scripts/e2e-durations.mjs -- .local-shard-validation/reports --run-id local-split-real-results --out .local-shard-validation/merged-durations.json\n\nWrote 3 spec durations (11.77s total) to {run-worktree}/.local-shard-validation/merged-durations.json\n",
+  "payload": {
+    "sourceRunId": "local-split-real-results",
+    "recordedAt": "2026-12-03",
+    "durations": {
+      "e2e/badge.spec.ts": 0.18,
+      "e2e/canvas-flow.spec.ts": 11.06,
+      "e2e/locale-theme-smoke.spec.ts": 0.53
+    }
+  },
+  "shards": [
+    {
+      "shard": "1/2",
+      "stdout": "e2e/canvas-flow.spec.ts\n",
+      "exitCode": 0
+    },
+    {
+      "shard": "2/2",
+      "stdout": "e2e/badge.spec.ts\ne2e/locale-theme-smoke.spec.ts\n",
+      "exitCode": 0
+    }
+  ],
+  "oracle": "The measured 11.06s Canvas spec belongs alone; the 0.18s Badge and 0.53s Timeline specs belong together."
+}

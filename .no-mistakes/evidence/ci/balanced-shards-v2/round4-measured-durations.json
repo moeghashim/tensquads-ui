@@ -1,0 +1,9 @@
+{
+	"sourceRunId": "round4-local-browser",
+	"recordedAt": "2026-12-03",
+	"durations": {
+		"e2e/canvas-flow.spec.ts": 11.31,
+		"e2e/locale-theme-smoke.spec.ts": 0.52,
+		"e2e/tooltip.spec.ts": 0.3
+	}
+}

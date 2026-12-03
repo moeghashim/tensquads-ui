@@ -1,0 +1,24 @@
+{
+  "command": [
+    "mise",
+    "exec",
+    "--",
+    "pnpm",
+    "exec",
+    "playwright",
+    "test",
+    "e2e/tooltip.spec.ts",
+    "e2e/canvas-flow.spec.ts",
+    "e2e/locale-theme-smoke.spec.ts",
+    "--grep",
+    "Tooltip placement, focus|Busy dots follow live dragging while (running|reduced)|smoke /components/Timeline renders",
+    "--workers=1",
+    "--output",
+    "~/.no-mistakes/evidence/01M8XKMR6QF7D23G4J87BZ0EPN/round4-test-results"
+  ],
+  "exit": 1,
+  "environment": {
+    "PREVIEW_PORT": "5194",
+    "PREVIEW_PREBUILT": "1"
+  }
+}

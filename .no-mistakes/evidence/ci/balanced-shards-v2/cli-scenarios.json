@@ -1,0 +1,448 @@
+[
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "1/2"
+    ],
+    "exit": 0,
+    "stdout": "e2e/a.spec.ts\ne2e/d.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "2/2"
+    ],
+    "exit": 0,
+    "stdout": "e2e/b.spec.ts\ne2e/c.spec.ts\ne2e/nested/e.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "1/2"
+    ],
+    "exit": 0,
+    "stdout": "e2e/a.spec.ts\ne2e/d.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "oracle": "Worked LPT example 5,4,3,3,2 yields loads 8 and 9, repeat output identical."
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "1/2"
+    ],
+    "exit": 0,
+    "stdout": "e2e/a.spec.ts\ne2e/d.spec.ts\ne2e/nested/e.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "2/2"
+    ],
+    "exit": 0,
+    "stdout": "e2e/b.spec.ts\ne2e/c.spec.ts\ne2e/new.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "1/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/a.spec.ts\ne2e/nested/e.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "2/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/b.spec.ts\ne2e/new.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "3/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/c.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "4/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/d.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "mode": "missing",
+    "assigned": [
+      "e2e/a.spec.ts",
+      "e2e/nested/e.spec.ts",
+      "e2e/b.spec.ts",
+      "e2e/new.spec.ts",
+      "e2e/c.spec.ts",
+      "e2e/d.spec.ts"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "1/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/a.spec.ts\ne2e/nested/e.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "2/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/b.spec.ts\ne2e/new.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "3/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/c.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "4/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/d.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "mode": "empty-file",
+    "assigned": [
+      "e2e/a.spec.ts",
+      "e2e/nested/e.spec.ts",
+      "e2e/b.spec.ts",
+      "e2e/new.spec.ts",
+      "e2e/c.spec.ts",
+      "e2e/d.spec.ts"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "1/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/a.spec.ts\ne2e/nested/e.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "2/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/b.spec.ts\ne2e/new.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "3/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/c.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "4/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/d.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "mode": "empty-map",
+    "assigned": [
+      "e2e/a.spec.ts",
+      "e2e/nested/e.spec.ts",
+      "e2e/b.spec.ts",
+      "e2e/new.spec.ts",
+      "e2e/c.spec.ts",
+      "e2e/d.spec.ts"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "0/4"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Shard \"0/4\" is out of range. Expected 1 <= K <= N.\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "5/4"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Shard \"5/4\" is out of range. Expected 1 <= K <= N.\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--root",
+      "{run-worktree}/.local-shard-validation/fixture",
+      "--shard",
+      "abc"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Invalid --shard value \"abc\". Expected format K/N (for example 3/4).\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Missing required --shard K/N argument.\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--shard",
+      "1/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/agent-docs.spec.ts\ne2e/bar-chart-layout.spec.ts\ne2e/canvas.spec.ts\ne2e/chat-reply.spec.ts\ne2e/choice.spec.ts\ne2e/component-motion.spec.ts\ne2e/data-table-empty-state.spec.ts\ne2e/dialog.spec.ts\ne2e/get-started.spec.ts\ne2e/live-runs.spec.ts\ne2e/motion-recipes.spec.ts\ne2e/numbers-and-inputs.spec.ts\ne2e/palette.spec.ts\ne2e/sidebar.spec.ts\ne2e/status-components.spec.ts\ne2e/text-entry.spec.ts\ne2e/workflow-components.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "consumer": "Playwright --list",
+    "shard": "1/4",
+    "files": [
+      "e2e/agent-docs.spec.ts",
+      "e2e/bar-chart-layout.spec.ts",
+      "e2e/canvas.spec.ts",
+      "e2e/chat-reply.spec.ts",
+      "e2e/choice.spec.ts",
+      "e2e/component-motion.spec.ts",
+      "e2e/data-table-empty-state.spec.ts",
+      "e2e/dialog.spec.ts",
+      "e2e/get-started.spec.ts",
+      "e2e/live-runs.spec.ts",
+      "e2e/motion-recipes.spec.ts",
+      "e2e/numbers-and-inputs.spec.ts",
+      "e2e/palette.spec.ts",
+      "e2e/sidebar.spec.ts",
+      "e2e/status-components.spec.ts",
+      "e2e/text-entry.spec.ts",
+      "e2e/workflow-components.spec.ts"
+    ],
+    "discoveredTests": 79
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--shard",
+      "2/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/agent-run.spec.ts\ne2e/bulk-generation.spec.ts\ne2e/chat-arrow.spec.ts\ne2e/chat-set.spec.ts\ne2e/code-and-copy.spec.ts\ne2e/copy-code.spec.ts\ne2e/date-range-picker.spec.ts\ne2e/focus-regressions.spec.ts\ne2e/goal-card.spec.ts\ne2e/locale-theme-smoke.spec.ts\ne2e/navigation.spec.ts\ne2e/openui/fixtures.spec.ts\ne2e/platform-messages.spec.ts\ne2e/squadmate.spec.ts\ne2e/switch-segmented-control.spec.ts\ne2e/theme-toggle.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "consumer": "Playwright --list",
+    "shard": "2/4",
+    "files": [
+      "e2e/agent-run.spec.ts",
+      "e2e/bulk-generation.spec.ts",
+      "e2e/chat-arrow.spec.ts",
+      "e2e/chat-set.spec.ts",
+      "e2e/code-and-copy.spec.ts",
+      "e2e/copy-code.spec.ts",
+      "e2e/date-range-picker.spec.ts",
+      "e2e/focus-regressions.spec.ts",
+      "e2e/goal-card.spec.ts",
+      "e2e/locale-theme-smoke.spec.ts",
+      "e2e/navigation.spec.ts",
+      "e2e/openui/fixtures.spec.ts",
+      "e2e/platform-messages.spec.ts",
+      "e2e/squadmate.spec.ts",
+      "e2e/switch-segmented-control.spec.ts",
+      "e2e/theme-toggle.spec.ts"
+    ],
+    "discoveredTests": 182
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--shard",
+      "3/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/approval-sizing.spec.ts\ne2e/button.spec.ts\ne2e/chat-composer.spec.ts\ne2e/chat.spec.ts\ne2e/command-palette.spec.ts\ne2e/dashboard-components.spec.ts\ne2e/design-guide.spec.ts\ne2e/form.spec.ts\ne2e/input-field.spec.ts\ne2e/mascot-motion.spec.ts\ne2e/node.spec.ts\ne2e/overlays.spec.ts\ne2e/preview.spec.ts\ne2e/stat-tile-layout.spec.ts\ne2e/task-queue.spec.ts\ne2e/toolbar.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "consumer": "Playwright --list",
+    "shard": "3/4",
+    "files": [
+      "e2e/approval-sizing.spec.ts",
+      "e2e/button.spec.ts",
+      "e2e/chat-composer.spec.ts",
+      "e2e/chat.spec.ts",
+      "e2e/command-palette.spec.ts",
+      "e2e/dashboard-components.spec.ts",
+      "e2e/design-guide.spec.ts",
+      "e2e/form.spec.ts",
+      "e2e/input-field.spec.ts",
+      "e2e/mascot-motion.spec.ts",
+      "e2e/node.spec.ts",
+      "e2e/overlays.spec.ts",
+      "e2e/preview.spec.ts",
+      "e2e/stat-tile-layout.spec.ts",
+      "e2e/task-queue.spec.ts",
+      "e2e/toolbar.spec.ts"
+    ],
+    "discoveredTests": 61
+  },
+  {
+    "command": [
+      "node",
+      "scripts/e2e-shards.mjs",
+      "--shard",
+      "4/4"
+    ],
+    "exit": 0,
+    "stdout": "e2e/badge.spec.ts\ne2e/canvas-flow.spec.ts\ne2e/chat-demo.spec.ts\ne2e/chip.spec.ts\ne2e/component-docs.spec.ts\ne2e/dashboard-demos.spec.ts\ne2e/design-reference.spec.ts\ne2e/generation-queue.spec.ts\ne2e/inspector.spec.ts\ne2e/menu.spec.ts\ne2e/nodes-builder.spec.ts\ne2e/page-width.spec.ts\ne2e/run-waterfall.spec.ts\ne2e/status-and-feedback.spec.ts\ne2e/templates.spec.ts\ne2e/tooltip.spec.ts\n",
+    "stderr": ""
+  },
+  {
+    "consumer": "Playwright --list",
+    "shard": "4/4",
+    "files": [
+      "e2e/badge.spec.ts",
+      "e2e/canvas-flow.spec.ts",
+      "e2e/chat-demo.spec.ts",
+      "e2e/chip.spec.ts",
+      "e2e/component-docs.spec.ts",
+      "e2e/dashboard-demos.spec.ts",
+      "e2e/design-reference.spec.ts",
+      "e2e/generation-queue.spec.ts",
+      "e2e/inspector.spec.ts",
+      "e2e/menu.spec.ts",
+      "e2e/nodes-builder.spec.ts",
+      "e2e/page-width.spec.ts",
+      "e2e/run-waterfall.spec.ts",
+      "e2e/status-and-feedback.spec.ts",
+      "e2e/templates.spec.ts",
+      "e2e/tooltip.spec.ts"
+    ],
+    "discoveredTests": 225
+  },
+  {
+    "oracle": "Actual Playwright discovery IDs across four emitted selectors equal unfiltered discovery exactly once.",
+    "discoveredTests": 547
+  }
+]

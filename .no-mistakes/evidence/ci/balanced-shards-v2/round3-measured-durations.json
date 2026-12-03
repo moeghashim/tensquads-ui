@@ -1,0 +1,9 @@
+{
+  "sourceRunId": "round3-local",
+  "recordedAt": "2026-12-03",
+  "durations": {
+    "e2e/badge.spec.ts": 0.2,
+    "e2e/canvas-flow.spec.ts": 11.09,
+    "e2e/locale-theme-smoke.spec.ts": 0.52
+  }
+}

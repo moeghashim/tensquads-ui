@@ -1,0 +1,11 @@
+{
+  "cliChecksExit": 0,
+  "focusedPlaywrightExit": 1,
+  "durationCliExit": 0,
+  "reportRoundtripExit": 0,
+  "screenshotsExit": 0,
+  "previewStoppedExit": 130,
+  "previewPortClosed": true,
+  "temporaryFixturesRemoved": true,
+  "configuredVerify": "Supplied failure: exit 1. Full suite not rerun in this targeted phase."
+}

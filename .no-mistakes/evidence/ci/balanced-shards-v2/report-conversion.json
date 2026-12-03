@@ -1,0 +1,20 @@
+{
+  "command": "pnpm run e2e:durations -- test-results/playwright-report.json --run-id local-focused-live --out .local-shard-validation/measured-durations.json",
+  "exitCode": 0,
+  "stdout": "\n> @tensquads/ui@0.1.0 e2e:durations {run-worktree}\n> node scripts/e2e-durations.mjs -- test-results/playwright-report.json --run-id local-focused-live --out .local-shard-validation/measured-durations.json\n\nWrote 3 spec durations (11.77s total) to {run-worktree}/.local-shard-validation/measured-durations.json\n",
+  "oracle": "Raw durations from the actually executed Playwright results summed in milliseconds and converted to seconds, rounded to two decimals.",
+  "rawMilliseconds": {
+    "e2e/badge.spec.ts": 175,
+    "e2e/canvas-flow.spec.ts": 11062,
+    "e2e/locale-theme-smoke.spec.ts": 525
+  },
+  "written": {
+    "sourceRunId": "local-focused-live",
+    "recordedAt": "2026-12-03",
+    "durations": {
+      "e2e/badge.spec.ts": 0.18,
+      "e2e/canvas-flow.spec.ts": 11.06,
+      "e2e/locale-theme-smoke.spec.ts": 0.53
+    }
+  }
+}

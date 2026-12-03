@@ -1,0 +1,197 @@
+[WebServer] (node:73988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 4 tests using 1 worker
+
+(node:74033) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/4] e2e/badge.spec.ts:6:1 › Badge previews every tone
+[2/4] e2e/canvas-flow.spec.ts:162:2 › Busy dots follow live dragging while running
+  1) e2e/canvas-flow.spec.ts:162:2 › Busy dots follow live dragging while running ──────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-edge-id="start-classify"]').locator('.ts-canvas__edge')
+    Expected: "M472,372.5 C460,372.5 460,330.5 448,330.5"
+    Received: "M380.84375,372.5 C414.421875,372.5 414.421875,330.5 448,330.5"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-edge-id="start-classify"]').locator('.ts-canvas__edge') with timeout 5000ms
+      - waiting for locator('[data-edge-id="start-classify"]').locator('.ts-canvas__edge')
+        14 × locator resolved to <path class="ts-canvas__edge" data-slot="workflow-canvas-path" d="M380.84375,372.5 C414.421875,372.5 414.421875,330.5 448,330.5"></path>
+           - unexpected value "M380.84375,372.5 C414.421875,372.5 414.421875,330.5 448,330.5"
+
+
+      193 | 			await page.keyboard.press("Escape");
+      194 | 			await page.mouse.up();
+    > 195 | 			await expect(visible).toHaveAttribute("d", before!);
+          | 			                      ^
+      196 | 		}
+      197 | 	});
+      198 | }
+        at {run-worktree}/e2e/canvas-flow.spec.ts:195:26
+
+    Error Context: test-results/canvas-flow-Busy-dots-follow-live-dragging-while-running/error-context.md
+
+
+(node:74053) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[3/4] e2e/canvas-flow.spec.ts:162:2 › Busy dots follow live dragging while reduced
+  2) e2e/canvas-flow.spec.ts:162:2 › Busy dots follow live dragging while reduced ──────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-edge-id="start-classify"]').locator('.ts-canvas__edge')
+    Expected: "M472,372.5 C460,372.5 460,330.5 448,330.5"
+    Received: "M380.84375,372.5 C414.421875,372.5 414.421875,330.5 448,330.5"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-edge-id="start-classify"]').locator('.ts-canvas__edge') with timeout 5000ms
+      - waiting for locator('[data-edge-id="start-classify"]').locator('.ts-canvas__edge')
+        14 × locator resolved to <path class="ts-canvas__edge" data-slot="workflow-canvas-path" d="M380.84375,372.5 C414.421875,372.5 414.421875,330.5 448,330.5"></path>
+           - unexpected value "M380.84375,372.5 C414.421875,372.5 414.421875,330.5 448,330.5"
+
+
+      193 | 			await page.keyboard.press("Escape");
+      194 | 			await page.mouse.up();
+    > 195 | 			await expect(visible).toHaveAttribute("d", before!);
+          | 			                      ^
+      196 | 		}
+      197 | 	});
+      198 | }
+        at {run-worktree}/e2e/canvas-flow.spec.ts:195:26
+
+    Error Context: test-results/canvas-flow-Busy-dots-follow-live-dragging-while-reduced/error-context.md
+
+
+(node:74058) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[4/4] e2e/locale-theme-smoke.spec.ts:120:3 › locale and theme smoke › smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+  3) e2e/locale-theme-smoke.spec.ts:120:3 › locale and theme smoke › smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 93
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    +     "help": "Elements must meet minimum color contrast ratio thresholds",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#ffffff",
+    +               "contrastRatio": 2.55,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#a2a2a2",
+    +               "fontSize": "9.0pt (12px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.55 (foreground color: #a2a2a2, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"component-list\">",
+    +                 "target": Array [
+    +                   ".ts-card__body > .component-list",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.55 (foreground color: #a2a2a2, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +         "html": "<time datetime=\"2026-12-01T09:42:18\" class=\"ts-timeline__time\" data-slot=\"timeline-time\" id=\"ui-sdk-_R_6cr2q_-time-waybill\" data-current=\"\" data-orientation=\"vertical\">09:42:18</time>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "#ui-sdk-_R_6cr2q_-time-waybill",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#ffffff",
+    +               "contrastRatio": 2.55,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#a2a2a2",
+    +               "fontSize": "9.0pt (12px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.55 (foreground color: #a2a2a2, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"component-list\">",
+    +                 "target": Array [
+    +                   ".ts-card__body > .component-list",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.55 (foreground color: #a2a2a2, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +         "html": "<div class=\"ts-timeline__description\" data-slot=\"timeline-description\" id=\"ui-sdk-_R_6cr2q_-description-waybill\" data-current=\"\" data-orientation=\"vertical\">Aramex express label</div>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "#ui-sdk-_R_6cr2q_-description-waybill",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.color",
+    +       "wcag2aa",
+    +       "wcag143",
+    +       "TTv5",
+    +       "TT13.c",
+    +       "EN-301-549",
+    +       "EN-9.1.4.3",
+    +       "ACT",
+    +       "RGAAv4",
+    +       "RGAA-3.2.1",
+    +     ],
+    +   },
+    + ]
+
+      151 | 				}
+      152 |
+    > 153 | 				expect((await new AxeBuilder({ page }).exclude(".reference-viewer iframe").analyze()).violations).toEqual(
+          | 				                                                                                                  ^
+      154 | 					[],
+      155 | 				);
+      156 | 				await capturePreviewScreenshots(page, testInfo, screenshotSlug(entry.route, state));
+        at {run-worktree}/e2e/locale-theme-smoke.spec.ts:153:103
+
+    Error Context: test-results/locale-theme-smoke-locale--5d005-0px-fit-and-D20-screenshots/error-context.md
+
+
+  3 failed
+    e2e/canvas-flow.spec.ts:162:2 › Busy dots follow live dragging while running ───────────────────
+    e2e/canvas-flow.spec.ts:162:2 › Busy dots follow live dragging while reduced ───────────────────
+    e2e/locale-theme-smoke.spec.ts:120:3 › locale and theme smoke › smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots 
+  1 passed (14.4s)

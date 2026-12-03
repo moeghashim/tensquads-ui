@@ -1,0 +1,5 @@
+{
+  "disposable_directory_removed": true,
+  "preview_port_5194_closed": true,
+  "browser_processes": "Both manual browser and Playwright children awaited and closed"
+}

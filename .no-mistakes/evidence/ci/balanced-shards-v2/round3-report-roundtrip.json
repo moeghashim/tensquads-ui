@@ -1,0 +1,78 @@
+{
+  "oracle": "Sum real Playwright result durations in milliseconds by spec, convert to seconds and round to two decimals. Failed test durations must be included.",
+  "expected": {
+    "e2e/badge.spec.ts": 0.2,
+    "e2e/canvas-flow.spec.ts": 11.09,
+    "e2e/locale-theme-smoke.spec.ts": 0.52
+  },
+  "actual": {
+    "sourceRunId": "round3-local",
+    "recordedAt": "2026-12-03",
+    "durations": {
+      "e2e/badge.spec.ts": 0.2,
+      "e2e/canvas-flow.spec.ts": 11.09,
+      "e2e/locale-theme-smoke.spec.ts": 0.52
+    }
+  },
+  "statuses": [
+    {
+      "test": "Badge previews every tone",
+      "status": "passed",
+      "durationMs": 196
+    },
+    {
+      "test": "Busy dots follow live dragging while running",
+      "status": "failed",
+      "durationMs": 5485
+    },
+    {
+      "test": "Busy dots follow live dragging while reduced",
+      "status": "failed",
+      "durationMs": 5601
+    },
+    {
+      "test": "smoke /components/Timeline renders in en/ar \u00d7 light/dark with RTL, a11y, 390px fit and D20 screenshots",
+      "status": "failed",
+      "durationMs": 520
+    }
+  ],
+  "shards": [
+    {
+      "command": [
+        "mise",
+        "exec",
+        "--",
+        "node",
+        "scripts/e2e-shards.mjs",
+        "--root",
+        "{run-worktree}/.test-phase/fixture",
+        "--shard",
+        "1/2"
+      ],
+      "exit": 0,
+      "files": [
+        "e2e/canvas-flow.spec.ts"
+      ],
+      "seconds": 11.09
+    },
+    {
+      "command": [
+        "mise",
+        "exec",
+        "--",
+        "node",
+        "scripts/e2e-shards.mjs",
+        "--root",
+        "{run-worktree}/.test-phase/fixture",
+        "--shard",
+        "2/2"
+      ],
+      "exit": 0,
+      "files": [
+        "e2e/badge.spec.ts",
+        "e2e/locale-theme-smoke.spec.ts"
+      ],
+      "seconds": 0.72
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "mise",
+    "exec",
+    "--",
+    "pnpm",
+    "exec",
+    "playwright",
+    "test",
+    "e2e/canvas-flow.spec.ts",
+    "e2e/locale-theme-smoke.spec.ts",
+    "--grep",
+    "Busy dots follow live dragging while (running|reduced)|smoke /components/(Timeline|Badge) renders",
+    "--workers=1"
+  ],
+  "env": {
+    "PREVIEW_PORT": "5197",
+    "PREVIEW_PREBUILT": "1",
+    "PLAYWRIGHT_HTML_OPEN": "never"
+  },
+  "exit": 1
+}
