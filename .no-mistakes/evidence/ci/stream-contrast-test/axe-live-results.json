@@ -1,0 +1,5176 @@
+[
+  {
+    "state": {
+      "locale": "en",
+      "direction": "ltr",
+      "theme": "light"
+    },
+    "lines": [
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "1root = Squadmate(\"petra\", \"running\", 64, \"en\")"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "2root = Badge(\"Checking\", \"info\")"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "3root = Field(\"Store name\", \"storeName\", \"\", \"Bannaa Market\", \"\", \"\", false, false)"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "4root = Switch(\"Email me when done\", true, false)"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "5root = SegmentedControl(\"Billing cadence\", [\"Weekly\", \"Monthly\"], \"Weekly\")"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "6root = Button(\"Send back\", \"soft\", \"md\", true, false)"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "7root = Button(\"Approve plan\", \"solid\", \"md\", true, false)"
+      }
+    ],
+    "durationMs": 524,
+    "violations": [],
+    "incomplete": [],
+    "checkedNodes": [
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#0d0d0d",
+              "bgColor": "#f9f9f9",
+              "contrastRatio": 18.46,
+              "fontSize": "10.5pt (14px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 18.46"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>OpenUI stream</strong>",
+        "target": [
+          ".stream-code > .stream-demo__pane-heading > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#00692a",
+              "bgColor": "#f9f9f9",
+              "contrastRatio": 6.53,
+              "fontSize": "10.5pt (14px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.53"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__live\"><span aria-hidden=\"true\"></span>Live</span>",
+        "target": [
+          ".stream-code__live"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">1</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Squadmate</strong>(<span class=\"stream-code__string\">\"petra\"</span>, <span class=\"stream-code__string\">\"running\"</span>, 64, <span class=\"stream-code__string\">\"en\"</span>)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Squadmate</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"petra\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"running\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"en\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">2</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Badge</strong>(<span class=\"stream-code__string\">\"Checking\"</span>, <span class=\"stream-code__string\">\"info\"</span>)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Badge</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Checking\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"info\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">3</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Field</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Store name\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"storeName\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Bannaa Market\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__string:nth-child(6)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">4</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Switch</strong>(<span class=\"stream-code__string\">\"Email me when done\"</span>, true, false)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Switch</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Email me when done\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code > .stream-code__string"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">5</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>SegmentedControl</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Billing cadence\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Weekly\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Monthly\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Weekly\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(6)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">6</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Button</strong>(<span class=\"stream-code__string\">\"Send back\"</span>, <span class=\"stream-code__string\">\"soft\"</span>, <span class=\"stream-code__string\">\"md\"</span>, true, false)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Button</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Send back\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"soft\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"md\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">7</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Button</strong>(<span class=\"stream-code__string\">\"Approve plan\"</span>, <span class=\"stream-code__string\">\"solid\"</span>, <span class=\"stream-code__string\">\"md\"</span>, true, false)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Button</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Approve plan\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"solid\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"md\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f9f9f9",
+              "contrastRatio": 6.25,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.25"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span>Line 7 of 7</span>",
+        "target": [
+          ".stream-code__footer > span"
+        ]
+      }
+    ]
+  },
+  {
+    "state": {
+      "locale": "en",
+      "direction": "ltr",
+      "theme": "dark"
+    },
+    "lines": [
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "1root = Squadmate(\"petra\", \"running\", 64, \"en\")"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "2root = Badge(\"Checking\", \"info\")"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "3root = Field(\"Store name\", \"storeName\", \"\", \"Bannaa Market\", \"\", \"\", false, false)"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "4root = Switch(\"Email me when done\", true, false)"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "5root = SegmentedControl(\"Billing cadence\", [\"Weekly\", \"Monthly\"], \"Weekly\")"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "6root = Button(\"Send back\", \"soft\", \"md\", true, false)"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "7root = Button(\"Approve plan\", \"solid\", \"md\", true, false)"
+      }
+    ],
+    "durationMs": 580,
+    "violations": [],
+    "incomplete": [],
+    "checkedNodes": [
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#ffffff",
+              "bgColor": "#181818",
+              "contrastRatio": 17.75,
+              "fontSize": "10.5pt (14px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 17.75"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>OpenUI stream</strong>",
+        "target": [
+          ".stream-code > .stream-demo__pane-heading > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#04b84c",
+              "bgColor": "#181818",
+              "contrastRatio": 6.73,
+              "fontSize": "10.5pt (14px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.73"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__live\"><span aria-hidden=\"true\"></span>Live</span>",
+        "target": [
+          ".stream-code__live"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">1</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Squadmate</strong>(<span class=\"stream-code__string\">\"petra\"</span>, <span class=\"stream-code__string\">\"running\"</span>, 64, <span class=\"stream-code__string\">\"en\"</span>)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Squadmate</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"petra\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"running\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"en\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">2</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Badge</strong>(<span class=\"stream-code__string\">\"Checking\"</span>, <span class=\"stream-code__string\">\"info\"</span>)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Badge</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Checking\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"info\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">3</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Field</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Store name\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"storeName\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Bannaa Market\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__string:nth-child(6)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">4</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Switch</strong>(<span class=\"stream-code__string\">\"Email me when done\"</span>, true, false)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Switch</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Email me when done\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code > .stream-code__string"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">5</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>SegmentedControl</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Billing cadence\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Weekly\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Monthly\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Weekly\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(6)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">6</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Button</strong>(<span class=\"stream-code__string\">\"Send back\"</span>, <span class=\"stream-code__string\">\"soft\"</span>, <span class=\"stream-code__string\">\"md\"</span>, true, false)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Button</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Send back\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"soft\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"md\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">7</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Button</strong>(<span class=\"stream-code__string\">\"Approve plan\"</span>, <span class=\"stream-code__string\">\"solid\"</span>, <span class=\"stream-code__string\">\"md\"</span>, true, false)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Button</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"Approve plan\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"solid\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"md\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#181818",
+              "contrastRatio": 8.09,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.09"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span>Line 7 of 7</span>",
+        "target": [
+          ".stream-code__footer > span"
+        ]
+      }
+    ]
+  },
+  {
+    "state": {
+      "locale": "ar",
+      "direction": "rtl",
+      "theme": "light"
+    },
+    "lines": [
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "1root = Squadmate(\"petra\", \"running\", 64, \"ar\")"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "2root = Badge(\"قيد التحقق\", \"info\")"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "3root = Field(\"اسم المتجر\", \"storeName\", \"\", \"متجر بنّاء\", \"\", \"\", false, false)"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "4root = Switch(\"أرسل إليّ إشعاراً عند الانتهاء\", true, false)"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "5root = SegmentedControl(\"وتيرة الفوترة\", [\"أسبوعي\", \"شهري\"], \"أسبوعي\")"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "6root = Button(\"إعادة للمراجعة\", \"soft\", \"md\", true, false)"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "7root = Button(\"اعتماد الخطة\", \"solid\", \"md\", true, false)"
+      }
+    ],
+    "durationMs": 384,
+    "violations": [],
+    "incomplete": [],
+    "checkedNodes": [
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#0d0d0d",
+              "bgColor": "#f9f9f9",
+              "contrastRatio": 18.46,
+              "fontSize": "10.5pt (14px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 18.46"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>بث OpenUI</strong>",
+        "target": [
+          ".stream-code > .stream-demo__pane-heading > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">1</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Squadmate</strong>(<span class=\"stream-code__string\">\"petra\"</span>, <span class=\"stream-code__string\">\"running\"</span>, 64, <span class=\"stream-code__string\">\"ar\"</span>)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Squadmate</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"petra\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"running\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"ar\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">2</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Badge</strong>(<span class=\"stream-code__string\">\"قيد التحقق\"</span>, <span class=\"stream-code__string\">\"info\"</span>)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Badge</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"قيد التحقق\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"info\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">3</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Field</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"اسم المتجر\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"storeName\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"متجر بنّاء\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__string:nth-child(6)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">4</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Switch</strong>(<span class=\"stream-code__string\">\"أرسل إليّ إشعاراً عند الانتهاء\"</span>, true, false)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Switch</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"أرسل إليّ إشعاراً عند الانتهاء\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code > .stream-code__string"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">5</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>SegmentedControl</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"وتيرة الفوترة\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"أسبوعي\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"شهري\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"أسبوعي\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(6)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">6</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Button</strong>(<span class=\"stream-code__string\">\"إعادة للمراجعة\"</span>, <span class=\"stream-code__string\">\"soft\"</span>, <span class=\"stream-code__string\">\"md\"</span>, true, false)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Button</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"إعادة للمراجعة\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"soft\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"md\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">7</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Button</strong>(<span class=\"stream-code__string\">\"اعتماد الخطة\"</span>, <span class=\"stream-code__string\">\"solid\"</span>, <span class=\"stream-code__string\">\"md\"</span>, true, false)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 5.93,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 5.93"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#282828",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 13.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.28"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Button</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"اعتماد الخطة\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"solid\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#004f99",
+              "bgColor": "#f3f3f3",
+              "contrastRatio": 7.34,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 7.34"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"md\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#5d5d5d",
+              "bgColor": "#f9f9f9",
+              "contrastRatio": 6.25,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.25"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span>السطر 7 من 7</span>",
+        "target": [
+          ".stream-code__footer > span"
+        ]
+      }
+    ]
+  },
+  {
+    "state": {
+      "locale": "ar",
+      "direction": "rtl",
+      "theme": "dark"
+    },
+    "lines": [
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "1root = Squadmate(\"petra\", \"running\", 64, \"ar\")"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "2root = Badge(\"قيد التحقق\", \"info\")"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "3root = Field(\"اسم المتجر\", \"storeName\", \"\", \"متجر بنّاء\", \"\", \"\", false, false)"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "4root = Switch(\"أرسل إليّ إشعاراً عند الانتهاء\", true, false)"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "5root = SegmentedControl(\"وتيرة الفوترة\", [\"أسبوعي\", \"شهري\"], \"أسبوعي\")"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "6root = Button(\"إعادة للمراجعة\", \"soft\", \"md\", true, false)"
+      },
+      {
+        "current": "true",
+        "shown": "true",
+        "hidden": "false",
+        "text": "7root = Button(\"اعتماد الخطة\", \"solid\", \"md\", true, false)"
+      }
+    ],
+    "durationMs": 357,
+    "violations": [],
+    "incomplete": [],
+    "checkedNodes": [
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#ffffff",
+              "bgColor": "#181818",
+              "contrastRatio": 17.75,
+              "fontSize": "10.5pt (14px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 17.75"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>بث OpenUI</strong>",
+        "target": [
+          ".stream-code > .stream-demo__pane-heading > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">1</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Squadmate</strong>(<span class=\"stream-code__string\">\"petra\"</span>, <span class=\"stream-code__string\">\"running\"</span>, 64, <span class=\"stream-code__string\">\"ar\"</span>)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Squadmate</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"petra\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"running\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"ar\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(1) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">2</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Badge</strong>(<span class=\"stream-code__string\">\"قيد التحقق\"</span>, <span class=\"stream-code__string\">\"info\"</span>)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Badge</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"قيد التحقق\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"info\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(2) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">3</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Field</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"اسم المتجر\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"storeName\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"متجر بنّاء\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(3) > code > .stream-code__string:nth-child(6)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">4</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Switch</strong>(<span class=\"stream-code__string\">\"أرسل إليّ إشعاراً عند الانتهاء\"</span>, true, false)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Switch</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"أرسل إليّ إشعاراً عند الانتهاء\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(4) > code > .stream-code__string"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">5</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>SegmentedControl</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"وتيرة الفوترة\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"أسبوعي\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"شهري\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"أسبوعي\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(5) > code > .stream-code__string:nth-child(6)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">6</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Button</strong>(<span class=\"stream-code__string\">\"إعادة للمراجعة\"</span>, <span class=\"stream-code__string\">\"soft\"</span>, <span class=\"stream-code__string\">\"md\"</span>, true, false)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Button</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"إعادة للمراجعة\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"soft\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"md\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(6) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__number\" aria-hidden=\"true\">7</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > .stream-code__number[aria-hidden=\"true\"]"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<code><span class=\"stream-code__binding\">root = </span><strong>Button</strong>(<span class=\"stream-code__string\">\"اعتماد الخطة\"</span>, <span class=\"stream-code__string\">\"solid\"</span>, <span class=\"stream-code__string\">\"md\"</span>, true, false)</code>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#131313",
+              "contrastRatio": 8.47,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.47"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__binding\">root = </span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__binding"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#dcdcdc",
+              "bgColor": "#131313",
+              "contrastRatio": 13.54,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "bold",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 13.54"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<strong>Button</strong>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > strong"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"اعتماد الخطة\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__string:nth-child(3)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"solid\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__string:nth-child(4)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#339cff",
+              "bgColor": "#131313",
+              "contrastRatio": 6.49,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 6.49"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span class=\"stream-code__string\">\"md\"</span>",
+        "target": [
+          ".stream-code__line.stream-reveal[data-current=\"true\"]:nth-child(7) > code > .stream-code__string:nth-child(5)"
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#afafaf",
+              "bgColor": "#181818",
+              "contrastRatio": 8.09,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [],
+            "impact": "serious",
+            "message": "Element has sufficient color contrast of 8.09"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": null,
+        "html": "<span>السطر 7 من 7</span>",
+        "target": [
+          ".stream-code__footer > span"
+        ]
+      }
+    ]
+  }
+]

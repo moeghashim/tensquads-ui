@@ -1,0 +1,60 @@
+{
+  "oracle": "WCAG AA normal text needs 4.5:1; #303030 on #202020 is below 1.3:1",
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#303030",
+                "bgColor": "#202020",
+                "contrastRatio": 1.23,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<span class=\"stream-code__string\" data-contrast-probe=\"seventh-line\" style=\"color: rgb(48, 48, 48); background-color: rgb(32, 32, 32);\">\"اعتماد الخطة\"</span>",
+                  "target": [
+                    "span[data-contrast-probe=\"seventh-line\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 1.23 (foreground color: #303030, background color: #202020, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"stream-code__string\" data-contrast-probe=\"seventh-line\" style=\"color: rgb(48, 48, 48); background-color: rgb(32, 32, 32);\">\"اعتماد الخطة\"</span>",
+          "target": [
+            "span[data-contrast-probe=\"seventh-line\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.23 (foreground color: #303030, background color: #202020, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    }
+  ]
+}
