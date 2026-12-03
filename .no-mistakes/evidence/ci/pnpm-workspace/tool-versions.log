@@ -1,0 +1,5 @@
+Command: ['mise', 'exec', '--', 'sh', '-c', 'node --version && pnpm --version']
+v26.13.1
+10.34.9
+
+Exit: 0; elapsed: 0.2s

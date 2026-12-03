@@ -1,0 +1,24 @@
+Command: ['mise', 'exec', '--', 'pnpm', 'exec', 'playwright', 'test', '--config=.test-pnpm/preview.config.ts', 'e2e/preview.spec.ts', '--grep', 'home renders hero', '--reporter=list', '--output=~/.no-mistakes/evidence/01M8X8FCK2H7ZEV0TM82FCFR2P/playwright-results']
+[WebServer] (node:53585) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:53606) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:53630) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:53650) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:53681) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/preview.spec.ts:67:1 › home renders hero, wall, stats, browse tabs, and stream demo (3.2s)
+
+  1 passed (9.1s)
+
+Exit: 0; elapsed: 9.5s

@@ -1,0 +1,157 @@
+Command: ['mise', 'exec', '--', 'pnpm', 'run', 'check:git-install']
+
+> @tensquads/ui@0.1.0 check:git-install {run-worktree}
+> node scripts/check-git-install.mjs
+
+npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Wrote to {run-worktree}/.test-pnpm/tmp/tensquads-ui-git-install-slUCHb/package.json:
+
+{
+  "name": "tensquads-ui-git-install-sluchb",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
+
+
+npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 13 packages, and audited 14 packages in 24s
+
+2 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   @tensquads/ui@0.1.0 (prepare: node scripts/build.mjs)
+npm warn install-scripts   @openuidev/lang-core@1.1.1 (postinstall: node ./postinstall.cjs)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 15 packages, and audited 29 packages in 574ms
+
+2 packages are looking for funding
+  run `npm fund` for details
+
+2 moderate severity vulnerabilities
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   @openuidev/lang-core@1.1.1 (postinstall: node ./postinstall.cjs)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+Git dependency install built dist, omitted preview-only packages, and resolved every public subpath.
+npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+   ╭──────────────────────────────────────────────────────────────────────╮
+   │                                                                      │
+   │                 Update available! 10.34.9 → 12.25.1.                 │
+   │                 Changelog: https://pnpm.io/v/12.25.1                 │
+   │   To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -   │
+   │                                                                      │
+   ╰──────────────────────────────────────────────────────────────────────╯
+
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 2, reused 0, downloaded 2, added 0
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install$ pnpm install
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: Scope: all 3 workspace projects
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: Lockfile is up to date, resolution step is skipped
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: Progress: resolved 1, reused 0, downloaded 0, added 0
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: Packages: +236
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install:    ╭──────────────────────────────────────────────────────────────────────╮
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install:    │                                                                      │
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install:    │                 Update available! 10.34.9 → 12.25.1.                 │
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install:    │                 Changelog: https://pnpm.io/v/12.25.1                 │
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install:    │   To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -   │
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install:    │                                                                      │
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install:    ╰──────────────────────────────────────────────────────────────────────╯
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: Progress: resolved 236, reused 0, downloaded 98, added 97
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: Progress: resolved 236, reused 0, downloaded 192, added 178
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: Progress: resolved 236, reused 0, downloaded 228, added 227
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: Progress: resolved 236, reused 0, downloaded 231, added 231
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: Progress: resolved 236, reused 0, downloaded 234, added 234
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install:  WARN  Tarball download average speed 0 KiB/s (size 2 KiB) is below 50 KiB/s: https://registry.npmjs.org/css.escape/-/css.escape-1.5.1.tgz (GET)
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: Progress: resolved 236, reused 0, downloaded 235, added 234
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: Progress: resolved 236, reused 0, downloaded 235, added 235
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install:  WARN  GET https://registry.npmjs.org/@stablelib/base64/-/base64-1.0.1.tgz error (ECONNRESET). Will retry in 10 seconds. 2 retries left.
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: Progress: resolved 236, reused 0, downloaded 236, added 235
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: Progress: resolved 236, reused 0, downloaded 236, added 236, done
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: dependencies:
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + @openuidev/lang-core 1.1.1
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + @openuidev/react-lang 1.1.1
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + @ui-sdk/core 0.1.0-beta.17
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + @ui-sdk/react 0.1.0-beta.17
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + zod 4.6.7
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: devDependencies:
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + @anthropic-ai/sdk 1.10.0
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + @axe-core/playwright 4.14.0
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + @biomejs/biome 2.6.4
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + @playwright/test 1.64.1
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + @testing-library/jest-dom 6.9.1
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + @testing-library/react 16.3.3
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + @types/node 26.6.6
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + @types/react 19.3.0
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + @types/react-dom 19.3.0
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + jsdom 31.0.1
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + react 19.2.3
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + react-dom 19.2.3
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + typescript 7.0.2
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: + vitest 5.1.0
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: . prepare$ node scripts/build.mjs
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: . prepare: npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: . prepare: npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: . prepare: npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: . prepare: npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: . prepare: Done
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: ╭ Warning ─────────────────────────────────────────────────────────────────────╮
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: │                                                                              │
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: │   Ignored build scripts: @openuidev/lang-core@1.1.1, esbuild@0.28.2,         │
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: │   workerd@1.20261116.1.                                                      │
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: │   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: │   to run scripts.                                                            │
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: │                                                                              │
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: ╰──────────────────────────────────────────────────────────────────────────────╯
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: Done in 27.6s using pnpm v10.34.9
+...3908_4fd464b697368b7e29d71452a07aeb11 pnpm-install: Done
+Progress: resolved 2, reused 0, downloaded 3, added 0
+Packages: +13
++++++++++++++
+Progress: resolved 13, reused 9, downloaded 4, added 12
+Progress: resolved 13, reused 9, downloaded 4, added 13, done
+
+dependencies:
++ @tensquads/ui 0.1.0
++ react 19.3.1
++ react-dom 19.3.1
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: @openuidev/lang-core@1.1.1.                         │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 31.9s using pnpm v10.34.9
+pnpm 10.34.9 git dependency install built dist under a node_modules store path with no preview packages.
+
+Exit: 0; elapsed: 98.8s

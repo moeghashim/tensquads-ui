@@ -1,0 +1,14 @@
+Command: ['mise', 'exec', '--', 'pnpm', 'exec', 'vitest', 'run', 'scripts/build-icons.test.ts', 'packages/ui/src/openui/server/server.test.ts']
+
+ RUN  v5.1.0 {run-worktree}
+
+[2Ktransforming...✓ 567 modules transformed.
+rendering chunks...
+
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Start at  00:20:46
+   Duration  2.13s (environment 61%, transform 14%, import 10%, tests 9%, setup 7%)
+
+
+Exit: 0; elapsed: 2.9s
