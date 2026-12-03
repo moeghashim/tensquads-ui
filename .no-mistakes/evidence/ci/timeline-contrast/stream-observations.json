@@ -1,0 +1,38 @@
+[
+  {
+    "locale": "en",
+    "theme": "light",
+    "hiddenOnReplay": 14,
+    "hiddenOnLanguageChange": 14,
+    "finiteRunningAfterSettle": 0,
+    "replayViolations": [],
+    "languageSwitchViolations": []
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "hiddenOnReplay": 14,
+    "hiddenOnLanguageChange": 14,
+    "finiteRunningAfterSettle": 0,
+    "replayViolations": [],
+    "languageSwitchViolations": []
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "hiddenOnReplay": 14,
+    "hiddenOnLanguageChange": 14,
+    "finiteRunningAfterSettle": 0,
+    "replayViolations": [],
+    "languageSwitchViolations": []
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "hiddenOnReplay": 14,
+    "hiddenOnLanguageChange": 14,
+    "finiteRunningAfterSettle": 0,
+    "replayViolations": [],
+    "languageSwitchViolations": []
+  }
+]

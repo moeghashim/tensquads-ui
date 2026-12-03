@@ -1,0 +1,9 @@
+{
+  "locale": "en",
+  "theme": "dark",
+  "hiddenOnReplay": 14,
+  "hiddenOnLanguageChange": 14,
+  "finiteRunningAfterSettle": 0,
+  "replayViolations": [],
+  "languageSwitchViolations": []
+}

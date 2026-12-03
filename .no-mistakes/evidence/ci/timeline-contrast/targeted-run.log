@@ -1,0 +1,16 @@
+[WebServer] (node:50822) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 5 tests using 1 worker
+
+(node:50853) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/5] e2e/local-animation-evidence.spec.ts:10:1 › local streaming replay and language restart settle before axe en/light
+[2/5] e2e/local-animation-evidence.spec.ts:10:1 › local streaming replay and language restart settle before axe en/dark
+[3/5] e2e/local-animation-evidence.spec.ts:10:1 › local streaming replay and language restart settle before axe ar/light
+[4/5] e2e/local-animation-evidence.spec.ts:10:1 › local streaming replay and language restart settle before axe ar/dark
+[5/5] e2e/helpers/locale-theme-smoke.ts:143:4 › locale and theme smoke (5/8) › smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+  5 passed (41.0s)
