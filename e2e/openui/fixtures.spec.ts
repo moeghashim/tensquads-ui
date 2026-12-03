@@ -2,11 +2,14 @@ import { readFileSync } from "node:fs";
 import { createParser } from "@openuidev/lang-core";
 import { expect, test } from "@playwright/test";
 import { createTensquadsLibrary, getRegisteredComponents } from "../../packages/ui/src/openui";
+import { filterOpenUIComponents } from "../helpers/e2e-filters";
+
+const componentsToVerify = filterOpenUIComponents(getRegisteredComponents(), process.env.OPENUI_COMPONENTS);
 
 for (const locale of ["en", "ar"] as const) {
 	test(`every component fixture parses and renders in ${locale}`, async ({ page }) => {
 		test.setTimeout(120_000);
-		for (const component of getRegisteredComponents()) {
+		for (const component of componentsToVerify) {
 			const fixture = readFileSync(
 				`packages/ui/src/react/${component.name}/${component.name}.fixture.${locale}.txt`,
 				"utf8",

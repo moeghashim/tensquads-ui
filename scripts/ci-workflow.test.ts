@@ -4,14 +4,19 @@ import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 
 interface WorkflowStep {
+	name?: string;
+	uses?: string;
+	shell?: string;
 	if?: string;
 	run?: string;
 }
 
 interface WorkflowJob {
 	name: string;
+	if?: string;
 	needs: string[];
 	shards: number[] | null;
+	shardExpr?: string;
 	steps: WorkflowStep[];
 }
 
@@ -91,13 +96,20 @@ function parseWorkflowJobs(yamlText: string): Record<string, WorkflowJob> {
 			currentStep = null;
 			if (trimmed.startsWith("needs:")) {
 				currentJob.needs = parseInlineArray(trimmed.slice("needs:".length));
+			} else if (trimmed.startsWith("if:")) {
+				currentJob.if = trimmed.slice("if:".length).trim();
 			}
 			continue;
 		}
 
 		if (!inSteps) {
 			if (trimmed.startsWith("shard:")) {
-				currentJob.shards = parseInlineArray(trimmed.slice("shard:".length)).map(Number);
+				const raw = trimmed.slice("shard:".length).trim();
+				if (raw.startsWith("${{")) {
+					currentJob.shardExpr = raw;
+				} else {
+					currentJob.shards = parseInlineArray(raw).map(Number);
+				}
 			}
 			continue;
 		}
@@ -114,6 +126,10 @@ function parseWorkflowJobs(yamlText: string): Record<string, WorkflowJob> {
 				} else {
 					currentStep.run = value;
 				}
+			} else if (rest.startsWith("uses:")) {
+				currentStep.uses = rest.slice("uses:".length).trim();
+			} else if (rest.startsWith("name:")) {
+				currentStep.name = rest.slice("name:".length).trim();
 			} else if (rest.startsWith("if:")) {
 				currentStep.if = rest.slice("if:".length).trim();
 			}
@@ -121,7 +137,11 @@ function parseWorkflowJobs(yamlText: string): Record<string, WorkflowJob> {
 		}
 
 		if (indent === 8 && currentStep) {
-			if (trimmed.startsWith("run:")) {
+			if (trimmed.startsWith("shell:")) {
+				currentStep.shell = trimmed.slice("shell:".length).trim();
+			} else if (trimmed.startsWith("uses:")) {
+				currentStep.uses = trimmed.slice("uses:".length).trim();
+			} else if (trimmed.startsWith("run:")) {
 				const value = trimmed.slice("run:".length).trim();
 				if (value === "|" || value === ">") {
 					blockScalarIndent = indent;
@@ -191,12 +211,17 @@ function leafKey(leaf: LeafCommand): string {
 	return `${leaf.cwd}::${leaf.command}`;
 }
 
-function evaluateCondition(condition: string, context: Record<string, unknown>): boolean {
-	const expression = condition
+function evaluateExpression(expression: string, context: Record<string, unknown>): unknown {
+	const normalized = expression
 		.trim()
 		.replace(/^\$\{\{\s*([\s\S]*?)\s*\}\}$/, "$1")
-		.replace(/needs\.([\w-]+)\.result/g, 'needs["$1"].result');
-	return Boolean(runInNewContext(expression, context));
+		.replace(/needs\.([\w-]+)\./g, 'needs["$1"].')
+		.replace(/steps\.([\w-]+)\./g, 'steps["$1"].');
+	return runInNewContext(normalized, { fromJSON: JSON.parse, ...context });
+}
+
+function evaluateCondition(condition: string, context: Record<string, unknown>): boolean {
+	return Boolean(evaluateExpression(condition, context));
 }
 
 function expandJobCommands(
@@ -210,7 +235,15 @@ function expandJobCommands(
 	for (const shard of shardValues) {
 		for (const step of job.steps) {
 			if (!step.run) continue;
-			if (shard !== null && step.if && !evaluateCondition(step.if, { matrix: { shard } })) {
+			if (
+				shard !== null &&
+				step.if &&
+				!evaluateCondition(step.if, {
+					matrix: { shard },
+					needs: { "e2e-plan": { outputs: { mode: "full" } } },
+					steps: { "shard-files": { outputs: { has_files: "true" } } },
+				})
+			) {
 				continue;
 			}
 			const interpolated =
@@ -224,6 +257,42 @@ function expandJobCommands(
 }
 
 describe("CI workflow coverage", () => {
+	it("uses the Bash interpreter for Playwright shard execution in the container", () => {
+		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
+		const shardStep = jobs.e2e?.steps.find((step) => step.name?.startsWith("Run Playwright shard "));
+
+		expect(shardStep).toBeDefined();
+		expect(shardStep?.shell).toBe("bash");
+	});
+
+	it("runs e2e-plan without setup-node and drives the e2e matrix dynamically", () => {
+		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
+		const planJob = jobs["e2e-plan"];
+		const e2eJob = jobs.e2e;
+
+		expect(planJob).toBeDefined();
+		expect(planJob?.steps.some((step) => step.uses?.startsWith("actions/setup-node"))).toBe(false);
+
+		expect(e2eJob?.if).toBeDefined();
+		expect(evaluateCondition(e2eJob?.if ?? "", { needs: { "e2e-plan": { outputs: { mode: "none" } } } })).toBe(false);
+		expect(evaluateCondition(e2eJob?.if ?? "", { needs: { "e2e-plan": { outputs: { mode: "selected" } } } })).toBe(
+			true,
+		);
+		expect(evaluateCondition(e2eJob?.if ?? "", { needs: { "e2e-plan": { outputs: { mode: "full" } } } })).toBe(true);
+
+		expect(e2eJob?.shardExpr).toBeDefined();
+		expect(
+			evaluateExpression(e2eJob?.shardExpr ?? "", {
+				needs: { "e2e-plan": { outputs: { mode: "selected", shards: "[1,2]" } } },
+			}),
+		).toEqual([1, 2]);
+		expect(
+			evaluateExpression(e2eJob?.shardExpr ?? "", {
+				needs: { "e2e-plan": { outputs: { mode: "full", shards: "[1,2,3,4]" } } },
+			}),
+		).toEqual([1, 2, 3, 4]);
+	});
+
 	it("covers every check in pnpm run check and check:preview and every Vitest shard without drops", () => {
 		const workflowText = readFileSync(resolve(".github/workflows/ci.yml"), "utf8");
 		const jobs = parseWorkflowJobs(workflowText);
@@ -232,20 +301,31 @@ describe("CI workflow coverage", () => {
 
 		const verifyJob = jobs.verify;
 		expect(verifyJob).toBeDefined();
-		const requiredJobs = ["check", "unit", "git-install", "e2e"];
+		const requiredJobs = ["check", "unit", "git-install", "e2e-plan", "e2e"];
 		expect(verifyJob?.needs.toSorted()).toEqual(requiredJobs.toSorted());
 
 		const verifyGuard = verifyJob?.steps.find((step) => step.run === "exit 1")?.if ?? "";
 		const results = ["success", "failure", "cancelled", "skipped"];
+		const planModes = ["full", "selected", "none", ""];
 		const combinations = requiredJobs.reduce<string[][]>(
 			(rows) => rows.flatMap((row) => results.map((result) => [...row, result])),
 			[[]],
 		);
-		for (const row of combinations) {
-			const needs = Object.fromEntries(requiredJobs.map((job, index) => [job, { result: row[index] }]));
-			expect(evaluateCondition(verifyGuard, { needs }), JSON.stringify(needs)).toBe(
-				row.some((result) => result !== "success"),
-			);
+		for (const mode of planModes) {
+			for (const row of combinations) {
+				const needs = Object.fromEntries(
+					requiredJobs.map((job, index) => [
+						job,
+						job === "e2e-plan" ? { result: row[index], outputs: { mode } } : { result: row[index] },
+					]),
+				);
+				const e2eIndex = requiredJobs.indexOf("e2e");
+				const otherJobsPassed = row.every((result, index) => index === e2eIndex || result === "success");
+				const e2eResult = row[e2eIndex];
+				const e2eAcceptable = e2eResult === "success" || (e2eResult === "skipped" && mode === "none");
+				const expectedShouldFail = !(otherJobsPassed && e2eAcceptable);
+				expect(evaluateCondition(verifyGuard, { needs }), JSON.stringify({ mode, needs })).toBe(expectedShouldFail);
+			}
 		}
 
 		const ciLeaves = (verifyJob?.needs ?? []).flatMap((jobName) => {

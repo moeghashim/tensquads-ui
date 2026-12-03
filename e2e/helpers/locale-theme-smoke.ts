@@ -7,6 +7,7 @@ import { workflowIds } from "../../apps/preview/src/components/nodes/demo-workfl
 import { siteCopy } from "../../apps/preview/src/copy";
 import { foundationNames, pageDesigns, productScreens } from "../../apps/preview/src/reference";
 import { templates } from "../../apps/preview/src/template-catalog";
+import { filterSmokeSlice, parseSmokeRoutesEnv as parseSmokeRoutesValue } from "./e2e-filters";
 import {
 	capturePreviewScreenshots,
 	expectNoHorizontalScroll,
@@ -66,14 +67,16 @@ export const smokeRoutes: readonly SmokeRoute[] = [
 	...Object.values(dynamicRouteCatalogs).flat(),
 ];
 
-export function getSmokeSlice(slice: number, sliceCount: number): readonly SmokeRoute[] {
-	if (!Number.isInteger(sliceCount) || sliceCount < 1) {
-		throw new RangeError(`Invalid sliceCount: ${sliceCount}. Expected a positive integer.`);
-	}
-	if (!Number.isInteger(slice) || slice < 0 || slice >= sliceCount) {
-		throw new RangeError(`Invalid slice index: ${slice}. Expected 0 <= slice < ${sliceCount}.`);
-	}
-	return smokeRoutes.filter((_, index) => index % sliceCount === slice);
+export function parseSmokeRoutesEnv(raw: string | undefined = process.env.SMOKE_ROUTES): ReadonlySet<string> | null {
+	return parseSmokeRoutesValue(raw);
+}
+
+export function getSmokeSlice(
+	slice: number,
+	sliceCount: number,
+	rawEnv: string | undefined = process.env.SMOKE_ROUTES,
+): readonly SmokeRoute[] {
+	return filterSmokeSlice(smokeRoutes, slice, sliceCount, rawEnv);
 }
 
 export function smokeTestTitle(route: string): string {
@@ -113,6 +116,7 @@ const rtlEdgeWidths = [1440, 390] as const;
 
 export function defineSmokeTests(slice: number, sliceCount: number): void {
 	const sliceRoutes = getSmokeSlice(slice, sliceCount);
+	if (sliceRoutes.length === 0) return;
 
 	test.describe(`locale and theme smoke (${slice + 1}/${sliceCount})`, () => {
 		const rtlCatalogEdges = new Map<number, InlineEdges>();

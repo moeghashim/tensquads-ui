@@ -134,8 +134,50 @@ jobs:
         env:
           GIT_INSTALL_SHA: ${{ steps.checkout-commit.outputs.sha }}
 
+  e2e-plan:
+    name: e2e-plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      specs: ${{ steps.plan.outputs.specs }}
+      smoke_routes: ${{ steps.plan.outputs.smoke_routes }}
+      openui_components: ${{ steps.plan.outputs.openui_components }}
+      shards: ${{ steps.plan.outputs.shards }}
+      shard_count: ${{ steps.plan.outputs.shard_count }}
+      reasons: ${{ steps.plan.outputs.reasons }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ inputs.branch || github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+      - name: Compute E2E plan
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            git fetch --no-tags --depth=1 --filter=blob:none origin "$PR_BASE_SHA"
+            node scripts/e2e-select.mjs --event "$EVENT_NAME" --base "$PR_BASE_SHA" --github-output "$GITHUB_OUTPUT"
+          else
+            {
+              echo "mode=full"
+              echo "specs=[]"
+              echo "smoke_routes=[]"
+              echo "openui_components=[]"
+              echo "shards=[1,2,3,4]"
+              echo "shard_count=4"
+              echo "reasons=[\"Event is $EVENT_NAME; running full suite.\"]"
+            } >> "$GITHUB_OUTPUT"
+            echo "Event is $EVENT_NAME; running full E2E suite across 4 shards."
+          fi
+
   e2e:
-    name: e2e (${{ matrix.shard }}/4)
+    name: e2e (${{ matrix.shard }}/${{ needs.e2e-plan.outputs.shard_count }})
+    needs: [e2e-plan]
+    if: needs.e2e-plan.outputs.mode != 'none'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     container:
@@ -146,7 +188,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: ${{ fromJSON(needs.e2e-plan.outputs.mode == 'none' && '[1]' || needs.e2e-plan.outputs.shards) }}
     steps:
       - name: Configure git safe.directory
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -155,23 +197,69 @@ jobs:
           ref: ${{ inputs.branch || github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
           filter: blob:none
+      - name: Resolve shard spec list
+        id: shard-files
+        env:
+          PLAN_MODE: ${{ needs.e2e-plan.outputs.mode }}
+          PLAN_SPECS: ${{ needs.e2e-plan.outputs.specs }}
+          SHARD_COUNT: ${{ needs.e2e-plan.outputs.shard_count }}
+        run: |
+          if [ "$PLAN_MODE" = "selected" ]; then
+            files="$(node scripts/e2e-shards.mjs --shard "${{ matrix.shard }}/$SHARD_COUNT" --files-json "$PLAN_SPECS")"
+          else
+            files="$(node scripts/e2e-shards.mjs --shard "${{ matrix.shard }}/$SHARD_COUNT")"
+          fi
+          if [ -z "$files" ]; then
+            echo "has_files=false" >> "$GITHUB_OUTPUT"
+            echo "No specs assigned to shard ${{ matrix.shard }}/$SHARD_COUNT in $PLAN_MODE mode; skipping Playwright."
+          else
+            echo "has_files=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "files<<EOF"
+              echo "$files"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          fi
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: steps.shard-files.outputs.has_files == 'true'
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.shard-files.outputs.has_files == 'true'
         with:
           node-version: 26.13.1
       - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        if: steps.shard-files.outputs.has_files == 'true'
         with:
           path: /github/home/.pnpm-store
           key: e2e-pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: |
             e2e-pnpm-store-${{ runner.os }}-
-      - run: pnpm install --frozen-lockfile
+      - if: steps.shard-files.outputs.has_files == 'true'
+        run: pnpm install --frozen-lockfile
       - name: Build preview
+        if: steps.shard-files.outputs.has_files == 'true'
         run: pnpm run build:preview
-      - name: Run Playwright shard ${{ matrix.shard }}/4
+      - name: Run Playwright shard ${{ matrix.shard }}/${{ needs.e2e-plan.outputs.shard_count }}
+        shell: bash
+        if: steps.shard-files.outputs.has_files == 'true'
         env:
           PREVIEW_PREBUILT: "1"
-        run: pnpm exec playwright test $(node scripts/e2e-shards.mjs --shard ${{ matrix.shard }}/4)
+          PLAN_MODE: ${{ needs.e2e-plan.outputs.mode }}
+          PLAN_SMOKE_ROUTES: ${{ needs.e2e-plan.outputs.smoke_routes }}
+          PLAN_OPENUI_COMPONENTS: ${{ needs.e2e-plan.outputs.openui_components }}
+          SHARD_FILES: ${{ steps.shard-files.outputs.files }}
+        run: |
+          mapfile -t spec_args <<< "$SHARD_FILES"
+          if [ "${#spec_args[@]}" -eq 0 ] || [ -z "${spec_args[0]}" ]; then
+            echo "Guard: no spec files assigned to shard ${{ matrix.shard }}/${{ needs.e2e-plan.outputs.shard_count }}; exiting 0."
+            exit 0
+          fi
+          if [ "$PLAN_MODE" = "selected" ] && [ -n "$PLAN_SMOKE_ROUTES" ] && [ "$PLAN_SMOKE_ROUTES" != "[]" ]; then
+            export SMOKE_ROUTES="$PLAN_SMOKE_ROUTES"
+          fi
+          if [ "$PLAN_MODE" = "selected" ] && [ -n "$PLAN_OPENUI_COMPONENTS" ] && [ "$PLAN_OPENUI_COMPONENTS" != "[]" ]; then
+            export OPENUI_COMPONENTS="$PLAN_OPENUI_COMPONENTS"
+          fi
+          pnpm exec playwright test "${spec_args[@]}"
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -199,10 +287,10 @@ jobs:
   verify:
     name: verify
     if: ${{ always() }}
-    needs: [check, unit, git-install, e2e]
+    needs: [check, unit, git-install, e2e-plan, e2e]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Require check, unit, git-install, and e2e jobs to pass
-        if: ${{ needs.check.result != 'success' || needs.unit.result != 'success' || needs.git-install.result != 'success' || needs.e2e.result != 'success' }}
+      - name: Require check, unit, git-install, e2e-plan, and e2e jobs to pass
+        if: ${{ needs.check.result != 'success' || needs.unit.result != 'success' || needs.git-install.result != 'success' || needs.e2e-plan.result != 'success' || (needs.e2e.result != 'success' && !(needs.e2e.result == 'skipped' && needs.e2e-plan.outputs.mode == 'none')) }}
         run: exit 1
