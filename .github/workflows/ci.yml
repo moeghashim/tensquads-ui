@@ -69,6 +69,8 @@ jobs:
               package.json|\
               pnpm-lock.yaml|\
               pnpm-workspace.yaml|\
+              tsconfig.build.json|\
+              tsconfig.json|\
               packages/ui/*|\
               scripts/build.mjs|\
               scripts/check-git-install.mjs|\
@@ -88,7 +90,7 @@ jobs:
       - name: Skip git-install
         if: steps.scope.outputs.run != 'true'
         run: |
-          echo "Skipping check:git-install: PR does not touch package.json, pnpm-lock.yaml, pnpm-workspace.yaml, packages/ui/**, scripts/build.mjs, scripts/check-git-install.mjs, scripts/check-pack.mjs, or .github/workflows/ci.yml."
+          echo "Skipping check:git-install: PR does not touch package.json, pnpm-lock.yaml, pnpm-workspace.yaml, tsconfig.build.json, tsconfig.json, packages/ui/**, scripts/build.mjs, scripts/check-git-install.mjs, scripts/check-pack.mjs, or .github/workflows/ci.yml."
       - name: Resolve checked-out commit
         id: checkout-commit
         if: steps.scope.outputs.run == 'true'
