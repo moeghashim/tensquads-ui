@@ -1,12 +1,13 @@
-[WebServer] (node:91935) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+PREVIEW_PREBUILT=1 PREVIEW_PORT=5286 pnpm exec playwright test e2e/local-startup-validation.spec.ts --workers=1 --reporter=line --output=~/.no-mistakes/evidence/01M8XDSVCJJDQRMY2WBJA4HJTN/prebuilt-results
+[WebServer] (node:14122) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
 
 
 Running 1 test using 1 worker
 
-(node:91983) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:14174) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 
-[1/1] e2e/gate-preview-temp.spec.ts:4:1 › preview serves a hydrated interactive Switch page
-  1 passed (1.7s)
+[1/1] e2e/local-startup-validation.spec.ts:3:1 › built preview hydrates and accepts a keyboard interaction
+  1 passed (1.6s)

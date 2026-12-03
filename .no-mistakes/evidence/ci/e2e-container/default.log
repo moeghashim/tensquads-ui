@@ -1,10 +1,11 @@
-[WebServer] (node:91699) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+PREVIEW_PREBUILT=None PREVIEW_PORT=5286 pnpm exec playwright test e2e/local-startup-validation.spec.ts --workers=1 --reporter=line --output=~/.no-mistakes/evidence/01M8XDSVCJJDQRMY2WBJA4HJTN/default-results
+[WebServer] (node:13989) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
 
-[WebServer] (node:91720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:14011) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
 
-[WebServer] (node:91744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:14036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
 
 [WebServer] [plugin builtin:vite-reporter] 
@@ -13,15 +14,15 @@
 [WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 [WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
 
-[WebServer] (node:91751) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:14070) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
 
 
 Running 1 test using 1 worker
 
-(node:91784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:14107) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 
-[1/1] e2e/gate-preview-temp.spec.ts:4:1 › preview serves a hydrated interactive Switch page
-  1 passed (5.8s)
+[1/1] e2e/local-startup-validation.spec.ts:3:1 › built preview hydrates and accepts a keyboard interaction
+  1 passed (7.7s)

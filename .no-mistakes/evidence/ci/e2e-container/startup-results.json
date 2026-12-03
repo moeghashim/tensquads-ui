@@ -1,0 +1,17 @@
+[
+  {
+    "scenario": "default",
+    "exit_code": 0,
+    "build_output_rewritten": true
+  },
+  {
+    "scenario": "prebuilt",
+    "exit_code": 0,
+    "build_output_rewritten": false
+  },
+  {
+    "scenario": "invalid-prebuilt",
+    "exit_code": 0,
+    "build_output_rewritten": true
+  }
+]
