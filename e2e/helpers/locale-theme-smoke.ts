@@ -15,6 +15,7 @@ import {
 	inlineEdges,
 	openPreview,
 	type PreviewState,
+	waitForAnimationsToSettle,
 } from "./preview";
 
 export const SMOKE_SLICE_COUNT = 8;
@@ -176,6 +177,7 @@ export function defineSmokeTests(slice: number, sliceCount: number): void {
 						}
 					}
 
+					await waitForAnimationsToSettle(page);
 					expect(
 						(await new AxeBuilder({ page }).exclude(".reference-viewer iframe").analyze()).violations,
 					).toEqual([]);
