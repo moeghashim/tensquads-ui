@@ -71,7 +71,7 @@ describe("icon generator", () => {
 		});
 
 		expect(result.status).toBe(1);
-		expect(result.stderr).toContain("packages/ui/src/icons/icons.ts is stale. Run npm run icons.");
+		expect(result.stderr).toContain("packages/ui/src/icons/icons.ts is stale. Run pnpm run icons.");
 	});
 
 	it("writes generated output for the provided root", async () => {

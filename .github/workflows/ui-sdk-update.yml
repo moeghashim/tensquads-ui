@@ -21,13 +21,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ inputs.base || 'main' }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 26.13.1
-          cache: npm
-      - name: Use npm 11
-        run: npm install --global npm@11.20.0
-      - run: npm ci
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
       - name: Update UI SDK
         id: update
         env:
@@ -43,7 +43,7 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          { npm ci && npx playwright install --with-deps chromium && npm run verify; } 2>&1 | tee verify.log
+          { pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium && pnpm run verify; } 2>&1 | tee verify.log
       - name: Compose PR body
         if: steps.diff.outputs.changed == 'true'
         env:
@@ -62,7 +62,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           base_sha=$(git rev-parse HEAD)
-          paths="package.json package-lock.json .agents/skills/ui-sdk"
+          paths="package.json pnpm-lock.yaml .agents/skills/ui-sdk"
           # Keep the reviewed head when the base and the update are unchanged.
           remote_sha=""
           if git fetch --quiet origin bot/ui-sdk-update 2>/dev/null; then remote_sha=$(git rev-parse FETCH_HEAD); fi

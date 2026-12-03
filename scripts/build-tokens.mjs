@@ -115,7 +115,7 @@ export async function buildTokens({ check = false, root = fileURLToPath(new URL(
 				/* Missing output is stale. */
 			}
 			if (current !== contents) {
-				console.error(`${path.slice(base.length)} is stale. Run npm run tokens.`);
+				console.error(`${path.slice(base.length)} is stale. Run pnpm run tokens.`);
 				stale = true;
 			}
 		} else {

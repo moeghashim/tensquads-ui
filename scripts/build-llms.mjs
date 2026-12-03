@@ -112,8 +112,8 @@ if (checkOnly) {
 	} catch {
 		// A missing generated file is stale output.
 	}
-	if (current !== generated) throw new Error("llms.txt is stale. Run npm run docs.");
-	if (readme !== nextReadme) throw new Error("README.md component table is stale. Run npm run docs.");
+	if (current !== generated) throw new Error("llms.txt is stale. Run pnpm run docs.");
+	if (readme !== nextReadme) throw new Error("README.md component table is stale. Run pnpm run docs.");
 	console.log(`llms.txt and README.md are current (${entries.length} component docs).`);
 } else {
 	await writeFile(outputPath, generated);
