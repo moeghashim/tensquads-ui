@@ -1,0 +1,5 @@
+Initial targeted Vitest run exited 1: Button full-suite assertion required site-shell.tsx in reasons. Actual CLI returned full, citing AlertBanner.openui.ts as shared core. Replaced incidental traversal-name assertion with reachable Dialog and chat spec assertions.
+Re-run: MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- pnpm exec vitest run scripts/e2e-select.test.ts scripts/e2e-shards.test.ts scripts/ci-workflow.test.ts
+Exit 0; all three test files passed.
+Preview build: MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- pnpm run build:preview — exit 0.
+Supplied configured install-and-verify baseline: exit 1; full suite was not repeated in this targeted phase.

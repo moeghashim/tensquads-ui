@@ -1,0 +1,315 @@
+{
+  "config": {
+    "argv": [
+      "~/.local/share/mise/installs/node/26.13.1/bin/node",
+      "{run-worktree}/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/locale-theme-smoke-1.spec.ts"
+    ],
+    "configFile": "{run-worktree}/playwright.config.ts",
+    "rootDir": "{run-worktree}/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "{run-worktree}/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "",
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "{run-worktree}/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "snapshotDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5197",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "locale": "en-US",
+          "colorScheme": "light",
+          "launchOptions": {
+            "args": [
+              "--disable-lcd-text",
+              "--font-render-hinting=none"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/playwright-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 5,
+    "webServer": {
+      "command": "pnpm --filter @tensquads/preview run preview",
+      "url": "http://127.0.0.1:5197",
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "locale-theme-smoke-1.spec.ts",
+      "file": "locale-theme-smoke-1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "every parameterized file route has matching smoke URLs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T11:29:34.175Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "40f38f0111d90452a878-8c7aacdd049ff5d9da99",
+          "file": "helpers/locale-theme-smoke.ts",
+          "line": 97,
+          "column": 2
+        }
+      ],
+      "suites": [
+        {
+          "title": "locale and theme smoke (1/8)",
+          "file": "helpers/locale-theme-smoke.ts",
+          "line": 131,
+          "column": 7,
+          "specs": [
+            {
+              "title": "smoke /foundations/guide renders in en/ar \u00d7 light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8068,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T11:29:34.176Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "smoke-foundations-guide-en-light-1440.png",
+                          "contentType": "image/png"
+                        },
+                        {
+                          "name": "smoke-foundations-guide-en-light-390.png",
+                          "contentType": "image/png"
+                        },
+                        {
+                          "name": "smoke-foundations-guide-en-dark-1440.png",
+                          "contentType": "image/png"
+                        },
+                        {
+                          "name": "smoke-foundations-guide-en-dark-390.png",
+                          "contentType": "image/png"
+                        },
+                        {
+                          "name": "smoke-foundations-guide-ar-light-1440.png",
+                          "contentType": "image/png"
+                        },
+                        {
+                          "name": "smoke-foundations-guide-ar-light-390.png",
+                          "contentType": "image/png"
+                        },
+                        {
+                          "name": "smoke-foundations-guide-ar-dark-1440.png",
+                          "contentType": "image/png"
+                        },
+                        {
+                          "name": "smoke-foundations-guide-ar-dark-390.png",
+                          "contentType": "image/png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "40f38f0111d90452a878-b958271fc110204ef541",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 157,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/GoalCard renders in en/ar \u00d7 light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 3972,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T11:29:34.175Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "smoke-components-goalcard-en-light-1440.png",
+                          "contentType": "image/png"
+                        },
+                        {
+                          "name": "smoke-components-goalcard-en-light-390.png",
+                          "contentType": "image/png"
+                        },
+                        {
+                          "name": "smoke-components-goalcard-en-dark-1440.png",
+                          "contentType": "image/png"
+                        },
+                        {
+                          "name": "smoke-components-goalcard-en-dark-390.png",
+                          "contentType": "image/png"
+                        },
+                        {
+                          "name": "smoke-components-goalcard-ar-light-1440.png",
+                          "contentType": "image/png"
+                        },
+                        {
+                          "name": "smoke-components-goalcard-ar-light-390.png",
+                          "contentType": "image/png"
+                        },
+                        {
+                          "name": "smoke-components-goalcard-ar-dark-1440.png",
+                          "contentType": "image/png"
+                        },
+                        {
+                          "name": "smoke-components-goalcard-ar-dark-390.png",
+                          "contentType": "image/png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "40f38f0111d90452a878-b1698a03254f9470ac32",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 157,
+              "column": 4
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T11:29:32.917Z",
+    "duration": 10146.31,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
