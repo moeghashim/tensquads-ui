@@ -1,0 +1,23 @@
+[
+  {
+    "fixture": "mapping-with-decoys",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "workflow": "jobs:\n  check:\n    container:\n      image: wrong-check-image\n  e2e:\n    # container:\n    #   image: wrong-comment-image\n    container:\n      image: \"mcr.microsoft.com/playwright:v1.64.1-noble\" # pinned version\n",
+    "output": "\n RUN  v5.1.0 {run-worktree}\n\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  01:32:35\n   Duration  249ms (environment 82%, setup 10%, transform 6%, tests 1%, worker 1%, import 1%)\n\n"
+  },
+  {
+    "fixture": "wrong-e2e-with-correct-decoys",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "workflow": "jobs:\n  check:\n    container:\n      image: mcr.microsoft.com/playwright:v1.64.1-noble\n  e2e:\n    # container:\n    #   image: mcr.microsoft.com/playwright:v1.64.1-noble\n    container:\n      image: wrong-e2e-image\n",
+    "output": "\n RUN  v5.1.0 {run-worktree}\n\n \u276f scripts/gate-parser-temp/scripts/ci-playwright-version.test.ts (2 tests | 1 failed) 4ms\n   \u276f CI Playwright container version (2)\n     \u00d7 matches the pinned @playwright/test version in package.json 3ms\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  scripts/gate-parser-temp/scripts/ci-playwright-version.test.ts > CI Playwright container version > matches the pinned @playwright/test version in package.json\nAssertionError: expected 'wrong-e2e-image' to be 'mcr.microsoft.com/playwright:v1.64.1-\u2026' // Object.is equality\n\nExpected: \"mcr.microsoft.com/playwright:v1.64.1-noble\"\nReceived: \"wrong-e2e-image\"\n\n \u276f scripts/gate-parser-temp/scripts/ci-playwright-version.test.ts:73:44\n     71|\n     72|   const ciYaml = readFileSync(resolve(rootDir, \".github/workflows/ci.y\u2026\n     73|   expect(extractE2eContainerImage(ciYaml)).toBe(\n       |                                            ^\n     74|    `mcr.microsoft.com/playwright:v${playwrightVersion}-noble`,\n     75|   );\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n\n\n Test Files  1 failed (1)\n      Tests  1 failed | 1 passed (2)\n   Start at  01:32:35\n   Duration  236ms (environment 85%, setup 10%, tests 2%, transform 2%, worker 1%, import 1%)\n\n"
+  },
+  {
+    "fixture": "absent-e2e-with-correct-decoys",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "workflow": "jobs:\n  check:\n    container:\n      image: mcr.microsoft.com/playwright:v1.64.1-noble\n  e2e:\n    # container:\n    #   image: mcr.microsoft.com/playwright:v1.64.1-noble\n    runs-on: ubuntu-24.04\n",
+    "output": "\n RUN  v5.1.0 {run-worktree}\n\n \u276f scripts/gate-parser-temp/scripts/ci-playwright-version.test.ts (2 tests | 1 failed) 3ms\n   \u276f CI Playwright container version (2)\n     \u00d7 matches the pinned @playwright/test version in package.json 2ms\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  scripts/gate-parser-temp/scripts/ci-playwright-version.test.ts > CI Playwright container version > matches the pinned @playwright/test version in package.json\nAssertionError: expected undefined to be 'mcr.microsoft.com/playwright:v1.64.1-\u2026' // Object.is equality\n\n- Expected:\n\"mcr.microsoft.com/playwright:v1.64.1-noble\"\n\n+ Received:\nundefined\n\n \u276f scripts/gate-parser-temp/scripts/ci-playwright-version.test.ts:73:44\n     71|\n     72|   const ciYaml = readFileSync(resolve(rootDir, \".github/workflows/ci.y\u2026\n     73|   expect(extractE2eContainerImage(ciYaml)).toBe(\n       |                                            ^\n     74|    `mcr.microsoft.com/playwright:v${playwrightVersion}-noble`,\n     75|   );\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n\n\n Test Files  1 failed (1)\n      Tests  1 failed | 1 passed (2)\n   Start at  01:32:36\n   Duration  238ms (environment 85%, setup 10%, tests 2%, transform 2%, worker 1%, import 1%)\n\n"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "default_playwright_exit": 0,
+  "prebuilt_playwright_exit": 0,
+  "non_one_playwright_exit": 0,
+  "focused_vitest_exit": 0,
+  "fixture_expected_exits": {
+    "mapping-with-decoys": 0,
+    "wrong-e2e-with-correct-decoys": 1,
+    "absent-e2e-with-correct-decoys": 1
+  },
+  "docker_info": "No response; interrupted, exit 130",
+  "configured_verify": "Previously reported exit 1; not rerun in this targeted phase",
+  "source_changes": false
+}

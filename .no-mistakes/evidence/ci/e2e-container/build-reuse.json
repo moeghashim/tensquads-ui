@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "prebuilt",
+    "PREVIEW_PREBUILT": "1",
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "e2e/gate-preview-temp.spec.ts",
+      "--reporter=line",
+      "--output=~/.no-mistakes/evidence/01M8XCJDJ99WFN4R6JGF6YN59K/prebuilt-results"
+    ],
+    "exit_code": 0,
+    "before_mtime_ns": 1796283111528549952,
+    "after_mtime_ns": 1796283111528549952,
+    "rebuilt": false,
+    "expected_rebuild": false
+  },
+  {
+    "scenario": "non-one",
+    "PREVIEW_PREBUILT": "true",
+    "command": [
+      "mise",
+      "exec",
+      "--",
+      "pnpm",
+      "exec",
+      "playwright",
+      "test",
+      "e2e/gate-preview-temp.spec.ts",
+      "--reporter=line",
+      "--output=~/.no-mistakes/evidence/01M8XCJDJ99WFN4R6JGF6YN59K/non-one-results"
+    ],
+    "exit_code": 0,
+    "before_mtime_ns": 1796283111528549952,
+    "after_mtime_ns": 1796283137027731226,
+    "rebuilt": true,
+    "expected_rebuild": true
+  }
+]
