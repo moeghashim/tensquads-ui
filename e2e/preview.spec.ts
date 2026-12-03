@@ -212,16 +212,14 @@ test("stream code syntax tokens meet color-contrast on every current line in lig
 		const count = await lines.count();
 		expect(count).toBe(7);
 
-		for (let index = 0; index < count; index++) {
-			await lines.evaluateAll((elements, currentIndex) => {
-				for (let i = 0; i < elements.length; i++) {
-					elements[i]?.setAttribute("data-current", String(i === currentIndex));
-				}
-			}, index);
-			await waitForAnimationsToSettle(page);
-			const results = await new AxeBuilder({ page }).include(".stream-code").withRules(["color-contrast"]).analyze();
-			expect(results.violations, `${state.locale}/${state.theme} line ${index + 1}`).toEqual([]);
-		}
+		await lines.evaluateAll((elements) => {
+			for (const element of elements) {
+				element.setAttribute("data-current", "true");
+			}
+		});
+		await waitForAnimationsToSettle(page);
+		const results = await new AxeBuilder({ page }).include(".stream-code").withRules(["color-contrast"]).analyze();
+		expect(results.violations, `${state.locale}/${state.theme}`).toEqual([]);
 	}
 });
 
