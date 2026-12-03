@@ -1,34 +1,16 @@
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { delimiter, dirname, join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 
-export function parseTaskArgs(args, cwd = process.cwd()) {
-	let scripts = null;
-	const loadScripts = () => {
-		if (scripts === null) {
-			const pkg = JSON.parse(readFileSync(join(cwd, "package.json"), "utf8"));
-			scripts = pkg.scripts ?? {};
-		}
-		return scripts;
-	};
-
-	return args.map((arg) => {
-		const separator = arg.indexOf("=");
-		if (separator > 0) {
-			return {
-				name: arg.slice(0, separator),
-				command: arg.slice(separator + 1),
-			};
-		}
-		const command = loadScripts()[arg];
+function parseTaskArgs(args) {
+	const pkg = JSON.parse(readFileSync(join(process.cwd(), "package.json"), "utf8"));
+	const scripts = pkg.scripts ?? {};
+	return args.map((name) => {
+		const command = scripts[name];
 		if (!command) {
-			throw new Error(`Unknown package.json script: ${arg}`);
+			throw new Error(`Unknown package.json script: ${name}`);
 		}
-		return {
-			name: arg,
-			command,
-		};
+		return { name, command };
 	});
 }
 
@@ -57,7 +39,7 @@ function formatDuration(ms) {
 	return `${(ms / 1000).toFixed(1)}s`;
 }
 
-function runTask(task, { cwd, env }) {
+function runTask(task) {
 	return new Promise((resolveTask) => {
 		const startedAt = Date.now();
 		let output = "";
@@ -73,7 +55,6 @@ function runTask(task, { cwd, env }) {
 			const exitCode = code ?? 1;
 			resolveTask({
 				name: task.name,
-				command: task.command,
 				exitCode,
 				signal: signal ?? null,
 				durationMs,
@@ -82,12 +63,12 @@ function runTask(task, { cwd, env }) {
 			});
 		};
 
-		const taskCwd = task.cwd ?? cwd;
+		const cwd = process.cwd();
 		const child = spawn(task.command, {
-			cwd: taskCwd,
+			cwd,
 			env: {
-				...env,
-				PATH: buildPath(taskCwd, env.PATH),
+				...process.env,
+				PATH: buildPath(cwd, process.env.PATH),
 			},
 			shell: true,
 			stdio: ["ignore", "pipe", "pipe"],
@@ -104,15 +85,7 @@ function runTask(task, { cwd, env }) {
 	});
 }
 
-export async function runParallel(tasks, options = {}) {
-	const {
-		cwd = process.cwd(),
-		env = process.env,
-		stdout = process.stdout,
-		stderr = process.stderr,
-		githubActions = process.env.GITHUB_ACTIONS === "true",
-	} = options;
-
+async function runParallel(tasks) {
 	if (tasks.length === 0) {
 		throw new Error("run-parallel requires at least one task.");
 	}
@@ -122,28 +95,19 @@ export async function runParallel(tasks, options = {}) {
 	const writeResult = (result) => {
 		const duration = formatDuration(result.durationMs);
 		if (result.passed) {
-			if (githubActions) {
-				stdout.write(`::group::PASS ${result.name} (${duration})\n`);
-				if (result.output) stdout.write(prefixLines(result.name, result.output));
-				stdout.write("::endgroup::\n");
-			} else {
-				stdout.write(`PASS ${result.name} (${duration})\n`);
-			}
+			process.stdout.write(`PASS ${result.name} (${duration})\n`);
 			return;
 		}
 
 		const detail = result.signal ? `signal ${result.signal}` : `exit ${result.exitCode}`;
-		if (githubActions) {
-			stderr.write(`::error::${result.name} failed (${detail}, ${duration})\n`);
-		}
-		stderr.write(`\n=== FAIL ${result.name} (${detail}, ${duration}) ===\n`);
-		if (result.output) stderr.write(prefixLines(result.name, result.output));
-		stderr.write(`=== END ${result.name} ===\n\n`);
+		process.stderr.write(`\n=== FAIL ${result.name} (${detail}, ${duration}) ===\n`);
+		if (result.output) process.stderr.write(prefixLines(result.name, result.output));
+		process.stderr.write(`=== END ${result.name} ===\n\n`);
 	};
 
 	const results = await Promise.all(
 		tasks.map(async (task) => {
-			const result = await runTask(task, { cwd, env });
+			const result = await runTask(task);
 			writeResult(result);
 			return result;
 		}),
@@ -158,17 +122,10 @@ export async function runParallel(tasks, options = {}) {
 			return `  ${status} ${result.name} (${formatDuration(result.durationMs)})`;
 		}),
 	];
-	stdout.write(`${summaryLines.join("\n")}\n`);
+	process.stdout.write(`${summaryLines.join("\n")}\n`);
 
-	return {
-		exitCode: failed.length === 0 ? 0 : failed[0]?.exitCode || 1,
-		results,
-		totalMs,
-	};
+	return failed.length === 0 ? 0 : failed[0]?.exitCode || 1;
 }
 
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-	const tasks = parseTaskArgs(process.argv.slice(2));
-	const { exitCode } = await runParallel(tasks);
-	process.exitCode = exitCode;
-}
+const tasks = parseTaskArgs(process.argv.slice(2));
+process.exitCode = await runParallel(tasks);

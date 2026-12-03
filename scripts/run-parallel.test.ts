@@ -1,62 +1,68 @@
 import { spawnSync } from "node:child_process";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { parseTaskArgs } from "./run-parallel.mjs";
 
 const tempDirs: string[] = [];
+const runner = resolve("scripts/run-parallel.mjs");
+
+async function createPackage(scripts: Record<string, string>) {
+	const dir = await mkdtemp(resolve("scripts/.run-parallel-test-"));
+	tempDirs.push(dir);
+	await writeFile(join(dir, "package.json"), JSON.stringify({ scripts }));
+	return dir;
+}
 
 afterEach(async () => {
 	await Promise.all(tempDirs.splice(0).map((dir) => rm(dir, { recursive: true, force: true })));
 });
 
 describe("run-parallel", () => {
-	it("parses explicit name=command arguments and package.json script names", () => {
-		expect(parseTaskArgs(["lint=biome check .", "typecheck"])).toEqual([
-			{ name: "lint", command: "biome check ." },
-			{ name: "typecheck", command: "tsc --noEmit -p tsconfig.json" },
-		]);
-		expect(() => parseTaskArgs(["nonexistent-script-xyz"])).toThrow("Unknown package.json script: nonexistent-script-xyz");
+	it("rejects unknown package scripts", async () => {
+		const dir = await createPackage({});
+		const result = spawnSync(process.execPath, [runner, "nonexistent-script-xyz"], { cwd: dir, encoding: "utf8" });
+
+		expect(result.status).toBe(1);
+		expect(result.stderr).toContain("Unknown package.json script: nonexistent-script-xyz");
 	});
 
-	it("runs both passing and failing commands to completion and exits non-zero", async () => {
-		const dir = await mkdtemp(join(tmpdir(), "run-parallel-test-"));
-		tempDirs.push(dir);
-		const passMarker = join(dir, "pass.txt");
-		const failMarker = join(dir, "fail.txt");
+	it.each(["false", "true"])(
+		"runs passing and failing package scripts to completion with GITHUB_ACTIONS=%s",
+		async (githubActions) => {
+			const dir = await createPackage({ pass: "node pass.cjs", fail: "node fail.cjs" });
+			await writeFile(
+				join(dir, "pass.cjs"),
+				`setImmediate(() => { require("node:fs").writeFileSync("pass.txt", "ran"); console.log("pass-ok"); });`,
+			);
+			await writeFile(
+				join(dir, "fail.cjs"),
+				`require("node:fs").writeFileSync("fail.txt", "ran"); console.error("fail-boom"); process.exit(2);`,
+			);
 
-		const passCmd = `${JSON.stringify(process.execPath)} -e ${JSON.stringify(
-			`setTimeout(() => { require("node:fs").writeFileSync(${JSON.stringify(passMarker)}, "ran"); console.log("pass-ok"); }, 50);`,
-		)}`;
-		const failCmd = `${JSON.stringify(process.execPath)} -e ${JSON.stringify(
-			`require("node:fs").writeFileSync(${JSON.stringify(failMarker)}, "ran"); console.error("fail-boom"); process.exit(2);`,
-		)}`;
+			const result = spawnSync(process.execPath, [runner, "fail", "pass"], {
+				cwd: dir,
+				env: { ...process.env, GITHUB_ACTIONS: githubActions },
+				encoding: "utf8",
+			});
 
-		const result = spawnSync(
-			process.execPath,
-			[resolve("scripts/run-parallel.mjs"), `pass=${passCmd}`, `fail=${failCmd}`],
-			{ encoding: "utf8" },
-		);
+			expect(result.status).toBe(2);
+			expect(await readFile(join(dir, "pass.txt"), "utf8")).toBe("ran");
+			expect(await readFile(join(dir, "fail.txt"), "utf8")).toBe("ran");
+			expect(result.stdout).toContain("PASS pass");
+			expect(result.stdout).toContain("FAIL (exit 2) fail");
+			expect(result.stderr).toContain("=== FAIL fail (exit 2,");
+			expect(result.stderr).toContain("[fail] fail-boom");
+			expect(result.stdout).not.toContain("::group::");
+			expect(result.stderr).not.toContain("::error::");
+		},
+	);
 
-		expect(result.status).toBe(2);
-		expect(await readFile(passMarker, "utf8")).toBe("ran");
-		expect(await readFile(failMarker, "utf8")).toBe("ran");
-		expect(result.stdout).toContain("PASS pass");
-		expect(result.stdout).toContain("FAIL (exit 2) fail");
-		expect(result.stderr).toContain("=== FAIL fail (exit 2,");
-		expect(result.stderr).toContain("[fail] fail-boom");
-	});
+	it("exits 0 when every package script succeeds", async () => {
+		const dir = await createPackage({ one: "node one.cjs", two: "node two.cjs" });
+		await writeFile(join(dir, "one.cjs"), `console.log("one");`);
+		await writeFile(join(dir, "two.cjs"), `console.log("two");`);
 
-	it("exits 0 when every child command succeeds", () => {
-		const okOne = `${JSON.stringify(process.execPath)} -e "console.log('one')"`;
-		const okTwo = `${JSON.stringify(process.execPath)} -e "console.log('two')"`;
-
-		const result = spawnSync(
-			process.execPath,
-			[resolve("scripts/run-parallel.mjs"), `one=${okOne}`, `two=${okTwo}`],
-			{ encoding: "utf8" },
-		);
+		const result = spawnSync(process.execPath, [runner, "one", "two"], { cwd: dir, encoding: "utf8" });
 
 		expect(result.status).toBe(0);
 		expect(result.stdout).toContain("PASS one");
