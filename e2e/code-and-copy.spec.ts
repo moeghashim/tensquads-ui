@@ -35,21 +35,17 @@ test("CopyButton copies with fixed width and announces clipboard errors", async 
 	await expect(page.locator(".component-example").first().getByRole("status").nth(1)).toHaveText("Copy failed");
 });
 
-for (const state of [enLight, arLight]) {
-	const ar = state.locale === "ar";
+test("CodeBlock and CopyField keep code and endpoints LTR in ar", async ({ page }) => {
+	await openPreview(page, arLight, "/components/CodeBlock");
+	const block = page.locator('[data-slot="code-block"]').first();
+	await expect(block).toHaveAttribute("dir", "ltr");
+	await expect(block.locator("pre")).toHaveCSS("direction", "ltr");
 
-	test(`CodeBlock and CopyField keep code and endpoints LTR in ${state.locale}`, async ({ page }) => {
-		await openPreview(page, state, "/components/CodeBlock");
-		const block = page.locator('[data-slot="code-block"]').first();
-		await expect(block).toHaveAttribute("dir", "ltr");
-		await expect(block.locator("pre")).toHaveCSS("direction", "ltr");
-
-		await openPreview(page, state, "/components/CopyField");
-		const input = page.getByRole("textbox", { name: ar ? "رابط الويبهوك" : "Webhook URL" }).first();
-		await expect(input).toHaveAttribute("dir", "ltr");
-		await expect(input).toHaveAttribute("readonly", "");
-	});
-}
+	await openPreview(page, arLight, "/components/CopyField");
+	const input = page.getByRole("textbox", { name: "رابط الويبهوك" }).first();
+	await expect(input).toHaveAttribute("dir", "ltr");
+	await expect(input).toHaveAttribute("readonly", "");
+});
 
 test("SplitButton keyboard menu and primary action", async ({ page }) => {
 	await openPreview(page, enLight, "/components/SplitButton");

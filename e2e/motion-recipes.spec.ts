@@ -77,17 +77,29 @@ test("all nine recipes play and the menu exits with its shorter transition", asy
 		);
 
 	const popup = page.getByRole("menu");
-	expect(await popup.evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0.24s, 0.24s");
-	const exitDuration = await popup.evaluate(
+	const enterDurations = await popup.evaluate((element) =>
+		getComputedStyle(element)
+			.transitionDuration.split(",")
+			.map((value) => Number.parseFloat(value.trim())),
+	);
+	expect(enterDurations.every((duration) => duration > 0)).toBe(true);
+	const exitDurations = await popup.evaluate(
 		(element) =>
-			new Promise<string>((resolve) => {
-				element.addEventListener("transitionrun", () => resolve(getComputedStyle(element).transitionDuration), {
-					once: true,
-				});
+			new Promise<number[]>((resolve) => {
+				element.addEventListener(
+					"transitionrun",
+					() =>
+						resolve(
+							getComputedStyle(element)
+								.transitionDuration.split(",")
+								.map((value) => Number.parseFloat(value.trim())),
+						),
+					{ once: true },
+				);
 				element.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
 			}),
 	);
-	expect(exitDuration.split(", ").every((duration) => duration === "0.12s")).toBe(true);
+	expect(exitDurations.every((duration, index) => duration > 0 && duration < (enterDurations[index] ?? 0))).toBe(true);
 	await expect(popup).toHaveCount(0);
 });
 

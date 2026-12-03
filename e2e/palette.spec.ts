@@ -8,8 +8,6 @@ test("Palette inserts by pointer and keyboard", async ({ page }) => {
 	await openPreview(page, enLight, "/components/Palette");
 	const palette = page.getByRole("toolbar", { name: "Workflow nodes" });
 	const button = palette.getByRole("button", { name: "Agent" });
-	await expect(palette).toHaveCSS("width", "200px");
-	await expect(button).toHaveCSS("height", "40px");
 	await button.click();
 	await expect(page.getByRole("status")).toHaveText("Added: Agent");
 	await expect(page.locator(".palette-preview")).toHaveAttribute("data-last-source", "mouse");

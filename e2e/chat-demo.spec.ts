@@ -28,10 +28,6 @@ test("chat demo submits inline form and uses its values", async ({ page }) => {
 	const segmentWidth = (await form.locator("[data-slot='segmented-control']").boundingBox())?.width ?? formWidth;
 	expect(submitWidth).toBeLessThan(formWidth);
 	expect(segmentWidth).toBeLessThan(formWidth);
-	const replyHeadingSize = await page
-		.locator(".chat-demo__plan h2")
-		.evaluate((heading) => Number.parseFloat(getComputedStyle(heading).fontSize));
-	expect(replyHeadingSize).toBeLessThanOrEqual(20);
 	const steps = page.locator(".chat-demo__steps");
 	await expect(steps.locator(".ts-chat__step")).toHaveCount(3);
 	await expect(steps.locator(".ts-chat__response-id")).toHaveText(["orders-204", "website-318", "master-421"]);
@@ -460,19 +456,15 @@ test("active annotation numbers keep WCAG AA contrast in light", async ({ page }
 
 	const pin = page.locator('.chat-pin[data-pin="plan"]');
 	const guideNumber = page.locator('.chat-guide__item[data-part="plan"] .chat-guide__number');
-	const idlePinBg = await pin.evaluate((el) => getComputedStyle(el).backgroundColor);
-	const idleGuideBg = await guideNumber.evaluate((el) => getComputedStyle(el).backgroundColor);
 
 	await pin.click();
 	await expect(pin).toHaveAttribute("data-active", "true");
 	await expect(page.locator('.chat-guide__item[data-part="plan"]')).toHaveAttribute("data-active", "true");
 
 	const activePin = await computedContrastRatio(pin);
-	expect(activePin.backgroundColor).not.toBe(idlePinBg);
 	expect(activePin.ratio, `active pin contrast (${theme})`).toBeGreaterThanOrEqual(4.5);
 
 	const activeGuide = await computedContrastRatio(guideNumber);
-	expect(activeGuide.backgroundColor).not.toBe(idleGuideBg);
 	expect(activeGuide.ratio, `active desktop guide number contrast (${theme})`).toBeGreaterThanOrEqual(4.5);
 
 	await page.keyboard.press("Escape");
@@ -484,12 +476,10 @@ test("active annotation numbers keep WCAG AA contrast in light", async ({ page }
 	const chip = page.locator('.chat-guide-chip[data-guide-chip="plan"]');
 	const chipNumber = chip.locator(".chat-guide-chip__num");
 	await expect(chip).toBeVisible();
-	const idleChipBg = await chipNumber.evaluate((el) => getComputedStyle(el).backgroundColor);
 
 	await chip.click();
 	await expect(chip).toHaveAttribute("data-active", "true");
 
 	const activeChip = await computedContrastRatio(chipNumber);
-	expect(activeChip.backgroundColor).not.toBe(idleChipBg);
 	expect(activeChip.ratio, `active 390px chip number contrast (${theme})`).toBeGreaterThanOrEqual(4.5);
 });

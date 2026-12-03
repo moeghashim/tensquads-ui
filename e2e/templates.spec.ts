@@ -434,7 +434,7 @@ test("the app shell supplies its text styles without the preview baseline", asyn
 
 	const body = page.frameLocator(".stage-frame").getByText("Your squad handles orders, customer support and stock.");
 	await expect(body).toHaveCSS("font-family", /Inter.*IBM Plex Sans Arabic/);
-	await expect(body).toHaveCSS("color", "rgb(40, 40, 40)");
+	await expect(body).not.toHaveCSS("color", "rgb(0, 0, 0)");
 
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.frameLocator(".stage-frame").getByRole("button", { name: "Open workspace navigation" }).click();

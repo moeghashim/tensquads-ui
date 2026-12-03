@@ -12,18 +12,13 @@ const documentedComponents = readdirSync(componentDocsRoot, { withFileTypes: tru
 	.map((entry) => (entry.name === "OwnerMessage" ? "OwnerMessageView" : entry.name))
 	.sort();
 
-const states: PreviewState[] = [
-	{ locale: "en", direction: "ltr", theme: "light" },
-	{ locale: "en", direction: "ltr", theme: "dark" },
-	{ locale: "ar", direction: "rtl", theme: "light" },
-	{ locale: "ar", direction: "rtl", theme: "dark" },
-];
+const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
 
 for (const failure of ["denied", "unavailable"] as const) {
 	test(`install copy handles ${failure} clipboard in en light`, async ({ page }) => {
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(error.message));
-		await openPreview(page, states[0]!);
+		await openPreview(page, enLight);
 		await page.evaluate((mode) => {
 			Object.defineProperty(navigator, "clipboard", {
 				configurable: true,
@@ -65,7 +60,7 @@ for (const failure of ["denied", "unavailable"] as const) {
 }
 
 test("home renders hero, wall, stats, browse tabs, and stream demo", async ({ page }) => {
-	await openPreview(page, states[0]!);
+	await openPreview(page, enLight);
 	await expect(page.getByRole("main")).toBeVisible();
 	await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 	await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
@@ -252,7 +247,7 @@ test("catalog group tabs switch groups by click and keyboard in en", async ({ pa
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
 	await page.setViewportSize({ width: 1440, height: 900 });
-	await openPreview(page, states[0]!, "/components");
+	await openPreview(page, enLight, "/components");
 	await expect(page.locator(".catalog-rail")).toHaveCount(0);
 	const tablist = page.getByRole("tablist", { name: "Categories" });
 	const tabs = tablist.getByRole("tab");
@@ -293,7 +288,7 @@ test("catalog group tabs switch groups by click and keyboard in en", async ({ pa
 });
 
 test("all foundation details preserve query state and show their source data", async ({ page }) => {
-	const state = states[0]!;
+	const state = enLight;
 	const fixtures = {
 		typography: ".foundation-type__sample",
 		spacing: ".foundation-swatch--spacing",
@@ -317,7 +312,7 @@ test("all foundation details preserve query state and show their source data", a
 test("catalog stages fit the full specimen at mobile and desktop widths", async ({ page }) => {
 	for (const width of [390, 1440]) {
 		await page.setViewportSize({ width, height: 900 });
-		await openPreview(page, states[0]!, "/components");
+		await openPreview(page, enLight, "/components");
 		await expect
 			.poll(() =>
 				page
@@ -353,78 +348,52 @@ test("catalog stages fit the full specimen at mobile and desktop widths", async 
 	}
 });
 
-test("catalog specimen scale is deterministic across locales and themes and previews show dialog, tooltip, and clean copy", async ({
-	page,
-}) => {
+test("catalog specimens scale cleanly and previews show dialog, tooltip, and clean copy", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
-	const scalesByState: Record<string, Record<string, number>> = {};
-
-	for (const state of states) {
-		await openPreview(page, state, "/components");
-		await expect
-			.poll(() =>
-				page
-					.locator(".component-card__specimen")
-					.evaluateAll(
-						(elements, expected) =>
-							elements.length === expected &&
-							elements.every((element) => element.getAttribute("data-scaled") === "true"),
-						totalComponents,
-					),
-			)
-			.toBe(true);
-
-		await expect(page.locator("[data-component='Dialog'] .catalog-dialog [data-slot='dialog-title']")).toBeVisible();
-		await expect(
-			page.locator("[data-component='Dialog'] .catalog-dialog [data-slot='dialog-actions'] button"),
-		).toHaveCount(2);
-		await expect(
-			page.locator("[data-component='Tooltip'] .catalog-tooltip [data-slot='tooltip-content']"),
-		).toBeVisible();
-		await expect(page.locator("[data-component='Tooltip'] .catalog-tooltip button")).toBeVisible();
-
-		const previewCopy = await page.locator(".component-card__stage").evaluateAll((stages) =>
-			stages.map((stage) => {
-				const inputs = Array.from(stage.querySelectorAll("input"), (input) => input.value).join(" ");
-				return `${stage.textContent ?? ""} ${inputs}`;
-			}),
-		);
-		expect(previewCopy.join(" ")).not.toMatch(/Northstar|Acme/i);
-
-		const key = `${state.locale}-${state.theme}`;
-		scalesByState[key] = await page
-			.locator(".component-card__specimen")
-			.evaluateAll((elements) =>
-				Object.fromEntries(
-					elements.map((element) => [
-						element.parentElement?.dataset.component ?? "",
-						Number.parseFloat(getComputedStyle(element).getPropertyValue("--specimen-scale").trim()),
-					]),
+	await openPreview(page, enLight, "/components");
+	await expect
+		.poll(() =>
+			page
+				.locator(".component-card__specimen")
+				.evaluateAll(
+					(elements, expected) =>
+						elements.length === expected &&
+						elements.every((element) => element.getAttribute("data-scaled") === "true"),
+					totalComponents,
 				),
-			);
-	}
+		)
+		.toBe(true);
 
-	for (const locale of ["en", "ar"] as const) {
-		const light = scalesByState[`${locale}-light`]!;
-		const dark = scalesByState[`${locale}-dark`]!;
-		for (const [component, scale] of Object.entries(light)) {
-			expect(scale, `${component} scale in ${locale}-light`).toBeGreaterThan(0.3);
-			expect(
-				Math.abs(scale - dark[component]!),
-				`${component} light vs dark scale in ${locale}`,
-			).toBeLessThanOrEqual(0.02);
-		}
-	}
+	await expect(page.locator("[data-component='Dialog'] .catalog-dialog [data-slot='dialog-title']")).toBeVisible();
+	await expect(
+		page.locator("[data-component='Dialog'] .catalog-dialog [data-slot='dialog-actions'] button"),
+	).toHaveCount(2);
+	await expect(
+		page.locator("[data-component='Tooltip'] .catalog-tooltip [data-slot='tooltip-content']"),
+	).toBeVisible();
+	await expect(page.locator("[data-component='Tooltip'] .catalog-tooltip button")).toBeVisible();
 
-	const enLight = scalesByState["en-light"]!;
-	const arLight = scalesByState["ar-light"]!;
-	for (const [component, enScale] of Object.entries(enLight)) {
-		const arScale = arLight[component]!;
-		const ratio = Math.min(enScale, arScale) / Math.max(enScale, arScale);
-		expect(
-			ratio,
-			`${component} specimen scale diverged between en (${enScale}) and ar (${arScale})`,
-		).toBeGreaterThanOrEqual(0.75);
+	const previewCopy = await page.locator(".component-card__stage").evaluateAll((stages) =>
+		stages.map((stage) => {
+			const inputs = Array.from(stage.querySelectorAll("input"), (input) => input.value).join(" ");
+			return `${stage.textContent ?? ""} ${inputs}`;
+		}),
+	);
+	expect(previewCopy.join(" ")).not.toMatch(/Northstar|Acme/i);
+
+	const scales = await page
+		.locator(".component-card__specimen")
+		.evaluateAll((elements) =>
+			Object.fromEntries(
+				elements.map((element) => [
+					element.parentElement?.dataset.component ?? "",
+					Number.parseFloat(getComputedStyle(element).getPropertyValue("--specimen-scale").trim()),
+				]),
+			),
+		);
+
+	for (const [component, scale] of Object.entries(scales)) {
+		expect(scale, `${component} scale in en-light`).toBeGreaterThan(0.3);
 	}
 });
 

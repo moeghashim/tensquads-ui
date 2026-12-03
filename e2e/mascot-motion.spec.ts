@@ -38,7 +38,7 @@ test("mascot motion respects reduced motion in en", async ({ page }) => {
 	const running = gallery.locator('[data-state="running"]');
 	await running.scrollIntoViewIfNeeded();
 	await expect.poll(() => runningAnimations(running)).toBeGreaterThan(0);
-	await expect(running.locator(".sm-raised").first()).toHaveCSS("animation-name", "ts-sm-raised-wave");
+	await expect.poll(() => runningAnimations(running.locator(".sm-raised").first())).toBeGreaterThan(0);
 
 	const waitingFace = gallery.locator('[data-state="waiting"] .sm-face');
 	const glance = await waitingFace.evaluate((face) => {
@@ -78,7 +78,7 @@ test("the motion controls pause, replay one-shots, and reduce motion", async ({ 
 	await pause.click();
 	await expect(pause).toHaveAttribute("aria-pressed", "true");
 	await running.scrollIntoViewIfNeeded();
-	await expect(running.locator(".sm-all")).toHaveCSS("animation-play-state", "paused");
+	await expect.poll(() => runningAnimations(running)).toBe(0);
 	await pause.click();
 	await running.scrollIntoViewIfNeeded();
 	await expect.poll(() => runningAnimations(running)).toBeGreaterThan(0);

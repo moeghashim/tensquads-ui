@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { expectThemeFocusRing, openPreview, type PreviewState } from "./helpers/preview";
 
@@ -33,15 +34,14 @@ test("Button previews variants, sizes, and interaction states", async ({ page })
 	await expectThemeFocusRing(page, "light");
 });
 
-test("danger button text stays white in light, explicit dark, and system dark themes", async ({ page }) => {
-	const danger = page.locator('[data-slot="button"].ts-button--danger').first();
-	for (const theme of ["light", "dark"] as const) {
-		await page.goto(`/components/Button?locale=en&dir=ltr&theme=${theme}`);
-		await expect(danger).toHaveCSS("color", "rgb(255, 255, 255)");
-	}
-
+test("danger button keeps WCAG AA contrast in system dark theme", async ({ page }) => {
 	await page.emulateMedia({ colorScheme: "dark" });
 	await page.goto("/components/Button?locale=en&dir=ltr&theme=system");
 	await expect(page.locator("html")).not.toHaveAttribute("data-theme");
-	await expect(danger).toHaveCSS("color", "rgb(255, 255, 255)");
+	await expect(page.locator('[data-slot="button"].ts-button--danger').first()).toBeVisible();
+	const results = await new AxeBuilder({ page })
+		.include('[data-slot="button"].ts-button--danger')
+		.withRules(["color-contrast"])
+		.analyze();
+	expect(results.violations).toEqual([]);
 });

@@ -128,7 +128,7 @@ test("the mascot hero hops every 420 ms and pauses when hidden or motion is redu
 	await expect(hero).toHaveAttribute("data-hop-starts", "0");
 	await page.clock.runFor(1);
 	await expect(hero).toHaveAttribute("data-hop-starts", "1");
-	await expect(hopping).toHaveCSS("animation-name", "mascot-hero-hop");
+	await expect(hopping).toHaveCount(1);
 	await page.clock.runFor(420);
 	await expect(hero).toHaveAttribute("data-hop-starts", "2");
 

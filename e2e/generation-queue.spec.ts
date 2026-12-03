@@ -55,7 +55,7 @@ test("GenerationQueue reduced motion keeps static progress", async ({ page }) =>
 	const gallery = page.locator('[data-slot="generation-queue"]').first();
 	const progressFill = gallery.locator(".ts-generation-queue__progress-fill").first();
 	await expect(progressFill).toBeVisible();
-	await expect(progressFill).toHaveCSS("transition-duration", "0s");
+	await expect(progressFill).toHaveCSS("transition-property", "none");
 });
 
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
@@ -69,11 +69,11 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 			reducedMotion === "reduce" ? "ts-motion-fade" : "ts-generation-enter",
 		);
 		const icons = tile.locator('[data-slot="generation-queue-tag"] .ts-motion-swap--icon > span');
-		await expect(icons.nth(0)).toHaveCSS("opacity", "1");
-		await expect(icons.nth(1)).toHaveCSS("opacity", "0");
+		await expect(icons.nth(0)).not.toHaveAttribute("data-ts-off");
+		await expect(icons.nth(1)).toHaveAttribute("data-ts-off", "");
 		await tile.getByRole("button", { name: "Retry" }).click();
-		await expect(icons.nth(0)).toHaveCSS("opacity", "0");
-		await expect(icons.nth(1)).toHaveCSS("opacity", "1");
+		await expect(icons.nth(0)).toHaveAttribute("data-ts-off", "");
+		await expect(icons.nth(1)).not.toHaveAttribute("data-ts-off");
 		await expect(icons.nth(0)).toHaveCSS("scale", reducedMotion === "reduce" ? "none" : "0.5");
 		await expect(tile).toHaveAttribute("data-state", "running");
 	});

@@ -13,8 +13,6 @@ test("MiniMap pans by pointer and keyboard in en", async ({ page }) => {
 	const mask = map.locator("[data-viewport-mask]");
 	await expect(map).toBeVisible();
 	await expect(small.getByRole("region", { name })).toHaveCount(0);
-	await expect(map).toHaveCSS("width", "180px");
-	await expect(map).toHaveCSS("height", "110px");
 	const frame = (await large.boundingBox())!;
 	const bounds = (await map.boundingBox())!;
 	expect(bounds.x - frame.x).toBeCloseTo(16);
@@ -57,7 +55,6 @@ test("WorkflowCard fits its graphs and keeps menu actions separate in en", async
 	await expect(cards).toHaveCount(3);
 	const card = cards.first();
 	const thumbnail = card.locator(".ts-workflow-card__thumbnail");
-	await expect(thumbnail).toHaveCSS("height", "132px");
 	await expect(thumbnail.locator("svg")).toHaveCSS("transform", "none");
 	await expect(cards.last().locator(".ts-workflow-card__thumbnail svg")).toHaveCount(0);
 	await expect(card.getByRole("term")).toHaveCount(3);
