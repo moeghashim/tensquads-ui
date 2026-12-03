@@ -312,6 +312,8 @@ On the store owner dashboard, the first four metric tiles show weekly comparison
 
 `mise exec -- pnpm run e2e` builds the preview app before starting the preview server and browser tests. To use an existing build, first run `mise exec -- pnpm run build:preview`, then run `PREVIEW_PREBUILT=1 mise exec -- pnpm run e2e`. Only the value `1` skips the build; rebuild after source changes.
 
+Set `PLAYWRIGHT_WORKERS` to a positive integer to override the worker count, for example `PLAYWRIGHT_WORKERS=2 mise exec -- pnpm run e2e`. When unset or blank, runs with a non-empty `CI` environment variable use four workers; local runs keep Playwright's default. Surrounding whitespace is ignored. Other values cause a configuration error.
+
 Browser runs write an HTML report to `playwright-report/` and a JSON report to `test-results/playwright-report.json`.
 
 See [e2e/helpers/locale-theme-smoke.ts](e2e/helpers/locale-theme-smoke.ts) (run across `e2e/locale-theme-smoke-1.spec.ts` through `e2e/locale-theme-smoke-8.spec.ts`) for route coverage and screenshot names. The [CI workflow](.github/workflows/ci.yml) defines the Playwright container and screenshot artifact names for each shard.
