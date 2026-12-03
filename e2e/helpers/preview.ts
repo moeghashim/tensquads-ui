@@ -100,7 +100,25 @@ export async function expectNoHorizontalScroll(page: Page) {
 	);
 }
 
+export async function waitForAnimationsToSettle(page: Page) {
+	await expect(page.locator('.stream-reveal[data-shown="false"]')).toHaveCount(0);
+	await page.evaluate(async () => {
+		const isFiniteRunningAnimation = (animation: Animation) => {
+			if (animation.playState !== "running" || animation.playbackRate === 0) return false;
+			const timing = animation.effect?.getTiming();
+			return timing !== undefined && Number.isFinite(timing.iterations);
+		};
+
+		for (let pass = 0; pass < 3; pass++) {
+			const pending = document.getAnimations().filter(isFiniteRunningAnimation);
+			if (pending.length === 0) return;
+			await Promise.allSettled(pending.map((animation) => animation.finished));
+		}
+	});
+}
+
 export async function expectAccessible(page: Page) {
+	await waitForAnimationsToSettle(page);
 	const results = await new AxeBuilder({ page }).analyze();
 	expect(results.violations).toEqual([]);
 }
