@@ -1,0 +1,37 @@
+[WebServer] (node:14955) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:14986) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15025) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:15395) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 11 tests using 4 workers
+
+(node:15470) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15469) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15471) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 e2e/chat-demo.spec.ts:450:1 › active annotation numbers keep WCAG AA contrast in light (1.8s)
+  ✓   2 e2e/chat-demo.spec.ts:20:1 › chat demo submits inline form and uses its values (5.4s)
+  ✓   1 e2e/locale-theme-smoke.spec.ts:85:2 › smoke /chat renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots (6.5s)
+  ✓   5 e2e/locale-theme-smoke.spec.ts:85:2 › smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots (5.7s)
+  ✓   6 e2e/locale-theme-smoke.spec.ts:85:2 › smoke /components/CodeBlock renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots (5.0s)
+  ✓   7 e2e/locale-theme-smoke.spec.ts:85:2 › smoke /components/CopyField renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots (4.1s)
+  ✓   8 e2e/locale-theme-smoke.spec.ts:85:2 › smoke /components/Kbd renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots (4.2s)
+  ✓   3 e2e/locale-theme-smoke.spec.ts:85:2 › smoke /components renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots (13.5s)
+  ✓   9 e2e/locale-theme-smoke.spec.ts:85:2 › smoke /components/BarChart renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots (3.6s)
+  ✓  10 e2e/locale-theme-smoke.spec.ts:85:2 › smoke /components/GenerationQueue renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots (4.4s)
+  ✓  11 e2e/locale-theme-smoke.spec.ts:85:2 › smoke /templates/app-shell renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots (3.8s)
+
+  11 passed (42.0s)

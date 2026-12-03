@@ -1,0 +1,40 @@
+[
+  {
+    "target": "<div class=\"ts-motion-popup motion-recipes__popup\" dir=\"ltr\" data-slot=\"menu-content\" role=\"menu\" id=\"ui-sdk-_R_13r2q_-content\" tabindex=\"-1\" data-open=\"\" aria-labelledby=\"ui-sdk-_R_13r2q_-trigger\" data-presentation=\"popover\" popover=\"manual\" data-side=\"top\" data-align=\"start\" data-starting-style=\"\" style=\"position: fixed; inset: 708px auto auto 1001px; margin: 0px; --available-height: 810px; --av",
+    "property": "transform",
+    "animations": []
+  },
+  {
+    "target": "<div class=\"ts-motion-popup motion-recipes__popup\" dir=\"ltr\" data-slot=\"menu-content\" role=\"menu\" id=\"ui-sdk-_R_13r2q_-content\" tabindex=\"-1\" data-open=\"\" aria-labelledby=\"ui-sdk-_R_13r2q_-trigger\" data-presentation=\"popover\" popover=\"manual\" data-side=\"top\" data-align=\"start\" data-starting-style=\"\" style=\"position: fixed; inset: 708px auto auto 1001px; margin: 0px; --available-height: 810px; --av",
+    "property": "opacity",
+    "animations": []
+  },
+  {
+    "target": "<div class=\"ts-motion-popup motion-recipes__popup\" dir=\"ltr\" data-slot=\"menu-content\" role=\"menu\" id=\"ui-sdk-_R_13r2q_-content\" tabindex=\"-1\" data-open=\"\" aria-labelledby=\"ui-sdk-_R_13r2q_-trigger\" data-presentation=\"popover\" popover=\"manual\" data-side=\"top\" data-align=\"start\" style=\"position: fixed; inset: 708px auto auto 1001px; margin: 0px; --available-height: 810px; --available-width: 1264px; ",
+    "property": "transform",
+    "animations": [
+      {
+        "property": "opacity",
+        "duration": 240
+      },
+      {
+        "property": "transform",
+        "duration": 240
+      }
+    ]
+  },
+  {
+    "target": "<div class=\"ts-motion-popup motion-recipes__popup\" dir=\"ltr\" data-slot=\"menu-content\" role=\"menu\" id=\"ui-sdk-_R_13r2q_-content\" tabindex=\"-1\" data-open=\"\" aria-labelledby=\"ui-sdk-_R_13r2q_-trigger\" data-presentation=\"popover\" popover=\"manual\" data-side=\"top\" data-align=\"start\" style=\"position: fixed; inset: 708px auto auto 1001px; margin: 0px; --available-height: 810px; --available-width: 1264px; ",
+    "property": "opacity",
+    "animations": [
+      {
+        "property": "opacity",
+        "duration": 240
+      },
+      {
+        "property": "transform",
+        "duration": 240
+      }
+    ]
+  }
+]
