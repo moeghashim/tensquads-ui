@@ -3,10 +3,17 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import {
+	filterOpenUIComponents,
+	filterSmokeSlice,
+	parseOpenUIComponentsEnv,
+	parseSmokeRoutesEnv,
+} from "../e2e/helpers/e2e-filters";
+import { getRegisteredComponents } from "../packages/ui/src/openui";
+import { selectE2E } from "./e2e-select.mjs";
+import { assignShards, loadDurations } from "./e2e-shards.mjs";
 
 const selectScript = resolve("scripts/e2e-select.mjs");
-const shardsScript = resolve("scripts/e2e-shards.mjs");
-const playwrightCli = resolve("node_modules/@playwright/test/cli.js");
 const tempDirs: string[] = [];
 const templateRoutes = [
 	"/templates/app-shell",
@@ -45,11 +52,8 @@ function runSelectCli(args: string[]): { status: number | null; stdout: string; 
 	return { status: result.status, stdout: result.stdout, stderr: result.stderr, plan };
 }
 
-function selectForFiles(files: string[], extraArgs: string[] = []): SelectPlan {
-	const result = runSelectCli(["--files-json", JSON.stringify(files), ...extraArgs]);
-	expect(result.status, result.stderr).toBe(0);
-	expect(result.plan).toBeDefined();
-	return result.plan!;
+function selectForFiles(changedFiles: string[], options: { eventName?: string | null } = {}): SelectPlan {
+	return selectE2E({ changedFiles, eventName: options.eventName ?? null }) as SelectPlan;
 }
 
 afterEach(async () => {
@@ -340,7 +344,7 @@ describe("e2e-select script", () => {
 
 	it("always returns full on push and workflow_dispatch events even for docs-only changes", () => {
 		for (const eventName of ["push", "workflow_dispatch"]) {
-			const plan = selectForFiles(["README.md"], ["--event", eventName]);
+			const plan = selectForFiles(["README.md"], { eventName });
 			expect(plan.mode).toBe("full");
 			expect(plan.specs.length).toBeGreaterThan(50);
 			expect(plan.shards).toEqual([1, 2, 3, 4]);
@@ -348,7 +352,7 @@ describe("e2e-select script", () => {
 		}
 	});
 
-	it("writes GitHub Actions outputs when --github-output is provided", async () => {
+	it("parses CLI flags and writes GitHub Actions outputs when --github-output is provided", async () => {
 		const dir = await createTempDir("e2e-select-gh-");
 		const outputFile = join(dir, "github-output.txt");
 		const result = runSelectCli([
@@ -360,6 +364,9 @@ describe("e2e-select script", () => {
 			outputFile,
 		]);
 		expect(result.status, result.stderr).toBe(0);
+		expect(result.plan?.mode).toBe("selected");
+		expect(result.plan?.smokeRoutes).toEqual(["/components/Timeline"]);
+		expect(result.plan?.openuiComponents).toEqual(["Timeline"]);
 
 		const text = await readFile(outputFile, "utf8");
 		expect(text).toContain("mode=selected\n");
@@ -371,89 +378,147 @@ describe("e2e-select script", () => {
 });
 
 describe("selective sharding, SMOKE_ROUTES, and OPENUI_COMPONENTS filtering", () => {
-	it("bin-packs --files-json into only as many shards as needed and leaves unused shards empty", () => {
-		const files = ["e2e/canvas-flow.spec.ts", "e2e/preview.spec.ts"];
-		const assigned: string[][] = [];
+	const sampleSmokeRoutes = [
+		{ route: "/", kind: "site" as const },
+		{ route: "/components", kind: "site" as const },
+		{ route: "/components/GoalCard", kind: "component" as const },
+		{ route: "/components/Timeline", kind: "component" as const },
+		{ route: "/foundations/guide", kind: "site" as const },
+		{ route: "/templates/app-shell", kind: "site" as const },
+		{ route: "/templates/chat", kind: "site" as const },
+		{ route: "/templates/dashboard", kind: "site" as const },
+		{ route: "/templates/team-board", kind: "site" as const },
+		{ route: "/chat", kind: "site" as const },
+	];
 
-		for (let k = 1; k <= 4; k += 1) {
-			const res = spawnSync(
-				process.execPath,
-				[shardsScript, "--shard", `${k}/4`, "--files-json", JSON.stringify(files)],
-				{ encoding: "utf8" },
-			);
-			expect(res.status, res.stderr).toBe(0);
-			const lines = res.stdout
-				.split("\n")
-				.map((l) => l.trim())
-				.filter(Boolean);
-			assigned.push(lines);
-		}
+	it("bin-packs selected specs into only as many shards as needed and leaves unused shards empty", () => {
+		const files = ["e2e/canvas-flow.spec.ts", "e2e/preview.spec.ts"];
+		const { durations } = loadDurations(resolve("e2e/durations.json"));
+		const shards = assignShards(files, durations, 4);
+		const assigned = shards.map((shard) => shard.files);
 
 		expect(assigned.flat().sort()).toEqual([...files].sort());
 		expect(assigned[2]).toEqual([]);
 		expect(assigned[3]).toEqual([]);
 	});
 
-	it("restricts Playwright smoke tests to SMOKE_ROUTES on slice 1 and leaves slices 2..8 empty", () => {
-		const selectedRoutes = ["/components/GoalCard", "/foundations/guide"];
-		const list1 = spawnSync(
-			process.execPath,
-			[playwrightCli, "test", "--list", "--reporter=json", "e2e/locale-theme-smoke-1.spec.ts"],
-			{
-				encoding: "utf8",
-				env: { ...process.env, SMOKE_ROUTES: JSON.stringify(selectedRoutes) },
-				maxBuffer: 10 * 1024 * 1024,
-			},
+	it("parses SMOKE_ROUTES for unset, empty, valid, invalid JSON, and non-string arrays", () => {
+		expect(parseSmokeRoutesEnv(undefined)).toBeNull();
+		expect(parseSmokeRoutesEnv("")).toBeNull();
+		expect(parseSmokeRoutesEnv("   ")).toBeNull();
+		expect(parseSmokeRoutesEnv("[]")).toEqual(new Set());
+		expect(parseSmokeRoutesEnv('["/components/Timeline","/foundations/guide"]')).toEqual(
+			new Set(["/components/Timeline", "/foundations/guide"]),
 		);
-		expect(list1.status, list1.stderr).toBe(0);
-		const parsed1 = JSON.parse(list1.stdout) as {
-			suites: Array<{ specs?: Array<{ title: string }>; suites?: Array<{ specs?: Array<{ title: string }> }> }>;
-		};
-		const titles1: string[] = [];
-		for (const s of parsed1.suites ?? []) {
-			for (const sp of s.specs ?? []) titles1.push(sp.title);
-			for (const child of s.suites ?? []) {
-				for (const sp of child.specs ?? []) titles1.push(sp.title);
-			}
-		}
-		expect(titles1).toContain("every parameterized file route has matching smoke URLs");
-		expect(titles1.some((t) => t.startsWith("smoke /components/GoalCard "))).toBe(true);
-		expect(titles1.some((t) => t.startsWith("smoke /foundations/guide "))).toBe(true);
-		expect(titles1.filter((t) => t.startsWith("smoke "))).toHaveLength(2);
 
-		const list2 = spawnSync(
-			process.execPath,
-			[playwrightCli, "test", "--list", "--reporter=json", "e2e/locale-theme-smoke-2.spec.ts"],
-			{
-				encoding: "utf8",
-				env: { ...process.env, SMOKE_ROUTES: JSON.stringify(selectedRoutes) },
-				maxBuffer: 10 * 1024 * 1024,
-			},
+		expect(() => parseSmokeRoutesEnv("{not-json")).toThrow(/SMOKE_ROUTES must be a valid JSON array of route strings/);
+		expect(() => parseSmokeRoutesEnv('{"route":"/"}')).toThrow("SMOKE_ROUTES must be a JSON array of route strings.");
+		expect(() => parseSmokeRoutesEnv('"/components/Timeline"')).toThrow(
+			"SMOKE_ROUTES must be a JSON array of route strings.",
 		);
-		// Playwright exits 1 with "No tests found" when a spec registers zero tests (slice 2 is never passed in CI).
-		const parsed2 = list2.stdout.trim() ? JSON.parse(list2.stdout) : { suites: [] };
-		expect(parsed2.suites ?? []).toEqual([]);
+		expect(() => parseSmokeRoutesEnv("[123]")).toThrow("SMOKE_ROUTES must be a JSON array of route strings.");
+		expect(() => parseSmokeRoutesEnv('["/components/Timeline", null]')).toThrow(
+			"SMOKE_ROUTES must be a JSON array of route strings.",
+		);
 	});
 
-	it("accepts OPENUI_COMPONENTS in e2e/openui/fixtures.spec.ts without breaking test registration", () => {
-		const list = spawnSync(
-			process.execPath,
-			[playwrightCli, "test", "--list", "--reporter=json", "e2e/openui/fixtures.spec.ts"],
-			{
-				encoding: "utf8",
-				env: { ...process.env, OPENUI_COMPONENTS: JSON.stringify(["Timeline"]) },
-				maxBuffer: 10 * 1024 * 1024,
-			},
-		);
-		expect(list.status, list.stderr).toBe(0);
-		const parsed = JSON.parse(list.stdout) as {
-			suites: Array<{ specs?: Array<{ title: string }> }>;
-		};
-		const titles = parsed.suites.flatMap((s) => (s.specs ?? []).map((sp) => sp.title));
-		expect(titles).toEqual([
-			"every component fixture parses and renders in en",
-			"every component fixture parses and renders in ar",
-			"home demo fixture lines parse in both locales",
+	it("filters smoke routes on slice 0, leaves slices 1..7 empty, and partitions all routes when unset", () => {
+		// Unset and blank env keep full round-robin partitioning across all 8 slices.
+		for (const envValue of [undefined, "", "   "]) {
+			const partitioned = Array.from({ length: 8 }, (_, slice) => filterSmokeSlice(sampleSmokeRoutes, slice, 8, envValue));
+			const flattened = partitioned.flat().map((entry) => entry.route);
+			expect(flattened).toHaveLength(sampleSmokeRoutes.length);
+			expect(new Set(flattened).size).toBe(sampleSmokeRoutes.length);
+			expect([...flattened].sort()).toEqual(sampleSmokeRoutes.map((entry) => entry.route).sort());
+		}
+
+		// Valid filter: slice 0 gets the exact matching routes; slices 1..7 get none.
+		const timelineFilter = JSON.stringify(["/components/Timeline"]);
+		expect(filterSmokeSlice(sampleSmokeRoutes, 0, 8, timelineFilter)).toEqual([
+			{ route: "/components/Timeline", kind: "component" },
 		]);
+		for (let slice = 1; slice < 8; slice += 1) {
+			expect(filterSmokeSlice(sampleSmokeRoutes, slice, 8, timelineFilter)).toEqual([]);
+		}
+
+		const multiFilter = JSON.stringify(["/components/GoalCard", "/foundations/guide"]);
+		expect(filterSmokeSlice(sampleSmokeRoutes, 0, 8, multiFilter).map((entry) => entry.route)).toEqual([
+			"/components/GoalCard",
+			"/foundations/guide",
+		]);
+		for (let slice = 1; slice < 8; slice += 1) {
+			expect(filterSmokeSlice(sampleSmokeRoutes, slice, 8, multiFilter)).toEqual([]);
+		}
+
+		// Empty JSON array selects no routes on any slice.
+		for (let slice = 0; slice < 8; slice += 1) {
+			expect(filterSmokeSlice(sampleSmokeRoutes, slice, 8, "[]")).toEqual([]);
+		}
+
+		// Unknown route names are ignored without error.
+		expect(filterSmokeSlice(sampleSmokeRoutes, 0, 8, JSON.stringify(["/components/DoesNotExist"]))).toEqual([]);
+		expect(
+			filterSmokeSlice(
+				sampleSmokeRoutes,
+				0,
+				8,
+				JSON.stringify(["/components/Timeline", "/components/DoesNotExist"]),
+			).map((entry) => entry.route),
+		).toEqual(["/components/Timeline"]);
+
+		// Invalid slice arguments throw RangeError.
+		expect(() => filterSmokeSlice(sampleSmokeRoutes, -1, 8, undefined)).toThrow(RangeError);
+		expect(() => filterSmokeSlice(sampleSmokeRoutes, 8, 8, undefined)).toThrow(RangeError);
+		expect(() => filterSmokeSlice(sampleSmokeRoutes, 0, 0, undefined)).toThrow(RangeError);
+	});
+
+	it("parses OPENUI_COMPONENTS for unset, empty, valid, invalid JSON, and non-string arrays", () => {
+		expect(parseOpenUIComponentsEnv(undefined)).toBeNull();
+		expect(parseOpenUIComponentsEnv("")).toBeNull();
+		expect(parseOpenUIComponentsEnv("   ")).toBeNull();
+		expect(parseOpenUIComponentsEnv("[]")).toEqual(new Set());
+		expect(parseOpenUIComponentsEnv('["Timeline","GoalCard"]')).toEqual(new Set(["Timeline", "GoalCard"]));
+
+		expect(() => parseOpenUIComponentsEnv("[invalid")).toThrow(
+			/OPENUI_COMPONENTS must be a valid JSON array of component names/,
+		);
+		expect(() => parseOpenUIComponentsEnv('{"name":"Timeline"}')).toThrow(
+			"OPENUI_COMPONENTS must be a JSON array of component names.",
+		);
+		expect(() => parseOpenUIComponentsEnv('"Timeline"')).toThrow(
+			"OPENUI_COMPONENTS must be a JSON array of component names.",
+		);
+		expect(() => parseOpenUIComponentsEnv("[42]")).toThrow(
+			"OPENUI_COMPONENTS must be a JSON array of component names.",
+		);
+		expect(() => parseOpenUIComponentsEnv('["Timeline", false]')).toThrow(
+			"OPENUI_COMPONENTS must be a JSON array of component names.",
+		);
+	});
+
+	it("filters registered OpenUI fixture components accurately for unset, empty, valid, and unknown names", () => {
+		const registered = getRegisteredComponents();
+		expect(registered.length).toBeGreaterThan(20);
+
+		// Unset and blank env keep all registered components.
+		expect(filterOpenUIComponents(registered, undefined)).toEqual(registered);
+		expect(filterOpenUIComponents(registered, "")).toEqual(registered);
+		expect(filterOpenUIComponents(registered, "   ")).toEqual(registered);
+
+		// Empty JSON array selects no components.
+		expect(filterOpenUIComponents(registered, "[]")).toEqual([]);
+
+		// Sample filter keeps only the exact matching registered components.
+		expect(filterOpenUIComponents(registered, JSON.stringify(["Timeline"])).map((c) => c.name)).toEqual(["Timeline"]);
+		expect(filterOpenUIComponents(registered, JSON.stringify(["Timeline", "GoalCard"])).map((c) => c.name)).toEqual([
+			"Timeline",
+			"GoalCard",
+		]);
+
+		// Unknown component names yield empty or only known components.
+		expect(filterOpenUIComponents(registered, JSON.stringify(["DoesNotExist"]))).toEqual([]);
+		expect(
+			filterOpenUIComponents(registered, JSON.stringify(["Timeline", "DoesNotExist"])).map((c) => c.name),
+		).toEqual(["Timeline"]);
 	});
 });

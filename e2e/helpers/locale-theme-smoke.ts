@@ -7,6 +7,7 @@ import { workflowIds } from "../../apps/preview/src/components/nodes/demo-workfl
 import { siteCopy } from "../../apps/preview/src/copy";
 import { foundationNames, pageDesigns, productScreens } from "../../apps/preview/src/reference";
 import { templates } from "../../apps/preview/src/template-catalog";
+import { filterSmokeSlice, parseSmokeRoutesEnv as parseSmokeRoutesValue } from "./e2e-filters";
 import {
 	capturePreviewScreenshots,
 	expectNoHorizontalScroll,
@@ -67,27 +68,15 @@ export const smokeRoutes: readonly SmokeRoute[] = [
 ];
 
 export function parseSmokeRoutesEnv(raw: string | undefined = process.env.SMOKE_ROUTES): ReadonlySet<string> | null {
-	if (!raw?.trim()) return null;
-	const parsed: unknown = JSON.parse(raw);
-	if (!Array.isArray(parsed) || !parsed.every((item) => typeof item === "string")) {
-		throw new Error("SMOKE_ROUTES must be a JSON array of route strings.");
-	}
-	return new Set(parsed);
+	return parseSmokeRoutesValue(raw);
 }
 
-export function getSmokeSlice(slice: number, sliceCount: number): readonly SmokeRoute[] {
-	if (!Number.isInteger(sliceCount) || sliceCount < 1) {
-		throw new RangeError(`Invalid sliceCount: ${sliceCount}. Expected a positive integer.`);
-	}
-	if (!Number.isInteger(slice) || slice < 0 || slice >= sliceCount) {
-		throw new RangeError(`Invalid slice index: ${slice}. Expected 0 <= slice < ${sliceCount}.`);
-	}
-	const selected = parseSmokeRoutesEnv();
-	if (selected !== null) {
-		if (slice !== 0) return [];
-		return smokeRoutes.filter((entry) => selected.has(entry.route));
-	}
-	return smokeRoutes.filter((_, index) => index % sliceCount === slice);
+export function getSmokeSlice(
+	slice: number,
+	sliceCount: number,
+	rawEnv: string | undefined = process.env.SMOKE_ROUTES,
+): readonly SmokeRoute[] {
+	return filterSmokeSlice(smokeRoutes, slice, sliceCount, rawEnv);
 }
 
 export function smokeTestTitle(route: string): string {
