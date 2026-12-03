@@ -127,6 +127,7 @@ const SHARED_CORE_PREFIXES = [
 
 function isSharedCoreFile(file) {
 	if (SHARED_CORE_EXACT.has(file)) return true;
+	if (/^packages\/ui\/src\/react\/.+\.openui\.ts$/.test(file)) return true;
 	for (const prefix of SHARED_CORE_PREFIXES) {
 		if (file.startsWith(prefix)) return true;
 	}
@@ -323,17 +324,16 @@ function parseReactBarrelExports(rootDir) {
 
 function extractImports(rootDir, file, reactBarrelExports) {
 	const fullPath = resolve(rootDir, file);
-	if (!existsSync(fullPath)) return { targets: [], wildcardReact: false };
+	if (!existsSync(fullPath)) return [];
 	const source = readFileSync(fullPath, "utf8");
 	const targets = new Set();
-	let wildcardReact = false;
 
 	if (file.endsWith(".css")) {
 		for (const match of source.matchAll(/@import\s+(?:url\()?["']([^"']+)["']\)?/g)) {
 			const resolved = resolveImportTarget(rootDir, file, match[1]);
 			if (resolved) targets.add(resolved);
 		}
-		return { targets: [...targets], wildcardReact };
+		return [...targets];
 	}
 
 	// Named/default/namespace imports & re-exports
@@ -343,18 +343,14 @@ function extractImports(rootDir, file, reactBarrelExports) {
 		const spec = match[2];
 		if (/^type\s/.test(clause) && !clause.includes(",")) continue;
 		if (spec === "@tensquads/ui/react") {
-			if (/\*\s+as\s+/.test(clause)) {
-				wildcardReact = true;
-			} else {
-				const brace = /\{([\s\S]*?)\}/.exec(clause);
-				if (brace) {
-					for (const part of brace[1].split(",")) {
-						const cleaned = part.trim();
-						if (!cleaned || cleaned.startsWith("type ")) continue;
-						const importedName = cleaned.split(/\s+as\s+/)[0].trim();
-						const target = reactBarrelExports.get(importedName);
-						if (target) targets.add(target);
-					}
+			const brace = /\{([\s\S]*?)\}/.exec(clause);
+			if (brace) {
+				for (const part of brace[1].split(",")) {
+					const cleaned = part.trim();
+					if (!cleaned || cleaned.startsWith("type ")) continue;
+					const importedName = cleaned.split(/\s+as\s+/)[0].trim();
+					const target = reactBarrelExports.get(importedName);
+					if (target) targets.add(target);
 				}
 			}
 		} else if (spec.startsWith(".")) {
@@ -383,7 +379,7 @@ function extractImports(rootDir, file, reactBarrelExports) {
 		}
 	}
 
-	return { targets: [...targets], wildcardReact };
+	return [...targets];
 }
 
 function buildImportGraph(rootDir) {
@@ -396,11 +392,9 @@ function buildImportGraph(rootDir) {
 	];
 
 	const reverse = new Map();
-	const wildcardImporters = new Set();
 
 	for (const file of sourceFiles) {
-		const { targets, wildcardReact } = extractImports(rootDir, file, reactBarrelExports);
-		if (wildcardReact) wildcardImporters.add(file);
+		const targets = extractImports(rootDir, file, reactBarrelExports);
 		for (const target of targets) {
 			let list = reverse.get(target);
 			if (!list) {
@@ -411,7 +405,7 @@ function buildImportGraph(rootDir) {
 		}
 	}
 
-	return { reverse, wildcardImporters };
+	return { reverse };
 }
 
 function componentFromFile(file) {
@@ -594,7 +588,6 @@ export function selectE2E({
 
 	const BARRIER_FILES = new Set([
 		"packages/ui/src/react/index.ts",
-		"packages/ui/src/openui/registry.ts",
 		"apps/preview/src/routeTree.gen.ts",
 		"apps/preview/src/router.tsx",
 	]);
@@ -684,9 +677,9 @@ export function selectE2E({
 				reasons.push(`Component docs changed: ${file} -> /components/${comp}`);
 				continue;
 			}
-			if (file.endsWith(".openui.ts") || /\.fixture\.(en|ar)\.txt$/.test(file)) {
+			if (/\.fixture\.(en|ar)\.txt$/.test(file)) {
 				openUIRelevant = true;
-				reasons.push(`Component OpenUI/fixture changed: ${file} -> /components/${comp}`);
+				reasons.push(`Component fixture changed: ${file} -> /components/${comp}`);
 				continue;
 			}
 			if (/\.(ts|tsx|css)$/.test(file)) {
@@ -895,21 +888,15 @@ export function selectE2E({
 }
 
 function parseArgs(argv) {
-	let rootDir = DEFAULT_ROOT;
 	let baseSha = null;
-	let headRef = "HEAD";
 	let eventName = null;
 	let githubOutput = null;
 	const files = [];
 
 	for (let i = 0; i < argv.length; i += 1) {
 		const arg = argv[i];
-		if (arg === "--root") {
-			rootDir = resolve(argv[++i]);
-		} else if (arg === "--base") {
+		if (arg === "--base") {
 			baseSha = argv[++i];
-		} else if (arg === "--head") {
-			headRef = argv[++i];
 		} else if (arg === "--event") {
 			eventName = argv[++i];
 		} else if (arg === "--files-json") {
@@ -923,12 +910,12 @@ function parseArgs(argv) {
 		}
 	}
 
-	return { rootDir, baseSha, headRef, eventName, githubOutput, files };
+	return { baseSha, eventName, githubOutput, files };
 }
 
-function getGitChangedFiles(rootDir, baseSha, headRef) {
-	const stdout = execFileSync("git", ["-c", "core.quotepath=false", "diff", "--name-only", baseSha, headRef], {
-		cwd: rootDir,
+function getGitChangedFiles(baseSha) {
+	const stdout = execFileSync("git", ["-c", "core.quotepath=false", "diff", "--name-only", baseSha, "HEAD"], {
+		cwd: DEFAULT_ROOT,
 		encoding: "utf8",
 	});
 	return stdout
@@ -938,14 +925,14 @@ function getGitChangedFiles(rootDir, baseSha, headRef) {
 }
 
 function main() {
-	const { rootDir, baseSha, headRef, eventName, githubOutput, files } = parseArgs(process.argv.slice(2));
+	const { baseSha, eventName, githubOutput, files } = parseArgs(process.argv.slice(2));
 	let changedFiles = [...files];
 
 	if (baseSha && (!eventName || eventName === "pull_request")) {
-		changedFiles = getGitChangedFiles(rootDir, baseSha, headRef);
+		changedFiles = getGitChangedFiles(baseSha);
 	}
 
-	const plan = selectE2E({ rootDir, changedFiles, eventName });
+	const plan = selectE2E({ changedFiles, eventName });
 
 	if (githubOutput) {
 		const lines = [

@@ -77,6 +77,27 @@ describe("e2e-select script", () => {
 		expect(plan.reasons.some((reason) => reason.includes("shared core"))).toBe(true);
 	});
 
+	it.each(["Form", "Button", "Field", "Switch", "SegmentedControl"])(
+		"runs full for the shared %s OpenUI definition, including chat and home consumers",
+		(component) => {
+			const file = `packages/ui/src/react/${component}/${component}.openui.ts`;
+			const plan = selectForFiles([file]);
+
+			expect(plan.mode).toBe("full");
+			expect(plan.specs).toEqual(
+				expect.arrayContaining([
+					"e2e/chat-demo.spec.ts",
+					"e2e/preview.spec.ts",
+					"e2e/openui/fixtures.spec.ts",
+					"e2e/locale-theme-smoke-1.spec.ts",
+					"e2e/locale-theme-smoke-8.spec.ts",
+				]),
+			);
+			expect(plan.smokeRoutes).toEqual([]);
+			expect(plan.reasons).toEqual([`Shared core file changed: ${file}`]);
+		},
+	);
+
 	it.each(["DESIGN.md", "apps/preview/src/routes/chat.tsx"])(
 		"does not let coverage from %s hide an unmapped preview file",
 		(knownFile) => {
