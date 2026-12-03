@@ -101,6 +101,7 @@ export async function expectNoHorizontalScroll(page: Page) {
 }
 
 export async function waitForAnimationsToSettle(page: Page) {
+	await expect(page.locator('.stream-reveal[data-shown="false"]')).toHaveCount(0);
 	await page.evaluate(async () => {
 		const isFiniteRunningAnimation = (animation: Animation) => {
 			if (animation.playState !== "running" || animation.playbackRate === 0) return false;

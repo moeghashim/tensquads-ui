@@ -1,8 +1,9 @@
 import { existsSync, readdirSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { catalogGroups, reactOnlyComponents } from "../apps/preview/src/catalog";
 import pkg from "../package.json" with { type: "json" };
-import { openPreview, type PreviewState } from "./helpers/preview";
+import { openPreview, type PreviewState, waitForAnimationsToSettle } from "./helpers/preview";
 
 const groupIds = Object.keys(catalogGroups) as (keyof typeof catalogGroups)[];
 const totalComponents = Object.values(catalogGroups).flat().length;
@@ -194,6 +195,34 @@ test("homepage aligns the install bar and stream panes and switches browse group
 	expect(code).toBe(rendered);
 	await expect(page.locator(".stream-code__line[data-current='true']")).toContainText("Approve plan");
 	await expect(page.locator(".stream-screen__actions [data-current='true']")).toContainText("Approve plan");
+});
+
+test("stream code syntax tokens meet color-contrast on every current line in light and dark", async ({ page }) => {
+	const streamStates: readonly PreviewState[] = [
+		enLight,
+		enDark,
+		{ locale: "ar", direction: "rtl", theme: "light" },
+		arDark,
+	];
+
+	for (const state of streamStates) {
+		await openPreview(page, state);
+		await waitForAnimationsToSettle(page);
+		const lines = page.locator(".stream-code__line");
+		const count = await lines.count();
+		expect(count).toBe(7);
+
+		for (let index = 0; index < count; index++) {
+			await lines.evaluateAll((elements, currentIndex) => {
+				for (let i = 0; i < elements.length; i++) {
+					elements[i]?.setAttribute("data-current", String(i === currentIndex));
+				}
+			}, index);
+			await waitForAnimationsToSettle(page);
+			const results = await new AxeBuilder({ page }).include(".stream-code").withRules(["color-contrast"]).analyze();
+			expect(results.violations, `${state.locale}/${state.theme} line ${index + 1}`).toEqual([]);
+		}
+	}
 });
 
 test("home browse group CTA selects that group in the catalog", async ({ page }) => {
