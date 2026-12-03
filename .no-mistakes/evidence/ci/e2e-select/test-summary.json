@@ -1,0 +1,35 @@
+{
+  "browserStats": {
+    "startTime": "2026-12-03T16:24:41.515Z",
+    "duration": 28937.957,
+    "expected": 14,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "filters": {
+    "SMOKE_ROUTES": [
+      "/chat",
+      "/components/Form",
+      "/components/Field",
+      "/templates/app-shell",
+      "/templates/chat",
+      "/templates/dashboard",
+      "/templates/list",
+      "/templates/list-detail",
+      "/templates/settings",
+      "/templates/team-board"
+    ],
+    "OPENUI_COMPONENTS": [
+      "Form",
+      "Field",
+      "Button"
+    ]
+  },
+  "baseline": "Supplied configured pnpm install && pnpm run verify succeeded before this phase.",
+  "targetedVitest": {
+    "command": "pnpm exec vitest run scripts/e2e-select.test.ts scripts/ci-workflow.test.ts",
+    "exit": 0
+  },
+  "oracleCorrection": "Initial manual harness assumed two specs always need two shards. Corrected to the specified adaptive 1..2 range; subsequent selector execution and shard preservation checks passed."
+}
