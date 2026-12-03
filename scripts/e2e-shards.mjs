@@ -47,7 +47,10 @@ export function loadDurations(durationsPath) {
 	if (!existsSync(durationsPath)) {
 		return { sourceRunId: null, recordedAt: null, durations: {} };
 	}
-	const raw = readFileSync(durationsPath, "utf8");
+	const raw = readFileSync(durationsPath, "utf8").trim();
+	if (!raw) {
+		return { sourceRunId: null, recordedAt: null, durations: {} };
+	}
 	const parsed = JSON.parse(raw);
 	const durations =
 		parsed && typeof parsed.durations === "object" && parsed.durations !== null ? parsed.durations : {};
@@ -116,28 +119,19 @@ export function parseShardSpec(spec) {
 function parseArgs(argv) {
 	let shardSpec = null;
 	let rootDir = DEFAULT_ROOT;
-	let durationsPath = null;
-	let summary = false;
 
 	for (let i = 0; i < argv.length; i += 1) {
 		const arg = argv[i];
-		if (arg === "--") {
-			continue;
-		}
 		if (arg === "--shard") {
-			shardSpec = argv[++i] ?? null;
-		} else if (arg.startsWith("--shard=")) {
-			shardSpec = arg.slice("--shard=".length);
-		} else if (arg === "--durations") {
-			durationsPath = argv[++i] ?? null;
-		} else if (arg.startsWith("--durations=")) {
-			durationsPath = arg.slice("--durations=".length);
+			if (i + 1 >= argv.length) {
+				throw new Error("Missing value for --shard.");
+			}
+			shardSpec = argv[++i];
 		} else if (arg === "--root") {
-			rootDir = resolve(argv[++i] ?? DEFAULT_ROOT);
-		} else if (arg.startsWith("--root=")) {
-			rootDir = resolve(arg.slice("--root=".length));
-		} else if (arg === "--summary") {
-			summary = true;
+			if (i + 1 >= argv.length) {
+				throw new Error("Missing value for --root.");
+			}
+			rootDir = resolve(argv[++i]);
 		} else {
 			throw new Error(`Unknown argument: ${arg}`);
 		}
@@ -148,23 +142,16 @@ function parseArgs(argv) {
 	}
 
 	const { shardIndex, shardCount } = parseShardSpec(shardSpec);
-	const resolvedDurationsPath = durationsPath ? resolve(durationsPath) : resolve(rootDir, "e2e/durations.json");
+	const durationsPath = resolve(rootDir, "e2e/durations.json");
 
-	return { shardIndex, shardCount, rootDir, durationsPath: resolvedDurationsPath, summary };
+	return { shardIndex, shardCount, rootDir, durationsPath };
 }
 
 function main() {
-	const { shardIndex, shardCount, rootDir, durationsPath, summary } = parseArgs(process.argv.slice(2));
+	const { shardIndex, shardCount, rootDir, durationsPath } = parseArgs(process.argv.slice(2));
 	const specFiles = discoverSpecFiles(rootDir);
 	const { durations } = loadDurations(durationsPath);
 	const shards = assignShards(specFiles, durations, shardCount);
-
-	if (summary) {
-		for (const shard of shards) {
-			console.log(`shard ${shard.index + 1}/${shardCount}: ${shard.files.length} files, ${shard.total.toFixed(2)}s`);
-		}
-		return;
-	}
 
 	const selected = shards[shardIndex - 1];
 	for (const file of selected.files) {

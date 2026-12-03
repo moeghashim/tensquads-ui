@@ -126,17 +126,20 @@ function parseArgs(argv) {
 			continue;
 		}
 		if (arg === "--run-id") {
-			sourceRunId = argv[++i] ?? sourceRunId;
-		} else if (arg.startsWith("--run-id=")) {
-			sourceRunId = arg.slice("--run-id=".length);
+			if (i + 1 >= argv.length) {
+				throw new Error("Missing value for --run-id.");
+			}
+			sourceRunId = argv[++i];
 		} else if (arg === "--date") {
-			recordedAt = argv[++i] ?? recordedAt;
-		} else if (arg.startsWith("--date=")) {
-			recordedAt = arg.slice("--date=".length);
+			if (i + 1 >= argv.length) {
+				throw new Error("Missing value for --date.");
+			}
+			recordedAt = argv[++i];
 		} else if (arg === "--out") {
-			outPath = resolve(argv[++i] ?? outPath);
-		} else if (arg.startsWith("--out=")) {
-			outPath = resolve(arg.slice("--out=".length));
+			if (i + 1 >= argv.length) {
+				throw new Error("Missing value for --out.");
+			}
+			outPath = resolve(argv[++i]);
 		} else if (arg.startsWith("--")) {
 			throw new Error(`Unknown argument: ${arg}`);
 		} else {

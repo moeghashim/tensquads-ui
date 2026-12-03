@@ -1,9 +1,8 @@
 import { spawnSync } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { computeMedian, discoverSpecFiles, loadDurations } from "./e2e-shards.mjs";
 
 const shardsScript = resolve("scripts/e2e-shards.mjs");
 const durationsScript = resolve("scripts/e2e-durations.mjs");
@@ -13,6 +12,34 @@ async function createTempDir(prefix: string) {
 	const dir = await mkdtemp(join(tmpdir(), prefix));
 	tempDirs.push(dir);
 	return dir;
+}
+
+async function walkSpecFiles(rootDir: string): Promise<string[]> {
+	const e2eRoot = resolve(rootDir, "e2e");
+	const found: string[] = [];
+
+	async function visit(dir: string) {
+		const entries = await readdir(dir, { withFileTypes: true });
+		for (const entry of entries) {
+			const fullPath = join(dir, entry.name);
+			if (entry.isDirectory()) {
+				await visit(fullPath);
+			} else if (entry.isFile() && entry.name.endsWith(".spec.ts")) {
+				found.push(relative(rootDir, fullPath).split("\\").join("/"));
+			}
+		}
+	}
+
+	await visit(e2eRoot);
+	found.sort();
+	return found;
+}
+
+function medianOf(values: number[]): number {
+	const valid = values.filter((v) => Number.isFinite(v) && v >= 0).sort((a, b) => a - b);
+	if (valid.length === 0) return 1;
+	const mid = Math.floor(valid.length / 2);
+	return valid.length % 2 === 1 ? valid[mid] : (valid[mid - 1] + valid[mid]) / 2;
 }
 
 function runShardCli(args: string[]) {
@@ -33,15 +60,27 @@ afterEach(async () => {
 });
 
 describe("e2e-shards script", () => {
-	it("partitions all repo spec files for N = 1..6 with no duplicates, no drops, and within the LPT greedy bound", () => {
-		const diskSpecs = discoverSpecFiles(resolve("."));
+	it("partitions all repo spec files for N = 1..6 with no duplicates, no drops, and within the LPT greedy bound", async () => {
+		const diskSpecs = await walkSpecFiles(resolve("."));
 		expect(diskSpecs.length).toBeGreaterThan(0);
 
-		const { durations } = loadDurations(resolve("e2e/durations.json"));
-		const median = computeMedian(Object.values(durations));
+		let durations: Record<string, number> = {};
+		try {
+			const raw = (await readFile(resolve("e2e/durations.json"), "utf8")).trim();
+			if (raw) {
+				const parsed = JSON.parse(raw) as { durations?: Record<string, number> };
+				if (parsed && typeof parsed.durations === "object" && parsed.durations !== null) {
+					durations = parsed.durations;
+				}
+			}
+		} catch {
+			durations = {};
+		}
+
+		const fallback = medianOf(Object.values(durations));
 		const durationFor = (file: string) => {
 			const recorded = durations[file];
-			return typeof recorded === "number" && Number.isFinite(recorded) && recorded >= 0 ? recorded : median;
+			return typeof recorded === "number" && Number.isFinite(recorded) && recorded >= 0 ? recorded : fallback;
 		};
 
 		const allWeights = diskSpecs.map(durationFor);
@@ -65,11 +104,9 @@ describe("e2e-shards script", () => {
 			expect(new Set(assigned).size).toBe(diskSpecs.length);
 			expect([...assigned].sort()).toEqual([...diskSpecs].sort());
 
-			// Graham's LPT greedy bound: maxShard <= (4/3 - 1/(3N)) * max(total / N, maxSingle)
-			const lowerBoundOpt = Math.max(totalWeight / n, maxSingle);
-			const lptBound = (4 / 3 - 1 / (3 * n)) * lowerBoundOpt;
+			// Valid LPT greedy bound: max shard <= total / N + maxSingle
 			const maxShardSum = Math.max(...shardSums);
-			expect(maxShardSum).toBeLessThanOrEqual(lptBound + 1e-6);
+			expect(maxShardSum).toBeLessThanOrEqual(totalWeight / n + maxSingle + 1e-6);
 		}
 	});
 
@@ -156,10 +193,45 @@ describe("e2e-shards script", () => {
 		expect(shard2).toEqual(["e2e/medium.spec.ts", "e2e/nested/brand-new.spec.ts"]);
 	});
 
-	it("rejects invalid --shard arguments", () => {
+	it("falls back to 1 s per file and drops nothing when durations.json is missing, empty, or has no entries", async () => {
+		const specNames = ["e2e/a.spec.ts", "e2e/b.spec.ts", "e2e/c.spec.ts", "e2e/d.spec.ts", "e2e/e.spec.ts"];
+
+		for (const mode of ["missing", "empty-file", "empty-map"] as const) {
+			const root = await createTempDir(`e2e-shards-${mode}-`);
+			await mkdir(join(root, "e2e"), { recursive: true });
+			for (const relPath of specNames) {
+				await writeFile(join(root, relPath), "// spec\n");
+			}
+
+			if (mode === "empty-file") {
+				await writeFile(join(root, "e2e/durations.json"), "");
+			} else if (mode === "empty-map") {
+				await writeFile(
+					join(root, "e2e/durations.json"),
+					JSON.stringify({ sourceRunId: "none", recordedAt: "2026-12-03", durations: {} }, null, "\t"),
+				);
+			}
+
+			const shard1Result = runShardCli(["--root", root, "--shard", "1/2"]);
+			const shard2Result = runShardCli(["--root", root, "--shard", "2/2"]);
+			expect(shard1Result.status).toBe(0);
+			expect(shard2Result.status).toBe(0);
+
+			const shard1 = parseLines(shard1Result.stdout);
+			const shard2 = parseLines(shard2Result.stdout);
+			expect([...shard1, ...shard2].sort()).toEqual(specNames);
+			// Equal 1 s weights distribute 5 files as 3 and 2 across 2 shards
+			expect([shard1.length, shard2.length].sort((a, b) => b - a)).toEqual([3, 2]);
+		}
+	});
+
+	it("rejects invalid --shard and unknown arguments", () => {
 		expect(runShardCli(["--shard", "0/4"]).status).toBe(1);
 		expect(runShardCli(["--shard", "5/4"]).status).toBe(1);
 		expect(runShardCli(["--shard", "abc"]).status).toBe(1);
+		expect(runShardCli(["--shard"]).status).toBe(1);
+		expect(runShardCli(["--summary", "--shard", "1/2"]).status).toBe(1);
+		expect(runShardCli(["--shard=1/2"]).status).toBe(1);
 		expect(runShardCli([]).status).toBe(1);
 	});
 });
