@@ -26,10 +26,11 @@ async function recordMotion(page: Page, fallback = false) {
 				const animation = event.target.getAnimations().find(
 					(animation) => animation instanceof CSSTransition && animation.transitionProperty === event.propertyName,
 				);
+				if (!animation) return;
 				window.motionRecords.push({
 					recipe,
 					property: event.propertyName,
-					duration: Number(animation?.effect?.getTiming().duration),
+					duration: Number(animation.effect?.getTiming().duration),
 				});
 			}
 		});
