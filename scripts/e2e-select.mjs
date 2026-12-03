@@ -1030,12 +1030,7 @@ export function selectE2E({
 		}
 	}
 
-	function handleTemplatesDispatcherEdge(prevFile) {
-		const slug = templateSlugFromFile(prevFile);
-		if (slug) {
-			affectedRoutes.add(`/templates/${slug}`);
-			return;
-		}
+	function handleTemplatesDispatcherEdge() {
 		for (const r of dynamicRoutes.get("templates.$name.tsx") ?? []) {
 			affectedRoutes.add(r);
 		}
@@ -1056,7 +1051,7 @@ export function selectE2E({
 				continue;
 			}
 			if (current === TEMPLATES_ROUTE_FILE && prevFile) {
-				handleTemplatesDispatcherEdge(prevFile);
+				handleTemplatesDispatcherEdge();
 				reachedDispatcherRoute = true;
 				continue;
 			}

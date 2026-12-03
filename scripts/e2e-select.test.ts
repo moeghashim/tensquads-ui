@@ -8,6 +8,15 @@ const selectScript = resolve("scripts/e2e-select.mjs");
 const shardsScript = resolve("scripts/e2e-shards.mjs");
 const playwrightCli = resolve("node_modules/@playwright/test/cli.js");
 const tempDirs: string[] = [];
+const templateRoutes = [
+	"/templates/app-shell",
+	"/templates/chat",
+	"/templates/dashboard",
+	"/templates/list",
+	"/templates/list-detail",
+	"/templates/settings",
+	"/templates/team-board",
+];
 
 type SelectPlan = {
 	mode: "full" | "selected" | "none";
@@ -81,7 +90,7 @@ describe("e2e-select script", () => {
 			"e2e/status-components.spec.ts",
 			"e2e/templates.spec.ts",
 		]);
-		expect(plan.smokeRoutes).toEqual(["/", "/components", "/components/Timeline", "/templates/team-board"]);
+		expect(plan.smokeRoutes).toEqual(["/", "/components", "/components/Timeline", ...templateRoutes]);
 		expect(plan.openuiComponents).toEqual(["Timeline"]);
 		expect(plan.shards).toEqual([1, 2, 3, 4]);
 	});
@@ -186,9 +195,20 @@ describe("e2e-select script", () => {
 
 		const teamBoardPlan = selectForFiles(["templates/team-board/TeamBoard.tsx"]);
 		expect(teamBoardPlan.mode).toBe("selected");
-		expect(teamBoardPlan.smokeRoutes).toEqual(["/templates/team-board"]);
+		expect(teamBoardPlan.smokeRoutes).toEqual(templateRoutes);
 		expect(teamBoardPlan.specs).toContain("e2e/templates.spec.ts");
 	});
+
+	it.each(["templates/app-shell/AppShell.tsx", "templates/app-shell/app-shell.css"])(
+		"selects every template route for the shared dispatcher dependency %s",
+		(file) => {
+			const plan = selectForFiles([file]);
+
+			expect(plan.mode).toBe("selected");
+			expect(plan.smokeRoutes).toEqual(templateRoutes);
+			expect(plan.specs).toContain("e2e/templates.spec.ts");
+		},
+	);
 
 	it("returns full for Button.tsx because the app shell (site-shell.tsx) renders Button on every route", () => {
 		const plan = selectForFiles(["packages/ui/src/react/Button/Button.tsx"]);
