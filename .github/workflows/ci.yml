@@ -39,8 +39,7 @@ jobs:
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run check
-      - run: pnpm run check:preview
+      - run: pnpm run check:all
       - name: Check git dependency install
         run: pnpm run check:git-install
         env:
