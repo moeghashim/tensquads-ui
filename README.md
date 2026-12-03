@@ -155,7 +155,7 @@ Each component page displays its reference from `packages/ui/src/react/<name>/<n
 
 ## Requirements
 
-Use Node 26 and pnpm 10. The repository pins Node 26.13.1 in `mise.toml` and `pnpm@10.34.9` in `package.json`. Install [mise](https://mise.jdx.dev/), then run `mise trust` and `mise install` in the repository root. Run pnpm commands with `mise exec -- pnpm …`.
+Use Node 26 and pnpm 10. The repository pins Node 26.13.1 and pnpm 10.34.9 in `mise.toml`. The `packageManager` field in `package.json` also pins `pnpm@10.34.9`. Install [mise](https://mise.jdx.dev/), then run `mise trust` and `mise install` in the repository root to install both tools. Run pnpm commands with `mise exec -- pnpm …`.
 
 ## Install
 
