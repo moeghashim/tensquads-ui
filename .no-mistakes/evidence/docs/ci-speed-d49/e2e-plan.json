@@ -1,0 +1,13 @@
+{
+  "mode": "none",
+  "specs": [],
+  "smokeRoutes": [],
+  "openuiComponents": [],
+  "shards": [],
+  "shardCount": 0,
+  "reasons": [
+    "Only non-e2e files changed (2 files)."
+  ],
+  "predictedSeconds": 0,
+  "totalSeconds": 1286.86
+}
