@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { ComboboxOpenUI } from "../react/Combobox/Combobox.openui.js";
 import { RadioOpenUI } from "../react/Radio/Radio.openui.js";
@@ -94,27 +94,39 @@ describe("localized search announcements", () => {
 	it.each(["Combobox", "Autocomplete"])(
 		"announces no results and counts for streamed %s in both locales",
 		async (name) => {
-			for (const locale of ["en", "ar"] as const) {
-				const view = render(
-					<TensquadsRenderer locale={locale} stream={`root = ${name}("Search", ["Alpha", "Alpine", "Beta"])`} />,
-				);
-				const input = screen.getByRole("combobox", { name: "Search" });
-				act(() => input.focus());
-				fireEvent.change(input, { target: { value: "zzzz" } });
-				await waitFor(() =>
+			vi.useFakeTimers();
+			try {
+				for (const locale of ["en", "ar"] as const) {
+					const view = render(
+						<TensquadsRenderer
+							locale={locale}
+							stream={`root = ${name}("Search", ["Alpha", "Alpine", "Beta"])`}
+						/>,
+					);
+					const input = screen.getByRole("combobox", { name: "Search" });
+					act(() => input.focus());
+					fireEvent.change(input, { target: { value: "zzzz" } });
+					await act(async () => {
+						await vi.advanceTimersByTimeAsync(1000);
+					});
 					expect(document.querySelector("[data-ui-sdk-announcer]")).toHaveTextContent(
 						locale === "ar" ? "لا توجد نتائج." : "No results",
-					),
-				);
-				if (name === "Combobox")
-					expect(screen.getByText(locale === "ar" ? "لا توجد نتائج مطابقة." : "No matches.")).toBeInTheDocument();
-				fireEvent.change(input, { target: { value: "Al" } });
-				await waitFor(() =>
+					);
+					if (name === "Combobox")
+						expect(
+							screen.getByText(locale === "ar" ? "لا توجد نتائج مطابقة." : "No matches."),
+						).toBeInTheDocument();
+					fireEvent.change(input, { target: { value: "Al" } });
+					await act(async () => {
+						await vi.advanceTimersByTimeAsync(1000);
+					});
 					expect(document.querySelector("[data-ui-sdk-announcer]")).toHaveTextContent(
 						locale === "ar" ? "عدد النتائج: ٢" : "2 results",
-					),
-				);
-				view.unmount();
+					);
+					view.unmount();
+				}
+			} finally {
+				vi.useRealTimers();
 			}
 		},
 	);
