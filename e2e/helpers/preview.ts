@@ -1,7 +1,46 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, type TestInfo } from "@playwright/test";
+import { expect, type Locator, type Page, type TestInfo } from "@playwright/test";
+
+export type InlineEdges = { start: number; end: number };
+
+export function inlineEdges(locator: Locator): Promise<InlineEdges> {
+	return locator.evaluate((element) => {
+		const { left, right } = element.getBoundingClientRect();
+		return getComputedStyle(element).direction === "rtl" ? { start: right, end: left } : { start: left, end: right };
+	});
+}
+
+export async function expectSharedInlineEdges(
+	page: Page,
+	path: string,
+	width: number,
+	direction: PreviewDirection,
+	expected: InlineEdges,
+) {
+	const builder = path === "/nodes" || path.startsWith("/nodes/");
+	const main = page.getByRole("main");
+	const frame = builder
+		? main.locator(".builder-header")
+		: path.startsWith("/templates/")
+			? page.locator(".template-preview")
+			: main;
+	const context = `${path}, ${width}px, ${direction}`;
+	if (builder) {
+		await expect(page.locator(".site-header"), `No site header on ${context}`).toHaveCount(0);
+		await expect
+			.poll(async () => (await main.locator(".builder-header").boundingBox())?.width, {
+				message: context,
+			})
+			.toBe(width);
+		expect((await main.boundingBox())?.width, `Canvas on ${context}`).toBe(width);
+	} else {
+		await expect.poll(() => inlineEdges(frame), { message: context }).toEqual(expected);
+		expect(await inlineEdges(page.locator(".site-header__inner")), `Header on ${context}`).toEqual(expected);
+		expect(await inlineEdges(page.locator(".site-footer__inner")), `Footer on ${context}`).toEqual(expected);
+	}
+}
 
 export type PreviewDirection = "ltr" | "rtl";
 export type PreviewLocale = "en" | "ar";

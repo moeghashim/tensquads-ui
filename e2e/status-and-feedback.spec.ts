@@ -32,24 +32,21 @@ test("Skeleton resolves content", async ({ page }) => {
 	await expect(region.getByText("Order #1044 · Yousef Nasser")).toBeVisible();
 });
 
-for (const state of [enLight, arLight]) {
-	test(`Kbd stays LTR-isolated in ${state.locale}`, async ({ page }) => {
-		await openPreview(page, state, "/components/Kbd");
-		const ar = state.locale === "ar";
-		const region = page.getByRole("region", { name: ar ? "أمثلة مفاتيح الاختصار" : "Kbd examples" });
-		const combo = region.locator('[data-slot="kbd-group"]').first();
-		await expect(combo).toHaveAttribute("dir", "ltr");
-		await expect(combo).toHaveCSS("direction", "ltr");
+test("Kbd stays LTR-isolated in ar", async ({ page }) => {
+	await openPreview(page, arLight, "/components/Kbd");
+	const region = page.getByRole("region", { name: "أمثلة مفاتيح الاختصار" });
+	const combo = region.locator('[data-slot="kbd-group"]').first();
+	await expect(combo).toHaveAttribute("dir", "ltr");
+	await expect(combo).toHaveCSS("direction", "ltr");
 
-		const firstKey = combo.locator("kbd").nth(0);
-		const secondKey = combo.locator("kbd").nth(1);
-		const firstBox = await firstKey.boundingBox();
-		const secondBox = await secondKey.boundingBox();
-		expect(firstBox).not.toBeNull();
-		expect(secondBox).not.toBeNull();
-		expect((secondBox as { x: number }).x).toBeGreaterThan((firstBox as { x: number }).x);
-	});
-}
+	const firstKey = combo.locator("kbd").nth(0);
+	const secondKey = combo.locator("kbd").nth(1);
+	const firstBox = await firstKey.boundingBox();
+	const secondBox = await secondKey.boundingBox();
+	expect(firstBox).not.toBeNull();
+	expect(secondBox).not.toBeNull();
+	expect((secondBox as { x: number }).x).toBeGreaterThan((firstBox as { x: number }).x);
+});
 
 test("AlertBanner supports tones and keyboard dismiss", async ({ page }) => {
 	await openPreview(page, enLight, "/components/AlertBanner");

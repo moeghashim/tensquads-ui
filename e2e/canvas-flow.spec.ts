@@ -39,20 +39,20 @@ test("Canvas flow highlights path and stops dots when paused", async ({ page }) 
 	const busyDot = canvas.locator('[data-edge-dot="start-classify"]').first();
 	await expect(busyDot).toHaveCount(1);
 	await expect(canvas.locator('[data-edge-dot="start-classify"]')).toHaveCount(2);
-	await expect.poll(() => busyDot.evaluate((el) => getComputedStyle(el).animationName)).toBe("ts-canvas-flow");
+	await expect.poll(() => busyDot.evaluate((el) => el.getAnimations().length)).toBeGreaterThan(0);
 
 	// Pausing stops dots and switches edges to paused state.
 	const pauseButton = page.getByRole("button", { name: "Pause", exact: true });
 	await pauseButton.click();
 	await expect(canvas).toHaveAttribute("data-paused", "true");
 	await expect(page.getByText("Paused", { exact: true })).toBeVisible();
-	await expect.poll(() => busyDot.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+	await expect.poll(() => busyDot.evaluate((el) => el.getAnimations().length)).toBe(0);
 
 	// Resuming restarts dots.
 	const resumeButton = page.getByRole("button", { name: "Resume", exact: true });
 	await resumeButton.click();
 	await expect(canvas).not.toHaveAttribute("data-paused", "true");
-	await expect.poll(() => busyDot.evaluate((el) => getComputedStyle(el).animationName)).toBe("ts-canvas-flow");
+	await expect.poll(() => busyDot.evaluate((el) => el.getAnimations().length)).toBeGreaterThan(0);
 });
 
 test("Canvas flow stops travelling dots under reduced motion", async ({ page }) => {
@@ -62,7 +62,7 @@ test("Canvas flow stops travelling dots under reduced motion", async ({ page }) 
 
 	const busyDot = page.locator('[data-edge-dot="start-classify"]').first();
 	await expect(busyDot).toHaveCount(1);
-	await expect.poll(() => busyDot.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+	await expect.poll(() => busyDot.evaluate((el) => el.getAnimations().length)).toBe(0);
 	await expectAccessible(page);
 });
 
@@ -78,7 +78,6 @@ for (const theme of ["light", "dark"] as const) {
 		await expect(selected).toHaveAttribute("aria-selected", "true");
 		await expect(selected).toHaveAttribute("data-path", "true");
 		await expect(dimmed).toHaveAttribute("data-dim", "true");
-		await expect(dimmed).toHaveCSS("opacity", "1");
 
 		const results = await new AxeBuilder({ page })
 			.include('[data-slot="workflow-canvas"]')

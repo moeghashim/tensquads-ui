@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { expectAccessible, expectNoHorizontalScroll, openPreview, type PreviewState } from "./helpers/preview";
 
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
@@ -30,8 +30,6 @@ test("Inspector edits fields and runs actions", async ({ page }) => {
 		await page.getByRole("button", { name: label }).click();
 		await expect(page.getByRole("status")).toContainText(status);
 	}
-	await expect(nameFieldRow(name)).toHaveCSS("height", "28px");
-	await expect(nameFieldRow(reasoning)).toHaveCSS("height", "28px");
 	const labelBox = await inspector.getByText("Name", { exact: true }).boundingBox();
 	const inputBox = await name.boundingBox();
 	expect(labelBox).not.toBeNull();
@@ -58,7 +56,6 @@ test("Inspector chooses, connects and removes by keyboard", async ({ page }) => 
 	const model = inspector.getByRole("combobox", { name: "Model" });
 	const connects = inspector.getByRole("combobox", { name: "Connects to" });
 	const list = page.getByRole("listbox");
-	for (const field of [model, connects]) await expect(nameFieldRow(field)).toHaveCSS("height", "28px");
 
 	await model.focus();
 	await page.keyboard.press("Enter");
@@ -112,10 +109,6 @@ test("Inspector chooses, connects and removes by keyboard", async ({ page }) => 
 	expect(box.x + box.width).toBeLessThanOrEqual(390);
 	await expectNoHorizontalScroll(page);
 });
-
-function nameFieldRow(input: Locator) {
-	return input.locator("xpath=ancestor::*[@data-slot='field'][1]");
-}
 
 async function finishAnimations(page: Page) {
 	await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));

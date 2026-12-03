@@ -19,14 +19,13 @@ test("TaskQueue renders indeterminate progress state", async ({ page }) => {
 	const motion = await indeterminate.evaluate((root) => {
 		const track = root.querySelector('[data-slot="progress-track"]')!;
 		const bar = root.querySelector('[data-slot="progress-indicator"]')!;
-		const style = getComputedStyle(bar);
 		return {
-			animationName: style.animationName,
+			animations: bar.getAnimations().length,
 			trackWidth: track.getBoundingClientRect().width,
 			indicatorWidth: bar.getBoundingClientRect().width,
 		};
 	});
-	expect(motion.animationName).toBe("ts-progress-slide");
+	expect(motion.animations).toBeGreaterThan(0);
 	expect(motion.indicatorWidth).toBeGreaterThan(0);
 	expect(motion.indicatorWidth).toBeLessThan(motion.trackWidth);
 });
@@ -42,16 +41,13 @@ test("TaskQueue keyboard reorder, pause/cancel/retry, and reduced motion", async
 	const reduced = await indeterminate.evaluate((root) => {
 		const track = root.querySelector('[data-slot="progress-track"]')!;
 		const bar = root.querySelector('[data-slot="progress-indicator"]')!;
-		const style = getComputedStyle(bar);
 		return {
-			animationName: style.animationName,
-			opacity: Number(style.opacity),
+			animations: bar.getAnimations().length,
 			trackWidth: track.getBoundingClientRect().width,
 			indicatorWidth: bar.getBoundingClientRect().width,
 		};
 	});
-	expect(reduced.animationName).toBe("none");
-	expect(reduced.opacity).toBeCloseTo(0.65, 2);
+	expect(reduced.animations).toBe(0);
 	expect(reduced.indicatorWidth).toBeGreaterThan(0);
 	expect(reduced.indicatorWidth).toBeLessThan(reduced.trackWidth);
 

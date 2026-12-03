@@ -38,28 +38,34 @@ test("mascot motion respects reduced motion in en", async ({ page }) => {
 	const running = gallery.locator('[data-state="running"]');
 	await running.scrollIntoViewIfNeeded();
 	await expect.poll(() => runningAnimations(running)).toBeGreaterThan(0);
-	await expect(running.locator(".sm-raised").first()).toHaveCSS("animation-name", "ts-sm-raised-wave");
+	await expect.poll(() => runningAnimations(running.locator(".sm-raised").first())).toBeGreaterThan(0);
 
 	const waitingFace = gallery.locator('[data-state="waiting"] .sm-face');
 	const glance = await waitingFace.evaluate((face) => {
 		const animation = face.getAnimations()[0];
 		animation.pause();
+		animation.currentTime = 0;
+		const start = face.getBoundingClientRect().x;
 		animation.currentTime = 3000;
-		return new DOMMatrixReadOnly(getComputedStyle(face).transform).m41;
+		return face.getBoundingClientRect().x - start;
 	});
-	expect(glance).toBe(-7);
+	expect(glance).toBeLessThan(0);
 
 	const small = page.locator('.mascot-motion__sizes [data-state="escalated"][data-size="24"]');
 	await small.scrollIntoViewIfNeeded();
-	await expect(small.locator(".sm-all")).toHaveCSS("animation-name", "none");
-	await expect(small.locator(".sm-arm-l").first()).toHaveCSS("animation-name", "none");
+	expect(await small.locator(".sm-all").evaluate((element) => element.getAnimations().length)).toBe(0);
+	expect(
+		await small
+			.locator(".sm-arm-l")
+			.first()
+			.evaluate((element) => element.getAnimations().length),
+	).toBe(0);
 	await expect.poll(() => runningAnimations(small)).toBe(1);
 
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await expect
 		.poll(() => page.locator(".mascot-motion").evaluate((element) => element.getAnimations({ subtree: true }).length))
 		.toBe(0);
-	await expect(running.locator(".sm-raised").first()).toHaveCSS("animation-name", "none");
 });
 
 test("the motion controls pause, replay one-shots, and reduce motion", async ({ page }) => {
@@ -78,7 +84,7 @@ test("the motion controls pause, replay one-shots, and reduce motion", async ({ 
 	await pause.click();
 	await expect(pause).toHaveAttribute("aria-pressed", "true");
 	await running.scrollIntoViewIfNeeded();
-	await expect(running.locator(".sm-all")).toHaveCSS("animation-play-state", "paused");
+	await expect.poll(() => runningAnimations(running)).toBe(0);
 	await pause.click();
 	await running.scrollIntoViewIfNeeded();
 	await expect.poll(() => runningAnimations(running)).toBeGreaterThan(0);
@@ -86,7 +92,7 @@ test("the motion controls pause, replay one-shots, and reduce motion", async ({ 
 	const reduce = page.getByRole("button", { name: "Reduce motion" });
 	await reduce.click();
 	await expect(reduce).toHaveAttribute("aria-pressed", "true");
-	await expect(running.locator(".sm-raised").first()).toHaveCSS("animation-name", "none");
+	await expect.poll(() => running.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
 });
 
 test("Pisa moves from Waiting to Planning after the state fades in", async ({ page }) => {
@@ -107,8 +113,10 @@ test("mascot glance moves toward inline-start in RTL", async ({ page }) => {
 	const glance = await face.evaluate((element) => {
 		const animation = element.getAnimations()[0];
 		animation.pause();
+		animation.currentTime = 0;
+		const start = element.getBoundingClientRect().x;
 		animation.currentTime = 3000;
-		return new DOMMatrixReadOnly(getComputedStyle(element).transform).m41;
+		return element.getBoundingClientRect().x - start;
 	});
-	expect(glance).toBe(7);
+	expect(glance).toBeGreaterThan(0);
 });

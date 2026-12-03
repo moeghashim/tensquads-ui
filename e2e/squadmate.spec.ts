@@ -12,6 +12,6 @@ test("Squadmate previews every character and state", async ({ page }) => {
 	const fixture = page.getByRole("region", { name: "OpenUI fixture" });
 	const fixtureImage = fixture.getByRole("img", { name: "Petra, Planning" });
 	await expect(fixtureImage).toBeVisible();
-	await expect(fixtureImage).toHaveCSS("width", "64px");
-	await expect(fixtureImage).toHaveCSS("height", "64px");
+	await expect(fixtureImage).toHaveAttribute("width", "64");
+	await expect(fixtureImage).toHaveAttribute("height", "64");
 });

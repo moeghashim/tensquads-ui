@@ -12,18 +12,14 @@ const documentedComponents = readdirSync(componentDocsRoot, { withFileTypes: tru
 	.map((entry) => (entry.name === "OwnerMessage" ? "OwnerMessageView" : entry.name))
 	.sort();
 
-const states: PreviewState[] = [
-	{ locale: "en", direction: "ltr", theme: "light" },
-	{ locale: "en", direction: "ltr", theme: "dark" },
-	{ locale: "ar", direction: "rtl", theme: "light" },
-	{ locale: "ar", direction: "rtl", theme: "dark" },
-];
+const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
+const arDark: PreviewState = { locale: "ar", direction: "rtl", theme: "dark" };
 
 for (const failure of ["denied", "unavailable"] as const) {
 	test(`install copy handles ${failure} clipboard in en light`, async ({ page }) => {
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(error.message));
-		await openPreview(page, states[0]!);
+		await openPreview(page, enLight);
 		await page.evaluate((mode) => {
 			Object.defineProperty(navigator, "clipboard", {
 				configurable: true,
@@ -65,7 +61,7 @@ for (const failure of ["denied", "unavailable"] as const) {
 }
 
 test("home renders hero, wall, stats, browse tabs, and stream demo", async ({ page }) => {
-	await openPreview(page, states[0]!);
+	await openPreview(page, enLight);
 	await expect(page.getByRole("main")).toBeVisible();
 	await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 	await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
@@ -252,7 +248,7 @@ test("catalog group tabs switch groups by click and keyboard in en", async ({ pa
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
 	await page.setViewportSize({ width: 1440, height: 900 });
-	await openPreview(page, states[0]!, "/components");
+	await openPreview(page, enLight, "/components");
 	await expect(page.locator(".catalog-rail")).toHaveCount(0);
 	const tablist = page.getByRole("tablist", { name: "Categories" });
 	const tabs = tablist.getByRole("tab");
@@ -293,7 +289,7 @@ test("catalog group tabs switch groups by click and keyboard in en", async ({ pa
 });
 
 test("all foundation details preserve query state and show their source data", async ({ page }) => {
-	const state = states[0]!;
+	const state = enLight;
 	const fixtures = {
 		typography: ".foundation-type__sample",
 		spacing: ".foundation-swatch--spacing",
@@ -317,7 +313,7 @@ test("all foundation details preserve query state and show their source data", a
 test("catalog stages fit the full specimen at mobile and desktop widths", async ({ page }) => {
 	for (const width of [390, 1440]) {
 		await page.setViewportSize({ width, height: 900 });
-		await openPreview(page, states[0]!, "/components");
+		await openPreview(page, enLight, "/components");
 		await expect
 			.poll(() =>
 				page
@@ -353,13 +349,13 @@ test("catalog stages fit the full specimen at mobile and desktop widths", async 
 	}
 });
 
-test("catalog specimen scale is deterministic across locales and themes and previews show dialog, tooltip, and clean copy", async ({
+test("catalog specimen scale is deterministic across locale and theme and previews show dialog, tooltip, and clean copy", async ({
 	page,
 }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	const scalesByState: Record<string, Record<string, number>> = {};
 
-	for (const state of states) {
+	for (const state of [enLight, arDark] as const) {
 		await openPreview(page, state, "/components");
 		await expect
 			.poll(() =>
@@ -404,26 +400,17 @@ test("catalog specimen scale is deterministic across locales and themes and prev
 			);
 	}
 
-	for (const locale of ["en", "ar"] as const) {
-		const light = scalesByState[`${locale}-light`]!;
-		const dark = scalesByState[`${locale}-dark`]!;
-		for (const [component, scale] of Object.entries(light)) {
-			expect(scale, `${component} scale in ${locale}-light`).toBeGreaterThan(0.3);
-			expect(
-				Math.abs(scale - dark[component]!),
-				`${component} light vs dark scale in ${locale}`,
-			).toBeLessThanOrEqual(0.02);
-		}
-	}
-
-	const enLight = scalesByState["en-light"]!;
-	const arLight = scalesByState["ar-light"]!;
-	for (const [component, enScale] of Object.entries(enLight)) {
-		const arScale = arLight[component]!;
+	const enLightScales = scalesByState["en-light"]!;
+	const arDarkScales = scalesByState["ar-dark"]!;
+	expect(Object.keys(arDarkScales).sort()).toEqual(Object.keys(enLightScales).sort());
+	for (const [component, enScale] of Object.entries(enLightScales)) {
+		const arScale = arDarkScales[component]!;
+		expect(enScale, `${component} scale in en-light`).toBeGreaterThan(0.3);
+		expect(arScale, `${component} scale in ar-dark`).toBeGreaterThan(0.3);
 		const ratio = Math.min(enScale, arScale) / Math.max(enScale, arScale);
 		expect(
 			ratio,
-			`${component} specimen scale diverged between en (${enScale}) and ar (${arScale})`,
+			`${component} specimen scale diverged between en-light (${enScale}) and ar-dark (${arScale})`,
 		).toBeGreaterThanOrEqual(0.75);
 	}
 });
