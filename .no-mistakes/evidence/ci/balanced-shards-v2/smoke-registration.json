@@ -1,0 +1,2955 @@
+{
+  "config": {
+    "argv": [
+      "~/.local/share/mise/installs/node/26.13.1/bin/node",
+      "{run-worktree}/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/locale-theme-smoke-[1-8].spec.ts",
+      "--list",
+      "--reporter=json"
+    ],
+    "configFile": "{run-worktree}/playwright.config.ts",
+    "rootDir": "{run-worktree}/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "{run-worktree}/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "",
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "{run-worktree}/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "snapshotDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5173",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "locale": "en-US",
+          "colorScheme": "light",
+          "launchOptions": {
+            "args": [
+              "--disable-lcd-text",
+              "--font-render-hinting=none"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 5,
+    "webServer": {
+      "command": "pnpm run build:preview && pnpm --filter @tensquads/preview run preview",
+      "url": "http://127.0.0.1:5173",
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "locale-theme-smoke-1.spec.ts",
+      "file": "locale-theme-smoke-1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "every parameterized file route has matching smoke URLs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "40f38f0111d90452a878-8c7aacdd049ff5d9da99",
+          "file": "helpers/locale-theme-smoke.ts",
+          "line": 83,
+          "column": 2
+        }
+      ],
+      "suites": [
+        {
+          "title": "locale and theme smoke (1/8)",
+          "file": "helpers/locale-theme-smoke.ts",
+          "line": 116,
+          "column": 7,
+          "specs": [
+            {
+              "title": "smoke /chat renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-e4cc1c3b940cfa4fe23f",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /get-started renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-8854e8808b2c7fc17a13",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-201508e709afa46f47d4",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/SplitButton renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-d0aa9eb4c2ac12d8ebae",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/FileInput renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-1c64a10d13fd27d5cdab",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Rating renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-f14bd5b06dd40c63cc85",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/AlertDialog renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-7b8f94e51b761f217671",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Popover renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-ef38b7613bc1e4369f1a",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Bars renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-6f60364218cb617521a7",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/AvatarStack renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-281ae8883fd3c0993a40",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/GoalCard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-b1698a03254f9470ac32",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/TaskQueue renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-15a0b879737047f0d575",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/ThemeToggle renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-6cd68f430b844443f449",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/WorkflowCard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-9da6e6ceecdbe24e49f9",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /foundations/mascots renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-b989dc8fa1d578d4d3d6",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /nodes/support renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-1a365cd81b696494d80e",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /reference/screens/chat renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "40f38f0111d90452a878-2b22f363022bef86317f",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "locale-theme-smoke-2.spec.ts",
+      "file": "locale-theme-smoke-2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "locale and theme smoke (2/8)",
+          "file": "helpers/locale-theme-smoke.ts",
+          "line": 116,
+          "column": 7,
+          "specs": [
+            {
+              "title": "smoke /components renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-a7b30bbf562bd7dc2957",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke / renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-26f4cbd717791c87371d",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Chip renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-a2e7b98416d2416f4539",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Tooltip renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-725e8eaf222f12a42985",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Form renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-06c7f5c7646386c650c0",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Select renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-da46163ef445ee5185a7",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Badge renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-9b1c2c83447ef7fd2762",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Progress renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-dea0e1046b5784feae0c",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Distribution renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-bd35faa24f86d4a203d3",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/BranchSwitcher renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-13d0e77799b64ef661e9",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/GenerationQueue renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-20c41437e3715b22fdc0",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Accordion renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-30b3f51eba5807ee9149",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Toolbar renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-8be58b8e0e960db47625",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /foundations/colour renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-2639f59f581a0d0875b2",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /templates/app-shell renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-dc137f6972d2b1ce864c",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /nodes/orders renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-b75d146c8cae3f2dea80",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /reference/screens/agents renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "affbec1b68d8fa051bdc-0984485d6d21b9cd15c0",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "locale-theme-smoke-3.spec.ts",
+      "file": "locale-theme-smoke-3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "locale and theme smoke (3/8)",
+          "file": "helpers/locale-theme-smoke.ts",
+          "line": 116,
+          "column": 7,
+          "specs": [
+            {
+              "title": "smoke /dashboards/admin renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-24c836a6de5e986edbc5",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /nodes renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-1e85a95513cd495398cf",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/CodeBlock renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-0c7aef322f715aee69e1",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Autocomplete renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-9afdaff9c86255886342",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Input renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-83e400cdc88f94508940",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Slider renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-d1f410cfce4ba23cd49f",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Dialog renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-e66c9ec6f1c8c693e1a3",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Skeleton renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-1e8f0cec56cb1ed45972",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/DataTable renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-562d7dcda8477bd346de",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/BulkGeneration renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-177dccb269437699979f",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/OwnerMessageView renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-ed7ea0d774f18b7f1a80",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Breadcrumbs renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-13c29ff3c4546e6134ee",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Tree renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-87beb89fee730fbd44f3",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /foundations/typography renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-1572cfc178aa768e41f9",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /templates/chat renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-d75c2de56149cbc3e0a7",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /nodes/onboarding renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-d9e0002c52ac26565de9",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /reference/screens/agent-detail renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9dc6dfe6095b96017853-765f9bc29f805c2962d5",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "locale-theme-smoke-4.spec.ts",
+      "file": "locale-theme-smoke-4.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "locale and theme smoke (4/8)",
+          "file": "helpers/locale-theme-smoke.ts",
+          "line": 116,
+          "column": 7,
+          "specs": [
+            {
+              "title": "smoke /dashboards/home renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-f600883f128423018351",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /reference/mascot-states renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-fd989ea878fbd552652f",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/CopyButton renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-2198a4f9bb2f7059de26",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Checkbox renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-34e5311096f947eb3070",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/NumberInput renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-bdea398a1bd1b6d13f62",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Switch renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-29f63f97da41089123ac",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Drawer renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-6638e5ccd127171e2211",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Toast renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-8b9bbe814e1530188684",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Card renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-87dc5b5b927fa858a476",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Chat renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-432b3d03592387a2ceac",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/RunWaterfall renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-fe10d9df523448450844",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/CommandPalette renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-2deff1418109050512ce",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Node renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-8642f13430ce185feb42",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /foundations/spacing renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-89e22604be87c69d4e25",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-2b2b75b27248879d7dd1",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /reference/screens/onboarding renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-52ad1638b2b454f533b2",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /reference/screens/traffic renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c7b5e0d0597b37860843-0a999e6bff3e9437c721",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "locale-theme-smoke-5.spec.ts",
+      "file": "locale-theme-smoke-5.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "locale and theme smoke (5/8)",
+          "file": "helpers/locale-theme-smoke.ts",
+          "line": 116,
+          "column": 7,
+          "specs": [
+            {
+              "title": "smoke /foundations/guide renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-802d197bb1d13d1077a5",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /reference/pages renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-64f525ee10e45305a255",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/CopyField renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-c0cc5910754bfd0384c2",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Combobox renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-37fa0bde1e7af41a1cda",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/OtpInput renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-56ce813e8a6b4f316c14",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Textarea renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-6500a6fe949c6d47746c",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/EmptyState renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-625c616d92a0ca54da69",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/StatTile renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-f51ddf8baf6d6874e866",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-5067a43a19ae64437a06",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/ChatLauncher renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-cfd8d2df376a903832c8",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Squadmate renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-941ce9551174045a7c87",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/PageHeader renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-6b5e3c6f6cd9d643c909",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Canvas renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-2ffdc52f1d0e3c077c3a",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /foundations/radius renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-7d7d189cd0522867dd35",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /templates/list renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-86d4a196b17fd9e543b3",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /reference/screens/sign-in renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-89c9ddc37722ea695349",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /reference/screens/rules renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "492b6f0112925de06ec1-468f6063def07eaeaf86",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "locale-theme-smoke-6.spec.ts",
+      "file": "locale-theme-smoke-6.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "locale and theme smoke (6/8)",
+          "file": "helpers/locale-theme-smoke.ts",
+          "line": 116,
+          "column": 7,
+          "specs": [
+            {
+              "title": "smoke /foundations renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-add352406eee8214530d",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /reference/screens renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-5e82550b0625ce192d6d",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/InlineEdit renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-13eddbdeb995075d2155",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/CurrencyInput renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-e3d29a541f9dc08ef830",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/PasswordInput renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-e06903a64c1233f5a641",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/TimeInput renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-cae8fdf147bf9281d4af",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/HoverCard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-105395b77f2cc7c19ce1",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/RollingNumber renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-ad34abc3dab223d1cbcb",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/AgentRun renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-df76d5d26118e6f6077c",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/ChatReply renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-b0ac91f56ce1567a8add",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/StarterCards renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-70360d33591b158dfb70",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Pagination renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-d28ea555613b4005b513",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Palette renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-1f5de3091a120552c2fa",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /foundations/shadow renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-6aa5817cfbccd4ec2deb",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /templates/list-detail renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-1b77336878eda102b60c",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /reference/screens/accounts renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-bd5340d3b700b4f8dcc9",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /reference/pages/squadmates-sidebar renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "f3f5defd7f49292172d4-7d4f975594a6caf4b9e8",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "locale-theme-smoke-7.spec.ts",
+      "file": "locale-theme-smoke-7.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "locale and theme smoke (7/8)",
+          "file": "helpers/locale-theme-smoke.ts",
+          "line": 116,
+          "column": 7,
+          "specs": [
+            {
+              "title": "smoke /foundations/mascots/motion renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-e748cf81433b65737111",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /templates renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-66eddc5c7d2e8d2589ea",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Menu renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-905f5094e786652e0209",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/DateRangePicker renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-3934cad6a68268efefee",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/PhoneInput renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-b3e7c6e924063f9b81a9",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/TokenInput renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-a73a1e6345957d62082c",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Kbd renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-83173df2b322801114e4",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/StatusIcon renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-8ea2d56f1cfd51c67628",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/ApprovalCard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-7c024fd0ce9c13681e92",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Citation renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-cf9d639db83d06c43e11",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Suggestions renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-91dfcecace1d08b41129",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Sidebar renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-2d0ea521940e2d6b2b1b",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Inspector renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-87e45ef9a90df4b63b37",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /foundations/motion renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-43b67c5bc5360536c724",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /templates/settings renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-31fad51b30ce9ba01cf5",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /reference/screens/agent-images renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "618affd192c2bf3ac2d3-03fa1dab7e17279ac6eb",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "locale-theme-smoke-8.spec.ts",
+      "file": "locale-theme-smoke-8.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "locale and theme smoke (8/8)",
+          "file": "helpers/locale-theme-smoke.ts",
+          "line": 116,
+          "column": 7,
+          "specs": [
+            {
+              "title": "smoke /foundations/principles renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-749a9a1d0f6f41886bfe",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /workflows renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-f283a37feb314abebd06",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/SegmentedControl renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-cacb53fef6e4a69aaada",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Field renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-06ab656586a64bd6c660",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Radio renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-efe3a1f45afe7d482bab",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/AlertBanner renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-abf665a62ba16a3d4f9a",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Meter renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-78fbe28eb35a34991196",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/BarChart renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-76256c499ea845c21132",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Avatar renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-a68ce40da42f4d09f025",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Feedback renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-38cda4a2d5cb5ceef26d",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/LiveRuns renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-8911b5fe263c3b21b728",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/Tabs renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-4489392f42ba96895662",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/MiniMap renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-2032017896e5977f0c92",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /foundations/logo renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-f633027442ca1e42734a",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /templates/team-board renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-6ee477fd66bc9e5e7fd6",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            },
+            {
+              "title": "smoke /reference/screens/main renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "be3596fb6ecf5000de75-f0d30020aaf0b8c37df9",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 142,
+              "column": 4
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T10:47:31.598Z",
+    "duration": 65.74399999999997,
+    "expected": 0,
+    "skipped": 135,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
