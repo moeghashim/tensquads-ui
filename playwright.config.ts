@@ -6,9 +6,22 @@ const webServerCommand =
 		? "pnpm --filter @tensquads/preview run preview"
 		: "pnpm run build:preview && pnpm --filter @tensquads/preview run preview";
 
+function resolveWorkers(): number | undefined {
+	const raw = process.env.PLAYWRIGHT_WORKERS?.trim();
+	if (raw) {
+		const parsed = Number(raw);
+		if (!Number.isInteger(parsed) || parsed < 1) {
+			throw new Error(`Invalid PLAYWRIGHT_WORKERS value: ${raw}`);
+		}
+		return parsed;
+	}
+	return process.env.CI ? 4 : undefined;
+}
+
 export default defineConfig({
 	testDir: "./e2e",
 	fullyParallel: true,
+	workers: resolveWorkers(),
 	reporter: [["html"], ["json", { outputFile: "test-results/playwright-report.json" }]],
 	use: {
 		baseURL,
