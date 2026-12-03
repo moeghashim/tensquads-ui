@@ -155,16 +155,25 @@ describe("e2e-select script", () => {
 		const plan = selectForFiles(["packages/ui/src/react/Form/Form.openui.ts"]);
 
 		expect(plan.mode).toBe("selected");
-		expect(plan.smokeRoutes).toEqual(["/chat", "/components/Form"]);
+		expect(plan.smokeRoutes).toEqual(["/chat", "/components/Form", ...templateRoutes]);
 		expect(plan.openuiComponents).toEqual(["Form"]);
 		expect(plan.specs).toEqual(
 			expect.arrayContaining([
 				"e2e/chat-demo.spec.ts",
 				"e2e/form.spec.ts",
+				"e2e/templates.spec.ts",
 				"e2e/openui/fixtures.spec.ts",
 				"e2e/locale-theme-smoke-1.spec.ts",
 			]),
 		);
+	});
+
+	it.each(["Form", "Field"])("selects template stream consumers for %s OpenUI changes", (component) => {
+		const plan = selectForFiles([`packages/ui/src/react/${component}/${component}.openui.ts`]);
+
+		expect(plan.mode).toBe("selected");
+		expect(plan.smokeRoutes).toEqual(expect.arrayContaining(templateRoutes));
+		expect(plan.specs).toContain("e2e/templates.spec.ts");
 	});
 
 	it("selects shared primitives not in the app shell (Input, Field) without false shared-core escalation", () => {

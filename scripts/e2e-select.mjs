@@ -794,19 +794,14 @@ function buildOpenUIStreamIndex(rootDir, openUIComponents) {
 		}
 	}
 
-	const previewSources = walkFiles(rootDir, "apps/preview/src", (f) => /\.(ts|tsx)$/.test(f) && !isUnitTestFile(f));
-	for (const file of previewSources) {
+	const streamSources = ["apps/preview/src", "templates"].flatMap((dir) =>
+		walkFiles(rootDir, dir, (f) => /\.(ts|tsx)$/.test(f) && !isUnitTestFile(f)),
+	);
+	for (const file of streamSources) {
 		const text = readFileSync(resolve(rootDir, file), "utf8");
-		if (!text.includes("```openui") && !text.includes("root = ")) continue;
-		for (const block of text.matchAll(/```openui[\s\S]*?```/g)) {
-			for (const called of extractOpenUICalls(block[0])) {
-				addToMap(previewFilesByOpenUI, called, file);
-			}
-		}
-		for (const lineMatch of text.matchAll(/root\s*=\s*([A-Z][A-Za-z0-9]*)\s*\(/g)) {
-			if (openUIComponents.has(lineMatch[1])) {
-				addToMap(previewFilesByOpenUI, lineMatch[1], file);
-			}
+		if (!text.includes("```openui") && !/root\s*=/.test(text)) continue;
+		for (const called of extractOpenUICalls(text)) {
+			addToMap(previewFilesByOpenUI, called, file);
 		}
 	}
 
