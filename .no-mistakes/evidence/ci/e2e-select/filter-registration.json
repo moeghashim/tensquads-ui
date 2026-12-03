@@ -1,0 +1,27 @@
+[
+  {
+    "SMOKE_ROUTES": "[]",
+    "exit": 0,
+    "titles": [
+      "every parameterized file route has matching smoke URLs"
+    ]
+  },
+  {
+    "SMOKE_ROUTES": "[\"/templates/app-shell\"]",
+    "exit": 0,
+    "titles": [
+      "every parameterized file route has matching smoke URLs",
+      "smoke /templates/app-shell renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots"
+    ]
+  },
+  {
+    "SMOKE_ROUTES": "{}",
+    "exit": 1,
+    "diagnostic": "Listing tests:\nTotal: 0 tests in 0 files\n\nError: SMOKE_ROUTES must be a JSON array of route strings.\n\n   at helpers/locale-theme-smoke.ts:73\n\n  71 | \tconst parsed: unknown = JSON.parse(raw);\n  72 | \tif (!Array.isArray(parsed) || !parsed.every((item) => typeof item === \"string\")) {\n> 73 | \t\tthrow new Error(\"SMOKE_ROUTES must be a JSON array of route strings.\");\n     | \t\t      ^\n  74 | \t}\n  75 | \treturn new Set(parsed);\n  76 | }\n    at parseSmokeRoutesEnv ({run-worktree}/e2e/helpers/locale-theme-smoke.ts:73:9)\n    at getSmokeSlice ({run-worktree}/e2e/helpers/locale-theme-smoke.ts:85:19)\n    at defineSmokeTests ({run-worktree}/e2e/helpers/locale-theme-smoke.ts:129:22)\n    at {run-worktree}/e2e/locale-theme-smoke-1.spec.ts:4:1\n"
+  },
+  {
+    "OPENUI_COMPONENTS": "[7]",
+    "exit": 1,
+    "diagnostic": "Listing tests:\nTotal: 0 tests in 0 files\n\nError: OPENUI_COMPONENTS must be a JSON array of component names.\n\n   at openui/fixtures.spec.ts:10\n\n   8 | \tconst parsed: unknown = JSON.parse(raw);\n   9 | \tif (!Array.isArray(parsed) || !parsed.every((item) => typeof item === \"string\")) {\n> 10 | \t\tthrow new Error(\"OPENUI_COMPONENTS must be a JSON array of component names.\");\n     | \t\t      ^\n  11 | \t}\n  12 | \treturn new Set(parsed);\n  13 | }\n    at parseOpenUIComponentsEnv ({run-worktree}/e2e/openui/fixtures.spec.ts:10:9)\n    at {run-worktree}/e2e/openui/fixtures.spec.ts:15:34\n\nError: No tests found.\nMake sure that arguments are regular expressions matching test files.\nYou may need to escape symbols like \"$\" or \"*\" and quote the arguments.\n"
+  }
+]

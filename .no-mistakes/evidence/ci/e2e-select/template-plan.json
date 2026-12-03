@@ -1,0 +1,32 @@
+{
+  "mode": "selected",
+  "specs": [
+    "e2e/agent-docs.spec.ts",
+    "e2e/dashboard-demos.spec.ts",
+    "e2e/locale-theme-smoke-1.spec.ts",
+    "e2e/page-width.spec.ts",
+    "e2e/templates.spec.ts"
+  ],
+  "smokeRoutes": [
+    "/templates/app-shell",
+    "/templates/chat",
+    "/templates/dashboard",
+    "/templates/list",
+    "/templates/list-detail",
+    "/templates/settings",
+    "/templates/team-board"
+  ],
+  "openuiComponents": [],
+  "shards": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "shardCount": 4,
+  "reasons": [
+    "Template changed: templates/app-shell/AppShell.tsx -> /templates/app-shell"
+  ],
+  "predictedSeconds": 181.42,
+  "totalSeconds": 1286.86
+}
