@@ -1,181 +1,50 @@
-[WebServer] (node:13354) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:13375) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:13399) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] [plugin builtin:vite-reporter] 
-[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
-[WebServer] - Using dynamic import() to code-split the application
-[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
-[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-[WebServer] (node:13406) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:43639) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
 
-Running 122 tests using 4 workers
 
-(node:13467) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+Running 35 tests using 2 workers
+
+(node:43779) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:13466) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+
+(node:43778) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:13465) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-(Use `node --trace-warnings ...` to show where the warning was created)
-(node:13468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-(Use `node --trace-warnings ...` to show where the warning was created)
-  ✓    2 e2e/bar-chart-layout.spec.ts:9:2 › BarChart reserves formatted axis space in ltr (130ms)
-  ✓    4 e2e/bar-chart-layout.spec.ts:9:2 › BarChart reserves formatted axis space in rtl (154ms)
-  ✓    1 e2e/button.spec.ts:7:1 › Button previews variants, sizes, and interaction states (480ms)
-  ✓    3 e2e/bar-chart-layout.spec.ts:54:1 › BarChart fixture keeps date labels readable and sticky axis in en (502ms)
-  ✓    6 e2e/canvas-flow.spec.ts:8:1 › Canvas flow highlights path and stops dots when paused (540ms)
-  ✓    5 e2e/button.spec.ts:37:1 › danger button keeps WCAG AA contrast in system dark theme (628ms)
-  ✓    8 e2e/canvas-flow.spec.ts:70:2 › Dimmed canvas node labels keep WCAG AA contrast (light) (615ms)
-  ✓    9 e2e/canvas-flow.spec.ts:70:2 › Dimmed canvas node labels keep WCAG AA contrast (dark) (608ms)
-  ✓    7 e2e/canvas-flow.spec.ts:58:1 › Canvas flow stops travelling dots under reduced motion (950ms)
-  ✓   10 e2e/canvas-flow.spec.ts:162:2 › Busy dots follow live dragging while running (1.0s)
-  ✓   11 e2e/canvas-flow.spec.ts:162:2 › Busy dots follow live dragging while paused (763ms)
-  ✓   12 e2e/canvas-flow.spec.ts:162:2 › Busy dots follow live dragging while reduced (702ms)
-  ✓   15 e2e/canvas-flow.spec.ts:253:1 › Nodes builder guide shows phone copy at 390px and desktop copy at 1440px (269ms)
-  ✓   16 e2e/canvas-flow.spec.ts:274:1 › Canvas flow mirrors its graph in RTL (203ms)
-  ✓   14 e2e/canvas-flow.spec.ts:233:1 › Nodes shows a vertical step summary on phones at 390px (653ms)
-  ✓   17 e2e/code-and-copy.spec.ts:7:1 › CopyButton copies with fixed width and announces clipboard errors (350ms)
-  ✓   18 e2e/code-and-copy.spec.ts:38:1 › CodeBlock and CopyField keep code and endpoints LTR in ar (377ms)
-  ✓   20 e2e/code-and-copy.spec.ts:70:1 › InlineEdit keyboard edit, validation, commit and Escape cancel (233ms)
-  ✓   21 e2e/design-reference.spec.ts:15:2 › principles renders expected structure (175ms)
-  ✓   22 e2e/design-reference.spec.ts:15:2 › screens renders expected structure (204ms)
-  ✓   23 e2e/design-reference.spec.ts:15:2 › page-designs renders expected structure (219ms)
-  ✓   19 e2e/code-and-copy.spec.ts:50:1 › SplitButton keyboard menu and primary action (879ms)
-  ✓   25 e2e/design-reference.spec.ts:62:1 › mascot-states hero mirrors row order in RTL (429ms)
-  ✓   27 e2e/design-reference.spec.ts:80:2 › sidebar-design-viewer loads iframe cleanly with no overflow and clean axe (561ms)
-  ✓   26 e2e/design-reference.spec.ts:80:2 › screen-viewer loads iframe cleanly with no overflow and clean axe (890ms)
-  ✓   24 e2e/design-reference.spec.ts:15:2 › mascot-states renders expected structure (1.4s)
-  ✓   30 e2e/design-reference.spec.ts:166:1 › built reference assets preserve relative paths and content types (108ms)
-  ✓   28 e2e/design-reference.spec.ts:94:1 › the mascot hero hops every 420 ms and pauses when hidden or motion is reduced (468ms)
-  ✓   29 e2e/design-reference.spec.ts:150:1 › foundations links reach local references with the current locale and theme (348ms)
-  ✓   33 e2e/generation-queue.spec.ts:15:1 › GenerationQueue renders gallery items and status (276ms)
-  ✓   31 e2e/design-reference.spec.ts:187:1 › reference catalogs feature the live homepage and omit the archived designs (438ms)
-  ✓   35 e2e/generation-queue.spec.ts:57:1 › GenerationQueue reduced motion keeps static progress (292ms)
-  ✓   34 e2e/generation-queue.spec.ts:25:1 › GenerationQueue keyboard roving focus and actions in en (648ms)
-  ✓   36 e2e/generation-queue.spec.ts:74:2 › GenerationQueue enter and retry motion with no-preference (537ms)
-  ✓   38 e2e/generation-queue.spec.ts:127:1 › GenerationQueue filter keys mirror in RTL (218ms)
-  ✓   37 e2e/generation-queue.spec.ts:74:2 › GenerationQueue enter and retry motion with reduce (446ms)
-  ✓   40 e2e/inspector.spec.ts:42:1 › Inspector mirrors label-to-input alignment in RTL (248ms)
-  ✓   39 e2e/inspector.spec.ts:7:1 › Inspector edits fields and runs actions (900ms)
-  ✓   32 e2e/design-reference.spec.ts:207:1 › D32 links avoid the legacy host across site and reference routes (2.8s)
-  ✓   42 e2e/mascot-motion.spec.ts:15:1 › mascot motion respects reduced motion in en (824ms)
-  ✓   41 e2e/inspector.spec.ts:53:1 › Inspector chooses, connects and removes by keyboard (1.5s)
-  ✓   43 e2e/mascot-motion.spec.ts:66:1 › the motion controls pause, replay one-shots, and reduce motion (652ms)
-  ✓   45 e2e/mascot-motion.spec.ts:104:1 › mascot glance moves toward inline-start in RTL (288ms)
-  ✓   13 e2e/canvas-flow.spec.ts:200:1 › Phone commands reveal added and offscreen steps at 390px (6.7s)
-  ✓   47 e2e/motion-recipes.spec.ts:106:1 › FLIP moves the RTL indicator and keyed rows (341ms)
-  ✓   49 e2e/motion-recipes.spec.ts:157:1 › only changed digits roll, with one accessible value (208ms)
-  ✓   50 e2e/motion-recipes.spec.ts:187:1 › bars reveal only on the first scroll into view (1.2s)
-  ✓   48 e2e/motion-recipes.spec.ts:117:1 › the preview switch and system preference replace motion with fades (2.2s)
-  ✓   51 e2e/motion-recipes.spec.ts:202:1 › Motion and Credits links and Markdown twins work (711ms)
-  ✓   44 e2e/mascot-motion.spec.ts:93:1 › Pisa moves from Waiting to Planning after the state fades in (3.0s)
-  ✘   46 e2e/motion-recipes.spec.ts:64:1 › all nine recipes play and the menu exits with its shorter transition (6.1s)
-(node:13586) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-(Use `node --trace-warnings ...` to show where the warning was created)
-  ✓   55 e2e/palette.spec.ts:7:1 › Palette inserts by pointer and keyboard (389ms)
-  ✓   54 e2e/page-width.spec.ts:20:2 › top-level pages and demos use the shared inline edges in ltr (5.7s)
-  ✓   53 e2e/page-width.spec.ts:20:2 › foundations and references use the shared inline edges in ltr (6.2s)
-  ✓   57 e2e/palette.spec.ts:95:1 › Palette drop uses the right node edge in RTL (1.0s)
-  ✓   56 e2e/palette.spec.ts:25:1 › Palette drops on Canvas in en (3.7s)
-  ✓   58 e2e/preview.spec.ts:18:2 › install copy handles denied clipboard in en light (2.4s)
-  ✓   61 e2e/preview.spec.ts:93:1 › locale and theme controls update the URL state (781ms)
-  ✓   59 e2e/preview.spec.ts:18:2 › install copy handles unavailable clipboard in en light (2.5s)
-  ✓   60 e2e/preview.spec.ts:62:1 › home renders hero, wall, stats, browse tabs, and stream demo (2.9s)
-  ✓   52 e2e/page-width.spec.ts:20:2 › component docs use the shared inline edges in ltr (14.9s)
-  ✓   63 e2e/preview.spec.ts:117:1 › stream demo replay resets edited controls (5.3s)
-  ✓   62 e2e/preview.spec.ts:105:1 › stream demo replays localized OpenUI fixtures (5.4s)
-  ✓   67 e2e/preview.spec.ts:197:1 › home browse group CTA selects that group in the catalog (1.4s)
-  ✓   64 e2e/preview.spec.ts:138:1 › demo copy follows its own locale in both directions (5.2s)
-  ✓   68 e2e/preview.spec.ts:219:1 › catalog filters and links without interactive specimens (1.0s)
-  ✓   69 e2e/preview.spec.ts:246:1 › catalog group tabs switch groups by click and keyboard in en (1.1s)
-  ✓   65 e2e/preview.spec.ts:159:1 › homepage stream demo keeps its size while streaming (2.9s)
-  ✓   66 e2e/preview.spec.ts:170:1 › homepage aligns the install bar and stream panes and switches browse groups (3.0s)
-  ✓   73 e2e/preview.spec.ts:400:1 › catalog group arrow navigation mirrors in RTL (781ms)
-  ✓   72 e2e/preview.spec.ts:351:1 › catalog specimens scale cleanly and previews show dialog, tooltip, and clean copy (955ms)
-  ✓   75 e2e/status-and-feedback.spec.ts:7:1 › Meter renders thresholds and updates on action (288ms)
-  ✓   74 e2e/squadmate.spec.ts:6:1 › Squadmate previews every character and state (386ms)
-  ✓   71 e2e/preview.spec.ts:312:1 › catalog stages fit the full specimen at mobile and desktop widths (1.6s)
-  ✓   76 e2e/status-and-feedback.spec.ts:24:1 › Skeleton resolves content (321ms)
-  ✓   77 e2e/status-and-feedback.spec.ts:35:1 › Kbd stays LTR-isolated in ar (352ms)
-  ✓   79 e2e/task-queue.spec.ts:8:1 › TaskQueue renders indeterminate progress state (290ms)
-  ✓   70 e2e/preview.spec.ts:290:1 › all foundation details preserve query state and show their source data (2.4s)
-  ✓   78 e2e/status-and-feedback.spec.ts:51:1 › AlertBanner supports tones and keyboard dismiss (597ms)
-  ✓   80 e2e/task-queue.spec.ts:33:1 › TaskQueue keyboard reorder, pause/cancel/retry, and reduced motion (450ms)
-  ✓   81 e2e/templates.spec.ts:92:1 › templates index renders featured card, 3x2 grid and group tabs (306ms)
-  ✓   83 e2e/templates.spec.ts:183:2 › app-shell renders preview, components used, and source link (710ms)
-  ✓   85 e2e/templates.spec.ts:183:2 › dashboard renders preview, components used, and source link (640ms)
-  ✓   82 e2e/templates.spec.ts:142:1 › templates index group tabs filter cards, derive counts and sync with the URL (857ms)
-  ✓   84 e2e/templates.spec.ts:197:2 › app-shell copies both source files and has a Markdown twin (778ms)
-  ✓   86 e2e/templates.spec.ts:197:2 › dashboard copies both source files and has a Markdown twin (693ms)
-  ✓   87 e2e/templates.spec.ts:183:2 › list renders preview, components used, and source link (719ms)
-  ✓   89 e2e/templates.spec.ts:183:2 › list-detail renders preview, components used, and source link (672ms)
-  ✓   88 e2e/templates.spec.ts:197:2 › list copies both source files and has a Markdown twin (866ms)
-  ✓   90 e2e/templates.spec.ts:197:2 › list-detail copies both source files and has a Markdown twin (672ms)
-  ✓   91 e2e/templates.spec.ts:183:2 › settings renders preview, components used, and source link (522ms)
-  ✓   93 e2e/templates.spec.ts:183:2 › chat renders preview, components used, and source link (514ms)
-  ✓   92 e2e/templates.spec.ts:197:2 › settings copies both source files and has a Markdown twin (728ms)
-  ✓   94 e2e/templates.spec.ts:197:2 › chat copies both source files and has a Markdown twin (702ms)
-  ✓   95 e2e/templates.spec.ts:183:2 › team-board renders preview, components used, and source link (742ms)
-  ✓   96 e2e/templates.spec.ts:197:2 › team-board copies both source files and has a Markdown twin (818ms)
-  ✓   97 e2e/templates.spec.ts:224:1 › template page provides breadcrumb, stage tabs, copy actions and On this page links (893ms)
-  ✓   99 e2e/templates.spec.ts:291:1 › template skip link retains focus across tabs (668ms)
-  ✓  100 e2e/templates.spec.ts:303:2 › app-shell launcher navigates the top page (662ms)
-  ✓  101 e2e/templates.spec.ts:303:2 › dashboard launcher navigates the top page (751ms)
-  ✓  102 e2e/templates.spec.ts:303:2 › list launcher navigates the top page (708ms)
-  ✓  103 e2e/templates.spec.ts:303:2 › settings launcher navigates the top page (720ms)
-  ✓   98 e2e/templates.spec.ts:262:1 › phone selector isolates template behavior (1.8s)
-  ✓  104 e2e/templates.spec.ts:313:1 › template theme control follows the system and stage override (730ms)
-  ✓  105 e2e/templates.spec.ts:331:2 › template preview frame keeps explicit dir=rtl for locale=en (512ms)
-  ✓  106 e2e/templates.spec.ts:331:2 › template preview frame keeps explicit dir=ltr for locale=ar (860ms)
-  ✓  108 e2e/templates.spec.ts:363:1 › list search and status filters can be cleared from the empty state (959ms)
-  ✓  110 e2e/templates.spec.ts:397:1 › settings save the chosen approval mode and switch state (711ms)
-  ✓  109 e2e/templates.spec.ts:377:1 › orders clear combined filters with one pointer click (1.3s)
-  ✓  107 e2e/templates.spec.ts:340:1 › templates are discoverable from the site navigation and the agent index (1.5s)
-  ✓  111 e2e/templates.spec.ts:411:1 › chat submits an inline form and locks it until replay (753ms)
-  ✓  112 e2e/templates.spec.ts:425:1 › the app shell supplies its text styles without the preview baseline (712ms)
-  ✓  113 e2e/templates.spec.ts:448:1 › orders select with the keyboard, move between rows and restore focus (757ms)
-  ✓  117 e2e/templates.spec.ts:571:2 › team board continues typing after a en typed mention (636ms)
-  ✓  114 e2e/templates.spec.ts:483:1 › orders open a bottom sheet on mobile (1.5s)
-  ✓  115 e2e/templates.spec.ts:504:1 › team board supports keyboard @mentions, run actions with toast, and RunWaterfall steps (1.2s)
-  ✓  118 e2e/templates.spec.ts:571:2 › team board continues typing after a en button mention (689ms)
-  ✓  121 e2e/workflow-components.spec.ts:79:1 › serves the MiniMap Markdown twin (10ms)
-  ✓  119 e2e/workflow-components.spec.ts:7:1 › MiniMap pans by pointer and keyboard in en (685ms)
-  ✓  122 e2e/workflow-components.spec.ts:86:1 › Workflow previews mirror their placement in RTL (345ms)
-  ✓  116 e2e/templates.spec.ts:548:1 › team board opens run timeline bottom sheet on phones (1.9s)
-  ✓  120 e2e/workflow-components.spec.ts:51:1 › WorkflowCard fits its graphs and keeps menu actions separate in en (1.0s)
 
 
-  1) e2e/motion-recipes.spec.ts:64:1 › all nine recipes play and the menu exits with its shorter transition 
-
-    Error: expect(received).toEqual(expected) // deep equality
-
-    - Expected  - 0
-    + Received  + 2
-
-      Array [
-        "opacity",
-    +   "opacity",
-    +   "transform",
-        "transform",
-      ]
-
-    Call Log:
-    - Timeout 5000ms exceeded while waiting on the predicate
-
-      90 | 	await expect
-      91 | 		.poll(async () => (await transitions()).map(({ property }) => property).sort())
-    > 92 | 		.toEqual(["opacity", "transform"]);
-         | 		 ^
-      93 | 	const entering = await transitions();
-      94 | 	expect(entering.every(({ duration }) => Number(duration) > 0)).toBe(true);
-      95 | 	await popup.dispatchEvent("keydown", { key: "Escape", bubbles: true });
-        at {run-worktree}/e2e/motion-recipes.spec.ts:92:4
-
-    Error Context: ../../../evidence/01M8XDHV8HX05TFPJW20WKD2AT/results/motion-recipes-all-nine-re-835fd-with-its-shorter-transition/error-context.md
-
-  1 failed
-    e2e/motion-recipes.spec.ts:64:1 › all nine recipes play and the menu exits with its shorter transition 
-  121 passed (48.6s)
+[1/35] e2e/bar-chart-layout.spec.ts:54:1 › BarChart fixture keeps date labels readable and sticky axis in en
+[2/35] e2e/bar-chart-layout.spec.ts:121:1 › BarChart fixture keeps Arabic date labels readable and sticky axis in rtl
+[3/35] e2e/button.spec.ts:37:1 › danger button keeps WCAG AA contrast in system dark theme
+[4/35] e2e/canvas-flow.spec.ts:8:1 › Canvas flow highlights path and stops dots when paused
+[5/35] e2e/canvas-flow.spec.ts:58:1 › Canvas flow stops travelling dots under reduced motion
+[6/35] e2e/code-and-copy.spec.ts:38:1 › CodeBlock and CopyField keep code and endpoints LTR in ar
+[7/35] e2e/design-reference.spec.ts:15:2 › mascot-states renders expected structure
+[8/35] e2e/design-reference.spec.ts:96:1 › the mascot hero hops every 420 ms and pauses when hidden or motion is reduced
+[9/35] e2e/generation-queue.spec.ts:15:1 › GenerationQueue renders gallery items and status
+[10/35] e2e/generation-queue.spec.ts:25:1 › GenerationQueue keyboard roving focus and actions in en
+[11/35] e2e/generation-queue.spec.ts:57:1 › GenerationQueue reduced motion keeps static progress
+[12/35] e2e/generation-queue.spec.ts:74:2 › GenerationQueue enter and retry motion with no-preference
+[13/35] e2e/generation-queue.spec.ts:74:2 › GenerationQueue enter and retry motion with reduce
+[14/35] e2e/generation-queue.spec.ts:129:1 › GenerationQueue filter keys mirror in RTL
+[15/35] e2e/locale-theme-smoke.spec.ts:120:3 › locale and theme smoke › smoke /chat renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[16/35] e2e/locale-theme-smoke.spec.ts:120:3 › locale and theme smoke › smoke /components/TaskQueue renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[17/35] e2e/locale-theme-smoke.spec.ts:120:3 › locale and theme smoke › smoke /components renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[18/35] e2e/locale-theme-smoke.spec.ts:120:3 › locale and theme smoke › smoke /foundations/motion renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[19/35] e2e/locale-theme-smoke.spec.ts:120:3 › locale and theme smoke › smoke /templates/app-shell renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[20/35] e2e/locale-theme-smoke.spec.ts:120:3 › locale and theme smoke › smoke /reference/mascot-states renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[21/35] e2e/locale-theme-smoke.spec.ts:120:3 › locale and theme smoke › smoke /nodes/support renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[22/35] e2e/mascot-motion.spec.ts:15:1 › mascot motion respects reduced motion in en
+[23/35] e2e/locale-theme-smoke.spec.ts:120:3 › locale and theme smoke › smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[24/35] e2e/mascot-motion.spec.ts:71:1 › the motion controls pause, replay one-shots, and reduce motion
+[25/35] e2e/mascot-motion.spec.ts:98:1 › Pisa moves from Waiting to Planning after the state fades in
+[26/35] e2e/mascot-motion.spec.ts:109:1 › mascot glance moves toward inline-start in RTL
+[27/35] e2e/locale-theme-smoke.spec.ts:120:3 › locale and theme smoke › smoke /components/GenerationQueue renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[28/35] e2e/motion-recipes.spec.ts:68:1 › all nine recipes play and the menu exits with its shorter transition
+[29/35] e2e/motion-recipes.spec.ts:110:1 › FLIP moves the RTL indicator and keyed rows
+[30/35] e2e/motion-recipes.spec.ts:121:1 › the preview switch and system preference replace motion with fades
+[31/35] e2e/preview.spec.ts:352:1 › catalog specimen scale is deterministic across locale and theme and previews show dialog, tooltip, and clean copy
+[32/35] e2e/squadmate.spec.ts:6:1 › Squadmate previews every character and state
+[33/35] e2e/status-and-feedback.spec.ts:35:1 › Kbd stays LTR-isolated in ar
+[34/35] e2e/task-queue.spec.ts:8:1 › TaskQueue renders indeterminate progress state
+[35/35] e2e/task-queue.spec.ts:33:1 › TaskQueue keyboard reorder, pause/cancel/retry, and reduced motion
+  35 passed (58.4s)
