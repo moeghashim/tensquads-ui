@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 
 interface WorkflowStep {
@@ -190,6 +191,14 @@ function leafKey(leaf: LeafCommand): string {
 	return `${leaf.cwd}::${leaf.command}`;
 }
 
+function evaluateCondition(condition: string, context: Record<string, unknown>): boolean {
+	const expression = condition
+		.trim()
+		.replace(/^\$\{\{\s*([\s\S]*?)\s*\}\}$/, "$1")
+		.replace(/needs\.([\w-]+)\.result/g, 'needs["$1"].result');
+	return Boolean(runInNewContext(expression, context));
+}
+
 function expandJobCommands(
 	job: WorkflowJob,
 	rootScripts: Record<string, string>,
@@ -201,11 +210,8 @@ function expandJobCommands(
 	for (const shard of shardValues) {
 		for (const step of job.steps) {
 			if (!step.run) continue;
-			if (shard !== null && step.if) {
-				const shardCond = step.if.match(/^matrix\.shard\s*==\s*(\d+)$/);
-				if (shardCond && Number(shardCond[1]) !== shard) {
-					continue;
-				}
+			if (shard !== null && step.if && !evaluateCondition(step.if, { matrix: { shard } })) {
+				continue;
 			}
 			const interpolated =
 				shard === null ? step.run : step.run.replaceAll("${{ matrix.shard }}", String(shard));
@@ -226,12 +232,20 @@ describe("CI workflow coverage", () => {
 
 		const verifyJob = jobs.verify;
 		expect(verifyJob).toBeDefined();
-		expect(verifyJob?.needs).toContain("check");
-		expect(verifyJob?.needs).toContain("unit");
+		const requiredJobs = ["check", "unit", "git-install", "e2e"];
+		expect(verifyJob?.needs.toSorted()).toEqual(requiredJobs.toSorted());
 
 		const verifyGuard = verifyJob?.steps.find((step) => step.run === "exit 1")?.if ?? "";
-		for (const neededJob of verifyJob?.needs ?? []) {
-			expect(verifyGuard).toContain(`needs.${neededJob}.result != 'success'`);
+		const results = ["success", "failure", "cancelled", "skipped"];
+		const combinations = requiredJobs.reduce<string[][]>(
+			(rows) => rows.flatMap((row) => results.map((result) => [...row, result])),
+			[[]],
+		);
+		for (const row of combinations) {
+			const needs = Object.fromEntries(requiredJobs.map((job, index) => [job, { result: row[index] }]));
+			expect(evaluateCondition(verifyGuard, { needs }), JSON.stringify(needs)).toBe(
+				row.some((result) => result !== "success"),
+			);
 		}
 
 		const ciLeaves = (verifyJob?.needs ?? []).flatMap((jobName) => {
@@ -254,25 +268,19 @@ describe("CI workflow coverage", () => {
 			expect(ciLeafSet.has(leafKey(expected)), `CI is missing ${leafKey(expected)}`).toBe(true);
 		}
 
-		if (ciLeafSet.has(rootVitestKey)) {
-			expect(ciLeafSet.has(rootVitestKey)).toBe(true);
-			return;
+		expect(ciLeafSet.has(rootVitestKey)).toBe(false);
+
+		const unitJob = jobs.unit;
+		if (!unitJob) throw new Error("Missing unit job");
+		expect(unitJob.shards).toEqual([1, 2, 3]);
+		for (const shard of [1, 2, 3]) {
+			const unitLeaves = expandJobCommands({ ...unitJob, shards: [shard] }, rootScripts, previewScripts);
+			const vitestLeaves = unitLeaves.filter((leaf) => /^vitest\s/.test(leaf.command));
+			const expectedVitestLeaves: LeafCommand[] = [{ cwd: ".", command: `vitest run --shard=${shard}/3` }];
+			if (shard === 3) {
+				expectedVitestLeaves.push({ cwd: "apps/preview", command: "vitest run --config vitest.config.ts" });
+			}
+			expect(vitestLeaves).toEqual(expectedVitestLeaves);
 		}
-
-		const shardMatches = ciLeaves
-			.filter((leaf) => leaf.cwd === ".")
-			.map((leaf) => leaf.command.match(/^vitest run --shard=(\d+)\/(\d+)$/))
-			.filter((match): match is RegExpMatchArray => match !== null)
-			.map((match) => ({ index: Number(match[1]), total: Number(match[2]) }));
-
-		expect(shardMatches.length).toBeGreaterThan(0);
-		const totals = new Set(shardMatches.map((entry) => entry.total));
-		expect(totals.size).toBe(1);
-		const totalShards = shardMatches[0]?.total ?? 0;
-		expect(totalShards).toBeGreaterThanOrEqual(2);
-
-		const coveredIndices = shardMatches.map((entry) => entry.index).sort((a, b) => a - b);
-		const expectedIndices = Array.from({ length: totalShards }, (_, index) => index + 1);
-		expect(coveredIndices).toEqual(expectedIndices);
 	});
 });
