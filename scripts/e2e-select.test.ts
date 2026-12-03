@@ -134,12 +134,12 @@ describe("e2e-select script", () => {
 		expect(plan.smokeRoutes).toEqual(["/chat"]);
 	});
 
-	it("returns full when a component is imported by the shared site shell (Button)", () => {
+	it("returns full for Button shared by preview consumers", () => {
 		const plan = selectForFiles(["packages/ui/src/react/Button/Button.tsx"]);
 
 		expect(plan.mode).toBe("full");
 		expect(plan.smokeRoutes).toEqual([]);
-		expect(plan.reasons.some((reason) => reason.includes("site-shell.tsx"))).toBe(true);
+		expect(plan.specs).toEqual(expect.arrayContaining(["e2e/dialog.spec.ts", "e2e/chat-demo.spec.ts"]));
 	});
 
 	it("returns full for shared core files (tokens, styles, __root, lockfile, workflow, helpers, design)", () => {
