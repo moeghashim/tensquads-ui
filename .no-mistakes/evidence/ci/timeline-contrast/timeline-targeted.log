@@ -1,0 +1,13 @@
+[WebServer] (node:29986) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 2 tests using 1 worker
+
+(node:30017) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/2] e2e/helpers/locale-theme-smoke.ts:143:4 › locale and theme smoke (5/8) › smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[2/2] e2e/status-components.spec.ts:30:1 › Timeline keyboard navigation and mobile sheet
+  2 passed (8.8s)

@@ -1,0 +1,68 @@
+{
+  "surface": "/components/Timeline",
+  "cpuThrottle": 4,
+  "before": [
+    {
+      "type": "CSSTransition",
+      "state": "running",
+      "iterations": 1,
+      "rate": 1
+    },
+    {
+      "type": "CSSAnimation",
+      "state": "running",
+      "iterations": 1,
+      "rate": 1
+    },
+    {
+      "type": "CSSAnimation",
+      "state": "running",
+      "iterations": "Infinity",
+      "rate": 1
+    },
+    {
+      "type": "Animation",
+      "state": "running",
+      "iterations": 1,
+      "rate": 1
+    },
+    {
+      "type": "Animation",
+      "state": "paused",
+      "iterations": 1,
+      "rate": 1
+    },
+    {
+      "type": "Animation",
+      "state": "running",
+      "iterations": 1,
+      "rate": 0
+    }
+  ],
+  "after": [
+    {
+      "type": "CSSAnimation",
+      "state": "running",
+      "iterations": "Infinity",
+      "rate": 1
+    },
+    {
+      "type": "Animation",
+      "state": "paused",
+      "iterations": 1,
+      "rate": 1
+    },
+    {
+      "type": "Animation",
+      "state": "running",
+      "iterations": 1,
+      "rate": 0
+    }
+  ],
+  "elapsedMs": 1497,
+  "finiteAnimationEnd": true,
+  "finiteTransitionEnd": true,
+  "canceled": true,
+  "axePassedAfterSettle": true,
+  "axeRejectedDeliberateContrastDefect": true
+}

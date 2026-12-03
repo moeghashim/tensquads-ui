@@ -1,0 +1,40 @@
+[WebServer] (node:30308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 2 tests using 1 worker
+
+(node:30339) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/2] e2e/validation-animation.spec.ts:15:1 › finite CSS motion settles while canceled paused and infinite motion do not block axe
+  1) e2e/validation-animation.spec.ts:15:1 › finite CSS motion settles while canceled paused and infinite motion do not block axe 
+
+    Error: axe must still reject white text on a white background
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      62 |   let rejected = false;
+      63 |   try { await expectAccessible(page); } catch { rejected = true; }
+    > 64 |   expect(rejected, 'axe must still reject white text on a white background').toBe(true);
+         |                                                                              ^
+      65 |   await page.locator('#finite').evaluate(el => { (el as HTMLElement).style.removeProperty('color'); (el as HTMLElement).style.removeProperty('background-color'); });
+      66 |   await page.screenshot({path: `${evidence}/motion-boundary.png`, fullPage:true});
+      67 |   await writeFile(`${evidence}/motion-observations.json`, JSON.stringify({surface:'/components/Timeline',cpuThrottle:4,before,after,elapsedMs:elapsed,finiteAnimationEnd:true,finiteTransitionEnd:true,canceled:true,axePassedAfterSettle:true,axeRejectedDeliberateContrastDefect:rejected}, (_key,value) => value === Infinity ? 'Infinity' : value, 2));
+        at {run-worktree}/e2e/validation-animation.spec.ts:64:78
+
+    Error Context: ../../../evidence/01M8XV61FPWMS73M32K2GMJGVH/stress-results/validation-animation-finit-6851f-ite-motion-do-not-block-axe/error-context.md
+
+
+(node:30352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[2/2] e2e/helpers/locale-theme-smoke.ts:143:4 › locale and theme smoke (5/8) › smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+  1 failed
+    e2e/validation-animation.spec.ts:15:1 › finite CSS motion settles while canceled paused and infinite motion do not block axe 
+  1 passed (11.3s)
