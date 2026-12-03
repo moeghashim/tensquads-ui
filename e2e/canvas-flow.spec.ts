@@ -163,13 +163,31 @@ for (const motion of ["running", "paused", "reduced"] as const) {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.emulateMedia({ reducedMotion: motion === "reduced" ? "reduce" : "no-preference" });
 		await openPreview(page, enLight, "/nodes");
+		const canvas = page.locator('[data-slot="workflow-canvas"]');
 		if (motion === "paused") {
 			await page.getByRole("button", { name: "Pause", exact: true }).click();
+			await expect(canvas).toHaveAttribute("data-paused", "true");
 		}
-		const edge = page.locator('[data-edge-id="start-classify"]');
+		const world = canvas.locator('[data-slot="workflow-canvas-world"]');
+		const edge = canvas.locator('[data-edge-id="start-classify"]');
 		const visible = edge.locator(".ts-canvas__edge");
+		// Wait for Canvas's ResizeObserver to replace DEFAULT_NODE_WIDTH with measured node widths.
+		await expect
+			.poll(() =>
+				world.evaluate((element) => {
+					const startNode = element.querySelector<HTMLElement>('[data-node-id="start"]');
+					const path = element.querySelector<SVGPathElement>('[data-edge-id="start-classify"] .ts-canvas__edge');
+					const d = path?.getAttribute("d");
+					const match = d?.match(/^M(-?[\d.]+),/);
+					if (!startNode || !match) return false;
+					const worldRect = element.getBoundingClientRect();
+					const nodeRect = startNode.getBoundingClientRect();
+					return Math.abs(Number(match[1]) - (nodeRect.right - worldRect.left)) < 1;
+				}),
+			)
+			.toBe(true);
 		for (const id of ["start", "classify"]) {
-			const node = page.locator(`[data-node-id="${id}"]`);
+			const node = canvas.locator(`[data-node-id="${id}"]`);
 			await node.focus();
 			const box = await node.boundingBox();
 			if (!box) throw new Error("Missing node bounds");
@@ -177,6 +195,7 @@ for (const motion of ["running", "paused", "reduced"] as const) {
 			await page.mouse.move(box.x + box.width / 2, box.y + 20);
 			await page.mouse.down();
 			await page.mouse.move(box.x + box.width / 2 + 25, box.y + 55, { steps: 4 });
+			await expect(node).toHaveAttribute("data-dragging", "");
 			await expect(visible).not.toHaveAttribute("d", before!);
 			await expect
 				.poll(() =>
@@ -192,6 +211,7 @@ for (const motion of ["running", "paused", "reduced"] as const) {
 				.toBe(true);
 			await page.keyboard.press("Escape");
 			await page.mouse.up();
+			await expect(node).not.toHaveAttribute("data-dragging");
 			await expect(visible).toHaveAttribute("d", before!);
 		}
 	});

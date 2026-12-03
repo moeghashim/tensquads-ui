@@ -13,6 +13,7 @@ const documentedComponents = readdirSync(componentDocsRoot, { withFileTypes: tru
 	.sort();
 
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
+const enDark: PreviewState = { locale: "en", direction: "ltr", theme: "dark" };
 const arDark: PreviewState = { locale: "ar", direction: "rtl", theme: "dark" };
 
 for (const failure of ["denied", "unavailable"] as const) {
@@ -355,7 +356,7 @@ test("catalog specimen scale is deterministic across locale and theme and previe
 	await page.setViewportSize({ width: 1440, height: 900 });
 	const scalesByState: Record<string, Record<string, number>> = {};
 
-	for (const state of [enLight, arDark] as const) {
+	for (const state of [enLight, enDark, arDark] as const) {
 		await openPreview(page, state, "/components");
 		await expect
 			.poll(() =>
@@ -401,12 +402,17 @@ test("catalog specimen scale is deterministic across locale and theme and previe
 	}
 
 	const enLightScales = scalesByState["en-light"]!;
+	const enDarkScales = scalesByState["en-dark"]!;
 	const arDarkScales = scalesByState["ar-dark"]!;
+	expect(Object.keys(enDarkScales).sort()).toEqual(Object.keys(enLightScales).sort());
 	expect(Object.keys(arDarkScales).sort()).toEqual(Object.keys(enLightScales).sort());
 	for (const [component, enScale] of Object.entries(enLightScales)) {
+		const enDarkScale = enDarkScales[component]!;
 		const arScale = arDarkScales[component]!;
 		expect(enScale, `${component} scale in en-light`).toBeGreaterThan(0.3);
+		expect(enDarkScale, `${component} scale in en-dark`).toBeGreaterThan(0.3);
 		expect(arScale, `${component} scale in ar-dark`).toBeGreaterThan(0.3);
+		expect(Math.abs(enScale - enDarkScale), `${component} light vs dark scale in en`).toBeLessThanOrEqual(0.02);
 		const ratio = Math.min(enScale, arScale) / Math.max(enScale, arScale);
 		expect(
 			ratio,
