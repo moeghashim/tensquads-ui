@@ -195,7 +195,8 @@ function evaluateCondition(condition: string, context: Record<string, unknown>):
 	const expression = condition
 		.trim()
 		.replace(/^\$\{\{\s*([\s\S]*?)\s*\}\}$/, "$1")
-		.replace(/needs\.([\w-]+)\.result/g, 'needs["$1"].result');
+		.replace(/needs\.([\w-]+)\./g, 'needs["$1"].')
+		.replace(/steps\.([\w-]+)\./g, 'steps["$1"].');
 	return Boolean(runInNewContext(expression, context));
 }
 
@@ -210,7 +211,15 @@ function expandJobCommands(
 	for (const shard of shardValues) {
 		for (const step of job.steps) {
 			if (!step.run) continue;
-			if (shard !== null && step.if && !evaluateCondition(step.if, { matrix: { shard } })) {
+			if (
+				shard !== null &&
+				step.if &&
+				!evaluateCondition(step.if, {
+					matrix: { shard },
+					needs: { "e2e-plan": { outputs: { mode: "full" } } },
+					steps: { "shard-files": { outputs: { has_files: "true" } } },
+				})
+			) {
 				continue;
 			}
 			const interpolated =

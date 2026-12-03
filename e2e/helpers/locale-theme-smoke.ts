@@ -66,12 +66,26 @@ export const smokeRoutes: readonly SmokeRoute[] = [
 	...Object.values(dynamicRouteCatalogs).flat(),
 ];
 
+export function parseSmokeRoutesEnv(raw: string | undefined = process.env.SMOKE_ROUTES): ReadonlySet<string> | null {
+	if (!raw?.trim()) return null;
+	const parsed: unknown = JSON.parse(raw);
+	if (!Array.isArray(parsed) || !parsed.every((item) => typeof item === "string")) {
+		throw new Error("SMOKE_ROUTES must be a JSON array of route strings.");
+	}
+	return new Set(parsed);
+}
+
 export function getSmokeSlice(slice: number, sliceCount: number): readonly SmokeRoute[] {
 	if (!Number.isInteger(sliceCount) || sliceCount < 1) {
 		throw new RangeError(`Invalid sliceCount: ${sliceCount}. Expected a positive integer.`);
 	}
 	if (!Number.isInteger(slice) || slice < 0 || slice >= sliceCount) {
 		throw new RangeError(`Invalid slice index: ${slice}. Expected 0 <= slice < ${sliceCount}.`);
+	}
+	const selected = parseSmokeRoutesEnv();
+	if (selected !== null) {
+		if (slice !== 0) return [];
+		return smokeRoutes.filter((entry) => selected.has(entry.route));
 	}
 	return smokeRoutes.filter((_, index) => index % sliceCount === slice);
 }
@@ -113,6 +127,7 @@ const rtlEdgeWidths = [1440, 390] as const;
 
 export function defineSmokeTests(slice: number, sliceCount: number): void {
 	const sliceRoutes = getSmokeSlice(slice, sliceCount);
+	if (sliceRoutes.length === 0) return;
 
 	test.describe(`locale and theme smoke (${slice + 1}/${sliceCount})`, () => {
 		const rtlCatalogEdges = new Map<number, InlineEdges>();

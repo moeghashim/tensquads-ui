@@ -116,9 +116,24 @@ export function parseShardSpec(spec) {
 	return { shardIndex, shardCount };
 }
 
+function parseFilesJson(raw) {
+	let parsed;
+	try {
+		parsed = JSON.parse(raw);
+	} catch (error) {
+		throw new Error(`Invalid --files-json value: ${error instanceof Error ? error.message : String(error)}`);
+	}
+	if (!Array.isArray(parsed) || !parsed.every((item) => typeof item === "string" && item.trim().length > 0)) {
+		throw new Error("Invalid --files-json value: expected a JSON array of non-empty file paths.");
+	}
+	const unique = new Set(parsed.map((item) => item.trim().split("\\").join("/")));
+	return [...unique].sort(compareStrings);
+}
+
 function parseArgs(argv) {
 	let shardSpec = null;
 	let rootDir = DEFAULT_ROOT;
+	let files = null;
 
 	for (let i = 0; i < argv.length; i += 1) {
 		const arg = argv[i];
@@ -132,6 +147,11 @@ function parseArgs(argv) {
 				throw new Error("Missing value for --root.");
 			}
 			rootDir = resolve(argv[++i]);
+		} else if (arg === "--files-json") {
+			if (i + 1 >= argv.length) {
+				throw new Error("Missing value for --files-json.");
+			}
+			files = parseFilesJson(argv[++i]);
 		} else {
 			throw new Error(`Unknown argument: ${arg}`);
 		}
@@ -144,12 +164,12 @@ function parseArgs(argv) {
 	const { shardIndex, shardCount } = parseShardSpec(shardSpec);
 	const durationsPath = resolve(rootDir, "e2e/durations.json");
 
-	return { shardIndex, shardCount, rootDir, durationsPath };
+	return { shardIndex, shardCount, rootDir, durationsPath, files };
 }
 
 function main() {
-	const { shardIndex, shardCount, rootDir, durationsPath } = parseArgs(process.argv.slice(2));
-	const specFiles = discoverSpecFiles(rootDir);
+	const { shardIndex, shardCount, rootDir, durationsPath, files } = parseArgs(process.argv.slice(2));
+	const specFiles = files ?? discoverSpecFiles(rootDir);
 	const { durations } = loadDurations(durationsPath);
 	const shards = assignShards(specFiles, durations, shardCount);
 
