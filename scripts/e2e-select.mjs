@@ -944,14 +944,30 @@ function noneResult(reasons, totalSeconds, round2) {
 	};
 }
 
+function resolveDurationsMap(durationsInput, rootDir) {
+	if (durationsInput === null || durationsInput === undefined) {
+		return loadDurations(resolve(rootDir, "e2e/durations.json")).durations;
+	}
+	if (
+		typeof durationsInput === "object" &&
+		"durations" in durationsInput &&
+		durationsInput.durations !== null &&
+		typeof durationsInput.durations === "object"
+	) {
+		return durationsInput.durations;
+	}
+	return durationsInput;
+}
+
 export function selectE2E({
 	rootDir = DEFAULT_ROOT,
 	changedFiles = [],
 	maxDurationRatio = 0.5,
 	eventName = null,
+	durations: durationsInput = null,
 } = {}) {
 	const allSpecs = discoverSpecFiles(rootDir);
-	const { durations } = loadDurations(resolve(rootDir, "e2e/durations.json"));
+	const durations = resolveDurationsMap(durationsInput, rootDir);
 	const { durationFor, totalSeconds, totalSmokeSeconds } = estimateSpecDurations(allSpecs, durations);
 	const round2 = (n) => Math.round(n * 100) / 100;
 
@@ -1415,6 +1431,7 @@ function parseArgs(argv) {
 	let baseSha = null;
 	let eventName = null;
 	let githubOutput = null;
+	let durationsPath = null;
 	let hasBase = false;
 	let hasFilesJson = false;
 	const files = [];
@@ -1433,6 +1450,12 @@ function parseArgs(argv) {
 			files.push(...parsed);
 		} else if (arg === "--github-output") {
 			githubOutput = argv[++i];
+		} else if (arg === "--durations") {
+			const next = argv[i + 1];
+			if (next === undefined || next === "" || next.startsWith("--")) {
+				throw new Error("Missing value for --durations.");
+			}
+			durationsPath = resolve(argv[++i]);
 		} else {
 			throw new Error(`Unknown argument: ${arg}`);
 		}
@@ -1442,7 +1465,7 @@ function parseArgs(argv) {
 		throw new Error("Use --base or --files-json, not both.");
 	}
 
-	return { baseSha, eventName, githubOutput, files };
+	return { baseSha, eventName, githubOutput, durationsPath, files };
 }
 
 function getGitChangedFiles(baseSha) {
@@ -1457,14 +1480,18 @@ function getGitChangedFiles(baseSha) {
 }
 
 function main() {
-	const { baseSha, eventName, githubOutput, files } = parseArgs(process.argv.slice(2));
+	const { baseSha, eventName, githubOutput, durationsPath, files } = parseArgs(process.argv.slice(2));
 	let changedFiles = [...files];
 
 	if (baseSha && (!eventName || eventName === "pull_request")) {
 		changedFiles = getGitChangedFiles(baseSha);
 	}
 
-	const plan = selectE2E({ changedFiles, eventName });
+	if (durationsPath && !existsSync(durationsPath)) {
+		throw new Error(`Durations file not found: ${durationsPath}`);
+	}
+	const durations = durationsPath ? loadDurations(durationsPath) : undefined;
+	const plan = selectE2E({ changedFiles, eventName, durations });
 
 	if (githubOutput) {
 		const lines = [

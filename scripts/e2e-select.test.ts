@@ -19,6 +19,8 @@ import { selectE2E } from "./e2e-select.mjs";
 import { assignShards, loadDurations } from "./e2e-shards.mjs";
 
 const selectScript = resolve("scripts/e2e-select.mjs");
+const fixtureDurationsPath = resolve("scripts/fixtures/e2e-select-durations.json");
+const fixtureDurations = loadDurations(fixtureDurationsPath);
 const tempDirs: string[] = [];
 const templateRoutes = [
 	"/templates/app-shell",
@@ -59,7 +61,11 @@ function runSelectCli(args: string[]): { status: number | null; stdout: string; 
 }
 
 function selectForFiles(changedFiles: string[], options: { eventName?: string | null } = {}): SelectPlan {
-	return selectE2E({ changedFiles, eventName: options.eventName ?? null }) as SelectPlan;
+	return selectE2E({
+		changedFiles,
+		eventName: options.eventName ?? null,
+		durations: fixtureDurations,
+	}) as SelectPlan;
 }
 
 afterEach(async () => {
@@ -366,6 +372,8 @@ describe("e2e-select script", () => {
 			"pull_request",
 			"--files-json",
 			JSON.stringify(["packages/ui/src/react/Timeline/Timeline.openui.ts"]),
+			"--durations",
+			fixtureDurationsPath,
 			"--github-output",
 			outputFile,
 		]);
@@ -397,6 +405,16 @@ describe("e2e-select script", () => {
 		expect(result.stderr.trim()).toBe("Use --base or --files-json, not both.");
 		await expect(readFile(outputFile, "utf8")).rejects.toMatchObject({ code: "ENOENT" });
 	});
+
+	it("refuses --durations without a path value", () => {
+		const trailing = runSelectCli(["--durations"]);
+		expect(trailing.status).toBe(1);
+		expect(trailing.stderr.trim()).toBe("Missing value for --durations.");
+
+		const followedByFlag = runSelectCli(["--durations", "--event", "pull_request"]);
+		expect(followedByFlag.status).toBe(1);
+		expect(followedByFlag.stderr.trim()).toBe("Missing value for --durations.");
+	});
 });
 
 describe("selective sharding, SMOKE_ROUTES, and OPENUI_COMPONENTS filtering", () => {
@@ -415,7 +433,7 @@ describe("selective sharding, SMOKE_ROUTES, and OPENUI_COMPONENTS filtering", ()
 
 	it("bin-packs selected specs into only as many shards as needed and leaves unused shards empty", () => {
 		const files = ["e2e/canvas-flow.spec.ts", "e2e/preview.spec.ts"];
-		const { durations } = loadDurations(resolve("e2e/durations.json"));
+		const { durations } = loadDurations(fixtureDurationsPath);
 		const shards = assignShards(files, durations, 4);
 		const assigned = shards.map((shard) => shard.files);
 
@@ -589,6 +607,8 @@ describe("crawlRoutes planning and E2E_ROUTES filtering", () => {
 			"pull_request",
 			"--files-json",
 			JSON.stringify(["packages/ui/src/react/Timeline/Timeline.openui.ts"]),
+			"--durations",
+			fixtureDurationsPath,
 			"--github-output",
 			outputFile,
 		]);
