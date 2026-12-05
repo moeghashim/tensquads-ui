@@ -1,0 +1,146 @@
+[
+  {
+    "mode": "full",
+    "shard": 1,
+    "shard_count": 5,
+    "exit_code": 1,
+    "stdout": "::error::E2E plan has 5 shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS.\n",
+    "stderr": "",
+    "github_output": null
+  },
+  {
+    "mode": "full",
+    "shard": 2,
+    "shard_count": 5,
+    "exit_code": 1,
+    "stdout": "::error::E2E plan has 5 shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS.\n",
+    "stderr": "",
+    "github_output": null
+  },
+  {
+    "mode": "full",
+    "shard": 3,
+    "shard_count": 5,
+    "exit_code": 1,
+    "stdout": "::error::E2E plan has 5 shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS.\n",
+    "stderr": "",
+    "github_output": null
+  },
+  {
+    "mode": "full",
+    "shard": 4,
+    "shard_count": 5,
+    "exit_code": 1,
+    "stdout": "::error::E2E plan has 5 shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS.\n",
+    "stderr": "",
+    "github_output": null
+  },
+  {
+    "mode": "selected",
+    "shard": 1,
+    "shard_count": 5,
+    "exit_code": 1,
+    "stdout": "::error::E2E plan has 5 shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS.\n",
+    "stderr": "",
+    "github_output": null
+  },
+  {
+    "mode": "selected",
+    "shard": 2,
+    "shard_count": 5,
+    "exit_code": 1,
+    "stdout": "::error::E2E plan has 5 shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS.\n",
+    "stderr": "",
+    "github_output": null
+  },
+  {
+    "mode": "selected",
+    "shard": 3,
+    "shard_count": 5,
+    "exit_code": 1,
+    "stdout": "::error::E2E plan has 5 shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS.\n",
+    "stderr": "",
+    "github_output": null
+  },
+  {
+    "mode": "selected",
+    "shard": 4,
+    "shard_count": 5,
+    "exit_code": 1,
+    "stdout": "::error::E2E plan has 5 shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS.\n",
+    "stderr": "",
+    "github_output": null
+  },
+  {
+    "mode": "none",
+    "shard": 1,
+    "shard_count": 5,
+    "exit_code": 1,
+    "stdout": "::error::E2E plan has 5 shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS.\n",
+    "stderr": "",
+    "github_output": null
+  },
+  {
+    "mode": "none",
+    "shard": 2,
+    "shard_count": 5,
+    "exit_code": 1,
+    "stdout": "::error::E2E plan has 5 shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS.\n",
+    "stderr": "",
+    "github_output": null
+  },
+  {
+    "mode": "none",
+    "shard": 3,
+    "shard_count": 5,
+    "exit_code": 1,
+    "stdout": "::error::E2E plan has 5 shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS.\n",
+    "stderr": "",
+    "github_output": null
+  },
+  {
+    "mode": "none",
+    "shard": 4,
+    "shard_count": 5,
+    "exit_code": 1,
+    "stdout": "::error::E2E plan has 5 shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS.\n",
+    "stderr": "",
+    "github_output": null
+  },
+  {
+    "mode": "full",
+    "shard": 1,
+    "shard_count": 4,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "github_output": "has_files=true\nfiles<<EOF\ne2e/chat-arrow.spec.ts\ne2e/chat-demo.spec.ts\ne2e/chip.spec.ts\ne2e/component-docs.spec.ts\ne2e/dashboard-components.spec.ts\ne2e/data-table-empty-state.spec.ts\ne2e/dialog.spec.ts\ne2e/focus-regressions.spec.ts\ne2e/locale-theme-smoke-2.spec.ts\ne2e/locale-theme-smoke-6.spec.ts\ne2e/mascot-motion.spec.ts\ne2e/menu.spec.ts\ne2e/node.spec.ts\ne2e/overlays.spec.ts\ne2e/run-waterfall.spec.ts\ne2e/stat-tile-layout.spec.ts\ne2e/status-and-feedback.spec.ts\ne2e/switch-segmented-control.spec.ts\nEOF\n"
+  },
+  {
+    "mode": "full",
+    "shard": 2,
+    "shard_count": 4,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "github_output": "has_files=true\nfiles<<EOF\ne2e/badge.spec.ts\ne2e/canvas-flow.spec.ts\ne2e/canvas.spec.ts\ne2e/chat.spec.ts\ne2e/choice.spec.ts\ne2e/code-and-copy.spec.ts\ne2e/dashboard-demos.spec.ts\ne2e/design-guide.spec.ts\ne2e/form.spec.ts\ne2e/input-field.spec.ts\ne2e/live-runs.spec.ts\ne2e/locale-theme-smoke-5.spec.ts\ne2e/locale-theme-smoke-8.spec.ts\ne2e/numbers-and-inputs.spec.ts\ne2e/sidebar.spec.ts\ne2e/squadmate.spec.ts\ne2e/status-components.spec.ts\ne2e/templates.spec.ts\nEOF\n"
+  },
+  {
+    "mode": "full",
+    "shard": 3,
+    "shard_count": 4,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "github_output": "has_files=true\nfiles<<EOF\ne2e/bar-chart-layout.spec.ts\ne2e/bulk-generation.spec.ts\ne2e/chat-reply.spec.ts\ne2e/chat-set.spec.ts\ne2e/command-palette.spec.ts\ne2e/component-motion.spec.ts\ne2e/date-range-picker.spec.ts\ne2e/generation-queue.spec.ts\ne2e/goal-card.spec.ts\ne2e/locale-theme-smoke-4.spec.ts\ne2e/locale-theme-smoke-7.spec.ts\ne2e/openui/fixtures.spec.ts\ne2e/page-width.spec.ts\ne2e/palette.spec.ts\ne2e/task-queue.spec.ts\ne2e/text-entry.spec.ts\ne2e/tooltip.spec.ts\ne2e/workflow-components.spec.ts\nEOF\n"
+  },
+  {
+    "mode": "full",
+    "shard": 4,
+    "shard_count": 4,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "github_output": "has_files=true\nfiles<<EOF\ne2e/agent-docs.spec.ts\ne2e/agent-run.spec.ts\ne2e/approval-sizing.spec.ts\ne2e/button.spec.ts\ne2e/chat-composer.spec.ts\ne2e/copy-code.spec.ts\ne2e/design-reference.spec.ts\ne2e/get-started.spec.ts\ne2e/inspector.spec.ts\ne2e/locale-theme-smoke-1.spec.ts\ne2e/locale-theme-smoke-3.spec.ts\ne2e/motion-recipes.spec.ts\ne2e/navigation.spec.ts\ne2e/nodes-builder.spec.ts\ne2e/platform-messages.spec.ts\ne2e/preview.spec.ts\ne2e/theme-toggle.spec.ts\ne2e/toolbar.spec.ts\nEOF\n"
+  }
+]
