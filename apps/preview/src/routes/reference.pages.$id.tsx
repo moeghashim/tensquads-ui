@@ -29,11 +29,6 @@ function PageDesign() {
 	const copy = siteCopy[locale];
 	const title = copy.reference.pageTitles[design.id];
 	const toc = [{ id: "viewer", label: copy.reference.designPreview, active: true }];
-	const askLead =
-		locale === "ar"
-			? "انسخ هذا الأمر لوكيل البرمجة لمقارنة التنفيذ مع تصميم الصفحة المرجعي."
-			: "Paste this prompt into your coding agent to compare your implementation with this page design.";
-	const prompt = `Match the structure, spacing and tokens of the "${title}" reference page (${design.src}) using @tensquads/ui components and DESIGN.md.`;
 
 	return (
 		<DocsLayout
@@ -41,7 +36,14 @@ function PageDesign() {
 			railLabel={docsRailLabel(locale)}
 			mainClassName="docs-main"
 			sidebar={<ReferenceSidebar locale={locale} search={search} active={{ kind: "page", id: design.id }} />}
-			rail={<DocsArticleRail locale={locale} toc={toc} askLead={askLead} prompt={prompt} />}
+			rail={
+				<DocsArticleRail
+					locale={locale}
+					toc={toc}
+					askLead={copy.reference.pageAskLead}
+					prompt={copy.reference.pagePrompt(title, design.src)}
+				/>
+			}
 		>
 			<DocsPageHeader
 				locale={locale}

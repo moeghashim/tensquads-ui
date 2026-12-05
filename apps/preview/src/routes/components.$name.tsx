@@ -458,10 +458,7 @@ function ComponentPage() {
 	const { hasUsage, firstCode } = extractMarkdownCode(markdown);
 	const copyCodeValue = firstCode ?? `import { ${name} } from "@tensquads/ui/react";`;
 	const copyPageValue = pageMarkdown ?? markdown;
-	const agentPrompt =
-		locale === "ar"
-			? `استخدم مكوّن ${name} من @tensquads/ui/react وفق عقد packages/ui/src/react/${sourceName}/${sourceName}.md مع الحفاظ على رموز --ts-* ودعم RTL.`
-			: `Use ${name} from @tensquads/ui/react following packages/ui/src/react/${sourceName}/${sourceName}.md, keeping all --ts-* tokens and RTL support.`;
+	const agentPrompt = dsCopy.componentAgentPrompt(name, sourceName);
 
 	const formatCount = new Intl.NumberFormat(siteCopy[locale].numberLocale);
 	const term = sidebarQuery.trim().toLocaleLowerCase(locale);

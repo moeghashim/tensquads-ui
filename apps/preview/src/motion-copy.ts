@@ -6,6 +6,9 @@ export const motionCopy = {
 		lead: "Motion confirms an action or explains a change. Reduced motion uses fades or a pressed colour.",
 		tokensHeading: "Motion tokens",
 		recipesHeading: "Motion recipes",
+		askLead: "Paste this prompt into your coding agent to use motion tokens and reduced-motion fallbacks.",
+		prompt:
+			"Use the motion tokens and recipes from /foundations/motion and packages/ui/src/styles/motion.css. Replace movement with fades under prefers-reduced-motion.",
 		reduced: "Reduced motion",
 		playAll: "Play all",
 		playLabel: "Play",
@@ -86,6 +89,9 @@ export const motionCopy = {
 		lead: "تؤكّد الحركة تنفيذ إجراء أو توضّح تغييرًا. تستخدم الحركة المخففة التلاشي أو لون الضغط.",
 		tokensHeading: "رموز الحركة",
 		recipesHeading: "أنماط الحركة",
+		askLead: "انسخ هذا الأمر لوكيل البرمجة لاستخدام رموز وأنماط الحركة مع دعم تقليل الحركة.",
+		prompt:
+			"Use the motion tokens and recipes from /foundations/motion and packages/ui/src/styles/motion.css. Replace movement with fades under prefers-reduced-motion.",
 		reduced: "حركة مخففة",
 		playAll: "تشغيل الكل",
 		playLabel: "تشغيل",

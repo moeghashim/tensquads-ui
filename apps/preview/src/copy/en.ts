@@ -47,6 +47,12 @@ const en = {
 	},
 	brand: "tensquads",
 	reference: {
+		pageAskLead: "Paste this prompt into your coding agent to compare your implementation with this page design.",
+		screenAskLead: "Paste this prompt into your coding agent to compare your screen against this reference.",
+		pagePrompt: (title: string, src: string) =>
+			`Match the structure, spacing and tokens of the "${title}" reference page (${src}) using @tensquads/ui components and DESIGN.md.`,
+		screenPrompt: (title: string, src: string) =>
+			`Match the layout, spacing, surfaces and tokens of the "${title}" reference screen (${src}) using @tensquads/ui components and DESIGN.md.`,
 		principles: "The visual language and interaction rules for Agent-UI.",
 		screens: "Product prototypes for the store, the squad and platform admin.",
 		pages: "Explore the live homepage and the interactive squadmates sidebar design.",
@@ -68,6 +74,8 @@ const en = {
 		},
 	},
 	designSystem: {
+		componentAgentPrompt: (name: string, sourceName: string) =>
+			`Use ${name} from @tensquads/ui/react following packages/ui/src/react/${sourceName}/${sourceName}.md, keeping all --ts-* tokens and RTL support.`,
 		brand: "Design system",
 		primaryNav: "Primary navigation",
 		skip: "Skip to content",
