@@ -433,17 +433,18 @@ function ComponentPage() {
 			onThemeChange={setStageTheme}
 		/>
 	);
-	const stagePreview = stageWidth === "phone" ? (
-		<PhonePreview
-			title={name}
-			locale={previewLocale}
-			direction={previewDirection}
-			theme={previewThemeValue}
-			onThemeChange={setStageTheme}
-		/>
-	) : (
-		<div className="comp-stage-fit">{example}</div>
-	);
+	const stagePreview =
+		stageWidth === "phone" ? (
+			<PhonePreview
+				title={name}
+				locale={previewLocale}
+				direction={previewDirection}
+				theme={previewThemeValue}
+				onThemeChange={setStageTheme}
+			/>
+		) : (
+			<div className="comp-stage-fit">{example}</div>
+		);
 
 	const groupId = componentGroupMap.get(name) ?? "actions";
 	const isOpenUI = openUIComponents.has(name as ComponentName);
@@ -1077,13 +1078,7 @@ function CompaniesPreview({ locale, stream, empty }: { locale: "en" | "ar"; stre
 	);
 }
 
-function PhonePreview({
-	title,
-	locale,
-	direction,
-	theme,
-	onThemeChange,
-}: ComponentExampleProps & { title: string }) {
+function PhonePreview({ title, locale, direction, theme, onThemeChange }: ComponentExampleProps & { title: string }) {
 	const router = useRouter();
 	const frameRef = useRef<HTMLIFrameElement>(null);
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
@@ -1175,7 +1170,8 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "GoalCard") return <GoalCardExample key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;
-	if (name === "ThemeToggle") return <ThemeTogglePreview locale={locale} theme={theme} onThemeChange={onThemeChange} />;
+	if (name === "ThemeToggle")
+		return <ThemeTogglePreview locale={locale} theme={theme} onThemeChange={onThemeChange} />;
 	if (name === "Toolbar") return <ToolbarPreview locale={locale} />;
 	if (name === "CommandPalette") return <CommandPalettePreview locale={locale} />;
 	if (name === "DataTable" || name === "EmptyState") {

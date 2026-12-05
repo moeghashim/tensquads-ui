@@ -327,7 +327,10 @@ test("ThemeToggle stage changes only its effective preview theme", async ({ page
 			await expect(canvas).toHaveAttribute("data-theme", "light");
 			await expect(example.getByRole("button", { name: "Switch to dark theme" })).toBeVisible();
 			if (phone) {
-				await expect(page.frameLocator("iframe.comp-stage-phone").locator("html")).toHaveAttribute("data-theme", "light");
+				await expect(page.frameLocator("iframe.comp-stage-phone").locator("html")).toHaveAttribute(
+					"data-theme",
+					"light",
+				);
 			}
 			expect(page.url()).toBe(url);
 			if (expanded) {
@@ -390,7 +393,6 @@ for (const name of ["DateRangePicker", "Drawer", "CommandPalette"]) {
 		}
 	});
 }
-
 
 test("phone stage relays unhandled Escape and restores Expand focus", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/Checkbox");
