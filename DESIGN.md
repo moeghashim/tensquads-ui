@@ -247,23 +247,25 @@ Reference: the builder spec in `design/agent-ui/README.md` ("Layout of the build
 Template: [Workflow builder demo](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes)
 
 ```
-| header: site menu · logo · breadcrumb · status ·       actions |
-| Palette |              Canvas (dot grid)            | Inspector |
-|         |                                           |           |
-|         |              Toolbar (bottom centre)      |           |
+| site header: logo · nav (Nodes active) · Search · locale · theme |
+| builder bar: Nodes / workflow · status ·  Pause · Guide · Tidy   |
+| Palette |              Canvas (dot grid)             | Inspector |
+|         |                                            |           |
+|         |              Toolbar (bottom centre)       |           |
 ```
 
 | Region | Component | Value |
 |---|---|---|
-| Header | One full-width app row: site menu, logo, breadcrumb with workflow name (`--ts-panel-title-font-weight`), status `Badge`, actions | height `--ts-header-height`, inline padding `--ts-space-4` (`--ts-space-3` at 40rem and below), `--ts-border-subtle` rule under it (`nodes-builder.css`) |
-| Canvas | `Canvas` with `Node` and `BranchNode` | fills the rest; ground `--ts-canvas`, grid `--ts-dot-grid` |
-| Palette | `Palette` in a floating panel | width `--ts-palette-width` + `--ts-space-4`; inline-start and top offsets `--builder-panel-gap`; `--ts-panel`, `--ts-radius-2xl`, `--ts-shadow-overlay` |
-| Inspector | `Inspector` | width `--ts-inspector-width`; offset `--builder-panel-gap` from the inline-end and top |
+| Site header | Shared full-width header: Menu (below 1024 px), logo, navigation (`Nodes` current), Search, locale, theme | height `--ts-space-16` (64 px), inline padding `--ts-space-6` (24 px at 1024 px and up, `--ts-space-4` below); site footer hidden (`site-layout.css`) |
+| Toolbar row | Builder row under the header: breadcrumb (`Nodes / workflow`, title `--ts-panel-title-font-weight`), status `Badge`, Pause/Resume, Guide and Tidy layout | height `--ts-space-12` (48 px), inline padding `--ts-space-6` (`--ts-space-4` below 1024 px), `--ts-border-subtle` rule under it (`nodes-builder.css`) |
+| Canvas | `Canvas` with `Node` and `BranchNode` | fills the rest of the viewport; ground `--ts-canvas`, grid `--ts-dot-grid` |
+| Palette | `Palette` in a floating panel | width `--ts-palette-width` + `--ts-space-4`; inline-start `--builder-panel-gutter` aligned to the header gutters, top offset `--builder-panel-gap`; `--ts-panel`, `--ts-radius-2xl`, `--ts-shadow-overlay` |
+| Inspector | `Inspector` | width `--ts-inspector-width`; inline-end `--builder-panel-gutter` aligned to the header gutters, top and bottom `--builder-panel-gap` |
 | Toolbar | `Toolbar` | bottom centre, 56 px minimum height (measured, `toolbar.css`), `--ts-toolbar-bg`, `--ts-shadow-toolbar` |
-| MiniMap | `MiniMap` | bottom inline-end by default; the demo uses inline-start (`nodes/builder.tsx`). The map appears only when the graph is larger than the view. |
-| Commands | `CommandPalette` | The builder owns `⌘K` / `Ctrl+K` for search, including site pages and Add a step. `A` focuses the Palette when not typing. |
+| MiniMap | `MiniMap` | bottom inline-end by default; the demo uses inline-start (`nodes/builder.tsx`) aligned to `--builder-panel-gutter`. The map appears only when the graph is larger than the view. |
+| Commands | `CommandPalette` | On builder pages, `⌘K` / `Ctrl+K` and the header Search button open the builder palette, which lists Add node, Jump to, Actions (including Add a step) and site pages. `A` focuses the Palette when not typing. |
 
-When the canvas is shown, panels float over it without pushing it. Their `--builder-panel-gap` is `--ts-space-4`, reduced to `--ts-space-3` at 71rem and below, where the inspector becomes a sheet (measured, `nodes-builder.css`). At 56rem and below, header actions collapse into a menu. At 40rem and below, the logo and parent breadcrumbs are hidden. On phones, a vertical step summary replaces the canvas.
+When the canvas is shown, panels float over it without pushing it. Their inline gutter (`--builder-panel-gutter`) matches the header (`--ts-space-6` at 1024 px and up, `--ts-space-4` below), and their block offset (`--builder-panel-gap`) is `--ts-space-5`, reduced to `--ts-space-3` at 71rem and below, where the palette and inspector become sheets (measured, `nodes-builder.css`). Below 1024 px, the header Menu button opens the site-navigation drawer and the builder actions collapse into a Workflow actions `Menu`. On phones, a vertical step summary replaces the canvas.
 
 ### 4.7 Team board
 

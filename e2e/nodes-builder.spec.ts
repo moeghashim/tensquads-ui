@@ -50,14 +50,9 @@ test("Header System follows OS changes on /nodes", async ({ page }) => {
 	await page.emulateMedia({ colorScheme: systemTheme });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: systemTheme }, "/nodes");
 	await page.waitForLoadState("networkidle");
-	const siteMenuButton = page.getByRole("button", { name: "Site navigation", exact: true });
-	const openSiteMenu = async () => {
+	const header = page.locator(".site-header");
+	const waitHydrated = async () => {
 		await page.locator('html[data-hydrated="true"]').waitFor();
-		const radio = page.getByRole("radio", { name: "System", exact: true });
-		if (!(await radio.isVisible())) {
-			await siteMenuButton.click();
-			await expect(radio).toBeVisible();
-		}
 	};
 	for (const trigger of ["shortcut", "palette"]) {
 		await page.locator('[data-slot="workflow-canvas"]').focus();
@@ -67,35 +62,33 @@ test("Header System follows OS changes on /nodes", async ({ page }) => {
 		await expect.poll(() => page.evaluate(() => localStorage.getItem("tensquads.theme"))).toBe(opposite);
 		await page.goto(`/nodes?locale=en&theme=${systemTheme}`);
 		await expect(page.locator("html")).toHaveAttribute("data-theme", systemTheme);
-		await openSiteMenu();
-		await expect(page.getByRole("radio", { name: themeLabels[systemTheme], exact: true })).toBeChecked();
+		await waitHydrated();
+		await expect(header.getByRole("radio", { name: themeLabels[systemTheme], exact: true })).toBeChecked();
 		await page.goto("/nodes");
 		await expect(page.locator("html")).toHaveAttribute("data-theme", opposite);
-		await openSiteMenu();
-		await expect(page.getByRole("radio", { name: themeLabels[opposite], exact: true })).toBeChecked();
-		const system = page.getByRole("radio", { name: "System", exact: true });
+		await waitHydrated();
+		await expect(header.getByRole("radio", { name: themeLabels[opposite], exact: true })).toBeChecked();
+		const system = header.getByRole("radio", { name: "System", exact: true });
 		await system.click();
 		await expect(system).toBeChecked();
 		await expect(page.locator("html")).toHaveAttribute("data-theme", systemTheme);
 		await expect.poll(() => page.evaluate(() => localStorage.getItem("tensquads.theme"))).toBeNull();
-		await page.keyboard.press("Escape");
 		await page.locator('[data-slot="workflow-canvas"]').focus();
 		await page.keyboard.press("ControlOrMeta+Shift+T");
 		await expect.poll(() => page.evaluate(() => localStorage.getItem("tensquads.theme"))).toBe(opposite);
 		await page.goto("/nodes?locale=en&theme=system");
-		await openSiteMenu();
+		await waitHydrated();
 		await expect(system).toBeChecked();
 		await expect(page.locator("html")).toHaveAttribute("data-theme", systemTheme);
 		await expect.poll(() => page.evaluate(() => localStorage.getItem("tensquads.theme"))).toBeNull();
 		await page.emulateMedia({ colorScheme: opposite });
 		await expect(page.locator("html")).toHaveAttribute("data-theme", opposite);
 		await page.reload();
-		await openSiteMenu();
+		await waitHydrated();
 		await expect(system).toBeChecked();
 		await expect(page.locator("html")).toHaveAttribute("data-theme", opposite);
 		await page.emulateMedia({ colorScheme: systemTheme });
 		await expect(page.locator("html")).toHaveAttribute("data-theme", systemTheme);
-		await page.keyboard.press("Escape");
 	}
 });
 test("Distant command destinations retain focus and visibility", async ({ page }) => {
@@ -181,20 +174,19 @@ test("Builder minimap opens at the inline start in en", async ({ page }) => {
 	const surface = (await canvas.boundingBox())!;
 	const map = (await minimap.boundingBox())!;
 	const inset = map.x - surface.x;
-	expect(inset).toBeLessThan(20);
+	expect(Math.abs(inset - 24)).toBeLessThanOrEqual(2);
 });
 
 test("Nodes builder layout and panels in en", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Support triage");
-	await expect(page.locator(".site-header")).toHaveCount(0);
-	await page.getByRole("button", { name: "Site navigation", exact: true }).click();
-	await expect(page.locator(".builder-site-menu__nav").getByRole("link", { name: "Nodes" })).toHaveAttribute(
+	await expect(page.locator(".site-header")).toHaveCount(1);
+	await expect(page.locator(".site-footer")).toHaveCount(0);
+	await expect(page.locator(".site-nav").getByRole("link", { name: "Nodes", exact: true })).toHaveAttribute(
 		"aria-current",
 		"page",
 	);
-	await page.keyboard.press("Escape");
 	const start = (await step(page, "start").boundingBox())!;
 	const end = (await step(page, "end").boundingBox())!;
 	expect(start.x < end.x).toBe(true);
@@ -245,6 +237,7 @@ test("build a flow with keys, then undo the move and connection", async ({ page 
 test("drag to add a step, connect it, move it, and undo", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto("/nodes");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 	const palette = page.getByRole("toolbar", { name: "Add a step" });
 	await drag(page, palette.getByRole("button", { name: "Transform" }), { x: 433, y: 635 });
 	const inserted = step(page, "step-1");
@@ -350,30 +343,40 @@ test("workflow cards open the localized demos and edits end when leaving the pag
 	await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
-test("one full-width app-mode header row on /nodes/support in en", async ({ page }) => {
+test("shared site header and builder toolbar row on /nodes/support in en", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes/support");
 
-	await expect(page.locator(".site-header")).toHaveCount(0);
-	await expect(page.locator(".site-shell > header, main > header")).toHaveCount(1);
+	const siteHeader = page.locator("header.site-header");
+	await expect(siteHeader).toHaveCount(1);
+	await expect(page.locator(".site-footer")).toHaveCount(0);
+	expect(await siteHeader.boundingBox()).toMatchObject({ x: 0, width: 1440, height: 64 });
+	await expect(siteHeader.locator(".site-nav").getByRole("link", { name: "Nodes", exact: true })).toHaveAttribute(
+		"aria-current",
+		"page",
+	);
 
-	const header = page.locator("header.builder-header");
-	const headerBox = (await header.boundingBox())!;
-	expect(headerBox.width).toBe(1440);
-	expect(headerBox.height).toBeLessThanOrEqual(56);
+	const bar = page.locator(".builder-bar");
+	const barBox = (await bar.boundingBox())!;
+	expect(barBox).toMatchObject({ x: 0, width: 1440, height: 48 });
+	await expect(bar.locator(".builder-crumb").getByRole("link", { name: "Nodes", exact: true })).toBeVisible();
+	await expect(bar.getByRole("heading", { level: 1, name: "Support triage" })).toBeVisible();
+	await expect(bar.locator(".builder-status")).toHaveText("Running");
+	await expect(bar.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
+	await expect(bar.getByRole("button", { name: "Guide", exact: true })).toBeVisible();
+	await expect(bar.getByRole("button", { name: /Tidy layout/ })).toBeVisible();
 
-	const startBtn = header.getByRole("button", { name: "Site navigation", exact: true });
-	const searchBtn = header.getByRole("button", { name: /Search/ });
+	// Palette and inspector outer edges align with the header's 24 px gutters.
 	const paletteBox = (await page.locator("#builder-palette").boundingBox())!;
 	const inspectorBox = (await page.locator("#builder-inspector").boundingBox())!;
-	const startBtnBox = (await startBtn.boundingBox())!;
-	const searchBtnBox = (await searchBtn.boundingBox())!;
+	expect(Math.abs(paletteBox.x - 24)).toBeLessThanOrEqual(2);
+	expect(Math.abs(1440 - (inspectorBox.x + inspectorBox.width) - 24)).toBeLessThanOrEqual(2);
 
-	expect(Math.abs(startBtnBox.x - paletteBox.x)).toBeLessThanOrEqual(2);
-	expect(Math.abs(searchBtnBox.x + searchBtnBox.width - (inspectorBox.x + inspectorBox.width))).toBeLessThanOrEqual(2);
+	// The page itself does not scroll at 1440 x 900.
+	expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(900);
 
 	// Only one ⌘K hint in the header and palette area (palette uses A).
-	await expect(header.locator("kbd", { hasText: "⌘K" })).toHaveCount(1);
+	await expect(siteHeader.locator("kbd", { hasText: "⌘K" })).toHaveCount(1);
 	await expect(page.locator("#builder-palette .builder-palette-search kbd")).toHaveText("A");
 
 	// Guide reflects A for Add and ⌘K for Commands.
@@ -381,21 +384,59 @@ test("one full-width app-mode header row on /nodes/support in en", async ({ page
 	await expect(guide.locator("kbd", { hasText: /^A$/ })).toHaveCount(1);
 	await expect(guide.locator("kbd", { hasText: "⌘K" })).toHaveCount(1);
 
-	// At 390px builder actions collapse into the overflow menu with zero overflow.
+	// At 390px builder actions collapse into the overflow menu, header Menu opens the site drawer,
+	// and the icon-only Search button stays usable with zero horizontal overflow.
 	await page.setViewportSize({ width: 390, height: 844 });
-	await expect(page.locator(".builder-header__actions")).toBeHidden();
-	const overflow = header.getByRole("button", {
+	await expect(page.locator(".builder-bar__actions")).toBeHidden();
+	const overflow = bar.getByRole("button", {
 		name: "Workflow actions",
 		exact: true,
 	});
 	await expect(overflow).toBeVisible();
-	expect((await header.boundingBox())!.height).toBeLessThanOrEqual(56);
+	expect((await bar.boundingBox())!.height).toBe(48);
 	await expectNoHorizontalScroll(page);
+
+	const searchButton = siteHeader.locator(".site-search-button");
+	await expect(searchButton).toBeVisible();
+	const searchBox = (await searchButton.boundingBox())!;
+	expect(searchBox.width).toBeGreaterThanOrEqual(32);
+	expect(searchBox.height).toBeGreaterThanOrEqual(32);
+	const searchIconBox = (await searchButton.locator("svg").boundingBox())!;
+	expect(searchIconBox.width).toBeGreaterThanOrEqual(14);
+	expect(searchIconBox.height).toBeGreaterThanOrEqual(14);
+
 	await overflow.click();
-	await expect(page.getByRole("menuitem", { name: /Search/ })).toBeVisible();
+	await expect(page.getByRole("menuitem", { name: "Pause", exact: true })).toBeVisible();
+	await expect(page.getByRole("menuitemcheckbox", { name: "Guide", exact: true })).toBeVisible();
 	await expect(page.getByRole("menuitem", { name: /Tidy layout/ })).toBeVisible();
+	await page.getByRole("menuitem", { name: "Pause", exact: true }).click();
+	await expect(bar.locator(".builder-status")).toHaveText("Paused");
+
+	const menuButton = siteHeader.getByRole("button", { name: "Menu", exact: true });
+	await expect(menuButton).toBeVisible();
+	await menuButton.click();
+	const drawer = page.getByRole("dialog", { name: "Primary navigation" });
+	await expect(drawer).toBeVisible();
+	await expect(drawer.getByRole("link", { name: "Nodes", exact: true })).toHaveAttribute("aria-current", "page");
 	await page.keyboard.press("Escape");
+	await expect(drawer).toHaveCount(0);
 	await expectAccessible(page);
+});
+
+test("header Search button stays a usable icon button at 390px on / and /nodes/support", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	for (const route of ["/", "/nodes/support"]) {
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
+		const searchButton = page.locator(".site-header .site-search-button");
+		await expect(searchButton).toBeVisible();
+		await expect(searchButton).toHaveAccessibleName("Search ⌘K");
+		const box = (await searchButton.boundingBox())!;
+		expect(box.width, `Search button width on ${route}`).toBeGreaterThanOrEqual(32);
+		expect(box.height, `Search button height on ${route}`).toBeGreaterThanOrEqual(32);
+		const iconBox = (await searchButton.locator("svg").boundingBox())!;
+		expect(iconBox.width, `Search icon width on ${route}`).toBeGreaterThanOrEqual(14);
+		expect(iconBox.height, `Search icon height on ${route}`).toBeGreaterThanOrEqual(14);
+	}
 });
 
 for (const route of ["/nodes", "/nodes/support"]) {
@@ -506,13 +547,13 @@ test("site nav item shows soft active fill with no outline after mouse click and
 	expect(afterKeyboard.outlineWidth).toBe("2px");
 });
 
-test("Builder minimap and header align to inline edges in RTL", async ({ page }) => {
+test("Builder minimap and panels align to inline edges in RTL", async ({ page }) => {
 	await page.setViewportSize({ width: 1200, height: 900 });
 	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/nodes/support");
-	const header = page.locator("header.builder-header");
-	const navigation = (await header.getByRole("button", { name: "تنقّل الموقع", exact: true }).boundingBox())!;
 	const palette = (await page.locator("#builder-palette").boundingBox())!;
-	expect(Math.abs(navigation.x + navigation.width - palette.x - palette.width)).toBeLessThanOrEqual(2);
+	expect(Math.abs(1200 - (palette.x + palette.width) - 24)).toBeLessThanOrEqual(2);
+	const inspector = (await page.locator("#builder-inspector").boundingBox())!;
+	expect(Math.abs(inspector.x - 24)).toBeLessThanOrEqual(2);
 	const canvas = page.locator('[data-slot="workflow-canvas"]');
 	await canvas.focus();
 	for (let count = 0; count < 8; count++) await page.keyboard.press("+");
@@ -520,5 +561,5 @@ test("Builder minimap and header align to inline edges in RTL", async ({ page })
 	await expect(minimap).toHaveAttribute("data-placement", "start");
 	const surface = (await canvas.boundingBox())!;
 	const map = (await minimap.boundingBox())!;
-	expect(surface.x + surface.width - map.x - map.width).toBeLessThan(20);
+	expect(Math.abs(surface.x + surface.width - map.x - map.width - 24)).toBeLessThanOrEqual(2);
 });
