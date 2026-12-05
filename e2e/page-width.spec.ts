@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { filterRoutes, isRoutePrefixSelected } from "./helpers/e2e-filters";
+import { filterRoutes, isAnyRouteSelected, isRoutePrefixSelected, isRouteSelected } from "./helpers/e2e-filters";
 import { expectSharedInlineEdges, type InlineEdges, inlineEdges, openPreview } from "./helpers/preview";
 
 const widths = [1440, 1024, 390] as const;
@@ -100,4 +100,54 @@ test("foundations article pages follow D50 edges at 1440, 1024 and 390px", async
 	await page.setViewportSize({ width: 390, height: 844 });
 	await expect(page.locator(".sl-sidebar")).toBeHidden();
 	expect(await page.getByRole("main").boundingBox()).toMatchObject({ x: 0, width: 390 });
+});
+
+test("dashboards, chat and home span the full-width gutters without a site sidebar", async ({ page }) => {
+	test.skip(
+		!isAnyRouteSelected(["/", "/dashboards/home", "/dashboards/admin", "/chat"]),
+		"No demo or home routes in E2E_ROUTES",
+	);
+
+	for (const path of ["/dashboards/home", "/dashboards/admin"] as const) {
+		if (!isRouteSelected(path)) continue;
+		await openPreview(page, state, path);
+		await expect(page.locator(".sl-sidebar")).toHaveCount(0);
+		await expect(page.locator(".sl-demo-intro h1")).toBeVisible();
+		await expect(page.locator(".sl-demo-intro__actions a")).toHaveCount(3);
+
+		for (const [width, gutter] of [
+			[1440, 24],
+			[1024, 24],
+			[390, 16],
+		] as const) {
+			await page.setViewportSize({ width, height: 900 });
+			const frameBox = await page.locator(".dashboard-window").boundingBox();
+			expect(frameBox, `${path} frame at ${width}px`).not.toBeNull();
+			expect(Math.round(frameBox!.x), `${path} frame x at ${width}px`).toBe(gutter);
+			expect(Math.round(frameBox!.width), `${path} frame width at ${width}px`).toBe(width - gutter * 2);
+		}
+	}
+
+	if (isRouteSelected("/")) {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await openPreview(page, state, "/");
+		await expect(page.locator(".sl-sidebar")).toHaveCount(0);
+		const wallBox = await page.locator(".wall-wrap").boundingBox();
+		expect(wallBox).not.toBeNull();
+		expect(Math.round(wallBox!.x)).toBe(24);
+		expect(Math.round(wallBox!.width)).toBe(1392);
+		const leadBox = await page.locator(".home-hero__lead").boundingBox();
+		expect(leadBox).not.toBeNull();
+		expect(leadBox!.width).toBeLessThanOrEqual(760);
+	}
+
+	if (isRouteSelected("/chat")) {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await openPreview(page, state, "/chat");
+		await expect(page.locator(".sl-sidebar")).toHaveCount(0);
+		const heroBox = await page.locator(".chat-hero").boundingBox();
+		expect(heroBox).not.toBeNull();
+		expect(Math.round(heroBox!.x)).toBe(24);
+		expect(Math.round(heroBox!.width)).toBe(1392);
+	}
 });
