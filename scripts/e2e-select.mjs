@@ -944,21 +944,6 @@ function noneResult(reasons, totalSeconds, round2) {
 	};
 }
 
-function resolveDurationsMap(durationsInput, rootDir) {
-	if (durationsInput === null || durationsInput === undefined) {
-		return loadDurations(resolve(rootDir, "e2e/durations.json")).durations;
-	}
-	if (
-		typeof durationsInput === "object" &&
-		"durations" in durationsInput &&
-		durationsInput.durations !== null &&
-		typeof durationsInput.durations === "object"
-	) {
-		return durationsInput.durations;
-	}
-	return durationsInput;
-}
-
 export function selectE2E({
 	rootDir = DEFAULT_ROOT,
 	changedFiles = [],
@@ -967,7 +952,7 @@ export function selectE2E({
 	durations: durationsInput = null,
 } = {}) {
 	const allSpecs = discoverSpecFiles(rootDir);
-	const durations = resolveDurationsMap(durationsInput, rootDir);
+	const { durations } = durationsInput ?? loadDurations(resolve(rootDir, "e2e/durations.json"));
 	const { durationFor, totalSeconds, totalSmokeSeconds } = estimateSpecDurations(allSpecs, durations);
 	const round2 = (n) => Math.round(n * 100) / 100;
 
