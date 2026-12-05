@@ -56,6 +56,16 @@ const en = {
 	needsApproval: "Needs your approval",
 	commandSent: "ApprovalDecision command sent",
 	revenue: "Revenue",
+	storeTitle: "Store owner dashboard",
+	storeLede:
+		"Full-width demo of the tensquads AppShell, StatTile grid, 14-day revenue BarChart and ApprovalCard queue.",
+	adminTitle: "Platform admin dashboard",
+	adminLede:
+		"Full-width demo of the platform admin workspace with company filters, BarChart trends, Bars and Squad images.",
+	adminAction: "Admin dashboard",
+	storeAction: "Store owner dashboard",
+	templateAction: "Dashboard template",
+	chatAction: "Open Chat",
 };
 const ar = {
 	...en,
@@ -116,6 +126,14 @@ const ar = {
 	needsApproval: "بانتظار موافقتك",
 	commandSent: "تم إرسال أمر قرار الموافقة",
 	revenue: "الإيرادات",
+	storeTitle: "لوحة صاحب المتجر",
+	storeLede: "عرض بعرض الشاشة لهيكل التطبيق وشبكة بطاقات الإحصاء ومخطط الإيرادات لـ ١٤ يومًا وقائمة الموافقات.",
+	adminTitle: "لوحة إدارة المنصة",
+	adminLede: "عرض بعرض الشاشة لمساحة عمل إدارة المنصة مع تصفية الشركات ومخطط الاتجاهات وصور الفرق.",
+	adminAction: "لوحة الإدارة",
+	storeAction: "لوحة صاحب المتجر",
+	templateAction: "قالب لوحة المؤشرات",
+	chatAction: "افتح المحادثة",
 };
 export const demoCopy = { en, ar } as const;
 

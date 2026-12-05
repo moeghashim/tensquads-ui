@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
 	Badge,
 	BarChart,
@@ -144,7 +144,29 @@ function AdminDashboard() {
 		};
 	});
 	return (
-		<main id="main" className="design-wrap dashboard-page" dir={direction}>
+		<main id="main" className="sl-demo-page dashboard-page" data-layout="full" dir={direction}>
+			<header className="sl-demo-intro">
+				<div className="sl-demo-intro__copy">
+					<h1>{copy.adminTitle}</h1>
+					<p>{copy.adminLede}</p>
+				</div>
+				<div className="sl-demo-intro__actions">
+					<Button variant="soft" size="sm" pill render={<Link to="/dashboards/home" search={search} />}>
+						{copy.storeAction}
+					</Button>
+					<Button
+						variant="outline"
+						size="sm"
+						pill
+						render={<Link to="/templates/$name" params={{ name: "dashboard" }} search={search} />}
+					>
+						{copy.templateAction}
+					</Button>
+					<Button variant="solid" size="sm" pill render={<Link to="/chat" search={search} />}>
+						{copy.chatAction}
+					</Button>
+				</div>
+			</header>
 			<DashboardFrame>
 				<Sidebar label="Platform admin" mobileLabel={copy.openNavigation}>
 					<SidebarBrand icon={<Icon name="grid" />} title="Platform admin" subtitle={copy.workspace} />
@@ -180,6 +202,7 @@ function AdminDashboard() {
 				</Sidebar>
 				<section className="dashboard-panel">
 					<PageHeader
+						headingLevel={2}
 						title={view === "companies" ? items[0] : items[1]}
 						subtitle={view === "companies" ? copy.companiesSubtitle : copy.imagesSubtitle}
 						meta={
