@@ -182,7 +182,10 @@ export function defineSmokeTests(slice: number, sliceCount: number): void {
 					}
 
 					if (entry.route.startsWith("/templates/")) {
-						await expect(page.frameLocator(".stage-frame").locator("html")).toHaveAttribute("data-hydrated", "true");
+						await expect(page.frameLocator(".stage-frame").locator("html")).toHaveAttribute(
+							"data-hydrated",
+							"true",
+						);
 					}
 					await waitForAnimationsToSettle(page);
 					expect(
