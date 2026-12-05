@@ -1,9 +1,10 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Input, SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@tensquads/ui/react";
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@tensquads/ui/react";
 import { useState } from "react";
 import { type ComponentName, catalogGroups, openUIComponents } from "../catalog";
 import { CatalogPreview } from "../components/catalog-preview";
+import { DocsLayout } from "../components/docs-layout";
+import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { siteCopy } from "../copy";
 import { getPreviewState } from "../state";
 import "../styles/components-index.css";
@@ -30,9 +31,9 @@ const componentTotal = categories.reduce((sum, id) => sum + catalogGroups[id].le
 
 function ComponentsPage() {
 	const search = Route.useSearch();
-	const navigate = useNavigate();
 	const { locale, direction } = getPreviewState(search);
 	const copy = siteCopy[locale].designSystem;
+	const pageCopy = siteCopy[locale].componentPage;
 	const [query, setQuery] = useState("");
 	const [filter, setFilter] = useState<Filter>("all");
 	const activeGroup: GroupTab = parseGroup(search.group) ?? "all";
@@ -52,6 +53,25 @@ function ComponentsPage() {
 
 	const visibleCategories = groupsWithItems.filter(({ names }) => names.length > 0);
 	const filteredTotal = groupsWithItems.reduce((sum, { names }) => sum + names.length, 0);
+	const selectedGroup = activeGroup === "all" ? null : groupsWithItems.find(({ id }) => id === activeGroup);
+
+	const sidebarGroups: DocsSidebarGroup[] = groupsWithItems.map(({ id, names }) => ({
+		id,
+		label: copy.groups[id],
+		count: formatCount.format(names.length),
+		defaultOpen: activeGroup === "all" ? id === "actions" : id === activeGroup,
+		to: "/components",
+		search: { ...componentSearch, group: id },
+		active: activeGroup === id,
+		items: names.map((name) => ({
+			id: name,
+			label: name,
+			to: "/components/$name",
+			params: { name },
+			search: componentSearch,
+			dir: "ltr" as const,
+		})),
+	}));
 
 	const renderSection = (id: Category, names: readonly ComponentName[]) => (
 		<section className="idx-section" id={`group-${id}`} key={id} aria-labelledby={`category-${id}`}>
@@ -95,9 +115,32 @@ function ComponentsPage() {
 	);
 
 	return (
-		<main id="main" className="design-wrap idx-page">
+		<DocsLayout
+			sidebarLabel={siteCopy[locale].nav.components}
+			mainClassName="idx-page"
+			sidebar={
+				<DocsSidebar
+					filter={{
+						value: query,
+						onChange: setQuery,
+						placeholder: copy.filter,
+						ariaLabel: copy.filter,
+						shortcut: "/",
+					}}
+					allLink={{
+						label: pageCopy.backToComponents,
+						count: formatCount.format(filteredTotal),
+						to: "/components",
+						search: { ...componentSearch, group: undefined },
+						active: activeGroup === "all",
+					}}
+					groups={sidebarGroups}
+					navLabel={copy.categories}
+				/>
+			}
+		>
 			<header className="idx-hero">
-				<div className="idx-hero__copy">
+				<div className="idx-hero__copy sl-prose">
 					<h1>{siteCopy[locale].nav.components}</h1>
 					<p>
 						{copy.catalogCount
@@ -106,19 +149,6 @@ function ComponentsPage() {
 					</p>
 				</div>
 				<div className="idx-hero__controls">
-					<div className="idx-search">
-						<svg aria-hidden="true" viewBox="0 0 24 24">
-							<circle cx="10.8" cy="10.8" r="6.8" />
-							<path d="m16 16 5 5" />
-						</svg>
-						<Input
-							type="search"
-							aria-label={copy.filter}
-							placeholder={copy.filter}
-							value={query}
-							onChange={(event) => setQuery(event.currentTarget.value)}
-						/>
-					</div>
 					<SegmentedControl
 						className="idx-type-seg"
 						aria-label={copy.filterTypes}
@@ -137,56 +167,21 @@ function ComponentsPage() {
 				</div>
 			</header>
 
-			<Tabs
-				className="idx-tabs-root"
-				value={activeGroup}
-				onValueChange={(value) => {
-					if (value === "all") {
-						void navigate({ to: ".", search: componentSearch, replace: true });
-					} else if (categories.includes(value as Category)) {
-						void navigate({ to: ".", search: { ...componentSearch, group: value as Category }, replace: true });
-					}
-				}}
-			>
-				<TabsList className="idx-tabs" aria-label={copy.categories}>
-					<TabsTab className="idx-tab" value="all">
-						<span>{copy.filterAll}</span>
-						<span className="idx-tab__count">{formatCount.format(filteredTotal)}</span>
-					</TabsTab>
-					{groupsWithItems.map(({ id, names }) => (
-						<TabsTab className="idx-tab" key={id} value={id}>
-							<span>{copy.groups[id]}</span>
-							<span className="idx-tab__count">{formatCount.format(names.length)}</span>
-						</TabsTab>
-					))}
-				</TabsList>
-
-				<TabsPanel className="idx-panel" value="all">
-					{activeGroup === "all" &&
-						(visibleCategories.length === 0 ? (
-							<p className="idx-empty" role="status">
-								{copy.noMatches}
-							</p>
-						) : (
-							<div className="idx-sections">
-								{visibleCategories.map(({ id, names }) => renderSection(id, names))}
-							</div>
-						))}
-				</TabsPanel>
-
-				{groupsWithItems.map(({ id, names }) => (
-					<TabsPanel className="idx-panel" key={id} value={id}>
-						{activeGroup === id &&
-							(names.length === 0 ? (
-								<p className="idx-empty" role="status">
-									{copy.noMatches}
-								</p>
-							) : (
-								<div className="idx-sections">{renderSection(id, names)}</div>
-							))}
-					</TabsPanel>
-				))}
-			</Tabs>
-		</main>
+			{selectedGroup ? (
+				selectedGroup.names.length === 0 ? (
+					<p className="idx-empty" role="status">
+						{copy.noMatches}
+					</p>
+				) : (
+					<div className="idx-sections">{renderSection(selectedGroup.id, selectedGroup.names)}</div>
+				)
+			) : visibleCategories.length === 0 ? (
+				<p className="idx-empty" role="status">
+					{copy.noMatches}
+				</p>
+			) : (
+				<div className="idx-sections">{visibleCategories.map(({ id, names }) => renderSection(id, names))}</div>
+			)}
+		</DocsLayout>
 	);
 }

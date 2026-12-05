@@ -13,7 +13,6 @@ import {
 	expectNoHorizontalScroll,
 	expectSharedInlineEdges,
 	type InlineEdges,
-	inlineEdges,
 	openPreview,
 	type PreviewState,
 	waitForAnimationsToSettle,
@@ -114,34 +113,21 @@ export function screenshotSlug(route: string, state: PreviewState): string {
 
 const rtlEdgeWidths = [1440, 390] as const;
 
+function legacyRtlDesignWrapEdges(width: number): InlineEdges {
+	const gutter = width <= 640 ? 16 : 24;
+	const inner = Math.min(1216, width - 2 * gutter);
+	const left = (width - inner) / 2;
+	return { start: left + inner, end: left };
+}
+
 export function defineSmokeTests(slice: number, sliceCount: number): void {
 	const sliceRoutes = getSmokeSlice(slice, sliceCount);
 	if (sliceRoutes.length === 0) return;
 
 	test.describe(`locale and theme smoke (${slice + 1}/${sliceCount})`, () => {
-		const rtlCatalogEdges = new Map<number, InlineEdges>();
-
-		test.beforeAll(async ({ browser, baseURL }) => {
-			const page = await browser.newPage({ baseURL });
-			try {
-				await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/components");
-				for (const width of rtlEdgeWidths) {
-					await page.setViewportSize({ width, height: 900 });
-					const catalog = page.getByRole("main");
-					await expect(catalog).toBeVisible();
-					await expect
-						.poll(async () => {
-							const edges = await inlineEdges(catalog);
-							if (edges.start === edges.end) return false;
-							rtlCatalogEdges.set(width, edges);
-							return true;
-						})
-						.toBe(true);
-				}
-			} finally {
-				await page.close();
-			}
-		});
+		const rtlCatalogEdges = new Map<number, InlineEdges>(
+			rtlEdgeWidths.map((width) => [width, legacyRtlDesignWrapEdges(width)]),
+		);
 
 		for (const entry of sliceRoutes) {
 			test(smokeTestTitle(entry.route), async ({ page }, testInfo) => {

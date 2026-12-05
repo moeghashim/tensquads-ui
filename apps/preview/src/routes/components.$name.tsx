@@ -1,4 +1,13 @@
-import { createFileRoute, Link, notFound, redirect, useNavigate, useRouterState } from "@tanstack/react-router";
+import {
+	createFileRoute,
+	Link,
+	notFound,
+	redirect,
+	useNavigate,
+	useRouter,
+	useRouterState,
+} from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
 import { getRegisteredComponents, TensquadsRenderer } from "@tensquads/ui/openui";
 import { useEffect, useRef, useState } from "react";
 import { ApprovalCard } from "../../../../packages/ui/src/react/ApprovalCard/ApprovalCard";
@@ -18,6 +27,7 @@ import { useChat } from "../../../../packages/ui/src/react/Chat/useChat";
 import { ChatReply } from "../../../../packages/ui/src/react/ChatReply/ChatReply";
 import { Chip } from "../../../../packages/ui/src/react/Chip/Chip";
 import { CommandPalette } from "../../../../packages/ui/src/react/CommandPalette/CommandPalette";
+import { CopyButton } from "../../../../packages/ui/src/react/CopyButton/CopyButton";
 import {
 	DataTable,
 	EntityCell,
@@ -86,6 +96,7 @@ import {
 import { AGENT_ROLE_TO_SLUG, type AgentState } from "../../../../packages/ui/src/schemas";
 import type { WorkflowGraph } from "../../../../packages/ui/src/schemas/workflow";
 import { AGENT_LOOP_STATES, SQUADMATES } from "../../../../packages/ui/src/squadmates";
+import { type ComponentName, catalogGroups, openUIComponents } from "../catalog";
 import { componentDocumentName } from "../catalog-groups";
 import { LiveRunsPreview, TaskQueuePreview } from "../components/agent-ops-preview";
 import { AgentRunPreview } from "../components/agent-run-preview";
@@ -115,7 +126,10 @@ import {
 } from "../components/code-and-copy-preview";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
-import { MarkdownDocument } from "../components/docs/markdown-document";
+import { extractMarkdownCode, MarkdownDocument } from "../components/docs/markdown-document";
+import { DocsLayout } from "../components/docs-layout";
+import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure, type DocsTocItem } from "../components/docs-rail";
+import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { GenerationQueuePreview } from "../components/generation-queue-preview";
 import { GoalCardExample } from "../components/goal-card-example";
 import {
@@ -152,7 +166,11 @@ import {
 } from "../components/text-entry-previews";
 import { MiniMapExample, WorkflowCardExample } from "../components/workflow-examples";
 import { siteCopy } from "../copy";
-import { getPreviewState } from "../state";
+import { markdownPath } from "../markdown-path";
+import { getPreviewState, type Locale } from "../state";
+import "../styles/components-index.css";
+import "../styles/templates.css";
+import "../styles/component-page.css";
 
 const fixtures = import.meta.glob<string>("../../../../packages/ui/src/react/*/*.fixture.*.txt", {
 	eager: true,
@@ -186,23 +204,187 @@ const componentOrder = [
 	"Toast",
 ];
 
+type Category = keyof typeof catalogGroups;
+const categories = Object.keys(catalogGroups) as Category[];
+const componentGroupMap = new Map<string, Category>();
+for (const id of categories) {
+	for (const item of catalogGroups[id]) {
+		componentGroupMap.set(item, id);
+	}
+}
+
+const getComponentMarkdown = createServerFn({ method: "GET" })
+	.validator((input: { name: string; locale: Locale }) => input)
+	.handler(async ({ data }) => {
+		const { default: files } = await import("virtual:agent-docs");
+		return files[markdownPath(`/components/${data.name}`, data.locale)] ?? null;
+	});
+
 export const Route = createFileRoute("/components/$name")({
-	loader: ({ params, location }) => {
+	loaderDeps: ({ search }) => ({ locale: getPreviewState(search).locale }),
+	loader: async ({ params, location, deps }) => {
 		if (params.name === "OwnerMessage") {
 			throw redirect({ to: "/components/$name", params: { name: "OwnerMessageView" }, search: location.search });
 		}
 		const sourceName = componentDocumentName(params.name);
 		const markdown = documents[`../../../../packages/ui/src/react/${sourceName}/${sourceName}.md`];
 		if (!markdown) throw notFound();
+		const pageMarkdown = await getComponentMarkdown({ data: { name: params.name, locale: deps.locale } });
+		return { pageMarkdown };
 	},
-	component: ComponentPage,
+	component: ComponentRoute,
 });
+
+const stageCopyByLocale = {
+	en: {
+		breadcrumbLabel: "Page breadcrumb",
+		overview: "Overview",
+		copyPrompt: "Copy prompt",
+		copyCode: "Copy code",
+		copyPage: "Copy page",
+		askTitle: "Ask your agent",
+		askLead: (name: string) =>
+			`Paste the prompt into your coding agent to add ${name} with --ts-* tokens and RTL support.`,
+		tabsLabel: "Stage views",
+		tabPreview: "Preview",
+		tabCode: "Code",
+		tabOpenUI: "OpenUI",
+		previewLanguage: "Preview language",
+		previewTheme: "Preview theme",
+		light: "Light",
+		dark: "Dark",
+		previewWidth: "Preview width",
+		widthFit: "Fit",
+		widthPhone: "390px",
+		expand: "Expand",
+		close: "Close",
+		actionTurn: "Action turn example",
+	},
+	ar: {
+		breadcrumbLabel: "مسار الصفحة",
+		overview: "نظرة عامة",
+		copyPrompt: "نسخ التوجيه",
+		copyCode: "نسخ الشيفرة",
+		copyPage: "نسخ الصفحة",
+		askTitle: "اطلب من وكيلك",
+		askLead: (name: string) => `الصق التوجيه في وكيل البرمجة لإضافة ${name} مع رموز --ts-* ودعم RTL.`,
+		tabsLabel: "عروض المعاينة",
+		tabPreview: "معاينة",
+		tabCode: "الشيفرة",
+		tabOpenUI: "OpenUI",
+		previewLanguage: "لغة المعاينة",
+		previewTheme: "مظهر المعاينة",
+		light: "فاتح",
+		dark: "داكن",
+		previewWidth: "عرض المعاينة",
+		widthFit: "ملاءمة",
+		widthPhone: "٣٩٠ بكسل",
+		expand: "توسيع",
+		close: "إغلاق",
+		actionTurn: "مثال الإجراء",
+	},
+} as const;
+
+function ChevronEndIcon() {
+	return (
+		<span className="tpl-icon tpl-flip-rtl" aria-hidden="true">
+			<svg aria-hidden="true" viewBox="0 0 24 24">
+				<path d="m9 6 6 6-6 6" />
+			</svg>
+		</span>
+	);
+}
+
+function ExpandIcon() {
+	return (
+		<svg aria-hidden="true" viewBox="0 0 24 24">
+			<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+		</svg>
+	);
+}
+
+function SunIcon() {
+	return (
+		<svg aria-hidden="true" viewBox="0 0 24 24">
+			<circle cx="12" cy="12" r="4" />
+			<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+		</svg>
+	);
+}
+
+function MoonIcon() {
+	return (
+		<svg aria-hidden="true" viewBox="0 0 24 24">
+			<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z" />
+		</svg>
+	);
+}
+
+function DesktopIcon() {
+	return (
+		<svg aria-hidden="true" viewBox="0 0 24 24">
+			<rect x="3" y="4" width="18" height="12" rx="2" />
+			<path d="M8 20h8M12 16v4" />
+		</svg>
+	);
+}
+
+function PhoneIcon() {
+	return (
+		<svg aria-hidden="true" viewBox="0 0 24 24">
+			<rect x="7" y="2.5" width="10" height="19" rx="2" />
+			<path d="M11 18h2" />
+		</svg>
+	);
+}
+
+function ComponentRoute() {
+	const frame = useRouterState({
+		select: (state) => (state.location.search as Record<string, unknown>).frame === true,
+	});
+	return frame ? <ComponentFrame /> : <ComponentPage />;
+}
+
+function ComponentFrame() {
+	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
+	const { locale, direction, theme } = getPreviewState(search);
+	const navigate = useNavigate();
+	useEffect(() => {
+		const relayEscape = (event: KeyboardEvent) => {
+			if (event.key !== "Escape") return;
+			queueMicrotask(() => {
+				if (!event.defaultPrevented) {
+					window.parent.postMessage({ type: "component-preview-escape" }, window.location.origin);
+				}
+			});
+		};
+		window.addEventListener("keydown", relayEscape);
+		return () => window.removeEventListener("keydown", relayEscape);
+	}, []);
+	return (
+		<div className="comp-doc-page comp-stage-frame-body">
+			<ComponentExample
+				locale={locale}
+				direction={direction}
+				theme={theme === "dark" ? "dark" : "light"}
+				onThemeChange={(next) => {
+					void navigate({ to: ".", search: { ...search, theme: next } as never });
+					window.parent.postMessage({ type: "component-preview-theme", theme: next }, window.location.origin);
+				}}
+			/>
+		</div>
+	);
+}
 
 function ComponentPage() {
 	const { name } = Route.useParams();
+	const { pageMarkdown } = Route.useLoaderData();
+	const navigate = useNavigate();
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
-	const { locale, direction } = getPreviewState(search);
+	const { locale, direction, theme } = getPreviewState(search);
 	const copy = siteCopy[locale].componentPage;
+	const dsCopy = siteCopy[locale].designSystem;
+	const stageCopy = stageCopyByLocale[locale];
 	const sourceName = componentDocumentName(name);
 	const markdown = documents[`../../../../packages/ui/src/react/${sourceName}/${sourceName}.md`]!;
 	const stream = fixtures[`../../../../packages/ui/src/react/${sourceName}/${sourceName}.fixture.${locale}.txt`];
@@ -210,16 +392,377 @@ function ComponentPage() {
 	const previous = index > 0 ? componentOrder[index - 1] : undefined;
 	const next = index >= 0 ? componentOrder[index + 1] : undefined;
 	const noFixtureReason = markdown?.match(/(?:OpenUI[^.]*does not[^.]*\.|without an OpenUI definition[^.]*\.)/i)?.[0];
+
+	const [sidebarQuery, setSidebarQuery] = useState("");
+	const [stageTab, setStageTab] = useState<"preview" | "code" | "openui">("preview");
+	const [stageLocale, setStageLocale] = useState<Locale | null>(null);
+	const [stageTheme, setStageTheme] = useState<"light" | "dark" | null>(null);
+	const [stageWidth, setStageWidth] = useState<"fit" | "phone">("fit");
+	const [expanded, setExpanded] = useState(false);
+	const prevNameRef = useRef(name);
+
+	useEffect(() => {
+		if (prevNameRef.current === name) return;
+		prevNameRef.current = name;
+		setStageTab("preview");
+		setStageLocale(null);
+		setStageTheme(null);
+		setStageWidth("fit");
+		setExpanded(false);
+	}, [name]);
+
+	const [systemTheme, setSystemTheme] = useState<"light" | "dark">("light");
+	useEffect(() => {
+		const media = window.matchMedia("(prefers-color-scheme: dark)");
+		const update = () => setSystemTheme(media.matches ? "dark" : "light");
+		update();
+		media.addEventListener("change", update);
+		return () => media.removeEventListener("change", update);
+	}, []);
+
+	const previewLocale = stageLocale ?? locale;
+	const previewDirection: "ltr" | "rtl" = stageLocale !== null ? (stageLocale === "ar" ? "rtl" : "ltr") : direction;
+	const previewThemeValue = stageTheme ?? (theme === "system" ? systemTheme : theme);
+	const stageDataTheme = stageTheme ?? (theme === "system" ? undefined : theme);
+	const handlePreviewThemeChange = (next: "light" | "dark") => {
+		setStageTheme(null);
+		void navigate({ to: ".", search: { ...search, theme: next } as never });
+	};
+	const previewStream =
+		fixtures[`../../../../packages/ui/src/react/${sourceName}/${sourceName}.fixture.${previewLocale}.txt`];
+
+	const example = (
+		<ComponentExample
+			locale={previewLocale}
+			direction={previewDirection}
+			theme={previewThemeValue}
+			onThemeChange={handlePreviewThemeChange}
+		/>
+	);
+	const stagePreview =
+		stageWidth === "phone" ? (
+			<PhonePreview
+				title={name}
+				locale={previewLocale}
+				direction={previewDirection}
+				theme={previewThemeValue}
+				onThemeChange={handlePreviewThemeChange}
+			/>
+		) : (
+			<div className="comp-stage-fit">{example}</div>
+		);
+
+	const groupId = componentGroupMap.get(name) ?? "actions";
+	const isOpenUI = openUIComponents.has(name as ComponentName);
+	const lead = dsCopy.componentLeads[name as ComponentName] ?? "";
+	const { hasUsage, firstCode } = extractMarkdownCode(markdown);
+	const copyCodeValue = firstCode ?? `import { ${name} } from "@tensquads/ui/react";`;
+	const copyPageValue = pageMarkdown ?? markdown;
+	const agentPrompt =
+		locale === "ar"
+			? `استخدم مكوّن ${name} من @tensquads/ui/react وفق عقد packages/ui/src/react/${sourceName}/${sourceName}.md مع الحفاظ على رموز --ts-* ودعم RTL.`
+			: `Use ${name} from @tensquads/ui/react following packages/ui/src/react/${sourceName}/${sourceName}.md, keeping all --ts-* tokens and RTL support.`;
+
+	const formatCount = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
+	const term = sidebarQuery.trim().toLocaleLowerCase(locale);
+	const componentTotal = categories.reduce((sum, id) => sum + catalogGroups[id].length, 0);
+	const sidebarGroups: DocsSidebarGroup[] = categories.map((id) => {
+		const items = catalogGroups[id].filter((item) =>
+			term ? `${item} ${dsCopy.componentLeads[item]}`.toLocaleLowerCase(locale).includes(term) : true,
+		);
+		return {
+			id,
+			label: dsCopy.groups[id],
+			count: formatCount.format(items.length),
+			defaultOpen: id === groupId,
+			items: items.map((item) => ({
+				id: item,
+				label: item,
+				to: "/components/$name",
+				params: { name: item },
+				search,
+				active: item === name,
+				dir: "ltr" as const,
+			})),
+		};
+	});
+
+	const tocItems: DocsTocItem[] = [
+		{ id: "overview", label: stageCopy.overview, active: true },
+		{ id: "description", label: copy.description },
+		{ id: "props", label: copy.props },
+		...(hasUsage ? [{ id: "usage", label: copy.usage }] : []),
+		...(name === "Chat" || name === "ChatReply" ? [{ id: "action-turn", label: stageCopy.actionTurn }] : []),
+		...(name !== "Sidebar" ? [{ id: "openui", label: copy.fixture }] : []),
+	];
+
 	return (
-		<main id="main" className="design-wrap component-doc-page">
-			<div className="component-doc-page__header">
-				<Link className="back-link" to="/components" search={search as never}>
-					{copy.backToComponents}
-				</Link>
-				<p className="eyebrow">{siteCopy[locale].nav.components}</p>
-				<h1>{name}</h1>
+		<DocsLayout
+			className="comp-doc-page"
+			sidebarLabel={siteCopy[locale].nav.components}
+			railLabel={dsCopy.onPage}
+			mainLabel={name}
+			sidebar={
+				<DocsSidebar
+					filter={{
+						value: sidebarQuery,
+						onChange: setSidebarQuery,
+						placeholder: dsCopy.filter,
+						ariaLabel: dsCopy.filter,
+						shortcut: "/",
+					}}
+					allLink={{
+						label: copy.backToComponents,
+						count: formatCount.format(componentTotal),
+						to: "/components",
+						search,
+					}}
+					groups={sidebarGroups}
+					navLabel={dsCopy.categories}
+				/>
+			}
+			rail={
+				<>
+					<DocsOnThisPage title={dsCopy.onPage} items={tocItems} />
+					<DocsAskAgentCard
+						title={stageCopy.askTitle}
+						lead={stageCopy.askLead(name)}
+						prompt={agentPrompt}
+						labels={{ copy: stageCopy.copyPrompt, copied: copy.copied, failed: copy.copyFailed }}
+					/>
+				</>
+			}
+		>
+			<div className="sl-doc-top sl-prose">
+				<nav className="doc-crumb" id="overview" aria-label={stageCopy.breadcrumbLabel}>
+					<Link to="/components" search={search as never} activeOptions={{ exact: true }}>
+						{siteCopy[locale].nav.components}
+					</Link>
+					<ChevronEndIcon />
+					<Link to="/components" search={{ ...search, group: groupId } as never} activeOptions={{ exact: true }}>
+						{dsCopy.groups[groupId]}
+					</Link>
+					<ChevronEndIcon />
+					<span aria-current="page" lang="en" dir="ltr">
+						{name}
+					</span>
+				</nav>
+
+				<header className="doc-head">
+					<div className="doc-head__title-row">
+						<h1 lang="en" dir="ltr">
+							{name}
+						</h1>
+						{isOpenUI && (
+							<span className="idx-card__pill" lang="en" dir="ltr">
+								OpenUI
+							</span>
+						)}
+					</div>
+					{lead && <p className="doc-head__lead">{lead}</p>}
+					<div className="doc-actions">
+						<CopyButton
+							value={agentPrompt}
+							variant="solid"
+							size="sm"
+							pill
+							labels={{ copy: stageCopy.copyPrompt, copied: copy.copied, failed: copy.copyFailed }}
+						/>
+						<CopyButton
+							value={copyCodeValue}
+							variant="soft"
+							size="sm"
+							pill
+							labels={{ copy: stageCopy.copyCode, copied: copy.copied, failed: copy.copyFailed }}
+						/>
+						<CopyButton
+							value={copyPageValue}
+							variant="outline"
+							size="sm"
+							pill
+							labels={{ copy: stageCopy.copyPage, copied: copy.copied, failed: copy.copyFailed }}
+						/>
+					</div>
+				</header>
+
+				<DocsTocDisclosure title={dsCopy.onPage} items={tocItems} />
 			</div>
-			<section className="component-doc-page__section" aria-label={copy.apiReference}>
+
+			<section className="stage-box" aria-labelledby="component-preview-heading">
+				<h2 id="component-preview-heading" className="comp-stage-heading">
+					{copy.preview}
+				</h2>
+				<div className="stage-bar">
+					<SegmentedControl
+						className="stage-tabs"
+						aria-label={stageCopy.tabsLabel}
+						value={stageTab}
+						onValueChange={(value) => {
+							if (value === "preview" || value === "code" || value === "openui") setStageTab(value);
+						}}
+					>
+						<SegmentedControlIndicator />
+						<SegmentedControlItem value="preview">{stageCopy.tabPreview}</SegmentedControlItem>
+						<SegmentedControlItem value="code">{stageCopy.tabCode}</SegmentedControlItem>
+						<SegmentedControlItem value="openui" dir="ltr">
+							{stageCopy.tabOpenUI}
+						</SegmentedControlItem>
+					</SegmentedControl>
+
+					{stageTab === "preview" && (
+						<div className="stage-controls">
+							<SegmentedControl
+								className="stage-seg"
+								aria-label={stageCopy.previewLanguage}
+								value={previewLocale}
+								onValueChange={(value) => {
+									if (value === "en" || value === "ar") setStageLocale(value);
+								}}
+							>
+								<SegmentedControlIndicator />
+								<SegmentedControlItem value="en" lang="en">
+									English
+								</SegmentedControlItem>
+								<SegmentedControlItem value="ar" lang="ar">
+									العربية
+								</SegmentedControlItem>
+							</SegmentedControl>
+							<SegmentedControl
+								className="stage-seg"
+								aria-label={stageCopy.previewTheme}
+								value={previewThemeValue}
+								onValueChange={(value) => {
+									if (value === "light" || value === "dark") setStageTheme(value);
+								}}
+							>
+								<SegmentedControlIndicator />
+								<SegmentedControlItem value="light" aria-label={stageCopy.light}>
+									<SunIcon />
+								</SegmentedControlItem>
+								<SegmentedControlItem value="dark" aria-label={stageCopy.dark}>
+									<MoonIcon />
+								</SegmentedControlItem>
+							</SegmentedControl>
+							<SegmentedControl
+								className="stage-seg"
+								aria-label={stageCopy.previewWidth}
+								value={stageWidth}
+								onValueChange={(value) => {
+									if (value === "fit" || value === "phone") setStageWidth(value);
+								}}
+							>
+								<SegmentedControlIndicator />
+								<SegmentedControlItem value="fit">
+									<DesktopIcon />
+									<span>{stageCopy.widthFit}</span>
+								</SegmentedControlItem>
+								<SegmentedControlItem value="phone">
+									<PhoneIcon />
+									<span>{stageCopy.widthPhone}</span>
+								</SegmentedControlItem>
+							</SegmentedControl>
+							<Dialog open={expanded} onOpenChange={setExpanded}>
+								<DialogTrigger
+									render={
+										<Button
+											variant="outline"
+											size="sm"
+											className="sl-expand-btn"
+											aria-label={stageCopy.expand}
+										/>
+									}
+								>
+									<ExpandIcon />
+									<span className="sl-expand-btn__label">{stageCopy.expand}</span>
+								</DialogTrigger>
+								<DialogBackdrop />
+								<DialogContent className="sl-expand-dialog">
+									<div className="sl-expand-dialog__head">
+										<DialogTitle dir="ltr">{name}</DialogTitle>
+										<DialogClose render={<Button variant="soft" size="sm" />}>{stageCopy.close}</DialogClose>
+									</div>
+									{expanded && (
+										<div
+											className="sl-expand-dialog__canvas"
+											lang={previewLocale}
+											dir={previewDirection}
+											data-theme={stageDataTheme}
+										>
+											{stagePreview}
+										</div>
+									)}
+								</DialogContent>
+							</Dialog>
+						</div>
+					)}
+				</div>
+
+				{stageTab === "preview" && !expanded && (
+					<div
+						className="stage-canvas--component"
+						lang={previewLocale}
+						dir={previewDirection}
+						data-theme={stageDataTheme}
+						data-stage-width={stageWidth}
+					>
+						{stagePreview}
+					</div>
+				)}
+
+				{stageTab === "code" && (
+					<div className="stage-panel--inset">
+						<div className="code-card">
+							<div className="code-card__bar">
+								<span className="code-file is-active" dir="ltr">
+									{name}.tsx
+								</span>
+								<CopyButton
+									value={copyCodeValue}
+									variant="ghost"
+									size="sm"
+									labels={{ copy: copy.copy, copied: copy.copied, failed: copy.copyFailed }}
+								/>
+							</div>
+							{/* biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable code regions must be keyboard focusable */}
+							<div className="code-card__body" dir="ltr" tabIndex={0}>
+								<pre>
+									<code>{copyCodeValue}</code>
+								</pre>
+							</div>
+						</div>
+					</div>
+				)}
+
+				{stageTab === "openui" && (
+					<div className="stage-panel--inset">
+						{previewStream ? (
+							<div className="code-card">
+								<div className="code-card__bar">
+									<span className="code-file is-active" dir="ltr">
+										{sourceName}.fixture.{previewLocale}.txt
+									</span>
+									<CopyButton
+										value={previewStream.trim()}
+										variant="ghost"
+										size="sm"
+										labels={{ copy: copy.copy, copied: copy.copied, failed: copy.copyFailed }}
+									/>
+								</div>
+								{/* biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable code regions must be keyboard focusable */}
+								<div className="code-card__body" dir="ltr" tabIndex={0}>
+									<pre>
+										<code>{previewStream.trim()}</code>
+									</pre>
+								</div>
+							</div>
+						) : (
+							<p className="doc-sec__lead">{noFixtureReason ?? copy.noFixture}</p>
+						)}
+					</div>
+				)}
+			</section>
+
+			<section className="doc-sec" aria-label={copy.apiReference}>
 				<MarkdownDocument
 					markdown={markdown}
 					labels={{
@@ -233,20 +776,18 @@ function ComponentPage() {
 					}}
 				/>
 			</section>
-			<section className="component-doc-page__section" aria-labelledby="component-preview-heading">
-				<h2 id="component-preview-heading">{copy.preview}</h2>
-				<ComponentExample />
-			</section>
+
 			{(name === "Chat" || name === "ChatReply") && (
-				<section className="component-doc-page__section" aria-labelledby="chat-action-example-heading">
-					<h2 id="chat-action-example-heading">{locale === "ar" ? "مثال الإجراء" : "Action turn example"}</h2>
+				<section className="doc-sec" id="action-turn" aria-labelledby="chat-action-example-heading">
+					<h2 id="chat-action-example-heading">{stageCopy.actionTurn}</h2>
 					<ChatActionExample locale={locale} />
 				</section>
 			)}
+
 			{name !== "Sidebar" && (
-				<div className="component-doc-page__section">
+				<div className="doc-sec" id="openui">
 					<h2 id="component-fixture-heading">{copy.fixture}</h2>
-					{!stream && <p>{noFixtureReason ?? copy.noFixture}</p>}
+					{!stream && <p className="sl-prose">{noFixtureReason ?? copy.noFixture}</p>}
 					{stream && (
 						<details className="fixture-source">
 							<summary>{copy.fixtureSource}</summary>
@@ -255,6 +796,7 @@ function ComponentPage() {
 					)}
 				</div>
 			)}
+
 			<nav className="component-doc-nav" aria-label={copy.pageNavigation}>
 				{previous ? (
 					<Link to="/components/$name" params={{ name: previous }} search={search as never} rel="prev">
@@ -271,7 +813,7 @@ function ComponentPage() {
 					<span />
 				)}
 			</nav>
-		</main>
+		</DocsLayout>
 	);
 }
 
@@ -545,10 +1087,45 @@ function CompaniesPreview({ locale, stream, empty }: { locale: "en" | "ar"; stre
 	);
 }
 
-function ComponentExample() {
+function PhonePreview({ title, locale, direction, theme, onThemeChange }: ComponentExampleProps & { title: string }) {
+	const router = useRouter();
+	const frameRef = useRef<HTMLIFrameElement>(null);
+	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
+	const src = router.buildLocation({
+		to: "/components/$name",
+		params: { name: title },
+		search: { ...search, frame: true, locale, dir: direction, theme },
+	}).href;
+	useEffect(() => {
+		const receiveMessage = (event: MessageEvent) => {
+			if (event.source !== frameRef.current?.contentWindow || event.origin !== window.location.origin) return;
+			if (
+				event.data?.type === "component-preview-theme" &&
+				(event.data.theme === "light" || event.data.theme === "dark")
+			) {
+				onThemeChange(event.data.theme);
+			} else if (event.data?.type === "component-preview-escape") {
+				frameRef.current?.dispatchEvent(
+					new KeyboardEvent("keydown", { key: "Escape", code: "Escape", bubbles: true, cancelable: true }),
+				);
+			}
+		};
+		window.addEventListener("message", receiveMessage);
+		return () => window.removeEventListener("message", receiveMessage);
+	}, [onThemeChange]);
+	return <iframe ref={frameRef} className="comp-stage-phone" title={title} src={src} />;
+}
+
+type ComponentExampleProps = {
+	locale: Locale;
+	direction: "ltr" | "rtl";
+	theme: "light" | "dark";
+	onThemeChange: (theme: "light" | "dark") => void;
+};
+
+function ComponentExample({ locale, direction, theme, onThemeChange }: ComponentExampleProps) {
 	const { name } = Route.useParams();
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
-	const { locale, direction } = getPreviewState(search);
 	const stream = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`];
 	if (name === "Node") return <NodePreview locale={locale} />;
 	if (name === "AgentRun") return <AgentRunPreview locale={locale} stream={stream ?? null} />;
@@ -602,7 +1179,8 @@ function ComponentExample() {
 	if (name === "GoalCard") return <GoalCardExample key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;
-	if (name === "ThemeToggle") return <ThemeTogglePreview locale={locale} />;
+	if (name === "ThemeToggle")
+		return <ThemeTogglePreview locale={locale} theme={theme} onThemeChange={onThemeChange} />;
 	if (name === "Toolbar") return <ToolbarPreview locale={locale} />;
 	if (name === "CommandPalette") return <CommandPalettePreview locale={locale} />;
 	if (name === "DataTable" || name === "EmptyState") {
@@ -2242,26 +2820,10 @@ function ExampleCodeBlock({ code }: { code: string }) {
 	);
 }
 
-function ThemeTogglePreview({ locale }: { locale: "en" | "ar" }) {
-	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
-	const navigate = useNavigate();
-	const [systemDark, setSystemDark] = useState(false);
-	useEffect(() => {
-		const media = window.matchMedia("(prefers-color-scheme: dark)");
-		const update = () => setSystemDark(media.matches);
-		update();
-		media.addEventListener("change", update);
-		return () => media.removeEventListener("change", update);
-	}, []);
-	const { theme: setting } = getPreviewState(search);
-	const theme = setting === "system" ? (systemDark ? "dark" : "light") : setting;
+function ThemeTogglePreview({ locale, theme, onThemeChange }: Omit<ComponentExampleProps, "direction">) {
 	return (
 		<div className="component-list">
-			<ThemeToggle
-				locale={locale}
-				value={theme}
-				onValueChange={(next) => void navigate({ to: ".", search: { ...search, theme: next } as never })}
-			/>
+			<ThemeToggle locale={locale} value={theme} onValueChange={onThemeChange} />
 		</div>
 	);
 }

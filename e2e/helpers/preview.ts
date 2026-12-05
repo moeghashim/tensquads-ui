@@ -73,6 +73,17 @@ export async function expectSharedInlineEdges(
 		return;
 	}
 
+	if ((await main.getAttribute("data-layout")) === "full") {
+		await expect.poll(() => inlineEdges(main), { message: `Full-width main on ${context}` }).toEqual(fullEdges);
+		const expectedGutter = width >= 1024 ? "24px" : "16px";
+		const padding = await main.evaluate((element) => {
+			const style = getComputedStyle(element);
+			return { start: style.paddingInlineStart, end: style.paddingInlineEnd };
+		});
+		expect(padding, `Full-width gutters on ${context}`).toEqual({ start: expectedGutter, end: expectedGutter });
+		return;
+	}
+
 	await expect.poll(() => inlineEdges(main), { message: context }).toEqual(expected);
 }
 

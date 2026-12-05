@@ -5,6 +5,7 @@ const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" }
 const arLight: PreviewState = { locale: "ar", direction: "rtl", theme: "light" };
 
 test("RunWaterfall keyboard fold/unfold and sheets in en", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, enLight, "/components/RunWaterfall");
 	const firstWaterfall = page.locator('[data-slot="run-waterfall"]').first();
 	await expect(firstWaterfall).toBeVisible();
@@ -83,6 +84,7 @@ test("RunWaterfall stops playhead and bar growth under reduced motion", async ({
 });
 
 test("RunWaterfall fold keys mirror in RTL", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, arLight, "/components/RunWaterfall");
 	const row = page
 		.locator('[data-slot="run-waterfall"]')

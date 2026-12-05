@@ -239,20 +239,19 @@ test("home browse group CTA selects that group in the catalog", async ({ page })
 	const ctas = page.locator(".home-browse__ctas a");
 	await ctas.nth(0).click();
 	await expect(page).toHaveURL(/\/components\?.*group=chat/);
-	const tablist = page.getByRole("tablist", { name: "Categories" });
-	const chatTab = tablist.getByRole("tab", { name: /Chat and agents/ });
-	await expect(chatTab).toHaveAttribute("aria-selected", "true");
+	const sidebar = page.locator(".sl-sidebar");
+	await expect(sidebar.getByRole("link", { name: /Chat and agents/ })).toHaveAttribute("aria-current", "page");
 	await expect(page.locator(".component-card")).toHaveCount(catalogGroups.chat.length);
 
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" });
 	await page.locator(".home-browse__ctas a").nth(1).click();
 	await expect(page).toHaveURL(/\/components\?/);
 	await expect(page).not.toHaveURL(/group=/);
-	await expect(tablist.getByRole("tab").nth(0)).toHaveAttribute("aria-selected", "true");
+	await expect(sidebar.getByRole("link", { name: /All components/ })).toHaveAttribute("aria-current", "page");
 	await expect(page.locator(".component-card")).toHaveCount(totalComponents);
 
 	await page.goto("/components?locale=en&dir=ltr&theme=light&group=unknown");
-	await expect(tablist.getByRole("tab").nth(0)).toHaveAttribute("aria-selected", "true");
+	await expect(sidebar.getByRole("link", { name: /All components/ })).toHaveAttribute("aria-current", "page");
 	await expect(page.locator(".component-card")).toHaveCount(totalComponents);
 });
 
@@ -262,11 +261,15 @@ test("catalog filters and links without interactive specimens", async ({ page })
 		"Routes /components, /components/BarChart not in E2E_ROUTES",
 	);
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components");
-	const filter = page.getByRole("searchbox", { name: "Filter components" });
+	const sidebar = page.locator(".sl-sidebar");
+	const filter = sidebar.getByRole("searchbox", { name: "Filter components" });
 	const cards = page.locator(".component-card");
 	await expect(cards).toHaveCount(totalComponents);
 	expect((await cards.locator(".idx-card__head strong").allTextContents()).sort()).toEqual(documentedComponents);
 	await expect(page.getByRole("link", { name: /^DateRangePicker / })).toBeVisible();
+	await expect(page.locator(".component-card__specimen").first()).toHaveAttribute("data-scaled", "true");
+	await page.keyboard.press("/");
+	await expect(filter).toBeFocused();
 	await page.getByRole("radio", { name: "React only" }).click();
 	await expect(cards).toHaveCount(reactOnlyComponents.length);
 	await expect(page.getByRole("link", { name: /^MiniMap / })).toBeVisible();
@@ -287,47 +290,35 @@ test("catalog filters and links without interactive specimens", async ({ page })
 	await expect(page).toHaveURL(/\/components\/BarChart\?locale=en&dir=ltr&theme=light$/);
 });
 
-test("catalog group tabs switch groups by click and keyboard in en", async ({ page }) => {
+test("catalog sidebar groups switch groups and show catalog counts in en", async ({ page }) => {
 	test.skip(!isRouteSelected("/components"), "Route /components not in E2E_ROUTES");
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, enLight, "/components");
-	await expect(page.locator(".catalog-rail")).toHaveCount(0);
-	const tablist = page.getByRole("tablist", { name: "Categories" });
-	const tabs = tablist.getByRole("tab");
-	await expect(tabs).toHaveCount(groupIds.length + 1);
+	await expect(page.locator('[data-layout="docs"][data-layout-variant="index"]')).toBeVisible();
+	await expect(page.locator(".sl-rail")).toHaveCount(0);
+	const sidebar = page.locator(".sl-sidebar");
+	const allLink = sidebar.locator(".sl-sidebar__all");
+	const groupLinks = sidebar.locator(".sl-sidebar__group-head");
+	await expect(groupLinks).toHaveCount(groupIds.length);
 	const format = new Intl.NumberFormat("en-US");
-	const expectedCounts = [totalComponents, ...groupIds.map((id) => catalogGroups[id].length)];
-	for (const [index, count] of expectedCounts.entries()) {
-		await expect(tabs.nth(index)).toContainText(format.format(count));
+	await expect(allLink).toContainText(format.format(totalComponents));
+	await expect(allLink).toHaveAttribute("aria-current", "page");
+	for (const [index, id] of groupIds.entries()) {
+		await expect(groupLinks.nth(index)).toContainText(format.format(catalogGroups[id].length));
 	}
 
-	const firstGroupCount = catalogGroups[groupIds[0]!].length;
-	const lastGroupCount = catalogGroups[groupIds.at(-1)!].length;
-
-	// Wait for hydration before keyboard and tab assertions.
-	await expect(async () => {
-		await tabs.nth(1).click();
-		await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-	}).toPass({ timeout: 10_000 });
+	const firstGroupId = groupIds[0]!;
+	const firstGroupCount = catalogGroups[firstGroupId].length;
+	await groupLinks.nth(0).click();
+	await expect(page).toHaveURL(new RegExp(`group=${firstGroupId}`));
+	await expect(groupLinks.nth(0)).toHaveAttribute("aria-current", "page");
 	await expect(page.locator(".component-card")).toHaveCount(firstGroupCount);
 
-	await tabs.nth(0).click();
-	await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
-	await expect(page.locator(".component-card")).toHaveCount(totalComponents);
-
-	await tabs.nth(0).focus();
-	await page.keyboard.press("ArrowRight");
-	await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-	await expect(page.locator(".component-card")).toHaveCount(firstGroupCount);
-
-	await page.keyboard.press("End");
-	await expect(tabs.nth(groupIds.length)).toHaveAttribute("aria-selected", "true");
-	await expect(page.locator(".component-card")).toHaveCount(lastGroupCount);
-
-	await page.keyboard.press("Home");
-	await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
+	await allLink.click();
+	await expect(page).not.toHaveURL(/group=/);
+	await expect(allLink).toHaveAttribute("aria-current", "page");
 	await expect(page.locator(".component-card")).toHaveCount(totalComponents);
 	expect(errors).toEqual([]);
 });
@@ -470,11 +461,12 @@ test("catalog specimen scale is deterministic across locale and theme and previe
 	}
 });
 
-test("catalog group arrow navigation mirrors in RTL", async ({ page }) => {
+test("catalog sidebar mirrors to the inline-start edge in RTL", async ({ page }) => {
 	test.skip(!isRouteSelected("/components"), "Route /components not in E2E_ROUTES");
+	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/components");
-	const tabs = page.getByRole("tablist", { name: "الفئات" }).getByRole("tab");
-	await tabs.nth(0).focus();
-	await page.keyboard.press("ArrowLeft");
-	await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+	const sidebarBox = await page.locator(".sl-sidebar").boundingBox();
+	expect(Math.round((sidebarBox?.x ?? 0) + (sidebarBox?.width ?? 0))).toBe(1440);
+	expect(Math.round(sidebarBox?.width ?? 0)).toBe(248);
+	await expect(page.locator(".sl-rail")).toHaveCount(0);
 });

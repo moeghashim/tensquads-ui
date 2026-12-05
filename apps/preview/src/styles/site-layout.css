@@ -192,6 +192,23 @@
 		color: var(--ts-text-tertiary);
 	}
 
+	.sl-sidebar-search__kbd {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-inline-size: 1.25rem;
+		block-size: 1.25rem;
+		padding-inline: var(--ts-space-1);
+		border: 1px solid var(--ts-border-subtle);
+		border-radius: var(--ts-radius-xs);
+		background: var(--ts-surface-secondary);
+		color: var(--ts-text-secondary);
+		font-family: var(--ts-font-mono);
+		font-size: var(--ts-text-2xs-font-size);
+		line-height: 1;
+		flex: none;
+	}
+
 	.sl-sidebar__all {
 		display: flex;
 		align-items: center;

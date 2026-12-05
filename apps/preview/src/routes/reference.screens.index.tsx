@@ -1,5 +1,7 @@
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
-import { Arrow, DesignReferenceLayout, ReferenceIntro } from "../components/design-reference";
+import { Arrow, llmsUrl } from "../components/design-reference";
+import { DocsLayout } from "../components/docs-layout";
+import { DocsPageHeader, ReferenceSidebar, referenceSidebarLabel } from "../components/docs-nav";
 import { siteCopy } from "../copy";
 import { productScreens, productScreenTitle } from "../reference";
 import { getPreviewState } from "../state";
@@ -12,23 +14,30 @@ function ScreensPage() {
 	const copy = siteCopy[locale];
 	const numbers = new Intl.NumberFormat(locale);
 	return (
-		<main id="main" className="design-wrap">
-			<ReferenceIntro title={copy.designSystem.screens} lead={copy.reference.screens} />
-			<DesignReferenceLayout locale={locale} search={search}>
-				<ul className="reference-screen-list">
-					{productScreens.map((screen) => (
-						<li key={screen.id}>
-							<Link to="/reference/screens/$id" params={{ id: screen.id }} search={search}>
-								<strong>{productScreenTitle(screen, locale)}</strong>
-								<small>
-									{copy.reference.dimensions(numbers.format(screen.width), numbers.format(screen.height))}
-								</small>
-								<Arrow direction={direction} />
-							</Link>
-						</li>
-					))}
-				</ul>
-			</DesignReferenceLayout>
-		</main>
+		<DocsLayout
+			sidebarLabel={referenceSidebarLabel(locale)}
+			mainClassName="docs-main docs-main--index"
+			sidebar={<ReferenceSidebar locale={locale} search={search} active={{ kind: "screens" }} />}
+		>
+			<DocsPageHeader
+				locale={locale}
+				title={copy.designSystem.screens}
+				lead={copy.reference.screens}
+				resourceHref={llmsUrl}
+			/>
+			<ul className="reference-screen-list">
+				{productScreens.map((screen) => (
+					<li key={screen.id}>
+						<Link to="/reference/screens/$id" params={{ id: screen.id }} search={search}>
+							<strong>{productScreenTitle(screen, locale)}</strong>
+							<small>
+								{copy.reference.dimensions(numbers.format(screen.width), numbers.format(screen.height))}
+							</small>
+							<Arrow direction={direction} />
+						</Link>
+					</li>
+				))}
+			</ul>
+		</DocsLayout>
 	);
 }
