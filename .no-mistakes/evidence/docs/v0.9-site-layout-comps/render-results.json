@@ -1,0 +1,1287 @@
+{
+  "results": [
+    {
+      "name": "Template comps: full-width desktop, tablet, phone, dark and RTL; 1280px Fit and one-row toolbar",
+      "result": "pass",
+      "data": [
+        {
+          "dir": "ltr",
+          "theme": "light",
+          "width": 1920,
+          "scrollWidth": 1920,
+          "header": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 64,
+            "visible": true
+          },
+          "sidebar": {
+            "x": 0,
+            "y": 64,
+            "w": 248,
+            "h": 836,
+            "visible": true
+          },
+          "rail": {
+            "x": 1680,
+            "y": 64,
+            "w": 240,
+            "h": 464,
+            "visible": true
+          },
+          "main": {
+            "x": 248,
+            "y": 64,
+            "w": 1432,
+            "h": 2861,
+            "visible": true
+          },
+          "toc": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "visible": false
+          },
+          "file": "template-page-1920-en-light",
+          "preview": {
+            "nativeWidth": 1280,
+            "renderedWidth": 1280,
+            "toolbarHeight": 53,
+            "controls": [
+              {
+                "text": "Preview",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "Code",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "Components used",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "English",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "العربية",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "",
+                "label": "Light",
+                "y": 284,
+                "h": 26
+              },
+              {
+                "text": "",
+                "label": "Dark",
+                "y": 284,
+                "h": 26
+              },
+              {
+                "text": "Fit",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "390px",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "Expand",
+                "label": "Expand",
+                "y": 283,
+                "h": 28
+              }
+            ]
+          }
+        },
+        {
+          "dir": "ltr",
+          "theme": "light",
+          "width": 1440,
+          "scrollWidth": 1440,
+          "header": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 64,
+            "visible": true
+          },
+          "sidebar": {
+            "x": 0,
+            "y": 64,
+            "w": 248,
+            "h": 836,
+            "visible": true
+          },
+          "rail": {
+            "x": 1200,
+            "y": 64,
+            "w": 240,
+            "h": 464,
+            "visible": true
+          },
+          "main": {
+            "x": 248,
+            "y": 64,
+            "w": 952,
+            "h": 2680,
+            "visible": true
+          },
+          "toc": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "visible": false
+          },
+          "file": "template-page-1440-en-light",
+          "preview": {
+            "nativeWidth": 1280,
+            "renderedWidth": 838,
+            "toolbarHeight": 53,
+            "controls": [
+              {
+                "text": "Preview",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "Code",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "Components used",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "English",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "العربية",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "",
+                "label": "Light",
+                "y": 284,
+                "h": 26
+              },
+              {
+                "text": "",
+                "label": "Dark",
+                "y": 284,
+                "h": 26
+              },
+              {
+                "text": "Fit",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "390px",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "Expand",
+                "label": "Expand",
+                "y": 283,
+                "h": 28
+              }
+            ]
+          }
+        },
+        {
+          "dir": "ltr",
+          "theme": "light",
+          "width": 1024,
+          "scrollWidth": 1024,
+          "header": {
+            "x": 0,
+            "y": 0,
+            "w": 1024,
+            "h": 64,
+            "visible": true
+          },
+          "sidebar": {
+            "x": 0,
+            "y": 64,
+            "w": 248,
+            "h": 836,
+            "visible": true
+          },
+          "rail": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "visible": false
+          },
+          "main": {
+            "x": 248,
+            "y": 64,
+            "w": 776,
+            "h": 2981,
+            "visible": true
+          },
+          "toc": {
+            "x": 280,
+            "y": 282,
+            "w": 712,
+            "h": 42,
+            "visible": true
+          },
+          "file": "template-page-1024-en-light",
+          "preview": {
+            "nativeWidth": 1280,
+            "renderedWidth": 678,
+            "toolbarHeight": 53,
+            "controls": [
+              {
+                "text": "Preview",
+                "label": null,
+                "y": 369,
+                "h": 28
+              },
+              {
+                "text": "Code",
+                "label": null,
+                "y": 369,
+                "h": 28
+              },
+              {
+                "text": "Components used",
+                "label": null,
+                "y": 369,
+                "h": 28
+              },
+              {
+                "text": "English",
+                "label": null,
+                "y": 369,
+                "h": 28
+              },
+              {
+                "text": "العربية",
+                "label": null,
+                "y": 369,
+                "h": 28
+              },
+              {
+                "text": "",
+                "label": "Light",
+                "y": 370,
+                "h": 26
+              },
+              {
+                "text": "",
+                "label": "Dark",
+                "y": 370,
+                "h": 26
+              },
+              {
+                "text": "Fit",
+                "label": null,
+                "y": 369,
+                "h": 28
+              },
+              {
+                "text": "390px",
+                "label": null,
+                "y": 369,
+                "h": 28
+              },
+              {
+                "text": "Expand",
+                "label": "Expand",
+                "y": 369,
+                "h": 28
+              }
+            ]
+          }
+        },
+        {
+          "dir": "ltr",
+          "theme": "light",
+          "width": 390,
+          "scrollWidth": 390,
+          "header": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 64,
+            "visible": true
+          },
+          "sidebar": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "visible": false
+          },
+          "rail": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "visible": false
+          },
+          "main": {
+            "x": 0,
+            "y": 64,
+            "w": 390,
+            "h": 3752,
+            "visible": true
+          },
+          "toc": {
+            "x": 16,
+            "y": 334,
+            "w": 358,
+            "h": 42,
+            "visible": true
+          },
+          "file": "template-page-390-en-light",
+          "preview": {
+            "toolbarHeight": 53,
+            "controls": [
+              {
+                "text": "Preview",
+                "label": null,
+                "y": 413,
+                "h": 28
+              },
+              {
+                "text": "Code",
+                "label": null,
+                "y": 413,
+                "h": 28
+              },
+              {
+                "text": "Components used",
+                "label": null,
+                "y": 413,
+                "h": 28
+              },
+              {
+                "text": "English",
+                "label": null,
+                "y": 413,
+                "h": 28
+              },
+              {
+                "text": "العربية",
+                "label": null,
+                "y": 413,
+                "h": 28
+              },
+              {
+                "text": "",
+                "label": "Light",
+                "y": 414,
+                "h": 26
+              },
+              {
+                "text": "",
+                "label": "Dark",
+                "y": 414,
+                "h": 26
+              },
+              {
+                "text": "Fit",
+                "label": null,
+                "y": 413,
+                "h": 28
+              },
+              {
+                "text": "390px",
+                "label": null,
+                "y": 413,
+                "h": 28
+              },
+              {
+                "text": "",
+                "label": "Expand",
+                "y": 413,
+                "h": 28
+              }
+            ]
+          }
+        },
+        {
+          "dir": "ltr",
+          "theme": "dark",
+          "width": 1440,
+          "scrollWidth": 1440,
+          "header": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 64,
+            "visible": true
+          },
+          "sidebar": {
+            "x": 0,
+            "y": 64,
+            "w": 248,
+            "h": 836,
+            "visible": true
+          },
+          "rail": {
+            "x": 1200,
+            "y": 64,
+            "w": 240,
+            "h": 464,
+            "visible": true
+          },
+          "main": {
+            "x": 248,
+            "y": 64,
+            "w": 952,
+            "h": 2680,
+            "visible": true
+          },
+          "toc": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "visible": false
+          },
+          "file": "template-page-1440-en-dark",
+          "preview": {
+            "nativeWidth": 1280,
+            "renderedWidth": 838,
+            "toolbarHeight": 53,
+            "controls": [
+              {
+                "text": "Preview",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "Code",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "Components used",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "English",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "العربية",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "",
+                "label": "Light",
+                "y": 284,
+                "h": 26
+              },
+              {
+                "text": "",
+                "label": "Dark",
+                "y": 284,
+                "h": 26
+              },
+              {
+                "text": "Fit",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "390px",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "Expand",
+                "label": "Expand",
+                "y": 283,
+                "h": 28
+              }
+            ]
+          }
+        },
+        {
+          "dir": "rtl",
+          "theme": "light",
+          "width": 1440,
+          "scrollWidth": 1440,
+          "header": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 64,
+            "visible": true
+          },
+          "sidebar": {
+            "x": 1192,
+            "y": 64,
+            "w": 248,
+            "h": 836,
+            "visible": true
+          },
+          "rail": {
+            "x": 0,
+            "y": 64,
+            "w": 240,
+            "h": 428,
+            "visible": true
+          },
+          "main": {
+            "x": 240,
+            "y": 64,
+            "w": 952,
+            "h": 2640,
+            "visible": true
+          },
+          "toc": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "visible": false
+          },
+          "file": "template-page-1440-ar-light",
+          "preview": {
+            "nativeWidth": 1280,
+            "renderedWidth": 838,
+            "toolbarHeight": 53,
+            "controls": [
+              {
+                "text": "معاينة",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "الشيفرة",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "المكوّنات المستخدمة",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "English",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "العربية",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "",
+                "label": "فاتح",
+                "y": 284,
+                "h": 26
+              },
+              {
+                "text": "",
+                "label": "داكن",
+                "y": 284,
+                "h": 26
+              },
+              {
+                "text": "ملاءمة",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "٣٩٠ بكسل",
+                "label": null,
+                "y": 283,
+                "h": 28
+              },
+              {
+                "text": "توسيع",
+                "label": "توسيع",
+                "y": 283,
+                "h": 28
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Timeline component articles: three columns and mirrored Arabic layout",
+      "result": "pass",
+      "data": [
+        {
+          "dir": "ltr",
+          "theme": "light",
+          "width": 1440,
+          "scrollWidth": 1440,
+          "header": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 64,
+            "visible": true
+          },
+          "sidebar": {
+            "x": 0,
+            "y": 64,
+            "w": 248,
+            "h": 836,
+            "visible": true
+          },
+          "rail": {
+            "x": 1200,
+            "y": 64,
+            "w": 240,
+            "h": 446,
+            "visible": true
+          },
+          "main": {
+            "x": 248,
+            "y": 64,
+            "w": 952,
+            "h": 2242,
+            "visible": true
+          },
+          "toc": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "visible": false
+          }
+        },
+        {
+          "dir": "rtl",
+          "theme": "light",
+          "width": 1440,
+          "scrollWidth": 1440,
+          "header": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 64,
+            "visible": true
+          },
+          "sidebar": {
+            "x": 1192,
+            "y": 64,
+            "w": 248,
+            "h": 836,
+            "visible": true
+          },
+          "rail": {
+            "x": 0,
+            "y": 64,
+            "w": 240,
+            "h": 446,
+            "visible": true
+          },
+          "main": {
+            "x": 240,
+            "y": 64,
+            "w": 952,
+            "h": 2202,
+            "visible": true
+          },
+          "toc": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "visible": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Components index: sidebar filter and groups; main type switch and fluid card grid",
+      "result": "pass",
+      "data": {
+        "dir": "ltr",
+        "theme": "light",
+        "width": 1440,
+        "scrollWidth": 1440,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 64,
+          "visible": true
+        },
+        "sidebar": {
+          "x": 0,
+          "y": 64,
+          "w": 248,
+          "h": 836,
+          "visible": true
+        },
+        "rail": null,
+        "main": {
+          "x": 248,
+          "y": 64,
+          "w": 1192,
+          "h": 2566,
+          "visible": true
+        },
+        "toc": null
+      }
+    },
+    {
+      "name": "Foundations Colour article: fluid examples, sidebar and article rail",
+      "result": "pass",
+      "data": {
+        "dir": "ltr",
+        "theme": "light",
+        "width": 1440,
+        "scrollWidth": 1440,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 64,
+          "visible": true
+        },
+        "sidebar": {
+          "x": 0,
+          "y": 64,
+          "w": 248,
+          "h": 836,
+          "visible": true
+        },
+        "rail": {
+          "x": 1200,
+          "y": 64,
+          "w": 240,
+          "h": 432,
+          "visible": true
+        },
+        "main": {
+          "x": 248,
+          "y": 64,
+          "w": 952,
+          "h": 2766,
+          "visible": true
+        },
+        "toc": null
+      }
+    },
+    {
+      "name": "Store dashboard comp: compact intro and full-width demo with no documentation sidebar",
+      "result": "pass",
+      "data": {
+        "dir": "ltr",
+        "theme": "light",
+        "width": 1440,
+        "scrollWidth": 1440,
+        "header": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 64,
+          "visible": true
+        },
+        "sidebar": null,
+        "rail": null,
+        "main": null,
+        "toc": null,
+        "demo": {
+          "x": 24,
+          "y": 162,
+          "width": 1392,
+          "height": 880
+        }
+      }
+    },
+    {
+      "name": "Nodes comps: shared header, builder toolbar, light/dark/RTL, phone, and stable edge alignment at changed height",
+      "result": "pass",
+      "data": [
+        {
+          "dir": "ltr",
+          "theme": "light",
+          "width": 1440,
+          "scrollWidth": 1440,
+          "header": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 64,
+            "visible": true
+          },
+          "sidebar": null,
+          "rail": null,
+          "main": null,
+          "toc": null,
+          "file": "nodes-1440-en-light",
+          "height": 900,
+          "alignment": [
+            {
+              "x": 432,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 468,
+              "y": 437,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 654,
+              "y": 478,
+              "distance": 1.5811388300841898
+            },
+            {
+              "x": 696,
+              "y": 387,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 654,
+              "y": 506,
+              "distance": 1.5811388300841898
+            },
+            {
+              "x": 696,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 654,
+              "y": 534,
+              "distance": 1.5811388300841898
+            },
+            {
+              "x": 696,
+              "y": 587,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 892,
+              "y": 387,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 932,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 892,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 932,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 892,
+              "y": 587,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 932,
+              "y": 487,
+              "distance": 0.7071067811865476
+            }
+          ],
+          "palette": {
+            "x": 24,
+            "y": 132,
+            "width": 220,
+            "height": 506
+          },
+          "inspector": {
+            "x": 1104,
+            "y": 132,
+            "width": 312,
+            "height": 748
+          }
+        },
+        {
+          "dir": "ltr",
+          "theme": "light",
+          "width": 1440,
+          "scrollWidth": 1440,
+          "header": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 64,
+            "visible": true
+          },
+          "sidebar": null,
+          "rail": null,
+          "main": null,
+          "toc": null,
+          "file": "nodes-1440-en-light",
+          "height": 1000,
+          "alignment": [
+            {
+              "x": 432,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 468,
+              "y": 437,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 654,
+              "y": 478,
+              "distance": 1.5811388300841898
+            },
+            {
+              "x": 696,
+              "y": 387,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 654,
+              "y": 506,
+              "distance": 1.5811388300841898
+            },
+            {
+              "x": 696,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 654,
+              "y": 534,
+              "distance": 1.5811388300841898
+            },
+            {
+              "x": 696,
+              "y": 587,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 892,
+              "y": 387,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 932,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 892,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 932,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 892,
+              "y": 587,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 932,
+              "y": 487,
+              "distance": 0.7071067811865476
+            }
+          ],
+          "palette": {
+            "x": 24,
+            "y": 132,
+            "width": 220,
+            "height": 506
+          },
+          "inspector": {
+            "x": 1104,
+            "y": 132,
+            "width": 312,
+            "height": 848
+          }
+        },
+        {
+          "dir": "ltr",
+          "theme": "dark",
+          "width": 1440,
+          "scrollWidth": 1440,
+          "header": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 64,
+            "visible": true
+          },
+          "sidebar": null,
+          "rail": null,
+          "main": null,
+          "toc": null,
+          "file": "nodes-1440-en-dark",
+          "height": 900,
+          "alignment": [
+            {
+              "x": 432,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 468,
+              "y": 437,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 654,
+              "y": 478,
+              "distance": 1.5811388300841898
+            },
+            {
+              "x": 696,
+              "y": 387,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 654,
+              "y": 506,
+              "distance": 1.5811388300841898
+            },
+            {
+              "x": 696,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 654,
+              "y": 534,
+              "distance": 1.5811388300841898
+            },
+            {
+              "x": 696,
+              "y": 587,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 892,
+              "y": 387,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 932,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 892,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 932,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 892,
+              "y": 587,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 932,
+              "y": 487,
+              "distance": 0.7071067811865476
+            }
+          ],
+          "palette": {
+            "x": 24,
+            "y": 132,
+            "width": 220,
+            "height": 506
+          },
+          "inspector": {
+            "x": 1104,
+            "y": 132,
+            "width": 312,
+            "height": 748
+          }
+        },
+        {
+          "dir": "rtl",
+          "theme": "light",
+          "width": 1440,
+          "scrollWidth": 1440,
+          "header": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 64,
+            "visible": true
+          },
+          "sidebar": null,
+          "rail": null,
+          "main": null,
+          "toc": null,
+          "file": "nodes-1440-ar-light",
+          "height": 900,
+          "alignment": [
+            {
+              "x": 1008,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 972,
+              "y": 437,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 786,
+              "y": 478,
+              "distance": 1.5811388300841898
+            },
+            {
+              "x": 744,
+              "y": 387,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 786,
+              "y": 506,
+              "distance": 1.5811388300841898
+            },
+            {
+              "x": 744,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 786,
+              "y": 534,
+              "distance": 1.5811388300841898
+            },
+            {
+              "x": 744,
+              "y": 587,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 548,
+              "y": 387,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 508,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 548,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 508,
+              "y": 487,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 548,
+              "y": 587,
+              "distance": 0.7071067811865476
+            },
+            {
+              "x": 508,
+              "y": 487,
+              "distance": 0.7071067811865476
+            }
+          ],
+          "palette": {
+            "x": 1196,
+            "y": 132,
+            "width": 220,
+            "height": 506
+          },
+          "inspector": {
+            "x": 24,
+            "y": 132,
+            "width": 312,
+            "height": 748
+          }
+        },
+        {
+          "dir": "ltr",
+          "theme": "light",
+          "width": 390,
+          "scrollWidth": 390,
+          "header": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 64,
+            "visible": true
+          },
+          "sidebar": null,
+          "rail": null,
+          "main": null,
+          "toc": null,
+          "file": "nodes-390-en-light",
+          "height": 844
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

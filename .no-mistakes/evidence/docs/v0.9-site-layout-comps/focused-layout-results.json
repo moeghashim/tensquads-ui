@@ -1,0 +1,98 @@
+[
+  {
+    "file": "template-page-1440-en-light.html",
+    "width": 1440,
+    "height": 1000,
+    "check": "fit",
+    "oracle": "D50: Fit renders at 1280px",
+    "pass": true,
+    "actual": {
+      "nativeWidth": 1280,
+      "visibleWidth": 838,
+      "hostWidth": 838
+    }
+  },
+  {
+    "file": "template-page-1920-en-light.html",
+    "width": 1920,
+    "height": 1000,
+    "check": "fit",
+    "oracle": "D50: Fit renders at 1280px",
+    "pass": true,
+    "actual": {
+      "nativeWidth": 1280,
+      "visibleWidth": 1280,
+      "hostWidth": 1318
+    }
+  },
+  {
+    "file": "template-page-390-en-light.html",
+    "width": 390,
+    "height": 1000,
+    "check": "toolbar",
+    "oracle": "D50: stage toolbar is one row",
+    "pass": true,
+    "actual": {
+      "controls": [
+        {
+          "name": "Preview",
+          "top": 413,
+          "bottom": 441
+        },
+        {
+          "name": "English",
+          "top": 413,
+          "bottom": 441
+        },
+        {
+          "name": "Fit",
+          "top": 413,
+          "bottom": 441
+        },
+        {
+          "name": "Expand",
+          "top": 413,
+          "bottom": 441
+        }
+      ]
+    }
+  },
+  {
+    "file": "nodes-1440-en-light.html",
+    "width": 1440,
+    "height": 900,
+    "check": "edges",
+    "oracle": "Graph edge starts at the visible output port; reject detached connectors",
+    "pass": true,
+    "actual": {
+      "edgeStart": {
+        "x": 432,
+        "y": 487
+      },
+      "portCenter": {
+        "x": 431.5,
+        "y": 487.5
+      },
+      "distance": 0.7071067811865476
+    }
+  },
+  {
+    "file": "nodes-1440-en-light.html",
+    "width": 1440,
+    "height": 1000,
+    "check": "edges",
+    "oracle": "Graph edge starts at the visible output port; reject detached connectors",
+    "pass": true,
+    "actual": {
+      "edgeStart": {
+        "x": 432,
+        "y": 487
+      },
+      "portCenter": {
+        "x": 431.5,
+        "y": 487.5
+      },
+      "distance": 0.7071067811865476
+    }
+  }
+]
