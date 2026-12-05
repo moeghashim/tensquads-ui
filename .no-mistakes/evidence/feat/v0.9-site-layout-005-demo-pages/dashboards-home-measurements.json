@@ -1,0 +1,178 @@
+[
+  {
+    "route": "/dashboards/home",
+    "locale": "en",
+    "theme": "light",
+    "width": 1440,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 1392
+    }
+  },
+  {
+    "route": "/dashboards/home",
+    "locale": "en",
+    "theme": "light",
+    "width": 1024,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 976
+    }
+  },
+  {
+    "route": "/dashboards/home",
+    "locale": "en",
+    "theme": "light",
+    "width": 1023,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 991
+    }
+  },
+  {
+    "route": "/dashboards/home",
+    "locale": "en",
+    "theme": "light",
+    "width": 390,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 358
+    }
+  },
+  {
+    "route": "/dashboards/home",
+    "locale": "en",
+    "theme": "dark",
+    "width": 1440,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 1392
+    }
+  },
+  {
+    "route": "/dashboards/home",
+    "locale": "en",
+    "theme": "dark",
+    "width": 1024,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 976
+    }
+  },
+  {
+    "route": "/dashboards/home",
+    "locale": "en",
+    "theme": "dark",
+    "width": 1023,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 991
+    }
+  },
+  {
+    "route": "/dashboards/home",
+    "locale": "en",
+    "theme": "dark",
+    "width": 390,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 358
+    }
+  },
+  {
+    "route": "/dashboards/home",
+    "locale": "ar",
+    "theme": "light",
+    "width": 1440,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 1392
+    }
+  },
+  {
+    "route": "/dashboards/home",
+    "locale": "ar",
+    "theme": "light",
+    "width": 1024,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 976
+    }
+  },
+  {
+    "route": "/dashboards/home",
+    "locale": "ar",
+    "theme": "light",
+    "width": 1023,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 991
+    }
+  },
+  {
+    "route": "/dashboards/home",
+    "locale": "ar",
+    "theme": "light",
+    "width": 390,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 358
+    }
+  },
+  {
+    "route": "/dashboards/home",
+    "locale": "ar",
+    "theme": "dark",
+    "width": 1440,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 1392
+    }
+  },
+  {
+    "route": "/dashboards/home",
+    "locale": "ar",
+    "theme": "dark",
+    "width": 1024,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 976
+    }
+  },
+  {
+    "route": "/dashboards/home",
+    "locale": "ar",
+    "theme": "dark",
+    "width": 1023,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 991
+    }
+  },
+  {
+    "route": "/dashboards/home",
+    "locale": "ar",
+    "theme": "dark",
+    "width": 390,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 358
+    }
+  }
+]

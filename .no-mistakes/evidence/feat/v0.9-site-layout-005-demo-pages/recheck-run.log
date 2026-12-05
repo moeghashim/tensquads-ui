@@ -1,0 +1,19 @@
+[WebServer] (node:97078) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 4 tests using 2 workers
+
+(node:97113) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:97114) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/4] e2e/local-full-width.spec.ts:8:2 › D50 live responsive and locale-theme evidence /dashboards/admin
+[2/4] e2e/local-full-width.spec.ts:8:2 › D50 live responsive and locale-theme evidence /dashboards/home
+[3/4] e2e/preview.spec.ts:209:1 › stream code syntax tokens meet color-contrast on every current line in light and dark
+[4/4] e2e/preview.spec.ts:236:1 › home browse group CTA selects that group in the catalog
+  4 passed (20.1s)

@@ -1,0 +1,178 @@
+[
+  {
+    "route": "/chat",
+    "locale": "en",
+    "theme": "light",
+    "width": 1440,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 1392
+    }
+  },
+  {
+    "route": "/chat",
+    "locale": "en",
+    "theme": "light",
+    "width": 1024,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 976
+    }
+  },
+  {
+    "route": "/chat",
+    "locale": "en",
+    "theme": "light",
+    "width": 1023,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 991
+    }
+  },
+  {
+    "route": "/chat",
+    "locale": "en",
+    "theme": "light",
+    "width": 390,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 358
+    }
+  },
+  {
+    "route": "/chat",
+    "locale": "en",
+    "theme": "dark",
+    "width": 1440,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 1392
+    }
+  },
+  {
+    "route": "/chat",
+    "locale": "en",
+    "theme": "dark",
+    "width": 1024,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 976
+    }
+  },
+  {
+    "route": "/chat",
+    "locale": "en",
+    "theme": "dark",
+    "width": 1023,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 991
+    }
+  },
+  {
+    "route": "/chat",
+    "locale": "en",
+    "theme": "dark",
+    "width": 390,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 358
+    }
+  },
+  {
+    "route": "/chat",
+    "locale": "ar",
+    "theme": "light",
+    "width": 1440,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 1392
+    }
+  },
+  {
+    "route": "/chat",
+    "locale": "ar",
+    "theme": "light",
+    "width": 1024,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 976
+    }
+  },
+  {
+    "route": "/chat",
+    "locale": "ar",
+    "theme": "light",
+    "width": 1023,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 991
+    }
+  },
+  {
+    "route": "/chat",
+    "locale": "ar",
+    "theme": "light",
+    "width": 390,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 358
+    }
+  },
+  {
+    "route": "/chat",
+    "locale": "ar",
+    "theme": "dark",
+    "width": 1440,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 1392
+    }
+  },
+  {
+    "route": "/chat",
+    "locale": "ar",
+    "theme": "dark",
+    "width": 1024,
+    "gutter": 24,
+    "section": {
+      "x": 24,
+      "width": 976
+    }
+  },
+  {
+    "route": "/chat",
+    "locale": "ar",
+    "theme": "dark",
+    "width": 1023,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 991
+    }
+  },
+  {
+    "route": "/chat",
+    "locale": "ar",
+    "theme": "dark",
+    "width": 390,
+    "gutter": 16,
+    "section": {
+      "x": 16,
+      "width": 358
+    }
+  }
+]

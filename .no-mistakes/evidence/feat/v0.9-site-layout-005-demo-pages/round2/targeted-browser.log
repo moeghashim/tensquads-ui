@@ -1,0 +1,1296 @@
+[WebServer] (node:7416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:7437) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:7461) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+[WebServer] (node:7593) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 30 tests using 2 workers
+
+(node:7639) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:7638) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/30] e2e/chat-demo.spec.ts:74:1 › chat replay stays in its reserved panel and typed messages get the local scripted reply
+[2/30] e2e/chat-demo.spec.ts:20:1 › chat demo submits inline form and uses its values
+[3/30] e2e/chat-demo.spec.ts:87:1 › chat reduced motion presents the completed fixture
+[4/30] e2e/chat-demo.spec.ts:94:2 › chat approval preserves literal store name $$ Deals
+[5/30] e2e/chat-demo.spec.ts:94:2 › chat approval preserves literal store name A **B**
+[6/30] e2e/chat-demo.spec.ts:94:2 › chat approval preserves literal store name {frequency} {email}
+[7/30] e2e/chat-demo.spec.ts:94:2 › chat approval preserves literal store name [shop](https://example.com) `sale` \ end
+[8/30] e2e/chat-demo.spec.ts:106:1 › chat approval with an empty store name shows no markdown markers
+[9/30] e2e/chat-demo.spec.ts:117:1 › repeated opening requests keep one scripted opening
+[10/30] e2e/chat-demo.spec.ts:139:1 › chat guide and pins link bidirectionally on hover, focus, and keyboard
+[11/30] e2e/chat-demo.spec.ts:174:1 › chat 1440x900 layout shows hero controls, reply, plan, approval actions, and pinned composer above the fold
+[12/30] e2e/chat-demo.spec.ts:208:1 › chat Arabic uses Arabic-Indic numerals on pins and hero controls switch locale and theme
+[13/30] e2e/chat-demo.spec.ts:224:1 › chat 390px view shows chip row guide, keeps pins visible, and has no horizontal overflow
+[14/30] e2e/chat-demo.spec.ts:249:1 › chat latest interaction selects the part with hover and focus fallbacks
+[15/30] e2e/chat-demo.spec.ts:303:1 › chat mobile chips synchronize hover, focus, and click locks
+[16/30] e2e/chat-demo.spec.ts:388:1 › chat suggestions fill the composer and Send back locks the plan
+[17/30] e2e/chat-demo.spec.ts:450:1 › active annotation numbers keep WCAG AA contrast in light
+[18/30] e2e/dashboard-demos.spec.ts:4:1 › admin dashboard filters companies and selects image details
+[19/30] e2e/dashboard-demos.spec.ts:44:1 › admin image records and reference totals agree in en
+[20/30] e2e/dashboard-demos.spec.ts:93:1 › store approvals send a command and launcher preserves URL state
+[21/30] e2e/dashboard-demos.spec.ts:112:2 › dashboard home layout across responsive widths
+[22/30] e2e/dashboard-demos.spec.ts:112:2 › dashboard companies layout across responsive widths
+[23/30] e2e/dashboard-demos.spec.ts:112:2 › dashboard images layout across responsive widths
+[24/30] e2e/dashboard-demos.spec.ts:180:1 › approval decisions survive language changes while pending content is translated
+[25/30] e2e/dashboard-demos.spec.ts:202:1 › Arabic dashboard metrics, counts and chart labels use Arabic-Indic digits
+[26/30] e2e/page-width.spec.ts:14:2 › component docs use the shared inline edges in ltr
+[27/30] e2e/page-width.spec.ts:14:2 › foundations and references use the shared inline edges in ltr
+[28/30] e2e/page-width.spec.ts:14:2 › top-level pages and demos use the shared inline edges in ltr
+[29/30] e2e/page-width.spec.ts:58:1 › header is 64px full width at every width and Menu opens site navigation below 1024px
+[30/30] e2e/page-width.spec.ts:85:1 › dashboards, chat and home span the full-width gutters without a site sidebar
+  3 skipped
+  27 passed (41.8s)
+{
+  "config": {
+    "argv": [
+      "~/.local/share/mise/installs/node/26.13.1/bin/node",
+      "{run-worktree}/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/page-width.spec.ts",
+      "e2e/dashboard-demos.spec.ts",
+      "e2e/chat-demo.spec.ts",
+      "e2e/locale-theme-smoke-*.spec.ts",
+      "--workers=2",
+      "--reporter=line,json",
+      "--output=~/.no-mistakes/evidence/01M92ZGJVCSTM3NZ62HRKGM93M/round2/browser-results"
+    ],
+    "configFile": "{run-worktree}/playwright.config.ts",
+    "rootDir": "{run-worktree}/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "~/.no-mistakes/evidence/01M92ZGJVCSTM3NZ62HRKGM93M/round2/browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "",
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "~/.no-mistakes/evidence/01M92ZGJVCSTM3NZ62HRKGM93M/round2/browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "snapshotDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5197",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "locale": "en-US",
+          "colorScheme": "light",
+          "launchOptions": {
+            "args": [
+              "--disable-lcd-text",
+              "--font-render-hinting=none"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 2,
+    "webServer": {
+      "command": "pnpm run build:preview && pnpm --filter @tensquads/preview run preview",
+      "url": "http://127.0.0.1:5197",
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "chat-demo.spec.ts",
+      "file": "chat-demo.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "chat demo submits inline form and uses its values",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3810,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:50:52.454Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-a0b1fb56b4ff71f5ad46",
+          "file": "chat-demo.spec.ts",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "chat replay stays in its reserved panel and typed messages get the local scripted reply",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1901,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:50:52.444Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-3b524660843ba9adb8eb",
+          "file": "chat-demo.spec.ts",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "chat reduced motion presents the completed fixture",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 183,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:50:54.453Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-a2a8e0565763ea053e5c",
+          "file": "chat-demo.spec.ts",
+          "line": 87,
+          "column": 1
+        },
+        {
+          "title": "chat approval preserves literal store name $$ Deals",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2452,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:50:54.641Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-b245a5ad83a07c48fc67",
+          "file": "chat-demo.spec.ts",
+          "line": 94,
+          "column": 2
+        },
+        {
+          "title": "chat approval preserves literal store name A **B**",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2411,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:50:56.370Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-e2dcd430c502370dd21c",
+          "file": "chat-demo.spec.ts",
+          "line": 94,
+          "column": 2
+        },
+        {
+          "title": "chat approval preserves literal store name {frequency} {email}",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2381,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:50:57.098Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-58a1abac3c9202d1cd06",
+          "file": "chat-demo.spec.ts",
+          "line": 94,
+          "column": 2
+        },
+        {
+          "title": "chat approval preserves literal store name [shop](https://example.com) `sale` \\ end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2454,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:50:58.790Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-192367bb0fd5af3ac91f",
+          "file": "chat-demo.spec.ts",
+          "line": 94,
+          "column": 2
+        },
+        {
+          "title": "chat approval with an empty store name shows no markdown markers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2489,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:50:59.484Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-68c1b4f2d5a077acf336",
+          "file": "chat-demo.spec.ts",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "repeated opening requests keep one scripted opening",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3576,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:01.250Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-e96d0898c0752b23872c",
+          "file": "chat-demo.spec.ts",
+          "line": 117,
+          "column": 1
+        },
+        {
+          "title": "chat guide and pins link bidirectionally on hover, focus, and keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2248,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:01.978Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-2f76ba7fe660c5de2ed3",
+          "file": "chat-demo.spec.ts",
+          "line": 139,
+          "column": 1
+        },
+        {
+          "title": "chat 1440x900 layout shows hero controls, reply, plan, approval actions, and pinned composer above the fold",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1501,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:04.231Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-55c11ba0ee8b07215f09",
+          "file": "chat-demo.spec.ts",
+          "line": 174,
+          "column": 1
+        },
+        {
+          "title": "chat Arabic uses Arabic-Indic numerals on pins and hero controls switch locale and theme",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1896,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:04.832Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-66dfa4e5ef2612f2d859",
+          "file": "chat-demo.spec.ts",
+          "line": 208,
+          "column": 1
+        },
+        {
+          "title": "chat 390px view shows chip row guide, keeps pins visible, and has no horizontal overflow",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2817,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:05.737Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-3e242639dbf059e6332b",
+          "file": "chat-demo.spec.ts",
+          "line": 224,
+          "column": 1
+        },
+        {
+          "title": "chat latest interaction selects the part with hover and focus fallbacks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4415,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:06.736Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-5819b74dccd2dd0c5e9b",
+          "file": "chat-demo.spec.ts",
+          "line": 249,
+          "column": 1
+        },
+        {
+          "title": "chat mobile chips synchronize hover, focus, and click locks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 14756,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:08.560Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-31abd3231259a95cd2b7",
+          "file": "chat-demo.spec.ts",
+          "line": 303,
+          "column": 1
+        },
+        {
+          "title": "chat suggestions fill the composer and Send back locks the plan",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2768,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:11.157Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-09350bf3c0285ac0230f",
+          "file": "chat-demo.spec.ts",
+          "line": 388,
+          "column": 1
+        },
+        {
+          "title": "active annotation numbers keep WCAG AA contrast in light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 647,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:13.931Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcb9a0dfc8175ef9ba86-ec27cef7633dad07aaee",
+          "file": "chat-demo.spec.ts",
+          "line": 450,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "dashboard-demos.spec.ts",
+      "file": "dashboard-demos.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "admin dashboard filters companies and selects image details",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1951,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:14.591Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2aaed08445ae53a46d04-6e15ee756d777a50d4ad",
+          "file": "dashboard-demos.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "admin image records and reference totals agree in en",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1540,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:16.545Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2aaed08445ae53a46d04-c2e60b7d6170f866986b",
+          "file": "dashboard-demos.spec.ts",
+          "line": 44,
+          "column": 1
+        },
+        {
+          "title": "store approvals send a command and launcher preserves URL state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2197,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:18.089Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2aaed08445ae53a46d04-cbe8568d687036122480",
+          "file": "dashboard-demos.spec.ts",
+          "line": 93,
+          "column": 1
+        },
+        {
+          "title": "dashboard home layout across responsive widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 641,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:20.293Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2aaed08445ae53a46d04-0eaf205cdd0bdb6b6f4d",
+          "file": "dashboard-demos.spec.ts",
+          "line": 112,
+          "column": 2
+        },
+        {
+          "title": "dashboard companies layout across responsive widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 493,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:20.937Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2aaed08445ae53a46d04-97f31b3ede0f5980227a",
+          "file": "dashboard-demos.spec.ts",
+          "line": 112,
+          "column": 2
+        },
+        {
+          "title": "dashboard images layout across responsive widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2787,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:21.433Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2aaed08445ae53a46d04-0c8790cf6f815eff0552",
+          "file": "dashboard-demos.spec.ts",
+          "line": 112,
+          "column": 2
+        },
+        {
+          "title": "approval decisions survive language changes while pending content is translated",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 766,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:23.324Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2aaed08445ae53a46d04-706127bd35722c74ab52",
+          "file": "dashboard-demos.spec.ts",
+          "line": 180,
+          "column": 1
+        },
+        {
+          "title": "Arabic dashboard metrics, counts and chart labels use Arabic-Indic digits",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 742,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:24.094Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2aaed08445ae53a46d04-5f696378441fb85e00ed",
+          "file": "dashboard-demos.spec.ts",
+          "line": 202,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "page-width.spec.ts",
+      "file": "page-width.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "component docs use the shared inline edges in ltr",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "No component docs routes in E2E_ROUTES",
+                  "location": {
+                    "file": "{run-worktree}/e2e/page-width.spec.ts",
+                    "line": 23,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 40,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:24.234Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "No component docs routes in E2E_ROUTES",
+                      "location": {
+                        "file": "{run-worktree}/e2e/page-width.spec.ts",
+                        "line": 23,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1031c0a7c7d2f3940717-97e56c9da037ff2915e1",
+          "file": "page-width.spec.ts",
+          "line": 14,
+          "column": 2
+        },
+        {
+          "title": "foundations and references use the shared inline edges in ltr",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "No foundations and references routes in E2E_ROUTES",
+                  "location": {
+                    "file": "{run-worktree}/e2e/page-width.spec.ts",
+                    "line": 23,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 39,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:24.277Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "No foundations and references routes in E2E_ROUTES",
+                      "location": {
+                        "file": "{run-worktree}/e2e/page-width.spec.ts",
+                        "line": 23,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1031c0a7c7d2f3940717-105a00b9c43b7a54778e",
+          "file": "page-width.spec.ts",
+          "line": 14,
+          "column": 2
+        },
+        {
+          "title": "top-level pages and demos use the shared inline edges in ltr",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1560,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:24.322Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1031c0a7c7d2f3940717-899f0fe7398e25819dbf",
+          "file": "page-width.spec.ts",
+          "line": 14,
+          "column": 2
+        },
+        {
+          "title": "header is 64px full width at every width and Menu opens site navigation below 1024px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "No /templates route in E2E_ROUTES",
+                  "location": {
+                    "file": "{run-worktree}/e2e/page-width.spec.ts",
+                    "line": 59,
+                    "column": 7
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 30,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:24.842Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "No /templates route in E2E_ROUTES",
+                      "location": {
+                        "file": "{run-worktree}/e2e/page-width.spec.ts",
+                        "line": 59,
+                        "column": 7
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1031c0a7c7d2f3940717-8a7030763e1fa2c1c8dd",
+          "file": "page-width.spec.ts",
+          "line": 58,
+          "column": 1
+        },
+        {
+          "title": "dashboards, chat and home span the full-width gutters without a site sidebar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 823,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T11:51:24.876Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1031c0a7c7d2f3940717-2a13c792e36638bb832b",
+          "file": "page-width.spec.ts",
+          "line": 85,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T11:50:44.115Z",
+    "duration": 41813.173,
+    "expected": 27,
+    "skipped": 3,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

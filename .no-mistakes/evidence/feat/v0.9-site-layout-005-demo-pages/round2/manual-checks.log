@@ -1,0 +1,15 @@
+{"action":"keyboard Enter on dashboard intro link","source":"/dashboards/home","href":"/dashboards/admin?locale=ar&dir=rtl&theme=dark","destination":"http://127.0.0.1:5199/dashboards/admin?locale=ar&dir=rtl&theme=dark","locale":"ar","theme":"dark","result":"pass"}
+{"action":"keyboard Enter on dashboard intro link","source":"/dashboards/home","href":"/templates/dashboard?locale=ar&dir=rtl&theme=dark","destination":"http://127.0.0.1:5199/templates/dashboard?locale=ar&dir=rtl&theme=dark","locale":"ar","theme":"dark","result":"pass"}
+{"action":"keyboard Enter on dashboard intro link","source":"/dashboards/home","href":"/chat?locale=ar&dir=rtl&theme=dark","destination":"http://127.0.0.1:5199/chat?locale=ar&dir=rtl&theme=dark","locale":"ar","theme":"dark","result":"pass"}
+{"action":"keyboard Enter on dashboard intro link","source":"/dashboards/admin","href":"/dashboards/home?locale=ar&dir=rtl&theme=dark","destination":"http://127.0.0.1:5199/dashboards/home?locale=ar&dir=rtl&theme=dark","locale":"ar","theme":"dark","result":"pass"}
+{"action":"keyboard Enter on dashboard intro link","source":"/dashboards/admin","href":"/templates/dashboard?locale=ar&dir=rtl&theme=dark","destination":"http://127.0.0.1:5199/templates/dashboard?locale=ar&dir=rtl&theme=dark","locale":"ar","theme":"dark","result":"pass"}
+{"action":"keyboard Enter on dashboard intro link","source":"/dashboards/admin","href":"/chat?locale=ar&dir=rtl&theme=dark","destination":"http://127.0.0.1:5199/chat?locale=ar&dir=rtl&theme=dark","locale":"ar","theme":"dark","result":"pass"}
+{"route":"/","locale":"en","theme":"light","width":1440,"contentBounds":{"x":24,"y":535.1875,"width":1392,"height":584},"gutter":24,"result":"pass"}
+{"route":"/","locale":"ar","theme":"dark","width":390,"contentBounds":{"x":16,"y":450.9375,"width":358,"height":1920},"gutter":16,"result":"pass"}
+{"route":"/dashboards/home","locale":"en","theme":"light","width":1440,"contentBounds":{"x":24,"y":162,"width":1392,"height":1284},"gutter":24,"result":"pass"}
+{"route":"/dashboards/home","locale":"ar","theme":"dark","width":390,"contentBounds":{"x":16,"y":218,"width":358,"height":2216},"gutter":16,"result":"pass"}
+{"route":"/dashboards/admin","locale":"en","theme":"light","width":1440,"contentBounds":{"x":24,"y":162,"width":1392,"height":1414},"gutter":24,"result":"pass"}
+{"route":"/dashboards/admin","locale":"ar","theme":"dark","width":390,"contentBounds":{"x":16,"y":218,"width":358,"height":2202},"gutter":16,"result":"pass"}
+{"route":"/chat","locale":"en","theme":"light","width":1440,"contentBounds":{"x":24,"y":80,"width":1392,"height":131},"gutter":24,"result":"pass"}
+{"route":"/chat","locale":"ar","theme":"dark","width":390,"contentBounds":{"x":16,"y":76,"width":358,"height":169},"gutter":16,"result":"pass"}
+Home phone menu: Enter opens navigation, Escape closes it and restores focus: pass

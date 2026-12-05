@@ -1,0 +1,65 @@
+{
+  "stats": {
+    "startTime": "2026-12-05T11:32:09.910Z",
+    "duration": 397031.147,
+    "expected": 544,
+    "skipped": 0,
+    "unexpected": 7,
+    "flaky": 0
+  },
+  "failures": [
+    {
+      "file": "canvas-flow.spec.ts",
+      "title": "Phone commands reveal added and offscreen steps at 390px",
+      "errors": [
+        "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+        "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByRole('option', { name: 'Agent', exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <div role=\"option\" data-has-icon=\"\" data-highlighted=\"\" aria-selected=\"true\" data-slot=\"command-item\" id=\"ui-sdk-_r_qu_-option-add-agent\">\u2026</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\n\n  230 | \tconst addAgent = async () => {\n  231 | \t\tawait openSearch();\n> 232 | \t\tawait dialog.getByRole(\"option\", { name: \"Agent\", exact: true }).first().click();\n      | \t\t                                                                         ^\n  233 | \t\tawait expect(dialog).toBeHidden();\n  234 | \t};\n  235 | \tfor (let index = 0; index < 12; index++) await addAgent();\n    at addAgent ({run-worktree}/e2e/canvas-flow.spec.ts:232:76)\n    at {run-worktree}/e2e/canvas-flow.spec.ts:235:43"
+      ]
+    },
+    {
+      "file": "chat-arrow.spec.ts",
+      "title": "Send arrow points up in both LTR and RTL directions",
+      "errors": [
+        "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+        "Error: locator.press: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Message' })\u001b[22m\n\u001b[2m    - locator resolved to <textarea data-filled=\"\" aria-label=\"Message\" data-slot=\"textarea\" class=\"ts-chat__textarea\" placeholder=\"Write a message\">First line</textarea>\u001b[22m\n\u001b[2m  - elementHandle.press(\"Shift+Enter\")\u001b[22m\n\n\n  31 | \t\t\tawait input.fill(\"First line\");\n  32 | \t\t\tawait input.press(\"End\");\n> 33 | \t\t\tawait input.press(\"Shift+Enter\");\n     | \t\t\t            ^\n  34 | \t\t\tawait expect(input).toHaveValue(\"First line\\n\");\n  35 | \t\t\tawait input.press(\"Enter\");\n  36 | \t\t\tawait expect(input).toHaveValue(\"\");\n    at {run-worktree}/e2e/chat-arrow.spec.ts:33:16"
+      ]
+    },
+    {
+      "file": "chat-composer.spec.ts",
+      "title": "Stop preserves the draft when busy clears: Space",
+      "errors": [
+        "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+        "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Send' })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" aria-label=\"Send\" data-slot=\"button\" class=\"ts-button ts-motion-press ts-button--solid ts-button--md ts-button--pill ts-button--icon-only ts-chat__send\">\u2026</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\n\n  39 | \t\tawait expect(input).toHaveValue(draft);\n  40 | \t\tawait expect(page.getByRole(\"status\", { name: \"Sent messages\" })).toHaveText(\"[]\");\n> 41 | \t\tawait send.click();\n     | \t\t           ^\n  42 | \t\tawait expect(page.getByRole(\"status\", { name: \"Sent messages\" })).toHaveText(JSON.stringify([draft]));\n  43 | \t\tawait expect(input).toHaveValue(\"\");\n  44 | \t});\n    at {run-worktree}/e2e/chat-composer.spec.ts:41:14"
+      ]
+    },
+    {
+      "file": "chat-demo.spec.ts",
+      "title": "chat demo submits inline form and uses its values",
+      "errors": [
+        "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('html')\nExpected: \u001b[32m\"light\"\u001b[39m\nError: Test timeout of 30000ms exceeded.\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('html') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('html')\u001b[22m\n\u001b[2m  - Test timeout of 30000ms exceeded.\u001b[22m\n\n\n   at helpers/preview.ts:105\n\n  103 | \tawait expect(page.locator(\"html\")).toHaveAttribute(\"lang\", state.locale);\n  104 | \tawait expect(page.locator(\"html\")).toHaveAttribute(\"dir\", state.direction);\n> 105 | \tawait expect(page.locator(\"html\")).toHaveAttribute(\"data-theme\", state.theme);\n      | \t                                   ^\n  106 | \tawait expect(page.locator(\"html\")).toHaveAttribute(\"data-hydrated\", \"true\");\n  107 | }\n  108 |\n    at openPreview ({run-worktree}/e2e/helpers/preview.ts:105:37)\n    at {run-worktree}/e2e/chat-demo.spec.ts:22:2"
+      ]
+    },
+    {
+      "file": "page-width.spec.ts",
+      "title": "component docs use the shared inline edges in ltr",
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('html')\nExpected: \u001b[32m\"true\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('html') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('html')\u001b[22m\n\u001b[2m    - locator resolved to <html lang=\"en\" dir=\"ltr\" data-theme=\"light\">\u2026</html>\u001b[22m\n\u001b[2m    - unexpected value \"null\"\u001b[22m\n\n\n   at helpers/preview.ts:106\n\n  104 | \tawait expect(page.locator(\"html\")).toHaveAttribute(\"dir\", state.direction);\n  105 | \tawait expect(page.locator(\"html\")).toHaveAttribute(\"data-theme\", state.theme);\n> 106 | \tawait expect(page.locator(\"html\")).toHaveAttribute(\"data-hydrated\", \"true\");\n      | \t                                   ^\n  107 | }\n  108 |\n  109 | export async function capturePreviewScreenshots(\n    at openPreview ({run-worktree}/e2e/helpers/preview.ts:106:37)\n    at {run-worktree}/e2e/page-width.spec.ts:43:4"
+      ]
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "stream code syntax tokens meet color-contrast on every current line in light and dark",
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.stream-reveal[data-shown=\"false\"]')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m8\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('.stream-reveal[data-shown=\"false\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.stream-reveal[data-shown=\"false\"]')\u001b[22m\n\u001b[2m    3 \u00d7 locator resolved to 14 elements\u001b[22m\n\u001b[2m      - unexpected value \"14\"\u001b[22m\n\u001b[2m    - locator resolved to 8 elements\u001b[22m\n\u001b[2m    - unexpected value \"8\"\u001b[22m\n\n\n   at helpers/preview.ts:149\n\n  147 |\n  148 | export async function waitForAnimationsToSettle(page: Page) {\n> 149 | \tawait expect(page.locator('.stream-reveal[data-shown=\"false\"]')).toHaveCount(0);\n      | \t                                                                 ^\n  150 | \tawait Promise.all(\n  151 | \t\tpage.frames().map((frame) =>\n  152 | \t\t\tframe.evaluate(async () => {\n    at waitForAnimationsToSettle ({run-worktree}/e2e/helpers/preview.ts:149:67)\n    at {run-worktree}/e2e/preview.spec.ts:220:9"
+      ]
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "home browse group CTA selects that group in the catalog",
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('tablist', { name: 'Categories' }).getByRole('tab').first()\nExpected: \u001b[32m\"true\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('tablist', { name: 'Categories' }).getByRole('tab').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('tablist', { name: 'Categories' }).getByRole('tab').first()\u001b[22m\n\n\n  249 | \tawait expect(page).toHaveURL(/\\/components\\?/);\n  250 | \tawait expect(page).not.toHaveURL(/group=/);\n> 251 | \tawait expect(tablist.getByRole(\"tab\").nth(0)).toHaveAttribute(\"aria-selected\", \"true\");\n      | \t                                              ^\n  252 | \tawait expect(page.locator(\".component-card\")).toHaveCount(totalComponents);\n  253 |\n  254 | \tawait page.goto(\"/components?locale=en&dir=ltr&theme=light&group=unknown\");\n    at {run-worktree}/e2e/preview.spec.ts:251:48"
+      ]
+    }
+  ]
+}

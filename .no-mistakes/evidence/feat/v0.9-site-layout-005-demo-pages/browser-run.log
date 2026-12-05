@@ -1,0 +1,107 @@
+[WebServer] (node:96261) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 29 tests using 2 workers
+
+(node:96303) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:96304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/29] e2e/chat-demo.spec.ts:74:1 › chat replay stays in its reserved panel and typed messages get the local scripted reply
+[2/29] e2e/chat-demo.spec.ts:20:1 › chat demo submits inline form and uses its values
+[3/29] e2e/chat-demo.spec.ts:87:1 › chat reduced motion presents the completed fixture
+[4/29] e2e/chat-demo.spec.ts:94:2 › chat approval preserves literal store name $$ Deals
+[5/29] e2e/chat-demo.spec.ts:94:2 › chat approval preserves literal store name A **B**
+[6/29] e2e/chat-demo.spec.ts:94:2 › chat approval preserves literal store name {frequency} {email}
+[7/29] e2e/chat-demo.spec.ts:94:2 › chat approval preserves literal store name [shop](https://example.com) `sale` \ end
+[8/29] e2e/chat-demo.spec.ts:106:1 › chat approval with an empty store name shows no markdown markers
+[9/29] e2e/chat-demo.spec.ts:139:1 › chat guide and pins link bidirectionally on hover, focus, and keyboard
+[10/29] e2e/chat-demo.spec.ts:174:1 › chat 1440x900 layout shows hero controls, reply, plan, approval actions, and pinned composer above the fold
+[11/29] e2e/chat-demo.spec.ts:208:1 › chat Arabic uses Arabic-Indic numerals on pins and hero controls switch locale and theme
+[12/29] e2e/chat-demo.spec.ts:224:1 › chat 390px view shows chip row guide, keeps pins visible, and has no horizontal overflow
+[13/29] e2e/chat-demo.spec.ts:249:1 › chat latest interaction selects the part with hover and focus fallbacks
+[14/29] e2e/chat-demo.spec.ts:303:1 › chat mobile chips synchronize hover, focus, and click locks
+[15/29] e2e/chat-demo.spec.ts:388:1 › chat suggestions fill the composer and Send back locks the plan
+[16/29] e2e/dashboard-demos.spec.ts:4:1 › admin dashboard filters companies and selects image details
+[17/29] e2e/dashboard-demos.spec.ts:93:1 › store approvals send a command and launcher preserves URL state
+[18/29] e2e/dashboard-demos.spec.ts:112:2 › dashboard home layout across responsive widths
+[19/29] e2e/dashboard-demos.spec.ts:112:2 › dashboard companies layout across responsive widths
+[20/29] e2e/dashboard-demos.spec.ts:112:2 › dashboard images layout across responsive widths
+[21/29] e2e/local-full-width.spec.ts:8:2 › D50 live responsive and locale-theme evidence /
+[22/29] e2e/local-full-width.spec.ts:8:2 › D50 live responsive and locale-theme evidence /dashboards/home
+[23/29] e2e/local-full-width.spec.ts:8:2 › D50 live responsive and locale-theme evidence /dashboards/admin
+  1) e2e/local-full-width.spec.ts:8:2 › D50 live responsive and locale-theme evidence /dashboards/home 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.dashboard-window [data-slot="sidebar"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.dashboard-window [data-slot="sidebar"]') with timeout 5000ms
+      - waiting for locator('.dashboard-window [data-slot="sidebar"]')
+
+
+      33 |     if (route.startsWith('/dashboards')) {
+      34 |      await expect(page.locator('.sl-demo-intro__actions a')).toHaveCount(3);
+    > 35 |      if (width===1440) await expect(page.locator('.dashboard-window nav.ts-sidebar')).toBeVisible();
+         |                                                                                              ^
+      36 |     }
+      37 |     measurements.push({route,locale,theme,width,gutter,section:{x:box.x,width:box.width}});
+      38 |     if (width===1440 || width===390) {
+        at {run-worktree}/e2e/local-full-width.spec.ts:35:94
+
+    Error Context: ../../../evidence/01M92ZGJVCSTM3NZ62HRKGM93M/test-output/local-full-width-D50-live--f0ae1-me-evidence-dashboards-home/error-context.md
+
+
+(node:96547) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[24/29] e2e/local-full-width.spec.ts:8:2 › D50 live responsive and locale-theme evidence /chat
+  2) e2e/local-full-width.spec.ts:8:2 › D50 live responsive and locale-theme evidence /dashboards/admin 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.dashboard-window [data-slot="sidebar"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.dashboard-window [data-slot="sidebar"]') with timeout 5000ms
+      - waiting for locator('.dashboard-window [data-slot="sidebar"]')
+
+
+      33 |     if (route.startsWith('/dashboards')) {
+      34 |      await expect(page.locator('.sl-demo-intro__actions a')).toHaveCount(3);
+    > 35 |      if (width===1440) await expect(page.locator('.dashboard-window nav.ts-sidebar')).toBeVisible();
+         |                                                                                              ^
+      36 |     }
+      37 |     measurements.push({route,locale,theme,width,gutter,section:{x:box.x,width:box.width}});
+      38 |     if (width===1440 || width===390) {
+        at {run-worktree}/e2e/local-full-width.spec.ts:35:94
+
+    Error Context: ../../../evidence/01M92ZGJVCSTM3NZ62HRKGM93M/test-output/local-full-width-D50-live--569f5-e-evidence-dashboards-admin/error-context.md
+
+
+(node:96588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[25/29] e2e/local-full-width.spec.ts:48:1 › dashboard intro links work by keyboard and retain Arabic dark URL state
+[26/29] e2e/page-width.spec.ts:14:2 › top-level pages and demos use the shared inline edges in ltr
+[27/29] e2e/page-width.spec.ts:85:1 › dashboards, chat and home span the full-width gutters without a site sidebar
+[28/29] e2e/preview.spec.ts:67:1 › home renders hero, wall, stats, browse tabs, and stream demo
+[29/29] e2e/preview.spec.ts:181:1 › homepage aligns the install bar and stream panes and switches browse groups
+  2 failed
+    e2e/local-full-width.spec.ts:8:2 › D50 live responsive and locale-theme evidence /dashboards/home 
+    e2e/local-full-width.spec.ts:8:2 › D50 live responsive and locale-theme evidence /dashboards/admin 
+  27 passed (59.6s)

@@ -1,0 +1,644 @@
+{
+  "hash": "488df1d3",
+  "configHash": "2017e996",
+  "lockfileHash": "3b57239d",
+  "browserHash": "e9f1c9be",
+  "optimized": {
+    "@openuidev/react-lang": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@openuidev+react-lang@1.1.1_react-dom@19.2.3_react@19.2.3__react@19.2.3_zod@4.6.7/node_modules/@openuidev/react-lang/dist/index.mjs",
+      "file": "@openuidev_react-lang.js",
+      "fileHash": "4e47ebc4",
+      "needsInterop": false
+    },
+    "@ui-sdk/core": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+core@0.1.0-beta.17/node_modules/@ui-sdk/core/dist/index.js",
+      "file": "@ui-sdk_core.js",
+      "fileHash": "55fe5ea5",
+      "needsInterop": false
+    },
+    "@ui-sdk/core/date": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+core@0.1.0-beta.17/node_modules/@ui-sdk/core/dist/foundation/date/date.js",
+      "file": "@ui-sdk_core_date.js",
+      "fileHash": "2c6ddb26",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/accordion": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/accordion.js",
+      "file": "@ui-sdk_react_accordion.js",
+      "fileHash": "64f95b56",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/alert-dialog": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/alert-dialog.js",
+      "file": "@ui-sdk_react_alert-dialog.js",
+      "fileHash": "84d96a4f",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/autocomplete": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/autocomplete.js",
+      "file": "@ui-sdk_react_autocomplete.js",
+      "fileHash": "2d4839cb",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/avatar": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/avatar.js",
+      "file": "@ui-sdk_react_avatar.js",
+      "fileHash": "0a123f7e",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/button": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/button.js",
+      "file": "@ui-sdk_react_button.js",
+      "fileHash": "0e2535cf",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/checkbox": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/checkbox.js",
+      "file": "@ui-sdk_react_checkbox.js",
+      "fileHash": "34ad2a4d",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/combobox": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/combobox.js",
+      "file": "@ui-sdk_react_combobox.js",
+      "fileHash": "72597740",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/command": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/command.js",
+      "file": "@ui-sdk_react_command.js",
+      "fileHash": "f1843d36",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/date-picker": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/date-picker.js",
+      "file": "@ui-sdk_react_date-picker.js",
+      "fileHash": "36509c76",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/dialog": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/dialog.js",
+      "file": "@ui-sdk_react_dialog.js",
+      "fileHash": "234092ea",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/drawer": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/drawer.js",
+      "file": "@ui-sdk_react_drawer.js",
+      "fileHash": "a2fa580b",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/field": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/field.js",
+      "file": "@ui-sdk_react_field.js",
+      "fileHash": "560a5a1e",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/file-input": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/file-input.js",
+      "file": "@ui-sdk_react_file-input.js",
+      "fileHash": "bd2b7eab",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/hover-card": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/hover-card.js",
+      "file": "@ui-sdk_react_hover-card.js",
+      "fileHash": "72b1191f",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/input": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/input.js",
+      "file": "@ui-sdk_react_input.js",
+      "fileHash": "df8f4c20",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/menu": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/menu.js",
+      "file": "@ui-sdk_react_menu.js",
+      "fileHash": "9dc0d6bd",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/meter": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/meter.js",
+      "file": "@ui-sdk_react_meter.js",
+      "fileHash": "c1df3b72",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/number-input": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/number-input.js",
+      "file": "@ui-sdk_react_number-input.js",
+      "fileHash": "0ce41a86",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/otp-input": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/otp-input.js",
+      "file": "@ui-sdk_react_otp-input.js",
+      "fileHash": "356a346e",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/pagination": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/pagination.js",
+      "file": "@ui-sdk_react_pagination.js",
+      "fileHash": "ca0fb691",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/password-input": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/password-input.js",
+      "file": "@ui-sdk_react_password-input.js",
+      "fileHash": "e7f61b70",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/popover": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/popover.js",
+      "file": "@ui-sdk_react_popover.js",
+      "fileHash": "89bf59bf",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/preferences": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/preferences.js",
+      "file": "@ui-sdk_react_preferences.js",
+      "fileHash": "58d75640",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/primitive": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/primitive.js",
+      "file": "@ui-sdk_react_primitive.js",
+      "fileHash": "76eaf730",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/progress": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/progress.js",
+      "file": "@ui-sdk_react_progress.js",
+      "fileHash": "19bd1f31",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/radio": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/radio.js",
+      "file": "@ui-sdk_react_radio.js",
+      "fileHash": "0ff1edfd",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/rating": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/rating.js",
+      "file": "@ui-sdk_react_rating.js",
+      "fileHash": "bee30e84",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/segmented-control": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/segmented-control.js",
+      "file": "@ui-sdk_react_segmented-control.js",
+      "fileHash": "bd0c38a2",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/select": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/select.js",
+      "file": "@ui-sdk_react_select.js",
+      "fileHash": "adb6839e",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/slider": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/slider.js",
+      "file": "@ui-sdk_react_slider.js",
+      "fileHash": "f72d0189",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/switch": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/switch.js",
+      "file": "@ui-sdk_react_switch.js",
+      "fileHash": "9399fe7c",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/tabs": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/tabs.js",
+      "file": "@ui-sdk_react_tabs.js",
+      "fileHash": "dd936faa",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/textarea": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/textarea.js",
+      "file": "@ui-sdk_react_textarea.js",
+      "fileHash": "131b97ba",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/time-input": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/time-input.js",
+      "file": "@ui-sdk_react_time-input.js",
+      "fileHash": "0eef9014",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/timeline": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/timeline.js",
+      "file": "@ui-sdk_react_timeline.js",
+      "fileHash": "8f66299a",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/toast": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/toast.js",
+      "file": "@ui-sdk_react_toast.js",
+      "fileHash": "3e42ad47",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/toggle": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/toggle.js",
+      "file": "@ui-sdk_react_toggle.js",
+      "fileHash": "fa11c5a9",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/token-input": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/token-input.js",
+      "file": "@ui-sdk_react_token-input.js",
+      "fileHash": "934649f8",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/toolbar": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/toolbar.js",
+      "file": "@ui-sdk_react_toolbar.js",
+      "fileHash": "14ede724",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/tooltip": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/tooltip.js",
+      "file": "@ui-sdk_react_tooltip.js",
+      "fileHash": "8b0cc138",
+      "needsInterop": false
+    },
+    "@ui-sdk/react/tree": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/@ui-sdk+react@0.1.0-beta.17_@types+react@19.3.0_@ui-sdk+core@0.1.0-beta.17_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@ui-sdk/react/dist/tree.js",
+      "file": "@ui-sdk_react_tree.js",
+      "fileHash": "3e40e3e6",
+      "needsInterop": false
+    },
+    "react-dom": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/react-dom@19.2.3_react@19.2.3/node_modules/react-dom/index.js",
+      "file": "react-dom.js",
+      "fileHash": "333abd27",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/react-dom@19.2.3_react@19.2.3/node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "08985720",
+      "needsInterop": true
+    },
+    "react": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/react@19.2.3/node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "d25db45c",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/react@19.2.3/node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "d1d41acd",
+      "needsInterop": true
+    },
+    "zod/v4": {
+      "src": "../../../../../../../worktrees/383d5bb0a3fa/01M92ZGJVCSTM3NZ62HRKGM93M/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/index.js",
+      "file": "zod_v4.js",
+      "fileHash": "c7fc75db",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "action-BK1QcUXY": {
+      "file": "action-BK1QcUXY.js",
+      "isDynamicEntry": false
+    },
+    "announce-XPcak99P": {
+      "file": "announce-XPcak99P.js",
+      "isDynamicEntry": false
+    },
+    "attrs-CvYLpGET": {
+      "file": "attrs-CvYLpGET.js",
+      "isDynamicEntry": false
+    },
+    "autocomplete-core-BrdBXxjT": {
+      "file": "autocomplete-core-BrdBXxjT.js",
+      "isDynamicEntry": false
+    },
+    "bound-keys-Q_8AC9rG": {
+      "file": "bound-keys-Q_8AC9rG.js",
+      "isDynamicEntry": false
+    },
+    "button-B5RCHwbx": {
+      "file": "button-B5RCHwbx.js",
+      "isDynamicEntry": false
+    },
+    "calendar-model-DLlbUxLU": {
+      "file": "calendar-model-DLlbUxLU.js",
+      "isDynamicEntry": false
+    },
+    "change-zA2AoK4W": {
+      "file": "change-zA2AoK4W.js",
+      "isDynamicEntry": false
+    },
+    "children-DN9c3ioa": {
+      "file": "children-DN9c3ioa.js",
+      "isDynamicEntry": false
+    },
+    "chunk-BoAXSpZd": {
+      "file": "chunk-BoAXSpZd.js",
+      "isDynamicEntry": false
+    },
+    "ci-info-BPdNSkE9": {
+      "file": "ci-info-BPdNSkE9.js",
+      "isDynamicEntry": true
+    },
+    "collection-H8lk_zh3": {
+      "file": "collection-H8lk_zh3.js",
+      "isDynamicEntry": false
+    },
+    "controller-target-CkxnO51W": {
+      "file": "controller-target-CkxnO51W.js",
+      "isDynamicEntry": false
+    },
+    "create-popup-DI1kKczN": {
+      "file": "create-popup-DI1kKczN.js",
+      "isDynamicEntry": false
+    },
+    "dialog-parts-D8CWZIiV": {
+      "file": "dialog-parts-D8CWZIiV.js",
+      "isDynamicEntry": false
+    },
+    "dialog-parts-DimUN63C": {
+      "file": "dialog-parts-DimUN63C.js",
+      "isDynamicEntry": false
+    },
+    "disclosure-DzsxXA0b": {
+      "file": "disclosure-DzsxXA0b.js",
+      "isDynamicEntry": false
+    },
+    "dist-C1EZt0Y-": {
+      "file": "dist-C1EZt0Y-.js",
+      "isDynamicEntry": false
+    },
+    "dist-DSsf0e82": {
+      "file": "dist-DSsf0e82.js",
+      "isDynamicEntry": true
+    },
+    "elements-CcYtK3K_": {
+      "file": "elements-CcYtK3K_.js",
+      "isDynamicEntry": false
+    },
+    "env-j5_44IuU": {
+      "file": "env-j5_44IuU.js",
+      "isDynamicEntry": false
+    },
+    "events-BafrhMsG": {
+      "file": "events-BafrhMsG.js",
+      "isDynamicEntry": false
+    },
+    "field-context-D3Lk3APG": {
+      "file": "field-context-D3Lk3APG.js",
+      "isDynamicEntry": false
+    },
+    "findable-rows-CnXIJA1C": {
+      "file": "findable-rows-CnXIJA1C.js",
+      "isDynamicEntry": true
+    },
+    "focus-recovery-BVksPwlT": {
+      "file": "focus-recovery-BVksPwlT.js",
+      "isDynamicEntry": false
+    },
+    "form-Bamgn5O7": {
+      "file": "form-Bamgn5O7.js",
+      "isDynamicEntry": false
+    },
+    "form-inputs-BZlFrWiS": {
+      "file": "form-inputs-BZlFrWiS.js",
+      "isDynamicEntry": false
+    },
+    "format-CW_bN4ju": {
+      "file": "format-CW_bN4ju.js",
+      "isDynamicEntry": false
+    },
+    "gauge-BC5fr2Ed": {
+      "file": "gauge-BC5fr2Ed.js",
+      "isDynamicEntry": false
+    },
+    "indicator-CRwKKl0Q": {
+      "file": "indicator-CRwKKl0Q.js",
+      "isDynamicEntry": false
+    },
+    "inline-style-BikSWEpC": {
+      "file": "inline-style-BikSWEpC.js",
+      "isDynamicEntry": false
+    },
+    "input-source-D3YsUL8V": {
+      "file": "input-source-D3YsUL8V.js",
+      "isDynamicEntry": false
+    },
+    "item-icon-Dq-tr85T": {
+      "file": "item-icon-Dq-tr85T.js",
+      "isDynamicEntry": false
+    },
+    "jsx-runtime-BvRwSEMA": {
+      "file": "jsx-runtime-BvRwSEMA.js",
+      "isDynamicEntry": false
+    },
+    "keyboard-C0OoBNrJ": {
+      "file": "keyboard-C0OoBNrJ.js",
+      "isDynamicEntry": false
+    },
+    "keys-BeHGsQUu": {
+      "file": "keys-BeHGsQUu.js",
+      "isDynamicEntry": false
+    },
+    "list-items-D7i-l3ie": {
+      "file": "list-items-D7i-l3ie.js",
+      "isDynamicEntry": false
+    },
+    "list-text-CUPRETn1": {
+      "file": "list-text-CUPRETn1.js",
+      "isDynamicEntry": false
+    },
+    "listbox-KzQnSytA": {
+      "file": "listbox-KzQnSytA.js",
+      "isDynamicEntry": false
+    },
+    "listbox-keyboard-C2d9vx21": {
+      "file": "listbox-keyboard-C2d9vx21.js",
+      "isDynamicEntry": false
+    },
+    "listbox-keys-ByFPdIm1": {
+      "file": "listbox-keys-ByFPdIm1.js",
+      "isDynamicEntry": false
+    },
+    "live-xs5RnzQz": {
+      "file": "live-xs5RnzQz.js",
+      "isDynamicEntry": false
+    },
+    "locale-DscsmXUk": {
+      "file": "locale-DscsmXUk.js",
+      "isDynamicEntry": false
+    },
+    "modal-attribute-CA5lRzFv": {
+      "file": "modal-attribute-CA5lRzFv.js",
+      "isDynamicEntry": false
+    },
+    "name-check-stub-bgRgLTFR": {
+      "file": "name-check-stub-bgRgLTFR.js",
+      "isDynamicEntry": false
+    },
+    "order-BnqfyhtZ": {
+      "file": "order-BnqfyhtZ.js",
+      "isDynamicEntry": false
+    },
+    "overlays-DbscLU75": {
+      "file": "overlays-DbscLU75.js",
+      "isDynamicEntry": false
+    },
+    "panel-CwNiJPNS": {
+      "file": "panel-CwNiJPNS.js",
+      "isDynamicEntry": false
+    },
+    "parse-Da19lYvC": {
+      "file": "parse-Da19lYvC.js",
+      "isDynamicEntry": false
+    },
+    "part-hGjkjwsP": {
+      "file": "part-hGjkjwsP.js",
+      "isDynamicEntry": false
+    },
+    "platform-FRsfSue4": {
+      "file": "platform-FRsfSue4.js",
+      "isDynamicEntry": false
+    },
+    "pointer-BUfBIBhu": {
+      "file": "pointer-BUfBIBhu.js",
+      "isDynamicEntry": false
+    },
+    "popup-B9--O7Gu": {
+      "file": "popup-B9--O7Gu.js",
+      "isDynamicEntry": false
+    },
+    "popup-CnUmCOqH": {
+      "file": "popup-CnUmCOqH.js",
+      "isDynamicEntry": false
+    },
+    "popup-elements-DHOWeNk_": {
+      "file": "popup-elements-DHOWeNk_.js",
+      "isDynamicEntry": false
+    },
+    "popup-hover-presets-CA8ZaXw2": {
+      "file": "popup-hover-presets-CA8ZaXw2.js",
+      "isDynamicEntry": false
+    },
+    "popup-payload-B4B3am1_": {
+      "file": "popup-payload-B4B3am1_.js",
+      "isDynamicEntry": false
+    },
+    "popup-presets-DXJG_Jn7": {
+      "file": "popup-presets-DXJG_Jn7.js",
+      "isDynamicEntry": false
+    },
+    "popup-slots-BZrn7QIK": {
+      "file": "popup-slots-BZrn7QIK.js",
+      "isDynamicEntry": false
+    },
+    "presence-FZc5ckqM": {
+      "file": "presence-FZc5ckqM.js",
+      "isDynamicEntry": false
+    },
+    "press-keeps-focus-BtpEHnbt": {
+      "file": "press-keeps-focus-BtpEHnbt.js",
+      "isDynamicEntry": false
+    },
+    "primitive-JJVGzFyN": {
+      "file": "primitive-JJVGzFyN.js",
+      "isDynamicEntry": false
+    },
+    "projection-DixQHshI": {
+      "file": "projection-DixQHshI.js",
+      "isDynamicEntry": false
+    },
+    "radio-parts-D7Z646PI": {
+      "file": "radio-parts-D7Z646PI.js",
+      "isDynamicEntry": false
+    },
+    "render-element-8ndEyFLT": {
+      "file": "render-element-8ndEyFLT.js",
+      "isDynamicEntry": false
+    },
+    "repeat-CxJN2h3M": {
+      "file": "repeat-CxJN2h3M.js",
+      "isDynamicEntry": false
+    },
+    "roving-focus-BLQv0d_r": {
+      "file": "roving-focus-BLQv0d_r.js",
+      "isDynamicEntry": false
+    },
+    "sheet-CKlmP1UD": {
+      "file": "sheet-CKlmP1UD.js",
+      "isDynamicEntry": false
+    },
+    "sheet-presentation-DUyb6vSM": {
+      "file": "sheet-presentation-DUyb6vSM.js",
+      "isDynamicEntry": true
+    },
+    "shortcut-slot-DnNR4lx1": {
+      "file": "shortcut-slot-DnNR4lx1.js",
+      "isDynamicEntry": false
+    },
+    "shortcuts-9vAJ1u2a": {
+      "file": "shortcuts-9vAJ1u2a.js",
+      "isDynamicEntry": false
+    },
+    "sides-DlmWvVt8": {
+      "file": "sides-DlmWvVt8.js",
+      "isDynamicEntry": false
+    },
+    "steps-DiSv2-de": {
+      "file": "steps-DiSv2-de.js",
+      "isDynamicEntry": false
+    },
+    "tabbable-B1gTevj0": {
+      "file": "tabbable-B1gTevj0.js",
+      "isDynamicEntry": false
+    },
+    "text-control-BziNLoL6": {
+      "file": "text-control-BziNLoL6.js",
+      "isDynamicEntry": false
+    },
+    "text-field-DXUyJYNg": {
+      "file": "text-field-DXUyJYNg.js",
+      "isDynamicEntry": false
+    },
+    "toggle-control-CjvqY3mW": {
+      "file": "toggle-control-CjvqY3mW.js",
+      "isDynamicEntry": false
+    },
+    "toolbar-context-I5aWQmY0": {
+      "file": "toolbar-context-I5aWQmY0.js",
+      "isDynamicEntry": false
+    },
+    "tree-checked-B4heGoAW": {
+      "file": "tree-checked-B4heGoAW.js",
+      "isDynamicEntry": false
+    },
+    "trusted-Dm-dT_rn": {
+      "file": "trusted-Dm-dT_rn.js",
+      "isDynamicEntry": false
+    },
+    "typeahead-DsmDQDRM": {
+      "file": "typeahead-DsmDQDRM.js",
+      "isDynamicEntry": false
+    },
+    "undo-stack-DeeSJEpn": {
+      "file": "undo-stack-DeeSJEpn.js",
+      "isDynamicEntry": false
+    },
+    "use-primitive-ByaYthYR": {
+      "file": "use-primitive-ByaYthYR.js",
+      "isDynamicEntry": false
+    },
+    "v4-DIL1p4T_": {
+      "file": "v4-DIL1p4T_.js",
+      "isDynamicEntry": false
+    },
+    "week-aa-ukMGs": {
+      "file": "week-aa-ukMGs.js",
+      "isDynamicEntry": false
+    }
+  }
+}
