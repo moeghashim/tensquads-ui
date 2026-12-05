@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -452,6 +452,34 @@ describe("CI workflow coverage", () => {
 			const activeText = readFileSync(activeOutput, "utf8");
 			expect(activeText).toContain("has_files=true");
 			expect(activeText).toContain("e2e/badge.spec.ts");
+		} finally {
+			rmSync(tmpDir, { recursive: true, force: true });
+		}
+	});
+
+	it("fails when shard_count exceeds the e2e matrix size", () => {
+		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
+		const resolveStep = jobs.e2e?.steps.find((step) => step.id === "shard-files");
+		expect(resolveStep?.run).toBeDefined();
+
+		const tmpDir = mkdtempSync(join(tmpdir(), "ci-workflow-test-"));
+		try {
+			const exceedOutput = join(tmpDir, "exceed.out");
+			const result = spawnSync("sh", ["-e", "-c", resolveStep?.run ?? ""], {
+				encoding: "utf8",
+				env: {
+					...process.env,
+					GITHUB_OUTPUT: exceedOutput,
+					PLAN_MODE: "full",
+					PLAN_SPECS: '["e2e/badge.spec.ts"]',
+					SHARD_COUNT: "5",
+					SHARD_INDEX: "1",
+				},
+			});
+			expect(result.status).toBe(1);
+			expect(result.stdout).toContain(
+				"::error::E2E plan has 5 shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS.",
+			);
 		} finally {
 			rmSync(tmpDir, { recursive: true, force: true });
 		}

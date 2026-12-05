@@ -354,6 +354,7 @@ describe("e2e-select script", () => {
 			expect(plan.mode).toBe("full");
 			expect(plan.specs.length).toBeGreaterThan(50);
 			expect(plan.shards).toEqual([1, 2, 3, 4]);
+			expect(plan.shardCount).toBeLessThanOrEqual(4);
 			expect(plan.reasons[0]).toContain(eventName);
 		}
 	});

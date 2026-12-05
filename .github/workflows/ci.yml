@@ -197,6 +197,10 @@ jobs:
           SHARD_COUNT: ${{ steps.plan.outputs.shard_count }}
           SHARD_INDEX: ${{ matrix.shard }}
         run: |
+          if [ "$SHARD_COUNT" -gt 4 ]; then
+            echo "::error::E2E plan has $SHARD_COUNT shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS."
+            exit 1
+          fi
           if [ "$PLAN_MODE" = "none" ]; then
             echo "has_files=false" >> "$GITHUB_OUTPUT"
             echo "E2E plan mode is none; skipping Playwright on shard $SHARD_INDEX/4."
