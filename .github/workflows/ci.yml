@@ -134,52 +134,8 @@ jobs:
         env:
           GIT_INSTALL_SHA: ${{ steps.checkout-commit.outputs.sha }}
 
-  e2e-plan:
-    name: e2e-plan
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    outputs:
-      mode: ${{ steps.plan.outputs.mode }}
-      specs: ${{ steps.plan.outputs.specs }}
-      smoke_routes: ${{ steps.plan.outputs.smoke_routes }}
-      openui_components: ${{ steps.plan.outputs.openui_components }}
-      shards: ${{ steps.plan.outputs.shards }}
-      shard_count: ${{ steps.plan.outputs.shard_count }}
-      reasons: ${{ steps.plan.outputs.reasons }}
-      crawl_routes: ${{ steps.plan.outputs.crawl_routes }}
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        if: github.event_name == 'pull_request'
-        with:
-          ref: ${{ inputs.branch || github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 1
-      - name: Compute E2E plan
-        id: plan
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
-          if [ "$EVENT_NAME" = "pull_request" ]; then
-            git fetch --no-tags --depth=1 --filter=blob:none origin "$PR_BASE_SHA"
-            node scripts/e2e-select.mjs --event "$EVENT_NAME" --base "$PR_BASE_SHA" --github-output "$GITHUB_OUTPUT"
-          else
-            {
-              echo "mode=full"
-              echo "specs=[]"
-              echo "smoke_routes=[]"
-              echo "openui_components=[]"
-              echo "shards=[1,2,3,4]"
-              echo "shard_count=4"
-              echo "reasons=[\"Event is $EVENT_NAME; running full suite.\"]"
-              echo "crawl_routes=[]"
-            } >> "$GITHUB_OUTPUT"
-            echo "Event is $EVENT_NAME; running full E2E suite across 4 shards."
-          fi
-
   e2e:
-    name: e2e (${{ matrix.shard }}/${{ needs.e2e-plan.outputs.shard_count }})
-    needs: [e2e-plan]
-    if: needs.e2e-plan.outputs.mode != 'none'
+    name: e2e (${{ matrix.shard }}/4)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     container:
@@ -190,7 +146,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(needs.e2e-plan.outputs.mode == 'none' && '[1]' || needs.e2e-plan.outputs.shards) }}
+        shard: [1, 2, 3, 4]
     steps:
       - name: Configure git safe.directory
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -199,21 +155,70 @@ jobs:
           ref: ${{ inputs.branch || github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
           filter: blob:none
+      - name: Plan E2E for this pull request
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          SHARD_INDEX: ${{ matrix.shard }}
+        run: |
+          echo "Container Node version: $(node --version)"
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            git fetch --no-tags --depth=1 --filter=blob:none origin "$PR_BASE_SHA"
+            plan_json="$(node scripts/e2e-select.mjs --event "$EVENT_NAME" --base "$PR_BASE_SHA" --github-output "$GITHUB_OUTPUT")"
+          else
+            plan_json="$(node scripts/e2e-select.mjs --event "$EVENT_NAME" --github-output "$GITHUB_OUTPUT")"
+          fi
+          printf '%s\n' "$plan_json"
+          if [ "$SHARD_INDEX" = "1" ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            printf '%s\n' "$plan_json" | node -e '
+              const fs = require("node:fs");
+              const plan = JSON.parse(fs.readFileSync(0, "utf8"));
+              const specLines = plan.specs.length
+                ? [`- **Specs (${plan.specs.length})**:`, ...plan.specs.map((s) => `  - \`${s}\``)]
+                : ["- **Specs (0)**: none"];
+              const lines = [
+                "### E2E plan",
+                "",
+                `- **Mode**: \`${plan.mode}\``,
+                `- **Shard count**: ${plan.shardCount}`,
+                `- **Reasons**: ${plan.reasons.length ? plan.reasons.join("; ") : "none"}`,
+                ...specLines,
+                "",
+              ];
+              fs.appendFileSync(process.argv[1], lines.join("\n"), "utf8");
+            ' "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Resolve shard spec list
         id: shard-files
         env:
-          PLAN_MODE: ${{ needs.e2e-plan.outputs.mode }}
-          PLAN_SPECS: ${{ needs.e2e-plan.outputs.specs }}
-          SHARD_COUNT: ${{ needs.e2e-plan.outputs.shard_count }}
+          PLAN_MODE: ${{ steps.plan.outputs.mode }}
+          PLAN_SPECS: ${{ steps.plan.outputs.specs }}
+          SHARD_COUNT: ${{ steps.plan.outputs.shard_count }}
+          SHARD_INDEX: ${{ matrix.shard }}
         run: |
+          if [ "$SHARD_COUNT" -gt 4 ]; then
+            echo "::error::E2E plan has $SHARD_COUNT shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS."
+            exit 1
+          fi
+          if [ "$PLAN_MODE" = "none" ]; then
+            echo "has_files=false" >> "$GITHUB_OUTPUT"
+            echo "E2E plan mode is none; skipping Playwright on shard $SHARD_INDEX/4."
+            exit 0
+          fi
+          if [ "$SHARD_INDEX" -gt "$SHARD_COUNT" ]; then
+            echo "has_files=false" >> "$GITHUB_OUTPUT"
+            echo "Shard $SHARD_INDEX exceeds planned shard count ($SHARD_COUNT); skipping Playwright."
+            exit 0
+          fi
           if [ "$PLAN_MODE" = "selected" ]; then
-            files="$(node scripts/e2e-shards.mjs --shard "${{ matrix.shard }}/$SHARD_COUNT" --files-json "$PLAN_SPECS")"
+            files="$(node scripts/e2e-shards.mjs --shard "$SHARD_INDEX/$SHARD_COUNT" --files-json "$PLAN_SPECS")"
           else
-            files="$(node scripts/e2e-shards.mjs --shard "${{ matrix.shard }}/$SHARD_COUNT")"
+            files="$(node scripts/e2e-shards.mjs --shard "$SHARD_INDEX/$SHARD_COUNT")"
           fi
           if [ -z "$files" ]; then
             echo "has_files=false" >> "$GITHUB_OUTPUT"
-            echo "No specs assigned to shard ${{ matrix.shard }}/$SHARD_COUNT in $PLAN_MODE mode; skipping Playwright."
+            echo "No specs assigned to shard $SHARD_INDEX/$SHARD_COUNT in $PLAN_MODE mode; skipping Playwright."
           else
             echo "has_files=true" >> "$GITHUB_OUTPUT"
             {
@@ -240,20 +245,20 @@ jobs:
       - name: Build preview
         if: steps.shard-files.outputs.has_files == 'true'
         run: pnpm run build:preview
-      - name: Run Playwright shard ${{ matrix.shard }}/${{ needs.e2e-plan.outputs.shard_count }}
+      - name: Run Playwright shard ${{ matrix.shard }}/${{ steps.plan.outputs.shard_count }}
         shell: bash
         if: steps.shard-files.outputs.has_files == 'true'
         env:
           PREVIEW_PREBUILT: "1"
-          PLAN_MODE: ${{ needs.e2e-plan.outputs.mode }}
-          PLAN_SMOKE_ROUTES: ${{ needs.e2e-plan.outputs.smoke_routes }}
-          PLAN_CRAWL_ROUTES: ${{ needs.e2e-plan.outputs.crawl_routes }}
-          PLAN_OPENUI_COMPONENTS: ${{ needs.e2e-plan.outputs.openui_components }}
+          PLAN_MODE: ${{ steps.plan.outputs.mode }}
+          PLAN_SMOKE_ROUTES: ${{ steps.plan.outputs.smoke_routes }}
+          PLAN_CRAWL_ROUTES: ${{ steps.plan.outputs.crawl_routes }}
+          PLAN_OPENUI_COMPONENTS: ${{ steps.plan.outputs.openui_components }}
           SHARD_FILES: ${{ steps.shard-files.outputs.files }}
         run: |
           mapfile -t spec_args <<< "$SHARD_FILES"
           if [ "${#spec_args[@]}" -eq 0 ] || [ -z "${spec_args[0]}" ]; then
-            echo "Guard: no spec files assigned to shard ${{ matrix.shard }}/${{ needs.e2e-plan.outputs.shard_count }}; exiting 0."
+            echo "Guard: no spec files assigned to shard ${{ matrix.shard }}/${{ steps.plan.outputs.shard_count }}; exiting 0."
             exit 0
           fi
           if [ "$PLAN_MODE" = "selected" ] && [ -n "$PLAN_SMOKE_ROUTES" ] && [ "$PLAN_SMOKE_ROUTES" != "[]" ]; then
@@ -267,7 +272,7 @@ jobs:
           fi
           pnpm exec playwright test "${spec_args[@]}"
       - name: Upload screenshots
-        if: always()
+        if: always() && steps.shard-files.outputs.has_files == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: screenshots-shard-${{ matrix.shard }}
@@ -275,14 +280,14 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
       - name: Upload Playwright report
-        if: failure()
+        if: failure() && steps.shard-files.outputs.has_files == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: playwright-report-shard-${{ matrix.shard }}
           path: playwright-report/
           retention-days: 7
       - name: Upload Playwright JSON report
-        if: always()
+        if: always() && steps.shard-files.outputs.has_files == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: playwright-json-shard-${{ matrix.shard }}
@@ -293,10 +298,10 @@ jobs:
   verify:
     name: verify
     if: ${{ always() }}
-    needs: [check, unit, git-install, e2e-plan, e2e]
+    needs: [check, unit, git-install, e2e]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Require check, unit, git-install, e2e-plan, and e2e jobs to pass
-        if: ${{ needs.check.result != 'success' || needs.unit.result != 'success' || needs.git-install.result != 'success' || needs.e2e-plan.result != 'success' || (needs.e2e.result != 'success' && !(needs.e2e.result == 'skipped' && needs.e2e-plan.outputs.mode == 'none')) }}
+      - name: Require check, unit, git-install, and e2e jobs to pass
+        if: ${{ needs.check.result != 'success' || needs.unit.result != 'success' || needs.git-install.result != 'success' || needs.e2e.result != 'success' }}
         run: exit 1
