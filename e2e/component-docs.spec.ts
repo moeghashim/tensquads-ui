@@ -36,7 +36,7 @@ for (const name of registryOrder) {
 		const route = `/components/${name}`;
 		test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
-		await expect(page.locator("main h1")).toHaveText(name);
+		await expect(page.locator(".doc-head h1")).toHaveText(name);
 		const docs = page.locator(".markdown-document");
 		await expect(docs.getByRole("heading", { name: "Description" })).toBeVisible();
 		await expect(docs.getByRole("heading", { name: "Props" })).toBeVisible();
@@ -266,14 +266,18 @@ for (const [name, label, role] of [
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/components/${name}`);
 		await page.locator(".stage-box").getByRole("button", { name: "Expand" }).click();
 		const dialog = page.getByRole("dialog", { name, exact: true });
-		const control = dialog.getByRole(role, { name: label, exact: true });
+		const example = dialog.getByRole("region", { name: `${name} states`, exact: true });
+		const control = example.getByRole(role, { name: label, exact: true });
 		await expect(control).not.toBeChecked();
-		await dialog.locator("label").filter({ hasText: label }).click();
+		await example.locator("label").filter({ hasText: label }).click();
 		await expect(control).toBeChecked();
 		await expect(page.locator(".stage-canvas--component")).toHaveCount(0);
 		await dialog.getByRole("button", { name: "Close", exact: true }).click();
 		await expect(
-			page.locator(".stage-canvas--component").getByRole(role, { name: label, exact: true }),
+			page
+				.locator(".stage-canvas--component")
+				.getByRole("region", { name: `${name} states`, exact: true })
+				.getByRole(role, { name: label, exact: true }),
 		).toBeVisible();
 	});
 }
@@ -313,6 +317,12 @@ test("ThemeToggle stage changes only its effective preview theme", async ({ page
 				? page.locator(".sl-expand-dialog__canvas")
 				: stage.locator(".stage-canvas--component");
 			const example = phone ? page.frameLocator("iframe.comp-stage-phone").locator("body") : canvas;
+			if (phone) {
+				await expect(page.frameLocator("iframe.comp-stage-phone").locator("html")).toHaveAttribute(
+					"data-hydrated",
+					"true",
+				);
+			}
 			await example.getByRole("button", { name: "Switch to light theme" }).click();
 			await expect(canvas).toHaveAttribute("data-theme", "light");
 			await expect(example.getByRole("button", { name: "Switch to dark theme" })).toBeVisible();
@@ -417,7 +427,8 @@ for (const name of ["Sidebar", "Breadcrumbs", "HoverCard"]) {
 			for (let index = 0; index < count; index++) {
 				const link = links.nth(index);
 				const hash = await link.getAttribute("href");
-				await link.click();
+				await link.focus();
+				await link.press("Enter");
 				await expect
 					.poll(() => frame.locator("html").evaluate((html) => html.ownerDocument.defaultView?.location.hash))
 					.toBe(hash);
