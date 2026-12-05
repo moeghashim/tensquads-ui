@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { storeHeader } from "../dashboard-copy";
 import arData from "../fixtures/dashboard-data.fixture.ar.json";
 import enData from "../fixtures/dashboard-data.fixture.en.json";
+import "../styles/dashboards.css";
 
 export { demoCopy } from "../dashboard-copy";
 

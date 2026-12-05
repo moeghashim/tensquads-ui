@@ -209,7 +209,7 @@ function ChatExperience({
 	};
 
 	return (
-		<main id="main" className="design-wrap chat-page" dir={direction}>
+		<main id="main" className="chat-page" data-layout="full" dir={direction}>
 			<section className="chat-hero" aria-labelledby="chat-hero-title">
 				<div className="chat-hero__copy">
 					<div className="chat-hero__meta">

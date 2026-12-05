@@ -127,7 +127,8 @@ for (const view of ["home", "companies", "images"] as const) {
 				await expect(page.getByRole("dialog")).toHaveCount(0);
 				await expect(page.locator(".template-detail-rows")).toContainText("6 hours ago");
 			}
-			await expect(page.locator(".dashboard-panel h1")).toBeVisible();
+			await expect(page.locator(".sl-demo-intro h1")).toBeVisible();
+			await expect(page.locator(".dashboard-panel h2").first()).toBeVisible();
 			if (view === "companies") {
 				await expect(page.locator(".ts-bars__labels")).toContainText(["Growth4", "Starter3", "Scale2"]);
 				await expect(page.locator(".ts-bar-chart__legend li")).toHaveText(["Prior weeks", "This week"]);

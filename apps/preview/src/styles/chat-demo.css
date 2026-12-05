@@ -1,5 +1,8 @@
 @layer tensquads {
 	.chat-page {
+		box-sizing: border-box;
+		inline-size: 100%;
+		padding-inline: var(--ts-space-6);
 		padding-block: var(--ts-space-4) var(--ts-space-12);
 	}
 
@@ -62,7 +65,7 @@
 	}
 	.chat-hero__lead {
 		margin: 0;
-		max-inline-size: 62ch;
+		max-inline-size: min(62ch, var(--ts-content-width));
 		color: var(--ts-text-secondary);
 		font-size: var(--ts-text-sm-font-size);
 		line-height: var(--ts-text-sm-line-height);
@@ -567,6 +570,12 @@
 		}
 		to {
 			opacity: 1;
+		}
+	}
+
+	@media (max-width: 63.9375rem) {
+		.chat-page {
+			padding-inline: var(--ts-space-4);
 		}
 	}
 

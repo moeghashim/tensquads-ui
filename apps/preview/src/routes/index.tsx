@@ -33,7 +33,7 @@ function HomePage() {
 	];
 
 	return (
-		<main className="design-wrap home-page" id="main">
+		<main className="home-page" data-layout="full" id="main">
 			<section className="home-hero">
 				<Link className="home-pill" to="/components" search={search}>
 					<span className="home-pill__ver">
