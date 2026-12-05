@@ -1,0 +1,82 @@
+[WebServer] (node:19317) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 4 tests using 2 workers
+
+(node:19362) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:19363) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/4] e2e/test-phase-live.spec.ts:6:2 › visual accessibility and responsive docs /components/Timeline
+[2/4] e2e/test-phase-live.spec.ts:6:2 › visual accessibility and responsive docs /components
+[3/4] e2e/test-phase-live.spec.ts:24:1 › keyboard stage controls copy actions and mobile docs drawer
+  1) e2e/test-phase-live.spec.ts:24:1 › keyboard stage controls copy actions and mobile docs drawer 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.doc-actions').getByRole('button', { name: 'Copy prompt', exact: true })
+    Expected: ""
+    Received: serializes to the same string
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.doc-actions').getByRole('button', { name: 'Copy prompt', exact: true }) with timeout 5000ms
+      - waiting for locator('.doc-actions').getByRole('button', { name: 'Copy prompt', exact: true })
+        10 × locator resolved to <button type="button" data-slot="button" data-copy-button="" class="ts-button ts-motion-press ts-button--solid ts-button--sm ts-button--pill ts-copy-btn ts-motion-press">…</button>
+           - unexpected value "null"
+
+
+      31 |   const button=actions.getByRole('button',{name:label,exact:true});
+      32 |   await button.focus(); await button.press('Enter');
+    > 33 |   await expect(button).toHaveAttribute('data-copied','');
+         |                        ^
+      34 |   const text=await page.evaluate(()=>navigator.clipboard.readText());
+      35 |   expect(text).toContain('Checkbox');
+      36 |   if(label==='Copy page') expect(text).toContain('#');
+        at {run-worktree}/e2e/test-phase-live.spec.ts:33:24
+
+    Error Context: ../../../evidence/01M93004S2CBPPXS0C4Q3M3QY2/supplemental-results/test-phase-live-keyboard-s-7c39b-ions-and-mobile-docs-drawer/error-context.md
+
+
+(node:19465) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[4/4] e2e/test-phase-live.spec.ts:60:1 › phone Palette drag portal and RunWaterfall detail focus remain in frame
+  2) e2e/test-phase-live.spec.ts:60:1 › phone Palette drag portal and RunWaterfall detail focus remain in frame 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('iframe.comp-stage-phone').contentFrame().locator('.palette-preview')
+    Expected: "mouse"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('iframe.comp-stage-phone').contentFrame().locator('.palette-preview') with timeout 5000ms
+      - waiting for locator('iframe.comp-stage-phone').contentFrame().locator('.palette-preview')
+        14 × locator resolved to <div dir="ltr" class="component-list palette-preview">…</div>
+           - unexpected value "null"
+
+
+      75 |     await page.screenshot({path:`${evidence}/palette-phone-${expanded?'expanded':'inline'}-drag.png`,animations:'disabled'});
+      76 |     await page.mouse.up(); await expect(frame.locator('.ts-palette__ghost')).toHaveCount(0);
+    > 77 |     await expect(frame.locator('.palette-preview')).toHaveAttribute('data-last-source','mouse');
+         |                                                     ^
+      78 |    }else{
+      79 |     const row=frame.getByRole('row').filter({hasText:'Plan research scope'}).first();
+      80 |     await row.click();
+        at {run-worktree}/e2e/test-phase-live.spec.ts:77:53
+
+    Error Context: ../../../evidence/01M93004S2CBPPXS0C4Q3M3QY2/supplemental-results/test-phase-live-phone-Pale-6480b-etail-focus-remain-in-frame/error-context.md
+
+
+  2 failed
+    e2e/test-phase-live.spec.ts:24:1 › keyboard stage controls copy actions and mobile docs drawer ─
+    e2e/test-phase-live.spec.ts:60:1 › phone Palette drag portal and RunWaterfall detail focus remain in frame 
+  2 passed (29.0s)

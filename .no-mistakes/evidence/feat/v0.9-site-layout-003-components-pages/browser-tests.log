@@ -1,0 +1,278 @@
+[WebServer] (node:18770) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 107 tests using 4 workers
+
+(node:18826) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:18828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:18833) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:18829) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/107] e2e/component-docs.spec.ts:35:2 › AlertDialog docs load with fixtures and navigation
+[2/107] e2e/component-docs.spec.ts:35:2 › AlertBanner docs load with fixtures and navigation
+[3/107] e2e/component-docs.spec.ts:28:1 › component index lists every documented component
+[4/107] e2e/component-docs.spec.ts:35:2 › Accordion docs load with fixtures and navigation
+[5/107] e2e/component-docs.spec.ts:35:2 › ApprovalCard docs load with fixtures and navigation
+[6/107] e2e/component-docs.spec.ts:35:2 › Autocomplete docs load with fixtures and navigation
+[7/107] e2e/component-docs.spec.ts:35:2 › Badge docs load with fixtures and navigation
+[8/107] e2e/component-docs.spec.ts:35:2 › BarChart docs load with fixtures and navigation
+[9/107] e2e/component-docs.spec.ts:35:2 › Bars docs load with fixtures and navigation
+[10/107] e2e/component-docs.spec.ts:35:2 › Breadcrumbs docs load with fixtures and navigation
+[11/107] e2e/component-docs.spec.ts:35:2 › Button docs load with fixtures and navigation
+[12/107] e2e/component-docs.spec.ts:35:2 › Card docs load with fixtures and navigation
+[13/107] e2e/component-docs.spec.ts:35:2 › BulkGeneration docs load with fixtures and navigation
+[14/107] e2e/component-docs.spec.ts:35:2 › ChatLauncher docs load with fixtures and navigation
+[15/107] e2e/component-docs.spec.ts:35:2 › Checkbox docs load with fixtures and navigation
+[16/107] e2e/component-docs.spec.ts:35:2 › Chip docs load with fixtures and navigation
+[17/107] e2e/component-docs.spec.ts:35:2 › Citation docs load with fixtures and navigation
+[18/107] e2e/component-docs.spec.ts:35:2 › CodeBlock docs load with fixtures and navigation
+[19/107] e2e/component-docs.spec.ts:35:2 › Combobox docs load with fixtures and navigation
+[20/107] e2e/component-docs.spec.ts:35:2 › CopyButton docs load with fixtures and navigation
+[21/107] e2e/component-docs.spec.ts:35:2 › CopyField docs load with fixtures and navigation
+[22/107] e2e/component-docs.spec.ts:35:2 › CurrencyInput docs load with fixtures and navigation
+[23/107] e2e/component-docs.spec.ts:35:2 › DataTable docs load with fixtures and navigation
+[24/107] e2e/component-docs.spec.ts:35:2 › DateRangePicker docs load with fixtures and navigation
+[25/107] e2e/component-docs.spec.ts:35:2 › Dialog docs load with fixtures and navigation
+[26/107] e2e/component-docs.spec.ts:35:2 › Distribution docs load with fixtures and navigation
+[27/107] e2e/component-docs.spec.ts:35:2 › Drawer docs load with fixtures and navigation
+[28/107] e2e/component-docs.spec.ts:35:2 › EmptyState docs load with fixtures and navigation
+[29/107] e2e/component-docs.spec.ts:35:2 › Field docs load with fixtures and navigation
+[30/107] e2e/component-docs.spec.ts:35:2 › FileInput docs load with fixtures and navigation
+[31/107] e2e/component-docs.spec.ts:35:2 › Form docs load with fixtures and navigation
+[32/107] e2e/component-docs.spec.ts:35:2 › HoverCard docs load with fixtures and navigation
+[33/107] e2e/component-docs.spec.ts:35:2 › Input docs load with fixtures and navigation
+[34/107] e2e/component-docs.spec.ts:35:2 › Kbd docs load with fixtures and navigation
+[35/107] e2e/component-docs.spec.ts:35:2 › Menu docs load with fixtures and navigation
+[36/107] e2e/component-docs.spec.ts:35:2 › Meter docs load with fixtures and navigation
+[37/107] e2e/component-docs.spec.ts:35:2 › NumberInput docs load with fixtures and navigation
+[38/107] e2e/component-docs.spec.ts:35:2 › PageHeader docs load with fixtures and navigation
+[39/107] e2e/component-docs.spec.ts:35:2 › Pagination docs load with fixtures and navigation
+[40/107] e2e/component-docs.spec.ts:35:2 › PhoneInput docs load with fixtures and navigation
+[41/107] e2e/component-docs.spec.ts:35:2 › Popover docs load with fixtures and navigation
+[42/107] e2e/component-docs.spec.ts:35:2 › Radio docs load with fixtures and navigation
+[43/107] e2e/component-docs.spec.ts:35:2 › Rating docs load with fixtures and navigation
+[44/107] e2e/component-docs.spec.ts:35:2 › RollingNumber docs load with fixtures and navigation
+[45/107] e2e/component-docs.spec.ts:35:2 › SegmentedControl docs load with fixtures and navigation
+[46/107] e2e/component-docs.spec.ts:35:2 › Select docs load with fixtures and navigation
+[47/107] e2e/component-docs.spec.ts:35:2 › Skeleton docs load with fixtures and navigation
+[48/107] e2e/component-docs.spec.ts:35:2 › Slider docs load with fixtures and navigation
+[49/107] e2e/component-docs.spec.ts:35:2 › SplitButton docs load with fixtures and navigation
+[50/107] e2e/component-docs.spec.ts:35:2 › Squadmate docs load with fixtures and navigation
+[51/107] e2e/component-docs.spec.ts:35:2 › StarterCards docs load with fixtures and navigation
+[52/107] e2e/component-docs.spec.ts:35:2 › StatTile docs load with fixtures and navigation
+[53/107] e2e/component-docs.spec.ts:35:2 › StatusIcon docs load with fixtures and navigation
+[54/107] e2e/component-docs.spec.ts:35:2 › Suggestions docs load with fixtures and navigation
+[55/107] e2e/component-docs.spec.ts:35:2 › Switch docs load with fixtures and navigation
+[56/107] e2e/component-docs.spec.ts:35:2 › Tabs docs load with fixtures and navigation
+[57/107] e2e/component-docs.spec.ts:35:2 › Textarea docs load with fixtures and navigation
+[58/107] e2e/component-docs.spec.ts:35:2 › TimeInput docs load with fixtures and navigation
+[59/107] e2e/component-docs.spec.ts:35:2 › TokenInput docs load with fixtures and navigation
+[60/107] e2e/component-docs.spec.ts:35:2 › Tooltip docs load with fixtures and navigation
+[61/107] e2e/component-docs.spec.ts:35:2 › GenerationQueue docs load with fixtures and navigation
+[62/107] e2e/component-docs.spec.ts:35:2 › Tree docs load with fixtures and navigation
+[63/107] e2e/component-docs.spec.ts:35:2 › WorkflowCard docs load with fixtures and navigation
+[64/107] e2e/component-docs.spec.ts:35:2 › Avatar docs load with fixtures and navigation
+[65/107] e2e/component-docs.spec.ts:35:2 › AvatarStack docs load with fixtures and navigation
+[66/107] e2e/component-docs.spec.ts:35:2 › Progress docs load with fixtures and navigation
+[67/107] e2e/component-docs.spec.ts:35:2 › RunWaterfall docs load with fixtures and navigation
+[68/107] e2e/component-docs.spec.ts:35:2 › Timeline docs load with fixtures and navigation
+[69/107] e2e/component-docs.spec.ts:35:2 › AgentRun docs load with fixtures and navigation
+[70/107] e2e/component-docs.spec.ts:35:2 › GoalCard docs load with fixtures and navigation
+[71/107] e2e/component-docs.spec.ts:35:2 › LiveRuns docs load with fixtures and navigation
+[72/107] e2e/component-docs.spec.ts:35:2 › TaskQueue docs load with fixtures and navigation
+[73/107] e2e/component-docs.spec.ts:35:2 › OtpInput docs load with fixtures and navigation
+[74/107] e2e/component-docs.spec.ts:35:2 › PasswordInput docs load with fixtures and navigation
+[75/107] e2e/component-docs.spec.ts:35:2 › OwnerMessageView docs load with fixtures and navigation
+[76/107] e2e/component-docs.spec.ts:35:2 › Chat docs load with fixtures and navigation
+[77/107] e2e/component-docs.spec.ts:35:2 › ChatReply docs load with fixtures and navigation
+[78/107] e2e/component-docs.spec.ts:35:2 › Feedback docs load with fixtures and navigation
+[79/107] e2e/component-docs.spec.ts:35:2 › BranchSwitcher docs load with fixtures and navigation
+  1) e2e/component-docs.spec.ts:35:2 › ChatReply docs load with fixtures and navigation ────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('main h1')
+    Expected: "ChatReply"
+    Error: strict mode violation: locator('main h1') resolved to 2 elements:
+        1) <h1 lang="en" dir="ltr">ChatReply</h1> aka getByRole('heading', { name: 'ChatReply' })
+        2) <h1>Deployment status</h1> aka getByRole('heading', { name: 'Deployment status' })
+
+    Call log:
+      - Expect "toHaveText" locator('main h1') with timeout 5000ms
+      - waiting for locator('main h1')
+
+
+      37 | 		test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
+      38 | 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
+    > 39 | 		await expect(page.locator("main h1")).toHaveText(name);
+         | 		                                      ^
+      40 | 		const docs = page.locator(".markdown-document");
+      41 | 		await expect(docs.getByRole("heading", { name: "Description" })).toBeVisible();
+      42 | 		await expect(docs.getByRole("heading", { name: "Props" })).toBeVisible();
+        at {run-worktree}/e2e/component-docs.spec.ts:39:41
+
+    Error Context: ../../../evidence/01M93004S2CBPPXS0C4Q3M3QY2/results/component-docs-ChatReply-d-9a21a-ith-fixtures-and-navigation/error-context.md
+
+
+[80/107] e2e/component-docs.spec.ts:35:2 › Sidebar docs load with fixtures and navigation
+[81/107] e2e/component-docs.spec.ts:35:2 › ThemeToggle docs load with fixtures and navigation
+(node:19041) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[82/107] e2e/component-docs.spec.ts:35:2 › Toolbar docs load with fixtures and navigation
+[83/107] e2e/component-docs.spec.ts:35:2 › CommandPalette docs load with fixtures and navigation
+[84/107] e2e/component-docs.spec.ts:35:2 › Node docs load with fixtures and navigation
+[85/107] e2e/component-docs.spec.ts:35:2 › InlineEdit docs load with fixtures and navigation
+[86/107] e2e/component-docs.spec.ts:35:2 › Canvas docs load with fixtures and navigation
+[87/107] e2e/component-docs.spec.ts:35:2 › Palette docs load with fixtures and navigation
+[88/107] e2e/component-docs.spec.ts:35:2 › Inspector docs load with fixtures and navigation
+[89/107] e2e/component-docs.spec.ts:35:2 › MiniMap docs load with fixtures and navigation
+[90/107] e2e/component-docs.spec.ts:35:2 › Toast docs load with fixtures and navigation
+[91/107] e2e/component-docs.spec.ts:192:1 › component page uses three-column DocsLayout with stage controls, rail and expand dialog
+[92/107] e2e/component-docs.spec.ts:265:2 › Checkbox stage expanded labels activate their visible controls
+[93/107] e2e/component-docs.spec.ts:265:2 › Radio stage expanded labels activate their visible controls
+[94/107] e2e/component-docs.spec.ts:282:2 › Sidebar stage phone mode creates a mobile viewport inline and expanded
+  2) e2e/component-docs.spec.ts:265:2 › Radio stage expanded labels activate their visible controls 
+
+    Error: expect(locator).not.toBeChecked() failed
+
+    Locator: getByRole('dialog', { name: 'Radio', exact: true }).getByRole('radio', { name: 'Standard national carrier', exact: true })
+    Expected: not checked
+    Error: strict mode violation: getByRole('dialog', { name: 'Radio', exact: true }).getByRole('radio', { name: 'Standard national carrier', exact: true }) resolved to 2 elements:
+        1) <button role="radio" type="button" tabindex="-1" class="ts-radio" data-slot="radio" data-unchecked="" aria-checked="false" id="preview-radio-carrier"></button> aka getByRole('region', { name: 'Radio states' }).getByRole('radio', { name: 'Standard national carrier' })
+        2) <button role="radio" type="button" tabindex="-1" class="ts-radio" data-slot="radio" data-unchecked="" aria-checked="false"></button> aka getByRole('region', { name: 'OpenUI fixture' }).getByRole('radio', { name: 'Standard national carrier' })
+
+    Call log:
+      - Expect "not toBeChecked" getByRole('dialog', { name: 'Radio', exact: true }).getByRole('radio', { name: 'Standard national carrier', exact: true }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Radio', exact: true }).getByRole('radio', { name: 'Standard national carrier', exact: true })
+
+
+      268 | 		const dialog = page.getByRole("dialog", { name, exact: true });
+      269 | 		const control = dialog.getByRole(role, { name: label, exact: true });
+    > 270 | 		await expect(control).not.toBeChecked();
+          | 		                          ^
+      271 | 		await dialog.locator("label").filter({ hasText: label }).click();
+      272 | 		await expect(control).toBeChecked();
+      273 | 		await expect(page.locator(".stage-canvas--component")).toHaveCount(0);
+        at {run-worktree}/e2e/component-docs.spec.ts:270:29
+
+    Error Context: ../../../evidence/01M93004S2CBPPXS0C4Q3M3QY2/results/component-docs-Radio-stage-15437-vate-their-visible-controls/error-context.md
+
+
+[95/107] e2e/component-docs.spec.ts:303:1 › ThemeToggle stage changes only its effective preview theme
+[96/107] e2e/component-docs.spec.ts:334:2 › DateRangePicker phone stage uses its own viewport, portals and focus
+(node:19076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[97/107] e2e/component-docs.spec.ts:334:2 › Drawer phone stage uses its own viewport, portals and focus
+[98/107] e2e/component-docs.spec.ts:282:2 › DataTable stage phone mode creates a mobile viewport inline and expanded
+[99/107] e2e/component-docs.spec.ts:334:2 › CommandPalette phone stage uses its own viewport, portals and focus
+[100/107] e2e/component-docs.spec.ts:385:1 › phone stage relays unhandled Escape and restores Expand focus
+[101/107] e2e/component-docs.spec.ts:404:2 › Sidebar phone stage hash links stay inside the preview
+[102/107] e2e/component-docs.spec.ts:404:2 › Breadcrumbs phone stage hash links stay inside the preview
+[103/107] e2e/component-docs.spec.ts:404:2 › HoverCard phone stage hash links stay inside the preview
+  3) e2e/component-docs.spec.ts:303:1 › ThemeToggle stage changes only its effective preview theme ─
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.stage-box').locator('.stage-canvas--component')
+    Expected: "light"
+    Received: "dark"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.stage-box').locator('.stage-canvas--component') with timeout 5000ms
+      - waiting for locator('.stage-box').locator('.stage-canvas--component')
+        14 × locator resolved to <div lang="en" dir="ltr" data-theme="dark" data-stage-width="phone" class="stage-canvas--component">…</div>
+           - unexpected value "dark"
+
+
+      315 | 			const example = phone ? page.frameLocator("iframe.comp-stage-phone").locator("body") : canvas;
+      316 | 			await example.getByRole("button", { name: "Switch to light theme" }).click();
+    > 317 | 			await expect(canvas).toHaveAttribute("data-theme", "light");
+          | 			                     ^
+      318 | 			await expect(example.getByRole("button", { name: "Switch to dark theme" })).toBeVisible();
+      319 | 			if (phone) {
+      320 | 				await expect(page.frameLocator("iframe.comp-stage-phone").locator("html")).toHaveAttribute("data-theme", "light");
+        at {run-worktree}/e2e/component-docs.spec.ts:317:25
+
+    Error Context: ../../../evidence/01M93004S2CBPPXS0C4Q3M3QY2/results/component-docs-ThemeToggle-e1492-its-effective-preview-theme/error-context.md
+
+
+(node:19118) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[104/107] e2e/preview.spec.ts:258:1 › catalog filters and links without interactive specimens
+[105/107] e2e/preview.spec.ts:293:1 › catalog sidebar groups switch groups and show catalog counts in en
+[106/107] e2e/preview.spec.ts:352:1 › catalog stages fit the full specimen at mobile and desktop widths
+[107/107] e2e/preview.spec.ts:464:1 › catalog sidebar mirrors to the inline-start edge in RTL
+  4) e2e/component-docs.spec.ts:404:2 › HoverCard phone stage hash links stay inside the preview ───
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('iframe.comp-stage-phone').contentFrame().locator('a[href^="#"]:visible').nth(1)
+        - locator resolved to <a href="#pisa" data-closed="" class="ts-hover-card__trigger" data-slot="hover-card-trigger">Pisa</a>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <p>Handles order capture, carrier labels and return …</p> from <section class="dialog-preview__grid" aria-label="HoverCard examples">…</section> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <p>Handles order capture, carrier labels and return …</p> from <section class="dialog-preview__grid" aria-label="HoverCard examples">…</section> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        42 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <p>Handles order capture, carrier labels and return …</p> from <section class="dialog-preview__grid" aria-label="HoverCard examples">…</section> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+      - element was detached from the DOM, retrying
+
+
+      418 | 				const link = links.nth(index);
+      419 | 				const hash = await link.getAttribute("href");
+    > 420 | 				await link.click();
+          | 				           ^
+      421 | 				await expect
+      422 | 					.poll(() => frame.locator("html").evaluate((html) => html.ownerDocument.defaultView?.location.hash))
+      423 | 					.toBe(hash);
+        at {run-worktree}/e2e/component-docs.spec.ts:420:16
+
+    Error Context: ../../../evidence/01M93004S2CBPPXS0C4Q3M3QY2/results/component-docs-HoverCard-p-3c425-nks-stay-inside-the-preview/error-context.md
+
+
+  4 failed
+    e2e/component-docs.spec.ts:35:2 › ChatReply docs load with fixtures and navigation ─────────────
+    e2e/component-docs.spec.ts:265:2 › Radio stage expanded labels activate their visible controls ─
+    e2e/component-docs.spec.ts:303:1 › ThemeToggle stage changes only its effective preview theme ──
+    e2e/component-docs.spec.ts:404:2 › HoverCard phone stage hash links stay inside the preview ────
+  103 passed (1.2m)

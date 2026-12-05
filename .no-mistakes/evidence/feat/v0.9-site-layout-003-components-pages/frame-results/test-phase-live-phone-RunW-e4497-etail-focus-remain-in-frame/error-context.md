@@ -1,0 +1,891 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: test-phase-live.spec.ts >> phone RunWaterfall portal and detail focus remain in frame
+- Location: e2e/test-phase-live.spec.ts:61:47
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - link "Skip to content" [ref=e3] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "Design system" [ref=e7] [cursor=pointer]:
+        - /url: /?locale=en&dir=ltr&theme=light
+      - navigation "Primary navigation" [ref=e9]:
+        - link "Foundations" [ref=e10] [cursor=pointer]:
+          - /url: /foundations?locale=en&dir=ltr&theme=light
+        - link "Components" [ref=e11] [cursor=pointer]:
+          - /url: /components?locale=en&dir=ltr&theme=light
+        - link "Templates" [ref=e12] [cursor=pointer]:
+          - /url: /templates?locale=en&dir=ltr&theme=light
+        - link "Nodes" [ref=e13] [cursor=pointer]:
+          - /url: /nodes?locale=en&dir=ltr&theme=light
+        - link "Chat" [ref=e14] [cursor=pointer]:
+          - /url: /chat?locale=en&dir=ltr&theme=light
+        - link "Get started" [ref=e15] [cursor=pointer]:
+          - /url: /get-started?locale=en&dir=ltr&theme=light
+      - generic [ref=e16]:
+        - button "Search ⌘K" [ref=e17] [cursor=pointer]:
+          - generic [ref=e19]:
+            - generic [ref=e23]: Search
+            - generic [ref=e24]: ⌘K
+        - button "العربية" [ref=e25] [cursor=pointer]
+        - radiogroup "Theme" [ref=e28]:
+          - radio "Light" [checked] [ref=e29] [cursor=pointer]
+          - radio [checked] [aria-hidden]
+          - radio "Dark" [ref=e32] [cursor=pointer]
+          - radio [aria-hidden]
+          - radio "System" [ref=e35] [cursor=pointer]
+          - radio [aria-hidden]
+  - generic [ref=e38]:
+    - complementary "Components" [ref=e39]:
+      - generic [ref=e40]:
+        - searchbox "Filter components" [ref=e44]
+        - generic [ref=e45]: /
+      - link "All components 89" [ref=e46] [cursor=pointer]:
+        - /url: /components?locale=en&dir=ltr&theme=light
+        - generic [ref=e47]: All components
+        - generic [ref=e48]: "89"
+      - navigation "Categories" [ref=e49]:
+        - button "Actions 10" [ref=e51] [cursor=pointer]:
+          - generic [ref=e52]: Actions
+          - generic [ref=e53]: "10"
+        - button "Forms 21" [ref=e58] [cursor=pointer]:
+          - generic [ref=e59]: Forms
+          - generic [ref=e60]: "21"
+        - button "Feedback 13" [ref=e65] [cursor=pointer]:
+          - generic [ref=e66]: Feedback
+          - generic [ref=e67]: "13"
+        - button "Data and charts 9" [ref=e72] [cursor=pointer]:
+          - generic [ref=e73]: Data and charts
+          - generic [ref=e74]: "9"
+        - generic [ref=e78]:
+          - button "Chat and agents 20" [expanded] [ref=e79] [cursor=pointer]:
+            - generic [ref=e80]: Chat and agents
+            - generic [ref=e81]: "20"
+          - list [ref=e85]:
+            - listitem [ref=e86]:
+              - link "AgentRun" [ref=e87] [cursor=pointer]:
+                - /url: /components/AgentRun?locale=en&dir=ltr&theme=light
+            - listitem [ref=e88]:
+              - link "ApprovalCard" [ref=e89] [cursor=pointer]:
+                - /url: /components/ApprovalCard?locale=en&dir=ltr&theme=light
+            - listitem [ref=e90]:
+              - link "Avatar" [ref=e91] [cursor=pointer]:
+                - /url: /components/Avatar?locale=en&dir=ltr&theme=light
+            - listitem [ref=e92]:
+              - link "AvatarStack" [ref=e93] [cursor=pointer]:
+                - /url: /components/AvatarStack?locale=en&dir=ltr&theme=light
+            - listitem [ref=e94]:
+              - link "BranchSwitcher" [ref=e95] [cursor=pointer]:
+                - /url: /components/BranchSwitcher?locale=en&dir=ltr&theme=light
+            - listitem [ref=e96]:
+              - link "BulkGeneration" [ref=e97] [cursor=pointer]:
+                - /url: /components/BulkGeneration?locale=en&dir=ltr&theme=light
+            - listitem [ref=e98]:
+              - link "Chat" [ref=e99] [cursor=pointer]:
+                - /url: /components/Chat?locale=en&dir=ltr&theme=light
+            - listitem [ref=e100]:
+              - link "ChatLauncher" [ref=e101] [cursor=pointer]:
+                - /url: /components/ChatLauncher?locale=en&dir=ltr&theme=light
+            - listitem [ref=e102]:
+              - link "ChatReply" [ref=e103] [cursor=pointer]:
+                - /url: /components/ChatReply?locale=en&dir=ltr&theme=light
+            - listitem [ref=e104]:
+              - link "Citation" [ref=e105] [cursor=pointer]:
+                - /url: /components/Citation?locale=en&dir=ltr&theme=light
+            - listitem [ref=e106]:
+              - link "Feedback" [ref=e107] [cursor=pointer]:
+                - /url: /components/Feedback?locale=en&dir=ltr&theme=light
+            - listitem [ref=e108]:
+              - link "GoalCard" [ref=e109] [cursor=pointer]:
+                - /url: /components/GoalCard?locale=en&dir=ltr&theme=light
+            - listitem [ref=e110]:
+              - link "GenerationQueue" [ref=e111] [cursor=pointer]:
+                - /url: /components/GenerationQueue?locale=en&dir=ltr&theme=light
+            - listitem [ref=e112]:
+              - link "OwnerMessageView" [ref=e113] [cursor=pointer]:
+                - /url: /components/OwnerMessageView?locale=en&dir=ltr&theme=light
+            - listitem [ref=e114]:
+              - link "RunWaterfall" [ref=e115] [cursor=pointer]:
+                - /url: /components/RunWaterfall?locale=en&dir=ltr&theme=light
+            - listitem [ref=e116]:
+              - link "Squadmate" [ref=e117] [cursor=pointer]:
+                - /url: /components/Squadmate?locale=en&dir=ltr&theme=light
+            - listitem [ref=e118]:
+              - link "StarterCards" [ref=e119] [cursor=pointer]:
+                - /url: /components/StarterCards?locale=en&dir=ltr&theme=light
+            - listitem [ref=e120]:
+              - link "Suggestions" [ref=e121] [cursor=pointer]:
+                - /url: /components/Suggestions?locale=en&dir=ltr&theme=light
+            - listitem [ref=e122]:
+              - link "LiveRuns" [ref=e123] [cursor=pointer]:
+                - /url: /components/LiveRuns?locale=en&dir=ltr&theme=light
+            - listitem [ref=e124]:
+              - link "TaskQueue" [ref=e125] [cursor=pointer]:
+                - /url: /components/TaskQueue?locale=en&dir=ltr&theme=light
+        - button "App shell 10" [ref=e127] [cursor=pointer]:
+          - generic [ref=e128]: App shell
+          - generic [ref=e129]: "10"
+        - button "Workflow 6" [ref=e134] [cursor=pointer]:
+          - generic [ref=e135]: Workflow
+          - generic [ref=e136]: "6"
+    - main "RunWaterfall" [ref=e140]:
+      - generic [ref=e141]:
+        - navigation "Breadcrumb" [ref=e142]:
+          - link "Components" [ref=e143] [cursor=pointer]:
+            - /url: /components?locale=en&dir=ltr&theme=light
+          - link "Chat and agents" [ref=e147] [cursor=pointer]:
+            - /url: /components?locale=en&dir=ltr&theme=light&group=chat
+          - generic [ref=e151]: RunWaterfall
+        - generic [ref=e152]:
+          - generic [ref=e153]:
+            - heading "RunWaterfall" [level=1] [ref=e154]
+            - generic [ref=e155]: OpenUI
+          - paragraph [ref=e156]: Track a long background job across squadmates on a time axis.
+          - generic [ref=e157]:
+            - button "Copy prompt" [ref=e158] [cursor=pointer]
+            - status [ref=e167]
+            - button "Copy code" [ref=e168] [cursor=pointer]
+            - status [ref=e177]
+            - button "Copy page" [ref=e178] [cursor=pointer]
+            - status [ref=e187]
+      - region "Live examples" [ref=e188]:
+        - generic [ref=e189]:
+          - radiogroup "Stage views" [ref=e190]:
+            - radio "Preview" [checked] [ref=e191] [cursor=pointer]
+            - radio [checked] [aria-hidden]
+            - radio "Code" [ref=e192] [cursor=pointer]
+            - radio [aria-hidden]
+            - radio "OpenUI" [ref=e193] [cursor=pointer]
+            - radio [aria-hidden]
+          - generic [ref=e194]:
+            - radiogroup "Preview language" [ref=e195]:
+              - radio "English" [checked] [ref=e196] [cursor=pointer]
+              - radio [checked] [aria-hidden]
+              - radio "العربية" [ref=e197] [cursor=pointer]
+              - radio [aria-hidden]
+            - radiogroup "Preview theme" [ref=e198]:
+              - radio "Light" [checked] [ref=e199] [cursor=pointer]
+              - radio [checked] [aria-hidden]
+              - radio "Dark" [ref=e203] [cursor=pointer]
+              - radio [aria-hidden]
+            - radiogroup "Preview width" [ref=e206]:
+              - radio "Fit" [ref=e207] [cursor=pointer]
+              - radio [aria-hidden]
+              - radio "390px" [checked] [ref=e212] [cursor=pointer]
+              - radio [checked] [aria-hidden]
+            - button "Expand" [ref=e216] [cursor=pointer]
+        - iframe [active] [ref=e223]:
+          - generic [ref=f1e3]:
+            - generic [ref=f1e4]:
+              - heading "Working job with live playhead and inline detail" [level=2] [ref=f1e8]
+              - generic [ref=f1e10]:
+                - generic [ref=f1e11]:
+                  - button "Advance now" [ref=f1e12] [cursor=pointer]
+                  - button "Reset" [ref=f1e15] [cursor=pointer]
+                - generic [ref=f1e18]:
+                  - region "Working run waterfall example" [ref=f1e19]:
+                    - generic [ref=f1e20]:
+                      - generic [ref=f1e21]:
+                        - generic [ref=f1e26]:
+                          - heading "Research the Riyadh home-goods market" [level=3] [ref=f1e27]
+                          - paragraph [ref=f1e28]: 4 squadmates · 7 steps · job-204
+                        - generic [ref=f1e29]: Working
+                      - generic [ref=f1e31]:
+                        - generic [ref=f1e32]:
+                          - generic [ref=f1e33]: Elapsed
+                          - strong [ref=f1e34]: 17m 30s
+                        - generic [ref=f1e35]:
+                          - generic [ref=f1e36]: Steps
+                          - strong [ref=f1e37]: 6 / 7
+                        - generic [ref=f1e38]:
+                          - generic [ref=f1e39]: Outputs
+                          - strong [ref=f1e40]: "7"
+                        - generic [ref=f1e41]:
+                          - generic [ref=f1e42]: Squadmates
+                          - strong [ref=f1e43]: "4"
+                    - treegrid "Research the Riyadh home-goods market" [ref=f1e44]:
+                      - row [ref=f1e45]:
+                        - columnheader "0m 5m 10m 15m 20m 25m Now" [ref=f1e46]:
+                          - generic [ref=f1e47]: 0m
+                          - generic [ref=f1e48]: 5m
+                          - generic [ref=f1e49]: 10m
+                          - generic [ref=f1e50]: 15m
+                          - generic [ref=f1e51]: 20m
+                          - generic [ref=f1e52]: 25m
+                          - generic [ref=f1e53]: Now
+                      - generic [ref=f1e55]:
+                        - rowgroup [ref=f1e56]:
+                          - row "Plan research scope, Petra, Done, Start 0m, Duration 2m 30s" [level=1] [ref=f1e57] [cursor=pointer]:
+                            - gridcell "Petra, Done Plan research scope Petra · Lead" [ref=f1e58]:
+                              - img "Petra, Done" [ref=f1e60]
+                              - generic [ref=f1e61]:
+                                - generic [ref=f1e62]: Plan research scope
+                                - generic [ref=f1e63]: Petra · Lead
+                              - generic [aria-hidden] [ref=f1e64]: 2m 30s
+                            - gridcell "Plan research scope (2m 30s)" [ref=f1e65]
+                        - rowgroup [ref=f1e68]:
+                          - row "Research competitors and pricing, Rio, Done, Start 2.5m, Duration 9m 30s" [expanded] [level=1] [ref=f1e69] [cursor=pointer]:
+                            - gridcell "Fold Research competitors and pricing Rio, Done Research competitors and pricing Rio · Research" [ref=f1e70]:
+                              - button "Fold Research competitors and pricing" [ref=f1e71]
+                              - img "Rio, Done" [ref=f1e76]
+                              - generic [ref=f1e77]:
+                                - generic [ref=f1e78]: Research competitors and pricing
+                                - generic [ref=f1e79]: Rio · Research
+                              - generic [aria-hidden] [ref=f1e80]: 9m 30s
+                            - gridcell "Research competitors and pricing (9m 30s)" [ref=f1e81]
+                          - row "Search Riyadh home-goods stores, Rio, Done, Start 2.5m, Duration 3m" [level=2] [ref=f1e84] [cursor=pointer]:
+                            - gridcell "Search Riyadh home-goods stores Web search" [ref=f1e85]:
+                              - generic [ref=f1e89]:
+                                - generic [ref=f1e90]: Search Riyadh home-goods stores
+                                - generic [ref=f1e91]: Web search
+                              - generic [aria-hidden] [ref=f1e92]: 3m
+                            - gridcell "Search Riyadh home-goods stores (3m)" [ref=f1e93]
+                          - row "Compare 6 stores, Rio, Done, Start 5.5m, Duration 4m 30s" [level=2] [selected] [ref=f1e96] [cursor=pointer]:
+                            - gridcell "Compare 6 stores 6 stores" [ref=f1e97]:
+                              - generic [ref=f1e101]:
+                                - generic [ref=f1e102]: Compare 6 stores
+                                - generic [ref=f1e103]: 6 stores
+                              - generic [aria-hidden] [ref=f1e104]: 4m 30s
+                            - gridcell "Compare 6 stores (4m 30s)" [ref=f1e105]
+                          - row "Summarize market findings, Rio, Done, Start 10m, Duration 2m" [level=2] [ref=f1e108] [cursor=pointer]:
+                            - gridcell "Summarize market findings Synthesis" [ref=f1e109]:
+                              - generic [ref=f1e113]:
+                                - generic [ref=f1e114]: Summarize market findings
+                                - generic [ref=f1e115]: Synthesis
+                              - generic [aria-hidden] [ref=f1e116]: 2m
+                            - gridcell "Summarize market findings (2m)" [ref=f1e117]
+                        - rowgroup [ref=f1e120]:
+                          - row "Model pricing and margin, Zurich, Done, Start 11.5m, Duration 4m 30s" [level=1] [ref=f1e121] [cursor=pointer]:
+                            - gridcell "Zurich, Done Model pricing and margin Zurich · Pricing" [ref=f1e122]:
+                              - img "Zurich, Done" [ref=f1e124]
+                              - generic [ref=f1e125]:
+                                - generic [ref=f1e126]: Model pricing and margin
+                                - generic [ref=f1e127]: Zurich · Pricing
+                              - generic [aria-hidden] [ref=f1e128]: 4m 30s
+                            - gridcell "Model pricing and margin (4m 30s)" [ref=f1e129]
+                        - rowgroup [ref=f1e132]:
+                          - row "Draft the launch plan, Kyoto, Running, Start 14.5m, Duration 3m…" [level=1] [ref=f1e133] [cursor=pointer]:
+                            - gridcell "Kyoto, Running skill Draft the launch plan Kyoto · Launch plan" [ref=f1e134]:
+                              - img "Kyoto, Running skill" [ref=f1e136]
+                              - generic [ref=f1e243]:
+                                - generic [ref=f1e244]: Draft the launch plan
+                                - generic [ref=f1e245]: Kyoto · Launch plan
+                              - generic [aria-hidden] [ref=f1e246]: 3m…
+                            - gridcell [ref=f1e247]:
+                              - generic "Draft the launch plan (3m…)" [ref=f1e249]
+                    - generic [ref=f1e250]:
+                      - generic [ref=f1e251]:
+                        - generic [ref=f1e252]: Done
+                        - generic [ref=f1e254]: Running
+                        - generic [ref=f1e256]: Paused
+                        - generic [ref=f1e258]: Failed
+                      - button "Pause" [ref=f1e261] [cursor=pointer]
+                  - dialog [ref=f1e266]:
+                    - generic [ref=f1e268]:
+                      - heading "Step details" [level=2] [ref=f1e269]
+                      - button "Close step details" [active] [ref=f1e270] [cursor=pointer]
+                    - generic [ref=f1e276]:
+                      - generic [ref=f1e277]:
+                        - generic [ref=f1e278]:
+                          - img "Rio, Done" [ref=f1e280]
+                          - generic [ref=f1e281]:
+                            - strong [ref=f1e282]: Compare 6 stores
+                            - generic [ref=f1e283]: Rio · Start 5.5m · Duration 4m 30s
+                        - generic [ref=f1e284]: Done
+                      - generic [ref=f1e286]:
+                        - generic [ref=f1e287]:
+                          - generic [ref=f1e288]: Took in
+                          - paragraph [ref=f1e289]: Top 6 Riyadh home-goods storefronts shortlisted by delivery speed and bundle pricing.
+                        - generic [ref=f1e290]:
+                          - generic [ref=f1e291]: Produced
+                          - list [ref=f1e292]:
+                            - listitem [ref=f1e293]:
+                              - generic [ref=f1e297]:
+                                - link "Storefront A — Tableware & Dining" [ref=f1e299] [cursor=pointer]:
+                                  - /url: https://riyadh-retail-a.example/tableware
+                                - generic [ref=f1e300]: https://riyadh-retail-a.example/tableware
+                                - generic [ref=f1e301]: Median basket SAR 340 · 24h delivery
+                            - listitem [ref=f1e302]:
+                              - generic [ref=f1e306]:
+                                - strong [ref=f1e308]: riyadh-6-stores-matrix.csv
+                                - generic [ref=f1e309]: 6 stores · 42 SKUs compared
+            - generic [ref=f1e310]:
+              - heading "Failed step with folded parent and retry" [level=2] [ref=f1e314]
+              - region "Build the store website" [ref=f1e317]:
+                - generic [ref=f1e318]:
+                  - generic [ref=f1e319]:
+                    - generic [ref=f1e324]:
+                      - heading "Build the store website" [level=3] [ref=f1e325]
+                      - paragraph [ref=f1e326]: 3 squadmates · 5 steps · job-199
+                    - generic [ref=f1e327]: Failed
+                  - generic [ref=f1e328]:
+                    - generic [ref=f1e329]:
+                      - generic [ref=f1e330]: Elapsed
+                      - strong [ref=f1e331]: 31m 42s
+                    - generic [ref=f1e332]:
+                      - generic [ref=f1e333]: Steps
+                      - strong [ref=f1e334]: 4 / 5
+                    - generic [ref=f1e335]:
+                      - generic [ref=f1e336]: Outputs
+                      - strong [ref=f1e337]: "1"
+                    - generic [ref=f1e338]:
+                      - generic [ref=f1e339]: Squadmates
+                      - strong [ref=f1e340]: "3"
+                - treegrid "Build the store website" [ref=f1e341]:
+                  - row [ref=f1e342]:
+                    - columnheader "0m 15m 30m 45m" [ref=f1e343]:
+                      - generic [ref=f1e344]: 0m
+                      - generic [ref=f1e345]: 15m
+                      - generic [ref=f1e346]: 30m
+                      - generic [ref=f1e347]: 45m
+                  - generic [ref=f1e349]:
+                    - rowgroup [ref=f1e350]:
+                      - row "Build store pages, Pisa, Done, Start 0m, Duration 20m" [level=1] [ref=f1e351] [cursor=pointer]:
+                        - gridcell "Unfold Build store pages Pisa, Done Build store pages Pisa · Pages 2 steps" [ref=f1e352]:
+                          - button "Unfold Build store pages" [ref=f1e353]
+                          - img "Pisa, Done" [ref=f1e358]
+                          - generic [ref=f1e359]:
+                            - generic [ref=f1e360]: Build store pages
+                            - generic [ref=f1e361]: Pisa · Pages
+                          - generic [ref=f1e362]: 2 steps
+                          - generic [aria-hidden] [ref=f1e363]: 20m
+                        - gridcell "Build store pages (20m)" [ref=f1e364]
+                    - rowgroup [ref=f1e366]:
+                      - row "Write English and Arabic copy, Kyoto, Done, Start 10m, Duration 18m" [level=1] [ref=f1e367] [cursor=pointer]:
+                        - gridcell "Kyoto, Done Write English and Arabic copy Kyoto · Copy" [ref=f1e368]:
+                          - img "Kyoto, Done" [ref=f1e370]
+                          - generic [ref=f1e371]:
+                            - generic [ref=f1e372]: Write English and Arabic copy
+                            - generic [ref=f1e373]: Kyoto · Copy
+                          - generic [aria-hidden] [ref=f1e374]: 18m
+                        - gridcell "Write English and Arabic copy (18m)" [ref=f1e375]
+                    - rowgroup [ref=f1e377]:
+                      - row "Prepare products and stock feed, Giza, Failed, Start 22m, Duration 9m 42s" [level=1] [ref=f1e378] [cursor=pointer]:
+                        - gridcell "Giza, Escalated Prepare products and stock feed Giza · Products" [ref=f1e379]:
+                          - img "Giza, Escalated" [ref=f1e381]
+                          - generic [ref=f1e382]:
+                            - generic [ref=f1e383]: Prepare products and stock feed
+                            - generic [ref=f1e384]: Giza · Products
+                          - generic [aria-hidden] [ref=f1e385]: 9m 42s
+                        - gridcell "Prepare products and stock feed (9m 42s)" [ref=f1e386]
+                - generic [ref=f1e388]:
+                  - generic [ref=f1e389]:
+                    - generic [ref=f1e390]: Done
+                    - generic [ref=f1e392]: Running
+                    - generic [ref=f1e394]: Paused
+                    - generic [ref=f1e396]: Failed
+                  - button "Retry" [ref=f1e399] [cursor=pointer]
+            - generic [ref=f1e404]:
+              - heading "Narrow Team board pane (side sheet from inline end)" [level=2] [ref=f1e408]
+              - region "Market research — narrow pane" [ref=f1e412]:
+                - generic [ref=f1e413]:
+                  - generic [ref=f1e414]:
+                    - generic [ref=f1e419]:
+                      - heading "Market research — narrow pane" [level=3] [ref=f1e420]
+                      - paragraph [ref=f1e421]: Select any step to open the side sheet
+                    - generic [ref=f1e422]: Working
+                  - generic [ref=f1e424]:
+                    - generic [ref=f1e425]:
+                      - generic [ref=f1e426]: Elapsed
+                      - strong [ref=f1e427]: 17m 30s
+                    - generic [ref=f1e428]:
+                      - generic [ref=f1e429]: Steps
+                      - strong [ref=f1e430]: 6 / 7
+                    - generic [ref=f1e431]:
+                      - generic [ref=f1e432]: Outputs
+                      - strong [ref=f1e433]: "7"
+                    - generic [ref=f1e434]:
+                      - generic [ref=f1e435]: Squadmates
+                      - strong [ref=f1e436]: "4"
+                - treegrid "Market research — narrow pane" [ref=f1e437]:
+                  - row [ref=f1e438]:
+                    - columnheader "0m 5m 10m 15m 20m 25m Now" [ref=f1e439]:
+                      - generic [ref=f1e440]: 0m
+                      - generic [ref=f1e441]: 5m
+                      - generic [ref=f1e442]: 10m
+                      - generic [ref=f1e443]: 15m
+                      - generic [ref=f1e444]: 20m
+                      - generic [ref=f1e445]: 25m
+                      - generic [ref=f1e446]: Now
+                  - generic [ref=f1e448]:
+                    - rowgroup [ref=f1e449]:
+                      - row "Plan research scope, Petra, Done, Start 0m, Duration 2m 30s" [level=1] [ref=f1e450] [cursor=pointer]:
+                        - gridcell "Petra, Done Plan research scope Petra · Lead" [ref=f1e451]:
+                          - img "Petra, Done" [ref=f1e453]
+                          - generic [ref=f1e454]:
+                            - generic [ref=f1e455]: Plan research scope
+                            - generic [ref=f1e456]: Petra · Lead
+                          - generic [aria-hidden] [ref=f1e457]: 2m 30s
+                        - gridcell "Plan research scope (2m 30s)" [ref=f1e458]
+                    - rowgroup [ref=f1e461]:
+                      - row "Research competitors and pricing, Rio, Done, Start 2.5m, Duration 9m 30s" [expanded] [level=1] [ref=f1e462] [cursor=pointer]:
+                        - gridcell "Fold Research competitors and pricing Rio, Done Research competitors and pricing Rio · Research" [ref=f1e463]:
+                          - button "Fold Research competitors and pricing" [ref=f1e464]
+                          - img "Rio, Done" [ref=f1e469]
+                          - generic [ref=f1e470]:
+                            - generic [ref=f1e471]: Research competitors and pricing
+                            - generic [ref=f1e472]: Rio · Research
+                          - generic [aria-hidden] [ref=f1e473]: 9m 30s
+                        - gridcell "Research competitors and pricing (9m 30s)" [ref=f1e474]
+                      - row "Search Riyadh home-goods stores, Rio, Done, Start 2.5m, Duration 3m" [level=2] [ref=f1e477] [cursor=pointer]:
+                        - gridcell "Search Riyadh home-goods stores Web search" [ref=f1e478]:
+                          - generic [ref=f1e482]:
+                            - generic [ref=f1e483]: Search Riyadh home-goods stores
+                            - generic [ref=f1e484]: Web search
+                          - generic [aria-hidden] [ref=f1e485]: 3m
+                        - gridcell "Search Riyadh home-goods stores (3m)" [ref=f1e486]
+                      - row "Compare 6 stores, Rio, Done, Start 5.5m, Duration 4m 30s" [level=2] [ref=f1e489] [cursor=pointer]:
+                        - gridcell "Compare 6 stores 6 stores" [ref=f1e490]:
+                          - generic [ref=f1e494]:
+                            - generic [ref=f1e495]: Compare 6 stores
+                            - generic [ref=f1e496]: 6 stores
+                          - generic [aria-hidden] [ref=f1e497]: 4m 30s
+                        - gridcell "Compare 6 stores (4m 30s)" [ref=f1e498]
+                      - row "Summarize market findings, Rio, Done, Start 10m, Duration 2m" [level=2] [ref=f1e501] [cursor=pointer]:
+                        - gridcell "Summarize market findings Synthesis" [ref=f1e502]:
+                          - generic [ref=f1e506]:
+                            - generic [ref=f1e507]: Summarize market findings
+                            - generic [ref=f1e508]: Synthesis
+                          - generic [aria-hidden] [ref=f1e509]: 2m
+                        - gridcell "Summarize market findings (2m)" [ref=f1e510]
+                    - rowgroup [ref=f1e513]:
+                      - row "Model pricing and margin, Zurich, Done, Start 11.5m, Duration 4m 30s" [level=1] [ref=f1e514] [cursor=pointer]:
+                        - gridcell "Zurich, Done Model pricing and margin Zurich · Pricing" [ref=f1e515]:
+                          - img "Zurich, Done" [ref=f1e517]
+                          - generic [ref=f1e518]:
+                            - generic [ref=f1e519]: Model pricing and margin
+                            - generic [ref=f1e520]: Zurich · Pricing
+                          - generic [aria-hidden] [ref=f1e521]: 4m 30s
+                        - gridcell "Model pricing and margin (4m 30s)" [ref=f1e522]
+                    - rowgroup [ref=f1e525]:
+                      - row "Draft the launch plan, Kyoto, Running, Start 14.5m, Duration 3m…" [level=1] [ref=f1e526] [cursor=pointer]:
+                        - gridcell "Kyoto, Running skill Draft the launch plan Kyoto · Launch plan" [ref=f1e527]:
+                          - img "Kyoto, Running skill" [ref=f1e529]
+                          - generic [ref=f1e636]:
+                            - generic [ref=f1e637]: Draft the launch plan
+                            - generic [ref=f1e638]: Kyoto · Launch plan
+                          - generic [aria-hidden] [ref=f1e639]: 3m…
+                        - gridcell [ref=f1e640]:
+                          - generic "Draft the launch plan (3m…)" [ref=f1e642]
+                - generic [ref=f1e644]:
+                  - generic [ref=f1e645]: Done
+                  - generic [ref=f1e647]: Running
+                  - generic [ref=f1e649]: Paused
+                  - generic [ref=f1e651]: Failed
+            - region "OpenUI fixture" [ref=f1e653]:
+              - region "Research the Riyadh home-goods market" [ref=f1e657]:
+                - generic [ref=f1e658]:
+                  - generic [ref=f1e659]:
+                    - generic [ref=f1e664]:
+                      - heading "Research the Riyadh home-goods market" [level=3] [ref=f1e665]
+                      - paragraph [ref=f1e666]: 3 squadmates · 4 steps · job-204
+                    - generic [ref=f1e667]: Working
+                  - generic [ref=f1e669]:
+                    - generic [ref=f1e670]:
+                      - generic [ref=f1e671]: Elapsed
+                      - strong [ref=f1e672]: 17m 30s
+                    - generic [ref=f1e673]:
+                      - generic [ref=f1e674]: Steps
+                      - strong [ref=f1e675]: 3 / 4
+                    - generic [ref=f1e676]:
+                      - generic [ref=f1e677]: Outputs
+                      - strong [ref=f1e678]: 4 items
+                    - generic [ref=f1e679]:
+                      - generic [ref=f1e680]: Squadmates
+                      - strong [ref=f1e681]: "3"
+                - treegrid "Research the Riyadh home-goods market" [ref=f1e682]:
+                  - row [ref=f1e683]:
+                    - columnheader "0m 5m 10m 15m 20m 25m Now" [ref=f1e684]:
+                      - generic [ref=f1e685]: 0m
+                      - generic [ref=f1e686]: 5m
+                      - generic [ref=f1e687]: 10m
+                      - generic [ref=f1e688]: 15m
+                      - generic [ref=f1e689]: 20m
+                      - generic [ref=f1e690]: 25m
+                      - generic [ref=f1e691]: Now
+                  - generic [ref=f1e693]:
+                    - rowgroup [ref=f1e694]:
+                      - row "Plan research scope, Petra, Done, Start 0m, Duration 2m 30s" [level=1] [ref=f1e695] [cursor=pointer]:
+                        - gridcell "Petra, Done Plan research scope Petra · Lead" [ref=f1e696]:
+                          - img "Petra, Done" [ref=f1e698]
+                          - generic [ref=f1e699]:
+                            - generic [ref=f1e700]: Plan research scope
+                            - generic [ref=f1e701]: Petra · Lead
+                          - generic [aria-hidden] [ref=f1e702]: 2m 30s
+                        - gridcell "Plan research scope (2m 30s)" [ref=f1e703]
+                    - rowgroup [ref=f1e706]:
+                      - row "Research competitors and pricing, Rio, Done, Start 2.5m, Duration 9m 30s" [expanded] [level=1] [ref=f1e707] [cursor=pointer]:
+                        - gridcell "Fold Research competitors and pricing Rio, Done Research competitors and pricing Rio · Research" [ref=f1e708]:
+                          - button "Fold Research competitors and pricing" [ref=f1e709]
+                          - img "Rio, Done" [ref=f1e714]
+                          - generic [ref=f1e715]:
+                            - generic [ref=f1e716]: Research competitors and pricing
+                            - generic [ref=f1e717]: Rio · Research
+                          - generic [aria-hidden] [ref=f1e718]: 9m 30s
+                        - gridcell "Research competitors and pricing (9m 30s)" [ref=f1e719]
+                      - row "Compare 6 stores, Rio, Done, Start 5.5m, Duration 4m 30s" [level=2] [ref=f1e722] [cursor=pointer]:
+                        - gridcell "Compare 6 stores 6 stores" [ref=f1e723]:
+                          - generic [ref=f1e727]:
+                            - generic [ref=f1e728]: Compare 6 stores
+                            - generic [ref=f1e729]: 6 stores
+                          - generic [aria-hidden] [ref=f1e730]: 4m 30s
+                        - gridcell "Compare 6 stores (4m 30s)" [ref=f1e731]
+                    - rowgroup [ref=f1e734]:
+                      - row "Draft the launch plan, Kyoto, Running, Start 14.5m, Duration 3m…" [level=1] [ref=f1e735] [cursor=pointer]:
+                        - gridcell "Kyoto, Running skill Draft the launch plan Kyoto · Launch plan" [ref=f1e736]:
+                          - img "Kyoto, Running skill" [ref=f1e738]
+                          - generic [ref=f1e845]:
+                            - generic [ref=f1e846]: Draft the launch plan
+                            - generic [ref=f1e847]: Kyoto · Launch plan
+                          - generic [aria-hidden] [ref=f1e848]: 3m…
+                        - gridcell [ref=f1e849]:
+                          - generic "Draft the launch plan (3m…)" [ref=f1e851]
+                - generic [ref=f1e853]:
+                  - generic [ref=f1e854]: Done
+                  - generic [ref=f1e856]: Running
+                  - generic [ref=f1e858]: Paused
+                  - generic [ref=f1e860]: Failed
+      - region "API reference" [ref=e224]:
+        - generic [ref=e225]:
+          - region "Description" [ref=e226]:
+            - heading "Description" [level=2] [ref=e227]
+            - paragraph [ref=e228]:
+              - text: Import
+              - code [ref=e229]: RunWaterfall
+              - text: from
+              - code [ref=e230]: "@tensquads/ui/react"
+              - text: .
+              - code [ref=e231]: RunWaterfall
+              - text: displays long background jobs as a time-axis waterfall with a header, summary tiles, one lane per squadmate, nested steps that fold and unfold, dashed running bars up to a host-driven
+              - code [ref=e232]: now
+              - text: playhead, and a step detail panel.
+          - region "Props" [ref=e233]:
+            - heading "Props" [level=2] [ref=e234]
+            - generic [ref=e235]:
+              - table [ref=e237]:
+                - rowgroup [ref=e238]:
+                  - row [ref=e239]:
+                    - columnheader "Prop" [ref=e240]
+                    - columnheader "Type" [ref=e241]
+                    - columnheader "Behaviour" [ref=e242]
+                - rowgroup [ref=e243]:
+                  - row [ref=e244]:
+                    - cell [ref=e245]:
+                      - code [ref=e246]: title
+                    - cell [ref=e247]:
+                      - code [ref=e248]: string
+                    - cell "Names the job in the header and labels the waterfall grid." [ref=e249]
+                  - row [ref=e250]:
+                    - cell [ref=e251]:
+                      - code [ref=e252]: subtitle
+                    - cell [ref=e253]:
+                      - code [ref=e254]: string
+                    - cell "Optional summary line under the title." [ref=e255]
+                  - row [ref=e256]:
+                    - cell [ref=e257]:
+                      - code [ref=e258]: state
+                    - cell [ref=e259]:
+                      - code [ref=e260]: "\"working\" | \"paused\" | \"done\" | \"failed\""
+                    - cell "Job state shown in the header badge and footer action." [ref=e261]
+                  - row [ref=e262]:
+                    - cell [ref=e263]:
+                      - code [ref=e264]: stats
+                    - cell [ref=e265]:
+                      - code [ref=e266]: readonly RunWaterfallStat[]
+                    - cell [ref=e267]:
+                      - text: Optional summary tiles. When omitted or empty, shows elapsed time, completed/total steps, outputs, and unique squadmates across all nested step depths. Elapsed time uses
+                      - code [ref=e268]: now
+                      - text: in every job state, or the latest step endpoint when
+                      - code [ref=e269]: now
+                      - text: is omitted.
+                  - row [ref=e270]:
+                    - cell [ref=e271]:
+                      - code [ref=e272]: steps
+                    - cell [ref=e273]:
+                      - code [ref=e274]: readonly RunWaterfallStep[]
+                    - cell [ref=e275]:
+                      - text: Top-level steps with optional arbitrarily nested
+                      - code [ref=e276]: children
+                      - text: and
+                      - code [ref=e277]: detail
+                      - text: .
+                  - row [ref=e278]:
+                    - cell [ref=e279]:
+                      - code [ref=e280]: scale
+                    - cell [ref=e281]:
+                      - code [ref=e282]: number
+                    - cell [ref=e283]:
+                      - text: Total span of the time axis in
+                      - code [ref=e284]: unit
+                      - text: .
+                  - row [ref=e285]:
+                    - cell [ref=e286]:
+                      - code [ref=e287]: unit
+                    - cell [ref=e288]:
+                      - code [ref=e289]: "\"minutes\" | \"hours\""
+                    - cell [ref=e290]:
+                      - text: Time axis unit. Defaults to
+                      - code [ref=e291]: "\"minutes\""
+                      - text: .
+                  - row [ref=e292]:
+                    - cell [ref=e293]:
+                      - code [ref=e294]: ticks
+                    - cell [ref=e295]:
+                      - code [ref=e296]: readonly number[]
+                    - cell "Optional tick positions along the axis." [ref=e297]
+                  - row [ref=e298]:
+                    - cell [ref=e299]:
+                      - code [ref=e300]: now
+                    - cell [ref=e301]:
+                      - code [ref=e302]: number
+                    - cell [ref=e303]:
+                      - text: Host-supplied elapsed time in
+                      - code [ref=e304]: unit
+                      - text: . Sets the derived elapsed tile and extends running durations to at least
+                      - code [ref=e305]: now - start
+                      - text: . Durations can exceed
+                      - code [ref=e306]: scale
+                      - text: ; bar geometry is clipped to the axis. The playhead appears only while the job is working.
+                  - row [ref=e307]:
+                    - cell [ref=e308]:
+                      - code [ref=e309]: pauseNote
+                    - cell [ref=e310]:
+                      - code [ref=e311]: string
+                    - cell "Optional warning note shown while paused." [ref=e312]
+                  - row [ref=e313]:
+                    - cell [ref=e314]:
+                      - code [ref=e315]: locale
+                    - cell [ref=e316]:
+                      - code [ref=e317]: "\"en\" | \"ar\""
+                    - cell [ref=e318]:
+                      - text: Formats labels, durations, and squadmate names. Defaults to
+                      - code [ref=e319]: "\"en\""
+                      - text: .
+                  - row [ref=e320]:
+                    - cell [ref=e321]:
+                      - code [ref=e322]: selectedStepId
+                    - cell [ref=e323]:
+                      - code [ref=e324]: string | null
+                    - cell "Controlled selected step ID." [ref=e325]
+                  - row [ref=e326]:
+                    - cell [ref=e327]:
+                      - code [ref=e328]: defaultSelectedStepId
+                    - cell [ref=e329]:
+                      - code [ref=e330]: string | null
+                    - cell "Initial selected step ID when uncontrolled." [ref=e331]
+                  - row [ref=e332]:
+                    - cell [ref=e333]:
+                      - code [ref=e334]: onSelectedStepIdChange
+                    - cell [ref=e335]:
+                      - code [ref=e336]: (id, details) => void
+                    - cell [ref=e337]:
+                      - text: Fires before a selection or dismissal is committed. Call
+                      - code [ref=e338]: details.cancel()
+                      - text: to veto the change.
+                  - row [ref=e339]:
+                    - cell [ref=e340]:
+                      - code [ref=e341]: expandedStepIds
+                    - cell [ref=e342]:
+                      - code [ref=e343]: readonly string[]
+                    - cell "Controlled list of unfolded parent step IDs." [ref=e344]
+                  - row [ref=e345]:
+                    - cell [ref=e346]:
+                      - code [ref=e347]: defaultExpandedStepIds
+                    - cell [ref=e348]:
+                      - code [ref=e349]: readonly string[]
+                    - cell [ref=e350]:
+                      - text: Initial unfolded parent step IDs when uncontrolled. When omitted, unfolds parents at every depth unless their
+                      - code [ref=e351]: defaultFolded
+                      - text: is
+                      - code [ref=e352]: "true"
+                      - text: .
+                  - row [ref=e353]:
+                    - cell [ref=e354]:
+                      - code [ref=e355]: onExpandedStepIdsChange
+                    - cell [ref=e356]:
+                      - code [ref=e357]: (ids, details) => void
+                    - cell [ref=e358]:
+                      - text: Fires before a parent step folds or unfolds. Call
+                      - code [ref=e359]: details.cancel()
+                      - text: to veto the change.
+                  - row [ref=e360]:
+                    - cell [ref=e361]:
+                      - code [ref=e362]: onAction
+                    - cell [ref=e363]:
+                      - code [ref=e364]: (action, payload?) => void
+                    - cell [ref=e365]:
+                      - text: Handles
+                      - code [ref=e366]: pause
+                      - text: ","
+                      - code [ref=e367]: resume
+                      - text: ","
+                      - code [ref=e368]: retry
+                      - text: ", and"
+                      - code [ref=e369]: retry-step
+                      - text: actions.
+                  - row [ref=e370]:
+                    - cell [ref=e371]:
+                      - code [ref=e372]: disabled
+                    - cell [ref=e373]:
+                      - code [ref=e374]: boolean
+                    - cell "Disables action buttons." [ref=e375]
+              - heading "Layout and responsive behaviour" [level=3] [ref=e376]
+              - paragraph [ref=e377]:
+                - text: Container queries (
+                - code [ref=e378]: "@container ts-waterfall"
+                - text: ") adapt the component to its container width rather than the viewport:"
+              - list [ref=e379]:
+                - listitem [ref=e380]:
+                  - text: Wide containers (
+                  - code [ref=e381]: ">= 44rem"
+                  - text: "): two-column waterfall grid with the step detail inline inside the card."
+                - listitem [ref=e382]:
+                  - text: Narrow panes (
+                  - code [ref=e383]: 25rem
+                  - text: to
+                  - code [ref=e384]: 44rem
+                  - text: "): compact grid with the step detail in a side sheet from the inline end."
+                - listitem [ref=e385]:
+                  - text: Phone widths (
+                  - code [ref=e386]: < 25rem
+                  - text: "): stacked list of steps with proportional inline bars and the step detail in a bottom sheet."
+              - paragraph [ref=e387]: An active selection opens its detail automatically, including an initial selection. Resizing preserves the selection and changes the detail presentation to match the container.
+              - paragraph [ref=e388]: A folded step's count includes all descendants, at every depth.
+              - paragraph [ref=e389]:
+                - text: Lanes stay neutral (
+                - code [ref=e390]: "--ts-gray-600"
+                - text: "). Colour indicates state only: info for running, warning for paused, and danger for failed. In RTL, the time axis mirrors via logical properties so zero starts on the inline start."
+              - heading "Keyboard and accessibility" [level=3] [ref=e391]
+              - list [ref=e392]:
+                - listitem [ref=e393]:
+                  - code [ref=e394]: ArrowUp
+                  - text: and
+                  - code [ref=e395]: ArrowDown
+                  - text: move roving focus between visible steps.
+                  - code [ref=e396]: Home
+                  - text: and
+                  - code [ref=e397]: End
+                  - text: jump to the first and last step.
+                - listitem [ref=e398]:
+                  - code [ref=e399]: ArrowRight
+                  - text: unfolds a folded parent step (or moves to its first child).
+                  - code [ref=e400]: ArrowLeft
+                  - text: folds an unfolded parent step (or moves to its parent). Both mirror in RTL.
+                - listitem [ref=e401]:
+                  - code [ref=e402]: Enter
+                  - text: or
+                  - code [ref=e403]: Space
+                  - text: selects the focused step and opens its detail panel.
+                - listitem [ref=e404]:
+                  - code [ref=e405]: Escape
+                  - text: closes the detail panel, including when focus is inside it. Dismissal returns focus to the selected step row, its nearest visible ancestor when folded, or the first surviving row. Focus also recovers to a surviving row when a live step update removes the focused detail.
+                - listitem [ref=e406]: Each row announces the step title, squadmate name, state, start time, and duration.
+              - heading "Motion" [level=3] [ref=e407]
+              - paragraph [ref=e408]:
+                - text: Running bars animate growth along the inline axis and the live playhead pulses gently. Only the first running squadmate animates (D33). Under
+                - code [ref=e409]: prefers-reduced-motion
+                - text: or
+                - code [ref=e410]: data-ts-motion-reduced
+                - text: ", bar growth and playhead animation stop while current values stay visible."
+              - heading "OpenUI" [level=3] [ref=e411]
+              - paragraph [ref=e412]:
+                - text: Use
+                - code [ref=e413]: RunWaterfall(title, state, scale, steps, unit, now, subtitle, stats, ticks, pauseNote, defaultSelectedStepId, locale)
+                - text: to stream a background job's progress. Omitted
+                - code [ref=e414]: locale
+                - text: inherits the renderer's locale; the React component's default is listed in the props table.
+              - paragraph [ref=e415]:
+                - text: The OpenUI schema limits
+                - code [ref=e416]: steps
+                - text: to two levels (top-level steps and direct children) and rejects deeper nesting rather than stripping it. Direct children may omit
+                - code [ref=e417]: children
+                - text: or set it to
+                - code [ref=e418]: "[]"
+                - text: ", and may include the optional boolean"
+                - code [ref=e419]: defaultFolded
+                - text: . Use the React
+                - code [ref=e420]: RunWaterfall
+                - text: component directly when a job needs three or more levels.
+              - paragraph [ref=e421]:
+                - text: Footer and step retry actions emit structured chat actions named
+                - code [ref=e422]: run-waterfall.pause
+                - text: ","
+                - code [ref=e423]: run-waterfall.resume
+                - text: ","
+                - code [ref=e424]: run-waterfall.retry
+                - text: ", and"
+                - code [ref=e425]: run-waterfall.retry-step
+                - text: . Actions are disabled during streaming and while the host handles an action. An accepted action keeps them locked (D23). Returning
+                - code [ref=e426]: "false"
+                - text: or rejecting or throwing from the host handler unlocks them for another attempt.
+              - paragraph [ref=e427]: "Credits: Idea from UI Stacks' Trace waterfall (MIT; idea only, no code copied)."
+          - region "Usage" [ref=e428]:
+            - heading "Usage" [level=2] [ref=e429]
+            - generic [ref=e430]:
+              - generic [ref=e431]:
+                - generic [ref=e432]: tsx
+                - generic [ref=e433]:
+                  - button "Copy" [ref=e434] [cursor=pointer]
+                  - status [ref=e443]
+              - code [ref=e445]: "import { RunWaterfall } from \"@tensquads/ui/react\"; export function MarketResearchRun() { return ( <RunWaterfall title=\"Research the Riyadh home-goods market\" state=\"working\" scale={25} now={17.5} steps={[ { id: \"plan\", agent: \"petra\", title: \"Plan scope\", start: 0, duration: 2.5, status: \"done\" }, { id: \"draft\", agent: \"kyoto\", title: \"Draft launch plan\", start: 14.5, duration: 3, status: \"running\" }, ]} /> ); }"
+      - generic [ref=e446]:
+        - heading "OpenUI fixture" [level=2] [ref=e447]
+        - group [ref=e448]:
+          - generic "Show fixture source" [ref=e449] [cursor=pointer]
+      - navigation "Component pages" [ref=e450]:
+        - 'link "Previous: Progress" [ref=e451] [cursor=pointer]':
+          - /url: /components/Progress?locale=en&dir=ltr&theme=light
+          - text: "← Previous: Progress"
+        - 'link "Next: Timeline" [ref=e452] [cursor=pointer]':
+          - /url: /components/Timeline?locale=en&dir=ltr&theme=light
+          - text: "Next: Timeline →"
+    - complementary "On this page" [ref=e453]:
+      - generic [ref=e454]:
+        - generic [ref=e455]: On this page
+        - navigation "On this page" [ref=e460]:
+          - link "Overview" [ref=e461] [cursor=pointer]:
+            - /url: "#overview"
+          - link "Description" [ref=e462] [cursor=pointer]:
+            - /url: "#description"
+          - link "Props" [ref=e463] [cursor=pointer]:
+            - /url: "#props"
+          - link "Usage" [ref=e464] [cursor=pointer]:
+            - /url: "#usage"
+          - link "OpenUI fixture" [ref=e465] [cursor=pointer]:
+            - /url: "#openui"
+      - generic [ref=e466]:
+        - heading "Ask your agent" [level=2] [ref=e467]
+        - paragraph [ref=e468]: Paste the prompt into your coding agent to add RunWaterfall with --ts-* tokens and RTL support.
+        - button "Copy prompt" [ref=e469] [cursor=pointer]
+        - status [ref=e478]
+  - contentinfo [ref=e479]:
+    - generic [ref=e480]:
+      - generic [ref=e481]: tensquads · Design system
+      - navigation "Project resources" [ref=e482]:
+        - link "GitHub" [ref=e483] [cursor=pointer]:
+          - /url: https://github.com/moeghashim/tensquads-ui
+        - link "Get started" [ref=e484] [cursor=pointer]:
+          - /url: /get-started?locale=en&dir=ltr&theme=light
+        - link "llms.txt" [ref=e485] [cursor=pointer]:
+          - /url: /llms.txt
+        - link "Credits" [ref=e486] [cursor=pointer]:
+          - /url: /?locale=en&dir=ltr&theme=light#credits
+        - link "View as Markdown" [ref=e487] [cursor=pointer]:
+          - /url: /components/RunWaterfall.md
+```

@@ -1,0 +1,140 @@
+[WebServer] (node:20316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 2 tests using 1 worker
+
+(node:20362) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/2] e2e/test-phase-live.spec.ts:61:47 › phone Palette portal and detail focus remain in frame
+e2e/test-phase-live.spec.ts:61:47 › phone Palette portal and detail focus remain in frame
+Palette false starting
+
+Palette false closing
+
+Palette true starting
+
+Palette true closing
+
+[2/2] e2e/test-phase-live.spec.ts:61:47 › phone RunWaterfall portal and detail focus remain in frame
+e2e/test-phase-live.spec.ts:61:47 › phone RunWaterfall portal and detail focus remain in frame
+RunWaterfall false starting
+
+RunWaterfall selecting
+
+  1) e2e/test-phase-live.spec.ts:61:47 › phone RunWaterfall portal and detail focus remain in frame 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> ~/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-lcd-text --font-render-hinting=none --user-data-dir=/var/folders/28/jpf5lgdn0635bdx2yw0kljnc0000gn/T/playwright_chromiumdev_profile-RuZ6wT --remote-debugging-pipe --no-startup-window
+    <launched> pid=20367
+    [pid=20367][err] [1205/060230.191001:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=20367][err] [1205/060230.286717:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=20367][err] [1205/060235.119426:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=20367][err] [1205/060235.215586:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=20367] <gracefully close start>
+    Call log:
+      - waiting for locator('iframe.comp-stage-phone').contentFrame().getByRole('row').filter({ hasText: 'Plan research scope' }).first()
+        - locator resolved to <div role="row" tabindex="-1" aria-level="1" data-level="1" class="ts-wf-row" aria-selected="false" data-slot="run-waterfall-row" aria-label="Plan research scope, Petra, Done, Start 0m, Duration 2m 30s">…</div>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <span class="ts-wf-out__meta">6 stores · 42 SKUs compared</span> from <div popover="manual" data-slot="dialog-viewport">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div data-slot="run-waterfall-detail" class="ts-wf-detail ts-wf-detail--sheet">…</div> from <div popover="manual" data-slot="dialog-viewport">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <a href="/templates?locale=en&dir=ltr&theme=light">Templates</a> from <header class="site-header">…</header> subtree intercepts pointer events
+      11 × retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <span class="ts-wf-out__meta">6 stores · 42 SKUs compared</span> from <div popover="manual" data-slot="dialog-viewport">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div data-slot="run-waterfall-detail" class="ts-wf-detail ts-wf-detail--sheet">…</div> from <div popover="manual" data-slot="dialog-viewport">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <a href="/templates?locale=en&dir=ltr&theme=light">Templates</a> from <header class="site-header">…</header> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <a href="/templates?locale=en&dir=ltr&theme=light">Templates</a> from <header class="site-header">…</header> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span class="ts-wf-out__meta">6 stores · 42 SKUs compared</span> from <div popover="manual" data-slot="dialog-viewport">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div data-slot="run-waterfall-detail" class="ts-wf-detail ts-wf-detail--sheet">…</div> from <div popover="manual" data-slot="dialog-viewport">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <a href="/templates?locale=en&dir=ltr&theme=light">Templates</a> from <header class="site-header">…</header> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      83 |     console.log('RunWaterfall selecting');
+      84 |     const row=frame.getByRole('row').filter({hasText:'Plan research scope'}).first();
+    > 85 |     await row.click(); console.log('row clicked');
+         |               ^
+      86 |     const detail=frame.locator('.ts-wf-detail-wrap, [data-slot="dialog-content"]').filter({hasText:'Plan research scope'}).first();
+      87 |     await expect(detail).toBeVisible();
+      88 |     const close=detail.getByRole('button',{name:/Close/}).first(); await close.focus(); await close.press('Escape');
+        at {run-worktree}/e2e/test-phase-live.spec.ts:85:15
+
+    Error Context: ../../../evidence/01M93004S2CBPPXS0C4Q3M3QY2/frame-results/test-phase-live-phone-RunW-e4497-etail-focus-remain-in-frame/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../evidence/01M93004S2CBPPXS0C4Q3M3QY2/frame-results/test-phase-live-phone-RunW-e4497-etail-focus-remain-in-frame/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../evidence/01M93004S2CBPPXS0C4Q3M3QY2/frame-results/test-phase-live-phone-RunW-e4497-etail-focus-remain-in-frame/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    e2e/test-phase-live.spec.ts:61:47 › phone RunWaterfall portal and detail focus remain in frame ─
+  1 passed (38.7s)

@@ -1,0 +1,20 @@
+[WebServer] (node:19610) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 5 tests using 2 workers
+
+(node:19656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:19657) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/5] e2e/component-docs.spec.ts:265:2 › Checkbox stage expanded labels activate their visible controls
+[2/5] e2e/component-docs.spec.ts:35:2 › ChatReply docs load with fixtures and navigation
+[3/5] e2e/component-docs.spec.ts:265:2 › Radio stage expanded labels activate their visible controls
+[4/5] e2e/component-docs.spec.ts:304:1 › ThemeToggle stage changes only its effective preview theme
+[5/5] e2e/component-docs.spec.ts:406:2 › HoverCard phone stage hash links stay inside the preview
+  5 passed (9.0s)

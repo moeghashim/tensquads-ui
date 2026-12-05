@@ -1,0 +1,22 @@
+[WebServer] (node:19875) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 2 tests using 1 worker
+
+(node:19916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/2] e2e/test-phase-live.spec.ts:24:1 › keyboard stage controls copy actions and mobile docs drawer
+[2/2] e2e/test-phase-live.spec.ts:61:1 › phone Palette drag portal and RunWaterfall detail focus remain in frame
+  1) e2e/test-phase-live.spec.ts:61:1 › phone Palette drag portal and RunWaterfall detail focus remain in frame 
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: ../../../evidence/01M93004S2CBPPXS0C4Q3M3QY2/supplemental-recheck-results/test-phase-live-phone-Pale-6480b-etail-focus-remain-in-frame/error-context.md
+
+
+  1 failed
+    e2e/test-phase-live.spec.ts:61:1 › phone Palette drag portal and RunWaterfall detail focus remain in frame 
+  1 passed (34.7s)
