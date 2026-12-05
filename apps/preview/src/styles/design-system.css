@@ -533,7 +533,8 @@
 	.component-card__tags span[data-openui="true"] { color: var(--ts-info-surface-text); background: var(--ts-info-surface); }
 
 	@media (max-width: 60rem) {
-		.site-search-button span, .site-search-button kbd { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+		.site-search-button__label, .site-search-button kbd { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+		[data-slot="button"].site-search-button { aspect-ratio: 1; padding-inline: 0; }
 		.catalog { gap: var(--ts-space-6); }
 	}
 	@media (max-width: 56.25rem) {
@@ -546,7 +547,6 @@
 		:root { --site-gutter: var(--ts-space-4); }
 		.site-brand { gap: var(--ts-space-2); }
 		.site-brand img { inline-size: var(--ts-space-6); block-size: var(--ts-space-6); }
-		.site-controls .site-search-button { padding-inline: var(--ts-space-2); }
 		.site-nav a { flex: none; padding-inline: var(--ts-space-2); }
 		.design-hero, .reference-layout { grid-template-columns: minmax(0, 1fr); }
 		.design-hero { padding-block: var(--ts-space-8) var(--ts-space-6); }

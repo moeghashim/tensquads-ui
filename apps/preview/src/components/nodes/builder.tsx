@@ -21,13 +21,6 @@ import {
 	MiniMap,
 	Palette,
 	type PaletteSection,
-	Popover,
-	PopoverContent,
-	PopoverTitle,
-	PopoverTrigger,
-	SegmentedControl,
-	SegmentedControlIndicator,
-	SegmentedControlItem,
 	Squadmate,
 	squadmateCharacterName,
 	Toolbar,
@@ -42,11 +35,9 @@ import { WORKFLOW_KIND_ICON, type WorkflowNode, type WorkflowNodeKind } from "@t
 import { createLocalStorage } from "@ui-sdk/core";
 import { useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import { siteCopy } from "../../copy";
-import { signal } from "../../design-assets";
 import { type Direction, getPreviewState, type Locale } from "../../state";
-import { templateCopy } from "../../template-catalog";
-import { SitePageCommands } from "../site-page-commands";
-import { BuilderTheme, SiteControlsContext } from "../site-theme";
+import { SitePageCommands, siteSearchEvent } from "../site-page-commands";
+import { BuilderTheme } from "../site-theme";
 import { builderCopy } from "./copy";
 import {
 	type DemoWorkflow,
@@ -126,10 +117,7 @@ function Builder({
 }) {
 	const copy = builderCopy[locale];
 	const site = siteCopy[locale];
-	const design = site.designSystem;
-	const nextLocale = locale === "en" ? "ar" : "en";
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
-	const { theme: siteTheme, change: changeSite } = useContext(SiteControlsContext);
 	const [history, dispatch] = useReducer(updateHistory, workflow.document, initialHistory);
 	const { graph, settings } = history.present;
 	const [viewport, setViewport] = useState<CanvasViewport>(homeViewport);
@@ -137,7 +125,6 @@ function Builder({
 	const [mode, setMode] = useState<"pan" | "select">("select");
 	const [guideOpen, setGuideOpen] = useState(true);
 	const [commandOpen, setCommandOpen] = useState(false);
-	const [siteMenuOpen, setSiteMenuOpen] = useState(false);
 	const [sheet, setSheet] = useState<"palette" | "inspector" | null>(null);
 	const [tidying, setTidying] = useState(false);
 	const [paused, setPaused] = useState(false);
@@ -479,8 +466,11 @@ function Builder({
 			}
 		};
 		window.addEventListener("keydown", onKey);
+		const onSiteSearch = () => openCommands();
+		window.addEventListener(siteSearchEvent, onSiteSearch);
 		return () => {
 			window.removeEventListener("keydown", onKey);
+			window.removeEventListener(siteSearchEvent, onSiteSearch);
 		};
 	});
 
@@ -609,109 +599,16 @@ function Builder({
 				});
 			}}
 		>
-			<header className="builder-header">
-				<div className="builder-header__start">
-					<Popover open={siteMenuOpen} onOpenChange={setSiteMenuOpen}>
-						<PopoverTrigger
-							render={
-								<Button
-									variant="ghost"
-									size="sm"
-									className="builder-icon-btn"
-									aria-label={copy.siteMenuLabel}
-									title={copy.siteMenuLabel}
-								/>
-							}
-						>
-							<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-								<path
-									d="M2.5 4h11M2.5 8h11M2.5 12h11"
-									stroke="currentColor"
-									strokeWidth="1.5"
-									strokeLinecap="round"
-								/>
-							</svg>
-						</PopoverTrigger>
-						<PopoverContent side="bottom" align="start" className="builder-site-menu">
-							<PopoverTitle className="builder-sr-only">{copy.siteMenuLabel}</PopoverTitle>
-							<nav className="builder-site-menu__nav" aria-label={design.primaryNav}>
-								{(
-									[
-										{ to: "/foundations", label: design.foundations, active: false },
-										{ to: "/components", label: site.nav.components, active: false },
-										{ to: "/templates", label: templateCopy[locale].title, active: false },
-										{ to: "/nodes", label: site.nav.nodes, active: true },
-										{ to: "/chat", label: site.nav.chatNav, active: false },
-										{ to: "/get-started", label: site.nav.getStarted, active: false },
-									] as const
-								).map((item) => (
-									<Link
-										key={item.to}
-										to={item.to}
-										search={search}
-										aria-current={item.active ? "page" : undefined}
-										onClick={() => setSiteMenuOpen(false)}
-									>
-										<span>{item.label}</span>
-										{item.active && <Icon name="check" size={14} />}
-									</Link>
-								))}
-							</nav>
-							<hr className="builder-site-menu__sep" />
-							<div className="builder-site-menu__foot">
-								<Button
-									variant="ghost"
-									size="sm"
-									onClick={() => changeSite("locale", nextLocale)}
-									lang={nextLocale}
-								>
-									{site.locale[nextLocale]}
-								</Button>
-								<SegmentedControl
-									className="site-theme"
-									aria-label={site.themeLabel}
-									value={siteTheme}
-									onValueChange={(value) => value && changeSite("theme", value)}
-								>
-									<SegmentedControlIndicator />
-									{(["light", "dark", "system"] as const).map((mode) => (
-										<SegmentedControlItem
-											key={mode}
-											value={mode}
-											aria-label={site.theme[mode]}
-											title={site.theme[mode]}
-										>
-											<svg aria-hidden="true" viewBox="0 0 24 24">
-												{mode === "light" && (
-													<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19m11-7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
-												)}
-												{mode === "dark" && <path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z" />}
-												{mode === "system" && <path d="M3 4h18v13H3zM8 21h8m-4-4v4" />}
-											</svg>
-										</SegmentedControlItem>
-									))}
-								</SegmentedControl>
-							</div>
-						</PopoverContent>
-					</Popover>
-					<span className="builder-brand-mark" aria-hidden="true">
-						<img src={signal.light} alt="" />
-						<img className="theme-mark-dark" src={signal.dark} alt="" />
-					</span>
+			<section className="builder-bar" aria-label={workflow.name}>
+				<div className="builder-bar__start">
 					<nav className="builder-crumb" aria-label={copy.breadcrumbLabel}>
-						<Link className="builder-crumb__parent" to="/" search={search}>
-							{design.brand}
-						</Link>
-						<span className="builder-crumb__sep builder-crumb__parent" aria-hidden="true">
-							/
-						</span>
-						<Link className="builder-crumb__parent" to="/workflows" search={search}>
+						<Link to="/workflows" search={search}>
 							{site.nav.nodes}
 						</Link>
-						<span className="builder-crumb__sep builder-crumb__parent" aria-hidden="true">
+						<span className="builder-crumb__sep" aria-hidden="true">
 							/
 						</span>
-						<h1>{workflow.name}</h1>
+						<h1 aria-current="page">{workflow.name}</h1>
 					</nav>
 					<Badge
 						className="builder-status"
@@ -721,11 +618,12 @@ function Builder({
 						{hasFlow ? (paused ? copy.paused : copy.running) : copy[workflow.status]}
 					</Badge>
 				</div>
-				<div className="builder-header__end">
-					<div className="builder-header__actions">
+				<div className="builder-bar__end">
+					<div className="builder-bar__actions">
 						{hasFlow && (
 							<Button
 								size="sm"
+								pill
 								variant={paused ? "solid" : "soft"}
 								aria-pressed={paused}
 								onClick={() => setPaused((value) => !value)}
@@ -746,26 +644,22 @@ function Builder({
 						<Button
 							ref={guideButton}
 							size="sm"
+							pill
 							variant={guideOpen ? "solid" : "soft"}
 							aria-pressed={guideOpen}
 							onClick={() => setGuideOpen(!guideOpen)}
 						>
 							{copy.guide}
 						</Button>
-						<Button size="sm" variant="soft" onClick={tidy}>
+						<Button size="sm" pill variant="soft" onClick={tidy}>
 							<Icon name="layout" size={14} />
 							{copy.tidy} <kbd>⌘⇧L</kbd>
 						</Button>
-						<Button size="sm" variant="soft" onClick={openCommands}>
-							<Icon name="search" size={14} />
-							{copy.search} <kbd>⌘K</kbd>
-						</Button>
 					</div>
-					<div className="builder-header__overflow">
+					<div className="builder-bar__overflow">
 						<Menu
 							onAction={(value) => {
 								if (value === "toggle-pause") setPaused((current) => !current);
-								if (value === "search") requestAnimationFrame(openCommands);
 								if (value === "tidy") tidy();
 							}}
 						>
@@ -774,6 +668,7 @@ function Builder({
 									<Button
 										size="sm"
 										variant="soft"
+										iconOnly
 										className="builder-icon-btn"
 										ref={overflowButton}
 										aria-label={copy.moreActions}
@@ -797,10 +692,6 @@ function Builder({
 									<MenuItemIndicator />
 									{copy.guide}
 								</MenuCheckboxItem>
-								<MenuItem value="search">
-									{copy.search}
-									<MenuShortcut>⌘K</MenuShortcut>
-								</MenuItem>
 								<MenuItem value="tidy">
 									{copy.tidy}
 									<MenuShortcut>⌘⇧L</MenuShortcut>
@@ -809,7 +700,7 @@ function Builder({
 						</Menu>
 					</div>
 				</div>
-			</header>
+			</section>
 			<div
 				className="builder-stage"
 				ref={stage}

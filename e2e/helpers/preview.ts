@@ -22,10 +22,14 @@ export async function expectSharedInlineEdges(
 	const builder = path === "/nodes" || path.startsWith("/nodes/");
 	const main = page.getByRole("main");
 	const context = `${path}, ${width}px, ${direction}`;
+	const fullEdges: InlineEdges = direction === "rtl" ? { start: width, end: 0 } : { start: 0, end: width };
+	await expect
+		.poll(() => inlineEdges(page.locator(".site-header__inner")), { message: `Header on ${context}` })
+		.toEqual(fullEdges);
 	if (builder) {
-		await expect(page.locator(".site-header"), `No site header on ${context}`).toHaveCount(0);
+		await expect(page.locator(".site-footer"), `No site footer on ${context}`).toHaveCount(0);
 		await expect
-			.poll(async () => (await main.locator(".builder-header").boundingBox())?.width, {
+			.poll(async () => (await main.locator(".builder-bar").boundingBox())?.width, {
 				message: context,
 			})
 			.toBe(width);
@@ -33,10 +37,6 @@ export async function expectSharedInlineEdges(
 		return;
 	}
 
-	const fullEdges: InlineEdges = direction === "rtl" ? { start: width, end: 0 } : { start: 0, end: width };
-	await expect
-		.poll(() => inlineEdges(page.locator(".site-header__inner")), { message: `Header on ${context}` })
-		.toEqual(fullEdges);
 	await expect
 		.poll(() => inlineEdges(page.locator(".site-footer__inner")), { message: `Footer on ${context}` })
 		.toEqual(fullEdges);
