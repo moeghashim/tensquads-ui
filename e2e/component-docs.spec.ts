@@ -257,3 +257,75 @@ test("component page uses three-column DocsLayout with stage controls, rail and 
 	await expect(rail).toBeHidden();
 	await expect(page.locator(".sl-toc-inline")).toBeVisible();
 });
+
+for (const [name, label, role] of [
+	["Checkbox", "Notify customer by SMS", "checkbox"],
+	["Radio", "Standard national carrier", "radio"],
+] as const) {
+	test(`${name} stage expanded labels activate their visible controls`, async ({ page }) => {
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/components/${name}`);
+		await page.locator(".stage-box").getByRole("button", { name: "Expand" }).click();
+		const dialog = page.getByRole("dialog", { name, exact: true });
+		const control = dialog.getByRole(role, { name: label, exact: true });
+		await expect(control).not.toBeChecked();
+		await dialog.locator("label").filter({ hasText: label }).click();
+		await expect(control).toBeChecked();
+		await expect(page.locator(".stage-canvas--component")).toHaveCount(0);
+		await dialog.getByRole("button", { name: "Close", exact: true }).click();
+		await expect(
+			page.locator(".stage-canvas--component").getByRole(role, { name: label, exact: true }),
+		).toBeVisible();
+	});
+}
+
+for (const name of ["Sidebar", "DataTable"]) {
+	test(`${name} stage phone mode creates a mobile viewport inline and expanded`, async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/components/${name}`);
+		const stage = page.locator(".stage-box");
+		await stage.getByRole("radio", { name: "390px" }).click();
+		for (const expanded of [false, true]) {
+			if (expanded) await stage.getByRole("button", { name: "Expand" }).click();
+			const frame = page.frameLocator("iframe.comp-stage-phone");
+			await expect(frame.locator("body")).toBeVisible();
+			await expect
+				.poll(() => frame.locator("body").evaluate((body) => body.ownerDocument.defaultView?.innerWidth))
+				.toBe(390);
+			if (name === "Sidebar") {
+				await expect(frame.getByRole("button", { name: "Open navigation" })).toBeVisible();
+			} else {
+				await expect(frame.getByRole("table").first()).toBeVisible();
+			}
+		}
+	});
+}
+
+test("ThemeToggle stage changes only its effective preview theme", async ({ page }) => {
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/ThemeToggle");
+	const url = page.url();
+	const stage = page.locator(".stage-box");
+	for (const phone of [false, true]) {
+		if (phone) await stage.getByRole("radio", { name: "390px" }).click();
+		for (const expanded of [false, true]) {
+			await stage.getByRole("radio", { name: "Dark", exact: true }).click();
+			if (expanded) await stage.getByRole("button", { name: "Expand" }).click();
+			const canvas = expanded
+				? page.locator(".sl-expand-dialog__canvas")
+				: stage.locator(".stage-canvas--component");
+			const example = phone ? page.frameLocator("iframe.comp-stage-phone").locator("body") : canvas;
+			await example.getByRole("button", { name: "Switch to light theme" }).click();
+			await expect(canvas).toHaveAttribute("data-theme", "light");
+			await expect(example.getByRole("button", { name: "Switch to dark theme" })).toBeVisible();
+			if (phone) {
+				await expect(page.frameLocator("iframe.comp-stage-phone").locator("html")).toHaveAttribute("data-theme", "light");
+			}
+			expect(page.url()).toBe(url);
+			if (expanded) {
+				await page
+					.getByRole("dialog", { name: "ThemeToggle", exact: true })
+					.getByRole("button", { name: "Close", exact: true })
+					.click();
+			}
+		}
+	}
+});

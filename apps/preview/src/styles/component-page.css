@@ -19,15 +19,22 @@
 
 	.comp-stage-phone {
 		box-sizing: border-box;
-		inline-size: min(100%, 24.375rem);
+		display: block;
+		inline-size: 390px;
+		block-size: 600px;
 		margin-inline: auto;
-		padding: var(--ts-space-4);
-		border: 1px solid var(--ts-border-subtle);
+		border: 0;
 		border-radius: var(--ts-radius-xl);
 		background: var(--ts-canvas);
 		box-shadow: var(--ts-shadow-200);
 		overflow-x: auto;
 		min-inline-size: 0;
+	}
+
+	.comp-stage-frame-body {
+		margin: 0;
+		padding: var(--ts-space-4);
+		background: var(--ts-canvas);
 	}
 
 	.sl-expand-dialog__canvas {

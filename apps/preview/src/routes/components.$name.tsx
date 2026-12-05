@@ -1,7 +1,8 @@
-import { createFileRoute, Link, notFound, redirect, useNavigate, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect, useRouterState } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { getRegisteredComponents, TensquadsRenderer } from "@tensquads/ui/openui";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ApprovalCard } from "../../../../packages/ui/src/react/ApprovalCard/ApprovalCard";
 import { Badge, type BadgeTone } from "../../../../packages/ui/src/react/Badge/Badge";
 import { Button } from "../../../../packages/ui/src/react/Button/Button";
@@ -379,6 +380,22 @@ function ComponentPage() {
 	const previewStream =
 		fixtures[`../../../../packages/ui/src/react/${sourceName}/${sourceName}.fixture.${previewLocale}.txt`];
 
+	const example = (
+		<ComponentExample
+			locale={previewLocale}
+			direction={previewDirection}
+			theme={previewThemeValue}
+			onThemeChange={setStageTheme}
+		/>
+	);
+	const stagePreview = stageWidth === "phone" ? (
+		<PhonePreview title={name} locale={previewLocale} direction={previewDirection} theme={previewThemeValue}>
+			{example}
+		</PhonePreview>
+	) : (
+		<div className="comp-stage-fit">{example}</div>
+	);
+
 	const groupId = componentGroupMap.get(name) ?? "actions";
 	const isOpenUI = openUIComponents.has(name as ComponentName);
 	const lead = dsCopy.componentLeads[name as ComponentName] ?? "";
@@ -612,7 +629,7 @@ function ComponentPage() {
 											dir={previewDirection}
 											data-theme={previewThemeValue}
 										>
-											<ComponentExample locale={previewLocale} direction={previewDirection} />
+											{stagePreview}
 										</div>
 									)}
 								</DialogContent>
@@ -621,7 +638,7 @@ function ComponentPage() {
 					)}
 				</div>
 
-				{stageTab === "preview" && (
+				{stageTab === "preview" && !expanded && (
 					<div
 						className="stage-canvas--component"
 						lang={previewLocale}
@@ -629,9 +646,7 @@ function ComponentPage() {
 						data-theme={previewThemeValue}
 						data-stage-width={stageWidth}
 					>
-						<div className={stageWidth === "phone" ? "comp-stage-phone" : "comp-stage-fit"}>
-							<ComponentExample locale={previewLocale} direction={previewDirection} />
-						</div>
+						{stagePreview}
 					</div>
 				)}
 
@@ -1013,7 +1028,53 @@ function CompaniesPreview({ locale, stream, empty }: { locale: "en" | "ar"; stre
 	);
 }
 
-function ComponentExample({ locale, direction }: { locale: Locale; direction: "ltr" | "rtl" }) {
+function PhonePreview({
+	children,
+	title,
+	locale,
+	direction,
+	theme,
+}: {
+	children: ReactNode;
+	title: string;
+	locale: Locale;
+	direction: "ltr" | "rtl";
+	theme: "light" | "dark";
+}) {
+	const [frameDocument, setFrameDocument] = useState<Document | null>(null);
+	useEffect(() => {
+		if (!frameDocument) return;
+		frameDocument.documentElement.lang = locale;
+		frameDocument.documentElement.dir = direction;
+		frameDocument.documentElement.dataset.theme = theme;
+	}, [frameDocument, locale, direction, theme]);
+	return (
+		<iframe
+			className="comp-stage-phone"
+			title={title}
+			srcDoc='<!doctype html><html><head></head><body class="comp-doc-page comp-stage-frame-body"></body></html>'
+			onLoad={(event) => {
+				const frame = event.currentTarget.contentDocument;
+				if (!frame) return;
+				frame.head.replaceChildren(
+					...Array.from(document.querySelectorAll('style, link[rel="stylesheet"]'), (style) => style.cloneNode(true)),
+				);
+				setFrameDocument(frame);
+			}}
+		>
+			{frameDocument && createPortal(children, frameDocument.body)}
+		</iframe>
+	);
+}
+
+type ComponentExampleProps = {
+	locale: Locale;
+	direction: "ltr" | "rtl";
+	theme: "light" | "dark";
+	onThemeChange: (theme: "light" | "dark") => void;
+};
+
+function ComponentExample({ locale, direction, theme, onThemeChange }: ComponentExampleProps) {
 	const { name } = Route.useParams();
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
 	const stream = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`];
@@ -1069,7 +1130,7 @@ function ComponentExample({ locale, direction }: { locale: Locale; direction: "l
 	if (name === "GoalCard") return <GoalCardExample key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;
-	if (name === "ThemeToggle") return <ThemeTogglePreview locale={locale} />;
+	if (name === "ThemeToggle") return <ThemeTogglePreview locale={locale} theme={theme} onThemeChange={onThemeChange} />;
 	if (name === "Toolbar") return <ToolbarPreview locale={locale} />;
 	if (name === "CommandPalette") return <CommandPalettePreview locale={locale} />;
 	if (name === "DataTable" || name === "EmptyState") {
@@ -2709,26 +2770,10 @@ function ExampleCodeBlock({ code }: { code: string }) {
 	);
 }
 
-function ThemeTogglePreview({ locale }: { locale: "en" | "ar" }) {
-	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
-	const navigate = useNavigate();
-	const [systemDark, setSystemDark] = useState(false);
-	useEffect(() => {
-		const media = window.matchMedia("(prefers-color-scheme: dark)");
-		const update = () => setSystemDark(media.matches);
-		update();
-		media.addEventListener("change", update);
-		return () => media.removeEventListener("change", update);
-	}, []);
-	const { theme: setting } = getPreviewState(search);
-	const theme = setting === "system" ? (systemDark ? "dark" : "light") : setting;
+function ThemeTogglePreview({ locale, theme, onThemeChange }: Omit<ComponentExampleProps, "direction">) {
 	return (
 		<div className="component-list">
-			<ThemeToggle
-				locale={locale}
-				value={theme}
-				onValueChange={(next) => void navigate({ to: ".", search: { ...search, theme: next } as never })}
-			/>
+			<ThemeToggle locale={locale} value={theme} onValueChange={onThemeChange} />
 		</div>
 	);
 }
