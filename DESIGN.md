@@ -78,7 +78,7 @@ Template: [App shell](https://tensquads-ui-preview.mohanadgh.workers.dev/templat
 | Content panel fill | `--ts-panel` | `styles.css` `.dashboard-panel` |
 | Content panel corners | `--ts-radius-2xl` on the inline-start corners | `styles.css` `.dashboard-panel` |
 | Content panel padding | `--ts-space-8` above 60rem, `--ts-space-4` at 60rem and below | `styles.css` |
-| Content max width | None. The panel fills the space beside the navigation. For the template preview frame, see the [Site guide](README.md#site). | `styles.css` |
+| Content max width | None. The panel fills the space beside the navigation. For the template preview frame, see the [Site guide](https://github.com/moeghashim/tensquads-ui/blob/main/README.md#site). | `styles.css` |
 | Mobile | Below 960 px the Sidebar becomes a 56 px bar (measured) with a menu button that opens a sheet. Below 47.5rem the content panel loses its corners. | `sidebar.css`, `styles.css` |
 
 The Sidebar takes its width from `--ts-side-nav-width` (248 px). It does not use `--ts-side-nav-collapsed`. Use the Sidebar component; do not set its width.
@@ -103,7 +103,7 @@ From top to bottom:
 
 | Gutter | Token |
 |---|---|
-| Site page frame | Routes that use `design-wrap` retain its 76rem cap and `--ts-space-6` inline gutters, reduced to `--ts-space-4` on narrow screens (`apps/preview/src/styles/design-system.css`). For the shared header, footer and template layout, see the [Site guide](README.md#site). |
+| Site page frame | Routes that use `design-wrap` retain its 76rem cap and `--ts-space-6` inline gutters, reduced to `--ts-space-4` on narrow screens (`apps/preview/src/styles/design-system.css`). For the shared header, footer and template layout, see the [Site guide](https://github.com/moeghashim/tensquads-ui/blob/main/README.md#site). |
 | Space around the shell in the reference screens | `--ts-page-gutter` (8 px, measured in [Main.dc.html](/design/screens/Main.dc.html)) |
 | Content panel padding | `--ts-space-8` |
 | Between page header and first row | `--ts-space-6` |
