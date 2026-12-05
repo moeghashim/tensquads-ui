@@ -1,0 +1,237 @@
+{
+  "oracle": "Author intent and PLAN.md D49: mutually exclusive input sources; independent e2e/*.spec.ts filesystem inventory for full coverage; spec-only selection equals the provided existing spec.",
+  "expectedSpecs": [
+    "e2e/agent-docs.spec.ts",
+    "e2e/agent-run.spec.ts",
+    "e2e/approval-sizing.spec.ts",
+    "e2e/badge.spec.ts",
+    "e2e/bar-chart-layout.spec.ts",
+    "e2e/bulk-generation.spec.ts",
+    "e2e/button.spec.ts",
+    "e2e/canvas-flow.spec.ts",
+    "e2e/canvas.spec.ts",
+    "e2e/chat-arrow.spec.ts",
+    "e2e/chat-composer.spec.ts",
+    "e2e/chat-demo.spec.ts",
+    "e2e/chat-reply.spec.ts",
+    "e2e/chat-set.spec.ts",
+    "e2e/chat.spec.ts",
+    "e2e/chip.spec.ts",
+    "e2e/choice.spec.ts",
+    "e2e/code-and-copy.spec.ts",
+    "e2e/command-palette.spec.ts",
+    "e2e/component-docs.spec.ts",
+    "e2e/component-motion.spec.ts",
+    "e2e/copy-code.spec.ts",
+    "e2e/dashboard-components.spec.ts",
+    "e2e/dashboard-demos.spec.ts",
+    "e2e/data-table-empty-state.spec.ts",
+    "e2e/date-range-picker.spec.ts",
+    "e2e/design-guide.spec.ts",
+    "e2e/design-reference.spec.ts",
+    "e2e/dialog.spec.ts",
+    "e2e/focus-regressions.spec.ts",
+    "e2e/form.spec.ts",
+    "e2e/generation-queue.spec.ts",
+    "e2e/get-started.spec.ts",
+    "e2e/goal-card.spec.ts",
+    "e2e/input-field.spec.ts",
+    "e2e/inspector.spec.ts",
+    "e2e/live-runs.spec.ts",
+    "e2e/locale-theme-smoke-1.spec.ts",
+    "e2e/locale-theme-smoke-2.spec.ts",
+    "e2e/locale-theme-smoke-3.spec.ts",
+    "e2e/locale-theme-smoke-4.spec.ts",
+    "e2e/locale-theme-smoke-5.spec.ts",
+    "e2e/locale-theme-smoke-6.spec.ts",
+    "e2e/locale-theme-smoke-7.spec.ts",
+    "e2e/locale-theme-smoke-8.spec.ts",
+    "e2e/mascot-motion.spec.ts",
+    "e2e/menu.spec.ts",
+    "e2e/motion-recipes.spec.ts",
+    "e2e/navigation.spec.ts",
+    "e2e/node.spec.ts",
+    "e2e/nodes-builder.spec.ts",
+    "e2e/numbers-and-inputs.spec.ts",
+    "e2e/openui/fixtures.spec.ts",
+    "e2e/overlays.spec.ts",
+    "e2e/page-width.spec.ts",
+    "e2e/palette.spec.ts",
+    "e2e/platform-messages.spec.ts",
+    "e2e/preview.spec.ts",
+    "e2e/run-waterfall.spec.ts",
+    "e2e/sidebar.spec.ts",
+    "e2e/squadmate.spec.ts",
+    "e2e/stat-tile-layout.spec.ts",
+    "e2e/status-and-feedback.spec.ts",
+    "e2e/status-components.spec.ts",
+    "e2e/switch-segmented-control.spec.ts",
+    "e2e/task-queue.spec.ts",
+    "e2e/templates.spec.ts",
+    "e2e/text-entry.spec.ts",
+    "e2e/theme-toggle.spec.ts",
+    "e2e/toolbar.spec.ts",
+    "e2e/tooltip.spec.ts",
+    "e2e/workflow-components.spec.ts"
+  ],
+  "records": [
+    {
+      "name": "reject conflicting flags 1",
+      "command": [
+        "node",
+        "scripts/e2e-select.mjs",
+        "--github-output",
+        "{run-worktree}/.selector-validation-8jfKgA/conflict-0.txt",
+        "--base",
+        "HEAD~1",
+        "--files-json",
+        "[\"README.md\"]"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Use --base or --files-json, not both.\n",
+      "outputSideEffect": "GitHub output not created"
+    },
+    {
+      "name": "reject conflicting flags 2",
+      "command": [
+        "node",
+        "scripts/e2e-select.mjs",
+        "--github-output",
+        "{run-worktree}/.selector-validation-8jfKgA/conflict-1.txt",
+        "--files-json",
+        "[\"e2e/button.spec.ts\"]",
+        "--base",
+        "HEAD~1"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Use --base or --files-json, not both.\n",
+      "outputSideEffect": "Existing GitHub output unchanged"
+    },
+    {
+      "name": "reject conflicting flags 3",
+      "command": [
+        "node",
+        "scripts/e2e-select.mjs",
+        "--github-output",
+        "{run-worktree}/.selector-validation-8jfKgA/conflict-2.txt",
+        "--base",
+        "",
+        "--files-json",
+        "[]"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Use --base or --files-json, not both.\n",
+      "outputSideEffect": "GitHub output not created"
+    },
+    {
+      "name": "reject conflicting flags 4",
+      "command": [
+        "node",
+        "scripts/e2e-select.mjs",
+        "--github-output",
+        "{run-worktree}/.selector-validation-8jfKgA/conflict-3.txt",
+        "--files-json",
+        "[]",
+        "--base",
+        "not-a-valid-revision",
+        "--event",
+        "push"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Use --base or --files-json, not both.\n",
+      "outputSideEffect": "Existing GitHub output unchanged"
+    },
+    {
+      "name": "files-json alone selects one changed spec",
+      "command": [
+        "node",
+        "scripts/e2e-select.mjs",
+        "--event",
+        "pull_request",
+        "--files-json",
+        "[\"e2e/button.spec.ts\"]",
+        "--github-output",
+        "{run-worktree}/.selector-validation-8jfKgA/selected.txt"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"mode\": \"selected\",\n  \"specs\": [\n    \"e2e/button.spec.ts\"\n  ],\n  \"smokeRoutes\": [],\n  \"openuiComponents\": [],\n  \"shards\": [\n    1\n  ],\n  \"shardCount\": 1,\n  \"reasons\": [\n    \"Changed spec file: e2e/button.spec.ts\"\n  ],\n  \"predictedSeconds\": 1.95,\n  \"totalSeconds\": 1286.86\n}\n",
+      "stderr": "",
+      "githubOutput": "mode=selected\nspecs=[\"e2e/button.spec.ts\"]\nsmoke_routes=[]\nopenui_components=[]\nshards=[1]\nshard_count=1\nreasons=[\"Changed spec file: e2e/button.spec.ts\"]\n"
+    },
+    {
+      "name": "files-json docs only preserves no-e2e mode",
+      "command": [
+        "node",
+        "scripts/e2e-select.mjs",
+        "--event",
+        "pull_request",
+        "--files-json",
+        "[\"README.md\"]"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"mode\": \"none\",\n  \"specs\": [],\n  \"smokeRoutes\": [],\n  \"openuiComponents\": [],\n  \"shards\": [],\n  \"shardCount\": 0,\n  \"reasons\": [\n    \"Only non-e2e files changed (1 file).\"\n  ],\n  \"predictedSeconds\": 0,\n  \"totalSeconds\": 1286.86\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "base alone computes actual changed selector files",
+      "command": [
+        "node",
+        "scripts/e2e-select.mjs",
+        "--event",
+        "pull_request",
+        "--base",
+        "965cc02213830f28631d126f8af33818a10096ba"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"mode\": \"full\",\n  \"specs\": [\n    \"e2e/agent-docs.spec.ts\",\n    \"e2e/agent-run.spec.ts\",\n    \"e2e/approval-sizing.spec.ts\",\n    \"e2e/badge.spec.ts\",\n    \"e2e/bar-chart-layout.spec.ts\",\n    \"e2e/bulk-generation.spec.ts\",\n    \"e2e/button.spec.ts\",\n    \"e2e/canvas-flow.spec.ts\",\n    \"e2e/canvas.spec.ts\",\n    \"e2e/chat-arrow.spec.ts\",\n    \"e2e/chat-composer.spec.ts\",\n    \"e2e/chat-demo.spec.ts\",\n    \"e2e/chat-reply.spec.ts\",\n    \"e2e/chat-set.spec.ts\",\n    \"e2e/chat.spec.ts\",\n    \"e2e/chip.spec.ts\",\n    \"e2e/choice.spec.ts\",\n    \"e2e/code-and-copy.spec.ts\",\n    \"e2e/command-palette.spec.ts\",\n    \"e2e/component-docs.spec.ts\",\n    \"e2e/component-motion.spec.ts\",\n    \"e2e/copy-code.spec.ts\",\n    \"e2e/dashboard-components.spec.ts\",\n    \"e2e/dashboard-demos.spec.ts\",\n    \"e2e/data-table-empty-state.spec.ts\",\n    \"e2e/date-range-picker.spec.ts\",\n    \"e2e/design-guide.spec.ts\",\n    \"e2e/design-reference.spec.ts\",\n    \"e2e/dialog.spec.ts\",\n    \"e2e/focus-regressions.spec.ts\",\n    \"e2e/form.spec.ts\",\n    \"e2e/generation-queue.spec.ts\",\n    \"e2e/get-started.spec.ts\",\n    \"e2e/goal-card.spec.ts\",\n    \"e2e/input-field.spec.ts\",\n    \"e2e/inspector.spec.ts\",\n    \"e2e/live-runs.spec.ts\",\n    \"e2e/locale-theme-smoke-1.spec.ts\",\n    \"e2e/locale-theme-smoke-2.spec.ts\",\n    \"e2e/locale-theme-smoke-3.spec.ts\",\n    \"e2e/locale-theme-smoke-4.spec.ts\",\n    \"e2e/locale-theme-smoke-5.spec.ts\",\n    \"e2e/locale-theme-smoke-6.spec.ts\",\n    \"e2e/locale-theme-smoke-7.spec.ts\",\n    \"e2e/locale-theme-smoke-8.spec.ts\",\n    \"e2e/mascot-motion.spec.ts\",\n    \"e2e/menu.spec.ts\",\n    \"e2e/motion-recipes.spec.ts\",\n    \"e2e/navigation.spec.ts\",\n    \"e2e/node.spec.ts\",\n    \"e2e/nodes-builder.spec.ts\",\n    \"e2e/numbers-and-inputs.spec.ts\",\n    \"e2e/openui/fixtures.spec.ts\",\n    \"e2e/overlays.spec.ts\",\n    \"e2e/page-width.spec.ts\",\n    \"e2e/palette.spec.ts\",\n    \"e2e/platform-messages.spec.ts\",\n    \"e2e/preview.spec.ts\",\n    \"e2e/run-waterfall.spec.ts\",\n    \"e2e/sidebar.spec.ts\",\n    \"e2e/squadmate.spec.ts\",\n    \"e2e/stat-tile-layout.spec.ts\",\n    \"e2e/status-and-feedback.spec.ts\",\n    \"e2e/status-components.spec.ts\",\n    \"e2e/switch-segmented-control.spec.ts\",\n    \"e2e/task-queue.spec.ts\",\n    \"e2e/templates.spec.ts\",\n    \"e2e/text-entry.spec.ts\",\n    \"e2e/theme-toggle.spec.ts\",\n    \"e2e/toolbar.spec.ts\",\n    \"e2e/tooltip.spec.ts\",\n    \"e2e/workflow-components.spec.ts\"\n  ],\n  \"smokeRoutes\": [],\n  \"openuiComponents\": [],\n  \"shards\": [\n    1,\n    2,\n    3,\n    4\n  ],\n  \"shardCount\": 4,\n  \"reasons\": [\n    \"Shared core file changed: scripts/e2e-select.mjs\"\n  ],\n  \"predictedSeconds\": 1286.86,\n  \"totalSeconds\": 1286.86\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "push docs input preserves all specs",
+      "command": [
+        "node",
+        "scripts/e2e-select.mjs",
+        "--event",
+        "push",
+        "--files-json",
+        "[\"README.md\"]"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"mode\": \"full\",\n  \"specs\": [\n    \"e2e/agent-docs.spec.ts\",\n    \"e2e/agent-run.spec.ts\",\n    \"e2e/approval-sizing.spec.ts\",\n    \"e2e/badge.spec.ts\",\n    \"e2e/bar-chart-layout.spec.ts\",\n    \"e2e/bulk-generation.spec.ts\",\n    \"e2e/button.spec.ts\",\n    \"e2e/canvas-flow.spec.ts\",\n    \"e2e/canvas.spec.ts\",\n    \"e2e/chat-arrow.spec.ts\",\n    \"e2e/chat-composer.spec.ts\",\n    \"e2e/chat-demo.spec.ts\",\n    \"e2e/chat-reply.spec.ts\",\n    \"e2e/chat-set.spec.ts\",\n    \"e2e/chat.spec.ts\",\n    \"e2e/chip.spec.ts\",\n    \"e2e/choice.spec.ts\",\n    \"e2e/code-and-copy.spec.ts\",\n    \"e2e/command-palette.spec.ts\",\n    \"e2e/component-docs.spec.ts\",\n    \"e2e/component-motion.spec.ts\",\n    \"e2e/copy-code.spec.ts\",\n    \"e2e/dashboard-components.spec.ts\",\n    \"e2e/dashboard-demos.spec.ts\",\n    \"e2e/data-table-empty-state.spec.ts\",\n    \"e2e/date-range-picker.spec.ts\",\n    \"e2e/design-guide.spec.ts\",\n    \"e2e/design-reference.spec.ts\",\n    \"e2e/dialog.spec.ts\",\n    \"e2e/focus-regressions.spec.ts\",\n    \"e2e/form.spec.ts\",\n    \"e2e/generation-queue.spec.ts\",\n    \"e2e/get-started.spec.ts\",\n    \"e2e/goal-card.spec.ts\",\n    \"e2e/input-field.spec.ts\",\n    \"e2e/inspector.spec.ts\",\n    \"e2e/live-runs.spec.ts\",\n    \"e2e/locale-theme-smoke-1.spec.ts\",\n    \"e2e/locale-theme-smoke-2.spec.ts\",\n    \"e2e/locale-theme-smoke-3.spec.ts\",\n    \"e2e/locale-theme-smoke-4.spec.ts\",\n    \"e2e/locale-theme-smoke-5.spec.ts\",\n    \"e2e/locale-theme-smoke-6.spec.ts\",\n    \"e2e/locale-theme-smoke-7.spec.ts\",\n    \"e2e/locale-theme-smoke-8.spec.ts\",\n    \"e2e/mascot-motion.spec.ts\",\n    \"e2e/menu.spec.ts\",\n    \"e2e/motion-recipes.spec.ts\",\n    \"e2e/navigation.spec.ts\",\n    \"e2e/node.spec.ts\",\n    \"e2e/nodes-builder.spec.ts\",\n    \"e2e/numbers-and-inputs.spec.ts\",\n    \"e2e/openui/fixtures.spec.ts\",\n    \"e2e/overlays.spec.ts\",\n    \"e2e/page-width.spec.ts\",\n    \"e2e/palette.spec.ts\",\n    \"e2e/platform-messages.spec.ts\",\n    \"e2e/preview.spec.ts\",\n    \"e2e/run-waterfall.spec.ts\",\n    \"e2e/sidebar.spec.ts\",\n    \"e2e/squadmate.spec.ts\",\n    \"e2e/stat-tile-layout.spec.ts\",\n    \"e2e/status-and-feedback.spec.ts\",\n    \"e2e/status-components.spec.ts\",\n    \"e2e/switch-segmented-control.spec.ts\",\n    \"e2e/task-queue.spec.ts\",\n    \"e2e/templates.spec.ts\",\n    \"e2e/text-entry.spec.ts\",\n    \"e2e/theme-toggle.spec.ts\",\n    \"e2e/toolbar.spec.ts\",\n    \"e2e/tooltip.spec.ts\",\n    \"e2e/workflow-components.spec.ts\"\n  ],\n  \"smokeRoutes\": [],\n  \"openuiComponents\": [],\n  \"shards\": [\n    1,\n    2,\n    3,\n    4\n  ],\n  \"shardCount\": 4,\n  \"reasons\": [\n    \"Event is push; running full suite.\"\n  ],\n  \"predictedSeconds\": 1286.86,\n  \"totalSeconds\": 1286.86\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "workflow_dispatch docs input preserves all specs",
+      "command": [
+        "node",
+        "scripts/e2e-select.mjs",
+        "--event",
+        "workflow_dispatch",
+        "--files-json",
+        "[\"README.md\"]"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"mode\": \"full\",\n  \"specs\": [\n    \"e2e/agent-docs.spec.ts\",\n    \"e2e/agent-run.spec.ts\",\n    \"e2e/approval-sizing.spec.ts\",\n    \"e2e/badge.spec.ts\",\n    \"e2e/bar-chart-layout.spec.ts\",\n    \"e2e/bulk-generation.spec.ts\",\n    \"e2e/button.spec.ts\",\n    \"e2e/canvas-flow.spec.ts\",\n    \"e2e/canvas.spec.ts\",\n    \"e2e/chat-arrow.spec.ts\",\n    \"e2e/chat-composer.spec.ts\",\n    \"e2e/chat-demo.spec.ts\",\n    \"e2e/chat-reply.spec.ts\",\n    \"e2e/chat-set.spec.ts\",\n    \"e2e/chat.spec.ts\",\n    \"e2e/chip.spec.ts\",\n    \"e2e/choice.spec.ts\",\n    \"e2e/code-and-copy.spec.ts\",\n    \"e2e/command-palette.spec.ts\",\n    \"e2e/component-docs.spec.ts\",\n    \"e2e/component-motion.spec.ts\",\n    \"e2e/copy-code.spec.ts\",\n    \"e2e/dashboard-components.spec.ts\",\n    \"e2e/dashboard-demos.spec.ts\",\n    \"e2e/data-table-empty-state.spec.ts\",\n    \"e2e/date-range-picker.spec.ts\",\n    \"e2e/design-guide.spec.ts\",\n    \"e2e/design-reference.spec.ts\",\n    \"e2e/dialog.spec.ts\",\n    \"e2e/focus-regressions.spec.ts\",\n    \"e2e/form.spec.ts\",\n    \"e2e/generation-queue.spec.ts\",\n    \"e2e/get-started.spec.ts\",\n    \"e2e/goal-card.spec.ts\",\n    \"e2e/input-field.spec.ts\",\n    \"e2e/inspector.spec.ts\",\n    \"e2e/live-runs.spec.ts\",\n    \"e2e/locale-theme-smoke-1.spec.ts\",\n    \"e2e/locale-theme-smoke-2.spec.ts\",\n    \"e2e/locale-theme-smoke-3.spec.ts\",\n    \"e2e/locale-theme-smoke-4.spec.ts\",\n    \"e2e/locale-theme-smoke-5.spec.ts\",\n    \"e2e/locale-theme-smoke-6.spec.ts\",\n    \"e2e/locale-theme-smoke-7.spec.ts\",\n    \"e2e/locale-theme-smoke-8.spec.ts\",\n    \"e2e/mascot-motion.spec.ts\",\n    \"e2e/menu.spec.ts\",\n    \"e2e/motion-recipes.spec.ts\",\n    \"e2e/navigation.spec.ts\",\n    \"e2e/node.spec.ts\",\n    \"e2e/nodes-builder.spec.ts\",\n    \"e2e/numbers-and-inputs.spec.ts\",\n    \"e2e/openui/fixtures.spec.ts\",\n    \"e2e/overlays.spec.ts\",\n    \"e2e/page-width.spec.ts\",\n    \"e2e/palette.spec.ts\",\n    \"e2e/platform-messages.spec.ts\",\n    \"e2e/preview.spec.ts\",\n    \"e2e/run-waterfall.spec.ts\",\n    \"e2e/sidebar.spec.ts\",\n    \"e2e/squadmate.spec.ts\",\n    \"e2e/stat-tile-layout.spec.ts\",\n    \"e2e/status-and-feedback.spec.ts\",\n    \"e2e/status-components.spec.ts\",\n    \"e2e/switch-segmented-control.spec.ts\",\n    \"e2e/task-queue.spec.ts\",\n    \"e2e/templates.spec.ts\",\n    \"e2e/text-entry.spec.ts\",\n    \"e2e/theme-toggle.spec.ts\",\n    \"e2e/toolbar.spec.ts\",\n    \"e2e/tooltip.spec.ts\",\n    \"e2e/workflow-components.spec.ts\"\n  ],\n  \"smokeRoutes\": [],\n  \"openuiComponents\": [],\n  \"shards\": [\n    1,\n    2,\n    3,\n    4\n  ],\n  \"shardCount\": 4,\n  \"reasons\": [\n    \"Event is workflow_dispatch; running full suite.\"\n  ],\n  \"predictedSeconds\": 1286.86,\n  \"totalSeconds\": 1286.86\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "shared-core package change preserves all specs",
+      "command": [
+        "node",
+        "scripts/e2e-select.mjs",
+        "--event",
+        "pull_request",
+        "--files-json",
+        "[\"package.json\"]"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"mode\": \"full\",\n  \"specs\": [\n    \"e2e/agent-docs.spec.ts\",\n    \"e2e/agent-run.spec.ts\",\n    \"e2e/approval-sizing.spec.ts\",\n    \"e2e/badge.spec.ts\",\n    \"e2e/bar-chart-layout.spec.ts\",\n    \"e2e/bulk-generation.spec.ts\",\n    \"e2e/button.spec.ts\",\n    \"e2e/canvas-flow.spec.ts\",\n    \"e2e/canvas.spec.ts\",\n    \"e2e/chat-arrow.spec.ts\",\n    \"e2e/chat-composer.spec.ts\",\n    \"e2e/chat-demo.spec.ts\",\n    \"e2e/chat-reply.spec.ts\",\n    \"e2e/chat-set.spec.ts\",\n    \"e2e/chat.spec.ts\",\n    \"e2e/chip.spec.ts\",\n    \"e2e/choice.spec.ts\",\n    \"e2e/code-and-copy.spec.ts\",\n    \"e2e/command-palette.spec.ts\",\n    \"e2e/component-docs.spec.ts\",\n    \"e2e/component-motion.spec.ts\",\n    \"e2e/copy-code.spec.ts\",\n    \"e2e/dashboard-components.spec.ts\",\n    \"e2e/dashboard-demos.spec.ts\",\n    \"e2e/data-table-empty-state.spec.ts\",\n    \"e2e/date-range-picker.spec.ts\",\n    \"e2e/design-guide.spec.ts\",\n    \"e2e/design-reference.spec.ts\",\n    \"e2e/dialog.spec.ts\",\n    \"e2e/focus-regressions.spec.ts\",\n    \"e2e/form.spec.ts\",\n    \"e2e/generation-queue.spec.ts\",\n    \"e2e/get-started.spec.ts\",\n    \"e2e/goal-card.spec.ts\",\n    \"e2e/input-field.spec.ts\",\n    \"e2e/inspector.spec.ts\",\n    \"e2e/live-runs.spec.ts\",\n    \"e2e/locale-theme-smoke-1.spec.ts\",\n    \"e2e/locale-theme-smoke-2.spec.ts\",\n    \"e2e/locale-theme-smoke-3.spec.ts\",\n    \"e2e/locale-theme-smoke-4.spec.ts\",\n    \"e2e/locale-theme-smoke-5.spec.ts\",\n    \"e2e/locale-theme-smoke-6.spec.ts\",\n    \"e2e/locale-theme-smoke-7.spec.ts\",\n    \"e2e/locale-theme-smoke-8.spec.ts\",\n    \"e2e/mascot-motion.spec.ts\",\n    \"e2e/menu.spec.ts\",\n    \"e2e/motion-recipes.spec.ts\",\n    \"e2e/navigation.spec.ts\",\n    \"e2e/node.spec.ts\",\n    \"e2e/nodes-builder.spec.ts\",\n    \"e2e/numbers-and-inputs.spec.ts\",\n    \"e2e/openui/fixtures.spec.ts\",\n    \"e2e/overlays.spec.ts\",\n    \"e2e/page-width.spec.ts\",\n    \"e2e/palette.spec.ts\",\n    \"e2e/platform-messages.spec.ts\",\n    \"e2e/preview.spec.ts\",\n    \"e2e/run-waterfall.spec.ts\",\n    \"e2e/sidebar.spec.ts\",\n    \"e2e/squadmate.spec.ts\",\n    \"e2e/stat-tile-layout.spec.ts\",\n    \"e2e/status-and-feedback.spec.ts\",\n    \"e2e/status-components.spec.ts\",\n    \"e2e/switch-segmented-control.spec.ts\",\n    \"e2e/task-queue.spec.ts\",\n    \"e2e/templates.spec.ts\",\n    \"e2e/text-entry.spec.ts\",\n    \"e2e/theme-toggle.spec.ts\",\n    \"e2e/toolbar.spec.ts\",\n    \"e2e/tooltip.spec.ts\",\n    \"e2e/workflow-components.spec.ts\"\n  ],\n  \"smokeRoutes\": [],\n  \"openuiComponents\": [],\n  \"shards\": [\n    1,\n    2,\n    3,\n    4\n  ],\n  \"shardCount\": 4,\n  \"reasons\": [\n    \"Shared core file changed: package.json\"\n  ],\n  \"predictedSeconds\": 1286.86,\n  \"totalSeconds\": 1286.86\n}\n",
+      "stderr": ""
+    }
+  ],
+  "result": "All assertions passed"
+}
