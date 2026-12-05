@@ -207,6 +207,18 @@
         "004-nodes-app-header",
         "005-chat-page"
       ]
+    },
+    {
+      "id": "v0.9-site-layout",
+      "status": "active",
+      "tasks": [
+        "001-design-comps",
+        "002-shell-and-templates",
+        "003-components-pages",
+        "004-docs-pages",
+        "005-demo-pages",
+        "006-nodes-header"
+      ]
     }
   ]
 }

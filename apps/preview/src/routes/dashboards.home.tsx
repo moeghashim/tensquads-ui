@@ -1,8 +1,9 @@
-import { createFileRoute, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import {
 	ApprovalCard,
 	Badge,
 	BarChart,
+	Button,
 	Card,
 	ChatLauncher,
 	PageHeader,
@@ -115,7 +116,29 @@ function StoreDashboard() {
 		: { refund_limit: "Refund limit", discount_limit: "Discount limit" };
 	const chatSearch = { ...search };
 	return (
-		<main id="main" className="design-wrap dashboard-page" dir={direction}>
+		<main id="main" className="sl-demo-page dashboard-page" data-layout="full" dir={direction}>
+			<header className="sl-demo-intro">
+				<div className="sl-demo-intro__copy">
+					<h1>{c.storeTitle}</h1>
+					<p>{c.storeLede}</p>
+				</div>
+				<div className="sl-demo-intro__actions">
+					<Button variant="soft" size="sm" pill render={<Link to="/dashboards/admin" search={search} />}>
+						{c.adminAction}
+					</Button>
+					<Button
+						variant="outline"
+						size="sm"
+						pill
+						render={<Link to="/templates/$name" params={{ name: "dashboard" }} search={search} />}
+					>
+						{c.templateAction}
+					</Button>
+					<Button variant="solid" size="sm" pill render={<Link to="/chat" search={search} />}>
+						{c.chatAction}
+					</Button>
+				</div>
+			</header>
 			<DashboardFrame>
 				<Sidebar label={ar ? "تنقل المتجر" : "Store navigation"} mobileLabel={c.openNavigation}>
 					<SidebarBrand
@@ -132,6 +155,7 @@ function StoreDashboard() {
 				</Sidebar>
 				<section className="dashboard-panel dashboard-panel--home">
 					<PageHeader
+						headingLevel={2}
 						title={storeHeader[locale].title}
 						subtitle={storeHeader[locale].lead}
 						meta={

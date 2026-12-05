@@ -220,11 +220,10 @@ for (const motion of ["running", "paused", "reduced"] as const) {
 test("Phone commands reveal added and offscreen steps at 390px", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await openPreview(page, enLight, "/nodes");
-	const moreActions = page.getByRole("button", { name: "Workflow actions", exact: true });
+	const searchButton = page.getByRole("banner").getByRole("button", { name: "Search ⌘K", exact: true });
 	const dialog = page.getByRole("dialog");
 	const openSearch = async () => {
-		await moreActions.click();
-		await page.getByRole("menuitem", { name: /Search/ }).click();
+		await searchButton.click();
 		await expect(dialog).toBeVisible();
 	};
 	const addAgent = async () => {

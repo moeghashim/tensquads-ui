@@ -1,5 +1,13 @@
 import { createFileRoute, notFound, useRouterState } from "@tanstack/react-router";
-import { DesignReferenceLayout, ReferenceIntro } from "../components/design-reference";
+import { llmsUrl } from "../components/design-reference";
+import { DocsLayout } from "../components/docs-layout";
+import {
+	DocsArticleRail,
+	DocsPageHeader,
+	docsRailLabel,
+	ReferenceSidebar,
+	referenceSidebarLabel,
+} from "../components/docs-nav";
 import { ReferenceViewer } from "../components/reference-viewer";
 import { siteCopy } from "../copy";
 import { productScreens, productScreenTitle } from "../reference";
@@ -18,17 +26,37 @@ function ScreenPage() {
 	const screen = Route.useLoaderData();
 	const search = useRouterState({ select: (state) => state.location.search });
 	const { locale } = getPreviewState(search);
+	const copy = siteCopy[locale];
 	const title = productScreenTitle(screen, locale);
 	const numbers = new Intl.NumberFormat(locale);
+	const toc = [{ id: "viewer", label: copy.reference.screenPreview, active: true }];
+
 	return (
-		<main id="main" className="design-wrap">
-			<ReferenceIntro
+		<DocsLayout
+			sidebarLabel={referenceSidebarLabel(locale)}
+			railLabel={docsRailLabel(locale)}
+			mainClassName="docs-main"
+			sidebar={<ReferenceSidebar locale={locale} search={search} active={{ kind: "screen", id: screen.id }} />}
+			rail={
+				<DocsArticleRail
+					locale={locale}
+					toc={toc}
+					askLead={copy.reference.screenAskLead}
+					prompt={copy.reference.screenPrompt(screen.title, screen.src)}
+				/>
+			}
+		>
+			<DocsPageHeader
+				locale={locale}
+				breadcrumb={[{ label: copy.designSystem.screens, to: "/reference/screens", search }, { label: title }]}
 				title={title}
-				lead={siteCopy[locale].reference.dimensions(numbers.format(screen.width), numbers.format(screen.height))}
+				lead={copy.reference.dimensions(numbers.format(screen.width), numbers.format(screen.height))}
+				resourceHref={llmsUrl}
+				toc={toc}
 			/>
-			<DesignReferenceLayout locale={locale} search={search}>
+			<section id="viewer">
 				<ReferenceViewer {...screen} title={title} locale={locale} />
-			</DesignReferenceLayout>
-		</main>
+			</section>
+		</DocsLayout>
 	);
 }

@@ -1,5 +1,8 @@
 @layer tensquads {
 	.home-page {
+		box-sizing: border-box;
+		inline-size: 100%;
+		padding-inline: var(--ts-space-6);
 		display: grid;
 		gap: var(--ts-space-14);
 		padding-block: var(--ts-space-12) var(--ts-space-8);
@@ -82,7 +85,7 @@
 	}
 	.home-hero__lead {
 		margin: 0;
-		max-inline-size: 56ch;
+		max-inline-size: min(56ch, var(--ts-content-width));
 		color: var(--ts-text-secondary);
 		font-size: var(--ts-text-lg-font-size);
 		line-height: var(--ts-text-lg-line-height);
@@ -479,7 +482,7 @@
 	}
 	.home-browse__head p {
 		margin: 0;
-		max-inline-size: 54ch;
+		max-inline-size: min(54ch, var(--ts-content-width));
 		color: var(--ts-text-secondary);
 		font-size: var(--ts-text-md-font-size);
 		line-height: var(--ts-text-md-line-height);
@@ -542,7 +545,7 @@
 	}
 	.home-browse__grid {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
 		gap: var(--ts-space-4);
 	}
 	.home-browse__card {
@@ -620,6 +623,9 @@
 	.home-page .design-credits {
 		margin-block-start: 0;
 	}
+	.home-page .design-credits ul {
+		max-inline-size: min(75ch, var(--ts-content-width));
+	}
 	.home-page .design-credits a {
 		color: inherit;
 		text-decoration: underline;
@@ -629,6 +635,11 @@
 	@media (max-width: 72rem) {
 		.wall-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 63.9375rem) {
+		.home-page {
+			padding-inline: var(--ts-space-4);
 		}
 	}
 	@media (max-width: 56rem) {

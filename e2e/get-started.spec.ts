@@ -19,6 +19,22 @@ test("getting started covers agent setup", async ({ page }) => {
 	);
 	await expect(page.locator(".get-started-code code").last()).toContainText("@tensquads/ui/openui/server/anthropic");
 	await expect(page.locator(".get-started-note").filter({ hasText: "@anthropic-ai/sdk" })).toContainText("1.10.0");
+
+	const sidebar = page.locator(".sl-sidebar");
+	await expect(sidebar.getByRole("link", { name: "Get started", exact: true })).toHaveAttribute(
+		"aria-current",
+		"page",
+	);
+	const rail = page.locator(".sl-rail");
+	await expect(rail.getByRole("navigation", { name: "On this page" })).toBeVisible();
+	await expect(rail.getByRole("heading", { name: "Ask your agent" })).toBeVisible();
+
+	await page.setViewportSize({ width: 1024, height: 900 });
+	await expect(rail).toBeHidden();
+	const tocDisclosure = page.locator(".sl-toc-inline");
+	await expect(tocDisclosure).toBeVisible();
+	await tocDisclosure.locator("summary").click();
+	await expect(tocDisclosure.getByRole("link", { name: "Install the agent skills" })).toBeVisible();
 });
 
 test("getting started code blocks copy their content", async ({ page }) => {

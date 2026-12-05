@@ -14,9 +14,19 @@ import { Icon } from "../../../../packages/ui/src/icons/Icon";
 import { ICON_PATHS } from "../../../../packages/ui/src/icons/icons";
 import { animateLayout, stopLayoutMotion } from "../../../../packages/ui/src/react/internal/motion/layout";
 import { RollingDigits } from "../../../../packages/ui/src/react/internal/motion/RollingDigits";
+import { siteCopy } from "../copy";
 import { motionTokenRows } from "../foundations";
 import { motionCopy, type Recipe, recipeSpecs, recipes } from "../motion-copy";
-import type { Locale } from "../state";
+import type { Locale, PreviewSearch } from "../state";
+import { llmsUrl } from "./design-reference";
+import { DocsLayout } from "./docs-layout";
+import {
+	DocsArticleRail,
+	DocsPageHeader,
+	docsRailLabel,
+	FoundationsSidebar,
+	foundationsSidebarLabel,
+} from "./docs-nav";
 import "../styles/motion-recipes.css";
 
 const totals = [12480, 12960, 13105, 9870] as const;
@@ -56,8 +66,21 @@ function useTemporaryState(duration: number) {
 	] as const;
 }
 
-export function MotionRecipes({ locale, direction }: { locale: Locale; direction: "ltr" | "rtl" }) {
+export function MotionRecipes({
+	locale,
+	direction,
+	search = {},
+}: {
+	locale: Locale;
+	direction: "ltr" | "rtl";
+	search?: PreviewSearch;
+}) {
 	const copy = motionCopy[locale];
+	const design = siteCopy[locale].designSystem;
+	const toc = [
+		{ id: "motion-tokens", label: copy.tokensHeading, active: true },
+		{ id: "motion-recipes", label: copy.recipesHeading },
+	];
 	const number = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
 	const stage = useRef<HTMLDivElement>(null);
 	const [reducePreview, setReducePreview] = useState(false);
@@ -222,84 +245,97 @@ export function MotionRecipes({ locale, direction }: { locale: Locale; direction
 	};
 
 	return (
-		<main id="main" className="design-wrap motion-recipes" data-ts-motion-reduced={reduced ? "" : undefined}>
-			<header className="motion-recipes__header">
-				<div>
-					<h1>{copy.title}</h1>
-					<p>{copy.lead}</p>
-				</div>
-				<div className="motion-recipes__controls">
-					<span className="motion-recipes__preference">
-						<span id="motion-reduced-label">{copy.reduced}</span>
-						<Switch
-							className="motion-recipes__switch"
-							checked={reduced}
-							disabled={systemReduced}
-							aria-labelledby="motion-reduced-label"
-							onCheckedChange={(checked) => {
-								if (stage.current) stopLayoutMotion(stage.current, true);
-								setReducePreview(checked);
-							}}
-						>
-							<SwitchThumb />
-						</Switch>
-					</span>
-					<Button onClick={playAll}>{copy.playAll}</Button>
-				</div>
-			</header>
-			<table
-				className="foundation-table motion-recipes__tokens"
-				aria-label={locale === "ar" ? "رموز الحركة" : "Motion tokens"}
-			>
-				<thead>
-					<tr>
-						<th scope="col">{copy.name}</th>
-						<th scope="col">{copy.value}</th>
-						<th scope="col">{copy.use}</th>
-					</tr>
-				</thead>
-				<tbody>
-					{motionTokenRows(locale).map(({ name, value, usage }) => (
-						<tr key={name}>
-							<th scope="row">
-								<code>--ts-{name}</code>
-							</th>
-							<td>
-								<code>{value}</code>
-							</td>
-							<td>{usage}</td>
-						</tr>
-					))}
-				</tbody>
-			</table>
-			<div ref={stage} className="motion-recipes__grid">
-				{recipes.map((recipe) => {
-					const [title, description, fallback] = copy.r[recipe];
-					return (
-						<section className="motion-recipes__card" key={recipe} data-recipe={recipe}>
-							<header className="motion-recipes__card-header">
-								<div>
-									<h2>{title}</h2>
-									<p>{description}</p>
-								</div>
-								<Button variant="ghost" size="sm" onClick={play[recipe]} aria-label={copy.play(title)}>
-									{copy.playLabel}
-								</Button>
-							</header>
-							<div className="motion-recipes__stage">{specimens[recipe]}</div>
-							<div className="motion-recipes__spec">
-								{recipeSpecs[recipe].map((spec) => (
-									<code key={spec}>{spec}</code>
-								))}
-							</div>
-							<p className="motion-recipes__fallback">
-								<strong>{copy.reducedLabel}</strong> · {fallback}
-							</p>
-						</section>
-					);
-				})}
+		<DocsLayout
+			sidebarLabel={foundationsSidebarLabel(locale)}
+			railLabel={docsRailLabel(locale)}
+			mainClassName="docs-main motion-recipes"
+			sidebar={<FoundationsSidebar locale={locale} search={search} active="motion" />}
+			rail={<DocsArticleRail locale={locale} toc={toc} askLead={copy.askLead} prompt={copy.prompt} />}
+		>
+			<DocsPageHeader
+				locale={locale}
+				breadcrumb={[{ label: design.foundations, to: "/foundations", search }, { label: copy.title }]}
+				title={copy.title}
+				lead={copy.lead}
+				resourceHref={llmsUrl}
+				toc={toc}
+				actions={
+					<div className="motion-recipes__controls">
+						<span className="motion-recipes__preference">
+							<span id="motion-reduced-label">{copy.reduced}</span>
+							<Switch
+								className="motion-recipes__switch"
+								checked={reduced}
+								disabled={systemReduced}
+								aria-labelledby="motion-reduced-label"
+								onCheckedChange={(checked) => {
+									if (stage.current) stopLayoutMotion(stage.current, true);
+									setReducePreview(checked);
+								}}
+							>
+								<SwitchThumb />
+							</Switch>
+						</span>
+						<Button onClick={playAll}>{copy.playAll}</Button>
+					</div>
+				}
+			/>
+			<div className="foundation-sections" data-ts-motion-reduced={reduced ? "" : undefined}>
+				<section id="motion-tokens">
+					<table className="foundation-table motion-recipes__tokens" aria-label={copy.tokensHeading}>
+						<thead>
+							<tr>
+								<th scope="col">{copy.name}</th>
+								<th scope="col">{copy.value}</th>
+								<th scope="col">{copy.use}</th>
+							</tr>
+						</thead>
+						<tbody>
+							{motionTokenRows(locale).map(({ name, value, usage }) => (
+								<tr key={name}>
+									<th scope="row">
+										<code>--ts-{name}</code>
+									</th>
+									<td>
+										<code>{value}</code>
+									</td>
+									<td>{usage}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</section>
+				<section id="motion-recipes">
+					<div ref={stage} className="motion-recipes__grid">
+						{recipes.map((recipe) => {
+							const [title, description, fallback] = copy.r[recipe];
+							return (
+								<section className="motion-recipes__card" key={recipe} data-recipe={recipe}>
+									<header className="motion-recipes__card-header">
+										<div>
+											<h2>{title}</h2>
+											<p>{description}</p>
+										</div>
+										<Button variant="ghost" size="sm" onClick={play[recipe]} aria-label={copy.play(title)}>
+											{copy.playLabel}
+										</Button>
+									</header>
+									<div className="motion-recipes__stage">{specimens[recipe]}</div>
+									<div className="motion-recipes__spec">
+										{recipeSpecs[recipe].map((spec) => (
+											<code key={spec}>{spec}</code>
+										))}
+									</div>
+									<p className="motion-recipes__fallback">
+										<strong>{copy.reducedLabel}</strong> · {fallback}
+									</p>
+								</section>
+							);
+						})}
+					</div>
+				</section>
 			</div>
-		</main>
+		</DocsLayout>
 	);
 }
 

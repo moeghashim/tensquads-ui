@@ -10,6 +10,7 @@ import { getPreviewAttributes } from "../state";
 import "../styles.css";
 import "../styles/node-preview.css";
 import "../styles/design-system.css";
+import "../styles/site-layout.css";
 import "../styles/stream-demo.css";
 import "../styles/chat-demo.css";
 import "../styles/nodes-builder.css";
@@ -31,7 +32,7 @@ export const Route = createRootRoute({
 function RootPage() {
 	const frame = useRouterState({
 		select: (state) =>
-			/^\/templates\/[^/]+$/.test(state.location.pathname) &&
+			/^\/(?:templates|components)\/[^/]+$/.test(state.location.pathname) &&
 			(state.location.search as Record<string, unknown>).frame === true,
 	});
 	useEffect(() => {
@@ -41,6 +42,7 @@ function RootPage() {
 }
 
 function Document({ children }: { readonly children: ReactNode }) {
+	const pathname = useRouterState({ select: (state) => state.location.pathname });
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
 	const attributes = getPreviewAttributes(search);
 	const markdownHref = useMarkdownHref(attributes.lang);
@@ -48,7 +50,7 @@ function Document({ children }: { readonly children: ReactNode }) {
 		<html lang={attributes.lang} dir={attributes.dir} data-theme={attributes["data-theme"]}>
 			<head>
 				<HeadContent />
-				{search.frame === true && <base target="_top" />}
+				{search.frame === true && /^\/templates\/[^/]+$/.test(pathname) && <base target="_top" />}
 				{markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
 			</head>
 			<body>

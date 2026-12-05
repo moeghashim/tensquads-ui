@@ -1,5 +1,13 @@
 import { createFileRoute, useRouterState } from "@tanstack/react-router";
 import { CopyButton } from "@tensquads/ui/react";
+import { DocsLayout } from "../components/docs-layout";
+import {
+	DocsArticleRail,
+	DocsPageHeader,
+	docsRailLabel,
+	SiblingAreasSidebar,
+	siblingAreasSidebarLabel,
+} from "../components/docs-nav";
 import { siteCopy } from "../copy";
 import {
 	installExample,
@@ -14,16 +22,31 @@ export const Route = createFileRoute("/get-started")({ component: GetStartedPage
 
 function GetStartedPage() {
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
-	const { locale, direction } = getPreviewState(search);
+	const { locale } = getPreviewState(search);
 	const copy = siteCopy[locale].getStartedPage;
+	const toc = [
+		{ id: "install-heading", label: copy.installTitle, active: true },
+		{ id: "styles-heading", label: copy.stylesTitle },
+		{ id: "skills-heading", label: copy.skillsTitle },
+		{ id: "react-heading", label: copy.reactTitle },
+		{ id: "server-heading", label: copy.serverTitle },
+	];
+	const askLead =
+		locale === "ar"
+			? "انسخ هذا الأمر لوكيل البرمجة لتثبيت @tensquads/ui واستيراد الأنماط والمهارات."
+			: "Paste this prompt into your coding agent to install @tensquads/ui, styles and agent skills.";
+	const prompt =
+		"Set up @tensquads/ui following /get-started: install from the pinned commit, import fonts.css, tokens.css and styles.css after @layer ui-sdk, tensquads;, and read DESIGN.md and llms.txt.";
 
 	return (
-		<main id="main" className="design-wrap get-started-page" dir={direction}>
-			<header className="get-started-intro">
-				<p className="eyebrow">{copy.eyebrow}</p>
-				<h1>{copy.title}</h1>
-				<p className="intro">{copy.intro}</p>
-			</header>
+		<DocsLayout
+			sidebarLabel={siblingAreasSidebarLabel(locale)}
+			railLabel={docsRailLabel(locale)}
+			mainClassName="docs-main get-started-page"
+			sidebar={<SiblingAreasSidebar locale={locale} search={search} active="get-started" />}
+			rail={<DocsArticleRail locale={locale} toc={toc} askLead={askLead} prompt={prompt} />}
+		>
+			<DocsPageHeader locale={locale} eyebrow={copy.eyebrow} title={copy.title} lead={copy.intro} toc={toc} />
 
 			<section className="get-started-section" aria-labelledby="install-heading">
 				<div className="get-started-section__heading">
@@ -109,7 +132,7 @@ function GetStartedPage() {
 				<p className="get-started-note">{copy.sdkNote}</p>
 				<p className="get-started-note">{copy.serverNote}</p>
 			</section>
-		</main>
+		</DocsLayout>
 	);
 }
 

@@ -6,20 +6,21 @@ const arLight: PreviewState = { locale: "ar", direction: "rtl", theme: "light" }
 
 test("Palette inserts by pointer and keyboard", async ({ page }) => {
 	await openPreview(page, enLight, "/components/Palette");
+	const preview = page.getByRole("region", { name: "Live examples" });
 	const palette = page.getByRole("toolbar", { name: "Workflow nodes" });
 	const button = palette.getByRole("button", { name: "Agent" });
 	await button.click();
-	await expect(page.getByRole("status")).toHaveText("Added: Agent");
+	await expect(preview.getByRole("status")).toHaveText("Added: Agent");
 	await expect(page.locator(".palette-preview")).toHaveAttribute("data-last-source", "mouse");
 	await button.focus();
 	await page.keyboard.press("ArrowDown");
 	await page.keyboard.press("Enter");
-	await expect(page.getByRole("status")).toHaveText("Added: End");
+	await expect(preview.getByRole("status")).toHaveText("Added: End");
 	await expect(page.locator(".palette-preview")).toHaveAttribute("data-last-source", "keyboard");
 	await page.keyboard.press("Space");
 	await page.keyboard.press("ArrowDown");
 	await page.keyboard.press("Space");
-	await expect(page.getByRole("status")).toHaveText("Added: Note");
+	await expect(preview.getByRole("status")).toHaveText("Added: Note");
 });
 
 test("Palette drops on Canvas in en", async ({ page }) => {

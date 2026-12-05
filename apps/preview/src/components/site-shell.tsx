@@ -3,12 +3,18 @@ import {
 	Button,
 	CommandPalette,
 	type CommandPaletteGroup,
+	Drawer,
+	DrawerBackdrop,
+	DrawerClose,
+	DrawerContent,
+	DrawerTitle,
+	DrawerTrigger,
 	SegmentedControl,
 	SegmentedControlIndicator,
 	SegmentedControlItem,
 	useCommandPaletteShortcut,
 } from "@tensquads/ui/react";
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { openUIComponents, reactOnlyComponents } from "../catalog";
 import { siteCopy } from "../copy";
 import { creditsTitles } from "../credits";
@@ -17,7 +23,8 @@ import { designGuidePath, pageDesigns, productScreens, productScreenTitle, refer
 import { getPreviewState } from "../state";
 import { templateCopy } from "../template-catalog";
 import { foundationNames, llmsUrl } from "./design-reference";
-import { SitePageCommands } from "./site-page-commands";
+import { DocsDrawerContext } from "./docs-drawer-context";
+import { SitePageCommands, siteSearchEvent } from "./site-page-commands";
 import { BuilderTheme, SiteControlsContext, useSiteTheme } from "./site-theme";
 import { useMarkdownHref } from "./use-markdown-href";
 
@@ -38,6 +45,18 @@ export function SiteShell() {
 	const design = copy.designSystem;
 	const nextLocale = locale === "en" ? "ar" : "en";
 	const [paletteOpen, setPaletteOpen] = useState(false);
+	const [drawerTitle, setDrawerTitle] = useState<string | null>(null);
+	const [drawerOpen, setDrawerOpen] = useState(false);
+	const [drawerPortalNode, setDrawerPortalNode] = useState<HTMLElement | null>(null);
+	const registerDrawer = useCallback((title: string | null) => {
+		setDrawerTitle(title);
+		if (title === null) setDrawerOpen(false);
+	}, []);
+	const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+	const drawerContextValue = useMemo(
+		() => ({ registerDrawer, portalNode: drawerPortalNode, closeDrawer }),
+		[registerDrawer, drawerPortalNode, closeDrawer],
+	);
 	const change = (key: "locale" | "theme", value: string) => {
 		const nextSearch = { ...search, [key]: value };
 		if (key === "locale") nextSearch.dir = value === "ar" ? "rtl" : "ltr";
@@ -165,74 +184,135 @@ export function SiteShell() {
 			<a className="site-skip" href="#main">
 				{design.skip}
 			</a>
-			{!builder && (
-				<header className="site-header">
-					<div className="design-wrap site-header__inner">
-						<Link className="site-brand" to="/" search={search}>
+			<header className="site-header">
+				<div className="site-header__inner">
+					<div className="sl-header__start">
+						<Drawer side="start" open={drawerOpen} onOpenChange={setDrawerOpen}>
+							<DrawerTrigger
+								render={<Button variant="ghost" size="sm" className="sl-menu-btn" aria-label={design.menu} />}
+							>
+								<svg aria-hidden="true" viewBox="0 0 24 24">
+									<path d="M4 7h16M4 12h16M4 17h16" />
+								</svg>
+							</DrawerTrigger>
+							<DrawerBackdrop />
+							<DrawerContent className="sl-drawer-content">
+								<div className="sl-drawer-head">
+									<DrawerTitle>{drawerTitle ?? design.primaryNav}</DrawerTitle>
+									<DrawerClose render={<Button variant="soft" size="sm" />}>{design.close}</DrawerClose>
+								</div>
+								<div data-slot="drawer-body">
+									<nav
+										className={
+											drawerTitle !== null
+												? "sl-drawer-site-nav sl-drawer-site-nav--divided"
+												: "sl-drawer-site-nav"
+										}
+										aria-label={design.primaryNav}
+									>
+										<Link to="/foundations" search={search} onClick={closeDrawer}>
+											{design.foundations}
+										</Link>
+										<Link to="/components" search={search} onClick={closeDrawer}>
+											{copy.nav.components}
+										</Link>
+										<Link to="/templates" search={search} onClick={closeDrawer}>
+											{templateCopy[locale].title}
+										</Link>
+										<Link
+											to="/nodes"
+											search={search}
+											aria-current={builder ? "page" : undefined}
+											onClick={closeDrawer}
+										>
+											{copy.nav.nodes}
+										</Link>
+										<Link to="/chat" search={search} onClick={closeDrawer}>
+											{copy.nav.chatNav}
+										</Link>
+										<Link to="/get-started" search={search} onClick={closeDrawer}>
+											{copy.nav.getStarted}
+										</Link>
+									</nav>
+									<div className="sl-drawer-portal" ref={setDrawerPortalNode} />
+								</div>
+							</DrawerContent>
+						</Drawer>
+						<Link className="site-brand" to="/" search={search} aria-label={design.brand}>
 							<img src={signal.light} alt="" />
 							<img className="theme-mark-dark" src={signal.dark} alt="" />
-							{design.brand}
+							<span>{design.brand}</span>
 						</Link>
-						<nav className="site-nav" aria-label={design.primaryNav}>
-							<Link to="/foundations" search={search}>
-								{design.foundations}
-							</Link>
-							<Link to="/components" search={search}>
-								{copy.nav.components}
-							</Link>
-							<Link to="/templates" search={search}>
-								{templateCopy[locale].title}
-							</Link>
-							<Link to="/nodes" search={search}>
-								{copy.nav.nodes}
-							</Link>
-							<Link to="/chat" search={search}>
-								{copy.nav.chatNav}
-							</Link>
-							<Link to="/get-started" search={search}>
-								{copy.nav.getStarted}
-							</Link>
-						</nav>
-						<div className="site-controls">
-							<Button className="site-search-button" variant="ghost" onClick={() => setPaletteOpen(true)}>
-								<svg aria-hidden="true" viewBox="0 0 24 24">
-									<circle cx="10.8" cy="10.8" r="6.8" />
-									<path d="m16 16 5 5" />
-								</svg>
-								<span>{locale === "ar" ? "بحث" : "Search"}</span>
-								<kbd>⌘K</kbd>
-							</Button>
-							<Button variant="ghost" size="sm" onClick={() => change("locale", nextLocale)} lang={nextLocale}>
-								{copy.locale[nextLocale]}
-							</Button>
-							<SegmentedControl
-								className="site-theme"
-								aria-label={copy.themeLabel}
-								value={theme}
-								onValueChange={(value) => value && change("theme", value)}
-							>
-								<SegmentedControlIndicator />
-								{(["light", "dark", "system"] as const).map((mode) => (
-									<SegmentedControlItem
-										key={mode}
-										value={mode}
-										aria-label={copy.theme[mode]}
-										title={copy.theme[mode]}
-									>
-										<svg aria-hidden="true" viewBox="0 0 24 24">
-											{mode === "light" && (
-												<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19m11-7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
-											)}
-											{mode === "dark" && <path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z" />}
-											{mode === "system" && <path d="M3 4h18v13H3zM8 21h8m-4-4v4" />}
-										</svg>
-									</SegmentedControlItem>
-								))}
-							</SegmentedControl>
-						</div>
 					</div>
-				</header>
-			)}
+					<nav className="site-nav sl-header__nav" aria-label={design.primaryNav}>
+						<Link to="/foundations" search={search}>
+							{design.foundations}
+						</Link>
+						<Link to="/components" search={search}>
+							{copy.nav.components}
+						</Link>
+						<Link to="/templates" search={search}>
+							{templateCopy[locale].title}
+						</Link>
+						<Link to="/nodes" search={search} aria-current={builder ? "page" : undefined}>
+							{copy.nav.nodes}
+						</Link>
+						<Link to="/chat" search={search}>
+							{copy.nav.chatNav}
+						</Link>
+						<Link to="/get-started" search={search}>
+							{copy.nav.getStarted}
+						</Link>
+					</nav>
+					<div className="site-controls sl-header__end">
+						<Button
+							className="site-search-button"
+							variant="ghost"
+							onClick={() => {
+								if (builder) {
+									window.dispatchEvent(new CustomEvent(siteSearchEvent));
+								} else {
+									setPaletteOpen(true);
+								}
+							}}
+						>
+							<svg aria-hidden="true" viewBox="0 0 24 24">
+								<circle cx="10.8" cy="10.8" r="6.8" />
+								<path d="m16 16 5 5" />
+							</svg>
+							<span className="site-search-button__label">{copy.designSystem.search}</span>
+							<kbd>⌘K</kbd>
+						</Button>
+						<Button variant="ghost" size="sm" onClick={() => change("locale", nextLocale)} lang={nextLocale}>
+							{copy.locale[nextLocale]}
+						</Button>
+						<SegmentedControl
+							className="site-theme"
+							aria-label={copy.themeLabel}
+							value={theme}
+							onValueChange={(value) => value && change("theme", value)}
+						>
+							<SegmentedControlIndicator />
+							{(["light", "dark", "system"] as const).map((mode) => (
+								<SegmentedControlItem
+									key={mode}
+									value={mode}
+									aria-label={copy.theme[mode]}
+									title={copy.theme[mode]}
+								>
+									<svg aria-hidden="true" viewBox="0 0 24 24">
+										{mode === "light" && (
+											<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19m11-7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
+										)}
+										{mode === "dark" && <path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z" />}
+										{mode === "system" && <path d="M3 4h18v13H3zM8 21h8m-4-4v4" />}
+									</svg>
+								</SegmentedControlItem>
+							))}
+						</SegmentedControl>
+					</div>
+				</div>
+			</header>
 			{!builder && (
 				<SiteCommandPalette
 					open={paletteOpen}
@@ -242,16 +322,18 @@ export function SiteShell() {
 					labels={paletteLabels}
 				/>
 			)}
-			<SitePageCommands.Provider value={groups[0]}>
-				<SiteControlsContext.Provider value={{ theme, change }}>
-					<BuilderTheme.Provider value={resolvedTheme}>
-						<Outlet />
-					</BuilderTheme.Provider>
-				</SiteControlsContext.Provider>
-			</SitePageCommands.Provider>
+			<DocsDrawerContext.Provider value={drawerContextValue}>
+				<SitePageCommands.Provider value={groups[0]}>
+					<SiteControlsContext.Provider value={{ theme, change }}>
+						<BuilderTheme.Provider value={resolvedTheme}>
+							<Outlet />
+						</BuilderTheme.Provider>
+					</SiteControlsContext.Provider>
+				</SitePageCommands.Provider>
+			</DocsDrawerContext.Provider>
 			{!builder && (
 				<footer className="site-footer">
-					<div className="site-footer__inner design-wrap">
+					<div className="site-footer__inner">
 						<span>
 							<bdi>tensquads</bdi> · {design.brand}
 						</span>

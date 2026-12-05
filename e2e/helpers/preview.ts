@@ -12,34 +12,75 @@ export function inlineEdges(locator: Locator): Promise<InlineEdges> {
 	});
 }
 
-export async function expectSharedInlineEdges(
-	page: Page,
-	path: string,
-	width: number,
-	direction: PreviewDirection,
-	expected: InlineEdges,
-) {
+export async function expectSharedInlineEdges(page: Page, path: string, width: number, direction: PreviewDirection) {
 	const builder = path === "/nodes" || path.startsWith("/nodes/");
 	const main = page.getByRole("main");
-	const frame = builder
-		? main.locator(".builder-header")
-		: path.startsWith("/templates/")
-			? page.locator(".template-preview")
-			: main;
 	const context = `${path}, ${width}px, ${direction}`;
+	const fullEdges: InlineEdges = direction === "rtl" ? { start: width, end: 0 } : { start: 0, end: width };
+	await expect
+		.poll(() => inlineEdges(page.locator(".site-header__inner")), { message: `Header on ${context}` })
+		.toEqual(fullEdges);
 	if (builder) {
-		await expect(page.locator(".site-header"), `No site header on ${context}`).toHaveCount(0);
+		await expect(page.locator(".site-footer"), `No site footer on ${context}`).toHaveCount(0);
 		await expect
-			.poll(async () => (await main.locator(".builder-header").boundingBox())?.width, {
+			.poll(async () => (await main.locator(".builder-bar").boundingBox())?.width, {
 				message: context,
 			})
 			.toBe(width);
 		expect((await main.boundingBox())?.width, `Canvas on ${context}`).toBe(width);
-	} else {
-		await expect.poll(() => inlineEdges(frame), { message: context }).toEqual(expected);
-		expect(await inlineEdges(page.locator(".site-header__inner")), `Header on ${context}`).toEqual(expected);
-		expect(await inlineEdges(page.locator(".site-footer__inner")), `Footer on ${context}`).toEqual(expected);
+		return;
 	}
+
+	await expect
+		.poll(() => inlineEdges(page.locator(".site-footer__inner")), { message: `Footer on ${context}` })
+		.toEqual(fullEdges);
+
+	const docsRoot = page.locator('[data-layout="docs"]');
+	if ((await docsRoot.count()) > 0) {
+		await expect.poll(() => inlineEdges(docsRoot), { message: `DocsLayout on ${context}` }).toEqual(fullEdges);
+		const variant = await docsRoot.getAttribute("data-layout-variant");
+		const sidebar = docsRoot.locator(":scope > .sl-sidebar");
+		const rail = docsRoot.locator(":scope > .sl-rail");
+		if (width >= 1024) {
+			await expect(sidebar, `Sidebar visible on ${context}`).toBeVisible();
+			const sideEdges = await inlineEdges(sidebar);
+			expect(sideEdges.start, `Sidebar start on ${context}`).toBe(fullEdges.start);
+			expect(Math.round(Math.abs(sideEdges.end - sideEdges.start)), `Sidebar width on ${context}`).toBe(248);
+			if (width >= 1280 && variant === "article") {
+				await expect(rail, `Rail visible on ${context}`).toBeVisible();
+				const railEdges = await inlineEdges(rail);
+				expect(railEdges.end, `Rail end on ${context}`).toBe(fullEdges.end);
+				expect(Math.round(Math.abs(railEdges.end - railEdges.start)), `Rail width on ${context}`).toBe(240);
+				const mainEdges = await inlineEdges(main);
+				expect(Math.round(Math.abs(mainEdges.end - mainEdges.start)), `Main width on ${context}`).toBe(
+					width - 248 - 240,
+				);
+			} else {
+				if (variant === "article") await expect(rail, `Rail hidden on ${context}`).toBeHidden();
+				const mainEdges = await inlineEdges(main);
+				expect(Math.round(Math.abs(mainEdges.end - mainEdges.start)), `Main width on ${context}`).toBe(width - 248);
+			}
+		} else {
+			await expect(sidebar, `Sidebar hidden on ${context}`).toBeHidden();
+			await expect.poll(() => inlineEdges(main), { message: `Mobile main on ${context}` }).toEqual(fullEdges);
+		}
+		return;
+	}
+
+	if ((await main.getAttribute("data-layout")) === "full") {
+		await expect.poll(() => inlineEdges(main), { message: `Full-width main on ${context}` }).toEqual(fullEdges);
+		const expectedGutter = width >= 1024 ? "24px" : "16px";
+		const padding = await main.evaluate((element) => {
+			const style = getComputedStyle(element);
+			return { start: style.paddingInlineStart, end: style.paddingInlineEnd };
+		});
+		expect(padding, `Full-width gutters on ${context}`).toEqual({ start: expectedGutter, end: expectedGutter });
+		return;
+	}
+
+	throw new Error(
+		`Expected [data-layout="docs"] or main[data-layout="full"] on ${context}; non-builder pages must use the D50 full-width shell.`,
+	);
 }
 
 export type PreviewDirection = "ltr" | "rtl";
@@ -102,19 +143,24 @@ export async function expectNoHorizontalScroll(page: Page) {
 
 export async function waitForAnimationsToSettle(page: Page) {
 	await expect(page.locator('.stream-reveal[data-shown="false"]')).toHaveCount(0);
-	await page.evaluate(async () => {
-		const isFiniteRunningAnimation = (animation: Animation) => {
-			if (animation.playState !== "running" || animation.playbackRate === 0) return false;
-			const timing = animation.effect?.getTiming();
-			return timing !== undefined && Number.isFinite(timing.iterations);
-		};
+	await Promise.all(
+		page.frames().map(async (frame) => {
+			await expect(frame.locator("[data-starting-style], [data-ending-style]")).toHaveCount(0);
+			await frame.evaluate(async () => {
+				const isFiniteRunningAnimation = (animation: Animation) => {
+					if (animation.playState !== "running" || animation.playbackRate === 0) return false;
+					const timing = animation.effect?.getTiming();
+					return timing !== undefined && Number.isFinite(timing.iterations);
+				};
 
-		for (let pass = 0; pass < 3; pass++) {
-			const pending = document.getAnimations().filter(isFiniteRunningAnimation);
-			if (pending.length === 0) return;
-			await Promise.allSettled(pending.map((animation) => animation.finished));
-		}
-	});
+				for (let pass = 0; pass < 3; pass++) {
+					const pending = document.getAnimations().filter(isFiniteRunningAnimation);
+					if (pending.length === 0) return;
+					await Promise.allSettled(pending.map((animation) => animation.finished));
+				}
+			});
+		}),
+	);
 }
 
 export async function expectAccessible(page: Page) {

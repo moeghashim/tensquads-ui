@@ -1,5 +1,13 @@
 import { createFileRoute, notFound, useRouterState } from "@tanstack/react-router";
-import { DesignReferenceLayout, ReferenceIntro } from "../components/design-reference";
+import { llmsUrl } from "../components/design-reference";
+import { DocsLayout } from "../components/docs-layout";
+import {
+	DocsArticleRail,
+	DocsPageHeader,
+	docsRailLabel,
+	ReferenceSidebar,
+	referenceSidebarLabel,
+} from "../components/docs-nav";
 import { ReferenceViewer } from "../components/reference-viewer";
 import { siteCopy } from "../copy";
 import { pageDesigns } from "../reference";
@@ -20,12 +28,34 @@ function PageDesign() {
 	const { locale } = getPreviewState(search);
 	const copy = siteCopy[locale];
 	const title = copy.reference.pageTitles[design.id];
+	const toc = [{ id: "viewer", label: copy.reference.designPreview, active: true }];
+
 	return (
-		<main id="main" className="design-wrap">
-			<ReferenceIntro title={title} lead={copy.designSystem.pages} />
-			<DesignReferenceLayout locale={locale} search={search}>
+		<DocsLayout
+			sidebarLabel={referenceSidebarLabel(locale)}
+			railLabel={docsRailLabel(locale)}
+			mainClassName="docs-main"
+			sidebar={<ReferenceSidebar locale={locale} search={search} active={{ kind: "page", id: design.id }} />}
+			rail={
+				<DocsArticleRail
+					locale={locale}
+					toc={toc}
+					askLead={copy.reference.pageAskLead}
+					prompt={copy.reference.pagePrompt(title, design.src)}
+				/>
+			}
+		>
+			<DocsPageHeader
+				locale={locale}
+				breadcrumb={[{ label: copy.designSystem.pages, to: "/reference/pages", search }, { label: title }]}
+				title={title}
+				lead={copy.designSystem.pages}
+				resourceHref={llmsUrl}
+				toc={toc}
+			/>
+			<section id="viewer">
 				<ReferenceViewer {...design} title={title} locale={locale} />
-			</DesignReferenceLayout>
-		</main>
+			</section>
+		</DocsLayout>
 	);
 }
