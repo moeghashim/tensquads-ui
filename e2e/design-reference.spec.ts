@@ -296,3 +296,14 @@ test("D32 links avoid the legacy host across site and reference routes", async (
 		}
 	}
 });
+
+test("the nested mascot motion page marks only its own sidebar link current", async ({ page }) => {
+	await openPreview(page, enLight, "/foundations/mascots/motion");
+	const sidebar = page.locator(".sl-sidebar");
+	await expect(sidebar.locator('a[aria-current="page"]')).toHaveCount(1);
+	await expect(sidebar.getByRole("link", { name: "Mascot motion", exact: true })).toHaveAttribute(
+		"aria-current",
+		"page",
+	);
+	await expect(sidebar.getByRole("link", { name: "Mascots", exact: true })).not.toHaveAttribute("aria-current");
+});
