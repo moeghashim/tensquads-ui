@@ -3,6 +3,28 @@
 		min-inline-size: 0;
 	}
 
+	.comp-doc-page .stage-box {
+		position: relative;
+	}
+
+	.comp-stage-heading {
+		position: absolute;
+		inset-block-start: 2px;
+		inset-inline-start: 24px;
+		z-index: 1;
+		inline-size: 1px;
+		block-size: 1px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		opacity: 0;
+		font-size: 1px;
+		line-height: 1;
+		white-space: nowrap;
+		scroll-margin-block-start: 80px;
+	}
+
 	.stage-canvas--component {
 		box-sizing: border-box;
 		padding: var(--ts-space-6);

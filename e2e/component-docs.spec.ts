@@ -201,7 +201,7 @@ test("component page uses three-column DocsLayout with stage controls, rail and 
 	await expect(rail).toBeVisible();
 	await expect(sidebar.getByRole("link", { name: "Timeline", exact: true })).toHaveAttribute("aria-current", "page");
 
-	const crumb = page.getByRole("navigation", { name: "Breadcrumb" });
+	const crumb = page.getByRole("navigation", { name: "Page breadcrumb" });
 	await expect(crumb.getByRole("link", { name: "Components", exact: true })).toBeVisible();
 	await expect(crumb.getByRole("link", { name: "Data and charts", exact: true })).toBeVisible();
 	await expect(crumb.locator('[aria-current="page"]')).toHaveText("Timeline");

@@ -237,7 +237,7 @@ export const Route = createFileRoute("/components/$name")({
 
 const stageCopyByLocale = {
 	en: {
-		breadcrumbLabel: "Breadcrumb",
+		breadcrumbLabel: "Page breadcrumb",
 		overview: "Overview",
 		copyPrompt: "Copy prompt",
 		copyCode: "Copy code",
@@ -261,7 +261,7 @@ const stageCopyByLocale = {
 		actionTurn: "Action turn example",
 	},
 	ar: {
-		breadcrumbLabel: "مسار التنقل",
+		breadcrumbLabel: "مسار الصفحة",
 		overview: "نظرة عامة",
 		copyPrompt: "نسخ التوجيه",
 		copyCode: "نسخ الشيفرة",
@@ -379,6 +379,7 @@ function ComponentFrame() {
 function ComponentPage() {
 	const { name } = Route.useParams();
 	const { pageMarkdown } = Route.useLoaderData();
+	const navigate = useNavigate();
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
 	const { locale, direction, theme } = getPreviewState(search);
 	const copy = siteCopy[locale].componentPage;
@@ -422,6 +423,11 @@ function ComponentPage() {
 	const previewLocale = stageLocale ?? locale;
 	const previewDirection: "ltr" | "rtl" = stageLocale !== null ? (stageLocale === "ar" ? "rtl" : "ltr") : direction;
 	const previewThemeValue = stageTheme ?? (theme === "system" ? systemTheme : theme);
+	const stageDataTheme = stageTheme ?? (theme === "system" ? undefined : theme);
+	const handlePreviewThemeChange = (next: "light" | "dark") => {
+		setStageTheme(null);
+		void navigate({ to: ".", search: { ...search, theme: next } as never });
+	};
 	const previewStream =
 		fixtures[`../../../../packages/ui/src/react/${sourceName}/${sourceName}.fixture.${previewLocale}.txt`];
 
@@ -430,7 +436,7 @@ function ComponentPage() {
 			locale={previewLocale}
 			direction={previewDirection}
 			theme={previewThemeValue}
-			onThemeChange={setStageTheme}
+			onThemeChange={handlePreviewThemeChange}
 		/>
 	);
 	const stagePreview =
@@ -440,7 +446,7 @@ function ComponentPage() {
 				locale={previewLocale}
 				direction={previewDirection}
 				theme={previewThemeValue}
-				onThemeChange={setStageTheme}
+				onThemeChange={handlePreviewThemeChange}
 			/>
 		) : (
 			<div className="comp-stage-fit">{example}</div>
@@ -582,7 +588,10 @@ function ComponentPage() {
 				<DocsTocDisclosure title={dsCopy.onPage} items={tocItems} />
 			</div>
 
-			<section className="stage-box" aria-label={copy.preview}>
+			<section className="stage-box" aria-labelledby="component-preview-heading">
+				<h2 id="component-preview-heading" className="comp-stage-heading">
+					{copy.preview}
+				</h2>
 				<div className="stage-bar">
 					<SegmentedControl
 						className="stage-tabs"
@@ -677,7 +686,7 @@ function ComponentPage() {
 											className="sl-expand-dialog__canvas"
 											lang={previewLocale}
 											dir={previewDirection}
-											data-theme={previewThemeValue}
+											data-theme={stageDataTheme}
 										>
 											{stagePreview}
 										</div>
@@ -693,7 +702,7 @@ function ComponentPage() {
 						className="stage-canvas--component"
 						lang={previewLocale}
 						dir={previewDirection}
-						data-theme={previewThemeValue}
+						data-theme={stageDataTheme}
 						data-stage-width={stageWidth}
 					>
 						{stagePreview}
