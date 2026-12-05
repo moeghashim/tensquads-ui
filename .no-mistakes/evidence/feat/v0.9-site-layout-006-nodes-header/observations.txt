@@ -1,0 +1,10 @@
+Local production preview on 127.0.0.1:5196, built by Playwright webServer.
+Nodes builder and three-route smoke: exit 0; 21 passed.
+Shared header: one full-width 64 px header above 48 px toolbar; active Nodes link; no desktop page scroll; 24 px panel gutters.
+390 px: Search icon visible, accessible, and clickable on home and builder. Builder actions collapse into menu. Pause changes status to Paused.
+Search and platform shortcut open only the builder palette on /nodes and /nodes/support; home opens only the site palette.
+A inserts no command while typing in Title, Instructions, or combobox. Canvas A opens Add a step.
+English/Arabic, light/dark, RTL, 390 px overflow and axe checks passed on /, /nodes, /nodes/support; screenshots retained.
+Canvas pause/resume and reduced motion: exit 0; 2 passed.
+Disposable mobile driver: exit 0; 1 passed, including Search dismissal focus, Guide toggle, Tidy menu action, Components navigation, and site-palette ownership after navigation. Repeated once to capture settled popup screenshots: exit 0.
+All Playwright children and preview servers exited. Disposable driver and build/report output removed; dependencies retained.
