@@ -399,3 +399,38 @@ test("phone stage relays unhandled Escape and restores Expand focus", async ({ p
 	await expect(dialog).toHaveCount(0);
 	await expect(expand).toBeFocused();
 });
+
+for (const name of ["Sidebar", "Breadcrumbs", "HoverCard"]) {
+	test(`${name} phone stage hash links stay inside the preview`, async ({ page }) => {
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/components/${name}`);
+		const url = page.url();
+		const stage = page.locator(".stage-box");
+		await stage.getByRole("radio", { name: "390px" }).click();
+		for (const expanded of [false, true]) {
+			if (expanded) await stage.getByRole("button", { name: "Expand" }).click();
+			const frame = page.frameLocator("iframe.comp-stage-phone");
+			await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
+			if (name === "Sidebar") await frame.getByRole("button", { name: "Open navigation" }).click();
+			const links = frame.locator('a[href^="#"]:visible');
+			const count = await links.count();
+			expect(count).toBeGreaterThan(0);
+			for (let index = 0; index < count; index++) {
+				const link = links.nth(index);
+				const hash = await link.getAttribute("href");
+				await link.click();
+				await expect
+					.poll(() => frame.locator("html").evaluate((html) => html.ownerDocument.defaultView?.location.hash))
+					.toBe(hash);
+				expect(page.url()).toBe(url);
+				await expect(page.locator(".site-shell")).toBeVisible();
+				await expect(stage).toBeVisible();
+			}
+			if (expanded) {
+				await page
+					.getByRole("dialog", { name, exact: true })
+					.getByRole("button", { name: "Close", exact: true })
+					.click();
+			}
+		}
+	});
+}
