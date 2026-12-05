@@ -167,6 +167,65 @@ test("foundations links reach local references with the current locale and theme
 	await expect(page).toHaveURL(/\/reference\/screens\?locale=en&dir=ltr&theme=light$/);
 });
 
+test("foundations, reference and workflows pages use DocsLayout sidebars, rails and prose caps", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+
+	await openPreview(page, enLight, "/foundations");
+	await expect(page.locator('[data-layout="docs"]')).toHaveAttribute("data-layout-variant", "index");
+	await expect(page.locator(".sl-rail")).toHaveCount(0);
+	await expect(page.locator(".sl-sidebar").getByRole("link", { name: /^Foundations/ })).toHaveAttribute(
+		"aria-current",
+		"page",
+	);
+
+	await openPreview(page, enLight, "/foundations/colour");
+	await expect(page.locator('[data-layout="docs"]')).toHaveAttribute("data-layout-variant", "article");
+	await expect(page.locator(".sl-sidebar").getByRole("link", { name: "Colour", exact: true })).toHaveAttribute(
+		"aria-current",
+		"page",
+	);
+	const rail = page.locator(".sl-rail");
+	await expect(rail.getByRole("navigation", { name: "On this page" })).toBeVisible();
+	await expect(rail.getByRole("link", { name: "Light and dark" })).toHaveAttribute("aria-current", "location");
+	await expect(rail.getByRole("heading", { name: "Ask your agent" })).toBeVisible();
+	const leadWidth = (await page.locator(".docs-page-head__lead").boundingBox())?.width ?? 0;
+	const tableWidth = (await page.locator(".foundation-table").first().boundingBox())?.width ?? 0;
+	expect(leadWidth).toBeLessThanOrEqual(760);
+	expect(tableWidth).toBeGreaterThan(760);
+
+	await page.setViewportSize({ width: 1024, height: 900 });
+	await expect(rail).toBeHidden();
+	const tocDisclosure = page.locator(".sl-toc-inline");
+	await expect(tocDisclosure).toBeVisible();
+	await tocDisclosure.locator("summary").click();
+	await expect(tocDisclosure.getByRole("link", { name: "Primitive palette" })).toBeVisible();
+
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, enLight, "/workflows");
+	await expect(page.locator('[data-layout="docs"]')).toHaveAttribute("data-layout-variant", "index");
+	await expect(page.locator(".sl-rail")).toHaveCount(0);
+	await expect(page.locator(".sl-sidebar").getByRole("link", { name: "Workflows", exact: true })).toHaveAttribute(
+		"aria-current",
+		"page",
+	);
+
+	await openPreview(page, enLight, "/reference/screens");
+	await expect(page.locator('[data-layout="docs"]')).toHaveAttribute("data-layout-variant", "index");
+	await expect(page.locator(".sl-rail")).toHaveCount(0);
+	await expect(page.locator(".sl-sidebar").getByRole("link", { name: /^Product screens/ })).toHaveAttribute(
+		"aria-current",
+		"page",
+	);
+
+	await openPreview(page, enLight, "/reference/screens/main");
+	await expect(page.locator('[data-layout="docs"]')).toHaveAttribute("data-layout-variant", "article");
+	await expect(page.locator(".sl-rail")).toBeVisible();
+	await expect(page.locator(".sl-sidebar").getByRole("link", { name: "Overview", exact: true })).toHaveAttribute(
+		"aria-current",
+		"page",
+	);
+});
+
 test("built reference assets preserve relative paths and content types", async ({ request }) => {
 	const samples = [
 		...productScreens.map(({ src }) => [src, "text/html"]),
@@ -236,4 +295,15 @@ test("D32 links avoid the legacy host across site and reference routes", async (
 			}
 		}
 	}
+});
+
+test("the nested mascot motion page marks only its own sidebar link current", async ({ page }) => {
+	await openPreview(page, enLight, "/foundations/mascots/motion");
+	const sidebar = page.locator(".sl-sidebar");
+	await expect(sidebar.locator('a[aria-current="page"]')).toHaveCount(1);
+	await expect(sidebar.getByRole("link", { name: "Mascot motion", exact: true })).toHaveAttribute(
+		"aria-current",
+		"page",
+	);
+	await expect(sidebar.getByRole("link", { name: "Mascots", exact: true })).not.toHaveAttribute("aria-current");
 });

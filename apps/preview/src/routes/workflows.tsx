@@ -1,5 +1,7 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { WorkflowCard } from "@tensquads/ui/react";
+import { DocsLayout } from "../components/docs-layout";
+import { DocsPageHeader, SiblingAreasSidebar, siblingAreasSidebarLabel } from "../components/docs-nav";
 import { builderCopy } from "../components/nodes/copy";
 import { demoWorkflow, workflowIds } from "../components/nodes/demo-workflows";
 import { getPreviewState } from "../state";
@@ -14,9 +16,12 @@ function WorkflowList() {
 	const { locale } = getPreviewState(search);
 	const copy = builderCopy[locale];
 	return (
-		<main id="main" className="design-wrap workflow-list">
-			<h1>{copy.workflows}</h1>
-			<p>{copy.listLead}</p>
+		<DocsLayout
+			sidebarLabel={siblingAreasSidebarLabel(locale)}
+			mainClassName="docs-main docs-main--index workflow-list"
+			sidebar={<SiblingAreasSidebar locale={locale} search={search} active="workflows" />}
+		>
+			<DocsPageHeader locale={locale} title={copy.workflows} lead={copy.listLead} />
 			<div className="workflow-list__grid">
 				{workflowIds.map((id) => {
 					const { name, meta, status, stats, document } = demoWorkflow(id, locale);
@@ -35,6 +40,6 @@ function WorkflowList() {
 					);
 				})}
 			</div>
-		</main>
+		</DocsLayout>
 	);
 }

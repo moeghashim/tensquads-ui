@@ -191,6 +191,7 @@ export function DocsSidebar({ allLink, filter, groups, flatItems, navLabel, onNa
 									to={item.to as never}
 									params={item.params as never}
 									search={item.search as never}
+									activeOptions={{ exact: true, includeSearch: true }}
 									aria-current={item.active ? "page" : undefined}
 									dir={item.dir}
 									onClick={handleSelect}

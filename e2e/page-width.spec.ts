@@ -81,3 +81,23 @@ test("header is 64px full width at every width and Menu opens site navigation be
 	await expect(drawer).toHaveCount(0);
 	await expect(menuButton).toBeFocused();
 });
+
+test("foundations article pages follow D50 edges at 1440, 1024 and 390px", async ({ page }) => {
+	test.skip(!isRoutePrefixSelected("/foundations"), "No /foundations route in E2E_ROUTES");
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, state, "/foundations/colour");
+	expect(await page.locator(".site-header").boundingBox()).toMatchObject({ x: 0, width: 1440, height: 64 });
+	expect(await page.locator(".sl-sidebar").boundingBox()).toMatchObject({ x: 0, width: 248 });
+	expect(await page.getByRole("main").boundingBox()).toMatchObject({ x: 248, width: 952 });
+	expect(await page.locator(".sl-rail").boundingBox()).toMatchObject({ x: 1200, width: 240 });
+
+	await page.setViewportSize({ width: 1024, height: 900 });
+	expect(await page.locator(".sl-sidebar").boundingBox()).toMatchObject({ x: 0, width: 248 });
+	expect(await page.getByRole("main").boundingBox()).toMatchObject({ x: 248, width: 776 });
+	await expect(page.locator(".sl-rail")).toBeHidden();
+	await expect(page.locator(".sl-toc-inline")).toBeVisible();
+
+	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(page.locator(".sl-sidebar")).toBeHidden();
+	expect(await page.getByRole("main").boundingBox()).toMatchObject({ x: 0, width: 390 });
+});

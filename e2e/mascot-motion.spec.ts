@@ -14,7 +14,7 @@ function runningAnimations(locator: Locator) {
 
 test("mascot motion respects reduced motion in en", async ({ page }) => {
 	await openPreview(page, enLight, "/foundations/mascots");
-	await page.getByRole("link", { name: "Mascot motion" }).click();
+	await page.locator("main").getByRole("link", { name: "Mascot motion" }).click();
 	await expect(page).toHaveURL(new RegExp(`${path}\\?locale=en&dir=ltr&theme=light$`));
 
 	const gallery = page.locator(".mascot-motion__states");

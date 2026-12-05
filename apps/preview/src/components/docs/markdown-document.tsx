@@ -148,23 +148,58 @@ function InlineMarkdown({ text }: { text: string }) {
 	);
 }
 
+function slugifyHeading(text: string): string {
+	return text
+		.toLowerCase()
+		.replace(/[`*_~[\]()]/g, "")
+		.replace(/[^a-z0-9\u0600-\u06ff]+/g, "-")
+		.replace(/^-+|-+$/g, "");
+}
+
+export function extractMarkdownToc(markdown: string, level = 2): { id: string; label: string }[] {
+	const blocks = parseMarkdown(markdown);
+	const counts = new Map<string, number>();
+	const items: { id: string; label: string }[] = [];
+	for (const block of blocks) {
+		if (block.type !== "heading") continue;
+		const base = slugifyHeading(block.text) || "section";
+		const seen = counts.get(base) ?? 0;
+		counts.set(base, seen + 1);
+		const id = seen === 0 ? base : `${base}-${seen + 1}`;
+		if (block.level === level) {
+			items.push({ id, label: block.text.replace(/[`*]/g, "") });
+		}
+	}
+	return items;
+}
+
 function ProseBlocks({
 	blocks,
 	headingOffset = 0,
 	showCode = false,
+	headingIds = false,
 }: {
 	blocks: MarkdownBlock[];
 	headingOffset?: number;
 	showCode?: boolean;
+	headingIds?: boolean;
 }) {
+	const counts = new Map<string, number>();
 	return (
 		<>
 			{blocks.map((block) => {
 				const key = block.lineNumber;
 				if (block.type === "heading") {
 					const Heading = `h${Math.min(block.level + headingOffset, 6)}` as "h2" | "h3" | "h4" | "h5" | "h6";
+					let id: string | undefined;
+					if (headingIds) {
+						const base = slugifyHeading(block.text) || "section";
+						const seen = counts.get(base) ?? 0;
+						counts.set(base, seen + 1);
+						id = seen === 0 ? base : `${base}-${seen + 1}`;
+					}
 					return (
-						<Heading key={key}>
+						<Heading key={key} id={id}>
 							<InlineMarkdown text={block.text} />
 						</Heading>
 					);
@@ -237,14 +272,16 @@ export function MarkdownProse({
 	markdown,
 	showCode = false,
 	omitTitle = false,
+	headingIds = false,
 }: {
 	markdown: string;
 	showCode?: boolean;
 	omitTitle?: boolean;
+	headingIds?: boolean;
 }) {
 	const blocks = parseMarkdown(markdown);
 	if (omitTitle && blocks[0]?.type === "heading" && blocks[0].level === 1) blocks.shift();
-	return <ProseBlocks blocks={blocks} showCode={showCode} />;
+	return <ProseBlocks blocks={blocks} showCode={showCode} headingIds={headingIds} />;
 }
 
 export function MarkdownDocument({ markdown, labels }: { markdown: string; labels: MarkdownLabels }) {

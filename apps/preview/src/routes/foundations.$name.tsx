@@ -4,7 +4,16 @@ import { AGENT_ROLE_TO_SLUG } from "@tensquads/ui/schemas";
 import type { CSSProperties } from "react";
 import mascots from "../../../../design/mascots/mascots.json";
 import tokens from "../../../../design/tokens.json";
-import { FoundationPageLinks, ReferenceIntro, ReferenceLayout } from "../components/design-reference";
+import { llmsUrl } from "../components/design-reference";
+import { DocsLayout } from "../components/docs-layout";
+import {
+	DocsArticleRail,
+	DocsPageHeader,
+	docsRailLabel,
+	FoundationsSidebar,
+	foundationsSidebarLabel,
+} from "../components/docs-nav";
+import type { DocsTocItem } from "../components/docs-rail";
 import { MotionRecipes } from "../components/motion-recipes";
 import { SquadmateStates } from "../components/squadmate-states";
 import { siteCopy } from "../copy";
@@ -23,30 +32,90 @@ export const Route = createFileRoute("/foundations/$name")({
 	component: FoundationPage,
 });
 
+function foundationToc(name: Exclude<FoundationName, "motion">, locale: Locale): DocsTocItem[] {
+	const copy = siteCopy[locale].designSystem;
+	switch (name) {
+		case "colour":
+			return [
+				{ id: "themes", label: copy.themes, active: true },
+				...colourGroups.map(({ id, label }) => ({ id, label: copy[label] })),
+				{ id: "palette", label: copy.palette },
+			];
+		case "typography":
+			return [
+				{ id: "font-families", label: copy.fontFamilies, active: true },
+				{ id: "styles", label: copy.styles },
+			];
+		case "spacing":
+		case "radius":
+		case "shadow":
+			return [{ id: "tokens", label: copy.foundationsIndex[name].title, active: true }];
+		case "logo":
+			return logoGroups(copy).map(({ title }, index) => ({
+				id: `logo-group-${index}`,
+				label: title,
+				active: index === 0,
+			}));
+		case "mascots":
+			return [{ id: "squadmates", label: copy.foundationsIndex.mascots.title, active: true }];
+	}
+}
+
+function foundationAgentCopy(name: Exclude<FoundationName, "motion">, locale: Locale, title: string) {
+	if (name === "colour") {
+		return {
+			askLead:
+				locale === "ar"
+					? "انسخ هذا الأمر لوكيل البرمجة لاستخدام رموز الألوان الدلالية --ts-*."
+					: "Paste this prompt into your coding agent to enforce semantic --ts-* colour tokens.",
+			prompt:
+				"Use only semantic --ts-* colour tokens from /foundations/colour (surfaces, ink, borders, status pairs). Never use raw colour literals or raw palette scales in UI.",
+		};
+	}
+	return {
+		askLead:
+			locale === "ar"
+				? `انسخ هذا الأمر لوكيل البرمجة لتطبيق قواعد ${title} من رموز --ts-*.`
+				: `Paste this prompt into your coding agent to apply ${title.toLowerCase()} tokens from @tensquads/ui.`,
+		prompt: `Use the ${name} tokens documented at /foundations/${name} (imported via @tensquads/ui/tokens.css) and follow DESIGN.md.`,
+	};
+}
+
 function FoundationPage() {
 	const name = Route.useLoaderData();
 	const search = useRouterState({ select: (state) => state.location.search });
 	const { locale, direction } = getPreviewState(search);
-	if (name === "motion") return <MotionRecipes locale={locale} direction={direction} />;
+	if (name === "motion") return <MotionRecipes locale={locale} direction={direction} search={search} />;
 	const copy = siteCopy[locale].designSystem;
 	const { title, lead } = copy.foundationsIndex[name];
+	const toc = foundationToc(name, locale);
+	const { askLead, prompt } = foundationAgentCopy(name, locale, title);
+
 	return (
-		<main id="main" className="design-wrap">
-			<ReferenceIntro title={title} lead={lead} />
-			{name === "mascots" && (
-				<Button variant="soft" render={<Link to={mascotMotionPath} search={search} />}>
-					{mascotMotionCopy[locale].title}
-				</Button>
-			)}
-			<ReferenceLayout
-				label={name === "colour" ? copy.onPage : copy.foundations}
-				links={
-					name === "colour" ? <ColourLinks copy={copy} /> : <FoundationPageLinks locale={locale} search={search} />
+		<DocsLayout
+			sidebarLabel={foundationsSidebarLabel(locale)}
+			railLabel={docsRailLabel(locale)}
+			mainClassName="docs-main"
+			sidebar={<FoundationsSidebar locale={locale} search={search} active={name} />}
+			rail={<DocsArticleRail locale={locale} toc={toc} askLead={askLead} prompt={prompt} />}
+		>
+			<DocsPageHeader
+				locale={locale}
+				breadcrumb={[{ label: copy.foundations, to: "/foundations", search }, { label: title }]}
+				title={title}
+				lead={lead}
+				resourceHref={llmsUrl}
+				actions={
+					name === "mascots" ? (
+						<Button variant="soft" size="sm" pill render={<Link to={mascotMotionPath} search={search} />}>
+							{mascotMotionCopy[locale].title}
+						</Button>
+					) : undefined
 				}
-			>
-				<FoundationContent name={name} locale={locale} />
-			</ReferenceLayout>
-		</main>
+				toc={toc}
+			/>
+			<FoundationContent name={name} locale={locale} />
+		</DocsLayout>
 	);
 }
 
@@ -58,11 +127,23 @@ function FoundationContent({ name, locale }: { name: Exclude<FoundationName, "mo
 		case "typography":
 			return <Typography copy={copy} />;
 		case "spacing":
-			return <TokenTable tokens={tokens.spacing.tokens} specimen="spacing" locale={locale} />;
+			return (
+				<section id="tokens">
+					<TokenTable tokens={tokens.spacing.tokens} specimen="spacing" locale={locale} />
+				</section>
+			);
 		case "radius":
-			return <TokenTable tokens={tokens.radius.tokens} specimen="radius" locale={locale} />;
+			return (
+				<section id="tokens">
+					<TokenTable tokens={tokens.radius.tokens} specimen="radius" locale={locale} />
+				</section>
+			);
 		case "shadow":
-			return <TokenTable tokens={tokens.shadow.tokens} specimen="shadow" locale={locale} />;
+			return (
+				<section id="tokens">
+					<TokenTable tokens={tokens.shadow.tokens} specimen="shadow" locale={locale} />
+				</section>
+			);
 		case "logo":
 			return <Logo copy={copy} />;
 		case "mascots":
@@ -141,27 +222,15 @@ function TokenTable({
 	);
 }
 
-function ColourLinks({ copy }: { copy: DesignCopy }) {
-	return (
-		<>
-			<a href="#themes">{copy.themes}</a>
-			{colourGroups.map(({ id, label }) => (
-				<a key={id} href={`#${id}`}>
-					{copy[label]}
-				</a>
-			))}
-			<a href="#palette">{copy.palette}</a>
-		</>
-	);
-}
-
 function ColourPage({ locale }: { locale: Locale }) {
 	const { designSystem: copy, theme } = siteCopy[locale];
 	return (
 		<div className="foundation-sections">
 			<section id="themes">
-				<h2>{copy.themes}</h2>
-				<p>{copy.themeLead}</p>
+				<div className="sl-prose">
+					<h2>{copy.themes}</h2>
+					<p>{copy.themeLead}</p>
+				</div>
 				<div className="colour-modes">
 					{(["light", "dark"] as const).map((mode) => (
 						<div className="colour-mode" data-theme={mode} key={mode}>
@@ -179,13 +248,17 @@ function ColourPage({ locale }: { locale: Locale }) {
 			</section>
 			{colourGroups.map(({ id, label, rows }) => (
 				<section id={id} key={id}>
-					<h2>{copy[label]}</h2>
+					<div className="sl-prose">
+						<h2>{copy[label]}</h2>
+					</div>
 					<TokenTable tokens={rows} locale={locale} specimen="colour" />
 				</section>
 			))}
 			<section id="palette">
-				<h2>{copy.palette}</h2>
-				<p>{copy.paletteLead}</p>
+				<div className="sl-prose">
+					<h2>{copy.palette}</h2>
+					<p>{copy.paletteLead}</p>
+				</div>
 				{Array.from(primitives, ([name, rows]) => (
 					<details className="foundation-disclosure" key={name}>
 						<summary>
@@ -202,8 +275,10 @@ function ColourPage({ locale }: { locale: Locale }) {
 function Typography({ copy }: { copy: DesignCopy }) {
 	return (
 		<div className="foundation-sections">
-			<section>
-				<h2>{copy.fontFamilies}</h2>
+			<section id="font-families">
+				<div className="sl-prose">
+					<h2>{copy.fontFamilies}</h2>
+				</div>
 				<dl className="foundation-type">
 					{Object.entries(tokens.type.families).map(([name, value]) => (
 						<div key={name}>
@@ -217,8 +292,10 @@ function Typography({ copy }: { copy: DesignCopy }) {
 					))}
 				</dl>
 			</section>
-			<section>
-				<h2>{copy.styles}</h2>
+			<section id="styles">
+				<div className="sl-prose">
+					<h2>{copy.styles}</h2>
+				</div>
 				{tokens.type.groups.map(({ name, styles }) => (
 					<div key={name}>
 						<h3 lang="en">{name}</h3>
@@ -268,9 +345,11 @@ function Logo({ copy }: { copy: DesignCopy }) {
 	const groups = logoGroups(copy);
 	return (
 		<div className="foundation-sections">
-			{groups.map(({ title, files }) => (
-				<section key={title}>
-					<h2>{title}</h2>
+			{groups.map(({ title, files }, index) => (
+				<section id={`logo-group-${index}`} key={title}>
+					<div className="sl-prose">
+						<h2>{title}</h2>
+					</div>
 					<div className="foundation-assets">
 						{files.map((file) => {
 							const url = designAsset(`logo/${file}`);
@@ -300,7 +379,7 @@ function Logo({ copy }: { copy: DesignCopy }) {
 function Mascots({ locale }: { locale: Locale }) {
 	const copy = siteCopy[locale].designSystem;
 	return (
-		<div className="foundation-assets">
+		<section id="squadmates" className="foundation-assets">
 			{mascots.map((mascot) => {
 				const agent = AGENT_ROLE_TO_SLUG[mascot.id as keyof typeof AGENT_ROLE_TO_SLUG];
 				const name = squadmateCharacterName(agent, locale);
@@ -333,6 +412,6 @@ function Mascots({ locale }: { locale: Locale }) {
 					</article>
 				);
 			})}
-		</div>
+		</section>
 	);
 }
