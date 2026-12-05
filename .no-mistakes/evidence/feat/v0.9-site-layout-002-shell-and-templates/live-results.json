@@ -1,0 +1,251 @@
+{
+  "results": [
+    {
+      "name": "Responsive site shell and keyboard drawer navigation",
+      "result": "pass"
+    },
+    {
+      "name": "Sidebar-only Templates filtering survives navigation, reload and invalid group input",
+      "result": "pass"
+    },
+    {
+      "name": "Fit retains desktop layout at 1280px and 390px mode stays usable without toolbar wrapping",
+      "result": "pass"
+    },
+    {
+      "name": "Expand consumes nested menu Escape before closing from iframe focus and restores focus",
+      "result": "pass"
+    },
+    {
+      "name": "Arabic RTL and both themes preserve template layout, localized drawer labels and accessibility",
+      "result": "pass"
+    }
+  ],
+  "observations": [
+    {
+      "route": "/",
+      "width": 390,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 64
+      },
+      "menuVisible": true
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 64
+      },
+      "menuVisible": true
+    },
+    {
+      "route": "/",
+      "width": 1023,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1023,
+        "height": 64
+      },
+      "menuVisible": true
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 64
+      },
+      "menuVisible": false
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 64
+      },
+      "menuVisible": false
+    },
+    {
+      "route": "/components",
+      "width": 390,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 64
+      },
+      "menuVisible": true
+    },
+    {
+      "route": "/components",
+      "width": 768,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 64
+      },
+      "menuVisible": true
+    },
+    {
+      "route": "/components",
+      "width": 1023,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1023,
+        "height": 64
+      },
+      "menuVisible": true
+    },
+    {
+      "route": "/components",
+      "width": 1024,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 64
+      },
+      "menuVisible": false
+    },
+    {
+      "route": "/components",
+      "width": 1440,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 64
+      },
+      "menuVisible": false
+    },
+    {
+      "route": "/templates",
+      "width": 390,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 64
+      },
+      "menuVisible": true
+    },
+    {
+      "route": "/templates",
+      "width": 768,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 64
+      },
+      "menuVisible": true
+    },
+    {
+      "route": "/templates",
+      "width": 1023,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1023,
+        "height": 64
+      },
+      "menuVisible": true
+    },
+    {
+      "route": "/templates",
+      "width": 1024,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 64
+      },
+      "menuVisible": false
+    },
+    {
+      "route": "/templates",
+      "width": 1440,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 64
+      },
+      "menuVisible": false
+    },
+    {
+      "route": "/templates/team-board",
+      "width": 390,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 64
+      },
+      "menuVisible": true
+    },
+    {
+      "route": "/templates/team-board",
+      "width": 768,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 64
+      },
+      "menuVisible": true
+    },
+    {
+      "route": "/templates/team-board",
+      "width": 1023,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1023,
+        "height": 64
+      },
+      "menuVisible": true
+    },
+    {
+      "route": "/templates/team-board",
+      "width": 1024,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 64
+      },
+      "menuVisible": false
+    },
+    {
+      "route": "/templates/team-board",
+      "width": 1440,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 64
+      },
+      "menuVisible": false
+    },
+    {
+      "width": 390,
+      "phoneWidth": 336
+    }
+  ],
+  "errors": []
+}

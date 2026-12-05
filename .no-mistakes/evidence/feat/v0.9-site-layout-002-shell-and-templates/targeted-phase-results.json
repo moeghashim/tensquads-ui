@@ -1,0 +1,17 @@
+{
+  "commit": "e87ded3431d0edab3d0737fe2e16bf7c48934f94",
+  "command": "MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" PREVIEW_PORT=5197 mise exec -- pnpm exec playwright test e2e/templates.spec.ts e2e/page-width.spec.ts --grep 'templates index|D50 full-width|header is 64px|phone selector|template preview frame keeps explicit|template theme control' --workers=2 --reporter=line",
+  "exitCode": 0,
+  "tests": [
+    "header is 64px full width at every width and Menu opens site navigation below 1024px",
+    "templates index renders featured card and 3x2 grid",
+    "templates index sidebar groups filter cards, derive counts and sync with the URL",
+    "phone selector isolates template behavior",
+    "template theme control follows the system and stage override",
+    "template preview frame keeps explicit dir=rtl for locale=en",
+    "template preview frame keeps explicit dir=ltr for locale=ar",
+    "template page satisfies D50 full-width edges, Fit desktop scaling, Expand and breakpoints"
+  ],
+  "productionBuild": "completed successfully by Playwright webServer",
+  "visualDriverExitCode": 0
+}
