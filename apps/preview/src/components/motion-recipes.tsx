@@ -78,15 +78,9 @@ export function MotionRecipes({
 	const copy = motionCopy[locale];
 	const design = siteCopy[locale].designSystem;
 	const toc = [
-		{ id: "motion-tokens", label: locale === "ar" ? "رموز الحركة" : "Motion tokens", active: true },
-		{ id: "motion-recipes", label: locale === "ar" ? "أنماط الحركة" : "Motion recipes" },
+		{ id: "motion-tokens", label: copy.tokensHeading, active: true },
+		{ id: "motion-recipes", label: copy.recipesHeading },
 	];
-	const askLead =
-		locale === "ar"
-			? "انسخ هذا الأمر لوكيل البرمجة لاستخدام رموز وأنماط الحركة مع دعم تقليل الحركة."
-			: "Paste this prompt into your coding agent to use motion tokens and reduced-motion fallbacks.";
-	const prompt =
-		"Use the motion tokens and recipes from /foundations/motion and packages/ui/src/styles/motion.css. Replace movement with fades under prefers-reduced-motion.";
 	const number = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
 	const stage = useRef<HTMLDivElement>(null);
 	const [reducePreview, setReducePreview] = useState(false);
@@ -256,7 +250,7 @@ export function MotionRecipes({
 			railLabel={docsRailLabel(locale)}
 			mainClassName="docs-main motion-recipes"
 			sidebar={<FoundationsSidebar locale={locale} search={search} active="motion" />}
-			rail={<DocsArticleRail locale={locale} toc={toc} askLead={askLead} prompt={prompt} />}
+			rail={<DocsArticleRail locale={locale} toc={toc} askLead={copy.askLead} prompt={copy.prompt} />}
 		>
 			<DocsPageHeader
 				locale={locale}
@@ -288,10 +282,7 @@ export function MotionRecipes({
 			/>
 			<div className="foundation-sections" data-ts-motion-reduced={reduced ? "" : undefined}>
 				<section id="motion-tokens">
-					<table
-						className="foundation-table motion-recipes__tokens"
-						aria-label={locale === "ar" ? "رموز الحركة" : "Motion tokens"}
-					>
+					<table className="foundation-table motion-recipes__tokens" aria-label={copy.tokensHeading}>
 						<thead>
 							<tr>
 								<th scope="col">{copy.name}</th>

@@ -103,7 +103,7 @@ From top to bottom:
 
 | Gutter | Token |
 |---|---|
-| Site page frame | Routes that use `design-wrap` retain its 76rem cap and `--ts-space-6` inline gutters, reduced to `--ts-space-4` on narrow screens (`apps/preview/src/styles/design-system.css`). For the shared header, footer and template layout, see the [Site guide](https://github.com/moeghashim/tensquads-ui/blob/main/README.md#site). |
+| Site page frame | Full-width header and footer with `--ts-space-6` (24 px) inline gutters at 1024 px and above and `--ts-space-4` (16 px) below (`apps/preview/src/styles/site-layout.css`). Page content uses `DocsLayout` or full-width gutters with no centered max width. See the [Site guide](https://github.com/moeghashim/tensquads-ui/blob/main/README.md#site). |
 | Space around the shell in the reference screens | `--ts-page-gutter` (8 px, measured in [Main.dc.html](/design/screens/Main.dc.html)) |
 | Content panel padding | `--ts-space-8` |
 | Between page header and first row | `--ts-space-6` |

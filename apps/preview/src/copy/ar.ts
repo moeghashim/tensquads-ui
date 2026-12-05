@@ -47,6 +47,12 @@ const ar = {
 	},
 	brand: "tensquads",
 	reference: {
+		pageAskLead: "انسخ هذا الأمر لوكيل البرمجة لمقارنة التنفيذ مع تصميم الصفحة المرجعي.",
+		screenAskLead: "انسخ هذا الأمر لوكيل البرمجة لمقارنة شاشتك مع هذه الشاشة المرجعية.",
+		pagePrompt: (title: string, src: string) =>
+			`Match the structure, spacing and tokens of the "${title}" reference page (${src}) using @tensquads/ui components and DESIGN.md.`,
+		screenPrompt: (title: string, src: string) =>
+			`Match the layout, spacing, surfaces and tokens of the "${title}" reference screen (${src}) using @tensquads/ui components and DESIGN.md.`,
 		principles: "اللغة البصرية وقواعد التفاعل في Agent-UI.",
 		screens: "نماذج تفاعلية لشاشات المتجر والفرق وإدارة المنصة.",
 		pages: "استكشف الصفحة الرئيسية الحالية والتصميم التفاعلي للشريط الجانبي للشخصيات.",
@@ -60,6 +66,8 @@ const ar = {
 		homepageEnglish: "الموقع بالإنجليزية",
 		homepageArabic: "الموقع بالعربية",
 		dimensions: (width: string, height: string) => `${width} × ${height} بكسل`,
+		designPreview: "معاينة التصميم",
+		screenPreview: "معاينة الشاشة",
 		screenTitles: {
 			onboarding: "التسجيل: النشاط التجاري والهدف",
 			"sign-in": "تسجيل الدخول",
@@ -77,11 +85,22 @@ const ar = {
 		},
 	},
 	designSystem: {
+		componentAgentPrompt: (name: string, sourceName: string) =>
+			`استخدم مكوّن ${name} من @tensquads/ui/react وفق عقد packages/ui/src/react/${sourceName}/${sourceName}.md مع الحفاظ على رموز --ts-* ودعم RTL.`,
 		brand: "نظام التصميم",
 		primaryNav: "التنقل الرئيسي",
 		skip: "انتقل إلى المحتوى",
 		menu: "القائمة",
 		close: "إغلاق",
+		search: "بحث",
+		foundationsNav: "تنقل الأسس",
+		foundationPages: "صفحات الأسس",
+		referenceNav: "تنقل المرجع",
+		docsAreasNav: "أقسام التوثيق",
+		breadcrumb: "مسار التنقل",
+		askAgent: "اطلب من وكيلك",
+		copyPrompt: "نسخ الأمر",
+		copyPromptFailed: "تعذّر النسخ",
 		resources: "موارد المشروع",
 		title: "نظام تصميم\nبنّاء",
 		lead: "أسس التصميم ومكوّنات React لمنصّتَي بنّاء وtensquads، لبناء واجهات متّسقة يستخدمها الأشخاص والوكلاء.",
@@ -350,6 +369,7 @@ const ar = {
 		},
 	},
 	localeLabel: "اللغة",
+	numberLocale: "ar-EG-u-nu-arab",
 	themeLabel: "السمة",
 	locale: { en: "English", ar: "العربية" },
 	theme: { light: "فاتحة", dark: "داكنة", system: "النظام" },

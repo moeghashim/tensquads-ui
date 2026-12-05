@@ -29,12 +29,7 @@ function ScreenPage() {
 	const copy = siteCopy[locale];
 	const title = productScreenTitle(screen, locale);
 	const numbers = new Intl.NumberFormat(locale);
-	const toc = [{ id: "viewer", label: locale === "ar" ? "معاينة الشاشة" : "Screen preview", active: true }];
-	const askLead =
-		locale === "ar"
-			? "انسخ هذا الأمر لوكيل البرمجة لمقارنة شاشتك مع هذه الشاشة المرجعية."
-			: "Paste this prompt into your coding agent to compare your screen against this reference.";
-	const prompt = `Match the layout, spacing, surfaces and tokens of the "${screen.title}" reference screen (${screen.src}) using @tensquads/ui components and DESIGN.md.`;
+	const toc = [{ id: "viewer", label: copy.reference.screenPreview, active: true }];
 
 	return (
 		<DocsLayout
@@ -42,7 +37,14 @@ function ScreenPage() {
 			railLabel={docsRailLabel(locale)}
 			mainClassName="docs-main"
 			sidebar={<ReferenceSidebar locale={locale} search={search} active={{ kind: "screen", id: screen.id }} />}
-			rail={<DocsArticleRail locale={locale} toc={toc} askLead={askLead} prompt={prompt} />}
+			rail={
+				<DocsArticleRail
+					locale={locale}
+					toc={toc}
+					askLead={copy.reference.screenAskLead}
+					prompt={copy.reference.screenPrompt(screen.title, screen.src)}
+				/>
+			}
 		>
 			<DocsPageHeader
 				locale={locale}

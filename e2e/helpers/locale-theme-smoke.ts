@@ -12,7 +12,6 @@ import {
 	capturePreviewScreenshots,
 	expectNoHorizontalScroll,
 	expectSharedInlineEdges,
-	type InlineEdges,
 	openPreview,
 	type PreviewState,
 	waitForAnimationsToSettle,
@@ -111,24 +110,11 @@ export function screenshotSlug(route: string, state: PreviewState): string {
 	return `smoke-${normalized}-${state.locale}-${state.theme}`;
 }
 
-const rtlEdgeWidths = [1440, 390] as const;
-
-function legacyRtlDesignWrapEdges(width: number): InlineEdges {
-	const gutter = width <= 640 ? 16 : 24;
-	const inner = Math.min(1216, width - 2 * gutter);
-	const left = (width - inner) / 2;
-	return { start: left + inner, end: left };
-}
-
 export function defineSmokeTests(slice: number, sliceCount: number): void {
 	const sliceRoutes = getSmokeSlice(slice, sliceCount);
 	if (sliceRoutes.length === 0) return;
 
 	test.describe(`locale and theme smoke (${slice + 1}/${sliceCount})`, () => {
-		const rtlCatalogEdges = new Map<number, InlineEdges>(
-			rtlEdgeWidths.map((width) => [width, legacyRtlDesignWrapEdges(width)]),
-		);
-
 		for (const entry of sliceRoutes) {
 			test(smokeTestTitle(entry.route), async ({ page }, testInfo) => {
 				test.setTimeout(90_000);
@@ -157,13 +143,7 @@ export function defineSmokeTests(slice: number, sliceCount: number): void {
 							}
 						}
 						if (state.theme === "light") {
-							await expectSharedInlineEdges(
-								page,
-								entry.route,
-								1440,
-								state.direction,
-								rtlCatalogEdges.get(1440)!,
-							);
+							await expectSharedInlineEdges(page, entry.route, 1440, state.direction);
 						}
 					}
 
@@ -181,7 +161,7 @@ export function defineSmokeTests(slice: number, sliceCount: number): void {
 					await expectNoHorizontalScroll(page);
 					if (state.locale === "ar" && state.theme === "light") {
 						await page.setViewportSize({ width: 390, height: 900 });
-						await expectSharedInlineEdges(page, entry.route, 390, state.direction, rtlCatalogEdges.get(390)!);
+						await expectSharedInlineEdges(page, entry.route, 390, state.direction);
 					}
 				}
 			});

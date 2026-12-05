@@ -12,13 +12,7 @@ export function inlineEdges(locator: Locator): Promise<InlineEdges> {
 	});
 }
 
-export async function expectSharedInlineEdges(
-	page: Page,
-	path: string,
-	width: number,
-	direction: PreviewDirection,
-	expected: InlineEdges,
-) {
+export async function expectSharedInlineEdges(page: Page, path: string, width: number, direction: PreviewDirection) {
 	const builder = path === "/nodes" || path.startsWith("/nodes/");
 	const main = page.getByRole("main");
 	const context = `${path}, ${width}px, ${direction}`;
@@ -84,7 +78,9 @@ export async function expectSharedInlineEdges(
 		return;
 	}
 
-	await expect.poll(() => inlineEdges(main), { message: context }).toEqual(expected);
+	throw new Error(
+		`Expected [data-layout="docs"] or main[data-layout="full"] on ${context}; non-builder pages must use the D50 full-width shell.`,
+	);
 }
 
 export type PreviewDirection = "ltr" | "rtl";
@@ -148,8 +144,9 @@ export async function expectNoHorizontalScroll(page: Page) {
 export async function waitForAnimationsToSettle(page: Page) {
 	await expect(page.locator('.stream-reveal[data-shown="false"]')).toHaveCount(0);
 	await Promise.all(
-		page.frames().map((frame) =>
-			frame.evaluate(async () => {
+		page.frames().map(async (frame) => {
+			await expect(frame.locator("[data-starting-style], [data-ending-style]")).toHaveCount(0);
+			await frame.evaluate(async () => {
 				const isFiniteRunningAnimation = (animation: Animation) => {
 					if (animation.playState !== "running" || animation.playbackRate === 0) return false;
 					const timing = animation.effect?.getTiming();
@@ -161,8 +158,8 @@ export async function waitForAnimationsToSettle(page: Page) {
 					if (pending.length === 0) return;
 					await Promise.allSettled(pending.map((animation) => animation.finished));
 				}
-			}),
-		),
+			});
+		}),
 	);
 }
 

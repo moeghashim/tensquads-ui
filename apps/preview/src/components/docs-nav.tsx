@@ -35,23 +35,23 @@ export type BreadcrumbItem = {
 };
 
 function formatCount(count: number, locale: Locale): string {
-	return new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US").format(count);
+	return new Intl.NumberFormat(siteCopy[locale].numberLocale).format(count);
 }
 
 export function foundationsSidebarLabel(locale: Locale): string {
-	return locale === "ar" ? "تنقل الأسس" : "Foundations navigation";
+	return siteCopy[locale].designSystem.foundationsNav;
 }
 
 export function referenceSidebarLabel(locale: Locale): string {
-	return locale === "ar" ? "تنقل المرجع" : "Reference navigation";
+	return siteCopy[locale].designSystem.referenceNav;
 }
 
 export function siblingAreasSidebarLabel(locale: Locale): string {
-	return locale === "ar" ? "أقسام التوثيق" : "Documentation areas";
+	return siteCopy[locale].designSystem.docsAreasNav;
 }
 
 export function docsRailLabel(locale: Locale): string {
-	return locale === "ar" ? "في هذه الصفحة" : "On this page";
+	return siteCopy[locale].designSystem.onPage;
 }
 
 export function FoundationsSidebar({
@@ -106,7 +106,7 @@ export function FoundationsSidebar({
 				active: active === "index",
 			}}
 			flatItems={items}
-			navLabel={locale === "ar" ? "صفحات الأسس" : "Foundation pages"}
+			navLabel={design.foundationPages}
 		/>
 	);
 }
@@ -236,12 +236,14 @@ export function DocsArticleRail({
 	askLead: string;
 	prompt: string;
 }) {
+	const copy = siteCopy[locale];
 	const title = docsRailLabel(locale);
-	const askTitle = locale === "ar" ? "اطلب من وكيلك" : "Ask your agent";
-	const labels =
-		locale === "ar"
-			? { copy: "نسخ الأمر", copied: "تم النسخ", failed: "تعذّر النسخ" }
-			: { copy: "Copy prompt", copied: "Copied", failed: "Copy failed" };
+	const askTitle = copy.designSystem.askAgent;
+	const labels = {
+		copy: copy.designSystem.copyPrompt,
+		copied: copy.copied,
+		failed: copy.designSystem.copyPromptFailed,
+	};
 
 	return (
 		<>
@@ -283,7 +285,7 @@ export function DocsPageHeader({
 	return (
 		<div className="sl-doc-top docs-page-head">
 			{breadcrumb && breadcrumb.length > 0 && (
-				<nav className="docs-crumb" aria-label={locale === "ar" ? "مسار التنقل" : "Breadcrumb"}>
+				<nav className="docs-crumb" aria-label={siteCopy[locale].designSystem.breadcrumb}>
 					{breadcrumb.map((item, index) => {
 						const isLast = index === breadcrumb.length - 1;
 						return (
