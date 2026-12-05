@@ -349,6 +349,18 @@ function ComponentFrame() {
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
 	const { locale, direction, theme } = getPreviewState(search);
 	const navigate = useNavigate();
+	useEffect(() => {
+		const relayEscape = (event: KeyboardEvent) => {
+			if (event.key !== "Escape") return;
+			queueMicrotask(() => {
+				if (!event.defaultPrevented) {
+					window.parent.postMessage({ type: "component-preview-escape" }, window.location.origin);
+				}
+			});
+		};
+		window.addEventListener("keydown", relayEscape);
+		return () => window.removeEventListener("keydown", relayEscape);
+	}, []);
 	return (
 		<div className="comp-doc-page comp-stage-frame-body">
 			<ComponentExample
@@ -1081,17 +1093,21 @@ function PhonePreview({
 		search: { ...search, frame: true, locale, dir: direction, theme },
 	}).href;
 	useEffect(() => {
-		const receiveTheme = (event: MessageEvent) => {
+		const receiveMessage = (event: MessageEvent) => {
 			if (event.source !== frameRef.current?.contentWindow || event.origin !== window.location.origin) return;
 			if (
 				event.data?.type === "component-preview-theme" &&
 				(event.data.theme === "light" || event.data.theme === "dark")
 			) {
 				onThemeChange(event.data.theme);
+			} else if (event.data?.type === "component-preview-escape") {
+				frameRef.current?.dispatchEvent(
+					new KeyboardEvent("keydown", { key: "Escape", code: "Escape", bubbles: true, cancelable: true }),
+				);
 			}
 		};
-		window.addEventListener("message", receiveTheme);
-		return () => window.removeEventListener("message", receiveTheme);
+		window.addEventListener("message", receiveMessage);
+		return () => window.removeEventListener("message", receiveMessage);
 	}, [onThemeChange]);
 	return <iframe ref={frameRef} className="comp-stage-phone" title={title} src={src} />;
 }

@@ -372,6 +372,30 @@ for (const name of ["DateRangePicker", "Drawer", "CommandPalette"]) {
 				await expect(trigger).toBeFocused();
 			}
 			await expect(page.getByRole("dialog")).toHaveCount(expanded ? 1 : 0);
+			if (expanded) {
+				await frame.getByRole("button").first().press("Escape");
+				await expect(page.getByRole("dialog")).toHaveCount(0);
+				await expect(stage.getByRole("button", { name: "Expand" })).toBeFocused();
+			}
 		}
 	});
 }
+
+
+test("phone stage relays unhandled Escape and restores Expand focus", async ({ page }) => {
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/Checkbox");
+	const stage = page.locator(".stage-box");
+	await stage.getByRole("radio", { name: "390px" }).click();
+	const frame = page.frameLocator("iframe.comp-stage-phone");
+	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await frame.getByRole("checkbox", { name: "Notify customer by SMS", exact: true }).press("Escape");
+	await expect(stage.locator(".stage-canvas--component")).toBeVisible();
+	const expand = stage.getByRole("button", { name: "Expand" });
+	await expand.click();
+	const dialog = page.getByRole("dialog", { name: "Checkbox", exact: true });
+	await expect(dialog).toBeVisible();
+	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await frame.getByRole("checkbox", { name: "Notify customer by SMS", exact: true }).press("Escape");
+	await expect(dialog).toHaveCount(0);
+	await expect(expand).toBeFocused();
+});
