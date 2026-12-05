@@ -78,7 +78,7 @@
 	}
 	.site-skip {
 		position: absolute;
-		z-index: 2;
+		z-index: 31;
 		inset-block-start: var(--ts-space-2);
 		inset-inline-start: var(--site-gutter);
 		transform: translateY(-140%);

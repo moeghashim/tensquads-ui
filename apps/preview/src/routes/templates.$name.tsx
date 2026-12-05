@@ -625,6 +625,14 @@ function TemplatePage() {
 											title={`${localized.title} — ${copy.expand}`}
 											className="sl-expand-dialog__frame"
 											src={previewUrl}
+											onLoad={(event) => {
+												event.currentTarget.contentWindow?.addEventListener("keydown", (event) => {
+													if (event.key === "Escape" && !event.defaultPrevented) {
+														event.preventDefault();
+														setExpanded(false);
+													}
+												});
+											}}
 										/>
 									)}
 								</DialogContent>

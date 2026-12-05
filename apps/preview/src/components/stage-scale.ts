@@ -10,44 +10,33 @@ export type StageScaleResult = {
 	scaled: boolean;
 };
 
-export function computeStageScale(
-	availableWidth: number,
-	options?: {
-		naturalWidth?: number;
-		naturalHeight?: number;
-		phoneThreshold?: number;
-	},
-): StageScaleResult {
-	const naturalWidth = options?.naturalWidth ?? NATURAL_STAGE_WIDTH;
-	const naturalHeight = options?.naturalHeight ?? NATURAL_STAGE_HEIGHT;
-	const phoneThreshold = options?.phoneThreshold ?? STAGE_PHONE_THRESHOLD;
-
-	if (!Number.isFinite(availableWidth) || availableWidth <= 0 || availableWidth < phoneThreshold) {
+export function computeStageScale(availableWidth: number): StageScaleResult {
+	if (!Number.isFinite(availableWidth) || availableWidth <= 0 || availableWidth < STAGE_PHONE_THRESHOLD) {
 		return {
 			scale: 1,
 			frameWidth: null,
-			frameHeight: naturalHeight,
-			scaledHeight: naturalHeight,
+			frameHeight: NATURAL_STAGE_HEIGHT,
+			scaledHeight: NATURAL_STAGE_HEIGHT,
 			scaled: false,
 		};
 	}
 
-	if (availableWidth >= naturalWidth) {
+	if (availableWidth >= NATURAL_STAGE_WIDTH) {
 		return {
 			scale: 1,
 			frameWidth: Math.round(availableWidth),
-			frameHeight: naturalHeight,
-			scaledHeight: naturalHeight,
+			frameHeight: NATURAL_STAGE_HEIGHT,
+			scaledHeight: NATURAL_STAGE_HEIGHT,
 			scaled: false,
 		};
 	}
 
-	const scale = availableWidth / naturalWidth;
+	const scale = availableWidth / NATURAL_STAGE_WIDTH;
 	return {
 		scale,
-		frameWidth: naturalWidth,
-		frameHeight: naturalHeight,
-		scaledHeight: Math.ceil(naturalHeight * scale),
+		frameWidth: NATURAL_STAGE_WIDTH,
+		frameHeight: NATURAL_STAGE_HEIGHT,
+		scaledHeight: Math.ceil(NATURAL_STAGE_HEIGHT * scale),
 		scaled: true,
 	};
 }

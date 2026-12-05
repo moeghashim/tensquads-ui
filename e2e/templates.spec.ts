@@ -621,6 +621,16 @@ test("template page satisfies D50 full-width edges, Fit desktop scaling, Expand 
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/team-board");
 
+	await page.keyboard.press("Tab");
+	const skipLink = page.locator(".site-skip");
+	await expect(skipLink).toBeFocused();
+	expect(
+		await skipLink.evaluate((link) => {
+			const rect = link.getBoundingClientRect();
+			return link.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+		}),
+	).toBe(true);
+
 	// Header is 64px tall and full width (0..1440); Menu button is hidden on desktop
 	const headerBox = await page.locator(".site-header").boundingBox();
 	expect(headerBox).toMatchObject({ x: 0, width: 1440, height: 64 });
@@ -656,6 +666,20 @@ test("template page satisfies D50 full-width edges, Fit desktop scaling, Expand 
 	const expandDialog = page.getByRole("dialog", { name: "Team board" });
 	await expect(expandDialog).toBeVisible();
 	await expect(expandDialog.locator(".sl-expand-dialog__frame")).toBeVisible();
+	const expandedFrame = page.frameLocator(".sl-expand-dialog__frame");
+	await expect(expandedFrame.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const mentionButton = expandedFrame.getByRole("button", { name: "Mention a member" });
+	await mentionButton.click();
+	const mentionMenu = expandedFrame.getByRole("menu", { name: "Mention", exact: true });
+	await expect(mentionMenu).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(mentionMenu).toBeHidden();
+	await expect(expandDialog).toBeVisible();
+	const expandedComposer = expandedFrame.getByRole("textbox", {
+		name: "Message the team or @mention a squadmate",
+	});
+	await expandedComposer.focus();
+	await expect(expandedComposer).toBeFocused();
 	await page.keyboard.press("Escape");
 	await expect(expandDialog).toHaveCount(0);
 	await expect(expandButton).toBeFocused();
