@@ -1,0 +1,22 @@
+{
+  "productionBuild": "completed successfully through Playwright webServer",
+  "interactionSpecs": {
+    "command": "PREVIEW_PORT=5194 mise exec -- pnpm exec playwright test e2e/design-reference.spec.ts e2e/get-started.spec.ts e2e/mascot-motion.spec.ts e2e/motion-recipes.spec.ts --workers=2 --reporter=line",
+    "exit": 0,
+    "passed": 28
+  },
+  "responsiveAndLocaleSpecs": {
+    "command": "PREVIEW_PORT=5196 PREVIEW_PREBUILT=1 SMOKE_ROUTES=<19 migrated routes> E2E_ROUTES=<same routes> mise exec -- pnpm exec playwright test e2e/locale-theme-smoke-1.spec.ts e2e/page-width.spec.ts --workers=2 --reporter=line",
+    "exit": 0,
+    "passed": 23,
+    "skipped": 2,
+    "skipReason": "unrelated Components and Templates checks excluded by route filter"
+  },
+  "navigationCheck": {
+    "command": "mise exec -- pnpm exec node .docs-live-check.mjs",
+    "exit": 0,
+    "entries": 30
+  },
+  "baseline": "Outer executor reported install && verify exit 1; full verify and static checks not rerun in targeted test phase.",
+  "repair": "Exact matching for flat sidebar links prevents Mascots also becoming current on Mascot motion. Regression failed before fix and passed after fix."
+}

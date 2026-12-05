@@ -1,0 +1,211 @@
+[
+  {
+    "path": "/foundations",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": false,
+    "tocTargets": false
+  },
+  {
+    "path": "/foundations/guide",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/foundations/principles",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/foundations/colour",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/foundations/typography",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/foundations/spacing",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/foundations/radius",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/foundations/shadow",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/foundations/motion",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/foundations/logo",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/foundations/mascots",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/foundations/mascots/motion",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/reference/screens",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": false,
+    "tocTargets": false
+  },
+  {
+    "path": "/reference/pages",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": false,
+    "tocTargets": false
+  },
+  {
+    "path": "/reference/mascot-states",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/reference/screens/onboarding",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/reference/screens/sign-in",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/reference/screens/accounts",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/reference/screens/agent-images",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/reference/screens/main",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/reference/screens/chat",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/reference/screens/agents",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/reference/screens/agent-detail",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/reference/screens/traffic",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/reference/screens/rules",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/reference/pages/squadmates-sidebar",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/get-started",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": true,
+    "tocTargets": true
+  },
+  {
+    "path": "/workflows",
+    "result": "pass",
+    "activeNavigation": true,
+    "rail": false,
+    "tocTargets": false
+  },
+  {
+    "path": "mobile drawer and tablet TOC",
+    "result": "pass",
+    "keyboardOpen": true,
+    "escapeRestoresFocus": true,
+    "navigateClosesDrawer": true
+  },
+  {
+    "path": "get-started ask-agent prompt",
+    "result": "pass",
+    "keyboardCopy": true,
+    "clipboard": "Set up @tensquads/ui following /get-started: install from the pinned commit, import fonts.css, tokens.css and styles.css after @layer ui-sdk, tensquads;, and read DESIGN.md and llms.txt."
+  }
+]
