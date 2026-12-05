@@ -1,0 +1,23 @@
+{
+  "frozenFixtureMatchesPreRefreshContract": true,
+  "frozenGoalCardSpecCount": 5,
+  "frozenTotalSeconds": 1286.86,
+  "refreshedTotalSeconds": 1277.13,
+  "actualRun": {
+    "id": 47500774404,
+    "event": "push",
+    "branch": "main",
+    "conclusion": "success"
+  },
+  "refreshedPayloadMatchesFourActualReports": true,
+  "allSpecsAssignedExactlyOnce": 72,
+  "fullSuiteGuards": [
+    "push/default",
+    "push/frozen",
+    "workflow_dispatch/default",
+    "workflow_dispatch/frozen",
+    "shared-core/default",
+    "shared-core/frozen"
+  ],
+  "rejectedInvalidDurationArguments": 3
+}

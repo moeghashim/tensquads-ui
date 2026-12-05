@@ -1,0 +1,28 @@
+{
+  "mode": "selected",
+  "specs": [
+    "e2e/agent-docs.spec.ts",
+    "e2e/component-docs.spec.ts",
+    "e2e/goal-card.spec.ts",
+    "e2e/locale-theme-smoke-1.spec.ts",
+    "e2e/page-width.spec.ts"
+  ],
+  "smokeRoutes": [
+    "/components/GoalCard"
+  ],
+  "crawlRoutes": [
+    "/components/GoalCard"
+  ],
+  "openuiComponents": [],
+  "shards": [
+    1,
+    2,
+    3
+  ],
+  "shardCount": 3,
+  "reasons": [
+    "Component docs changed: packages/ui/src/react/GoalCard/GoalCard.md -> /components/GoalCard"
+  ],
+  "predictedSeconds": 117.78,
+  "totalSeconds": 1277.13
+}
