@@ -1,0 +1,45 @@
+{
+  "baseline": {
+    "exit": 1,
+    "cause": "Port 5173 already in use; retained baseline Playwright report records no tests executed.",
+    "resolution": "Used dedicated PREVIEW_PORT values 5187, 5188, 5189."
+  },
+  "build": {
+    "exit": 0
+  },
+  "selectorUnit": {
+    "command": "pnpm exec vitest run scripts/e2e-select.test.ts",
+    "exit": 0
+  },
+  "plannerCli": {
+    "exit": 0,
+    "cases": 9
+  },
+  "selected": {
+    "exit": 0,
+    "startTime": "2026-12-05T08:38:15.125Z",
+    "duration": 48728.292,
+    "expected": 33,
+    "skipped": 121,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "unfiltered": {
+    "exit": 0,
+    "startTime": "2026-12-05T08:39:18.735Z",
+    "duration": 107086.238,
+    "expected": 154,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "invalid": {
+    "exit": 1,
+    "expected": true,
+    "error": "E2E_ROUTES must be a JSON array of route strings."
+  },
+  "screenshots": [
+    "timeline.png",
+    "template-list.png"
+  ]
+}

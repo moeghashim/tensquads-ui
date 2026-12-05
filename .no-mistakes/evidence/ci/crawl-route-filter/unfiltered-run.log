@@ -1,0 +1,169 @@
+[WebServer] (node:30419) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 154 tests using 2 workers
+
+(node:30530) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:30531) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/154] e2e/agent-docs.spec.ts:74:1 › Markdown twins preserve source content and the HTML locale
+[2/154] e2e/agent-docs.spec.ts:8:1 › the agent index covers every page and the full document follows index order
+[3/154] e2e/agent-docs.spec.ts:111:1 › shadow Markdown retains both source theme values in each locale and the full document
+[4/154] e2e/agent-docs.spec.ts:121:1 › Markdown endpoints support HEAD and report unknown paths
+[5/154] e2e/component-docs.spec.ts:28:1 › component index lists every documented component
+[6/154] e2e/component-docs.spec.ts:35:2 › Accordion docs load with fixtures and navigation
+[7/154] e2e/component-docs.spec.ts:35:2 › AlertBanner docs load with fixtures and navigation
+[8/154] e2e/component-docs.spec.ts:35:2 › AlertDialog docs load with fixtures and navigation
+[9/154] e2e/component-docs.spec.ts:35:2 › ApprovalCard docs load with fixtures and navigation
+[10/154] e2e/component-docs.spec.ts:35:2 › Autocomplete docs load with fixtures and navigation
+[11/154] e2e/component-docs.spec.ts:35:2 › Badge docs load with fixtures and navigation
+[12/154] e2e/component-docs.spec.ts:35:2 › BarChart docs load with fixtures and navigation
+[13/154] e2e/component-docs.spec.ts:35:2 › Bars docs load with fixtures and navigation
+[14/154] e2e/component-docs.spec.ts:35:2 › Breadcrumbs docs load with fixtures and navigation
+[15/154] e2e/component-docs.spec.ts:35:2 › Card docs load with fixtures and navigation
+[16/154] e2e/component-docs.spec.ts:35:2 › Button docs load with fixtures and navigation
+[17/154] e2e/component-docs.spec.ts:35:2 › BulkGeneration docs load with fixtures and navigation
+[18/154] e2e/component-docs.spec.ts:35:2 › ChatLauncher docs load with fixtures and navigation
+[19/154] e2e/component-docs.spec.ts:35:2 › Checkbox docs load with fixtures and navigation
+[20/154] e2e/component-docs.spec.ts:35:2 › Chip docs load with fixtures and navigation
+[21/154] e2e/component-docs.spec.ts:35:2 › Citation docs load with fixtures and navigation
+[22/154] e2e/component-docs.spec.ts:35:2 › CodeBlock docs load with fixtures and navigation
+[23/154] e2e/component-docs.spec.ts:35:2 › Combobox docs load with fixtures and navigation
+[24/154] e2e/component-docs.spec.ts:35:2 › CopyButton docs load with fixtures and navigation
+[25/154] e2e/component-docs.spec.ts:35:2 › CopyField docs load with fixtures and navigation
+[26/154] e2e/component-docs.spec.ts:35:2 › CurrencyInput docs load with fixtures and navigation
+[27/154] e2e/component-docs.spec.ts:35:2 › DataTable docs load with fixtures and navigation
+[28/154] e2e/component-docs.spec.ts:35:2 › DateRangePicker docs load with fixtures and navigation
+[29/154] e2e/component-docs.spec.ts:35:2 › Dialog docs load with fixtures and navigation
+[30/154] e2e/component-docs.spec.ts:35:2 › Distribution docs load with fixtures and navigation
+[31/154] e2e/component-docs.spec.ts:35:2 › Drawer docs load with fixtures and navigation
+[32/154] e2e/component-docs.spec.ts:35:2 › EmptyState docs load with fixtures and navigation
+[33/154] e2e/component-docs.spec.ts:35:2 › Field docs load with fixtures and navigation
+[34/154] e2e/component-docs.spec.ts:35:2 › FileInput docs load with fixtures and navigation
+[35/154] e2e/component-docs.spec.ts:35:2 › Form docs load with fixtures and navigation
+[36/154] e2e/component-docs.spec.ts:35:2 › HoverCard docs load with fixtures and navigation
+[37/154] e2e/component-docs.spec.ts:35:2 › Input docs load with fixtures and navigation
+[38/154] e2e/component-docs.spec.ts:35:2 › Kbd docs load with fixtures and navigation
+[39/154] e2e/component-docs.spec.ts:35:2 › Menu docs load with fixtures and navigation
+[40/154] e2e/component-docs.spec.ts:35:2 › Meter docs load with fixtures and navigation
+[41/154] e2e/component-docs.spec.ts:35:2 › NumberInput docs load with fixtures and navigation
+[42/154] e2e/component-docs.spec.ts:35:2 › PageHeader docs load with fixtures and navigation
+[43/154] e2e/component-docs.spec.ts:35:2 › Pagination docs load with fixtures and navigation
+[44/154] e2e/component-docs.spec.ts:35:2 › PhoneInput docs load with fixtures and navigation
+[45/154] e2e/component-docs.spec.ts:35:2 › Popover docs load with fixtures and navigation
+[46/154] e2e/component-docs.spec.ts:35:2 › Radio docs load with fixtures and navigation
+[47/154] e2e/component-docs.spec.ts:35:2 › Rating docs load with fixtures and navigation
+[48/154] e2e/component-docs.spec.ts:35:2 › RollingNumber docs load with fixtures and navigation
+[49/154] e2e/component-docs.spec.ts:35:2 › SegmentedControl docs load with fixtures and navigation
+[50/154] e2e/component-docs.spec.ts:35:2 › Select docs load with fixtures and navigation
+[51/154] e2e/component-docs.spec.ts:35:2 › Skeleton docs load with fixtures and navigation
+[52/154] e2e/component-docs.spec.ts:35:2 › Slider docs load with fixtures and navigation
+[53/154] e2e/component-docs.spec.ts:35:2 › SplitButton docs load with fixtures and navigation
+[54/154] e2e/component-docs.spec.ts:35:2 › Squadmate docs load with fixtures and navigation
+[55/154] e2e/component-docs.spec.ts:35:2 › StarterCards docs load with fixtures and navigation
+[56/154] e2e/component-docs.spec.ts:35:2 › StatTile docs load with fixtures and navigation
+[57/154] e2e/component-docs.spec.ts:35:2 › StatusIcon docs load with fixtures and navigation
+[58/154] e2e/component-docs.spec.ts:35:2 › Suggestions docs load with fixtures and navigation
+[59/154] e2e/component-docs.spec.ts:35:2 › Switch docs load with fixtures and navigation
+[60/154] e2e/component-docs.spec.ts:35:2 › Tabs docs load with fixtures and navigation
+[61/154] e2e/component-docs.spec.ts:35:2 › Textarea docs load with fixtures and navigation
+[62/154] e2e/component-docs.spec.ts:35:2 › TimeInput docs load with fixtures and navigation
+[63/154] e2e/component-docs.spec.ts:35:2 › TokenInput docs load with fixtures and navigation
+[64/154] e2e/component-docs.spec.ts:35:2 › Tooltip docs load with fixtures and navigation
+[65/154] e2e/component-docs.spec.ts:35:2 › GenerationQueue docs load with fixtures and navigation
+[66/154] e2e/component-docs.spec.ts:35:2 › Tree docs load with fixtures and navigation
+[67/154] e2e/component-docs.spec.ts:35:2 › WorkflowCard docs load with fixtures and navigation
+[68/154] e2e/component-docs.spec.ts:35:2 › Avatar docs load with fixtures and navigation
+[69/154] e2e/component-docs.spec.ts:35:2 › AvatarStack docs load with fixtures and navigation
+[70/154] e2e/component-docs.spec.ts:35:2 › Progress docs load with fixtures and navigation
+[71/154] e2e/component-docs.spec.ts:35:2 › RunWaterfall docs load with fixtures and navigation
+[72/154] e2e/component-docs.spec.ts:35:2 › Timeline docs load with fixtures and navigation
+[73/154] e2e/component-docs.spec.ts:35:2 › AgentRun docs load with fixtures and navigation
+[74/154] e2e/component-docs.spec.ts:35:2 › GoalCard docs load with fixtures and navigation
+[75/154] e2e/component-docs.spec.ts:35:2 › LiveRuns docs load with fixtures and navigation
+[76/154] e2e/component-docs.spec.ts:35:2 › TaskQueue docs load with fixtures and navigation
+[77/154] e2e/component-docs.spec.ts:35:2 › OtpInput docs load with fixtures and navigation
+[78/154] e2e/component-docs.spec.ts:35:2 › PasswordInput docs load with fixtures and navigation
+[79/154] e2e/component-docs.spec.ts:35:2 › OwnerMessageView docs load with fixtures and navigation
+[80/154] e2e/component-docs.spec.ts:35:2 › Chat docs load with fixtures and navigation
+[81/154] e2e/component-docs.spec.ts:35:2 › ChatReply docs load with fixtures and navigation
+[82/154] e2e/component-docs.spec.ts:35:2 › Feedback docs load with fixtures and navigation
+[83/154] e2e/component-docs.spec.ts:35:2 › BranchSwitcher docs load with fixtures and navigation
+[84/154] e2e/component-docs.spec.ts:35:2 › InlineEdit docs load with fixtures and navigation
+[85/154] e2e/component-docs.spec.ts:35:2 › Sidebar docs load with fixtures and navigation
+[86/154] e2e/component-docs.spec.ts:35:2 › ThemeToggle docs load with fixtures and navigation
+[87/154] e2e/component-docs.spec.ts:35:2 › Toolbar docs load with fixtures and navigation
+[88/154] e2e/component-docs.spec.ts:35:2 › CommandPalette docs load with fixtures and navigation
+[89/154] e2e/component-docs.spec.ts:35:2 › Node docs load with fixtures and navigation
+[90/154] e2e/component-docs.spec.ts:35:2 › Canvas docs load with fixtures and navigation
+[91/154] e2e/component-docs.spec.ts:35:2 › Palette docs load with fixtures and navigation
+[92/154] e2e/component-docs.spec.ts:35:2 › Inspector docs load with fixtures and navigation
+[93/154] e2e/component-docs.spec.ts:35:2 › MiniMap docs load with fixtures and navigation
+[94/154] e2e/component-docs.spec.ts:35:2 › Toast docs load with fixtures and navigation
+[95/154] e2e/component-docs.spec.ts:160:1 › component code examples copy and show confirmation
+[96/154] e2e/component-docs.spec.ts:177:1 › copied confirmation is also the accessible button name
+[97/154] e2e/page-width.spec.ts:14:2 › component docs use the shared inline edges in ltr
+[98/154] e2e/page-width.spec.ts:14:2 › foundations and references use the shared inline edges in ltr
+[99/154] e2e/page-width.spec.ts:14:2 › top-level pages and demos use the shared inline edges in ltr
+[100/154] e2e/preview.spec.ts:22:2 › install copy handles denied clipboard in en light
+[101/154] e2e/preview.spec.ts:22:2 › install copy handles unavailable clipboard in en light
+[102/154] e2e/preview.spec.ts:67:1 › home renders hero, wall, stats, browse tabs, and stream demo
+[103/154] e2e/preview.spec.ts:99:1 › locale and theme controls update the URL state
+[104/154] e2e/preview.spec.ts:112:1 › stream demo replays localized OpenUI fixtures
+[105/154] e2e/preview.spec.ts:125:1 › stream demo replay resets edited controls
+[106/154] e2e/preview.spec.ts:147:1 › demo copy follows its own locale in both directions
+[107/154] e2e/preview.spec.ts:169:1 › homepage stream demo keeps its size while streaming
+[108/154] e2e/preview.spec.ts:181:1 › homepage aligns the install bar and stream panes and switches browse groups
+[109/154] e2e/preview.spec.ts:209:1 › stream code syntax tokens meet color-contrast on every current line in light and dark
+[110/154] e2e/preview.spec.ts:236:1 › home browse group CTA selects that group in the catalog
+[111/154] e2e/preview.spec.ts:259:1 › catalog filters and links without interactive specimens
+[112/154] e2e/preview.spec.ts:290:1 › catalog group tabs switch groups by click and keyboard in en
+[113/154] e2e/preview.spec.ts:335:1 › all foundation details preserve query state and show their source data
+[114/154] e2e/preview.spec.ts:361:1 › catalog stages fit the full specimen at mobile and desktop widths
+[115/154] e2e/preview.spec.ts:401:1 › catalog specimen scale is deterministic across locale and theme and previews show dialog, tooltip, and clean copy
+[116/154] e2e/preview.spec.ts:473:1 › catalog group arrow navigation mirrors in RTL
+[117/154] e2e/templates.spec.ts:93:1 › templates index renders featured card, 3x2 grid and group tabs
+[118/154] e2e/templates.spec.ts:144:1 › templates index group tabs filter cards, derive counts and sync with the URL
+[119/154] e2e/templates.spec.ts:186:2 › app-shell renders preview, components used, and source link
+[120/154] e2e/templates.spec.ts:202:2 › app-shell copies both source files and has a Markdown twin
+[121/154] e2e/templates.spec.ts:186:2 › dashboard renders preview, components used, and source link
+[122/154] e2e/templates.spec.ts:202:2 › dashboard copies both source files and has a Markdown twin
+[123/154] e2e/templates.spec.ts:186:2 › list renders preview, components used, and source link
+[124/154] e2e/templates.spec.ts:202:2 › list copies both source files and has a Markdown twin
+[125/154] e2e/templates.spec.ts:186:2 › list-detail renders preview, components used, and source link
+[126/154] e2e/templates.spec.ts:202:2 › list-detail copies both source files and has a Markdown twin
+[127/154] e2e/templates.spec.ts:186:2 › settings renders preview, components used, and source link
+[128/154] e2e/templates.spec.ts:202:2 › settings copies both source files and has a Markdown twin
+[129/154] e2e/templates.spec.ts:186:2 › chat renders preview, components used, and source link
+[130/154] e2e/templates.spec.ts:202:2 › chat copies both source files and has a Markdown twin
+[131/154] e2e/templates.spec.ts:186:2 › team-board renders preview, components used, and source link
+[132/154] e2e/templates.spec.ts:202:2 › team-board copies both source files and has a Markdown twin
+[133/154] e2e/templates.spec.ts:231:1 › template page provides breadcrumb, stage tabs, copy actions and On this page links
+[134/154] e2e/templates.spec.ts:270:1 › phone selector isolates template behavior
+[135/154] e2e/templates.spec.ts:304:1 › template skip link retains focus across tabs
+[136/154] e2e/templates.spec.ts:317:2 › app-shell launcher navigates the top page
+[137/154] e2e/templates.spec.ts:317:2 › dashboard launcher navigates the top page
+[138/154] e2e/templates.spec.ts:317:2 › list launcher navigates the top page
+[139/154] e2e/templates.spec.ts:317:2 › settings launcher navigates the top page
+[140/154] e2e/templates.spec.ts:329:1 › template theme control follows the system and stage override
+[141/154] e2e/templates.spec.ts:348:2 › template preview frame keeps explicit dir=rtl for locale=en
+[142/154] e2e/templates.spec.ts:348:2 › template preview frame keeps explicit dir=ltr for locale=ar
+[143/154] e2e/templates.spec.ts:358:1 › templates are discoverable from the site navigation and the agent index
+[144/154] e2e/templates.spec.ts:382:1 › list search and status filters can be cleared from the empty state
+[145/154] e2e/templates.spec.ts:397:1 › orders clear combined filters with one pointer click
+[146/154] e2e/templates.spec.ts:418:1 › settings save the chosen approval mode and switch state
+[147/154] e2e/templates.spec.ts:433:1 › chat submits an inline form and locks it until replay
+[148/154] e2e/templates.spec.ts:448:1 › the app shell supplies its text styles without the preview baseline
+[149/154] e2e/templates.spec.ts:472:1 › orders select with the keyboard, move between rows and restore focus
+[150/154] e2e/templates.spec.ts:508:1 › orders open a bottom sheet on mobile
+[151/154] e2e/templates.spec.ts:530:1 › team board supports keyboard @mentions, run actions with toast, and RunWaterfall steps
+[152/154] e2e/templates.spec.ts:575:1 › team board opens run timeline bottom sheet on phones
+[153/154] e2e/templates.spec.ts:599:2 › team board continues typing after a en typed mention
+[154/154] e2e/templates.spec.ts:599:2 › team board continues typing after a en button mention
+  154 passed (1.8m)

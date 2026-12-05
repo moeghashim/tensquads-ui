@@ -1,0 +1,785 @@
+{
+  "oracle": "Author intent: selected routes retain checks; unrelated exact routes are excluded; malformed route configuration must not silently pass.",
+  "selectedRoutes": [
+    "/",
+    "/components/Timeline",
+    "/templates/list"
+  ],
+  "results": [
+    {
+      "file": "agent-docs.spec.ts",
+      "title": "the agent index covers every page and the full document follows index order",
+      "status": "passed"
+    },
+    {
+      "file": "agent-docs.spec.ts",
+      "title": "Markdown twins preserve source content and the HTML locale",
+      "status": "passed"
+    },
+    {
+      "file": "agent-docs.spec.ts",
+      "title": "shadow Markdown retains both source theme values in each locale and the full document",
+      "status": "passed"
+    },
+    {
+      "file": "agent-docs.spec.ts",
+      "title": "Markdown endpoints support HEAD and report unknown paths",
+      "status": "passed"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "component index lists every documented component",
+      "status": "passed"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Accordion docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "AlertBanner docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "AlertDialog docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "ApprovalCard docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Autocomplete docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Badge docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "BarChart docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Bars docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Breadcrumbs docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Button docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Card docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "BulkGeneration docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "ChatLauncher docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Checkbox docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Chip docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Citation docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "CodeBlock docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Combobox docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "CopyButton docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "CopyField docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "CurrencyInput docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "DataTable docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "DateRangePicker docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Dialog docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Distribution docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Drawer docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "EmptyState docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Field docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "FileInput docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Form docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "HoverCard docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Input docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Kbd docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Menu docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Meter docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "NumberInput docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "PageHeader docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Pagination docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "PhoneInput docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Popover docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Radio docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Rating docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "RollingNumber docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "SegmentedControl docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Select docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Skeleton docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Slider docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "SplitButton docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Squadmate docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "StarterCards docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "StatTile docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "StatusIcon docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Suggestions docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Switch docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Tabs docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Textarea docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "TimeInput docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "TokenInput docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Tooltip docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "GenerationQueue docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Tree docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "WorkflowCard docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Avatar docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "AvatarStack docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Progress docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "RunWaterfall docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Timeline docs load with fixtures and navigation",
+      "status": "passed"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "AgentRun docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "GoalCard docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "LiveRuns docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "TaskQueue docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "OtpInput docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "PasswordInput docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "OwnerMessageView docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Chat docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "ChatReply docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Feedback docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "BranchSwitcher docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "InlineEdit docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Sidebar docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "ThemeToggle docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Toolbar docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "CommandPalette docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Node docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Canvas docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Palette docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Inspector docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "MiniMap docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "Toast docs load with fixtures and navigation",
+      "status": "skipped"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "component code examples copy and show confirmation",
+      "status": "passed"
+    },
+    {
+      "file": "component-docs.spec.ts",
+      "title": "copied confirmation is also the accessible button name",
+      "status": "passed"
+    },
+    {
+      "file": "page-width.spec.ts",
+      "title": "component docs use the shared inline edges in ltr",
+      "status": "passed"
+    },
+    {
+      "file": "page-width.spec.ts",
+      "title": "foundations and references use the shared inline edges in ltr",
+      "status": "skipped"
+    },
+    {
+      "file": "page-width.spec.ts",
+      "title": "top-level pages and demos use the shared inline edges in ltr",
+      "status": "passed"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "install copy handles denied clipboard in en light",
+      "status": "passed"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "install copy handles unavailable clipboard in en light",
+      "status": "passed"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "home renders hero, wall, stats, browse tabs, and stream demo",
+      "status": "passed"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "locale and theme controls update the URL state",
+      "status": "passed"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "stream demo replays localized OpenUI fixtures",
+      "status": "passed"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "stream demo replay resets edited controls",
+      "status": "passed"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "demo copy follows its own locale in both directions",
+      "status": "passed"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "homepage stream demo keeps its size while streaming",
+      "status": "passed"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "homepage aligns the install bar and stream panes and switches browse groups",
+      "status": "passed"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "stream code syntax tokens meet color-contrast on every current line in light and dark",
+      "status": "passed"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "home browse group CTA selects that group in the catalog",
+      "status": "passed"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "catalog filters and links without interactive specimens",
+      "status": "skipped"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "catalog group tabs switch groups by click and keyboard in en",
+      "status": "skipped"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "all foundation details preserve query state and show their source data",
+      "status": "skipped"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "catalog stages fit the full specimen at mobile and desktop widths",
+      "status": "skipped"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "catalog specimen scale is deterministic across locale and theme and previews show dialog, tooltip, and clean copy",
+      "status": "skipped"
+    },
+    {
+      "file": "preview.spec.ts",
+      "title": "catalog group arrow navigation mirrors in RTL",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "templates index renders featured card, 3x2 grid and group tabs",
+      "status": "passed"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "templates index group tabs filter cards, derive counts and sync with the URL",
+      "status": "passed"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "app-shell renders preview, components used, and source link",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "app-shell copies both source files and has a Markdown twin",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "dashboard renders preview, components used, and source link",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "dashboard copies both source files and has a Markdown twin",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "list renders preview, components used, and source link",
+      "status": "passed"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "list copies both source files and has a Markdown twin",
+      "status": "passed"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "list-detail renders preview, components used, and source link",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "list-detail copies both source files and has a Markdown twin",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "settings renders preview, components used, and source link",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "settings copies both source files and has a Markdown twin",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "chat renders preview, components used, and source link",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "chat copies both source files and has a Markdown twin",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "team-board renders preview, components used, and source link",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "team-board copies both source files and has a Markdown twin",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "template page provides breadcrumb, stage tabs, copy actions and On this page links",
+      "status": "passed"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "phone selector isolates template behavior",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "template skip link retains focus across tabs",
+      "status": "passed"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "app-shell launcher navigates the top page",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "dashboard launcher navigates the top page",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "list launcher navigates the top page",
+      "status": "passed"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "settings launcher navigates the top page",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "template theme control follows the system and stage override",
+      "status": "passed"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "template preview frame keeps explicit dir=rtl for locale=en",
+      "status": "passed"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "template preview frame keeps explicit dir=ltr for locale=ar",
+      "status": "passed"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "templates are discoverable from the site navigation and the agent index",
+      "status": "passed"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "list search and status filters can be cleared from the empty state",
+      "status": "passed"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "orders clear combined filters with one pointer click",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "settings save the chosen approval mode and switch state",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "chat submits an inline form and locks it until replay",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "the app shell supplies its text styles without the preview baseline",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "orders select with the keyboard, move between rows and restore focus",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "orders open a bottom sheet on mobile",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "team board supports keyboard @mentions, run actions with toast, and RunWaterfall steps",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "team board opens run timeline bottom sheet on phones",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "team board continues typing after a en typed mention",
+      "status": "skipped"
+    },
+    {
+      "file": "templates.spec.ts",
+      "title": "team board continues typing after a en button mention",
+      "status": "skipped"
+    }
+  ],
+  "invalidInput": {
+    "value": "{\"route\":\"/\"}",
+    "expectedExit": 1,
+    "error": "E2E_ROUTES must be a JSON array of route strings."
+  }
+}
