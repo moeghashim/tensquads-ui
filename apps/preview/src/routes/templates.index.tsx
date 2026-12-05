@@ -1,6 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@tensquads/ui/react";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
+import { DocsLayout } from "../components/docs-layout";
+import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { TemplateMiniature } from "../components/template-miniature";
 import { getPreviewState } from "../state";
 import {
@@ -69,6 +71,23 @@ function TemplateIndex() {
 	const activeGroup: GroupTab = parseGroup(search.group) ?? "all";
 	const { group: _group, ...templateSearch } = search;
 
+	const sidebarGroups: DocsSidebarGroup[] = templateGroupOrder.map((groupId) => {
+		const items = templatesByGroup(groupId);
+		return {
+			id: groupId,
+			label: groupLabels[groupId],
+			count: formatTemplateNumber(items.length, locale),
+			defaultOpen: activeGroup === "all" ? groupId === "conversation" : groupId === activeGroup,
+			items: items.map((item) => ({
+				id: item,
+				label: templates[item][locale].title,
+				to: "/templates/$name",
+				params: { name: item },
+				search: templateSearch,
+			})),
+		};
+	});
+
 	const renderCard = (name: TemplateName, headingLevel: 2 | 3) => {
 		const entry = templates[name];
 		const localized = entry[locale];
@@ -105,9 +124,25 @@ function TemplateIndex() {
 	const extraFeaturedCount = featured.components.length - featured.highlightComponents.length;
 
 	return (
-		<main id="main" className="design-wrap tpl-page">
+		<DocsLayout
+			sidebarLabel={copy.catalogLabel}
+			mainClassName="tpl-page"
+			sidebar={
+				<DocsSidebar
+					allLink={{
+						label: copy.allTemplates,
+						count: formatTemplateNumber(templateNames.length, locale),
+						to: "/templates",
+						search: templateSearch,
+						active: activeGroup === "all",
+					}}
+					groups={sidebarGroups}
+					navLabel={copy.groupsLabel}
+				/>
+			}
+		>
 			<header className="idx-hero">
-				<div className="idx-hero__copy">
+				<div className="idx-hero__copy sl-prose">
 					<h1>{copy.title}</h1>
 					<p>{copy.lead}</p>
 				</div>
@@ -203,6 +238,6 @@ function TemplateIndex() {
 					</TabsPanel>
 				))}
 			</Tabs>
-		</main>
+		</DocsLayout>
 	);
 }

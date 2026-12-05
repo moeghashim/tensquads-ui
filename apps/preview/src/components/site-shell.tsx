@@ -3,12 +3,18 @@ import {
 	Button,
 	CommandPalette,
 	type CommandPaletteGroup,
+	Drawer,
+	DrawerBackdrop,
+	DrawerClose,
+	DrawerContent,
+	DrawerTitle,
+	DrawerTrigger,
 	SegmentedControl,
 	SegmentedControlIndicator,
 	SegmentedControlItem,
 	useCommandPaletteShortcut,
 } from "@tensquads/ui/react";
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { openUIComponents, reactOnlyComponents } from "../catalog";
 import { siteCopy } from "../copy";
 import { creditsTitles } from "../credits";
@@ -17,6 +23,7 @@ import { designGuidePath, pageDesigns, productScreens, productScreenTitle, refer
 import { getPreviewState } from "../state";
 import { templateCopy } from "../template-catalog";
 import { foundationNames, llmsUrl } from "./design-reference";
+import { DocsDrawerContext } from "./docs-drawer-context";
 import { SitePageCommands } from "./site-page-commands";
 import { BuilderTheme, SiteControlsContext, useSiteTheme } from "./site-theme";
 import { useMarkdownHref } from "./use-markdown-href";
@@ -38,6 +45,20 @@ export function SiteShell() {
 	const design = copy.designSystem;
 	const nextLocale = locale === "en" ? "ar" : "en";
 	const [paletteOpen, setPaletteOpen] = useState(false);
+	const [drawerTitle, setDrawerTitle] = useState<string | null>(null);
+	const [drawerOpen, setDrawerOpen] = useState(false);
+	const [drawerPortalNode, setDrawerPortalNode] = useState<HTMLElement | null>(null);
+	const registerDrawer = useCallback((title: string | null) => {
+		setDrawerTitle(title);
+		if (title === null) setDrawerOpen(false);
+	}, []);
+	const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+	const drawerContextValue = useMemo(
+		() => ({ registerDrawer, portalNode: drawerPortalNode, closeDrawer }),
+		[registerDrawer, drawerPortalNode, closeDrawer],
+	);
+	const menuLabel = locale === "ar" ? "القائمة" : "Menu";
+	const closeLabel = locale === "ar" ? "إغلاق" : "Close";
 	const change = (key: "locale" | "theme", value: string) => {
 		const nextSearch = { ...search, [key]: value };
 		if (key === "locale") nextSearch.dir = value === "ar" ? "rtl" : "ltr";
@@ -166,14 +187,59 @@ export function SiteShell() {
 				{design.skip}
 			</a>
 			{!builder && (
-				<header className="site-header">
-					<div className="design-wrap site-header__inner">
-						<Link className="site-brand" to="/" search={search}>
-							<img src={signal.light} alt="" />
-							<img className="theme-mark-dark" src={signal.dark} alt="" />
-							{design.brand}
-						</Link>
-						<nav className="site-nav" aria-label={design.primaryNav}>
+				<header className="site-header" data-docs-header={drawerTitle !== null ? "true" : undefined}>
+					<div className="site-header__inner">
+						<div className="sl-header__start">
+							{drawerTitle !== null && (
+								<Drawer side="start" open={drawerOpen} onOpenChange={setDrawerOpen}>
+									<DrawerTrigger
+										render={
+											<Button variant="ghost" size="sm" className="sl-menu-btn" aria-label={menuLabel} />
+										}
+									>
+										<svg aria-hidden="true" viewBox="0 0 24 24">
+											<path d="M4 7h16M4 12h16M4 17h16" />
+										</svg>
+									</DrawerTrigger>
+									<DrawerBackdrop />
+									<DrawerContent className="sl-drawer-content">
+										<div className="sl-drawer-head">
+											<DrawerTitle>{drawerTitle}</DrawerTitle>
+											<DrawerClose render={<Button variant="soft" size="sm" />}>{closeLabel}</DrawerClose>
+										</div>
+										<div data-slot="drawer-body">
+											<nav className="sl-drawer-site-nav" aria-label={design.primaryNav}>
+												<Link to="/foundations" search={search} onClick={closeDrawer}>
+													{design.foundations}
+												</Link>
+												<Link to="/components" search={search} onClick={closeDrawer}>
+													{copy.nav.components}
+												</Link>
+												<Link to="/templates" search={search} onClick={closeDrawer}>
+													{templateCopy[locale].title}
+												</Link>
+												<Link to="/nodes" search={search} onClick={closeDrawer}>
+													{copy.nav.nodes}
+												</Link>
+												<Link to="/chat" search={search} onClick={closeDrawer}>
+													{copy.nav.chatNav}
+												</Link>
+												<Link to="/get-started" search={search} onClick={closeDrawer}>
+													{copy.nav.getStarted}
+												</Link>
+											</nav>
+											<div className="sl-drawer-portal" ref={setDrawerPortalNode} />
+										</div>
+									</DrawerContent>
+								</Drawer>
+							)}
+							<Link className="site-brand" to="/" search={search} aria-label={design.brand}>
+								<img src={signal.light} alt="" />
+								<img className="theme-mark-dark" src={signal.dark} alt="" />
+								<span>{design.brand}</span>
+							</Link>
+						</div>
+						<nav className="site-nav sl-header__nav" aria-label={design.primaryNav}>
 							<Link to="/foundations" search={search}>
 								{design.foundations}
 							</Link>
@@ -193,7 +259,7 @@ export function SiteShell() {
 								{copy.nav.getStarted}
 							</Link>
 						</nav>
-						<div className="site-controls">
+						<div className="site-controls sl-header__end">
 							<Button className="site-search-button" variant="ghost" onClick={() => setPaletteOpen(true)}>
 								<svg aria-hidden="true" viewBox="0 0 24 24">
 									<circle cx="10.8" cy="10.8" r="6.8" />
@@ -242,16 +308,18 @@ export function SiteShell() {
 					labels={paletteLabels}
 				/>
 			)}
-			<SitePageCommands.Provider value={groups[0]}>
-				<SiteControlsContext.Provider value={{ theme, change }}>
-					<BuilderTheme.Provider value={resolvedTheme}>
-						<Outlet />
-					</BuilderTheme.Provider>
-				</SiteControlsContext.Provider>
-			</SitePageCommands.Provider>
+			<DocsDrawerContext.Provider value={drawerContextValue}>
+				<SitePageCommands.Provider value={groups[0]}>
+					<SiteControlsContext.Provider value={{ theme, change }}>
+						<BuilderTheme.Provider value={resolvedTheme}>
+							<Outlet />
+						</BuilderTheme.Provider>
+					</SiteControlsContext.Provider>
+				</SitePageCommands.Provider>
+			</DocsDrawerContext.Provider>
 			{!builder && (
 				<footer className="site-footer">
-					<div className="site-footer__inner design-wrap">
+					<div className="site-footer__inner">
 						<span>
 							<bdi>tensquads</bdi> · {design.brand}
 						</span>

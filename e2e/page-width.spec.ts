@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { filterRoutes } from "./helpers/e2e-filters";
+import { filterRoutes, isRoutePrefixSelected } from "./helpers/e2e-filters";
 import { expectSharedInlineEdges, type InlineEdges, inlineEdges, openPreview } from "./helpers/preview";
 
 const widths = [1440, 1024, 390] as const;
@@ -54,3 +54,16 @@ for (const [group, matches] of [
 		}
 	});
 }
+
+test("header is 64px full width and Menu button appears only on DocsLayout pages", async ({ page }) => {
+	test.skip(!isRoutePrefixSelected("/templates"), "No /templates route in E2E_ROUTES");
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, state, "/templates");
+	expect(await page.locator(".site-header").boundingBox()).toMatchObject({ x: 0, width: 1440, height: 64 });
+
+	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(page.locator(".site-header").getByRole("button", { name: "Menu", exact: true })).toBeVisible();
+
+	await openPreview(page, state, "/");
+	await expect(page.locator(".site-header").getByRole("button", { name: "Menu", exact: true })).toHaveCount(0);
+});

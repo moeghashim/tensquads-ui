@@ -1100,6 +1100,8 @@ export const templateCopy = {
 		dark: "Dark",
 		widthFit: "Fit",
 		widthPhone: "390px",
+		expand: "Expand",
+		close: "Close",
 		onPage: "On this page",
 		toc: {
 			overview: "Overview",
@@ -1163,6 +1165,8 @@ export const templateCopy = {
 		dark: "داكن",
 		widthFit: "ملاءمة",
 		widthPhone: "٣٩٠ بكسل",
+		expand: "توسيع",
+		close: "إغلاق",
 		onPage: "في هذه الصفحة",
 		toc: {
 			overview: "نظرة عامة",

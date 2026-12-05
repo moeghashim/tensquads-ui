@@ -21,11 +21,6 @@ export async function expectSharedInlineEdges(
 ) {
 	const builder = path === "/nodes" || path.startsWith("/nodes/");
 	const main = page.getByRole("main");
-	const frame = builder
-		? main.locator(".builder-header")
-		: path.startsWith("/templates/")
-			? page.locator(".template-preview")
-			: main;
 	const context = `${path}, ${width}px, ${direction}`;
 	if (builder) {
 		await expect(page.locator(".site-header"), `No site header on ${context}`).toHaveCount(0);
@@ -35,11 +30,50 @@ export async function expectSharedInlineEdges(
 			})
 			.toBe(width);
 		expect((await main.boundingBox())?.width, `Canvas on ${context}`).toBe(width);
-	} else {
-		await expect.poll(() => inlineEdges(frame), { message: context }).toEqual(expected);
-		expect(await inlineEdges(page.locator(".site-header__inner")), `Header on ${context}`).toEqual(expected);
-		expect(await inlineEdges(page.locator(".site-footer__inner")), `Footer on ${context}`).toEqual(expected);
+		return;
 	}
+
+	const fullEdges: InlineEdges = direction === "rtl" ? { start: width, end: 0 } : { start: 0, end: width };
+	await expect
+		.poll(() => inlineEdges(page.locator(".site-header__inner")), { message: `Header on ${context}` })
+		.toEqual(fullEdges);
+	await expect
+		.poll(() => inlineEdges(page.locator(".site-footer__inner")), { message: `Footer on ${context}` })
+		.toEqual(fullEdges);
+
+	const docsRoot = page.locator('[data-layout="docs"]');
+	if ((await docsRoot.count()) > 0) {
+		await expect.poll(() => inlineEdges(docsRoot), { message: `DocsLayout on ${context}` }).toEqual(fullEdges);
+		const variant = await docsRoot.getAttribute("data-layout-variant");
+		const sidebar = docsRoot.locator(":scope > .sl-sidebar");
+		const rail = docsRoot.locator(":scope > .sl-rail");
+		if (width >= 1024) {
+			await expect(sidebar, `Sidebar visible on ${context}`).toBeVisible();
+			const sideEdges = await inlineEdges(sidebar);
+			expect(sideEdges.start, `Sidebar start on ${context}`).toBe(fullEdges.start);
+			expect(Math.round(Math.abs(sideEdges.end - sideEdges.start)), `Sidebar width on ${context}`).toBe(248);
+			if (width >= 1280 && variant === "article") {
+				await expect(rail, `Rail visible on ${context}`).toBeVisible();
+				const railEdges = await inlineEdges(rail);
+				expect(railEdges.end, `Rail end on ${context}`).toBe(fullEdges.end);
+				expect(Math.round(Math.abs(railEdges.end - railEdges.start)), `Rail width on ${context}`).toBe(240);
+				const mainEdges = await inlineEdges(main);
+				expect(Math.round(Math.abs(mainEdges.end - mainEdges.start)), `Main width on ${context}`).toBe(
+					width - 248 - 240,
+				);
+			} else {
+				if (variant === "article") await expect(rail, `Rail hidden on ${context}`).toBeHidden();
+				const mainEdges = await inlineEdges(main);
+				expect(Math.round(Math.abs(mainEdges.end - mainEdges.start)), `Main width on ${context}`).toBe(width - 248);
+			}
+		} else {
+			await expect(sidebar, `Sidebar hidden on ${context}`).toBeHidden();
+			await expect.poll(() => inlineEdges(main), { message: `Mobile main on ${context}` }).toEqual(fullEdges);
+		}
+		return;
+	}
+
+	await expect.poll(() => inlineEdges(main), { message: context }).toEqual(expected);
 }
 
 export type PreviewDirection = "ltr" | "rtl";

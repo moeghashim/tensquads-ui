@@ -615,3 +615,70 @@ for (const entry of ["typed", "button"] as const) {
 		await expect(composer).toHaveValue("Ask @Pisa please");
 	});
 }
+
+test("template page satisfies D50 full-width edges, Fit desktop scaling, Expand and breakpoints", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/team-board"), "Route /templates/team-board not in E2E_ROUTES");
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/team-board");
+
+	// Header is 64px tall and full width (0..1440); Menu button is hidden on desktop
+	const headerBox = await page.locator(".site-header").boundingBox();
+	expect(headerBox).toMatchObject({ x: 0, width: 1440, height: 64 });
+	await expect(page.locator(".site-header").getByRole("button", { name: "Menu", exact: true })).toBeHidden();
+
+	// Sidebar 248px (0..248), Main 952px (248..1200), Rail 240px (1200..1440)
+	const sidebarBox = await page.locator(".sl-sidebar").boundingBox();
+	const mainBox = await page.getByRole("main").boundingBox();
+	const railBox = await page.locator(".sl-rail").boundingBox();
+	expect(sidebarBox).toMatchObject({ x: 0, width: 248 });
+	expect(mainBox).toMatchObject({ x: 248, width: 952 });
+	expect(railBox).toMatchObject({ x: 1200, width: 240 });
+
+	// Stage spans main inner width (952 - 2 * 40 = 872px, edges 288..1160)
+	const stageBox = await page.locator(".stage-box").boundingBox();
+	expect(stageBox?.x).toBe(288);
+	expect(stageBox?.width).toBe(872);
+
+	// Stage toolbar stays on one row
+	const barBox = await page.locator(".stage-bar").boundingBox();
+	expect(barBox?.height ?? 0).toBeLessThanOrEqual(60);
+
+	// Fit renders the template at 1280px so the desktop sidebar is visible inside the frame
+	await expect(page.locator(".sl-scale-outer")).toHaveAttribute("data-stage-scaled", "true");
+	const frame = page.frameLocator(".stage-frame");
+	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
+	expect(await frame.locator("html").evaluate(() => window.innerWidth)).toBe(1280);
+	await expect(frame.getByRole("navigation", { name: "Workspace navigation" })).toBeVisible();
+
+	// Expand opens full-viewport dialog, Escape closes and returns focus to Expand button
+	const expandButton = page.getByRole("button", { name: "Expand", exact: true });
+	await expandButton.click();
+	const expandDialog = page.getByRole("dialog", { name: "Team board" });
+	await expect(expandDialog).toBeVisible();
+	await expect(expandDialog.locator(".sl-expand-dialog__frame")).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(expandDialog).toHaveCount(0);
+	await expect(expandButton).toBeFocused();
+
+	// 1024px: right rail hides and inline "On this page" disclosure appears
+	await page.setViewportSize({ width: 1024, height: 900 });
+	await expect(page.locator(".sl-rail")).toBeHidden();
+	const disclosure = page.locator("details.sl-toc-inline");
+	await expect(disclosure).toBeVisible();
+	await disclosure.locator("summary").click();
+	await expect(disclosure).toHaveAttribute("open", "");
+	await expect(disclosure.getByRole("navigation", { name: "On this page" })).toBeVisible();
+
+	// 390px: header Menu button opens sidebar drawer, Escape closes and returns focus to Menu
+	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(page.locator(".sl-sidebar")).toBeHidden();
+	const menuButton = page.locator(".site-header").getByRole("button", { name: "Menu", exact: true });
+	await expect(menuButton).toBeVisible();
+	await menuButton.click();
+	const drawer = page.getByRole("dialog", { name: "Template catalog" });
+	await expect(drawer).toBeVisible();
+	await expect(drawer.getByRole("link", { name: "Team board" })).toHaveAttribute("aria-current", "page");
+	await page.keyboard.press("Escape");
+	await expect(drawer).toHaveCount(0);
+	await expect(menuButton).toBeFocused();
+});
