@@ -215,7 +215,7 @@ function PhoneIcon() {
 	);
 }
 
-function ScaledStageFrame({ src, title }: { src: string; title: string }) {
+function ScaledStageFrame({ src, title, mode }: { src: string; title: string; mode: "fit" | "phone" }) {
 	const hostRef = useRef<HTMLDivElement | null>(null);
 	const [hostWidth, setHostWidth] = useState(0);
 
@@ -234,39 +234,40 @@ function ScaledStageFrame({ src, title }: { src: string; title: string }) {
 	}, []);
 
 	const scaleInfo = computeStageScale(hostWidth);
-	const isScaled = scaleInfo.scaled && scaleInfo.frameWidth !== null;
+	const isPhone = mode === "phone";
 
 	return (
 		<div
 			ref={hostRef}
-			className="sl-scale-outer"
-			data-stage-scaled={isScaled ? "true" : "false"}
-			data-stage-scale={scaleInfo.scale.toFixed(4)}
-			style={isScaled ? { blockSize: `${scaleInfo.scaledHeight}px` } : undefined}
+			className={isPhone ? "sl-scale-outer sl-scale-outer--phone" : "sl-scale-outer"}
+			data-natural-width={isPhone ? undefined : String(scaleInfo.frameWidth)}
+			data-stage-scaled={isPhone ? "false" : scaleInfo.scaled ? "true" : "false"}
+			data-stage-scale={isPhone ? "1.0000" : scaleInfo.scale.toFixed(4)}
+			style={isPhone ? undefined : { blockSize: `${scaleInfo.scaledHeight}px` }}
 		>
 			<div
-				className={isScaled ? "sl-scale-inner" : "sl-scale-inner sl-scale-inner--fluid"}
+				className={isPhone ? "sl-scale-inner sl-scale-inner--phone" : "sl-scale-inner"}
 				style={
-					isScaled
-						? {
+					isPhone
+						? undefined
+						: {
 								inlineSize: `${scaleInfo.frameWidth}px`,
 								blockSize: `${scaleInfo.frameHeight}px`,
-								transform: `scale(${scaleInfo.scale})`,
+								transform: scaleInfo.scaled ? `scale(${scaleInfo.scale})` : undefined,
 							}
-						: undefined
 				}
 			>
 				<iframe
 					title={title}
-					className="stage-frame"
+					className={isPhone ? "stage-frame stage-frame--phone" : "stage-frame"}
 					src={src}
 					style={
-						isScaled
-							? {
+						isPhone
+							? undefined
+							: {
 									inlineSize: `${scaleInfo.frameWidth}px`,
 									blockSize: `${scaleInfo.frameHeight}px`,
 								}
-							: undefined
 					}
 				/>
 			</div>
@@ -354,10 +355,21 @@ function TemplatePage() {
 	const [stageTab, setStageTab] = useState<"preview" | "code" | "components">("preview");
 	const [stageLocale, setStageLocale] = useState<Locale | null>(null);
 	const [stageTheme, setStageTheme] = useState<"light" | "dark" | null>(null);
-	const [stageWidth, setStageWidth] = useState<"fit" | "phone">("fit");
+	const [stageWidthChoice, setStageWidthChoice] = useState<"fit" | "phone" | null>(null);
+	const [compactViewport, setCompactViewport] = useState(false);
 	const [expanded, setExpanded] = useState(false);
 	const [codeFile, setCodeFile] = useState<"tsx" | "css">("tsx");
 	const prevNameRef = useRef(name);
+
+	useEffect(() => {
+		const media = window.matchMedia("(max-width: 63.9375rem)");
+		const update = () => setCompactViewport(media.matches);
+		update();
+		media.addEventListener("change", update);
+		return () => media.removeEventListener("change", update);
+	}, []);
+
+	const stageWidth = stageWidthChoice ?? (compactViewport ? "phone" : "fit");
 
 	useEffect(() => {
 		if (prevNameRef.current === name) return;
@@ -592,7 +604,7 @@ function TemplatePage() {
 								aria-label={copy.previewWidth}
 								value={stageWidth}
 								onValueChange={(value) => {
-									if (value === "fit" || value === "phone") setStageWidth(value);
+									if (value === "fit" || value === "phone") setStageWidthChoice(value);
 								}}
 							>
 								<SegmentedControlIndicator />
@@ -643,15 +655,11 @@ function TemplatePage() {
 
 				{stageTab === "preview" && (
 					<div className="stage-canvas--template">
-						{stageWidth === "phone" ? (
-							<iframe
-								title={`${localized.title} — ${copy.tabs.preview}`}
-								className="stage-frame stage-frame--phone"
-								src={previewUrl}
-							/>
-						) : (
-							<ScaledStageFrame title={`${localized.title} — ${copy.tabs.preview}`} src={previewUrl} />
-						)}
+						<ScaledStageFrame
+							title={`${localized.title} — ${copy.tabs.preview}`}
+							src={previewUrl}
+							mode={stageWidth}
+						/>
 					</div>
 				)}
 

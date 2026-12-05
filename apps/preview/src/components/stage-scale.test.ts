@@ -19,26 +19,28 @@ describe("computeStageScale", () => {
 		expect(result.scaledHeight).toBe(Math.ceil(900 * (680 / 1280)));
 	});
 
-	it("renders at 1:1 and fills wider stages without scaling up", () => {
+	it("keeps a 1280px frame at scale 1 on stages wider than 1280px without stretching", () => {
 		const result = computeStageScale(1352);
 		expect(result.scaled).toBe(false);
 		expect(result.scale).toBe(1);
-		expect(result.frameWidth).toBe(1352);
+		expect(result.frameWidth).toBe(NATURAL_STAGE_WIDTH);
+		expect(result.frameHeight).toBe(NATURAL_STAGE_HEIGHT);
 		expect(result.scaledHeight).toBe(NATURAL_STAGE_HEIGHT);
 	});
 
-	it("keeps phone-width stages unscaled so templates use their phone layout", () => {
+	it("scales a 1280px desktop frame down on narrow phone-width stages without a phone fallback", () => {
 		const result = computeStageScale(334);
-		expect(result.scaled).toBe(false);
-		expect(result.scale).toBe(1);
-		expect(result.frameWidth).toBeNull();
-		expect(result.scaledHeight).toBe(NATURAL_STAGE_HEIGHT);
+		expect(result.scaled).toBe(true);
+		expect(result.frameWidth).toBe(NATURAL_STAGE_WIDTH);
+		expect(result.frameHeight).toBe(NATURAL_STAGE_HEIGHT);
+		expect(result.scale).toBeCloseTo(334 / 1280, 5);
+		expect(result.scaledHeight).toBe(Math.ceil(900 * (334 / 1280)));
 	});
 
 	it("handles zero and non-finite widths safely", () => {
 		expect(computeStageScale(0)).toEqual({
 			scale: 1,
-			frameWidth: null,
+			frameWidth: NATURAL_STAGE_WIDTH,
 			frameHeight: NATURAL_STAGE_HEIGHT,
 			scaledHeight: NATURAL_STAGE_HEIGHT,
 			scaled: false,

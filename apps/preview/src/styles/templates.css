@@ -1444,10 +1444,16 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--ts-space-2);
+		min-inline-size: 0;
+		max-inline-size: 100%;
 		padding: var(--ts-space-2-5) var(--ts-space-3);
 		border-block-end: 1px solid var(--ts-border-subtle);
 		overflow-x: auto;
 		scrollbar-width: none;
+	}
+
+	.stage-tabs {
+		flex: none;
 	}
 
 	.stage-tabs [data-slot="segmented-control-item"] {
@@ -1881,14 +1887,8 @@
 		}
 
 		.stage-bar {
-			flex-wrap: wrap;
 			padding: var(--ts-space-2-5);
 			gap: var(--ts-space-2);
-		}
-
-		.stage-controls {
-			flex: 1 1 100%;
-			flex-wrap: wrap;
 		}
 
 		.stage-canvas--template {

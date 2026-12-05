@@ -57,8 +57,6 @@ export function SiteShell() {
 		() => ({ registerDrawer, portalNode: drawerPortalNode, closeDrawer }),
 		[registerDrawer, drawerPortalNode, closeDrawer],
 	);
-	const menuLabel = locale === "ar" ? "القائمة" : "Menu";
-	const closeLabel = locale === "ar" ? "إغلاق" : "Close";
 	const change = (key: "locale" | "theme", value: string) => {
 		const nextSearch = { ...search, [key]: value };
 		if (key === "locale") nextSearch.dir = value === "ar" ? "rtl" : "ltr";
@@ -187,52 +185,57 @@ export function SiteShell() {
 				{design.skip}
 			</a>
 			{!builder && (
-				<header className="site-header" data-docs-header={drawerTitle !== null ? "true" : undefined}>
+				<header className="site-header">
 					<div className="site-header__inner">
 						<div className="sl-header__start">
-							{drawerTitle !== null && (
-								<Drawer side="start" open={drawerOpen} onOpenChange={setDrawerOpen}>
-									<DrawerTrigger
-										render={
-											<Button variant="ghost" size="sm" className="sl-menu-btn" aria-label={menuLabel} />
-										}
-									>
-										<svg aria-hidden="true" viewBox="0 0 24 24">
-											<path d="M4 7h16M4 12h16M4 17h16" />
-										</svg>
-									</DrawerTrigger>
-									<DrawerBackdrop />
-									<DrawerContent className="sl-drawer-content">
-										<div className="sl-drawer-head">
-											<DrawerTitle>{drawerTitle}</DrawerTitle>
-											<DrawerClose render={<Button variant="soft" size="sm" />}>{closeLabel}</DrawerClose>
-										</div>
-										<div data-slot="drawer-body">
-											<nav className="sl-drawer-site-nav" aria-label={design.primaryNav}>
-												<Link to="/foundations" search={search} onClick={closeDrawer}>
-													{design.foundations}
-												</Link>
-												<Link to="/components" search={search} onClick={closeDrawer}>
-													{copy.nav.components}
-												</Link>
-												<Link to="/templates" search={search} onClick={closeDrawer}>
-													{templateCopy[locale].title}
-												</Link>
-												<Link to="/nodes" search={search} onClick={closeDrawer}>
-													{copy.nav.nodes}
-												</Link>
-												<Link to="/chat" search={search} onClick={closeDrawer}>
-													{copy.nav.chatNav}
-												</Link>
-												<Link to="/get-started" search={search} onClick={closeDrawer}>
-													{copy.nav.getStarted}
-												</Link>
-											</nav>
-											<div className="sl-drawer-portal" ref={setDrawerPortalNode} />
-										</div>
-									</DrawerContent>
-								</Drawer>
-							)}
+							<Drawer side="start" open={drawerOpen} onOpenChange={setDrawerOpen}>
+								<DrawerTrigger
+									render={
+										<Button variant="ghost" size="sm" className="sl-menu-btn" aria-label={design.menu} />
+									}
+								>
+									<svg aria-hidden="true" viewBox="0 0 24 24">
+										<path d="M4 7h16M4 12h16M4 17h16" />
+									</svg>
+								</DrawerTrigger>
+								<DrawerBackdrop />
+								<DrawerContent className="sl-drawer-content">
+									<div className="sl-drawer-head">
+										<DrawerTitle>{drawerTitle ?? design.primaryNav}</DrawerTitle>
+										<DrawerClose render={<Button variant="soft" size="sm" />}>{design.close}</DrawerClose>
+									</div>
+									<div data-slot="drawer-body">
+										<nav
+											className={
+												drawerTitle !== null
+													? "sl-drawer-site-nav sl-drawer-site-nav--divided"
+													: "sl-drawer-site-nav"
+											}
+											aria-label={design.primaryNav}
+										>
+											<Link to="/foundations" search={search} onClick={closeDrawer}>
+												{design.foundations}
+											</Link>
+											<Link to="/components" search={search} onClick={closeDrawer}>
+												{copy.nav.components}
+											</Link>
+											<Link to="/templates" search={search} onClick={closeDrawer}>
+												{templateCopy[locale].title}
+											</Link>
+											<Link to="/nodes" search={search} onClick={closeDrawer}>
+												{copy.nav.nodes}
+											</Link>
+											<Link to="/chat" search={search} onClick={closeDrawer}>
+												{copy.nav.chatNav}
+											</Link>
+											<Link to="/get-started" search={search} onClick={closeDrawer}>
+												{copy.nav.getStarted}
+											</Link>
+										</nav>
+										<div className="sl-drawer-portal" ref={setDrawerPortalNode} />
+									</div>
+								</DrawerContent>
+							</Drawer>
 							<Link className="site-brand" to="/" search={search} aria-label={design.brand}>
 								<img src={signal.light} alt="" />
 								<img className="theme-mark-dark" src={signal.dark} alt="" />

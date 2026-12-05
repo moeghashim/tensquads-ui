@@ -90,7 +90,7 @@ const templateDocs = {
 	},
 } as const;
 
-test("templates index renders featured card, 3x2 grid and group tabs", async ({ page }) => {
+test("templates index renders featured card and 3x2 grid", async ({ page }) => {
 	test.skip(!isRoutePrefixSelected("/templates"), "No /templates route in E2E_ROUTES");
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates");
@@ -141,23 +141,27 @@ test("templates index renders featured card, 3x2 grid and group tabs", async ({ 
 	}
 });
 
-test("templates index group tabs filter cards, derive counts and sync with the URL", async ({ page }) => {
+test("templates index sidebar groups filter cards, derive counts and sync with the URL", async ({ page }) => {
 	test.skip(!isRoutePrefixSelected("/templates"), "No /templates route in E2E_ROUTES");
+	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates");
-	const tablist = page.getByRole("tablist", { name: "Template groups" });
-	const allTab = tablist.getByRole("tab", { name: /All/ });
-	await expect(allTab).toHaveAttribute("aria-selected", "true");
-	await expect(allTab).toContainText("7");
+	await expect(page.getByRole("main").getByRole("tablist")).toHaveCount(0);
+
+	const sidebar = page.locator(".sl-sidebar");
+	const allLink = sidebar.getByRole("link", { name: /^All templates/ });
+	await expect(allLink).toHaveAttribute("aria-current", "page");
+	await expect(allLink).toContainText("7");
 
 	for (const [groupId, label, members] of [
 		["workspace", "Workspace", ["app-shell", "settings"]],
 		["data", "Data", ["dashboard", "list", "list-detail"]],
 		["conversation", "Conversation", ["team-board", "chat"]],
 	] as const) {
-		const tab = tablist.getByRole("tab", { name: new RegExp(`^${label}`) });
-		await expect(tab).toContainText(String(members.length));
-		await tab.click();
-		await expect(tab).toHaveAttribute("aria-selected", "true");
+		const groupLink = sidebar.getByRole("link", { name: new RegExp(`^${label}`) });
+		await expect(groupLink).toContainText(String(members.length));
+		await groupLink.click();
+		await expect(groupLink).toHaveAttribute("aria-current", "page");
+		await expect(allLink).not.toHaveAttribute("aria-current", "page");
 		await expect(page).toHaveURL(new RegExp(`[?&]group=${groupId}\\b`));
 		const cards = page.locator(".tpl-grid .tpl-card");
 		await expect(cards).toHaveCount(members.length);
@@ -172,11 +176,11 @@ test("templates index group tabs filter cards, derive counts and sync with the U
 
 	await page.reload();
 	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-	await expect(tablist.getByRole("tab", { name: /^Conversation/ })).toHaveAttribute("aria-selected", "true");
+	await expect(sidebar.getByRole("link", { name: /^Conversation/ })).toHaveAttribute("aria-current", "page");
 	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(2);
 
-	await allTab.click();
-	await expect(allTab).toHaveAttribute("aria-selected", "true");
+	await allLink.click();
+	await expect(allLink).toHaveAttribute("aria-current", "page");
 	expect(new URL(page.url()).searchParams.has("group")).toBe(false);
 	await expect(page.locator(".tpl-featured")).toBeVisible();
 	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(6);
@@ -693,9 +697,30 @@ test("template page satisfies D50 full-width edges, Fit desktop scaling, Expand 
 	await expect(disclosure).toHaveAttribute("open", "");
 	await expect(disclosure.getByRole("navigation", { name: "On this page" })).toBeVisible();
 
-	// 390px: header Menu button opens sidebar drawer, Escape closes and returns focus to Menu
+	// 390px: 64px header, one-row stage toolbar, default 390px mode, Fit scales 1280px, drawer opens
 	await page.setViewportSize({ width: 390, height: 844 });
 	await expect(page.locator(".sl-sidebar")).toBeHidden();
+	expect(await page.locator(".site-header").boundingBox()).toMatchObject({ x: 0, width: 390, height: 64 });
+
+	const mobileBarBox = await page.locator(".stage-bar").boundingBox();
+	expect(mobileBarBox?.height ?? 0).toBeLessThanOrEqual(60);
+	const mobileControlsSingleRow = await page.locator(".stage-bar").evaluate((bar) => {
+		const controls = Array.from(bar.querySelectorAll<HTMLElement>("button, [role='radio']"));
+		if (controls.length === 0) return false;
+		const tops = controls.map((el) => el.getBoundingClientRect().top);
+		const bottoms = controls.map((el) => el.getBoundingClientRect().bottom);
+		return Math.max(...tops) < Math.min(...bottoms);
+	});
+	expect(mobileControlsSingleRow).toBe(true);
+
+	await expect(page.locator(".stage-bar").getByRole("radio", { name: "390px", exact: true })).toBeChecked();
+	await page.locator(".stage-bar").getByRole("radio", { name: "Fit", exact: true }).click();
+	const mobileScaleOuter = page.locator(".sl-scale-outer");
+	await expect(mobileScaleOuter).toHaveAttribute("data-natural-width", "1280");
+	await expect(mobileScaleOuter).toHaveAttribute("data-stage-scaled", "true");
+	expect(Number(await mobileScaleOuter.getAttribute("data-stage-scale"))).toBeLessThan(1);
+	await expectNoHorizontalScroll(page);
+
 	const menuButton = page.locator(".site-header").getByRole("button", { name: "Menu", exact: true });
 	await expect(menuButton).toBeVisible();
 	await menuButton.click();

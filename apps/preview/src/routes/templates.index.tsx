@@ -1,6 +1,5 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@tensquads/ui/react";
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { TemplateMiniature } from "../components/template-miniature";
@@ -64,7 +63,6 @@ function ArrowEndIcon() {
 
 function TemplateIndex() {
 	const search = Route.useSearch();
-	const navigate = useNavigate();
 	const { locale } = getPreviewState(search);
 	const copy = templateCopy[locale];
 	const groupLabels = templateGroupCopy[locale];
@@ -78,6 +76,9 @@ function TemplateIndex() {
 			label: groupLabels[groupId],
 			count: formatTemplateNumber(items.length, locale),
 			defaultOpen: activeGroup === "all" ? groupId === "conversation" : groupId === activeGroup,
+			to: "/templates",
+			search: { ...templateSearch, group: groupId },
+			active: activeGroup === groupId,
 			items: items.map((item) => ({
 				id: item,
 				label: templates[item][locale].title,
@@ -133,7 +134,7 @@ function TemplateIndex() {
 						label: copy.allTemplates,
 						count: formatTemplateNumber(templateNames.length, locale),
 						to: "/templates",
-						search: templateSearch,
+						search: { ...templateSearch, group: undefined },
 						active: activeGroup === "all",
 					}}
 					groups={sidebarGroups}
@@ -157,87 +158,52 @@ function TemplateIndex() {
 				</div>
 			</header>
 
-			<Tabs
-				className="idx-tabs-root"
-				value={activeGroup}
-				onValueChange={(value) => {
-					if (value === "all") {
-						void navigate({ to: ".", search: templateSearch, replace: true });
-					} else if (isTemplateGroup(value)) {
-						void navigate({ to: ".", search: { ...templateSearch, group: value }, replace: true });
-					}
-				}}
-			>
-				<TabsList className="idx-tabs" aria-label={copy.groupsLabel}>
-					<TabsTab className="idx-tab" value="all">
-						<span>{copy.all}</span>
-						<span className="idx-tab__count">{formatTemplateNumber(templateNames.length, locale)}</span>
-					</TabsTab>
-					{templateGroupOrder.map((groupId) => (
-						<TabsTab className="idx-tab" key={groupId} value={groupId}>
-							<span>{groupLabels[groupId]}</span>
-							<span className="idx-tab__count">
-								{formatTemplateNumber(templatesByGroup(groupId).length, locale)}
-							</span>
-						</TabsTab>
-					))}
-				</TabsList>
-
-				<TabsPanel className="idx-panel" value="all">
-					{activeGroup === "all" && (
-						<div className="tpl-catalog">
-							<Link
-								className="tpl-featured"
-								to="/templates/$name"
-								params={{ name: featuredTemplateName }}
-								search={templateSearch}
-							>
-								<div className="tpl-featured__stage">
-									<TemplateMiniature id={featuredTemplateName} locale={locale} />
-								</div>
-								<div className="tpl-featured__body">
-									<div className="tpl-featured__tags">
-										<span className="tpl-tag is-accent">{copy.featured}</span>
-										<span className="tpl-tag">{groupLabels[featured.group]}</span>
-									</div>
-									<h2>{featuredLocalized.title}</h2>
-									<p>{featuredLocalized.description}</p>
-									<div className="tpl-featured__chips" dir="ltr">
-										{featured.highlightComponents.map((component) => (
-											<span className="tpl-chip" key={component}>
-												{component}
-											</span>
-										))}
-										{extraFeaturedCount > 0 && (
-											<span className="tpl-chip is-muted">
-												+{formatTemplateNumber(extraFeaturedCount, locale)}
-											</span>
-										)}
-									</div>
-									<div className="tpl-featured__foot">
-										<span className="tpl-card__count">
-											{formatComponentCount(featured.components.length, locale)}
-										</span>
-										<span className="tpl-featured__cta">
-											<span>{copy.openTemplate}</span>
-											<ArrowEndIcon />
-										</span>
-									</div>
-								</div>
-							</Link>
-							<div className="tpl-grid">{gridTemplateNames.map((name) => renderCard(name, 3))}</div>
+			{activeGroup === "all" ? (
+				<div className="tpl-catalog">
+					<Link
+						className="tpl-featured"
+						to="/templates/$name"
+						params={{ name: featuredTemplateName }}
+						search={templateSearch}
+					>
+						<div className="tpl-featured__stage">
+							<TemplateMiniature id={featuredTemplateName} locale={locale} />
 						</div>
-					)}
-				</TabsPanel>
-
-				{templateGroupOrder.map((groupId) => (
-					<TabsPanel className="idx-panel" key={groupId} value={groupId}>
-						{activeGroup === groupId && (
-							<div className="tpl-grid">{templatesByGroup(groupId).map((name) => renderCard(name, 2))}</div>
-						)}
-					</TabsPanel>
-				))}
-			</Tabs>
+						<div className="tpl-featured__body">
+							<div className="tpl-featured__tags">
+								<span className="tpl-tag is-accent">{copy.featured}</span>
+								<span className="tpl-tag">{groupLabels[featured.group]}</span>
+							</div>
+							<h2>{featuredLocalized.title}</h2>
+							<p>{featuredLocalized.description}</p>
+							<div className="tpl-featured__chips" dir="ltr">
+								{featured.highlightComponents.map((component) => (
+									<span className="tpl-chip" key={component}>
+										{component}
+									</span>
+								))}
+								{extraFeaturedCount > 0 && (
+									<span className="tpl-chip is-muted">
+										+{formatTemplateNumber(extraFeaturedCount, locale)}
+									</span>
+								)}
+							</div>
+							<div className="tpl-featured__foot">
+								<span className="tpl-card__count">
+									{formatComponentCount(featured.components.length, locale)}
+								</span>
+								<span className="tpl-featured__cta">
+									<span>{copy.openTemplate}</span>
+									<ArrowEndIcon />
+								</span>
+							</div>
+						</div>
+					</Link>
+					<div className="tpl-grid">{gridTemplateNames.map((name) => renderCard(name, 3))}</div>
+				</div>
+			) : (
+				<div className="tpl-grid">{templatesByGroup(activeGroup).map((name) => renderCard(name, 2))}</div>
+			)}
 		</DocsLayout>
 	);
 }

@@ -55,15 +55,29 @@ for (const [group, matches] of [
 	});
 }
 
-test("header is 64px full width and Menu button appears only on DocsLayout pages", async ({ page }) => {
+test("header is 64px full width at every width and Menu opens site navigation below 1024px", async ({ page }) => {
 	test.skip(!isRoutePrefixSelected("/templates"), "No /templates route in E2E_ROUTES");
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, state, "/templates");
 	expect(await page.locator(".site-header").boundingBox()).toMatchObject({ x: 0, width: 1440, height: 64 });
+	await expect(page.locator(".site-header").getByRole("button", { name: "Menu", exact: true })).toBeHidden();
 
 	await page.setViewportSize({ width: 390, height: 844 });
+	await openPreview(page, state, "/templates/team-board");
+	expect(await page.locator(".site-header").boundingBox()).toMatchObject({ x: 0, width: 390, height: 64 });
 	await expect(page.locator(".site-header").getByRole("button", { name: "Menu", exact: true })).toBeVisible();
 
 	await openPreview(page, state, "/");
-	await expect(page.locator(".site-header").getByRole("button", { name: "Menu", exact: true })).toHaveCount(0);
+	expect(await page.locator(".site-header").boundingBox()).toMatchObject({ x: 0, width: 390, height: 64 });
+	const menuButton = page.locator(".site-header").getByRole("button", { name: "Menu", exact: true });
+	await expect(menuButton).toBeVisible();
+	await menuButton.click();
+	const drawer = page.getByRole("dialog", { name: "Primary navigation" });
+	await expect(drawer).toBeVisible();
+	const drawerNav = drawer.getByRole("navigation", { name: "Primary navigation" });
+	await expect(drawerNav.getByRole("link", { name: "Templates", exact: true })).toBeVisible();
+	await expect(drawerNav.getByRole("link", { name: "Components", exact: true })).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(drawer).toHaveCount(0);
+	await expect(menuButton).toBeFocused();
 });

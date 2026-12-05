@@ -18,6 +18,9 @@ export type DocsSidebarGroup = {
 	count: string;
 	items: readonly DocsSidebarItem[];
 	defaultOpen?: boolean;
+	to?: string;
+	search?: Record<string, unknown>;
+	active?: boolean;
 };
 
 export type DocsSidebarProps = {
@@ -71,7 +74,7 @@ function ChevronDownIcon() {
 
 export function DocsSidebar({ allLink, filter, groups, flatItems, navLabel, onNavigate }: DocsSidebarProps) {
 	const closeDrawer = useCloseDocsDrawer();
-	const activeGroupId = groups?.find((group) => group.items.some((item) => item.active))?.id;
+	const activeGroupId = groups?.find((group) => group.active || group.items.some((item) => item.active))?.id;
 
 	const [openGroups, setOpenGroups] = useState<Set<string>>(() => {
 		const initial = new Set<string>();
@@ -121,6 +124,7 @@ export function DocsSidebar({ allLink, filter, groups, flatItems, navLabel, onNa
 					className="sl-sidebar__all"
 					to={allLink.to as never}
 					search={allLink.search as never}
+					activeOptions={{ exact: true, includeSearch: true }}
 					aria-current={allLink.active ? "page" : undefined}
 					onClick={handleSelect}
 				>
@@ -133,16 +137,31 @@ export function DocsSidebar({ allLink, filter, groups, flatItems, navLabel, onNa
 					const expanded = openGroups.has(group.id);
 					return (
 						<div className={expanded ? "sl-sidebar__group is-open" : "sl-sidebar__group"} key={group.id}>
-							<button
-								type="button"
-								className="sl-sidebar__group-head"
-								aria-expanded={expanded}
-								onClick={() => toggleGroup(group.id)}
-							>
-								<span className="sl-sidebar__group-name">{group.label}</span>
-								<span className="sl-sidebar__count">{group.count}</span>
-								{expanded ? <ChevronDownIcon /> : <ChevronEndIcon />}
-							</button>
+							{group.to ? (
+								<Link
+									className="sl-sidebar__group-head"
+									to={group.to as never}
+									search={group.search as never}
+									activeOptions={{ exact: true, includeSearch: true }}
+									aria-current={group.active ? "page" : undefined}
+									onClick={handleSelect}
+								>
+									<span className="sl-sidebar__group-name">{group.label}</span>
+									<span className="sl-sidebar__count">{group.count}</span>
+									{expanded ? <ChevronDownIcon /> : <ChevronEndIcon />}
+								</Link>
+							) : (
+								<button
+									type="button"
+									className="sl-sidebar__group-head"
+									aria-expanded={expanded}
+									onClick={() => toggleGroup(group.id)}
+								>
+									<span className="sl-sidebar__group-name">{group.label}</span>
+									<span className="sl-sidebar__count">{group.count}</span>
+									{expanded ? <ChevronDownIcon /> : <ChevronEndIcon />}
+								</button>
+							)}
 							{expanded && (
 								<ul className="sl-sidebar__list">
 									{group.items.map((item) => (
