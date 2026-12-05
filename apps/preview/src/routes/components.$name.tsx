@@ -1,8 +1,15 @@
-import { createFileRoute, Link, notFound, redirect, useRouterState } from "@tanstack/react-router";
+import {
+	createFileRoute,
+	Link,
+	notFound,
+	redirect,
+	useNavigate,
+	useRouter,
+	useRouterState,
+} from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { getRegisteredComponents, TensquadsRenderer } from "@tensquads/ui/openui";
-import { type ReactNode, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useRef, useState } from "react";
 import { ApprovalCard } from "../../../../packages/ui/src/react/ApprovalCard/ApprovalCard";
 import { Badge, type BadgeTone } from "../../../../packages/ui/src/react/Badge/Badge";
 import { Button } from "../../../../packages/ui/src/react/Button/Button";
@@ -225,7 +232,7 @@ export const Route = createFileRoute("/components/$name")({
 		const pageMarkdown = await getComponentMarkdown({ data: { name: params.name, locale: deps.locale } });
 		return { pageMarkdown };
 	},
-	component: ComponentPage,
+	component: ComponentRoute,
 });
 
 const stageCopyByLocale = {
@@ -331,6 +338,32 @@ function PhoneIcon() {
 	);
 }
 
+function ComponentRoute() {
+	const frame = useRouterState({
+		select: (state) => (state.location.search as Record<string, unknown>).frame === true,
+	});
+	return frame ? <ComponentFrame /> : <ComponentPage />;
+}
+
+function ComponentFrame() {
+	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
+	const { locale, direction, theme } = getPreviewState(search);
+	const navigate = useNavigate();
+	return (
+		<div className="comp-doc-page comp-stage-frame-body">
+			<ComponentExample
+				locale={locale}
+				direction={direction}
+				theme={theme === "dark" ? "dark" : "light"}
+				onThemeChange={(next) => {
+					void navigate({ to: ".", search: { ...search, theme: next } as never });
+					window.parent.postMessage({ type: "component-preview-theme", theme: next }, window.location.origin);
+				}}
+			/>
+		</div>
+	);
+}
+
 function ComponentPage() {
 	const { name } = Route.useParams();
 	const { pageMarkdown } = Route.useLoaderData();
@@ -389,9 +422,13 @@ function ComponentPage() {
 		/>
 	);
 	const stagePreview = stageWidth === "phone" ? (
-		<PhonePreview title={name} locale={previewLocale} direction={previewDirection} theme={previewThemeValue}>
-			{example}
-		</PhonePreview>
+		<PhonePreview
+			title={name}
+			locale={previewLocale}
+			direction={previewDirection}
+			theme={previewThemeValue}
+			onThemeChange={setStageTheme}
+		/>
 	) : (
 		<div className="comp-stage-fit">{example}</div>
 	);
@@ -1029,42 +1066,34 @@ function CompaniesPreview({ locale, stream, empty }: { locale: "en" | "ar"; stre
 }
 
 function PhonePreview({
-	children,
 	title,
 	locale,
 	direction,
 	theme,
-}: {
-	children: ReactNode;
-	title: string;
-	locale: Locale;
-	direction: "ltr" | "rtl";
-	theme: "light" | "dark";
-}) {
-	const [frameDocument, setFrameDocument] = useState<Document | null>(null);
+	onThemeChange,
+}: ComponentExampleProps & { title: string }) {
+	const router = useRouter();
+	const frameRef = useRef<HTMLIFrameElement>(null);
+	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
+	const src = router.buildLocation({
+		to: "/components/$name",
+		params: { name: title },
+		search: { ...search, frame: true, locale, dir: direction, theme },
+	}).href;
 	useEffect(() => {
-		if (!frameDocument) return;
-		frameDocument.documentElement.lang = locale;
-		frameDocument.documentElement.dir = direction;
-		frameDocument.documentElement.dataset.theme = theme;
-	}, [frameDocument, locale, direction, theme]);
-	return (
-		<iframe
-			className="comp-stage-phone"
-			title={title}
-			srcDoc='<!doctype html><html><head></head><body class="comp-doc-page comp-stage-frame-body"></body></html>'
-			onLoad={(event) => {
-				const frame = event.currentTarget.contentDocument;
-				if (!frame) return;
-				frame.head.replaceChildren(
-					...Array.from(document.querySelectorAll('style, link[rel="stylesheet"]'), (style) => style.cloneNode(true)),
-				);
-				setFrameDocument(frame);
-			}}
-		>
-			{frameDocument && createPortal(children, frameDocument.body)}
-		</iframe>
-	);
+		const receiveTheme = (event: MessageEvent) => {
+			if (event.source !== frameRef.current?.contentWindow || event.origin !== window.location.origin) return;
+			if (
+				event.data?.type === "component-preview-theme" &&
+				(event.data.theme === "light" || event.data.theme === "dark")
+			) {
+				onThemeChange(event.data.theme);
+			}
+		};
+		window.addEventListener("message", receiveTheme);
+		return () => window.removeEventListener("message", receiveTheme);
+	}, [onThemeChange]);
+	return <iframe ref={frameRef} className="comp-stage-phone" title={title} src={src} />;
 }
 
 type ComponentExampleProps = {

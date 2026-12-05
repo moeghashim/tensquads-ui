@@ -32,7 +32,7 @@ export const Route = createRootRoute({
 function RootPage() {
 	const frame = useRouterState({
 		select: (state) =>
-			/^\/templates\/[^/]+$/.test(state.location.pathname) &&
+			/^\/(?:templates|components)\/[^/]+$/.test(state.location.pathname) &&
 			(state.location.search as Record<string, unknown>).frame === true,
 	});
 	useEffect(() => {

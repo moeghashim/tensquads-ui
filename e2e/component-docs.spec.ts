@@ -329,3 +329,49 @@ test("ThemeToggle stage changes only its effective preview theme", async ({ page
 		}
 	}
 });
+
+for (const name of ["DateRangePicker", "Drawer", "CommandPalette"]) {
+	test(`${name} phone stage uses its own viewport, portals and focus`, async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/components/${name}`);
+		const stage = page.locator(".stage-box");
+		await stage.getByRole("radio", { name: "390px" }).click();
+		for (const expanded of [false, true]) {
+			if (expanded) await stage.getByRole("button", { name: "Expand" }).click();
+			const frame = page.frameLocator("iframe.comp-stage-phone");
+			await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
+			await expect(frame.locator(".site-shell")).toHaveCount(0);
+			if (name === "DateRangePicker") {
+				const trigger = frame.getByRole("button", { name: "Start date – End date", exact: true });
+				await trigger.click();
+				const dialog = frame.getByRole("dialog", { name: "Start date – End date" });
+				await expect(dialog).toHaveAttribute("data-presentation", "sheet");
+				await expect(dialog.getByRole("grid")).toHaveCount(1);
+				await dialog.getByRole("button", { name: "Apply", exact: true }).press("Escape");
+				await expect(dialog).toHaveCount(0);
+				await expect(trigger).toBeFocused();
+			} else if (name === "Drawer") {
+				for (const label of ["View order details", "Open navigation", "Quick actions"]) {
+					const trigger = frame.getByRole("button", { name: label, exact: true });
+					await trigger.click();
+					const dialog = frame.getByRole("dialog");
+					await expect(dialog).toHaveAttribute("data-side", "bottom");
+					await dialog.getByRole("button", { name: "Close", exact: true }).press("Escape");
+					await expect(dialog).toHaveCount(0);
+					await expect(trigger).toBeFocused();
+				}
+			} else {
+				const trigger = frame.getByRole("button", { name: "Open search" });
+				await trigger.click();
+				const input = frame.getByRole("combobox");
+				await expect(input).toBeFocused();
+				await input.fill("dark");
+				await expect(frame.getByRole("option", { name: "Change theme" })).toBeVisible();
+				await input.press("Escape");
+				await expect(frame.getByRole("dialog")).toHaveCount(0);
+				await expect(trigger).toBeFocused();
+			}
+			await expect(page.getByRole("dialog")).toHaveCount(expanded ? 1 : 0);
+		}
+	});
+}
