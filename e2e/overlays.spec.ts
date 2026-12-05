@@ -48,6 +48,7 @@ test("HoverCard opens on hover/focus, passes axe, and avoids overflow", async ({
 		const card = page.locator('[data-slot="hover-card-content"]');
 		await expect(card).toBeVisible();
 		await expect(card).not.toHaveAttribute("data-starting-style");
+		await card.evaluate((el) => Promise.allSettled(el.getAnimations().map((animation) => animation.finished)));
 		const axe = await new AxeBuilder({ page }).analyze();
 		expect(axe.violations).toEqual([]);
 		const dimensions = await page.evaluate(() => ({

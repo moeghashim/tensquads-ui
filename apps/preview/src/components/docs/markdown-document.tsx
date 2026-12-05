@@ -231,28 +231,30 @@ function ProseBlocks({
 				}
 				if (block.type === "table") {
 					return (
-						<table key={key} className="foundation-table">
-							<thead>
-								<tr>
-									{block.headers.map((cell) => (
-										<th key={cell} scope="col">
-											<InlineMarkdown text={cell} />
-										</th>
-									))}
-								</tr>
-							</thead>
-							<tbody>
-								{block.rows.map((row) => (
-									<tr key={row.join("|")}>
-										{row.map((cell, columnIndex) => (
-											<td key={block.headers[columnIndex]}>
+						<div key={key} className="doc-table-wrap">
+							<table className="foundation-table">
+								<thead>
+									<tr>
+										{block.headers.map((cell) => (
+											<th key={cell} scope="col">
 												<InlineMarkdown text={cell} />
-											</td>
+											</th>
 										))}
 									</tr>
-								))}
-							</tbody>
-						</table>
+								</thead>
+								<tbody>
+									{block.rows.map((row) => (
+										<tr key={row.join("|")}>
+											{row.map((cell, columnIndex) => (
+												<td key={block.headers[columnIndex]}>
+													<InlineMarkdown text={cell} />
+												</td>
+											))}
+										</tr>
+									))}
+								</tbody>
+							</table>
+						</div>
 					);
 				}
 				if (block.type === "rule") return <hr key={key} />;
@@ -284,6 +286,17 @@ export function MarkdownProse({
 	return <ProseBlocks blocks={blocks} showCode={showCode} headingIds={headingIds} />;
 }
 
+export function extractMarkdownCode(markdown: string): { hasUsage: boolean; firstCode: string | null } {
+	const blocks = parseMarkdown(markdown);
+	const codeBlocks = blocks.filter(
+		(block): block is Extract<MarkdownBlock, { type: "code" }> => block.type === "code",
+	);
+	return {
+		hasUsage: codeBlocks.length > 0,
+		firstCode: codeBlocks[0]?.text ?? null,
+	};
+}
+
 export function MarkdownDocument({ markdown, labels }: { markdown: string; labels: MarkdownLabels }) {
 	const blocks = parseMarkdown(markdown).filter((block) => !(block.type === "heading" && block.level === 1));
 	const descriptionIndex = blocks.findIndex((block) => block.type === "paragraph");
@@ -293,7 +306,7 @@ export function MarkdownDocument({ markdown, labels }: { markdown: string; label
 
 	return (
 		<div className="markdown-document">
-			<section aria-label={labels.description}>
+			<section id="description" className="doc-sec" aria-label={labels.description}>
 				<h2>{labels.description}</h2>
 				{description?.type === "paragraph" ? (
 					<p lang="en" dir="ltr">
@@ -301,15 +314,15 @@ export function MarkdownDocument({ markdown, labels }: { markdown: string; label
 					</p>
 				) : null}
 			</section>
-			<section aria-label={labels.props}>
+			<section id="props" className="doc-sec" aria-label={labels.props}>
 				<h2>{labels.props}</h2>
 				{/* Component docs are written in English; keep them left-to-right on Arabic pages. */}
-				<div lang="en" dir="ltr">
+				<div lang="en" dir="ltr" className="markdown-document__body">
 					<ProseBlocks blocks={props} headingOffset={1} />
 				</div>
 			</section>
 			{usage.length > 0 && (
-				<section aria-label={labels.usage}>
+				<section id="usage" className="doc-sec" aria-label={labels.usage}>
 					<h2>{labels.usage}</h2>
 					{usage.map((block) => (
 						<div className="copyable-code" key={`${block.language}-${block.text}`}>

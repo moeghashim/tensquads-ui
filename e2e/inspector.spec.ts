@@ -6,6 +6,7 @@ const arLight: PreviewState = { locale: "ar", direction: "rtl", theme: "light" }
 
 test("Inspector edits fields and runs actions", async ({ page }) => {
 	await openPreview(page, enLight, "/components/Inspector");
+	const preview = page.getByRole("region", { name: "Live examples" });
 	const inspector = page.getByRole("region", { name: "Agent" });
 	const name = inspector.getByRole("textbox", { name: "Name" });
 	const instructions = inspector.getByRole("textbox", { name: "Instructions" });
@@ -28,7 +29,7 @@ test("Inspector edits fields and runs actions", async ({ page }) => {
 		["Evaluate", "Evaluation started"],
 	] as const) {
 		await page.getByRole("button", { name: label }).click();
-		await expect(page.getByRole("status")).toContainText(status);
+		await expect(preview.getByRole("status")).toContainText(status);
 	}
 	const labelBox = await inspector.getByText("Name", { exact: true }).boundingBox();
 	const inputBox = await name.boundingBox();

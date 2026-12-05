@@ -157,6 +157,7 @@ test("Canvas renders edges and supports viewport gestures", async ({ page }) => 
 	});
 	await page.mouse.click(midpoint.x, midpoint.y);
 	await expect(edge).toHaveAttribute("data-selected", "true");
+	await root.scrollIntoViewIfNeeded();
 	const groundPoint = await root.evaluate((element) => {
 		const rect = element.getBoundingClientRect();
 		return { x: rect.right - 24, y: rect.bottom - 24 };
