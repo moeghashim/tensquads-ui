@@ -2,7 +2,70 @@ import { spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+const playwrightMock = vi.hoisted(() => {
+	let activeTitles: string[] | null = null;
+
+	const recordTest = (title: string) => {
+		activeTitles?.push(title);
+	};
+
+	const describeFn = Object.assign(
+		(_title: string, fn: () => void) => {
+			fn();
+		},
+		{
+			parallel: (_title: string, fn: () => void) => {
+				fn();
+			},
+			serial: (_title: string, fn: () => void) => {
+				fn();
+			},
+			configure: () => {},
+			skip: () => {},
+			only: (_title: string, fn: () => void) => {
+				fn();
+			},
+		},
+	);
+
+	const test = Object.assign(
+		(title: string, _fn: unknown) => {
+			recordTest(title);
+		},
+		{
+			describe: describeFn,
+			beforeAll: () => {},
+			afterAll: () => {},
+			beforeEach: () => {},
+			afterEach: () => {},
+			setTimeout: () => {},
+			skip: () => {},
+			only: (title: string, _fn: unknown) => {
+				recordTest(title);
+			},
+			use: () => {},
+		},
+	);
+
+	return {
+		test,
+		expect: () => {},
+		startCapture(titles: string[]) {
+			activeTitles = titles;
+		},
+		stopCapture() {
+			activeTitles = null;
+		},
+	};
+});
+
+vi.mock("@playwright/test", () => ({
+	test: playwrightMock.test,
+	expect: playwrightMock.expect,
+}));
+
 import {
 	getSmokeSlice,
 	SMOKE_COVERAGE_TEST_TITLE,
@@ -13,7 +76,6 @@ import {
 
 const shardsScript = resolve("scripts/e2e-shards.mjs");
 const durationsScript = resolve("scripts/e2e-durations.mjs");
-const playwrightCli = resolve("node_modules/@playwright/test/cli.js");
 const tempDirs: string[] = [];
 
 async function createTempDir(prefix: string) {
@@ -362,12 +424,6 @@ describe("e2e-durations script", () => {
 	});
 });
 
-type PlaywrightListSuite = {
-	file?: string;
-	specs?: Array<{ title: string; file?: string }>;
-	suites?: PlaywrightListSuite[];
-};
-
 describe("locale-theme-smoke slices", () => {
 	it("partitions all smokeRoutes across slice files 1..N with no duplicates and one coverage test", async () => {
 		const entries = await readdir(resolve("e2e"), { withFileTypes: true });
@@ -382,30 +438,18 @@ describe("locale-theme-smoke slices", () => {
 		);
 		expect(diskSliceFiles).toEqual(expectedSliceFiles);
 
-		const slicePaths = expectedSliceFiles.map((name) => `e2e/${name}`);
-		const listResult = spawnSync(process.execPath, [playwrightCli, "test", "--list", "--reporter=json", ...slicePaths], {
-			encoding: "utf8",
-			maxBuffer: 20 * 1024 * 1024,
-		});
-		expect(listResult.status, listResult.stderr).toBe(0);
-
-		const parsed = JSON.parse(listResult.stdout) as { suites: PlaywrightListSuite[] };
 		const titlesBySlice = new Map<string, string[]>();
+		vi.resetModules();
 
-		function collectTitles(suite: PlaywrightListSuite, topFile: string) {
-			const file = topFile || suite.file || "";
-			for (const spec of suite.specs ?? []) {
-				const list = titlesBySlice.get(file) ?? [];
-				list.push(spec.title);
-				titlesBySlice.set(file, list);
+		for (const fileName of expectedSliceFiles) {
+			const titles: string[] = [];
+			playwrightMock.startCapture(titles);
+			try {
+				await import(/* @vite-ignore */ `../e2e/${fileName}`);
+			} finally {
+				playwrightMock.stopCapture();
 			}
-			for (const child of suite.suites ?? []) {
-				collectTitles(child, file);
-			}
-		}
-
-		for (const suite of parsed.suites ?? []) {
-			collectTitles(suite, "");
+			titlesBySlice.set(fileName, titles);
 		}
 
 		const allTitles: string[] = [];
