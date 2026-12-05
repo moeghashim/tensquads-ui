@@ -4,6 +4,8 @@ export const motionCopy = {
 	en: {
 		title: "Motion",
 		lead: "Motion confirms an action or explains a change. Reduced motion uses fades or a pressed colour.",
+		tokensHeading: "Motion tokens",
+		recipesHeading: "Motion recipes",
 		reduced: "Reduced motion",
 		playAll: "Play all",
 		playLabel: "Play",
@@ -82,6 +84,8 @@ export const motionCopy = {
 	ar: {
 		title: "الحركة",
 		lead: "تؤكّد الحركة تنفيذ إجراء أو توضّح تغييرًا. تستخدم الحركة المخففة التلاشي أو لون الضغط.",
+		tokensHeading: "رموز الحركة",
+		recipesHeading: "أنماط الحركة",
 		reduced: "حركة مخففة",
 		playAll: "تشغيل الكل",
 		playLabel: "تشغيل",

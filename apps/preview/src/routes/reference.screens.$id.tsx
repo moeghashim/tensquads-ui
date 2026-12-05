@@ -29,7 +29,7 @@ function ScreenPage() {
 	const copy = siteCopy[locale];
 	const title = productScreenTitle(screen, locale);
 	const numbers = new Intl.NumberFormat(locale);
-	const toc = [{ id: "viewer", label: locale === "ar" ? "معاينة الشاشة" : "Screen preview", active: true }];
+	const toc = [{ id: "viewer", label: copy.reference.screenPreview, active: true }];
 	const askLead =
 		locale === "ar"
 			? "انسخ هذا الأمر لوكيل البرمجة لمقارنة شاشتك مع هذه الشاشة المرجعية."

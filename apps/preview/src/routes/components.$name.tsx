@@ -463,7 +463,7 @@ function ComponentPage() {
 			? `استخدم مكوّن ${name} من @tensquads/ui/react وفق عقد packages/ui/src/react/${sourceName}/${sourceName}.md مع الحفاظ على رموز --ts-* ودعم RTL.`
 			: `Use ${name} from @tensquads/ui/react following packages/ui/src/react/${sourceName}/${sourceName}.md, keeping all --ts-* tokens and RTL support.`;
 
-	const formatCount = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
+	const formatCount = new Intl.NumberFormat(siteCopy[locale].numberLocale);
 	const term = sidebarQuery.trim().toLocaleLowerCase(locale);
 	const componentTotal = categories.reduce((sum, id) => sum + catalogGroups[id].length, 0);
 	const sidebarGroups: DocsSidebarGroup[] = categories.map((id) => {

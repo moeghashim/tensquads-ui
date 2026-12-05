@@ -12,13 +12,7 @@ export function inlineEdges(locator: Locator): Promise<InlineEdges> {
 	});
 }
 
-export async function expectSharedInlineEdges(
-	page: Page,
-	path: string,
-	width: number,
-	direction: PreviewDirection,
-	expected: InlineEdges,
-) {
+export async function expectSharedInlineEdges(page: Page, path: string, width: number, direction: PreviewDirection) {
 	const builder = path === "/nodes" || path.startsWith("/nodes/");
 	const main = page.getByRole("main");
 	const context = `${path}, ${width}px, ${direction}`;
@@ -84,7 +78,9 @@ export async function expectSharedInlineEdges(
 		return;
 	}
 
-	await expect.poll(() => inlineEdges(main), { message: context }).toEqual(expected);
+	throw new Error(
+		`Expected [data-layout="docs"] or main[data-layout="full"] on ${context}; non-builder pages must use the D50 full-width shell.`,
+	);
 }
 
 export type PreviewDirection = "ltr" | "rtl";

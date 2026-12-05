@@ -28,7 +28,7 @@ function PageDesign() {
 	const { locale } = getPreviewState(search);
 	const copy = siteCopy[locale];
 	const title = copy.reference.pageTitles[design.id];
-	const toc = [{ id: "viewer", label: locale === "ar" ? "معاينة التصميم" : "Design preview", active: true }];
+	const toc = [{ id: "viewer", label: copy.reference.designPreview, active: true }];
 	const askLead =
 		locale === "ar"
 			? "انسخ هذا الأمر لوكيل البرمجة لمقارنة التنفيذ مع تصميم الصفحة المرجعي."

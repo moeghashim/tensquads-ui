@@ -78,8 +78,8 @@ export function MotionRecipes({
 	const copy = motionCopy[locale];
 	const design = siteCopy[locale].designSystem;
 	const toc = [
-		{ id: "motion-tokens", label: locale === "ar" ? "رموز الحركة" : "Motion tokens", active: true },
-		{ id: "motion-recipes", label: locale === "ar" ? "أنماط الحركة" : "Motion recipes" },
+		{ id: "motion-tokens", label: copy.tokensHeading, active: true },
+		{ id: "motion-recipes", label: copy.recipesHeading },
 	];
 	const askLead =
 		locale === "ar"
@@ -288,10 +288,7 @@ export function MotionRecipes({
 			/>
 			<div className="foundation-sections" data-ts-motion-reduced={reduced ? "" : undefined}>
 				<section id="motion-tokens">
-					<table
-						className="foundation-table motion-recipes__tokens"
-						aria-label={locale === "ar" ? "رموز الحركة" : "Motion tokens"}
-					>
+					<table className="foundation-table motion-recipes__tokens" aria-label={copy.tokensHeading}>
 						<thead>
 							<tr>
 								<th scope="col">{copy.name}</th>

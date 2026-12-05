@@ -280,7 +280,7 @@ export function SiteShell() {
 								<circle cx="10.8" cy="10.8" r="6.8" />
 								<path d="m16 16 5 5" />
 							</svg>
-							<span className="site-search-button__label">{locale === "ar" ? "بحث" : "Search"}</span>
+							<span className="site-search-button__label">{copy.designSystem.search}</span>
 							<kbd>⌘K</kbd>
 						</Button>
 						<Button variant="ghost" size="sm" onClick={() => change("locale", nextLocale)} lang={nextLocale}>
