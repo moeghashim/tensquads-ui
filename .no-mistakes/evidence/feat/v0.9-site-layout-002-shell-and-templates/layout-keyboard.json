@@ -1,0 +1,364 @@
+[
+  {
+    "key": "Tab",
+    "i": 0,
+    "active": {
+      "tag": "A",
+      "text": "Foundations"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 1,
+    "active": {
+      "tag": "A",
+      "text": "Components"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 2,
+    "active": {
+      "tag": "A",
+      "text": "Templates"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 3,
+    "active": {
+      "tag": "A",
+      "text": "Nodes"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 4,
+    "active": {
+      "tag": "A",
+      "text": "Chat"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 5,
+    "active": {
+      "tag": "A",
+      "text": "Get started"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 6,
+    "active": {
+      "tag": "A",
+      "text": "All templates7"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 7,
+    "active": {
+      "tag": "BUTTON",
+      "text": "Workspace2"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 8,
+    "active": {
+      "tag": "BUTTON",
+      "text": "Data3"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 9,
+    "active": {
+      "tag": "BUTTON",
+      "text": "Conversation2"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 10,
+    "active": {
+      "tag": "A",
+      "text": "Team board"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 11,
+    "active": {
+      "tag": "A",
+      "text": "Chat"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 12,
+    "active": {
+      "tag": "A",
+      "text": "Design system"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 13,
+    "active": {
+      "tag": "A",
+      "text": "Foundations"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 14,
+    "active": {
+      "tag": "A",
+      "text": "Components"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 15,
+    "active": {
+      "tag": "A",
+      "text": "Templates"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 16,
+    "active": {
+      "tag": "A",
+      "text": "Nodes"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 17,
+    "active": {
+      "tag": "A",
+      "text": "Chat"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 18,
+    "active": {
+      "tag": "A",
+      "text": "Get started"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 19,
+    "active": {
+      "tag": "A",
+      "text": "All templates7"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 20,
+    "active": {
+      "tag": "BUTTON",
+      "text": "Workspace2"
+    }
+  },
+  {
+    "key": "Tab",
+    "i": 21,
+    "active": {
+      "tag": "BUTTON",
+      "text": "Data3"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 0,
+    "active": {
+      "tag": "BUTTON",
+      "text": "Workspace2"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 1,
+    "active": {
+      "tag": "A",
+      "text": "All templates7"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 2,
+    "active": {
+      "tag": "A",
+      "text": "Get started"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 3,
+    "active": {
+      "tag": "A",
+      "text": "Chat"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 4,
+    "active": {
+      "tag": "A",
+      "text": "Nodes"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 5,
+    "active": {
+      "tag": "A",
+      "text": "Templates"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 6,
+    "active": {
+      "tag": "A",
+      "text": "Components"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 7,
+    "active": {
+      "tag": "A",
+      "text": "Foundations"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 8,
+    "active": {
+      "tag": "BUTTON",
+      "text": "Close"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 9,
+    "active": {
+      "tag": "A",
+      "text": "Chat"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 10,
+    "active": {
+      "tag": "A",
+      "text": "Team board"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 11,
+    "active": {
+      "tag": "BUTTON",
+      "text": "Conversation2"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 12,
+    "active": {
+      "tag": "BUTTON",
+      "text": "Data3"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 13,
+    "active": {
+      "tag": "BUTTON",
+      "text": "Workspace2"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 14,
+    "active": {
+      "tag": "A",
+      "text": "All templates7"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 15,
+    "active": {
+      "tag": "A",
+      "text": "Get started"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 16,
+    "active": {
+      "tag": "A",
+      "text": "Chat"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 17,
+    "active": {
+      "tag": "A",
+      "text": "Nodes"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 18,
+    "active": {
+      "tag": "A",
+      "text": "Templates"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 19,
+    "active": {
+      "tag": "A",
+      "text": "Components"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 20,
+    "active": {
+      "tag": "A",
+      "text": "Foundations"
+    }
+  },
+  {
+    "key": "Shift+Tab",
+    "i": 21,
+    "active": {
+      "tag": "BUTTON",
+      "text": "Close"
+    }
+  },
+  {
+    "step": "390px keyboard drawer",
+    "result": "pass",
+    "observed": "44 forward/backward Tab steps reach only drawer controls or browser chrome; Escape restores Menu focus; catalog navigation closes drawer"
+  },
+  {
+    "step": "1024px keyboard table of contents",
+    "result": "pass",
+    "observed": "Enter opens disclosure and Motion link navigates to section"
+  }
+]

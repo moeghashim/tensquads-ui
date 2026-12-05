@@ -1,0 +1,19 @@
+[WebServer] (node:20512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 4 tests using 2 workers
+
+(node:20546) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:20547) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/4] e2e/helpers/locale-theme-smoke.ts:147:4 › locale and theme smoke (1/8) › smoke / renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[2/4] e2e/helpers/locale-theme-smoke.ts:87:2 › every parameterized file route has matching smoke URLs
+[3/4] e2e/helpers/locale-theme-smoke.ts:147:4 › locale and theme smoke (1/8) › smoke /templates/team-board renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[4/4] e2e/helpers/locale-theme-smoke.ts:147:4 › locale and theme smoke (1/8) › smoke /templates renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+  4 passed (20.0s)

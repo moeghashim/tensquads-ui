@@ -1,0 +1,31 @@
+import { chromium, expect } from '@playwright/test';
+import { writeFile } from 'node:fs/promises';
+const evidence='~/.no-mistakes/evidence/01M92TG4VGW9KW87YVX51KPY2B';
+const browser=await chromium.launch();
+const page=await browser.newPage({viewport:{width:1440,height:900}});
+const log=[];
+try {
+ await page.goto('http://127.0.0.1:5195/templates/team-board?locale=en&dir=ltr&theme=light');
+ await expect(page.locator('html')).toHaveAttribute('data-hydrated','true');
+ await page.evaluate(()=>document.fonts.ready);
+ await page.keyboard.press('Tab');
+ await expect(page.locator('.site-skip')).toBeFocused();
+ await page.screenshot({path:`${evidence}/desktop-skip.png`});
+ await page.getByRole('button',{name:'Expand',exact:true}).click();
+ const frame=page.frameLocator('.sl-expand-dialog__frame');
+ await expect(frame.locator('html')).toHaveAttribute('data-hydrated','true');
+ await frame.getByRole('button',{name:'Mention a member'}).click();
+ await page.screenshot({path:`${evidence}/expand-after-mention.png`});
+ log.push({step:'mention click',frames:await Promise.all(page.frames().map(async f=>({url:f.url(),menus:await f.getByRole('menu').count(),active:await f.evaluate(()=>({tag:document.activeElement?.tagName,role:document.activeElement?.getAttribute('role')})),hiddenMenus:await f.getByRole('menu',{includeHidden:true}).evaluateAll(es=>es.map(e=>({html:e.outerHTML.slice(0,500),ancestors:Array.from((function*(x){while(x){yield x; x=x.parentElement;}})(e)).map(x=>({tag:x.tagName,hidden:x.getAttribute('aria-hidden'),inert:x.inert}))})))})))});
+ await writeFile(`${evidence}/manual-live.json`,JSON.stringify(log,null,2));
+ await expect(frame.getByRole('menu',{})).toBeVisible();
+ await frame.locator('html').evaluate(async()=>{await Promise.allSettled(document.getAnimations().filter(a=>Number.isFinite(a.effect?.getTiming().iterations)).map(a=>a.finished));});
+ await page.screenshot({path:`${evidence}/expanded-popup.png`});
+ await page.keyboard.press('Escape');
+ await expect(frame.getByRole('menu',{includeHidden:true})).toBeHidden();
+ await expect(page.getByRole('dialog',{name:'Team board',exact:true})).toBeVisible();
+ await frame.getByRole('textbox',{name:'Message the team or @mention a squadmate'}).focus();
+ await page.keyboard.press('Escape');
+ await expect(page.getByRole('dialog')).toHaveCount(0);
+ log.push({step:'nested Escape and frame Escape',result:'pass'});
+} catch(error) {log.push({error:String(error)}); process.exitCode=1;} finally {await writeFile(`${evidence}/manual-live.json`,JSON.stringify(log,null,2));await browser.close();}

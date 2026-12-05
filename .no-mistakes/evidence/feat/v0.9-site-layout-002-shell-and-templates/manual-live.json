@@ -1,0 +1,99 @@
+[
+  {
+    "step": "mention click",
+    "frames": [
+      {
+        "url": "http://127.0.0.1:5195/templates/team-board?locale=en&dir=ltr&theme=light",
+        "menus": 0,
+        "active": {
+          "tag": "IFRAME",
+          "role": null
+        },
+        "hiddenMenus": []
+      },
+      {
+        "url": "http://127.0.0.1:5195/templates/team-board?locale=en&theme=light&dir=ltr&frame=true",
+        "menus": 0,
+        "active": {
+          "tag": "BODY",
+          "role": null
+        },
+        "hiddenMenus": []
+      },
+      {
+        "url": "http://127.0.0.1:5195/templates/team-board?locale=en&theme=light&dir=ltr&frame=true",
+        "menus": 1,
+        "active": {
+          "tag": "DIV",
+          "role": "menu"
+        },
+        "hiddenMenus": [
+          {
+            "html": "<div aria-label=\"Mention\" data-slot=\"menu-content\" role=\"menu\" id=\"ui-sdk-_R_1llmaq_-content\" tabindex=\"-1\" data-open=\"\" aria-labelledby=\"ui-sdk-_R_1llmaq_-trigger\" data-presentation=\"popover\" popover=\"manual\" data-side=\"top\" data-align=\"start\" style=\"position: fixed; inset: 450px auto auto 768px; margin: 0px; --available-height: 680px; --available-width: 1358px; --anchor-width: 48px; --anchor-height: 32px; --transform-origin: 0px 238px; --arrow-offset: 23px;\"><div aria-label=\"Moe\" data-slot=\"me",
+            "ancestors": [
+              {
+                "tag": "DIV",
+                "hidden": null,
+                "inert": false
+              },
+              {
+                "tag": "DIV",
+                "hidden": null,
+                "inert": false
+              },
+              {
+                "tag": "DIV",
+                "hidden": null,
+                "inert": false
+              },
+              {
+                "tag": "FORM",
+                "hidden": null,
+                "inert": false
+              },
+              {
+                "tag": "DIV",
+                "hidden": null,
+                "inert": false
+              },
+              {
+                "tag": "SECTION",
+                "hidden": null,
+                "inert": false
+              },
+              {
+                "tag": "DIV",
+                "hidden": null,
+                "inert": false
+              },
+              {
+                "tag": "MAIN",
+                "hidden": null,
+                "inert": false
+              },
+              {
+                "tag": "DIV",
+                "hidden": null,
+                "inert": false
+              },
+              {
+                "tag": "BODY",
+                "hidden": null,
+                "inert": false
+              },
+              {
+                "tag": "HTML",
+                "hidden": null,
+                "inert": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "step": "nested Escape and frame Escape",
+    "result": "pass"
+  }
+]

@@ -1,0 +1,91 @@
+[WebServer] (node:19129) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 43 tests using 3 workers
+
+(node:19184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:19185) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:19186) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/43] e2e/page-width.spec.ts:14:2 › component docs use the shared inline edges in ltr
+[2/43] e2e/page-width.spec.ts:14:2 › foundations and references use the shared inline edges in ltr
+[3/43] e2e/page-width.spec.ts:14:2 › top-level pages and demos use the shared inline edges in ltr
+[4/43] e2e/page-width.spec.ts:58:1 › header is 64px full width and Menu button appears only on DocsLayout pages
+[5/43] e2e/templates.spec.ts:93:1 › templates index renders featured card, 3x2 grid and group tabs
+[6/43] e2e/templates.spec.ts:144:1 › templates index group tabs filter cards, derive counts and sync with the URL
+[7/43] e2e/templates.spec.ts:186:2 › app-shell renders preview, components used, and source link
+[8/43] e2e/templates.spec.ts:202:2 › app-shell copies both source files and has a Markdown twin
+[9/43] e2e/templates.spec.ts:186:2 › dashboard renders preview, components used, and source link
+[10/43] e2e/templates.spec.ts:202:2 › dashboard copies both source files and has a Markdown twin
+[11/43] e2e/templates.spec.ts:186:2 › list renders preview, components used, and source link
+[12/43] e2e/templates.spec.ts:202:2 › list copies both source files and has a Markdown twin
+[13/43] e2e/templates.spec.ts:186:2 › list-detail renders preview, components used, and source link
+[14/43] e2e/templates.spec.ts:202:2 › list-detail copies both source files and has a Markdown twin
+[15/43] e2e/templates.spec.ts:186:2 › settings renders preview, components used, and source link
+[16/43] e2e/templates.spec.ts:202:2 › settings copies both source files and has a Markdown twin
+[17/43] e2e/templates.spec.ts:186:2 › chat renders preview, components used, and source link
+[18/43] e2e/templates.spec.ts:202:2 › chat copies both source files and has a Markdown twin
+[19/43] e2e/templates.spec.ts:186:2 › team-board renders preview, components used, and source link
+[20/43] e2e/templates.spec.ts:202:2 › team-board copies both source files and has a Markdown twin
+[21/43] e2e/templates.spec.ts:231:1 › template page provides breadcrumb, stage tabs, copy actions and On this page links
+[22/43] e2e/templates.spec.ts:270:1 › phone selector isolates template behavior
+[23/43] e2e/templates.spec.ts:304:1 › template skip link retains focus across tabs
+[24/43] e2e/templates.spec.ts:317:2 › app-shell launcher navigates the top page
+[25/43] e2e/templates.spec.ts:317:2 › dashboard launcher navigates the top page
+[26/43] e2e/templates.spec.ts:317:2 › list launcher navigates the top page
+[27/43] e2e/templates.spec.ts:317:2 › settings launcher navigates the top page
+[28/43] e2e/templates.spec.ts:329:1 › template theme control follows the system and stage override
+[29/43] e2e/templates.spec.ts:348:2 › template preview frame keeps explicit dir=rtl for locale=en
+[30/43] e2e/templates.spec.ts:348:2 › template preview frame keeps explicit dir=ltr for locale=ar
+[31/43] e2e/templates.spec.ts:358:1 › templates are discoverable from the site navigation and the agent index
+[32/43] e2e/templates.spec.ts:382:1 › list search and status filters can be cleared from the empty state
+[33/43] e2e/templates.spec.ts:397:1 › orders clear combined filters with one pointer click
+[34/43] e2e/templates.spec.ts:418:1 › settings save the chosen approval mode and switch state
+[35/43] e2e/templates.spec.ts:433:1 › chat submits an inline form and locks it until replay
+[36/43] e2e/templates.spec.ts:448:1 › the app shell supplies its text styles without the preview baseline
+[37/43] e2e/templates.spec.ts:472:1 › orders select with the keyboard, move between rows and restore focus
+[38/43] e2e/templates.spec.ts:508:1 › orders open a bottom sheet on mobile
+[39/43] e2e/templates.spec.ts:530:1 › team board supports keyboard @mentions, run actions with toast, and RunWaterfall steps
+[40/43] e2e/templates.spec.ts:575:1 › team board opens run timeline bottom sheet on phones
+[41/43] e2e/templates.spec.ts:599:2 › team board continues typing after a en typed mention
+[42/43] e2e/templates.spec.ts:599:2 › team board continues typing after a en button mention
+[43/43] e2e/templates.spec.ts:619:1 › template page satisfies D50 full-width edges, Fit desktop scaling, Expand and breakpoints
+  1) e2e/templates.spec.ts:619:1 › template page satisfies D50 full-width edges, Fit desktop scaling, Expand and breakpoints 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.sl-expand-dialog__frame').contentFrame().getByRole('menu', { name: 'Mention', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.sl-expand-dialog__frame').contentFrame().getByRole('menu', { name: 'Mention', exact: true }) with timeout 5000ms
+      - waiting for locator('.sl-expand-dialog__frame').contentFrame().getByRole('menu', { name: 'Mention', exact: true })
+
+
+      672 | 	await mentionButton.click();
+      673 | 	const mentionMenu = expandedFrame.getByRole("menu", { name: "Mention", exact: true });
+    > 674 | 	await expect(mentionMenu).toBeVisible();
+          | 	                          ^
+      675 | 	await page.keyboard.press("Escape");
+      676 | 	await expect(mentionMenu).toBeHidden();
+      677 | 	await expect(expandDialog).toBeVisible();
+        at {run-worktree}/e2e/templates.spec.ts:674:28
+
+    Error Context: test-results/templates-template-page-sa-6de44-ling-Expand-and-breakpoints/error-context.md
+
+
+  1 failed
+    e2e/templates.spec.ts:619:1 › template page satisfies D50 full-width edges, Fit desktop scaling, Expand and breakpoints 
+  2 skipped
+  40 passed (37.9s)
