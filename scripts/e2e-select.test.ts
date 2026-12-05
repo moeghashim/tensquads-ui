@@ -375,6 +375,22 @@ describe("e2e-select script", () => {
 		expect(text).toContain("shards=[1,2,3]\n");
 		expect(text).toContain("shard_count=3\n");
 	});
+
+	it("refuses --base together with --files-json without writing --github-output", async () => {
+		const dir = await createTempDir("e2e-select-both-");
+		const outputFile = join(dir, "github-output.txt");
+		const result = runSelectCli([
+			"--base",
+			"HEAD~1",
+			"--files-json",
+			JSON.stringify(["README.md"]),
+			"--github-output",
+			outputFile,
+		]);
+		expect(result.status).toBe(1);
+		expect(result.stderr.trim()).toBe("Use --base or --files-json, not both.");
+		await expect(readFile(outputFile, "utf8")).rejects.toMatchObject({ code: "ENOENT" });
+	});
 });
 
 describe("selective sharding, SMOKE_ROUTES, and OPENUI_COMPONENTS filtering", () => {

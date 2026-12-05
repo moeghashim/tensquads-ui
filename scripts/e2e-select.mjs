@@ -1403,15 +1403,19 @@ function parseArgs(argv) {
 	let baseSha = null;
 	let eventName = null;
 	let githubOutput = null;
+	let hasBase = false;
+	let hasFilesJson = false;
 	const files = [];
 
 	for (let i = 0; i < argv.length; i += 1) {
 		const arg = argv[i];
 		if (arg === "--base") {
+			hasBase = true;
 			baseSha = argv[++i];
 		} else if (arg === "--event") {
 			eventName = argv[++i];
 		} else if (arg === "--files-json") {
+			hasFilesJson = true;
 			const parsed = JSON.parse(argv[++i]);
 			if (!Array.isArray(parsed)) throw new Error("--files-json must be a JSON array.");
 			files.push(...parsed);
@@ -1420,6 +1424,10 @@ function parseArgs(argv) {
 		} else {
 			throw new Error(`Unknown argument: ${arg}`);
 		}
+	}
+
+	if (hasBase && hasFilesJson) {
+		throw new Error("Use --base or --files-json, not both.");
 	}
 
 	return { baseSha, eventName, githubOutput, files };
