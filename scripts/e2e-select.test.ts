@@ -5,7 +5,12 @@ import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
 	filterOpenUIComponents,
+	filterRoutes,
 	filterSmokeSlice,
+	isAnyRouteSelected,
+	isRoutePrefixSelected,
+	isRouteSelected,
+	parseE2ERoutesEnv,
 	parseOpenUIComponentsEnv,
 	parseSmokeRoutesEnv,
 } from "../e2e/helpers/e2e-filters";
@@ -29,6 +34,7 @@ type SelectPlan = {
 	mode: "full" | "selected" | "none";
 	specs: string[];
 	smokeRoutes: string[];
+	crawlRoutes: string[];
 	openuiComponents: string[];
 	shards: number[];
 	shardCount: number;
@@ -536,5 +542,114 @@ describe("selective sharding, SMOKE_ROUTES, and OPENUI_COMPONENTS filtering", ()
 		expect(
 			filterOpenUIComponents(registered, JSON.stringify(["Timeline", "DoesNotExist"])).map((c) => c.name),
 		).toEqual(["Timeline"]);
+	});
+});
+
+describe("crawlRoutes planning and E2E_ROUTES filtering", () => {
+	it("sets crawlRoutes to the sorted affected routes for Timeline.tsx", () => {
+		const plan = selectForFiles(["packages/ui/src/react/Timeline/Timeline.tsx"]);
+
+		expect(plan.mode).toBe("selected");
+		expect(plan.crawlRoutes).toEqual(["/", "/components", "/components/Timeline", ...templateRoutes]);
+	});
+
+	it.each([
+		"e2e/agent-docs.spec.ts",
+		"e2e/component-docs.spec.ts",
+		"e2e/page-width.spec.ts",
+		"e2e/preview.spec.ts",
+		"e2e/templates.spec.ts",
+	])("leaves crawlRoutes empty when crawl spec %s changes alongside Timeline.tsx", (crawlSpec) => {
+		const plan = selectForFiles([crawlSpec, "packages/ui/src/react/Timeline/Timeline.tsx"]);
+
+		expect(plan.mode).toBe("selected");
+		expect(plan.specs).toContain(crawlSpec);
+		expect(plan.crawlRoutes).toEqual([]);
+	});
+
+	it("returns empty crawlRoutes in full and none modes", () => {
+		const fullPlan = selectForFiles(["packages/ui/src/react/Button/Button.tsx"]);
+		expect(fullPlan.mode).toBe("full");
+		expect(fullPlan.crawlRoutes).toEqual([]);
+
+		const pushPlan = selectForFiles(["packages/ui/src/react/Timeline/Timeline.tsx"], { eventName: "push" });
+		expect(pushPlan.mode).toBe("full");
+		expect(pushPlan.crawlRoutes).toEqual([]);
+
+		const nonePlan = selectForFiles(["README.md"]);
+		expect(nonePlan.mode).toBe("none");
+		expect(nonePlan.crawlRoutes).toEqual([]);
+	});
+
+	it("writes crawl_routes after reasons in --github-output", async () => {
+		const dir = await createTempDir("e2e-select-crawl-gh-");
+		const outputFile = join(dir, "github-output.txt");
+		const result = runSelectCli([
+			"--event",
+			"pull_request",
+			"--files-json",
+			JSON.stringify(["packages/ui/src/react/Timeline/Timeline.openui.ts"]),
+			"--github-output",
+			outputFile,
+		]);
+		expect(result.status, result.stderr).toBe(0);
+		expect(result.plan?.crawlRoutes).toEqual(["/components/Timeline"]);
+
+		const text = await readFile(outputFile, "utf8");
+		const lines = text.trim().split("\n");
+		const reasonsIndex = lines.findIndex((line) => line.startsWith("reasons="));
+		expect(reasonsIndex).toBeGreaterThanOrEqual(0);
+		expect(lines[reasonsIndex + 1]).toBe('crawl_routes=["/components/Timeline"]');
+	});
+
+	it("parses E2E_ROUTES for unset, empty, valid, invalid JSON, and non-string arrays", () => {
+		expect(parseE2ERoutesEnv(undefined)).toBeNull();
+		expect(parseE2ERoutesEnv("")).toBeNull();
+		expect(parseE2ERoutesEnv("   ")).toBeNull();
+		expect(parseE2ERoutesEnv("[]")).toEqual(new Set());
+		expect(parseE2ERoutesEnv('["/","/components/Timeline"]')).toEqual(new Set(["/", "/components/Timeline"]));
+
+		expect(() => parseE2ERoutesEnv("{bad-json")).toThrow(/E2E_ROUTES must be a valid JSON array of route strings/);
+		expect(() => parseE2ERoutesEnv('{"route":"/"}')).toThrow("E2E_ROUTES must be a JSON array of route strings.");
+		expect(() => parseE2ERoutesEnv('"/components/Timeline"')).toThrow(
+			"E2E_ROUTES must be a JSON array of route strings.",
+		);
+		expect(() => parseE2ERoutesEnv("[123]")).toThrow("E2E_ROUTES must be a JSON array of route strings.");
+		expect(() => parseE2ERoutesEnv('["/", null]')).toThrow("E2E_ROUTES must be a JSON array of route strings.");
+	});
+
+	it("checks exact routes, multi-route groups, prefixes, and filters arrays in order", () => {
+		// Unset and blank env select everything.
+		for (const raw of [undefined, "", "   "]) {
+			expect(isRouteSelected("/components/Timeline", raw)).toBe(true);
+			expect(isAnyRouteSelected(["/", "/components"], raw)).toBe(true);
+			expect(isRoutePrefixSelected("/templates", raw)).toBe(true);
+			expect(filterRoutes(["/index.md", "/components/Timeline.md"], (p) => p, raw)).toEqual([
+				"/index.md",
+				"/components/Timeline.md",
+			]);
+		}
+
+		// Empty JSON array selects nothing.
+		expect(isRouteSelected("/components/Timeline", "[]")).toBe(false);
+		expect(isAnyRouteSelected(["/", "/components"], "[]")).toBe(false);
+		expect(isRoutePrefixSelected("/templates", "[]")).toBe(false);
+		expect(filterRoutes(["/", "/components"], (p) => p, "[]")).toEqual([]);
+
+		const raw = JSON.stringify(["/components/Timeline", "/templates/team-board"]);
+		expect(isRouteSelected("/components/Timeline", raw)).toBe(true);
+		expect(isRouteSelected("/components/Button", raw)).toBe(false);
+		expect(isAnyRouteSelected(["/", "/components/Timeline"], raw)).toBe(true);
+		expect(isAnyRouteSelected(["/", "/components"], raw)).toBe(false);
+		expect(isRoutePrefixSelected("/templates", raw)).toBe(true);
+		expect(isRoutePrefixSelected("/foundations", raw)).toBe(false);
+		expect(isRoutePrefixSelected("/template", raw)).toBe(false);
+		expect(
+			filterRoutes(
+				["/index.md", "/templates/team-board.md", "/components/Button.md", "/components/Timeline.md"],
+				(p) => (p === "/index.md" ? "/" : p.slice(0, -3)),
+				raw,
+			),
+		).toEqual(["/templates/team-board.md", "/components/Timeline.md"]);
 	});
 });

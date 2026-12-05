@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { getRegisteredComponents } from "../packages/ui/src/openui";
+import { isRouteSelected } from "./helpers/e2e-filters";
 import { openPreview } from "./helpers/preview";
 
 const registryOrder = [
@@ -32,7 +33,9 @@ test("component index lists every documented component", async ({ page }) => {
 
 for (const name of registryOrder) {
 	test(`${name} docs load with fixtures and navigation`, async ({ page }) => {
-		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/components/${name}`);
+		const route = `/components/${name}`;
+		test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
 		await expect(page.locator(".component-doc-page__header h1")).toHaveText(name);
 		const docs = page.locator(".markdown-document");
 		await expect(docs.getByRole("heading", { name: "Description" })).toBeVisible();

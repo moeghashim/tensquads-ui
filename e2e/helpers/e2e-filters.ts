@@ -54,3 +54,42 @@ export function filterOpenUIComponents<T extends { readonly name: string }>(
 	if (selected === null) return components;
 	return components.filter((component) => selected.has(component.name));
 }
+
+export function parseE2ERoutesEnv(raw: string | undefined): ReadonlySet<string> | null {
+	return parseStringArrayEnv("E2E_ROUTES", "route strings", raw);
+}
+
+export function isRouteSelected(route: string, raw: string | undefined = process.env.E2E_ROUTES): boolean {
+	const selected = parseE2ERoutesEnv(raw);
+	if (selected === null) return true;
+	return selected.has(route);
+}
+
+export function isAnyRouteSelected(
+	routes: readonly string[],
+	raw: string | undefined = process.env.E2E_ROUTES,
+): boolean {
+	const selected = parseE2ERoutesEnv(raw);
+	if (selected === null) return true;
+	return routes.some((route) => selected.has(route));
+}
+
+export function isRoutePrefixSelected(prefix: string, raw: string | undefined = process.env.E2E_ROUTES): boolean {
+	const selected = parseE2ERoutesEnv(raw);
+	if (selected === null) return true;
+	const slashPrefix = prefix.endsWith("/") ? prefix : `${prefix}/`;
+	for (const route of selected) {
+		if (route === prefix || route.startsWith(slashPrefix)) return true;
+	}
+	return false;
+}
+
+export function filterRoutes<T>(
+	items: readonly T[],
+	getRoute: (item: T) => string,
+	raw: string | undefined = process.env.E2E_ROUTES,
+): readonly T[] {
+	const selected = parseE2ERoutesEnv(raw);
+	if (selected === null) return items;
+	return items.filter((item) => selected.has(getRoute(item)));
+}
