@@ -146,6 +146,7 @@ jobs:
       shards: ${{ steps.plan.outputs.shards }}
       shard_count: ${{ steps.plan.outputs.shard_count }}
       reasons: ${{ steps.plan.outputs.reasons }}
+      crawl_routes: ${{ steps.plan.outputs.crawl_routes }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         if: github.event_name == 'pull_request'
@@ -170,6 +171,7 @@ jobs:
               echo "shards=[1,2,3,4]"
               echo "shard_count=4"
               echo "reasons=[\"Event is $EVENT_NAME; running full suite.\"]"
+              echo "crawl_routes=[]"
             } >> "$GITHUB_OUTPUT"
             echo "Event is $EVENT_NAME; running full E2E suite across 4 shards."
           fi
@@ -245,6 +247,7 @@ jobs:
           PREVIEW_PREBUILT: "1"
           PLAN_MODE: ${{ needs.e2e-plan.outputs.mode }}
           PLAN_SMOKE_ROUTES: ${{ needs.e2e-plan.outputs.smoke_routes }}
+          PLAN_CRAWL_ROUTES: ${{ needs.e2e-plan.outputs.crawl_routes }}
           PLAN_OPENUI_COMPONENTS: ${{ needs.e2e-plan.outputs.openui_components }}
           SHARD_FILES: ${{ steps.shard-files.outputs.files }}
         run: |
@@ -255,6 +258,9 @@ jobs:
           fi
           if [ "$PLAN_MODE" = "selected" ] && [ -n "$PLAN_SMOKE_ROUTES" ] && [ "$PLAN_SMOKE_ROUTES" != "[]" ]; then
             export SMOKE_ROUTES="$PLAN_SMOKE_ROUTES"
+          fi
+          if [ "$PLAN_MODE" = "selected" ] && [ -n "$PLAN_CRAWL_ROUTES" ] && [ "$PLAN_CRAWL_ROUTES" != "[]" ]; then
+            export E2E_ROUTES="$PLAN_CRAWL_ROUTES"
           fi
           if [ "$PLAN_MODE" = "selected" ] && [ -n "$PLAN_OPENUI_COMPONENTS" ] && [ "$PLAN_OPENUI_COMPONENTS" != "[]" ]; then
             export OPENUI_COMPONENTS="$PLAN_OPENUI_COMPONENTS"

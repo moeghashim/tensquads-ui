@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { catalogGroups } from "../apps/preview/src/catalog-groups";
+import { filterRoutes } from "./helpers/e2e-filters";
 
 const markdownType = "text/markdown; charset=utf-8";
 const textType = "text/plain; charset=utf-8";
@@ -51,8 +52,9 @@ test("the agent index covers every page and the full document follows index orde
 	expect(fullResponse.ok()).toBe(true);
 	expect(fullResponse.headers()["content-type"]).toBe(textType);
 	const full = await fullResponse.text();
+	const selectedPaths = filterRoutes(paths, (path) => (path === "/index.md" ? "/" : path.slice(0, -3)));
 	let offset = 0;
-	for (const path of paths) {
+	for (const path of selectedPaths) {
 		const response = await request.get(path);
 		expect(response.ok(), path).toBe(true);
 		expect(response.headers()["content-type"], path).toBe(markdownType);

@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { catalogGroups, reactOnlyComponents } from "../apps/preview/src/catalog";
 import pkg from "../package.json" with { type: "json" };
+import { isAnyRouteSelected, isRouteSelected } from "./helpers/e2e-filters";
 import { openPreview, type PreviewState, waitForAnimationsToSettle } from "./helpers/preview";
 
 const groupIds = Object.keys(catalogGroups) as (keyof typeof catalogGroups)[];
@@ -19,6 +20,7 @@ const arDark: PreviewState = { locale: "ar", direction: "rtl", theme: "dark" };
 
 for (const failure of ["denied", "unavailable"] as const) {
 	test(`install copy handles ${failure} clipboard in en light`, async ({ page }) => {
+		test.skip(!isRouteSelected("/"), "Route / not in E2E_ROUTES");
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(error.message));
 		await openPreview(page, enLight);
@@ -63,6 +65,7 @@ for (const failure of ["denied", "unavailable"] as const) {
 }
 
 test("home renders hero, wall, stats, browse tabs, and stream demo", async ({ page }) => {
+	test.skip(!isRouteSelected("/"), "Route / not in E2E_ROUTES");
 	await openPreview(page, enLight);
 	await expect(page.getByRole("main")).toBeVisible();
 	await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -94,6 +97,7 @@ test("home renders hero, wall, stats, browse tabs, and stream demo", async ({ pa
 });
 
 test("locale and theme controls update the URL state", async ({ page }) => {
+	test.skip(!isRouteSelected("/"), "Route / not in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" });
 	await page.getByRole("button", { name: "العربية", exact: true }).click();
 	await expect(page.locator("html")).toHaveAttribute("lang", "ar");
@@ -106,6 +110,7 @@ test("locale and theme controls update the URL state", async ({ page }) => {
 });
 
 test("stream demo replays localized OpenUI fixtures", async ({ page }) => {
+	test.skip(!isRouteSelected("/"), "Route / not in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" });
 	await expect(page.getByRole("button", { name: "Approve plan" })).toBeVisible({ timeout: 5000 });
 	await expect(page.getByRole("textbox", { name: "Store name" })).toBeVisible();
@@ -118,6 +123,7 @@ test("stream demo replays localized OpenUI fixtures", async ({ page }) => {
 });
 
 test("stream demo replay resets edited controls", async ({ page }) => {
+	test.skip(!isRouteSelected("/"), "Route / not in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" });
 	const pane = page.locator(".stream-screen");
 	const field = pane.getByRole("textbox", { name: "Store name" });
@@ -139,6 +145,7 @@ test("stream demo replay resets edited controls", async ({ page }) => {
 });
 
 test("demo copy follows its own locale in both directions", async ({ page }) => {
+	test.skip(!isRouteSelected("/"), "Route / not in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" });
 	const pane = page.locator(".stream-screen");
 	const controls = page.locator(".stream-demo__controls");
@@ -160,6 +167,7 @@ test("demo copy follows its own locale in both directions", async ({ page }) => 
 });
 
 test("homepage stream demo keeps its size while streaming", async ({ page }) => {
+	test.skip(!isRouteSelected("/"), "Route / not in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" });
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.getByRole("button", { name: "Replay" }).click();
@@ -171,6 +179,7 @@ test("homepage stream demo keeps its size while streaming", async ({ page }) => 
 });
 
 test("homepage aligns the install bar and stream panes and switches browse groups", async ({ page }) => {
+	test.skip(!isRouteSelected("/"), "Route / not in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" });
 	await page.setViewportSize({ width: 1440, height: 900 });
 	const numbers = page.locator(".stream-code__number");
@@ -198,6 +207,7 @@ test("homepage aligns the install bar and stream panes and switches browse group
 });
 
 test("stream code syntax tokens meet color-contrast on every current line in light and dark", async ({ page }) => {
+	test.skip(!isRouteSelected("/"), "Route / not in E2E_ROUTES");
 	const streamStates: readonly PreviewState[] = [
 		enLight,
 		enDark,
@@ -224,6 +234,7 @@ test("stream code syntax tokens meet color-contrast on every current line in lig
 });
 
 test("home browse group CTA selects that group in the catalog", async ({ page }) => {
+	test.skip(!isAnyRouteSelected(["/", "/components"]), "Routes /, /components not in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" });
 	const ctas = page.locator(".home-browse__ctas a");
 	await ctas.nth(0).click();
@@ -246,6 +257,10 @@ test("home browse group CTA selects that group in the catalog", async ({ page })
 });
 
 test("catalog filters and links without interactive specimens", async ({ page }) => {
+	test.skip(
+		!isAnyRouteSelected(["/components", "/components/BarChart"]),
+		"Routes /components, /components/BarChart not in E2E_ROUTES",
+	);
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components");
 	const filter = page.getByRole("searchbox", { name: "Filter components" });
 	const cards = page.locator(".component-card");
@@ -273,6 +288,7 @@ test("catalog filters and links without interactive specimens", async ({ page })
 });
 
 test("catalog group tabs switch groups by click and keyboard in en", async ({ page }) => {
+	test.skip(!isRouteSelected("/components"), "Route /components not in E2E_ROUTES");
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
 	await page.setViewportSize({ width: 1440, height: 900 });
@@ -327,6 +343,10 @@ test("all foundation details preserve query state and show their source data", a
 		logo: ".foundation-assets__image img",
 		mascots: ".foundation-mascot",
 	};
+	test.skip(
+		!isAnyRouteSelected(["/foundations", ...Object.keys(fixtures).map((path) => `/foundations/${path}`)]),
+		"No /foundations routes in E2E_ROUTES",
+	);
 	for (const [path, specimen] of Object.entries(fixtures)) {
 		await openPreview(page, state, "/foundations");
 		const link = page.locator(`.foundation-grid a[href*="/foundations/${path}"]`);
@@ -339,6 +359,7 @@ test("all foundation details preserve query state and show their source data", a
 });
 
 test("catalog stages fit the full specimen at mobile and desktop widths", async ({ page }) => {
+	test.skip(!isRouteSelected("/components"), "Route /components not in E2E_ROUTES");
 	for (const width of [390, 1440]) {
 		await page.setViewportSize({ width, height: 900 });
 		await openPreview(page, enLight, "/components");
@@ -380,6 +401,7 @@ test("catalog stages fit the full specimen at mobile and desktop widths", async 
 test("catalog specimen scale is deterministic across locale and theme and previews show dialog, tooltip, and clean copy", async ({
 	page,
 }) => {
+	test.skip(!isRouteSelected("/components"), "Route /components not in E2E_ROUTES");
 	await page.setViewportSize({ width: 1440, height: 900 });
 	const scalesByState: Record<string, Record<string, number>> = {};
 
@@ -449,6 +471,7 @@ test("catalog specimen scale is deterministic across locale and theme and previe
 });
 
 test("catalog group arrow navigation mirrors in RTL", async ({ page }) => {
+	test.skip(!isRouteSelected("/components"), "Route /components not in E2E_ROUTES");
 	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/components");
 	const tabs = page.getByRole("tablist", { name: "الفئات" }).getByRole("tab");
 	await tabs.nth(0).focus();

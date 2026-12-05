@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+import { filterRoutes, isRoutePrefixSelected, isRouteSelected } from "./helpers/e2e-filters";
 import { expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
 
 const templates = [
@@ -90,6 +91,7 @@ const templateDocs = {
 } as const;
 
 test("templates index renders featured card, 3x2 grid and group tabs", async ({ page }) => {
+	test.skip(!isRoutePrefixSelected("/templates"), "No /templates route in E2E_ROUTES");
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates");
 	const main = page.getByRole("main");
@@ -140,6 +142,7 @@ test("templates index renders featured card, 3x2 grid and group tabs", async ({ 
 });
 
 test("templates index group tabs filter cards, derive counts and sync with the URL", async ({ page }) => {
+	test.skip(!isRoutePrefixSelected("/templates"), "No /templates route in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates");
 	const tablist = page.getByRole("tablist", { name: "Template groups" });
 	const allTab = tablist.getByRole("tab", { name: /All/ });
@@ -181,7 +184,9 @@ test("templates index group tabs filter cards, derive counts and sync with the U
 
 for (const [name, file, english] of templates) {
 	test(`${name} renders preview, components used, and source link`, async ({ page }) => {
-		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/templates/${name}`);
+		const route = `/templates/${name}`;
+		test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
 		await expect(page.locator(".doc-head h1")).toHaveText(templateDocs[name].en);
 		const stage = page.locator(".stage-bar");
 		await stage.getByRole("radio", { name: "Components used", exact: true }).click();
@@ -195,8 +200,10 @@ for (const [name, file, english] of templates) {
 	});
 
 	test(`${name} copies both source files and has a Markdown twin`, async ({ page, context, request }) => {
+		const route = `/templates/${name}`;
+		test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
 		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/templates/${name}`);
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
 		const base = new URL(`../templates/${name}/`, import.meta.url);
 		for (const [button, filename] of [
 			["Copy source", file],
@@ -225,6 +232,7 @@ test("template page provides breadcrumb, stage tabs, copy actions and On this pa
 	page,
 	context,
 }) => {
+	test.skip(!isRoutePrefixSelected("/templates"), "No /templates route in E2E_ROUTES");
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/team-board");
@@ -260,8 +268,13 @@ test("template page provides breadcrumb, stage tabs, copy actions and On this pa
 });
 
 test("phone selector isolates template behavior", async ({ page }) => {
+	const phoneTemplates = filterRoutes(
+		["team-board", "list-detail", "app-shell"] as const,
+		(name) => `/templates/${name}`,
+	);
+	test.skip(phoneTemplates.length === 0, "No phone-selector template routes in E2E_ROUTES");
 	await page.setViewportSize({ width: 1440, height: 900 });
-	for (const name of ["team-board", "list-detail", "app-shell"] as const) {
+	for (const name of phoneTemplates) {
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/templates/${name}`);
 		await page.locator(".stage-bar").getByRole("radio", { name: "390px", exact: true }).click();
 		const preview = page.frameLocator(".stage-frame");
@@ -289,6 +302,7 @@ test("phone selector isolates template behavior", async ({ page }) => {
 });
 
 test("template skip link retains focus across tabs", async ({ page }) => {
+	test.skip(!isRoutePrefixSelected("/templates"), "No /templates route in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/app-shell");
 	for (const label of ["Preview", "Code", "Components used"]) {
 		await page.locator(".stage-tabs").getByRole("radio", { name: label, exact: true }).click();
@@ -301,7 +315,9 @@ test("template skip link retains focus across tabs", async ({ page }) => {
 
 for (const name of ["app-shell", "dashboard", "list", "settings"] as const) {
 	test(`${name} launcher navigates the top page`, async ({ page }) => {
-		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/templates/${name}`);
+		const route = `/templates/${name}`;
+		test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
 		await page.frameLocator(".stage-frame").getByRole("link", { name: "Ask Petra" }).click();
 		await expect(page).toHaveURL(/\/templates\/chat\?/);
 		await expect(page.locator(".doc-head h1")).toHaveText("Chat");
@@ -311,6 +327,7 @@ for (const name of ["app-shell", "dashboard", "list", "settings"] as const) {
 }
 
 test("template theme control follows the system and stage override", async ({ page }) => {
+	test.skip(!isRoutePrefixSelected("/templates"), "No /templates route in E2E_ROUTES");
 	await page.emulateMedia({ colorScheme: "light" });
 	await page.goto("/templates/dashboard");
 	const controls = page.locator(".stage-bar");
@@ -329,6 +346,7 @@ for (const [locale, direction] of [
 	["ar", "ltr"],
 ] as const) {
 	test(`template preview frame keeps explicit dir=${direction} for locale=${locale}`, async ({ page }) => {
+		test.skip(!isRoutePrefixSelected("/templates"), "No /templates route in E2E_ROUTES");
 		await openPreview(page, { locale, direction, theme: "light" }, "/templates/dashboard");
 		const preview = page.frameLocator(".stage-frame");
 		await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
@@ -338,6 +356,7 @@ for (const [locale, direction] of [
 }
 
 test("templates are discoverable from the site navigation and the agent index", async ({ page, request }) => {
+	test.skip(!isRoutePrefixSelected("/templates"), "No /templates route in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components");
 	await page.getByRole("navigation").getByRole("link", { name: "Templates", exact: true }).click();
 	const index = page.getByRole("main");
@@ -361,6 +380,7 @@ test("templates are discoverable from the site navigation and the agent index", 
 });
 
 test("list search and status filters can be cleared from the empty state", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/list"), "Route /templates/list not in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/list");
 	const table = page.frameLocator(".stage-frame").getByRole("table", { name: "Companies" });
 	await expect(table.getByText("Coast Supply")).toBeVisible();
@@ -375,6 +395,7 @@ test("list search and status filters can be cleared from the empty state", async
 });
 
 test("orders clear combined filters with one pointer click", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/list-detail"), "Route /templates/list-detail not in E2E_ROUTES");
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/list-detail");
 	const search = page.frameLocator(".stage-frame").getByRole("searchbox", { name: "Search orders" });
@@ -395,6 +416,7 @@ test("orders clear combined filters with one pointer click", async ({ page }) =>
 });
 
 test("settings save the chosen approval mode and switch state", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/settings"), "Route /templates/settings not in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/settings");
 	const preview = page.frameLocator(".stage-frame");
 	const form = preview.getByRole("form", { name: "New rule" });
@@ -409,6 +431,7 @@ test("settings save the chosen approval mode and switch state", async ({ page })
 });
 
 test("chat submits an inline form and locks it until replay", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/chat"), "Route /templates/chat not in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/chat");
 	const preview = page.frameLocator(".stage-frame");
 	const instructions = preview.getByRole("textbox", { name: "Instructions for Kyoto" });
@@ -423,6 +446,7 @@ test("chat submits an inline form and locks it until replay", async ({ page }) =
 });
 
 test("the app shell supplies its text styles without the preview baseline", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/app-shell"), "Route /templates/app-shell not in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/app-shell");
 	await page
 		.frameLocator(".stage-frame")
@@ -446,6 +470,7 @@ test("the app shell supplies its text styles without the preview baseline", asyn
 });
 
 test("orders select with the keyboard, move between rows and restore focus", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/list-detail"), "Route /templates/list-detail not in E2E_ROUTES");
 	await page.setViewportSize({ width: 1024, height: 900 });
 	await page.goto("/templates/list-detail?locale=en&theme=light&frame=true");
 	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
@@ -481,6 +506,7 @@ test("orders select with the keyboard, move between rows and restore focus", asy
 });
 
 test("orders open a bottom sheet on mobile", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/list-detail"), "Route /templates/list-detail not in E2E_ROUTES");
 	await page.setViewportSize({ width: 390, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/list-detail");
 	const row = page
@@ -502,6 +528,7 @@ test("orders open a bottom sheet on mobile", async ({ page }) => {
 });
 
 test("team board supports keyboard @mentions, run actions with toast, and RunWaterfall steps", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/team-board"), "Route /templates/team-board not in E2E_ROUTES");
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto("/templates/team-board?locale=en&theme=light&frame=true");
 	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
@@ -546,6 +573,7 @@ test("team board supports keyboard @mentions, run actions with toast, and RunWat
 });
 
 test("team board opens run timeline bottom sheet on phones", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/team-board"), "Route /templates/team-board not in E2E_ROUTES");
 	await page.setViewportSize({ width: 390, height: 844 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/team-board");
 	await page
@@ -569,6 +597,7 @@ test("team board opens run timeline bottom sheet on phones", async ({ page }) =>
 
 for (const entry of ["typed", "button"] as const) {
 	test(`team board continues typing after a en ${entry} mention`, async ({ page }) => {
+		test.skip(!isRouteSelected("/templates/team-board"), "Route /templates/team-board not in E2E_ROUTES");
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/team-board");
 		const composer = page
 			.frameLocator(".stage-frame")

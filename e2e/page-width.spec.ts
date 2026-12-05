@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { filterRoutes } from "./helpers/e2e-filters";
 import { expectSharedInlineEdges, type InlineEdges, inlineEdges, openPreview } from "./helpers/preview";
 
 const widths = [1440, 1024, 390] as const;
@@ -18,6 +19,8 @@ for (const [group, matches] of [
 			return path === "/index.md" ? "/" : path.slice(0, -3);
 		}).filter(matches);
 		expect(paths.length).toBeGreaterThan(0);
+		const selectedPaths = filterRoutes(paths, (path) => path);
+		test.skip(selectedPaths.length === 0, `No ${group} routes in E2E_ROUTES`);
 
 		const height = 900;
 		const expected = new Map<number, InlineEdges>();
@@ -36,7 +39,7 @@ for (const [group, matches] of [
 				.toBe(true);
 		}
 
-		for (const path of paths) {
+		for (const path of selectedPaths) {
 			await openPreview(page, state, path);
 			for (const width of widths) {
 				await page.setViewportSize({ width, height });

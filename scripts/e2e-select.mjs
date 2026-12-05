@@ -8,6 +8,13 @@ const DEFAULT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SMOKE_SLICE_RE = /^e2e\/locale-theme-smoke-\d+\.spec\.ts$/;
 const SMOKE_RUNNER_SPEC = "e2e/locale-theme-smoke-1.spec.ts";
 const OPENUI_FIXTURES_SPEC = "e2e/openui/fixtures.spec.ts";
+const CRAWL_SPECS = new Set([
+	"e2e/agent-docs.spec.ts",
+	"e2e/component-docs.spec.ts",
+	"e2e/page-width.spec.ts",
+	"e2e/preview.spec.ts",
+	"e2e/templates.spec.ts",
+]);
 const COMPONENTS_ROUTE_FILE = "apps/preview/src/routes/components.$name.tsx";
 const TEMPLATES_ROUTE_FILE = "apps/preview/src/routes/templates.$name.tsx";
 const CATALOG_PREVIEW_FILE = "apps/preview/src/components/catalog-preview.tsx";
@@ -912,6 +919,7 @@ function fullResult(allSpecs, reasons, totalSeconds, round2) {
 		mode: "full",
 		specs: allSpecs,
 		smokeRoutes: [],
+		crawlRoutes: [],
 		openuiComponents: [],
 		shards: [1, 2, 3, 4],
 		shardCount: MAX_SHARDS,
@@ -926,6 +934,7 @@ function noneResult(reasons, totalSeconds, round2) {
 		mode: "none",
 		specs: [],
 		smokeRoutes: [],
+		crawlRoutes: [],
 		openuiComponents: [],
 		shards: [],
 		shardCount: 0,
@@ -1336,11 +1345,13 @@ export function selectE2E({
 		}
 	}
 
-	// Step 4: Determine affected smoke routes.
+	// Step 4: Determine affected smoke routes and crawl routes.
 	const smokeRoutes = [...affectedRoutes].filter((r) => allSmokeRoutes.has(r)).sort(compareStrings);
 	if (smokeRoutes.length > 0 && allSpecs.includes(SMOKE_RUNNER_SPEC)) {
 		selectedSpecs.add(SMOKE_RUNNER_SPEC);
 	}
+	const crawlSpecChanged = relevantFiles.some((file) => CRAWL_SPECS.has(file));
+	const crawlRoutes = crawlSpecChanged ? [] : [...affectedRoutes].sort(compareStrings);
 
 	// Step 5: Safety check — if nothing was selected for relevant files, fall back to full.
 	if (selectedSpecs.size === 0) {
@@ -1390,6 +1401,7 @@ export function selectE2E({
 		mode: "selected",
 		specs: sortedSpecs,
 		smokeRoutes,
+		crawlRoutes,
 		openuiComponents: sortedOpenUIComponents,
 		shards,
 		shardCount,
@@ -1455,6 +1467,7 @@ function main() {
 			`shards=${JSON.stringify(plan.shards)}`,
 			`shard_count=${plan.shardCount}`,
 			`reasons=${JSON.stringify(plan.reasons)}`,
+			`crawl_routes=${JSON.stringify(plan.crawlRoutes)}`,
 		];
 		appendFileSync(githubOutput, `${lines.join("\n")}\n`, "utf8");
 	}
