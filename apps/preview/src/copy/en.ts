@@ -69,6 +69,8 @@ const en = {
 		brand: "Design system",
 		primaryNav: "Primary navigation",
 		skip: "Skip to content",
+		menu: "Menu",
+		close: "Close",
 		resources: "Project resources",
 		title: "The tensquads\ndesign system",
 		lead: "Design foundations and React components for tensquads and بنّاء. Build consistent interfaces for people and agents.",
