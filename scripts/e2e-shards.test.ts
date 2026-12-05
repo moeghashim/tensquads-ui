@@ -11,24 +11,9 @@ const playwrightMock = vi.hoisted(() => {
 		activeTitles?.push(title);
 	};
 
-	const describeFn = Object.assign(
-		(_title: string, fn: () => void) => {
-			fn();
-		},
-		{
-			parallel: (_title: string, fn: () => void) => {
-				fn();
-			},
-			serial: (_title: string, fn: () => void) => {
-				fn();
-			},
-			configure: () => {},
-			skip: () => {},
-			only: (_title: string, fn: () => void) => {
-				fn();
-			},
-		},
-	);
+	const describeFn = (_title: string, fn: () => void) => {
+		fn();
+	};
 
 	const test = Object.assign(
 		(title: string, _fn: unknown) => {
@@ -37,15 +22,6 @@ const playwrightMock = vi.hoisted(() => {
 		{
 			describe: describeFn,
 			beforeAll: () => {},
-			afterAll: () => {},
-			beforeEach: () => {},
-			afterEach: () => {},
-			setTimeout: () => {},
-			skip: () => {},
-			only: (title: string, _fn: unknown) => {
-				recordTest(title);
-			},
-			use: () => {},
 		},
 	);
 
