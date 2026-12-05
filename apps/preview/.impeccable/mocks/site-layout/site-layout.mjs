@@ -931,7 +931,7 @@ ${fullBleedFooter({ locale })}
 			var avail = host.clientWidth;
 			if (!avail || !target) return;
 			var scale = Math.min(1, avail / natW);
-			target.style.inlineSize = (avail >= natW ? avail : natW) + "px";
+			target.style.inlineSize = natW + "px";
 			target.style.transform = scale < 1 ? "scale(" + scale + ")" : "none";
 			var h = target.offsetHeight;
 			host.style.blockSize = Math.ceil(h * scale) + "px";
@@ -2999,8 +2999,6 @@ a.ts-button { text-decoration: none; }
 	.sl-expand-btn__label { display: none; }
 	.sl-header__inner { gap: var(--ts-space-2); }
 	.sl-doc-head h1 { font-size: var(--ts-heading-xl-font-size); line-height: var(--ts-heading-xl-line-height); }
-	.sl-stage__bar { flex-wrap: wrap; gap: var(--ts-space-2); }
-	.sl-stage__controls { flex: 1 1 100%; flex-wrap: wrap; }
 	.sl-stage__canvas { padding: var(--ts-space-3); }
 	.doc-comp-link { white-space: normal; overflow-wrap: anywhere; }
 	.doc-table th, .doc-table td { padding: var(--ts-space-2-5) var(--ts-space-3); font-size: var(--ts-text-xs-font-size); }
@@ -3363,9 +3361,10 @@ a.ts-button { text-decoration: none; }
 }
 .nb-edges {
 	position: absolute;
-	inset: 0;
-	inline-size: 100%;
-	block-size: 100%;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	inline-size: ${NB_STAGE_W}px;
+	block-size: ${NB_STAGE_H}px;
 	pointer-events: none;
 }
 .nb-edge { fill: none; stroke: var(--ts-edge); stroke-width: 1.6; }
