@@ -144,8 +144,9 @@ export async function expectNoHorizontalScroll(page: Page) {
 export async function waitForAnimationsToSettle(page: Page) {
 	await expect(page.locator('.stream-reveal[data-shown="false"]')).toHaveCount(0);
 	await Promise.all(
-		page.frames().map((frame) =>
-			frame.evaluate(async () => {
+		page.frames().map(async (frame) => {
+			await expect(frame.locator("[data-starting-style], [data-ending-style]")).toHaveCount(0);
+			await frame.evaluate(async () => {
 				const isFiniteRunningAnimation = (animation: Animation) => {
 					if (animation.playState !== "running" || animation.playbackRate === 0) return false;
 					const timing = animation.effect?.getTiming();
@@ -157,8 +158,8 @@ export async function waitForAnimationsToSettle(page: Page) {
 					if (pending.length === 0) return;
 					await Promise.allSettled(pending.map((animation) => animation.finished));
 				}
-			}),
-		),
+			});
+		}),
 	);
 }
 
