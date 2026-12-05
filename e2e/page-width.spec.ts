@@ -1,10 +1,17 @@
 import { expect, test } from "@playwright/test";
 import { filterRoutes, isRoutePrefixSelected } from "./helpers/e2e-filters";
-import { expectSharedInlineEdges, type InlineEdges, inlineEdges, openPreview } from "./helpers/preview";
+import { expectSharedInlineEdges, type InlineEdges, openPreview } from "./helpers/preview";
 
 const widths = [1440, 1024, 390] as const;
 
 const state = { locale: "en", direction: "ltr", theme: "light" } as const;
+
+function legacyDesignWrapEdges(width: number): InlineEdges {
+	const gutter = width <= 640 ? 16 : 24;
+	const inner = Math.min(1216, width - 2 * gutter);
+	const start = (width - inner) / 2;
+	return { start, end: start + inner };
+}
 
 for (const [group, matches] of [
 	["component docs", (path: string) => path.startsWith("/components/")],
@@ -23,21 +30,7 @@ for (const [group, matches] of [
 		test.skip(selectedPaths.length === 0, `No ${group} routes in E2E_ROUTES`);
 
 		const height = 900;
-		const expected = new Map<number, InlineEdges>();
-		await openPreview(page, state, "/components");
-		for (const width of widths) {
-			await page.setViewportSize({ width, height });
-			const catalog = page.getByRole("main");
-			await expect(catalog).toBeVisible();
-			await expect
-				.poll(async () => {
-					const edges = await inlineEdges(catalog);
-					if (edges.start === edges.end) return false;
-					expected.set(width, edges);
-					return true;
-				})
-				.toBe(true);
-		}
+		const expected = new Map<number, InlineEdges>(widths.map((width) => [width, legacyDesignWrapEdges(width)]));
 
 		for (const path of selectedPaths) {
 			await openPreview(page, state, path);

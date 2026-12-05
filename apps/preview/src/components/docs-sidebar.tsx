@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCloseDocsDrawer } from "./docs-drawer-context";
 
 export type DocsSidebarItem = {
@@ -36,6 +36,7 @@ export type DocsSidebarProps = {
 		onChange: (value: string) => void;
 		placeholder: string;
 		ariaLabel: string;
+		shortcut?: string;
 	};
 	groups?: readonly DocsSidebarGroup[];
 	flatItems?: readonly DocsSidebarItem[];
@@ -74,7 +75,9 @@ function ChevronDownIcon() {
 
 export function DocsSidebar({ allLink, filter, groups, flatItems, navLabel, onNavigate }: DocsSidebarProps) {
 	const closeDrawer = useCloseDocsDrawer();
+	const filterInputRef = useRef<HTMLInputElement | null>(null);
 	const activeGroupId = groups?.find((group) => group.active || group.items.some((item) => item.active))?.id;
+	const filterActive = Boolean(filter?.value.trim());
 
 	const [openGroups, setOpenGroups] = useState<Set<string>>(() => {
 		const initial = new Set<string>();
@@ -90,6 +93,33 @@ export function DocsSidebar({ allLink, filter, groups, flatItems, navLabel, onNa
 		if (!activeGroupId) return;
 		setOpenGroups((prev) => (prev.has(activeGroupId) ? prev : new Set([...prev, activeGroupId])));
 	}, [activeGroupId]);
+
+	const shortcutKey = filter?.shortcut;
+	useEffect(() => {
+		if (!shortcutKey) return;
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+			if (event.key !== shortcutKey) return;
+			const target = event.target as HTMLElement | null;
+			if (
+				target &&
+				(target.tagName === "INPUT" ||
+					target.tagName === "TEXTAREA" ||
+					target.tagName === "SELECT" ||
+					target.isContentEditable)
+			) {
+				return;
+			}
+			const input = filterInputRef.current;
+			if (!input) return;
+			const rect = input.getBoundingClientRect();
+			if (rect.width === 0 || rect.height === 0) return;
+			event.preventDefault();
+			input.focus();
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [shortcutKey]);
 
 	const handleSelect = () => {
 		onNavigate?.();
@@ -111,12 +141,18 @@ export function DocsSidebar({ allLink, filter, groups, flatItems, navLabel, onNa
 				<div className="sl-sidebar-search">
 					<SearchIcon />
 					<input
+						ref={filterInputRef}
 						type="search"
 						value={filter.value}
 						onChange={(event) => filter.onChange(event.target.value)}
 						placeholder={filter.placeholder}
 						aria-label={filter.ariaLabel}
 					/>
+					{filter.shortcut && (
+						<kbd className="sl-sidebar-search__kbd" dir="ltr">
+							{filter.shortcut}
+						</kbd>
+					)}
 				</div>
 			)}
 			{allLink && (
@@ -134,7 +170,7 @@ export function DocsSidebar({ allLink, filter, groups, flatItems, navLabel, onNa
 			)}
 			<nav className="sl-sidebar__groups" aria-label={navLabel}>
 				{groups?.map((group) => {
-					const expanded = openGroups.has(group.id);
+					const expanded = (filterActive && group.items.length > 0) || openGroups.has(group.id);
 					return (
 						<div className={expanded ? "sl-sidebar__group is-open" : "sl-sidebar__group"} key={group.id}>
 							{group.to ? (
