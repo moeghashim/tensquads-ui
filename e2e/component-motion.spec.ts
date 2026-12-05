@@ -43,7 +43,7 @@ test.describe("existing components under reduced motion", () => {
 	test("press and icon swap controls avoid scale under reduced motion", async ({ page }) => {
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/Button");
 		await expectReducedTokens(page);
-		const button = page.locator(".ts-button.ts-motion-press").first();
+		const button = page.getByRole("main").locator(".ts-button.ts-motion-press").first();
 		await expect(button).toBeVisible();
 		expect(await button.evaluate((el) => getComputedStyle(el).transitionProperty)).not.toContain("scale");
 		const spinner = button.locator(".ts-button__spinner");

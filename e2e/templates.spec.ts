@@ -291,11 +291,12 @@ test("phone selector isolates template behavior", async ({ page }) => {
 			await preview.getByRole("radio", { name: /Live work/ }).click();
 			await expect(preview.getByRole("treegrid")).toBeVisible();
 		} else if (name === "list-detail") {
-			await preview
+			const order = preview
 				.getByRole("table", { name: "Orders" })
 				.getByRole("row")
-				.filter({ hasText: "#1044" })
-				.press("Enter");
+				.filter({ hasText: "#1044" });
+			await expect(order).toHaveAttribute("aria-selected", "false");
+			await order.press("Enter");
 			await expect(preview.getByRole("dialog", { name: "#1044" })).toBeVisible();
 		} else {
 			await preview.locator(".template-shell__sidebar button").first().click();
