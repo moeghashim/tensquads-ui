@@ -1,0 +1,71 @@
+[
+  {
+    "scenario": "Heading navigation presents page title, live examples, then nested example and reference headings",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Timeline"
+      },
+      {
+        "level": 2,
+        "text": "Live examples"
+      },
+      {
+        "level": 2,
+        "text": "Run timeline"
+      },
+      {
+        "level": 2,
+        "text": "Description"
+      },
+      {
+        "level": 2,
+        "text": "Props"
+      },
+      {
+        "level": 3,
+        "text": "OpenUI"
+      },
+      {
+        "level": 2,
+        "text": "OpenUI fixture"
+      }
+    ]
+  },
+  {
+    "scenario": "Real clipboard copy reports an accessible confirmation",
+    "clipboard": "Use Timeline from @tensquads/ui/react following packages/ui/src/react/Timeline/Timeline.md, keeping all --ts-* tokens and RTL support.",
+    "status": "Copied"
+  },
+  {
+    "scenario": "Theme toolbar stays local; example follows recorded site-theme decision in both directions",
+    "phone": false,
+    "expanded": false,
+    "finalURL": "http://127.0.0.1:5198/components/ThemeToggle?locale=en&dir=ltr&theme=light"
+  },
+  {
+    "scenario": "Theme toolbar stays local; example follows recorded site-theme decision in both directions",
+    "phone": false,
+    "expanded": true,
+    "finalURL": "http://127.0.0.1:5198/components/ThemeToggle?locale=en&dir=ltr&theme=light"
+  },
+  {
+    "scenario": "Theme toolbar stays local; example follows recorded site-theme decision in both directions",
+    "phone": true,
+    "expanded": false,
+    "finalURL": "http://127.0.0.1:5198/components/ThemeToggle?locale=en&dir=ltr&theme=light"
+  },
+  {
+    "scenario": "Theme toolbar stays local; example follows recorded site-theme decision in both directions",
+    "phone": true,
+    "expanded": true,
+    "finalURL": "http://127.0.0.1:5198/components/ThemeToggle?locale=en&dir=ltr&theme=light"
+  },
+  {
+    "scenario": "System theme follows OS changes without a forced stage theme attribute"
+  },
+  {
+    "scenario": "Inspector actions update their own live status despite page copy-status regions",
+    "status": "Evaluation started"
+  }
+]

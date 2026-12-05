@@ -1,0 +1,123 @@
+[WebServer] (node:47194) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 111 tests using 2 workers
+
+(node:47228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:47227) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -    2 e2e/component-docs.spec.ts:35:2 › Accordion docs load with fixtures and navigation
+  -    3 e2e/component-docs.spec.ts:35:2 › AlertBanner docs load with fixtures and navigation
+  -    4 e2e/component-docs.spec.ts:35:2 › AlertDialog docs load with fixtures and navigation
+  -    5 e2e/component-docs.spec.ts:35:2 › ApprovalCard docs load with fixtures and navigation
+  -    6 e2e/component-docs.spec.ts:35:2 › Autocomplete docs load with fixtures and navigation
+  -    7 e2e/component-docs.spec.ts:35:2 › Badge docs load with fixtures and navigation
+  -    8 e2e/component-docs.spec.ts:35:2 › BarChart docs load with fixtures and navigation
+  -    9 e2e/component-docs.spec.ts:35:2 › Bars docs load with fixtures and navigation
+  -   10 e2e/component-docs.spec.ts:35:2 › Breadcrumbs docs load with fixtures and navigation
+  -   11 e2e/component-docs.spec.ts:35:2 › Button docs load with fixtures and navigation
+  -   12 e2e/component-docs.spec.ts:35:2 › Card docs load with fixtures and navigation
+  -   13 e2e/component-docs.spec.ts:35:2 › BulkGeneration docs load with fixtures and navigation
+  -   14 e2e/component-docs.spec.ts:35:2 › ChatLauncher docs load with fixtures and navigation
+  ✓   15 e2e/component-docs.spec.ts:35:2 › Checkbox docs load with fixtures and navigation (191ms)
+  -   16 e2e/component-docs.spec.ts:35:2 › Chip docs load with fixtures and navigation
+  -   17 e2e/component-docs.spec.ts:35:2 › Citation docs load with fixtures and navigation
+  -   18 e2e/component-docs.spec.ts:35:2 › CodeBlock docs load with fixtures and navigation
+  -   19 e2e/component-docs.spec.ts:35:2 › Combobox docs load with fixtures and navigation
+  -   20 e2e/component-docs.spec.ts:35:2 › CopyButton docs load with fixtures and navigation
+  -   21 e2e/component-docs.spec.ts:35:2 › CopyField docs load with fixtures and navigation
+  -   22 e2e/component-docs.spec.ts:35:2 › CurrencyInput docs load with fixtures and navigation
+  -   23 e2e/component-docs.spec.ts:35:2 › DataTable docs load with fixtures and navigation
+  -   24 e2e/component-docs.spec.ts:35:2 › DateRangePicker docs load with fixtures and navigation
+  -   25 e2e/component-docs.spec.ts:35:2 › Dialog docs load with fixtures and navigation
+  -   26 e2e/component-docs.spec.ts:35:2 › Distribution docs load with fixtures and navigation
+  -   27 e2e/component-docs.spec.ts:35:2 › Drawer docs load with fixtures and navigation
+  -   28 e2e/component-docs.spec.ts:35:2 › EmptyState docs load with fixtures and navigation
+  -   29 e2e/component-docs.spec.ts:35:2 › Field docs load with fixtures and navigation
+  -   30 e2e/component-docs.spec.ts:35:2 › FileInput docs load with fixtures and navigation
+  -   31 e2e/component-docs.spec.ts:35:2 › Form docs load with fixtures and navigation
+  -   32 e2e/component-docs.spec.ts:35:2 › HoverCard docs load with fixtures and navigation
+  -   33 e2e/component-docs.spec.ts:35:2 › Input docs load with fixtures and navigation
+  -   34 e2e/component-docs.spec.ts:35:2 › Kbd docs load with fixtures and navigation
+  -   35 e2e/component-docs.spec.ts:35:2 › Menu docs load with fixtures and navigation
+  -   36 e2e/component-docs.spec.ts:35:2 › Meter docs load with fixtures and navigation
+  -   37 e2e/component-docs.spec.ts:35:2 › NumberInput docs load with fixtures and navigation
+  -   38 e2e/component-docs.spec.ts:35:2 › PageHeader docs load with fixtures and navigation
+  -   39 e2e/component-docs.spec.ts:35:2 › Pagination docs load with fixtures and navigation
+  -   40 e2e/component-docs.spec.ts:35:2 › PhoneInput docs load with fixtures and navigation
+  -   41 e2e/component-docs.spec.ts:35:2 › Popover docs load with fixtures and navigation
+  -   42 e2e/component-docs.spec.ts:35:2 › Radio docs load with fixtures and navigation
+  -   43 e2e/component-docs.spec.ts:35:2 › Rating docs load with fixtures and navigation
+  -   44 e2e/component-docs.spec.ts:35:2 › RollingNumber docs load with fixtures and navigation
+  -   45 e2e/component-docs.spec.ts:35:2 › SegmentedControl docs load with fixtures and navigation
+  -   46 e2e/component-docs.spec.ts:35:2 › Select docs load with fixtures and navigation
+  -   47 e2e/component-docs.spec.ts:35:2 › Skeleton docs load with fixtures and navigation
+  -   48 e2e/component-docs.spec.ts:35:2 › Slider docs load with fixtures and navigation
+  -   49 e2e/component-docs.spec.ts:35:2 › SplitButton docs load with fixtures and navigation
+  -   50 e2e/component-docs.spec.ts:35:2 › Squadmate docs load with fixtures and navigation
+  -   51 e2e/component-docs.spec.ts:35:2 › StarterCards docs load with fixtures and navigation
+  -   52 e2e/component-docs.spec.ts:35:2 › StatTile docs load with fixtures and navigation
+  -   53 e2e/component-docs.spec.ts:35:2 › StatusIcon docs load with fixtures and navigation
+  -   54 e2e/component-docs.spec.ts:35:2 › Suggestions docs load with fixtures and navigation
+  -   55 e2e/component-docs.spec.ts:35:2 › Switch docs load with fixtures and navigation
+  -   56 e2e/component-docs.spec.ts:35:2 › Tabs docs load with fixtures and navigation
+  -   57 e2e/component-docs.spec.ts:35:2 › Textarea docs load with fixtures and navigation
+  -   58 e2e/component-docs.spec.ts:35:2 › TimeInput docs load with fixtures and navigation
+  -   59 e2e/component-docs.spec.ts:35:2 › TokenInput docs load with fixtures and navigation
+  -   60 e2e/component-docs.spec.ts:35:2 › Tooltip docs load with fixtures and navigation
+  -   61 e2e/component-docs.spec.ts:35:2 › GenerationQueue docs load with fixtures and navigation
+  -   62 e2e/component-docs.spec.ts:35:2 › Tree docs load with fixtures and navigation
+  -   63 e2e/component-docs.spec.ts:35:2 › WorkflowCard docs load with fixtures and navigation
+  -   64 e2e/component-docs.spec.ts:35:2 › Avatar docs load with fixtures and navigation
+  -   65 e2e/component-docs.spec.ts:35:2 › AvatarStack docs load with fixtures and navigation
+  -   66 e2e/component-docs.spec.ts:35:2 › Progress docs load with fixtures and navigation
+  -   67 e2e/component-docs.spec.ts:35:2 › RunWaterfall docs load with fixtures and navigation
+  ✓   68 e2e/component-docs.spec.ts:35:2 › Timeline docs load with fixtures and navigation (189ms)
+  -   69 e2e/component-docs.spec.ts:35:2 › AgentRun docs load with fixtures and navigation
+  -   70 e2e/component-docs.spec.ts:35:2 › GoalCard docs load with fixtures and navigation
+  -   71 e2e/component-docs.spec.ts:35:2 › LiveRuns docs load with fixtures and navigation
+  -   72 e2e/component-docs.spec.ts:35:2 › TaskQueue docs load with fixtures and navigation
+  ✓    1 e2e/canvas.spec.ts:138:1 › Canvas renders edges and supports viewport gestures (2.6s)
+  -   73 e2e/component-docs.spec.ts:35:2 › OtpInput docs load with fixtures and navigation
+  -   74 e2e/component-docs.spec.ts:35:2 › OwnerMessageView docs load with fixtures and navigation
+  -   75 e2e/component-docs.spec.ts:35:2 › Chat docs load with fixtures and navigation
+  -   76 e2e/component-docs.spec.ts:35:2 › ChatReply docs load with fixtures and navigation
+  -   77 e2e/component-docs.spec.ts:35:2 › Feedback docs load with fixtures and navigation
+  -   78 e2e/component-docs.spec.ts:35:2 › BranchSwitcher docs load with fixtures and navigation
+  -   80 e2e/component-docs.spec.ts:35:2 › InlineEdit docs load with fixtures and navigation
+  -   79 e2e/component-docs.spec.ts:35:2 › PasswordInput docs load with fixtures and navigation
+  -   81 e2e/component-docs.spec.ts:35:2 › Sidebar docs load with fixtures and navigation
+  -   83 e2e/component-docs.spec.ts:35:2 › Toolbar docs load with fixtures and navigation
+  -   84 e2e/component-docs.spec.ts:35:2 › CommandPalette docs load with fixtures and navigation
+  -   85 e2e/component-docs.spec.ts:35:2 › Node docs load with fixtures and navigation
+  -   86 e2e/component-docs.spec.ts:35:2 › Canvas docs load with fixtures and navigation
+  -   87 e2e/component-docs.spec.ts:35:2 › Palette docs load with fixtures and navigation
+  ✓   82 e2e/component-docs.spec.ts:35:2 › ThemeToggle docs load with fixtures and navigation (208ms)
+  -   89 e2e/component-docs.spec.ts:35:2 › MiniMap docs load with fixtures and navigation
+  -   90 e2e/component-docs.spec.ts:35:2 › Toast docs load with fixtures and navigation
+  ✓   88 e2e/component-docs.spec.ts:35:2 › Inspector docs load with fixtures and navigation (227ms)
+  ✓   92 e2e/component-docs.spec.ts:265:2 › Checkbox stage expanded labels activate their visible controls (971ms)
+  ✓   93 e2e/component-docs.spec.ts:265:2 › Radio stage expanded labels activate their visible controls (789ms)
+  ✓   91 e2e/component-docs.spec.ts:192:1 › component page uses three-column DocsLayout with stage controls, rail and expand dialog (2.3s)
+  ✓   94 e2e/component-docs.spec.ts:286:2 › Sidebar stage phone mode creates a mobile viewport inline and expanded (682ms)
+  ✓   95 e2e/component-docs.spec.ts:286:2 › DataTable stage phone mode creates a mobile viewport inline and expanded (670ms)
+  ✓   97 e2e/component-docs.spec.ts:347:2 › DateRangePicker phone stage uses its own viewport, portals and focus (1.4s)
+  ✓   96 e2e/component-docs.spec.ts:307:1 › ThemeToggle stage changes only its effective preview theme (3.4s)
+  ✓   99 e2e/component-docs.spec.ts:347:2 › CommandPalette phone stage uses its own viewport, portals and focus (1.1s)
+  ✓   98 e2e/component-docs.spec.ts:347:2 › Drawer phone stage uses its own viewport, portals and focus (3.1s)
+  ✓  100 e2e/component-docs.spec.ts:397:1 › phone stage relays unhandled Escape and restores Expand focus (589ms)
+  ✓  102 e2e/component-docs.spec.ts:416:2 › Breadcrumbs phone stage hash links stay inside the preview (1.3s)
+  ✓  101 e2e/component-docs.spec.ts:416:2 › Sidebar phone stage hash links stay inside the preview (1.9s)
+  ✓  103 e2e/component-docs.spec.ts:416:2 › HoverCard phone stage hash links stay inside the preview (1.2s)
+  ✓  104 e2e/inspector.spec.ts:7:1 › Inspector edits fields and runs actions (853ms)
+  ✓  106 e2e/palette.spec.ts:7:1 › Palette inserts by pointer and keyboard (328ms)
+  -  107 e2e/preview.spec.ts:258:1 › catalog filters and links without interactive specimens
+  -  108 e2e/preview.spec.ts:293:1 › catalog sidebar groups switch groups and show catalog counts in en
+  -  109 e2e/preview.spec.ts:464:1 › catalog sidebar mirrors to the inline-start edge in RTL
+  ✓  110 e2e/run-waterfall.spec.ts:7:1 › RunWaterfall keyboard fold/unfold and sheets in en (3.1s)
+  ✓  105 e2e/overlays.spec.ts:38:1 › HoverCard opens on hover/focus, passes axe, and avoids overflow (3.8s)
+  ✓  111 e2e/run-waterfall.spec.ts:86:1 › RunWaterfall fold keys mirror in RTL (234ms)
+
+  88 skipped
+  23 passed (18.7s)
