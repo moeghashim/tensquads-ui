@@ -1,0 +1,26 @@
+[
+  {
+    "route": "/foundations/motion",
+    "locale": "ar",
+    "clipboard": "Use the motion tokens and recipes from /foundations/motion and packages/ui/src/styles/motion.css. Replace movement with fades under prefers-reduced-motion.",
+    "lead": "انسخ هذا الأمر لوكيل البرمجة لاستخدام رموز وأنماط الحركة مع دعم تقليل الحركة."
+  },
+  {
+    "route": "/reference/screens/main",
+    "locale": "ar",
+    "clipboard": "Match the layout, spacing, surfaces and tokens of the \"Overview\" reference screen (/design/screens/Main.dc.html) using @tensquads/ui components and DESIGN.md.",
+    "lead": "انسخ هذا الأمر لوكيل البرمجة لمقارنة شاشتك مع هذه الشاشة المرجعية."
+  },
+  {
+    "route": "/reference/pages/squadmates-sidebar",
+    "locale": "ar",
+    "clipboard": "Match the structure, spacing and tokens of the \"الشخصيات في الشريط الجانبي\" reference page (/design/pages/squadmates-sidebar/sidebar.html) using @tensquads/ui components and DESIGN.md.",
+    "lead": "انسخ هذا الأمر لوكيل البرمجة لمقارنة التنفيذ مع تصميم الصفحة المرجعي."
+  },
+  {
+    "route": "/components/Button",
+    "locale": "ar",
+    "clipboard": "استخدم مكوّن Button من @tensquads/ui/react وفق عقد packages/ui/src/react/Button/Button.md مع الحفاظ على رموز --ts-* ودعم RTL.",
+    "lead": null
+  }
+]

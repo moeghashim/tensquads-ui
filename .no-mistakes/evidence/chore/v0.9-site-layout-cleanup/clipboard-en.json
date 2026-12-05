@@ -1,0 +1,26 @@
+[
+  {
+    "route": "/foundations/motion",
+    "locale": "en",
+    "clipboard": "Use the motion tokens and recipes from /foundations/motion and packages/ui/src/styles/motion.css. Replace movement with fades under prefers-reduced-motion.",
+    "lead": "Paste this prompt into your coding agent to use motion tokens and reduced-motion fallbacks."
+  },
+  {
+    "route": "/reference/screens/main",
+    "locale": "en",
+    "clipboard": "Match the layout, spacing, surfaces and tokens of the \"Overview\" reference screen (/design/screens/Main.dc.html) using @tensquads/ui components and DESIGN.md.",
+    "lead": "Paste this prompt into your coding agent to compare your screen against this reference."
+  },
+  {
+    "route": "/reference/pages/squadmates-sidebar",
+    "locale": "en",
+    "clipboard": "Match the structure, spacing and tokens of the \"Squadmates in the sidebar\" reference page (/design/pages/squadmates-sidebar/sidebar.html) using @tensquads/ui components and DESIGN.md.",
+    "lead": "Paste this prompt into your coding agent to compare your implementation with this page design."
+  },
+  {
+    "route": "/components/Button",
+    "locale": "en",
+    "clipboard": "Use Button from @tensquads/ui/react following packages/ui/src/react/Button/Button.md, keeping all --ts-* tokens and RTL support.",
+    "lead": null
+  }
+]
