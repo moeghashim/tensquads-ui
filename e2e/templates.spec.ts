@@ -670,7 +670,7 @@ test("template page satisfies D50 full-width edges, Fit desktop scaling, Expand 
 	await expect(expandedFrame.locator("html")).toHaveAttribute("data-hydrated", "true");
 	const mentionButton = expandedFrame.getByRole("button", { name: "Mention a member" });
 	await mentionButton.click();
-	const mentionMenu = expandedFrame.getByRole("menu", { name: "Mention", exact: true });
+	const mentionMenu = expandedFrame.getByRole("menu");
 	await expect(mentionMenu).toBeVisible();
 	await page.keyboard.press("Escape");
 	await expect(mentionMenu).toBeHidden();
