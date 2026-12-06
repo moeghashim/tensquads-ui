@@ -105,13 +105,9 @@ test("BranchSwitcher reverses its arrow keys in RTL", async ({ page }) => {
 	const next = group.getByRole("button", { name: "النسخة التالية" });
 	const prev = group.getByRole("button", { name: "النسخة السابقة" });
 
-	await expect(async () => {
-		if (await next.isEnabled()) {
-			await next.focus();
-			await page.keyboard.press("ArrowLeft");
-		}
-		await expect(group).toContainText("٣ من ٣", { timeout: 750 });
-	}).toPass({ timeout: 5_000 });
+	await next.focus();
+	await page.keyboard.press("ArrowLeft");
+	await expect(group).toContainText("٣ من ٣");
 	await expect(next).toBeDisabled();
 	await expect(prev).toBeFocused();
 
