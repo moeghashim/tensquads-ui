@@ -13,7 +13,7 @@ import {
 	SegmentedControlIndicator,
 	SegmentedControlItem,
 } from "@tensquads/ui/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppShell } from "../../../../templates/app-shell/AppShell";
 import { ChatPage } from "../../../../templates/chat/ChatPage";
 import { Dashboard } from "../../../../templates/dashboard/Dashboard";
@@ -215,11 +215,13 @@ function PhoneIcon() {
 	);
 }
 
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 function ScaledStageFrame({ src, title, mode }: { src: string; title: string; mode: "fit" | "phone" }) {
 	const hostRef = useRef<HTMLDivElement | null>(null);
 	const [hostWidth, setHostWidth] = useState(0);
 
-	useEffect(() => {
+	useIsomorphicLayoutEffect(() => {
 		const host = hostRef.current;
 		if (!host) return;
 		const measure = () => setHostWidth(host.clientWidth);
@@ -243,6 +245,7 @@ function ScaledStageFrame({ src, title, mode }: { src: string; title: string; mo
 			data-natural-width={isPhone ? undefined : String(scaleInfo.frameWidth)}
 			data-stage-scaled={isPhone ? "false" : scaleInfo.scaled ? "true" : "false"}
 			data-stage-scale={isPhone ? "1.0000" : scaleInfo.scale.toFixed(4)}
+			data-stage-ready={isPhone || hostWidth > 0 ? "true" : "false"}
 			style={isPhone ? undefined : { blockSize: `${scaleInfo.scaledHeight}px` }}
 		>
 			<div
@@ -361,7 +364,7 @@ function TemplatePage() {
 	const [codeFile, setCodeFile] = useState<"tsx" | "css">("tsx");
 	const prevNameRef = useRef(name);
 
-	useEffect(() => {
+	useIsomorphicLayoutEffect(() => {
 		const media = window.matchMedia("(max-width: 63.9375rem)");
 		const update = () => setCompactViewport(media.matches);
 		update();

@@ -320,7 +320,10 @@ for (const name of ["app-shell", "dashboard", "list", "settings"] as const) {
 		const route = `/templates/${name}`;
 		test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
-		await page.frameLocator(".stage-frame").getByRole("link", { name: "Ask Petra" }).click();
+		await expect(page.locator(".sl-scale-outer")).toHaveAttribute("data-stage-ready", "true");
+		const preview = page.frameLocator(".stage-frame");
+		await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+		await preview.getByRole("link", { name: "Ask Petra" }).click();
 		await expect(page).toHaveURL(/\/templates\/chat\?/);
 		await expect(page.locator(".doc-head h1")).toHaveText("Chat");
 		await expect(page.frameLocator(".stage-frame").locator(".site-header")).toHaveCount(0);
