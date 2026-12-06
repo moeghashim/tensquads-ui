@@ -1,0 +1,20 @@
+
+Running 8 tests using 2 workers
+
+(node:78548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:78547) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/8] e2e/openui/fixtures.spec.ts:10:2 › every component fixture parses and renders in en
+[2/8] e2e/openui/fixtures.spec.ts:10:2 › every component fixture parses and renders in ar
+[3/8] e2e/run-waterfall.spec.ts:7:1 › RunWaterfall keyboard fold/unfold and sheets in en
+[4/8] e2e/templates.spec.ts:420:1 › settings save the chosen approval mode and switch state
+[5/8] e2e/templates.spec.ts:435:1 › chat submits an inline form and locks it until replay
+[6/8] e2e/templates.spec.ts:510:1 › orders open a bottom sheet on mobile
+[7/8] e2e/templates.spec.ts:532:1 › team board supports keyboard @mentions, run actions with toast, and RunWaterfall steps
+[8/8] e2e/templates.spec.ts:577:1 › team board opens run timeline bottom sheet on phones
+  8 passed (6.1s)

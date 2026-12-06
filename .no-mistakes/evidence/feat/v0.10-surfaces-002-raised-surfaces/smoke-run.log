@@ -1,0 +1,38 @@
+[WebServer] (node:77524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 19 tests using 3 workers
+
+(node:77582) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:77580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:77581) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/19] e2e/helpers/locale-theme-smoke.ts:85:2 › every parameterized file route has matching smoke URLs
+[2/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /dashboards/admin renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[3/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /chat renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[4/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /dashboards/home renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[5/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /components/StatTile renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[6/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /components/Card renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[7/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /components/BulkGeneration renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[8/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /components/GoalCard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[9/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /components/RunWaterfall renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[10/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /components/LiveRuns renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[11/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /components/TaskQueue renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[12/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /components/WorkflowCard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[13/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /templates/app-shell renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[14/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /templates/chat renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[15/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[16/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /templates/list renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[17/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /templates/list-detail renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[18/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /templates/settings renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[19/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /templates/team-board renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+  19 passed (39.2s)

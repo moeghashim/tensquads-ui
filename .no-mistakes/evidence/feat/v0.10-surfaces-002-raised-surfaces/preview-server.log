@@ -1,0 +1,636 @@
+
+> @tensquads/preview@ preview {run-worktree}/apps/preview
+> wrangler dev --config dist/server/wrangler.json --ip 127.0.0.1 --port ${PREVIEW_PORT:-5173}
+
+
+ ⛅️ wrangler 4.163.0 (update available 4.171.0)
+───────────────────────────────────────────────
+Attaching additional modules:
+┌──────────────────────────────────────────────────────────┬──────┬─────────────┐
+│ Name                                                     │ Type │ Size        │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/-dashboards.shared-BnYAig0I.js                    │ esm  │ 19.75 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/Match-CRFDYm6I.js                                 │ esm  │ 15.14 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/TensquadsRenderer-DnQ8t3V-.js                     │ esm  │ 1817.01 KiB │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/__23tanstack-start-server-fn-resolver-CvFxZGcQ.js │ esm  │ 0.97 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/_tanstack-start-manifest_v-CgKkPcKu.js            │ esm  │ 10.75 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/_virtual_agent-docs-BmgLS9H6.js                   │ esm  │ 1509.08 KiB │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/announce-CGstPNHM.js                              │ esm  │ 1.72 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/builder-C5M92iZr.js                               │ esm  │ 40.42 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/catalog-CwOp0AwF.js                               │ esm  │ 2.18 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/catalog-preview-M4-EXeRE.js                       │ esm  │ 47.62 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/chat-DJyvqoHB.js                                  │ esm  │ 32.45 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/chat-parts-CZXcwL61.js                            │ esm  │ 0.30 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/components._name-7YHKA105.js                      │ esm  │ 239.94 KiB  │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/components._name-aRhsdKZD.js                      │ esm  │ 345.31 KiB  │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/components._name-qext5dcx.js                      │ esm  │ 1.42 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/components.index-COcRpXs1.js                      │ esm  │ 0.76 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/components.index-TRl2AhLV.js                      │ esm  │ 7.49 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/copy-0Hwbp1BP.js                                  │ esm  │ 6.10 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/copy-D75Lyko_.js                                  │ esm  │ 53.52 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/createServerFn-UEN-rBaD.js                        │ esm  │ 15.31 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/createServerRpc-C7TuCLtR.js                       │ esm  │ 0.50 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/createSsrRpc-DA73PiBt.js                          │ esm  │ 0.70 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/dashboards.admin-DKC68vpa.js                      │ esm  │ 46.90 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/dashboards.home-CcBi4_e4.js                       │ esm  │ 13.68 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/demo-workflows-C7LpKyde.js                        │ esm  │ 4.91 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/design-reference-BsrU3z5i.js                      │ esm  │ 2.24 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/docs-drawer-context-BCTlm9xa.js                   │ esm  │ 0.61 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/docs-nav-D62gePIo.js                              │ esm  │ 21.80 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/docs-rail-HPWYtXxR.js                             │ esm  │ 2.98 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/docs-sidebar-CzXzXJgE.js                          │ esm  │ 8.83 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/empty-plugin-adapters-BgkwVy8i.js                 │ esm  │ 0.34 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/foundations._name-Cyy1M5i1.js                     │ esm  │ 36.25 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/foundations._name-DChHvetZ.js                     │ esm  │ 44.50 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/foundations.guide-OJkBWUQp.js                     │ esm  │ 44.28 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/foundations.index-B68ch_Bx.js                     │ esm  │ 2.10 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/foundations.mascots.motion-CpzpDoF4.js            │ esm  │ 14.29 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/foundations.principles-ClSeqeZj.js                │ esm  │ 10.27 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/get-started-R380uhqG.js                           │ esm  │ 9.53 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/get-started-examples-4HyIku33.js                  │ esm  │ 2.10 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/home-B5bEBQVP.js                                  │ esm  │ 1.27 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/keyboard-pdaXwyb4.js                              │ esm  │ 14.67 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/lazyRouteComponent-D_LdZlKG.js                    │ esm  │ 12.34 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/markdown-document-CI1quYrt.js                     │ esm  │ 11.15 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/markdown-path-D2PvlW-s.js                         │ esm  │ 0.26 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/nodes._id-A1qhFxoY.js                             │ esm  │ 0.61 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/nodes._id-DxR-dwWX.js                             │ esm  │ 0.65 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/nodes.index-Dw6wAdlk.js                           │ esm  │ 0.59 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/not-found-BztsmqMG.js                             │ esm  │ 0.98 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/react-dom-DTQL-SzS.js                             │ esm  │ 24.40 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/redirect-DeoiWsyG.js                              │ esm  │ 1.77 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference-CgjQPbwZ.js                             │ esm  │ 4.09 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference-viewer-DtkWGMVM.js                      │ esm  │ 1.75 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference.mascot-states-Bt1spOtD.js               │ esm  │ 10.40 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference.pages._id-B6bPKliI.js                   │ esm  │ 2.44 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference.pages._id-DStHQsOH.js                   │ esm  │ 0.69 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference.pages.index-BGaNZpYL.js                 │ esm  │ 3.80 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference.screens._id-BpIkVxPd.js                 │ esm  │ 0.71 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference.screens._id-DGk-V63p.js                 │ esm  │ 2.60 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference.screens.index-DiowMflP.js               │ esm  │ 2.41 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/router-Dsy4zobM.js                                │ esm  │ 43.96 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/routes-bXyTTkQT.js                                │ esm  │ 46.29 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/sheet-BI39C8WE.js                                 │ esm  │ 69.92 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/sheet-presentation-DT_0z0g3.js                    │ esm  │ 3.38 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/site-theme-CJ1_wgAQ.js                            │ esm  │ 2.11 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/squadmate-states-BGkKvgxI.js                      │ esm  │ 1.01 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/squadmates-CAgHui0E.js                            │ esm  │ 0.23 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/start-BU85c-eb.js                                 │ esm  │ 0.33 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/state-F1wovcwy.js                                 │ esm  │ 321.40 KiB  │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/template-catalog-Dbl6ws9K.js                      │ esm  │ 42.07 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/templates._name-BpoxIYoJ.js                       │ esm  │ 1.23 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/templates._name-CgZBSqOu.js                       │ esm  │ 272.17 KiB  │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/templates._name-D0dIN1PA.js                       │ esm  │ 1.18 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/templates.index--c1ZmQ4y.js                       │ esm  │ 31.04 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/templates.index-CHtNyY9v.js                       │ esm  │ 0.73 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/tokens-CIcm_RYt.js                                │ esm  │ 52.51 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/useMatch-VC84Fetl.js                              │ esm  │ 130.89 KiB  │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/useNavigate-D_fUHS8c.js                           │ esm  │ 1.22 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/useRouterState-DYk8JZQy.js                        │ esm  │ 1.21 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/utils-ChyMNXeA.js                                 │ esm  │ 0.63 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/workflow-examples-Cm8O9Ax8.js                     │ esm  │ 76.28 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/workflows-FaTwIFX2.js                             │ esm  │ 2.09 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/workflows-Kx6YMZL7.js                             │ esm  │ 0.40 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ Total (82 modules)                                       │      │ 5633.88 KiB │
+└──────────────────────────────────────────────────────────┴──────┴─────────────┘
+⎔ Starting local server...
+Wrangler detected this dev session is running in an AI agent.
+The Local Explorer API is available at http://127.0.0.1:5197/cdn-cgi/local/explorer/api
+Useful routes:
+  GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/local/workers - local Workers and bindings
+  POST http://127.0.0.1:5197/cdn-cgi/local/explorer/api/local/scheduled?worker=<name> - invoke a Worker's scheduled handler; cron is required (see the OpenAPI schema for the full request)
+  GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/storage/kv/namespaces - KV namespaces
+  GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/d1/database - D1 databases
+  GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/r2/buckets - R2 buckets
+  GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/workers/durable_objects/namespaces - Durable Object namespaces
+  GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/workflows - Workflows
+  POST http://127.0.0.1:5197/cdn-cgi/local/explorer/api/local/observability/query - run a read-only SQL query (SELECT/WITH only) over captured request traces and console logs. Tables: spans, logs (read attributes via json(attributes)). Example:
+    curl -X POST http://127.0.0.1:5197/cdn-cgi/local/explorer/api/local/observability/query -H 'Content-Type: application/json' -d '{"sql":"SELECT service, name, outcome, duration_ms FROM spans WHERE parent_id IS NULL LIMIT 20"}'
+  POST http://127.0.0.1:5197/cdn-cgi/local/explorer/api/local/observability/clear - clear all captured traces and logs
+If the routes above don't cover what you need, fetch the full OpenAPI schema (large - use only as a last resort):
+  GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api - OpenAPI schema
+[wrangler:info] Ready on http://127.0.0.1:5197
+[wrangler:info] GET /components/Card 200 OK (86ms)
+[wrangler:info] GET /assets/index-DUOfKcWo.css 200 OK (4ms)
+[wrangler:info] GET /assets/components-index-igDT1356.css 200 OK (9ms)
+[wrangler:info] GET /assets/templates-CYplf74Z.css 200 OK (10ms)
+[wrangler:info] GET /assets/list-detail-DhvlX1gD.css 200 OK (10ms)
+[wrangler:info] GET /assets/index-DFvY9g0Y.js 200 OK (10ms)
+[wrangler:info] GET /assets/popup-DsbTfwV4.js 200 OK (10ms)
+[wrangler:info] GET /assets/catalog-fXxemw_B.js 200 OK (6ms)
+[wrangler:info] GET /assets/state-DTHblExJ.js 200 OK (6ms)
+[wrangler:info] GET /assets/sides-BW0P0Q_c.js 200 OK (6ms)
+[wrangler:info] GET /assets/dialog-parts-h9wgyZYu.js 200 OK (8ms)
+[wrangler:info] GET /assets/dialog-parts-CAun7xyK.js 200 OK (7ms)
+[wrangler:info] GET /assets/shortcut-slot-GwaIOtTQ.js 200 OK (4ms)
+[wrangler:info] GET /assets/keyboard-aV5skV1d.js 200 OK (4ms)
+[wrangler:info] GET /assets/Dialog-DSaobNbM.js 200 OK (5ms)
+[wrangler:info] GET /assets/modal-attribute-DbfmoG7F.js 200 OK (3ms)
+[wrangler:info] GET /assets/sheet-Cj4Z2HpG.js 200 OK (5ms)
+[wrangler:info] GET /assets/HoverCard-CbktEtam.js 200 OK (5ms)
+[wrangler:info] GET /assets/Drawer-DvbcwXfr.js 200 OK (5ms)
+[wrangler:info] GET /assets/Popover-fg9UuTv6.js 200 OK (5ms)
+[wrangler:info] GET /assets/announce-CDHbrsUO.js 200 OK (5ms)
+[wrangler:info] GET /assets/demo-workflows-Ivb3rY0G.js 200 OK (4ms)
+[wrangler:info] GET /assets/copy-De7kmzAr.js 200 OK (3ms)
+[wrangler:info] GET /assets/reference-ZpKffbrm.js 200 OK (4ms)
+[wrangler:info] GET /assets/template-catalog-B3Sos_Cj.js 200 OK (5ms)
+[wrangler:info] GET /assets/lazyRouteComponent-Dz2skS3Y.js 200 OK (4ms)
+[wrangler:info] GET /assets/useNavigate-Cv0ISMoZ.js 200 OK (3ms)
+[wrangler:info] GET /assets/createServerFn-P4DHUsDm.js 200 OK (3ms)
+[wrangler:info] GET /assets/AlertDialog-B1f7739D.js 200 OK (4ms)
+[wrangler:info] GET /assets/components._name-BmDO4aB3.js 200 OK (6ms)
+[wrangler:info] GET /assets/markdown-document-BmpTGvhG.js 200 OK (7ms)
+[wrangler:info] GET /assets/docs-sidebar-Bes1MTKu.js 200 OK (7ms)
+[wrangler:info] GET /assets/Inter-Regular-COLGFB3M.woff2 200 OK (4ms)
+[wrangler:info] GET /assets/Inter-SemiBold-BAEEcJ4E.woff2 200 OK (4ms)
+[wrangler:info] GET /assets/Inter-Medium-CDhBSFyE.woff2 200 OK (3ms)
+[wrangler:info] GET /assets/workflow-examples-DqXfg73Z.js 200 OK (8ms)
+[wrangler:info] GET /assets/squadmates-ClW4kBUo.js 200 OK (7ms)
+[wrangler:info] GET /assets/JetBrainsMono-Regular-BQaDgvhP.woff2 200 OK (8ms)
+[wrangler:info] GET /assets/docs-rail-Cuqdpf6L.js 200 OK (8ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Regular-B2a76lLF.woff2 200 OK (2ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2 200 OK (1ms)
+[wrangler:info] GET /components/RunWaterfall 200 OK (23ms)
+[wrangler:info] GET /assets/index-DUOfKcWo.css 304 Not Modified (2ms)
+[wrangler:info] GET /assets/index-DFvY9g0Y.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/popup-DsbTfwV4.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/components-index-igDT1356.css 304 Not Modified (4ms)
+[wrangler:info] GET /assets/templates-CYplf74Z.css 304 Not Modified (4ms)
+[wrangler:info] GET /assets/list-detail-DhvlX1gD.css 304 Not Modified (4ms)
+[wrangler:info] GET /assets/sides-BW0P0Q_c.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/catalog-fXxemw_B.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/state-DTHblExJ.js 304 Not Modified (1ms)
+[wrangler:info] GET /assets/dialog-parts-CAun7xyK.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/keyboard-aV5skV1d.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/dialog-parts-h9wgyZYu.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/shortcut-slot-GwaIOtTQ.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/Dialog-DSaobNbM.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/modal-attribute-DbfmoG7F.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Drawer-DvbcwXfr.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/sheet-Cj4Z2HpG.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/Inter-Regular-COLGFB3M.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/HoverCard-CbktEtam.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/Inter-SemiBold-BAEEcJ4E.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Inter-Medium-CDhBSFyE.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/JetBrainsMono-Regular-BQaDgvhP.woff2 304 Not Modified (1ms)
+[wrangler:info] GET /assets/announce-CDHbrsUO.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/demo-workflows-Ivb3rY0G.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Popover-fg9UuTv6.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/copy-De7kmzAr.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/reference-ZpKffbrm.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/template-catalog-B3Sos_Cj.js 304 Not Modified (6ms)
+[wrangler:info] GET /assets/AlertDialog-B1f7739D.js 304 Not Modified (8ms)
+[wrangler:info] GET /assets/components._name-BmDO4aB3.js 304 Not Modified (8ms)
+[wrangler:info] GET /assets/lazyRouteComponent-Dz2skS3Y.js 304 Not Modified (8ms)
+[wrangler:info] GET /assets/useNavigate-Cv0ISMoZ.js 304 Not Modified (8ms)
+[wrangler:info] GET /assets/createServerFn-P4DHUsDm.js 304 Not Modified (9ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2 304 Not Modified (5ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Regular-B2a76lLF.woff2 304 Not Modified (6ms)
+[wrangler:info] GET /assets/markdown-document-BmpTGvhG.js 304 Not Modified (5ms)
+[wrangler:info] GET /assets/docs-sidebar-Bes1MTKu.js 304 Not Modified (5ms)
+[wrangler:info] GET /assets/workflow-examples-DqXfg73Z.js 304 Not Modified (5ms)
+[wrangler:info] GET /assets/squadmates-ClW4kBUo.js 304 Not Modified (5ms)
+[wrangler:info] GET /assets/docs-rail-Cuqdpf6L.js 304 Not Modified (6ms)
+[wrangler:info] GET /templates/team-board 200 OK (17ms)
+[wrangler:info] GET /assets/index-DUOfKcWo.css 304 Not Modified (2ms)
+[wrangler:info] GET /assets/index-DFvY9g0Y.js 304 Not Modified (5ms)
+[wrangler:info] GET /assets/popup-DsbTfwV4.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/components-index-igDT1356.css 304 Not Modified (5ms)
+[wrangler:info] GET /assets/templates-CYplf74Z.css 304 Not Modified (5ms)
+[wrangler:info] GET /assets/list-detail-DhvlX1gD.css 304 Not Modified (5ms)
+[wrangler:info] GET /assets/sides-BW0P0Q_c.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/catalog-fXxemw_B.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/state-DTHblExJ.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/dialog-parts-h9wgyZYu.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/keyboard-aV5skV1d.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/shortcut-slot-GwaIOtTQ.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/dialog-parts-CAun7xyK.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/Dialog-DSaobNbM.js 304 Not Modified (5ms)
+[wrangler:info] GET /assets/modal-attribute-DbfmoG7F.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Drawer-DvbcwXfr.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/HoverCard-CbktEtam.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Popover-fg9UuTv6.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/sheet-Cj4Z2HpG.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Inter-Regular-COLGFB3M.woff2 304 Not Modified (4ms)
+[wrangler:info] GET /assets/Inter-SemiBold-BAEEcJ4E.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Inter-Medium-CDhBSFyE.woff2 304 Not Modified (2ms)
+[wrangler:info] GET /assets/JetBrainsMono-Regular-BQaDgvhP.woff2 304 Not Modified (2ms)
+[wrangler:info] GET /assets/demo-workflows-Ivb3rY0G.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/copy-De7kmzAr.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/announce-CDHbrsUO.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/reference-ZpKffbrm.js 304 Not Modified (5ms)
+[wrangler:info] GET /assets/template-catalog-B3Sos_Cj.js 304 Not Modified (5ms)
+[wrangler:info] GET /assets/lazyRouteComponent-Dz2skS3Y.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/useNavigate-Cv0ISMoZ.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/AlertDialog-B1f7739D.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/createServerFn-P4DHUsDm.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/templates._name-BfGks6PJ.js 200 OK (5ms)
+[wrangler:info] GET /assets/docs-sidebar-Bes1MTKu.js 304 Not Modified (5ms)
+[wrangler:info] GET /assets/docs-rail-Cuqdpf6L.js 304 Not Modified (6ms)
+[wrangler:info] GET /templates/app-shell 200 OK (7ms)
+[wrangler:info] GET /assets/index-DUOfKcWo.css 304 Not Modified (3ms)
+[wrangler:info] GET /assets/components-index-igDT1356.css 304 Not Modified (2ms)
+[wrangler:info] GET /assets/index-DFvY9g0Y.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/popup-DsbTfwV4.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/templates-CYplf74Z.css 304 Not Modified (4ms)
+[wrangler:info] GET /assets/list-detail-DhvlX1gD.css 304 Not Modified (4ms)
+[wrangler:info] GET /assets/sides-BW0P0Q_c.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/catalog-fXxemw_B.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/dialog-parts-CAun7xyK.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/keyboard-aV5skV1d.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/state-DTHblExJ.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/dialog-parts-h9wgyZYu.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/shortcut-slot-GwaIOtTQ.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/Dialog-DSaobNbM.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Inter-Medium-CDhBSFyE.woff2 304 Not Modified (4ms)
+[wrangler:info] GET /assets/modal-attribute-DbfmoG7F.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/Inter-Regular-COLGFB3M.woff2 304 Not Modified (4ms)
+[wrangler:info] GET /assets/Inter-SemiBold-BAEEcJ4E.woff2 304 Not Modified (4ms)
+[wrangler:info] GET /assets/Drawer-DvbcwXfr.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/sheet-Cj4Z2HpG.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/HoverCard-CbktEtam.js 304 Not Modified (1ms)
+[wrangler:info] GET /assets/Popover-fg9UuTv6.js 304 Not Modified (1ms)
+[wrangler:info] GET /assets/announce-CDHbrsUO.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/demo-workflows-Ivb3rY0G.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/copy-De7kmzAr.js 304 Not Modified (1ms)
+[wrangler:info] GET /assets/reference-ZpKffbrm.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/template-catalog-B3Sos_Cj.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/lazyRouteComponent-Dz2skS3Y.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/useNavigate-Cv0ISMoZ.js 304 Not Modified (1ms)
+[wrangler:info] GET /assets/createServerFn-P4DHUsDm.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/AlertDialog-B1f7739D.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/templates._name-BfGks6PJ.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/docs-sidebar-Bes1MTKu.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/docs-rail-Cuqdpf6L.js 304 Not Modified (3ms)
+[wrangler:info] GET /components/Card 200 OK (9ms)
+[wrangler:info] GET /assets/index-DUOfKcWo.css 304 Not Modified (2ms)
+[wrangler:info] GET /assets/components-index-igDT1356.css 304 Not Modified (2ms)
+[wrangler:info] GET /assets/list-detail-DhvlX1gD.css 304 Not Modified (3ms)
+[wrangler:info] GET /assets/index-DFvY9g0Y.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/templates-CYplf74Z.css 304 Not Modified (3ms)
+[wrangler:info] GET /assets/popup-DsbTfwV4.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/sides-BW0P0Q_c.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/state-DTHblExJ.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/catalog-fXxemw_B.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/dialog-parts-h9wgyZYu.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/dialog-parts-CAun7xyK.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/keyboard-aV5skV1d.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/shortcut-slot-GwaIOtTQ.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/Dialog-DSaobNbM.js 304 Not Modified (5ms)
+[wrangler:info] GET /assets/modal-attribute-DbfmoG7F.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/Inter-Regular-COLGFB3M.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Inter-SemiBold-BAEEcJ4E.woff2 304 Not Modified (2ms)
+[wrangler:info] GET /assets/Inter-Medium-CDhBSFyE.woff2 304 Not Modified (2ms)
+[wrangler:info] GET /assets/JetBrainsMono-Regular-BQaDgvhP.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Drawer-DvbcwXfr.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/sheet-Cj4Z2HpG.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Popover-fg9UuTv6.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/announce-CDHbrsUO.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/HoverCard-CbktEtam.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/demo-workflows-Ivb3rY0G.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Regular-B2a76lLF.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2 304 Not Modified (4ms)
+[wrangler:info] GET /assets/reference-ZpKffbrm.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/template-catalog-B3Sos_Cj.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/copy-De7kmzAr.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/useNavigate-Cv0ISMoZ.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/createServerFn-P4DHUsDm.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/lazyRouteComponent-Dz2skS3Y.js 304 Not Modified (5ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-SemiBold-FtXILkUg.woff2 200 OK (2ms)
+[wrangler:info] GET /assets/AlertDialog-B1f7739D.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/components._name-BmDO4aB3.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/docs-sidebar-Bes1MTKu.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/docs-rail-Cuqdpf6L.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/markdown-document-BmpTGvhG.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/squadmates-ClW4kBUo.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/workflow-examples-DqXfg73Z.js 304 Not Modified (4ms)
+[wrangler:info] GET /components/RunWaterfall 200 OK (16ms)
+[wrangler:info] GET /assets/index-DUOfKcWo.css 304 Not Modified (2ms)
+[wrangler:info] GET /assets/index-DFvY9g0Y.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/popup-DsbTfwV4.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/components-index-igDT1356.css 304 Not Modified (5ms)
+[wrangler:info] GET /assets/templates-CYplf74Z.css 304 Not Modified (5ms)
+[wrangler:info] GET /assets/list-detail-DhvlX1gD.css 304 Not Modified (4ms)
+[wrangler:info] GET /assets/sides-BW0P0Q_c.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/catalog-fXxemw_B.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/dialog-parts-CAun7xyK.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/keyboard-aV5skV1d.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/state-DTHblExJ.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/dialog-parts-h9wgyZYu.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/shortcut-slot-GwaIOtTQ.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/Dialog-DSaobNbM.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/Inter-Medium-CDhBSFyE.woff2 304 Not Modified (2ms)
+[wrangler:info] GET /assets/Inter-Regular-COLGFB3M.woff2 304 Not Modified (2ms)
+[wrangler:info] GET /assets/Inter-SemiBold-BAEEcJ4E.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/JetBrainsMono-Regular-BQaDgvhP.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Drawer-DvbcwXfr.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/modal-attribute-DbfmoG7F.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/sheet-Cj4Z2HpG.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/HoverCard-CbktEtam.js 304 Not Modified (1ms)
+[wrangler:info] GET /assets/Popover-fg9UuTv6.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/demo-workflows-Ivb3rY0G.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/copy-De7kmzAr.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/announce-CDHbrsUO.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/reference-ZpKffbrm.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/template-catalog-B3Sos_Cj.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/lazyRouteComponent-Dz2skS3Y.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/useNavigate-Cv0ISMoZ.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/createServerFn-P4DHUsDm.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/markdown-document-BmpTGvhG.js 304 Not Modified (7ms)
+[wrangler:info] GET /assets/components._name-BmDO4aB3.js 304 Not Modified (7ms)
+[wrangler:info] GET /assets/docs-sidebar-Bes1MTKu.js 304 Not Modified (7ms)
+[wrangler:info] GET /assets/AlertDialog-B1f7739D.js 304 Not Modified (7ms)
+[wrangler:info] GET /assets/docs-rail-Cuqdpf6L.js 304 Not Modified (7ms)
+[wrangler:info] GET /assets/workflow-examples-DqXfg73Z.js 304 Not Modified (5ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Regular-B2a76lLF.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-SemiBold-FtXILkUg.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/squadmates-ClW4kBUo.js 304 Not Modified (4ms)
+[wrangler:info] GET /templates/team-board 200 OK (11ms)
+[wrangler:info] GET /assets/index-DUOfKcWo.css 304 Not Modified (2ms)
+[wrangler:info] GET /assets/components-index-igDT1356.css 304 Not Modified (3ms)
+[wrangler:info] GET /assets/templates-CYplf74Z.css 304 Not Modified (3ms)
+[wrangler:info] GET /assets/list-detail-DhvlX1gD.css 304 Not Modified (4ms)
+[wrangler:info] GET /assets/index-DFvY9g0Y.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/popup-DsbTfwV4.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/sides-BW0P0Q_c.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/catalog-fXxemw_B.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/state-DTHblExJ.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/dialog-parts-CAun7xyK.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/keyboard-aV5skV1d.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/dialog-parts-h9wgyZYu.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/shortcut-slot-GwaIOtTQ.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Dialog-DSaobNbM.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/modal-attribute-DbfmoG7F.js 304 Not Modified (1ms)
+[wrangler:info] GET /assets/Inter-Regular-COLGFB3M.woff2 304 Not Modified (2ms)
+[wrangler:info] GET /assets/Inter-SemiBold-BAEEcJ4E.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/HoverCard-CbktEtam.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Drawer-DvbcwXfr.js 304 Not Modified (5ms)
+[wrangler:info] GET /assets/sheet-Cj4Z2HpG.js 304 Not Modified (5ms)
+[wrangler:info] GET /assets/Popover-fg9UuTv6.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/Inter-Medium-CDhBSFyE.woff2 304 Not Modified (2ms)
+[wrangler:info] GET /assets/JetBrainsMono-Regular-BQaDgvhP.woff2 304 Not Modified (1ms)
+[wrangler:info] GET /assets/announce-CDHbrsUO.js 304 Not Modified (1ms)
+[wrangler:info] GET /assets/reference-ZpKffbrm.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/template-catalog-B3Sos_Cj.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/demo-workflows-Ivb3rY0G.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/copy-De7kmzAr.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/lazyRouteComponent-Dz2skS3Y.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/useNavigate-Cv0ISMoZ.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/createServerFn-P4DHUsDm.js 304 Not Modified (1ms)
+[wrangler:info] GET /assets/AlertDialog-B1f7739D.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/templates._name-BfGks6PJ.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/docs-sidebar-Bes1MTKu.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/docs-rail-Cuqdpf6L.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Regular-B2a76lLF.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-SemiBold-FtXILkUg.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /templates/app-shell 200 OK (4ms)
+[wrangler:info] GET /assets/index-DUOfKcWo.css 304 Not Modified (3ms)
+[wrangler:info] GET /assets/list-detail-DhvlX1gD.css 304 Not Modified (3ms)
+[wrangler:info] GET /assets/index-DFvY9g0Y.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/components-index-igDT1356.css 304 Not Modified (4ms)
+[wrangler:info] GET /assets/templates-CYplf74Z.css 304 Not Modified (4ms)
+[wrangler:info] GET /assets/popup-DsbTfwV4.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/sides-BW0P0Q_c.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/catalog-fXxemw_B.js 304 Not Modified (1ms)
+[wrangler:info] GET /assets/dialog-parts-h9wgyZYu.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/dialog-parts-CAun7xyK.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/state-DTHblExJ.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/keyboard-aV5skV1d.js 304 Not Modified (1ms)
+[wrangler:info] GET /assets/shortcut-slot-GwaIOtTQ.js 304 Not Modified (1ms)
+[wrangler:info] GET /assets/Inter-Regular-COLGFB3M.woff2 304 Not Modified (2ms)
+[wrangler:info] GET /assets/Inter-SemiBold-BAEEcJ4E.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Inter-Medium-CDhBSFyE.woff2 304 Not Modified (2ms)
+[wrangler:info] GET /assets/Dialog-DSaobNbM.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/modal-attribute-DbfmoG7F.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/Drawer-DvbcwXfr.js 304 Not Modified (5ms)
+[wrangler:info] GET /assets/Popover-fg9UuTv6.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/announce-CDHbrsUO.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/sheet-Cj4Z2HpG.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/HoverCard-CbktEtam.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-SemiBold-FtXILkUg.woff2 304 Not Modified (1ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Regular-B2a76lLF.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/copy-De7kmzAr.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/reference-ZpKffbrm.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/demo-workflows-Ivb3rY0G.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/template-catalog-B3Sos_Cj.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/lazyRouteComponent-Dz2skS3Y.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/useNavigate-Cv0ISMoZ.js 304 Not Modified (1ms)
+[wrangler:info] GET /assets/createServerFn-P4DHUsDm.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/AlertDialog-B1f7739D.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/templates._name-BfGks6PJ.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/docs-sidebar-Bes1MTKu.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/docs-rail-Cuqdpf6L.js 304 Not Modified (2ms)
+[wrangler:info] GET /components/Card 200 OK (8ms)
+[wrangler:info] GET /components/Card 200 OK (17ms)
+[wrangler:info] GET /assets/index-DUOfKcWo.css 200 OK (6ms)
+[wrangler:info] GET /assets/components-index-igDT1356.css 200 OK (6ms)
+[wrangler:info] GET /assets/index-DUOfKcWo.css 200 OK (15ms)
+[wrangler:info] GET /assets/components-index-igDT1356.css 200 OK (15ms)
+[wrangler:info] GET /assets/templates-CYplf74Z.css 200 OK (15ms)
+[wrangler:info] GET /assets/list-detail-DhvlX1gD.css 200 OK (15ms)
+[wrangler:info] GET /assets/index-DFvY9g0Y.js 200 OK (15ms)
+[wrangler:info] GET /assets/popup-DsbTfwV4.js 200 OK (15ms)
+[wrangler:info] GET /assets/templates-CYplf74Z.css 200 OK (18ms)
+[wrangler:info] GET /assets/list-detail-DhvlX1gD.css 200 OK (18ms)
+[wrangler:info] GET /assets/index-DFvY9g0Y.js 200 OK (18ms)
+[wrangler:info] GET /assets/popup-DsbTfwV4.js 200 OK (18ms)
+[wrangler:info] GET /assets/sides-BW0P0Q_c.js 200 OK (19ms)
+[wrangler:info] GET /assets/catalog-fXxemw_B.js 200 OK (9ms)
+[wrangler:info] GET /assets/sides-BW0P0Q_c.js 200 OK (10ms)
+[wrangler:info] GET /assets/state-DTHblExJ.js 200 OK (9ms)
+[wrangler:info] GET /assets/catalog-fXxemw_B.js 200 OK (9ms)
+[wrangler:info] GET /assets/state-DTHblExJ.js 200 OK (10ms)
+[wrangler:info] GET /assets/dialog-parts-h9wgyZYu.js 200 OK (13ms)
+[wrangler:info] GET /assets/keyboard-aV5skV1d.js 200 OK (12ms)
+[wrangler:info] GET /assets/dialog-parts-h9wgyZYu.js 200 OK (12ms)
+[wrangler:info] GET /assets/dialog-parts-CAun7xyK.js 200 OK (13ms)
+[wrangler:info] GET /assets/dialog-parts-CAun7xyK.js 200 OK (11ms)
+[wrangler:info] GET /assets/shortcut-slot-GwaIOtTQ.js 200 OK (16ms)
+[wrangler:info] GET /assets/shortcut-slot-GwaIOtTQ.js 200 OK (15ms)
+[wrangler:info] GET /assets/keyboard-aV5skV1d.js 200 OK (16ms)
+[wrangler:info] GET /assets/Drawer-DvbcwXfr.js 200 OK (12ms)
+[wrangler:info] GET /assets/Dialog-DSaobNbM.js 200 OK (11ms)
+[wrangler:info] GET /assets/Dialog-DSaobNbM.js 200 OK (13ms)
+[wrangler:info] GET /assets/modal-attribute-DbfmoG7F.js 200 OK (13ms)
+[wrangler:info] GET /assets/sheet-Cj4Z2HpG.js 200 OK (9ms)
+[wrangler:info] GET /assets/modal-attribute-DbfmoG7F.js 200 OK (10ms)
+[wrangler:info] GET /assets/Drawer-DvbcwXfr.js 200 OK (11ms)
+[wrangler:info] GET /assets/sheet-Cj4Z2HpG.js 200 OK (11ms)
+[wrangler:info] GET /assets/Inter-Regular-COLGFB3M.woff2 200 OK (8ms)
+[wrangler:info] GET /assets/HoverCard-CbktEtam.js 200 OK (9ms)
+[wrangler:info] GET /assets/Popover-fg9UuTv6.js 200 OK (10ms)
+[wrangler:info] GET /assets/Inter-SemiBold-BAEEcJ4E.woff2 200 OK (12ms)
+[wrangler:info] GET /assets/Inter-Medium-CDhBSFyE.woff2 200 OK (11ms)
+[wrangler:info] GET /assets/JetBrainsMono-Regular-BQaDgvhP.woff2 200 OK (13ms)
+[wrangler:info] GET /assets/Inter-Medium-CDhBSFyE.woff2 200 OK (7ms)
+[wrangler:info] GET /assets/HoverCard-CbktEtam.js 200 OK (7ms)
+[wrangler:info] GET /assets/Inter-SemiBold-BAEEcJ4E.woff2 200 OK (8ms)
+[wrangler:info] GET /assets/Inter-Regular-COLGFB3M.woff2 200 OK (8ms)
+[wrangler:info] GET /assets/Popover-fg9UuTv6.js 200 OK (9ms)
+[wrangler:info] GET /assets/copy-De7kmzAr.js 200 OK (13ms)
+[wrangler:info] GET /assets/reference-ZpKffbrm.js 200 OK (9ms)
+[wrangler:info] GET /assets/announce-CDHbrsUO.js 200 OK (14ms)
+[wrangler:info] GET /assets/demo-workflows-Ivb3rY0G.js 200 OK (13ms)
+[wrangler:info] GET /assets/reference-ZpKffbrm.js 200 OK (13ms)
+[wrangler:info] GET /assets/JetBrainsMono-Regular-BQaDgvhP.woff2 200 OK (13ms)
+[wrangler:info] GET /assets/announce-CDHbrsUO.js 200 OK (13ms)
+[wrangler:info] GET /assets/demo-workflows-Ivb3rY0G.js 200 OK (13ms)
+[wrangler:info] GET /assets/copy-De7kmzAr.js 200 OK (13ms)
+[wrangler:info] GET /assets/template-catalog-B3Sos_Cj.js 200 OK (12ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Regular-B2a76lLF.woff2 200 OK (4ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2 200 OK (3ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2 200 OK (8ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-SemiBold-FtXILkUg.woff2 200 OK (8ms)
+[wrangler:info] GET /assets/lazyRouteComponent-Dz2skS3Y.js 200 OK (9ms)
+[wrangler:info] GET /assets/useNavigate-Cv0ISMoZ.js 200 OK (9ms)
+[wrangler:info] GET /assets/template-catalog-B3Sos_Cj.js 200 OK (9ms)
+[wrangler:info] GET /assets/lazyRouteComponent-Dz2skS3Y.js 200 OK (9ms)
+[wrangler:info] GET /assets/components._name-BmDO4aB3.js 200 OK (12ms)
+[wrangler:info] GET /assets/AlertDialog-B1f7739D.js 200 OK (12ms)
+[wrangler:info] GET /assets/createServerFn-P4DHUsDm.js 200 OK (13ms)
+[wrangler:info] GET /assets/useNavigate-Cv0ISMoZ.js 200 OK (13ms)
+[wrangler:info] GET /assets/AlertDialog-B1f7739D.js 200 OK (13ms)
+[wrangler:info] GET /assets/createServerFn-P4DHUsDm.js 200 OK (13ms)
+[wrangler:info] GET /assets/markdown-document-BmpTGvhG.js 200 OK (8ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Regular-B2a76lLF.woff2 200 OK (9ms)
+[wrangler:info] GET /assets/components._name-BmDO4aB3.js 200 OK (12ms)
+[wrangler:info] GET /assets/markdown-document-BmpTGvhG.js 200 OK (12ms)
+[wrangler:info] GET /assets/docs-sidebar-Bes1MTKu.js 200 OK (8ms)
+[wrangler:info] GET /assets/squadmates-ClW4kBUo.js 200 OK (8ms)
+[wrangler:info] GET /assets/workflow-examples-DqXfg73Z.js 200 OK (7ms)
+[wrangler:info] GET /assets/workflow-examples-DqXfg73Z.js 200 OK (8ms)
+[wrangler:info] GET /assets/docs-rail-Cuqdpf6L.js 200 OK (9ms)
+[wrangler:info] GET /assets/docs-sidebar-Bes1MTKu.js 200 OK (9ms)
+[wrangler:info] GET /assets/docs-rail-Cuqdpf6L.js 200 OK (7ms)
+[wrangler:info] GET /assets/squadmates-ClW4kBUo.js 200 OK (3ms)
+[wrangler:info] GET /components/RunWaterfall 200 OK (14ms)
+[wrangler:info] GET /assets/index-DUOfKcWo.css 200 OK (4ms)
+[wrangler:info] GET /assets/index-DFvY9g0Y.js 200 OK (9ms)
+[wrangler:info] GET /assets/popup-DsbTfwV4.js 200 OK (9ms)
+[wrangler:info] GET /assets/components-index-igDT1356.css 200 OK (9ms)
+[wrangler:info] GET /assets/templates-CYplf74Z.css 200 OK (9ms)
+[wrangler:info] GET /assets/list-detail-DhvlX1gD.css 200 OK (9ms)
+[wrangler:info] GET /assets/sides-BW0P0Q_c.js 200 OK (3ms)
+[wrangler:info] GET /assets/catalog-fXxemw_B.js 200 OK (3ms)
+[wrangler:info] GET /assets/state-DTHblExJ.js 200 OK (5ms)
+[wrangler:info] GET /assets/dialog-parts-h9wgyZYu.js 200 OK (7ms)
+[wrangler:info] GET /assets/dialog-parts-CAun7xyK.js 200 OK (7ms)
+[wrangler:info] GET /assets/shortcut-slot-GwaIOtTQ.js 200 OK (6ms)
+[wrangler:info] GET /assets/keyboard-aV5skV1d.js 200 OK (6ms)
+[wrangler:info] GET /assets/modal-attribute-DbfmoG7F.js 200 OK (3ms)
+[wrangler:info] GET /assets/Dialog-DSaobNbM.js 200 OK (5ms)
+[wrangler:info] GET /assets/Drawer-DvbcwXfr.js 200 OK (3ms)
+[wrangler:info] GET /assets/HoverCard-CbktEtam.js 200 OK (4ms)
+[wrangler:info] GET /assets/sheet-Cj4Z2HpG.js 200 OK (4ms)
+[wrangler:info] GET /assets/Popover-fg9UuTv6.js 200 OK (7ms)
+[wrangler:info] GET /assets/announce-CDHbrsUO.js 200 OK (6ms)
+[wrangler:info] GET /assets/copy-De7kmzAr.js 200 OK (6ms)
+[wrangler:info] GET /assets/reference-ZpKffbrm.js 200 OK (5ms)
+[wrangler:info] GET /assets/demo-workflows-Ivb3rY0G.js 200 OK (8ms)
+[wrangler:info] GET /assets/lazyRouteComponent-Dz2skS3Y.js 200 OK (5ms)
+[wrangler:info] GET /assets/template-catalog-B3Sos_Cj.js 200 OK (6ms)
+[wrangler:info] GET /assets/createServerFn-P4DHUsDm.js 200 OK (4ms)
+[wrangler:info] GET /assets/useNavigate-Cv0ISMoZ.js 200 OK (4ms)
+[wrangler:info] GET /assets/AlertDialog-B1f7739D.js 200 OK (5ms)
+[wrangler:info] GET /assets/markdown-document-BmpTGvhG.js 200 OK (4ms)
+[wrangler:info] GET /assets/components._name-BmDO4aB3.js 200 OK (5ms)
+[wrangler:info] GET /assets/docs-rail-Cuqdpf6L.js 200 OK (5ms)
+[wrangler:info] GET /assets/docs-sidebar-Bes1MTKu.js 200 OK (5ms)
+[wrangler:info] GET /assets/squadmates-ClW4kBUo.js 200 OK (4ms)
+[wrangler:info] GET /assets/workflow-examples-DqXfg73Z.js 200 OK (4ms)
+[wrangler:info] GET /assets/Inter-SemiBold-BAEEcJ4E.woff2 200 OK (3ms)
+[wrangler:info] GET /assets/Inter-Medium-CDhBSFyE.woff2 200 OK (3ms)
+[wrangler:info] GET /assets/Inter-Regular-COLGFB3M.woff2 200 OK (4ms)
+[wrangler:info] GET /assets/JetBrainsMono-Regular-BQaDgvhP.woff2 200 OK (3ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2 200 OK (1ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Regular-B2a76lLF.woff2 200 OK (1ms)
+[wrangler:info] GET /assets/sheet-presentation-CKzklZ2y.js 200 OK (2ms)
+{run-worktree}/apps/preview:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @tensquads/preview@ preview: `wrangler dev --config dist/server/wrangler.json --ip 127.0.0.1 --port ${PREVIEW_PORT:-5173}`
+Exit status 130
