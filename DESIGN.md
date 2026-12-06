@@ -303,7 +303,7 @@ One family: `--ts-font-sans` (Inter, then IBM Plex Sans Arabic for Arabic). Code
 | Card subtitle, legends, footers | `--ts-text-xs-*` in `--ts-text-secondary` | 12/18 |
 | Body and page subtitle | `--ts-text-md-*` | 16/24 |
 | Dense UI (nav items, table cells, facts) | `--ts-text-sm-*` | 14/20 |
-| Stat value | `--ts-heading-xl-font-size`, weight 600, tabular numerals (`stat-tile.css`) | 32 |
+| Stat value | See the [StatTile sizing contract](packages/ui/src/react/StatTile/StatTile.md) | Responsive |
 | Buttons | `--ts-button-sm-*`, `--ts-button-md-*`, `--ts-button-lg-*` | 500 |
 | Badges | `--ts-badge-*` | 12, 600 |
 | Form labels and values | `--ts-field-label-*`, `--ts-field-value-*`, `--ts-input-text-*` | — |
