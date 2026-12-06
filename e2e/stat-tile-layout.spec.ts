@@ -4,6 +4,52 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { StatTile } from "../packages/ui/src/react/StatTile/StatTile";
 
+for (const direction of ["ltr", "rtl"] as const) {
+	test(`StatTile wrapped trends fill their line in ${direction}`, async ({ page }) => {
+		const cases = [
+			{ value: "123456789012", width: "17rem", stacked: true },
+			{ value: "123456789012", unit: "SAR", width: "17rem", stacked: true },
+			{ value: "42", width: "12rem", stacked: true },
+			{ value: "42", width: "17rem", stacked: false },
+			{ value: "123456789012", unit: "SAR", width: "30rem", stacked: false },
+		];
+		const tiles = cases
+			.map(({ value, unit, width }) =>
+				renderToStaticMarkup(
+					createElement(StatTile, {
+						label: "Revenue",
+						value,
+						unit,
+						series: [3, 7, 4, 9],
+						style: { inlineSize: width, boxSizing: "content-box" },
+					}),
+				),
+			)
+			.join("");
+		await page.setContent(`<html dir="${direction}" data-theme="light"><body>${tiles}</body></html>`);
+		await page.addStyleTag({ content: readFileSync("packages/ui/src/tokens/tokens.css", "utf8") });
+		await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/stat-tile.css", "utf8") });
+		for (const [index, { stacked }] of cases.entries()) {
+			const tile = page.getByRole("article").nth(index);
+			const main = await tile.locator(".ts-stat-tile__main").boundingBox();
+			const measure = await tile.locator(".ts-stat-tile__measure").boundingBox();
+			const trend = await tile.getByRole("img").boundingBox();
+			if (!main || !measure || !trend) throw new Error("Missing metric layout");
+			if (stacked) {
+				expect(trend.y).toBeGreaterThanOrEqual(measure.y + measure.height);
+				expect(trend.x).toBeCloseTo(main.x, 1);
+				expect(trend.width).toBeCloseTo(main.width, 1);
+			} else {
+				expect(trend.y).toBeLessThan(measure.y + measure.height);
+				expect(measure.y).toBeLessThan(trend.y + trend.height);
+				expect(
+					measure.x + measure.width <= trend.x || trend.x + trend.width <= measure.x,
+				).toBe(true);
+			}
+		}
+	});
+}
+
 test("StatTile values and trends stay separate across responsive column counts", async ({ page }) => {
 	const tiles = Array.from({ length: 6 }, (_, index) =>
 		renderToStaticMarkup(
