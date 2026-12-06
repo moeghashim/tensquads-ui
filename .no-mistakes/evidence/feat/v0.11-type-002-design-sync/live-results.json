@@ -1,0 +1,224 @@
+[
+  {
+    "generator": "petra",
+    "exit": 0,
+    "output": "Wrote apps/preview/.impeccable/mocks/petra/petra-options.html"
+  },
+  {
+    "generator": "type",
+    "exit": 0,
+    "output": "Generated 4 CSS override files (33 --ts-*-font-family tokens each) and type-spec.html."
+  },
+  {
+    "actualPageHeadingFonts": [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 10
+      }
+    ]
+  },
+  {
+    "weight": 400,
+    "renderedFonts": [
+      {
+        "familyName": "IBM Plex Sans",
+        "postScriptName": "IBMPlexSans",
+        "isCustomFont": true,
+        "glyphCount": 46
+      }
+    ],
+    "tabularDigitWidths": [
+      114.25,
+      114.25
+    ]
+  },
+  {
+    "weight": 500,
+    "renderedFonts": [
+      {
+        "familyName": "IBM Plex Sans Medm",
+        "postScriptName": "IBMPlexSans-Medm",
+        "isCustomFont": true,
+        "glyphCount": 46
+      }
+    ],
+    "tabularDigitWidths": [
+      114.25,
+      114.25
+    ]
+  },
+  {
+    "weight": 600,
+    "renderedFonts": [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 46
+      }
+    ],
+    "tabularDigitWidths": [
+      114.25,
+      114.25
+    ]
+  },
+  {
+    "specimen": "arabic-probe",
+    "renderedFonts": [
+      {
+        "familyName": "IBM Plex Sans Arabic",
+        "postScriptName": "IBMPlexSansArabic",
+        "isCustomFont": true,
+        "glyphCount": 18
+      },
+      {
+        "familyName": "Times",
+        "postScriptName": "Times-Roman",
+        "isCustomFont": false,
+        "glyphCount": 4
+      }
+    ]
+  },
+  {
+    "specimen": "mono-probe",
+    "renderedFonts": [
+      {
+        "familyName": "JetBrains Mono",
+        "postScriptName": "JetBrainsMono-Regular",
+        "isCustomFont": true,
+        "glyphCount": 20
+      }
+    ]
+  },
+  {
+    "fontRequests": [
+      {
+        "url": "http://127.0.0.1:5198/assets/IBMPlexSans-Regular-B_s_wmKv.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/IBMPlexSans-SemiBold-ijaWZGYt.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/IBMPlexSans-Medium-DlylhkIy.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/JetBrainsMono-Regular-BQaDgvhP.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/IBMPlexSansArabic-Regular-B2a76lLF.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/IBMPlexSansArabic-SemiBold-FtXILkUg.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/IBMPlexSans-Regular-B_s_wmKv.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/IBMPlexSans-Medium-DlylhkIy.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/IBMPlexSans-SemiBold-ijaWZGYt.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/JetBrainsMono-Regular-BQaDgvhP.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/IBMPlexSans-Regular-B_s_wmKv.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/IBMPlexSans-SemiBold-ijaWZGYt.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/IBMPlexSans-Medium-DlylhkIy.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/JetBrainsMono-Regular-BQaDgvhP.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:5198/assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPO_-CRXMRrKATtYV0.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFWNOITd.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmhHkjko.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys43PW5fslBEg0.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/readexpro/v27/SLXYc1bJ7HE5YDoGPuzj_dh8uc7wUy8ZQQyX2IwwZEzehiB9.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPi-OCRXMRrKATtYV0.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/ibmplexsans/v23/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYbSB4Zh.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/readexpro/v27/SLXYc1bJ7HE5YDoGPuzj_dh8uc7wUy8ZQQyX2Iw1ZEzehiB9Q1U.woff2",
+        "status": 200
+      }
+    ],
+    "externalRequestsBlocked": []
+  },
+  {
+    "comp": "regenerated-petra-options.html",
+    "svgResult": {
+      "count": 91,
+      "invalid": 0
+    },
+    "heading": "Petra mascot options"
+  },
+  {
+    "comp": "regenerated-type-spec.html",
+    "svgResult": {
+      "count": 0,
+      "invalid": 0
+    },
+    "heading": "Typography & Type Composition Options"
+  }
+]
