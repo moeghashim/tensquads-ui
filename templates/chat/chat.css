@@ -33,9 +33,9 @@
 .template-chat__header h1 {
 	color: var(--ts-text-emphasis);
 	font:
-		var(--ts-panel-title-font-weight) var(--ts-panel-title-font-size) / var(--ts-panel-title-line-height)
-		var(--ts-panel-title-font-family);
-	letter-spacing: var(--ts-panel-title-letter-spacing);
+		var(--ts-heading-lg-font-weight) var(--ts-text-sm-font-size) / var(--ts-text-sm-line-height)
+		var(--ts-text-sm-font-family);
+	letter-spacing: var(--ts-text-sm-letter-spacing);
 }
 
 .template-chat__header p,
