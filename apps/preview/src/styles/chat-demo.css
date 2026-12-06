@@ -80,6 +80,10 @@
 		border: 0;
 		min-inline-size: 0;
 	}
+	.chat-hero__seg[data-slot="segmented-control"] {
+		background: var(--ts-segmented-track);
+		border: 1px solid var(--ts-border-subtle);
+	}
 	.chat-hero__seg [data-slot="segmented-control-item"] {
 		min-block-size: var(--ts-control-sm);
 		padding-inline: var(--ts-space-2-5);
@@ -417,6 +421,7 @@
 		border: var(--site-rule);
 		border-radius: var(--ts-radius-2xl);
 		background: var(--ts-surface);
+		box-shadow: var(--ts-shadow-100);
 		padding: var(--ts-space-4);
 	}
 	.chat-guide__head {

@@ -1,6 +1,6 @@
 @layer tensquads {
-	.ts-card { min-inline-size: 0; overflow: hidden; border: 0.5px solid var(--ts-panel-border); border-radius: var(--ts-radius-2xl); background: var(--ts-panel); }
-	.ts-card[data-variant="inset"] { border: 0; border-radius: var(--ts-radius-xl); padding: var(--ts-space-4); background: var(--ts-surface-secondary); }
+	.ts-card { min-inline-size: 0; overflow: hidden; border: 1px solid var(--ts-border-subtle); border-radius: var(--ts-radius-2xl); background: var(--ts-surface); box-shadow: var(--ts-shadow-100); }
+	.ts-card[data-variant="inset"] { border: 0; border-radius: var(--ts-radius-xl); padding: var(--ts-space-4); background: var(--ts-surface-secondary); box-shadow: none; }
 	.ts-card__header { min-inline-size: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ts-space-4); padding: var(--ts-space-5) var(--ts-space-5) 0; }
 	.ts-card__heading { min-inline-size: 0; }
 	.ts-card__title-row { display: flex; align-items: center; gap: var(--ts-space-2); }

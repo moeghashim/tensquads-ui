@@ -18,6 +18,7 @@
 
 .template-shell__sidebar {
 	display: grid;
+	border-inline-end: 1px solid var(--ts-border-subtle);
 }
 
 .template-shell__panel {
@@ -25,9 +26,7 @@
 	flex: 1;
 	min-inline-size: 0;
 	padding: var(--ts-space-8);
-	border-start-start-radius: var(--ts-radius-2xl);
-	border-end-start-radius: var(--ts-radius-2xl);
-	background: var(--ts-panel);
+	background: var(--ts-canvas);
 }
 
 .template-shell__panel > .ts-page-header {
@@ -53,6 +52,11 @@
 		display: block;
 		min-block-size: auto;
 	}
+
+	.template-shell__sidebar {
+		border-inline-end: 0;
+		border-block-end: 1px solid var(--ts-border-subtle);
+	}
 }
 
 @media (max-width: 60rem) {
@@ -64,9 +68,5 @@
 @media (max-width: 47.5rem) {
 	.template-shell {
 		padding: 0;
-	}
-
-	.template-shell__panel {
-		border-radius: 0;
 	}
 }

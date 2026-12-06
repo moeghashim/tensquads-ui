@@ -275,28 +275,28 @@ export const templates = {
 			{
 				name: "PageHeader",
 				role: {
-					en: "Top heading and subtitle inside the workspace content panel.",
-					ar: "العنوان الرئيسي والوصف أعلى لوحة المحتوى.",
+					en: "Top heading and subtitle at the top of the content area.",
+					ar: "العنوان الرئيسي والوصف أعلى منطقة المحتوى.",
 				},
 			},
 			{
 				name: "Card",
 				role: {
-					en: "Default content surface inside the workspace panel.",
-					ar: "مساحة المحتوى الافتراضية داخل لوحة مساحة العمل.",
+					en: "Raised content surface on the workspace ground.",
+					ar: "بطاقة محتوى مرتفعة فوق أرضية مساحة العمل.",
 				},
 			},
 			{
 				name: "ChatLauncher",
 				role: {
-					en: "Floating Ask Petra trigger anchored at the inline end of the panel.",
-					ar: "زر عائم لفتح محادثة بترا مثبت عند نهاية اللوحة.",
+					en: "Floating Ask Petra trigger anchored at the inline end of the content area.",
+					ar: "زر عائم لفتح محادثة بترا مثبت عند نهاية منطقة المحتوى.",
 				},
 			},
 		],
 		en: {
 			title: "App shell",
-			description: "Lay out a workspace with side navigation and a content panel.",
+			description: "Lay out a workspace with side navigation and a content area on the canvas ground.",
 			docs: {
 				whenToUse: [
 					"Starting any signed-in tensquads workspace screen that needs persistent navigation and squad status.",
@@ -315,10 +315,13 @@ export const templates = {
 				layoutRows: [
 					[
 						"Desktop (>= 960 px)",
-						"Sidebar sits beside the rounded content panel with ChatLauncher at the inline end.",
+						"Sidebar sits beside the canvas content area with a subtle end divider and ChatLauncher at the inline end.",
 					],
-					["Phone (< 960 px)", "Sidebar collapses into a top drawer trigger button; panel spans full width."],
-					["Right to left (ar)", "Sidebar, panel border radii and ChatLauncher placement mirror via logical CSS."],
+					[
+						"Phone (< 960 px)",
+						"Sidebar collapses into a top bar with a bottom divider and drawer button; content spans full width.",
+					],
+					["Right to left (ar)", "Sidebar, divider edge and ChatLauncher placement mirror via logical CSS."],
 				],
 				motionRows: [
 					["Press", "--ts-duration-press (100ms)", "Navigation items and ChatLauncher scale softly on press."],
@@ -333,7 +336,7 @@ export const templates = {
 		},
 		ar: {
 			title: "هيكل التطبيق",
-			description: "أنشئ مساحة عمل بقائمة جانبية ولوحة محتوى.",
+			description: "أنشئ مساحة عمل بقائمة جانبية ومنطقة محتوى على أرضية الصفحة.",
 			docs: {
 				whenToUse: [
 					"عند بدء أي شاشة مساحة عمل مسجّلة تحتاج إلى تنقّل ثابت وحالة الفريق.",
@@ -352,10 +355,13 @@ export const templates = {
 				layoutRows: [
 					[
 						"سطح المكتب (>= ٩٦٠ بكسل)",
-						"تظهر القائمة الجانبية بجانب لوحة المحتوى مع زر بترا العائم في الطرف النهائي.",
+						"تظهر القائمة الجانبية بجانب منطقة المحتوى مع فاصل خفيف وزر بترا العائم في الطرف النهائي.",
 					],
-					["الهاتف (< ٩٦٠ بكسل)", "تنطوي القائمة الجانبية إلى زر فتح في الأعلى وتمتد اللوحة بعرض الشاشة."],
-					["من اليمين إلى اليسار (ar)", "تنعكس القائمة الجانبية وزوايا اللوحة وموضع ChatLauncher تلقائيًا."],
+					[
+						"الهاتف (< ٩٦٠ بكسل)",
+						"تنطوي القائمة الجانبية إلى شريط علوي مع فاصل سفلي وزر قائمة وتمتد المنطقة بعرض الشاشة.",
+					],
+					["من اليمين إلى اليسار (ar)", "تنعكس القائمة الجانبية وحافة الفاصل وموضع ChatLauncher تلقائيًا."],
 				],
 				motionRows: [
 					[

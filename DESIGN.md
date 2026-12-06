@@ -50,8 +50,8 @@ tensquads is a quiet, neutral workspace. Grey surfaces carry the interface. Colo
 | Colour has defined roles | Use the status pairs (`--ts-success-*`, `--ts-danger-*`, `--ts-warning-*`, `--ts-caution-*`, `--ts-info-*`, `--ts-discovery-*`) for state. Use `--ts-tint-*` only for workflow node families. For chart data, follow `PLAN.md` D43. |
 | The primary is near-black, never blue | The one primary action uses `--ts-primary-solid` with `--ts-text-inverse`. Blue is only for links (`--ts-link`) and the focus ring (`--ts-ring`). |
 | One primary action per surface | One solid button per card, dialog or page header. Other actions are `soft`, `outline` or `ghost`. |
-| Layers by lightness, not by lines | The ground is `--ts-canvas`. The work area is a lighter `--ts-panel` with a hairline. Borders are thin ink alphas (`--ts-border-subtle`, `--ts-border`), never solid grey lines. |
-| Shadows are rings and small lifts | Use `--ts-shadow-hairline` or a 0.5–1 px border for cards. Lift only things that float: menus, dialogs, the toolbar, the chat launcher. Nothing glows. |
+| Layers by lightness, not by lines | The ground and side navigation are `--ts-canvas`, separated by a 1 px `--ts-border-subtle` line. In-page cards and surfaces sit directly on the ground in `--ts-surface` with a 1 px `--ts-border-subtle` line and `--ts-shadow-100` (PLAN.md D51). Inset areas use `--ts-surface-secondary`. Borders are thin ink alphas (`--ts-border-subtle`, `--ts-border`), never solid grey lines. |
+| Shadows are rings and small lifts | In-page cards and surfaces use a 1 px `--ts-border-subtle` line with `--ts-shadow-100` to lift off `--ts-canvas`. Floating surfaces (menus, dialogs, the toolbar, the chat launcher) use the stronger elevation tokens. Nothing glows. |
 | Round where you hold it | Cards and panels `--ts-radius-2xl`. Inputs, rows and tiles `--ts-radius-md` to `--ts-radius-lg`. Pills, badges and header buttons `--ts-radius-full`. |
 | Numbers are the headline | Dashboards open with big tabular numbers in StatTiles. Colour the delta, never the value. |
 | Squadmates are the only illustration | The agents are drawn as squadmates. Do not add other illustrations, stock art or emoji. |
@@ -61,7 +61,7 @@ tensquads is a quiet, neutral workspace. Grey surfaces carry the interface. Colo
 
 ## 3. App shell
 
-A signed-in tensquads screen has two columns on the `--ts-canvas` ground: the side navigation (Sidebar) and one content panel. There is no top bar inside the app. The page title lives in the content panel.
+A signed-in tensquads screen has two columns on the `--ts-canvas` ground: the side navigation (Sidebar) and the content area, separated by a 1 px `--ts-border-subtle` line. There is no top bar inside the app and no separate content panel fill (PLAN.md D51). The page title lives at the top of the content area.
 
 Reference: [Main.dc.html](/design/screens/Main.dc.html) (every workspace view). Live: [/dashboards/home](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/home), [/dashboards/admin](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/admin). Built CSS: `packages/ui/src/styles/sidebar.css`, `apps/preview/src/styles.css` (`.dashboard-*`).
 
@@ -75,11 +75,11 @@ Template: [App shell](https://tensquads-ui-preview.mohanadgh.workers.dev/templat
 | Side navigation width | 248 px, from `--ts-side-nav-width` (the Sidebar component sets it) | `sidebar.css` `.ts-sidebar` |
 | Side navigation padding | `--ts-space-3` | `sidebar.css` |
 | Gap between navigation groups | `--ts-space-4` | `sidebar.css` |
-| Content panel fill | `--ts-panel` | `styles.css` `.dashboard-panel` |
-| Content panel corners | `--ts-radius-2xl` on the inline-start corners | `styles.css` `.dashboard-panel` |
-| Content panel padding | `--ts-space-8` above 60rem, `--ts-space-4` at 60rem and below | `styles.css` |
-| Content max width | None. The panel fills the space beside the navigation. For the template preview frame, see the [Site guide](https://github.com/moeghashim/tensquads-ui/blob/main/README.md#site). | `styles.css` |
-| Mobile | Below 960 px the Sidebar becomes a 56 px bar (measured) with a menu button that opens a sheet. Below 47.5rem the content panel loses its corners. | `sidebar.css`, `styles.css` |
+| Side navigation divider | 1 px `--ts-border-subtle` on the inline-end edge (block-end below 960 px) | `app-shell.css`, `styles.css` |
+| Content area fill | `--ts-canvas` (no content panel fill or corners; PLAN.md D51) | `app-shell.css`, `styles.css` `.dashboard-panel` |
+| Content area padding | `--ts-space-8` above 60rem, `--ts-space-4` at 60rem and below | `app-shell.css`, `styles.css` |
+| Content max width | None. The content area fills the space beside the navigation. For the template preview frame, see the [Site guide](https://github.com/moeghashim/tensquads-ui/blob/main/README.md#site). | `styles.css` |
+| Mobile | Below 960 px the Sidebar becomes a 56 px bar (measured) with a block-end `--ts-border-subtle` divider and a menu button that opens a sheet. | `sidebar.css`, `app-shell.css`, `styles.css` |
 
 The Sidebar takes its width from `--ts-side-nav-width` (248 px). It does not use `--ts-side-nav-collapsed`. Use the Sidebar component; do not set its width.
 
@@ -95,7 +95,7 @@ From top to bottom:
 
 ### Header
 
-- **Inside the app** there is no header bar. The PageHeader is the first thing in the content panel.
+- **Inside the app** there is no header bar. The PageHeader is the first thing in the content area.
 - **Workflow builder**: see section 4.6 for the shared site header and builder toolbar row.
 - **Public pages** (sign in, onboarding): a top row with the logo, 68 px tall (measured, [SignIn.dc.html](/design/screens/SignIn.dc.html), [Onboarding.dc.html](/design/screens/Onboarding.dc.html)), padding 20 px / 32 px (measured; `--ts-space-5` / `--ts-space-8`).
 
@@ -105,7 +105,7 @@ From top to bottom:
 |---|---|
 | Site page frame | Full-width header and footer with `--ts-space-6` (24 px) inline gutters at 1024 px and above and `--ts-space-4` (16 px) below (`apps/preview/src/styles/site-layout.css`). Page content uses `DocsLayout` or full-width gutters with no centered max width. See the [Site guide](https://github.com/moeghashim/tensquads-ui/blob/main/README.md#site). |
 | Space around the shell in the reference screens | `--ts-page-gutter` (8 px, measured in [Main.dc.html](/design/screens/Main.dc.html)) |
-| Content panel padding | `--ts-space-8` |
+| Content area padding | `--ts-space-8` |
 | Between page header and first row | `--ts-space-6` |
 | Between rows and between cards | `--ts-space-4` |
 | Inside a card | `--ts-space-5` |
@@ -324,7 +324,7 @@ The grid is 4 px (`--ts-space-1`).
 | Between cards and rows on a page | `--ts-space-4` |
 | Card padding | `--ts-space-5` |
 | Page header to first row; chat template log padding | `--ts-space-6` |
-| Content panel padding; gap from chat template to side panel | `--ts-space-8` |
+| Content area padding; gap from chat template to side panel | `--ts-space-8` |
 | Top of a site page | `--ts-space-12` |
 | Builder panel inset | See section 4.6. |
 | Fixed control heights | `--ts-control-3xs` (22) to `--ts-control-3xl` (48). Buttons: `--ts-control-sm`, `--ts-control-md`, `--ts-control-lg`. |
@@ -335,10 +335,10 @@ The grid is 4 px (`--ts-space-1`).
 
 | Use | Token |
 |---|---|
-| Page ground, side navigation | `--ts-canvas` |
-| Content panel, Card, StatTile | `--ts-panel` with `--ts-panel-border` |
-| Chat surface, composer, raised controls | `--ts-surface` |
-| Inset areas (ApprovalCard, avatars, code) | `--ts-surface-secondary` |
+| Page ground, side navigation, content area | `--ts-canvas` |
+| Cards, StatTiles, in-page surfaces (GoalCard, LiveRuns, TaskQueue, BulkGeneration, WorkflowCard, RunWaterfall, chat surface), raised controls | `--ts-surface` with 1 px `--ts-border-subtle` and `--ts-shadow-100` |
+| Floating panels (Dialog, Drawer, AlertDialog, Palette, Inspector, MiniMap) | `--ts-panel` with `--ts-panel-border` |
+| Inset areas (Card `inset` variant, ApprovalCard, avatars, code, count pills) | `--ts-surface-secondary` |
 | Menus, command palette, dialogs | `--ts-surface-elevated` |
 | Body text | `--ts-text` |
 | Titles, names, values | `--ts-text-emphasis` |
@@ -366,7 +366,7 @@ Do not use the raw scales (`--ts-blue-*`, `--ts-gray-*`, `--ts-pink-*` and so on
 
 | Use | Token |
 |---|---|
-| Cards, panels, StatTiles, nodes, content panel | `--ts-radius-2xl` |
+| Cards, StatTiles, nodes, floating panels | `--ts-radius-2xl` |
 | Chat surface | `--ts-radius-3xl` |
 | Inset cards | `--ts-radius-xl` |
 | Buttons (not in a header), nav items, brand tile | `--ts-radius-lg` |
@@ -379,8 +379,8 @@ Do not use the raw scales (`--ts-blue-*`, `--ts-gray-*`, `--ts-pink-*` and so on
 
 | Use | Token |
 |---|---|
-| Cards, panels, tiles | none. Use `--ts-panel-border` or `--ts-shadow-hairline`. |
-| Segmented thumb, chat surface | `--ts-shadow-100` |
+| Cards, StatTiles, in-page surfaces, chat surface, segmented thumb | `--ts-shadow-100` |
+| Inset areas inside a card (Card `inset`, ApprovalCard, code) | none |
 | Hover lift on a clickable card (WorkflowCard), chat launcher | `--ts-shadow-300` |
 | Command palette | `--ts-shadow-400` |
 | Menus, tooltips, floating builder panels | `--ts-shadow-overlay` with `--ts-shadow-hairline` |
@@ -529,7 +529,7 @@ What mirrors:
 | Mirrors | Example |
 |---|---|
 | The whole shell | Sidebar on the right, content on the left ([/dashboards/home?locale=ar](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/home?locale=ar)) |
-| Content panel corners | Rounded on the inline-start side |
+| Sidebar divider | Sits on the inline-end edge of the Sidebar |
 | Grids and reading order | The 3:2 row puts the 3fr card on the right |
 | Time axes and sparklines | Time runs right to left (`stat-tile.css` flips the sparkline) |
 | Direction icons | Back arrows, chevrons, toolbar icons marked `data-mirror` |
@@ -558,11 +558,11 @@ These mistakes make a screen look generic, not like tensquads.
 | Don't | Do |
 |---|---|
 | Raw hex, rgb or pixel values that a token covers | Use the `--ts-*` token. The check fails on unknown `--ts-*` names. |
-| Ad-hoc shadows on cards (`0 4px 12px ...`) | Cards have no shadow. Use the tokens in section 5. |
+| Ad-hoc shadows on cards (`0 4px 12px ...`) | Cards use `--ts-shadow-100` with a 1 px `--ts-border-subtle` line. Use the tokens in section 5. |
 | A blue primary button | `--ts-primary-solid` (near-black) |
 | Extra accent colours, gradients, coloured card headers | Grey surfaces. Follow the [colour roles](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/colour). |
 | A centred hero layout on an app screen | Start-aligned PageHeader, then the stat row and card grid |
-| A top bar with a logo inside the app | Sidebar plus content panel |
+| A top bar with a logo inside the app | Sidebar plus content area on `--ts-canvas` |
 | Emoji or decorative illustrations | Library icons and squadmates |
 | Small uppercase labels above titles | The title and one subtitle line |
 | Wide paragraphs across the full panel | Keep prose under 75ch |
