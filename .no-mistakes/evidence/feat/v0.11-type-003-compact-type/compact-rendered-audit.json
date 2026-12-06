@@ -1,0 +1,6489 @@
+[
+  {
+    "label": "dashboards-home",
+    "rows": [
+      {
+        "text": "Good morning, Moe",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600",
+        "cls": "ts-page-header__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Here is your store overview for today",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-page-header__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Mission",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Make skincare feel simple",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "mission-pill",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Demo data",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--default",
+        "tag": "SPAN"
+      },
+      {
+        "text": "4 of 5 squads online",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Revenue",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "+12%",
+        "size": "12px",
+        "line": "18px",
+        "weight": "500",
+        "cls": "ts-stat-tile__delta ts-stat-tile__delta--positive",
+        "tag": "SPAN"
+      },
+      {
+        "text": "vs last week",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-stat-tile__foot",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Orders",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "+8%",
+        "size": "12px",
+        "line": "18px",
+        "weight": "500",
+        "cls": "ts-stat-tile__delta ts-stat-tile__delta--positive",
+        "tag": "SPAN"
+      },
+      {
+        "text": "vs last week",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-stat-tile__foot",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Average order",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "+4%",
+        "size": "12px",
+        "line": "18px",
+        "weight": "500",
+        "cls": "ts-stat-tile__delta ts-stat-tile__delta--positive",
+        "tag": "SPAN"
+      },
+      {
+        "text": "vs last week",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-stat-tile__foot",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Profit margin",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "-1 pt",
+        "size": "12px",
+        "line": "18px",
+        "weight": "500",
+        "cls": "ts-stat-tile__delta ts-stat-tile__delta--negative",
+        "tag": "SPAN"
+      },
+      {
+        "text": "vs last week",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-stat-tile__foot",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Tasks done",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Across your squads",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-stat-tile__foot",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Hours saved",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "h",
+        "size": "14px",
+        "line": "14px",
+        "weight": "400",
+        "cls": "ts-stat-tile__unit",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Estimated this week",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-stat-tile__foot",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Revenue, last 14 days",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Daily revenue",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-card__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Revenue, last 14 days",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-visually-hidden",
+        "tag": "P"
+      },
+      {
+        "text": ":",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-visually-hidden",
+        "tag": "P"
+      },
+      {
+        "text": "1: $700, 2: $738, 3: $776, 4: $814, 5: $852, 6: $890, 7: $928, 8: $850, 9: $884, 10: $918, 11: $952,",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-visually-hidden",
+        "tag": "P"
+      },
+      {
+        "text": "Previous week",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "LI"
+      },
+      {
+        "text": "This week",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "LI"
+      },
+      {
+        "text": "Needs your approval",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "4",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-card__count",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Refund",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Petra",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-approval-card__agent",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Task",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-approval-card__task",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-approval-card__task",
+        "tag": "SPAN"
+      },
+      {
+        "text": "task-1042",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "Refund order 1042 for a damaged item",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-approval-card__content",
+        "tag": "P"
+      },
+      {
+        "text": "Amount",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "$12.50",
+        "size": "12px",
+        "line": "18px",
+        "weight": "600",
+        "cls": "ts-approval-card__amount",
+        "tag": "STRONG"
+      },
+      {
+        "text": "Refund limit $42.00",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Approve",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Decline",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Send a reply",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Rio",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-approval-card__agent",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Task",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-approval-card__task",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-approval-card__task",
+        "tag": "SPAN"
+      },
+      {
+        "text": "task-1043",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "Send the customer a replacement update",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-approval-card__content",
+        "tag": "P"
+      },
+      {
+        "text": "Approve",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Decline",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Discount",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Kyoto",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-approval-card__agent",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Task",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-approval-card__task",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-approval-card__task",
+        "tag": "SPAN"
+      },
+      {
+        "text": "task-1044",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "Offer a 15% discount on the next order",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-approval-card__content",
+        "tag": "P"
+      },
+      {
+        "text": "Amount",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "$15.00",
+        "size": "12px",
+        "line": "18px",
+        "weight": "600",
+        "cls": "ts-approval-card__amount",
+        "tag": "STRONG"
+      },
+      {
+        "text": "Discount limit $20.00",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Approve",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Decline",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Refund",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Task",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-approval-card__task",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-approval-card__task",
+        "tag": "SPAN"
+      },
+      {
+        "text": "task-1088",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "Refund order 1088 after duplicate payment",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-approval-card__content",
+        "tag": "P"
+      },
+      {
+        "text": "Amount",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "$42.00",
+        "size": "12px",
+        "line": "18px",
+        "weight": "600",
+        "cls": "ts-approval-card__amount",
+        "tag": "STRONG"
+      },
+      {
+        "text": "Refund limit $55.00",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Approve",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Decline",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      }
+    ],
+    "unexpected": [],
+    "overflow": false
+  },
+  {
+    "label": "dashboards-admin",
+    "rows": [
+      {
+        "text": "Companies",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600",
+        "cls": "ts-page-header__title",
+        "tag": "H2"
+      },
+      {
+        "text": "A view of companies, squads, and platform activity",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-page-header__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Demo data",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--default",
+        "tag": "SPAN"
+      },
+      {
+        "text": "53 squads online now",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Companies",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "+1 in the last 2 weeks",
+        "size": "12px",
+        "line": "18px",
+        "weight": "500",
+        "cls": "ts-stat-tile__delta ts-stat-tile__delta--positive",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Active companies",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "2 on trial · 1 paused",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-stat-tile__foot",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Squads",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "53 online right now",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-stat-tile__foot",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Tasks done 7d",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "+9% vs last week",
+        "size": "12px",
+        "line": "18px",
+        "weight": "500",
+        "cls": "ts-stat-tile__delta ts-stat-tile__delta--positive",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Monthly recurring",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "6 paying companies",
+        "size": "12px",
+        "line": "18px",
+        "weight": "500",
+        "cls": "ts-stat-tile__delta ts-stat-tile__delta--positive",
+        "tag": "SPAN"
+      },
+      {
+        "text": "All-time value",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Avg $2,081 per paying company",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-stat-tile__foot",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Companies created, last 8 weeks",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "New company accounts",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-card__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Companies created, last 8 weeks",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-visually-hidden",
+        "tag": "P"
+      },
+      {
+        "text": ":",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-visually-hidden",
+        "tag": "P"
+      },
+      {
+        "text": "W1: 4, W2: 5, W3: 4, W4: 7, W5: 6, W6: 8, W7: 9, W8: 11",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-visually-hidden",
+        "tag": "P"
+      },
+      {
+        "text": "Prior weeks",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "LI"
+      },
+      {
+        "text": "This week",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "LI"
+      },
+      {
+        "text": "Companies by plan",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Current plan mix",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-card__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Growth",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "4 companies · 27 squads",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Starter",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "3 companies · 17 squads",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Scale",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "2 companies · 22 squads",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Average of 7.3 squads per company",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-bars__caption",
+        "tag": "P"
+      },
+      {
+        "text": "All companies",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Company accounts across the platform",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-card__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "All",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Active",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Trial",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Paused",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "All companies",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "CAPTION"
+      },
+      {
+        "text": "Company and mission",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TH"
+      },
+      {
+        "text": "Owner",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TH"
+      },
+      {
+        "text": "Plan",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TH"
+      },
+      {
+        "text": "Subscription",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TH"
+      },
+      {
+        "text": "Started",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TH"
+      },
+      {
+        "text": "All-time value",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": "is-end",
+        "tag": "TH"
+      },
+      {
+        "text": "Squads",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": "is-end",
+        "tag": "TH"
+      },
+      {
+        "text": "Online",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": "is-end",
+        "tag": "TH"
+      },
+      {
+        "text": "Northstar Goods",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Everyday outdoor essentials",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Amira Haddad",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "amira@example.com",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Growth",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Active",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Oct 18, 2025",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "$3,420",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "is-end",
+        "tag": "TD"
+      },
+      {
+        "text": "8",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "dashboard-numeric",
+        "tag": "SPAN"
+      },
+      {
+        "text": "7",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "/",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "8",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Cedar & Stone",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Thoughtful home objects",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Lina Rahman",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "lina@example.com",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Starter",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Trial",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--default",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Nov 02, 2025",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "$1,860",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "is-end",
+        "tag": "TD"
+      },
+      {
+        "text": "7",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "dashboard-numeric",
+        "tag": "SPAN"
+      },
+      {
+        "text": "6",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "/",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "7",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Golden Hour",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Small batch skincare",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Nadia Saleh",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "nadia@example.com",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Scale",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Active",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Aug 11, 2025",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "$4,105",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "is-end",
+        "tag": "TD"
+      },
+      {
+        "text": "12",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "dashboard-numeric",
+        "tag": "SPAN"
+      },
+      {
+        "text": "11",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "/",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "12",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Field Notes Co.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Paper goods for curious minds",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Sami Nasser",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "sami@example.com",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Growth",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Paused",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--warning",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Jun 21, 2025",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "$2,018",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "is-end",
+        "tag": "TD"
+      },
+      {
+        "text": "9",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "dashboard-numeric",
+        "tag": "SPAN"
+      },
+      {
+        "text": "2",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--default",
+        "tag": "SPAN"
+      },
+      {
+        "text": "/",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--default",
+        "tag": "SPAN"
+      },
+      {
+        "text": "9",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--default",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Morrow Supply",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Low waste kitchen tools",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Dalia Faris",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "dalia@example.com",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Growth",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Active",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Oct 03, 2025",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "$1,208",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "is-end",
+        "tag": "TD"
+      },
+      {
+        "text": "7",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "dashboard-numeric",
+        "tag": "SPAN"
+      },
+      {
+        "text": "6",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "/",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "7",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Bluebird Press",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Independent books and journals",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rami Khalil",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "rami@example.com",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Starter",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Active",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Sep 16, 2025",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "$964",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "is-end",
+        "tag": "TD"
+      },
+      {
+        "text": "4",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "dashboard-numeric",
+        "tag": "SPAN"
+      },
+      {
+        "text": "4",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "/",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "4",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Good Form Studio",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Daily movement essentials",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Hana Nabil",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "hana@example.com",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Scale",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Trial",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--default",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Nov 05, 2025",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "$612",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "is-end",
+        "tag": "TD"
+      },
+      {
+        "text": "10",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "dashboard-numeric",
+        "tag": "SPAN"
+      },
+      {
+        "text": "9",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "/",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "10",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Wildfern Pantry",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Seasonal pantry staples",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Yara Mansour",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "yara@example.com",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Starter",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Active",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Jul 08, 2025",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "$271",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "is-end",
+        "tag": "TD"
+      },
+      {
+        "text": "6",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "dashboard-numeric",
+        "tag": "SPAN"
+      },
+      {
+        "text": "5",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "/",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "6",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Orbit Cycle",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Repairable city bicycles",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Karim Odeh",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "karim@example.com",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Growth",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Active",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "May 12, 2025",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "$110",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "is-end",
+        "tag": "TD"
+      },
+      {
+        "text": "3",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "dashboard-numeric",
+        "tag": "SPAN"
+      },
+      {
+        "text": "3",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "/",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "3",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      }
+    ],
+    "unexpected": [],
+    "overflow": false
+  },
+  {
+    "label": "templates-app-shell",
+    "rows": [
+      {
+        "text": "Northstar Goods",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store workspace",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Store workspace",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "H2"
+      },
+      {
+        "text": "Overview",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Accounts",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rules",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Chat",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Your squad",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "H2"
+      },
+      {
+        "text": "Petra",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Squad lead",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Pisa",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Orders",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Kyoto",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Support",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rio",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Marketing",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Zurich",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Finance",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Giza",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Inventory",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Moe Ghashim",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store owner",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Workspace overview",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600",
+        "cls": "ts-page-header__title",
+        "tag": "H1"
+      },
+      {
+        "text": "Manage your store and see what your squad is working on.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-page-header__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Store operations",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Your squad handles orders, customer support and stock.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-card__body",
+        "tag": "DIV"
+      },
+      {
+        "text": "Ask Petra",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-chat-launcher__label",
+        "tag": "SPAN"
+      }
+    ],
+    "unexpected": [],
+    "overflow": false
+  },
+  {
+    "label": "templates-dashboard",
+    "rows": [
+      {
+        "text": "Northstar Goods",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store workspace",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Store workspace",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "H2"
+      },
+      {
+        "text": "Overview",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Accounts",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rules",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Chat",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Your squad",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "H2"
+      },
+      {
+        "text": "Petra",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Squad lead",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Pisa",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Orders",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Kyoto",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Support",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rio",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Marketing",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Zurich",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Finance",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Giza",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Inventory",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Moe Ghashim",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store owner",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Store overview",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600",
+        "cls": "ts-page-header__title",
+        "tag": "H1"
+      },
+      {
+        "text": "Revenue, orders and work across your squad.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-page-header__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Sample data",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--default",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Revenue",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "+12% vs last week",
+        "size": "12px",
+        "line": "18px",
+        "weight": "500",
+        "cls": "ts-stat-tile__delta ts-stat-tile__delta--positive",
+        "tag": "SPAN"
+      },
+      {
+        "text": "This week",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-stat-tile__foot",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Orders",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "This week",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-stat-tile__foot",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Average order",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "This week",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-stat-tile__foot",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Profit margin",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "This week",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-stat-tile__foot",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Tasks done",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "This week",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-stat-tile__foot",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Hours saved",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-stat-tile__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "This week",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-stat-tile__foot",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Revenue, last 14 days",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Daily revenue",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-card__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Revenue, last 14 days",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-visually-hidden",
+        "tag": "P"
+      },
+      {
+        "text": ":",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-visually-hidden",
+        "tag": "P"
+      },
+      {
+        "text": "14: $980, 15: $1,040, 16: $1,020, 17: $1,110, 18: $1,060, 19: $1,150, 20: $1,160, 21: $1,010, 22: $1",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-visually-hidden",
+        "tag": "P"
+      },
+      {
+        "text": "Work by squad",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Tasks completed this week",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-card__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Orders",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "58",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Support",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "47",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Marketing",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "32",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Finance",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "26",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Inventory",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "23",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Recent activity",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Recent activity",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "CAPTION"
+      },
+      {
+        "text": "Task",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TH"
+      },
+      {
+        "text": "Squad",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TH"
+      },
+      {
+        "text": "Status",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TH"
+      },
+      {
+        "text": "Update tracking links",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Orders",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Done",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Review refund requests",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Support",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Done",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Draft a stock reorder",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Inventory",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Done",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Ask Petra",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-chat-launcher__label",
+        "tag": "SPAN"
+      }
+    ],
+    "unexpected": [],
+    "overflow": false
+  },
+  {
+    "label": "templates-list",
+    "rows": [
+      {
+        "text": "Northstar Goods",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store workspace",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Store workspace",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "H2"
+      },
+      {
+        "text": "Overview",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Accounts",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rules",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Chat",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Your squad",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "H2"
+      },
+      {
+        "text": "Petra",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Squad lead",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Pisa",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Orders",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Kyoto",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Support",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rio",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Marketing",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Zurich",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Finance",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Giza",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Inventory",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Moe Ghashim",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store owner",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Accounts",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600",
+        "cls": "ts-page-header__title",
+        "tag": "H1"
+      },
+      {
+        "text": "See companies, subscription plans and active squads.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-page-header__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Companies",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "4",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-card__count",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Active only",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Companies",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "CAPTION"
+      },
+      {
+        "text": "Company",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TH"
+      },
+      {
+        "text": "Plan",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TH"
+      },
+      {
+        "text": "Status",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TH"
+      },
+      {
+        "text": "Squads",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": "is-end",
+        "tag": "TH"
+      },
+      {
+        "text": "Northstar Goods",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "northstar.example",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Growth",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Active",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "5",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "is-end",
+        "tag": "TD"
+      },
+      {
+        "text": "Forma Studio",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "forma.example",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Starter",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Active",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "3",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "is-end",
+        "tag": "TD"
+      },
+      {
+        "text": "Coast Supply",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "coast.example",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Growth",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Paused",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--default",
+        "tag": "SPAN"
+      },
+      {
+        "text": "4",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "is-end",
+        "tag": "TD"
+      },
+      {
+        "text": "Common Store",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "common.example",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Starter",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Active",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "2",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "is-end",
+        "tag": "TD"
+      },
+      {
+        "text": "Ask Petra",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-chat-launcher__label",
+        "tag": "SPAN"
+      }
+    ],
+    "unexpected": [],
+    "overflow": false
+  },
+  {
+    "label": "templates-settings",
+    "rows": [
+      {
+        "text": "Northstar Goods",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store workspace",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Store workspace",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "H2"
+      },
+      {
+        "text": "Overview",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Accounts",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rules",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Chat",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Your squad",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "H2"
+      },
+      {
+        "text": "Petra",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Squad lead",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Pisa",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Orders",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Kyoto",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Support",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rio",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Marketing",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Zurich",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Finance",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Giza",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Inventory",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Moe Ghashim",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store owner",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rules",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600",
+        "cls": "ts-page-header__title",
+        "tag": "H1"
+      },
+      {
+        "text": "Decide what your squad can do and when it should ask you.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-page-header__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Rulebook",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "3",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-card__count",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Refund requests",
+        "size": "14px",
+        "line": "20px",
+        "weight": "700",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Kyoto handles refunds within your limit.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "P"
+      },
+      {
+        "text": "Order tracking",
+        "size": "14px",
+        "line": "20px",
+        "weight": "700",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Pisa updates tracking when an order ships.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "P"
+      },
+      {
+        "text": "Low stock",
+        "size": "14px",
+        "line": "20px",
+        "weight": "700",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Giza drafts a reorder when stock runs low.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "P"
+      },
+      {
+        "text": "New rule",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Choose how this rule handles approval.",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-card__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Rule name",
+        "size": "14px",
+        "line": "21px",
+        "weight": "400",
+        "cls": "ts-field__label",
+        "tag": "LABEL"
+      },
+      {
+        "text": "Approval mode",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Ask first",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-segmented-control__item",
+        "tag": "BUTTON"
+      },
+      {
+        "text": "Within limit",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-segmented-control__item",
+        "tag": "BUTTON"
+      },
+      {
+        "text": "Enable this rule",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Save rule",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Limits",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Maximum amounts the squad can use without approval.",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-card__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Refund per order",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "DT"
+      },
+      {
+        "text": "$50",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "DD"
+      },
+      {
+        "text": "Daily ad spend",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "DT"
+      },
+      {
+        "text": "$200",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "DD"
+      },
+      {
+        "text": "Stock reorder",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "DT"
+      },
+      {
+        "text": "$500",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "DD"
+      },
+      {
+        "text": "Ask Petra",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-chat-launcher__label",
+        "tag": "SPAN"
+      }
+    ],
+    "unexpected": [],
+    "overflow": false
+  },
+  {
+    "label": "templates-list-detail",
+    "rows": [
+      {
+        "text": "Northstar Goods",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store workspace",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Store workspace",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "H2"
+      },
+      {
+        "text": "Overview",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Orders",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Accounts",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rules",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Chat",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Your squad",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "H2"
+      },
+      {
+        "text": "Petra",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Squad lead",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Pisa",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Orders",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Kyoto",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Support",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Zurich",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Finance",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Moe Ghashim",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store owner",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Orders",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600",
+        "cls": "ts-page-header__title",
+        "tag": "H1"
+      },
+      {
+        "text": "Orders from your store, newest first.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-page-header__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Nov 1, 2026 – Nov 26, 2026",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-date-range-picker__announcement",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Export",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Orders",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "128",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-card__count",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Status: All",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-button ts-motion-press ts-button--soft ts-button--md ts-menu-trigger template-order__status",
+        "tag": "BUTTON"
+      },
+      {
+        "text": "Orders",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "CAPTION"
+      },
+      {
+        "text": "Order",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TH"
+      },
+      {
+        "text": "Customer",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TH"
+      },
+      {
+        "text": "Date",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TH"
+      },
+      {
+        "text": "Status",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TH"
+      },
+      {
+        "text": "Total",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": "is-end",
+        "tag": "TH"
+      },
+      {
+        "text": "#1047",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "template-order__number",
+        "tag": "BDI"
+      },
+      {
+        "text": "Sara Al-Qahtani",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Nov 25, 2026",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Pending",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--warning",
+        "tag": "SPAN"
+      },
+      {
+        "text": "SAR 412.00",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "#1046",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "template-order__number",
+        "tag": "BDI"
+      },
+      {
+        "text": "Omar Haddad",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Nov 25, 2026",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Processing",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--info",
+        "tag": "SPAN"
+      },
+      {
+        "text": "SAR 1,290.00",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "#1045",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "template-order__number",
+        "tag": "BDI"
+      },
+      {
+        "text": "Lina Farouk",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Nov 24, 2026",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Paid",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "SAR 86.50",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "#1044",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "template-order__number",
+        "tag": "BDI"
+      },
+      {
+        "text": "Yousef Nasser",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Nov 23, 2026",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Paid",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "SAR 779.70",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "#1043",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "template-order__number",
+        "tag": "BDI"
+      },
+      {
+        "text": "Huda Salem",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Nov 22, 2026",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Refunded",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--default",
+        "tag": "SPAN"
+      },
+      {
+        "text": "SAR 240.00",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "#1042",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "template-order__number",
+        "tag": "BDI"
+      },
+      {
+        "text": "Khalid Mansour",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Nov 21, 2026",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "",
+        "tag": "TD"
+      },
+      {
+        "text": "Failed",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--danger",
+        "tag": "SPAN"
+      },
+      {
+        "text": "SAR 155.00",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "Showing 6 of 128",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Order",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "P"
+      },
+      {
+        "text": "#1044",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "Paid",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Yousef Nasser",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "yousef@example.com",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Placed",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "DT"
+      },
+      {
+        "text": "Nov 23, 2026",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "TIME"
+      },
+      {
+        "text": "Payment",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "DT"
+      },
+      {
+        "text": "Mada •• 4421",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "DD"
+      },
+      {
+        "text": "Items",
+        "size": "12px",
+        "line": "18px",
+        "weight": "600",
+        "cls": null,
+        "tag": "H3"
+      },
+      {
+        "text": "1",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "×",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Linen throw, sand",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "SAR 289.00",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "2",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "×",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Stoneware mug set",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "SAR 240.00",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "1",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "×",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Olive wood board",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "SAR 149.00",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "Subtotal",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "DT"
+      },
+      {
+        "text": "SAR 678.00",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "VAT 15%",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "DT"
+      },
+      {
+        "text": "SAR 101.70",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "Shipping",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "DT"
+      },
+      {
+        "text": "Free",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "DD"
+      },
+      {
+        "text": "Total",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "DT"
+      },
+      {
+        "text": "SAR 779.70",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "Activity",
+        "size": "12px",
+        "line": "18px",
+        "weight": "600",
+        "cls": null,
+        "tag": "H3"
+      },
+      {
+        "text": "Handled by Pisa",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-order__handler",
+        "tag": "DIV"
+      },
+      {
+        "text": "Order placed",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "10:42",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Payment captured",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "10:43",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Packed by Giza",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "14:05",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Out for delivery",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Today, 09:10",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Refund",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Contact customer",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "A person confirms refunds. Pisa cannot refund on its own.",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-order__note",
+        "tag": "P"
+      }
+    ],
+    "unexpected": [],
+    "overflow": false
+  },
+  {
+    "label": "templates-chat",
+    "rows": [
+      {
+        "text": "Northstar Goods",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store workspace",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Store workspace",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "H2"
+      },
+      {
+        "text": "Overview",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Accounts",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rules",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Chat",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Your squad",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "H2"
+      },
+      {
+        "text": "Petra",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Squad lead",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Pisa",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Orders",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Kyoto",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Support",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rio",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Marketing",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Zurich",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Finance",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Giza",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Inventory",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Moe Ghashim",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store owner",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Petra",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "H1"
+      },
+      {
+        "text": "Squad lead",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "P"
+      },
+      {
+        "text": "Replay",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Any refunds waiting?",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-chat__user-message",
+        "tag": "DIV"
+      },
+      {
+        "text": "Kyoto",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Review refund requests",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-chat__status ts-chat__status--default",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Done",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-chat__reply",
+        "tag": "DIV"
+      },
+      {
+        "text": "Kyoto reviewed the refund queue. One case needs your instructions.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "P"
+      },
+      {
+        "text": "Instructions for Kyoto",
+        "size": "14px",
+        "line": "21px",
+        "weight": "400",
+        "cls": "ts-field__label",
+        "tag": "LABEL"
+      },
+      {
+        "text": "Send instructions",
+        "size": "14px",
+        "line": "14px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Any refunds waiting?",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "What is low on stock?",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "How did ads do this week?",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Recent hand-offs",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Work Petra assigned to the squad",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-card__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Kyoto",
+        "size": "14px",
+        "line": "20px",
+        "weight": "700",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Refund review",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "P"
+      },
+      {
+        "text": "Giza",
+        "size": "14px",
+        "line": "20px",
+        "weight": "700",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Stock check",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "P"
+      },
+      {
+        "text": "Pisa",
+        "size": "14px",
+        "line": "20px",
+        "weight": "700",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Order tracking",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "P"
+      }
+    ],
+    "unexpected": [],
+    "overflow": false
+  },
+  {
+    "label": "templates-team-board",
+    "rows": [
+      {
+        "text": "Store workspace",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store workspace",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Store workspace",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "H2"
+      },
+      {
+        "text": "Overview",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Team board",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Accounts",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rules",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Chat",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-item-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Your squad",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "H2"
+      },
+      {
+        "text": "Petra",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Squad lead",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Pisa",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Orders",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Kyoto",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Support",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Zurich",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Finance",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Giza",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Inventory",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-sidebar-visually-hidden",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Moe",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": null,
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store owner",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Team board",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600",
+        "cls": "ts-page-header__title",
+        "tag": "H1"
+      },
+      {
+        "text": "Order fulfillment and background jobs in one thread.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-page-header__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Moe",
+        "size": "12px",
+        "line": "12px",
+        "weight": "600",
+        "cls": "ts-avatar__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "12px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-avatar__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "12px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-avatar__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "12px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-avatar__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "12px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-avatar__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "3 more",
+        "size": "12px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-avatar__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "6 online",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-board__presence-count",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Board rules",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Order fulfillment",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": null,
+        "tag": "H2"
+      },
+      {
+        "text": "2 active runs",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--info",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Moe",
+        "size": "12px",
+        "line": "12px",
+        "weight": "600",
+        "cls": "ts-avatar__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "12px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-avatar__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Moe",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "template-board__msg-author",
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store owner",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-board__msg-role",
+        "tag": "SPAN"
+      },
+      {
+        "text": "09:42",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-board__msg-time",
+        "tag": "TIME"
+      },
+      {
+        "text": "Order",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-board__msg-text",
+        "tag": "P"
+      },
+      {
+        "text": "#1044",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "is flagged for express dispatch.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-board__msg-text",
+        "tag": "P"
+      },
+      {
+        "text": "@Pisa",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": "template-board__mention",
+        "tag": "SPAN"
+      },
+      {
+        "text": "check stock with Giza and prepare the shipment label.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-board__msg-text",
+        "tag": "P"
+      },
+      {
+        "text": "Ack",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "· 1",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Reply",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "12px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-avatar__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Pisa",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-chat__author",
+        "tag": "STRONG"
+      },
+      {
+        "text": "via Moe",
+        "size": "12px",
+        "line": "18px",
+        "weight": "500",
+        "cls": "ts-chat__attribution",
+        "tag": "SPAN"
+      },
+      {
+        "text": "09:42",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-chat__time",
+        "tag": "TIME"
+      },
+      {
+        "text": "Checking Riyadh stock for order",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-board__msg-text",
+        "tag": "P"
+      },
+      {
+        "text": "#1044",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": "and requesting the express courier waybill.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-board__msg-text",
+        "tag": "P"
+      },
+      {
+        "text": "Ack",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Reply",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Timeline",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Prepare express dispatch",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-agent-run__title",
+        "tag": "STRONG"
+      },
+      {
+        "text": "Pisa",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-agent-run__agent",
+        "tag": "SPAN"
+      },
+      {
+        "text": "00:18",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-agent-run__elapsed",
+        "tag": "TIME"
+      },
+      {
+        "text": "Working",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--info ts-agent-run__badge",
+        "tag": "SPAN"
+      },
+      {
+        "text": "3 of 5 steps",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-agent-run__progress-label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Done",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Verify payment capture for #1044",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Done",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Confirm 4 units in Riyadh warehouse",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "In progress",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Request Aramex express waybill",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Pending",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Attach waybill to order #1044",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Pending",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Send tracking link to customer",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Pause",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Moe",
+        "size": "12px",
+        "line": "12px",
+        "weight": "600",
+        "cls": "ts-avatar__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "12px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-avatar__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Moe",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "template-board__msg-author",
+        "tag": "STRONG"
+      },
+      {
+        "text": "Store owner",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-board__msg-role",
+        "tag": "SPAN"
+      },
+      {
+        "text": "09:45",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-board__msg-time",
+        "tag": "TIME"
+      },
+      {
+        "text": "Thanks.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-board__msg-text",
+        "tag": "P"
+      },
+      {
+        "text": "@Kyoto",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": "template-board__mention",
+        "tag": "SPAN"
+      },
+      {
+        "text": "check whether the customer asked for gift wrapping on",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-board__msg-text",
+        "tag": "P"
+      },
+      {
+        "text": "#1044",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "BDI"
+      },
+      {
+        "text": ".",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-board__msg-text",
+        "tag": "P"
+      },
+      {
+        "text": "Ack",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Reply",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Online",
+        "size": "12px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-avatar__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Kyoto",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-chat__author",
+        "tag": "STRONG"
+      },
+      {
+        "text": "via Moe",
+        "size": "12px",
+        "line": "18px",
+        "weight": "500",
+        "cls": "ts-chat__attribution",
+        "tag": "SPAN"
+      },
+      {
+        "text": "09:46",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-chat__time",
+        "tag": "TIME"
+      },
+      {
+        "text": "Checked the support inbox. No gift wrap was requested; the dispatch confirmation is ready to ship.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "template-board__msg-text",
+        "tag": "P"
+      },
+      {
+        "text": "Ack",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "· 1",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Reply",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Timeline",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Draft dispatch confirmation",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-agent-run__title",
+        "tag": "STRONG"
+      },
+      {
+        "text": "Kyoto",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-agent-run__agent",
+        "tag": "SPAN"
+      },
+      {
+        "text": "00:11",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-agent-run__elapsed",
+        "tag": "TIME"
+      },
+      {
+        "text": "Done",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--success ts-agent-run__badge",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Done",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Read customer thread for #1044",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Done",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Confirm no gift wrap requested",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Done",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Prepare English and Arabic receipt",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Ship",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "View draft",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Live work",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "3",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-card__count",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Long background jobs and runs needing attention",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-card__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Research the Riyadh home-goods market",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-wf-head__title",
+        "tag": "H3"
+      },
+      {
+        "text": "3 squadmates · Launch plan draft in progress",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-head__sub",
+        "tag": "P"
+      },
+      {
+        "text": "Working",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--info ts-wf-badge",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Elapsed",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-stat__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "17m 30s",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-wf-stat__value",
+        "tag": "STRONG"
+      },
+      {
+        "text": "Steps",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-stat__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "4 / 5",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-wf-stat__value",
+        "tag": "STRONG"
+      },
+      {
+        "text": "Outputs",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-stat__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "4",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-wf-stat__value",
+        "tag": "STRONG"
+      },
+      {
+        "text": "Squadmates",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-stat__label",
+        "tag": "SPAN"
+      },
+      {
+        "text": "3",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-wf-stat__value",
+        "tag": "STRONG"
+      },
+      {
+        "text": "0m",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-tick is-first",
+        "tag": "SPAN"
+      },
+      {
+        "text": "5m",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-tick",
+        "tag": "SPAN"
+      },
+      {
+        "text": "10m",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-tick",
+        "tag": "SPAN"
+      },
+      {
+        "text": "15m",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-tick",
+        "tag": "SPAN"
+      },
+      {
+        "text": "20m",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-tick",
+        "tag": "SPAN"
+      },
+      {
+        "text": "25m",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-tick is-last",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Now",
+        "size": "12px",
+        "line": "18px",
+        "weight": "600",
+        "cls": "ts-wf-now-tag",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Plan research scope",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": "ts-wf-row__title",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Petra",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-row__sub",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Collect market benchmarks",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": "ts-wf-row__title",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rio",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-row__sub",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Sample pricing and delivery tiers",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-wf-row__title",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rio",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-row__sub",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Summarize delivery gaps",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-wf-row__title",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Rio",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-row__sub",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Draft launch plan",
+        "size": "12px",
+        "line": "20px",
+        "weight": "500",
+        "cls": "ts-wf-row__title",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Kyoto",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-wf-row__sub",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Done",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-wf-legend__item",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Running",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-wf-legend__item",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Paused",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-wf-legend__item",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Failed",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-wf-legend__item",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Pause",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Reconcile Mada settlement batch",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-agent-run__title",
+        "tag": "STRONG"
+      },
+      {
+        "text": "Zurich",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-agent-run__agent",
+        "tag": "SPAN"
+      },
+      {
+        "text": "01:24",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-agent-run__elapsed",
+        "tag": "TIME"
+      },
+      {
+        "text": "Paused",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--warning ts-agent-run__badge",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Done",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Match 38 captured orders",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Paused",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Confirm settlement payout threshold",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Waiting for Moe to confirm SAR 14,280.00 payout.",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-agent-run__note",
+        "tag": "P"
+      },
+      {
+        "text": "Resume",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Timeline",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Reconcile Mada settlement batch",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Sync Riyadh warehouse stock",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-agent-run__title",
+        "tag": "STRONG"
+      },
+      {
+        "text": "Giza",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-agent-run__agent",
+        "tag": "SPAN"
+      },
+      {
+        "text": "00:42",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-agent-run__elapsed",
+        "tag": "TIME"
+      },
+      {
+        "text": "Failed",
+        "size": "12px",
+        "line": "24px",
+        "weight": "600",
+        "cls": "ts-badge ts-badge--danger ts-agent-run__badge",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Done",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Fetch stock delta for 24 SKUs",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Failed",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": "ts-agent-run__sr",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Push inventory lock for SKU-4412",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400",
+        "cls": null,
+        "tag": "SPAN"
+      },
+      {
+        "text": "Warehouse connector timed out on SKU-4412 (504).",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-agent-run__error",
+        "tag": "P"
+      },
+      {
+        "text": "Retry",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Timeline",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": ":",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Sync Riyadh warehouse stock",
+        "size": "12px",
+        "line": "12px",
+        "weight": "500",
+        "cls": "ts-button__content",
+        "tag": "SPAN"
+      },
+      {
+        "text": "Run timeline",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600",
+        "cls": "ts-card__title",
+        "tag": "H2"
+      },
+      {
+        "text": "Pisa · run-408",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-card__subtitle",
+        "tag": "P"
+      },
+      {
+        "text": "Run invoked",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": "ts-timeline__title",
+        "tag": "DIV"
+      },
+      {
+        "text": "09:42:01",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-timeline__time",
+        "tag": "TIME"
+      },
+      {
+        "text": "Pisa via Moe",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-timeline__description",
+        "tag": "DIV"
+      },
+      {
+        "text": "Payment verified",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": "ts-timeline__title",
+        "tag": "DIV"
+      },
+      {
+        "text": "09:42:04",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-timeline__time",
+        "tag": "TIME"
+      },
+      {
+        "text": "Mada •• 4421 captured",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-timeline__description",
+        "tag": "DIV"
+      },
+      {
+        "text": "Stock reserved",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": "ts-timeline__title",
+        "tag": "DIV"
+      },
+      {
+        "text": "09:42:09",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-timeline__time",
+        "tag": "TIME"
+      },
+      {
+        "text": "4 units locked with Giza",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-timeline__description",
+        "tag": "DIV"
+      },
+      {
+        "text": "Courier API retry",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": "ts-timeline__title",
+        "tag": "DIV"
+      },
+      {
+        "text": "09:42:14",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-timeline__time",
+        "tag": "TIME"
+      },
+      {
+        "text": "Rate limit, retried after 2 s",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-timeline__description",
+        "tag": "DIV"
+      },
+      {
+        "text": "Generating waybill",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "cls": "ts-timeline__title",
+        "tag": "DIV"
+      },
+      {
+        "text": "09:42:18",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-timeline__time",
+        "tag": "TIME"
+      },
+      {
+        "text": "Aramex express label",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400",
+        "cls": "ts-timeline__description",
+        "tag": "DIV"
+      }
+    ],
+    "unexpected": [],
+    "overflow": false
+  }
+]

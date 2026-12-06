@@ -1,0 +1,1 @@
+module.exports={testDir:process.cwd()+'/e2e',fullyParallel:true,workers:2,reporter:[['list'],['json',{outputFile:'~/.no-mistakes/evidence/01M96DE6DN9CZPX04EQJ52K76M/targeted-results.json'}]],outputDir:'~/.no-mistakes/evidence/01M96DE6DN9CZPX04EQJ52K76M/targeted-output',use:{baseURL:'http://127.0.0.1:5197',browserName:'chromium',locale:'en-US',colorScheme:'light'}};

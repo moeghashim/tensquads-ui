@@ -1,0 +1,17 @@
+
+Running 8 tests using 2 workers
+
+(node:45194) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:45193) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/bar-chart-layout.spec.ts:121:1 › BarChart fixture keeps Arabic date labels readable and sticky axis in rtl (324ms)
+  ✓  2 e2e/bar-chart-layout.spec.ts:54:1 › BarChart fixture keeps date labels readable and sticky axis in en (344ms)
+  ✓  3 e2e/dashboard-components.spec.ts:8:2 › PageHeader dashboard states (262ms)
+  ✓  4 e2e/templates.spec.ts:423:1 › settings save the chosen approval mode and switch state (670ms)
+  ✓  5 e2e/templates.spec.ts:438:1 › chat submits an inline form and locks it until replay (526ms)
+  ✓  6 e2e/templates.spec.ts:477:1 › orders select with the keyboard, move between rows and restore focus (457ms)
+  ✓  7 e2e/templates.spec.ts:535:1 › team board supports keyboard @mentions, run actions with toast, and RunWaterfall steps (1.5s)
+  ✓  8 e2e/templates.spec.ts:580:1 › team board opens run timeline bottom sheet on phones (2.0s)
+
+  8 passed (3.9s)

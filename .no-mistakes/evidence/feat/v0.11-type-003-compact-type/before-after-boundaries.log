@@ -1,0 +1,344 @@
+[
+  {
+    "state": "before",
+    "route": "/dashboards/home",
+    "locale": "en",
+    "title": {
+      "text": "Good morning, Moe",
+      "size": "36px",
+      "line": "40px",
+      "weight": "590",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif"
+    }
+  },
+  {
+    "state": "before",
+    "route": "/dashboards/home",
+    "locale": "ar",
+    "title": {
+      "text": "صباح الخير، Moe",
+      "size": "36px",
+      "line": "40px",
+      "weight": "590",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif"
+    }
+  },
+  {
+    "state": "before",
+    "route": "/templates/settings",
+    "locale": "en",
+    "title": {
+      "text": "Rules",
+      "size": "36px",
+      "line": "40px",
+      "weight": "590",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif"
+    }
+  },
+  {
+    "state": "before",
+    "route": "/templates/settings",
+    "locale": "ar",
+    "title": {
+      "text": "القواعد",
+      "size": "36px",
+      "line": "40px",
+      "weight": "590",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif"
+    }
+  },
+  {
+    "state": "before",
+    "route": "/",
+    "type": {
+      "text": "UI components for people and agents",
+      "size": "60px",
+      "line": "63.6px",
+      "weight": "600",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif"
+    }
+  },
+  {
+    "state": "before",
+    "route": "/foundations/guide",
+    "type": {
+      "text": "Read this before you build a screen. It tells you how a tensquads screen is put together. The component API is in llms.txt, in packages/ui/src/react/*/X.md and in .agents/skills/te",
+      "size": "16px",
+      "line": "27.2px",
+      "weight": "400",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif"
+    }
+  },
+  {
+    "state": "before",
+    "route": "/nodes",
+    "type": {
+      "text": "Support triage",
+      "size": "14px",
+      "line": "40px",
+      "weight": "600",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif"
+    }
+  },
+  {
+    "state": "after",
+    "route": "/dashboards/home",
+    "locale": "en",
+    "title": {
+      "text": "Good morning, Moe",
+      "size": "24px",
+      "line": "28px",
+      "weight": "600",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif"
+    }
+  },
+  {
+    "state": "after",
+    "route": "/dashboards/home",
+    "locale": "en",
+    "width": 1440,
+    "statValues": [
+      {
+        "text": "$24,680$01234567890123456789,012345678901234567890123456789",
+        "width": 86,
+        "scroll": 86
+      },
+      {
+        "text": "1,2840123456789,012345678901234567890123456789",
+        "width": 60,
+        "scroll": 60
+      },
+      {
+        "text": "$19.22$01234567890123456789.01234567890123456789",
+        "width": 73,
+        "scroll": 73
+      },
+      {
+        "text": "32.8%01234567890123456789.0123456789%",
+        "width": 68,
+        "scroll": 68
+      },
+      {
+        "text": "186012345678901234567890123456789",
+        "width": 40,
+        "scroll": 40
+      },
+      {
+        "text": "42.501234567890123456789.0123456789",
+        "width": 46,
+        "scroll": 46
+      }
+    ]
+  },
+  {
+    "state": "after",
+    "route": "/dashboards/home",
+    "locale": "en",
+    "width": 390,
+    "statValues": [
+      {
+        "text": "$24,680$01234567890123456789,012345678901234567890123456789",
+        "width": 77,
+        "scroll": 77
+      },
+      {
+        "text": "1,2840123456789,012345678901234567890123456789",
+        "width": 54,
+        "scroll": 54
+      },
+      {
+        "text": "$19.22$01234567890123456789.01234567890123456789",
+        "width": 66,
+        "scroll": 66
+      },
+      {
+        "text": "32.8%01234567890123456789.0123456789%",
+        "width": 61,
+        "scroll": 61
+      },
+      {
+        "text": "186012345678901234567890123456789",
+        "width": 36,
+        "scroll": 36
+      },
+      {
+        "text": "42.501234567890123456789.0123456789",
+        "width": 42,
+        "scroll": 42
+      }
+    ]
+  },
+  {
+    "state": "after",
+    "route": "/dashboards/home",
+    "locale": "ar",
+    "title": {
+      "text": "صباح الخير، Moe",
+      "size": "24px",
+      "line": "28px",
+      "weight": "600",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif"
+    }
+  },
+  {
+    "state": "after",
+    "route": "/dashboards/home",
+    "locale": "ar",
+    "width": 1440,
+    "statValues": [
+      {
+        "text": "‏٢٤٬٦٨٠ US$‏٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩٬٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩ US$",
+        "width": 104,
+        "scroll": 104
+      },
+      {
+        "text": "١٬٢٨٤٠١٢٣٤٥٦٧٨٩٬٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩",
+        "width": 64,
+        "scroll": 64
+      },
+      {
+        "text": "‏١٩٫٢٢ US$‏٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩٫٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩ US$",
+        "width": 102,
+        "scroll": 102
+      },
+      {
+        "text": "٣٢٫٨٪؜٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩٫٠١٢٣٤٥٦٧٨٩٪؜",
+        "width": 62,
+        "scroll": 62
+      },
+      {
+        "text": "١٨٦٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩",
+        "width": 43,
+        "scroll": 43
+      },
+      {
+        "text": "٤٢٫٥٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩٫٠١٢٣٤٥٦٧٨٩",
+        "width": 49,
+        "scroll": 49
+      }
+    ]
+  },
+  {
+    "state": "after",
+    "route": "/dashboards/home",
+    "locale": "ar",
+    "width": 390,
+    "statValues": [
+      {
+        "text": "‏٢٤٬٦٨٠ US$‏٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩٬٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩ US$",
+        "width": 94,
+        "scroll": 94
+      },
+      {
+        "text": "١٬٢٨٤٠١٢٣٤٥٦٧٨٩٬٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩",
+        "width": 57,
+        "scroll": 57
+      },
+      {
+        "text": "‏١٩٫٢٢ US$‏٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩٫٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩ US$",
+        "width": 92,
+        "scroll": 92
+      },
+      {
+        "text": "٣٢٫٨٪؜٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩٫٠١٢٣٤٥٦٧٨٩٪؜",
+        "width": 56,
+        "scroll": 56
+      },
+      {
+        "text": "١٨٦٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩",
+        "width": 38,
+        "scroll": 38
+      },
+      {
+        "text": "٤٢٫٥٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩٫٠١٢٣٤٥٦٧٨٩",
+        "width": 44,
+        "scroll": 44
+      }
+    ]
+  },
+  {
+    "state": "after",
+    "route": "/templates/settings",
+    "locale": "en",
+    "title": {
+      "text": "Rules",
+      "size": "24px",
+      "line": "28px",
+      "weight": "600",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif"
+    }
+  },
+  {
+    "state": "after",
+    "route": "/templates/settings",
+    "locale": "en",
+    "width": 1440,
+    "statValues": []
+  },
+  {
+    "state": "after",
+    "route": "/templates/settings",
+    "locale": "en",
+    "width": 390,
+    "statValues": []
+  },
+  {
+    "state": "after",
+    "route": "/templates/settings",
+    "locale": "ar",
+    "title": {
+      "text": "القواعد",
+      "size": "24px",
+      "line": "28px",
+      "weight": "600",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif"
+    }
+  },
+  {
+    "state": "after",
+    "route": "/templates/settings",
+    "locale": "ar",
+    "width": 1440,
+    "statValues": []
+  },
+  {
+    "state": "after",
+    "route": "/templates/settings",
+    "locale": "ar",
+    "width": 390,
+    "statValues": []
+  },
+  {
+    "state": "after",
+    "route": "/",
+    "type": {
+      "text": "UI components for people and agents",
+      "size": "60px",
+      "line": "63.6px",
+      "weight": "600",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif"
+    }
+  },
+  {
+    "state": "after",
+    "route": "/foundations/guide",
+    "type": {
+      "text": "Read this before you build a screen. It tells you how a tensquads screen is put together. The component API is in llms.txt, in packages/ui/src/react/*/X.md and in .agents/skills/te",
+      "size": "16px",
+      "line": "27.2px",
+      "weight": "400",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif"
+    }
+  },
+  {
+    "state": "after",
+    "route": "/nodes",
+    "type": {
+      "text": "Support triage",
+      "size": "14px",
+      "line": "40px",
+      "weight": "600",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif"
+    }
+  }
+]

@@ -1,0 +1,1497 @@
+[
+  {
+    "scenario": "PageHeader title/subtitle/meta",
+    "observed": [
+      {
+        "text": "Overview",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "A summary of store activity this week",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "Demo data53 stores online now",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      },
+      {
+        "text": "Overview",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "53 stores are online this week",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "Demo data",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      }
+    ]
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/dashboards/home",
+    "locale": "en",
+    "headers": [
+      {
+        "text": "Good morning, Moe",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "Here is your store overview for today",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "MissionMake skincare feel simpleDemo data4 of 5 squads online",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [
+      {
+        "text": "h",
+        "size": "16px",
+        "tag": "SPAN",
+        "class": "ts-stat-tile__unit"
+      }
+    ],
+    "chartLabels": [
+      {
+        "text": "$1,200",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "$600",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "$0",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "1",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "2",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "3",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "4",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "5",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "6",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "7",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "8",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "9",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "10",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "11",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "12",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "13",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "14",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ]
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/dashboards/home",
+    "locale": "en",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": [
+      {
+        "text": "h",
+        "size": "16px",
+        "tag": "SPAN",
+        "class": "ts-stat-tile__unit"
+      }
+    ]
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/dashboards/home",
+    "locale": "ar",
+    "headers": [
+      {
+        "text": "صباح الخير، Moe",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "إليك ملخص متجرك اليوم",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "المهمةجعل العناية بالبشرة أبسطبيانات تجريبية٤ من ٥ فرق متصلة",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [
+      {
+        "text": "ساعة",
+        "size": "16px",
+        "tag": "SPAN",
+        "class": "ts-stat-tile__unit"
+      }
+    ],
+    "chartLabels": [
+      {
+        "text": "‏١٬٢٠٠ US$",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "‏٦٠٠ US$",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "‏٠ US$",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "١",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٢",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٣",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٤",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٥",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٦",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٧",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٨",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٩",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "١٠",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "١١",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "١٢",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "١٣",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "١٤",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ]
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/dashboards/home",
+    "locale": "ar",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": [
+      {
+        "text": "ساعة",
+        "size": "16px",
+        "tag": "SPAN",
+        "class": "ts-stat-tile__unit"
+      }
+    ]
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/dashboards/admin",
+    "locale": "en",
+    "headers": [
+      {
+        "text": "Companies",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "A view of companies, squads, and platform activity",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "Demo data53 squads online now",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [],
+    "chartLabels": [
+      {
+        "text": "12",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "6",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "0",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "W1",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "W2",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "W3",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "W4",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "W5",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "W6",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "W7",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "W8",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ]
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/dashboards/admin",
+    "locale": "en",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": []
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/dashboards/admin",
+    "locale": "ar",
+    "headers": [
+      {
+        "text": "الشركات",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "عرض الشركات والفرق ونشاط المنصة",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "بيانات تجريبية٥٣ فريقًا متصلًا الآن",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [],
+    "chartLabels": [
+      {
+        "text": "١٢",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٦",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٠",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "الأسبوع ١",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "الأسبوع ٢",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "الأسبوع ٣",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "الأسبوع ٤",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "الأسبوع ٥",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "الأسبوع ٦",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "الأسبوع ٧",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "الأسبوع ٨",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ]
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/dashboards/admin",
+    "locale": "ar",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": []
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/templates/app-shell",
+    "locale": "en",
+    "headers": [
+      {
+        "text": "Workspace overview",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "Manage your store and see what your squad is working on.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [],
+    "chartLabels": []
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/templates/app-shell",
+    "locale": "en",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": []
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/templates/app-shell",
+    "locale": "ar",
+    "headers": [
+      {
+        "text": "نظرة عامة على مساحة العمل",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "أدر متجرك وتابع عمل فريقك.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [],
+    "chartLabels": []
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/templates/app-shell",
+    "locale": "ar",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": []
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/templates/dashboard",
+    "locale": "en",
+    "headers": [
+      {
+        "text": "Store overview",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "Revenue, orders and work across your squad.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "Sample data",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [],
+    "chartLabels": [
+      {
+        "text": "$1,500",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "$750",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "$0",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "14",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "15",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "16",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "17",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "18",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "19",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "20",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "21",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "22",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "23",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "24",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "25",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "26",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "27",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ]
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/templates/dashboard",
+    "locale": "en",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": []
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/templates/dashboard",
+    "locale": "ar",
+    "headers": [
+      {
+        "text": "نظرة عامة على المتجر",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "الإيرادات والطلبات وأعمال فريقك.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "بيانات تجريبية",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [],
+    "chartLabels": [
+      {
+        "text": "‏١٬٥٠٠ US$",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "‏٧٥٠ US$",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "‏٠ US$",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "١٤",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "١٥",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "١٦",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "١٧",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "١٨",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "١٩",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٢٠",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٢١",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٢٢",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٢٣",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٢٤",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٢٥",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٢٦",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "٢٧",
+        "size": "12px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ]
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/templates/dashboard",
+    "locale": "ar",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": []
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/templates/list",
+    "locale": "en",
+    "headers": [
+      {
+        "text": "Accounts",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "See companies, subscription plans and active squads.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [],
+    "chartLabels": []
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/templates/list",
+    "locale": "en",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": []
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/templates/list",
+    "locale": "ar",
+    "headers": [
+      {
+        "text": "الحسابات",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "تابع الشركات وخطط الاشتراك والفرق النشطة.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [],
+    "chartLabels": []
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/templates/list",
+    "locale": "ar",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": []
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/templates/settings",
+    "locale": "en",
+    "headers": [
+      {
+        "text": "Rules",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "Decide what your squad can do and when it should ask you.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [],
+    "chartLabels": []
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/templates/settings",
+    "locale": "en",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": []
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/templates/settings",
+    "locale": "ar",
+    "headers": [
+      {
+        "text": "القواعد",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "حدّد ما يمكن لفريقك تنفيذه ومتى يحتاج إلى موافقتك.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [],
+    "chartLabels": []
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/templates/settings",
+    "locale": "ar",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": []
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/templates/list-detail",
+    "locale": "en",
+    "headers": [
+      {
+        "text": "Orders",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "Orders from your store, newest first.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [],
+    "chartLabels": []
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/templates/list-detail",
+    "locale": "en",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": []
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/templates/list-detail",
+    "locale": "ar",
+    "headers": [
+      {
+        "text": "الطلبات",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "طلبات متجرك، الأحدث أولًا.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [],
+    "chartLabels": []
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/templates/list-detail",
+    "locale": "ar",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": []
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/templates/chat",
+    "locale": "en",
+    "headers": [],
+    "offScale": [],
+    "chartLabels": []
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/templates/chat",
+    "locale": "en",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": []
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/templates/chat",
+    "locale": "ar",
+    "headers": [],
+    "offScale": [],
+    "chartLabels": []
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/templates/chat",
+    "locale": "ar",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": []
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/templates/team-board",
+    "locale": "en",
+    "headers": [
+      {
+        "text": "Team board",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "Order fulfillment and background jobs in one thread.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [
+      {
+        "text": "M",
+        "size": "10px",
+        "tag": "SPAN",
+        "class": null
+      },
+      {
+        "text": "+3",
+        "size": "10px",
+        "tag": "SPAN",
+        "class": null
+      }
+    ],
+    "chartLabels": []
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/templates/team-board",
+    "locale": "en",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": [
+      {
+        "text": "M",
+        "size": "10px",
+        "tag": "SPAN",
+        "class": null
+      },
+      {
+        "text": "+3",
+        "size": "10px",
+        "tag": "SPAN",
+        "class": null
+      }
+    ]
+  },
+  {
+    "scenario": "App screen scale",
+    "route": "/templates/team-board",
+    "locale": "ar",
+    "headers": [
+      {
+        "text": "لوحة الفريق",
+        "size": "24px",
+        "line": "28px",
+        "weight": "600"
+      },
+      {
+        "text": "تنفيذ الطلبات ومهام الخلفية في محادثة واحدة.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ],
+    "offScale": [
+      {
+        "text": "م",
+        "size": "10px",
+        "tag": "SPAN",
+        "class": null
+      },
+      {
+        "text": "+٣",
+        "size": "10px",
+        "tag": "SPAN",
+        "class": null
+      }
+    ],
+    "chartLabels": []
+  },
+  {
+    "scenario": "Mobile layout",
+    "route": "/templates/team-board",
+    "locale": "ar",
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    },
+    "offScale": [
+      {
+        "text": "م",
+        "size": "10px",
+        "tag": "SPAN",
+        "class": null
+      },
+      {
+        "text": "+٣",
+        "size": "10px",
+        "tag": "SPAN",
+        "class": null
+      }
+    ]
+  },
+  {
+    "scenario": "Open order details",
+    "sections": [
+      {
+        "text": "Items",
+        "size": "12px",
+        "line": "18px",
+        "weight": "600"
+      },
+      {
+        "text": "Activity",
+        "size": "12px",
+        "line": "18px",
+        "weight": "600"
+      }
+    ]
+  },
+  {
+    "scenario": "Team board avatars",
+    "avatars": [
+      {
+        "text": "MMoeOnline",
+        "size": "10px",
+        "line": "20px",
+        "weight": "600"
+      },
+      {
+        "text": "Online",
+        "size": "10px",
+        "line": "20px",
+        "weight": "600"
+      },
+      {
+        "text": "Online",
+        "size": "10px",
+        "line": "20px",
+        "weight": "600"
+      },
+      {
+        "text": "Online",
+        "size": "10px",
+        "line": "20px",
+        "weight": "600"
+      },
+      {
+        "text": "+33 more",
+        "size": "10px",
+        "line": "20px",
+        "weight": "600"
+      }
+    ]
+  },
+  {
+    "scenario": "Mention menu",
+    "avatars": [
+      {
+        "text": "MMoeOnline",
+        "size": "10px",
+        "line": "20px",
+        "weight": "600"
+      },
+      {
+        "text": "Online",
+        "size": "10px",
+        "line": "20px",
+        "weight": "600"
+      },
+      {
+        "text": "Online",
+        "size": "10px",
+        "line": "20px",
+        "weight": "600"
+      },
+      {
+        "text": "Online",
+        "size": "10px",
+        "line": "20px",
+        "weight": "600"
+      },
+      {
+        "text": "Online",
+        "size": "10px",
+        "line": "20px",
+        "weight": "600"
+      },
+      {
+        "text": "Away",
+        "size": "10px",
+        "line": "20px",
+        "weight": "600"
+      },
+      {
+        "text": "Online",
+        "size": "10px",
+        "line": "20px",
+        "weight": "600"
+      }
+    ]
+  },
+  {
+    "scenario": "Waterfall details",
+    "text": [
+      {
+        "text": "0m",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      },
+      {
+        "text": "5m",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      },
+      {
+        "text": "10m",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      },
+      {
+        "text": "15m",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      },
+      {
+        "text": "20m",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      },
+      {
+        "text": "25m",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      },
+      {
+        "text": "Petra",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      },
+      {
+        "text": "Rio",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      },
+      {
+        "text": "Rio",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      },
+      {
+        "text": "Rio",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      },
+      {
+        "text": "Kyoto",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      },
+      {
+        "text": "Took in",
+        "size": "12px",
+        "line": "18px",
+        "weight": "600"
+      },
+      {
+        "text": "Produced",
+        "size": "12px",
+        "line": "18px",
+        "weight": "600"
+      },
+      {
+        "text": "4 categories · 3 price bands",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      }
+    ]
+  },
+  {
+    "scenario": "Markdown reply",
+    "text": [
+      {
+        "text": "Deployment status",
+        "size": "14px",
+        "line": "20px",
+        "weight": "600"
+      },
+      {
+        "text": "The deployment is ready. See the runbook.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "The checks passed:",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "Use npm run deploy to continue.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      },
+      {
+        "text": "npm run deploy",
+        "size": "12px",
+        "line": "18px",
+        "weight": "400"
+      },
+      {
+        "text": "The plan is ready for review.",
+        "size": "14px",
+        "line": "20px",
+        "weight": "400"
+      }
+    ]
+  },
+  {
+    "scenario": "Coarse pointer composer",
+    "coarse": true,
+    "font": "16px",
+    "value": "Please check order 1044"
+  },
+  {
+    "scenario": "Dark Arabic mobile",
+    "route": "/dashboards/home",
+    "offScale": [
+      {
+        "text": "ساعة",
+        "size": "16px",
+        "tag": "SPAN",
+        "class": "ts-stat-tile__unit"
+      }
+    ],
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "scenario": "Dark Arabic mobile",
+    "route": "/templates/settings",
+    "offScale": [],
+    "dimensions": {
+      "viewport": 390,
+      "content": 390
+    }
+  }
+]
