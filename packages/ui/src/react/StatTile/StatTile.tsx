@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, CSSProperties } from "react";
 import { RollingDigits } from "../internal/motion/RollingDigits.js";
 import { useRevealOnce } from "../internal/motion/useRevealOnce.js";
 
@@ -34,6 +34,7 @@ function Sparkline({ series, label }: { series: number[]; label: string }) {
 			ref={ref}
 			className="ts-stat-tile__sparkline"
 			viewBox={`0 0 ${width} ${height}`}
+			preserveAspectRatio="none"
 			role="img"
 			aria-label={label}
 		>
@@ -44,15 +45,32 @@ function Sparkline({ series, label }: { series: number[]; label: string }) {
 			>
 				<polygon points={`0,${height} ${pointString} ${width},${height}`} />
 				<polyline points={pointString} />
-				<circle cx={last[0]} cy={last[1]} r="2.5" />
+				<path className="ts-stat-tile__sparkline-dot" d={`M${last[0]} ${last[1]}h0`} />
 			</g>
 		</svg>
 	);
 }
 
-export function StatTile({ label, value, glyph, unit, foot, delta, series, className, ...props }: StatTileProps) {
+export function StatTile({
+	label,
+	value,
+	glyph,
+	unit,
+	foot,
+	delta,
+	series,
+	className,
+	style,
+	...props
+}: StatTileProps) {
+	const valueChars = Math.max(1, Array.from(value.replace(/\p{Cf}/gu, "").trim()).length);
 	return (
-		<article {...props} data-slot="stat-tile" className={["ts-stat-tile", className].filter(Boolean).join(" ")}>
+		<article
+			{...props}
+			data-slot="stat-tile"
+			className={["ts-stat-tile", className].filter(Boolean).join(" ")}
+			style={{ "--ts-stat-tile-chars": valueChars, ...style } as CSSProperties}
+		>
 			<div className="ts-stat-tile__label-row">
 				{glyph && (
 					<span className="ts-stat-tile__glyph" aria-hidden="true">

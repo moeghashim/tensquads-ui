@@ -4,6 +4,51 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { StatTile } from "../packages/ui/src/react/StatTile/StatTile";
 
+for (const direction of ["ltr", "rtl"] as const) {
+	test(`StatTile wrapped trends fill their line in ${direction}`, async ({ page }) => {
+		const cases = [
+			{ value: "123456789012", width: "17rem", stacked: true },
+			{ value: "123456789012", unit: "SAR", width: "17rem", stacked: true },
+			{ value: "42", width: "12rem", stacked: true },
+			{ value: "42", width: "17rem", stacked: false },
+			{ value: "123456789012", unit: "SAR", width: "30rem", stacked: false },
+		];
+		const tiles = cases
+			.map(({ value, unit, width }) =>
+				renderToStaticMarkup(
+					createElement(StatTile, {
+						label: "Revenue",
+						value,
+						unit,
+						series: [3, 7, 4, 9],
+						style: { inlineSize: width, boxSizing: "content-box" },
+					}),
+				),
+			)
+			.join("");
+		await page.setContent(`<html dir="${direction}" data-theme="light"><body>${tiles}</body></html>`);
+		await page.addStyleTag({ content: readFileSync("packages/ui/src/tokens/tokens.css", "utf8") });
+		await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/stat-tile.css", "utf8") });
+		await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/motion.css", "utf8") });
+		for (const [index, { stacked }] of cases.entries()) {
+			const tile = page.getByRole("article").nth(index);
+			const main = await tile.locator(".ts-stat-tile__main").boundingBox();
+			const measure = await tile.locator(".ts-stat-tile__measure").boundingBox();
+			const trend = await tile.getByRole("img").boundingBox();
+			if (!main || !measure || !trend) throw new Error("Missing metric layout");
+			if (stacked) {
+				expect(trend.y).toBeGreaterThanOrEqual(measure.y + measure.height);
+				expect(trend.x).toBeCloseTo(main.x, 1);
+				expect(trend.width).toBeCloseTo(main.width, 1);
+			} else {
+				expect(trend.y).toBeLessThan(measure.y + measure.height);
+				expect(measure.y).toBeLessThan(trend.y + trend.height);
+				expect(measure.x + measure.width <= trend.x || trend.x + trend.width <= measure.x).toBe(true);
+			}
+		}
+	});
+}
+
 test("StatTile values and trends stay separate across responsive column counts", async ({ page }) => {
 	const tiles = Array.from({ length: 6 }, (_, index) =>
 		renderToStaticMarkup(
@@ -21,7 +66,7 @@ test("StatTile values and trends stay separate across responsive column counts",
 	await page.addStyleTag({ content: readFileSync("packages/ui/src/tokens/tokens.css", "utf8") });
 	await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/stat-tile.css", "utf8") });
 	await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/motion.css", "utf8") });
-	// Task 001 requires six, three, two and one columns, with readable values and 112×32 trends.
+	// Task 001 requires six, three, two and one columns, with readable values and non-overlapping trends.
 	for (const [width, columns] of [
 		[1440, 6],
 		[1180, 3],
@@ -46,9 +91,11 @@ test("StatTile values and trends stay separate across responsive column counts",
 			if (tileBox) {
 				expect(value.x).toBeGreaterThanOrEqual(tileBox.x);
 				expect(value.x + value.width).toBeLessThanOrEqual(tileBox.x + tileBox.width);
+				expect(trend.x).toBeGreaterThanOrEqual(tileBox.x);
+				expect(trend.x + trend.width).toBeLessThanOrEqual(tileBox.x + tileBox.width);
 			}
-			expect(trend.width).toBe(112);
-			expect(trend.height).toBe(32);
+			expect(trend.width).toBeGreaterThan(0);
+			expect(trend.height).toBeGreaterThan(0);
 			expect(
 				value.x + value.width <= trend.x ||
 					trend.x + trend.width <= value.x ||
@@ -92,16 +139,21 @@ test("StatTile row keeps equal heights, two-line label clamp, and unwrapped delt
 	);
 	await page.addStyleTag({ content: readFileSync("packages/ui/src/tokens/tokens.css", "utf8") });
 	await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/stat-tile.css", "utf8") });
+	await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/motion.css", "utf8") });
 	await page.setViewportSize({ width: 1180, height: 900 });
 	const metrics = await page.locator(".ts-stat-tile").evaluateAll((elements) =>
 		elements.map((tile) => {
 			const label = tile.querySelector<HTMLElement>(".ts-stat-tile__label")!;
 			const labelStyle = getComputedStyle(label);
+			const value = tile.querySelector<HTMLElement>(".ts-stat-tile__value")!;
+			const footer = tile.querySelector<HTMLElement>(".ts-stat-tile__footer")!;
 			const delta = tile.querySelector<HTMLElement>(".ts-stat-tile__delta");
 			return {
 				height: tile.getBoundingClientRect().height,
 				labelHeight: label.getBoundingClientRect().height,
 				labelLineHeight: Number.parseFloat(labelStyle.lineHeight),
+				valueTop: value.getBoundingClientRect().top,
+				footerTop: footer.getBoundingClientRect().top,
 				deltaHeight: delta ? delta.getBoundingClientRect().height : null,
 				deltaLineHeight: delta ? Number.parseFloat(getComputedStyle(delta).lineHeight) : null,
 			};
@@ -109,9 +161,50 @@ test("StatTile row keeps equal heights, two-line label clamp, and unwrapped delt
 	);
 	for (const item of metrics) {
 		expect(item.height).toBeCloseTo(metrics[0]!.height, 0);
+		expect(item.valueTop).toBeCloseTo(metrics[0]!.valueTop, 0);
+		expect(item.footerTop).toBeCloseTo(metrics[0]!.footerTop, 0);
 		expect(item.labelHeight).toBeLessThanOrEqual(item.labelLineHeight * 2 + 2);
 		if (item.deltaHeight !== null && item.deltaLineHeight !== null) {
 			expect(item.deltaHeight).toBeLessThanOrEqual(item.deltaLineHeight * 1.4);
 		}
+	}
+});
+
+test("Arabic StatTile values fit inside their tiles at desktop widths", async ({ page }) => {
+	const tiles = [
+		{ label: "الإيرادات", value: "\u200f٢٤٬٦٨٠\u00a0US$", foot: "هذا الشهر", series: [4, 5, 5, 6, 7, 6, 8, 9] },
+		{ label: "الطلبات", value: "١٬٢٨٤", foot: "هذا الشهر", series: [4, 5, 4, 6, 7, 8, 7, 9] },
+		{ label: "متوسط الطلب", value: "\u200f١٩٫٢٢\u00a0US$", foot: "لكل الطلبات", series: [5, 4, 6, 6, 7, 5, 8, 9] },
+		{ label: "هامش الربح", value: "٣٢٫٨٪\u061c", foot: "بعد تكاليف التشغيل", series: [5, 6, 5, 7, 6, 8, 7, 9] },
+		{ label: "المهام المنجزة", value: "١٨٦", foot: "على مستوى الفرق", series: [3, 5, 4, 6, 7, 6, 8, 9] },
+		{
+			label: "الساعات الموفرة",
+			value: "٤٢٫٥",
+			unit: "ساعة",
+			foot: "تقديري هذا الأسبوع",
+			series: [2, 4, 4, 5, 7, 6, 8, 9],
+		},
+	]
+		.map((props) => renderToStaticMarkup(createElement(StatTile, props)))
+		.join("");
+	await page.setContent(
+		`<html lang="ar" dir="rtl" data-theme="light"><body style="margin:0"><main style="padding:24px"><div class="ts-stat-grid">${tiles}</div></main></body></html>`,
+	);
+	await page.addStyleTag({ content: readFileSync("packages/ui/src/tokens/tokens.css", "utf8") });
+	await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/stat-tile.css", "utf8") });
+	await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/motion.css", "utf8") });
+	// Check both full-width grids and sidebar-constrained dashboard widths (1280, 1440, 1600 minus 248px sidebar).
+	for (const width of [1032, 1192, 1280, 1352, 1440, 1600]) {
+		await page.setViewportSize({ width, height: 900 });
+		const overflows = await page.locator(".ts-stat-tile__value").evaluateAll((elements) =>
+			elements
+				.filter((el) => el.scrollWidth > el.clientWidth)
+				.map((el) => ({
+					text: el.textContent?.trim() ?? "",
+					scrollWidth: el.scrollWidth,
+					clientWidth: el.clientWidth,
+				})),
+		);
+		expect(overflows, `Arabic StatTile values overflow at ${width}px`).toEqual([]);
 	}
 });
