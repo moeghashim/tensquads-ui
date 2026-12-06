@@ -183,7 +183,7 @@ function extractMasterParts(k, state) {
 	// Split around the torso body so we keep exact boots, arms, hands and face from mascots.ts.
 	const rightArmMarker = '<g transform="translate(207 186)"><g class="sm-arm-r">';
 	const leftHandMarker = '<g transform="translate(108 192)"><g class="sm-arm-l sm-raised">';
-	const faceMarker = '<g transform="translate(150 174)"><g class="sm-face">';
+	const faceMarker = '<g transform="translate(150 162)"><g class="sm-face">';
 
 	const firstArmR = full.indexOf(rightArmMarker);
 	const bodyStart = full.indexOf("</g></g></g>", firstArmR) + "</g></g></g>".length;
@@ -228,8 +228,8 @@ function renderConcept(conceptId, state, size, { full = size >= 64, showBadge = 
 
 	const [fx, fy] = concept.face;
 	const movedFace = facePart
-		.replaceAll("translate(150 174)", `translate(${fx} ${fy})`)
-		.replaceAll("translate(-150 -174)", `translate(${-fx} ${-fy})`);
+		.replaceAll("translate(150 162)", `translate(${fx} ${fy})`)
+		.replaceAll("translate(-150 -162)", `translate(${-fx} ${-fy})`);
 
 	// Insert optional prop right before the right hand inside the second sm-arm-r group.
 	const handInsertMarker = '<g transform="translate(-207 -186)">';
