@@ -124,7 +124,7 @@
 	gap: var(--ts-space-4);
 	padding: var(--ts-space-5);
 	font-family: var(--ts-font-sans);
-	line-height: var(--ts-text-md-line-height);
+	line-height: var(--ts-text-sm-line-height);
 }
 
 .template-order__head {
@@ -201,7 +201,7 @@
 	margin-block-end: var(--ts-space-2);
 	color: var(--ts-text-secondary);
 	font:
-		var(--ts-small-caps-md-font-weight) var(--ts-small-caps-md-font-size) / var(--ts-small-caps-md-line-height)
+		var(--ts-small-caps-md-font-weight) var(--ts-text-xs-font-size) / var(--ts-text-xs-line-height)
 		var(--ts-small-caps-md-font-family);
 	letter-spacing: var(--ts-small-caps-md-letter-spacing);
 	text-transform: uppercase;
@@ -253,7 +253,7 @@
 
 .template-order__totals :is(dt, dd):last-of-type {
 	color: var(--ts-text-emphasis);
-	font-size: var(--ts-text-md-font-size);
+	font-size: var(--ts-text-sm-font-size);
 	font-weight: var(--ts-heading-xs-font-weight);
 }
 

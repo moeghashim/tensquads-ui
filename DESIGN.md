@@ -87,10 +87,10 @@ The Sidebar takes its width from `--ts-side-nav-width` (248 px). It does not use
 
 From top to bottom:
 
-1. **SidebarBrand**: a 36 px (measured) `--ts-primary-solid` square with `--ts-radius-lg`, the workspace name in `--ts-text-sm-font-size` weight 600, and a subtitle in `--ts-text-secondary`.
+1. **SidebarBrand**: a 36 px (measured) `--ts-primary-solid` square with `--ts-radius-lg`, the workspace name in `--ts-text-sm-font-size` weight 600, and a subtitle in `--ts-text-xs-font-size` `--ts-text-secondary`.
 2. **SidebarSection** groups. Section label: `--ts-text-xs-font-size`, weight 500, `--ts-text-secondary`, `--ts-space-6` above.
 3. **SidebarItem** rows: 40 px tall (measured, `sidebar.css`), `--ts-space-3` gap, padding `--ts-space-2` / `--ts-space-3`, `--ts-radius-lg`, 16 px icon, label `--ts-text-sm-font-size` in `--ts-text-secondary`. Hover: `--ts-ghost-hover` and `--ts-text-emphasis`. Current page (`aria-current="page"`): `--ts-alpha-08` fill and `--ts-text-emphasis`. Items that are not ready yet are `disabled` (`--ts-text-tertiary`).
-4. **SidebarAgent** rows for the squad: a squadmate (40 px featured, 28 px others), name in `--ts-text-emphasis`, role beside it in `--ts-text-secondary`, and an 8 px status dot (`--ts-success-solid` online, `--ts-gray-300` offline).
+4. **SidebarAgent** rows for the squad: a squadmate (40 px featured, 28 px others), name in `--ts-text-sm-font-size` `--ts-text-emphasis`, role beside it in `--ts-text-xs-font-size` `--ts-text-secondary`, and an 8 px status dot (`--ts-success-solid` online, `--ts-gray-300` offline).
 5. **SidebarUser** at the bottom: 32 px initials avatar (`--ts-surface-secondary`, `--ts-radius-full`) after a `--ts-border-subtle` rule.
 
 ### Header
@@ -136,7 +136,7 @@ Template: [Dashboard](https://tensquads-ui-preview.mohanadgh.workers.dev/templat
 
 | Region | Component | Spacing after it |
 |---|---|---|
-| Title row | `PageHeader` with `title`, `subtitle`, and badges in `meta` (for example `Demo data`, `4 of 5 squads online`) | `--ts-space-6` |
+| Title row | `PageHeader` with `title` (`--ts-heading-lg-*`, 24/28, 600), `subtitle` (`--ts-text-sm-*` in `--ts-text-secondary`), and badges in `meta` (`--ts-text-xs-*`, for example `Demo data`, `4 of 5 squads online`) | `--ts-space-6` |
 | Headline numbers | `StatTile` in a `div.ts-stat-grid`. The grid fits up to six columns and uses fewer when the viewport or container is narrow, or there are fewer tiles. See `packages/ui/src/react/StatTile/StatTile.md` for the responsive contract. | `--ts-space-4` |
 | Trend and work queue | Two `Card`s in a 3:2 grid (`minmax(0, 3fr) minmax(0, 2fr)`, gap `--ts-space-4`). Left: `BarChart`. Right: `ApprovalCard` list or `Bars`. | `--ts-space-4` |
 | Records | One full-width `Card` holding a `DataTable`, or an `EmptyState` when there are no rows | none |
@@ -296,13 +296,14 @@ One family: `--ts-font-sans` (IBM Plex Sans, then IBM Plex Sans Arabic for Arabi
 
 | Use | Token style | Size / weight |
 |---|---|---|
-| Page title (PageHeader) | `--ts-page-title-*` | 36/40, 590 |
+| Page title (PageHeader) | `--ts-heading-lg-*` (`page-header.css`, PLAN.md D52) | 24/28, 600 |
+| Nodes builder header and site page titles | `--ts-page-title-*` | 36/40, 590 |
 | Marketing or site hero only | `--ts-heading-2xl-*` to `--ts-heading-5xl-*` | 36–72, 600 |
-| Section heading in a page | `--ts-heading-xs-*` or `--ts-panel-title-*` | 16/24, 600 |
+| Section heading in a docs page | `--ts-heading-xs-*` or `--ts-panel-title-*` | 16/24, 600 |
 | Card title | `--ts-text-sm-font-size`, weight 600 (`card.css`) | 14/20 |
-| Card subtitle, legends, footers | `--ts-text-xs-*` in `--ts-text-secondary` | 12/18 |
-| Body and page subtitle | `--ts-text-md-*` | 16/24 |
-| Dense UI (nav items, table cells, facts) | `--ts-text-sm-*` | 14/20 |
+| PageHeader subtitle, app screen and template text (Sidebar items, card bodies, lists, forms, chat) | `--ts-text-sm-*` (subtitle in `--ts-text-secondary`) | 14/20 |
+| PageHeader meta row, card subtitle, legends, footers, meta text | `--ts-text-xs-*` in `--ts-text-secondary` | 12/18 |
+| Long-form docs text | `--ts-text-md-*` | 16/24 |
 | Stat value | See the [StatTile sizing contract](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile) | Responsive |
 | Buttons | `--ts-button-sm-*`, `--ts-button-md-*`, `--ts-button-lg-*` | 500 |
 | Badges | `--ts-badge-*` | 12, 600 |
@@ -310,7 +311,7 @@ One family: `--ts-font-sans` (IBM Plex Sans, then IBM Plex Sans Arabic for Arabi
 | Builder chrome | `--ts-node-title-*`, `--ts-node-meta-*`, `--ts-palette-item-*`, `--ts-palette-section-*`, `--ts-branch-label-*`, `--ts-panel-description-*` | — |
 | Code | `--ts-code-*` | — |
 
-Rules: nothing in the app is smaller than `--ts-text-2xs-font-size` (10 px). Numbers that line up (stats, tables, counts) use `font-variant-numeric: tabular-nums`. Keep prose under 75ch (built: `design-system.css` `.reference-prose`); the chat demo lead caps at 62ch (`chat-demo.css` `.chat-hero__lead`).
+Rules: app screens and templates use the Compact scale (PLAN.md D52) — three text sizes (24, 14 and 12), apart from StatTile values, which are the largest text after the title. The site home hero and long-form docs text keep their larger sizes. Text in the app is never smaller than `--ts-text-xs-font-size` (12 px). Numbers that line up (stats, tables, counts) use `font-variant-numeric: tabular-nums`. Keep prose under 75ch (built: `design-system.css` `.reference-prose`); the chat demo lead caps at 62ch (`chat-demo.css` `.chat-hero__lead`).
 
 ### Spacing
 

@@ -85,8 +85,8 @@
 .template-board__thread-head h2 {
 	margin: 0;
 	color: var(--ts-text-emphasis);
-	font-size: var(--ts-heading-xs-font-size);
-	line-height: var(--ts-heading-xs-line-height);
+	font-size: var(--ts-text-sm-font-size);
+	line-height: var(--ts-text-sm-line-height);
 	font-weight: 600;
 }
 
