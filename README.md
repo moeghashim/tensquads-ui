@@ -200,7 +200,7 @@ Set the document language and direction on `<html>`. Choose `data-theme="light"`
 <html lang="ar" dir="rtl" data-theme="dark">
 ```
 
-The font stylesheet bundles Inter, IBM Plex Sans Arabic, and JetBrains Mono. All three use the SIL Open Font License 1.1. See [font details](packages/ui/src/fonts/README.md).
+The font stylesheet bundles IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains Mono. All three use the SIL Open Font License 1.1. See [font details](packages/ui/src/fonts/README.md).
 
 ## React components
 

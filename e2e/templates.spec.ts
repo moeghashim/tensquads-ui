@@ -462,7 +462,7 @@ test("the app shell supplies its text styles without the preview baseline", asyn
 		});
 
 	const body = page.frameLocator(".stage-frame").getByText("Your squad handles orders, customer support and stock.");
-	await expect(body).toHaveCSS("font-family", /Inter.*IBM Plex Sans Arabic/);
+	await expect(body).toHaveCSS("font-family", /IBM Plex Sans.*IBM Plex Sans Arabic/);
 	await expect(body).not.toHaveCSS("color", "rgb(0, 0, 0)");
 
 	await page.setViewportSize({ width: 390, height: 844 });
@@ -471,7 +471,7 @@ test("the app shell supplies its text styles without the preview baseline", asyn
 		.frameLocator(".stage-frame")
 		.getByRole("dialog")
 		.getByRole("navigation", { name: "Workspace navigation" });
-	await expect(sheet.getByText("Accounts")).toHaveCSS("font-family", /Inter.*IBM Plex Sans Arabic/);
+	await expect(sheet.getByText("Accounts")).toHaveCSS("font-family", /IBM Plex Sans.*IBM Plex Sans Arabic/);
 });
 
 test("orders select with the keyboard, move between rows and restore focus", async ({ page }) => {
