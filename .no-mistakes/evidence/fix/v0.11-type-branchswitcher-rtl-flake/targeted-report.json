@@ -1,0 +1,593 @@
+{
+  "config": {
+    "argv": [
+      "~/.local/share/mise/installs/node/26.13.1/bin/node",
+      "{run-worktree}/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=playwright.phase.config.ts",
+      "e2e/chat-set.spec.ts",
+      "--grep",
+      "BranchSwitcher reverses",
+      "--repeat-each=10"
+    ],
+    "configFile": "{run-worktree}/playwright.phase.config.ts",
+    "rootDir": "{run-worktree}/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results",
+        "repeatEach": 10,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results",
+        "repeatEach": 10,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "snapshotDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5197",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "locale": "en-US",
+          "colorScheme": "light",
+          "launchOptions": {
+            "args": [
+              "--disable-lcd-text",
+              "--font-render-hinting=none"
+            ]
+          },
+          "screenshot": "on",
+          "trace": "on"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/targeted-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "pnpm --filter @tensquads/preview run preview",
+      "url": "http://127.0.0.1:5197",
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "chat-set.spec.ts",
+      "file": "chat-set.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "BranchSwitcher reverses its arrow keys in RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 365,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:26:45.194Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f48685ed64ac04904c-4bf5180dbede01836c9a",
+          "file": "chat-set.spec.ts",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "BranchSwitcher reverses its arrow keys in RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 397,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:26:45.854Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat1/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat1/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f48685ed64ac04904c-5cd5c32c9e12d4c092b0",
+          "file": "chat-set.spec.ts",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "BranchSwitcher reverses its arrow keys in RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 316,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:26:46.539Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat2/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat2/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f48685ed64ac04904c-563bec483640d4a85cf1",
+          "file": "chat-set.spec.ts",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "BranchSwitcher reverses its arrow keys in RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 422,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:26:47.137Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat3/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat3/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f48685ed64ac04904c-aca319380f2069c67f3d",
+          "file": "chat-set.spec.ts",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "BranchSwitcher reverses its arrow keys in RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 317,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:26:47.845Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat4/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat4/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f48685ed64ac04904c-06b21f120b99c8f670c0",
+          "file": "chat-set.spec.ts",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "BranchSwitcher reverses its arrow keys in RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 414,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:26:48.444Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat5/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat5/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f48685ed64ac04904c-1c60287b569889f3d358",
+          "file": "chat-set.spec.ts",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "BranchSwitcher reverses its arrow keys in RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 346,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:26:49.142Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat6/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat6/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f48685ed64ac04904c-397c7406e8bb16fb2ee0",
+          "file": "chat-set.spec.ts",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "BranchSwitcher reverses its arrow keys in RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 369,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:26:49.773Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat7/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat7/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f48685ed64ac04904c-5cbe2a2cf66f52af8c37",
+          "file": "chat-set.spec.ts",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "BranchSwitcher reverses its arrow keys in RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 431,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:26:50.428Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat8/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat8/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f48685ed64ac04904c-736671c21e928e9020f1",
+          "file": "chat-set.spec.ts",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "BranchSwitcher reverses its arrow keys in RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 360,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:26:51.146Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat9/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X/browser-results/chat-set-BranchSwitcher-reverses-its-arrow-keys-in-RTL-repeat9/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f48685ed64ac04904c-2c946cf1cf912a754212",
+          "file": "chat-set.spec.ts",
+          "line": 101,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T20:26:43.962Z",
+    "duration": 7660.015,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

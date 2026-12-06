@@ -1,0 +1,24 @@
+import { expect, test } from '@playwright/test';
+import { openPreview } from './helpers/preview';
+const evidence = '~/.no-mistakes/evidence/01M96G57TE9PHED70CFFS9S10X';
+test('RTL BranchSwitcher rejects advancing beyond the final version and returns by keyboard', async ({ page }) => {
+  await openPreview(page, {locale:'ar',direction:'rtl',theme:'light'}, '/components/BranchSwitcher');
+  const group = page.getByRole('group', {name:'نسخ الرد'}).first();
+  const next = group.getByRole('button', {name:'النسخة التالية'});
+  const prev = group.getByRole('button', {name:'النسخة السابقة'});
+  await expect(group).toContainText('٢ من ٣');
+  await next.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(group).toContainText('٣ من ٣');
+  await expect(next).toBeDisabled();
+  await expect(prev).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(group).toContainText('٣ من ٣');
+  await expect(next).toBeDisabled();
+  await expect(prev).toBeFocused();
+  await page.screenshot({path:`${evidence}/rtl-final-boundary.png`,fullPage:true});
+  await page.keyboard.press('ArrowRight');
+  await expect(group).toContainText('٢ من ٣');
+  await expect(next).toBeEnabled();
+  await page.screenshot({path:`${evidence}/rtl-return-to-middle.png`,fullPage:true});
+});
