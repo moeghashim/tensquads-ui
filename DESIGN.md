@@ -36,7 +36,7 @@ Do these five steps in order.
 
 4. **Check both locales and both themes.** Look at the screen in English (LTR) and Arabic (RTL), light and dark, at 1440 px and 390 px wide. There must be no horizontal scroll at 390 px (PLAN.md D20).
 
-5. **Compare with the reference screen.** Put your screen next to the reference screen and the live page. Check the shell, the page title, the card grid, the gaps and the colour. If your screen has more colour, more shadow or more borders than the reference, remove them.
+5. **Compare with the reference screen.** Put your screen next to the reference screen and the live page. Check the shell, the page title, the card grid, the gaps and the colour. For surfaces, follow sections 3 and 5: D51 intentionally replaces the synced reference screens' content panel and flat cards. Remove colour, shadows and borders beyond those rules.
 
 ---
 
@@ -339,7 +339,7 @@ The grid is 4 px (`--ts-space-1`).
 | Cards, StatTiles, in-page surfaces (GoalCard, LiveRuns, TaskQueue, BulkGeneration, WorkflowCard, RunWaterfall, chat surface), raised controls | `--ts-surface` with 1 px `--ts-border-subtle` and `--ts-shadow-100` |
 | Floating panels (Dialog, Drawer, AlertDialog, Palette, Inspector, MiniMap) | `--ts-panel` with `--ts-panel-border` |
 | Inset areas (Card `inset` variant, ApprovalCard, avatars, code, count pills) | `--ts-surface-secondary` |
-| Menus, command palette, dialogs | `--ts-surface-elevated` |
+| Menus, command palette | `--ts-surface-elevated` |
 | Body text | `--ts-text` |
 | Titles, names, values | `--ts-text-emphasis` |
 | Subtitles, meta, secondary labels | `--ts-text-secondary` |
