@@ -292,7 +292,7 @@ At 1024 px and above, the thread and the live work pane sit side by side (`minma
 
 ### Type
 
-One family: `--ts-font-sans` (Inter, then IBM Plex Sans Arabic for Arabic). Code and identifiers: `--ts-font-mono`. Each type style has five tokens: `-font-family`, `-font-size`, `-line-height`, `-font-weight`, `-letter-spacing`. Use all five together. In this guide, a name that ends in `-*` (for example `--ts-text-sm-*`) means that set of five, or that colour family.
+One family: `--ts-font-sans` (IBM Plex Sans, then IBM Plex Sans Arabic for Arabic; PLAN.md D52). Code and identifiers: `--ts-font-mono`. Each type style has five tokens: `-font-family`, `-font-size`, `-line-height`, `-font-weight`, `-letter-spacing`. Use all five together. In this guide, a name that ends in `-*` (for example `--ts-text-sm-*`) means that set of five, or that colour family.
 
 | Use | Token style | Size / weight |
 |---|---|---|
