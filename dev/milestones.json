@@ -227,6 +227,15 @@
         "001-surface-comps",
         "002-raised-surfaces"
       ]
+    },
+    {
+      "id": "v0.11-type",
+      "status": "active",
+      "tasks": [
+        "001-dashboard-sizes",
+        "002-design-sync",
+        "003-compact-type"
+      ]
     }
   ]
 }

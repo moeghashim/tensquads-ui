@@ -216,5 +216,18 @@ test("Arabic dashboard metrics, counts and chart labels use Arabic-Indic digits"
 		for (const value of await numbers.allTextContents()) {
 			expect(value, path).not.toMatch(/[0-9]/);
 		}
+		for (const width of [1280, 1440, 1600]) {
+			await page.setViewportSize({ width, height: 900 });
+			const overflows = await values.evaluateAll((elements) =>
+				elements
+					.filter((el) => el.scrollWidth > el.clientWidth)
+					.map((el) => ({
+						text: el.textContent?.trim() ?? "",
+						scrollWidth: el.scrollWidth,
+						clientWidth: el.clientWidth,
+					})),
+			);
+			expect(overflows, `${path} at ${width}px`).toEqual([]);
+		}
 	}
 });

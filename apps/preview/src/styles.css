@@ -230,7 +230,7 @@
 
 @layer tensquads {
 	.dashboard-page { padding-block: var(--ts-space-8); }
-	.dashboard-window { display: flex; min-block-size: 72rem; overflow: hidden; border: thin solid var(--ts-border-subtle); border-radius: var(--ts-radius-2xl); background: var(--ts-canvas); }
+	.dashboard-window { display: flex; min-block-size: 72rem; overflow: hidden; border: thin solid var(--ts-border-subtle); border-radius: var(--ts-radius-2xl); background: var(--ts-canvas); font-size: var(--ts-text-sm-font-size); line-height: var(--ts-text-sm-line-height); }
 	.dashboard-window > .ts-sidebar-shell { flex: 0 0 15.5rem; border-inline-end: 1px solid var(--ts-border-subtle); }
 	.dashboard-panel { box-sizing: border-box; min-inline-size: 0; flex: 1; padding: var(--ts-space-8); background: var(--ts-canvas); }
 	.dashboard-panel > .ts-page-header { margin-block-end: var(--ts-space-6); }
@@ -245,7 +245,8 @@
 	.dashboard-table-tools [data-slot="input"] { inline-size: 12rem; }
 	.dashboard-table .ts-card__header { flex-wrap: wrap; }
 	.dashboard-actions { display: flex; flex-wrap: wrap; gap: var(--ts-space-2); margin-block-start: var(--ts-space-4); }
-	.mission-pill { display: inline-flex; align-items: center; gap: var(--ts-space-2); color: var(--ts-text-secondary); font-size: var(--ts-text-sm-font-size); }
+	.mission-pill { display: inline-flex; align-items: center; gap: var(--ts-space-2); color: var(--ts-text-secondary); font-size: var(--ts-text-xs-font-size); line-height: var(--ts-text-xs-line-height); letter-spacing: var(--ts-text-xs-letter-spacing); }
+	.dashboard-inset-row small { color: var(--ts-text-secondary); font-size: var(--ts-text-xs-font-size); line-height: var(--ts-text-xs-line-height); }
 	.approval-list { display: grid; gap: var(--ts-space-3); }
 	.approval-list .ts-approval-card { padding: var(--ts-space-3); }
 	.sent-commands { margin-block-start: var(--ts-space-3); }

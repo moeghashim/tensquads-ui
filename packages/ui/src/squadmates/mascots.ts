@@ -37,7 +37,7 @@ export const PALETTES: Record<string, Palette> = {
 
 // Where the face sits in the 300 x 370 drawing.
 const FACE: Record<string, readonly [number, number]> = {
-	master: [150, 174],
+	master: [150, 162],
 	orders: [164, 174],
 	support: [150, 160],
 	marketing: [150, 170],
@@ -54,6 +54,7 @@ const FACE: Record<string, readonly [number, number]> = {
 
 // The square that shows the head in a small avatar: x, y and side, in the drawing.
 const BUST_CROPS: Partial<Record<string, readonly [number, number, number]>> = {
+	master: [50, 44, 200],
 	orders: [52, 25, 232],
 	hr: [32, 38, 242],
 	channels: [63, 53, 228],
@@ -67,8 +68,8 @@ export const INK = "#41252C";
 
 // ---- Shapes. ----
 const path = (d: string, fill: string, extra = "") => `<path d="${d}" fill="${fill}"${extra ? ` ${extra}` : ""}/>`;
-const oval = (x: number, y: number, rx: number, ry: number, fill: string) =>
-	`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}"/>`;
+const oval = (x: number, y: number, rx: number, ry: number, fill: string, extra = "") =>
+	`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}"${extra ? ` ${extra}` : ""}/>`;
 const box = (x: number, y: number, w: number, h: number, r: number, fill: string) =>
 	`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
 const line = (d: string, stroke: string, w: number, opacity = 1) =>
@@ -153,7 +154,7 @@ type Paint = {
 
 type Body = { body: string; prop?: string; overlay?: string };
 
-function bodies(id: string, c: Palette, p: Paint): Body {
+function bodies(id: string, k: string, c: Palette, p: Paint): Body {
 	const { light, deep } = c;
 	const { clay, leather, wood, gold, recess } = p;
 	const seam = (d: string) => line(d, deep, 4, 0.73) + group("translate(0 -2)", line(d, light, 2, 0.6));
@@ -161,26 +162,31 @@ function bodies(id: string, c: Palette, p: Paint): Body {
 	const arch = (x: number, y: number, w: number, h: number, fill = recess) =>
 		path(`M${x} ${y + h}v-${h - w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0v${h - w / 2}Z`, fill);
 	switch (id) {
-		case "master":
+		case "master": {
+			const pebble =
+				"M150 80C196 80 227 110 233 158C239 204 235 246 211 264C193 276 107 276 89 264C65 246 61 204 67 158C73 110 104 80 150 80Z";
+			const topknot =
+				path("M138 84Q141 75 144 72H156Q159 75 162 84Z", clay) +
+				oval(151, 64, 17, 16, deep) +
+				oval(150, 63, 17, 16, clay) +
+				oval(144, 58, 5.5, 4, light, 'opacity=".58"');
+			const bands = `<g clip-path="url(#${k}pebble)">${
+				path("M58 98Q105 84 152 96T242 90V74H58Z", deep, 'opacity=".42"') +
+				path("M58 106Q108 93 154 104T242 99V90Q195 96 152 96Q105 84 58 98Z", light, 'opacity=".54"') +
+				path("M58 230Q108 217 154 229T242 223V244Q194 250 150 240Q104 230 58 243Z", deep, 'opacity=".46"') +
+				path("M58 243Q104 230 150 240T242 244V253Q194 258 150 249Q104 240 58 252Z", light, 'opacity=".58"') +
+				path("M58 252Q104 240 150 249T242 253V282H58Z", deep, 'opacity=".58"')
+			}</g>`;
 			return {
 				body:
-					arch(76, 65, 156, 211, deep) +
-					arch(67, 57, 154, 215, clay) +
-					oval(144, 58, 20, 19, clay) +
-					arch(90, 106, 109, 155, recess) +
-					arch(96, 114, 98, 142, clay) +
-					path("M80 124L145 77L210 124Q211 132 201 132H89Q79 132 80 124Z", clay) +
-					line("M95 119L145 86L194 119", light, 4, 0.75) +
-					[77, 198]
-						.map(
-							(x) =>
-								box(x, 139, 14, 108, 7, clay) +
-								box(x - 4, 131, 22, 11, 4, clay) +
-								box(x - 5, 240, 24, 11, 4, clay),
-						)
-						.join("") +
-					box(64, 249, 164, 25, 10, clay),
+					`<defs><clipPath id="${k}pebble"><path d="${pebble}"/></clipPath></defs>` +
+					topknot +
+					group("translate(4 2)", path(pebble, deep)) +
+					path(pebble, clay) +
+					bands +
+					line("M84 140Q92 106 122 92", "white", 4, 0.28),
 			};
+		}
 		case "orders":
 			return {
 				body: group(
@@ -467,7 +473,7 @@ function draw(id: string): Draw {
 			recess: `url(#${k}recess)`,
 			red: `url(#${k}red)`,
 		};
-		const { body, prop = "", overlay = "" } = bodies(id, c, p);
+		const { body, prop = "", overlay = "" } = bodies(id, k, c, p);
 		const [faceX, faceY] = FACE[id] ?? [150, 170];
 		const boots = [0, 1]
 			.map((i) =>

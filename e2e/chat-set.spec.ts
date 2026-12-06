@@ -101,9 +101,16 @@ test("BranchSwitcher keyboard and boundaries in en", async ({ page }) => {
 test("BranchSwitcher reverses its arrow keys in RTL", async ({ page }) => {
 	await openPreview(page, arLight, "/components/BranchSwitcher");
 	const group = page.getByRole("group", { name: "نسخ الرد" }).first();
-	await group.getByRole("button", { name: "النسخة التالية" }).focus();
+	await expect(group).toContainText("٢ من ٣");
+	const next = group.getByRole("button", { name: "النسخة التالية" });
+	const prev = group.getByRole("button", { name: "النسخة السابقة" });
+
+	await next.focus();
 	await page.keyboard.press("ArrowLeft");
 	await expect(group).toContainText("٣ من ٣");
+	await expect(next).toBeDisabled();
+	await expect(prev).toBeFocused();
+
 	await page.keyboard.press("ArrowRight");
 	await expect(group).toContainText("٢ من ٣");
 });

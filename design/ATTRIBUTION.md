@@ -35,7 +35,7 @@ This repository is the reference for how tensquads looks, and the single source 
 
 Agent-UI is the visual language of the app. It came from the "Agent-UI" design system artifact on 2026-11-08, file for file. Load `agent-ui/tokens.css`, then `agent-ui/components/bundle.css`, then `agent-ui/components/bundle.js`. Put the `aui` class on the root of the screen. Set `data-theme="light"` or `data-theme="dark"` on `<html>`, or leave it off to follow the system setting.
 
-The source face is not shipped. Inter replaces it at the same sizes. Code uses JetBrains Mono. The icons in `bundle.js` are original glyphs.
+The source face is not shipped. IBM Plex Sans replaces it at the same sizes. Code uses JetBrains Mono. The icons in `bundle.js` are original glyphs.
 
 ## Mascots
 

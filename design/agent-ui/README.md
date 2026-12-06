@@ -23,7 +23,7 @@ Every `alpha-NN` token is ink at that percentage — `#0d0d0d` in light, white i
 
 ## Type
 
-One family, `sans`, at four weights. The source's face is proprietary and is not shipped; the system names **Inter** (Google Fonts) as the substitute, with the same sizes, leading and negative tracking (−0.01em body, −0.02em at 24px and up; the builder's own `page-title` runs at 36/40, weight 590, +0.36px). Code and identifiers use `mono` (JetBrains Mono).
+One family, `sans`, at four weights. The source's face is proprietary and is not shipped; the system names **IBM Plex Sans** (Google Fonts) as the substitute, with the same sizes, leading and negative tracking (−0.01em body, −0.02em at 24px and up; the builder's own `page-title` runs at 36/40, weight 590, +0.36px). Code and identifiers use `mono` (JetBrains Mono).
 
 Use the `heading-*` and `text-*` styles for documents and dialogs, and the `Product UI` styles for the builder chrome: `page-title` for the workflow name, `panel-title` and `panel-description` at the top of the inspector, `field-label` and `field-value` for its rows, `palette-section` and `palette-item` in the palette, `node-title` and `node-meta` on cards, `branch-label` on branch rows, `badge` for the Draft pill, `button-md` for every button and chip. Body text is 16/24; nothing in the chrome is set below 10px (`node-meta`).
 

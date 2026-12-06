@@ -12,7 +12,7 @@
 	.ts-card__legend li { display: inline-flex; align-items: center; gap: var(--ts-space-1); }
 	.ts-card__legend li > span { inline-size: 0.5rem; block-size: 0.5rem; border-radius: var(--ts-radius-full); background: var(--ts-alpha-50); }
 	.ts-card__legend strong { color: var(--ts-text); font-weight: 500; font-variant-numeric: tabular-nums; }
-	.ts-card__body { min-inline-size: 0; padding: var(--ts-space-5); }
+	.ts-card__body { min-inline-size: 0; padding: var(--ts-space-5); font-size: var(--ts-text-sm-font-size); line-height: var(--ts-text-sm-line-height); }
 	.ts-card__body:has(:is(.ts-card:not([data-variant="inset"]), .ts-stat-tile, .ts-goal-card, .ts-live-runs, .ts-task-queue, .ts-bulk-generation, .ts-workflow-card, .ts-waterfall, .ts-chat)) { background: var(--ts-canvas); }
 	.ts-card--flush .ts-card__body { padding: 0; }
 	.ts-card__footer { padding: var(--ts-space-3) var(--ts-space-5); border-block-start: thin solid var(--ts-border-subtle); color: var(--ts-text-secondary); font-size: var(--ts-text-xs-font-size); }

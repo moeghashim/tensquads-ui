@@ -6,7 +6,7 @@
 		flex-direction: column;
 		min-block-size: 0;
 		block-size: 100%;
-		font-family: var(--ts-text-md-font-family); font-size: var(--ts-text-md-font-size); line-height: var(--ts-text-md-line-height); font-weight: var(--ts-text-md-font-weight); letter-spacing: var(--ts-text-md-letter-spacing);
+		font-family: var(--ts-text-sm-font-family); font-size: var(--ts-text-sm-font-size); line-height: var(--ts-text-sm-line-height); font-weight: var(--ts-text-sm-font-weight); letter-spacing: var(--ts-text-sm-letter-spacing);
 	}
 
 	.ts-chat__header {
@@ -45,7 +45,7 @@
 		align-self: flex-end;
 		background: var(--ts-primary-solid);
 		/* A pill on one line, a rounded block when it wraps. */
-		border-radius: calc(var(--ts-text-md-line-height) / 2 + var(--ts-space-2-5));
+		border-radius: calc(var(--ts-text-sm-line-height) / 2 + var(--ts-space-2-5));
 		color: var(--ts-text-inverse);
 		max-inline-size: min(85%, 36rem);
 		overflow-wrap: anywhere;
@@ -65,7 +65,7 @@
 		display: flex;
 		flex: 0 0 auto;
 		min-inline-size: 16px;
-		min-block-size: var(--ts-text-md-line-height);
+		min-block-size: var(--ts-text-sm-line-height);
 		justify-content: center;
 	}
 
@@ -145,13 +145,13 @@
 		caret-color: var(--ts-text-emphasis);
 		color: var(--ts-text-emphasis);
 		display: block;
-		font-family: var(--ts-text-md-font-family); font-size: var(--ts-text-md-font-size); line-height: var(--ts-text-md-line-height); font-weight: var(--ts-text-md-font-weight); letter-spacing: var(--ts-text-md-letter-spacing);
+		font-family: var(--ts-text-sm-font-family); font-size: var(--ts-text-sm-font-size); line-height: var(--ts-text-sm-line-height); font-weight: var(--ts-text-sm-font-weight); letter-spacing: var(--ts-text-sm-letter-spacing);
 		flex: 1 1 auto;
 		max-block-size: 200px;
 		min-block-size: var(--ts-control-xl);
 		min-inline-size: 0;
 		outline: none;
-		padding-block: calc((var(--ts-control-xl) - var(--ts-text-md-line-height)) / 2);
+		padding-block: calc((var(--ts-control-xl) - var(--ts-text-sm-line-height)) / 2);
 		padding-inline: 0;
 		resize: none;
 	}

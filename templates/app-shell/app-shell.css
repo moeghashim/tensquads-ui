@@ -1,9 +1,9 @@
 .template-shell,
 .template-shell__navigation {
 	font:
-		var(--ts-text-md-font-weight) var(--ts-text-md-font-size) / var(--ts-text-md-line-height)
-		var(--ts-text-md-font-family);
-	letter-spacing: var(--ts-text-md-letter-spacing);
+		var(--ts-text-sm-font-weight) var(--ts-text-sm-font-size) / var(--ts-text-sm-line-height)
+		var(--ts-text-sm-font-family);
+	letter-spacing: var(--ts-text-sm-letter-spacing);
 	color: var(--ts-text);
 	font-synthesis: none;
 }
