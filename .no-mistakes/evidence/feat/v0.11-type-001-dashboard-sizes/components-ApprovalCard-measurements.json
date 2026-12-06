@@ -1,0 +1,1650 @@
+[
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 1440,
+    "tiles": [],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PetraTask: task_42",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Issue customer refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order #1044 for Yousef Nasser.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PisaTask: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $240.00Refund limit $250.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$240.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Release supplier payout",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Transfer November invoice payout to Riyadh Packaging Co.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ZurichTask: task-1048",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $18,500.00Payout limit $10,000.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$18,500.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Publish catalog price update",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Update 6 seasonal homeware listings with the 10% weekend discount.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "RioTask: task-1051",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": {
+          "text": "Always allowed · rule saved",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "Issue customer refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund request for order #1052 timed out.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PisaTask: task-1052",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": {
+          "text": "Expired · action canceled",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "Task: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 390,
+    "tiles": [],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PetraTask: task_42",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Issue customer refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order #1044 for Yousef Nasser.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PisaTask: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $240.00Refund limit $250.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$240.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Release supplier payout",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Transfer November invoice payout to Riyadh Packaging Co.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ZurichTask: task-1048",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $18,500.00Payout limit $10,000.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$18,500.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Publish catalog price update",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Update 6 seasonal homeware listings with the 10% weekend discount.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "RioTask: task-1051",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": {
+          "text": "Always allowed · rule saved",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "Issue customer refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund request for order #1052 timed out.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PisaTask: task-1052",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": {
+          "text": "Expired · action canceled",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "Task: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "width": 1440,
+    "tiles": [],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PetraTask: task_42",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Issue customer refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order #1044 for Yousef Nasser.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PisaTask: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $240.00Refund limit $250.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$240.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Release supplier payout",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Transfer November invoice payout to Riyadh Packaging Co.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ZurichTask: task-1048",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $18,500.00Payout limit $10,000.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$18,500.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Publish catalog price update",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Update 6 seasonal homeware listings with the 10% weekend discount.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "RioTask: task-1051",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": {
+          "text": "Always allowed · rule saved",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "Issue customer refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund request for order #1052 timed out.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PisaTask: task-1052",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": {
+          "text": "Expired · action canceled",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "Task: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "width": 390,
+    "tiles": [],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PetraTask: task_42",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Issue customer refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order #1044 for Yousef Nasser.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PisaTask: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $240.00Refund limit $250.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$240.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Release supplier payout",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Transfer November invoice payout to Riyadh Packaging Co.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ZurichTask: task-1048",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $18,500.00Payout limit $10,000.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$18,500.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Publish catalog price update",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Update 6 seasonal homeware listings with the 10% weekend discount.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "RioTask: task-1051",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": {
+          "text": "Always allowed · rule saved",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "Issue customer refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund request for order #1052 timed out.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PisaTask: task-1052",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": {
+          "text": "Expired · action canceled",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "Task: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "width": 1440,
+    "tiles": [],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بتراالمهمة: task_42",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$الحد ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "إصدار استرداد للعميل",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب #١٠٤٤ للعميل يوسف ناصر.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بيزاالمهمة: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٢٤٠٫٠٠ US$حد الاسترداد ‏٢٥٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٢٤٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "تحويل دفعة المورّد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تحويل فاتورة نوفمبر إلى شركة الرياض للتغليف.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "زيورخالمهمة: task-1048",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٨٬٥٠٠٫٠٠ US$حد التحويل ‏١٠٬٠٠٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٨٬٥٠٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "نشر تحديث أسعار المتجر",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تحديث ٦ منتجات منزلية بخصم نهاية الأسبوع بنسبة ١٠٪.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ريوالمهمة: task-1051",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": {
+          "text": "مسموح دائمًا · حُفظت القاعدة",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "إصدار استرداد للعميل",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "انتهت مهلة طلب الاسترداد للطلب #١٠٥٢.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بيزاالمهمة: task-1052",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": {
+          "text": "انتهت المهلة · أُلغي الإجراء",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "المهمة: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$الحد ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "width": 390,
+    "tiles": [],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بتراالمهمة: task_42",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$الحد ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "إصدار استرداد للعميل",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب #١٠٤٤ للعميل يوسف ناصر.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بيزاالمهمة: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٢٤٠٫٠٠ US$حد الاسترداد ‏٢٥٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٢٤٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "تحويل دفعة المورّد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تحويل فاتورة نوفمبر إلى شركة الرياض للتغليف.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "زيورخالمهمة: task-1048",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٨٬٥٠٠٫٠٠ US$حد التحويل ‏١٠٬٠٠٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٨٬٥٠٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "نشر تحديث أسعار المتجر",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تحديث ٦ منتجات منزلية بخصم نهاية الأسبوع بنسبة ١٠٪.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ريوالمهمة: task-1051",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": {
+          "text": "مسموح دائمًا · حُفظت القاعدة",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "إصدار استرداد للعميل",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "انتهت مهلة طلب الاسترداد للطلب #١٠٥٢.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بيزاالمهمة: task-1052",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": {
+          "text": "انتهت المهلة · أُلغي الإجراء",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "المهمة: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$الحد ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "width": 1440,
+    "tiles": [],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بتراالمهمة: task_42",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$الحد ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "إصدار استرداد للعميل",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب #١٠٤٤ للعميل يوسف ناصر.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بيزاالمهمة: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٢٤٠٫٠٠ US$حد الاسترداد ‏٢٥٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٢٤٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "تحويل دفعة المورّد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تحويل فاتورة نوفمبر إلى شركة الرياض للتغليف.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "زيورخالمهمة: task-1048",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٨٬٥٠٠٫٠٠ US$حد التحويل ‏١٠٬٠٠٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٨٬٥٠٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "نشر تحديث أسعار المتجر",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تحديث ٦ منتجات منزلية بخصم نهاية الأسبوع بنسبة ١٠٪.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ريوالمهمة: task-1051",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": {
+          "text": "مسموح دائمًا · حُفظت القاعدة",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "إصدار استرداد للعميل",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "انتهت مهلة طلب الاسترداد للطلب #١٠٥٢.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بيزاالمهمة: task-1052",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": {
+          "text": "انتهت المهلة · أُلغي الإجراء",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "المهمة: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$الحد ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "width": 390,
+    "tiles": [],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بتراالمهمة: task_42",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$الحد ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "إصدار استرداد للعميل",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب #١٠٤٤ للعميل يوسف ناصر.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بيزاالمهمة: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٢٤٠٫٠٠ US$حد الاسترداد ‏٢٥٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٢٤٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "تحويل دفعة المورّد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تحويل فاتورة نوفمبر إلى شركة الرياض للتغليف.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "زيورخالمهمة: task-1048",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٨٬٥٠٠٫٠٠ US$حد التحويل ‏١٠٬٠٠٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٨٬٥٠٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "نشر تحديث أسعار المتجر",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تحديث ٦ منتجات منزلية بخصم نهاية الأسبوع بنسبة ١٠٪.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ريوالمهمة: task-1051",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": {
+          "text": "مسموح دائمًا · حُفظت القاعدة",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "إصدار استرداد للعميل",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "انتهت مهلة طلب الاسترداد للطلب #١٠٥٢.",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بيزاالمهمة: task-1052",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": {
+          "text": "انتهت المهلة · أُلغي الإجراء",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "المهمة: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$الحد ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,3058 @@
+[
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 1280,
+    "tiles": [
+      {
+        "height": 144.171875,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 72,
+        "valueScrollWidth": 72
+      },
+      {
+        "height": 144.171875,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 49,
+        "valueScrollWidth": 49
+      },
+      {
+        "height": 144.171875,
+        "label": "Average order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 61,
+        "valueScrollWidth": 61
+      },
+      {
+        "height": 144.171875,
+        "label": "Profit margin",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 56,
+        "valueScrollWidth": 56
+      },
+      {
+        "height": 144.171875,
+        "label": "Tasks done",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 34,
+        "valueScrollWidth": 34
+      },
+      {
+        "height": 144.171875,
+        "label": "Hours saved",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 38,
+        "valueScrollWidth": 38
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042 for a damaged item",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PetraTask: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $12.50Refund limit $42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$12.50",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Send a reply",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Send the customer a replacement update",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "RioTask: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Discount",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Offer a 15% discount on the next order",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "KyotoTask: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $15.00Discount limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$15.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1088 after duplicate payment",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "Task: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Refund limit $55.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 149.6875,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 92,
+        "valueScrollWidth": 92
+      },
+      {
+        "height": 149.6875,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 63,
+        "valueScrollWidth": 63
+      },
+      {
+        "height": 149.6875,
+        "label": "Average order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 77,
+        "valueScrollWidth": 77
+      },
+      {
+        "height": 149.6875,
+        "label": "Profit margin",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 71,
+        "valueScrollWidth": 71
+      },
+      {
+        "height": 149.6875,
+        "label": "Tasks done",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 43,
+        "valueScrollWidth": 43
+      },
+      {
+        "height": 149.6875,
+        "label": "Hours saved",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 49,
+        "valueScrollWidth": 49
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042 for a damaged item",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PetraTask: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $12.50Refund limit $42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$12.50",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Send a reply",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Send the customer a replacement update",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "RioTask: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Discount",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Offer a 15% discount on the next order",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "KyotoTask: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $15.00Discount limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$15.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1088 after duplicate payment",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "Task: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Refund limit $55.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 1600,
+    "tiles": [
+      {
+        "height": 155.21875,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 112,
+        "valueScrollWidth": 112
+      },
+      {
+        "height": 155.21875,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 77,
+        "valueScrollWidth": 77
+      },
+      {
+        "height": 155.21875,
+        "label": "Average order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 94,
+        "valueScrollWidth": 94
+      },
+      {
+        "height": 155.21875,
+        "label": "Profit margin",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 86,
+        "valueScrollWidth": 86
+      },
+      {
+        "height": 155.21875,
+        "label": "Tasks done",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 52,
+        "valueScrollWidth": 52
+      },
+      {
+        "height": 155.21875,
+        "label": "Hours saved",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 59,
+        "valueScrollWidth": 59
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042 for a damaged item",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PetraTask: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $12.50Refund limit $42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$12.50",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Send a reply",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Send the customer a replacement update",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "RioTask: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Discount",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Offer a 15% discount on the next order",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "KyotoTask: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $15.00Discount limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$15.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1088 after duplicate payment",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "Task: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Refund limit $55.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 147.171875,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 637,
+        "footerTop": 696.171875,
+        "valueWidth": 83,
+        "valueScrollWidth": 83
+      },
+      {
+        "height": 147.171875,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 637,
+        "footerTop": 696.171875,
+        "valueWidth": 57,
+        "valueScrollWidth": 57
+      },
+      {
+        "height": 147.171875,
+        "label": "Average order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 800.171875,
+        "footerTop": 859.34375,
+        "valueWidth": 70,
+        "valueScrollWidth": 70
+      },
+      {
+        "height": 147.171875,
+        "label": "Profit margin",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 800.171875,
+        "footerTop": 859.34375,
+        "valueWidth": 64,
+        "valueScrollWidth": 64
+      },
+      {
+        "height": 147.171875,
+        "label": "Tasks done",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 963.34375,
+        "footerTop": 1022.515625,
+        "valueWidth": 39,
+        "valueScrollWidth": 39
+      },
+      {
+        "height": 147.171875,
+        "label": "Hours saved",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 963.34375,
+        "footerTop": 1022.515625,
+        "valueWidth": 44,
+        "valueScrollWidth": 44
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042 for a damaged item",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PetraTask: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $12.50Refund limit $42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$12.50",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Send a reply",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Send the customer a replacement update",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "RioTask: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Discount",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Offer a 15% discount on the next order",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "KyotoTask: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $15.00Discount limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$15.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1088 after duplicate payment",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "Task: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Refund limit $55.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "width": 1280,
+    "tiles": [
+      {
+        "height": 144.171875,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 72,
+        "valueScrollWidth": 72
+      },
+      {
+        "height": 144.171875,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 49,
+        "valueScrollWidth": 49
+      },
+      {
+        "height": 144.171875,
+        "label": "Average order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 61,
+        "valueScrollWidth": 61
+      },
+      {
+        "height": 144.171875,
+        "label": "Profit margin",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 56,
+        "valueScrollWidth": 56
+      },
+      {
+        "height": 144.171875,
+        "label": "Tasks done",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 34,
+        "valueScrollWidth": 34
+      },
+      {
+        "height": 144.171875,
+        "label": "Hours saved",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 38,
+        "valueScrollWidth": 38
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042 for a damaged item",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PetraTask: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $12.50Refund limit $42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$12.50",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Send a reply",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Send the customer a replacement update",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "RioTask: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Discount",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Offer a 15% discount on the next order",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "KyotoTask: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $15.00Discount limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$15.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1088 after duplicate payment",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "Task: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Refund limit $55.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 149.6875,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 92,
+        "valueScrollWidth": 92
+      },
+      {
+        "height": 149.6875,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 63,
+        "valueScrollWidth": 63
+      },
+      {
+        "height": 149.6875,
+        "label": "Average order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 77,
+        "valueScrollWidth": 77
+      },
+      {
+        "height": 149.6875,
+        "label": "Profit margin",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 71,
+        "valueScrollWidth": 71
+      },
+      {
+        "height": 149.6875,
+        "label": "Tasks done",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 43,
+        "valueScrollWidth": 43
+      },
+      {
+        "height": 149.6875,
+        "label": "Hours saved",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 49,
+        "valueScrollWidth": 49
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042 for a damaged item",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PetraTask: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $12.50Refund limit $42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$12.50",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Send a reply",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Send the customer a replacement update",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "RioTask: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Discount",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Offer a 15% discount on the next order",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "KyotoTask: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $15.00Discount limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$15.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1088 after duplicate payment",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "Task: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Refund limit $55.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "width": 1600,
+    "tiles": [
+      {
+        "height": 155.21875,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 112,
+        "valueScrollWidth": 112
+      },
+      {
+        "height": 155.21875,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 77,
+        "valueScrollWidth": 77
+      },
+      {
+        "height": 155.21875,
+        "label": "Average order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 94,
+        "valueScrollWidth": 94
+      },
+      {
+        "height": 155.21875,
+        "label": "Profit margin",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 86,
+        "valueScrollWidth": 86
+      },
+      {
+        "height": 155.21875,
+        "label": "Tasks done",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 52,
+        "valueScrollWidth": 52
+      },
+      {
+        "height": 155.21875,
+        "label": "Hours saved",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 59,
+        "valueScrollWidth": 59
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042 for a damaged item",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PetraTask: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $12.50Refund limit $42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$12.50",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Send a reply",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Send the customer a replacement update",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "RioTask: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Discount",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Offer a 15% discount on the next order",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "KyotoTask: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $15.00Discount limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$15.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1088 after duplicate payment",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "Task: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Refund limit $55.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 147.171875,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 637,
+        "footerTop": 696.171875,
+        "valueWidth": 83,
+        "valueScrollWidth": 83
+      },
+      {
+        "height": 147.171875,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 637,
+        "footerTop": 696.171875,
+        "valueWidth": 57,
+        "valueScrollWidth": 57
+      },
+      {
+        "height": 147.171875,
+        "label": "Average order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 800.171875,
+        "footerTop": 859.34375,
+        "valueWidth": 70,
+        "valueScrollWidth": 70
+      },
+      {
+        "height": 147.171875,
+        "label": "Profit margin",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 800.171875,
+        "footerTop": 859.34375,
+        "valueWidth": 64,
+        "valueScrollWidth": 64
+      },
+      {
+        "height": 147.171875,
+        "label": "Tasks done",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 963.34375,
+        "footerTop": 1022.515625,
+        "valueWidth": 39,
+        "valueScrollWidth": 39
+      },
+      {
+        "height": 147.171875,
+        "label": "Hours saved",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 963.34375,
+        "footerTop": 1022.515625,
+        "valueWidth": 44,
+        "valueScrollWidth": 44
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1042 for a damaged item",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "PetraTask: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $12.50Refund limit $42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$12.50",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Send a reply",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Send the customer a replacement update",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "RioTask: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Discount",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Offer a 15% discount on the next order",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "KyotoTask: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $15.00Discount limit $20.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$15.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "Refund",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "Refund order 1088 after duplicate payment",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "Task: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "Amount $42.00Refund limit $55.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "$42.00",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "width": 1280,
+    "tiles": [
+      {
+        "height": 144.171875,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 92,
+        "valueScrollWidth": 92
+      },
+      {
+        "height": 144.171875,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 50,
+        "valueScrollWidth": 50
+      },
+      {
+        "height": 144.171875,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 83,
+        "valueScrollWidth": 83
+      },
+      {
+        "height": 144.171875,
+        "label": "هامش الربح",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 49,
+        "valueScrollWidth": 49
+      },
+      {
+        "height": 144.171875,
+        "label": "المهام المنجزة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 33,
+        "valueScrollWidth": 33
+      },
+      {
+        "height": 144.171875,
+        "label": "الساعات الموفرة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 39,
+        "valueScrollWidth": 39
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢ بسبب تلف المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بتراالمهمة: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٢٫٥٠ US$حد الاسترداد ‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٢٫٥٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "إرسال رد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "إبلاغ العميل بتحديث استبدال المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ريوالمهمة: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "خصم",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تقديم خصم ١٥٪ على الطلب التالي",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "كيوتوالمهمة: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٥٫٠٠ US$حد الخصم ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٨٨ بعد تكرار الدفع",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "المهمة: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$حد الاسترداد ‏٥٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 149.6875,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 107,
+        "valueScrollWidth": 107
+      },
+      {
+        "height": 149.6875,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 64,
+        "valueScrollWidth": 64
+      },
+      {
+        "height": 149.6875,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 106,
+        "valueScrollWidth": 106
+      },
+      {
+        "height": 149.6875,
+        "label": "هامش الربح",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 62,
+        "valueScrollWidth": 62
+      },
+      {
+        "height": 149.6875,
+        "label": "المهام المنجزة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 43,
+        "valueScrollWidth": 43
+      },
+      {
+        "height": 149.6875,
+        "label": "الساعات الموفرة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 49,
+        "valueScrollWidth": 49
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢ بسبب تلف المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بتراالمهمة: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٢٫٥٠ US$حد الاسترداد ‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٢٫٥٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "إرسال رد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "إبلاغ العميل بتحديث استبدال المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ريوالمهمة: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "خصم",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تقديم خصم ١٥٪ على الطلب التالي",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "كيوتوالمهمة: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٥٫٠٠ US$حد الخصم ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٨٨ بعد تكرار الدفع",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "المهمة: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$حد الاسترداد ‏٥٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "width": 1600,
+    "tiles": [
+      {
+        "height": 155.21875,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 130,
+        "valueScrollWidth": 130
+      },
+      {
+        "height": 155.21875,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 77,
+        "valueScrollWidth": 77
+      },
+      {
+        "height": 155.21875,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 129,
+        "valueScrollWidth": 129
+      },
+      {
+        "height": 155.21875,
+        "label": "هامش الربح",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 76,
+        "valueScrollWidth": 76
+      },
+      {
+        "height": 155.21875,
+        "label": "المهام المنجزة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 52,
+        "valueScrollWidth": 52
+      },
+      {
+        "height": 155.21875,
+        "label": "الساعات الموفرة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 60,
+        "valueScrollWidth": 60
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢ بسبب تلف المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بتراالمهمة: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٢٫٥٠ US$حد الاسترداد ‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٢٫٥٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "إرسال رد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "إبلاغ العميل بتحديث استبدال المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ريوالمهمة: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "خصم",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تقديم خصم ١٥٪ على الطلب التالي",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "كيوتوالمهمة: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٥٫٠٠ US$حد الخصم ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٨٨ بعد تكرار الدفع",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "المهمة: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$حد الاسترداد ‏٥٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 147.171875,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 503,
+        "footerTop": 562.171875,
+        "valueWidth": 97,
+        "valueScrollWidth": 97
+      },
+      {
+        "height": 147.171875,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 503,
+        "footerTop": 562.171875,
+        "valueWidth": 57,
+        "valueScrollWidth": 57
+      },
+      {
+        "height": 147.171875,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 666.171875,
+        "footerTop": 725.34375,
+        "valueWidth": 95,
+        "valueScrollWidth": 95
+      },
+      {
+        "height": 147.171875,
+        "label": "هامش الربح",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 666.171875,
+        "footerTop": 725.34375,
+        "valueWidth": 56,
+        "valueScrollWidth": 56
+      },
+      {
+        "height": 147.171875,
+        "label": "المهام المنجزة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 829.34375,
+        "footerTop": 888.515625,
+        "valueWidth": 38,
+        "valueScrollWidth": 38
+      },
+      {
+        "height": 147.171875,
+        "label": "الساعات الموفرة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 829.34375,
+        "footerTop": 888.515625,
+        "valueWidth": 44,
+        "valueScrollWidth": 44
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢ بسبب تلف المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بتراالمهمة: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٢٫٥٠ US$حد الاسترداد ‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٢٫٥٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "إرسال رد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "إبلاغ العميل بتحديث استبدال المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ريوالمهمة: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "خصم",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تقديم خصم ١٥٪ على الطلب التالي",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "كيوتوالمهمة: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٥٫٠٠ US$حد الخصم ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٨٨ بعد تكرار الدفع",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "المهمة: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$حد الاسترداد ‏٥٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "width": 1280,
+    "tiles": [
+      {
+        "height": 144.171875,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 92,
+        "valueScrollWidth": 92
+      },
+      {
+        "height": 144.171875,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 50,
+        "valueScrollWidth": 50
+      },
+      {
+        "height": 144.171875,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 83,
+        "valueScrollWidth": 83
+      },
+      {
+        "height": 144.171875,
+        "label": "هامش الربح",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 49,
+        "valueScrollWidth": 49
+      },
+      {
+        "height": 144.171875,
+        "label": "المهام المنجزة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 33,
+        "valueScrollWidth": 33
+      },
+      {
+        "height": 144.171875,
+        "label": "الساعات الموفرة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875,
+        "valueWidth": 39,
+        "valueScrollWidth": 39
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢ بسبب تلف المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بتراالمهمة: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٢٫٥٠ US$حد الاسترداد ‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٢٫٥٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "إرسال رد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "إبلاغ العميل بتحديث استبدال المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ريوالمهمة: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "خصم",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تقديم خصم ١٥٪ على الطلب التالي",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "كيوتوالمهمة: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٥٫٠٠ US$حد الخصم ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٨٨ بعد تكرار الدفع",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "المهمة: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$حد الاسترداد ‏٥٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 149.6875,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 107,
+        "valueScrollWidth": 107
+      },
+      {
+        "height": 149.6875,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 64,
+        "valueScrollWidth": 64
+      },
+      {
+        "height": 149.6875,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 106,
+        "valueScrollWidth": 106
+      },
+      {
+        "height": 149.6875,
+        "label": "هامش الربح",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 62,
+        "valueScrollWidth": 62
+      },
+      {
+        "height": 149.6875,
+        "label": "المهام المنجزة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 43,
+        "valueScrollWidth": 43
+      },
+      {
+        "height": 149.6875,
+        "label": "الساعات الموفرة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875,
+        "valueWidth": 49,
+        "valueScrollWidth": 49
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢ بسبب تلف المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بتراالمهمة: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٢٫٥٠ US$حد الاسترداد ‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٢٫٥٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "إرسال رد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "إبلاغ العميل بتحديث استبدال المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ريوالمهمة: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "خصم",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تقديم خصم ١٥٪ على الطلب التالي",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "كيوتوالمهمة: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٥٫٠٠ US$حد الخصم ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٨٨ بعد تكرار الدفع",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "المهمة: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$حد الاسترداد ‏٥٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "width": 1600,
+    "tiles": [
+      {
+        "height": 155.21875,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 130,
+        "valueScrollWidth": 130
+      },
+      {
+        "height": 155.21875,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 77,
+        "valueScrollWidth": 77
+      },
+      {
+        "height": 155.21875,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 129,
+        "valueScrollWidth": 129
+      },
+      {
+        "height": 155.21875,
+        "label": "هامش الربح",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 76,
+        "valueScrollWidth": 76
+      },
+      {
+        "height": 155.21875,
+        "label": "المهام المنجزة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 52,
+        "valueScrollWidth": 52
+      },
+      {
+        "height": 155.21875,
+        "label": "الساعات الموفرة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875,
+        "valueWidth": 60,
+        "valueScrollWidth": 60
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢ بسبب تلف المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بتراالمهمة: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٢٫٥٠ US$حد الاسترداد ‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٢٫٥٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "إرسال رد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "إبلاغ العميل بتحديث استبدال المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ريوالمهمة: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "خصم",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تقديم خصم ١٥٪ على الطلب التالي",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "كيوتوالمهمة: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٥٫٠٠ US$حد الخصم ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٨٨ بعد تكرار الدفع",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "المهمة: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$حد الاسترداد ‏٥٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 147.171875,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 503,
+        "footerTop": 562.171875,
+        "valueWidth": 97,
+        "valueScrollWidth": 97
+      },
+      {
+        "height": 147.171875,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 503,
+        "footerTop": 562.171875,
+        "valueWidth": 57,
+        "valueScrollWidth": 57
+      },
+      {
+        "height": 147.171875,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 666.171875,
+        "footerTop": 725.34375,
+        "valueWidth": 95,
+        "valueScrollWidth": 95
+      },
+      {
+        "height": 147.171875,
+        "label": "هامش الربح",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 666.171875,
+        "footerTop": 725.34375,
+        "valueWidth": 56,
+        "valueScrollWidth": 56
+      },
+      {
+        "height": 147.171875,
+        "label": "المهام المنجزة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 829.34375,
+        "footerTop": 888.515625,
+        "valueWidth": 38,
+        "valueScrollWidth": 38
+      },
+      {
+        "height": 147.171875,
+        "label": "الساعات الموفرة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 829.34375,
+        "footerTop": 888.515625,
+        "valueWidth": 44,
+        "valueScrollWidth": 44
+      }
+    ],
+    "approval": [
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٤٢ بسبب تلف المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "بتراالمهمة: task-1042",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٢٫٥٠ US$حد الاسترداد ‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٢٫٥٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "إرسال رد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "إبلاغ العميل بتحديث استبدال المنتج",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "ريوالمهمة: task-1043",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "خصم",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "تقديم خصم ١٥٪ على الطلب التالي",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "كيوتوالمهمة: task-1044",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏١٥٫٠٠ US$حد الخصم ‏٢٠٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏١٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "text": "استرداد",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "text": "استرداد قيمة الطلب ١٠٨٨ بعد تكرار الدفع",
+          "size": "14px",
+          "lineHeight": "20px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "text": "المهمة: task-1088",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "text": "المبلغ ‏٤٢٫٠٠ US$حد الاسترداد ‏٥٥٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "text": "‏٤٢٫٠٠ US$",
+          "size": "12px",
+          "lineHeight": "18px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  }
+]

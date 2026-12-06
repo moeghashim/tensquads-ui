@@ -1,0 +1,546 @@
+[
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 145.34375,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 64,
+        "valueScrollWidth": 64
+      },
+      {
+        "height": 145.34375,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 36,
+        "valueScrollWidth": 36
+      },
+      {
+        "height": 145.34375,
+        "label": "Average order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 64,
+        "valueScrollWidth": 64
+      },
+      {
+        "height": 145.34375,
+        "label": "Profit margin",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 42,
+        "valueScrollWidth": 42
+      },
+      {
+        "height": 145.34375,
+        "label": "Tasks done",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 36,
+        "valueScrollWidth": 36
+      },
+      {
+        "height": 145.34375,
+        "label": "Hours saved",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 47,
+        "valueScrollWidth": 47
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 145.34375,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 64,
+        "valueScrollWidth": 64
+      },
+      {
+        "height": 145.34375,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 36,
+        "valueScrollWidth": 36
+      },
+      {
+        "height": 145.34375,
+        "label": "Average order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 64,
+        "valueScrollWidth": 64
+      },
+      {
+        "height": 145.34375,
+        "label": "Profit margin",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 42,
+        "valueScrollWidth": 42
+      },
+      {
+        "height": 145.34375,
+        "label": "Tasks done",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 36,
+        "valueScrollWidth": 36
+      },
+      {
+        "height": 145.34375,
+        "label": "Hours saved",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 47,
+        "valueScrollWidth": 47
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 145.34375,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 64,
+        "valueScrollWidth": 64
+      },
+      {
+        "height": 145.34375,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 36,
+        "valueScrollWidth": 36
+      },
+      {
+        "height": 145.34375,
+        "label": "Average order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 64,
+        "valueScrollWidth": 64
+      },
+      {
+        "height": 145.34375,
+        "label": "Profit margin",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 42,
+        "valueScrollWidth": 42
+      },
+      {
+        "height": 145.34375,
+        "label": "Tasks done",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 36,
+        "valueScrollWidth": 36
+      },
+      {
+        "height": 145.34375,
+        "label": "Hours saved",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 47,
+        "valueScrollWidth": 47
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 145.34375,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 64,
+        "valueScrollWidth": 64
+      },
+      {
+        "height": 145.34375,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 36,
+        "valueScrollWidth": 36
+      },
+      {
+        "height": 145.34375,
+        "label": "Average order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 64,
+        "valueScrollWidth": 64
+      },
+      {
+        "height": 145.34375,
+        "label": "Profit margin",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 42,
+        "valueScrollWidth": 42
+      },
+      {
+        "height": 145.34375,
+        "label": "Tasks done",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 36,
+        "valueScrollWidth": 36
+      },
+      {
+        "height": 145.34375,
+        "label": "Hours saved",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 276.34375,
+        "valueWidth": 47,
+        "valueScrollWidth": 47
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 143.765625,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 88,
+        "valueScrollWidth": 88
+      },
+      {
+        "height": 143.765625,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 35,
+        "valueScrollWidth": 35
+      },
+      {
+        "height": 143.765625,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 88,
+        "valueScrollWidth": 88
+      },
+      {
+        "height": 143.765625,
+        "label": "هامش الربح",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 35,
+        "valueScrollWidth": 35
+      },
+      {
+        "height": 143.765625,
+        "label": "المهام المنجزة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 35,
+        "valueScrollWidth": 35
+      },
+      {
+        "height": 143.765625,
+        "label": "الوقت الموفر",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 50,
+        "valueScrollWidth": 50
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 160.796875,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 292,
+        "footerTop": 364.796875,
+        "valueWidth": 164,
+        "valueScrollWidth": 164
+      },
+      {
+        "height": 132.796875,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 468.796875,
+        "footerTop": 513.59375,
+        "valueWidth": 61,
+        "valueScrollWidth": 61
+      },
+      {
+        "height": 132.796875,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 617.59375,
+        "footerTop": 662.390625,
+        "valueWidth": 164,
+        "valueScrollWidth": 164
+      },
+      {
+        "height": 132.796875,
+        "label": "هامش الربح",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 766.390625,
+        "footerTop": 811.1875,
+        "valueWidth": 59,
+        "valueScrollWidth": 59
+      },
+      {
+        "height": 132.796875,
+        "label": "المهام المنجزة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 915.1875,
+        "footerTop": 959.984375,
+        "valueWidth": 61,
+        "valueScrollWidth": 61
+      },
+      {
+        "height": 132.796875,
+        "label": "الوقت الموفر",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 1063.984375,
+        "footerTop": 1108.78125,
+        "valueWidth": 86,
+        "valueScrollWidth": 86
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 143.765625,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 88,
+        "valueScrollWidth": 88
+      },
+      {
+        "height": 143.765625,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 35,
+        "valueScrollWidth": 35
+      },
+      {
+        "height": 143.765625,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 88,
+        "valueScrollWidth": 88
+      },
+      {
+        "height": 143.765625,
+        "label": "هامش الربح",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 35,
+        "valueScrollWidth": 35
+      },
+      {
+        "height": 143.765625,
+        "label": "المهام المنجزة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 35,
+        "valueScrollWidth": 35
+      },
+      {
+        "height": 143.765625,
+        "label": "الوقت الموفر",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 50,
+        "valueScrollWidth": 50
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 143.765625,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 88,
+        "valueScrollWidth": 88
+      },
+      {
+        "height": 143.765625,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 35,
+        "valueScrollWidth": 35
+      },
+      {
+        "height": 143.765625,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 88,
+        "valueScrollWidth": 88
+      },
+      {
+        "height": 143.765625,
+        "label": "هامش الربح",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 35,
+        "valueScrollWidth": 35
+      },
+      {
+        "height": 143.765625,
+        "label": "المهام المنجزة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 35,
+        "valueScrollWidth": 35
+      },
+      {
+        "height": 143.765625,
+        "label": "الوقت الموفر",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 219,
+        "footerTop": 274.765625,
+        "valueWidth": 50,
+        "valueScrollWidth": 50
+      }
+    ],
+    "approval": []
+  }
+]

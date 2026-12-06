@@ -1,0 +1,12 @@
+[WebServer] (node:7741) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 1 test using 1 worker
+
+(node:7806) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/1] e2e/local-size-evidence.spec.ts:8:1 › D52 rendered measurements and visual evidence
+  1 passed (12.2s)

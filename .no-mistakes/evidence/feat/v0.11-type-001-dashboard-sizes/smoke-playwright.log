@@ -1,0 +1,31 @@
+[WebServer] (node:8019) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 8 tests using 4 workers
+
+(node:8050) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:8052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:8051) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:8053) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/8] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /dashboards/home renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[2/8] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /chat renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[3/8] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /dashboards/admin renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[4/8] e2e/helpers/locale-theme-smoke.ts:85:2 › every parameterized file route has matching smoke URLs
+[5/8] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /components/StatTile renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[6/8] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /components/ApprovalCard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[7/8] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /templates/chat renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[8/8] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+  8 passed (22.8s)

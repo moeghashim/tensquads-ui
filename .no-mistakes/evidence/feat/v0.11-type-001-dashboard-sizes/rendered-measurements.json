@@ -1,0 +1,840 @@
+[
+  {
+    "route": "/dashboards/home",
+    "theme": "light",
+    "width": 1280,
+    "tiles": [
+      {
+        "label": "Revenue",
+        "height": 144.171875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875
+      },
+      {
+        "label": "Orders",
+        "height": 144.171875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875
+      },
+      {
+        "label": "Average order",
+        "height": 144.171875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875
+      },
+      {
+        "label": "Profit margin",
+        "height": 144.171875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875
+      },
+      {
+        "label": "Tasks done",
+        "height": 144.171875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875
+      },
+      {
+        "label": "Hours saved",
+        "height": 144.171875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875
+      }
+    ]
+  },
+  {
+    "route": "/dashboards/home",
+    "theme": "light",
+    "width": 1440,
+    "tiles": [
+      {
+        "label": "Revenue",
+        "height": 149.6875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875
+      },
+      {
+        "label": "Orders",
+        "height": 149.6875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875
+      },
+      {
+        "label": "Average order",
+        "height": 149.6875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875
+      },
+      {
+        "label": "Profit margin",
+        "height": 149.6875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875
+      },
+      {
+        "label": "Tasks done",
+        "height": 149.6875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875
+      },
+      {
+        "label": "Hours saved",
+        "height": 149.6875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875
+      }
+    ]
+  },
+  {
+    "route": "/dashboards/home",
+    "theme": "light",
+    "width": 1600,
+    "tiles": [
+      {
+        "label": "Revenue",
+        "height": 155.21875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875
+      },
+      {
+        "label": "Orders",
+        "height": 155.21875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875
+      },
+      {
+        "label": "Average order",
+        "height": 155.21875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875
+      },
+      {
+        "label": "Profit margin",
+        "height": 155.21875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875
+      },
+      {
+        "label": "Tasks done",
+        "height": 155.21875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875
+      },
+      {
+        "label": "Hours saved",
+        "height": 155.21875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875
+      }
+    ]
+  },
+  {
+    "route": "/dashboards/home",
+    "theme": "dark",
+    "width": 1280,
+    "tiles": [
+      {
+        "label": "Revenue",
+        "height": 144.171875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875
+      },
+      {
+        "label": "Orders",
+        "height": 144.171875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875
+      },
+      {
+        "label": "Average order",
+        "height": 144.171875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875
+      },
+      {
+        "label": "Profit margin",
+        "height": 144.171875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875
+      },
+      {
+        "label": "Tasks done",
+        "height": 144.171875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875
+      },
+      {
+        "label": "Hours saved",
+        "height": 144.171875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 432.171875
+      }
+    ]
+  },
+  {
+    "route": "/dashboards/home",
+    "theme": "dark",
+    "width": 1440,
+    "tiles": [
+      {
+        "label": "Revenue",
+        "height": 149.6875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875
+      },
+      {
+        "label": "Orders",
+        "height": 149.6875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875
+      },
+      {
+        "label": "Average order",
+        "height": 149.6875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875
+      },
+      {
+        "label": "Profit margin",
+        "height": 149.6875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875
+      },
+      {
+        "label": "Tasks done",
+        "height": 149.6875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875
+      },
+      {
+        "label": "Hours saved",
+        "height": 149.6875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 437.6875
+      }
+    ]
+  },
+  {
+    "route": "/dashboards/home",
+    "theme": "dark",
+    "width": 1600,
+    "tiles": [
+      {
+        "label": "Revenue",
+        "height": 155.21875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875
+      },
+      {
+        "label": "Orders",
+        "height": 155.21875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875
+      },
+      {
+        "label": "Average order",
+        "height": 155.21875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875
+      },
+      {
+        "label": "Profit margin",
+        "height": 155.21875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875
+      },
+      {
+        "label": "Tasks done",
+        "height": 155.21875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875
+      },
+      {
+        "label": "Hours saved",
+        "height": 155.21875,
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 376,
+        "footerTop": 443.21875
+      }
+    ]
+  },
+  {
+    "route": "/dashboards/home",
+    "sizes": [
+      {
+        ".ts-card__title": {
+          "size": "14px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "size": "14px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "size": "12px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "size": "14px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "size": "14px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "size": "14px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "size": "14px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "size": "12px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "size": "14px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "size": "14px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "size": "12px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "route": "/chat",
+    "approvalCards": 0,
+    "note": "This route uses a plan form, not ApprovalCard."
+  },
+  {
+    "route": "/templates/chat",
+    "approvalCards": 0,
+    "note": "This route uses a plan form, not ApprovalCard."
+  },
+  {
+    "route": "/components/ApprovalCard",
+    "sizes": [
+      {
+        ".ts-card__title": {
+          "size": "14px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "size": "14px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "size": "12px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "size": "14px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "size": "14px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "size": "12px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "size": "14px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "size": "14px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "size": "12px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      },
+      {
+        ".ts-card__title": {
+          "size": "14px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "size": "14px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": null,
+        ".ts-approval-card__amount": null,
+        ".ts-approval-card__outcome": {
+          "size": "14px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "size": "14px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "size": "14px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "size": "12px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": {
+          "size": "14px",
+          "weight": "400"
+        }
+      },
+      {
+        ".ts-card__title": {
+          "size": "14px",
+          "weight": "600"
+        },
+        ".ts-approval-card__content": {
+          "size": "14px",
+          "weight": "400"
+        },
+        ".ts-approval-card__meta": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__limit": {
+          "size": "12px",
+          "weight": "400"
+        },
+        ".ts-approval-card__amount": {
+          "size": "12px",
+          "weight": "600"
+        },
+        ".ts-approval-card__outcome": null
+      }
+    ]
+  },
+  {
+    "dir": "ltr",
+    "case": {
+      "value": "123456789012",
+      "width": "17rem",
+      "stacked": true
+    },
+    "main": {
+      "x": 45,
+      "y": 129,
+      "width": 272,
+      "height": 64.796875
+    },
+    "measure": {
+      "x": 45,
+      "y": 129,
+      "width": 246.5625,
+      "height": 36.796875
+    },
+    "trend": {
+      "x": 45,
+      "y": 169.796875,
+      "width": 272,
+      "height": 24
+    }
+  },
+  {
+    "dir": "ltr",
+    "case": {
+      "value": "123456789012",
+      "unit": "SAR",
+      "width": "17rem",
+      "stacked": true
+    },
+    "main": {
+      "x": 45,
+      "y": 287.796875,
+      "width": 272,
+      "height": 84.796875
+    },
+    "measure": {
+      "x": 45,
+      "y": 287.796875,
+      "width": 272,
+      "height": 56.796875
+    },
+    "trend": {
+      "x": 45,
+      "y": 348.59375,
+      "width": 272,
+      "height": 24
+    }
+  },
+  {
+    "dir": "ltr",
+    "case": {
+      "value": "42",
+      "width": "12rem",
+      "stacked": true
+    },
+    "main": {
+      "x": 45,
+      "y": 466.59375,
+      "width": 192,
+      "height": 64.796875
+    },
+    "measure": {
+      "x": 45,
+      "y": 466.59375,
+      "width": 192,
+      "height": 36.796875
+    },
+    "trend": {
+      "x": 45,
+      "y": 507.390625,
+      "width": 192,
+      "height": 24
+    }
+  },
+  {
+    "dir": "ltr",
+    "case": {
+      "value": "42",
+      "width": "17rem",
+      "stacked": false
+    },
+    "main": {
+      "x": 45,
+      "y": 625.390625,
+      "width": 272,
+      "height": 36.796875
+    },
+    "measure": {
+      "x": 45,
+      "y": 625.390625,
+      "width": 41.09375,
+      "height": 36.796875
+    },
+    "trend": {
+      "x": 94.09375,
+      "y": 631.78125,
+      "width": 222.90625,
+      "height": 24
+    }
+  },
+  {
+    "dir": "ltr",
+    "case": {
+      "value": "123456789012",
+      "unit": "SAR",
+      "width": "30rem",
+      "stacked": false
+    },
+    "main": {
+      "x": 45,
+      "y": 756.1875,
+      "width": 480,
+      "height": 36.796875
+    },
+    "measure": {
+      "x": 45,
+      "y": 756.1875,
+      "width": 281.6875,
+      "height": 36.796875
+    },
+    "trend": {
+      "x": 334.6875,
+      "y": 762.578125,
+      "width": 190.3125,
+      "height": 24
+    }
+  },
+  {
+    "dir": "rtl",
+    "case": {
+      "value": "123456789012",
+      "width": "17rem",
+      "stacked": true
+    },
+    "main": {
+      "x": 1283,
+      "y": 129,
+      "width": 272,
+      "height": 64.796875
+    },
+    "measure": {
+      "x": 1308.4375,
+      "y": 129,
+      "width": 246.5625,
+      "height": 36.796875
+    },
+    "trend": {
+      "x": 1283,
+      "y": 169.796875,
+      "width": 272,
+      "height": 24
+    }
+  },
+  {
+    "dir": "rtl",
+    "case": {
+      "value": "123456789012",
+      "unit": "SAR",
+      "width": "17rem",
+      "stacked": true
+    },
+    "main": {
+      "x": 1283,
+      "y": 287.796875,
+      "width": 272,
+      "height": 84.796875
+    },
+    "measure": {
+      "x": 1283,
+      "y": 287.796875,
+      "width": 272,
+      "height": 56.796875
+    },
+    "trend": {
+      "x": 1283,
+      "y": 348.59375,
+      "width": 272,
+      "height": 24
+    }
+  },
+  {
+    "dir": "rtl",
+    "case": {
+      "value": "42",
+      "width": "12rem",
+      "stacked": true
+    },
+    "main": {
+      "x": 1363,
+      "y": 466.59375,
+      "width": 192,
+      "height": 64.796875
+    },
+    "measure": {
+      "x": 1363,
+      "y": 466.59375,
+      "width": 192,
+      "height": 36.796875
+    },
+    "trend": {
+      "x": 1363,
+      "y": 507.390625,
+      "width": 192,
+      "height": 24
+    }
+  },
+  {
+    "dir": "rtl",
+    "case": {
+      "value": "42",
+      "width": "17rem",
+      "stacked": false
+    },
+    "main": {
+      "x": 1283,
+      "y": 625.390625,
+      "width": 272,
+      "height": 36.796875
+    },
+    "measure": {
+      "x": 1513.90625,
+      "y": 625.390625,
+      "width": 41.09375,
+      "height": 36.796875
+    },
+    "trend": {
+      "x": 1283,
+      "y": 631.78125,
+      "width": 222.90625,
+      "height": 24
+    }
+  },
+  {
+    "dir": "rtl",
+    "case": {
+      "value": "123456789012",
+      "unit": "SAR",
+      "width": "30rem",
+      "stacked": false
+    },
+    "main": {
+      "x": 1075,
+      "y": 756.1875,
+      "width": 480,
+      "height": 36.796875
+    },
+    "measure": {
+      "x": 1273.3125,
+      "y": 756.1875,
+      "width": 281.6875,
+      "height": 36.796875
+    },
+    "trend": {
+      "x": 1075,
+      "y": 762.578125,
+      "width": 190.3125,
+      "height": 24
+    }
+  }
+]

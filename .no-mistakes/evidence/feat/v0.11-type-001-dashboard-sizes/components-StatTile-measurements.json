@@ -1,0 +1,626 @@
+[
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 132.796875,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 405,
+        "footerTop": 449.796875,
+        "valueWidth": 132,
+        "valueScrollWidth": 132
+      },
+      {
+        "height": 132.796875,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 405,
+        "footerTop": 449.796875,
+        "valueWidth": 91,
+        "valueScrollWidth": 91
+      },
+      {
+        "height": 132.796875,
+        "label": "Conversion",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 553.796875,
+        "footerTop": 598.59375,
+        "valueWidth": 82,
+        "valueScrollWidth": 82
+      },
+      {
+        "height": 132.796875,
+        "label": "Avg. order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 553.796875,
+        "footerTop": 598.59375,
+        "valueWidth": 111,
+        "valueScrollWidth": 111
+      },
+      {
+        "height": 132.796875,
+        "label": "Visits",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 702.59375,
+        "footerTop": 747.390625,
+        "valueWidth": 111,
+        "valueScrollWidth": 111
+      },
+      {
+        "height": 132.796875,
+        "label": "Customers",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 702.59375,
+        "footerTop": 747.390625,
+        "valueWidth": 62,
+        "valueScrollWidth": 62
+      },
+      {
+        "height": 132.796875,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 912.390625,
+        "footerTop": 957.1875,
+        "valueWidth": 109,
+        "valueScrollWidth": 109
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 148,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 443,
+        "footerTop": 503,
+        "valueWidth": 86,
+        "valueScrollWidth": 86
+      },
+      {
+        "height": 148,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 443,
+        "footerTop": 503,
+        "valueWidth": 59,
+        "valueScrollWidth": 59
+      },
+      {
+        "height": 148,
+        "label": "Conversion",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 607,
+        "footerTop": 667,
+        "valueWidth": 53,
+        "valueScrollWidth": 53
+      },
+      {
+        "height": 148,
+        "label": "Avg. order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 607,
+        "footerTop": 667,
+        "valueWidth": 72,
+        "valueScrollWidth": 72
+      },
+      {
+        "height": 148,
+        "label": "Visits",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 771,
+        "footerTop": 831,
+        "valueWidth": 72,
+        "valueScrollWidth": 72
+      },
+      {
+        "height": 148,
+        "label": "Customers",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 771,
+        "footerTop": 831,
+        "valueWidth": 40,
+        "valueScrollWidth": 40
+      },
+      {
+        "height": 160.796875,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 996,
+        "footerTop": 1068.796875,
+        "valueWidth": 109,
+        "valueScrollWidth": 109
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 132.796875,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 405,
+        "footerTop": 449.796875,
+        "valueWidth": 132,
+        "valueScrollWidth": 132
+      },
+      {
+        "height": 132.796875,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 405,
+        "footerTop": 449.796875,
+        "valueWidth": 91,
+        "valueScrollWidth": 91
+      },
+      {
+        "height": 132.796875,
+        "label": "Conversion",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 553.796875,
+        "footerTop": 598.59375,
+        "valueWidth": 82,
+        "valueScrollWidth": 82
+      },
+      {
+        "height": 132.796875,
+        "label": "Avg. order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 553.796875,
+        "footerTop": 598.59375,
+        "valueWidth": 111,
+        "valueScrollWidth": 111
+      },
+      {
+        "height": 132.796875,
+        "label": "Visits",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 702.59375,
+        "footerTop": 747.390625,
+        "valueWidth": 111,
+        "valueScrollWidth": 111
+      },
+      {
+        "height": 132.796875,
+        "label": "Customers",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 702.59375,
+        "footerTop": 747.390625,
+        "valueWidth": 62,
+        "valueScrollWidth": 62
+      },
+      {
+        "height": 132.796875,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 912.390625,
+        "footerTop": 957.1875,
+        "valueWidth": 109,
+        "valueScrollWidth": 109
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 148,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 443,
+        "footerTop": 503,
+        "valueWidth": 86,
+        "valueScrollWidth": 86
+      },
+      {
+        "height": 148,
+        "label": "Orders",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 443,
+        "footerTop": 503,
+        "valueWidth": 59,
+        "valueScrollWidth": 59
+      },
+      {
+        "height": 148,
+        "label": "Conversion",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 607,
+        "footerTop": 667,
+        "valueWidth": 53,
+        "valueScrollWidth": 53
+      },
+      {
+        "height": 148,
+        "label": "Avg. order",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 607,
+        "footerTop": 667,
+        "valueWidth": 72,
+        "valueScrollWidth": 72
+      },
+      {
+        "height": 148,
+        "label": "Visits",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 771,
+        "footerTop": 831,
+        "valueWidth": 72,
+        "valueScrollWidth": 72
+      },
+      {
+        "height": 148,
+        "label": "Customers",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 771,
+        "footerTop": 831,
+        "valueWidth": 40,
+        "valueScrollWidth": 40
+      },
+      {
+        "height": 160.796875,
+        "label": "Revenue",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 996,
+        "footerTop": 1068.796875,
+        "valueWidth": 109,
+        "valueScrollWidth": 109
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 132.796875,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 405,
+        "footerTop": 449.796875,
+        "valueWidth": 132,
+        "valueScrollWidth": 132
+      },
+      {
+        "height": 132.796875,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 405,
+        "footerTop": 449.796875,
+        "valueWidth": 91,
+        "valueScrollWidth": 91
+      },
+      {
+        "height": 132.796875,
+        "label": "التحويل",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 553.796875,
+        "footerTop": 598.59375,
+        "valueWidth": 82,
+        "valueScrollWidth": 82
+      },
+      {
+        "height": 132.796875,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 553.796875,
+        "footerTop": 598.59375,
+        "valueWidth": 111,
+        "valueScrollWidth": 111
+      },
+      {
+        "height": 132.796875,
+        "label": "الزيارات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 702.59375,
+        "footerTop": 747.390625,
+        "valueWidth": 111,
+        "valueScrollWidth": 111
+      },
+      {
+        "height": 132.796875,
+        "label": "العملاء",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 702.59375,
+        "footerTop": 747.390625,
+        "valueWidth": 62,
+        "valueScrollWidth": 62
+      },
+      {
+        "height": 132.796875,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 912.390625,
+        "footerTop": 957.1875,
+        "valueWidth": 129,
+        "valueScrollWidth": 129
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 148,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 443,
+        "footerTop": 503,
+        "valueWidth": 86,
+        "valueScrollWidth": 86
+      },
+      {
+        "height": 148,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 443,
+        "footerTop": 503,
+        "valueWidth": 59,
+        "valueScrollWidth": 59
+      },
+      {
+        "height": 148,
+        "label": "التحويل",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 607,
+        "footerTop": 667,
+        "valueWidth": 53,
+        "valueScrollWidth": 53
+      },
+      {
+        "height": 148,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 607,
+        "footerTop": 667,
+        "valueWidth": 72,
+        "valueScrollWidth": 72
+      },
+      {
+        "height": 148,
+        "label": "الزيارات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 771,
+        "footerTop": 831,
+        "valueWidth": 72,
+        "valueScrollWidth": 72
+      },
+      {
+        "height": 148,
+        "label": "العملاء",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 771,
+        "footerTop": 831,
+        "valueWidth": 40,
+        "valueScrollWidth": 40
+      },
+      {
+        "height": 160.796875,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 996,
+        "footerTop": 1068.796875,
+        "valueWidth": 129,
+        "valueScrollWidth": 129
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 132.796875,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 405,
+        "footerTop": 449.796875,
+        "valueWidth": 132,
+        "valueScrollWidth": 132
+      },
+      {
+        "height": 132.796875,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 405,
+        "footerTop": 449.796875,
+        "valueWidth": 91,
+        "valueScrollWidth": 91
+      },
+      {
+        "height": 132.796875,
+        "label": "التحويل",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 553.796875,
+        "footerTop": 598.59375,
+        "valueWidth": 82,
+        "valueScrollWidth": 82
+      },
+      {
+        "height": 132.796875,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 553.796875,
+        "footerTop": 598.59375,
+        "valueWidth": 111,
+        "valueScrollWidth": 111
+      },
+      {
+        "height": 132.796875,
+        "label": "الزيارات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 702.59375,
+        "footerTop": 747.390625,
+        "valueWidth": 111,
+        "valueScrollWidth": 111
+      },
+      {
+        "height": 132.796875,
+        "label": "العملاء",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 702.59375,
+        "footerTop": 747.390625,
+        "valueWidth": 62,
+        "valueScrollWidth": 62
+      },
+      {
+        "height": 132.796875,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 912.390625,
+        "footerTop": 957.1875,
+        "valueWidth": 129,
+        "valueScrollWidth": 129
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 148,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 443,
+        "footerTop": 503,
+        "valueWidth": 86,
+        "valueScrollWidth": 86
+      },
+      {
+        "height": 148,
+        "label": "الطلبات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 443,
+        "footerTop": 503,
+        "valueWidth": 59,
+        "valueScrollWidth": 59
+      },
+      {
+        "height": 148,
+        "label": "التحويل",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 607,
+        "footerTop": 667,
+        "valueWidth": 53,
+        "valueScrollWidth": 53
+      },
+      {
+        "height": 148,
+        "label": "متوسط الطلب",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 607,
+        "footerTop": 667,
+        "valueWidth": 72,
+        "valueScrollWidth": 72
+      },
+      {
+        "height": 148,
+        "label": "الزيارات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 771,
+        "footerTop": 831,
+        "valueWidth": 72,
+        "valueScrollWidth": 72
+      },
+      {
+        "height": 148,
+        "label": "العملاء",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 771,
+        "footerTop": 831,
+        "valueWidth": 40,
+        "valueScrollWidth": 40
+      },
+      {
+        "height": 160.796875,
+        "label": "الإيرادات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 996,
+        "footerTop": 1068.796875,
+        "valueWidth": 129,
+        "valueScrollWidth": 129
+      }
+    ],
+    "approval": []
+  }
+]

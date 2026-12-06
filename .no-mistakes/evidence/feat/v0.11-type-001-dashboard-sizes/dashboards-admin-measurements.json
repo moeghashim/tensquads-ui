@@ -1,0 +1,546 @@
+[
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 121.6875,
+        "label": "Companies",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 14,
+        "valueScrollWidth": 14
+      },
+      {
+        "height": 121.6875,
+        "label": "Active companies",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 14,
+        "valueScrollWidth": 14
+      },
+      {
+        "height": 121.6875,
+        "label": "Squads",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 29,
+        "valueScrollWidth": 29
+      },
+      {
+        "height": 121.6875,
+        "label": "Tasks done 7d",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 63,
+        "valueScrollWidth": 63
+      },
+      {
+        "height": 121.6875,
+        "label": "Monthly recurring",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 77,
+        "valueScrollWidth": 77
+      },
+      {
+        "height": 121.6875,
+        "label": "All-time value",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 92,
+        "valueScrollWidth": 92
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 139.171875,
+        "label": "Companies",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 609,
+        "footerTop": 640.171875,
+        "valueWidth": 13,
+        "valueScrollWidth": 13
+      },
+      {
+        "height": 139.171875,
+        "label": "Active companies",
+        "labelHeight": 40,
+        "labelLineHeight": 20,
+        "valueTop": 609,
+        "footerTop": 640.171875,
+        "valueWidth": 13,
+        "valueScrollWidth": 13
+      },
+      {
+        "height": 119.171875,
+        "label": "Squads",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 744.171875,
+        "footerTop": 775.34375,
+        "valueWidth": 26,
+        "valueScrollWidth": 26
+      },
+      {
+        "height": 119.171875,
+        "label": "Tasks done 7d",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 744.171875,
+        "footerTop": 775.34375,
+        "valueWidth": 57,
+        "valueScrollWidth": 57
+      },
+      {
+        "height": 139.171875,
+        "label": "Monthly recurring",
+        "labelHeight": 40,
+        "labelLineHeight": 20,
+        "valueTop": 899.34375,
+        "footerTop": 930.515625,
+        "valueWidth": 70,
+        "valueScrollWidth": 70
+      },
+      {
+        "height": 139.171875,
+        "label": "All-time value",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 899.34375,
+        "footerTop": 930.515625,
+        "valueWidth": 83,
+        "valueScrollWidth": 83
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 121.6875,
+        "label": "Companies",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 14,
+        "valueScrollWidth": 14
+      },
+      {
+        "height": 121.6875,
+        "label": "Active companies",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 14,
+        "valueScrollWidth": 14
+      },
+      {
+        "height": 121.6875,
+        "label": "Squads",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 29,
+        "valueScrollWidth": 29
+      },
+      {
+        "height": 121.6875,
+        "label": "Tasks done 7d",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 63,
+        "valueScrollWidth": 63
+      },
+      {
+        "height": 121.6875,
+        "label": "Monthly recurring",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 77,
+        "valueScrollWidth": 77
+      },
+      {
+        "height": 121.6875,
+        "label": "All-time value",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 92,
+        "valueScrollWidth": 92
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 139.171875,
+        "label": "Companies",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 609,
+        "footerTop": 640.171875,
+        "valueWidth": 13,
+        "valueScrollWidth": 13
+      },
+      {
+        "height": 139.171875,
+        "label": "Active companies",
+        "labelHeight": 40,
+        "labelLineHeight": 20,
+        "valueTop": 609,
+        "footerTop": 640.171875,
+        "valueWidth": 13,
+        "valueScrollWidth": 13
+      },
+      {
+        "height": 119.171875,
+        "label": "Squads",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 744.171875,
+        "footerTop": 775.34375,
+        "valueWidth": 26,
+        "valueScrollWidth": 26
+      },
+      {
+        "height": 119.171875,
+        "label": "Tasks done 7d",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 744.171875,
+        "footerTop": 775.34375,
+        "valueWidth": 57,
+        "valueScrollWidth": 57
+      },
+      {
+        "height": 139.171875,
+        "label": "Monthly recurring",
+        "labelHeight": 40,
+        "labelLineHeight": 20,
+        "valueTop": 899.34375,
+        "footerTop": 930.515625,
+        "valueWidth": 70,
+        "valueScrollWidth": 70
+      },
+      {
+        "height": 139.171875,
+        "label": "All-time value",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 899.34375,
+        "footerTop": 930.515625,
+        "valueWidth": 83,
+        "valueScrollWidth": 83
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 121.6875,
+        "label": "الشركات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 14,
+        "valueScrollWidth": 14
+      },
+      {
+        "height": 121.6875,
+        "label": "الشركات النشطة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 14,
+        "valueScrollWidth": 14
+      },
+      {
+        "height": 121.6875,
+        "label": "الفرق",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 28,
+        "valueScrollWidth": 28
+      },
+      {
+        "height": 121.6875,
+        "label": "المهام المنجزة ٧ أيام",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 64,
+        "valueScrollWidth": 64
+      },
+      {
+        "height": 121.6875,
+        "label": "الإيراد الشهري",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 106,
+        "valueScrollWidth": 106
+      },
+      {
+        "height": 121.6875,
+        "label": "القيمة الإجمالية",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 107,
+        "valueScrollWidth": 107
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 119.171875,
+        "label": "الشركات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 471,
+        "footerTop": 502.171875,
+        "valueWidth": 13,
+        "valueScrollWidth": 13
+      },
+      {
+        "height": 119.171875,
+        "label": "الشركات النشطة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 471,
+        "footerTop": 502.171875,
+        "valueWidth": 13,
+        "valueScrollWidth": 13
+      },
+      {
+        "height": 119.171875,
+        "label": "الفرق",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 606.171875,
+        "footerTop": 637.34375,
+        "valueWidth": 26,
+        "valueScrollWidth": 26
+      },
+      {
+        "height": 119.171875,
+        "label": "المهام المنجزة ٧ أيام",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 606.171875,
+        "footerTop": 637.34375,
+        "valueWidth": 57,
+        "valueScrollWidth": 57
+      },
+      {
+        "height": 117.46875,
+        "label": "الإيراد الشهري",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 741.34375,
+        "footerTop": 770.8125,
+        "valueWidth": 96,
+        "valueScrollWidth": 96
+      },
+      {
+        "height": 117.46875,
+        "label": "القيمة الإجمالية",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 741.34375,
+        "footerTop": 770.8125,
+        "valueWidth": 97,
+        "valueScrollWidth": 97
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "width": 1440,
+    "tiles": [
+      {
+        "height": 121.6875,
+        "label": "الشركات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 14,
+        "valueScrollWidth": 14
+      },
+      {
+        "height": 121.6875,
+        "label": "الشركات النشطة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 14,
+        "valueScrollWidth": 14
+      },
+      {
+        "height": 121.6875,
+        "label": "الفرق",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 28,
+        "valueScrollWidth": 28
+      },
+      {
+        "height": 121.6875,
+        "label": "المهام المنجزة ٧ أيام",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 64,
+        "valueScrollWidth": 64
+      },
+      {
+        "height": 121.6875,
+        "label": "الإيراد الشهري",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 106,
+        "valueScrollWidth": 106
+      },
+      {
+        "height": 121.6875,
+        "label": "القيمة الإجمالية",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 374,
+        "footerTop": 407.6875,
+        "valueWidth": 107,
+        "valueScrollWidth": 107
+      }
+    ],
+    "approval": []
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "width": 390,
+    "tiles": [
+      {
+        "height": 119.171875,
+        "label": "الشركات",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 471,
+        "footerTop": 502.171875,
+        "valueWidth": 13,
+        "valueScrollWidth": 13
+      },
+      {
+        "height": 119.171875,
+        "label": "الشركات النشطة",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 471,
+        "footerTop": 502.171875,
+        "valueWidth": 13,
+        "valueScrollWidth": 13
+      },
+      {
+        "height": 119.171875,
+        "label": "الفرق",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 606.171875,
+        "footerTop": 637.34375,
+        "valueWidth": 26,
+        "valueScrollWidth": 26
+      },
+      {
+        "height": 119.171875,
+        "label": "المهام المنجزة ٧ أيام",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 606.171875,
+        "footerTop": 637.34375,
+        "valueWidth": 57,
+        "valueScrollWidth": 57
+      },
+      {
+        "height": 117.46875,
+        "label": "الإيراد الشهري",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 741.34375,
+        "footerTop": 770.8125,
+        "valueWidth": 96,
+        "valueScrollWidth": 96
+      },
+      {
+        "height": 117.46875,
+        "label": "القيمة الإجمالية",
+        "labelHeight": 20,
+        "labelLineHeight": 20,
+        "valueTop": 741.34375,
+        "footerTop": 770.8125,
+        "valueWidth": 97,
+        "valueScrollWidth": 97
+      }
+    ],
+    "approval": []
+  }
+]

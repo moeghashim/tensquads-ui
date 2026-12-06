@@ -1,0 +1,38 @@
+[WebServer] (node:4773) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 15 tests using 4 workers
+
+(node:4806) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:4807) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:4804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:4805) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/15] e2e/approval-sizing.spec.ts:8:2 › OwnerMessageView medium controls and spacing
+[2/15] e2e/dashboard-demos.spec.ts:44:1 › admin image records and reference totals agree in en
+[3/15] e2e/dashboard-demos.spec.ts:4:1 › admin dashboard filters companies and selects image details
+[4/15] e2e/approval-sizing.spec.ts:8:2 › ApprovalCard medium controls and spacing
+[5/15] e2e/dashboard-demos.spec.ts:93:1 › store approvals send a command and launcher preserves URL state
+[6/15] e2e/dashboard-demos.spec.ts:112:2 › dashboard home layout across responsive widths
+[7/15] e2e/dashboard-demos.spec.ts:112:2 › dashboard companies layout across responsive widths
+[8/15] e2e/dashboard-demos.spec.ts:112:2 › dashboard images layout across responsive widths
+[9/15] e2e/dashboard-demos.spec.ts:180:1 › approval decisions survive language changes while pending content is translated
+[10/15] e2e/dashboard-demos.spec.ts:202:1 › Arabic dashboard metrics, counts and chart labels use Arabic-Indic digits
+[11/15] e2e/stat-tile-layout.spec.ts:8:2 › StatTile wrapped trends fill their line in ltr
+[12/15] e2e/stat-tile-layout.spec.ts:8:2 › StatTile wrapped trends fill their line in rtl
+[13/15] e2e/stat-tile-layout.spec.ts:52:1 › StatTile values and trends stay separate across responsive column counts
+[14/15] e2e/stat-tile-layout.spec.ts:111:1 › StatTile row keeps equal heights, two-line label clamp, and unwrapped delta
+[15/15] e2e/stat-tile-layout.spec.ts:173:1 › Arabic StatTile values fit inside their tiles at desktop widths
+  15 passed (6.5s)
