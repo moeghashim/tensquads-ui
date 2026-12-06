@@ -201,7 +201,7 @@
 	margin-block-end: var(--ts-space-2);
 	color: var(--ts-text-secondary);
 	font:
-		var(--ts-small-caps-md-font-weight) var(--ts-small-caps-md-font-size) / var(--ts-small-caps-md-line-height)
+		var(--ts-small-caps-md-font-weight) var(--ts-text-xs-font-size) / var(--ts-text-xs-line-height)
 		var(--ts-small-caps-md-font-family);
 	letter-spacing: var(--ts-small-caps-md-letter-spacing);
 	text-transform: uppercase;

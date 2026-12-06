@@ -195,10 +195,10 @@
 		inset-block-start: 50%;
 		transform: translateY(-50%) translateX(-50%);
 		color: var(--ts-text-secondary);
-		font-size: var(--ts-text-2xs-font-size);
+		font-size: var(--ts-text-xs-font-size);
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
-		line-height: 1;
+		line-height: var(--ts-text-xs-line-height);
 	}
 
 	:dir(rtl) .ts-wf-tick {
@@ -250,9 +250,9 @@
 		background: var(--ts-info-surface);
 		color: var(--ts-info-surface-text);
 		border: 1px solid var(--ts-info-solid);
-		font-size: var(--ts-text-2xs-font-size);
+		font-size: var(--ts-text-xs-font-size);
 		font-weight: 600;
-		line-height: var(--ts-space-4);
+		line-height: var(--ts-text-xs-line-height);
 		white-space: nowrap;
 		z-index: 2;
 	}
@@ -473,8 +473,8 @@
 
 	.ts-wf-row__sub {
 		color: var(--ts-text-secondary);
-		font-size: var(--ts-text-2xs-font-size);
-		line-height: var(--ts-text-2xs-line-height);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -485,9 +485,9 @@
 		border-radius: var(--ts-radius-full);
 		background: var(--ts-primary-soft);
 		color: var(--ts-text-secondary);
-		font-size: var(--ts-text-2xs-font-size);
+		font-size: var(--ts-text-xs-font-size);
 		font-weight: 500;
-		line-height: var(--ts-space-4);
+		line-height: var(--ts-text-xs-line-height);
 		white-space: nowrap;
 		flex: none;
 	}
@@ -495,7 +495,8 @@
 	.ts-wf-row__mob-dur {
 		display: none;
 		color: var(--ts-text-secondary);
-		font-size: var(--ts-text-2xs-font-size);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
 		flex: none;
@@ -567,10 +568,10 @@
 	.ts-wf-dur {
 		position: absolute;
 		color: var(--ts-text-secondary);
-		font-size: var(--ts-text-2xs-font-size);
+		font-size: var(--ts-text-xs-font-size);
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
-		line-height: 1;
+		line-height: var(--ts-text-xs-line-height);
 	}
 
 	.ts-wf-dur--before {
@@ -711,7 +712,8 @@
 	.ts-wf-detail__label {
 		margin: 0;
 		color: var(--ts-text-secondary);
-		font-size: var(--ts-text-2xs-font-size);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
 		font-weight: 600;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
@@ -793,7 +795,8 @@
 
 	.ts-wf-out__action {
 		color: var(--ts-info-surface-text);
-		font-size: var(--ts-text-2xs-font-size);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
 		font-weight: 500;
 		white-space: nowrap;
 	}
@@ -801,13 +804,15 @@
 	.ts-wf-out__url {
 		color: var(--ts-text-secondary);
 		font-family: var(--ts-font-mono);
-		font-size: var(--ts-text-2xs-font-size);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
 		overflow-wrap: anywhere;
 	}
 
 	.ts-wf-out__meta {
 		color: var(--ts-text-secondary);
-		font-size: var(--ts-text-2xs-font-size);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
 	}
 
 	/* Footer */
