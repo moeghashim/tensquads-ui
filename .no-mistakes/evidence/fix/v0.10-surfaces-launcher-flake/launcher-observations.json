@@ -1,0 +1,42 @@
+[
+  {
+    "name": "app-shell",
+    "viewport": 390,
+    "blockedIframeRequests": 2,
+    "hostReadyBeforeIframeHydrated": true,
+    "iframeWidth": 336,
+    "destination": "http://127.0.0.1:5195/templates/chat?locale=en&theme=light&dir=ltr",
+    "nestedFrames": 0,
+    "pageErrors": []
+  },
+  {
+    "name": "dashboard",
+    "viewport": 390,
+    "blockedIframeRequests": 2,
+    "hostReadyBeforeIframeHydrated": true,
+    "iframeWidth": 336,
+    "destination": "http://127.0.0.1:5195/templates/chat?locale=en&theme=light&dir=ltr",
+    "nestedFrames": 0,
+    "pageErrors": []
+  },
+  {
+    "name": "list",
+    "viewport": 390,
+    "blockedIframeRequests": 2,
+    "hostReadyBeforeIframeHydrated": true,
+    "iframeWidth": 336,
+    "destination": "http://127.0.0.1:5195/templates/chat?locale=en&theme=light&dir=ltr",
+    "nestedFrames": 0,
+    "pageErrors": []
+  },
+  {
+    "name": "settings",
+    "viewport": 390,
+    "blockedIframeRequests": 2,
+    "hostReadyBeforeIframeHydrated": true,
+    "iframeWidth": 336,
+    "destination": "http://127.0.0.1:5195/templates/chat?locale=en&theme=light&dir=ltr",
+    "nestedFrames": 0,
+    "pageErrors": []
+  }
+]
