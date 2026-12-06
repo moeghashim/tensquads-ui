@@ -53,5 +53,6 @@ The `dashboard-colour/` folder contains English light, English dark and Arabic l
 | `nodes-header/` | Nodes builder header comparison. See [PLAN.md D44](../../../../PLAN.md#13-decisions-log) for the approved direction. | v0.8-site-polish 001 |
 | `chat-page/` | Chat demo page comps. See [PLAN.md D45](../../../../PLAN.md#13-decisions-log) for the approved direction. | v0.8-site-polish 001 |
 | `site-layout/` | Full-width preview site layout system (D50): annotated spec, Team board template (1920/1440/1024/390, dark, RTL), Timeline component (LTR/RTL), Components index, Foundations colour, Store dashboard demo, and Nodes builder (1440 light/dark/RTL, 390) | v0.9-site-layout 001 |
+| `surfaces/` | Surface hierarchy options (Current vs Option A white cards on grey ground, Option B raised cards on panel, Option C sunk cards on white panel) across Store dashboard, Owner chat (LTR, RTL, 390 px) and Owner control panel, plus token contrast spec sheet. Approved direction: Option A ([PLAN.md D51](../../../../PLAN.md#13-decisions-log)). | v0.10-surfaces 001 |
 
 The comp wins on layout and copy. Component specs under `design/agent-ui/` win on component visuals.

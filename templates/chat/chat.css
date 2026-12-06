@@ -9,7 +9,7 @@
 	box-sizing: border-box;
 	min-inline-size: 0;
 	block-size: 54rem;
-	border: thin solid var(--ts-border-subtle);
+	border: 1px solid var(--ts-border-subtle);
 	border-radius: var(--ts-radius-3xl);
 	background: var(--ts-surface);
 	box-shadow: var(--ts-shadow-100);

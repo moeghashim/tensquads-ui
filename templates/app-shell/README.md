@@ -1,6 +1,6 @@
 # App shell
 
-Lay out a signed-in workspace with side navigation, a page heading and one content panel.
+Lay out a signed-in workspace with side navigation, a page heading and a content area on the `--ts-canvas` ground.
 
 Follows [Main workspace screen](../../design/screens/Main.dc.html) and the [app shell](../../DESIGN.md#3-app-shell).
 
@@ -30,4 +30,4 @@ Pass `squad` to replace the sample squad. Each entry takes SidebarAgent props ex
 
 ## Detail pages
 
-Use the shell around the [detail layout](../../DESIGN.md#43-detail). Place a ghost back link and a PageHeader at the top of the content panel. Follow with a summary Card, four StatTiles, a 3:2 row of Cards and a full-width history Card.
+Use the shell around the [detail layout](../../DESIGN.md#43-detail). Place a ghost back link and a PageHeader at the top of the content area. Follow with a summary Card, four StatTiles, a 3:2 row of Cards and a full-width history Card.

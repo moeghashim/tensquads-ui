@@ -2,9 +2,10 @@
 	.ts-workflow-card {
 		position: relative;
 		min-inline-size: 0;
-		border: 0.5px solid var(--ts-panel-border);
+		border: 1px solid var(--ts-border-subtle);
 		border-radius: var(--ts-radius-2xl);
-		background: var(--ts-panel);
+		background: var(--ts-surface);
+		box-shadow: var(--ts-shadow-100);
 		color: var(--ts-text);
 		transition: box-shadow var(--ts-duration-basic) var(--ts-ease-basic);
 	}
@@ -64,9 +65,9 @@
 		inline-size: var(--ts-control-md);
 		block-size: var(--ts-control-md);
 		padding: 0;
-		border: 0.5px solid var(--ts-panel-border);
+		border: 1px solid var(--ts-border-subtle);
 		border-radius: var(--ts-radius-lg);
-		background: var(--ts-panel);
+		background: var(--ts-surface);
 		color: var(--ts-text-secondary);
 		cursor: pointer;
 	}

@@ -219,6 +219,14 @@
         "005-demo-pages",
         "006-nodes-header"
       ]
+    },
+    {
+      "id": "v0.10-surfaces",
+      "status": "active",
+      "tasks": [
+        "001-surface-comps",
+        "002-raised-surfaces"
+      ]
     }
   ]
 }

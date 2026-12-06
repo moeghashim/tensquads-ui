@@ -10,9 +10,10 @@
 		--rw-label-col: minmax(15rem, 20rem);
 		--rw-depth-step: var(--ts-space-4);
 		display: grid;
-		border: 1px solid var(--ts-panel-border);
+		border: 1px solid var(--ts-border-subtle);
 		border-radius: var(--ts-radius-2xl);
 		background: var(--ts-surface);
+		box-shadow: var(--ts-shadow-100);
 		overflow: hidden;
 		min-inline-size: 0;
 	}

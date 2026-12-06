@@ -6,6 +6,7 @@
 }
 
 .template-board__presence {
+	--ts-avatar-stack-ring: var(--ts-canvas);
 	display: inline-flex;
 	align-items: center;
 	gap: var(--ts-space-2-5);
@@ -37,6 +38,8 @@
 
 .template-board__mobile-tabs [data-slot="segmented-control"] {
 	inline-size: 100%;
+	background: var(--ts-segmented-track);
+	border: 1px solid var(--ts-border-subtle);
 }
 
 .template-board__layout {
@@ -56,9 +59,10 @@
 	display: flex;
 	flex-direction: column;
 	min-inline-size: 0;
-	border: 1px solid var(--ts-panel-border);
+	border: 1px solid var(--ts-border-subtle);
 	border-radius: var(--ts-radius-2xl);
 	background: var(--ts-surface);
+	box-shadow: var(--ts-shadow-100);
 	overflow: visible;
 }
 

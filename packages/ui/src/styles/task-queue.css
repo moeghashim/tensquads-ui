@@ -3,7 +3,8 @@
 		min-inline-size: 0;
 		border: 1px solid var(--ts-border-subtle);
 		border-radius: var(--ts-radius-2xl);
-		background: var(--ts-panel);
+		background: var(--ts-surface);
+		box-shadow: var(--ts-shadow-100);
 		overflow: hidden;
 	}
 
@@ -168,7 +169,7 @@
 		padding: var(--ts-space-2-5) var(--ts-space-3);
 		border: 1px solid var(--ts-border-subtle);
 		border-radius: var(--ts-radius-lg);
-		background: var(--ts-panel);
+		background: var(--ts-surface);
 		transition:
 			border-color var(--ts-duration-basic) var(--ts-ease-basic),
 			opacity var(--ts-duration-basic) var(--ts-ease-basic);
