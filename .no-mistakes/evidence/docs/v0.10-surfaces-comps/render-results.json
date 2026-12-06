@@ -1,0 +1,295 @@
+[
+  {
+    "title": "Store dashboard (Option A) — en dark",
+    "dir": "ltr",
+    "theme": "dark",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "headings": [
+      "Workspace",
+      "Your squad",
+      "Store overview",
+      "Revenue, last 14 days",
+      "Needs your approval"
+    ],
+    "brokenImages": 0,
+    "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nTeam board\nOrders\nAccounts\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nPisa\nOrders\nKyoto\nMarketing\nRio\nInventory\nZurich\nSupport\nGiza\nAnalytics\nMG\nMoe Ghashim\nStore owner\nStore overview\n\nRevenue, orders and work across your squad.\n\nMission\nMake skincare feel simple\nDemo data\n4 of 5 squads online\nRevenue\n$8,420\n+12%\nvs last week\nOrders\n186\n+8%\nvs last week\nAverage order\n$45.27\n+4%\nvs last week\nProfit margin\n31%\n-1 pt\nvs last week\nTasks done by squads\n186\nAcross your squads\nHours saved\n34\nhr\nEstimated this week\nRevenue, last 14 days\n\nDaily revenue\n\n$1,",
+    "file": "dashboard-a-en-dark.html",
+    "errors": []
+  },
+  {
+    "title": "Store dashboard (Option A) — en light",
+    "dir": "ltr",
+    "theme": "light",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "headings": [
+      "Workspace",
+      "Your squad",
+      "Store overview",
+      "Revenue, last 14 days",
+      "Needs your approval"
+    ],
+    "brokenImages": 0,
+    "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nTeam board\nOrders\nAccounts\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nPisa\nOrders\nKyoto\nMarketing\nRio\nInventory\nZurich\nSupport\nGiza\nAnalytics\nMG\nMoe Ghashim\nStore owner\nStore overview\n\nRevenue, orders and work across your squad.\n\nMission\nMake skincare feel simple\nDemo data\n4 of 5 squads online\nRevenue\n$8,420\n+12%\nvs last week\nOrders\n186\n+8%\nvs last week\nAverage order\n$45.27\n+4%\nvs last week\nProfit margin\n31%\n-1 pt\nvs last week\nTasks done by squads\n186\nAcross your squads\nHours saved\n34\nhr\nEstimated this week\nRevenue, last 14 days\n\nDaily revenue\n\n$1,",
+    "file": "dashboard-a-en-light.html",
+    "errors": []
+  },
+  {
+    "title": "Store dashboard (Option B) — en dark",
+    "dir": "ltr",
+    "theme": "dark",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "headings": [
+      "Workspace",
+      "Your squad",
+      "Store overview",
+      "Revenue, last 14 days",
+      "Needs your approval"
+    ],
+    "brokenImages": 0,
+    "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nTeam board\nOrders\nAccounts\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nPisa\nOrders\nKyoto\nMarketing\nRio\nInventory\nZurich\nSupport\nGiza\nAnalytics\nMG\nMoe Ghashim\nStore owner\nStore overview\n\nRevenue, orders and work across your squad.\n\nMission\nMake skincare feel simple\nDemo data\n4 of 5 squads online\nRevenue\n$8,420\n+12%\nvs last week\nOrders\n186\n+8%\nvs last week\nAverage order\n$45.27\n+4%\nvs last week\nProfit margin\n31%\n-1 pt\nvs last week\nTasks done by squads\n186\nAcross your squads\nHours saved\n34\nhr\nEstimated this week\nRevenue, last 14 days\n\nDaily revenue\n\n$1,",
+    "file": "dashboard-b-en-dark.html",
+    "errors": []
+  },
+  {
+    "title": "Store dashboard (Option B) — en light",
+    "dir": "ltr",
+    "theme": "light",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "headings": [
+      "Workspace",
+      "Your squad",
+      "Store overview",
+      "Revenue, last 14 days",
+      "Needs your approval"
+    ],
+    "brokenImages": 0,
+    "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nTeam board\nOrders\nAccounts\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nPisa\nOrders\nKyoto\nMarketing\nRio\nInventory\nZurich\nSupport\nGiza\nAnalytics\nMG\nMoe Ghashim\nStore owner\nStore overview\n\nRevenue, orders and work across your squad.\n\nMission\nMake skincare feel simple\nDemo data\n4 of 5 squads online\nRevenue\n$8,420\n+12%\nvs last week\nOrders\n186\n+8%\nvs last week\nAverage order\n$45.27\n+4%\nvs last week\nProfit margin\n31%\n-1 pt\nvs last week\nTasks done by squads\n186\nAcross your squads\nHours saved\n34\nhr\nEstimated this week\nRevenue, last 14 days\n\nDaily revenue\n\n$1,",
+    "file": "dashboard-b-en-light.html",
+    "errors": []
+  },
+  {
+    "title": "Store dashboard (Option C) — en dark",
+    "dir": "ltr",
+    "theme": "dark",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "headings": [
+      "Workspace",
+      "Your squad",
+      "Store overview",
+      "Revenue, last 14 days",
+      "Needs your approval"
+    ],
+    "brokenImages": 0,
+    "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nTeam board\nOrders\nAccounts\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nPisa\nOrders\nKyoto\nMarketing\nRio\nInventory\nZurich\nSupport\nGiza\nAnalytics\nMG\nMoe Ghashim\nStore owner\nStore overview\n\nRevenue, orders and work across your squad.\n\nMission\nMake skincare feel simple\nDemo data\n4 of 5 squads online\nRevenue\n$8,420\n+12%\nvs last week\nOrders\n186\n+8%\nvs last week\nAverage order\n$45.27\n+4%\nvs last week\nProfit margin\n31%\n-1 pt\nvs last week\nTasks done by squads\n186\nAcross your squads\nHours saved\n34\nhr\nEstimated this week\nRevenue, last 14 days\n\nDaily revenue\n\n$1,",
+    "file": "dashboard-c-en-dark.html",
+    "errors": []
+  },
+  {
+    "title": "Store dashboard (Option C) — en light",
+    "dir": "ltr",
+    "theme": "light",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "headings": [
+      "Workspace",
+      "Your squad",
+      "Store overview",
+      "Revenue, last 14 days",
+      "Needs your approval"
+    ],
+    "brokenImages": 0,
+    "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nTeam board\nOrders\nAccounts\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nPisa\nOrders\nKyoto\nMarketing\nRio\nInventory\nZurich\nSupport\nGiza\nAnalytics\nMG\nMoe Ghashim\nStore owner\nStore overview\n\nRevenue, orders and work across your squad.\n\nMission\nMake skincare feel simple\nDemo data\n4 of 5 squads online\nRevenue\n$8,420\n+12%\nvs last week\nOrders\n186\n+8%\nvs last week\nAverage order\n$45.27\n+4%\nvs last week\nProfit margin\n31%\n-1 pt\nvs last week\nTasks done by squads\n186\nAcross your squads\nHours saved\n34\nhr\nEstimated this week\nRevenue, last 14 days\n\nDaily revenue\n\n$1,",
+    "file": "dashboard-c-en-light.html",
+    "errors": []
+  },
+  {
+    "title": "Store dashboard (Current) — en light",
+    "dir": "ltr",
+    "theme": "light",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "headings": [
+      "Workspace",
+      "Your squad",
+      "Store overview",
+      "Revenue, last 14 days",
+      "Needs your approval"
+    ],
+    "brokenImages": 0,
+    "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nTeam board\nOrders\nAccounts\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nPisa\nOrders\nKyoto\nMarketing\nRio\nInventory\nZurich\nSupport\nGiza\nAnalytics\nMG\nMoe Ghashim\nStore owner\nStore overview\n\nRevenue, orders and work across your squad.\n\nMission\nMake skincare feel simple\nDemo data\n4 of 5 squads online\nRevenue\n$8,420\n+12%\nvs last week\nOrders\n186\n+8%\nvs last week\nAverage order\n$45.27\n+4%\nvs last week\nProfit margin\n31%\n-1 pt\nvs last week\nTasks done by squads\n186\nAcross your squads\nHours saved\n34\nhr\nEstimated this week\nRevenue, last 14 days\n\nDaily revenue\n\n$1,",
+    "file": "dashboard-current-en-light.html",
+    "errors": []
+  },
+  {
+    "title": "Owner chat (Option A) — 390px en light",
+    "dir": "ltr",
+    "theme": "light",
+    "width": 390,
+    "scrollWidth": 390,
+    "headings": [
+      "Owner workspace",
+      "Talk to Petra",
+      "Petra",
+      "Waiting for your decision"
+    ],
+    "brokenImages": 0,
+    "bodyText": "tensquads\nTalk to Petra\n\nSend a request in plain words. Only Petra talks to you.\n\nRequest promo approval\nVersion 1\nPetra\n\nSquad lead\n\nNew chat\nAsk Petra anything about your business\n\nPetra reads your control panel, assigns work to Machu, and asks before panel changes.\n\nWaiting for your decision\n2\nUpdate the control panel\nPetra\nTask: apr-1\n\nCompetitors win weekday traffic with a fixed-price lunch menu.\n\nApprove\nDecline\nWeekday lunch promo\nPetra\nTask: apr-2\n\nPromote a $12 weekday lunch set menu between 12:00 and 14:00.\n\nAmount $240.00\nMonthly budget $2,000\n\nApprove\nDecline",
+    "file": "owner-chat-a-390-en-light.html",
+    "errors": []
+  },
+  {
+    "title": "Owner chat (Option A) — ar light",
+    "dir": "rtl",
+    "theme": "light",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "headings": [
+      "مساحة المالك",
+      "تحدّث إلى بترا",
+      "بترا",
+      "بانتظار قرارك"
+    ],
+    "brokenImages": 0,
+    "bodyText": "بنّاء\nمساحة المالك\nمساحة المالك\nالمحادثة\nلوحة التحكّم\nEnglish\nالعربية\nمغ\nمهند غشيم\nمالك العمل\nتحدّث إلى بترا\n\nأرسل طلبك بكلمات بسيطة. بترا وحدها تتحدّث إليك.\n\nطلب موافقة على عرض ترويجي\nالإصدار ١\nبترا\n\nقائدة الفريق\n\nمحادثة جديدة\nاسأل بترا أي شيء عن عملك\n\nتقرأ بترا لوحة التحكّم، وتوزّع العمل على ماتشو، وتستأذنك قبل أي تعديل.\n\nبانتظار قرارك\n٢\nتحديث لوحة التحكّم\nبترا\nالمهمة: apr-1\n\nيجذب المنافسون عملاء أيام الأسبوع بقائمة غداء بسعر ثابت.\n\nموافقة\nرفض\nعرض غداء أيام الأسبوع\nبترا\nالمهمة: apr-2\n\nإطلاق قائمة غداء ثابتة بقيمة ١٢ دولارًا من ١٢:٠٠ إلى ١٤:٠٠.\n\nالمبلغ ٢٤٠٫٠٠ $\nالميزانية الشهرية ٢٬٠٠٠ $\n\nمواف",
+    "file": "owner-chat-a-ar-light.html",
+    "errors": []
+  },
+  {
+    "title": "Owner chat (Option A) — en light",
+    "dir": "ltr",
+    "theme": "light",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "headings": [
+      "Owner workspace",
+      "Talk to Petra",
+      "Petra",
+      "Waiting for your decision"
+    ],
+    "brokenImages": 0,
+    "bodyText": "tensquads\nOwner workspace\nOwner workspace\nChat\nControl panel\nEnglish\nالعربية\nMG\nMoe Ghashim\nBusiness owner\nTalk to Petra\n\nSend a request in plain words. Only Petra talks to you.\n\nRequest promo approval\nVersion 1\nPetra\n\nSquad lead\n\nNew chat\nAsk Petra anything about your business\n\nPetra reads your control panel, assigns work to Machu, and asks before panel changes.\n\nWaiting for your decision\n2\nUpdate the control panel\nPetra\nTask: apr-1\n\nCompetitors win weekday traffic with a fixed-price lunch menu.\n\nApprove\nDecline\nWeekday lunch promo\nPetra\nTask: apr-2\n\nPromote a $12 weekday lunch set menu betwe",
+    "file": "owner-chat-a-en-light.html",
+    "errors": []
+  },
+  {
+    "title": "Owner chat (Option B) — en light",
+    "dir": "ltr",
+    "theme": "light",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "headings": [
+      "Owner workspace",
+      "Talk to Petra",
+      "Petra",
+      "Waiting for your decision"
+    ],
+    "brokenImages": 0,
+    "bodyText": "tensquads\nOwner workspace\nOwner workspace\nChat\nControl panel\nEnglish\nالعربية\nMG\nMoe Ghashim\nBusiness owner\nTalk to Petra\n\nSend a request in plain words. Only Petra talks to you.\n\nRequest promo approval\nVersion 1\nPetra\n\nSquad lead\n\nNew chat\nAsk Petra anything about your business\n\nPetra reads your control panel, assigns work to Machu, and asks before panel changes.\n\nWaiting for your decision\n2\nUpdate the control panel\nPetra\nTask: apr-1\n\nCompetitors win weekday traffic with a fixed-price lunch menu.\n\nApprove\nDecline\nWeekday lunch promo\nPetra\nTask: apr-2\n\nPromote a $12 weekday lunch set menu betwe",
+    "file": "owner-chat-b-en-light.html",
+    "errors": []
+  },
+  {
+    "title": "Owner chat (Option C) — en light",
+    "dir": "ltr",
+    "theme": "light",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "headings": [
+      "Owner workspace",
+      "Talk to Petra",
+      "Petra",
+      "Waiting for your decision"
+    ],
+    "brokenImages": 0,
+    "bodyText": "tensquads\nOwner workspace\nOwner workspace\nChat\nControl panel\nEnglish\nالعربية\nMG\nMoe Ghashim\nBusiness owner\nTalk to Petra\n\nSend a request in plain words. Only Petra talks to you.\n\nRequest promo approval\nVersion 1\nPetra\n\nSquad lead\n\nNew chat\nAsk Petra anything about your business\n\nPetra reads your control panel, assigns work to Machu, and asks before panel changes.\n\nWaiting for your decision\n2\nUpdate the control panel\nPetra\nTask: apr-1\n\nCompetitors win weekday traffic with a fixed-price lunch menu.\n\nApprove\nDecline\nWeekday lunch promo\nPetra\nTask: apr-2\n\nPromote a $12 weekday lunch set menu betwe",
+    "file": "owner-chat-c-en-light.html",
+    "errors": []
+  },
+  {
+    "title": "Owner control panel (Option A) — en light",
+    "dir": "ltr",
+    "theme": "light",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "headings": [
+      "Owner workspace",
+      "Business control panel",
+      "Mission",
+      "Stage",
+      "Goals",
+      "Limits",
+      "Performance numbers",
+      "Market position"
+    ],
+    "brokenImages": 0,
+    "bodyText": "tensquads\nOwner workspace\nOwner workspace\nChat\nControl panel\nEnglish\nالعربية\nMG\nMoe Ghashim\nBusiness owner\nBusiness control panel\n\nEdit your mission, goals, stage, limits, and performance numbers.\n\nSave changes\nVersion 1\nMission\nBusiness mission\nStage\n\nGuides how aggressively your squad proposes growth actions.\n\nCurrent stage\nNew\nGrowing\nSteady\nGoals\n\nThe first goal carries the highest weight.\n\nMove up\nMove down\nMove up\nMove down\nLimits\n\nGuardrails Petra checks before assigning work.\n\nMonthly budget (USD)\nActions needing approval (comma separated)\nNever allowed actions (comma separated)\nPerfor",
+    "file": "owner-panel-a-en-light.html",
+    "errors": []
+  },
+  {
+    "title": "Owner control panel (Option B) — en light",
+    "dir": "ltr",
+    "theme": "light",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "headings": [
+      "Owner workspace",
+      "Business control panel",
+      "Mission",
+      "Stage",
+      "Goals",
+      "Limits",
+      "Performance numbers",
+      "Market position"
+    ],
+    "brokenImages": 0,
+    "bodyText": "tensquads\nOwner workspace\nOwner workspace\nChat\nControl panel\nEnglish\nالعربية\nMG\nMoe Ghashim\nBusiness owner\nBusiness control panel\n\nEdit your mission, goals, stage, limits, and performance numbers.\n\nSave changes\nVersion 1\nMission\nBusiness mission\nStage\n\nGuides how aggressively your squad proposes growth actions.\n\nCurrent stage\nNew\nGrowing\nSteady\nGoals\n\nThe first goal carries the highest weight.\n\nMove up\nMove down\nMove up\nMove down\nLimits\n\nGuardrails Petra checks before assigning work.\n\nMonthly budget (USD)\nActions needing approval (comma separated)\nNever allowed actions (comma separated)\nPerfor",
+    "file": "owner-panel-b-en-light.html",
+    "errors": []
+  },
+  {
+    "title": "Owner control panel (Option C) — en light",
+    "dir": "ltr",
+    "theme": "light",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "headings": [
+      "Owner workspace",
+      "Business control panel",
+      "Mission",
+      "Stage",
+      "Goals",
+      "Limits",
+      "Performance numbers",
+      "Market position"
+    ],
+    "brokenImages": 0,
+    "bodyText": "tensquads\nOwner workspace\nOwner workspace\nChat\nControl panel\nEnglish\nالعربية\nMG\nMoe Ghashim\nBusiness owner\nBusiness control panel\n\nEdit your mission, goals, stage, limits, and performance numbers.\n\nSave changes\nVersion 1\nMission\nBusiness mission\nStage\n\nGuides how aggressively your squad proposes growth actions.\n\nCurrent stage\nNew\nGrowing\nSteady\nGoals\n\nThe first goal carries the highest weight.\n\nMove up\nMove down\nMove up\nMove down\nLimits\n\nGuardrails Petra checks before assigning work.\n\nMonthly budget (USD)\nActions needing approval (comma separated)\nNever allowed actions (comma separated)\nPerfor",
+    "file": "owner-panel-c-en-light.html",
+    "errors": []
+  },
+  {
+    "title": "Surface hierarchy spec — tensquads-ui",
+    "dir": "ltr",
+    "theme": "light",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "headings": [
+      "Surface hierarchy options",
+      "Card-to-background fill contrast at a glance",
+      "Current rules",
+      "White cards on a grey ground",
+      "Keep the panel, raise the cards",
+      "Keep the panel, sink the cards"
+    ],
+    "brokenImages": 0,
+    "bodyText": "Surface hierarchy options\n\nComparison of three token-only surface rules to fix flat pages where cards blend into the content panel. Every value comes from design/tokens.json.\n\nRecommended: Option A\nTokens only · Light & Dark\nCard-to-background fill contrast at a glance\nOption\tCard sits on\tCard fill\tLight contrast\tDark contrast\tEdge treatment\nCurrent\t--ts-panel\t--ts-panel\t1.00:1\t1.00:1\t0.5 px --ts-panel-border\nOption A (Recommended)\t--ts-canvas\t--ts-surface\t1.11:1\t1.12:1\t1 px --ts-border-subtle + --ts-shadow-100\nOption B\t--ts-panel\t--ts-surface\t1.03:1\t1.06:1\t1 px --ts-border + --ts-shadow-100\nO",
+    "file": "surfaces-spec.html",
+    "errors": []
+  }
+]
