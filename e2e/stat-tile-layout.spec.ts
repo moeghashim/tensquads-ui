@@ -29,6 +29,7 @@ for (const direction of ["ltr", "rtl"] as const) {
 		await page.setContent(`<html dir="${direction}" data-theme="light"><body>${tiles}</body></html>`);
 		await page.addStyleTag({ content: readFileSync("packages/ui/src/tokens/tokens.css", "utf8") });
 		await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/stat-tile.css", "utf8") });
+		await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/motion.css", "utf8") });
 		for (const [index, { stacked }] of cases.entries()) {
 			const tile = page.getByRole("article").nth(index);
 			const main = await tile.locator(".ts-stat-tile__main").boundingBox();
@@ -140,6 +141,7 @@ test("StatTile row keeps equal heights, two-line label clamp, and unwrapped delt
 	);
 	await page.addStyleTag({ content: readFileSync("packages/ui/src/tokens/tokens.css", "utf8") });
 	await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/stat-tile.css", "utf8") });
+	await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/motion.css", "utf8") });
 	await page.setViewportSize({ width: 1180, height: 900 });
 	const metrics = await page.locator(".ts-stat-tile").evaluateAll((elements) =>
 		elements.map((tile) => {
