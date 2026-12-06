@@ -388,6 +388,7 @@
 		flex-direction: column;
 		gap: var(--ts-space-2);
 		padding: var(--ts-space-1);
+		border-inline-end: 1px solid var(--ts-border-subtle);
 	}
 
 	.mini-brand {
@@ -446,9 +447,7 @@
 		align-content: start;
 		gap: var(--ts-space-2);
 		padding: var(--ts-space-2-5);
-		border: 1px solid var(--ts-border-subtle);
-		border-radius: var(--ts-radius-md);
-		background: var(--ts-panel);
+		background: var(--ts-canvas);
 	}
 
 	.mini-ph {
@@ -982,6 +981,7 @@
 		align-content: start;
 		gap: var(--ts-space-1-5);
 		padding: var(--ts-space-1);
+		border-inline-end: 1px solid var(--ts-border-subtle);
 	}
 
 	.mini-tb__side span {
@@ -1000,9 +1000,7 @@
 		grid-template-rows: auto 1fr;
 		gap: var(--ts-space-2);
 		padding: var(--ts-space-2-5);
-		border: 1px solid var(--ts-border-subtle);
-		border-radius: var(--ts-radius-md);
-		background: var(--ts-panel);
+		background: var(--ts-canvas);
 		min-inline-size: 0;
 	}
 

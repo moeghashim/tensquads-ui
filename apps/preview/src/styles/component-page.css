@@ -28,7 +28,7 @@
 	.stage-canvas--component {
 		box-sizing: border-box;
 		padding: var(--ts-space-6);
-		background: var(--ts-surface-secondary);
+		background: var(--ts-canvas);
 		color: var(--ts-text);
 		overflow-x: auto;
 		min-inline-size: 0;

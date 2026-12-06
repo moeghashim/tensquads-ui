@@ -6,7 +6,8 @@
 		padding: var(--ts-space-5);
 		border: 1px solid var(--ts-border-subtle);
 		border-radius: var(--ts-radius-2xl);
-		background: var(--ts-panel);
+		background: var(--ts-surface);
+		box-shadow: var(--ts-shadow-100);
 	}
 
 	.ts-goal-card__top {

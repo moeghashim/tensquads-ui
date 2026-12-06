@@ -40,6 +40,7 @@
 	.ts-sidebar-agent--featured { padding-block: var(--ts-space-3); }
 	.ts-sidebar-status { inline-size: 8px; block-size: 8px; flex: none; border-radius: var(--ts-radius-full); background: var(--ts-gray-300); }
 	.ts-sidebar-status--online { background: var(--ts-success-solid); }
+	.ts-sidebar [data-slot="segmented-control"].ts-segmented-control { background: var(--ts-segmented-track); border: 1px solid var(--ts-border-subtle); }
 	.ts-sidebar-visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 	.ts-sidebar-mobile-bar { display: none; }
 	.ts-sidebar-menu { inline-size: 40px; block-size: 40px; display: grid; place-items: center; border: 0; border-radius: var(--ts-radius-lg); background: transparent; color: var(--ts-text-emphasis); }

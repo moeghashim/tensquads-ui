@@ -3,7 +3,8 @@
 		min-inline-size: 0;
 		border: 1px solid var(--ts-border-subtle);
 		border-radius: var(--ts-radius-2xl);
-		background: var(--ts-panel);
+		background: var(--ts-surface);
+		box-shadow: var(--ts-shadow-100);
 		overflow: hidden;
 	}
 
@@ -90,7 +91,7 @@
 		gap: var(--ts-space-3);
 		padding: var(--ts-space-3) var(--ts-space-4);
 		border-block-end: 1px solid var(--ts-border-subtle);
-		background: var(--ts-panel);
+		background: var(--ts-surface);
 	}
 
 	.ts-live-runs__row:last-child {

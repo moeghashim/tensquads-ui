@@ -113,9 +113,10 @@
 	inset-block-start: var(--ts-space-4);
 	max-block-size: calc(100dvb - 2 * var(--ts-space-4));
 	overflow: auto;
-	border-radius: var(--ts-radius-xl);
+	border: 1px solid var(--ts-border-subtle);
+	border-radius: var(--ts-radius-2xl);
 	background: var(--ts-surface);
-	box-shadow: var(--ts-shadow-hairline), var(--ts-shadow-100);
+	box-shadow: var(--ts-shadow-100);
 }
 
 .template-order__body {
