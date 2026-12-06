@@ -42,7 +42,7 @@
 	.ts-bar-chart__viewport { display: grid; grid-template-columns: max-content minmax(0, 1fr); row-gap: var(--ts-space-1-5); min-inline-size: 0; padding-block: var(--ts-space-3); padding-inline: var(--ts-space-2); }
 	.ts-bar-chart__axis { grid-column: 1; grid-row: 1; align-self: start; display: grid; grid-template-rows: 1fr 1fr 0; box-sizing: border-box; block-size: 12rem; padding-block-start: 0.875rem; }
 	.ts-bar-chart__gridline { display: grid; block-size: 0; }
-	.ts-bar-chart__gridline > span { justify-self: end; margin-inline-end: var(--ts-space-2); transform: translateY(-50%); color: var(--ts-text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.ts-bar-chart__gridline > span { justify-self: end; margin-inline-end: var(--ts-space-2); transform: translateY(-50%); color: var(--ts-text-secondary); font-size: var(--ts-text-xs-font-size); font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.ts-bar-chart__scroll { grid-column: 2; grid-row: 1; min-inline-size: 0; overflow-x: auto; overscroll-behavior-inline: contain; }
 	.ts-bar-chart__scroll:focus-visible { outline: 2px solid var(--ts-ring); outline-offset: 2px; border-radius: var(--ts-radius-xs); }
 	.ts-bar-chart__canvas { display: grid; inline-size: 100%; min-inline-size: calc(var(--ts-bar-chart-count, 1) * var(--ts-space-2)); row-gap: var(--ts-space-1-5); }
@@ -68,12 +68,12 @@
 	.ts-bar-chart__column:is(:hover, :focus-visible) .ts-bar-chart__segment--muted,
 	.ts-bar-chart__column:is(:hover, :focus-visible) .ts-bar-chart__segment--subtle { background: var(--ts-chart-comparison-edge); }
 	.ts-bar-chart__ticks { min-inline-size: 0; display: grid; grid-template-columns: repeat(var(--ts-bar-chart-count, 1), minmax(0, 1fr)); gap: var(--ts-space-1); box-sizing: border-box; padding-inline: var(--ts-space-1); }
-	.ts-bar-chart__tick { display: grid; justify-items: center; min-inline-size: 0; color: var(--ts-text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
+	.ts-bar-chart__tick { display: grid; justify-items: center; min-inline-size: 0; color: var(--ts-text-secondary); font-size: var(--ts-text-xs-font-size); font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
 	.ts-bar-chart__tick > span { inline-size: max-content; }
 	.ts-bar-chart__tick:first-child { justify-items: start; }
 	.ts-bar-chart__tick:last-child { justify-items: end; }
-	.ts-bar-chart__month { grid-column: 2; grid-row: 2; text-align: center; color: var(--ts-text-secondary); font-size: 11px; }
-	.ts-bar-chart__measure { position: absolute; visibility: hidden; inset-block-start: 0; inset-inline-start: 0; block-size: 0; overflow: hidden; white-space: nowrap; font-size: 11px; font-variant-numeric: tabular-nums; }
+	.ts-bar-chart__month { grid-column: 2; grid-row: 2; text-align: center; color: var(--ts-text-secondary); font-size: var(--ts-text-xs-font-size); }
+	.ts-bar-chart__measure { position: absolute; visibility: hidden; inset-block-start: 0; inset-inline-start: 0; block-size: 0; overflow: hidden; white-space: nowrap; font-size: var(--ts-text-xs-font-size); font-variant-numeric: tabular-nums; }
 	.ts-bar-chart__measure span { display: inline-block; }
 	.ts-bar-chart__legend { display: flex; flex-wrap: wrap; gap: var(--ts-space-4); margin: var(--ts-space-3) 0 0; padding: 0; list-style: none; color: var(--ts-text-secondary); font-size: var(--ts-text-xs-font-size); }
 	.ts-bar-chart__legend li { display: flex; align-items: center; gap: var(--ts-space-2); }
