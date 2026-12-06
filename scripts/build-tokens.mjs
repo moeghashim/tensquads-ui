@@ -6,9 +6,9 @@ function cssName(name) {
 }
 
 function mapFontFamily(name, family) {
-	// Keep design tokens authoritative while adding the product fallback faces defined by D17.
+	// Keep design tokens authoritative while adding the product fallback faces defined by D52.
 	if (name === "sans")
-		return `"Inter", "IBM Plex Sans Arabic", ${family
+		return `"IBM Plex Sans", "IBM Plex Sans Arabic", ${family
 			.split(",")
 			.slice(1)
 			.map((part) => part.trim())

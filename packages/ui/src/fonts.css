@@ -1,25 +1,25 @@
 @font-face {
-	font-family: "Inter";
+	font-family: "IBM Plex Sans";
 	font-style: normal;
 	font-weight: 400;
 	font-display: swap;
-	src: url("./fonts/inter/Inter-Regular.woff2") format("woff2");
+	src: url("./fonts/ibm-plex-sans/IBMPlexSans-Regular.woff2") format("woff2");
 }
 
 @font-face {
-	font-family: "Inter";
+	font-family: "IBM Plex Sans";
 	font-style: normal;
 	font-weight: 500;
 	font-display: swap;
-	src: url("./fonts/inter/Inter-Medium.woff2") format("woff2");
+	src: url("./fonts/ibm-plex-sans/IBMPlexSans-Medium.woff2") format("woff2");
 }
 
 @font-face {
-	font-family: "Inter";
+	font-family: "IBM Plex Sans";
 	font-style: normal;
 	font-weight: 600;
 	font-display: swap;
-	src: url("./fonts/inter/Inter-SemiBold.woff2") format("woff2");
+	src: url("./fonts/ibm-plex-sans/IBMPlexSans-SemiBold.woff2") format("woff2");
 }
 
 @font-face {
