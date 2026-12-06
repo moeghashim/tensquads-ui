@@ -43,9 +43,7 @@ for (const direction of ["ltr", "rtl"] as const) {
 			} else {
 				expect(trend.y).toBeLessThan(measure.y + measure.height);
 				expect(measure.y).toBeLessThan(trend.y + trend.height);
-				expect(
-					measure.x + measure.width <= trend.x || trend.x + trend.width <= measure.x,
-				).toBe(true);
+				expect(measure.x + measure.width <= trend.x || trend.x + trend.width <= measure.x).toBe(true);
 			}
 		}
 	});
