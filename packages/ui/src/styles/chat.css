@@ -155,6 +155,13 @@
 		padding-inline: 0;
 		resize: none;
 	}
+	@media (pointer: coarse) {
+		.ts-chat__textarea {
+			font-size: var(--ts-text-md-font-size);
+			line-height: var(--ts-text-md-line-height);
+			padding-block: calc((var(--ts-control-xl) - var(--ts-text-md-line-height)) / 2);
+		}
+	}
 	/* The composer draws the one focus ring; the field inside must not add a second. */
 	.ts-chat__textarea:focus-visible { outline: none; }
 	.ts-chat__textarea::placeholder { color: var(--ts-text-tertiary); }
