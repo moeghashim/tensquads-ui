@@ -311,9 +311,7 @@ One family: `--ts-font-sans` (IBM Plex Sans, then IBM Plex Sans Arabic for Arabi
 | Builder chrome | `--ts-node-title-*`, `--ts-node-meta-*`, `--ts-palette-item-*`, `--ts-palette-section-*`, `--ts-branch-label-*`, `--ts-panel-description-*` | — |
 | Code | `--ts-code-*` | — |
 
-Rules: app screens and templates use the Compact scale (PLAN.md D52) — three text sizes (24, 14 and 12), apart from StatTile values, which are the largest text after the title. The site home hero and long-form docs text keep their larger sizes. Text in the app is never smaller than `--ts-text-xs-font-size` (12 px). The one exception is the initials inside small avatars (`--ts-text-2xs-*`), which scale with the avatar. Numbers that line up (stats, tables, counts) use `font-variant-numeric: tabular-nums`. Keep prose under 75ch (built: `design-system.css` `.reference-prose`); the chat demo lead caps at 62ch (`chat-demo.css` `.chat-hero__lead`).
-
-Exception: on touch screens (`pointer: coarse`) the chat composer field uses `--ts-text-md-*` (16 px), because iOS Safari zooms the page when a field under 16 px gets focus.
+Rules: app screens and templates use the Compact scale (PLAN.md D52) — three text sizes (24, 14 and 12), apart from StatTile values, which are the largest text after the title. The site home hero and long-form docs text keep their larger sizes. Text in the app is never smaller than `--ts-text-xs-font-size` (12 px). Numbers that line up (stats, tables, counts) use `font-variant-numeric: tabular-nums`. Keep prose under 75ch (built: `design-system.css` `.reference-prose`); the chat demo lead caps at 62ch (`chat-demo.css` `.chat-hero__lead`).
 
 ### Spacing
 

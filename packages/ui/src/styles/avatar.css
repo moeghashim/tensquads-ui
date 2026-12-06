@@ -16,7 +16,7 @@
 	[data-slot="avatar"].ts-avatar--sm {
 		inline-size: var(--ts-control-2xs);
 		block-size: var(--ts-control-2xs);
-		font-size: var(--ts-text-2xs-font-size);
+		font-size: var(--ts-text-xs-font-size);
 	}
 
 	[data-slot="avatar"].ts-avatar--md {
@@ -150,7 +150,7 @@
 	[data-slot="avatar-stack-overflow"].ts-avatar-stack__more--sm {
 		inline-size: var(--ts-control-2xs);
 		block-size: var(--ts-control-2xs);
-		font-size: var(--ts-text-2xs-font-size);
+		font-size: var(--ts-text-xs-font-size);
 	}
 
 	[data-slot="avatar-stack-overflow"].ts-avatar-stack__more--md {
