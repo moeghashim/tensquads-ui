@@ -16,7 +16,7 @@ const defaults = {
 		title: "Store overview",
 		subtitle: "Revenue, orders and work across your squad.",
 		demo: "Sample data",
-		metrics: ["Revenue", "Orders", "Average order", "Profit margin", "Tasks done by squads", "Hours saved"],
+		metrics: ["Revenue", "Orders", "Average order", "Profit margin", "Tasks done", "Hours saved"],
 		week: "This week",
 		comparison: "vs last week",
 		trend: "Revenue, last 14 days",
