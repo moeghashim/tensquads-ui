@@ -1,0 +1,41 @@
+/* Current (K0) — Inter / IBM Plex Sans Arabic / JetBrains Mono (SIL OFL 1.1) */
+
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+  --ts-font-sans: "Inter", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  --ts-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ts-heading-5xl-font-family: var(--ts-font-sans);
+  --ts-heading-4xl-font-family: var(--ts-font-sans);
+  --ts-heading-3xl-font-family: var(--ts-font-sans);
+  --ts-heading-2xl-font-family: var(--ts-font-sans);
+  --ts-heading-xl-font-family: var(--ts-font-sans);
+  --ts-heading-lg-font-family: var(--ts-font-sans);
+  --ts-heading-md-font-family: var(--ts-font-sans);
+  --ts-heading-sm-font-family: var(--ts-font-sans);
+  --ts-heading-xs-font-family: var(--ts-font-sans);
+  --ts-text-lg-font-family: var(--ts-font-sans);
+  --ts-text-md-font-family: var(--ts-font-sans);
+  --ts-text-sm-font-family: var(--ts-font-sans);
+  --ts-text-xs-font-family: var(--ts-font-sans);
+  --ts-text-2xs-font-family: var(--ts-font-sans);
+  --ts-text-3xs-font-family: var(--ts-font-sans);
+  --ts-small-caps-md-font-family: var(--ts-font-sans);
+  --ts-small-caps-lg-font-family: var(--ts-font-sans);
+  --ts-page-title-font-family: var(--ts-font-sans);
+  --ts-panel-title-font-family: var(--ts-font-sans);
+  --ts-panel-description-font-family: var(--ts-font-sans);
+  --ts-field-label-font-family: var(--ts-font-sans);
+  --ts-field-value-font-family: var(--ts-font-sans);
+  --ts-input-text-font-family: var(--ts-font-sans);
+  --ts-palette-item-font-family: var(--ts-font-sans);
+  --ts-palette-section-font-family: var(--ts-font-sans);
+  --ts-node-title-font-family: var(--ts-font-sans);
+  --ts-node-meta-font-family: var(--ts-font-sans);
+  --ts-branch-label-font-family: var(--ts-font-sans);
+  --ts-badge-font-family: var(--ts-font-sans);
+  --ts-button-md-font-family: var(--ts-font-sans);
+  --ts-button-sm-font-family: var(--ts-font-sans);
+  --ts-button-lg-font-family: var(--ts-font-sans);
+  --ts-code-font-family: var(--ts-font-mono);
+}

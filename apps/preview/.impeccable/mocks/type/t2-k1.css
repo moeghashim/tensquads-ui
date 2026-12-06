@@ -1,0 +1,86 @@
+/* T2 + K1 — Readex Pro — Readex Pro / Readex Pro / JetBrains Mono (SIL OFL 1.1) */
+
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+  --ts-font-sans: "Readex Pro", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  --ts-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ts-heading-5xl-font-family: var(--ts-font-sans);
+  --ts-heading-4xl-font-family: var(--ts-font-sans);
+  --ts-heading-3xl-font-family: var(--ts-font-sans);
+  --ts-heading-2xl-font-family: var(--ts-font-sans);
+  --ts-heading-xl-font-family: var(--ts-font-sans);
+  --ts-heading-lg-font-family: var(--ts-font-sans);
+  --ts-heading-md-font-family: var(--ts-font-sans);
+  --ts-heading-sm-font-family: var(--ts-font-sans);
+  --ts-heading-xs-font-family: var(--ts-font-sans);
+  --ts-text-lg-font-family: var(--ts-font-sans);
+  --ts-text-md-font-family: var(--ts-font-sans);
+  --ts-text-sm-font-family: var(--ts-font-sans);
+  --ts-text-xs-font-family: var(--ts-font-sans);
+  --ts-text-2xs-font-family: var(--ts-font-sans);
+  --ts-text-3xs-font-family: var(--ts-font-sans);
+  --ts-small-caps-md-font-family: var(--ts-font-sans);
+  --ts-small-caps-lg-font-family: var(--ts-font-sans);
+  --ts-page-title-font-family: var(--ts-font-sans);
+  --ts-panel-title-font-family: var(--ts-font-sans);
+  --ts-panel-description-font-family: var(--ts-font-sans);
+  --ts-field-label-font-family: var(--ts-font-sans);
+  --ts-field-value-font-family: var(--ts-font-sans);
+  --ts-input-text-font-family: var(--ts-font-sans);
+  --ts-palette-item-font-family: var(--ts-font-sans);
+  --ts-palette-section-font-family: var(--ts-font-sans);
+  --ts-node-title-font-family: var(--ts-font-sans);
+  --ts-node-meta-font-family: var(--ts-font-sans);
+  --ts-branch-label-font-family: var(--ts-font-sans);
+  --ts-badge-font-family: var(--ts-font-sans);
+  --ts-button-md-font-family: var(--ts-font-sans);
+  --ts-button-sm-font-family: var(--ts-font-sans);
+  --ts-button-lg-font-family: var(--ts-font-sans);
+  --ts-code-font-family: var(--ts-font-mono);
+}
+
+/* Composition K1 — Compact (existing size tokens only) */
+body {
+  font-size: var(--ts-text-sm-font-size);
+  line-height: var(--ts-text-sm-line-height);
+  font-weight: var(--ts-text-sm-font-weight);
+  letter-spacing: var(--ts-text-sm-letter-spacing);
+}
+
+.ts-page-header__title {
+  font-size: var(--ts-heading-lg-font-size);
+  line-height: var(--ts-heading-lg-line-height);
+  font-weight: var(--ts-heading-lg-font-weight);
+  letter-spacing: var(--ts-heading-lg-letter-spacing);
+}
+
+.ts-page-header__subtitle {
+  color: var(--ts-text-secondary);
+  font-size: var(--ts-text-sm-font-size);
+  line-height: var(--ts-text-sm-line-height);
+  letter-spacing: var(--ts-text-sm-letter-spacing);
+}
+
+.ts-page-header__meta,
+.mission-pill {
+  font-size: var(--ts-text-xs-font-size);
+  line-height: var(--ts-text-xs-line-height);
+  letter-spacing: var(--ts-text-xs-letter-spacing);
+}
+
+.ts-card__title {
+  font-size: var(--ts-text-sm-font-size);
+  line-height: var(--ts-text-sm-line-height);
+  font-weight: var(--ts-heading-lg-font-weight);
+}
+
+.ts-stat-tile__value {
+  font-size: clamp(var(--ts-heading-lg-font-size), 20cqi, var(--ts-heading-xl-font-size));
+  line-height: var(--ts-heading-xl-line-height);
+}
+
+.ts-sidebar-item {
+  font-size: var(--ts-text-sm-font-size);
+  line-height: var(--ts-text-sm-line-height);
+}
