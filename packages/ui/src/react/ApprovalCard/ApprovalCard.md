@@ -2,6 +2,8 @@
 
 Import `ApprovalCard`, `ApprovalCardProps`, `ApprovalCardLabels`, `ApprovalCardRisk`, `ApprovalCardDecisionScope`, and `ApprovalCardDecisionDetails` from `@tensquads/ui/react`. Pass a platform `approval_request` as `request`. The card displays its action, content, amount, optional labeled rule and limit, and decision controls. `actionLabels` localizes action ids. `ruleLabels` maps rule ids to human-readable labels; an unmapped rule id is hidden. The amount appears first. A labelled rule names the limit, so it replaces the word "Limit" ("Refund limit $42.00"). Without a label the card shows "Limit $42.00"; a labelled rule with no limit shows the label alone. The task id comes from the request.
 
+The title inherits [Card](../Card/Card.md) typography (`text-sm`, weight 600). Content and decision outcomes use `text-sm`; content uses the emphasis colour. The meta and limit rows use `text-xs`, with the amount at weight 600.
+
 When `risk`, `expiresAt`, and `allowAlways` are all omitted, the card keeps its default Approve and Decline layout. When any of those props is defined, including `expiresAt={null}` or `allowAlways={false}`, the card switches to Allow once, optional Always allow, and Deny, keeping one primary solid button.
 
 | Prop | Type | Behaviour |

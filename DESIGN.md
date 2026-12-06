@@ -304,7 +304,7 @@ One family: `--ts-font-sans` (Inter, then IBM Plex Sans Arabic for Arabic). Code
 | PageHeader subtitle, app screen and template text (Sidebar items, card bodies, lists, forms, chat) | `--ts-text-sm-*` (subtitle in `--ts-text-secondary`) | 14/20 |
 | PageHeader meta row, card subtitle, legends, footers, meta text | `--ts-text-xs-*` in `--ts-text-secondary` | 12/18 |
 | Long-form docs text | `--ts-text-md-*` | 16/24 |
-| Stat value | `--ts-heading-xl-font-size`, weight 600, tabular numerals (`stat-tile.css`) | up to 32 |
+| Stat value | See the [StatTile sizing contract](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile) | Responsive |
 | Buttons | `--ts-button-sm-*`, `--ts-button-md-*`, `--ts-button-lg-*` | 500 |
 | Badges | `--ts-badge-*` | 12, 600 |
 | Form labels and values | `--ts-field-label-*`, `--ts-field-value-*`, `--ts-input-text-*` | — |
