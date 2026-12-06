@@ -1,0 +1,210 @@
+[
+  {
+    "locale": "en",
+    "theme": "light",
+    "url": "http://127.0.0.1:5197/components/Badge?locale=en&dir=ltr&theme=light",
+    "surfaces": [
+      {
+        "class": "ts-segmented-control site-theme",
+        "variant": null,
+        "fill": "rgb(237, 237, 237)",
+        "under": "rgb(243, 243, 243)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-tabs",
+        "variant": null,
+        "fill": "rgb(237, 237, 237)",
+        "under": "rgb(255, 255, 255)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-seg",
+        "variant": null,
+        "fill": "rgb(237, 237, 237)",
+        "under": "rgb(255, 255, 255)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-seg",
+        "variant": null,
+        "fill": "rgb(237, 237, 237)",
+        "under": "rgb(255, 255, 255)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-seg",
+        "variant": null,
+        "fill": "rgb(237, 237, 237)",
+        "under": "rgb(255, 255, 255)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "url": "http://127.0.0.1:5197/components/Badge?locale=en&dir=ltr&theme=dark",
+    "surfaces": [
+      {
+        "class": "ts-segmented-control site-theme",
+        "variant": null,
+        "fill": "rgb(24, 24, 24)",
+        "under": "rgb(22, 22, 22)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-tabs",
+        "variant": null,
+        "fill": "rgb(24, 24, 24)",
+        "under": "rgb(33, 33, 33)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-seg",
+        "variant": null,
+        "fill": "rgb(24, 24, 24)",
+        "under": "rgb(33, 33, 33)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-seg",
+        "variant": null,
+        "fill": "rgb(24, 24, 24)",
+        "under": "rgb(33, 33, 33)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-seg",
+        "variant": null,
+        "fill": "rgb(24, 24, 24)",
+        "under": "rgb(33, 33, 33)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "url": "http://127.0.0.1:5197/components/Badge?locale=ar&dir=rtl&theme=light",
+    "surfaces": [
+      {
+        "class": "ts-segmented-control site-theme",
+        "variant": null,
+        "fill": "rgb(237, 237, 237)",
+        "under": "rgb(243, 243, 243)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-tabs",
+        "variant": null,
+        "fill": "rgb(237, 237, 237)",
+        "under": "rgb(255, 255, 255)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-seg",
+        "variant": null,
+        "fill": "rgb(237, 237, 237)",
+        "under": "rgb(255, 255, 255)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-seg",
+        "variant": null,
+        "fill": "rgb(237, 237, 237)",
+        "under": "rgb(255, 255, 255)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-seg",
+        "variant": null,
+        "fill": "rgb(237, 237, 237)",
+        "under": "rgb(255, 255, 255)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "url": "http://127.0.0.1:5197/components/Badge?locale=ar&dir=rtl&theme=dark",
+    "surfaces": [
+      {
+        "class": "ts-segmented-control site-theme",
+        "variant": null,
+        "fill": "rgb(24, 24, 24)",
+        "under": "rgb(22, 22, 22)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-tabs",
+        "variant": null,
+        "fill": "rgb(24, 24, 24)",
+        "under": "rgb(33, 33, 33)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-seg",
+        "variant": null,
+        "fill": "rgb(24, 24, 24)",
+        "under": "rgb(33, 33, 33)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-seg",
+        "variant": null,
+        "fill": "rgb(24, 24, 24)",
+        "under": "rgb(33, 33, 33)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "class": "ts-segmented-control stage-seg",
+        "variant": null,
+        "fill": "rgb(24, 24, 24)",
+        "under": "rgb(33, 33, 33)",
+        "border": "0px",
+        "shadow": "none",
+        "visible": true
+      }
+    ]
+  }
+]

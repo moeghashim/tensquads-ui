@@ -1,0 +1,21 @@
+[WebServer] (node:94393) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 6 tests using 2 workers
+
+(node:94449) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:94450) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/6] e2e/chat-demo.spec.ts:224:1 › chat 390px view shows chip row guide, keeps pins visible, and has no horizontal overflow
+[2/6] e2e/chat-demo.spec.ts:208:1 › chat Arabic uses Arabic-Indic numerals on pins and hero controls switch locale and theme
+[3/6] e2e/run-waterfall.spec.ts:7:1 › RunWaterfall keyboard fold/unfold and sheets in en
+[4/6] e2e/templates.spec.ts:274:1 › phone selector isolates template behavior
+[5/6] e2e/templates.spec.ts:535:1 › team board supports keyboard @mentions, run actions with toast, and RunWaterfall steps
+[6/6] e2e/templates.spec.ts:580:1 › team board opens run timeline bottom sheet on phones
+  6 passed (8.0s)

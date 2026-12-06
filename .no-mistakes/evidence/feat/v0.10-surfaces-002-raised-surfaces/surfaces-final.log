@@ -1,0 +1,36 @@
+[WebServer] (node:94204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 21 tests using 2 workers
+
+(node:94236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:94237) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /dashboards/home
+[2/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /dashboards/admin
+[3/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /templates
+[4/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /templates/app-shell
+[5/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /templates/dashboard
+[6/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /templates/list
+[7/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /templates/list-detail
+[8/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /templates/settings
+[9/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /templates/chat
+[10/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /templates/team-board
+[11/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /chat
+[12/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /components/Card
+[13/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /components/StatTile
+[14/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /components/GoalCard
+[15/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /components/LiveRuns
+[16/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /components/TaskQueue
+[17/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /components/BulkGeneration
+[18/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /components/WorkflowCard
+[19/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /components/RunWaterfall
+[20/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /components/Sidebar
+[21/21] e2e/local-surfaces-validation.spec.ts:7:29 › surface presentation /components/Badge
+  21 passed (58.6s)
