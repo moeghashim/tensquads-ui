@@ -24,7 +24,7 @@ import { Checkbox, CheckboxIndicator } from "../Checkbox/Checkbox.js";
 import { animateLayoutChanges, measureLayout } from "../internal/motion/layout.js";
 import { Menu, MenuContent, MenuContextTrigger } from "../Menu/Menu.js";
 import { createPopoverController, Popover, PopoverContent } from "../Popover/Popover.js";
-import { DefaultCell, formatCellText } from "./cells.js";
+import { agentStateLabel, DefaultCell, formatCellText, resolveAgentState } from "./cells.js";
 import { RecordTableColumnsButton } from "./columns-panel.js";
 import { RecordTableContext, type RecordTableContextValue } from "./context.js";
 import { useDragSelect } from "./drag-select.js";
@@ -50,6 +50,7 @@ import { GridCellPart, GridRoot } from "./parts.js";
 import { useColumnReorder } from "./reorder.js";
 import { SelectionBar } from "./selection-bar.js";
 import type {
+	AgentCellState,
 	Aggregate,
 	CellRef,
 	ColumnFilter,
@@ -67,6 +68,11 @@ export type * from "./types.js";
 
 const CHECK_COL_WIDTH = 40;
 const DEFAULT_COL_WIDTH = 150;
+const DEFAULT_AGENT_COL_WIDTH = 310;
+
+function columnWidth<T>(col: RecordColumn<T>): number {
+	return col.width ?? (col.type === "agent" ? DEFAULT_AGENT_COL_WIDTH : DEFAULT_COL_WIDTH);
+}
 
 type EditingCell = {
 	rowId: string;
@@ -120,6 +126,7 @@ function RecordTableRoot<T>({
 	defaultAggregates = {},
 	onAggregatesChange,
 	onCellCommit,
+	onCellRetry,
 	cellStatus,
 	selectionBar,
 	onRowOpen,
@@ -186,6 +193,8 @@ function RecordTableRoot<T>({
 	const [scrolledInline, setScrolledInline] = useState(false);
 	const [menuTarget, setMenuTarget] = useState<RowMenuTarget | null>(null);
 	const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
+	const [agentAnnouncement, setAgentAnnouncement] = useState("");
+	const prevAgentStatesRef = useRef<Map<string, AgentCellState> | null>(null);
 
 	const pinned = allColumns[0];
 	const fullMovableOrder = useMemo(() => resolveMovableOrder(allColumns, columnOrder), [allColumns, columnOrder]);
@@ -476,7 +485,7 @@ function RecordTableRoot<T>({
 
 	const startEdit = useCallback(
 		(row: T, col: RecordColumn<T>, initialOverride?: string) => {
-			if (!col.editable) return;
+			if (!col.editable || col.type === "agent") return;
 			const rowId = getRowId(row);
 			if (col.type === "boolean") {
 				onCellCommit?.(rowId, col.id, col.accessor(row) !== true);
@@ -613,13 +622,66 @@ function RecordTableRoot<T>({
 		[rowIndexMap, targetFor],
 	);
 
+	const agentColumns = useMemo(() => columns.filter((col) => col.type === "agent"), [columns]);
+	const hasAgentColumns = agentColumns.length > 0;
+	const agentCoverageByCol = useMemo(() => {
+		const map = new Map<string, { filled: number; total: number }>();
+		for (const col of agentColumns) {
+			let filled = 0;
+			for (const row of rows) {
+				if (!isEmpty(col.accessor(row))) filled += 1;
+			}
+			map.set(col.id, { filled, total: rows.length });
+		}
+		return map;
+	}, [agentColumns, rows]);
+
+	useEffect(() => {
+		if (!hasAgentColumns) {
+			prevAgentStatesRef.current = null;
+			return;
+		}
+		const nextStates = new Map<string, AgentCellState>();
+		const changes: string[] = [];
+		const prevStates = prevAgentStatesRef.current;
+		const firstCol = columns[0];
+		for (const row of rows) {
+			const rowId = getRowId(row);
+			const rowName = firstCol ? formatCellText(row, firstCol, locale) : rowId;
+			for (const col of agentColumns) {
+				const key = `${rowId}:${col.id}`;
+				const next = resolveAgentState(row, col);
+				nextStates.set(key, next);
+				if (prevStates !== null) {
+					const prev = prevStates.get(key);
+					if (prev !== undefined && prev !== next) {
+						const stateWord = agentStateLabel(next, locale);
+						changes.push(
+							locale === "ar"
+								? `${rowName}، ${col.header}: ${stateWord}`
+								: `${rowName}, ${col.header}: ${stateWord}`,
+						);
+					}
+				}
+			}
+		}
+		prevAgentStatesRef.current = nextStates;
+		if (changes.length > 0) {
+			const summary =
+				changes.length <= 3
+					? changes.join(locale === "ar" ? "؛ " : "; ")
+					: locale === "ar"
+						? `${changes.slice(0, 2).join("؛ ")} و${changes.length - 2} تحديثات أخرى`
+						: `${changes.slice(0, 2).join("; ")} and ${changes.length - 2} more updates`;
+			setAgentAnnouncement(summary);
+		}
+	}, [hasAgentColumns, rows, columns, agentColumns, getRowId, locale]);
+
 	const resolvedLabel = ariaLabel ?? (locale === "ar" ? "السجلات" : "Records");
 	const selectAllLabel = locale === "ar" ? "تحديد كل الصفوف" : "Select all rows";
 	const colCount = columns.length + (selectable ? 1 : 0);
-	const pinnedInlineStart =
-		(selectable ? CHECK_COL_WIDTH : 0) + (columns[0] ? (columns[0].width ?? DEFAULT_COL_WIDTH) : 0);
-	const totalWidth =
-		(selectable ? CHECK_COL_WIDTH : 0) + columns.reduce((sum, col) => sum + (col.width ?? DEFAULT_COL_WIDTH), 0);
+	const pinnedInlineStart = (selectable ? CHECK_COL_WIDTH : 0) + (columns[0] ? columnWidth(columns[0]) : 0);
+	const totalWidth = (selectable ? CHECK_COL_WIDTH : 0) + columns.reduce((sum, col) => sum + columnWidth(col), 0);
 	const scrollStyle = {
 		...(maxHeight !== undefined ? { maxBlockSize: maxHeight } : undefined),
 		"--ts-rt-pinned-inline-start": `${pinnedInlineStart}px`,
@@ -684,7 +746,7 @@ function RecordTableRoot<T>({
 				<colgroup>
 					{selectable && <col style={{ inlineSize: CHECK_COL_WIDTH }} />}
 					{columns.map((col) => (
-						<col key={col.id} style={{ inlineSize: col.width ?? DEFAULT_COL_WIDTH }} />
+						<col key={col.id} style={{ inlineSize: columnWidth(col) }} />
 					))}
 				</colgroup>
 				<thead>
@@ -764,6 +826,7 @@ function RecordTableRoot<T>({
 									onAggregateChange={(kind) => {
 										setAggregates((prev) => ({ ...prev, [col.id]: kind }));
 									}}
+									agentCoverage={agentCoverageByCol.get(col.id)}
 								/>
 							);
 						})}
@@ -855,6 +918,15 @@ function RecordTableRoot<T>({
 										)}
 										{columns.map((col, ci) => {
 											const align = columnAlign(col);
+											const isAgent = col.type === "agent";
+											const isEditable = Boolean(col.editable && !isAgent);
+											const agentState = isAgent ? resolveAgentState(row, col) : null;
+											const handleRetry = isAgent
+												? () => {
+														if (col.onCellRetry) col.onCellRetry(rowId, col.id);
+														else onCellRetry?.(rowId, col.id);
+													}
+												: undefined;
 											const isEditing = editing?.rowId === rowId && editing.columnId === col.id;
 											const status = cellStatus?.[`${rowId}:${col.id}`];
 											const tdClass = [
@@ -866,9 +938,10 @@ function RecordTableRoot<T>({
 												.filter(Boolean)
 												.join(" ");
 											const cellVal = col.accessor(row);
-											const emptyLabel = isEmpty(cellVal)
-												? `${col.header}: ${locale === "ar" ? "فارغ" : "empty"}`
-												: undefined;
+											const emptyLabel =
+												!isAgent && isEmpty(cellVal)
+													? `${col.header}: ${locale === "ar" ? "فارغ" : "empty"}`
+													: undefined;
 											const editorLabel =
 												locale === "ar"
 													? firstColText
@@ -885,13 +958,13 @@ function RecordTableRoot<T>({
 													col={ci + (selectable ? 1 : 0)}
 													data-col={col.id}
 													data-cell={`${ri}:${ci}`}
-													data-editable={col.editable ? "" : undefined}
+													data-editable={isEditable ? "" : undefined}
 													data-editing={isEditing ? "" : undefined}
 													aria-colindex={ci + (selectable ? 2 : 1)}
 													aria-label={isEditing ? undefined : emptyLabel}
 													className={tdClass}
 													onClick={(e) => {
-														if (!col.editable || isEditing) return;
+														if (!isEditable || isEditing) return;
 														const targetEl = e.target instanceof Element ? e.target : null;
 														if (!targetEl || !e.currentTarget.contains(targetEl)) return;
 														if (targetEl.closest("[data-row-open]")) return;
@@ -900,8 +973,17 @@ function RecordTableRoot<T>({
 													}}
 													onKeyDown={(e) => {
 														if (isEditing || e.target !== e.currentTarget || e.defaultPrevented) return;
+														if (
+															isAgent &&
+															agentState === "failed" &&
+															(e.key === "Enter" || e.key === " ")
+														) {
+															e.preventDefault();
+															handleRetry?.();
+															return;
+														}
 														if (e.key === " ") {
-															if (col.editable && col.type === "boolean") {
+															if (isEditable && col.type === "boolean") {
 																e.preventDefault();
 																startEdit(row, col);
 																return;
@@ -913,7 +995,7 @@ function RecordTableRoot<T>({
 															return;
 														}
 														if (e.key === "Enter") {
-															if (col.editable) {
+															if (isEditable) {
 																e.preventDefault();
 																startEdit(row, col);
 															} else if (ci === 0 && onRowOpen) {
@@ -922,7 +1004,7 @@ function RecordTableRoot<T>({
 															}
 															return;
 														}
-														if (e.key === "F2" && col.editable) {
+														if (e.key === "F2" && isEditable) {
 															e.preventDefault();
 															startEdit(row, col);
 															return;
@@ -932,7 +1014,7 @@ function RecordTableRoot<T>({
 															!e.metaKey &&
 															!e.ctrlKey &&
 															!e.altKey &&
-															col.editable &&
+															isEditable &&
 															(textEditable(col.type) || col.type === "tag" || col.type === "person")
 														) {
 															e.preventDefault();
@@ -1013,7 +1095,13 @@ function RecordTableRoot<T>({
 																	</div>
 																</div>
 															) : (
-																<DefaultCell row={row} col={col} locale={locale} />
+																<DefaultCell
+																	row={row}
+																	col={col}
+																	locale={locale}
+																	rowLabel={firstColText || undefined}
+																	onRetry={handleRetry}
+																/>
 															)}
 															{align !== "end" && <CellSaveMark status={status} locale={locale} />}
 														</div>
@@ -1120,6 +1208,17 @@ function RecordTableRoot<T>({
 					tableContent
 				)}
 				{footerSlot && <div className="ts-rt-addrow">{footerSlot}</div>}
+				{hasAgentColumns && (
+					<div
+						className="ts-rt-sr"
+						role="status"
+						aria-live="polite"
+						aria-atomic="true"
+						data-slot="record-table-agent-live"
+					>
+						{agentAnnouncement}
+					</div>
+				)}
 				{interactiveTotals && (
 					<Popover controller={filterPop}>
 						<PopoverContent<FilterPopoverPayload> align="start" sideOffset={6} className="ts-rt-filter-pop">

@@ -11,7 +11,7 @@
 | --- | --- | --- |
 | `data` | `T[]` | Records to display. |
 | `getRowId` | `(row: T) => string` | Returns a stable string ID for each record. |
-| `columns` | `RecordColumn<T>[]` | Column definitions (`id`, `header`, `type`, `accessor`, `width`, `editable`, `inputType`, `aggregate`, `currency`, `options`, `cell`, `detail`, `detailMono`, `format`, `align`). |
+| `columns` | `RecordColumn<T>[]` | Column definitions (`id`, `header`, `type`, `accessor`, `width`, `editable`, `inputType`, `aggregate`, `currency`, `options`, `cell`, `detail`, `detailMono`, `format`, `align`, `squadmate`, `agentState`, `running`, `onRun`, `onPause`, `onCellRetry`). |
 | `aria-label` | `string` | Accessible name for the `<table role="grid">`. Defaults to `"Records"` or `"السجلات"`. |
 | `locale` | `"en" \| "ar"` | Formats numbers, currencies, dates, and totals (`en-US` or `ar-EG-u-nu-arab`). |
 | `sort` / `defaultSort` / `onSortChange` | `SortState` | Controlled or uncontrolled column sort (`{ columnId, direction } \| null`). |
@@ -23,6 +23,7 @@
 | `activeCell` / `defaultActiveCell` / `onActiveCellChange` | `CellRef \| null` | Controlled or uncontrolled active cell (`{ rowId, columnId }`). |
 | `aggregates` / `defaultAggregates` / `onAggregatesChange` | `Record<string, Aggregate>` | Controlled or uncontrolled totals calculation per column. |
 | `onCellCommit` | `(rowId: string, columnId: string, value: string \| boolean) => void` | Called when an inline edit or boolean toggle commits a valid value. |
+| `onCellRetry` | `(rowId: string, columnId: string) => void` | Called when Retry is activated on a failed `agent` cell. |
 | `cellStatus` | `Record<string, "saving" \| "saved">` | Per-cell save mark keyed by `"${rowId}:${columnId}"`. `"saving"` appears after 150 ms; `"saved"` draws a check mark and fades out. |
 | `selectionBar` | `(target: SelectionBarTarget) => ReactNode` | Actions rendered in the selection bar while one or more rows are selected (`target.rowIds`). |
 | `onRowOpen` | `(rowId: string) => void` | Called when the first column title chip is pressed or Enter is pressed on a read-only first-column cell. |
@@ -34,7 +35,15 @@
 
 ## Column types
 
-`RecordColumn<T>` supports `"text"`, `"number"`, `"currency"`, `"url"`, `"person"`, `"tag"`, `"date"`, and `"boolean"`. Numbers and currencies use tabular numerals aligned to the inline end. Currency columns default to `"SAR"` and format with `Intl.NumberFormat` unless `format` is provided. Person columns render an [Avatar](../Avatar/Avatar.md) with initials and name. Tag columns render a [Badge](../Badge/Badge.md) using the matching option's tone. Boolean columns render a [Checkbox](../Checkbox/Checkbox.md) (empty values render blank).
+`RecordColumn<T>` supports `"text"`, `"number"`, `"currency"`, `"url"`, `"person"`, `"tag"`, `"date"`, `"boolean"`, and `"agent"`. Numbers and currencies use tabular numerals aligned to the inline end. Currency columns default to `"SAR"` and format with `Intl.NumberFormat` unless `format` is provided. Person columns render an [Avatar](../Avatar/Avatar.md) with initials and name. Tag columns render a [Badge](../Badge/Badge.md) using the matching option's tone. Boolean columns render a [Checkbox](../Checkbox/Checkbox.md) (empty values render blank). Agent columns show a squadmate-driven cell state (`queued`, `running`, `done`, or `failed`) and a header with coverage and `Run` or `Pause`.
+
+## Agent column
+
+Set `type: "agent"` on a column with `squadmate` (a squadmate slug), `agentState(row)` (`"queued"`, `"running"`, `"done"`, or `"failed"`), `running`, `onRun`, `onPause`, and `onCellRetry(rowId, columnId)` (on the table or column). The table never starts or stops work by itself; it only calls the host.
+
+- **Header**: renders the squadmate's small SVG avatar, the column name (with full text in `title` when narrowed), coverage (`"28 of 40"`, formatted with locale digits from rows with a non-empty value), and `Run`, or `Pause` while `running`. Agent columns default to a wider width (`310px`) so the full header name shows on desktop without clipping the coverage or button.
+- **Cell states**: `done` shows the truncated text with its full text in `title`; `running` shows a [Skeleton](../Skeleton/Skeleton.md) line and `"Running"` in the running colour; `queued` shows the clock icon and `"Queued"`; `failed` shows `"Failed"` in the danger colour and a `Retry` button. Every state is rendered in words, and state transitions are announced politely through a single `aria-live="polite"` status region per table.
+- **Keyboard**: `Run`/`Pause` and `Retry` are grid controls within the single grid Tab stop; pressing `Enter` or `Space` on the agent header activates `Run`/`Pause`, and pressing `Enter` or `Space` on a failed agent cell activates `Retry`. Inline editing does not apply to agent cells.
 
 The first column displays an initials tile alongside the title chip when its formatted value is nonempty and no custom `cell` renderer is provided. Title tiles and person avatars follow the [DataTable initials rule](../DataTable/DataTable.md). An optional second detail line is configured with `detail` (`(row: T) => string`) and `detailMono` (`boolean`, for monospaced values such as SKUs at `text-xs` in the secondary colour) while keeping the 36 px row height.
 
@@ -113,7 +122,8 @@ Movable column headers can also be dragged to a new position by pointer directly
 | `Space` | Data cell | Toggle selection for the current row. |
 | `Shift+ArrowUp` / `Shift+ArrowDown` | Checkbox column | Extend row selection along the checkbox column. |
 | `Enter` | Read-only first-column cell with `onRowOpen` | Open the record. |
-| `Enter` or `Space` | Column header cell | Open the column menu. |
+| `Enter` or `Space` | Column header cell | Open the column menu, or activate `Run`/`Pause` on an `agent` column header. |
+| `Enter` or `Space` | Failed `agent` cell | Activate `Retry` for that cell. |
 | `Alt+ArrowUp` / `Alt+ArrowDown` | Columns panel drag handle | Move the column up or down and announce the new position. |
 | `Shift+F10` or `ContextMenu` | Row cell | Open `rowMenu` for the row or current selection. |
 

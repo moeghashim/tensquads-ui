@@ -1,10 +1,12 @@
 // Adapted from Signalt's record table (github.com/Codehagen/Table, MIT).
 
 import type { ReactNode } from "react";
-import type { Locale } from "../../schemas/index.js";
+import type { AgentSlug, Locale } from "../../schemas/index.js";
 import type { BadgeTone } from "../Badge/Badge.js";
 
-export type ColumnType = "text" | "number" | "currency" | "url" | "person" | "tag" | "date" | "boolean";
+export type ColumnType = "text" | "number" | "currency" | "url" | "person" | "tag" | "date" | "boolean" | "agent";
+
+export type AgentCellState = "queued" | "running" | "done" | "failed";
 
 export type InputKind = "text" | "email" | "tel" | "url" | "numeric" | "decimal";
 
@@ -38,6 +40,12 @@ export type RecordColumn<T> = {
 	detailMono?: boolean;
 	format?: (value: number) => string;
 	align?: ColumnAlign;
+	squadmate?: AgentSlug;
+	agentState?: (row: T) => AgentCellState;
+	running?: boolean;
+	onRun?: () => void;
+	onPause?: () => void;
+	onCellRetry?: (rowId: string, columnId: string) => void;
 };
 
 export type CellRef = {
@@ -134,6 +142,7 @@ export type RecordTableProps<T> = {
 	defaultAggregates?: Record<string, Aggregate>;
 	onAggregatesChange?: (aggregates: Record<string, Aggregate>) => void;
 	onCellCommit?: (rowId: string, columnId: string, value: string | boolean) => void;
+	onCellRetry?: (rowId: string, columnId: string) => void;
 	cellStatus?: Record<string, CellSaveStatus>;
 	selectionBar?: (target: SelectionBarTarget) => ReactNode;
 	onRowOpen?: (rowId: string) => void;

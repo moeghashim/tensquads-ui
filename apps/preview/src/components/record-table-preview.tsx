@@ -5,6 +5,7 @@ import { Card } from "../../../../packages/ui/src/react/Card/Card";
 import { EmptyState } from "../../../../packages/ui/src/react/EmptyState/EmptyState";
 import { MenuItem, MenuSeparator } from "../../../../packages/ui/src/react/Menu/Menu";
 import {
+	type AgentCellState,
 	type CellSaveStatus,
 	type ColumnFilter,
 	type RecordColumn,
@@ -213,6 +214,13 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 	const [cellStatus, setCellStatus] = useState<Record<string, CellSaveStatus>>({});
 	const [barRows, setBarRows] = useState<ProductRow[]>(() => productRows(locale).slice(0, 5));
 	const [barSelection, setBarSelection] = useState<string[]>(["p-01", "p-02", "p-03"]);
+	const [agentRunning, setAgentRunning] = useState(false);
+	const [agentStates, setAgentStates] = useState<Record<string, { state: AgentCellState; text: string }>>({
+		"p-01": { state: "done", text: "عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية." },
+		"p-02": { state: "running", text: "" },
+		"p-03": { state: "failed", text: "" },
+		"p-04": { state: "queued", text: "" },
+	});
 	const nextProductNumber = useRef(11);
 	const [lastEvent, setLastEvent] = useState<string | null>(null);
 	const thousandRows = useMemo(() => generateThousandRows(locale), [locale]);
@@ -612,6 +620,66 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 					selection={barSelection}
 					onSelectionChange={setBarSelection}
 					selectionBar={(target) => renderSelectionBar(target, setBarRows, () => setBarSelection([]))}
+				/>
+			</Card>
+
+			<Card
+				flush
+				data-testid="record-table-agent-card"
+				title={ar ? "عمود الوكيل" : "Agent column"}
+				count={new Intl.NumberFormat(ar ? "ar-EG-u-nu-arab" : "en-US").format(4)}
+			>
+				<RecordTable
+					aria-label={ar ? "أوصاف الوكيل" : "Agent descriptions"}
+					data={productRows(locale).slice(0, 4)}
+					getRowId={(r) => r.id}
+					locale={locale}
+					selectable={false}
+					onCellRetry={(rowId) => {
+						setAgentStates((prev) => ({
+							...prev,
+							[rowId]: { state: "running", text: "" },
+						}));
+						setLastEvent(`retry:${rowId}`);
+					}}
+					columns={[
+						{
+							id: "product",
+							header: ar ? "المنتج" : "Product",
+							type: "text",
+							width: 244,
+							accessor: (r) => r.name,
+							detail: (r) => r.sku,
+							detailMono: true,
+							aggregate: "count",
+						},
+						{
+							id: "price",
+							header: ar ? "السعر" : "Price",
+							type: "currency",
+							currency: "SAR",
+							width: 128,
+							accessor: (r) => r.price,
+						},
+						{
+							id: "arabicDesc",
+							header: ar ? "الوصف العربي" : "Arabic description",
+							type: "agent",
+							squadmate: "alexandria",
+							accessor: (r) => agentStates[r.id]?.text ?? "",
+							agentState: (r) => agentStates[r.id]?.state ?? "queued",
+							running: agentRunning,
+							onRun: () => {
+								setAgentRunning(true);
+								setLastEvent("agent-run");
+							},
+							onPause: () => {
+								setAgentRunning(false);
+								setLastEvent("agent-pause");
+							},
+							aggregate: "percentFilled",
+						},
+					]}
 				/>
 			</Card>
 

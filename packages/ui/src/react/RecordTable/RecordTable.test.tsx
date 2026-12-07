@@ -13,7 +13,7 @@ import { FilterEditor } from "./filters.js";
 import { computeAggregate, formatFilterValue, initialsFor, matchesFilter, operatorsFor, sortRows } from "./logic.js";
 import { RecordTable } from "./RecordTable.js";
 import { useColumnReorder } from "./reorder.js";
-import type { ColumnFilter, RecordColumn } from "./types.js";
+import type { AgentCellState, ColumnFilter, RecordColumn } from "./types.js";
 
 Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
 Object.defineProperty(Element.prototype, "getAnimations", { configurable: true, value: () => [] });
@@ -2061,5 +2061,230 @@ describe("RecordTable filters, column menu, hiding, and reordering", () => {
 		fireEvent.change(input, { target: { value: "Oud" } });
 		fireEvent.click(screen.getByRole("button", { name: "Apply filter" }));
 		expect(onFiltersChange).toHaveBeenCalledTimes(1);
+	});
+});
+
+describe("RecordTable agent column", () => {
+	afterEach(cleanup);
+
+	type AgentRow = {
+		id: string;
+		name: string;
+		desc: string;
+		state: AgentCellState;
+	};
+
+	const AGENT_ROWS: AgentRow[] = [
+		{ id: "r1", name: "Royal Cambodian Oud", desc: "Rich woody oud for formal occasions.", state: "done" },
+		{ id: "r2", name: "Najdi Bisht Abaya", desc: "", state: "running" },
+		{ id: "r3", name: "Amber Bukhoor", desc: "", state: "queued" },
+		{ id: "r4", name: "Khawlani Arabica", desc: "", state: "failed" },
+	];
+
+	function makeColumns(overrides?: Partial<RecordColumn<AgentRow>>): RecordColumn<AgentRow>[] {
+		return [
+			{ id: "name", header: "Product", type: "text", accessor: (r) => r.name },
+			{
+				id: "arabicDesc",
+				header: "Arabic description",
+				type: "agent",
+				squadmate: "alexandria",
+				accessor: (r) => r.desc,
+				agentState: (r) => r.state,
+				...overrides,
+			},
+		];
+	}
+
+	it("renders done, running, queued, and failed states in words with title and controls", () => {
+		const { container } = render(
+			<RecordTable aria-label="Products" data={AGENT_ROWS} getRowId={(r) => r.id} columns={makeColumns()} />,
+		);
+
+		const doneText = screen.getByText("Rich woody oud for formal occasions.");
+		expect(doneText).toHaveAttribute("title", "Rich woody oud for formal occasions.");
+
+		const runningCell = container.querySelector('[data-agent-state="running"]') as HTMLElement;
+		expect(runningCell).not.toBeNull();
+		expect(runningCell.querySelector('[data-slot="skeleton"]')).not.toBeNull();
+		expect(within(runningCell).getByText("Running")).toBeInTheDocument();
+
+		const queuedCell = container.querySelector('[data-agent-state="queued"]') as HTMLElement;
+		expect(queuedCell).not.toBeNull();
+		expect(queuedCell.querySelector("svg")).not.toBeNull();
+		expect(within(queuedCell).getByText("Queued")).toBeInTheDocument();
+
+		const failedCell = container.querySelector('[data-agent-state="failed"]') as HTMLElement;
+		expect(failedCell).not.toBeNull();
+		expect(within(failedCell).getByText("Failed")).toBeInTheDocument();
+		expect(within(failedCell).getByRole("button", { name: /Retry/ })).toBeInTheDocument();
+	});
+
+	it("uses one polite live region per table and announces state changes", () => {
+		const { container, rerender } = render(
+			<RecordTable aria-label="Products" data={AGENT_ROWS} getRowId={(r) => r.id} columns={makeColumns()} />,
+		);
+
+		const liveRegions = container.querySelectorAll('[data-slot="record-table-agent-live"]');
+		expect(liveRegions).toHaveLength(1);
+		const live = liveRegions[0] as HTMLElement;
+		expect(live).toHaveAttribute("role", "status");
+		expect(live).toHaveAttribute("aria-live", "polite");
+		expect(live.textContent).toBe("");
+
+		const updated: AgentRow[] = AGENT_ROWS.map((row) =>
+			row.id === "r2" ? { ...row, state: "done", desc: "Flowing Najdi bisht abaya." } : row,
+		);
+		rerender(<RecordTable aria-label="Products" data={updated} getRowId={(r) => r.id} columns={makeColumns()} />);
+		expect(live.textContent).toContain("Najdi Bisht Abaya");
+		expect(live.textContent).toContain("Arabic description");
+		expect(live.textContent).toContain("Done");
+	});
+
+	it("renders localized Arabic coverage and agent state labels", () => {
+		const { container } = render(
+			<RecordTable
+				aria-label="المنتجات"
+				locale="ar"
+				data={AGENT_ROWS}
+				getRowId={(r) => r.id}
+				columns={makeColumns({ header: "الوصف العربي", running: true })}
+			/>,
+		);
+
+		const coverage = container.querySelector('[data-slot="record-table-agent-coverage"]');
+		expect(coverage?.textContent).toBe("١ من ٤");
+		expect(screen.getByRole("button", { name: "إيقاف الوصف العربي" })).toBeInTheDocument();
+		expect(screen.getByText("قيد العمل")).toBeInTheDocument();
+		expect(screen.getByText("في الانتظار")).toBeInTheDocument();
+		expect(screen.getByText("فشل")).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: /إعادة/ })).toBeInTheDocument();
+	});
+
+	it("calls host onRun, onPause, and onCellRetry without mutating state itself", () => {
+		const onRun = vi.fn();
+		const onPause = vi.fn();
+		const onCellRetry = vi.fn();
+
+		const { container, rerender } = render(
+			<RecordTable
+				aria-label="Products"
+				data={AGENT_ROWS}
+				getRowId={(r) => r.id}
+				columns={makeColumns({ running: false, onRun, onPause })}
+				onCellRetry={onCellRetry}
+			/>,
+		);
+
+		const coverage = container.querySelector('[data-slot="record-table-agent-coverage"]');
+		expect(coverage?.textContent).toBe("1 of 4");
+
+		const runBtn = screen.getByRole("button", { name: "Run Arabic description" });
+		fireEvent.click(runBtn);
+		expect(onRun).toHaveBeenCalledTimes(1);
+		expect(onPause).not.toHaveBeenCalled();
+		// Still shows Run because the table never starts work by itself
+		expect(screen.getByRole("button", { name: "Run Arabic description" })).toBeInTheDocument();
+
+		const retryBtn = screen.getByRole("button", { name: "Retry Arabic description for Khawlani Arabica" });
+		fireEvent.click(retryBtn);
+		expect(onCellRetry).toHaveBeenCalledWith("r4", "arabicDesc");
+		expect(container.querySelector('[data-agent-state="failed"]')).not.toBeNull();
+
+		rerender(
+			<RecordTable
+				aria-label="Products"
+				data={AGENT_ROWS}
+				getRowId={(r) => r.id}
+				columns={makeColumns({ running: true, onRun, onPause })}
+				onCellRetry={onCellRetry}
+			/>,
+		);
+		const pauseBtn = screen.getByRole("button", { name: "Pause Arabic description" });
+		expect(pauseBtn).toHaveAttribute("data-running", "");
+		fireEvent.click(pauseBtn);
+		expect(onPause).toHaveBeenCalledTimes(1);
+	});
+
+	it("activates Run/Pause and Retry via keyboard within one grid Tab stop and ignores editing", () => {
+		const onRun = vi.fn();
+		const onCellRetry = vi.fn();
+		const onCellCommit = vi.fn();
+
+		const { container } = render(
+			<RecordTable
+				aria-label="Products"
+				data={AGENT_ROWS}
+				getRowId={(r) => r.id}
+				columns={makeColumns({ editable: true, running: false, onRun })}
+				onCellRetry={onCellRetry}
+				onCellCommit={onCellCommit}
+			/>,
+		);
+
+		// Buttons inside grid cells keep tabIndex=-1 so the grid stays one Tab stop
+		const runBtn = screen.getByRole("button", { name: "Run Arabic description" });
+		const retryBtn = screen.getByRole("button", { name: "Retry Arabic description for Khawlani Arabica" });
+		expect(runBtn).toHaveAttribute("tabindex", "-1");
+		expect(retryBtn).toHaveAttribute("tabindex", "-1");
+
+		// Enter and Space on agent header activate Run
+		const agentTh = container.querySelector('th[data-th="arabicDesc"]') as HTMLElement;
+		fireEvent.keyDown(agentTh, { key: "Enter" });
+		fireEvent.keyDown(agentTh, { key: " " });
+		expect(onRun).toHaveBeenCalledTimes(2);
+
+		// Enter and Space on failed agent cell activate Retry
+		const failedTd = container.querySelector('tr[data-row-id="r4"] td[data-col="arabicDesc"]') as HTMLElement;
+		expect(failedTd).not.toHaveAttribute("data-editable");
+		fireEvent.keyDown(failedTd, { key: "Enter" });
+		fireEvent.keyDown(failedTd, { key: " " });
+		expect(onCellRetry).toHaveBeenCalledTimes(2);
+		expect(onCellRetry).toHaveBeenCalledWith("r4", "arabicDesc");
+
+		// Editing never opens on an agent cell (click, Enter, F2, typing)
+		const doneTd = container.querySelector('tr[data-row-id="r1"] td[data-col="arabicDesc"]') as HTMLElement;
+		fireEvent.click(doneTd);
+		fireEvent.keyDown(doneTd, { key: "Enter" });
+		fireEvent.keyDown(doneTd, { key: "F2" });
+		fireEvent.keyDown(doneTd, { key: "a" });
+		expect(container.querySelector('[data-slot="record-table-editor"]')).toBeNull();
+		expect(onCellCommit).not.toHaveBeenCalled();
+	});
+
+	it("preserves header title and accessible name at both default wide and explicit narrow widths", () => {
+		const { container, rerender } = render(
+			<RecordTable aria-label="Products" data={AGENT_ROWS} getRowId={(r) => r.id} columns={makeColumns()} />,
+		);
+
+		const wideHeader = screen.getByRole("columnheader", { name: /Arabic description/ });
+		expect(wideHeader).toBeInTheDocument();
+		const wideName = container.querySelector(".ts-rt-th__agent-name");
+		expect(wideName).toHaveAttribute("title", "Arabic description");
+		expect(wideName?.textContent).toBe("Arabic description");
+
+		// Default agent col width is wider than standard columns
+		const cols = container.querySelectorAll("colgroup col");
+		const agentCol = cols[cols.length - 1] as HTMLElement;
+		const regularCol = cols[1] as HTMLElement;
+		expect(Number.parseInt(agentCol.style.inlineSize, 10)).toBeGreaterThan(
+			Number.parseInt(regularCol.style.inlineSize, 10),
+		);
+
+		// Narrow width still keeps full title and accessible name
+		rerender(
+			<RecordTable
+				aria-label="Products"
+				data={AGENT_ROWS}
+				getRowId={(r) => r.id}
+				columns={makeColumns({ width: 160 })}
+			/>,
+		);
+		const narrowHeader = screen.getByRole("columnheader", { name: /Arabic description/ });
+		expect(narrowHeader).toBeInTheDocument();
+		const narrowName = container.querySelector(".ts-rt-th__agent-name");
+		expect(narrowName).toHaveAttribute("title", "Arabic description");
+		expect(screen.getByRole("button", { name: "Run Arabic description" })).toBeInTheDocument();
+		expect(container.querySelector('[data-slot="record-table-agent-coverage"]')?.textContent).toBe("1 of 4");
 	});
 });
