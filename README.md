@@ -82,6 +82,7 @@ The library ships these components today. Each row links to its reference and it
 | [Progress](packages/ui/src/react/Progress/Progress.md) | A determinate or indeterminate progress bar for an ongoing task. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Progress) |
 | [Radio](packages/ui/src/react/Radio/Radio.md) | An accessible single-choice radio group. Inside a Form it submits the selected option by name. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Radio) |
 | [Rating](packages/ui/src/react/Rating/Rating.md) | An accessible star rating control with neutral stars for collecting or displaying a score. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Rating) |
+| [RecordTable](packages/ui/src/react/RecordTable/RecordTable.md) | A read-only record grid with typed columns, sorting, and totals. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RecordTable) |
 | [RollingNumber](packages/ui/src/react/RollingNumber/RollingNumber.md) | A tabular number that rolls changed digits vertically when its value updates, formatted for the locale. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RollingNumber) |
 | [RunWaterfall](packages/ui/src/react/RunWaterfall/RunWaterfall.md) | A time-axis waterfall showing a background job's lanes, nested steps, live playhead, and step details. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RunWaterfall) |
 | [SegmentedControl](packages/ui/src/react/SegmentedControl/SegmentedControl.md) | An accessible exclusive selection control for two or more modes. Inside a Form it submits its selected value by name. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/SegmentedControl) |
@@ -360,3 +361,4 @@ tensquads-ui builds on these projects:
 - Agent-UI, the tensquads design system (`moeghashim/tensquads-design-system`): tokens, component specs, icons and the squadmates. `design/` is synced from it.
 - [OpenUI](https://github.com/thesysdev/openui) (`@openuidev/react-lang`): the language agents use to stream components.
 - [UI Stacks](https://github.com/nazmijavier/uistacks) (MIT): ideas for our motion recipes and for many of the components we add (PLAN.md D36, D38). We rebuild each idea to our own rules and copy no code. Components that take a UI Stacks idea say so in their docs.
+- [Signalt's table](https://github.com/Codehagen/Table) (MIT): source adapted for `RecordTable` (PLAN.md D54). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -1,0 +1,449 @@
+import { TensquadsRenderer } from "@tensquads/ui/openui";
+import { useMemo, useState } from "react";
+import { Button } from "../../../../packages/ui/src/react/Button/Button";
+import { Card } from "../../../../packages/ui/src/react/Card/Card";
+import { EmptyState } from "../../../../packages/ui/src/react/EmptyState/EmptyState";
+import { MenuItem, MenuSeparator } from "../../../../packages/ui/src/react/Menu/Menu";
+import {
+	type RecordColumn,
+	RecordTable,
+	type RowMenuTarget,
+} from "../../../../packages/ui/src/react/RecordTable/RecordTable";
+import type { Locale } from "../../../../packages/ui/src/schemas";
+
+type ProductRow = {
+	id: string;
+	name: string;
+	sku: string;
+	price: number;
+	stock: number;
+	status: "Live" | "Draft" | "Out of stock";
+	category: string;
+	owner: string;
+	url: string;
+	updated: string;
+	featured: boolean;
+};
+
+function productRows(locale: Locale): ProductRow[] {
+	const ar = locale === "ar";
+	return [
+		{
+			id: "p-01",
+			name: ar ? "عود كمبودي ملكي ١٠٠ مل" : "Royal Cambodian Oud 100ml",
+			sku: "OUD-0104",
+			price: 890,
+			stock: 14,
+			status: "Live",
+			category: ar ? "عطور" : "Perfume",
+			owner: ar ? "نورة العتيبي" : "Noura Al-Otaibi",
+			url: "store.tensquads.sa/oud-100",
+			updated: "2026-12-04",
+			featured: true,
+		},
+		{
+			id: "p-02",
+			name: ar ? "دهن ورد طائفي ١٢ مل" : "Taif Rose Attar 12ml",
+			sku: "OUD-0118",
+			price: 640,
+			stock: 4,
+			status: "Live",
+			category: ar ? "عطور" : "Perfume",
+			owner: ar ? "خالد الحربي" : "Khalid Al-Harbi",
+			url: "store.tensquads.sa/taif-attar",
+			updated: "2026-12-03",
+			featured: true,
+		},
+		{
+			id: "p-03",
+			name: ar ? "عباية كتان حرير — رملي" : "Silk Linen Abaya — Sand",
+			sku: "ABY-0209",
+			price: 520,
+			stock: 19,
+			status: "Live",
+			category: ar ? "ملابس" : "Clothing",
+			owner: ar ? "سارة القحطاني" : "Sara Al-Qahtani",
+			url: "store.tensquads.sa/abaya-sand",
+			updated: "2026-12-05",
+			featured: true,
+		},
+		{
+			id: "p-04",
+			name: ar ? "عباية بشت نجدي" : "Najdi Bisht Abaya",
+			sku: "ABY-0214",
+			price: 480,
+			stock: 0,
+			status: "Out of stock",
+			category: ar ? "ملابس" : "Clothing",
+			owner: ar ? "سارة القحطاني" : "Sara Al-Qahtani",
+			url: "store.tensquads.sa/najdi-bisht",
+			updated: "2026-11-29",
+			featured: false,
+		},
+		{
+			id: "p-05",
+			name: ar ? "صندوق هدايا تمر سكري ٢ كجم" : "Sukkari Rutab Gift Box 2kg",
+			sku: "DAT-0301",
+			price: 310,
+			stock: 38,
+			status: "Live",
+			category: ar ? "تمور" : "Dates",
+			owner: ar ? "عمر الدوسري" : "Omar Al-Dosari",
+			url: "store.tensquads.sa/sukkari-2kg",
+			updated: "2026-12-06",
+			featured: true,
+		},
+		{
+			id: "p-06",
+			name: ar ? "تمر عجوة المدينة الفاخر ١ كجم" : "Ajwa Madinah Reserve 1kg",
+			sku: "DAT-0308",
+			price: 265,
+			stock: 3,
+			status: "Live",
+			category: ar ? "تمور" : "Dates",
+			owner: ar ? "عمر الدوسري" : "Omar Al-Dosari",
+			url: "store.tensquads.sa/ajwa-1kg",
+			updated: "2026-12-02",
+			featured: true,
+		},
+		{
+			id: "p-07",
+			name: ar ? "قهوة خولانية حبوب كاملة" : "Khawlani Arabica Whole Bean",
+			sku: "COF-0402",
+			price: 185,
+			stock: 52,
+			status: "Live",
+			category: ar ? "قهوة" : "Coffee",
+			owner: ar ? "خالد الحربي" : "Khalid Al-Harbi",
+			url: "store.tensquads.sa/khawlani",
+			updated: "2026-12-05",
+			featured: false,
+		},
+		{
+			id: "p-08",
+			name: ar ? "خلطة قهوة سعودية بالهيل" : "Saudi Cardamom Qahwa Blend",
+			sku: "COF-0411",
+			price: 145,
+			stock: 64,
+			status: "Live",
+			category: ar ? "قهوة" : "Coffee",
+			owner: ar ? "نورة العتيبي" : "Noura Al-Otaibi",
+			url: "store.tensquads.sa/qahwa-blend",
+			updated: "2026-12-04",
+			featured: true,
+		},
+		{
+			id: "p-09",
+			name: ar ? "بخور عنبر ومسك ٦٠ جم" : "Amber & Musk Bukhoor 60g",
+			sku: "OUD-0127",
+			price: 135,
+			stock: 27,
+			status: "Draft",
+			category: ar ? "عطور" : "Perfume",
+			owner: ar ? "نورة العتيبي" : "Noura Al-Otaibi",
+			url: "store.tensquads.sa/amber-bukhoor",
+			updated: "2026-12-01",
+			featured: false,
+		},
+		{
+			id: "p-10",
+			name: ar ? "إسبريسو جازان أحادي المصدر" : "Single-Origin Jazan Espresso",
+			sku: "COF-0419",
+			price: 95,
+			stock: 0,
+			status: "Out of stock",
+			category: ar ? "قهوة" : "Coffee",
+			owner: ar ? "خالد الحربي" : "Khalid Al-Harbi",
+			url: "store.tensquads.sa/jazan-espresso",
+			updated: "2026-11-28",
+			featured: false,
+		},
+	];
+}
+
+type BulkRow = {
+	id: string;
+	name: string;
+	price: number;
+	stock: number;
+	status: "Live" | "Draft";
+	updated: string;
+};
+
+function generateThousandRows(locale: Locale): BulkRow[] {
+	const ar = locale === "ar";
+	const categories = ar ? ["عود", "قهوة", "تمور", "عباية"] : ["Oud", "Coffee", "Dates", "Abaya"];
+	return Array.from({ length: 1000 }, (_, i) => {
+		const num = i + 1;
+		const cat = categories[i % categories.length]!;
+		const day = String((i % 28) + 1).padStart(2, "0");
+		const month = String((i % 12) + 1).padStart(2, "0");
+		return {
+			id: `row-${num}`,
+			name: ar ? `${cat} رقم ${num}` : `${cat} item #${num}`,
+			price: 50 + ((i * 37) % 950),
+			stock: (i * 13) % 120,
+			status: i % 5 === 0 ? "Draft" : "Live",
+			updated: `2026-${month}-${day}`,
+		};
+	});
+}
+
+export function RecordTablePreview({ locale, stream }: { locale: Locale; stream: string | null }) {
+	const ar = locale === "ar";
+	const [rows, setRows] = useState<ProductRow[]>(() => productRows(locale));
+	const [lastEvent, setLastEvent] = useState<string | null>(null);
+	const thousandRows = useMemo(() => generateThousandRows(locale), [locale]);
+
+	const columns = useMemo<RecordColumn<ProductRow>[]>(
+		() => [
+			{
+				id: "product",
+				header: ar ? "المنتج" : "Product",
+				type: "text",
+				width: 240,
+				accessor: (r) => r.name,
+				aggregate: "count",
+			},
+			{
+				id: "price",
+				header: ar ? "السعر" : "Price",
+				type: "currency",
+				currency: "SAR",
+				width: 128,
+				accessor: (r) => r.price,
+				aggregate: "avg",
+			},
+			{
+				id: "stock",
+				header: ar ? "المخزون" : "Stock",
+				type: "number",
+				width: 96,
+				accessor: (r) => r.stock,
+				aggregate: "sum",
+			},
+			{
+				id: "status",
+				header: ar ? "الحالة" : "Status",
+				type: "tag",
+				width: 128,
+				accessor: (r) => r.status,
+				options: [
+					{ value: "Live", label: ar ? "نشط" : "Live", tone: "success" },
+					{ value: "Draft", label: ar ? "مسودة" : "Draft", tone: "default" },
+					{ value: "Out of stock", label: ar ? "نفد المخزون" : "Out of stock", tone: "danger" },
+				],
+			},
+			{
+				id: "category",
+				header: ar ? "الفئة" : "Category",
+				type: "tag",
+				width: 112,
+				accessor: (r) => r.category,
+			},
+			{
+				id: "owner",
+				header: ar ? "المسؤول" : "Owner",
+				type: "person",
+				width: 160,
+				accessor: (r) => r.owner,
+			},
+			{
+				id: "url",
+				header: ar ? "الرابط" : "URL",
+				type: "url",
+				width: 196,
+				accessor: (r) => r.url,
+			},
+			{
+				id: "updated",
+				header: ar ? "آخر تحديث" : "Updated",
+				type: "date",
+				width: 124,
+				accessor: (r) => r.updated,
+			},
+			{
+				id: "featured",
+				header: ar ? "مميز" : "Featured",
+				type: "boolean",
+				width: 88,
+				accessor: (r) => r.featured,
+			},
+		],
+		[ar],
+	);
+
+	const bulkColumns = useMemo<RecordColumn<BulkRow>[]>(
+		() => [
+			{
+				id: "name",
+				header: ar ? "المنتج" : "Product",
+				type: "text",
+				width: 220,
+				accessor: (r) => r.name,
+				aggregate: "count",
+			},
+			{
+				id: "price",
+				header: ar ? "السعر" : "Price",
+				type: "currency",
+				currency: "SAR",
+				width: 130,
+				accessor: (r) => r.price,
+				aggregate: "avg",
+			},
+			{
+				id: "stock",
+				header: ar ? "المخزون" : "Stock",
+				type: "number",
+				width: 100,
+				accessor: (r) => r.stock,
+				aggregate: "sum",
+			},
+			{
+				id: "status",
+				header: ar ? "الحالة" : "Status",
+				type: "tag",
+				width: 120,
+				accessor: (r) => r.status,
+				options: [
+					{ value: "Live", label: ar ? "نشط" : "Live", tone: "success" },
+					{ value: "Draft", label: ar ? "مسودة" : "Draft", tone: "default" },
+				],
+			},
+			{
+				id: "updated",
+				header: ar ? "آخر تحديث" : "Updated",
+				type: "date",
+				width: 130,
+				accessor: (r) => r.updated,
+			},
+		],
+		[ar],
+	);
+
+	const renderRowMenu = (target: RowMenuTarget) => {
+		const count = target.rowIds.length;
+		const deleteLabel = ar
+			? count > 1
+				? `حذف ${count} منتجات`
+				: "حذف المنتج"
+			: count > 1
+				? `Delete ${count} products`
+				: "Delete product";
+		return (
+			<>
+				<MenuItem onSelect={() => setLastEvent(`open:${target.rowId}`)}>{ar ? "فتح" : "Open"}</MenuItem>
+				<MenuItem onSelect={() => setLastEvent(`duplicate:${target.rowId}`)}>{ar ? "تكرار" : "Duplicate"}</MenuItem>
+				<MenuSeparator />
+				<MenuItem
+					data-agent-confirm={deleteLabel}
+					onSelect={() => {
+						const remove = new Set(target.rowIds);
+						setRows((prev) => prev.filter((r) => !remove.has(r.id)));
+						setLastEvent(`delete:${target.rowIds.join(",")}`);
+					}}
+				>
+					{deleteLabel}
+				</MenuItem>
+			</>
+		);
+	};
+
+	return (
+		<div className="gallery component-list" data-testid="record-table-preview">
+			<Card flush title={ar ? "المنتجات" : "Products"} count={String(rows.length)}>
+				<RecordTable
+					aria-label={ar ? "المنتجات" : "Products"}
+					data={rows}
+					getRowId={(r) => r.id}
+					columns={columns}
+					locale={locale}
+					defaultSort={{ columnId: "price", direction: "desc" }}
+					defaultActiveCell={{ rowId: "p-01", columnId: "price" }}
+					onRowOpen={(rowId) => setLastEvent(`row-open:${rowId}`)}
+					rowMenu={renderRowMenu}
+					empty={
+						<EmptyState
+							title={ar ? "لا توجد منتجات" : "No products"}
+							description={ar ? "أضف منتجًا جديدًا للبدء." : "Add a product to get started."}
+						/>
+					}
+				>
+					<RecordTable.Footer>
+						<Button
+							variant="ghost"
+							size="sm"
+							onClick={() => {
+								const nextNum = rows.length + 1;
+								const newId = `p-new-${nextNum}`;
+								setRows((prev) => [
+									...prev,
+									{
+										id: newId,
+										name: ar ? `منتج جديد ${nextNum}` : `New product ${nextNum}`,
+										sku: `NEW-${String(nextNum).padStart(4, "0")}`,
+										price: 150,
+										stock: 10,
+										status: "Draft",
+										category: ar ? "عطور" : "Perfume",
+										owner: ar ? "نورة العتيبي" : "Noura Al-Otaibi",
+										url: `store.tensquads.sa/item-${nextNum}`,
+										updated: "2026-12-07",
+										featured: false,
+									},
+								]);
+								setLastEvent(`add:${newId}`);
+							}}
+						>
+							{ar ? "+ إضافة منتج" : "+ Add product"}
+						</Button>
+					</RecordTable.Footer>
+				</RecordTable>
+			</Card>
+
+			{lastEvent && (
+				<p data-testid="record-table-last-event" role="status">
+					{lastEvent}
+				</p>
+			)}
+
+			<Card
+				flush
+				title={ar ? "جدول افتراضي (١٠٠٠ صف)" : "Virtualized grid (1,000 rows)"}
+				count={ar ? "١٠٠٠" : "1,000"}
+			>
+				<RecordTable
+					aria-label={ar ? "الكتالوج الكامل" : "Full catalog"}
+					data={thousandRows}
+					getRowId={(r) => r.id}
+					columns={bulkColumns}
+					locale={locale}
+					maxHeight={320}
+				/>
+			</Card>
+
+			<Card flush title={ar ? "جدول فارغ" : "Empty table"}>
+				<RecordTable
+					aria-label={ar ? "جدول فارغ" : "Empty table"}
+					data={[]}
+					getRowId={(r: ProductRow) => r.id}
+					columns={columns.slice(0, 4)}
+					locale={locale}
+					empty={
+						<EmptyState
+							title={ar ? "لا توجد منتجات مطابقة" : "No matching products"}
+							description={ar ? "جرّب إضافة أول منتج إلى الكتالوج." : "Add your first product to the catalog."}
+						/>
+					}
+				/>
+			</Card>
+
+			{stream && (
+				<section className="component-list" aria-label={ar ? "عينة OpenUI" : "OpenUI fixture"}>
+					<TensquadsRenderer stream={stream} locale={locale} />
+				</section>
+			)}
+		</div>
+	);
+}

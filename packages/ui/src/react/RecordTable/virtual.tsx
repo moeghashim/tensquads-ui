@@ -1,0 +1,85 @@
+// Adapted from Signalt's record table (github.com/Codehagen/Table, MIT).
+
+import { createVirtualizer, type VirtualItem, type Virtualizer } from "@ui-sdk/core";
+import { type ReactNode, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+
+const FIRST_ROWS = 40;
+export const ROW_HEIGHT = 36;
+
+function firstRows(count: number): VirtualItem[] {
+	return Array.from({ length: Math.min(count, FIRST_ROWS) }, (_, index) => ({
+		index,
+		key: String(index),
+		start: index * ROW_HEIGHT,
+		size: ROW_HEIGHT,
+	}));
+}
+
+export function useRowVirtualizer({ count, keepIndex }: { count: number; keepIndex: number | null }) {
+	const [inst] = useState(() => {
+		let latest = { count, keep: keepIndex };
+		const virtual = createVirtualizer({
+			count: () => latest.count,
+			estimate: () => ROW_HEIGHT,
+			overscan: 6,
+			scrollMargin: ROW_HEIGHT,
+			keep: () => (latest.keep === null ? [] : [latest.keep]),
+		});
+		return {
+			virtual,
+			update: (next: { count: number; keep: number | null }) => {
+				const changed = next.count !== latest.count || next.keep !== latest.keep;
+				latest = next;
+				if (changed) virtual.refresh();
+			},
+		};
+	});
+
+	useEffect(() => {
+		inst.update({ count, keep: keepIndex });
+	}, [inst, count, keepIndex]);
+
+	return {
+		virtual: inst.virtual,
+		connect: (el: HTMLElement | null) => (el ? inst.virtual.connect(el) : undefined),
+	};
+}
+
+export function VirtualRows({
+	virtual,
+	count,
+	span,
+	renderRow,
+}: {
+	virtual: Virtualizer;
+	count: number;
+	span: number;
+	renderRow: (index: number) => ReactNode;
+}) {
+	const measured = useSyncExternalStore(virtual.subscribe, virtual.items, () => null);
+	const fallback = useMemo(() => firstRows(count), [count]);
+	const unmeasured = !measured || (measured.length === 0 && count > 0);
+	const items = unmeasured ? fallback : measured;
+	const first = items[0];
+	const last = items.at(-1);
+	const top = first ? first.start : 0;
+	const bottom = unmeasured ? 0 : last ? Math.max(0, virtual.size() - (last.start + last.size)) : 0;
+
+	return (
+		<>
+			{top > 0 && (
+				// biome-ignore lint/a11y/noAriaHiddenOnFocusable: Non-focusable virtualization spacer row.
+				<tr aria-hidden="true" className="ts-rt-spacer">
+					<td colSpan={span} style={{ blockSize: top }} aria-hidden="true" />
+				</tr>
+			)}
+			{items.map((item) => renderRow(item.index))}
+			{bottom > 0 && (
+				// biome-ignore lint/a11y/noAriaHiddenOnFocusable: Non-focusable virtualization spacer row.
+				<tr aria-hidden="true" className="ts-rt-spacer">
+					<td colSpan={span} style={{ blockSize: bottom }} aria-hidden="true" />
+				</tr>
+			)}
+		</>
+	);
+}

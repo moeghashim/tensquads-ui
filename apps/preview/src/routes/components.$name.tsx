@@ -146,6 +146,7 @@ import {
 	StatusIconPreview,
 } from "../components/numbers-and-inputs-preview";
 import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } from "../components/overlay-previews";
+import { RecordTablePreview } from "../components/record-table-preview";
 import { RunWaterfallPreview } from "../components/run-waterfall-preview";
 import { AlertBannerPreview, KbdPreview, MeterPreview, SkeletonPreview } from "../components/status-feedback-previews";
 import {
@@ -1182,6 +1183,9 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "CommandPalette") return <CommandPalettePreview locale={locale} />;
 	if (name === "DataTable" || name === "EmptyState") {
 		return <CompaniesPreview key={name} locale={locale} stream={stream ?? null} empty={name === "EmptyState"} />;
+	}
+	if (name === "RecordTable") {
+		return <RecordTablePreview key={locale} locale={locale} stream={stream ?? null} />;
 	}
 	if (name === "ApprovalCard") return <ApprovalCardPreview locale={locale} stream={stream ?? null} />;
 	if (name === "BulkGeneration") return <BulkGenerationPreview locale={locale} stream={stream ?? null} />;

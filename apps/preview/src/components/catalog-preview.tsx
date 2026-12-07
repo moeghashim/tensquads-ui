@@ -46,6 +46,7 @@ import {
 	PasswordInputControl,
 	PasswordInputToggle,
 	Progress,
+	RecordTable,
 	RunWaterfall,
 	Sidebar,
 	SidebarItem,
@@ -368,6 +369,36 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 						{
 							id: "support-triage",
 							cells: { company: locale === "ar" ? "فرز الدعم" : "Support triage", plan: copy.starter },
+						},
+					]}
+				/>
+			);
+		case "RecordTable":
+			return (
+				<RecordTable
+					aria-label={locale === "ar" ? "المنتجات" : "Products"}
+					locale={locale}
+					selectable={false}
+					data={[
+						{ id: "p1", name: locale === "ar" ? "عود كمبودي" : "Cambodian Oud", price: 890, status: "Live" },
+						{ id: "p2", name: locale === "ar" ? "ورد طائفي" : "Taif Rose", price: 640, status: "Live" },
+					]}
+					getRowId={(r) => r.id}
+					columns={[
+						{
+							id: "name",
+							header: locale === "ar" ? "المنتج" : "Product",
+							type: "text",
+							width: 130,
+							accessor: (r) => r.name,
+						},
+						{
+							id: "price",
+							header: locale === "ar" ? "السعر" : "Price",
+							type: "currency",
+							currency: "SAR",
+							width: 100,
+							accessor: (r) => r.price,
 						},
 					]}
 				/>

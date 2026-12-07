@@ -1,0 +1,76 @@
+// Adapted from Signalt's record table (github.com/Codehagen/Table, MIT).
+
+import type { ReactNode } from "react";
+import type { Locale } from "../../schemas/index.js";
+import type { BadgeTone } from "../Badge/Badge.js";
+
+export type ColumnType = "text" | "number" | "currency" | "url" | "person" | "tag" | "date" | "boolean";
+
+export type Aggregate = "none" | "count" | "empty" | "filled" | "percentFilled" | "sum" | "avg" | "min" | "max";
+
+export type CellValue = string | number | boolean | null | undefined;
+
+export type ColumnOption = {
+	value: string;
+	label?: string;
+	tone?: BadgeTone;
+};
+
+export type ColumnAlign = "start" | "end" | "center";
+
+export type RecordColumn<T> = {
+	id: string;
+	header: string;
+	type: ColumnType;
+	accessor: (row: T) => CellValue;
+	width?: number;
+	aggregate?: Aggregate;
+	currency?: string;
+	options?: ColumnOption[];
+	cell?: (row: T) => ReactNode;
+	format?: (value: number) => string;
+	align?: ColumnAlign;
+};
+
+export type CellRef = {
+	rowId: string;
+	columnId: string;
+};
+
+export type SortState = {
+	columnId: string;
+	direction: "asc" | "desc";
+} | null;
+
+export type RowMenuTarget = {
+	rowId: string;
+	rowIds: string[];
+	columnId: string | null;
+};
+
+export type RecordTableProps<T> = {
+	data: T[];
+	getRowId: (row: T) => string;
+	columns: RecordColumn<T>[];
+	"aria-label"?: string;
+	locale?: Locale;
+	className?: string;
+	children?: ReactNode;
+	sort?: SortState;
+	defaultSort?: SortState;
+	onSortChange?: (sort: SortState) => void;
+	selection?: string[];
+	defaultSelection?: string[];
+	onSelectionChange?: (ids: string[]) => void;
+	activeCell?: CellRef | null;
+	defaultActiveCell?: CellRef | null;
+	onActiveCellChange?: (cell: CellRef | null) => void;
+	aggregates?: Record<string, Aggregate>;
+	defaultAggregates?: Record<string, Aggregate>;
+	onAggregatesChange?: (aggregates: Record<string, Aggregate>) => void;
+	onRowOpen?: (rowId: string) => void;
+	rowMenu?: (target: RowMenuTarget) => ReactNode;
+	empty?: ReactNode;
+	selectable?: boolean;
+	maxHeight?: number | string;
+};

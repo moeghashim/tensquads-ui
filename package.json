@@ -5,7 +5,8 @@
 	"license": "MIT",
 	"type": "module",
 	"files": [
-		"packages/ui/dist/**"
+		"packages/ui/dist/**",
+		"THIRD_PARTY_NOTICES.md"
 	],
 	"engines": {
 		"node": "26.x",

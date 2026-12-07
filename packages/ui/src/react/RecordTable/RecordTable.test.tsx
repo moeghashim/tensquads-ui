@@ -1,0 +1,381 @@
+import { readFileSync } from "node:fs";
+import { createParser } from "@openuidev/lang-core";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { createTensquadsLibrary } from "../../openui/index.js";
+import { TensquadsRenderer } from "../../openui/TensquadsRenderer.js";
+import { EmptyState } from "../EmptyState/EmptyState.js";
+import { MenuItem } from "../Menu/Menu.js";
+import { computeAggregate, sortRows } from "./logic.js";
+import { RecordTable } from "./RecordTable.js";
+import type { RecordColumn } from "./types.js";
+
+Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
+Object.defineProperty(Element.prototype, "getAnimations", { configurable: true, value: () => [] });
+
+const popoverStyle = document.createElement("style");
+beforeAll(() => {
+	popoverStyle.textContent = "[popover] { display: block !important; }";
+	document.head.append(popoverStyle);
+});
+afterAll(() => popoverStyle.remove());
+
+type Product = {
+	id: string;
+	name: string;
+	price: number | null;
+	stock: number;
+	status: string;
+	owner: string;
+	url: string;
+	updated: string;
+	featured: boolean;
+};
+
+const SAMPLE_PRODUCTS: Product[] = [
+	{
+		id: "p1",
+		name: "Oud Reserve",
+		price: 1000,
+		stock: 9,
+		status: "Live",
+		owner: "Noura Ali",
+		url: "store.sa/oud",
+		updated: "2026-12-04",
+		featured: true,
+	},
+	{
+		id: "p2",
+		name: "Rose Attar",
+		price: 95,
+		stock: 100,
+		status: "Draft",
+		owner: "Khalid Omar",
+		url: "store.sa/rose",
+		updated: "2026-11-15",
+		featured: false,
+	},
+	{
+		id: "p3",
+		name: "Amber Bukhoor",
+		price: 250,
+		stock: 20,
+		status: "Out of stock",
+		owner: "Sara Noor",
+		url: "store.sa/amber",
+		updated: "2026-12-10",
+		featured: true,
+	},
+];
+
+const COLUMNS: RecordColumn<Product>[] = [
+	{ id: "name", header: "Product", type: "text", accessor: (r) => r.name, aggregate: "count" },
+	{ id: "price", header: "Price", type: "currency", currency: "SAR", accessor: (r) => r.price, aggregate: "sum" },
+	{ id: "stock", header: "Stock", type: "number", accessor: (r) => r.stock, aggregate: "avg" },
+	{
+		id: "status",
+		header: "Status",
+		type: "tag",
+		accessor: (r) => r.status,
+		options: [
+			{ value: "Live", tone: "success" },
+			{ value: "Draft", tone: "default" },
+			{ value: "Out of stock", tone: "danger" },
+		],
+	},
+	{ id: "owner", header: "Owner", type: "person", accessor: (r) => r.owner },
+	{ id: "url", header: "URL", type: "url", accessor: (r) => r.url },
+	{ id: "updated", header: "Updated", type: "date", accessor: (r) => r.updated },
+	{ id: "featured", header: "Featured", type: "boolean", accessor: (r) => r.featured },
+];
+
+describe("RecordTable logic", () => {
+	it("sorts numbers, dates, and text by value rather than formatted string", () => {
+		const priceCol = COLUMNS[1]!;
+		const byPriceAsc = sortRows(SAMPLE_PRODUCTS, priceCol, "asc", "en");
+		// 95 < 250 < 1000 (lexicographic would put "1000" before "250" and "95").
+		expect(byPriceAsc.map((r) => r.id)).toEqual(["p2", "p3", "p1"]);
+
+		const byPriceDesc = sortRows(SAMPLE_PRODUCTS, priceCol, "desc", "en");
+		expect(byPriceDesc.map((r) => r.id)).toEqual(["p1", "p3", "p2"]);
+
+		const dateCol = COLUMNS[6]!;
+		const byDateAsc = sortRows(SAMPLE_PRODUCTS, dateCol, "asc", "en");
+		// Nov 15 < Dec 4 < Dec 10 (lexicographic formatted strings would put "Dec 10" before "Dec 4").
+		expect(byDateAsc.map((r) => r.id)).toEqual(["p2", "p1", "p3"]);
+
+		const nameCol = COLUMNS[0]!;
+		const byNameAsc = sortRows(SAMPLE_PRODUCTS, nameCol, "asc", "en");
+		expect(byNameAsc.map((r) => r.id)).toEqual(["p3", "p1", "p2"]);
+	});
+
+	it("places empty values last regardless of sort direction", () => {
+		const withNull: Product[] = [...SAMPLE_PRODUCTS, { ...SAMPLE_PRODUCTS[0]!, id: "p4", price: null }];
+		const priceCol = COLUMNS[1]!;
+		expect(sortRows(withNull, priceCol, "asc", "en").at(-1)?.id).toBe("p4");
+		expect(sortRows(withNull, priceCol, "desc", "en").at(-1)?.id).toBe("p4");
+	});
+
+	it("computes all aggregate kinds in English and Arabic", () => {
+		const withNull: Product[] = [...SAMPLE_PRODUCTS, { ...SAMPLE_PRODUCTS[0]!, id: "p4", price: null }];
+		const priceCol = COLUMNS[1]!;
+		const stockCol = COLUMNS[2]!;
+
+		expect(computeAggregate("none", priceCol, withNull, "en")).toBeNull();
+		expect(computeAggregate("count", priceCol, withNull, "en")).toBe("4");
+		expect(computeAggregate("empty", priceCol, withNull, "en")).toBe("1");
+		expect(computeAggregate("filled", priceCol, withNull, "en")).toBe("3");
+		expect(computeAggregate("percentFilled", priceCol, withNull, "en")).toBe("75%");
+		expect(computeAggregate("sum", stockCol, SAMPLE_PRODUCTS, "en")).toBe("129");
+		expect(computeAggregate("avg", stockCol, SAMPLE_PRODUCTS, "en")).toBe("43");
+		expect(computeAggregate("min", stockCol, SAMPLE_PRODUCTS, "en")).toBe("9");
+		expect(computeAggregate("max", stockCol, SAMPLE_PRODUCTS, "en")).toBe("100");
+
+		// Arabic uses Arabic-Indic digits.
+		expect(computeAggregate("count", priceCol, withNull, "ar")).toBe("٤");
+		expect(computeAggregate("sum", stockCol, SAMPLE_PRODUCTS, "ar")).toBe("١٢٩");
+		expect(computeAggregate("sum", priceCol, SAMPLE_PRODUCTS, "ar")).toMatch(/[٠-٩]/);
+	});
+});
+
+describe("RecordTable component", () => {
+	afterEach(cleanup);
+	it("renders semantic grid with ARIA coordinates, typed cells, and footer", () => {
+		const onRowOpen = vi.fn();
+		render(
+			<RecordTable
+				aria-label="Products"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={COLUMNS}
+				onRowOpen={onRowOpen}
+			>
+				<RecordTable.Footer>
+					<button type="button">+ Add product</button>
+				</RecordTable.Footer>
+			</RecordTable>,
+		);
+
+		const grid = screen.getByRole("grid", { name: "Products" });
+		expect(grid).toHaveAttribute("aria-rowcount", "4");
+		expect(grid).toHaveAttribute("aria-colcount", "9");
+
+		const firstCell = grid.querySelector<HTMLElement>('[data-cell="0:0"]')!;
+		expect(firstCell).toHaveAttribute("role", "gridcell");
+		expect(firstCell).toHaveAttribute("aria-colindex", "2");
+		expect(firstCell.closest("tr")).toHaveAttribute("aria-rowindex", "2");
+
+		// Typed cells
+		expect(screen.getByText(/SAR\s*1,000\.00/)).toBeInTheDocument();
+		expect(screen.getByText("store.sa/oud")).toBeInTheDocument();
+		expect(screen.getByText("Noura Ali")).toBeInTheDocument();
+		expect(screen.getByText("Live")).toBeInTheDocument();
+		expect(screen.getByText("Dec 4, 2026")).toBeInTheDocument();
+		expect(screen.getAllByRole("checkbox", { name: /Featured:/ })).toHaveLength(3);
+
+		// Title chip opens row
+		fireEvent.click(screen.getByRole("button", { name: "Oud Reserve" }));
+		expect(onRowOpen).toHaveBeenCalledWith("p1");
+
+		// Enter on first column cell also opens row
+		fireEvent.keyDown(firstCell, { key: "Enter" });
+		expect(onRowOpen).toHaveBeenCalledTimes(2);
+
+		// Footer slot renders
+		expect(screen.getByRole("button", { name: "+ Add product" })).toBeInTheDocument();
+	});
+
+	it("formats numbers, currency, and dates in Arabic with Arabic-Indic digits", () => {
+		render(
+			<RecordTable
+				aria-label="المنتجات"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={COLUMNS}
+				locale="ar"
+			/>,
+		);
+
+		const grid = screen.getByRole("grid", { name: "المنتجات" });
+		expect(grid.textContent).toMatch(/١٬٠٠٠٫٠٠/);
+		expect(grid.textContent).toMatch(/٢٠٢٦/);
+	});
+
+	it("cycles sort ascending, descending, then none and updates aria-sort", () => {
+		render(<RecordTable aria-label="Products" data={SAMPLE_PRODUCTS} getRowId={(r) => r.id} columns={COLUMNS} />);
+
+		const priceTh = screen.getByRole("columnheader", { name: "Price" });
+		const priceBtn = within(priceTh).getByRole("button", { name: "Price" });
+		expect(priceTh).toHaveAttribute("aria-sort", "none");
+
+		fireEvent.click(priceBtn);
+		expect(priceTh).toHaveAttribute("aria-sort", "ascending");
+		let rows = screen.getAllByRole("row").slice(1, 4);
+		expect(rows.map((r) => r.getAttribute("data-row-id"))).toEqual(["p2", "p3", "p1"]);
+
+		fireEvent.click(priceBtn);
+		expect(priceTh).toHaveAttribute("aria-sort", "descending");
+		rows = screen.getAllByRole("row").slice(1, 4);
+		expect(rows.map((r) => r.getAttribute("data-row-id"))).toEqual(["p1", "p3", "p2"]);
+
+		fireEvent.click(priceBtn);
+		expect(priceTh).toHaveAttribute("aria-sort", "none");
+		rows = screen.getAllByRole("row").slice(1, 4);
+		expect(rows.map((r) => r.getAttribute("data-row-id"))).toEqual(["p1", "p2", "p3"]);
+	});
+
+	it("supports row selection, mixed header checkbox, Space toggle, and Shift+click range", () => {
+		const onSelectionChange = vi.fn();
+		render(
+			<RecordTable
+				aria-label="Products"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={COLUMNS}
+				onSelectionChange={onSelectionChange}
+			/>,
+		);
+
+		const selectAll = screen.getByRole("checkbox", { name: "Select all rows" });
+		const row1Check = screen.getByRole("checkbox", { name: "Select Oud Reserve" });
+		const row3Check = screen.getByRole("checkbox", { name: "Select Amber Bukhoor" });
+
+		expect(selectAll).toHaveAttribute("aria-checked", "false");
+
+		// Select row 1
+		fireEvent.click(row1Check);
+		expect(row1Check).toHaveAttribute("aria-checked", "true");
+		expect(selectAll).toHaveAttribute("aria-checked", "mixed");
+
+		// Shift+click row 3 selects range p1..p3
+		fireEvent.pointerDown(row3Check, { shiftKey: true });
+		fireEvent.click(row3Check, { shiftKey: true });
+		expect(selectAll).toHaveAttribute("aria-checked", "true");
+		expect(onSelectionChange).toHaveBeenLastCalledWith(["p1", "p2", "p3"]);
+
+		// Space on cell toggles row 2 off
+		const row2Cell = screen.getByRole("grid").querySelector<HTMLElement>('[data-cell="1:0"]')!;
+		fireEvent.keyDown(row2Cell, { key: " " });
+		expect(selectAll).toHaveAttribute("aria-checked", "mixed");
+		expect(onSelectionChange).toHaveBeenLastCalledWith(["p1", "p3"]);
+	});
+
+	it("navigates cells with arrow keys, Home/End, Ctrl+Home/End, and mirrors arrows in RTL", () => {
+		const { unmount } = render(
+			<RecordTable aria-label="Products" data={SAMPLE_PRODUCTS} getRowId={(r) => r.id} columns={COLUMNS} />,
+		);
+
+		const grid = screen.getByRole("grid");
+		const cell00 = grid.querySelector<HTMLElement>('[data-cell="0:0"]')!;
+		const cell01 = grid.querySelector<HTMLElement>('[data-cell="0:1"]')!;
+		const cell11 = grid.querySelector<HTMLElement>('[data-cell="1:1"]')!;
+		const cell17 = grid.querySelector<HTMLElement>('[data-cell="1:7"]')!;
+		const cell27 = grid.querySelector<HTMLElement>('[data-cell="2:7"]')!;
+
+		// Only one Tab stop in the grid.
+		expect(grid.querySelectorAll('td[role="gridcell"][tabindex="0"]')).toHaveLength(1);
+
+		cell00.focus();
+		fireEvent.keyDown(cell00, { key: "ArrowRight" });
+		expect(cell01).toHaveAttribute("data-active", "");
+
+		fireEvent.keyDown(cell01, { key: "ArrowDown" });
+		expect(cell11).toHaveAttribute("data-active", "");
+
+		fireEvent.keyDown(cell11, { key: "End" });
+		expect(cell17).toHaveAttribute("data-active", "");
+
+		fireEvent.keyDown(cell17, { key: "End", ctrlKey: true });
+		expect(cell27).toHaveAttribute("data-active", "");
+
+		fireEvent.keyDown(cell27, { key: "Home", ctrlKey: true });
+		expect(cell00).toHaveAttribute("data-active", "");
+
+		unmount();
+
+		// RTL arrow key mirroring: ArrowLeft moves to next column (0 -> 1).
+		document.documentElement.dir = "rtl";
+		try {
+			render(
+				<div dir="rtl">
+					<RecordTable
+						aria-label="المنتجات"
+						data={SAMPLE_PRODUCTS}
+						getRowId={(r) => r.id}
+						columns={COLUMNS}
+						locale="ar"
+					/>
+				</div>,
+			);
+			const rtlGrid = screen.getByRole("grid");
+			const rtl00 = rtlGrid.querySelector<HTMLElement>('[data-cell="0:0"]')!;
+			const rtl01 = rtlGrid.querySelector<HTMLElement>('[data-cell="0:1"]')!;
+			rtl00.focus();
+			fireEvent.keyDown(rtl00, { key: "ArrowLeft" });
+			expect(rtl01).toHaveAttribute("data-active", "");
+			fireEvent.keyDown(rtl01, { key: "ArrowRight" });
+			expect(rtl00).toHaveAttribute("data-active", "");
+		} finally {
+			document.documentElement.dir = "ltr";
+		}
+	});
+
+	it("opens rowMenu with Shift+F10 and preserves data-agent-confirm", () => {
+		const onDelete = vi.fn();
+		render(
+			<RecordTable
+				aria-label="Products"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={COLUMNS}
+				defaultSelection={["p1", "p2"]}
+				defaultActiveCell={{ rowId: "p1", columnId: "name" }}
+				rowMenu={({ rowIds }) => (
+					<MenuItem data-agent-confirm={`Delete ${rowIds.length} products`} onSelect={() => onDelete(rowIds)}>
+						Delete {rowIds.length} products
+					</MenuItem>
+				)}
+			/>,
+		);
+
+		const cell00 = screen.getByRole("grid").querySelector<HTMLElement>('[data-cell="0:0"]')!;
+		cell00.focus();
+		fireEvent.keyDown(cell00, { key: "F10", shiftKey: true });
+
+		const deleteItem = screen.getByRole("menuitem", { name: "Delete 2 products" });
+		expect(deleteItem).toHaveAttribute("data-agent-confirm", "Delete 2 products");
+		fireEvent.click(deleteItem);
+		expect(onDelete).toHaveBeenCalledWith(["p1", "p2"]);
+	});
+
+	it("renders empty slot when data is empty", () => {
+		render(
+			<RecordTable
+				aria-label="Empty"
+				data={[]}
+				getRowId={(r: Product) => r.id}
+				columns={COLUMNS}
+				empty={<EmptyState title="No products" description="Add one to begin." />}
+			/>,
+		);
+		expect(screen.getByText("No products")).toBeInTheDocument();
+	});
+
+	it("parses and renders read-only OpenUI fixtures in en and ar without selection or menus", () => {
+		for (const locale of ["en", "ar"] as const) {
+			const fixture = readFileSync(`packages/ui/src/react/RecordTable/RecordTable.fixture.${locale}.txt`, "utf8");
+			const parsed = createParser(createTensquadsLibrary(locale).toJSONSchema()).parse(fixture);
+			expect(parsed.root).toBeTruthy();
+			expect(parsed.meta.errors).toEqual([]);
+
+			const { container, unmount } = render(<TensquadsRenderer stream={fixture} locale={locale} />);
+			const grid = within(container).getByRole("grid");
+			expect(grid).toHaveAttribute("data-selectable", "false");
+			// No selection checkboxes (only boolean display cells are readOnly checkboxes).
+			expect(within(grid).queryByRole("checkbox", { name: /Select all|تحديد كل/ })).toBeNull();
+			// No totals menu triggers in read-only OpenUI mode.
+			expect(within(grid).queryByRole("button", { name: /Calculate|حساب الإجمالي/ })).toBeNull();
+			unmount();
+		}
+	});
+});
