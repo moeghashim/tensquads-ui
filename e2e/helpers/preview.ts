@@ -145,6 +145,12 @@ export async function waitForAnimationsToSettle(page: Page) {
 	await expect(page.locator('.stream-reveal[data-shown="false"]')).toHaveCount(0);
 	await Promise.all(
 		page.frames().map(async (frame) => {
+			if (frame.url().startsWith("http")) {
+				const isReference = await frame.evaluate(() => Boolean(window.frameElement?.closest(".reference-viewer")));
+				if (!isReference) {
+					await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
+				}
+			}
 			await expect(frame.locator("[data-starting-style], [data-ending-style]")).toHaveCount(0);
 			await frame.evaluate(async () => {
 				const isFiniteRunningAnimation = (animation: Animation) => {

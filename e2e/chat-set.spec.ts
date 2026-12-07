@@ -78,13 +78,9 @@ test("BranchSwitcher keyboard and boundaries in en", async ({ page }) => {
 	const nextBtn = interactive.getByRole("button", { name: "Next version" });
 	const prevBtn = interactive.getByRole("button", { name: "Previous version" });
 
-	await expect(async () => {
-		if (await nextBtn.isEnabled()) {
-			await nextBtn.focus();
-			await page.keyboard.press("ArrowRight");
-		}
-		await expect(interactive).toContainText("3 of 3", { timeout: 750 });
-	}).toPass({ timeout: 5_000 });
+	await nextBtn.focus();
+	await page.keyboard.press("ArrowRight");
+	await expect(interactive).toContainText("3 of 3");
 	await expect(nextBtn).toBeDisabled();
 	await expect(prevBtn).toBeFocused();
 

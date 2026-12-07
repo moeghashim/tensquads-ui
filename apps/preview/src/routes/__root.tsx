@@ -1,5 +1,5 @@
-import { createRootRoute, HeadContent, Outlet, Scripts, useRouterState } from "@tanstack/react-router";
-import { type ReactNode, useEffect } from "react";
+import { createRootRoute, HeadContent, Outlet, Scripts, useRouter, useRouterState } from "@tanstack/react-router";
+import { type ReactNode, useEffect, useState } from "react";
 import "../layers.css";
 import "@tensquads/ui/fonts.css";
 import "@tensquads/ui/tokens.css";
@@ -34,14 +34,47 @@ export const Route = createRootRoute({
 });
 
 function RootPage() {
+	const router = useRouter();
 	const frame = useRouterState({
 		select: (state) =>
 			/^\/(?:templates|components)\/[^/]+$/.test(state.location.pathname) &&
 			(state.location.search as Record<string, unknown>).frame === true,
 	});
+	const matchKey = useRouterState({
+		select: (state) => state.matches.map((match) => match.routeId).join("|"),
+	});
+	const [hydratedMatchKey, setHydratedMatchKey] = useState<string | null>(null);
+
 	useEffect(() => {
-		document.documentElement.dataset.hydrated = "true";
-	}, []);
+		let cancelled = false;
+		const preloads = router.state.matches.flatMap((match) => {
+			const component = router.routesById[match.routeId]?.options.component as
+				| { preload?: () => Promise<unknown> }
+				| undefined;
+			return typeof component?.preload === "function" ? [component.preload()] : [];
+		});
+		if (preloads.length === 0) {
+			setHydratedMatchKey(matchKey);
+			return;
+		}
+		void Promise.all(preloads).then(() => {
+			if (!cancelled) {
+				setHydratedMatchKey(matchKey);
+			}
+		});
+		return () => {
+			cancelled = true;
+		};
+	}, [router, matchKey]);
+
+	useEffect(() => {
+		if (hydratedMatchKey === matchKey) {
+			document.documentElement.dataset.hydrated = "true";
+		} else {
+			delete document.documentElement.dataset.hydrated;
+		}
+	}, [hydratedMatchKey, matchKey]);
+
 	return frame ? <Outlet /> : <SiteShell />;
 }
 

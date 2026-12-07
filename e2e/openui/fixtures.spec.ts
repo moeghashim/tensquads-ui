@@ -288,6 +288,8 @@ for (const locale of ["en", "ar"] as const) {
 				await expect(fixtureRegion.locator(`[data-slot="${slot}"]`)).toBeVisible();
 			} else if (component.name === "DataTable") {
 				await expect(fixtureRegion.getByRole("table")).toBeVisible();
+			} else if (component.name === "RecordTable") {
+				await expect(fixtureRegion.getByRole("grid")).toBeVisible();
 			} else if (component.name === "EmptyState") {
 				await expect(fixtureRegion.locator("[data-slot='empty-state']")).toBeVisible();
 			} else if (component.name === "WorkflowCard") {

@@ -1,4 +1,7 @@
-import { cleanup, fireEvent, render } from "@testing-library/react";
+import { act, cleanup, fireEvent, render } from "@testing-library/react";
+import { useState } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BranchSwitcher, BranchSwitcherContent } from "./BranchSwitcher.js";
 
@@ -106,5 +109,52 @@ describe("BranchSwitcher", () => {
 		next.blur();
 		rerender(<BranchSwitcher value={3} total={3} />);
 		expect(previous).not.toHaveFocus();
+	});
+
+	it("moves focus to previous when next was focused before hydration", () => {
+		function ControlledSwitcher() {
+			const [value, setValue] = useState(2);
+			return <BranchSwitcher value={value} total={3} onValueChange={(next) => setValue(next)} />;
+		}
+
+		const container = document.createElement("div");
+		document.body.appendChild(container);
+		container.innerHTML = renderToString(<ControlledSwitcher />);
+		const ssrNext = container.querySelector('button[aria-label="Next version"]') as HTMLButtonElement;
+		ssrNext.focus();
+		expect(document.activeElement).toBe(ssrNext);
+
+		let root: ReturnType<typeof hydrateRoot> | undefined;
+		try {
+			act(() => {
+				root = hydrateRoot(container, <ControlledSwitcher />);
+			});
+			const previous = container.querySelector('button[aria-label="Previous version"]') as HTMLButtonElement;
+			const next = container.querySelector('button[aria-label="Next version"]') as HTMLButtonElement;
+			expect(document.activeElement).toBe(next);
+
+			fireEvent.keyDown(next, { key: "ArrowRight" });
+			expect(next).toBeDisabled();
+			expect(previous).toHaveFocus();
+		} finally {
+			act(() => {
+				root?.unmount();
+			});
+			container.remove();
+		}
+	});
+
+	it("moves focus from document.activeElement when focus tracking did not run", () => {
+		const { container, getByRole } = render(<BranchSwitcher defaultValue={2} total={3} />);
+		const previous = getByRole("button", { name: "Previous version" });
+		const next = getByRole("button", { name: "Next version" });
+
+		container.addEventListener("focus", (event) => event.stopPropagation(), { capture: true, once: true });
+		next.focus();
+		expect(next).toHaveFocus();
+
+		fireEvent.keyDown(next, { key: "ArrowRight" });
+		expect(next).toBeDisabled();
+		expect(previous).toHaveFocus();
 	});
 });

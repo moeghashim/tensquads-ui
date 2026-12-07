@@ -1,0 +1,98 @@
+.template-products {
+	min-inline-size: 0;
+}
+
+.template-products > .ts-page-header {
+	margin-block-end: var(--ts-space-6);
+}
+
+.template-products__card {
+	min-inline-size: 0;
+}
+
+.template-products__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--ts-space-2);
+	min-inline-size: 0;
+}
+
+.template-products__search {
+	inline-size: 13rem;
+	max-inline-size: 100%;
+	min-inline-size: 0;
+}
+
+.template-products__stock-low {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--ts-space-1-5);
+	color: var(--ts-warning-text);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+[data-theme="dark"] .template-products__stock-low {
+	color: var(--ts-orange-300);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .template-products__stock-low {
+		color: var(--ts-orange-300);
+	}
+}
+
+.template-products__stock-pill {
+	display: inline-flex;
+	align-items: center;
+	padding-block: 1px;
+	padding-inline: var(--ts-space-1-5);
+	border-radius: var(--ts-radius-full);
+	background: var(--ts-warning-surface);
+	color: var(--ts-warning-surface-text);
+	font-size: var(--ts-text-xs-font-size);
+	font-weight: 500;
+	line-height: 1.25;
+}
+
+[data-theme="dark"] .template-products__stock-pill {
+	color: var(--ts-orange-200);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .template-products__stock-pill {
+		color: var(--ts-orange-200);
+	}
+}
+
+.template-products__ask-btn {
+	gap: var(--ts-space-1-5);
+}
+
+.template-products__ask-mate {
+	display: inline-flex;
+	align-items: center;
+	inline-size: 18px;
+	block-size: 18px;
+	border-radius: var(--ts-radius-full);
+	overflow: hidden;
+	flex: none;
+}
+
+.template-products__delete-btn {
+	margin-inline-start: auto;
+}
+
+@media (max-width: 47.5rem) {
+	.template-products__toolbar {
+		inline-size: 100%;
+		justify-content: flex-start;
+	}
+
+	.template-products__search {
+		flex: 1 0 100%;
+		inline-size: 100%;
+	}
+}

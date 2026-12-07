@@ -576,6 +576,27 @@ export type { RadioGroupProps, RadioIndicatorProps, RadioProps } from "./Radio/R
 export { createRadioGroupController, Radio, RadioGroup, RadioIndicator } from "./Radio/Radio.js";
 export type { RatingItemProps, RatingProps } from "./Rating/Rating.js";
 export { createRatingController, Rating, RatingItem } from "./Rating/Rating.js";
+export type {
+	AgentCellState,
+	Aggregate,
+	CellRef,
+	CellSaveStatus,
+	CellValue,
+	ColumnAlign,
+	ColumnFilter,
+	ColumnOption,
+	ColumnType,
+	FilterOperator,
+	InputKind,
+	RecordColumn,
+	RecordTableColumnsButtonProps,
+	RecordTableFilterBarProps,
+	RecordTableProps,
+	RowMenuTarget,
+	SelectionBarTarget,
+	SortState,
+} from "./RecordTable/RecordTable.js";
+export { RecordTable, type RecordTableComponent } from "./RecordTable/RecordTable.js";
 export type { RollingNumberProps } from "./RollingNumber/RollingNumber.js";
 export { RollingNumber } from "./RollingNumber/RollingNumber.js";
 export type {

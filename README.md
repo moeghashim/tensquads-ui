@@ -82,6 +82,7 @@ The library ships these components today. Each row links to its reference and it
 | [Progress](packages/ui/src/react/Progress/Progress.md) | A determinate or indeterminate progress bar for an ongoing task. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Progress) |
 | [Radio](packages/ui/src/react/Radio/Radio.md) | An accessible single-choice radio group. Inside a Form it submits the selected option by name. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Radio) |
 | [Rating](packages/ui/src/react/Rating/Rating.md) | An accessible star rating control with neutral stars for collecting or displaying a score. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Rating) |
+| [RecordTable](packages/ui/src/react/RecordTable/RecordTable.md) | A read-only record grid with typed columns, sorting, and totals. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RecordTable) |
 | [RollingNumber](packages/ui/src/react/RollingNumber/RollingNumber.md) | A tabular number that rolls changed digits vertically when its value updates, formatted for the locale. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RollingNumber) |
 | [RunWaterfall](packages/ui/src/react/RunWaterfall/RunWaterfall.md) | A time-axis waterfall showing a background job's lanes, nested steps, live playhead, and step details. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RunWaterfall) |
 | [SegmentedControl](packages/ui/src/react/SegmentedControl/SegmentedControl.md) | An accessible exclusive selection control for two or more modes. Inside a Form it submits its selected value by name. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/SegmentedControl) |
@@ -133,7 +134,7 @@ All pages use the shared site header with navigation, Search, language and Light
 
 The site header and footer span the viewport, with 24 px inline gutters at 1024 px and above and 16 px below. The header stays 64 px tall at every width. Below 1024 px, open Menu in the header for site navigation, plus area navigation on docs pages. Escape closes the drawer and returns focus to Menu.
 
-Browse `/templates` for copyable page examples. All templates shows a featured Team board and six layout miniatures in a grid that fills the available main column. The index has no right rail; its sidebar groups filter the cards. Selecting Workspace, Data or Conversation sets the `group` URL parameter; All templates clears it. See the [template index](llms.txt#templates) for the available layouts.
+Browse `/templates` for copyable page examples. All templates shows a featured Team board and a grid of layout miniatures that fills the available main column. The index has no right rail; its sidebar groups filter the cards. Selecting Workspace, Data or Conversation sets the `group` URL parameter; All templates clears it. See the [template index](llms.txt#templates) for the available layouts.
 
 Each `/templates/<name>` page has grouped template navigation and Preview, Code and Components used tabs. At 1280 px and above, a right rail holds On this page and Ask your agent. Below 1280 px, On this page becomes a disclosure under the title. Text blocks stay narrow while the stage, code and tables span the main column.
 
@@ -360,3 +361,4 @@ tensquads-ui builds on these projects:
 - Agent-UI, the tensquads design system (`moeghashim/tensquads-design-system`): tokens, component specs, icons and the squadmates. `design/` is synced from it.
 - [OpenUI](https://github.com/thesysdev/openui) (`@openuidev/react-lang`): the language agents use to stream components.
 - [UI Stacks](https://github.com/nazmijavier/uistacks) (MIT): ideas for our motion recipes and for many of the components we add (PLAN.md D36, D38). We rebuild each idea to our own rules and copy no code. Components that take a UI Stacks idea say so in their docs.
+- [Signalt's table](https://github.com/Codehagen/Table) (MIT): source adapted for `RecordTable` (PLAN.md D54). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

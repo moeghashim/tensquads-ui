@@ -83,6 +83,7 @@ for (const name of registryOrder) {
 				"Popover",
 				"Radio",
 				"Rating",
+				"RecordTable",
 				"RollingNumber",
 				"RunWaterfall",
 				"Select",

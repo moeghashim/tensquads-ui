@@ -28,6 +28,8 @@ The `agent-ops/` folder contains static HTML design comps for the six D42 agent 
 
 The `dashboard-colour/` folder contains English light, English dark and Arabic light comps (`dashboard-colour.mjs`, reusing `site/parts.mjs`) comparing two accessible chart colour directions side by side for the store owner dashboard top section (Option A single purple accent vs Option B ordered categorical palette for Work by squad), alongside equal-height stat tiles, unclipped 14-day revenue bars with legend and hover tooltips, and D36 reveal motion.
 
+The `record-table/` folder contains static HTML comps for `RecordTable` (Option A Sheet and Option B List) across default, editing, selection, column menu, agent column, columns and empty states, in English and Arabic, dark default, 390 px phone views and a spec sheet. Run `node apps/preview/.impeccable/mocks/record-table/record-table.mjs` from the repository root to rebuild them from the generated token CSS, bundled IBM Plex Sans fonts and library styles. See [PLAN.md D54](../../../../PLAN.md#13-decisions-log) for the approved direction.
+
 | Folder | What | Task |
 |---|---|---|
 | `design-system/` | Design system home, catalog, foundations, agent docs (D32) | v0.3-design-system 001–003 |
@@ -56,5 +58,6 @@ The `dashboard-colour/` folder contains English light, English dark and Arabic l
 | `surfaces/` | Surface hierarchy options (Current vs Option A white cards on grey ground, Option B raised cards on panel, Option C sunk cards on white panel) across Store dashboard, Owner chat (LTR, RTL, 390 px) and Owner control panel, plus token contrast spec sheet. Approved direction: Option A ([PLAN.md D51](../../../../PLAN.md#13-decisions-log)). | v0.10-surfaces 001 |
 | `petra/` | Petra mascot redesign concepts across states, avatars and squad lineups. Approved concept: P2, the striped sandstone pebble ([PLAN.md D53](../../../../PLAN.md#13-decisions-log)). | v0.11-type 002 |
 | `type/` | Typeface and scale options for dashboard and app screens (T1 IBM Plex Sans, T2 Readex Pro, T3 Geist with K1 Compact scale). Approved option: T1 + K1, IBM Plex Sans with the Compact scale ([PLAN.md D52](../../../../PLAN.md#13-decisions-log)). | v0.11-type 002 |
+| `record-table/` | RecordTable comps (Option A Sheet and Option B List) across default, editing, selection, column menu, agent column, columns and empty states, en and ar, a dark default, 390 px phone views and a spec sheet. Approved direction: Option A ([PLAN.md D54](../../../../PLAN.md#13-decisions-log)). | v0.12-record-table 001 |
 
 The comp wins on layout and copy. Component specs under `design/agent-ui/` win on component visuals.
