@@ -330,7 +330,7 @@ export function FilterChipsBar<T>({
 						<button
 							type="button"
 							className="ts-rt-filter-chip__edit"
-							title={val ? chipLabel : undefined}
+							title={chipLabel}
 							onClick={(e) => onEdit(f, e.currentTarget)}
 						>
 							<strong className="ts-rt-filter-chip__col">{col.header}</strong>

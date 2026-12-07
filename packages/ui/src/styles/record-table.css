@@ -88,10 +88,7 @@
 	}
 
 	.ts-rt-filter-chip__col,
-	.ts-rt-filter-chip__op {
-		flex: none;
-	}
-
+	.ts-rt-filter-chip__op,
 	.ts-rt-filter-chip__val {
 		min-inline-size: 0;
 		overflow: hidden;
