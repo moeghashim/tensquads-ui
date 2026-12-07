@@ -1638,6 +1638,7 @@ describe("RecordTable filters, column menu, hiding, and reordering", () => {
 			/>,
 		);
 
+		expect(onColumnFilter).toHaveBeenCalledTimes(1);
 		expect(onColumnFilter).toHaveBeenCalledWith("status");
 		// Chip stays in the filter bar
 		const bar = screen.getByRole("region", { name: "Active filters" });
@@ -1649,7 +1650,16 @@ describe("RecordTable filters, column menu, hiding, and reordering", () => {
 	});
 
 	it("opens column menu with Sort, Filter, Hide (disabled on first column), and Totals submenu", async () => {
-		render(<RecordTable aria-label="Products" data={SAMPLE_PRODUCTS} getRowId={(r) => r.id} columns={COLUMNS} />);
+		const onAggregatesChange = vi.fn();
+		render(
+			<RecordTable
+				aria-label="Products"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={COLUMNS}
+				onAggregatesChange={onAggregatesChange}
+			/>,
+		);
 
 		// First column cannot be hidden
 		const productTh = screen.getByRole("columnheader", { name: "Product" });
@@ -1662,13 +1672,15 @@ describe("RecordTable filters, column menu, hiding, and reordering", () => {
 			expect(productBtn).toHaveFocus();
 		});
 
-		// Stock column can hide and change totals via submenu
+		// Stock column can hide and change totals via submenu (single update, not double)
 		const stockTh = screen.getByRole("columnheader", { name: "Stock" });
 		fireEvent.click(within(stockTh).getByRole("button", { name: "Stock" }));
 		const totalsTrigger = screen.getByRole("menuitem", { name: "Totals" });
 		fireEvent.click(totalsTrigger);
 		const sumItem = screen.getByRole("menuitemradio", { name: "Sum" });
 		fireEvent.click(sumItem);
+		expect(onAggregatesChange).toHaveBeenCalledTimes(1);
+		expect(onAggregatesChange).toHaveBeenCalledWith({ stock: "sum" });
 		// Stock sum: 9 + 100 + 20 = 129
 		expect(screen.getByRole("grid").querySelector("tfoot")).toHaveTextContent("129");
 
@@ -1861,5 +1873,40 @@ describe("RecordTable filters, column menu, hiding, and reordering", () => {
 		);
 		expect(screen.getByRole("grid").querySelectorAll("tbody tr[data-row-id]")).toHaveLength(1);
 		expect(screen.queryByRole("columnheader", { name: "Stock" })).toBeNull();
+	});
+
+	it("rejects empty values for text value operators in FilterEditor", () => {
+		const onFiltersChange = vi.fn();
+		render(
+			<div>
+				<RecordTable.FilterBar columns={COLUMNS} onFiltersChange={onFiltersChange} />
+				<RecordTable
+					aria-label="Products"
+					data={SAMPLE_PRODUCTS}
+					getRowId={(r) => r.id}
+					columns={COLUMNS}
+					onFiltersChange={onFiltersChange}
+				/>
+			</div>,
+		);
+
+		fireEvent.click(screen.getByRole("button", { name: "Filter" }));
+		const input = screen.getByLabelText("Value for Product");
+		// Submitting empty value shows Field error and does not add a chip
+		fireEvent.click(screen.getByRole("button", { name: "Apply filter" }));
+		expect(onFiltersChange).not.toHaveBeenCalled();
+		expect(screen.getByText("Enter a value")).toBeInTheDocument();
+		expect(input).toHaveAttribute("aria-invalid", "true");
+
+		// Whitespace-only is also rejected
+		fireEvent.change(input, { target: { value: "   " } });
+		fireEvent.click(screen.getByRole("button", { name: "Apply filter" }));
+		expect(onFiltersChange).not.toHaveBeenCalled();
+		expect(screen.getByText("Enter a value")).toBeInTheDocument();
+
+		// Valid non-empty value applies
+		fireEvent.change(input, { target: { value: "Oud" } });
+		fireEvent.click(screen.getByRole("button", { name: "Apply filter" }));
+		expect(onFiltersChange).toHaveBeenCalledTimes(1);
 	});
 });

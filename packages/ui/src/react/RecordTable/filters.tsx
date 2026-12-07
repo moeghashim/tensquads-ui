@@ -92,11 +92,7 @@ export function FilterEditor<T>({
 	const dateOp = col.type === "date" && (op === "is" || op === "before" || op === "after");
 	const hasOptions = Boolean(col.options && (col.type === "tag" || col.type === "person"));
 
-	const invalid =
-		needsValue &&
-		((numericOp && (value.trim() === "" || Number.isNaN(parseFilterNumber(value)))) ||
-			(dateOp && value.trim() === "") ||
-			(hasOptions && value.trim() === ""));
+	const invalid = needsValue && (value.trim() === "" || (numericOp && Number.isNaN(parseFilterNumber(value))));
 	const showError = checked && invalid;
 
 	const handleColumnChange = (nextId: string | null) => {
@@ -118,9 +114,13 @@ export function FilterEditor<T>({
 			? ar
 				? "اختر تاريخًا"
 				: "Choose a date"
-			: ar
-				? "اختر قيمة"
-				: "Choose a value";
+			: hasOptions
+				? ar
+					? "اختر قيمة"
+					: "Choose a value"
+				: ar
+					? "أدخل قيمة"
+					: "Enter a value";
 
 	const selectedOpt = hasOptions ? col.options?.find((o) => o.value === value) : undefined;
 

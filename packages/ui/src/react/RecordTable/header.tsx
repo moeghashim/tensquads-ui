@@ -135,11 +135,6 @@ export function HeaderCell<T>({
 							onAction(value);
 						}
 					}}
-					onValueChange={(value, details) => {
-						if (details.group === "totals") {
-							onAggregateChange(value as Aggregate);
-						}
-					}}
 				>
 					<MenuTrigger
 						render={(triggerProps) => (

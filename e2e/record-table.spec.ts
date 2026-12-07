@@ -345,6 +345,9 @@ test.describe("RecordTable", () => {
 			.locator("thead th[data-th]")
 			.evaluateAll((els) => els.map((e) => e.getAttribute("data-th")));
 		expect(headersAfterUp.slice(0, 4)).toEqual(["product", "price", "status", "stock"]);
+		await expect(page.locator('[data-ui-sdk-announcer="assertive"]')).toHaveText(
+			/Status moved to position 3 of \d+\./,
+		);
 
 		await page.keyboard.press("Alt+ArrowDown");
 		const headersAfterDown = await grid
@@ -352,5 +355,42 @@ test.describe("RecordTable", () => {
 			.evaluateAll((els) => els.map((e) => e.getAttribute("data-th")));
 		expect(headersAfterDown.slice(0, 4)).toEqual(["product", "price", "stock", "status"]);
 		await page.keyboard.press("Escape");
+	});
+
+	test("RTL pointer drag on a movable column header mirrors toward the inline end", async ({ page }) => {
+		await page.goto("/components/RecordTable?locale=ar&dir=rtl&theme=light");
+		await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+
+		const card = page.getByTestId("record-table-products-card");
+		const grid = card.getByRole("grid", { name: "المنتجات", exact: true });
+		await expect(grid).toBeVisible();
+
+		const initialHeaders = await grid
+			.locator("thead th[data-th]")
+			.evaluateAll((els) => els.map((e) => e.getAttribute("data-th")));
+		expect(initialHeaders.slice(0, 4)).toEqual(["product", "price", "stock", "status"]);
+
+		const priceBtn = grid.locator('thead th[data-th="price"] button');
+		const statusTh = grid.locator('thead th[data-th="status"]');
+		const priceBox = await priceBtn.boundingBox();
+		const statusBox = await statusTh.boundingBox();
+		expect(priceBox).not.toBeNull();
+		expect(statusBox).not.toBeNull();
+		// In RTL, inline end is to the left: Status sits to the left of Price.
+		expect(statusBox!.x).toBeLessThan(priceBox!.x);
+
+		const startX = priceBox!.x + priceBox!.width / 2;
+		const startY = priceBox!.y + priceBox!.height / 2;
+		const targetX = statusBox!.x + statusBox!.width * 0.25;
+
+		await page.mouse.move(startX, startY);
+		await page.mouse.down();
+		await page.mouse.move(targetX, startY, { steps: 12 });
+		await page.mouse.up();
+
+		const reorderedHeaders = await grid
+			.locator("thead th[data-th]")
+			.evaluateAll((els) => els.map((e) => e.getAttribute("data-th")));
+		expect(reorderedHeaders.slice(0, 4)).toEqual(["product", "stock", "status", "price"]);
 	});
 });

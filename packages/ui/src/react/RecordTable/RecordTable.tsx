@@ -248,17 +248,26 @@ function RecordTableRoot<T>({
 
 	const rows = useMemo(() => {
 		const liveFilters = filters.filter((f) => valuelessOperators.has(f.operator) || f.value.trim() !== "");
-		const filtered = liveFilters.length
+		const colById = new Map(allColumns.map((c) => [c.id, c]));
+		const hostFiltered = new Map<string, boolean>();
+		const localFilters = liveFilters.filter((f) => {
+			let handled = hostFiltered.get(f.columnId);
+			if (handled === undefined) {
+				handled = Boolean(onColumnFilter?.(f.columnId));
+				hostFiltered.set(f.columnId, handled);
+			}
+			return !handled;
+		});
+		const filtered = localFilters.length
 			? data.filter((row) =>
-					liveFilters.every((f) => {
-						if (onColumnFilter?.(f.columnId)) return true;
-						const col = allColumns.find((c) => c.id === f.columnId);
+					localFilters.every((f) => {
+						const col = colById.get(f.columnId);
 						return col ? matchesFilter(row, col, f) : true;
 					}),
 				)
 			: data;
 		if (!sort) return filtered;
-		const col = allColumns.find((c) => c.id === sort.columnId);
+		const col = colById.get(sort.columnId);
 		if (!col) return filtered;
 		return sortRows(filtered, col, sort.direction, locale);
 	}, [data, allColumns, filters, onColumnFilter, sort, locale]);
@@ -746,9 +755,11 @@ function RecordTableRoot<T>({
 					{rows.length === 0 ? (
 						<tr className="ts-rt-empty-row">
 							<td colSpan={colCount} className="ts-rt-empty-cell">
-								{empty ?? (
-									<p className="ts-rt-empty-fallback">{locale === "ar" ? "لا توجد سجلات" : "No records"}</p>
-								)}
+								<div className="ts-rt-empty-inner">
+									{empty ?? (
+										<p className="ts-rt-empty-fallback">{locale === "ar" ? "لا توجد سجلات" : "No records"}</p>
+									)}
+								</div>
 							</td>
 						</tr>
 					) : (
