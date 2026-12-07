@@ -322,12 +322,20 @@ export function FilterChipsBar<T>({
 				const col = columns.find((c) => c.id === f.columnId);
 				if (!col) return null;
 				const val = formatFilterValue(col, f, locale);
+				const chipLabel = val
+					? `${col.header} ${labels[f.operator]} ${val}`
+					: `${col.header} ${labels[f.operator]}`;
 				return (
 					<span key={f.id} className="ts-rt-filter-chip" data-slot="record-table-filter-chip">
-						<button type="button" className="ts-rt-filter-chip__edit" onClick={(e) => onEdit(f, e.currentTarget)}>
-							<strong>{col.header}</strong>
-							<span>{labels[f.operator]}</span>
-							{val && <strong>{val}</strong>}
+						<button
+							type="button"
+							className="ts-rt-filter-chip__edit"
+							title={val ? chipLabel : undefined}
+							onClick={(e) => onEdit(f, e.currentTarget)}
+						>
+							<strong className="ts-rt-filter-chip__col">{col.header}</strong>
+							<span className="ts-rt-filter-chip__op">{labels[f.operator]}</span>
+							{val && <strong className="ts-rt-filter-chip__val">{val}</strong>}
 						</button>
 						<button
 							type="button"

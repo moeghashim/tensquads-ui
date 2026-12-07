@@ -393,4 +393,29 @@ test.describe("RecordTable", () => {
 			.evaluateAll((els) => els.map((e) => e.getAttribute("data-th")));
 		expect(reorderedHeaders.slice(0, 4)).toEqual(["product", "stock", "status", "price"]);
 	});
+
+	test("long filter chip stays inside the filter bar at mobile width with remove button visible", async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		const card = page.getByTestId("record-table-products-card");
+		await expect(card.getByRole("grid", { name: "Products", exact: true })).toBeVisible();
+
+		const longValue = "royal-cambodian-oud-reserve-limited-edition-collection-2026-sa";
+		await card.getByRole("button", { name: /^Filter/ }).click();
+		await page.getByLabel("Value for Product").fill(longValue);
+		await page.getByRole("button", { name: "Apply filter" }).click();
+
+		const filterBar = card.locator('[data-slot="record-table-filter-bar"]');
+		const chips = card.locator('[data-slot="record-table-filter-chip"]');
+		await expect(chips).toHaveCount(1);
+		await expect(filterBar).toBeVisible();
+
+		const overflow = await filterBar.evaluate((el) => el.scrollWidth - el.clientWidth);
+		expect(overflow).toBeLessThanOrEqual(0);
+
+		const removeBtn = chips.first().getByRole("button", { name: "Remove filter Product" });
+		await expect(removeBtn).toBeInViewport({ ratio: 1 });
+		await removeBtn.click();
+		await expect(chips).toHaveCount(0);
+	});
 });

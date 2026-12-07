@@ -47,6 +47,7 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--ts-space-2);
+		min-inline-size: 0;
 		padding: var(--ts-space-2-5) var(--ts-space-5);
 		border-block-start: 1px solid var(--ts-border-subtle);
 		border-block-end: 1px solid var(--ts-border-subtle);
@@ -54,9 +55,12 @@
 	}
 
 	.ts-rt-filter-chip {
+		box-sizing: border-box;
 		display: inline-flex;
 		align-items: center;
 		gap: var(--ts-space-0-5);
+		max-inline-size: 100%;
+		min-inline-size: 0;
 		block-size: var(--ts-control-xs);
 		padding-inline-start: var(--ts-space-2-5);
 		padding-inline-end: var(--ts-space-1);
@@ -73,12 +77,26 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--ts-space-1);
+		flex: 0 1 auto;
+		min-inline-size: 0;
 		padding: 0;
 		border: 0;
 		background: transparent;
 		color: inherit;
 		font: inherit;
 		cursor: pointer;
+	}
+
+	.ts-rt-filter-chip__col,
+	.ts-rt-filter-chip__op {
+		flex: none;
+	}
+
+	.ts-rt-filter-chip__val {
+		min-inline-size: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
 	.ts-rt-filter-chip__edit strong {
@@ -95,6 +113,7 @@
 	.ts-rt-filter-chip__remove {
 		display: inline-grid;
 		place-items: center;
+		flex: none;
 		inline-size: 1.25rem;
 		block-size: 1.25rem;
 		padding: 0;
