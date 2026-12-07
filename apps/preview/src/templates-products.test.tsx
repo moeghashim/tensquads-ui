@@ -102,7 +102,7 @@ test.each(["Add product", "Duplicate"])("%s never reuses a deleted product ID wi
 	render(<Products initialProducts={[product, { ...product, id: "p-01", descState: "done" }]} />);
 	const grid = screen.getByRole("grid", { name: "Products" });
 	const cell = (id: string) => grid.querySelector<HTMLElement>(`tr[data-row-id="${id}"] td[data-col="product"]`)!;
-	fireEvent.click(screen.getByRole("button", { name: "Run", exact: true }));
+	fireEvent.click(screen.getByRole("button", { name: "Run Arabic description", exact: true }));
 	fireEvent.contextMenu(cell("p-40"));
 	fireEvent.click(screen.getByRole("menuitem", { name: "Delete product", exact: true }));
 	if (action === "Duplicate") {
