@@ -1,0 +1,625 @@
+{
+  "config": {
+    "argv": [
+      "~/.local/share/mise/installs/node/26.13.1/bin/node",
+      "{run-worktree}/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=gate-test.config.ts",
+      "e2e/design-reference.spec.ts",
+      "e2e/mascot-motion.spec.ts",
+      "e2e/gate-brand-live.spec.ts",
+      "--grep",
+      "site header shows|logo foundations page groups|mascots foundations page loads|mascot hero hops|mascot motion respects|motion controls pause|Pisa moves|mascot glance|brand live visual matrix"
+    ],
+    "configFile": "{run-worktree}/gate-test.config.ts",
+    "rootDir": "{run-worktree}/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "~/.no-mistakes/evidence/01M986H2Z8AZD0EN3Y7W7NVSC5/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "",
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "~/.no-mistakes/evidence/01M986H2Z8AZD0EN3Y7W7NVSC5/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "snapshotDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5197",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "locale": "en-US",
+          "colorScheme": "light",
+          "launchOptions": {
+            "args": [
+              "--disable-lcd-text",
+              "--font-render-hinting=none"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "~/.no-mistakes/evidence/01M986H2Z8AZD0EN3Y7W7NVSC5/targeted-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "design-reference.spec.ts",
+      "file": "design-reference.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "the mascot hero hops every 420 ms and pauses when hidden or motion is reduced",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 576,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T12:18:59.844Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f5f0ed3b5ce69d5740-6d475668ab2c06211fe9",
+          "file": "design-reference.spec.ts",
+          "line": 96,
+          "column": 1
+        },
+        {
+          "title": "site header shows the Signal lockup and document links the app icon favicons",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 462,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T12:18:59.845Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f5f0ed3b5ce69d5740-1e306aad57dbdd498962",
+          "file": "design-reference.spec.ts",
+          "line": 311,
+          "column": 1
+        },
+        {
+          "title": "logo foundations page groups brand v2 assets and every download link returns 200",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3062,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T12:19:00.384Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f5f0ed3b5ce69d5740-2fab9525290241a49a31",
+          "file": "design-reference.spec.ts",
+          "line": 343,
+          "column": 1
+        },
+        {
+          "title": "mascots foundations page loads all 13 v2 WebP portraits with reserved dimensions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2174,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T12:19:00.501Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f5f0ed3b5ce69d5740-ba5d7a754c587355ab9d",
+          "file": "design-reference.spec.ts",
+          "line": 387,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "gate-brand-live.spec.ts",
+      "file": "gate-brand-live.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "brand live visual matrix /",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14634,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T12:19:02.682Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rendered-matrix",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJyb3V0ZSI6ICIvIiwKICAgICJsb2NhbGUiOiAiZW4iLAogICAgInRoZW1lIjogImxpZ2h0IiwKICAgICJoZWFkZXIiOiAiL2Fzc2V0cy93b3JkbWFyay1CRXpMdWcyUi5zdmciCiAgfSwKICB7CiAgICAicm91dGUiOiAiLyIsCiAgICAibG9jYWxlIjogImVuIiwKICAgICJ0aGVtZSI6ICJkYXJrIiwKICAgICJoZWFkZXIiOiAiL2Fzc2V0cy93b3JkbWFyay1kYXJrLTNkaG5KcFctLnN2ZyIKICB9LAogIHsKICAgICJyb3V0ZSI6ICIvIiwKICAgICJsb2NhbGUiOiAiYXIiLAogICAgInRoZW1lIjogImxpZ2h0IiwKICAgICJoZWFkZXIiOiAiL2Fzc2V0cy93b3JkbWFyay1CRXpMdWcyUi5zdmciCiAgfSwKICB7CiAgICAicm91dGUiOiAiLyIsCiAgICAibG9jYWxlIjogImFyIiwKICAgICJ0aGVtZSI6ICJkYXJrIiwKICAgICJoZWFkZXIiOiAiL2Fzc2V0cy93b3JkbWFyay1kYXJrLTNkaG5KcFctLnN2ZyIKICB9Cl0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315c463b0c9fa5b0d446-1b87f7d5bc8b50f2bf25",
+          "file": "gate-brand-live.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "brand live visual matrix /foundations/logo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2695,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T12:19:03.452Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rendered-matrix",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJyb3V0ZSI6ICIvZm91bmRhdGlvbnMvbG9nbyIsCiAgICAibG9jYWxlIjogImVuIiwKICAgICJ0aGVtZSI6ICJsaWdodCIsCiAgICAiaGVhZGVyIjogIi9hc3NldHMvd29yZG1hcmstQkV6THVnMlIuc3ZnIgogIH0sCiAgewogICAgInJvdXRlIjogIi9mb3VuZGF0aW9ucy9sb2dvIiwKICAgICJsb2NhbGUiOiAiZW4iLAogICAgInRoZW1lIjogImRhcmsiLAogICAgImhlYWRlciI6ICIvYXNzZXRzL3dvcmRtYXJrLWRhcmstM2RobkpwVy0uc3ZnIgogIH0sCiAgewogICAgInJvdXRlIjogIi9mb3VuZGF0aW9ucy9sb2dvIiwKICAgICJsb2NhbGUiOiAiYXIiLAogICAgInRoZW1lIjogImxpZ2h0IiwKICAgICJoZWFkZXIiOiAiL2Fzc2V0cy93b3JkbWFyay1CRXpMdWcyUi5zdmciCiAgfSwKICB7CiAgICAicm91dGUiOiAiL2ZvdW5kYXRpb25zL2xvZ28iLAogICAgImxvY2FsZSI6ICJhciIsCiAgICAidGhlbWUiOiAiZGFyayIsCiAgICAiaGVhZGVyIjogIi9hc3NldHMvd29yZG1hcmstZGFyay0zZGhuSnBXLS5zdmciCiAgfQpd"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315c463b0c9fa5b0d446-81af1091d8a3d87f9dd5",
+          "file": "gate-brand-live.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "brand live visual matrix /foundations/mascots",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 10866,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T12:19:06.151Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rendered-matrix",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJyb3V0ZSI6ICIvZm91bmRhdGlvbnMvbWFzY290cyIsCiAgICAibG9jYWxlIjogImVuIiwKICAgICJ0aGVtZSI6ICJsaWdodCIsCiAgICAiaGVhZGVyIjogIi9hc3NldHMvd29yZG1hcmstQkV6THVnMlIuc3ZnIiwKICAgICJtYXNjb3RzIjogWwogICAgICAiUGV0cmEiLAogICAgICAiUGlzYSIsCiAgICAgICJLeW90byIsCiAgICAgICJSaW8iLAogICAgICAiWnVyaWNoIiwKICAgICAgIkdpemEiLAogICAgICAiTWFjaHUiLAogICAgICAiQW5na29yIiwKICAgICAgIkRlbHBoaSIsCiAgICAgICJTeWRuZXkiLAogICAgICAiR3JlZW53aWNoIiwKICAgICAgIkFsZXhhbmRyaWEiLAogICAgICAiVmVuaWNlIgogICAgXQogIH0sCiAgewogICAgInJvdXRlIjogIi9mb3VuZGF0aW9ucy9tYXNjb3RzIiwKICAgICJsb2NhbGUiOiAiZW4iLAogICAgInRoZW1lIjogImRhcmsiLAogICAgImhlYWRlciI6ICIvYXNzZXRzL3dvcmRtYXJrLWRhcmstM2RobkpwVy0uc3ZnIiwKICAgICJtYXNjb3RzIjogWwogICAgICAiUGV0cmEiLAogICAgICAiUGlzYSIsCiAgICAgICJLeW90byIsCiAgICAgICJSaW8iLAogICAgICAiWnVyaWNoIiwKICAgICAgIkdpemEiLAogICAgICAiTWFjaHUiLAogICAgICAiQW5na29yIiwKICAgICAgIkRlbHBoaSIsCiAgICAgICJTeWRuZXkiLAogICAgICAiR3JlZW53aWNoIiwKICAgICAgIkFsZXhhbmRyaWEiLAogICAgICAiVmVuaWNlIgogICAgXQogIH0sCiAgewogICAgInJvdXRlIjogIi9mb3VuZGF0aW9ucy9tYXNjb3RzIiwKICAgICJsb2NhbGUiOiAiYXIiLAogICAgInRoZW1lIjogImxpZ2h0IiwKICAgICJoZWFkZXIiOiAiL2Fzc2V0cy93b3JkbWFyay1CRXpMdWcyUi5zdmciLAogICAgIm1hc2NvdHMiOiBbCiAgICAgICLYqNiq2LHYpyIsCiAgICAgICLYqNmK2LLYpyIsCiAgICAgICLZg9mK2YjYqtmIIiwKICAgICAgItix2YrZiCIsCiAgICAgICLYstmK2YjYsdiuIiwKICAgICAgItin2YTYrNmK2LLYqSIsCiAgICAgICLZhdin2KrYtNmIIiwKICAgICAgItij2YbYutmD2YjYsSIsCiAgICAgICLYr9mE2YHZiiIsCiAgICAgICLYs9mK2K/ZhtmKIiwKICAgICAgIti62LHZitmG2KrYtCIsCiAgICAgICLYp9mE2KXYs9mD2YbYr9ix2YrYqSIsCiAgICAgICLYp9mE2KjZhtiv2YLZitipIgogICAgXQogIH0sCiAgewogICAgInJvdXRlIjogIi9mb3VuZGF0aW9ucy9tYXNjb3RzIiwKICAgICJsb2NhbGUiOiAiYXIiLAogICAgInRoZW1lIjogImRhcmsiLAogICAgImhlYWRlciI6ICIvYXNzZXRzL3dvcmRtYXJrLWRhcmstM2RobkpwVy0uc3ZnIiwKICAgICJtYXNjb3RzIjogWwogICAgICAi2KjYqtix2KciLAogICAgICAi2KjZitiy2KciLAogICAgICAi2YPZitmI2KrZiCIsCiAgICAgICLYsdmK2YgiLAogICAgICAi2LLZitmI2LHYriIsCiAgICAgICLYp9mE2KzZitiy2KkiLAogICAgICAi2YXYp9iq2LTZiCIsCiAgICAgICLYo9mG2LrZg9mI2LEiLAogICAgICAi2K/ZhNmB2YoiLAogICAgICAi2LPZitiv2YbZiiIsCiAgICAgICLYutix2YrZhtiq2LQiLAogICAgICAi2KfZhNil2LPZg9mG2K/YsdmK2KkiLAogICAgICAi2KfZhNio2YbYr9mC2YrYqSIKICAgIF0KICB9Cl0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315c463b0c9fa5b0d446-50deafb5b0ccf7db7331",
+          "file": "gate-brand-live.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "brand live visual matrix /foundations/mascots/motion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5087,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T12:19:17.021Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rendered-matrix",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJyb3V0ZSI6ICIvZm91bmRhdGlvbnMvbWFzY290cy9tb3Rpb24iLAogICAgImxvY2FsZSI6ICJlbiIsCiAgICAidGhlbWUiOiAibGlnaHQiLAogICAgImhlYWRlciI6ICIvYXNzZXRzL3dvcmRtYXJrLUJFekx1ZzJSLnN2ZyIKICB9LAogIHsKICAgICJyb3V0ZSI6ICIvZm91bmRhdGlvbnMvbWFzY290cy9tb3Rpb24iLAogICAgImxvY2FsZSI6ICJlbiIsCiAgICAidGhlbWUiOiAiZGFyayIsCiAgICAiaGVhZGVyIjogIi9hc3NldHMvd29yZG1hcmstZGFyay0zZGhuSnBXLS5zdmciCiAgfSwKICB7CiAgICAicm91dGUiOiAiL2ZvdW5kYXRpb25zL21hc2NvdHMvbW90aW9uIiwKICAgICJsb2NhbGUiOiAiYXIiLAogICAgInRoZW1lIjogImxpZ2h0IiwKICAgICJoZWFkZXIiOiAiL2Fzc2V0cy93b3JkbWFyay1CRXpMdWcyUi5zdmciCiAgfSwKICB7CiAgICAicm91dGUiOiAiL2ZvdW5kYXRpb25zL21hc2NvdHMvbW90aW9uIiwKICAgICJsb2NhbGUiOiAiYXIiLAogICAgInRoZW1lIjogImRhcmsiLAogICAgImhlYWRlciI6ICIvYXNzZXRzL3dvcmRtYXJrLWRhcmstM2RobkpwVy0uc3ZnIgogIH0KXQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315c463b0c9fa5b0d446-ed309a7d45f8ee6f981c",
+          "file": "gate-brand-live.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "brand live visual matrix /reference/mascot-states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5429,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T12:19:17.320Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rendered-matrix",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJyb3V0ZSI6ICIvcmVmZXJlbmNlL21hc2NvdC1zdGF0ZXMiLAogICAgImxvY2FsZSI6ICJlbiIsCiAgICAidGhlbWUiOiAibGlnaHQiLAogICAgImhlYWRlciI6ICIvYXNzZXRzL3dvcmRtYXJrLUJFekx1ZzJSLnN2ZyIKICB9LAogIHsKICAgICJyb3V0ZSI6ICIvcmVmZXJlbmNlL21hc2NvdC1zdGF0ZXMiLAogICAgImxvY2FsZSI6ICJlbiIsCiAgICAidGhlbWUiOiAiZGFyayIsCiAgICAiaGVhZGVyIjogIi9hc3NldHMvd29yZG1hcmstZGFyay0zZGhuSnBXLS5zdmciCiAgfSwKICB7CiAgICAicm91dGUiOiAiL3JlZmVyZW5jZS9tYXNjb3Qtc3RhdGVzIiwKICAgICJsb2NhbGUiOiAiYXIiLAogICAgInRoZW1lIjogImxpZ2h0IiwKICAgICJoZWFkZXIiOiAiL2Fzc2V0cy93b3JkbWFyay1CRXpMdWcyUi5zdmciCiAgfSwKICB7CiAgICAicm91dGUiOiAiL3JlZmVyZW5jZS9tYXNjb3Qtc3RhdGVzIiwKICAgICJsb2NhbGUiOiAiYXIiLAogICAgInRoZW1lIjogImRhcmsiLAogICAgImhlYWRlciI6ICIvYXNzZXRzL3dvcmRtYXJrLWRhcmstM2RobkpwVy0uc3ZnIgogIH0KXQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315c463b0c9fa5b0d446-6393e07d176ea0f580f2",
+          "file": "gate-brand-live.spec.ts",
+          "line": 6,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "mascot-motion.spec.ts",
+      "file": "mascot-motion.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "mascot motion respects reduced motion in en",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1253,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T12:19:22.114Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bdd7f101c445521fcaab-a4853c138491c57fceec",
+          "file": "mascot-motion.spec.ts",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "the motion controls pause, replay one-shots, and reduce motion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1207,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T12:19:22.756Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bdd7f101c445521fcaab-87bdbc931a2ddbfb774c",
+          "file": "mascot-motion.spec.ts",
+          "line": 71,
+          "column": 1
+        },
+        {
+          "title": "Pisa moves from Waiting to Planning after the state fades in",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2978,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T12:19:23.370Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bdd7f101c445521fcaab-06529b8172b259a1dd96",
+          "file": "mascot-motion.spec.ts",
+          "line": 98,
+          "column": 1
+        },
+        {
+          "title": "mascot glance moves toward inline-start in RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 226,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T12:19:23.966Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bdd7f101c445521fcaab-16e3527923cee29e1e8b",
+          "file": "mascot-motion.spec.ts",
+          "line": 109,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T12:18:58.449Z",
+    "duration": 27939.091999999997,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
