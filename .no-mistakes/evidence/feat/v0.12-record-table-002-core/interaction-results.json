@@ -1,0 +1,38 @@
+[
+  {
+    "action": "Open first-column product title by click and Enter",
+    "result": "row-open:p-01",
+    "detail": "RC\nRoyal Cambodian Oud 100ml\nOUD-0104"
+  },
+  {
+    "action": "Focus quiet Status totals cell and press Enter",
+    "menu": "Calculate · Status\nNone\nCount\nCount empty\nCount filled\nPercent filled"
+  },
+  {
+    "action": "Choose Count for Status",
+    "result": "Count\n10\n(Status)\nCalculate · Status\nNone\nCount\nCount empty\nCount filled\nPercent filled"
+  },
+  {
+    "action": "Focus second-row checkbox while first-row cell is active; Shift+F10 then Delete",
+    "result": "p-02 removed; p-01 preserved"
+  },
+  {
+    "action": "Select highest-price record, reverse sort, then Shift-select next highest",
+    "selected": [
+      "p-01",
+      "p-02"
+    ]
+  },
+  {
+    "action": "Interactively sort rendered OpenUI fixture by Price",
+    "result": "NB\nNajdi Bisht Abaya\n\t\nSAR 480.00\n\t\n0\n\t\nOut of stock\n\t\nNov 29, 2026\n\t\n\n\nTR\nTaif Rose Attar 12ml\n\t\nSAR 640.00\n\t\n4\n\t\nLive\n\t\nDec 3, 2026\n\t\n\n\nRC\nRoyal Cambodian Oud 100ml\n\t\nSAR 890.00\n\t\n14\n\t\nLive\n\t\nDec 4, 2026\n\t\n\n"
+  },
+  {
+    "action": "Read final Arabic catalog row in light",
+    "result": "\t\nعر\nعباية رقم ١٠٠٠\n\t\n‏٩١٣٫٠٠ ر.س.‏\n\t\n٢٧\n\t\nنشط\n\t\n٢٠ أبريل ٢٠٢٦"
+  },
+  {
+    "action": "Read final Arabic catalog row in dark",
+    "result": "\t\nعر\nعباية رقم ١٠٠٠\n\t\n‏٩١٣٫٠٠ ر.س.‏\n\t\n٢٧\n\t\nنشط\n\t\n٢٠ أبريل ٢٠٢٦"
+  }
+]

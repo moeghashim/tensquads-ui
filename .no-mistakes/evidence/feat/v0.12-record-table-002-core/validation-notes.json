@@ -1,0 +1,27 @@
+{
+  "target": "a28f410e19f0d57236a9716dce94e75a27c0bc64",
+  "surface": "Production-built preview on localhost:5194, synthetic preview records; Chromium",
+  "oracle": "Task 002 and approved Option A comp: initials tile + detail, quiet totals, one grid Tab stop, RTL arrows, virtualization. Author intent: Arabic digits and CI install/build.",
+  "existing_browser_checks": {
+    "exit": 0,
+    "tests": [
+      "RecordTable keyboard navigation, sorting, selection, row menu, and virtualization",
+      "added product IDs remain unique after deleting an original product",
+      "RTL arrow keys follow screen direction in Arabic",
+      "RecordTable locale/theme smoke: en/ar, light/dark, 1440/390, axe and overflow",
+      "RecordTable OpenUI fixtures render in English and Arabic"
+    ]
+  },
+  "extra_browser_driver": {
+    "file": "drive.cjs",
+    "exit": 0,
+    "results": "interaction-results.json",
+    "setup_corrections": "Scoped ambiguous status selector, anchored totals cell by column after its accessible name changed, respected initial descending fixture sort, and accepted ungrouped Arabic identifier digits. No product failures."
+  },
+  "CI_install": {
+    "command": "CI=true MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" mise exec -- pnpm install --frozen-lockfile",
+    "exit": 0,
+    "result": "Noninteractive install and package prepare build completed."
+  },
+  "cleanup": "Chromium closed; preview stopped intentionally with SIGINT (130); localhost port closed; no source changes."
+}
