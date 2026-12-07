@@ -546,7 +546,7 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 					aria-label={ar ? "المنتجات المحددة" : "Selected products"}
 					data={barRows}
 					getRowId={(r) => r.id}
-					columns={columns.slice(0, 5)}
+					columns={columns.slice(0, 5).map(({ editable: _editable, ...column }) => column)}
 					locale={locale}
 					selection={barSelection}
 					onSelectionChange={setBarSelection}
