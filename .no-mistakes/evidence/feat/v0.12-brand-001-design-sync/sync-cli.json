@@ -1,0 +1,61 @@
+[
+  {
+    "command": "pnpm run design:sync -- 4af36e323e838782146291f75712404a0e57db06",
+    "exit": 0,
+    "stdout": "\n> @tensquads/ui@0.1.0 design:sync {run-worktree}/.local-brand-test/consumer\n> node scripts/sync-design.mjs -- 4af36e323e838782146291f75712404a0e57db06\n\nSynced 370 files from 4af36e323e838782146291f75712404a0e57db06.\nSkipped previews, bundle.css, screen inventories, logo sources, PNG portrait masters, PNG/JPEG mascot lineups, and mascot cards.\n",
+    "stderr": ""
+  },
+  {
+    "command": "pnpm run design:check",
+    "exit": 0,
+    "stdout": "\n> @tensquads/ui@0.1.0 design:check {run-worktree}/.local-brand-test/consumer\n> node scripts/design-check.mjs\n\nDesign reference is clean (370 files).\n",
+    "stderr": ""
+  },
+  {
+    "scenario": "explicit full SHA",
+    "result": "pass",
+    "upstreamByteComparison": 370,
+    "logos": 16,
+    "portraits": 26,
+    "preserved": 305
+  },
+  {
+    "command": "pnpm run design:sync",
+    "exit": 0,
+    "stdout": "\n> @tensquads/ui@0.1.0 design:sync {run-worktree}/.local-brand-test/consumer\n> node scripts/sync-design.mjs\n\nSynced 370 files from 4af36e323e838782146291f75712404a0e57db06.\nSkipped previews, bundle.css, screen inventories, logo sources, PNG portrait masters, PNG/JPEG mascot lineups, and mascot cards.\n",
+    "stderr": ""
+  },
+  {
+    "command": "pnpm run design:check",
+    "exit": 0,
+    "stdout": "\n> @tensquads/ui@0.1.0 design:check {run-worktree}/.local-brand-test/consumer\n> node scripts/design-check.mjs\n\nDesign reference is clean (370 files).\n",
+    "stderr": ""
+  },
+  {
+    "scenario": "default pinned sync",
+    "result": "pass",
+    "commit": "4af36e323e838782146291f75712404a0e57db06"
+  },
+  {
+    "command": "pnpm run design:sync -- 4af36e3",
+    "exit": 1,
+    "stdout": "\n> @tensquads/ui@0.1.0 design:sync {run-worktree}/.local-brand-test/consumer\n> node scripts/sync-design.mjs -- 4af36e3\n\n ELIFECYCLE  Command failed with exit code 1.\n WARN   Local package.json exists, but node_modules missing, did you mean to install?\n",
+    "stderr": "file://{run-worktree}/.local-brand-test/consumer/scripts/sync-design.mjs:31\nif (!/^[0-9a-f]{40}$/i.test(commit)) throw new Error(\"Pass a full 40-character commit SHA.\");\n                                           ^\n\nError: Pass a full 40-character commit SHA.\n    at file://{run-worktree}/.local-brand-test/consumer/scripts/sync-design.mjs:31:44\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1\n"
+  },
+  {
+    "command": "pnpm run design:sync -- 0000000000000000000000000000000000000000",
+    "exit": 1,
+    "stdout": "\n> @tensquads/ui@0.1.0 design:sync {run-worktree}/.local-brand-test/consumer\n> node scripts/sync-design.mjs -- 0000000000000000000000000000000000000000\n\n ELIFECYCLE  Command failed with exit code 1.\n WARN   Local package.json exists, but node_modules missing, did you mean to install?\n",
+    "stderr": "node:internal/errors:999\n  const err = new Error(message);\n              ^\n\nError: Command failed: git -C {run-worktree}/.local-brand-test/consumer/.design-sync-9xHdCW/source checkout --detach 0000000000000000000000000000000000000000\nfatal: unable to read tree (0000000000000000000000000000000000000000)\n\n    at genericNodeError (node:internal/errors:999:15)\n    at wrappedFn (node:internal/errors:544:14)\n    at ChildProcess.exithandler (node:child_process:420:12)\n    at ChildProcess.emit (node:events:514:20)\n    at maybeClose (node:internal/child_process:1156:16)\n    at ChildProcess._handle.onexit (node:internal/child_process:334:5) {\n  code: 128,\n  killed: false,\n  signal: null,\n  cmd: 'git -C {run-worktree}/.local-brand-test/consumer/.design-sync-9xHdCW/source checkout --detach 0000000000000000000000000000000000000000',\n  stdout: '',\n  stderr: 'fatal: unable to read tree (0000000000000000000000000000000000000000)\\n'\n}\n\nNode.js v26.13.1\n"
+  },
+  {
+    "command": "pnpm run design:check",
+    "exit": 0,
+    "stdout": "\n> @tensquads/ui@0.1.0 design:check {run-worktree}/.local-brand-test/consumer\n> node scripts/design-check.mjs\n\nDesign reference is clean (370 files).\n",
+    "stderr": ""
+  },
+  {
+    "scenario": "invalid and unavailable commits preserve all output and clean staging",
+    "result": "pass"
+  }
+]

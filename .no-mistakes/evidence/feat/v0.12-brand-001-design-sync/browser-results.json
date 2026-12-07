@@ -1,0 +1,263 @@
+[
+  {
+    "surface": "built preview /foundations/logo",
+    "theme": "light",
+    "status": 200,
+    "decoded": [
+      {
+        "src": "data:image/svg+xml,%3c?xml%20version=%271.0%27%20encoding=%27UTF-8%27?%3e%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20128%20128%27%20role=%27img%27%20aria-label=%27TenSquads%20Signal%27%20width=%2764%27%20height=%2764%27%3e%3ctitle%3eTenSquads%20Signal%3c/title%3e%3cg%20transform=%27translate(0%200)%27%3e%3cg%20transform=%27matrix(1%200%20-.176327%201%2011%200)%27%3e%3ccircle%20cx=%2736.5%27%20cy=%2723.5%27%20r=%279.5%27%20fill=%27%23E9806A%27/%3e%3cpath%20d=%27M18%2056%20Q18%2048%2025%2045%20L39%2039%20Q47%2036%2047%2044%20V89%20C47%2098%2041%20104%2032.5%20104%20C24%20104%2018%2098%2018%2089%20Z%27%20fill=%27%23E9806A%27/%3e%3cpath%20d=%27M90%2032%20C106%2032%20115%2043%20115%2059%20V74%20C115%2093%20103%20104%2085%20104%20C67%20104%2056%2093%2056%2077%20V64%20C56%2049%2065%2041%2077%2037%20L87%2033%20Q89%2032%2090%2032%20Z%20M85%2049%20C78%2049%2074%2054%2074%2061%20V74%20C74%2082%2078%2087%2085%2087%20C92%2087%2097%2082%2097%2074%20V61%20C97%2054%2092%2049%2085%2049%20Z%27%20fill=%27%23151515%27%20fill-rule=%27evenodd%27/%3e%3c/g%3e%3c/g%3e%3c/svg%3e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "src": "data:image/svg+xml,%3c?xml%20version=%271.0%27%20encoding=%27UTF-8%27?%3e%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20128%20128%27%20role=%27img%27%20aria-label=%27TenSquads%20Signal%27%20width=%2764%27%20height=%2764%27%3e%3ctitle%3eTenSquads%20Signal%3c/title%3e%3cg%20transform=%27translate(0%200)%27%3e%3cg%20transform=%27matrix(1%200%20-.176327%201%2011%200)%27%3e%3ccircle%20cx=%2736.5%27%20cy=%2723.5%27%20r=%279.5%27%20fill=%27%23F2927D%27/%3e%3cpath%20d=%27M18%2056%20Q18%2048%2025%2045%20L39%2039%20Q47%2036%2047%2044%20V89%20C47%2098%2041%20104%2032.5%20104%20C24%20104%2018%2098%2018%2089%20Z%27%20fill=%27%23F2927D%27/%3e%3cpath%20d=%27M90%2032%20C106%2032%20115%2043%20115%2059%20V74%20C115%2093%20103%20104%2085%20104%20C67%20104%2056%2093%2056%2077%20V64%20C56%2049%2065%2041%2077%2037%20L87%2033%20Q89%2032%2090%2032%20Z%20M85%2049%20C78%2049%2074%2054%2074%2061%20V74%20C74%2082%2078%2087%2085%2087%20C92%2087%2097%2082%2097%2074%20V61%20C97%2054%2092%2049%2085%2049%20Z%27%20fill=%27%23FFF8F1%27%20fill-rule=%27evenodd%27/%3e%3c/g%3e%3c/g%3e%3c/svg%3e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "src": "http://127.0.0.1:5197/assets/logo-512-DLK7BbEG.png",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "src": "http://127.0.0.1:5197/assets/logo-dark-512-C6MVC8j-.png",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "src": "http://127.0.0.1:5197/assets/wordmark-BEzLug2R.svg",
+        "width": 271,
+        "height": 64
+      },
+      {
+        "src": "http://127.0.0.1:5197/assets/wordmark-dark-3dhnJpW-.svg",
+        "width": 271,
+        "height": 64
+      },
+      {
+        "src": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20128%20128'%20role='img'%20aria-label='TenSquads%20app%20icon'%20width='32'%20height='32'%3e%3ctitle%3eTenSquads%20app%20icon%3c/title%3e%3crect%20width='128'%20height='128'%20rx='29'%20fill='%23151515'/%3e%3cg%20transform='translate(14.8%2017.45)%20scale(.77)'%3e%3cg%20transform='matrix(1%200%20-.176327%201%2011%200)'%3e%3ccircle%20cx='36.5'%20cy='23.5'%20r='9.5'%20fill='%23F2927D'/%3e%3cpath%20d='M18%2056%20Q18%2048%2025%2045%20L39%2039%20Q47%2036%2047%2044%20V89%20C47%2098%2041%20104%2032.5%20104%20C24%20104%2018%2098%2018%2089%20Z'%20fill='%23F2927D'/%3e%3cpath%20d='M90%2032%20C106%2032%20115%2043%20115%2059%20V74%20C115%2093%20103%20104%2085%20104%20C67%20104%2056%2093%2056%2077%20V64%20C56%2049%2065%2041%2077%2037%20L87%2033%20Q89%2032%2090%2032%20Z%20M85%2049%20C78%2049%2074%2054%2074%2061%20V74%20C74%2082%2078%2087%2085%2087%20C92%2087%2097%2082%2097%2074%20V61%20C97%2054%2092%2049%2085%2049%20Z'%20fill='%23FFF8F1'%20fill-rule='evenodd'/%3e%3c/g%3e%3c/g%3e%3c/svg%3e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAEDklEQVRYhcWXX0xbZRjGf+crpX8ODFZKxa5zrNMBI8rAbW6KImNubFk0EWQuWTTR7EajJv5LNFnUKVn0Yl54oS4m3hplC/NGk0VcNBGYzoCdLQUmG3SDA22JkVIaaI8XtAe6/hkjsD1X33nfJ9/zfN95z/d+R2IR7Ha7eXZ29ijQDFQARawMAoAHaDMYDKd8Pl84kZASA5vNtktV1W8BxwqJZsKIEKJFUZQuzUBcvAMwrrJ4AjNCiHpFUbqk+LZ7Wf2V34gRg8FQpjMajS8BLbdZHKAgGo2OC+YL7k6hSQCVd9BApQAKl8K0mI2cOtTIr68e4dmaLStlwCJY9Clmw7tPPEzD5lLsBXkc3VW1UgYksVSmLc+sjTuvXFspA+hkWX5/KUS34meNMZcfPUN8ev4CczE1LU+v17Nn9+M01Nchy2Z8166jqum5AFJxcXHm7I2T6wSVJVa840HCs3NJuU3OjTx/5DDNTz+FtWjhBO/pdXH4uRcJBIPLN7DBUsCh6gqaqsqwyibeaO+g3dUPwNq1hXzSepwnD+5HktKX03dn2nn5tTfT5nKyCet1go8OPEZTVTmL51b+CwHgWGfn+9Pf4FhnByASiXB1eIQN96zHYDBo/AP79iJJUtpXkbUIn9laTvPWZHGAPiUAwOefndTE/+zppWZnHbW7G9lR28D10TGNL8tmTKb0bSargVrn+pTY+NQ0k+EZdu7YzkPbt2nxt945xoTfD8Do2BjnfvpZy0UiEcLhmVs3UHFX6nXAG199Q32dFgtOTuK65E7ircnP18aDl4cyfgkZDZj0OTgK81Pi3on5an7g/oUT3O3xpvC2VJQt5Pv6MslkNrDZZkGkqerE+y8vu0+L9Q8MJnGMRiPOjaXa89/uZRgos6W/jXnHg5jNJu4uKdFi09PTSZyD+/eh1+u1587uC8swUGxJic3FYlz2TyKb5aR44949FFutANQ9+gitx48tGO4foKfXldFAxnPAaU1tkoP+SSJzUQLBIIFgkCLLvMl7NzlxXfyNcHgGWV7oGaqq8t6HJ7IexRl3IN2ZdtY1AEAsFuPLr75OnkiIFPEPWj+m4/wvGcUhSzOaiszSWOFEJ+at/OD5hxPnOonFV9P9+0UAHqyuIicneSN7/7rEK6+/TduZs1nFYb4XxMhwJyi1FFBZYmUo8C9uxZ92grw8mW011ViLipgKhfD0ebk6PHJT4ThUyWazBVRVTa2424MJoaqq++a8VYNHAG130MBpyeFwmCKRiBdI7TyrCEmShnNzc8uFz+cLCyFagPTtanUQliSpxefzhQWAoihdQoh6YMnlu1xIkjQc/y/sBtAlEqFQyGexWL6IRqPjQB4gA+YM89wq/MAfwEmDwfDC6OjolUTifzklTpZ4axl7AAAAAElFTkSuQmCC",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "src": "http://127.0.0.1:5197/assets/apple-touch-icon-DOGrPN1a.png",
+        "width": 180,
+        "height": 180
+      }
+    ]
+  },
+  {
+    "surface": "built preview /foundations/logo",
+    "theme": "dark",
+    "status": 200,
+    "decoded": [
+      {
+        "src": "data:image/svg+xml,%3c?xml%20version=%271.0%27%20encoding=%27UTF-8%27?%3e%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20128%20128%27%20role=%27img%27%20aria-label=%27TenSquads%20Signal%27%20width=%2764%27%20height=%2764%27%3e%3ctitle%3eTenSquads%20Signal%3c/title%3e%3cg%20transform=%27translate(0%200)%27%3e%3cg%20transform=%27matrix(1%200%20-.176327%201%2011%200)%27%3e%3ccircle%20cx=%2736.5%27%20cy=%2723.5%27%20r=%279.5%27%20fill=%27%23E9806A%27/%3e%3cpath%20d=%27M18%2056%20Q18%2048%2025%2045%20L39%2039%20Q47%2036%2047%2044%20V89%20C47%2098%2041%20104%2032.5%20104%20C24%20104%2018%2098%2018%2089%20Z%27%20fill=%27%23E9806A%27/%3e%3cpath%20d=%27M90%2032%20C106%2032%20115%2043%20115%2059%20V74%20C115%2093%20103%20104%2085%20104%20C67%20104%2056%2093%2056%2077%20V64%20C56%2049%2065%2041%2077%2037%20L87%2033%20Q89%2032%2090%2032%20Z%20M85%2049%20C78%2049%2074%2054%2074%2061%20V74%20C74%2082%2078%2087%2085%2087%20C92%2087%2097%2082%2097%2074%20V61%20C97%2054%2092%2049%2085%2049%20Z%27%20fill=%27%23151515%27%20fill-rule=%27evenodd%27/%3e%3c/g%3e%3c/g%3e%3c/svg%3e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "src": "data:image/svg+xml,%3c?xml%20version=%271.0%27%20encoding=%27UTF-8%27?%3e%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20128%20128%27%20role=%27img%27%20aria-label=%27TenSquads%20Signal%27%20width=%2764%27%20height=%2764%27%3e%3ctitle%3eTenSquads%20Signal%3c/title%3e%3cg%20transform=%27translate(0%200)%27%3e%3cg%20transform=%27matrix(1%200%20-.176327%201%2011%200)%27%3e%3ccircle%20cx=%2736.5%27%20cy=%2723.5%27%20r=%279.5%27%20fill=%27%23F2927D%27/%3e%3cpath%20d=%27M18%2056%20Q18%2048%2025%2045%20L39%2039%20Q47%2036%2047%2044%20V89%20C47%2098%2041%20104%2032.5%20104%20C24%20104%2018%2098%2018%2089%20Z%27%20fill=%27%23F2927D%27/%3e%3cpath%20d=%27M90%2032%20C106%2032%20115%2043%20115%2059%20V74%20C115%2093%20103%20104%2085%20104%20C67%20104%2056%2093%2056%2077%20V64%20C56%2049%2065%2041%2077%2037%20L87%2033%20Q89%2032%2090%2032%20Z%20M85%2049%20C78%2049%2074%2054%2074%2061%20V74%20C74%2082%2078%2087%2085%2087%20C92%2087%2097%2082%2097%2074%20V61%20C97%2054%2092%2049%2085%2049%20Z%27%20fill=%27%23FFF8F1%27%20fill-rule=%27evenodd%27/%3e%3c/g%3e%3c/g%3e%3c/svg%3e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "src": "http://127.0.0.1:5197/assets/logo-512-DLK7BbEG.png",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "src": "http://127.0.0.1:5197/assets/logo-dark-512-C6MVC8j-.png",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "src": "http://127.0.0.1:5197/assets/wordmark-BEzLug2R.svg",
+        "width": 271,
+        "height": 64
+      },
+      {
+        "src": "http://127.0.0.1:5197/assets/wordmark-dark-3dhnJpW-.svg",
+        "width": 271,
+        "height": 64
+      },
+      {
+        "src": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20128%20128'%20role='img'%20aria-label='TenSquads%20app%20icon'%20width='32'%20height='32'%3e%3ctitle%3eTenSquads%20app%20icon%3c/title%3e%3crect%20width='128'%20height='128'%20rx='29'%20fill='%23151515'/%3e%3cg%20transform='translate(14.8%2017.45)%20scale(.77)'%3e%3cg%20transform='matrix(1%200%20-.176327%201%2011%200)'%3e%3ccircle%20cx='36.5'%20cy='23.5'%20r='9.5'%20fill='%23F2927D'/%3e%3cpath%20d='M18%2056%20Q18%2048%2025%2045%20L39%2039%20Q47%2036%2047%2044%20V89%20C47%2098%2041%20104%2032.5%20104%20C24%20104%2018%2098%2018%2089%20Z'%20fill='%23F2927D'/%3e%3cpath%20d='M90%2032%20C106%2032%20115%2043%20115%2059%20V74%20C115%2093%20103%20104%2085%20104%20C67%20104%2056%2093%2056%2077%20V64%20C56%2049%2065%2041%2077%2037%20L87%2033%20Q89%2032%2090%2032%20Z%20M85%2049%20C78%2049%2074%2054%2074%2061%20V74%20C74%2082%2078%2087%2085%2087%20C92%2087%2097%2082%2097%2074%20V61%20C97%2054%2092%2049%2085%2049%20Z'%20fill='%23FFF8F1'%20fill-rule='evenodd'/%3e%3c/g%3e%3c/g%3e%3c/svg%3e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAEDklEQVRYhcWXX0xbZRjGf+crpX8ODFZKxa5zrNMBI8rAbW6KImNubFk0EWQuWTTR7EajJv5LNFnUKVn0Yl54oS4m3hplC/NGk0VcNBGYzoCdLQUmG3SDA22JkVIaaI8XtAe6/hkjsD1X33nfJ9/zfN95z/d+R2IR7Ha7eXZ29ijQDFQARawMAoAHaDMYDKd8Pl84kZASA5vNtktV1W8BxwqJZsKIEKJFUZQuzUBcvAMwrrJ4AjNCiHpFUbqk+LZ7Wf2V34gRg8FQpjMajS8BLbdZHKAgGo2OC+YL7k6hSQCVd9BApQAKl8K0mI2cOtTIr68e4dmaLStlwCJY9Clmw7tPPEzD5lLsBXkc3VW1UgYksVSmLc+sjTuvXFspA+hkWX5/KUS34meNMZcfPUN8ev4CczE1LU+v17Nn9+M01Nchy2Z8166jqum5AFJxcXHm7I2T6wSVJVa840HCs3NJuU3OjTx/5DDNTz+FtWjhBO/pdXH4uRcJBIPLN7DBUsCh6gqaqsqwyibeaO+g3dUPwNq1hXzSepwnD+5HktKX03dn2nn5tTfT5nKyCet1go8OPEZTVTmL51b+CwHgWGfn+9Pf4FhnByASiXB1eIQN96zHYDBo/AP79iJJUtpXkbUIn9laTvPWZHGAPiUAwOefndTE/+zppWZnHbW7G9lR28D10TGNL8tmTKb0bSargVrn+pTY+NQ0k+EZdu7YzkPbt2nxt945xoTfD8Do2BjnfvpZy0UiEcLhmVs3UHFX6nXAG199Q32dFgtOTuK65E7ircnP18aDl4cyfgkZDZj0OTgK81Pi3on5an7g/oUT3O3xpvC2VJQt5Pv6MslkNrDZZkGkqerE+y8vu0+L9Q8MJnGMRiPOjaXa89/uZRgos6W/jXnHg5jNJu4uKdFi09PTSZyD+/eh1+u1587uC8swUGxJic3FYlz2TyKb5aR44949FFutANQ9+gitx48tGO4foKfXldFAxnPAaU1tkoP+SSJzUQLBIIFgkCLLvMl7NzlxXfyNcHgGWV7oGaqq8t6HJ7IexRl3IN2ZdtY1AEAsFuPLr75OnkiIFPEPWj+m4/wvGcUhSzOaiszSWOFEJ+at/OD5hxPnOonFV9P9+0UAHqyuIicneSN7/7rEK6+/TduZs1nFYb4XxMhwJyi1FFBZYmUo8C9uxZ92grw8mW011ViLipgKhfD0ebk6PHJT4ThUyWazBVRVTa2424MJoaqq++a8VYNHAG130MBpyeFwmCKRiBdI7TyrCEmShnNzc8uFz+cLCyFagPTtanUQliSpxefzhQWAoihdQoh6YMnlu1xIkjQc/y/sBtAlEqFQyGexWL6IRqPjQB4gA+YM89wq/MAfwEmDwfDC6OjolUTifzklTpZ4axl7AAAAAElFTkSuQmCC",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "src": "http://127.0.0.1:5197/assets/apple-touch-icon-DOGrPN1a.png",
+        "width": 180,
+        "height": 180
+      }
+    ]
+  },
+  {
+    "surface": "built preview public downloads",
+    "files": [
+      "app-icon-512.png",
+      "app-icon.svg",
+      "apple-touch-icon.png",
+      "favicon-16.png",
+      "favicon-32.png",
+      "favicon.svg",
+      "logo-512.png",
+      "logo-dark-512.png",
+      "logo-dark.svg",
+      "logo-mono-reversed.svg",
+      "logo-mono.svg",
+      "logo.svg",
+      "wordmark-dark.svg",
+      "wordmark-mono-reversed.svg",
+      "wordmark-mono.svg",
+      "wordmark.svg"
+    ],
+    "status": "all 16 HTTP 200, source-byte-identical, browser decoded"
+  },
+  {
+    "surface": "Chromium decoder on actual synced WebP bytes (site integration deferred to task 002)",
+    "portraits": [
+      {
+        "file": "alexandria-320.webp",
+        "width": 320,
+        "height": 396
+      },
+      {
+        "file": "alexandria-640.webp",
+        "width": 640,
+        "height": 791
+      },
+      {
+        "file": "angkor-320.webp",
+        "width": 320,
+        "height": 395
+      },
+      {
+        "file": "angkor-640.webp",
+        "width": 640,
+        "height": 790
+      },
+      {
+        "file": "delphi-320.webp",
+        "width": 320,
+        "height": 396
+      },
+      {
+        "file": "delphi-640.webp",
+        "width": 640,
+        "height": 791
+      },
+      {
+        "file": "giza-320.webp",
+        "width": 320,
+        "height": 396
+      },
+      {
+        "file": "giza-640.webp",
+        "width": 640,
+        "height": 791
+      },
+      {
+        "file": "greenwich-320.webp",
+        "width": 320,
+        "height": 396
+      },
+      {
+        "file": "greenwich-640.webp",
+        "width": 640,
+        "height": 791
+      },
+      {
+        "file": "kyoto-320.webp",
+        "width": 320,
+        "height": 396
+      },
+      {
+        "file": "kyoto-640.webp",
+        "width": 640,
+        "height": 791
+      },
+      {
+        "file": "machu-320.webp",
+        "width": 320,
+        "height": 396
+      },
+      {
+        "file": "machu-640.webp",
+        "width": 640,
+        "height": 791
+      },
+      {
+        "file": "petra-320.webp",
+        "width": 320,
+        "height": 396
+      },
+      {
+        "file": "petra-640.webp",
+        "width": 640,
+        "height": 791
+      },
+      {
+        "file": "pisa-320.webp",
+        "width": 320,
+        "height": 396
+      },
+      {
+        "file": "pisa-640.webp",
+        "width": 640,
+        "height": 791
+      },
+      {
+        "file": "rio-320.webp",
+        "width": 320,
+        "height": 396
+      },
+      {
+        "file": "rio-640.webp",
+        "width": 640,
+        "height": 791
+      },
+      {
+        "file": "sydney-320.webp",
+        "width": 320,
+        "height": 396
+      },
+      {
+        "file": "sydney-640.webp",
+        "width": 640,
+        "height": 791
+      },
+      {
+        "file": "venice-320.webp",
+        "width": 320,
+        "height": 395
+      },
+      {
+        "file": "venice-640.webp",
+        "width": 640,
+        "height": 790
+      },
+      {
+        "file": "zurich-320.webp",
+        "width": 320,
+        "height": 395
+      },
+      {
+        "file": "zurich-640.webp",
+        "width": 640,
+        "height": 790
+      }
+    ]
+  }
+]
