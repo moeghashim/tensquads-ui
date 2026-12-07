@@ -82,6 +82,8 @@ In React tables, totals cells without a calculation stay visually blank until ho
 | `Enter` | Read-only first-column cell with `onRowOpen` | Open the record. |
 | `Shift+F10` or `ContextMenu` | Row cell | Open `rowMenu` for the row or current selection. |
 
+When `Enter`, `Tab`, or `Shift+Tab` moves focus after editing, the table scrolls to reveal the destination cell. Movement stops at the first or last row or column; `Tab` does not wrap to another row.
+
 ## Motion
 
 - Selection checkboxes use the drawn mark recipe from [Checkbox](../Checkbox/Checkbox.md).
