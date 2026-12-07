@@ -1,0 +1,124 @@
+[
+  {
+    "name": "Person is Alice matches AbC only",
+    "visibleRowIds": [
+      "a"
+    ],
+    "expected": [
+      "a"
+    ]
+  },
+  {
+    "name": "Edit chip to Person is not Alice retains abc",
+    "visibleRowIds": [
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "expected": [
+      "b",
+      "c",
+      "d",
+      "e"
+    ]
+  },
+  {
+    "name": "Remove chip restores all rows",
+    "visibleRowIds": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "expected": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ]
+  },
+  {
+    "name": "Tag is padded value preserves surrounding whitespace",
+    "visibleRowIds": [
+      "a"
+    ],
+    "expected": [
+      "a"
+    ]
+  },
+  {
+    "name": "Tag is not padded value retains distinct case variants",
+    "visibleRowIds": [
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "expected": [
+      "b",
+      "c",
+      "d",
+      "e"
+    ]
+  },
+  {
+    "name": "Is false includes only false; excludes null undefined empty string",
+    "visibleRowIds": [
+      "b"
+    ],
+    "expected": [
+      "b"
+    ]
+  },
+  {
+    "name": "Host-managed filtering keeps all rows and the active chip",
+    "visibleRowIds": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "expected": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ]
+  },
+  {
+    "name": "Controlled panel rejects keyboard reorder and hide",
+    "headers": [
+      "name",
+      "person",
+      "tag",
+      "flag"
+    ]
+  },
+  {
+    "name": "Controlled header rejects pointer reorder",
+    "headers": [
+      "name",
+      "person",
+      "tag",
+      "flag"
+    ],
+    "requests": "[[\"name\",\"tag\",\"person\",\"flag\"],[\"name\",\"tag\",\"person\",\"flag\"]]"
+  },
+  {
+    "name": "Pinned boundary resists Alt+Up; panel pointer reorder succeeds",
+    "headers": [
+      "name",
+      "tag",
+      "flag",
+      "person"
+    ]
+  },
+  {
+    "name": "Keyboard Enter on pinned header opens guarded column menu"
+  }
+]

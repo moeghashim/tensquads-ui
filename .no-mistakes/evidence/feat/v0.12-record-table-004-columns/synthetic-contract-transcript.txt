@@ -1,0 +1,10 @@
+Person is Alice (AbC): only alice; abc and whitespace IDs excluded
+Person is not Alice: bob, space, unset, empty
+Person is Spaced (" abc "): only space
+Tag is Alice (AbC): only alice; abc and whitespace IDs excluded
+Tag is not Alice: bob, space, unset, empty
+Tag is Spaced (" abc "): only space
+Flag is false: only bob; null, undefined and empty string excluded
+Flag is true: only alice
+Controlled Columns panel emits requested reorder but retains host order when rejected
+Controlled header drag emits requested reorder but restores host header order when rejected

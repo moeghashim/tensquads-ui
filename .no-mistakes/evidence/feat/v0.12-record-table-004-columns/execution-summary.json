@@ -1,0 +1,51 @@
+{
+  "configured_baseline": {
+    "command": "MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" mise exec -- sh -c \"pnpm install --frozen-lockfile && pnpm run verify\"",
+    "exit": 1,
+    "source": "provided by outer executor; not rerun in targeted Test phase"
+  },
+  "record_table_browser_spec": {
+    "exit": 0,
+    "tests": 9,
+    "includes": [
+      "column menus and totals",
+      "typed filters and filter count",
+      "empty results and Clear filters",
+      "visibility switch and pinned first column",
+      "Alt+ArrowUp/Down reorder and announcement",
+      "RTL header drag"
+    ]
+  },
+  "route_smoke": {
+    "exit": 0,
+    "route": "/components/RecordTable",
+    "states": [
+      "en light",
+      "en dark",
+      "ar light RTL",
+      "ar dark RTL"
+    ],
+    "widths": [
+      1440,
+      390
+    ],
+    "checks": [
+      "axe accessibility",
+      "horizontal overflow",
+      "rendering and screenshots"
+    ]
+  },
+  "contract_driver": {
+    "exit": 0,
+    "results": "contract-results.json"
+  },
+  "chip_and_pointer_driver": {
+    "exit": 0,
+    "results": "extra-results.json",
+    "setup_correction": "First panel target used handle bounds; corrected to final row lower edge to request insertion after that row."
+  },
+  "initial_smoke_selection": {
+    "exit": 1,
+    "reason": "file glob interpreted as regex; rerun with locale-theme-smoke-[1-8].spec.ts succeeded"
+  }
+}

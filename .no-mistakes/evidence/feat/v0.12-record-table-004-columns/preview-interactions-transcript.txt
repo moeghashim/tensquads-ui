@@ -1,0 +1,5 @@
+Enter on Product header opens menu; Hide disabled; panel Product switch disabled and no drag handle; pointer panel drag moves Price after Status in header
+Column menu Hide removes a movable header
+en/ltr 390px impossible text filter: header and chip stay, Clear filters stays in viewport after horizontal scroll, clearing restores ten records
+ar/rtl 390px impossible text filter: header and chip stay, Clear filters stays in viewport after horizontal scroll, clearing restores ten records
+Catalog RecordTable specimen has nonzero size, scales and renders with all catalog specimens ready

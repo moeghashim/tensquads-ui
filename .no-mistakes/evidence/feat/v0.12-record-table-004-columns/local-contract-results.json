@@ -1,0 +1,26 @@
+[
+  {
+    "name": "controlled host rejection: panel keyboard proposal does not persist in panel or headers",
+    "result": "pass"
+  },
+  {
+    "name": "controlled host rejection: header pointer proposal restores authoritative order",
+    "result": "pass"
+  },
+  {
+    "name": "accepted LTR header and panel pointer reorder preserve pinned first column",
+    "result": "pass"
+  },
+  {
+    "name": "tag/person filter identity retains case and surrounding whitespace for is and is not",
+    "result": "pass"
+  },
+  {
+    "name": "false boolean filter excludes null undefined and empty string cells",
+    "result": "pass"
+  },
+  {
+    "name": "filter chips edit remove and empty-state recovery; URL filters and keyboard column menu",
+    "result": "pass"
+  }
+]

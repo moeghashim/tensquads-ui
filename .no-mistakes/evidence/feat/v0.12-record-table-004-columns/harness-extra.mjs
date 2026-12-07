@@ -1,0 +1,32 @@
+import {chromium,expect} from '@playwright/test';
+import fs from 'node:fs';
+const out='~/.no-mistakes/evidence/01M98801DJXVHNGMQHQ8MQ481P';
+const browser=await chromium.launch();const page=await browser.newPage({viewport:{width:1200,height:800}});
+const results=[];
+try{
+ await page.goto('http://127.0.0.1:5191?accept');
+ const grid=page.getByRole('grid',{name:'Contract records'});await expect(grid).toBeVisible();
+ const headers=()=>grid.locator('thead th[data-th]').evaluateAll(es=>es.map(e=>e.getAttribute('data-th')));
+ const ids=()=>grid.locator('tbody tr[data-row-id]').evaluateAll(es=>es.map(e=>e.getAttribute('data-row-id')));
+ await grid.getByRole('button',{name:'Name',exact:true}).focus();await page.keyboard.press('Enter');
+ await page.getByRole('menuitem',{name:'Filter',exact:true}).click();
+ await page.getByLabel('Value for Name').fill('Alice');await page.getByRole('button',{name:'Apply filter'}).click();await expect.poll(ids).toEqual(['a']);
+ const chip=page.locator('[data-slot="record-table-filter-chip"]');
+ console.log('chip',await chip.innerText(),await chip.getByRole('button').allTextContents());
+ await chip.getByRole('button').first().click();await page.getByLabel('Value for Name').fill('Bob');await page.getByRole('button',{name:'Apply filter'}).click();await expect.poll(ids).toEqual(['b']);
+ await page.screenshot({path:`${out}/chip-edited.png`,fullPage:true});
+ results.push({scenario:'chip edit',rows:await ids()});
+ await chip.getByRole('button').last().click();await expect.poll(ids).toEqual(['a','b','c','d','e']);results.push({scenario:'chip remove',rows:await ids()});
+ await page.getByRole('button',{name:'Columns',exact:true}).click();
+ const panel=page.getByRole('dialog',{name:'Columns'});
+ const a=await panel.getByRole('button',{name:'Reorder column Person'}).boundingBox();const b=await panel.locator('[data-column-row="flag"]').boundingBox();
+ await page.mouse.move(a.x+a.width/2,a.y+a.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2,b.y+b.height-2,{steps:20});await page.mouse.up();
+ await expect.poll(headers).toEqual(['name','tag','flag','person']);
+ results.push({scenario:'panel pointer reorder',headers:await headers()});await page.screenshot({path:`${out}/panel-pointer-reordered.png`,fullPage:true});
+ await page.keyboard.press('Escape');
+ const start=await grid.getByRole('button',{name:'Person',exact:true}).boundingBox();const end=await grid.locator('th[data-th="tag"]').boundingBox();
+ await page.mouse.move(start.x+start.width/2,start.y+start.height/2);await page.mouse.down();await page.mouse.move(end.x+end.width*.1,start.y+start.height/2,{steps:20});await page.mouse.up();
+ await expect.poll(headers).toEqual(['name','person','tag','flag']);results.push({scenario:'LTR header pointer reorder',headers:await headers()});
+ await page.screenshot({path:`${out}/ltr-header-reordered.png`,fullPage:true});
+ fs.writeFileSync(`${out}/extra-results.json`,JSON.stringify(results,null,2));console.log(JSON.stringify(results,null,2));
+}finally{await browser.close();}

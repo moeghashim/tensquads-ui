@@ -1,0 +1,41 @@
+[
+  {
+    "surface": "390px ltr filtered empty state after inline scrolling",
+    "visibleClearFilters": true,
+    "rows": 0,
+    "clearBounds": {
+      "x": 150.078125,
+      "y": 707,
+      "width": 89.828125,
+      "height": 28
+    },
+    "scrollBounds": {
+      "x": 31,
+      "y": 479,
+      "width": 328,
+      "height": 320
+    }
+  },
+  {
+    "surface": "390px rtl filtered empty state after inline scrolling",
+    "visibleClearFilters": true,
+    "rows": 0,
+    "clearBounds": {
+      "x": 146.921875,
+      "y": 707,
+      "width": 96.171875,
+      "height": 28
+    },
+    "scrollBounds": {
+      "x": 31,
+      "y": 499,
+      "width": 328,
+      "height": 300
+    }
+  },
+  {
+    "surface": "Components catalog",
+    "allSpecimensScaled": true,
+    "recordTableVisible": true
+  }
+]

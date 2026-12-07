@@ -1,0 +1,16 @@
+{
+  "baseline": "Configured pnpm install --frozen-lockfile && pnpm run verify was reported exit 1 before this phase; target commit corrects regression-test formatting. Full verification belongs to outer executor and was not rerun here.",
+  "playwright": {
+    "command": "PREVIEW_PORT=5194 SMOKE_ROUTES='[\"/components/RecordTable\"]' MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" mise exec -- pnpm exec playwright test e2e/record-table.spec.ts e2e/locale-theme-smoke-1.spec.ts --grep 'column menu, typed|RTL pointer|smoke /components/RecordTable|keyboard navigation, sorting' --workers=2",
+    "exit": 0,
+    "build": "Production preview build and local Wrangler preview completed within Playwright webServer lifecycle."
+  },
+  "synthetic": {
+    "command": "MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" mise exec -- pnpm exec node .local-record-table/drive.mjs",
+    "exit": 0,
+    "result": "local-contract-results.json",
+    "surface": "Real RecordTable React component and styles, Vite localhost:5195, disposable five-row synthetic dataset.",
+    "oracle": "Task 004 and RecordTable public contract; distinct AbC/abc/ padded option IDs; only explicit false row b; stable host order must remain authoritative when proposals are rejected."
+  },
+  "driver_corrections": "Initial disposable driver attempts raced closing popup editors and used an incorrect empty-operator accessible name. Final driver waits for editor disappearance and initial value, uses the documented is empty name, and reloads between independent pointer/filter checks."
+}

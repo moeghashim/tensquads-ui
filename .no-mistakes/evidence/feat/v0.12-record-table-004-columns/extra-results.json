@@ -1,0 +1,36 @@
+[
+  {
+    "scenario": "chip edit",
+    "rows": [
+      "b"
+    ]
+  },
+  {
+    "scenario": "chip remove",
+    "rows": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ]
+  },
+  {
+    "scenario": "panel pointer reorder",
+    "headers": [
+      "name",
+      "tag",
+      "flag",
+      "person"
+    ]
+  },
+  {
+    "scenario": "LTR header pointer reorder",
+    "headers": [
+      "name",
+      "person",
+      "tag",
+      "flag"
+    ]
+  }
+]

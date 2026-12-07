@@ -1,0 +1,28 @@
+{
+  "target": "c8b13dcd9bb353a049e6b882710ac9a787270403",
+  "oracle": "D54 task 004, RecordTable public contract, and user-accepted R1/R2/R3 fixes",
+  "focused_playwright": {
+    "exit_code": 0,
+    "tests": [
+      "column menu, typed filters, Clear, empty slot, hiding, and keyboard column reorder",
+      "RTL pointer drag on a movable column header mirrors toward the inline end",
+      "catalog stages fit the full specimen at mobile and desktop widths",
+      "catalog specimen scale is deterministic across locale and theme and previews show dialog, tooltip, and clean copy",
+      "smoke /components/RecordTable renders in en/ar \u00d7 light/dark with RTL, a11y, 390px fit and D20 screenshots"
+    ],
+    "preview_port": 5194,
+    "production_build_completed": true
+  },
+  "synthetic_browser_driver": {
+    "exit_code": 0,
+    "port": 5195,
+    "transcript": "synthetic-contract-transcript.txt"
+  },
+  "preview_browser_driver": {
+    "exit_code": 0,
+    "port": 5194,
+    "transcript": "preview-interactions-transcript.txt"
+  },
+  "cleanup": "Browser children closed; both explicitly launched servers stopped with SIGINT (exit 130); disposable fixture, preview build and test outputs removed; materialized dependencies retained.",
+  "baseline": "Outer configured install+verify command reported exit 1. Full-suite rerun and static checks belong to outer executor and were not run in this targeted phase."
+}
