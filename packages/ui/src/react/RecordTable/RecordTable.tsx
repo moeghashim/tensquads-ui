@@ -2,9 +2,10 @@
 
 // Adapted from Signalt's record table (github.com/Codehagen/Table, MIT).
 
-import type { GridCell } from "@ui-sdk/core";
+import type { GridCell, GridFocusReason } from "@ui-sdk/core";
 import {
 	Children,
+	type CSSProperties,
 	isValidElement,
 	type KeyboardEvent,
 	type ReactElement,
@@ -21,14 +22,35 @@ import { ICON_PATHS } from "../../icons/icons.js";
 import { Checkbox, CheckboxIndicator } from "../Checkbox/Checkbox.js";
 import { Menu, MenuContent, MenuContextTrigger } from "../Menu/Menu.js";
 import { DefaultCell, formatCellText } from "./cells.js";
+import { useDragSelect } from "./drag-select.js";
+import { CellSaveMark, type EditMove, OptionPicker, TextEditor } from "./editors.js";
 import { AggregateRow } from "./footer.js";
 import { useControllableState } from "./hooks.js";
-import { columnAlign, initialsFor, isEmpty, nextSortState, sortRows } from "./logic.js";
+import {
+	columnAlign,
+	initialsFor,
+	isEmpty,
+	kindOf,
+	nextSortState,
+	rawEditorValue,
+	sortRows,
+	textEditable,
+} from "./logic.js";
 import { GridCellPart, GridRoot } from "./parts.js";
-import type { Aggregate, CellRef, RecordTableProps, RowMenuTarget, SortState } from "./types.js";
+import { SelectionBar } from "./selection-bar.js";
+import type { Aggregate, CellRef, RecordColumn, RecordTableProps, RowMenuTarget, SortState } from "./types.js";
 import { ROW_HEIGHT, useRowVirtualizer, VirtualRows } from "./virtual.js";
 
 export type * from "./types.js";
+
+const CHECK_COL_WIDTH = 40;
+const DEFAULT_COL_WIDTH = 150;
+
+type EditingCell = {
+	rowId: string;
+	columnId: string;
+	initial: string;
+};
 
 function Footer({ children }: { children: ReactNode }) {
 	return <>{children}</>;
@@ -78,6 +100,9 @@ function RecordTableRoot<T>({
 	aggregates: aggregatesProp,
 	defaultAggregates = {},
 	onAggregatesChange,
+	onCellCommit,
+	cellStatus,
+	selectionBar,
 	onRowOpen,
 	rowMenu,
 	empty,
@@ -90,11 +115,13 @@ function RecordTableRoot<T>({
 		defaultValue: defaultSort,
 		onChange: onSortChange,
 	});
-	const [selection, setSelection] = useControllableState<string[]>({
+	const [committedSelection, setSelection] = useControllableState<string[]>({
 		value: selectionProp,
 		defaultValue: defaultSelection,
 		onChange: onSelectionChange,
 	});
+	const [dragSelection, setDragSelection] = useState<string[] | null>(null);
+	const selection = dragSelection ?? committedSelection;
 	const [active, setActive] = useControllableState<CellRef | null>({
 		value: activeProp,
 		defaultValue: defaultActiveCell,
@@ -111,6 +138,7 @@ function RecordTableRoot<T>({
 	const lastCheckedRowRef = useRef<string | null>(null);
 	const shiftCheckRef = useRef(false);
 	const lastPointerTargetRef = useRef<RowMenuTarget | null>(null);
+	const [editing, setEditing] = useState<EditingCell | null>(null);
 	const [controlCell, setControlCell] = useState<{
 		area: "header" | "footer" | "selection";
 		col: number;
@@ -133,6 +161,7 @@ function RecordTableRoot<T>({
 	const ids = useMemo(() => rows.map(getRowId), [rows, getRowId]);
 	const rowIndexMap = useMemo(() => new Map(ids.map((id, index) => [id, index])), [ids]);
 	const selSet = useMemo(() => new Set(selection), [selection]);
+	const selectedRowIds = useMemo(() => ids.filter((id) => selSet.has(id)), [ids, selSet]);
 
 	const allSelected = rows.length > 0 && selection.length >= rows.length && ids.every((id) => selSet.has(id));
 	const someSelected = selection.length > 0 && ids.some((id) => selSet.has(id));
@@ -162,6 +191,17 @@ function RecordTableRoot<T>({
 		setScrolledInline(Math.abs(el.scrollLeft) > 1);
 	}, []);
 
+	const dragSelect = useDragSelect({
+		ids: () => ids,
+		selection: () => selection,
+		setSelection,
+		preview: setDragSelection,
+		viewport: () => scrollRef.current,
+		onAnchorChange: (rowId) => {
+			lastCheckedRowRef.current = rowId;
+		},
+	});
+
 	const handleGridReveal = useCallback(
 		(cell: GridCell) => {
 			if (typeof scrollRef.current?.scrollTo === "function") {
@@ -171,8 +211,30 @@ function RecordTableRoot<T>({
 		[virtual, rows.length],
 	);
 
+	const extendSelectionRange = useCallback(
+		(fromIdx: number, toIdx: number) => {
+			const storedAnchor =
+				lastCheckedRowRef.current !== null ? rowIndexMap.get(lastCheckedRowRef.current) : undefined;
+			const anchorIdx = storedAnchor ?? fromIdx;
+			if (storedAnchor === undefined && ids[anchorIdx] !== undefined) {
+				lastCheckedRowRef.current = ids[anchorIdx]!;
+			}
+			const start = Math.min(anchorIdx, toIdx);
+			const end = Math.max(anchorIdx, toIdx);
+			setSelection((prev) => {
+				const next = new Set(prev);
+				for (let i = start; i <= end; i += 1) {
+					const id = ids[i];
+					if (id) next.add(id);
+				}
+				return ids.filter((id) => next.has(id));
+			});
+		},
+		[ids, rowIndexMap, setSelection],
+	);
+
 	const handleGridMove = useCallback(
-		(cell: GridCell) => {
+		(cell: GridCell, details?: { from: GridCell | null; reason: GridFocusReason; shift: boolean }) => {
 			if (cell.row === 0 || cell.row === rows.length + 1) {
 				setControlCell({ area: cell.row === 0 ? "header" : "footer", col: cell.col, active: activeProp });
 				return;
@@ -183,8 +245,15 @@ function RecordTableRoot<T>({
 			const nextActive = { rowId, columnId: col.id };
 			setControlCell(selectable && cell.col === 0 ? { area: "selection", col: 0, active: nextActive } : null);
 			setActive(nextActive);
+
+			if (selectable && cell.col === 0 && details?.shift && details.reason !== "item-press") {
+				const toIdx = cell.row - 1;
+				const fromIdx =
+					details.from && details.from.row >= 1 && details.from.row <= rows.length ? details.from.row - 1 : toIdx;
+				extendSelectionRange(fromIdx, toIdx);
+			}
 		},
-		[ids, columns, rows.length, selectable, activeProp, setActive],
+		[ids, columns, rows.length, selectable, activeProp, setActive, extendSelectionRange],
 	);
 
 	const toggleRowSelection = useCallback(
@@ -212,6 +281,96 @@ function RecordTableRoot<T>({
 			lastCheckedRowRef.current = rowId;
 		},
 		[ids, rowIndexMap, setSelection],
+	);
+
+	const focusDataCell = useCallback(
+		(ri: number, ci: number, selectionCell = false) => {
+			if (rows.length === 0 || columns.length === 0) return;
+			const rr = Math.max(0, Math.min(ri, rows.length - 1));
+			const cc = Math.max(0, Math.min(ci, columns.length - 1));
+			const rowId = ids[rr];
+			const col = columns[cc];
+			if (!rowId || !col) return;
+			const nextActive = { rowId, columnId: col.id };
+			setControlCell(selectionCell ? { area: "selection", col: 0, active: nextActive } : null);
+			setActive(nextActive);
+			handleGridReveal({ row: rr + 1, col: selectionCell ? 0 : cc + (selectable ? 1 : 0) });
+			const revealAndFocus = (container: HTMLElement, target: HTMLElement) => {
+				target.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+				const cellRect = target.getBoundingClientRect();
+				const viewRect = container.getBoundingClientRect();
+				if (viewRect.width > 0 && cellRect.width > 0) {
+					if (cellRect.right > viewRect.right) {
+						container.scrollLeft += cellRect.right - viewRect.right;
+					} else if (cellRect.left < viewRect.left) {
+						container.scrollLeft -= viewRect.left - cellRect.left;
+					}
+				}
+				target.focus({ preventScroll: true });
+			};
+			const findAndFocus = () => {
+				const container = scrollRef.current;
+				if (!container) return false;
+				const rowEls = container.querySelectorAll<HTMLElement>("tr[data-row-id]");
+				for (const tr of rowEls) {
+					if (tr.dataset.rowId !== rowId) continue;
+					if (selectionCell) {
+						const check = tr.querySelector<HTMLElement>('td[data-grid-col="0"]');
+						if (check) revealAndFocus(container, check);
+						return !!check;
+					}
+					const cells = tr.querySelectorAll<HTMLElement>("td[data-col]");
+					for (const td of cells) {
+						if (td.dataset.col === col.id) {
+							revealAndFocus(container, td);
+							return true;
+						}
+					}
+				}
+				return false;
+			};
+			if (!findAndFocus()) {
+				requestAnimationFrame(() => {
+					findAndFocus();
+				});
+			}
+		},
+		[rows.length, columns, ids, setActive, handleGridReveal, selectable],
+	);
+
+	const startEdit = useCallback(
+		(row: T, col: RecordColumn<T>, initialOverride?: string) => {
+			if (!col.editable) return;
+			const rowId = getRowId(row);
+			if (col.type === "boolean") {
+				onCellCommit?.(rowId, col.id, col.accessor(row) !== true);
+				return;
+			}
+			setEditing({
+				rowId,
+				columnId: col.id,
+				initial:
+					initialOverride ??
+					(col.options && (col.type === "tag" || col.type === "person")
+						? ""
+						: rawEditorValue(col.accessor(row), col.type, kindOf(col))),
+			});
+		},
+		[getRowId, onCellCommit],
+	);
+
+	const finishEdit = useCallback(
+		(rowId: string, ri: number, ci: number, col: RecordColumn<T>, value: string | null, move: EditMove) => {
+			setEditing(null);
+			if (value !== null) {
+				onCellCommit?.(rowId, col.id, value);
+			}
+			if (move === "down") focusDataCell(ri + 1, ci);
+			else if (move === "end") focusDataCell(ri, ci + 1);
+			else if (move === "start") focusDataCell(ri, ci - 1);
+			else if (move === "stay") focusDataCell(ri, ci);
+		},
+		[onCellCommit, focusDataCell],
 	);
 
 	const targetFor = useCallback(
@@ -272,7 +431,16 @@ function RecordTableRoot<T>({
 	const resolvedLabel = ariaLabel ?? (locale === "ar" ? "السجلات" : "Records");
 	const selectAllLabel = locale === "ar" ? "تحديد كل الصفوف" : "Select all rows";
 	const colCount = columns.length + (selectable ? 1 : 0);
-	const totalWidth = (selectable ? 40 : 0) + columns.reduce((sum, col) => sum + (col.width ?? 150), 0);
+	const pinnedInlineStart =
+		(selectable ? CHECK_COL_WIDTH : 0) + (columns[0] ? (columns[0].width ?? DEFAULT_COL_WIDTH) : 0);
+	const totalWidth =
+		(selectable ? CHECK_COL_WIDTH : 0) + columns.reduce((sum, col) => sum + (col.width ?? DEFAULT_COL_WIDTH), 0);
+	const scrollStyle = {
+		...(maxHeight !== undefined ? { maxBlockSize: maxHeight } : undefined),
+		"--ts-rt-pinned-inline-start": `${pinnedInlineStart}px`,
+		"--ts-rt-sticky-block-start": `${ROW_HEIGHT}px`,
+		"--ts-rt-sticky-block-end": `${rows.length > 0 ? ROW_HEIGHT : 0}px`,
+	} as CSSProperties;
 	const pageSize = Math.max(
 		5,
 		scrollEl && scrollEl.clientHeight > ROW_HEIGHT * 2
@@ -301,12 +469,7 @@ function RecordTableRoot<T>({
 		: Math.max(0, activeColIdx) + (selectable ? 1 : 0);
 
 	const tableContent = (
-		<div
-			ref={setScrollNode}
-			className="ts-rt-scroll"
-			onScroll={handleScroll}
-			style={maxHeight !== undefined ? { maxBlockSize: maxHeight } : undefined}
-		>
+		<div ref={setScrollNode} className="ts-rt-scroll" onScroll={handleScroll} style={scrollStyle}>
 			<table
 				// biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: Semantic table with interactive APG grid navigation.
 				role="grid"
@@ -320,9 +483,9 @@ function RecordTableRoot<T>({
 				style={{ minInlineSize: totalWidth }}
 			>
 				<colgroup>
-					{selectable && <col style={{ inlineSize: 40 }} />}
+					{selectable && <col style={{ inlineSize: CHECK_COL_WIDTH }} />}
 					{columns.map((col) => (
-						<col key={col.id} style={{ inlineSize: col.width ?? 150 }} />
+						<col key={col.id} style={{ inlineSize: col.width ?? DEFAULT_COL_WIDTH }} />
 					))}
 				</colgroup>
 				<thead>
@@ -442,12 +605,24 @@ function RecordTableRoot<T>({
 												row={ri + 1}
 												col={0}
 												aria-colindex={1}
-												className="ts-rt-td ts-rt-pin-check"
+												className="ts-rt-td ts-rt-pin-check ts-rt-check-td"
 												onPointerDown={(e) => {
 													shiftCheckRef.current = e.shiftKey;
+													dragSelect.onPointerDown(e, ri);
 												}}
 												onMouseDown={(e) => {
 													shiftCheckRef.current = e.shiftKey;
+												}}
+												onKeyDown={(e) => {
+													if (!e.shiftKey || (e.key !== "ArrowDown" && e.key !== "ArrowUp")) return;
+													const nextIdx =
+														e.key === "ArrowDown"
+															? Math.min(rows.length - 1, ri + 1)
+															: Math.max(0, ri - 1);
+													if (nextIdx === ri) return;
+													e.preventDefault();
+													extendSelectionRange(ri, nextIdx);
+													focusDataCell(nextIdx, 0, true);
 												}}
 											>
 												<span className="ts-rt-check-cell">
@@ -468,6 +643,8 @@ function RecordTableRoot<T>({
 										)}
 										{columns.map((col, ci) => {
 											const align = columnAlign(col);
+											const isEditing = editing?.rowId === rowId && editing.columnId === col.id;
+											const status = cellStatus?.[`${rowId}:${col.id}`];
 											const tdClass = [
 												"ts-rt-td",
 												ci === 0 && "ts-rt-pin-first",
@@ -480,6 +657,14 @@ function RecordTableRoot<T>({
 											const emptyLabel = isEmpty(cellVal)
 												? `${col.header}: ${locale === "ar" ? "فارغ" : "empty"}`
 												: undefined;
+											const editorLabel =
+												locale === "ar"
+													? firstColText
+														? `${col.header} لـ ${firstColText}`
+														: col.header
+													: firstColText
+														? `${col.header} for ${firstColText}`
+														: col.header;
 											return (
 												<GridCellPart
 													key={col.id}
@@ -488,65 +673,138 @@ function RecordTableRoot<T>({
 													col={ci + (selectable ? 1 : 0)}
 													data-col={col.id}
 													data-cell={`${ri}:${ci}`}
+													data-editable={col.editable ? "" : undefined}
+													data-editing={isEditing ? "" : undefined}
 													aria-colindex={ci + (selectable ? 2 : 1)}
-													aria-label={emptyLabel}
+													aria-label={isEditing ? undefined : emptyLabel}
 													className={tdClass}
+													onClick={(e) => {
+														if (!col.editable || isEditing) return;
+														const targetEl = e.target instanceof Element ? e.target : null;
+														if (targetEl?.closest("[data-row-open]")) return;
+														setActive({ rowId, columnId: col.id });
+														startEdit(row, col);
+													}}
 													onKeyDown={(e) => {
-														if (e.target !== e.currentTarget || e.defaultPrevented) return;
-														if (e.key === " " && selectable) {
+														if (isEditing || e.target !== e.currentTarget || e.defaultPrevented) return;
+														if (e.key === " ") {
+															if (col.editable && col.type === "boolean") {
+																e.preventDefault();
+																startEdit(row, col);
+																return;
+															}
+															if (selectable) {
+																e.preventDefault();
+																toggleRowSelection(rowId, ri);
+															}
+															return;
+														}
+														if (e.key === "Enter") {
+															if (col.editable) {
+																e.preventDefault();
+																startEdit(row, col);
+															} else if (ci === 0 && onRowOpen) {
+																e.preventDefault();
+																onRowOpen(rowId);
+															}
+															return;
+														}
+														if (e.key === "F2" && col.editable) {
 															e.preventDefault();
-															toggleRowSelection(rowId, ri);
-														} else if (e.key === "Enter" && ci === 0 && onRowOpen) {
+															startEdit(row, col);
+															return;
+														}
+														if (
+															e.key.length === 1 &&
+															!e.metaKey &&
+															!e.ctrlKey &&
+															!e.altKey &&
+															col.editable &&
+															(textEditable(col.type) || col.type === "tag" || col.type === "person")
+														) {
 															e.preventDefault();
-															onRowOpen(rowId);
+															startEdit(row, col, e.key);
 														}
 													}}
 												>
-													<div className="ts-rt-cell">
-														{ci === 0 ? (
-															<div className="ts-rt-product">
-																{!col.cell && firstColText && (
-																	<span className="ts-rt-tile" aria-hidden="true">
-																		{initialsFor(firstColText)}
-																	</span>
-																)}
-																<div className="ts-rt-product__copy">
-																	{onRowOpen ? (
-																		<button
-																			type="button"
-																			tabIndex={-1}
-																			className="ts-rt-title-chip"
-																			data-row-open={rowId}
-																			onClick={(e) => {
-																				e.stopPropagation();
-																				setActive({ rowId, columnId: col.id });
-																				onRowOpen(rowId);
-																			}}
-																		>
-																			<DefaultCell row={row} col={col} locale={locale} />
-																		</button>
-																	) : (
-																		<span className="ts-rt-title-chip ts-rt-title-chip--static">
-																			<DefaultCell row={row} col={col} locale={locale} />
+													{isEditing ? (
+														col.options && (col.type === "tag" || col.type === "person") ? (
+															<OptionPicker
+																key={`${rowId}:${col.id}`}
+																options={col.options}
+																initial={editing.initial}
+																value={isEmpty(cellVal) ? null : String(cellVal)}
+																variant={col.type === "person" ? "person" : "tag"}
+																locale={locale}
+																header={col.header}
+																onValueChange={(val, move = "stay") =>
+																	finishEdit(rowId, ri, ci, col, val, move)
+																}
+																onDismiss={(move = "stay") =>
+																	finishEdit(rowId, ri, ci, col, null, move)
+																}
+															/>
+														) : (
+															<TextEditor
+																key={`${rowId}:${col.id}`}
+																initial={editing.initial}
+																kind={kindOf(col)}
+																columnType={col.type}
+																align={align}
+																label={editorLabel}
+																locale={locale}
+																onDone={(val, move) => finishEdit(rowId, ri, ci, col, val, move)}
+															/>
+														)
+													) : (
+														<div className="ts-rt-cell">
+															{align === "end" && <CellSaveMark status={status} locale={locale} />}
+															{ci === 0 ? (
+																<div className="ts-rt-product">
+																	{!col.cell && firstColText && (
+																		<span className="ts-rt-tile" aria-hidden="true">
+																			{initialsFor(firstColText)}
 																		</span>
 																	)}
-																	{col.detail?.(row) ? (
-																		<span
-																			className={
-																				col.detailMono
-																					? "ts-rt-detail ts-rt-detail--mono"
-																					: "ts-rt-detail"
-																			}
-																		>
-																			{col.detail(row)}
-																		</span>
-																	) : null}
+																	<div className="ts-rt-product__copy">
+																		{onRowOpen ? (
+																			<button
+																				type="button"
+																				tabIndex={-1}
+																				className="ts-rt-title-chip"
+																				data-row-open={rowId}
+																				onClick={(e) => {
+																					e.stopPropagation();
+																					setActive({ rowId, columnId: col.id });
+																					onRowOpen(rowId);
+																				}}
+																			>
+																				<DefaultCell row={row} col={col} locale={locale} />
+																			</button>
+																		) : (
+																			<span className="ts-rt-title-chip ts-rt-title-chip--static">
+																				<DefaultCell row={row} col={col} locale={locale} />
+																			</span>
+																		)}
+																		{col.detail?.(row) ? (
+																			<span
+																				className={
+																					col.detailMono
+																						? "ts-rt-detail ts-rt-detail--mono"
+																						: "ts-rt-detail"
+																				}
+																			>
+																				{col.detail(row)}
+																			</span>
+																		) : null}
+																	</div>
 																</div>
-															</div>
-														) : (
-															<DefaultCell row={row} col={col} locale={locale} />
-														)}
-													</div>
+															) : (
+																<DefaultCell row={row} col={col} locale={locale} />
+															)}
+															{align !== "end" && <CellSaveMark status={status} locale={locale} />}
+														</div>
+													)}
 												</GridCellPart>
 											);
 										})}
@@ -582,7 +840,9 @@ function RecordTableRoot<T>({
 			activeRow={gridRow}
 			activeCol={gridCol}
 			onFocusCapture={(event) => {
-				const cell = (event.target as HTMLElement).closest<HTMLElement>("[data-grid-row]");
+				const target = event.target as HTMLElement;
+				if (target.closest('[data-slot="record-table-editor"]')) return;
+				const cell = target.closest<HTMLElement>("[data-grid-row]");
 				if (cell) handleGridMove({ row: Number(cell.dataset.gridRow), col: Number(cell.dataset.gridCol) });
 			}}
 			onMove={handleGridMove}
@@ -590,6 +850,14 @@ function RecordTableRoot<T>({
 			data-slot="record-table"
 			className={["ts-record-table", className].filter(Boolean).join(" ")}
 		>
+			{selectable && selectionBar && (
+				<SelectionBar
+					rowIds={selectedRowIds}
+					locale={locale}
+					onClear={() => setSelection([])}
+					renderContent={selectionBar}
+				/>
+			)}
 			{rowMenu ? (
 				<Menu
 					open={menuTarget !== null}

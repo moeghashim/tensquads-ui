@@ -73,7 +73,14 @@ export const recordTableGrid = definePrimitive({
 					}
 					api.grid.keydown(event);
 				},
-				pointerdown: (event, { api, props }) => {
+				pointerdown: (event, { api, props, el }) => {
+					const target = event.target;
+					if (
+						!(target instanceof Element) ||
+						!el?.contains(target) ||
+						target.closest('[data-slot="record-table-editor"]')
+					)
+						return;
 					api.grid.focus(props, { reason: "item-press", event, shift: event.shiftKey });
 				},
 			},

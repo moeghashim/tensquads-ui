@@ -1,6 +1,38 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("RecordTable", () => {
+	test("native date Enter commits and moves down after pointer interaction", async ({ page }) => {
+		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		const grid = page.getByTestId("record-table-products-card").getByRole("grid", { name: "Products", exact: true });
+		const cell = grid.locator("tbody tr[data-row-id]").first().locator('[data-col="updated"]');
+		const nextCell = grid.locator("tbody tr[data-row-id]").nth(1).locator('[data-col="updated"]');
+		await cell.click();
+		const input = cell.getByLabel(/Updated for/);
+		await input.fill("2026-12-08");
+		await input.click();
+		await expect(input).toBeFocused();
+		await input.press("Enter");
+		await expect(cell).toContainText("Dec 8, 2026");
+		await expect(input).toHaveCount(0);
+		await expect(nextCell).toBeFocused();
+	});
+
+	test("typing on a native date cell opens its editor", async ({ page }) => {
+		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		const grid = page.getByTestId("record-table-products-card").getByRole("grid", { name: "Products", exact: true });
+		const cell = grid.locator("tbody tr[data-row-id]").first().locator('[data-col="updated"]');
+		const oldDate = await cell.textContent();
+		await cell.focus();
+		await page.keyboard.press("2");
+		const input = cell.getByLabel(/Updated for/);
+		await expect(input).toHaveAttribute("type", "date");
+		await expect(input).toBeFocused();
+		await input.press("Escape");
+		await expect(input).toHaveCount(0);
+		await expect(cell).toHaveText(oldDate);
+		await expect(cell).toBeFocused();
+	});
+
 	test("keyboard navigation, sorting, selection, row menu, and virtualization", async ({ page }) => {
 		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
 		await expect(page.getByRole("heading", { name: "RecordTable", level: 1, exact: true })).toBeVisible();
@@ -132,5 +164,86 @@ test.describe("RecordTable", () => {
 		// Arabic 1,000-row example uses Arabic-Indic digits.
 		const bulkGrid = page.getByRole("grid", { name: "الكتالوج الكامل", exact: true });
 		await expect(bulkGrid.locator('[data-cell="0:0"]')).toContainText("عود رقم ١");
+	});
+
+	test("inline editing by keyboard and pointer, Escape, tag picker, save marks, and selection bar", async ({
+		page,
+	}) => {
+		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		const productsCard = page.getByTestId("record-table-products-card");
+		const grid = productsCard.getByRole("grid", { name: "Products", exact: true });
+		await expect(grid).toBeVisible();
+
+		// Click price cell to edit: shows raw number, rejects invalid input, commits valid number with Enter and moves down.
+		const priceCell0 = grid.locator('[data-row-id="p-01"] [data-col="price"]');
+		await priceCell0.click();
+		const priceInput = grid.getByRole("textbox", { name: /Price for Royal Cambodian Oud/ });
+		await expect(priceInput).toBeVisible();
+		await expect(priceInput).toHaveValue("890");
+
+		// Invalid number shows Field invalid state and does not commit.
+		await priceInput.fill("abc");
+		await page.keyboard.press("Enter");
+		await expect(priceInput).toHaveAttribute("aria-invalid", "true");
+		await expect(grid.getByText("Enter a valid number")).toBeVisible();
+
+		// Escape cancels and keeps old value.
+		await page.keyboard.press("Escape");
+		await expect(priceCell0).toContainText("SAR 890.00");
+
+		// Edit by keyboard (Enter), commit new value with Enter, verify saved mark.
+		await priceCell0.focus();
+		await page.keyboard.press("Enter");
+		const priceInput2 = grid.getByRole("textbox", { name: /Price for Royal Cambodian Oud/ });
+		await priceInput2.fill("910");
+		await page.keyboard.press("Enter");
+		await expect(priceCell0).toContainText("SAR 910.00");
+		await expect(priceCell0.locator('[data-save-status="saved"]')).toHaveAttribute("data-ts-play", "");
+
+		// Tag picker: click Status cell, verify current option is selected, filter and pick Draft.
+		const statusCell0 = grid.locator('[data-row-id="p-01"] [data-col="status"]');
+		await statusCell0.click();
+		const statusCombo = grid.getByRole("combobox", { name: "Status" });
+		await expect(statusCombo).toBeVisible();
+		await expect(page.getByRole("option", { name: "Live" })).toHaveAttribute("aria-selected", "true");
+		await statusCombo.fill("Draft");
+		await page.getByRole("option", { name: "Draft" }).click();
+		await expect(statusCell0).toContainText("Draft");
+		await expect(statusCell0.locator('[data-save-status="saved"]')).toHaveAttribute("data-ts-play", "");
+
+		// Selection bar: select 2 rows, verify count, Delete data-agent-confirm, and Clear.
+		const row0Check = grid.locator('tr[data-row-id="p-01"] [role="checkbox"]').first();
+		const row1Check = grid.locator('tr[data-row-id="p-02"] [role="checkbox"]').first();
+		await row0Check.click();
+		await row1Check.click();
+
+		const bar = productsCard.locator('[data-slot="record-table-selection-bar"]');
+		await expect(bar).toBeVisible();
+		await expect(bar).toContainText("2 selected");
+		const deleteBtn = bar.getByRole("button", { name: "Delete" });
+		await expect(deleteBtn).toHaveAttribute("data-agent-confirm", "Delete 2 products");
+
+		await bar.getByRole("button", { name: "Clear" }).click();
+		await expect(bar).toHaveCount(0);
+	});
+
+	test("Tab after editing reveals a destination column that starts outside a narrow viewport", async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		const grid = page.getByTestId("record-table-products-card").getByRole("grid", { name: "Products", exact: true });
+		await expect(grid).toBeVisible();
+
+		const row = grid.locator('tbody tr[data-row-id="p-01"]');
+		const priceCell = row.locator('[data-col="price"]');
+		const stockCell = row.locator('[data-col="stock"]');
+		await expect(stockCell).not.toBeInViewport({ ratio: 1 });
+
+		await priceCell.click();
+		const priceInput = grid.getByRole("textbox", { name: /Price for Royal Cambodian Oud/ });
+		await expect(priceInput).toBeFocused();
+		await priceInput.press("Tab");
+
+		await expect(stockCell).toBeFocused();
+		await expect(stockCell).toBeInViewport({ ratio: 1 });
 	});
 });

@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
 import { Badge, type BadgeTone } from "../Badge/Badge.js";
+import { initialsFor } from "../internal/initials.js";
 import { animateReorderedItems, measureOffsets, stopLayoutMotion } from "../internal/motion/layout.js";
 
 export type DataTableColumn = { key: string; label: string; align?: "start" | "end"; width?: string; mono?: boolean };
@@ -11,12 +12,6 @@ export type DataTableProps = {
 	selectedId?: string;
 	onRowSelect?: (id: string) => void;
 };
-
-function initialsFor(name: string) {
-	const words = name.trim().split(/\s+/).filter(Boolean);
-	const initials = words.length > 1 ? `${words[0]?.[0] ?? ""}${words[1]?.[0] ?? ""}` : (words[0] ?? "").slice(0, 2);
-	return initials.toLocaleUpperCase("en");
-}
 
 export function EntityCell({
 	name,

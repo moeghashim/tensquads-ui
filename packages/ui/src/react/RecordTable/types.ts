@@ -6,6 +6,10 @@ import type { BadgeTone } from "../Badge/Badge.js";
 
 export type ColumnType = "text" | "number" | "currency" | "url" | "person" | "tag" | "date" | "boolean";
 
+export type InputKind = "text" | "email" | "tel" | "url" | "numeric" | "decimal";
+
+export type CellSaveStatus = "saving" | "saved";
+
 export type Aggregate = "none" | "count" | "empty" | "filled" | "percentFilled" | "sum" | "avg" | "min" | "max";
 
 export type CellValue = string | number | boolean | null | undefined;
@@ -24,6 +28,8 @@ export type RecordColumn<T> = {
 	type: ColumnType;
 	accessor: (row: T) => CellValue;
 	width?: number;
+	editable?: boolean;
+	inputType?: InputKind;
 	aggregate?: Aggregate;
 	currency?: string;
 	options?: ColumnOption[];
@@ -50,6 +56,10 @@ export type RowMenuTarget = {
 	columnId: string | null;
 };
 
+export type SelectionBarTarget = {
+	rowIds: string[];
+};
+
 export type RecordTableProps<T> = {
 	data: T[];
 	getRowId: (row: T) => string;
@@ -70,6 +80,9 @@ export type RecordTableProps<T> = {
 	aggregates?: Record<string, Aggregate>;
 	defaultAggregates?: Record<string, Aggregate>;
 	onAggregatesChange?: (aggregates: Record<string, Aggregate>) => void;
+	onCellCommit?: (rowId: string, columnId: string, value: string | boolean) => void;
+	cellStatus?: Record<string, CellSaveStatus>;
+	selectionBar?: (target: SelectionBarTarget) => ReactNode;
 	onRowOpen?: (rowId: string) => void;
 	rowMenu?: (target: RowMenuTarget) => ReactNode;
 	empty?: ReactNode;
