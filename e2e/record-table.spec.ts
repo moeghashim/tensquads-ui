@@ -1,6 +1,42 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("RecordTable", () => {
+	test("native date Enter commits and moves down after pointer interaction", async ({ page }) => {
+		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		const grid = page
+			.getByTestId("record-table-products-card")
+			.getByRole("grid", { name: "Products", exact: true });
+		const cell = grid.locator('tbody tr[data-row-id]').first().locator('[data-col="updated"]');
+		const nextCell = grid.locator('tbody tr[data-row-id]').nth(1).locator('[data-col="updated"]');
+		await cell.click();
+		const input = cell.getByLabel(/Updated for/);
+		await input.fill("2026-12-08");
+		await input.click();
+		await expect(input).toBeFocused();
+		await input.press("Enter");
+		await expect(cell).toContainText("Dec 8, 2026");
+		await expect(input).toHaveCount(0);
+		await expect(nextCell).toBeFocused();
+	});
+
+	test("typing on a native date cell opens its editor", async ({ page }) => {
+		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		const grid = page
+			.getByTestId("record-table-products-card")
+			.getByRole("grid", { name: "Products", exact: true });
+		const cell = grid.locator('tbody tr[data-row-id]').first().locator('[data-col="updated"]');
+		const oldDate = await cell.innerText();
+		await cell.focus();
+		await page.keyboard.press("2");
+		const input = cell.getByLabel(/Updated for/);
+		await expect(input).toHaveAttribute("type", "date");
+		await expect(input).toBeFocused();
+		await input.press("Escape");
+		await expect(input).toHaveCount(0);
+		await expect(cell).toHaveText(oldDate);
+		await expect(cell).toBeFocused();
+	});
+
 	test("keyboard navigation, sorting, selection, row menu, and virtualization", async ({ page }) => {
 		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
 		await expect(page.getByRole("heading", { name: "RecordTable", level: 1, exact: true })).toBeVisible();

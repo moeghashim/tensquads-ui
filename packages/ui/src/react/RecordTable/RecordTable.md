@@ -21,7 +21,7 @@
 | `onCellCommit` | `(rowId: string, columnId: string, value: string \| boolean) => void` | Called when an inline edit or boolean toggle commits a valid value. |
 | `cellStatus` | `Record<string, "saving" \| "saved">` | Per-cell save mark keyed by `"${rowId}:${columnId}"`. `"saving"` appears after 150 ms; `"saved"` draws a check mark and fades out. |
 | `selectionBar` | `(target: SelectionBarTarget) => ReactNode` | Actions rendered in the selection bar while one or more rows are selected (`target.rowIds`). |
-| `onRowOpen` | `(rowId: string) => void` | Called when the first column title chip is pressed or Enter is pressed on a first-column cell. |
+| `onRowOpen` | `(rowId: string) => void` | Called when the first column title chip is pressed or Enter is pressed on a read-only first-column cell. |
 | `rowMenu` | `(target: RowMenuTarget) => ReactNode` | Returns `MenuItem` elements for right-click, long press, or `Shift+F10`. |
 | `empty` | `ReactNode` | Rendered when `data` is empty (typically [EmptyState](../EmptyState/EmptyState.md)). |
 | `selectable` | `boolean` | Shows the checkbox column and enables Space, Shift+click, Shift+arrows, and drag selection. Defaults to `true`. |
@@ -68,14 +68,14 @@ In React tables, totals cells without a calculation stay visually blank until ho
 | `Ctrl`/`Cmd` + `Home` / `End` | Grid cell | Move to the first or last cell in the grid. |
 | `PageUp` / `PageDown` | Grid cell | Move one page up or down. |
 | `Enter` or `F2` | Editable cell | Start inline editing or open the option picker. |
-| Printable key | Text, numeric, URL, tag or person editable cell | Start editing or picker search with that character. Native date inputs start with click, Enter or F2. |
+| Printable key | Text, numeric, URL, date, tag or person editable cell | Start editing or picker search with that character. |
 | `Enter` | Text editor or picker option | Commit and move to the cell below. |
 | `Tab` / `Shift+Tab` | Inline editor or picker | Commit an input value or dismiss the picker and move to the inline end or inline start cell. |
 | `Escape` | Inline editor or picker | Cancel and restore the previous value. |
 | `Space` | Editable boolean cell | Toggle value and commit immediately. |
 | `Space` | Data cell | Toggle selection for the current row. |
 | `Shift+ArrowUp` / `Shift+ArrowDown` | Checkbox column | Extend row selection along the checkbox column. |
-| `Enter` | First-column cell with `onRowOpen` | Open the record. |
+| `Enter` | Read-only first-column cell with `onRowOpen` | Open the record. |
 | `Shift+F10` or `ContextMenu` | Row cell | Open `rowMenu` for the row or current selection. |
 
 ## Motion

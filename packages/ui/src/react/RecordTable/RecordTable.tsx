@@ -679,14 +679,12 @@ function RecordTableRoot<T>({
 															return;
 														}
 														if (e.key === "Enter") {
-															if (ci === 0 && onRowOpen) {
-																e.preventDefault();
-																onRowOpen(rowId);
-																return;
-															}
 															if (col.editable) {
 																e.preventDefault();
 																startEdit(row, col);
+															} else if (ci === 0 && onRowOpen) {
+																e.preventDefault();
+																onRowOpen(rowId);
 															}
 															return;
 														}
@@ -701,8 +699,7 @@ function RecordTableRoot<T>({
 															!e.ctrlKey &&
 															!e.altKey &&
 															col.editable &&
-															(textEditable(col.type) || col.type === "tag" || col.type === "person") &&
-															(col.type !== "date" || kindOf(col) !== "text")
+															(textEditable(col.type) || col.type === "tag" || col.type === "person")
 														) {
 															e.preventDefault();
 															startEdit(row, col, e.key);

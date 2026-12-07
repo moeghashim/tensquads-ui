@@ -125,6 +125,9 @@ export function TextEditor({
 						if (e.key === "Escape") {
 							e.preventDefault();
 							cancel();
+						} else if (e.key === "Enter") {
+							e.preventDefault();
+							commit("down");
 						} else if (e.key === "Tab") {
 							e.preventDefault();
 							commit(e.shiftKey ? "start" : "end");

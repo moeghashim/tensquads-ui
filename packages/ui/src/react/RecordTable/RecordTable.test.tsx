@@ -896,6 +896,63 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 		expect(onCommit).toHaveBeenCalledWith("p2", "price", "210");
 	});
 
+	it("Enter edits an editable first-column cell when row opening is enabled", () => {
+		const onRowOpen = vi.fn();
+		render(
+			<RecordTable
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS}
+				onRowOpen={onRowOpen}
+			/>,
+		);
+		const cell = screen.getByRole("grid").querySelector<HTMLElement>('[data-cell="0:0"]')!;
+		fireEvent.keyDown(cell, { key: "Enter" });
+		expect(screen.getByRole("textbox", { name: "Product for Oud Reserve" })).toHaveFocus();
+		expect(onRowOpen).not.toHaveBeenCalled();
+	});
+
+	it("typing opens a native date editor and Escape preserves the old date", () => {
+		const onCommit = vi.fn();
+		render(
+			<RecordTable
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS}
+				onCellCommit={onCommit}
+			/>,
+		);
+		const cell = screen.getByRole("grid").querySelector<HTMLElement>('[data-cell="0:6"]')!;
+		fireEvent.keyDown(cell, { key: "2" });
+		const input = screen.getByLabelText("Updated for Oud Reserve");
+		expect(input).toHaveAttribute("type", "date");
+		expect(input).toHaveFocus();
+		fireEvent.keyDown(input, { key: "Escape" });
+		expect(onCommit).not.toHaveBeenCalled();
+		expect(cell).toHaveTextContent("Dec 4, 2026");
+	});
+
+	it("Enter commits a native date exactly once and focuses the next row", async () => {
+		const onCommit = vi.fn();
+		render(
+			<RecordTable
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS}
+				onCellCommit={onCommit}
+			/>,
+		);
+		const grid = screen.getByRole("grid");
+		fireEvent.click(grid.querySelector<HTMLElement>('[data-cell="0:6"]')!);
+		const input = screen.getByLabelText("Updated for Oud Reserve");
+		fireEvent.change(input, { target: { value: "2026-12-08" } });
+		fireEvent.pointerDown(input);
+		fireEvent.keyDown(input, { key: "Enter" });
+		expect(onCommit).toHaveBeenCalledExactlyOnceWith("p1", "updated", "2026-12-08");
+		expect(screen.queryByLabelText("Updated for Oud Reserve")).not.toBeInTheDocument();
+		await waitFor(() => expect(grid.querySelector('[data-cell="1:6"]')).toHaveFocus());
+	});
+
 	it("rejects invalid numbers with the Field error style and does not commit", () => {
 		const onCommit = vi.fn();
 		render(
