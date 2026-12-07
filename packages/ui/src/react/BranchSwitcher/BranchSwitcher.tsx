@@ -88,11 +88,26 @@ const branchSwitcher = definePrimitive({
 		const change = createChange(context);
 		let focusedSide: BranchDirection | null = null;
 
+		const activeSide = (): BranchDirection | null => {
+			for (const side of ["prev", "next"] as const) {
+				const el = context.element(side) as HTMLButtonElement | undefined;
+				if (el && el.ownerDocument.activeElement === el) {
+					return side;
+				}
+			}
+			return null;
+		};
+
 		const recoverFocus = () => {
-			if (!focusedSide) return;
 			const state = context.store.get();
-			if (!isSideDisabled(state, focusedSide)) return;
-			const lostSide = focusedSide;
+			const currentActive = activeSide();
+			const lostSide =
+				currentActive && isSideDisabled(state, currentActive)
+					? currentActive
+					: focusedSide && isSideDisabled(state, focusedSide)
+						? focusedSide
+						: null;
+			if (!lostSide) return;
 			focusedSide = null;
 			const lostEl = context.element(lostSide) as HTMLButtonElement | undefined;
 			if (!lostEl) return;
@@ -116,6 +131,8 @@ const branchSwitcher = definePrimitive({
 			const current = clamp(state.value, state.total);
 			const next = direction === "prev" ? current - 1 : current + 1;
 			if (next < 1 || next > state.total) return false;
+			const active = activeSide();
+			if (active) focusedSide = active;
 			return change("value", next, { reason, event, direction });
 		};
 
@@ -161,6 +178,11 @@ const branchSwitcher = definePrimitive({
 			press: ({ api }, event) => {
 				api.step("prev", "click", event);
 			},
+			bind: (el, { api }) => {
+				if (el.ownerDocument.activeElement === el) {
+					api.trackFocus("prev");
+				}
+			},
 			on: {
 				focus: (_event, { api }) => {
 					api.trackFocus("prev");
@@ -188,6 +210,11 @@ const branchSwitcher = definePrimitive({
 			}),
 			press: ({ api }, event) => {
 				api.step("next", "click", event);
+			},
+			bind: (el, { api }) => {
+				if (el.ownerDocument.activeElement === el) {
+					api.trackFocus("next");
+				}
 			},
 			on: {
 				focus: (_event, { api }) => {
