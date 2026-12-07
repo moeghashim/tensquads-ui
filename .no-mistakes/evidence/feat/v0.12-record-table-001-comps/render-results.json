@@ -1,0 +1,4378 @@
+{
+  "oracle": "Task v0.12-record-table 001 and PLAN D52/D54; actual static comps in Chromium",
+  "generator": {
+    "exit": 0,
+    "stdout": "Generated 39 HTML comps in {run-worktree}/apps/preview/.impeccable/mocks/record-table/\n",
+    "stderr": "",
+    "files": 39,
+    "changed": []
+  },
+  "results": [
+    {
+      "file": "agent-column-a-ar-light.html",
+      "title": "RecordTable — agent-column (A, ar, light)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 1110,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "المنتج",
+          "x": 866,
+          "width": 244,
+          "height": 36
+        },
+        {
+          "text": "السعر",
+          "x": 744,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "المخزون",
+          "x": 660,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "الحالة",
+          "x": 546,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "الفئة",
+          "x": 452,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "آخر تحديث",
+          "x": 340,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "مميز",
+          "x": 274,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nإيقاف",
+          "x": 41,
+          "width": 233,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 866,
+        "width": 244,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "متجر مهند\nمساحة المتجر\nمساحة العمل\nنظرة عامة\nالمنتجات\nالطلبات\nالعملاء\nالقواعد\nالمحادثة\nفريقك\nبترا\nتدير ٥ فرق\nالإسكندرية\nالكتالوج\nبيزا\nالطلبات\nالجيزة\nالمخزون\nكيوتو\nالدعم\nم\nمهند غشيم\nالمالك\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار أ · جدول بيانات\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\nالأعمدة\nإضافة منتج\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nإيقاف\n\n\n\t\nعك\nعود كمبودي ملكي ١٠٠ مل\nOUD-0104\n\t\n‏٨٩٠٫٠٠ ر.س.‏\n\t\n١٤\n\t\nنشط\n\t\nعطور\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n‏٦٤٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٤\n\t\nنشط\n\t\nعطور\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعح\nعباية كتان حرير — رملي\nABY-0209\n\t\n‏٥٢٠٫٠٠ ر.س.‏\n\t\n١٩\n\t\nنشط\n\t\nملابس\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nعن\nعباية بشت نجدي\nABY-0214\n\t\n‏٤٨٠٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nملابس\n\t\n٢٩ نوفمبر ٢٠٢٦\n\t\n\t\nقيد العمل\n\n\n\t\nتس\nصندوق هدايا تمر سكري ٢ كجم\nDAT-0301\n\t\n‏٣١٠٫٠٠ ر.س.‏\n\t\n٣٨\n\t\nنشط\n\t\nتمور\n\t\n٦ ديسمبر ٢٠٢٦\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nمنخفض\n٣\n\t\nنشط\n\t\nتمور\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nقخ\nقهوة خولانية حبوب كاملة\nCOF-0402\n\t\n‏١٨٥٫٠٠ ر.س.‏\n\t\n٥٢\n\t\nنشط\n\t\nقهوة\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nفشل\nإعادة\n\n\n\t\nقس\nخلطة قهوة سعودية بالهيل\nCOF-0411\n\t\n‏١٤٥٫٠٠ ر.س.‏\n\t\n٦٤\n\t\nنشط\n\t\nقهوة\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nقيد العمل\n\n\n\t\nبع\nبخور عنبر ومسك ٦٠ جم\nOUD-0127\n\t\n‏١٣٥٫٠٠ ر.س.‏\n\t\n٢٧\n\t\nمسودة\n\t\nعطور\n\t\n١ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتص\nتمر صقعي محشي باللوز\nDAT-0315\n\t\n‏١٢٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٢\n\t\nنشط\n\t\nتمور\n\t\n٣٠ نوفمبر ٢٠٢٦\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nإج\nإسبريسو جازان أحادي المصدر\nCOF-0419\n\t\n‏٩٥٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nقهوة\n\t\n٢٨ نوفمبر ٢٠٢٦\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nفق\nفستان قطني تحت العباية\nABY-0222\n\t\n‏٨٥٫٠٠ ر.س.‏\n\t\n٤١\n\t\nمسودة\n\t\nملابس\n\t\n٢٥ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\t\n٤٠ منتجًا\n\t\nالمتوسط\n‏٢٩٨٫٥٠ ر.س.‏\n\t\nالمجموع\n١٬٢٤٨\n\t\t\t\t\t\n٧٠٪ مكتمل\nإضافة منتج",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "agent-column-a-en-light.html",
+      "title": "RecordTable — agent-column (A, en, light)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 36
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "Stock",
+          "x": 696,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "Status",
+          "x": 780,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "Category",
+          "x": 894,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "Updated",
+          "x": 988,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "Featured",
+          "x": 1100,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "Arabic description\n28 of 40\nPause",
+          "x": 1166,
+          "width": 233,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption A · Sheet\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nPause\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\n14\n\t\nLive\n\t\nPerfume\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\nSAR 640.00\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\n19\n\t\nLive\n\t\nClothing\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\n0\n\t\nOut of stock\n\t\nClothing\n\t\nNov 29, 2026\n\t\n\t\nRunning\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\n38\n\t\nLive\n\t\nDates\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\n52\n\t\nLive\n\t\nCoffee\n\t\nDec 5, 2026\n\t\n\t\nFailed\nRetry\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\n64\n\t\nLive\n\t\nCoffee\n\t\nDec 4, 2026\n\t\n\t\nRunning\n\n\n\t\nAM\nAmber & Musk Bukhoor 60g\nOUD-0127\n\t\nSAR 135.00\n\t\n27\n\t\nDraft\n\t\nPerfume\n\t\nDec 1, 2026\n\t\n\t\nQueued\n\n\n\t\nSD\nSegai Dates with Almonds\nDAT-0315\n\t\nSAR 120.00\n\t\nLow\n2\n\t\nLive\n\t\nDates\n\t\nNov 30, 2026\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nJE\nSingle-Origin Jazan Espresso\nCOF-0419\n\t\nSAR 95.00\n\t\n0\n\t\nOut of stock\n\t\nCoffee\n\t\nNov 28, 2026\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nCU\nCotton Under-Abaya Dress\nABY-0222\n\t\nSAR 85.00\n\t\n41\n\t\nDraft\n\t\nClothing\n\t\nNov 25, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\nSum\n1,248\n\t\t\t\t\t\n70% filled\nAdd product",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "agent-column-b-ar-light.html",
+      "title": "RecordTable — agent-column (B, ar, light)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 1110,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "المنتج",
+          "x": 866,
+          "width": 244,
+          "height": 40
+        },
+        {
+          "text": "السعر",
+          "x": 744,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "المخزون",
+          "x": 660,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "الحالة",
+          "x": 546,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "الفئة",
+          "x": 452,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "آخر تحديث",
+          "x": 340,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "مميز",
+          "x": 274,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nإيقاف",
+          "x": 41,
+          "width": 233,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 866,
+        "width": 244,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "متجر مهند\nمساحة المتجر\nمساحة العمل\nنظرة عامة\nالمنتجات\nالطلبات\nالعملاء\nالقواعد\nالمحادثة\nفريقك\nبترا\nتدير ٥ فرق\nالإسكندرية\nالكتالوج\nبيزا\nالطلبات\nالجيزة\nالمخزون\nكيوتو\nالدعم\nم\nمهند غشيم\nالمالك\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار ب · قائمة\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\nالأعمدة\nإضافة منتج\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nإيقاف\n\n\n\t\nعك\nعود كمبودي ملكي ١٠٠ مل\nOUD-0104\n\t\n‏٨٩٠٫٠٠ ر.س.‏\n\t\n١٤\n\t\nنشط\n\t\nعطور\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n‏٦٤٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٤\n\t\nنشط\n\t\nعطور\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعح\nعباية كتان حرير — رملي\nABY-0209\n\t\n‏٥٢٠٫٠٠ ر.س.‏\n\t\n١٩\n\t\nنشط\n\t\nملابس\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nعن\nعباية بشت نجدي\nABY-0214\n\t\n‏٤٨٠٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nملابس\n\t\n٢٩ نوفمبر ٢٠٢٦\n\t\n\t\nقيد العمل\n\n\n\t\nتس\nصندوق هدايا تمر سكري ٢ كجم\nDAT-0301\n\t\n‏٣١٠٫٠٠ ر.س.‏\n\t\n٣٨\n\t\nنشط\n\t\nتمور\n\t\n٦ ديسمبر ٢٠٢٦\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nمنخفض\n٣\n\t\nنشط\n\t\nتمور\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nقخ\nقهوة خولانية حبوب كاملة\nCOF-0402\n\t\n‏١٨٥٫٠٠ ر.س.‏\n\t\n٥٢\n\t\nنشط\n\t\nقهوة\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nفشل\nإعادة\n\n\n\t\nقس\nخلطة قهوة سعودية بالهيل\nCOF-0411\n\t\n‏١٤٥٫٠٠ ر.س.‏\n\t\n٦٤\n\t\nنشط\n\t\nقهوة\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nقيد العمل\n\n\n\t\nبع\nبخور عنبر ومسك ٦٠ جم\nOUD-0127\n\t\n‏١٣٥٫٠٠ ر.س.‏\n\t\n٢٧\n\t\nمسودة\n\t\nعطور\n\t\n١ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتص\nتمر صقعي محشي باللوز\nDAT-0315\n\t\n‏١٢٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٢\n\t\nنشط\n\t\nتمور\n\t\n٣٠ نوفمبر ٢٠٢٦\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nإج\nإسبريسو جازان أحادي المصدر\nCOF-0419\n\t\n‏٩٥٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nقهوة\n\t\n٢٨ نوفمبر ٢٠٢٦\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nفق\nفستان قطني تحت العباية\nABY-0222\n\t\n‏٨٥٫٠٠ ر.س.‏\n\t\n٤١\n\t\nمسودة\n\t\nملابس\n\t\n٢٥ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\t\n٤٠ منتجًا\n\t\nالمتوسط\n‏٢٩٨٫٥٠ ر.س.‏\n\t\nالمجموع\n١٬٢٤٨\n\t\t\t\t\t\n٧٠٪ مكتمل\nإضافة منتج",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "agent-column-b-en-light.html",
+      "title": "RecordTable — agent-column (B, en, light)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 40
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "Stock",
+          "x": 696,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "Status",
+          "x": 780,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "Category",
+          "x": 894,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "Updated",
+          "x": 988,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "Featured",
+          "x": 1100,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "Arabic description\n28 of 40\nPause",
+          "x": 1166,
+          "width": 233,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption B · List\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nPause\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\n14\n\t\nLive\n\t\nPerfume\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\nSAR 640.00\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\n19\n\t\nLive\n\t\nClothing\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\n0\n\t\nOut of stock\n\t\nClothing\n\t\nNov 29, 2026\n\t\n\t\nRunning\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\n38\n\t\nLive\n\t\nDates\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\n52\n\t\nLive\n\t\nCoffee\n\t\nDec 5, 2026\n\t\n\t\nFailed\nRetry\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\n64\n\t\nLive\n\t\nCoffee\n\t\nDec 4, 2026\n\t\n\t\nRunning\n\n\n\t\nAM\nAmber & Musk Bukhoor 60g\nOUD-0127\n\t\nSAR 135.00\n\t\n27\n\t\nDraft\n\t\nPerfume\n\t\nDec 1, 2026\n\t\n\t\nQueued\n\n\n\t\nSD\nSegai Dates with Almonds\nDAT-0315\n\t\nSAR 120.00\n\t\nLow\n2\n\t\nLive\n\t\nDates\n\t\nNov 30, 2026\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nJE\nSingle-Origin Jazan Espresso\nCOF-0419\n\t\nSAR 95.00\n\t\n0\n\t\nOut of stock\n\t\nCoffee\n\t\nNov 28, 2026\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nCU\nCotton Under-Abaya Dress\nABY-0222\n\t\nSAR 85.00\n\t\n41\n\t\nDraft\n\t\nClothing\n\t\nNov 25, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\nSum\n1,248\n\t\t\t\t\t\n70% filled\nAdd product",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "column-menu-a-ar-light.html",
+      "title": "RecordTable — column-menu (A, ar, light)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 1110,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "المنتج",
+          "x": 866,
+          "width": 244,
+          "height": 36
+        },
+        {
+          "text": "السعر",
+          "x": 744,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "المخزون",
+          "x": 660,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "الحالة",
+          "x": 546,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "الفئة",
+          "x": 452,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "آخر تحديث",
+          "x": 340,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "مميز",
+          "x": 274,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": 41,
+          "width": 233,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 866,
+        "width": 244,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 3,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "متجر مهند\nمساحة المتجر\nمساحة العمل\nنظرة عامة\nالمنتجات\nالطلبات\nالعملاء\nالقواعد\nالمحادثة\nفريقك\nبترا\nتدير ٥ فرق\nالإسكندرية\nالكتالوج\nبيزا\nالطلبات\nالجيزة\nالمخزون\nكيوتو\nالدعم\nم\nمهند غشيم\nالمالك\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار أ · جدول بيانات\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\n٢\nالأعمدة\nإضافة منتج\nالحالة\nهي\nنشط\nالمخزون\nأقل من\n١٠\nإضافة تصفية\nمسح\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n‏٦٤٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٤\n\t\nنشط\n\t\nعطور\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nمنخفض\n٣\n\t\nنشط\n\t\nتمور\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nتص\nتمر صقعي محشي باللوز\nDAT-0315\n\t\n‏١٢٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٢\n\t\nنشط\n\t\nتمور\n\t\n٣٠ نوفمبر ٢٠٢٦\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\t\n٣ من ٤٠\n\t\nالمتوسط\n‏٣٤١٫٦٧ ر.س.‏\n\t\nالمجموع\n٩\n\t\t\t\t\t\n٧٠٪ مكتمل\nإضافة منتج\nالمخزون\nترتيب تصاعدي\nترتيب تنازلي\nتصفية\nإخفاء العمود\nالإجماليات\nبلا\nالعدد\nالمجموع\nالمتوسط\nالأدنى\nالأعلى",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "column-menu-a-en-light.html",
+      "title": "RecordTable — column-menu (A, en, light)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 36
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "Stock",
+          "x": 696,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "Status",
+          "x": 780,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "Category",
+          "x": 894,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "Updated",
+          "x": 988,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "Featured",
+          "x": 1100,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 1166,
+          "width": 233,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 3,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption A · Sheet\nDemo data\nProducts\n40\nFilter\n2\nColumns\nAdd product\nStatus\nis\nLive\nStock\nless than\n10\nAdd filter\nClear\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\nSAR 640.00\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nSD\nSegai Dates with Almonds\nDAT-0315\n\t\nSAR 120.00\n\t\nLow\n2\n\t\nLive\n\t\nDates\n\t\nNov 30, 2026\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\t\n3 of 40\n\t\nAvg\nSAR 341.67\n\t\nSum\n9\n\t\t\t\t\t\n70% filled\nAdd product\nStock\nSort ascending\nSort descending\nFilter\nHide column\nTotals\nNone\nCount\nSum\nAverage\nMin\nMax",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "column-menu-b-ar-light.html",
+      "title": "RecordTable — column-menu (B, ar, light)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 1110,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "المنتج",
+          "x": 866,
+          "width": 244,
+          "height": 40
+        },
+        {
+          "text": "السعر",
+          "x": 744,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "المخزون",
+          "x": 660,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "الحالة",
+          "x": 546,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "الفئة",
+          "x": 452,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "آخر تحديث",
+          "x": 340,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "مميز",
+          "x": 274,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": 41,
+          "width": 233,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 866,
+        "width": 244,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 3,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "متجر مهند\nمساحة المتجر\nمساحة العمل\nنظرة عامة\nالمنتجات\nالطلبات\nالعملاء\nالقواعد\nالمحادثة\nفريقك\nبترا\nتدير ٥ فرق\nالإسكندرية\nالكتالوج\nبيزا\nالطلبات\nالجيزة\nالمخزون\nكيوتو\nالدعم\nم\nمهند غشيم\nالمالك\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار ب · قائمة\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\n٢\nالأعمدة\nإضافة منتج\nالحالة\nهي\nنشط\nالمخزون\nأقل من\n١٠\nإضافة تصفية\nمسح\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n‏٦٤٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٤\n\t\nنشط\n\t\nعطور\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nمنخفض\n٣\n\t\nنشط\n\t\nتمور\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nتص\nتمر صقعي محشي باللوز\nDAT-0315\n\t\n‏١٢٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٢\n\t\nنشط\n\t\nتمور\n\t\n٣٠ نوفمبر ٢٠٢٦\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\t\n٣ من ٤٠\n\t\nالمتوسط\n‏٣٤١٫٦٧ ر.س.‏\n\t\nالمجموع\n٩\n\t\t\t\t\t\n٧٠٪ مكتمل\nإضافة منتج\nالمخزون\nترتيب تصاعدي\nترتيب تنازلي\nتصفية\nإخفاء العمود\nالإجماليات\nبلا\nالعدد\nالمجموع\nالمتوسط\nالأدنى\nالأعلى",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "column-menu-b-en-light.html",
+      "title": "RecordTable — column-menu (B, en, light)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 40
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "Stock",
+          "x": 696,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "Status",
+          "x": 780,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "Category",
+          "x": 894,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "Updated",
+          "x": 988,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "Featured",
+          "x": 1100,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 1166,
+          "width": 233,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 3,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption B · List\nDemo data\nProducts\n40\nFilter\n2\nColumns\nAdd product\nStatus\nis\nLive\nStock\nless than\n10\nAdd filter\nClear\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\nSAR 640.00\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nSD\nSegai Dates with Almonds\nDAT-0315\n\t\nSAR 120.00\n\t\nLow\n2\n\t\nLive\n\t\nDates\n\t\nNov 30, 2026\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\t\n3 of 40\n\t\nAvg\nSAR 341.67\n\t\nSum\n9\n\t\t\t\t\t\n70% filled\nAdd product\nStock\nSort ascending\nSort descending\nFilter\nHide column\nTotals\nNone\nCount\nSum\nAverage\nMin\nMax",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "columns-a-ar-light.html",
+      "title": "RecordTable — columns (A, ar, light)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 1110,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "المنتج",
+          "x": 866,
+          "width": 244,
+          "height": 36
+        },
+        {
+          "text": "السعر",
+          "x": 744,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "الحالة",
+          "x": 630,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "المخزون",
+          "x": 546,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "آخر تحديث",
+          "x": 434,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "مميز",
+          "x": 368,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": 41,
+          "width": 327,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 866,
+        "width": 244,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "متجر مهند\nمساحة المتجر\nمساحة العمل\nنظرة عامة\nالمنتجات\nالطلبات\nالعملاء\nالقواعد\nالمحادثة\nفريقك\nبترا\nتدير ٥ فرق\nالإسكندرية\nالكتالوج\nبيزا\nالطلبات\nالجيزة\nالمخزون\nكيوتو\nالدعم\nم\nمهند غشيم\nالمالك\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار أ · جدول بيانات\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\nالأعمدة\nإضافة منتج\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالحالة\n\t\nالمخزون\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\n\t\nعك\nعود كمبودي ملكي ١٠٠ مل\nOUD-0104\n\t\n‏٨٩٠٫٠٠ ر.س.‏\n\t\nنشط\n\t\n١٤\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n‏٦٤٠٫٠٠ ر.س.‏\n\t\nنشط\n\t\nمنخفض\n٤\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعح\nعباية كتان حرير — رملي\nABY-0209\n\t\n‏٥٢٠٫٠٠ ر.س.‏\n\t\nنشط\n\t\n١٩\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nعن\nعباية بشت نجدي\nABY-0214\n\t\n‏٤٨٠٫٠٠ ر.س.‏\n\t\nنفد المخزون\n\t\n٠\n\t\n٢٩ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتس\nصندوق هدايا تمر سكري ٢ كجم\nDAT-0301\n\t\n‏٣١٠٫٠٠ ر.س.‏\n\t\nنشط\n\t\n٣٨\n\t\n٦ ديسمبر ٢٠٢٦\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nنشط\n\t\nمنخفض\n٣\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nقخ\nقهوة خولانية حبوب كاملة\nCOF-0402\n\t\n‏١٨٥٫٠٠ ر.س.‏\n\t\nنشط\n\t\n٥٢\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nقس\nخلطة قهوة سعودية بالهيل\nCOF-0411\n\t\n‏١٤٥٫٠٠ ر.س.‏\n\t\nنشط\n\t\n٦٤\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nبع\nبخور عنبر ومسك ٦٠ جم\nOUD-0127\n\t\n‏١٣٥٫٠٠ ر.س.‏\n\t\nمسودة\n\t\n٢٧\n\t\n١ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتص\nتمر صقعي محشي باللوز\nDAT-0315\n\t\n‏١٢٠٫٠٠ ر.س.‏\n\t\nنشط\n\t\nمنخفض\n٢\n\t\n٣٠ نوفمبر ٢٠٢٦\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nإج\nإسبريسو جازان أحادي المصدر\nCOF-0419\n\t\n‏٩٥٫٠٠ ر.س.‏\n\t\nنفد المخزون\n\t\n٠\n\t\n٢٨ نوفمبر ٢٠٢٦\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nفق\nفستان قطني تحت العباية\nABY-0222\n\t\n‏٨٥٫٠٠ ر.س.‏\n\t\nمسودة\n\t\n٤١\n\t\n٢٥ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\t\n٤٠ منتجًا\n\t\nالمتوسط\n‏٢٩٨٫٥٠ ر.س.‏\n\t\t\nالمجموع\n١٬٢٤٨\n\t\t\t\n٧٠٪ مكتمل\nإضافة منتج\nالأعمدة\n\nأظهر الأعمدة أو أخفها أو أعد ترتيبها. يبقى عمود المنتج مثبّتًا.\n\nالمنتج\nمثبّت\nالسعر\nالحالة\nAlt+↑↓\nالمخزون\nالفئة\nآخر تحديث\nمميز\nالوصف العربي\nإعلان قارئ الشاشة:\nنُقل عمود الحالة إلى الموضع ٣ من ٧. استخدم Alt+أعلى أو Alt+أسفل للتحريك، وEscape للإنهاء.",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "columns-a-en-light.html",
+      "title": "RecordTable — columns (A, en, light)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 36
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "Status",
+          "x": 696,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "Stock",
+          "x": 810,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "Updated",
+          "x": 894,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "Featured",
+          "x": 1006,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 1072,
+          "width": 327,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption A · Sheet\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStatus\n\t\nStock\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\nLive\n\t\n14\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\nSAR 640.00\n\t\nLive\n\t\nLow\n4\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\nLive\n\t\n19\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\nOut of stock\n\t\n0\n\t\nNov 29, 2026\n\t\n\t\nQueued\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\nLive\n\t\n38\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLive\n\t\nLow\n3\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\nLive\n\t\n52\n\t\nDec 5, 2026\n\t\n\t\nQueued\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\nLive\n\t\n64\n\t\nDec 4, 2026\n\t\n\t\nQueued\n\n\n\t\nAM\nAmber & Musk Bukhoor 60g\nOUD-0127\n\t\nSAR 135.00\n\t\nDraft\n\t\n27\n\t\nDec 1, 2026\n\t\n\t\nQueued\n\n\n\t\nSD\nSegai Dates with Almonds\nDAT-0315\n\t\nSAR 120.00\n\t\nLive\n\t\nLow\n2\n\t\nNov 30, 2026\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nJE\nSingle-Origin Jazan Espresso\nCOF-0419\n\t\nSAR 95.00\n\t\nOut of stock\n\t\n0\n\t\nNov 28, 2026\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nCU\nCotton Under-Abaya Dress\nABY-0222\n\t\nSAR 85.00\n\t\nDraft\n\t\n41\n\t\nNov 25, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\t\nSum\n1,248\n\t\t\t\n70% filled\nAdd product\nColumns\n\nShow, hide or reorder columns. Product stays pinned.\n\nProduct\nPinned\nPrice\nStatus\nAlt+↑↓\nStock\nCategory\nUpdated\nFeatured\nArabic description\nScreen reader announcement:\nStatus moved to position 3 of 7. Use Alt+Up or Alt+Down to move, Escape to finish.",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "columns-b-ar-light.html",
+      "title": "RecordTable — columns (B, ar, light)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 1110,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "المنتج",
+          "x": 866,
+          "width": 244,
+          "height": 40
+        },
+        {
+          "text": "السعر",
+          "x": 744,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "الحالة",
+          "x": 630,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "المخزون",
+          "x": 546,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "آخر تحديث",
+          "x": 434,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "مميز",
+          "x": 368,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": 41,
+          "width": 327,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 866,
+        "width": 244,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "متجر مهند\nمساحة المتجر\nمساحة العمل\nنظرة عامة\nالمنتجات\nالطلبات\nالعملاء\nالقواعد\nالمحادثة\nفريقك\nبترا\nتدير ٥ فرق\nالإسكندرية\nالكتالوج\nبيزا\nالطلبات\nالجيزة\nالمخزون\nكيوتو\nالدعم\nم\nمهند غشيم\nالمالك\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار ب · قائمة\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\nالأعمدة\nإضافة منتج\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالحالة\n\t\nالمخزون\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\n\t\nعك\nعود كمبودي ملكي ١٠٠ مل\nOUD-0104\n\t\n‏٨٩٠٫٠٠ ر.س.‏\n\t\nنشط\n\t\n١٤\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n‏٦٤٠٫٠٠ ر.س.‏\n\t\nنشط\n\t\nمنخفض\n٤\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعح\nعباية كتان حرير — رملي\nABY-0209\n\t\n‏٥٢٠٫٠٠ ر.س.‏\n\t\nنشط\n\t\n١٩\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nعن\nعباية بشت نجدي\nABY-0214\n\t\n‏٤٨٠٫٠٠ ر.س.‏\n\t\nنفد المخزون\n\t\n٠\n\t\n٢٩ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتس\nصندوق هدايا تمر سكري ٢ كجم\nDAT-0301\n\t\n‏٣١٠٫٠٠ ر.س.‏\n\t\nنشط\n\t\n٣٨\n\t\n٦ ديسمبر ٢٠٢٦\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nنشط\n\t\nمنخفض\n٣\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nقخ\nقهوة خولانية حبوب كاملة\nCOF-0402\n\t\n‏١٨٥٫٠٠ ر.س.‏\n\t\nنشط\n\t\n٥٢\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nقس\nخلطة قهوة سعودية بالهيل\nCOF-0411\n\t\n‏١٤٥٫٠٠ ر.س.‏\n\t\nنشط\n\t\n٦٤\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nبع\nبخور عنبر ومسك ٦٠ جم\nOUD-0127\n\t\n‏١٣٥٫٠٠ ر.س.‏\n\t\nمسودة\n\t\n٢٧\n\t\n١ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتص\nتمر صقعي محشي باللوز\nDAT-0315\n\t\n‏١٢٠٫٠٠ ر.س.‏\n\t\nنشط\n\t\nمنخفض\n٢\n\t\n٣٠ نوفمبر ٢٠٢٦\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nإج\nإسبريسو جازان أحادي المصدر\nCOF-0419\n\t\n‏٩٥٫٠٠ ر.س.‏\n\t\nنفد المخزون\n\t\n٠\n\t\n٢٨ نوفمبر ٢٠٢٦\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nفق\nفستان قطني تحت العباية\nABY-0222\n\t\n‏٨٥٫٠٠ ر.س.‏\n\t\nمسودة\n\t\n٤١\n\t\n٢٥ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\t\n٤٠ منتجًا\n\t\nالمتوسط\n‏٢٩٨٫٥٠ ر.س.‏\n\t\t\nالمجموع\n١٬٢٤٨\n\t\t\t\n٧٠٪ مكتمل\nإضافة منتج\nالأعمدة\n\nأظهر الأعمدة أو أخفها أو أعد ترتيبها. يبقى عمود المنتج مثبّتًا.\n\nالمنتج\nمثبّت\nالسعر\nالحالة\nAlt+↑↓\nالمخزون\nالفئة\nآخر تحديث\nمميز\nالوصف العربي\nإعلان قارئ الشاشة:\nنُقل عمود الحالة إلى الموضع ٣ من ٧. استخدم Alt+أعلى أو Alt+أسفل للتحريك، وEscape للإنهاء.",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "columns-b-en-light.html",
+      "title": "RecordTable — columns (B, en, light)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 40
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "Status",
+          "x": 696,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "Stock",
+          "x": 810,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "Updated",
+          "x": 894,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "Featured",
+          "x": 1006,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 1072,
+          "width": 327,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption B · List\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStatus\n\t\nStock\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\nLive\n\t\n14\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\nSAR 640.00\n\t\nLive\n\t\nLow\n4\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\nLive\n\t\n19\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\nOut of stock\n\t\n0\n\t\nNov 29, 2026\n\t\n\t\nQueued\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\nLive\n\t\n38\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLive\n\t\nLow\n3\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\nLive\n\t\n52\n\t\nDec 5, 2026\n\t\n\t\nQueued\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\nLive\n\t\n64\n\t\nDec 4, 2026\n\t\n\t\nQueued\n\n\n\t\nAM\nAmber & Musk Bukhoor 60g\nOUD-0127\n\t\nSAR 135.00\n\t\nDraft\n\t\n27\n\t\nDec 1, 2026\n\t\n\t\nQueued\n\n\n\t\nSD\nSegai Dates with Almonds\nDAT-0315\n\t\nSAR 120.00\n\t\nLive\n\t\nLow\n2\n\t\nNov 30, 2026\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nJE\nSingle-Origin Jazan Espresso\nCOF-0419\n\t\nSAR 95.00\n\t\nOut of stock\n\t\n0\n\t\nNov 28, 2026\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nCU\nCotton Under-Abaya Dress\nABY-0222\n\t\nSAR 85.00\n\t\nDraft\n\t\n41\n\t\nNov 25, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\t\nSum\n1,248\n\t\t\t\n70% filled\nAdd product\nColumns\n\nShow, hide or reorder columns. Product stays pinned.\n\nProduct\nPinned\nPrice\nStatus\nAlt+↑↓\nStock\nCategory\nUpdated\nFeatured\nArabic description\nScreen reader announcement:\nStatus moved to position 3 of 7. Use Alt+Up or Alt+Down to move, Escape to finish.",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "default-a-ar-light-390.html",
+      "title": "RecordTable — default (A, ar, light, 390px)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "headers": [
+        {
+          "text": "",
+          "x": 333,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "المنتج",
+          "x": 169,
+          "width": 164,
+          "height": 36
+        },
+        {
+          "text": "السعر",
+          "x": 47,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "المخزون",
+          "x": -37,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "الحالة",
+          "x": -151,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "الفئة",
+          "x": -245,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "آخر تحديث",
+          "x": -357,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "مميز",
+          "x": -423,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": -723,
+          "width": 300,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 169,
+        "width": 164,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 8,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "متجر مهند\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار أ · جدول بيانات\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\nالأعمدة\nإضافة منتج\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\n\t\nعك\nعود كمبودي ملكي ١٠٠ مل\nOUD-0104\n\t\n‏٨٩٠٫٠٠ ر.س.‏\n\t\n١٤\n\t\nنشط\n\t\nعطور\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n‏٦٤٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٤\n\t\nنشط\n\t\nعطور\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعح\nعباية كتان حرير — رملي\nABY-0209\n\t\n‏٥٢٠٫٠٠ ر.س.‏\n\t\n١٩\n\t\nنشط\n\t\nملابس\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nعن\nعباية بشت نجدي\nABY-0214\n\t\n‏٤٨٠٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nملابس\n\t\n٢٩ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتس\nصندوق هدايا تمر سكري ٢ كجم\nDAT-0301\n\t\n‏٣١٠٫٠٠ ر.س.‏\n\t\n٣٨\n\t\nنشط\n\t\nتمور\n\t\n٦ ديسمبر ٢٠٢٦\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nمنخفض\n٣\n\t\nنشط\n\t\nتمور\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nقخ\nقهوة خولانية حبوب كاملة\nCOF-0402\n\t\n‏١٨٥٫٠٠ ر.س.‏\n\t\n٥٢\n\t\nنشط\n\t\nقهوة\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nقس\nخلطة قهوة سعودية بالهيل\nCOF-0411\n\t\n‏١٤٥٫٠٠ ر.س.‏\n\t\n٦٤\n\t\nنشط\n\t\nقهوة\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\t\n٤٠ منتجًا\n\t\nالمتوسط\n‏٢٩٨٫٥٠ ر.س.‏\n\t\nالمجموع\n١٬٢٤٨\n\t\t\t\t\t\n٧٠٪ مكتمل\nإضافة منتج",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "default-a-ar-light.html",
+      "title": "RecordTable — default (A, ar, light)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 1110,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "المنتج",
+          "x": 866,
+          "width": 244,
+          "height": 36
+        },
+        {
+          "text": "السعر",
+          "x": 744,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "المخزون",
+          "x": 660,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "الحالة",
+          "x": 546,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "الفئة",
+          "x": 452,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "آخر تحديث",
+          "x": 340,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "مميز",
+          "x": 274,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": 41,
+          "width": 233,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 866,
+        "width": 244,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "متجر مهند\nمساحة المتجر\nمساحة العمل\nنظرة عامة\nالمنتجات\nالطلبات\nالعملاء\nالقواعد\nالمحادثة\nفريقك\nبترا\nتدير ٥ فرق\nالإسكندرية\nالكتالوج\nبيزا\nالطلبات\nالجيزة\nالمخزون\nكيوتو\nالدعم\nم\nمهند غشيم\nالمالك\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار أ · جدول بيانات\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\nالأعمدة\nإضافة منتج\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\n\t\nعك\nعود كمبودي ملكي ١٠٠ مل\nOUD-0104\n\t\n‏٨٩٠٫٠٠ ر.س.‏\n\t\n١٤\n\t\nنشط\n\t\nعطور\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n‏٦٤٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٤\n\t\nنشط\n\t\nعطور\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعح\nعباية كتان حرير — رملي\nABY-0209\n\t\n‏٥٢٠٫٠٠ ر.س.‏\n\t\n١٩\n\t\nنشط\n\t\nملابس\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nعن\nعباية بشت نجدي\nABY-0214\n\t\n‏٤٨٠٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nملابس\n\t\n٢٩ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتس\nصندوق هدايا تمر سكري ٢ كجم\nDAT-0301\n\t\n‏٣١٠٫٠٠ ر.س.‏\n\t\n٣٨\n\t\nنشط\n\t\nتمور\n\t\n٦ ديسمبر ٢٠٢٦\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nمنخفض\n٣\n\t\nنشط\n\t\nتمور\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nقخ\nقهوة خولانية حبوب كاملة\nCOF-0402\n\t\n‏١٨٥٫٠٠ ر.س.‏\n\t\n٥٢\n\t\nنشط\n\t\nقهوة\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nقس\nخلطة قهوة سعودية بالهيل\nCOF-0411\n\t\n‏١٤٥٫٠٠ ر.س.‏\n\t\n٦٤\n\t\nنشط\n\t\nقهوة\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nبع\nبخور عنبر ومسك ٦٠ جم\nOUD-0127\n\t\n‏١٣٥٫٠٠ ر.س.‏\n\t\n٢٧\n\t\nمسودة\n\t\nعطور\n\t\n١ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتص\nتمر صقعي محشي باللوز\nDAT-0315\n\t\n‏١٢٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٢\n\t\nنشط\n\t\nتمور\n\t\n٣٠ نوفمبر ٢٠٢٦\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nإج\nإسبريسو جازان أحادي المصدر\nCOF-0419\n\t\n‏٩٥٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nقهوة\n\t\n٢٨ نوفمبر ٢٠٢٦\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nفق\nفستان قطني تحت العباية\nABY-0222\n\t\n‏٨٥٫٠٠ ر.س.‏\n\t\n٤١\n\t\nمسودة\n\t\nملابس\n\t\n٢٥ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\t\n٤٠ منتجًا\n\t\nالمتوسط\n‏٢٩٨٫٥٠ ر.س.‏\n\t\nالمجموع\n١٬٢٤٨\n\t\t\t\t\t\n٧٠٪ مكتمل\nإضافة منتج",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "default-a-en-dark.html",
+      "title": "RecordTable — default (A, en, dark)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 36
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "Stock",
+          "x": 696,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "Status",
+          "x": 780,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "Category",
+          "x": 894,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "Updated",
+          "x": 988,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "Featured",
+          "x": 1100,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 1166,
+          "width": 233,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption A · Sheet\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\n14\n\t\nLive\n\t\nPerfume\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\nSAR 640.00\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\n19\n\t\nLive\n\t\nClothing\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\n0\n\t\nOut of stock\n\t\nClothing\n\t\nNov 29, 2026\n\t\n\t\nQueued\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\n38\n\t\nLive\n\t\nDates\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\n52\n\t\nLive\n\t\nCoffee\n\t\nDec 5, 2026\n\t\n\t\nQueued\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\n64\n\t\nLive\n\t\nCoffee\n\t\nDec 4, 2026\n\t\n\t\nQueued\n\n\n\t\nAM\nAmber & Musk Bukhoor 60g\nOUD-0127\n\t\nSAR 135.00\n\t\n27\n\t\nDraft\n\t\nPerfume\n\t\nDec 1, 2026\n\t\n\t\nQueued\n\n\n\t\nSD\nSegai Dates with Almonds\nDAT-0315\n\t\nSAR 120.00\n\t\nLow\n2\n\t\nLive\n\t\nDates\n\t\nNov 30, 2026\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nJE\nSingle-Origin Jazan Espresso\nCOF-0419\n\t\nSAR 95.00\n\t\n0\n\t\nOut of stock\n\t\nCoffee\n\t\nNov 28, 2026\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nCU\nCotton Under-Abaya Dress\nABY-0222\n\t\nSAR 85.00\n\t\n41\n\t\nDraft\n\t\nClothing\n\t\nNov 25, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\nSum\n1,248\n\t\t\t\t\t\n70% filled\nAdd product",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "default-a-en-light-390.html",
+      "title": "RecordTable — default (A, en, light, 390px)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "headers": [
+        {
+          "text": "",
+          "x": 17,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "Product",
+          "x": 57,
+          "width": 164,
+          "height": 36
+        },
+        {
+          "text": "Price",
+          "x": 221,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "Stock",
+          "x": 343,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "Status",
+          "x": 427,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "Category",
+          "x": 541,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "Updated",
+          "x": 635,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "Featured",
+          "x": 747,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 813,
+          "width": 300,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 57,
+        "width": 164,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 8,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "Moe's store\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption A · Sheet\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\n14\n\t\nLive\n\t\nPerfume\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\nSAR 640.00\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\n19\n\t\nLive\n\t\nClothing\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\n0\n\t\nOut of stock\n\t\nClothing\n\t\nNov 29, 2026\n\t\n\t\nQueued\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\n38\n\t\nLive\n\t\nDates\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\n52\n\t\nLive\n\t\nCoffee\n\t\nDec 5, 2026\n\t\n\t\nQueued\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\n64\n\t\nLive\n\t\nCoffee\n\t\nDec 4, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\nSum\n1,248\n\t\t\t\t\t\n70% filled\nAdd product",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "default-a-en-light.html",
+      "title": "RecordTable — default (A, en, light)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 36
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "Stock",
+          "x": 696,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "Status",
+          "x": 780,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "Category",
+          "x": 894,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "Updated",
+          "x": 988,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "Featured",
+          "x": 1100,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 1166,
+          "width": 233,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption A · Sheet\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\n14\n\t\nLive\n\t\nPerfume\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\nSAR 640.00\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\n19\n\t\nLive\n\t\nClothing\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\n0\n\t\nOut of stock\n\t\nClothing\n\t\nNov 29, 2026\n\t\n\t\nQueued\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\n38\n\t\nLive\n\t\nDates\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\n52\n\t\nLive\n\t\nCoffee\n\t\nDec 5, 2026\n\t\n\t\nQueued\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\n64\n\t\nLive\n\t\nCoffee\n\t\nDec 4, 2026\n\t\n\t\nQueued\n\n\n\t\nAM\nAmber & Musk Bukhoor 60g\nOUD-0127\n\t\nSAR 135.00\n\t\n27\n\t\nDraft\n\t\nPerfume\n\t\nDec 1, 2026\n\t\n\t\nQueued\n\n\n\t\nSD\nSegai Dates with Almonds\nDAT-0315\n\t\nSAR 120.00\n\t\nLow\n2\n\t\nLive\n\t\nDates\n\t\nNov 30, 2026\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nJE\nSingle-Origin Jazan Espresso\nCOF-0419\n\t\nSAR 95.00\n\t\n0\n\t\nOut of stock\n\t\nCoffee\n\t\nNov 28, 2026\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nCU\nCotton Under-Abaya Dress\nABY-0222\n\t\nSAR 85.00\n\t\n41\n\t\nDraft\n\t\nClothing\n\t\nNov 25, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\nSum\n1,248\n\t\t\t\t\t\n70% filled\nAdd product",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "default-b-ar-light-390.html",
+      "title": "RecordTable — default (B, ar, light, 390px)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "headers": [
+        {
+          "text": "",
+          "x": 333,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "المنتج",
+          "x": 169,
+          "width": 164,
+          "height": 40
+        },
+        {
+          "text": "السعر",
+          "x": 47,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "المخزون",
+          "x": -37,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "الحالة",
+          "x": -151,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "الفئة",
+          "x": -245,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "آخر تحديث",
+          "x": -357,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "مميز",
+          "x": -423,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": -723,
+          "width": 300,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 169,
+        "width": 164,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 8,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "متجر مهند\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار ب · قائمة\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\nالأعمدة\nإضافة منتج\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\n\t\nعك\nعود كمبودي ملكي ١٠٠ مل\nOUD-0104\n\t\n‏٨٩٠٫٠٠ ر.س.‏\n\t\n١٤\n\t\nنشط\n\t\nعطور\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n‏٦٤٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٤\n\t\nنشط\n\t\nعطور\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعح\nعباية كتان حرير — رملي\nABY-0209\n\t\n‏٥٢٠٫٠٠ ر.س.‏\n\t\n١٩\n\t\nنشط\n\t\nملابس\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nعن\nعباية بشت نجدي\nABY-0214\n\t\n‏٤٨٠٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nملابس\n\t\n٢٩ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتس\nصندوق هدايا تمر سكري ٢ كجم\nDAT-0301\n\t\n‏٣١٠٫٠٠ ر.س.‏\n\t\n٣٨\n\t\nنشط\n\t\nتمور\n\t\n٦ ديسمبر ٢٠٢٦\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nمنخفض\n٣\n\t\nنشط\n\t\nتمور\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nقخ\nقهوة خولانية حبوب كاملة\nCOF-0402\n\t\n‏١٨٥٫٠٠ ر.س.‏\n\t\n٥٢\n\t\nنشط\n\t\nقهوة\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nقس\nخلطة قهوة سعودية بالهيل\nCOF-0411\n\t\n‏١٤٥٫٠٠ ر.س.‏\n\t\n٦٤\n\t\nنشط\n\t\nقهوة\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\t\n٤٠ منتجًا\n\t\nالمتوسط\n‏٢٩٨٫٥٠ ر.س.‏\n\t\nالمجموع\n١٬٢٤٨\n\t\t\t\t\t\n٧٠٪ مكتمل\nإضافة منتج",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "default-b-ar-light.html",
+      "title": "RecordTable — default (B, ar, light)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 1110,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "المنتج",
+          "x": 866,
+          "width": 244,
+          "height": 40
+        },
+        {
+          "text": "السعر",
+          "x": 744,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "المخزون",
+          "x": 660,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "الحالة",
+          "x": 546,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "الفئة",
+          "x": 452,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "آخر تحديث",
+          "x": 340,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "مميز",
+          "x": 274,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": 41,
+          "width": 233,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 866,
+        "width": 244,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "متجر مهند\nمساحة المتجر\nمساحة العمل\nنظرة عامة\nالمنتجات\nالطلبات\nالعملاء\nالقواعد\nالمحادثة\nفريقك\nبترا\nتدير ٥ فرق\nالإسكندرية\nالكتالوج\nبيزا\nالطلبات\nالجيزة\nالمخزون\nكيوتو\nالدعم\nم\nمهند غشيم\nالمالك\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار ب · قائمة\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\nالأعمدة\nإضافة منتج\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\n\t\nعك\nعود كمبودي ملكي ١٠٠ مل\nOUD-0104\n\t\n‏٨٩٠٫٠٠ ر.س.‏\n\t\n١٤\n\t\nنشط\n\t\nعطور\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n‏٦٤٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٤\n\t\nنشط\n\t\nعطور\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعح\nعباية كتان حرير — رملي\nABY-0209\n\t\n‏٥٢٠٫٠٠ ر.س.‏\n\t\n١٩\n\t\nنشط\n\t\nملابس\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nعن\nعباية بشت نجدي\nABY-0214\n\t\n‏٤٨٠٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nملابس\n\t\n٢٩ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتس\nصندوق هدايا تمر سكري ٢ كجم\nDAT-0301\n\t\n‏٣١٠٫٠٠ ر.س.‏\n\t\n٣٨\n\t\nنشط\n\t\nتمور\n\t\n٦ ديسمبر ٢٠٢٦\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nمنخفض\n٣\n\t\nنشط\n\t\nتمور\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nقخ\nقهوة خولانية حبوب كاملة\nCOF-0402\n\t\n‏١٨٥٫٠٠ ر.س.‏\n\t\n٥٢\n\t\nنشط\n\t\nقهوة\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nقس\nخلطة قهوة سعودية بالهيل\nCOF-0411\n\t\n‏١٤٥٫٠٠ ر.س.‏\n\t\n٦٤\n\t\nنشط\n\t\nقهوة\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nبع\nبخور عنبر ومسك ٦٠ جم\nOUD-0127\n\t\n‏١٣٥٫٠٠ ر.س.‏\n\t\n٢٧\n\t\nمسودة\n\t\nعطور\n\t\n١ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتص\nتمر صقعي محشي باللوز\nDAT-0315\n\t\n‏١٢٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٢\n\t\nنشط\n\t\nتمور\n\t\n٣٠ نوفمبر ٢٠٢٦\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nإج\nإسبريسو جازان أحادي المصدر\nCOF-0419\n\t\n‏٩٥٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nقهوة\n\t\n٢٨ نوفمبر ٢٠٢٦\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nفق\nفستان قطني تحت العباية\nABY-0222\n\t\n‏٨٥٫٠٠ ر.س.‏\n\t\n٤١\n\t\nمسودة\n\t\nملابس\n\t\n٢٥ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\t\n٤٠ منتجًا\n\t\nالمتوسط\n‏٢٩٨٫٥٠ ر.س.‏\n\t\nالمجموع\n١٬٢٤٨\n\t\t\t\t\t\n٧٠٪ مكتمل\nإضافة منتج",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "default-b-en-dark.html",
+      "title": "RecordTable — default (B, en, dark)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 40
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "Stock",
+          "x": 696,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "Status",
+          "x": 780,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "Category",
+          "x": 894,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "Updated",
+          "x": 988,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "Featured",
+          "x": 1100,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 1166,
+          "width": 233,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption B · List\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\n14\n\t\nLive\n\t\nPerfume\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\nSAR 640.00\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\n19\n\t\nLive\n\t\nClothing\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\n0\n\t\nOut of stock\n\t\nClothing\n\t\nNov 29, 2026\n\t\n\t\nQueued\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\n38\n\t\nLive\n\t\nDates\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\n52\n\t\nLive\n\t\nCoffee\n\t\nDec 5, 2026\n\t\n\t\nQueued\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\n64\n\t\nLive\n\t\nCoffee\n\t\nDec 4, 2026\n\t\n\t\nQueued\n\n\n\t\nAM\nAmber & Musk Bukhoor 60g\nOUD-0127\n\t\nSAR 135.00\n\t\n27\n\t\nDraft\n\t\nPerfume\n\t\nDec 1, 2026\n\t\n\t\nQueued\n\n\n\t\nSD\nSegai Dates with Almonds\nDAT-0315\n\t\nSAR 120.00\n\t\nLow\n2\n\t\nLive\n\t\nDates\n\t\nNov 30, 2026\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nJE\nSingle-Origin Jazan Espresso\nCOF-0419\n\t\nSAR 95.00\n\t\n0\n\t\nOut of stock\n\t\nCoffee\n\t\nNov 28, 2026\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nCU\nCotton Under-Abaya Dress\nABY-0222\n\t\nSAR 85.00\n\t\n41\n\t\nDraft\n\t\nClothing\n\t\nNov 25, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\nSum\n1,248\n\t\t\t\t\t\n70% filled\nAdd product",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "default-b-en-light-390.html",
+      "title": "RecordTable — default (B, en, light, 390px)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "headers": [
+        {
+          "text": "",
+          "x": 17,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "Product",
+          "x": 57,
+          "width": 164,
+          "height": 40
+        },
+        {
+          "text": "Price",
+          "x": 221,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "Stock",
+          "x": 343,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "Status",
+          "x": 427,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "Category",
+          "x": 541,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "Updated",
+          "x": 635,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "Featured",
+          "x": 747,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 813,
+          "width": 300,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 57,
+        "width": 164,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 8,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "Moe's store\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption B · List\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\n14\n\t\nLive\n\t\nPerfume\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\nSAR 640.00\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\n19\n\t\nLive\n\t\nClothing\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\n0\n\t\nOut of stock\n\t\nClothing\n\t\nNov 29, 2026\n\t\n\t\nQueued\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\n38\n\t\nLive\n\t\nDates\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\n52\n\t\nLive\n\t\nCoffee\n\t\nDec 5, 2026\n\t\n\t\nQueued\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\n64\n\t\nLive\n\t\nCoffee\n\t\nDec 4, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\nSum\n1,248\n\t\t\t\t\t\n70% filled\nAdd product",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "default-b-en-light.html",
+      "title": "RecordTable — default (B, en, light)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 40
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "Stock",
+          "x": 696,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "Status",
+          "x": 780,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "Category",
+          "x": 894,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "Updated",
+          "x": 988,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "Featured",
+          "x": 1100,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 1166,
+          "width": 233,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption B · List\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\n14\n\t\nLive\n\t\nPerfume\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\nSAR 640.00\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\n19\n\t\nLive\n\t\nClothing\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\n0\n\t\nOut of stock\n\t\nClothing\n\t\nNov 29, 2026\n\t\n\t\nQueued\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\n38\n\t\nLive\n\t\nDates\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\n52\n\t\nLive\n\t\nCoffee\n\t\nDec 5, 2026\n\t\n\t\nQueued\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\n64\n\t\nLive\n\t\nCoffee\n\t\nDec 4, 2026\n\t\n\t\nQueued\n\n\n\t\nAM\nAmber & Musk Bukhoor 60g\nOUD-0127\n\t\nSAR 135.00\n\t\n27\n\t\nDraft\n\t\nPerfume\n\t\nDec 1, 2026\n\t\n\t\nQueued\n\n\n\t\nSD\nSegai Dates with Almonds\nDAT-0315\n\t\nSAR 120.00\n\t\nLow\n2\n\t\nLive\n\t\nDates\n\t\nNov 30, 2026\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nJE\nSingle-Origin Jazan Espresso\nCOF-0419\n\t\nSAR 95.00\n\t\n0\n\t\nOut of stock\n\t\nCoffee\n\t\nNov 28, 2026\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nCU\nCotton Under-Abaya Dress\nABY-0222\n\t\nSAR 85.00\n\t\n41\n\t\nDraft\n\t\nClothing\n\t\nNov 25, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\nSum\n1,248\n\t\t\t\t\t\n70% filled\nAdd product",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "editing-a-ar-light-390.html",
+      "title": "RecordTable — editing (A, ar, light, 390px)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "headers": [
+        {
+          "text": "",
+          "x": 333,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "المنتج",
+          "x": 169,
+          "width": 164,
+          "height": 36
+        },
+        {
+          "text": "السعر",
+          "x": 47,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "المخزون",
+          "x": -37,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "الحالة",
+          "x": -151,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "الفئة",
+          "x": -245,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "آخر تحديث",
+          "x": -357,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "مميز",
+          "x": -423,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": -723,
+          "width": 300,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 169,
+        "width": 164,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 8,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [
+        {
+          "text": "",
+          "inputmode": "decimal",
+          "value": "٦٤٠"
+        }
+      ],
+      "selection": 0,
+      "popup": true,
+      "bodyText": "متجر مهند\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار أ · جدول بيانات\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\nالأعمدة\nإضافة منتج\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\n\t\nعك\nعود كمبودي ملكي ١٠٠ مل\nOUD-0104\n\t\n‏٨٩٠٫٠٠ ر.س.‏\n\t\n١٤\n\t\nنشط\n\t\nعطور\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n\t\nمنخفض\n٤\n\t\nنشط\n\t\nعطور\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعح\nعباية كتان حرير — رملي\nABY-0209\n\t\n‏٥٢٠٫٠٠ ر.س.‏\n\t\n١٩\n\t\nنشط\n\t\nملابس\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nعن\nعباية بشت نجدي\nABY-0214\n\t\n‏٤٨٠٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nملابس\n\t\n٢٩ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتس\nصندوق هدايا تمر سكري ٢ كجم\nDAT-0301\n\t\n‏٣١٠٫٠٠ ر.س.‏\n\t\n٣٨\n\t\nنشط\n\t\nتمور\n\t\n٦ ديسمبر ٢٠٢٦\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nمنخفض\n٣\n\t\nنشط\n\t\nتمور\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nقخ\nقهوة خولانية حبوب كاملة\nCOF-0402\n\t\n‏١٨٥٫٠٠ ر.س.‏\n\t\n٥٢\n\t\nنشط\n\t\nقهوة\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nقس\nخلطة قهوة سعودية بالهيل\nCOF-0411\n\t\n‏١٤٥٫٠٠ ر.س.‏\n\t\n٦٤\n\t\nنشط\n\t\nقهوة\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\t\n٤٠ منتجًا\n\t\nالمتوسط\n‏٢٩٨٫٥٠ ر.س.‏\n\t\nالمجموع\n١٬٢٤٨\n\t\t\t\t\t\n٧٠٪ مكتمل\nإضافة منتج\nنشط\nمسودة\nنفد المخزون",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "editing-a-ar-light.html",
+      "title": "RecordTable — editing (A, ar, light)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 1110,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "المنتج",
+          "x": 866,
+          "width": 244,
+          "height": 36
+        },
+        {
+          "text": "السعر",
+          "x": 744,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "المخزون",
+          "x": 660,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "الحالة",
+          "x": 546,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "الفئة",
+          "x": 452,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "آخر تحديث",
+          "x": 340,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "مميز",
+          "x": 274,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": 41,
+          "width": 233,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 866,
+        "width": 244,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [
+        {
+          "text": "",
+          "inputmode": "decimal",
+          "value": "٦٤٠"
+        }
+      ],
+      "selection": 0,
+      "popup": true,
+      "bodyText": "متجر مهند\nمساحة المتجر\nمساحة العمل\nنظرة عامة\nالمنتجات\nالطلبات\nالعملاء\nالقواعد\nالمحادثة\nفريقك\nبترا\nتدير ٥ فرق\nالإسكندرية\nالكتالوج\nبيزا\nالطلبات\nالجيزة\nالمخزون\nكيوتو\nالدعم\nم\nمهند غشيم\nالمالك\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار أ · جدول بيانات\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\nالأعمدة\nإضافة منتج\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\n\t\nعك\nعود كمبودي ملكي ١٠٠ مل\nOUD-0104\n\t\n‏٨٩٠٫٠٠ ر.س.‏\n\t\n١٤\n\t\nنشط\n\t\nعطور\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n\t\nمنخفض\n٤\n\t\nنشط\n\t\nعطور\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعح\nعباية كتان حرير — رملي\nABY-0209\n\t\n‏٥٢٠٫٠٠ ر.س.‏\n\t\n١٩\n\t\nنشط\n\t\nملابس\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nعن\nعباية بشت نجدي\nABY-0214\n\t\n‏٤٨٠٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nملابس\n\t\n٢٩ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتس\nصندوق هدايا تمر سكري ٢ كجم\nDAT-0301\n\t\n‏٣١٠٫٠٠ ر.س.‏\n\t\n٣٨\n\t\nنشط\n\t\nتمور\n\t\n٦ ديسمبر ٢٠٢٦\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nمنخفض\n٣\n\t\nنشط\n\t\nتمور\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nقخ\nقهوة خولانية حبوب كاملة\nCOF-0402\n\t\n‏١٨٥٫٠٠ ر.س.‏\n\t\n٥٢\n\t\nنشط\n\t\nقهوة\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nقس\nخلطة قهوة سعودية بالهيل\nCOF-0411\n\t\n‏١٤٥٫٠٠ ر.س.‏\n\t\n٦٤\n\t\nنشط\n\t\nقهوة\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nبع\nبخور عنبر ومسك ٦٠ جم\nOUD-0127\n\t\n‏١٣٥٫٠٠ ر.س.‏\n\t\n٢٧\n\t\nمسودة\n\t\nعطور\n\t\n١ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتص\nتمر صقعي محشي باللوز\nDAT-0315\n\t\n‏١٢٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٢\n\t\nنشط\n\t\nتمور\n\t\n٣٠ نوفمبر ٢٠٢٦\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nإج\nإسبريسو جازان أحادي المصدر\nCOF-0419\n\t\n‏٩٥٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nقهوة\n\t\n٢٨ نوفمبر ٢٠٢٦\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nفق\nفستان قطني تحت العباية\nABY-0222\n\t\n‏٨٥٫٠٠ ر.س.‏\n\t\n٤١\n\t\nمسودة\n\t\nملابس\n\t\n٢٥ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\t\n٤٠ منتجًا\n\t\nالمتوسط\n‏٢٩٨٫٥٠ ر.س.‏\n\t\nالمجموع\n١٬٢٤٨\n\t\t\t\t\t\n٧٠٪ مكتمل\nإضافة منتج\nنشط\nمسودة\nنفد المخزون",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "editing-a-en-light-390.html",
+      "title": "RecordTable — editing (A, en, light, 390px)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "headers": [
+        {
+          "text": "",
+          "x": 17,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "Product",
+          "x": 57,
+          "width": 164,
+          "height": 36
+        },
+        {
+          "text": "Price",
+          "x": 221,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "Stock",
+          "x": 343,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "Status",
+          "x": 427,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "Category",
+          "x": 541,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "Updated",
+          "x": 635,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "Featured",
+          "x": 747,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 813,
+          "width": 300,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 57,
+        "width": 164,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 8,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [
+        {
+          "text": "",
+          "inputmode": "decimal",
+          "value": "640"
+        }
+      ],
+      "selection": 0,
+      "popup": true,
+      "bodyText": "Moe's store\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption A · Sheet\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\n14\n\t\nLive\n\t\nPerfume\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\n19\n\t\nLive\n\t\nClothing\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\n0\n\t\nOut of stock\n\t\nClothing\n\t\nNov 29, 2026\n\t\n\t\nQueued\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\n38\n\t\nLive\n\t\nDates\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\n52\n\t\nLive\n\t\nCoffee\n\t\nDec 5, 2026\n\t\n\t\nQueued\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\n64\n\t\nLive\n\t\nCoffee\n\t\nDec 4, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\nSum\n1,248\n\t\t\t\t\t\n70% filled\nAdd product\nLive\nDraft\nOut of stock",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "editing-a-en-light.html",
+      "title": "RecordTable — editing (A, en, light)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 36
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "Stock",
+          "x": 696,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "Status",
+          "x": 780,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "Category",
+          "x": 894,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "Updated",
+          "x": 988,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "Featured",
+          "x": 1100,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 1166,
+          "width": 233,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [
+        {
+          "text": "",
+          "inputmode": "decimal",
+          "value": "640"
+        }
+      ],
+      "selection": 0,
+      "popup": true,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption A · Sheet\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\n14\n\t\nLive\n\t\nPerfume\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\n19\n\t\nLive\n\t\nClothing\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\n0\n\t\nOut of stock\n\t\nClothing\n\t\nNov 29, 2026\n\t\n\t\nQueued\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\n38\n\t\nLive\n\t\nDates\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\n52\n\t\nLive\n\t\nCoffee\n\t\nDec 5, 2026\n\t\n\t\nQueued\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\n64\n\t\nLive\n\t\nCoffee\n\t\nDec 4, 2026\n\t\n\t\nQueued\n\n\n\t\nAM\nAmber & Musk Bukhoor 60g\nOUD-0127\n\t\nSAR 135.00\n\t\n27\n\t\nDraft\n\t\nPerfume\n\t\nDec 1, 2026\n\t\n\t\nQueued\n\n\n\t\nSD\nSegai Dates with Almonds\nDAT-0315\n\t\nSAR 120.00\n\t\nLow\n2\n\t\nLive\n\t\nDates\n\t\nNov 30, 2026\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nJE\nSingle-Origin Jazan Espresso\nCOF-0419\n\t\nSAR 95.00\n\t\n0\n\t\nOut of stock\n\t\nCoffee\n\t\nNov 28, 2026\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nCU\nCotton Under-Abaya Dress\nABY-0222\n\t\nSAR 85.00\n\t\n41\n\t\nDraft\n\t\nClothing\n\t\nNov 25, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\nSum\n1,248\n\t\t\t\t\t\n70% filled\nAdd product\nLive\nDraft\nOut of stock",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "editing-b-ar-light-390.html",
+      "title": "RecordTable — editing (B, ar, light, 390px)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "headers": [
+        {
+          "text": "",
+          "x": 333,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "المنتج",
+          "x": 169,
+          "width": 164,
+          "height": 40
+        },
+        {
+          "text": "السعر",
+          "x": 47,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "المخزون",
+          "x": -37,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "الحالة",
+          "x": -151,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "الفئة",
+          "x": -245,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "آخر تحديث",
+          "x": -357,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "مميز",
+          "x": -423,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": -723,
+          "width": 300,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 169,
+        "width": 164,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 8,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [
+        {
+          "text": "",
+          "inputmode": "decimal",
+          "value": "٦٤٠"
+        }
+      ],
+      "selection": 0,
+      "popup": true,
+      "bodyText": "متجر مهند\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار ب · قائمة\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\nالأعمدة\nإضافة منتج\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\n\t\nعك\nعود كمبودي ملكي ١٠٠ مل\nOUD-0104\n\t\n‏٨٩٠٫٠٠ ر.س.‏\n\t\n١٤\n\t\nنشط\n\t\nعطور\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n\t\nمنخفض\n٤\n\t\nنشط\n\t\nعطور\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعح\nعباية كتان حرير — رملي\nABY-0209\n\t\n‏٥٢٠٫٠٠ ر.س.‏\n\t\n١٩\n\t\nنشط\n\t\nملابس\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nعن\nعباية بشت نجدي\nABY-0214\n\t\n‏٤٨٠٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nملابس\n\t\n٢٩ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتس\nصندوق هدايا تمر سكري ٢ كجم\nDAT-0301\n\t\n‏٣١٠٫٠٠ ر.س.‏\n\t\n٣٨\n\t\nنشط\n\t\nتمور\n\t\n٦ ديسمبر ٢٠٢٦\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nمنخفض\n٣\n\t\nنشط\n\t\nتمور\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nقخ\nقهوة خولانية حبوب كاملة\nCOF-0402\n\t\n‏١٨٥٫٠٠ ر.س.‏\n\t\n٥٢\n\t\nنشط\n\t\nقهوة\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nقس\nخلطة قهوة سعودية بالهيل\nCOF-0411\n\t\n‏١٤٥٫٠٠ ر.س.‏\n\t\n٦٤\n\t\nنشط\n\t\nقهوة\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\t\n٤٠ منتجًا\n\t\nالمتوسط\n‏٢٩٨٫٥٠ ر.س.‏\n\t\nالمجموع\n١٬٢٤٨\n\t\t\t\t\t\n٧٠٪ مكتمل\nإضافة منتج\nنشط\nمسودة\nنفد المخزون",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "editing-b-ar-light.html",
+      "title": "RecordTable — editing (B, ar, light)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 1110,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "المنتج",
+          "x": 866,
+          "width": 244,
+          "height": 40
+        },
+        {
+          "text": "السعر",
+          "x": 744,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "المخزون",
+          "x": 660,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "الحالة",
+          "x": 546,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "الفئة",
+          "x": 452,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "آخر تحديث",
+          "x": 340,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "مميز",
+          "x": 274,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": 41,
+          "width": 233,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 866,
+        "width": 244,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [
+        {
+          "text": "",
+          "inputmode": "decimal",
+          "value": "٦٤٠"
+        }
+      ],
+      "selection": 0,
+      "popup": true,
+      "bodyText": "متجر مهند\nمساحة المتجر\nمساحة العمل\nنظرة عامة\nالمنتجات\nالطلبات\nالعملاء\nالقواعد\nالمحادثة\nفريقك\nبترا\nتدير ٥ فرق\nالإسكندرية\nالكتالوج\nبيزا\nالطلبات\nالجيزة\nالمخزون\nكيوتو\nالدعم\nم\nمهند غشيم\nالمالك\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار ب · قائمة\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\nالأعمدة\nإضافة منتج\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\n\t\nعك\nعود كمبودي ملكي ١٠٠ مل\nOUD-0104\n\t\n‏٨٩٠٫٠٠ ر.س.‏\n\t\n١٤\n\t\nنشط\n\t\nعطور\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n\t\nمنخفض\n٤\n\t\nنشط\n\t\nعطور\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعح\nعباية كتان حرير — رملي\nABY-0209\n\t\n‏٥٢٠٫٠٠ ر.س.‏\n\t\n١٩\n\t\nنشط\n\t\nملابس\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nعن\nعباية بشت نجدي\nABY-0214\n\t\n‏٤٨٠٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nملابس\n\t\n٢٩ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتس\nصندوق هدايا تمر سكري ٢ كجم\nDAT-0301\n\t\n‏٣١٠٫٠٠ ر.س.‏\n\t\n٣٨\n\t\nنشط\n\t\nتمور\n\t\n٦ ديسمبر ٢٠٢٦\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nمنخفض\n٣\n\t\nنشط\n\t\nتمور\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nقخ\nقهوة خولانية حبوب كاملة\nCOF-0402\n\t\n‏١٨٥٫٠٠ ر.س.‏\n\t\n٥٢\n\t\nنشط\n\t\nقهوة\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nقس\nخلطة قهوة سعودية بالهيل\nCOF-0411\n\t\n‏١٤٥٫٠٠ ر.س.‏\n\t\n٦٤\n\t\nنشط\n\t\nقهوة\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nبع\nبخور عنبر ومسك ٦٠ جم\nOUD-0127\n\t\n‏١٣٥٫٠٠ ر.س.‏\n\t\n٢٧\n\t\nمسودة\n\t\nعطور\n\t\n١ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتص\nتمر صقعي محشي باللوز\nDAT-0315\n\t\n‏١٢٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٢\n\t\nنشط\n\t\nتمور\n\t\n٣٠ نوفمبر ٢٠٢٦\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nإج\nإسبريسو جازان أحادي المصدر\nCOF-0419\n\t\n‏٩٥٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nقهوة\n\t\n٢٨ نوفمبر ٢٠٢٦\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nفق\nفستان قطني تحت العباية\nABY-0222\n\t\n‏٨٥٫٠٠ ر.س.‏\n\t\n٤١\n\t\nمسودة\n\t\nملابس\n\t\n٢٥ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\t\n٤٠ منتجًا\n\t\nالمتوسط\n‏٢٩٨٫٥٠ ر.س.‏\n\t\nالمجموع\n١٬٢٤٨\n\t\t\t\t\t\n٧٠٪ مكتمل\nإضافة منتج\nنشط\nمسودة\nنفد المخزون",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "editing-b-en-light-390.html",
+      "title": "RecordTable — editing (B, en, light, 390px)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "headers": [
+        {
+          "text": "",
+          "x": 17,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "Product",
+          "x": 57,
+          "width": 164,
+          "height": 40
+        },
+        {
+          "text": "Price",
+          "x": 221,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "Stock",
+          "x": 343,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "Status",
+          "x": 427,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "Category",
+          "x": 541,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "Updated",
+          "x": 635,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "Featured",
+          "x": 747,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 813,
+          "width": 300,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 57,
+        "width": 164,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 8,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [
+        {
+          "text": "",
+          "inputmode": "decimal",
+          "value": "640"
+        }
+      ],
+      "selection": 0,
+      "popup": true,
+      "bodyText": "Moe's store\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption B · List\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\n14\n\t\nLive\n\t\nPerfume\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\n19\n\t\nLive\n\t\nClothing\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\n0\n\t\nOut of stock\n\t\nClothing\n\t\nNov 29, 2026\n\t\n\t\nQueued\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\n38\n\t\nLive\n\t\nDates\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\n52\n\t\nLive\n\t\nCoffee\n\t\nDec 5, 2026\n\t\n\t\nQueued\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\n64\n\t\nLive\n\t\nCoffee\n\t\nDec 4, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\nSum\n1,248\n\t\t\t\t\t\n70% filled\nAdd product\nLive\nDraft\nOut of stock",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "editing-b-en-light.html",
+      "title": "RecordTable — editing (B, en, light)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 40
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "Stock",
+          "x": 696,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "Status",
+          "x": 780,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "Category",
+          "x": 894,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "Updated",
+          "x": 988,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "Featured",
+          "x": 1100,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 1166,
+          "width": 233,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [
+        {
+          "text": "",
+          "inputmode": "decimal",
+          "value": "640"
+        }
+      ],
+      "selection": 0,
+      "popup": true,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption B · List\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\n14\n\t\nLive\n\t\nPerfume\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\n19\n\t\nLive\n\t\nClothing\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\n0\n\t\nOut of stock\n\t\nClothing\n\t\nNov 29, 2026\n\t\n\t\nQueued\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\n38\n\t\nLive\n\t\nDates\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\n52\n\t\nLive\n\t\nCoffee\n\t\nDec 5, 2026\n\t\n\t\nQueued\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\n64\n\t\nLive\n\t\nCoffee\n\t\nDec 4, 2026\n\t\n\t\nQueued\n\n\n\t\nAM\nAmber & Musk Bukhoor 60g\nOUD-0127\n\t\nSAR 135.00\n\t\n27\n\t\nDraft\n\t\nPerfume\n\t\nDec 1, 2026\n\t\n\t\nQueued\n\n\n\t\nSD\nSegai Dates with Almonds\nDAT-0315\n\t\nSAR 120.00\n\t\nLow\n2\n\t\nLive\n\t\nDates\n\t\nNov 30, 2026\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nJE\nSingle-Origin Jazan Espresso\nCOF-0419\n\t\nSAR 95.00\n\t\n0\n\t\nOut of stock\n\t\nCoffee\n\t\nNov 28, 2026\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nCU\nCotton Under-Abaya Dress\nABY-0222\n\t\nSAR 85.00\n\t\n41\n\t\nDraft\n\t\nClothing\n\t\nNov 25, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\nSum\n1,248\n\t\t\t\t\t\n70% filled\nAdd product\nLive\nDraft\nOut of stock",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "empty-a-ar-light.html",
+      "title": "RecordTable — empty (A, ar, light)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 1110,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "المنتج",
+          "x": 866,
+          "width": 244,
+          "height": 36
+        },
+        {
+          "text": "السعر",
+          "x": 744,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "المخزون",
+          "x": 660,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "الحالة",
+          "x": 546,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "الفئة",
+          "x": 452,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "آخر تحديث",
+          "x": 340,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "مميز",
+          "x": 274,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": 41,
+          "width": 233,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 866,
+        "width": 244,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 0,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "unloaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "متجر مهند\nمساحة المتجر\nمساحة العمل\nنظرة عامة\nالمنتجات\nالطلبات\nالعملاء\nالقواعد\nالمحادثة\nفريقك\nبترا\nتدير ٥ فرق\nالإسكندرية\nالكتالوج\nبيزا\nالطلبات\nالجيزة\nالمخزون\nكيوتو\nالدعم\nم\nمهند غشيم\nالمالك\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار أ · جدول بيانات\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\n٢\nالأعمدة\nإضافة منتج\nالفئة\nهي\nقهوة\nالسعر\nأكبر من\n‏٥٠٠٫٠٠ ر.س.‏\nإضافة تصفية\nمسح\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\nلا توجد منتجات تطابق هذه التصفيات\n\nامسح تصفية أو عدّلها لعرض جميع المنتجات الأربعين.\n\nمسح التصفيات",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "empty-a-en-light.html",
+      "title": "RecordTable — empty (A, en, light)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 36
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "Stock",
+          "x": 696,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "Status",
+          "x": 780,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "Category",
+          "x": 894,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "Updated",
+          "x": 988,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "Featured",
+          "x": 1100,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 1166,
+          "width": 233,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 0,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "unloaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption A · Sheet\nDemo data\nProducts\n40\nFilter\n2\nColumns\nAdd product\nCategory\nis\nCoffee\nPrice\ngreater than\nSAR 500.00\nAdd filter\nClear\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\nNo products match these filters\n\nClear or adjust a filter to see all 40 products.\n\nClear filters",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "empty-b-ar-light.html",
+      "title": "RecordTable — empty (B, ar, light)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 1110,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "المنتج",
+          "x": 866,
+          "width": 244,
+          "height": 40
+        },
+        {
+          "text": "السعر",
+          "x": 744,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "المخزون",
+          "x": 660,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "الحالة",
+          "x": 546,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "الفئة",
+          "x": 452,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "آخر تحديث",
+          "x": 340,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "مميز",
+          "x": 274,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": 41,
+          "width": 233,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 866,
+        "width": 244,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 0,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "unloaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "متجر مهند\nمساحة المتجر\nمساحة العمل\nنظرة عامة\nالمنتجات\nالطلبات\nالعملاء\nالقواعد\nالمحادثة\nفريقك\nبترا\nتدير ٥ فرق\nالإسكندرية\nالكتالوج\nبيزا\nالطلبات\nالجيزة\nالمخزون\nكيوتو\nالدعم\nم\nمهند غشيم\nالمالك\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار ب · قائمة\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\n٢\nالأعمدة\nإضافة منتج\nالفئة\nهي\nقهوة\nالسعر\nأكبر من\n‏٥٠٠٫٠٠ ر.س.‏\nإضافة تصفية\nمسح\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\nلا توجد منتجات تطابق هذه التصفيات\n\nامسح تصفية أو عدّلها لعرض جميع المنتجات الأربعين.\n\nمسح التصفيات",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "empty-b-en-light.html",
+      "title": "RecordTable — empty (B, en, light)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 40
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "Stock",
+          "x": 696,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "Status",
+          "x": 780,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "Category",
+          "x": 894,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "Updated",
+          "x": 988,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "Featured",
+          "x": 1100,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 1166,
+          "width": 233,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 0,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "unloaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption B · List\nDemo data\nProducts\n40\nFilter\n2\nColumns\nAdd product\nCategory\nis\nCoffee\nPrice\ngreater than\nSAR 500.00\nAdd filter\nClear\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\nNo products match these filters\n\nClear or adjust a filter to see all 40 products.\n\nClear filters",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "record-table-spec.html",
+      "title": "RecordTable — Design specification",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "Part",
+          "x": 73,
+          "width": 232.90625,
+          "height": 40.5
+        },
+        {
+          "text": "Option A · Sheet",
+          "x": 305.90625,
+          "width": 530.53125,
+          "height": 40.5
+        },
+        {
+          "text": "Option B · List (DataTable look)",
+          "x": 836.4375,
+          "width": 530.5625,
+          "height": 40.5
+        },
+        {
+          "text": "Keys",
+          "x": 73,
+          "width": 158.90625,
+          "height": 40.5
+        },
+        {
+          "text": "Action",
+          "x": 231.90625,
+          "width": 479.09375,
+          "height": 40.5
+        },
+        {
+          "text": "Part",
+          "x": 729,
+          "width": 122.546875,
+          "height": 40.5
+        },
+        {
+          "text": "ARIA & announcement",
+          "x": 851.546875,
+          "width": 515.453125,
+          "height": 40.5
+        },
+        {
+          "text": "Interaction",
+          "x": 729,
+          "width": 137.703125,
+          "height": 40.5
+        },
+        {
+          "text": "Recipe & tokens",
+          "x": 866.703125,
+          "width": 500.296875,
+          "height": 40.5
+        },
+        {
+          "text": "Missing icon",
+          "x": 73,
+          "width": 269.109375,
+          "height": 40.5
+        },
+        {
+          "text": "Where needed",
+          "x": 342.109375,
+          "width": 620.5625,
+          "height": 40.5
+        },
+        {
+          "text": "Fallback used in comps",
+          "x": 962.671875,
+          "width": 404.328125,
+          "height": 40.5
+        }
+      ],
+      "product": null,
+      "minFont": 12,
+      "rows": 0,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "editor": [],
+      "selection": 0,
+      "popup": false,
+      "bodyText": "RecordTable — Design specification\n\nToken map (Option A Sheet vs Option B List), keyboard contract, screen reader names, D36 motion recipes, and icon audit.\n\nIBM Plex Sans · D52\nRaised Card · D51\n1. Token map — Option A (Sheet) vs Option B (List)\n\nEvery surface, border, state and typography rule uses Agent-UI tokens only and logical CSS properties.\n\nPart\tOption A · Sheet\tOption B · List (DataTable look)\nCard surface\t--ts-surface, 1 px --ts-border-subtle, --ts-shadow-100, --ts-radius-2xl (D51)\tSame (D51)\nRow height\t36 px (compact spreadsheet grid; 24 px initials tile)\t56 px (matches DataTable; 32 px initials tile)\nHeader row\t36 px, --ts-surface-secondary, --ts-text-xs-* / 500, --ts-text-secondary, bottom --ts-border\t40 px, --ts-surface, --ts-text-xs-* / 500, --ts-text-secondary, bottom --ts-border\nGrid lines\tRow and column hairlines: 1 px --ts-border-subtle (block-end + inline-end)\tRow hairlines only: 1 px --ts-border-subtle (block-end); no vertical lines\nActive cell\t2 px box in --ts-ring (--ts-radius-xs), always visible on the active cell\t2 px box in --ts-ring, shown only when the table has keyboard focus or a cell is being edited\nRow hover\t--ts-ghost-hover across the row\t--ts-ghost-hover across the row\nSelected row\t--ts-primary-soft fill; tile & neutral badge switch to --ts-surface + --ts-shadow-hairline (D35 contrast)\tSame\nPinned edge\tposition: sticky at inset-inline-start (checkbox 44 px, Product right after); when scrolled inline: 1 px --ts-border-strong + subtle --ts-alpha-12 edge shadow\tSame\nTotals row\tPinned at bottom (tfoot), 36 px, --ts-surface-secondary, top --ts-border, label --ts-text-tertiary, value --ts-text-emphasis tabular\tPinned at bottom (tfoot), 42 px, --ts-surface-secondary, top --ts-border\nTag tones\tReal Badge: Live --ts-success-surface / --ts-success-text, Draft --ts-primary-soft / --ts-text-secondary, Out of stock --ts-danger-surface / --ts-danger-text\tSame\nLow stock (< 5)\t--ts-warning-text value + --ts-warning-surface / --ts-warning-surface-text \"Low\" pill (never colour alone)\tSame\nSaving / Saved\tSaving: 7 px --ts-info-solid pulsing dot. Saved: check icon in --ts-success-text drawn once (D36)\tSame\nAgent cells\tDone: truncated --ts-text (--ts-text-xs-*). Running: ts-skeleton + --ts-info-text. Queued: clock + --ts-text-tertiary. Failed: --ts-danger-text + Retry button\tSame\n2. Keyboard map\n\nAll inline navigation mirrors automatically in RTL.\n\nKeys\tAction\n↑ ↓ ← →\tMove the active cell; inline arrows mirror in RTL\nHome / End\tFirst / last cell in the current row\nCtrl/⌘+Home / End\tFirst cell of first row / last cell of last row\nEnter or F2\tStart editing the active cell (or open row on Product title chip)\nPrintable key\tStart editing immediately with that character\nEnter (editing)\tCommit edit and move active cell down one row\nTab / Shift+Tab\tCommit edit and move to inline-end / inline-start cell\nEscape\tCancel edit and restore previous value; close open menu or popover\nSpace\tToggle a checkbox cell (Featured) or toggle row selection on checkbox column\nShift+Arrows\tExtend row selection range\nShift+F10\tOpen the row context menu for the active row (or selection)\nAlt+↑ / Alt+↓\tMove focused column up / down in the Columns popover (announces new position)\n3. Screen reader names & agent bridge (D31)\nPart\tARIA & announcement\nGrid\trole=\"grid\", aria-label=\"Products\", aria-rowcount=\"40\", aria-colcount\nCell\trole=\"gridcell\"; reads column header, value, and editable or agent status (e.g. \"Price, SAR 640.00, editable\")\nSorted header\taria-sort=\"descending\" or \"ascending\" on the sorted th\nSelection\taria-selected=\"true\" on selected rows; header checkbox uses aria-checked=\"mixed\"; polite live region announces \"3 products selected\"\nColumns reorder\tPolite live region announces \"Status moved to position 3 of 7\" on Alt+↑/↓\nDestructive actions\tSelection bar Delete and row menu Delete carry data-agent-confirm=\"Delete 3 selected products from the catalog\" (D31)\n4. D36 motion recipes\nInteraction\tRecipe & tokens\nSaved check\tDrawn marks — stroke draws once with --ts-duration-enter & --ts-ease-enter, then fades out\nSort / column reorder\tReorder — internal layout helper with --ts-duration-enter & --ts-ease-move\nSelection bar & popups\tEnter and exit — --ts-duration-enter / --ts-ease-enter on open, --ts-duration-exit / --ts-ease-exit on close\nAgent cell result\tContent resolve — skeleton resolves to Arabic text with --ts-duration-enter, --ts-ease-enter, --ts-stagger\nReduced motion\tReplaces travel, scale and stroke drawing with opacity fades (--ts-duration-basic)\n5. Icons used (from packages/ui/src/icons/icons.ts)\narrowdown\nSort descending header indicator & menu item\narrowup\nSort ascending menu item\nsearch\nCard head search input, status picker search, EmptyState glyph\nplus\nAdd product button, Add filter button, Footer add-row action\ncheck\nCheckbox checked, saved cell drawn check, checked menu/combobox item\nclose\nRemove filter chip, Hide column fallback\ncopy\nRow menu Duplicate action\ncode\nRow menu Copy SKU action\nexternal\nRow menu Open action (mirrors in RTL)\ntrash\nSelection bar Delete & row menu Delete (D31 confirmation)\nplay\nAgent column Run button\nend\nAgent column Pause fallback while running\nredo\nAgent cell failed Retry button\nclock\nAgent cell queued indicator\nclassify\nFilter button & column menu Filter fallback\nlayout\nColumns button fallback\nchart\nColumn menu Totals submenu fallback\nupdown\nColumn reorder drag handle fallback in Columns popover\nback\nSubmenu chevron indicator (mirrors in RTL)\n6. Icons we lack\n\nNot present in packages/ui/src/icons/icons.ts; add in design-system source before build or keep text fallbacks.\n\nMissing icon\tWhere needed\tFallback used in comps\nfilter\tFilter button in Card head and Filter item in column menu\tUsed classify in comps\neye-off / hide\tHide column item in column menu\tUsed close in comps\ngrip / drag-handle\tColumn reorder handle in Columns popover\tUsed updown in comps\npause\tPause button in agent column header while running\tUsed end (square) + text in comps\ncolumns\tColumns popover trigger in Card head\tUsed layout in comps\npin\tPinned Product column indicator in Columns popover\tUsed text pill \"Pinned\" in comps\nsigma / totals\tTotals submenu item in column menu\tUsed chart in comps\nalert / warning\tFailed agent cell and low-stock warning indicator\tUsed semantic badge/text in comps",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "selection-a-ar-light.html",
+      "title": "RecordTable — selection (A, ar, light)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 1110,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "المنتج",
+          "x": 866,
+          "width": 244,
+          "height": 36
+        },
+        {
+          "text": "السعر",
+          "x": 744,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "المخزون",
+          "x": 660,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "الحالة",
+          "x": 546,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "الفئة",
+          "x": 452,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "آخر تحديث",
+          "x": 340,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "مميز",
+          "x": 274,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": 41,
+          "width": 233,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 866,
+        "width": 244,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [],
+      "selection": 3,
+      "popup": false,
+      "bodyText": "متجر مهند\nمساحة المتجر\nمساحة العمل\nنظرة عامة\nالمنتجات\nالطلبات\nالعملاء\nالقواعد\nالمحادثة\nفريقك\nبترا\nتدير ٥ فرق\nالإسكندرية\nالكتالوج\nبيزا\nالطلبات\nالجيزة\nالمخزون\nكيوتو\nالدعم\nم\nمهند غشيم\nالمالك\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار أ · جدول بيانات\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\nالأعمدة\nإضافة منتج\n٣ محدّدة\nتعيين الحالة\nتغيير السعر\nاطلب من الإسكندرية كتابة الأوصاف\nحذف\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\n\t\nعك\nعود كمبودي ملكي ١٠٠ مل\nOUD-0104\n\t\n‏٨٩٠٫٠٠ ر.س.‏\n\t\n١٤\n\t\nنشط\n\t\nعطور\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n‏٦٤٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٤\n\t\nنشط\n\t\nعطور\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعح\nعباية كتان حرير — رملي\nABY-0209\n\t\n‏٥٢٠٫٠٠ ر.س.‏\n\t\n١٩\n\t\nنشط\n\t\nملابس\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nعن\nعباية بشت نجدي\nABY-0214\n\t\n‏٤٨٠٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nملابس\n\t\n٢٩ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتس\nصندوق هدايا تمر سكري ٢ كجم\nDAT-0301\n\t\n‏٣١٠٫٠٠ ر.س.‏\n\t\n٣٨\n\t\nنشط\n\t\nتمور\n\t\n٦ ديسمبر ٢٠٢٦\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nمنخفض\n٣\n\t\nنشط\n\t\nتمور\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nقخ\nقهوة خولانية حبوب كاملة\nCOF-0402\n\t\n‏١٨٥٫٠٠ ر.س.‏\n\t\n٥٢\n\t\nنشط\n\t\nقهوة\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nقس\nخلطة قهوة سعودية بالهيل\nCOF-0411\n\t\n‏١٤٥٫٠٠ ر.س.‏\n\t\n٦٤\n\t\nنشط\n\t\nقهوة\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nبع\nبخور عنبر ومسك ٦٠ جم\nOUD-0127\n\t\n‏١٣٥٫٠٠ ر.س.‏\n\t\n٢٧\n\t\nمسودة\n\t\nعطور\n\t\n١ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتص\nتمر صقعي محشي باللوز\nDAT-0315\n\t\n‏١٢٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٢\n\t\nنشط\n\t\nتمور\n\t\n٣٠ نوفمبر ٢٠٢٦\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nإج\nإسبريسو جازان أحادي المصدر\nCOF-0419\n\t\n‏٩٥٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nقهوة\n\t\n٢٨ نوفمبر ٢٠٢٦\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nفق\nفستان قطني تحت العباية\nABY-0222\n\t\n‏٨٥٫٠٠ ر.س.‏\n\t\n٤١\n\t\nمسودة\n\t\nملابس\n\t\n٢٥ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\t\n٤٠ منتجًا\n\t\nالمتوسط\n‏٢٩٨٫٥٠ ر.س.‏\n\t\nالمجموع\n١٬٢٤٨\n\t\t\t\t\t\n٧٠٪ مكتمل\nإضافة منتج\nفتح\nتكرار\nنسخ الرمز\nحذف ٣ منتجات",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "selection-a-en-light.html",
+      "title": "RecordTable — selection (A, en, light)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 36
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 36
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 36
+        },
+        {
+          "text": "Stock",
+          "x": 696,
+          "width": 84,
+          "height": 36
+        },
+        {
+          "text": "Status",
+          "x": 780,
+          "width": 114,
+          "height": 36
+        },
+        {
+          "text": "Category",
+          "x": 894,
+          "width": 94,
+          "height": 36
+        },
+        {
+          "text": "Updated",
+          "x": 988,
+          "width": 112,
+          "height": 36
+        },
+        {
+          "text": "Featured",
+          "x": 1100,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 1166,
+          "width": 233,
+          "height": 36
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 36
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 3,
+      "popup": false,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption A · Sheet\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\n3 selected\nSet status\nChange price\nAsk Alexandria to write descriptions\nDelete\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\n14\n\t\nLive\n\t\nPerfume\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\nSAR 640.00\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\n19\n\t\nLive\n\t\nClothing\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\n0\n\t\nOut of stock\n\t\nClothing\n\t\nNov 29, 2026\n\t\n\t\nQueued\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\n38\n\t\nLive\n\t\nDates\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\n52\n\t\nLive\n\t\nCoffee\n\t\nDec 5, 2026\n\t\n\t\nQueued\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\n64\n\t\nLive\n\t\nCoffee\n\t\nDec 4, 2026\n\t\n\t\nQueued\n\n\n\t\nAM\nAmber & Musk Bukhoor 60g\nOUD-0127\n\t\nSAR 135.00\n\t\n27\n\t\nDraft\n\t\nPerfume\n\t\nDec 1, 2026\n\t\n\t\nQueued\n\n\n\t\nSD\nSegai Dates with Almonds\nDAT-0315\n\t\nSAR 120.00\n\t\nLow\n2\n\t\nLive\n\t\nDates\n\t\nNov 30, 2026\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nJE\nSingle-Origin Jazan Espresso\nCOF-0419\n\t\nSAR 95.00\n\t\n0\n\t\nOut of stock\n\t\nCoffee\n\t\nNov 28, 2026\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nCU\nCotton Under-Abaya Dress\nABY-0222\n\t\nSAR 85.00\n\t\n41\n\t\nDraft\n\t\nClothing\n\t\nNov 25, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\nSum\n1,248\n\t\t\t\t\t\n70% filled\nAdd product\nOpen\nDuplicate\nCopy SKU\nDelete 3 products",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "selection-b-ar-light.html",
+      "title": "RecordTable — selection (B, ar, light)",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 1110,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "المنتج",
+          "x": 866,
+          "width": 244,
+          "height": 40
+        },
+        {
+          "text": "السعر",
+          "x": 744,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "المخزون",
+          "x": 660,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "الحالة",
+          "x": 546,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "الفئة",
+          "x": 452,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "آخر تحديث",
+          "x": 340,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "مميز",
+          "x": 274,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "الوصف العربي\n٢٨ من ٤٠\nتشغيل",
+          "x": 41,
+          "width": 233,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 866,
+        "width": 244,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "مهند غشيم",
+      "editor": [],
+      "selection": 3,
+      "popup": false,
+      "bodyText": "متجر مهند\nمساحة المتجر\nمساحة العمل\nنظرة عامة\nالمنتجات\nالطلبات\nالعملاء\nالقواعد\nالمحادثة\nفريقك\nبترا\nتدير ٥ فرق\nالإسكندرية\nالكتالوج\nبيزا\nالطلبات\nالجيزة\nالمخزون\nكيوتو\nالدعم\nم\nمهند غشيم\nالمالك\nالمنتجات\n\nعدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n\nالخيار ب · قائمة\nبيانات تجريبية\nالمنتجات\n٤٠\nتصفية\nالأعمدة\nإضافة منتج\n٣ محدّدة\nتعيين الحالة\nتغيير السعر\nاطلب من الإسكندرية كتابة الأوصاف\nحذف\nالمنتجات\n\t\nالمنتج\n\t\nالسعر\n\t\nالمخزون\n\t\nالحالة\n\t\nالفئة\n\t\nآخر تحديث\n\t\nمميز\n\t\nالوصف العربي\n٢٨ من ٤٠\nتشغيل\n\n\n\t\nعك\nعود كمبودي ملكي ١٠٠ مل\nOUD-0104\n\t\n‏٨٩٠٫٠٠ ر.س.‏\n\t\n١٤\n\t\nنشط\n\t\nعطور\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nوط\nدهن ورد طائفي ١٢ مل\nOUD-0118\n\t\n‏٦٤٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٤\n\t\nنشط\n\t\nعطور\n\t\n٣ ديسمبر ٢٠٢٦\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nعح\nعباية كتان حرير — رملي\nABY-0209\n\t\n‏٥٢٠٫٠٠ ر.س.‏\n\t\n١٩\n\t\nنشط\n\t\nملابس\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nعن\nعباية بشت نجدي\nABY-0214\n\t\n‏٤٨٠٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nملابس\n\t\n٢٩ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتس\nصندوق هدايا تمر سكري ٢ كجم\nDAT-0301\n\t\n‏٣١٠٫٠٠ ر.س.‏\n\t\n٣٨\n\t\nنشط\n\t\nتمور\n\t\n٦ ديسمبر ٢٠٢٦\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nعم\nتمر عجوة المدينة الفاخر ١ كجم\nDAT-0308\n\t\n‏٢٦٥٫٠٠ ر.س.‏\n\t\nمنخفض\n٣\n\t\nنشط\n\t\nتمور\n\t\n٢ ديسمبر ٢٠٢٦\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nقخ\nقهوة خولانية حبوب كاملة\nCOF-0402\n\t\n‏١٨٥٫٠٠ ر.س.‏\n\t\n٥٢\n\t\nنشط\n\t\nقهوة\n\t\n٥ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nقس\nخلطة قهوة سعودية بالهيل\nCOF-0411\n\t\n‏١٤٥٫٠٠ ر.س.‏\n\t\n٦٤\n\t\nنشط\n\t\nقهوة\n\t\n٤ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nبع\nبخور عنبر ومسك ٦٠ جم\nOUD-0127\n\t\n‏١٣٥٫٠٠ ر.س.‏\n\t\n٢٧\n\t\nمسودة\n\t\nعطور\n\t\n١ ديسمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\n\t\nتص\nتمر صقعي محشي باللوز\nDAT-0315\n\t\n‏١٢٠٫٠٠ ر.س.‏\n\t\nمنخفض\n٢\n\t\nنشط\n\t\nتمور\n\t\n٣٠ نوفمبر ٢٠٢٦\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nإج\nإسبريسو جازان أحادي المصدر\nCOF-0419\n\t\n‏٩٥٫٠٠ ر.س.‏\n\t\n٠\n\t\nنفد المخزون\n\t\nقهوة\n\t\n٢٨ نوفمبر ٢٠٢٦\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nفق\nفستان قطني تحت العباية\nABY-0222\n\t\n‏٨٥٫٠٠ ر.س.‏\n\t\n٤١\n\t\nمسودة\n\t\nملابس\n\t\n٢٥ نوفمبر ٢٠٢٦\n\t\n\t\nفي الانتظار\n\n\t\n٤٠ منتجًا\n\t\nالمتوسط\n‏٢٩٨٫٥٠ ر.س.‏\n\t\nالمجموع\n١٬٢٤٨\n\t\t\t\t\t\n٧٠٪ مكتمل\nإضافة منتج\nفتح\nتكرار\nنسخ الرمز\nحذف ٣ منتجات",
+      "errors": [],
+      "failures": []
+    },
+    {
+      "file": "selection-b-en-light.html",
+      "title": "RecordTable — selection (B, en, light)",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "headers": [
+        {
+          "text": "",
+          "x": 290,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "text": "Product",
+          "x": 330,
+          "width": 244,
+          "height": 40
+        },
+        {
+          "text": "Price",
+          "x": 574,
+          "width": 122,
+          "height": 40
+        },
+        {
+          "text": "Stock",
+          "x": 696,
+          "width": 84,
+          "height": 40
+        },
+        {
+          "text": "Status",
+          "x": 780,
+          "width": 114,
+          "height": 40
+        },
+        {
+          "text": "Category",
+          "x": 894,
+          "width": 94,
+          "height": 40
+        },
+        {
+          "text": "Updated",
+          "x": 988,
+          "width": 112,
+          "height": 40
+        },
+        {
+          "text": "Featured",
+          "x": 1100,
+          "width": 66,
+          "height": 40
+        },
+        {
+          "text": "Arabic description\n28 of 40\nRun",
+          "x": 1166,
+          "width": 233,
+          "height": 40
+        }
+      ],
+      "product": {
+        "x": 330,
+        "width": 244,
+        "height": 40
+      },
+      "minFont": 12,
+      "rows": 12,
+      "undersize": [],
+      "fonts": [
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "loaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "IBM Plex Sans Arabic",
+          "status": "unloaded"
+        },
+        {
+          "family": "JetBrains Mono",
+          "status": "loaded"
+        }
+      ],
+      "owner": "Moe Ghashim",
+      "editor": [],
+      "selection": 3,
+      "popup": false,
+      "bodyText": "Moe's store\nStore workspace\nWorkspace\nOverview\nProducts\nOrders\nCustomers\nRules\nChat\nYour squad\nPetra\nRuns 5 squads\nAlexandria\nCatalog\nPisa\nOrders\nGiza\nInventory\nKyoto\nSupport\nMG\nMoe Ghashim\nOwner\nProducts\n\nEdit prices, stock and agent descriptions in one grid.\n\nOption B · List\nDemo data\nProducts\n40\nFilter\nColumns\nAdd product\n3 selected\nSet status\nChange price\nAsk Alexandria to write descriptions\nDelete\nProducts\n\t\nProduct\n\t\nPrice\n\t\nStock\n\t\nStatus\n\t\nCategory\n\t\nUpdated\n\t\nFeatured\n\t\nArabic description\n28 of 40\nRun\n\n\n\t\nRC\nRoyal Cambodian Oud 100ml\nOUD-0104\n\t\nSAR 890.00\n\t\n14\n\t\nLive\n\t\nPerfume\n\t\nDec 4, 2026\n\t\n\t\nعود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.\n\n\n\t\nTR\nTaif Rose Attar 12ml\nOUD-0118\n\t\nSAR 640.00\n\t\nLow\n4\n\t\nLive\n\t\nPerfume\n\t\nDec 3, 2026\n\t\n\t\nقطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية.\n\n\n\t\nSL\nSilk Linen Abaya — Sand\nABY-0209\n\t\nSAR 520.00\n\t\n19\n\t\nLive\n\t\nClothing\n\t\nDec 5, 2026\n\t\n\t\nعباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية.\n\n\n\t\nNB\nNajdi Bisht Abaya\nABY-0214\n\t\nSAR 480.00\n\t\n0\n\t\nOut of stock\n\t\nClothing\n\t\nNov 29, 2026\n\t\n\t\nQueued\n\n\n\t\nSR\nSukkari Rutab Gift Box 2kg\nDAT-0301\n\t\nSAR 310.00\n\t\n38\n\t\nLive\n\t\nDates\n\t\nDec 6, 2026\n\t\n\t\nتمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة.\n\n\n\t\nAM\nAjwa Madinah Reserve 1kg\nDAT-0308\n\t\nSAR 265.00\n\t\nLow\n3\n\t\nLive\n\t\nDates\n\t\nDec 2, 2026\n\t\n\t\nعجوة المدينة المختارة بعناية من مزارع العالية بقوام طري.\n\n\n\t\nKA\nKhawlani Arabica Whole Bean\nCOF-0402\n\t\nSAR 185.00\n\t\n52\n\t\nLive\n\t\nCoffee\n\t\nDec 5, 2026\n\t\n\t\nQueued\n\n\n\t\nSC\nSaudi Cardamom Qahwa Blend\nCOF-0411\n\t\nSAR 145.00\n\t\n64\n\t\nLive\n\t\nCoffee\n\t\nDec 4, 2026\n\t\n\t\nQueued\n\n\n\t\nAM\nAmber & Musk Bukhoor 60g\nOUD-0127\n\t\nSAR 135.00\n\t\n27\n\t\nDraft\n\t\nPerfume\n\t\nDec 1, 2026\n\t\n\t\nQueued\n\n\n\t\nSD\nSegai Dates with Almonds\nDAT-0315\n\t\nSAR 120.00\n\t\nLow\n2\n\t\nLive\n\t\nDates\n\t\nNov 30, 2026\n\t\n\t\nحبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ.\n\n\n\t\nJE\nSingle-Origin Jazan Espresso\nCOF-0419\n\t\nSAR 95.00\n\t\n0\n\t\nOut of stock\n\t\nCoffee\n\t\nNov 28, 2026\n\t\n\t\nتحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف.\n\n\n\t\nCU\nCotton Under-Abaya Dress\nABY-0222\n\t\nSAR 85.00\n\t\n41\n\t\nDraft\n\t\nClothing\n\t\nNov 25, 2026\n\t\n\t\nQueued\n\n\t\n40 products\n\t\nAvg\nSAR 298.50\n\t\nSum\n1,248\n\t\t\t\t\t\n70% filled\nAdd product\nOpen\nDuplicate\nCopy SKU\nDelete 3 products",
+      "errors": [],
+      "failures": []
+    }
+  ]
+}
