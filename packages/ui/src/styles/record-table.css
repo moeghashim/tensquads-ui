@@ -321,7 +321,6 @@
 	.ts-rt-scroll {
 		box-sizing: border-box;
 		position: relative;
-		container-type: inline-size;
 		inline-size: 100%;
 		max-inline-size: 100%;
 		overflow: auto;
@@ -989,7 +988,7 @@
 		box-sizing: border-box;
 		position: sticky;
 		inset-inline-start: 0;
-		inline-size: 100cqi;
+		inline-size: var(--ts-rt-viewport-inline, 100%);
 		padding: var(--ts-space-8) var(--ts-space-4);
 	}
 

@@ -304,6 +304,17 @@ function RecordTableRoot<T>({
 		setScrollEl(el);
 	}, []);
 
+	useLayoutEffect(() => {
+		if (!scrollEl) return;
+		const measureViewport = () => {
+			scrollEl.style.setProperty("--ts-rt-viewport-inline", `${scrollEl.clientWidth}px`);
+		};
+		measureViewport();
+		const observer = new ResizeObserver(measureViewport);
+		observer.observe(scrollEl);
+		return () => observer.disconnect();
+	}, [scrollEl]);
+
 	useEffect(() => {
 		if (!scrollEl) return;
 		return connectVirtual(scrollEl);
