@@ -1,7 +1,7 @@
 commands:
   # The gate's checkout has no node_modules, so install them first (exit 127 "biome: command not found" otherwise).
-  test: 'MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- sh -c "pnpm install --frozen-lockfile && pnpm run verify"'
-  lint: 'MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- sh -c "pnpm install --frozen-lockfile && pnpm run check"'
+  test: 'CI=true MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- sh -c "pnpm install --frozen-lockfile && pnpm run verify"'
+  lint: 'CI=true MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- sh -c "pnpm install --frozen-lockfile && pnpm run check"'
 
 
 # no-mistakes appends these trailers to commits made by its agent steps.

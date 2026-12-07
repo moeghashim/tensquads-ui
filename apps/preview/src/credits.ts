@@ -25,4 +25,10 @@ export const credits = [
 		en: "Motion and component ideas. We build our own implementations from these ideas and copy no code.",
 		ar: "أفكار للحركة والمكوّنات. ننفّذ هذه الأفكار بأنفسنا دون نسخ الشيفرة.",
 	},
+	{
+		name: "Signalt's table",
+		url: "https://github.com/Codehagen/Table",
+		en: "Source adapted for RecordTable under the MIT licence.",
+		ar: "مصدر مقتبس منه مكوّن RecordTable بموجب رخصة MIT.",
+	},
 ] as const;

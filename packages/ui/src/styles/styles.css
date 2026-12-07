@@ -55,6 +55,7 @@
 @import "./stat-tile.css";
 @import "./data-charts.css";
 @import "./data-table.css";
+@import "./record-table.css";
 @import "./approval-card.css";
 @import "./bulk-generation.css";
 @import "./owner-message.css";

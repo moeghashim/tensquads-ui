@@ -40,6 +40,7 @@ import "../react/PhoneInput/PhoneInput.openui.js";
 import "../react/Popover/Popover.openui.js";
 import "../react/Radio/Radio.openui.js";
 import "../react/Rating/Rating.openui.js";
+import "../react/RecordTable/RecordTable.openui.js";
 import "../react/RollingNumber/RollingNumber.openui.js";
 import "../react/SegmentedControl/SegmentedControl.openui.js";
 import "../react/Select/Select.openui.js";
