@@ -438,9 +438,7 @@ test.describe("RecordTable", () => {
 				await expect(remove).toBeInViewport({ ratio: 1 });
 				const removeBox = (await remove.boundingBox())!;
 				expect(
-					dir === "ltr"
-						? removeBox.x - (editBox.x + editBox.width)
-						: editBox.x - (removeBox.x + removeBox.width),
+					dir === "ltr" ? removeBox.x - (editBox.x + editBox.width) : editBox.x - (removeBox.x + removeBox.width),
 				).toBeGreaterThanOrEqual(0);
 			}
 		}
