@@ -238,6 +238,14 @@
       ]
     },
     {
+      "id": "v0.12-brand",
+      "status": "done",
+      "tasks": [
+        "001-design-sync",
+        "002-brand-site"
+      ]
+    },
+    {
       "id": "v0.12-record-table",
       "status": "active",
       "tasks": [

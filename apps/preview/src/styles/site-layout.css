@@ -636,7 +636,6 @@
 	}
 
 	@media (max-width: 30rem) {
-		.site-brand span,
 		.sl-expand-btn__label {
 			display: none;
 		}

@@ -14,7 +14,6 @@ import "../styles/site-layout.css";
 import "../styles/stream-demo.css";
 import "../styles/chat-demo.css";
 import "../styles/nodes-builder.css";
-import faviconUrl from "../../../../design/logo/favicon.svg?url";
 
 export const Route = createRootRoute({
 	head: () => ({
@@ -23,7 +22,12 @@ export const Route = createRootRoute({
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
 			{ title: "tensquads design system" },
 		],
-		links: [{ rel: "icon", type: "image/svg+xml", href: faviconUrl }],
+		links: [
+			{ rel: "icon", type: "image/svg+xml", href: "/design/logo/favicon.svg" },
+			{ rel: "icon", type: "image/png", sizes: "32x32", href: "/design/logo/favicon-32.png" },
+			{ rel: "icon", type: "image/png", sizes: "16x16", href: "/design/logo/favicon-16.png" },
+			{ rel: "apple-touch-icon", href: "/design/logo/apple-touch-icon.png" },
+		],
 	}),
 	component: RootPage,
 	shellComponent: Document,
