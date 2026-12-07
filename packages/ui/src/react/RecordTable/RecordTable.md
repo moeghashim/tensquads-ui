@@ -29,13 +29,15 @@
 
 `RecordColumn<T>` supports `"text"`, `"number"`, `"currency"`, `"url"`, `"person"`, `"tag"`, `"date"`, and `"boolean"`. Numbers and currencies use tabular numerals aligned to the inline end. Currency columns default to `"SAR"` and format with `Intl.NumberFormat` unless `format` is provided. Person columns render an [Avatar](../Avatar/Avatar.md) with initials and name. Tag columns render a [Badge](../Badge/Badge.md) using the matching option's tone. Boolean columns render a read-only [Checkbox](../Checkbox/Checkbox.md) (empty values render blank).
 
-The first column displays an initials tile alongside the title chip and an optional second detail line configured with `detail` (`(row: T) => string`) and `detailMono` (`boolean`, for monospaced values such as SKUs at `text-xs` in the secondary colour) while keeping the 36 px row height.
+The first column displays an initials tile alongside the title chip when its formatted value is nonempty and no custom `cell` renderer is provided. An optional second detail line is configured with `detail` (`(row: T) => string`) and `detailMono` (`boolean`, for monospaced values such as SKUs at `text-xs` in the secondary colour) while keeping the 36 px row height.
 
 ## Sorting and totals
 
 Activating a column header cycles through ascending, descending, and unsorted order. Sorting uses accessor values rather than formatted text, and empty values stay last in both directions. Unsorted order follows `data`.
 
 Totals use `aggregates[columnId]`, then the column's `aggregate`. The default is `"count"` for the first column and `"none"` for the others. The menu offers `"none"`, `"count"`, `"empty"`, `"filled"`, and `"percentFilled"`; number and currency columns also offer `"sum"`, `"avg"`, `"min"`, and `"max"`. Empty means `null`, `undefined`, or an empty string. Numeric calculations use number values and show an em dash when none are available. Totals include all supplied rows, including rows outside the virtualized viewport.
+
+In React tables, totals cells without a calculation stay visually blank until hovered or focused, when they show Calculate. Each control keeps an accessible name while its prompt is hidden. Configured totals remain visible.
 
 ## Keyboard and accessibility
 
