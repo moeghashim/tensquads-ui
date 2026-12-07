@@ -83,7 +83,9 @@ export function useDragSelect({ ids, selection, setSelection, preview, viewport,
 			const tr =
 				fromPoint ??
 				(fallbackTarget instanceof Element ? fallbackTarget.closest<HTMLElement>("tr[data-ri]") : null);
-			return tr?.dataset.ri !== undefined ? Number(tr.dataset.ri) : null;
+			return tr && opts.current.viewport()?.contains(tr) && tr.dataset.ri !== undefined
+				? Number(tr.dataset.ri)
+				: null;
 		};
 
 		const update = () => {

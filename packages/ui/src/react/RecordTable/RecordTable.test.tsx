@@ -1062,6 +1062,68 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 		expect(onShiftSelect).toHaveBeenLastCalledWith(["p1", "p2"]);
 	});
 
+	it.each([
+		["point", false],
+		["point", true],
+		["fallback", false],
+		["fallback", true],
+	] as const)("ignores foreign rows during %s hit-testing with selected=%s", (source, selected) => {
+		vi.useFakeTimers();
+		const descriptor = Object.getOwnPropertyDescriptor(document, "elementFromPoint");
+		let hit: Element | null = null;
+		Object.defineProperty(document, "elementFromPoint", {
+			configurable: true,
+			value: () => (source === "point" ? hit : null),
+		});
+		try {
+			const onSelectionChange = vi.fn();
+			const onOtherSelectionChange = vi.fn();
+			render(
+				<>
+					<RecordTable
+						aria-label="Origin"
+						data={SAMPLE_PRODUCTS}
+						getRowId={(r) => r.id}
+						columns={COLUMNS}
+						defaultSelection={selected ? ["p1", "p2", "p3"] : []}
+						onSelectionChange={onSelectionChange}
+					/>
+					<RecordTable
+						aria-label="Neighbor"
+						data={SAMPLE_PRODUCTS}
+						getRowId={(r) => r.id}
+						columns={COLUMNS}
+						onSelectionChange={onOtherSelectionChange}
+					/>
+				</>,
+			);
+			const origin = screen.getByRole("grid", { name: "Origin" });
+			const neighbor = screen.getByRole("grid", { name: "Neighbor" });
+			const start = within(origin).getByRole("checkbox", { name: "Select Oud Reserve" });
+			hit = within(neighbor).getByRole("checkbox", { name: "Select Amber Bukhoor" });
+			fireEvent.pointerDown(start, { button: 0, pointerType: "mouse", clientX: 10, clientY: 10 });
+			fireEvent.pointerMove(hit, { clientX: 10, clientY: 80 });
+			act(() => vi.advanceTimersToNextFrame());
+			for (const row of origin.querySelectorAll("tr[aria-selected]")) {
+				expect(row).toHaveAttribute("aria-selected", String(selected));
+			}
+			expect(onSelectionChange).not.toHaveBeenCalled();
+			expect(onOtherSelectionChange).not.toHaveBeenCalled();
+
+			hit = within(origin).getByRole("checkbox", { name: "Select Rose Attar" });
+			fireEvent.pointerMove(hit, { clientX: 10, clientY: 50 });
+			fireEvent.pointerUp(window);
+			expect(onSelectionChange).toHaveBeenCalledExactlyOnceWith(selected ? ["p3"] : ["p1", "p2"]);
+			expect(onOtherSelectionChange).not.toHaveBeenCalled();
+			for (const row of neighbor.querySelectorAll("tr[aria-selected]")) {
+				expect(row).toHaveAttribute("aria-selected", "false");
+			}
+		} finally {
+			if (descriptor) Object.defineProperty(document, "elementFromPoint", descriptor);
+			else Reflect.deleteProperty(document, "elementFromPoint");
+		}
+	});
+
 	it("applies a held Shift+click once using the anchor's sorted position", () => {
 		vi.useFakeTimers();
 		render(<RecordTable data={SAMPLE_PRODUCTS} getRowId={(r) => r.id} columns={COLUMNS} />);
