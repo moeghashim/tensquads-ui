@@ -1,0 +1,7 @@
+{
+  "action": "Duplicate",
+  "deleted": "p-40",
+  "replacement": "p-41",
+  "stateAfterAllPendingWork": "queued",
+  "afterDeletingReplacement": "p-42"
+}

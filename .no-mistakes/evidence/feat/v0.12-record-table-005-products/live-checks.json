@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Arabic agent text and distinct Products navigation icon",
+    "locale": "en",
+    "documentDirection": "ltr",
+    "text": "عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.",
+    "textDirection": "rtl",
+    "productPath": "M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5",
+    "overviewPath": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+    "result": "pass"
+  },
+  {
+    "scenario": "Arabic agent text and distinct Products navigation icon",
+    "locale": "ar",
+    "documentDirection": "rtl",
+    "text": "عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.",
+    "textDirection": "rtl",
+    "productPath": "M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5",
+    "overviewPath": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+    "result": "pass"
+  },
+  {
+    "scenario": "Delete p-40 with pending run, then Add product",
+    "newId": "p-41",
+    "stateAfterOldCallbacks": "queued",
+    "result": "pass"
+  },
+  {
+    "scenario": "Add after deleting newest Add product allocation",
+    "newId": "p-42",
+    "result": "pass"
+  },
+  {
+    "scenario": "Delete p-40 with pending run, then Duplicate",
+    "newId": "p-41",
+    "stateAfterOldCallbacks": "done",
+    "result": "pass"
+  },
+  {
+    "scenario": "Add after deleting newest Duplicate allocation",
+    "newId": "p-42",
+    "result": "pass"
+  }
+]
