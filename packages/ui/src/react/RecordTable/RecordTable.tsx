@@ -313,6 +313,7 @@ function RecordTableRoot<T>({
 				aria-label={resolvedLabel}
 				aria-rowcount={rows.length ? rows.length + 2 : 1}
 				aria-colcount={colCount}
+				aria-multiselectable={selectable || undefined}
 				className="ts-rt-table"
 				data-scrolled-inline={scrolledInline ? "" : undefined}
 				data-selectable={selectable ? "true" : "false"}

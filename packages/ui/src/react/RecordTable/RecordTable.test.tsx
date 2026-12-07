@@ -237,6 +237,7 @@ describe("RecordTable component", () => {
 			/>,
 		);
 
+		expect(screen.getByRole("grid")).toHaveAttribute("aria-multiselectable", "true");
 		const selectAll = screen.getByRole("checkbox", { name: "Select all rows" });
 		const row1Check = screen.getByRole("checkbox", { name: "Select Oud Reserve" });
 		const row3Check = screen.getByRole("checkbox", { name: "Select Amber Bukhoor" });
@@ -259,6 +260,7 @@ describe("RecordTable component", () => {
 		fireEvent.keyDown(row2Cell, { key: " " });
 		expect(selectAll).toHaveAttribute("aria-checked", "mixed");
 		expect(onSelectionChange).toHaveBeenLastCalledWith(["p1", "p3"]);
+		expect(screen.getByRole("grid").querySelectorAll('tbody tr[aria-selected="true"]')).toHaveLength(2);
 	});
 
 	it("navigates cells with arrow keys, Home/End, Ctrl+Home/End, and mirrors arrows in RTL", () => {
@@ -513,7 +515,7 @@ describe("RecordTable component", () => {
 		expect(next).toHaveAttribute("tabindex", "0");
 	});
 
-	it("applies late streamed sort changes and clears them without remounting", () => {
+	it("keeps header sorting interactive across streamed sort updates", () => {
 		const prefix =
 			'root = RecordTable("Stream products", [{id: "price", header: "Price", type: "number"}], [{id: "a", cells: {price: 20}}, {id: "b", cells: {price: 10}}]';
 		const { rerender } = render(<TensquadsRenderer stream={`${prefix})`} />);
@@ -521,16 +523,56 @@ describe("RecordTable component", () => {
 		const rowIds = () =>
 			Array.from(grid.querySelectorAll("tbody tr[data-row-id]"), (row) => row.getAttribute("data-row-id"));
 		expect(rowIds()).toEqual(["a", "b"]);
+		const header = within(grid).getByRole("columnheader", { name: "Price" });
+		const button = within(header).getByRole("button", { name: "Price" });
+		fireEvent.click(button);
+		expect(rowIds()).toEqual(["b", "a"]);
+		expect(header).toHaveAttribute("aria-sort", "ascending");
+		fireEvent.click(button);
+		expect(rowIds()).toEqual(["a", "b"]);
+		expect(header).toHaveAttribute("aria-sort", "descending");
+		fireEvent.click(button);
+		expect(header).toHaveAttribute("aria-sort", "none");
 		rerender(<TensquadsRenderer stream={`${prefix}, {columnId: "price", direction: "asc"})`} />);
 		expect(screen.getByRole("grid", { name: "Stream products" })).toBe(grid);
 		expect(rowIds()).toEqual(["b", "a"]);
-		expect(within(grid).getByRole("columnheader", { name: "Price" })).toHaveAttribute("aria-sort", "ascending");
+		expect(header).toHaveAttribute("aria-sort", "ascending");
+		fireEvent.keyDown(header, { key: "Enter" });
+		expect(header).toHaveAttribute("aria-sort", "descending");
+		expect(rowIds()).toEqual(["a", "b"]);
+		rerender(<TensquadsRenderer stream={`${prefix}, {columnId: "price", direction: "asc"}, "en")`} />);
+		expect(header).toHaveAttribute("aria-sort", "descending");
+		expect(rowIds()).toEqual(["a", "b"]);
 		rerender(<TensquadsRenderer stream={`${prefix}, {columnId: "price", direction: "desc"})`} />);
 		expect(rowIds()).toEqual(["a", "b"]);
-		expect(within(grid).getByRole("columnheader", { name: "Price" })).toHaveAttribute("aria-sort", "descending");
+		expect(header).toHaveAttribute("aria-sort", "descending");
+		fireEvent.click(button);
+		fireEvent.click(button);
+		expect(rowIds()).toEqual(["b", "a"]);
+		expect(header).toHaveAttribute("aria-sort", "ascending");
 		rerender(<TensquadsRenderer stream={`${prefix}, null)`} />);
 		expect(rowIds()).toEqual(["a", "b"]);
-		expect(within(grid).getByRole("columnheader", { name: "Price" })).toHaveAttribute("aria-sort", "none");
+		expect(header).toHaveAttribute("aria-sort", "none");
+		fireEvent.click(button);
+		expect(rowIds()).toEqual(["b", "a"]);
+		expect(header).toHaveAttribute("aria-sort", "ascending");
+	});
+
+	it("updates multi-selection semantics when selection is disabled", () => {
+		const props = {
+			"aria-label": "Products",
+			data: SAMPLE_PRODUCTS,
+			getRowId: (row: Product) => row.id,
+			columns: COLUMNS,
+			selection: ["p1", "p2"],
+		};
+		const { rerender } = render(<RecordTable {...props} />);
+		const grid = screen.getByRole("grid");
+		expect(grid).toHaveAttribute("aria-multiselectable", "true");
+		expect(grid.querySelectorAll('tbody tr[aria-selected="true"]')).toHaveLength(2);
+		rerender(<RecordTable {...props} selectable={false} />);
+		expect(grid).not.toHaveAttribute("aria-multiselectable");
+		expect(grid.querySelectorAll("tbody tr[aria-selected]")).toHaveLength(0);
 	});
 
 	it("renders empty slot when data is empty", () => {
@@ -556,6 +598,7 @@ describe("RecordTable component", () => {
 			const { container, unmount } = render(<TensquadsRenderer stream={fixture} locale={locale} />);
 			const grid = within(container).getByRole("grid");
 			expect(grid).toHaveAttribute("data-selectable", "false");
+			expect(grid).not.toHaveAttribute("aria-multiselectable");
 			// No selection checkboxes (only boolean display cells are readOnly checkboxes).
 			expect(within(grid).queryByRole("checkbox", { name: /Select all|تحديد كل/ })).toBeNull();
 			// No totals menu triggers in read-only OpenUI mode.

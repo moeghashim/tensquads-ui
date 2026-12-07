@@ -1,10 +1,10 @@
-import { createElement } from "react";
+import { createElement, useState } from "react";
 import { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import type { Locale } from "../../schemas/index.js";
 import { RecordTable } from "./RecordTable.js";
-import type { RecordColumn } from "./types.js";
+import type { RecordColumn, SortState } from "./types.js";
 
 const ColumnSchema = z.object({
 	id: z.string(),
@@ -49,7 +49,18 @@ export const RecordTableOpenUI: OpenUIComponentDefinition = defineComponent({
 		sort: SortSchema,
 		locale: z.enum(["en", "ar"]).optional(),
 	}),
-	component: ({ props }) => {
+	component: function OpenUIRecordTable({ props }) {
+		const incomingSort = props.sort ?? null;
+		const [localSort, setLocalSort] = useState<{ incoming: SortState; value: SortState }>({
+			incoming: incomingSort,
+			value: incomingSort,
+		});
+		if (
+			localSort.incoming?.columnId !== incomingSort?.columnId ||
+			localSort.incoming?.direction !== incomingSort?.direction
+		) {
+			setLocalSort({ incoming: incomingSort, value: incomingSort });
+		}
 		const columns: RecordColumn<StreamRow>[] = props.columns.map((col) => ({
 			id: col.id,
 			header: col.header,
@@ -66,7 +77,8 @@ export const RecordTableOpenUI: OpenUIComponentDefinition = defineComponent({
 			data: props.rows,
 			getRowId: (row) => row.id,
 			columns,
-			sort: props.sort ?? null,
+			sort: localSort.value,
+			onSortChange: (value) => setLocalSort({ incoming: incomingSort, value }),
 			locale,
 			selectable: false,
 			interactiveTotals: false,
