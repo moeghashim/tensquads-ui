@@ -222,7 +222,7 @@
     },
     {
       "id": "v0.10-surfaces",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-surface-comps",
         "002-raised-surfaces"
@@ -230,11 +230,22 @@
     },
     {
       "id": "v0.11-type",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-dashboard-sizes",
         "002-design-sync",
         "003-compact-type"
+      ]
+    },
+    {
+      "id": "v0.12-record-table",
+      "status": "active",
+      "tasks": [
+        "001-record-table-comps",
+        "002-record-table-core",
+        "003-record-table-editing",
+        "004-record-table-columns",
+        "005-agent-column-and-products"
       ]
     }
   ]
