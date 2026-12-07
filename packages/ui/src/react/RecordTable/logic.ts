@@ -54,8 +54,13 @@ export function isValidNumericInput(raw: string, kind: InputKind): boolean {
 	return /^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(normalized) && Number.isFinite(Number(normalized));
 }
 
-export function rawEditorValue(value: CellValue): string {
+export function rawEditorValue(value: CellValue, columnType?: ColumnType, kind: InputKind = "text"): string {
 	if (isEmpty(value)) return "";
+	if (columnType === "date" && inputPropsFor(kind, columnType).type === "date") {
+		if (typeof value !== "string" && typeof value !== "number") return "";
+		const date = new Date(parseDateTimestamp(value));
+		return Number.isNaN(date.getTime()) ? "" : date.toISOString().slice(0, 10);
+	}
 	return String(value);
 }
 

@@ -15,6 +15,7 @@ import {
 	ComboboxItem,
 	ComboboxItemIndicator,
 	ComboboxList,
+	createComboboxController,
 } from "../Combobox/Combobox.js";
 import { Field, FieldError } from "../Field/Field.js";
 import { Input } from "../Input/Input.js";
@@ -143,6 +144,7 @@ export function TextEditor({
 
 export function OptionPicker({
 	options,
+	initial,
 	value,
 	variant = "tag",
 	locale,
@@ -151,6 +153,7 @@ export function OptionPicker({
 	onDismiss,
 }: {
 	options: ColumnOption[];
+	initial: string;
 	value?: string | null;
 	variant?: "tag" | "person";
 	locale: Locale;
@@ -160,17 +163,18 @@ export function OptionPicker({
 }) {
 	const ref = useRef<HTMLInputElement>(null);
 	const done = useRef(false);
-	const moveRef = useRef<EditMove>("stay");
+	const [controller] = useState(() => createComboboxController());
 
 	useEffect(() => {
 		ref.current?.focus();
 		ref.current?.select();
-	}, []);
+		if (initial) controller.setQuery(initial);
+	}, [controller, initial]);
 
 	const finish = (next: string | null, move?: EditMove) => {
 		if (done.current) return;
 		done.current = true;
-		const resolvedMove = move ?? moveRef.current;
+		const resolvedMove = move ?? "stay";
 		if (next === null) onDismiss(resolvedMove);
 		else onValueChange(next, resolvedMove);
 	};
@@ -181,15 +185,22 @@ export function OptionPicker({
 	return (
 		<div className="ts-rt-editor ts-rt-editor--picker" data-slot="record-table-editor">
 			<Combobox
+				controller={controller}
 				defaultOpen
 				autoHighlight="always"
 				value={value || null}
-				onValueChange={(next) => {
-					finish(typeof next === "string" ? next : null, "stay");
+				onValueChange={(next, details) => {
+					if (details.reason === "item-press") {
+						finish(typeof next === "string" ? next : null, details.event?.type === "keydown" ? "down" : "stay");
+					}
 				}}
 				onOpenChange={(open, details) => {
 					if (!open) {
-						const reason = details?.reason;
+						const reason = details.reason;
+						if (reason === "item-press") {
+							finish(value ?? null, details.event?.type === "keydown" ? "down" : "stay");
+							return;
+						}
 						const nextMove: EditMove = reason === "escape-key" ? "stay" : "blur";
 						finish(null, nextMove);
 					}
@@ -205,7 +216,8 @@ export function OptionPicker({
 					onKeyDown={(e) => {
 						e.stopPropagation();
 						if (e.key === "Escape") {
-							moveRef.current = "stay";
+							e.preventDefault();
+							finish(null, "stay");
 						} else if (e.key === "Tab") {
 							e.preventDefault();
 							finish(null, e.shiftKey ? "start" : "end");

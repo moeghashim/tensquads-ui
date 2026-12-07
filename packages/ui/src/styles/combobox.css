@@ -259,6 +259,10 @@
 		line-height: var(--ts-text-sm-line-height);
 	}
 
+	[data-slot="combobox-empty"]:empty {
+		padding: 0;
+	}
+
 	[data-slot="combobox-chips"] {
 		display: flex;
 		flex-wrap: wrap;

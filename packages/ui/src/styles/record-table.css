@@ -544,7 +544,7 @@
 
 	.ts-rt-saved-check {
 		color: var(--ts-success-text);
-		animation: ts-rt-saved-fade var(--ts-duration-exit) var(--ts-ease-exit) 1.4s forwards;
+		animation: ts-rt-saved-fade var(--ts-duration-exit) var(--ts-ease-exit) calc(9 * var(--ts-duration-basic)) forwards;
 	}
 
 	[data-theme="dark"] .ts-rt-saved-check {

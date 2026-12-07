@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { createParser } from "@openuidev/lang-core";
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { createTensquadsLibrary } from "../../openui/index.js";
@@ -1060,6 +1060,137 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 		check0.focus();
 		fireEvent.keyDown(check0, { key: "ArrowDown", shiftKey: true });
 		expect(onShiftSelect).toHaveBeenLastCalledWith(["p1", "p2"]);
+	});
+
+	it("applies a held Shift+click once using the anchor's sorted position", () => {
+		vi.useFakeTimers();
+		render(<RecordTable data={SAMPLE_PRODUCTS} getRowId={(r) => r.id} columns={COLUMNS} />);
+		const anchor = screen.getByRole("checkbox", { name: "Select Oud Reserve" });
+		fireEvent.click(anchor);
+		fireEvent.click(within(screen.getByRole("columnheader", { name: "Product" })).getByRole("button"));
+		const target = screen.getByRole("checkbox", { name: "Select Amber Bukhoor" });
+		fireEvent.pointerDown(target, { button: 0, pointerType: "mouse", shiftKey: true });
+		fireEvent.mouseDown(target, { shiftKey: true });
+		act(() => vi.advanceTimersByTime(100));
+		fireEvent.pointerUp(target, { shiftKey: true });
+		fireEvent.click(target, { shiftKey: true });
+		expect(anchor).toHaveAttribute("aria-checked", "true");
+		expect(target).toHaveAttribute("aria-checked", "true");
+		expect(screen.getByRole("checkbox", { name: "Select Rose Attar" })).toHaveAttribute("aria-checked", "false");
+	});
+
+	it.each([
+		["status", "Status", "D", "Draft", 3],
+		["owner", "Owner", "S", "Sara Noor", 4],
+	] as const)("supports typed search and all exit keys for %s pickers", async (columnId, header, key, choice, ci) => {
+		const onCommit = vi.fn();
+		render(
+			<RecordTable
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS}
+				onCellCommit={onCommit}
+			/>,
+		);
+		const grid = screen.getByRole("grid");
+		const cell = grid.querySelector<HTMLElement>(`[data-cell="0:${ci}"]`)!;
+		cell.focus();
+		fireEvent.keyDown(cell, { key });
+		const combo = screen.getByRole("combobox", { name: header });
+		expect(combo).toHaveValue(key);
+		const option = screen.getByRole("option", { name: choice });
+		await waitFor(() => expect(combo).toHaveAttribute("aria-activedescendant", option.id));
+		fireEvent.keyDown(combo, { key: "Enter" });
+		expect(onCommit).toHaveBeenLastCalledWith("p1", columnId, choice);
+		await waitFor(() => expect(grid.querySelector(`[data-cell="1:${ci}"]`)).toHaveFocus());
+
+		fireEvent.click(cell);
+		fireEvent.click(screen.getByRole("option", { name: choice }));
+		await waitFor(() => expect(cell).toHaveFocus());
+		fireEvent.click(cell);
+		fireEvent.keyDown(screen.getByRole("combobox", { name: header }), { key: "Enter" });
+		expect(onCommit).toHaveBeenLastCalledWith("p1", columnId, columnId === "status" ? "Live" : "Noura Ali");
+		await waitFor(() => expect(grid.querySelector(`[data-cell="1:${ci}"]`)).toHaveFocus());
+		for (const [exitKey, shiftKey, destination] of [
+			["Escape", false, ci],
+			["Tab", false, ci + 1],
+			["Tab", true, ci - 1],
+		] as const) {
+			onCommit.mockClear();
+			fireEvent.click(cell);
+			fireEvent.keyDown(screen.getByRole("combobox", { name: header }), { key: exitKey, shiftKey });
+			expect(onCommit).not.toHaveBeenCalled();
+			await waitFor(() => expect(grid.querySelector(`[data-cell="0:${destination}"]`)).toHaveFocus());
+		}
+	});
+
+	it.each([1796342400000, "2026-12-04T00:00:00Z", "2026-12-04"])(
+		"initializes native date editing from %s",
+		(value) => {
+			const onCommit = vi.fn();
+			const columns: RecordColumn<{ id: string; date: string | number }>[] = [
+				{ id: "date", header: "Date", type: "date", editable: true, accessor: (r) => r.date },
+			];
+			render(
+				<RecordTable
+					data={[{ id: "date-row", date: value }]}
+					getRowId={(r) => r.id}
+					columns={columns}
+					onCellCommit={onCommit}
+				/>,
+			);
+			const cell = screen.getByRole("grid").querySelector<HTMLElement>('[data-cell="0:0"]')!;
+			for (const key of ["click", "Enter", "F2"]) {
+				if (key === "click") fireEvent.click(cell);
+				else fireEvent.keyDown(cell, { key });
+				const input = screen.getByLabelText("Date for Dec 4, 2026");
+				expect(input).toHaveValue("2026-12-04");
+				fireEvent.submit(input.closest("form")!);
+				expect(onCommit).toHaveBeenLastCalledWith("date-row", "date", "2026-12-04");
+			}
+		},
+	);
+
+	it.each(["ArrowDown", "ArrowUp"])("reveals and focuses virtualized selection using %s", async (key) => {
+		const height = vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(180);
+		const scrollTo = vi.fn(function (this: HTMLElement, options: ScrollToOptions) {
+			this.scrollTop = options.top ?? 0;
+			fireEvent.scroll(this);
+		});
+		Object.defineProperty(HTMLElement.prototype, "scrollTo", { configurable: true, value: scrollTo });
+		try {
+			const data = Array.from({ length: 80 }, (_, i) => ({
+				...SAMPLE_PRODUCTS[0]!,
+				id: `row-${i}`,
+				name: `Product ${i}`,
+			}));
+			const start = key === "ArrowDown" ? 0 : 79;
+			render(
+				<RecordTable
+					data={data}
+					getRowId={(r) => r.id}
+					columns={COLUMNS}
+					defaultActiveCell={{ rowId: `row-${start}`, columnId: "name" }}
+					maxHeight={180}
+				/>,
+			);
+			const grid = screen.getByRole("grid");
+			const selectionCell = (index: number) =>
+				grid.querySelector<HTMLElement>(`tr[data-row-id="row-${index}"] [data-grid-col="0"]`);
+			await waitFor(() => expect(selectionCell(start)).not.toBeNull());
+			selectionCell(start)!.focus();
+			for (let step = 1; step <= 45; step++) {
+				fireEvent.keyDown(document.activeElement!, { key, shiftKey: true });
+				const index = start + (key === "ArrowDown" ? step : -step);
+				await waitFor(() => expect(selectionCell(index)).toHaveFocus());
+				expect(selectionCell(index)!.closest("tr")).toHaveAttribute("aria-selected", "true");
+			}
+			expect(scrollTo).toHaveBeenCalled();
+		} finally {
+			cleanup();
+			height.mockRestore();
+			Reflect.deleteProperty(HTMLElement.prototype, "scrollTo");
+		}
 	});
 
 	it("renders the selection bar with count, Clear, and data-agent-confirm on Delete", () => {

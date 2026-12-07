@@ -21,7 +21,6 @@ export function useDragSelect({ ids, selection, setSelection, preview, viewport,
 	useEffect(() => {
 		opts.current = { ids, selection, setSelection, preview, viewport, onAnchorChange };
 	});
-	const anchor = useRef<number | null>(null);
 	const cleanup = useRef<(() => void) | null>(null);
 	const swallowCleanup = useRef<(() => void) | null>(null);
 	useEffect(
@@ -59,28 +58,14 @@ export function useDragSelect({ ids, selection, setSelection, preview, viewport,
 		swallowCleanup.current = clear;
 	};
 
-	const setAnchorIndex = (ri: number) => {
-		anchor.current = ri;
-		const id = opts.current.ids()[ri];
-		if (id !== undefined) opts.current.onAnchorChange?.(id);
-	};
-
 	const onPointerDown = (e: ReactPointerEvent, ri: number) => {
-		if (e.button !== 0 || e.pointerType === "touch") return;
+		if (e.button !== 0 || e.pointerType === "touch" || e.shiftKey) return;
 		const list = opts.current.ids();
 		const id = list[ri];
 		if (id === undefined) return;
 		const base = opts.current.selection();
 
-		if (e.shiftKey && anchor.current !== null) {
-			e.preventDefault();
-			opts.current.setSelection(pick(anchor.current, ri, true, base));
-			setAnchorIndex(ri);
-			swallowNextClick();
-			return;
-		}
-
-		setAnchorIndex(ri);
+		opts.current.onAnchorChange?.(id);
 		const on = !base.includes(id);
 		let last = ri;
 		let moved = false;
@@ -109,7 +94,9 @@ export function useDragSelect({ ids, selection, setSelection, preview, viewport,
 				root?.setAttribute("data-drag-selecting", "");
 			}
 			last = idx;
-			const next = pick(ri, idx, on, base);
+			const anchorIdx = opts.current.ids().indexOf(id);
+			if (anchorIdx < 0) return;
+			const next = pick(anchorIdx, idx, on, base);
 			latest = next;
 			const show = opts.current.preview;
 			if (show) show(next);
@@ -164,5 +151,5 @@ export function useDragSelect({ ids, selection, setSelection, preview, viewport,
 		};
 	};
 
-	return { onPointerDown, setAnchorIndex };
+	return { onPointerDown };
 }

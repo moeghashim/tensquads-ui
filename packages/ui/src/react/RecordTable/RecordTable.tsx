@@ -214,7 +214,6 @@ function RecordTableRoot<T>({
 			const anchorIdx = storedAnchor ?? fromIdx;
 			if (storedAnchor === undefined && ids[anchorIdx] !== undefined) {
 				lastCheckedRowRef.current = ids[anchorIdx]!;
-				dragSelect.setAnchorIndex(anchorIdx);
 			}
 			const start = Math.min(anchorIdx, toIdx);
 			const end = Math.max(anchorIdx, toIdx);
@@ -227,7 +226,7 @@ function RecordTableRoot<T>({
 				return ids.filter((id) => next.has(id));
 			});
 		},
-		[ids, rowIndexMap, setSelection, dragSelect],
+		[ids, rowIndexMap, setSelection],
 	);
 
 	const handleGridMove = useCallback(
@@ -243,7 +242,7 @@ function RecordTableRoot<T>({
 			setControlCell(selectable && cell.col === 0 ? { area: "selection", col: 0, active: nextActive } : null);
 			setActive(nextActive);
 
-			if (selectable && cell.col === 0 && details?.shift) {
+			if (selectable && cell.col === 0 && details?.shift && details.reason !== "item-press") {
 				const toIdx = cell.row - 1;
 				const fromIdx =
 					details.from && details.from.row >= 1 && details.from.row <= rows.length ? details.from.row - 1 : toIdx;
@@ -276,30 +275,33 @@ function RecordTableRoot<T>({
 				return [...next];
 			});
 			lastCheckedRowRef.current = rowId;
-			dragSelect.setAnchorIndex(rowIdx);
 		},
-		[ids, rowIndexMap, setSelection, dragSelect],
+		[ids, rowIndexMap, setSelection],
 	);
 
 	const focusDataCell = useCallback(
-		(ri: number, ci: number) => {
+		(ri: number, ci: number, selectionCell = false) => {
 			if (rows.length === 0 || columns.length === 0) return;
 			const rr = Math.max(0, Math.min(ri, rows.length - 1));
 			const cc = Math.max(0, Math.min(ci, columns.length - 1));
 			const rowId = ids[rr];
 			const col = columns[cc];
 			if (!rowId || !col) return;
-			setControlCell(null);
-			setActive({ rowId, columnId: col.id });
-			if (typeof scrollRef.current?.scrollTo === "function") {
-				virtual.scrollToIndex(rr);
-			}
+			const nextActive = { rowId, columnId: col.id };
+			setControlCell(selectionCell ? { area: "selection", col: 0, active: nextActive } : null);
+			setActive(nextActive);
+			handleGridReveal({ row: rr + 1, col: selectionCell ? 0 : cc + (selectable ? 1 : 0) });
 			const findAndFocus = () => {
 				const container = scrollRef.current;
 				if (!container) return false;
 				const rowEls = container.querySelectorAll<HTMLElement>("tr[data-row-id]");
 				for (const tr of rowEls) {
 					if (tr.dataset.rowId !== rowId) continue;
+					if (selectionCell) {
+						const check = tr.querySelector<HTMLElement>('td[data-grid-col="0"]');
+						check?.focus({ preventScroll: true });
+						return !!check;
+					}
 					const cells = tr.querySelectorAll<HTMLElement>("td[data-col]");
 					for (const td of cells) {
 						if (td.dataset.col === col.id) {
@@ -316,7 +318,7 @@ function RecordTableRoot<T>({
 				});
 			}
 		},
-		[rows.length, columns, ids, setActive, virtual],
+		[rows.length, columns, ids, setActive, handleGridReveal, selectable],
 	);
 
 	const startEdit = useCallback(
@@ -330,7 +332,11 @@ function RecordTableRoot<T>({
 			setEditing({
 				rowId,
 				columnId: col.id,
-				initial: initialOverride ?? rawEditorValue(col.accessor(row)),
+				initial:
+					initialOverride ??
+					(col.options && (col.type === "tag" || col.type === "person")
+						? ""
+						: rawEditorValue(col.accessor(row), col.type, kindOf(col))),
 			});
 		},
 		[getRowId, onCellCommit],
@@ -595,17 +601,7 @@ function RecordTableRoot<T>({
 													if (nextIdx === ri) return;
 													e.preventDefault();
 													extendSelectionRange(ri, nextIdx);
-													const nextRowId = ids[nextIdx];
-													const firstCol = columns[0];
-													if (nextRowId && firstCol) {
-														const nextActive = { rowId: nextRowId, columnId: firstCol.id };
-														setControlCell({ area: "selection", col: 0, active: nextActive });
-														setActive(nextActive);
-														const nextCheck = scrollRef.current?.querySelector<HTMLElement>(
-															`tr[data-ri="${nextIdx}"] td.ts-rt-check-td`,
-														);
-														nextCheck?.focus({ preventScroll: true });
-													}
+													focusDataCell(nextIdx, 0, true);
 												}}
 											>
 												<span className="ts-rt-check-cell">
@@ -705,8 +701,8 @@ function RecordTableRoot<T>({
 															!e.ctrlKey &&
 															!e.altKey &&
 															col.editable &&
-															textEditable(col.type) &&
-															(col.type !== "date" || col.inputType !== undefined)
+															(textEditable(col.type) || col.type === "tag" || col.type === "person") &&
+															(col.type !== "date" || kindOf(col) !== "text")
 														) {
 															e.preventDefault();
 															startEdit(row, col, e.key);
@@ -718,6 +714,7 @@ function RecordTableRoot<T>({
 															<OptionPicker
 																key={`${rowId}:${col.id}`}
 																options={col.options}
+																initial={editing.initial}
 																value={isEmpty(cellVal) ? null : String(cellVal)}
 																variant={col.type === "person" ? "person" : "tag"}
 																locale={locale}

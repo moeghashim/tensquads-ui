@@ -68,9 +68,9 @@ In React tables, totals cells without a calculation stay visually blank until ho
 | `Ctrl`/`Cmd` + `Home` / `End` | Grid cell | Move to the first or last cell in the grid. |
 | `PageUp` / `PageDown` | Grid cell | Move one page up or down. |
 | `Enter` or `F2` | Editable cell | Start inline editing or open the option picker. |
-| Printable key | Text or numeric editable cell | Start inline editing with that character. |
-| `Enter` | Text or numeric editor | Commit and move to the cell below. |
-| `Tab` / `Shift+Tab` | Inline editor | Commit and move to the inline end or inline start cell. |
+| Printable key | Text, numeric, URL, tag or person editable cell | Start editing or picker search with that character. Native date inputs start with click, Enter or F2. |
+| `Enter` | Text editor or picker option | Commit and move to the cell below. |
+| `Tab` / `Shift+Tab` | Inline editor or picker | Commit an input value or dismiss the picker and move to the inline end or inline start cell. |
 | `Escape` | Inline editor or picker | Cancel and restore the previous value. |
 | `Space` | Editable boolean cell | Toggle value and commit immediately. |
 | `Space` | Data cell | Toggle selection for the current row. |
@@ -124,7 +124,8 @@ function ProductsGrid({ initial }: { initial: Product[] }) {
       columns={columns}
       cellStatus={cellStatus}
       onCellCommit={(rowId, columnId, value) => {
-        setRows((prev) => prev.map((r) => (r.id === rowId ? { ...r, [columnId]: value } : r)));
+        const nextValue = columnId === "price" || columnId === "stock" ? Number(value) : value;
+        setRows((prev) => prev.map((r) => (r.id === rowId ? { ...r, [columnId]: nextValue } : r)));
         setCellStatus((prev) => ({ ...prev, [`${rowId}:${columnId}`]: "saved" }));
       }}
       selectionBar={({ rowIds }) => (
