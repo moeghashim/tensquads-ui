@@ -18,7 +18,7 @@ import { useCallback, useMemo, useState } from "react";
 import { openUIComponents, reactOnlyComponents } from "../catalog";
 import { siteCopy } from "../copy";
 import { creditsTitles } from "../credits";
-import { signal } from "../design-assets";
+import { wordmark } from "../design-assets";
 import { designGuidePath, pageDesigns, productScreens, productScreenTitle, referenceSections } from "../reference";
 import { getPreviewState } from "../state";
 import { templateCopy } from "../template-catalog";
@@ -239,9 +239,10 @@ export function SiteShell() {
 							</DrawerContent>
 						</Drawer>
 						<Link className="site-brand" to="/" search={search} aria-label={design.brand}>
-							<img src={signal.light} alt="" />
-							<img className="theme-mark-dark" src={signal.dark} alt="" />
-							<span>{design.brand}</span>
+							<bdi className="site-brand__mark" dir="ltr">
+								<img src={wordmark.light} alt="" />
+								<img className="theme-mark-dark" src={wordmark.dark} alt="" />
+							</bdi>
 						</Link>
 					</div>
 					<nav className="site-nav sl-header__nav" aria-label={design.primaryNav}>

@@ -341,6 +341,10 @@ function Typography({ copy }: { copy: DesignCopy }) {
 	);
 }
 
+function isDarkLogoTile(file: string) {
+	return file.includes("-dark") || file.includes("-mono-reversed");
+}
+
 function Logo({ copy }: { copy: DesignCopy }) {
 	const groups = logoGroups(copy);
 	return (
@@ -357,12 +361,12 @@ function Logo({ copy }: { copy: DesignCopy }) {
 								<figure key={file}>
 									<div
 										className="foundation-assets__image"
-										data-theme={file.includes("-dark") ? "dark" : "light"}
+										data-theme={isDarkLogoTile(file) ? "dark" : "light"}
 									>
 										<img src={url} alt={title} />
 									</div>
 									<figcaption>
-										<a href={url} download={file}>
+										<a href={`/design/logo/${file}`} download={file}>
 											{copy.download} <bdi>{file}</bdi>
 										</a>
 									</figcaption>
@@ -383,9 +387,21 @@ function Mascots({ locale }: { locale: Locale }) {
 			{mascots.map((mascot) => {
 				const agent = AGENT_ROLE_TO_SLUG[mascot.id as keyof typeof AGENT_ROLE_TO_SLUG];
 				const name = squadmateCharacterName(agent, locale);
+				const portrait320 = designAsset(mascot.files.portraitWeb["320"]);
+				const portrait640 = designAsset(mascot.files.portraitWeb["640"]);
+				const { width, height } = mascot.files.portraitSize;
 				return (
 					<article className="foundation-mascot" key={mascot.id}>
-						<img src={designAsset(mascot.files.svg)} alt="" />
+						<img
+							src={portrait640}
+							srcSet={`${portrait320} 320w, ${portrait640} 640w`}
+							sizes="64px"
+							width={width}
+							height={height}
+							alt=""
+							loading="lazy"
+							decoding="async"
+						/>
 						<div>
 							<h2>{name}</h2>
 							<p lang="en" dir="ltr">

@@ -39,7 +39,21 @@ export function logoGroups(copy: DesignCopy) {
 	return [
 		{ title: copy.signal, files: ["logo.svg", "logo-dark.svg", "logo-512.png", "logo-dark-512.png"] },
 		{ title: copy.wordmark, files: ["wordmark.svg", "wordmark-dark.svg"] },
-		{ title: copy.appIcons, files: ["favicon.svg", "favicon-32.png", "apple-touch-icon.png"] },
+		{
+			title: copy.oneColour,
+			files: ["logo-mono.svg", "logo-mono-reversed.svg", "wordmark-mono.svg", "wordmark-mono-reversed.svg"],
+		},
+		{
+			title: copy.appIcons,
+			files: [
+				"app-icon.svg",
+				"app-icon-512.png",
+				"favicon.svg",
+				"favicon-32.png",
+				"favicon-16.png",
+				"apple-touch-icon.png",
+			],
+		},
 	];
 }
 

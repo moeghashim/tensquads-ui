@@ -23,7 +23,11 @@
 		text-decoration: none;
 		white-space: nowrap;
 	}
-	.site-brand img { inline-size: var(--ts-space-8); block-size: var(--ts-space-8); }
+	.site-brand__mark {
+		display: inline-flex;
+		align-items: center;
+	}
+	.site-brand img { inline-size: auto; block-size: var(--ts-space-6); max-inline-size: 100%; }
 	.theme-mark-dark, [data-theme="dark"] .site-brand img:first-child, [data-theme="dark"] .brand-specimen__mark:first-child { display: none; }
 	[data-theme="dark"] .theme-mark-dark { display: block; }
 	@media (prefers-color-scheme: dark) {
@@ -344,7 +348,7 @@
 	.foundation-assets__image img { max-inline-size: min(100%, 12rem); max-block-size: var(--ts-space-16); }
 	.foundation-assets a { color: var(--ts-text-emphasis); overflow-wrap: anywhere; }
 	.foundation-mascot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--ts-space-3); padding: var(--ts-space-4); border: var(--site-rule); border-radius: var(--ts-radius-2xl); background: var(--ts-surface); }
-	.foundation-mascot > img { inline-size: var(--ts-space-16); }
+	.foundation-mascot > img { inline-size: var(--ts-space-16); block-size: auto; object-fit: contain; }
 	.foundation-mascot h2, .foundation-mascot p { margin: 0; }
 	.foundation-mascot p { color: var(--ts-text-secondary); text-align: match-parent; }
 	.foundation-mascot__palette { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ts-space-2); margin: 0; }
@@ -510,7 +514,7 @@
 	@media (max-width: 45rem) {
 		:root { --site-gutter: var(--ts-space-4); }
 		.site-brand { gap: var(--ts-space-2); }
-		.site-brand img { inline-size: var(--ts-space-6); block-size: var(--ts-space-6); }
+		.site-brand img { inline-size: auto; block-size: var(--ts-space-5); }
 		.site-nav a { flex: none; padding-inline: var(--ts-space-2); }
 		.design-hero, .reference-layout { grid-template-columns: minmax(0, 1fr); }
 		.design-hero { padding-block: var(--ts-space-8) var(--ts-space-6); }
