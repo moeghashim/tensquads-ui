@@ -1,0 +1,19 @@
+{
+  "surface": "Real RecordTable React component in disposable Vite host; synthetic local records and composing browser keyboard inputs; Chromium native IME protocol also exercised",
+  "oracle": "Author intent and PLAN D54 / task 003: composing shortcut keys must not finish edits; after composition normal shortcuts work. Retry uses column override or table callback with row and column, without row-open.",
+  "results": [
+    {
+      "name": "Text editor preserves IME input and normal Enter, Tab, Shift+Tab, Escape shortcuts",
+      "result": "pass"
+    },
+    {
+      "name": "Grid composing keys do not start editing; tag and person pickers stay open until composition ends",
+      "result": "pass"
+    },
+    {
+      "name": "First-column failed-agent Retry calls the correct host once and does not open the row",
+      "result": "pass"
+    }
+  ],
+  "pageErrors": []
+}
