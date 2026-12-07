@@ -1480,7 +1480,10 @@ describe("RecordTable filters, column menu, hiding, and reordering", () => {
 
 	it.each(["tag", "person"] as const)("preserves exact %s option identity in matching and chip labels", (type) => {
 		const column: RecordColumn<string> = {
-			id: "option", header: "Option", type, accessor: (value) => value,
+			id: "option",
+			header: "Option",
+			type,
+			accessor: (value) => value,
 			options: [
 				{ value: "AbC", label: "Alice" },
 				{ value: "abc", label: "Bob" },
@@ -1492,29 +1495,45 @@ describe("RecordTable filters, column menu, hiding, and reordering", () => {
 		for (const value of values) {
 			const filter: ColumnFilter = { id: "f", columnId: "option", operator: "is", value };
 			expect(values.filter((row) => matchesFilter(row, column, filter))).toEqual([value]);
-			expect(values.filter((row) => matchesFilter(row, column, { ...filter, operator: "isNot" })))
-				.toEqual(values.filter((row) => row !== value));
+			expect(values.filter((row) => matchesFilter(row, column, { ...filter, operator: "isNot" }))).toEqual(
+				values.filter((row) => row !== value),
+			);
 		}
-		expect(formatFilterValue(column, { id: "f", columnId: "option", operator: "is", value: " AbC " }, "en"))
-			.toBe("Carol");
-		expect(formatFilterValue(column, { id: "f", columnId: "option", operator: "is", value: " " }, "en"))
-			.toBe("Space");
+		expect(formatFilterValue(column, { id: "f", columnId: "option", operator: "is", value: " AbC " }, "en")).toBe(
+			"Carol",
+		);
+		expect(formatFilterValue(column, { id: "f", columnId: "option", operator: "is", value: " " }, "en")).toBe(
+			"Space",
+		);
 	});
 
 	it.each(["tag", "person"] as const)("applies whitespace %s option values through the editor and table", (type) => {
 		const columns: RecordColumn<string>[] = [
 			{ id: "name", header: "Name", type: "text", accessor: (value) => value },
 			{
-				id: "option", header: "Option", type, accessor: (value) => value,
-				options: [{ value: " ", label: "Space" }, { value: "other", label: "Other" }],
+				id: "option",
+				header: "Option",
+				type,
+				accessor: (value) => value,
+				options: [
+					{ value: " ", label: "Space" },
+					{ value: "other", label: "Other" },
+				],
 			},
 		];
 		const filter: ColumnFilter = { id: "f", columnId: "option", operator: "is", value: " " };
 		const onApply = vi.fn();
-		render(<>
-			<FilterEditor column={columns[1]!} initial={filter} locale="en" onApply={onApply} />
-			<RecordTable data={[" ", "other"]} getRowId={(value) => value} columns={columns} defaultFilters={[filter]} />
-		</>);
+		render(
+			<>
+				<FilterEditor column={columns[1]!} initial={filter} locale="en" onApply={onApply} />
+				<RecordTable
+					data={[" ", "other"]}
+					getRowId={(value) => value}
+					columns={columns}
+					defaultFilters={[filter]}
+				/>
+			</>,
+		);
 		fireEvent.click(screen.getByRole("button", { name: "Apply filter" }));
 		expect(onApply).toHaveBeenCalledWith("option", "is", " ");
 		const rows = screen.getByRole("grid").querySelectorAll("tbody tr[data-row-id]");
@@ -1525,46 +1544,83 @@ describe("RecordTable filters, column menu, hiding, and reordering", () => {
 	it("excludes unset boolean cells from both boolean filters", () => {
 		const values = [true, false, null, undefined, ""];
 		const column: RecordColumn<(typeof values)[number]> = {
-			id: "flag", header: "Flag", type: "boolean", accessor: (value) => value,
+			id: "flag",
+			header: "Flag",
+			type: "boolean",
+			accessor: (value) => value,
 		};
-		expect(values.filter((row) => matchesFilter(row, column,
-			{ id: "f", columnId: "flag", operator: "isFalse", value: "" }))).toEqual([false]);
-		expect(values.filter((row) => matchesFilter(row, column,
-			{ id: "f", columnId: "flag", operator: "isTrue", value: "" }))).toEqual([true]);
+		expect(
+			values.filter((row) =>
+				matchesFilter(row, column, { id: "f", columnId: "flag", operator: "isFalse", value: "" }),
+			),
+		).toEqual([false]);
+		expect(
+			values.filter((row) =>
+				matchesFilter(row, column, { id: "f", columnId: "flag", operator: "isTrue", value: "" }),
+			),
+		).toEqual([true]);
 	});
 
-	it.each(["horizontal", "vertical"] as const)("reconciles rejected %s moves with authoritative order", (orientation) => {
-		const value = ["price", "stock", "status"];
-		const onCommit = vi.fn();
-		const { result } = renderHook(() => useColumnReorder({
-			value, labels: { price: "Price", stock: "Stock", status: "Status" },
-			orientation, preview: orientation === "horizontal", onCommit,
-		}));
-		act(() => { result.current.reorder.move("price", 1); });
-		expect(onCommit).toHaveBeenCalledWith(["stock", "price", "status"]);
-		expect(result.current.order).toEqual(value);
-	});
+	it.each(["horizontal", "vertical"] as const)(
+		"reconciles rejected %s moves with authoritative order",
+		(orientation) => {
+			const value = ["price", "stock", "status"];
+			const onCommit = vi.fn();
+			const { result } = renderHook(() =>
+				useColumnReorder({
+					value,
+					labels: { price: "Price", stock: "Stock", status: "Status" },
+					orientation,
+					preview: orientation === "horizontal",
+					onCommit,
+				}),
+			);
+			act(() => {
+				result.current.reorder.move("price", 1);
+			});
+			expect(onCommit).toHaveBeenCalledWith(["stock", "price", "status"]);
+			expect(result.current.order).toEqual(value);
+		},
+	);
 
 	it("keeps panel order, headers and visibility when a controlled host rejects changes", () => {
 		const order = COLUMNS.map((column) => column.id);
 		const hidden: string[] = [];
 		const onColumnOrderChange = vi.fn();
 		const onHiddenColumnsChange = vi.fn();
-		render(<>
-			<RecordTable.ColumnsButton columns={COLUMNS} columnOrder={order} hiddenColumns={hidden}
-				onColumnOrderChange={onColumnOrderChange} onHiddenColumnsChange={onHiddenColumnsChange} />
-			<RecordTable data={SAMPLE_PRODUCTS} getRowId={(row) => row.id} columns={COLUMNS}
-				columnOrder={order} hiddenColumns={hidden} onColumnOrderChange={onColumnOrderChange}
-				onHiddenColumnsChange={onHiddenColumnsChange} />
-		</>);
+		render(
+			<>
+				<RecordTable.ColumnsButton
+					columns={COLUMNS}
+					columnOrder={order}
+					hiddenColumns={hidden}
+					onColumnOrderChange={onColumnOrderChange}
+					onHiddenColumnsChange={onHiddenColumnsChange}
+				/>
+				<RecordTable
+					data={SAMPLE_PRODUCTS}
+					getRowId={(row) => row.id}
+					columns={COLUMNS}
+					columnOrder={order}
+					hiddenColumns={hidden}
+					onColumnOrderChange={onColumnOrderChange}
+					onHiddenColumnsChange={onHiddenColumnsChange}
+				/>
+			</>,
+		);
 		fireEvent.click(screen.getByRole("button", { name: "Columns" }));
 		const handle = screen.getByRole("button", { name: "Reorder column Price" });
 		for (const key of ["ArrowDown", "ArrowUp"]) {
 			fireEvent.keyDown(handle, { key, altKey: true });
-			expect(screen.getAllByRole("columnheader").map((el) => el.getAttribute("data-th")).filter(Boolean))
-				.toEqual(order);
-			expect(screen.getAllByRole("button", { name: /^Reorder column/ }).map((el) => el.getAttribute("aria-label")))
-				.toEqual(COLUMNS.slice(1).map((column) => `Reorder column ${column.header}`));
+			expect(
+				screen
+					.getAllByRole("columnheader")
+					.map((el) => el.getAttribute("data-th"))
+					.filter(Boolean),
+			).toEqual(order);
+			expect(
+				screen.getAllByRole("button", { name: /^Reorder column/ }).map((el) => el.getAttribute("aria-label")),
+			).toEqual(COLUMNS.slice(1).map((column) => `Reorder column ${column.header}`));
 		}
 		expect(onColumnOrderChange).toHaveBeenCalledTimes(1);
 		fireEvent.click(screen.getByRole("switch", { name: "Price" }));
