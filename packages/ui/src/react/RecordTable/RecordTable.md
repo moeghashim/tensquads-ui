@@ -67,7 +67,7 @@ In React tables, totals cells without a calculation stay visually blank until ho
 
 `RecordTable.FilterBar` provides the Filter button only. Use it in the `Card` head (`actions`) to render the Filter button with a localized active-filter count badge and add-filter popover. When one or more filters are active, `RecordTable` renders the filter bar above the table with one chip per filter, `+ Add filter`, and `Clear`. Press a chip to edit its operator or value, press its remove button to remove it, or press `Clear` to remove all filters. Values and counts format with locale digits (`ar-EG-u-nu-arab` in Arabic).
 
-At narrow widths, chips wrap within the filter bar. Long column names, operators, and values truncate with ellipses while the remove button stays visible in both directions. The edit button retains the full label as its accessible name and tooltip.
+At narrow widths, chips wrap within the filter bar. Long values truncate first, then column names, while operators retain their width and the remove button stays visible in both directions. The edit button retains the full label as its accessible name and tooltip.
 
 In the Card head, pass `columns`, `locale`, and the same controlled `filters` and `onFiltersChange` to both `RecordTable.FilterBar` and `RecordTable`. The button has its own state when rendered outside the table; `defaultFilters` alone does not connect them. Inside `RecordTable.Footer`, the button inherits the table's columns, locale, and filter state when those props are omitted.
 
