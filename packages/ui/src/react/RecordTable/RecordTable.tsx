@@ -23,7 +23,7 @@ import { Menu, MenuContent, MenuContextTrigger } from "../Menu/Menu.js";
 import { DefaultCell, formatCellText } from "./cells.js";
 import { AggregateRow } from "./footer.js";
 import { useControllableState } from "./hooks.js";
-import { columnAlign, isEmpty, nextSortState, sortRows } from "./logic.js";
+import { columnAlign, initialsFor, isEmpty, nextSortState, sortRows } from "./logic.js";
 import { GridCellPart, GridRoot } from "./parts.js";
 import type { Aggregate, CellRef, RecordTableProps, RowMenuTarget, SortState } from "./types.js";
 import { ROW_HEIGHT, useRowVirtualizer, VirtualRows } from "./virtual.js";
@@ -332,7 +332,7 @@ function RecordTableRoot<T>({
 								id={`${tableId}-header-check`}
 								row={0}
 								col={0}
-								render={(props) => <th {...props} role="columnheader" />}
+								render={({ role: _role, ...props }) => <th {...props} scope="col" />}
 								aria-colindex={1}
 								className="ts-rt-th ts-rt-pin-check"
 							>
@@ -375,7 +375,7 @@ function RecordTableRoot<T>({
 									id={`${tableId}-header-${col.id}`}
 									row={0}
 									col={ci + (selectable ? 1 : 0)}
-									render={(props) => <th {...props} role="columnheader" />}
+									render={({ role: _role, ...props }) => <th {...props} scope="col" />}
 									key={col.id}
 									data-th={col.id}
 									aria-colindex={ci + (selectable ? 2 : 1)}
@@ -410,6 +410,7 @@ function RecordTableRoot<T>({
 							virtual={virtual}
 							count={rows.length}
 							span={colCount}
+							getRowKey={(ri) => ids[ri] ?? String(ri)}
 							renderRow={(ri) => {
 								const row = rows[ri];
 								if (row === undefined) return null;
@@ -503,25 +504,45 @@ function RecordTableRoot<T>({
 												>
 													<div className="ts-rt-cell">
 														{ci === 0 ? (
-															onRowOpen ? (
-																<button
-																	type="button"
-																	tabIndex={-1}
-																	className="ts-rt-title-chip"
-																	data-row-open={rowId}
-																	onClick={(e) => {
-																		e.stopPropagation();
-																		setActive({ rowId, columnId: col.id });
-																		onRowOpen(rowId);
-																	}}
-																>
-																	<DefaultCell row={row} col={col} locale={locale} />
-																</button>
-															) : (
-																<span className="ts-rt-title-chip ts-rt-title-chip--static">
-																	<DefaultCell row={row} col={col} locale={locale} />
-																</span>
-															)
+															<div className="ts-rt-product">
+																{!col.cell && firstColText && (
+																	<span className="ts-rt-tile" aria-hidden="true">
+																		{initialsFor(firstColText)}
+																	</span>
+																)}
+																<div className="ts-rt-product__copy">
+																	{onRowOpen ? (
+																		<button
+																			type="button"
+																			tabIndex={-1}
+																			className="ts-rt-title-chip"
+																			data-row-open={rowId}
+																			onClick={(e) => {
+																				e.stopPropagation();
+																				setActive({ rowId, columnId: col.id });
+																				onRowOpen(rowId);
+																			}}
+																		>
+																			<DefaultCell row={row} col={col} locale={locale} />
+																		</button>
+																	) : (
+																		<span className="ts-rt-title-chip ts-rt-title-chip--static">
+																			<DefaultCell row={row} col={col} locale={locale} />
+																		</span>
+																	)}
+																	{col.detail?.(row) ? (
+																		<span
+																			className={
+																				col.detailMono
+																					? "ts-rt-detail ts-rt-detail--mono"
+																					: "ts-rt-detail"
+																			}
+																		>
+																			{col.detail(row)}
+																		</span>
+																	) : null}
+																</div>
+															</div>
 														) : (
 															<DefaultCell row={row} col={col} locale={locale} />
 														)}

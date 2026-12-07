@@ -213,7 +213,7 @@ test("Motion and Credits links and Markdown twins work", async ({ page, request 
 	await page.getByRole("contentinfo").getByRole("link", { name: "Credits" }).click();
 	await expect(page).toHaveURL(/locale=en.*theme=light.*#credits/);
 	const section = page.getByRole("region", { name: "Credits" });
-	await expect(section.getByRole("link")).toHaveText(["UI SDK", "Agent-UI", "OpenUI", "UI Stacks"]);
+	await expect(section.getByRole("link")).toHaveText(["UI SDK", "Agent-UI", "OpenUI", "UI Stacks", "Signalt's table"]);
 	const markdown = await request.get(`${motionPath}.md?locale=en`);
 	expect(await markdown.text()).toContain("## Rolling digits");
 	const markdownAr = await request.get(`${motionPath}.md?locale=ar`);

@@ -28,6 +28,8 @@ export type RecordColumn<T> = {
 	currency?: string;
 	options?: ColumnOption[];
 	cell?: (row: T) => ReactNode;
+	detail?: (row: T) => string;
+	detailMono?: boolean;
 	format?: (value: number) => string;
 	align?: ColumnAlign;
 };

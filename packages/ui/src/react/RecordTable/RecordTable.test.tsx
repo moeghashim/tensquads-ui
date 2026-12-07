@@ -7,6 +7,7 @@ import { createTensquadsLibrary } from "../../openui/index.js";
 import { TensquadsRenderer } from "../../openui/TensquadsRenderer.js";
 import { EmptyState } from "../EmptyState/EmptyState.js";
 import { MenuItem } from "../Menu/Menu.js";
+import { formatCellText } from "./cells.js";
 import { computeAggregate, sortRows } from "./logic.js";
 import { RecordTable } from "./RecordTable.js";
 import type { RecordColumn } from "./types.js";
@@ -586,6 +587,125 @@ describe("RecordTable component", () => {
 			/>,
 		);
 		expect(screen.getByText("No products")).toBeInTheDocument();
+	});
+
+	it("renders first-column initials tile and optional detail line", () => {
+		type Item = { id: string; name: string; sku: string };
+		const items: Item[] = [
+			{ id: "a", name: "Oud Reserve", sku: "OUD-0104" },
+			{ id: "b", name: "Rose Attar", sku: "" },
+		];
+		const cols: RecordColumn<Item>[] = [
+			{
+				id: "name",
+				header: "Product",
+				type: "text",
+				accessor: (r) => r.name,
+				detail: (r) => r.sku,
+				detailMono: true,
+			},
+		];
+		render(
+			<RecordTable aria-label="Products" data={items} getRowId={(r) => r.id} columns={cols} onRowOpen={vi.fn()} />,
+		);
+		const grid = screen.getByRole("grid", { name: "Products" });
+		expect(grid.querySelectorAll(".ts-rt-tile")).toHaveLength(2);
+		expect(grid.querySelectorAll(".ts-rt-tile")[0]).toHaveTextContent("OR");
+		expect(grid.querySelectorAll(".ts-rt-tile")[0]).toHaveAttribute("aria-hidden", "true");
+		expect(screen.getByRole("button", { name: "Oud Reserve" })).toBeInTheDocument();
+		const detail = screen.getByText("OUD-0104");
+		expect(detail).toHaveClass("ts-rt-detail", "ts-rt-detail--mono");
+		// Empty detail string renders no detail element on row b.
+		expect(grid.querySelectorAll(".ts-rt-detail")).toHaveLength(1);
+	});
+
+	it("keeps empty totals cells quiet until hovered or focused while preserving accessible names", () => {
+		render(<RecordTable aria-label="Products" data={SAMPLE_PRODUCTS} getRowId={(r) => r.id} columns={COLUMNS} />);
+		const statusCalc = screen.getByRole("button", { name: "Calculate total for Status" });
+		const statusTd = statusCalc.closest("td")!;
+		expect(statusCalc).toHaveAttribute("data-empty", "");
+		expect(statusCalc).not.toHaveAttribute("data-revealed");
+
+		fireEvent.pointerEnter(statusTd);
+		expect(statusCalc).toHaveAttribute("data-revealed", "");
+		fireEvent.pointerLeave(statusTd);
+		expect(statusCalc).not.toHaveAttribute("data-revealed");
+
+		fireEvent.focus(statusTd);
+		expect(statusCalc).toHaveAttribute("data-revealed", "");
+		fireEvent.blur(statusTd);
+		expect(statusCalc).not.toHaveAttribute("data-revealed");
+	});
+
+	it("preserves custom cell state across sorting by keying virtual rows on record id", () => {
+		function CounterCell({ id }: { id: string }) {
+			const [count, setCount] = useState(0);
+			return (
+				<button type="button" data-testid={`counter-${id}`} onClick={() => setCount((c) => c + 1)}>
+					{count}
+				</button>
+			);
+		}
+		const cols: RecordColumn<Product>[] = [
+			{ id: "name", header: "Product", type: "text", accessor: (r) => r.name },
+			{ id: "price", header: "Price", type: "number", accessor: (r) => r.price },
+			{ id: "notes", header: "Notes", type: "text", accessor: () => "", cell: (r) => <CounterCell id={r.id} /> },
+		];
+		render(<RecordTable aria-label="Products" data={SAMPLE_PRODUCTS} getRowId={(r) => r.id} columns={cols} />);
+
+		const p1Counter = screen.getByTestId("counter-p1");
+		fireEvent.click(p1Counter);
+		fireEvent.click(p1Counter);
+		expect(p1Counter).toHaveTextContent("2");
+
+		// Sort by Price ascending: p1 (1000) moves from row 0 to row 2.
+		const priceBtn = within(screen.getByRole("columnheader", { name: "Price" })).getByRole("button", {
+			name: "Price",
+		});
+		fireEvent.click(priceBtn);
+
+		const rows = screen.getAllByRole("row").slice(1, 4);
+		expect(rows.map((r) => r.getAttribute("data-row-id"))).toEqual(["p2", "p3", "p1"]);
+		expect(screen.getByTestId("counter-p1")).toHaveTextContent("2");
+	});
+
+	it("renders empty boolean cells without a checkbox and returns empty formatted text", () => {
+		type FlagRow = { id: string; name: string; flag: boolean | string | null | undefined };
+		const flagRows: FlagRow[] = [
+			{ id: "f1", name: "Yes", flag: true },
+			{ id: "f2", name: "No", flag: false },
+			{ id: "f3", name: "Null", flag: null },
+			{ id: "f4", name: "Undefined", flag: undefined },
+			{ id: "f5", name: "Blank", flag: "" },
+		];
+		const flagCols: RecordColumn<FlagRow>[] = [
+			{ id: "name", header: "Name", type: "text", accessor: (r) => r.name },
+			{ id: "flag", header: "Flag", type: "boolean", accessor: (r) => r.flag },
+		];
+		render(
+			<RecordTable
+				aria-label="Flags"
+				data={flagRows}
+				getRowId={(r) => r.id}
+				columns={flagCols}
+				selectable={false}
+			/>,
+		);
+
+		expect(screen.getAllByRole("checkbox", { name: /Flag:/ })).toHaveLength(2);
+		expect(screen.getByRole("checkbox", { name: "Flag: True" })).toHaveAttribute("aria-checked", "true");
+		expect(screen.getByRole("checkbox", { name: "Flag: False" })).toHaveAttribute("aria-checked", "false");
+
+		const grid = screen.getByRole("grid", { name: "Flags" });
+		for (const rowIdx of [2, 3, 4]) {
+			const cell = grid.querySelector<HTMLElement>(`[data-cell="${rowIdx}:1"]`)!;
+			expect(cell).toHaveAttribute("aria-label", "Flag: empty");
+			expect(within(cell).queryByRole("checkbox")).toBeNull();
+		}
+
+		expect(formatCellText(flagRows[2]!, flagCols[1]!, "en")).toBe("");
+		expect(formatCellText(flagRows[3]!, flagCols[1]!, "en")).toBe("");
+		expect(formatCellText(flagRows[4]!, flagCols[1]!, "ar")).toBe("");
 	});
 
 	it("parses and renders read-only OpenUI fixtures in en and ar without selection or menus", () => {

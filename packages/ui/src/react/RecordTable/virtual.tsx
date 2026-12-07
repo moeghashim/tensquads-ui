@@ -49,11 +49,13 @@ export function VirtualRows({
 	virtual,
 	count,
 	span,
+	getRowKey,
 	renderRow,
 }: {
 	virtual: Virtualizer;
 	count: number;
 	span: number;
+	getRowKey: (index: number) => string;
 	renderRow: (index: number) => ReactNode;
 }) {
 	const measured = useSyncExternalStore(virtual.subscribe, virtual.items, () => null);
@@ -69,10 +71,10 @@ export function VirtualRows({
 				const previous = items[index - 1];
 				const gap = item.start - (previous ? previous.start + previous.size : 0);
 				return (
-					<Fragment key={item.key}>
+					<Fragment key={getRowKey(item.index)}>
 						{gap > 0 && (
 							// biome-ignore lint/a11y/noAriaHiddenOnFocusable: Non-focusable virtualization spacer row.
-							<tr aria-hidden="true" className="ts-rt-spacer">
+							<tr key="__spacer" aria-hidden="true" className="ts-rt-spacer">
 								<td colSpan={span} style={{ blockSize: gap }} aria-hidden="true" />
 							</tr>
 						)}

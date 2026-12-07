@@ -11,7 +11,7 @@
 | --- | --- | --- |
 | `data` | `T[]` | Records to display. |
 | `getRowId` | `(row: T) => string` | Returns a stable string ID for each record. |
-| `columns` | `RecordColumn<T>[]` | Column definitions (`id`, `header`, `type`, `accessor`, `width`, `aggregate`, `currency`, `options`, `cell`, `format`, `align`). |
+| `columns` | `RecordColumn<T>[]` | Column definitions (`id`, `header`, `type`, `accessor`, `width`, `aggregate`, `currency`, `options`, `cell`, `detail`, `detailMono`, `format`, `align`). |
 | `aria-label` | `string` | Accessible name for the `<table role="grid">`. Defaults to `"Records"` or `"السجلات"`. |
 | `locale` | `"en" \| "ar"` | Formats numbers, currencies, dates, and totals (`en-US` or `ar-EG-u-nu-arab`). |
 | `sort` / `defaultSort` / `onSortChange` | `SortState` | Controlled or uncontrolled column sort (`{ columnId, direction } \| null`). |
@@ -27,7 +27,9 @@
 
 ## Column types
 
-`RecordColumn<T>` supports `"text"`, `"number"`, `"currency"`, `"url"`, `"person"`, `"tag"`, `"date"`, and `"boolean"`. Numbers and currencies use tabular numerals aligned to the inline end. Currency columns default to `"SAR"` and format with `Intl.NumberFormat` unless `format` is provided. Person columns render an [Avatar](../Avatar/Avatar.md) with initials and name. Tag columns render a [Badge](../Badge/Badge.md) using the matching option's tone. Boolean columns render a read-only [Checkbox](../Checkbox/Checkbox.md).
+`RecordColumn<T>` supports `"text"`, `"number"`, `"currency"`, `"url"`, `"person"`, `"tag"`, `"date"`, and `"boolean"`. Numbers and currencies use tabular numerals aligned to the inline end. Currency columns default to `"SAR"` and format with `Intl.NumberFormat` unless `format` is provided. Person columns render an [Avatar](../Avatar/Avatar.md) with initials and name. Tag columns render a [Badge](../Badge/Badge.md) using the matching option's tone. Boolean columns render a read-only [Checkbox](../Checkbox/Checkbox.md) (empty values render blank).
+
+The first column displays an initials tile alongside the title chip and an optional second detail line configured with `detail` (`(row: T) => string`) and `detailMono` (`boolean`, for monospaced values such as SKUs at `text-xs` in the secondary colour) while keeping the 36 px row height.
 
 ## Sorting and totals
 

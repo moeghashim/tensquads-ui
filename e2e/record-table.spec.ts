@@ -52,6 +52,20 @@ test.describe("RecordTable", () => {
 		await page.keyboard.press("Escape");
 		await expect(deleteItem).toHaveCount(0);
 
+		// Quiet totals cell: empty column has accessible name, stays quiet until hovered or focused.
+		const statusTotalBtn = productsGrid.getByRole("button", { name: "Calculate total for Status" });
+		const statusTotalCell = statusTotalBtn.locator("..");
+		await expect(statusTotalBtn).toHaveAttribute("data-empty", "");
+		await expect(statusTotalBtn).not.toHaveAttribute("data-revealed", "");
+		await statusTotalCell.hover();
+		await expect(statusTotalBtn).toHaveAttribute("data-revealed", "");
+		await cell00.hover();
+		await expect(statusTotalBtn).not.toHaveAttribute("data-revealed", "");
+		await statusTotalCell.focus();
+		await expect(statusTotalBtn).toHaveAttribute("data-revealed", "");
+		await cell00.focus();
+		await expect(statusTotalBtn).not.toHaveAttribute("data-revealed", "");
+
 		// Virtualization: 1,000 rows render fewer than 60 body rows, scrolling to bottom shows row 1000.
 		const bulkGrid = page.getByRole("grid", { name: "Full catalog", exact: true });
 		await expect(bulkGrid).toBeVisible();
@@ -114,5 +128,9 @@ test.describe("RecordTable", () => {
 		await page.keyboard.press("ArrowRight");
 		await expect(cell00).toHaveAttribute("data-active", "");
 		await expect(cell00).toBeFocused();
+
+		// Arabic 1,000-row example uses Arabic-Indic digits.
+		const bulkGrid = page.getByRole("grid", { name: "الكتالوج الكامل", exact: true });
+		await expect(bulkGrid.locator('[data-cell="0:0"]')).toContainText("عود رقم ١");
 	});
 });

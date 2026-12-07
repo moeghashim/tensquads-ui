@@ -10,11 +10,11 @@ import type { RecordColumn } from "./types.js";
 
 export function formatCellText<T>(row: T, col: RecordColumn<T>, locale: Locale): string {
 	const value = col.accessor(row);
+	if (isEmpty(value)) return "";
 	if (col.type === "boolean") {
 		if (locale === "ar") return value === true ? "نعم" : "لا";
 		return value === true ? "True" : "False";
 	}
-	if (isEmpty(value)) return "";
 	if (typeof value === "number") {
 		if (col.format) return col.format(value);
 		if (col.type === "currency") return formatCurrency(value, locale, col.currency);
@@ -37,6 +37,8 @@ export function DefaultCell<T>({ row, col, locale }: { row: T; col: RecordColumn
 
 	const value = col.accessor(row);
 
+	if (isEmpty(value)) return null;
+
 	if (col.type === "boolean") {
 		const checked = value === true;
 		const stateLabel = locale === "ar" ? (checked ? "نعم" : "لا") : checked ? "True" : "False";
@@ -54,8 +56,6 @@ export function DefaultCell<T>({ row, col, locale }: { row: T; col: RecordColumn
 			</span>
 		);
 	}
-
-	if (isEmpty(value)) return null;
 
 	const raw = String(value);
 

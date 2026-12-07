@@ -172,6 +172,7 @@ type BulkRow = {
 
 function generateThousandRows(locale: Locale): BulkRow[] {
 	const ar = locale === "ar";
+	const numFmt = new Intl.NumberFormat(ar ? "ar-EG-u-nu-arab" : "en-US", { useGrouping: false });
 	const categories = ar ? ["عود", "قهوة", "تمور", "عباية"] : ["Oud", "Coffee", "Dates", "Abaya"];
 	return Array.from({ length: 1000 }, (_, i) => {
 		const num = i + 1;
@@ -180,7 +181,7 @@ function generateThousandRows(locale: Locale): BulkRow[] {
 		const month = String((i % 12) + 1).padStart(2, "0");
 		return {
 			id: `row-${num}`,
-			name: ar ? `${cat} رقم ${num}` : `${cat} item #${num}`,
+			name: ar ? `${cat} رقم ${numFmt.format(num)}` : `${cat} item #${numFmt.format(num)}`,
 			price: 50 + ((i * 37) % 950),
 			stock: (i * 13) % 120,
 			status: i % 5 === 0 ? "Draft" : "Live",
@@ -202,8 +203,10 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 				id: "product",
 				header: ar ? "المنتج" : "Product",
 				type: "text",
-				width: 240,
+				width: 244,
 				accessor: (r) => r.name,
+				detail: (r) => r.sku,
+				detailMono: true,
 				aggregate: "count",
 			},
 			{
@@ -353,7 +356,11 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 
 	return (
 		<div className="gallery component-list" data-testid="record-table-preview">
-			<Card flush title={ar ? "المنتجات" : "Products"} count={String(rows.length)}>
+			<Card
+				flush
+				title={ar ? "المنتجات" : "Products"}
+				count={new Intl.NumberFormat(ar ? "ar-EG-u-nu-arab" : "en-US").format(rows.length)}
+			>
 				<RecordTable
 					aria-label={ar ? "المنتجات" : "Products"}
 					data={rows}
