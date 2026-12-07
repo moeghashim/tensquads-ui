@@ -762,6 +762,26 @@ function prefersReducedMotion(): boolean {
 	);
 }
 
+function nextProductNumber(rows: readonly Product[]): number {
+	const existingIds = new Set<string>();
+	let maxNum = 0;
+	for (const row of rows) {
+		existingIds.add(row.id);
+		const match = /^p-(\d+)$/.exec(row.id);
+		if (match) {
+			const parsed = Number.parseInt(match[1]!, 10);
+			if (Number.isSafeInteger(parsed) && parsed > maxNum) {
+				maxNum = parsed;
+			}
+		}
+	}
+	let candidate = maxNum + 1;
+	while (existingIds.has(`p-${candidate}`)) {
+		candidate += 1;
+	}
+	return candidate;
+}
+
 export type ProductsProps = {
 	locale?: Locale;
 	links?: AppShellProps["links"];
@@ -796,7 +816,6 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 	const productsRef = useRef(products);
 	productsRef.current = products;
 	const failedOnceRef = useRef(false);
-	const nextProductNumRef = useRef(41);
 
 	const clearAgentTimers = useCallback(() => {
 		for (const id of agentTimersRef.current) clearTimeout(id);
@@ -907,22 +926,24 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 	}, []);
 
 	const handleAddProduct = useCallback(() => {
-		const num = nextProductNumRef.current++;
-		const newProduct: Product = {
-			id: `p-${num}`,
-			sku: `NEW-${String(num).padStart(4, "0")}`,
-			name: { en: copy.en.newProduct(num), ar: copy.ar.newProduct(num) },
-			price: 150,
-			stock: 12,
-			status: "draft",
-			category: "perfume",
-			updated: "2026-12-07",
-			featured: false,
-			description: "",
-			draftDescription: t.newProductDesc,
-			descState: "queued",
-		};
-		setProducts((prev) => [newProduct, ...prev]);
+		setProducts((prev) => {
+			const num = nextProductNumber(prev);
+			const newProduct: Product = {
+				id: `p-${num}`,
+				sku: `NEW-${String(num).padStart(4, "0")}`,
+				name: { en: copy.en.newProduct(num), ar: copy.ar.newProduct(num) },
+				price: 150,
+				stock: 12,
+				status: "draft",
+				category: "perfume",
+				updated: "2026-12-07",
+				featured: false,
+				description: "",
+				draftDescription: t.newProductDesc,
+				descState: "queued",
+			};
+			return [newProduct, ...prev];
+		});
 	}, [t.newProductDesc]);
 
 	const handleCellCommit = useCallback((rowId: string, columnId: string, value: string | boolean) => {
@@ -1116,18 +1137,20 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 			<MenuItem onSelect={() => setSelection([target.rowId])}>{t.rowMenu.open}</MenuItem>
 			<MenuItem
 				onSelect={() => {
-					const source = products.find((p) => p.id === target.rowId);
-					if (!source) return;
-					const num = nextProductNumRef.current++;
-					setProducts((prev) => [
-						...prev,
-						{
-							...source,
-							id: `p-${num}`,
-							sku: `${source.sku}-COPY`,
-							descState: source.descState === "running" ? "queued" : source.descState,
-						},
-					]);
+					setProducts((prev) => {
+						const source = prev.find((p) => p.id === target.rowId);
+						if (!source) return prev;
+						const num = nextProductNumber(prev);
+						return [
+							...prev,
+							{
+								...source,
+								id: `p-${num}`,
+								sku: `${source.sku}-COPY`,
+								descState: source.descState === "running" ? "queued" : source.descState,
+							},
+						];
+					});
 				}}
 			>
 				{t.rowMenu.duplicate}

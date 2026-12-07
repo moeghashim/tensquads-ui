@@ -107,7 +107,7 @@ export function DefaultCell<T>({
 			const text = isEmpty(value) ? "" : String(value);
 			return (
 				<div className="ts-rt-agent-cell" data-agent-state="done">
-					<span className="ts-rt-agent-text" title={text}>
+					<span className="ts-rt-agent-text" dir="auto" title={text}>
 						{text}
 					</span>
 				</div>

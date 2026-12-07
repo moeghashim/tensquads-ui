@@ -631,8 +631,10 @@
 	.ts-rt-agent-text {
 		color: var(--ts-text);
 		font-size: var(--ts-text-xs-font-size);
+		flex: 1 1 auto;
 		min-inline-size: 0;
 		overflow: hidden;
+		text-align: start;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}

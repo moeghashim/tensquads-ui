@@ -2102,6 +2102,7 @@ describe("RecordTable agent column", () => {
 		);
 
 		const doneText = screen.getByText("Rich woody oud for formal occasions.");
+		expect(doneText).toHaveAttribute("dir", "auto");
 		expect(doneText).toHaveAttribute("title", "Rich woody oud for formal occasions.");
 
 		const runningCell = container.querySelector('[data-agent-state="running"]') as HTMLElement;
@@ -2118,6 +2119,23 @@ describe("RecordTable agent column", () => {
 		expect(failedCell).not.toBeNull();
 		expect(within(failedCell).getByText("Failed")).toBeInTheDocument();
 		expect(within(failedCell).getByRole("button", { name: /Retry/ })).toBeInTheDocument();
+	});
+
+	it('gives done-state agent text dir="auto" and preserves full text in title', () => {
+		const arabicDesc = "عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية.";
+		render(
+			<RecordTable
+				aria-label="Products"
+				data={[{ id: "r1", name: "Royal Cambodian Oud", desc: arabicDesc, state: "done" }]}
+				getRowId={(r) => r.id}
+				columns={makeColumns()}
+				locale="en"
+			/>,
+		);
+
+		const doneText = screen.getByText(arabicDesc);
+		expect(doneText).toHaveAttribute("dir", "auto");
+		expect(doneText).toHaveAttribute("title", arabicDesc);
 	});
 
 	it("uses one polite live region per table and announces state changes", () => {
