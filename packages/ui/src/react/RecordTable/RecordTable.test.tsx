@@ -9,9 +9,9 @@ import { Button } from "../Button/Button.js";
 import { EmptyState } from "../EmptyState/EmptyState.js";
 import { MenuItem } from "../Menu/Menu.js";
 import { formatCellText } from "./cells.js";
-import { computeAggregate, initialsFor, sortRows } from "./logic.js";
+import { computeAggregate, formatFilterValue, initialsFor, matchesFilter, operatorsFor, sortRows } from "./logic.js";
 import { RecordTable } from "./RecordTable.js";
-import type { RecordColumn } from "./types.js";
+import type { ColumnFilter, RecordColumn } from "./types.js";
 
 Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
 Object.defineProperty(Element.prototype, "getAnimations", { configurable: true, value: () => [] });
@@ -204,7 +204,7 @@ describe("RecordTable component", () => {
 		expect(grid.textContent).toMatch(/٢٠٢٦/);
 	});
 
-	it("cycles sort ascending, descending, then none and updates aria-sort", () => {
+	it("sorts ascending and descending from the column menu and updates aria-sort", () => {
 		render(<RecordTable aria-label="Products" data={SAMPLE_PRODUCTS} getRowId={(r) => r.id} columns={COLUMNS} />);
 
 		const priceTh = screen.getByRole("columnheader", { name: "Price" });
@@ -212,19 +212,16 @@ describe("RecordTable component", () => {
 		expect(priceTh).toHaveAttribute("aria-sort", "none");
 
 		fireEvent.click(priceBtn);
+		fireEvent.click(screen.getByRole("menuitem", { name: "Sort ascending" }));
 		expect(priceTh).toHaveAttribute("aria-sort", "ascending");
 		let rows = screen.getAllByRole("row").slice(1, 4);
 		expect(rows.map((r) => r.getAttribute("data-row-id"))).toEqual(["p2", "p3", "p1"]);
 
 		fireEvent.click(priceBtn);
+		fireEvent.click(screen.getByRole("menuitem", { name: "Sort descending" }));
 		expect(priceTh).toHaveAttribute("aria-sort", "descending");
 		rows = screen.getAllByRole("row").slice(1, 4);
 		expect(rows.map((r) => r.getAttribute("data-row-id"))).toEqual(["p1", "p3", "p2"]);
-
-		fireEvent.click(priceBtn);
-		expect(priceTh).toHaveAttribute("aria-sort", "none");
-		rows = screen.getAllByRole("row").slice(1, 4);
-		expect(rows.map((r) => r.getAttribute("data-row-id"))).toEqual(["p1", "p2", "p3"]);
 	});
 
 	it("supports row selection, mixed header checkbox, Space toggle, and Shift+click range", () => {
@@ -417,7 +414,9 @@ describe("RecordTable component", () => {
 		const header = screen.getByRole("columnheader", { name: "Product" });
 		expect(header).toHaveAttribute("data-active", "");
 		fireEvent.keyDown(header, { key: "Enter" });
+		fireEvent.click(screen.getByRole("menuitem", { name: "Sort ascending" }));
 		expect(header).toHaveAttribute("aria-sort", "ascending");
+		header.focus();
 		fireEvent.keyDown(header, { key: "Home" });
 		const selectAll = grid.querySelector<HTMLElement>('thead [data-grid-col="0"]')!;
 		fireEvent.keyDown(selectAll, { key: " " });
@@ -664,6 +663,7 @@ describe("RecordTable component", () => {
 			name: "Price",
 		});
 		fireEvent.click(priceBtn);
+		fireEvent.click(screen.getByRole("menuitem", { name: "Sort ascending" }));
 
 		const rows = screen.getAllByRole("row").slice(1, 4);
 		expect(rows.map((r) => r.getAttribute("data-row-id"))).toEqual(["p2", "p3", "p1"]);
@@ -1235,6 +1235,7 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 		const anchor = screen.getByRole("checkbox", { name: "Select Oud Reserve" });
 		fireEvent.click(anchor);
 		fireEvent.click(within(screen.getByRole("columnheader", { name: "Product" })).getByRole("button"));
+		fireEvent.click(screen.getByRole("menuitem", { name: "Sort ascending" }));
 		const target = screen.getByRole("checkbox", { name: "Select Amber Bukhoor" });
 		fireEvent.pointerDown(target, { button: 0, pointerType: "mouse", shiftKey: true });
 		fireEvent.mouseDown(target, { shiftKey: true });
@@ -1465,5 +1466,400 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 		expect(scroll.style.getPropertyValue("--ts-rt-pinned-inline-start")).toBe("220px");
 		expect(scroll.style.getPropertyValue("--ts-rt-sticky-block-start")).toBe("36px");
 		expect(scroll.style.getPropertyValue("--ts-rt-sticky-block-end")).toBe("0px");
+	});
+});
+
+describe("RecordTable filters, column menu, hiding, and reordering", () => {
+	afterEach(() => {
+		cleanup();
+		document.documentElement.removeAttribute("dir");
+		document.documentElement.removeAttribute("lang");
+	});
+
+	it("evaluates every filter type and operator including Arabic-Indic numbers and UTC dates", () => {
+		const nameCol = COLUMNS[0]!;
+		const priceCol = COLUMNS[1]!;
+		const stockCol = COLUMNS[2]!;
+		const statusCol = COLUMNS[3]!;
+		const dateCol = COLUMNS[6]!;
+		const boolCol = COLUMNS[7]!;
+		const emptyPriceRow: Product = { ...SAMPLE_PRODUCTS[0]!, id: "p-empty", name: "", price: null, updated: "" };
+		const all = [...SAMPLE_PRODUCTS, emptyPriceRow];
+
+		// Text operators
+		expect(operatorsFor("text")).toEqual(["contains", "notContains", "is", "isNot", "empty", "notEmpty"]);
+		expect(
+			all
+				.filter((r) => matchesFilter(r, nameCol, { id: "1", columnId: "name", operator: "contains", value: "oud" }))
+				.map((r) => r.id),
+		).toEqual(["p1"]);
+		expect(
+			all
+				.filter((r) =>
+					matchesFilter(r, nameCol, { id: "2", columnId: "name", operator: "notContains", value: "oud" }),
+				)
+				.map((r) => r.id),
+		).toEqual(["p2", "p3", "p-empty"]);
+		expect(
+			all
+				.filter((r) =>
+					matchesFilter(r, nameCol, { id: "3", columnId: "name", operator: "is", value: "rose attar" }),
+				)
+				.map((r) => r.id),
+		).toEqual(["p2"]);
+		expect(
+			all
+				.filter((r) =>
+					matchesFilter(r, nameCol, { id: "4", columnId: "name", operator: "isNot", value: "rose attar" }),
+				)
+				.map((r) => r.id),
+		).toEqual(["p1", "p3", "p-empty"]);
+		expect(
+			all
+				.filter((r) => matchesFilter(r, nameCol, { id: "5", columnId: "name", operator: "empty", value: "" }))
+				.map((r) => r.id),
+		).toEqual(["p-empty"]);
+		expect(
+			all
+				.filter((r) => matchesFilter(r, nameCol, { id: "6", columnId: "name", operator: "notEmpty", value: "" }))
+				.map((r) => r.id),
+		).toEqual(["p1", "p2", "p3"]);
+
+		// Number & currency operators (including Arabic-Indic digits)
+		expect(operatorsFor("number")).toEqual(["eq", "gt", "lt", "empty", "notEmpty"]);
+		expect(operatorsFor("currency")).toEqual(["eq", "gt", "lt", "empty", "notEmpty"]);
+		expect(
+			all
+				.filter((r) => matchesFilter(r, priceCol, { id: "7", columnId: "price", operator: "eq", value: "٢٥٠" }))
+				.map((r) => r.id),
+		).toEqual(["p3"]);
+		expect(
+			all
+				.filter((r) => matchesFilter(r, priceCol, { id: "8", columnId: "price", operator: "gt", value: "250" }))
+				.map((r) => r.id),
+		).toEqual(["p1"]);
+		expect(
+			all
+				.filter((r) => matchesFilter(r, stockCol, { id: "9", columnId: "stock", operator: "lt", value: "20" }))
+				.map((r) => r.id),
+		).toEqual(["p1", "p-empty"]);
+		expect(
+			all
+				.filter((r) => matchesFilter(r, priceCol, { id: "10", columnId: "price", operator: "empty", value: "" }))
+				.map((r) => r.id),
+		).toEqual(["p-empty"]);
+		expect(
+			all
+				.filter((r) => matchesFilter(r, priceCol, { id: "11", columnId: "price", operator: "notEmpty", value: "" }))
+				.map((r) => r.id),
+		).toEqual(["p1", "p2", "p3"]);
+
+		// Tag operators
+		expect(operatorsFor("tag")).toEqual(["is", "isNot"]);
+		expect(
+			SAMPLE_PRODUCTS.filter((r) =>
+				matchesFilter(r, statusCol, { id: "12", columnId: "status", operator: "is", value: "Live" }),
+			).map((r) => r.id),
+		).toEqual(["p1"]);
+		expect(
+			SAMPLE_PRODUCTS.filter((r) =>
+				matchesFilter(r, statusCol, { id: "13", columnId: "status", operator: "isNot", value: "Live" }),
+			).map((r) => r.id),
+		).toEqual(["p2", "p3"]);
+
+		// Boolean operators
+		expect(operatorsFor("boolean")).toEqual(["isTrue", "isFalse"]);
+		expect(
+			SAMPLE_PRODUCTS.filter((r) =>
+				matchesFilter(r, boolCol, { id: "14", columnId: "featured", operator: "isTrue", value: "" }),
+			).map((r) => r.id),
+		).toEqual(["p1", "p3"]);
+		expect(
+			SAMPLE_PRODUCTS.filter((r) =>
+				matchesFilter(r, boolCol, { id: "15", columnId: "featured", operator: "isFalse", value: "" }),
+			).map((r) => r.id),
+		).toEqual(["p2"]);
+
+		// Date operators
+		expect(operatorsFor("date")).toEqual(["is", "before", "after", "empty", "notEmpty"]);
+		expect(
+			all
+				.filter((r) =>
+					matchesFilter(r, dateCol, { id: "16", columnId: "updated", operator: "is", value: "2026-12-04" }),
+				)
+				.map((r) => r.id),
+		).toEqual(["p1"]);
+		expect(
+			all
+				.filter((r) =>
+					matchesFilter(r, dateCol, { id: "17", columnId: "updated", operator: "before", value: "2026-12-04" }),
+				)
+				.map((r) => r.id),
+		).toEqual(["p2"]);
+		expect(
+			all
+				.filter((r) =>
+					matchesFilter(r, dateCol, { id: "18", columnId: "updated", operator: "after", value: "2026-12-04" }),
+				)
+				.map((r) => r.id),
+		).toEqual(["p3"]);
+		expect(
+			all
+				.filter((r) => matchesFilter(r, dateCol, { id: "19", columnId: "updated", operator: "empty", value: "" }))
+				.map((r) => r.id),
+		).toEqual(["p-empty"]);
+		expect(
+			all
+				.filter((r) =>
+					matchesFilter(r, dateCol, { id: "20", columnId: "updated", operator: "notEmpty", value: "" }),
+				)
+				.map((r) => r.id),
+		).toEqual(["p1", "p2", "p3"]);
+
+		// Arabic localized chip value formatting
+		expect(formatFilterValue(stockCol, { id: "f1", columnId: "stock", operator: "lt", value: "10" }, "ar")).toBe(
+			"١٠",
+		);
+		expect(formatFilterValue(priceCol, { id: "f2", columnId: "price", operator: "gt", value: "500" }, "ar")).toMatch(
+			/٥٠٠/,
+		);
+	});
+
+	it("keeps the chip and skips client-side filtering when onColumnFilter returns true", () => {
+		const onColumnFilter = vi.fn((colId: string) => colId === "status");
+		render(
+			<RecordTable
+				aria-label="Products"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={COLUMNS}
+				defaultFilters={[{ id: "f1", columnId: "status", operator: "is", value: "Draft" }]}
+				onColumnFilter={onColumnFilter}
+			/>,
+		);
+
+		expect(onColumnFilter).toHaveBeenCalledWith("status");
+		// Chip stays in the filter bar
+		const bar = screen.getByRole("region", { name: "Active filters" });
+		expect(bar).toHaveTextContent("Status");
+		expect(bar).toHaveTextContent("Draft");
+		// All 3 rows remain unfiltered because host filters server-side
+		const bodyRows = screen.getByRole("grid").querySelectorAll("tbody tr[data-row-id]");
+		expect(bodyRows).toHaveLength(3);
+	});
+
+	it("opens column menu with Sort, Filter, Hide (disabled on first column), and Totals submenu", async () => {
+		render(<RecordTable aria-label="Products" data={SAMPLE_PRODUCTS} getRowId={(r) => r.id} columns={COLUMNS} />);
+
+		// First column cannot be hidden
+		const productTh = screen.getByRole("columnheader", { name: "Product" });
+		const productBtn = within(productTh).getByRole("button", { name: "Product" });
+		fireEvent.click(productBtn);
+		const hideFirst = screen.getByRole("menuitem", { name: "Hide column" });
+		expect(hideFirst).toHaveAttribute("aria-disabled", "true");
+		fireEvent.keyDown(hideFirst, { key: "Escape" });
+		await waitFor(() => {
+			expect(productBtn).toHaveFocus();
+		});
+
+		// Stock column can hide and change totals via submenu
+		const stockTh = screen.getByRole("columnheader", { name: "Stock" });
+		fireEvent.click(within(stockTh).getByRole("button", { name: "Stock" }));
+		const totalsTrigger = screen.getByRole("menuitem", { name: "Totals" });
+		fireEvent.click(totalsTrigger);
+		const sumItem = screen.getByRole("menuitemradio", { name: "Sum" });
+		fireEvent.click(sumItem);
+		// Stock sum: 9 + 100 + 20 = 129
+		expect(screen.getByRole("grid").querySelector("tfoot")).toHaveTextContent("129");
+
+		// Hide Stock from column menu
+		fireEvent.click(within(stockTh).getByRole("button", { name: "Stock" }));
+		fireEvent.click(screen.getByRole("menuitem", { name: "Hide column" }));
+		expect(screen.queryByRole("columnheader", { name: "Stock" })).toBeNull();
+	});
+
+	it("shows empty slot while keeping header and filter bar when no rows match", () => {
+		function Harness() {
+			const [filters, setFilters] = useState<ColumnFilter[]>([
+				{ id: "f1", columnId: "price", operator: "gt", value: "5000" },
+			]);
+			return (
+				<div>
+					<RecordTable.FilterBar columns={COLUMNS} filters={filters} onFiltersChange={setFilters} />
+					<RecordTable
+						aria-label="Products"
+						data={SAMPLE_PRODUCTS}
+						getRowId={(r) => r.id}
+						columns={COLUMNS}
+						filters={filters}
+						onFiltersChange={setFilters}
+						empty={
+							<EmptyState
+								title="No products match"
+								description="Clear filters to see all products."
+								action={
+									<Button variant="soft" size="sm" onClick={() => setFilters([])}>
+										Clear filters
+									</Button>
+								}
+							/>
+						}
+					/>
+				</div>
+			);
+		}
+
+		render(<Harness />);
+
+		// Filter button shows count 1
+		expect(screen.getByRole("button", { name: /Filter/ })).toHaveTextContent("1");
+		// Empty state is shown, header and filter bar stay visible
+		expect(screen.getByText("No products match")).toBeInTheDocument();
+		expect(screen.getByRole("columnheader", { name: "Product" })).toBeInTheDocument();
+		expect(screen.getByRole("region", { name: "Active filters" })).toBeInTheDocument();
+
+		// Clear filters restores all rows
+		fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+		expect(screen.queryByText("No products match")).toBeNull();
+		expect(screen.getByRole("grid").querySelectorAll("tbody tr[data-row-id]")).toHaveLength(3);
+	});
+
+	it("reorders columns with Alt+ArrowUp/Down in Columns panel with createReorder announcements in LTR and RTL", async () => {
+		function Harness({ locale }: { locale: "en" | "ar" }) {
+			const [order, setOrder] = useState(COLUMNS.map((c) => c.id));
+			const [hidden, setHidden] = useState<string[]>([]);
+			return (
+				<div>
+					<RecordTable.ColumnsButton
+						columns={COLUMNS}
+						columnOrder={order}
+						onColumnOrderChange={setOrder}
+						hiddenColumns={hidden}
+						onHiddenColumnsChange={setHidden}
+						locale={locale}
+					/>
+					<RecordTable
+						aria-label="Products"
+						data={SAMPLE_PRODUCTS}
+						getRowId={(r) => r.id}
+						columns={COLUMNS}
+						columnOrder={order}
+						onColumnOrderChange={setOrder}
+						hiddenColumns={hidden}
+						onHiddenColumnsChange={setHidden}
+						locale={locale}
+					/>
+				</div>
+			);
+		}
+
+		const { unmount } = render(<Harness locale="en" />);
+		fireEvent.click(screen.getByRole("button", { name: "Columns" }));
+
+		// First column Switch is disabled and cannot be toggled off
+		const productSwitch = screen.getByRole("switch", { name: "Product" });
+		expect(productSwitch).toBeDisabled();
+		expect(productSwitch).toHaveAttribute("aria-checked", "true");
+
+		// Hide Price via Switch
+		const priceSwitch = screen.getByRole("switch", { name: "Price" });
+		fireEvent.click(priceSwitch);
+		expect(screen.queryByRole("columnheader", { name: "Price" })).toBeNull();
+		fireEvent.click(priceSwitch);
+		expect(screen.getByRole("columnheader", { name: "Price" })).toBeInTheDocument();
+
+		// Move Status up with Alt+ArrowUp (from index 2 to 1 among movable -> column 3 of 8)
+		const statusHandle = screen.getByRole("button", { name: "Reorder column Status" });
+		statusHandle.focus();
+		fireEvent.keyDown(statusHandle, { key: "ArrowUp", altKey: true });
+
+		const headersAfterUp = screen
+			.getAllByRole("columnheader")
+			.map((th) => th.getAttribute("data-th"))
+			.filter(Boolean);
+		expect(headersAfterUp.slice(0, 4)).toEqual(["name", "price", "status", "stock"]);
+		await waitFor(() => {
+			const liveRegions = Array.from(document.querySelectorAll("[aria-live]"));
+			expect(liveRegions.some((el) => el.textContent?.includes("Status"))).toBe(true);
+		});
+
+		// Move Status back down with Alt+ArrowDown
+		fireEvent.keyDown(statusHandle, { key: "ArrowDown", altKey: true });
+		const headersAfterDown = screen
+			.getAllByRole("columnheader")
+			.map((th) => th.getAttribute("data-th"))
+			.filter(Boolean);
+		expect(headersAfterDown.slice(0, 4)).toEqual(["name", "price", "stock", "status"]);
+		unmount();
+
+		// Arabic RTL announcement uses Arabic-Indic digits
+		document.documentElement.setAttribute("dir", "rtl");
+		document.documentElement.setAttribute("lang", "ar");
+		render(<Harness locale="ar" />);
+		fireEvent.click(screen.getByRole("button", { name: "الأعمدة" }));
+		const arStatusHandle = screen.getByRole("button", { name: "إعادة ترتيب عمود Status" });
+		arStatusHandle.focus();
+		fireEvent.keyDown(arStatusHandle, { key: "ArrowUp", altKey: true });
+		await waitFor(() => {
+			const liveRegions = Array.from(document.querySelectorAll("[aria-live]"));
+			expect(
+				liveRegions.some(
+					(el) => /نُقل عمود Status/.test(el.textContent ?? "") && /[٠-٩]/.test(el.textContent ?? ""),
+				),
+			).toBe(true);
+		});
+	});
+
+	it("supports controlled and uncontrolled filters, columnOrder, and hiddenColumns", () => {
+		const onFiltersChange = vi.fn();
+		const onColumnOrderChange = vi.fn();
+		const onHiddenColumnsChange = vi.fn();
+
+		// Uncontrolled defaults
+		const { unmount } = render(
+			<RecordTable
+				aria-label="Uncontrolled"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={COLUMNS}
+				defaultFilters={[{ id: "f1", columnId: "status", operator: "is", value: "Live" }]}
+				defaultColumnOrder={["name", "stock", "price", "status"]}
+				defaultHiddenColumns={["url", "owner"]}
+				onFiltersChange={onFiltersChange}
+				onColumnOrderChange={onColumnOrderChange}
+				onHiddenColumnsChange={onHiddenColumnsChange}
+			/>,
+		);
+
+		expect(screen.getByRole("grid").querySelectorAll("tbody tr[data-row-id]")).toHaveLength(1);
+		const headers = screen
+			.getAllByRole("columnheader")
+			.map((th) => th.getAttribute("data-th"))
+			.filter(Boolean);
+		expect(headers.slice(0, 3)).toEqual(["name", "stock", "price"]);
+		expect(headers).not.toContain("url");
+		expect(headers).not.toContain("owner");
+
+		fireEvent.click(screen.getByRole("button", { name: "Clear" }));
+		expect(onFiltersChange).toHaveBeenCalledWith([]);
+		expect(screen.getByRole("grid").querySelectorAll("tbody tr[data-row-id]")).toHaveLength(3);
+		unmount();
+
+		// Controlled state
+		const filters: ColumnFilter[] = [{ id: "f2", columnId: "featured", operator: "isFalse", value: "" }];
+		render(
+			<RecordTable
+				aria-label="Controlled"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={COLUMNS}
+				filters={filters}
+				columnOrder={["name", "status", "price"]}
+				hiddenColumns={["stock"]}
+				onFiltersChange={onFiltersChange}
+			/>,
+		);
+		expect(screen.getByRole("grid").querySelectorAll("tbody tr[data-row-id]")).toHaveLength(1);
+		expect(screen.queryByRole("columnheader", { name: "Stock" })).toBeNull();
 	});
 });

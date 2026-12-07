@@ -5,6 +5,7 @@
 import type { GridCell, GridFocusReason } from "@ui-sdk/core";
 import {
 	Children,
+	type ComponentType,
 	type CSSProperties,
 	isValidElement,
 	type KeyboardEvent,
@@ -14,31 +15,52 @@ import {
 	useCallback,
 	useEffect,
 	useId,
+	useLayoutEffect,
 	useMemo,
 	useRef,
 	useState,
 } from "react";
-import { ICON_PATHS } from "../../icons/icons.js";
 import { Checkbox, CheckboxIndicator } from "../Checkbox/Checkbox.js";
+import { animateLayoutChanges, measureLayout } from "../internal/motion/layout.js";
 import { Menu, MenuContent, MenuContextTrigger } from "../Menu/Menu.js";
+import { createPopoverController, Popover, PopoverContent } from "../Popover/Popover.js";
 import { DefaultCell, formatCellText } from "./cells.js";
+import { RecordTableColumnsButton } from "./columns-panel.js";
+import { RecordTableContext, type RecordTableContextValue } from "./context.js";
 import { useDragSelect } from "./drag-select.js";
 import { CellSaveMark, type EditMove, OptionPicker, TextEditor } from "./editors.js";
+import { FilterChipsBar, FilterEditor, RecordTableFilterBar } from "./filters.js";
 import { AggregateRow } from "./footer.js";
+import { type HeaderAction, HeaderCell } from "./header.js";
 import { useControllableState } from "./hooks.js";
 import {
 	columnAlign,
 	initialsFor,
 	isEmpty,
 	kindOf,
+	matchesFilter,
 	nextSortState,
 	rawEditorValue,
+	resolveMovableOrder,
 	sortRows,
 	textEditable,
+	valuelessOperators,
 } from "./logic.js";
 import { GridCellPart, GridRoot } from "./parts.js";
+import { useColumnReorder } from "./reorder.js";
 import { SelectionBar } from "./selection-bar.js";
-import type { Aggregate, CellRef, RecordColumn, RecordTableProps, RowMenuTarget, SortState } from "./types.js";
+import type {
+	Aggregate,
+	CellRef,
+	ColumnFilter,
+	FilterOperator,
+	RecordColumn,
+	RecordTableColumnsButtonProps,
+	RecordTableFilterBarProps,
+	RecordTableProps,
+	RowMenuTarget,
+	SortState,
+} from "./types.js";
 import { ROW_HEIGHT, useRowVirtualizer, VirtualRows } from "./virtual.js";
 
 export type * from "./types.js";
@@ -52,27 +74,14 @@ type EditingCell = {
 	initial: string;
 };
 
+type FilterPopoverPayload = {
+	columnId: string;
+	filterId?: string;
+	allowSelect?: boolean;
+};
+
 function Footer({ children }: { children: ReactNode }) {
 	return <>{children}</>;
-}
-
-function SortIcon({ direction }: { direction: "asc" | "desc" }) {
-	return (
-		<svg
-			className="ts-rt-th__sort"
-			width={12}
-			height={12}
-			viewBox="0 0 16 16"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth="1.5"
-			strokeLinecap="round"
-			strokeLinejoin="round"
-			aria-hidden="true"
-		>
-			<path d={direction === "asc" ? ICON_PATHS.arrowup : ICON_PATHS.arrowdown} />
-		</svg>
-	);
 }
 
 type InternalRecordTableProps<T> = RecordTableProps<T> & {
@@ -83,7 +92,7 @@ type InternalRecordTableProps<T> = RecordTableProps<T> & {
 function RecordTableRoot<T>({
 	data,
 	getRowId,
-	columns,
+	columns: allColumns,
 	"aria-label": ariaLabel,
 	locale = "en",
 	className,
@@ -91,6 +100,16 @@ function RecordTableRoot<T>({
 	sort: sortProp,
 	defaultSort = null,
 	onSortChange,
+	filters: filtersProp,
+	defaultFilters = [],
+	onFiltersChange,
+	onColumnFilter,
+	columnOrder: columnOrderProp,
+	defaultColumnOrder,
+	onColumnOrderChange,
+	hiddenColumns: hiddenColumnsProp,
+	defaultHiddenColumns = [],
+	onHiddenColumnsChange,
 	selection: selectionProp,
 	defaultSelection = [],
 	onSelectionChange,
@@ -109,11 +128,26 @@ function RecordTableRoot<T>({
 	selectable = true,
 	maxHeight,
 	interactiveTotals = true,
-}: InternalRecordTableProps<T>) {
+}: InternalRecordTableProps<T>): ReactElement {
 	const [sort, setSort] = useControllableState<SortState>({
 		value: sortProp,
 		defaultValue: defaultSort,
 		onChange: onSortChange,
+	});
+	const [filters, setFilters] = useControllableState<ColumnFilter[]>({
+		value: filtersProp,
+		defaultValue: defaultFilters,
+		onChange: onFiltersChange,
+	});
+	const [columnOrder, setColumnOrder] = useControllableState<string[]>({
+		value: columnOrderProp,
+		defaultValue: defaultColumnOrder ?? allColumns.map((c) => c.id),
+		onChange: onColumnOrderChange,
+	});
+	const [hiddenColumns, setHiddenColumns] = useControllableState<string[]>({
+		value: hiddenColumnsProp,
+		defaultValue: defaultHiddenColumns,
+		onChange: onHiddenColumnsChange,
 	});
 	const [committedSelection, setSelection] = useControllableState<string[]>({
 		value: selectionProp,
@@ -135,9 +169,14 @@ function RecordTableRoot<T>({
 
 	const tableId = useId();
 	const scrollRef = useRef<HTMLDivElement | null>(null);
+	const headerRowRef = useRef<HTMLTableRowElement | null>(null);
+	const pendingHeaderLayoutRef = useRef<ReturnType<typeof measureLayout> | null>(null);
+	const thCleanupsRef = useRef<Map<string, () => void>>(new Map());
 	const lastCheckedRowRef = useRef<string | null>(null);
 	const shiftCheckRef = useRef(false);
 	const lastPointerTargetRef = useRef<RowMenuTarget | null>(null);
+	const [filterCounter, setFilterCounter] = useState(1);
+	const [filterPop] = useState(() => createPopoverController<FilterPopoverPayload>());
 	const [editing, setEditing] = useState<EditingCell | null>(null);
 	const [controlCell, setControlCell] = useState<{
 		area: "header" | "footer" | "selection";
@@ -148,20 +187,90 @@ function RecordTableRoot<T>({
 	const [menuTarget, setMenuTarget] = useState<RowMenuTarget | null>(null);
 	const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
 
+	const pinned = allColumns[0];
+	const fullMovableOrder = useMemo(() => resolveMovableOrder(allColumns, columnOrder), [allColumns, columnOrder]);
+	const hiddenSet = useMemo(
+		() => new Set(hiddenColumns.filter((id) => id !== pinned?.id)),
+		[hiddenColumns, pinned?.id],
+	);
+	const visibleMovableIds = useMemo(
+		() => fullMovableOrder.filter((id) => !hiddenSet.has(id)),
+		[fullMovableOrder, hiddenSet],
+	);
+	const columnLabels = useMemo(() => Object.fromEntries(allColumns.map((c) => [c.id, c.header])), [allColumns]);
+
+	const commitVisibleOrder = useCallback(
+		(nextVisible: string[]) => {
+			if (headerRowRef.current) {
+				pendingHeaderLayoutRef.current = measureLayout(headerRowRef.current);
+			}
+			const queue = [...nextVisible];
+			const merged = fullMovableOrder.map((id) => (hiddenSet.has(id) ? id : (queue.shift() ?? id)));
+			setColumnOrder(pinned ? [pinned.id, ...merged] : merged);
+		},
+		[fullMovableOrder, hiddenSet, pinned, setColumnOrder],
+	);
+
+	const {
+		state: headerDragState,
+		order: draftVisibleMovable,
+		reorder: headerReorder,
+	} = useColumnReorder({
+		value: visibleMovableIds,
+		labels: columnLabels,
+		offset: pinned ? 1 : 0,
+		locale,
+		orientation: "horizontal",
+		preview: true,
+		onCommit: commitVisibleOrder,
+	});
+
+	const columns = useMemo(() => {
+		const byId = new Map(allColumns.map((c) => [c.id, c]));
+		return [
+			...(pinned ? [pinned] : []),
+			...draftVisibleMovable.map((id) => byId.get(id)).filter((c): c is RecordColumn<T> => Boolean(c)),
+		];
+	}, [allColumns, pinned, draftVisibleMovable]);
+
+	const visibleOrderSignature = columns.map((c) => c.id).join(",");
+	useLayoutEffect(() => {
+		void visibleOrderSignature;
+		const first = pendingHeaderLayoutRef.current;
+		pendingHeaderLayoutRef.current = null;
+		if (first && headerRowRef.current) {
+			animateLayoutChanges(headerRowRef.current, first);
+		}
+	}, [visibleOrderSignature]);
+
 	const slots = Children.toArray(children).filter(isValidElement) as ReactElement<{ children: ReactNode }>[];
 	const footerSlot = slots.find((slot) => slot.type === Footer);
 
 	const rows = useMemo(() => {
-		if (!sort) return data;
-		const col = columns.find((c) => c.id === sort.columnId);
-		if (!col) return data;
-		return sortRows(data, col, sort.direction, locale);
-	}, [data, columns, sort, locale]);
+		const liveFilters = filters.filter((f) => valuelessOperators.has(f.operator) || f.value.trim() !== "");
+		const filtered = liveFilters.length
+			? data.filter((row) =>
+					liveFilters.every((f) => {
+						if (onColumnFilter?.(f.columnId)) return true;
+						const col = allColumns.find((c) => c.id === f.columnId);
+						return col ? matchesFilter(row, col, f) : true;
+					}),
+				)
+			: data;
+		if (!sort) return filtered;
+		const col = allColumns.find((c) => c.id === sort.columnId);
+		if (!col) return filtered;
+		return sortRows(filtered, col, sort.direction, locale);
+	}, [data, allColumns, filters, onColumnFilter, sort, locale]);
 
 	const ids = useMemo(() => rows.map(getRowId), [rows, getRowId]);
 	const rowIndexMap = useMemo(() => new Map(ids.map((id, index) => [id, index])), [ids]);
 	const selSet = useMemo(() => new Set(selection), [selection]);
 	const selectedRowIds = useMemo(() => ids.filter((id) => selSet.has(id)), [ids, selSet]);
+
+	if (editing && (!rowIndexMap.has(editing.rowId) || !columns.some((c) => c.id === editing.columnId))) {
+		setEditing(null);
+	}
 
 	const allSelected = rows.length > 0 && selection.length >= rows.length && ids.every((id) => selSet.has(id));
 	const someSelected = selection.length > 0 && ids.some((id) => selSet.has(id));
@@ -373,6 +482,46 @@ function RecordTableRoot<T>({
 		[onCellCommit, focusDataCell],
 	);
 
+	const openFilterPopover = useCallback(
+		(columnId: string, anchor: HTMLElement | null, filterId?: string, allowSelect?: boolean) => {
+			requestAnimationFrame(() => {
+				void filterPop.open({
+					payload: { columnId, filterId, allowSelect },
+					anchor: anchor ?? undefined,
+				});
+			});
+		},
+		[filterPop],
+	);
+
+	const applyFilter = useCallback(
+		(columnId: string, operator: FilterOperator, value: string, filterId?: string) => {
+			if (filterId) {
+				setFilters((prev) => prev.map((f) => (f.id === filterId ? { ...f, columnId, operator, value } : f)));
+			} else {
+				const nextId = `${tableId}-f-${filterCounter}`;
+				setFilterCounter((n) => n + 1);
+				setFilters((prev) => [...prev, { id: nextId, columnId, operator, value }]);
+			}
+		},
+		[tableId, filterCounter, setFilters],
+	);
+
+	const handleHeaderAction = useCallback(
+		(col: RecordColumn<T>, action: HeaderAction) => {
+			if (action === "asc" || action === "desc") {
+				setSort({ columnId: col.id, direction: action });
+			} else if (action === "filter") {
+				const th = scrollRef.current?.querySelector<HTMLElement>(`th[data-th="${CSS.escape(col.id)}"]`) ?? null;
+				openFilterPopover(col.id, th);
+			} else if (action === "hide") {
+				if (col.id === pinned?.id) return;
+				setHiddenColumns((prev) => (prev.includes(col.id) ? prev : [...prev, col.id]));
+			}
+		},
+		[pinned?.id, setSort, openFilterPopover, setHiddenColumns],
+	);
+
 	const targetFor = useCallback(
 		(rowId: string, columnId: string | null): RowMenuTarget => ({
 			rowId,
@@ -385,12 +534,13 @@ function RecordTableRoot<T>({
 	const onPointerDownCapture = useCallback(
 		(e: ReactMouseEvent) => {
 			const el = e.target instanceof Element ? e.target : null;
-			const tr = el?.closest<HTMLElement>("tr[data-row-id]");
+			if (!el || !scrollRef.current?.contains(el)) return;
+			const tr = el.closest<HTMLElement>("tr[data-row-id]");
 			if (!tr?.dataset.rowId || !rowIndexMap.has(tr.dataset.rowId)) {
 				lastPointerTargetRef.current = null;
 				return;
 			}
-			const col = el?.closest<HTMLElement>("[data-col]")?.dataset.col ?? null;
+			const col = el.closest<HTMLElement>("[data-col]")?.dataset.col ?? null;
 			lastPointerTargetRef.current = targetFor(tr.dataset.rowId, col);
 		},
 		[rowIndexMap, targetFor],
@@ -399,12 +549,16 @@ function RecordTableRoot<T>({
 	const onContextMenuCapture = useCallback(
 		(e: ReactMouseEvent) => {
 			const el = e.target instanceof Element ? e.target : null;
-			const tr = el?.closest<HTMLElement>("tr[data-row-id]");
-			if (!tr?.dataset.rowId || !rowIndexMap.has(tr.dataset.rowId) || el?.closest("input, textarea")) {
+			if (!el || !scrollRef.current?.contains(el)) {
 				e.stopPropagation();
 				return;
 			}
-			const col = el?.closest<HTMLElement>("[data-col]")?.dataset.col ?? null;
+			const tr = el.closest<HTMLElement>("tr[data-row-id]");
+			if (!tr?.dataset.rowId || !rowIndexMap.has(tr.dataset.rowId) || el.closest("input, textarea")) {
+				e.stopPropagation();
+				return;
+			}
+			const col = el.closest<HTMLElement>("[data-col]")?.dataset.col ?? null;
 			setMenuAnchor(null);
 			setMenuTarget(targetFor(tr.dataset.rowId, col));
 		},
@@ -415,13 +569,17 @@ function RecordTableRoot<T>({
 		(e: KeyboardEvent) => {
 			if (!((e.shiftKey && e.key === "F10") || e.key === "ContextMenu")) return;
 			const el = e.target instanceof HTMLElement ? e.target : null;
-			const tr = el?.closest<HTMLElement>("tr[data-row-id]");
+			if (!el || !scrollRef.current?.contains(el)) {
+				e.stopPropagation();
+				return;
+			}
+			const tr = el.closest<HTMLElement>("tr[data-row-id]");
 			if (!tr?.dataset.rowId || !rowIndexMap.has(tr.dataset.rowId)) {
 				e.stopPropagation();
 				return;
 			}
 			e.preventDefault();
-			const col = el?.closest<HTMLElement>("[data-col]")?.dataset.col ?? null;
+			const col = el.closest<HTMLElement>("[data-col]")?.dataset.col ?? null;
 			setMenuAnchor(el);
 			setMenuTarget(targetFor(tr.dataset.rowId, col));
 		},
@@ -468,6 +626,20 @@ function RecordTableRoot<T>({
 		? Math.min(currentControlCell.col, colCount - 1)
 		: Math.max(0, activeColIdx) + (selectable ? 1 : 0);
 
+	const ctxValue = useMemo<RecordTableContextValue<unknown>>(
+		() => ({
+			columns: allColumns as RecordColumn<unknown>[],
+			locale,
+			filters,
+			setFilters,
+			columnOrder,
+			setColumnOrder,
+			hiddenColumns,
+			setHiddenColumns,
+		}),
+		[allColumns, locale, filters, setFilters, columnOrder, setColumnOrder, hiddenColumns, setHiddenColumns],
+	);
+
 	const tableContent = (
 		<div ref={setScrollNode} className="ts-rt-scroll" onScroll={handleScroll} style={scrollStyle}>
 			<table
@@ -489,7 +661,7 @@ function RecordTableRoot<T>({
 					))}
 				</colgroup>
 				<thead>
-					<tr aria-rowindex={1}>
+					<tr ref={headerRowRef} aria-rowindex={1}>
 						{selectable && (
 							<GridCellPart
 								id={`${tableId}-header-check`}
@@ -522,39 +694,50 @@ function RecordTableRoot<T>({
 							</GridCellPart>
 						)}
 						{columns.map((col, ci) => {
-							const align = columnAlign(col);
-							const colSort = sort?.columnId === col.id ? sort.direction : null;
-							const ariaSort = colSort === "asc" ? "ascending" : colSort === "desc" ? "descending" : "none";
-							const thClass = [
-								"ts-rt-th",
-								ci === 0 && "ts-rt-pin-first",
-								align === "end" && "ts-rt-th--end",
-								align === "center" && "ts-rt-th--center",
-							]
-								.filter(Boolean)
-								.join(" ");
+							const isPinned = ci === 0;
+							const aggKind: Aggregate = aggregates[col.id] ?? col.aggregate ?? (isPinned ? "count" : "none");
 							return (
-								<GridCellPart
-									id={`${tableId}-header-${col.id}`}
-									row={0}
-									col={ci + (selectable ? 1 : 0)}
-									render={({ role: _role, ...props }) => <th {...props} scope="col" />}
+								<HeaderCell
 									key={col.id}
-									data-th={col.id}
-									aria-colindex={ci + (selectable ? 2 : 1)}
-									aria-sort={ariaSort}
-									className={thClass}
-								>
-									<button
-										type="button"
-										className="ts-rt-th__btn"
-										tabIndex={-1}
-										onClick={() => setSort(nextSortState(sort, col.id))}
-									>
-										<span className="ts-rt-trunc">{col.header}</span>
-										{colSort && <SortIcon direction={colSort} />}
-									</button>
-								</GridCellPart>
+									tableId={tableId}
+									column={col}
+									colIndex={ci}
+									selectable={selectable}
+									pinned={isPinned}
+									sort={sort}
+									aggregate={aggKind}
+									locale={locale}
+									interactive={interactiveTotals}
+									grabbed={headerDragState.moving?.key === col.id}
+									dragging={headerReorder.dragging(headerDragState, col.id)}
+									bindReorder={
+										!isPinned && interactiveTotals
+											? (el) => {
+													thCleanupsRef.current.get(col.id)?.();
+													thCleanupsRef.current.delete(col.id);
+													if (el) {
+														const cleanup = headerReorder.bind(el, {
+															key: col.id,
+															props: { id: col.id },
+														});
+														thCleanupsRef.current.set(col.id, cleanup);
+													}
+												}
+											: undefined
+									}
+									onPointerDown={
+										!isPinned && interactiveTotals
+											? (e) => {
+													headerReorder.pointerdown(e.nativeEvent, col.id);
+												}
+											: undefined
+									}
+									onDirectSort={() => setSort(nextSortState(sort, col.id))}
+									onAction={(action) => handleHeaderAction(col, action)}
+									onAggregateChange={(kind) => {
+										setAggregates((prev) => ({ ...prev, [col.id]: kind }));
+									}}
+								/>
 							);
 						})}
 					</tr>
@@ -668,7 +851,7 @@ function RecordTableRoot<T>({
 											return (
 												<GridCellPart
 													key={col.id}
-													id={`${tableId}-${ri}:${ci}`}
+													id={`${tableId}-${rowId}:${col.id}`}
 													row={ri + 1}
 													col={ci + (selectable ? 1 : 0)}
 													data-col={col.id}
@@ -681,7 +864,8 @@ function RecordTableRoot<T>({
 													onClick={(e) => {
 														if (!col.editable || isEditing) return;
 														const targetEl = e.target instanceof Element ? e.target : null;
-														if (targetEl?.closest("[data-row-open]")) return;
+														if (!targetEl || !e.currentTarget.contains(targetEl)) return;
+														if (targetEl.closest("[data-row-open]")) return;
 														setActive({ rowId, columnId: col.id });
 														startEdit(row, col);
 													}}
@@ -833,68 +1017,119 @@ function RecordTableRoot<T>({
 	);
 
 	return (
-		<GridRoot
-			rows={rows.length ? rows.length + 2 : 1}
-			cols={colCount}
-			pageSize={pageSize}
-			activeRow={gridRow}
-			activeCol={gridCol}
-			onFocusCapture={(event) => {
-				const target = event.target as HTMLElement;
-				if (target.closest('[data-slot="record-table-editor"]')) return;
-				const cell = target.closest<HTMLElement>("[data-grid-row]");
-				if (cell) handleGridMove({ row: Number(cell.dataset.gridRow), col: Number(cell.dataset.gridCol) });
-			}}
-			onMove={handleGridMove}
-			onReveal={handleGridReveal}
-			data-slot="record-table"
-			className={["ts-record-table", className].filter(Boolean).join(" ")}
-		>
-			{selectable && selectionBar && (
-				<SelectionBar
-					rowIds={selectedRowIds}
-					locale={locale}
-					onClear={() => setSelection([])}
-					renderContent={selectionBar}
-				/>
-			)}
-			{rowMenu ? (
-				<Menu
-					open={menuTarget !== null}
-					onOpenChange={(open) => {
-						if (!open) {
-							setMenuTarget(null);
-							setMenuAnchor(null);
-						} else if (
-							!menuTarget &&
-							lastPointerTargetRef.current &&
-							rowIndexMap.has(lastPointerTargetRef.current.rowId)
-						) {
-							setMenuAnchor(null);
-							setMenuTarget(
-								targetFor(lastPointerTargetRef.current.rowId, lastPointerTargetRef.current.columnId),
-							);
-						}
-					}}
-				>
-					<MenuContextTrigger
-						className="ts-rt-ctx"
-						onPointerDownCapture={onPointerDownCapture}
-						onContextMenuCapture={onContextMenuCapture}
-						onKeyDownCapture={onKeyDownCapture}
+		<RecordTableContext.Provider value={ctxValue}>
+			<GridRoot
+				rows={rows.length ? rows.length + 2 : 1}
+				cols={colCount}
+				pageSize={pageSize}
+				activeRow={gridRow}
+				activeCol={gridCol}
+				onFocusCapture={(event) => {
+					const target = event.target as HTMLElement;
+					if (!scrollRef.current?.contains(target)) return;
+					if (target.closest('[data-slot="record-table-editor"]')) return;
+					const cell = target.closest<HTMLElement>("[data-grid-row]");
+					if (cell) handleGridMove({ row: Number(cell.dataset.gridRow), col: Number(cell.dataset.gridCol) });
+				}}
+				onMove={handleGridMove}
+				onReveal={handleGridReveal}
+				data-slot="record-table"
+				className={["ts-record-table", className].filter(Boolean).join(" ")}
+			>
+				{interactiveTotals && filters.length > 0 && (
+					<FilterChipsBar
+						filters={filters}
+						columns={allColumns}
+						locale={locale}
+						onEdit={(filter, anchor) => openFilterPopover(filter.columnId, anchor, filter.id)}
+						onAdd={(anchor) => {
+							const firstCol = allColumns[0];
+							if (firstCol) openFilterPopover(firstCol.id, anchor, undefined, true);
+						}}
+						onRemove={(id) => setFilters((prev) => prev.filter((f) => f.id !== id))}
+						onClear={() => setFilters([])}
+					/>
+				)}
+				{selectable && selectionBar && (
+					<SelectionBar
+						rowIds={selectedRowIds}
+						locale={locale}
+						onClear={() => setSelection([])}
+						renderContent={selectionBar}
+					/>
+				)}
+				{rowMenu ? (
+					<Menu
+						open={menuTarget !== null}
+						onOpenChange={(open) => {
+							if (!open) {
+								setMenuTarget(null);
+								setMenuAnchor(null);
+							} else if (
+								!menuTarget &&
+								lastPointerTargetRef.current &&
+								rowIndexMap.has(lastPointerTargetRef.current.rowId)
+							) {
+								setMenuAnchor(null);
+								setMenuTarget(
+									targetFor(lastPointerTargetRef.current.rowId, lastPointerTargetRef.current.columnId),
+								);
+							}
+						}}
 					>
-						{tableContent}
-					</MenuContextTrigger>
-					<MenuContent anchor={menuAnchor ?? undefined}>{menuTarget && rowMenu(menuTarget)}</MenuContent>
-				</Menu>
-			) : (
-				tableContent
-			)}
-			{footerSlot && <div className="ts-rt-addrow">{footerSlot}</div>}
-		</GridRoot>
+						<MenuContextTrigger
+							className="ts-rt-ctx"
+							onPointerDownCapture={onPointerDownCapture}
+							onContextMenuCapture={onContextMenuCapture}
+							onKeyDownCapture={onKeyDownCapture}
+						>
+							{tableContent}
+						</MenuContextTrigger>
+						<MenuContent anchor={menuAnchor ?? undefined}>{menuTarget && rowMenu(menuTarget)}</MenuContent>
+					</Menu>
+				) : (
+					tableContent
+				)}
+				{footerSlot && <div className="ts-rt-addrow">{footerSlot}</div>}
+				{interactiveTotals && (
+					<Popover controller={filterPop}>
+						<PopoverContent<FilterPopoverPayload> align="start" sideOffset={6} className="ts-rt-filter-pop">
+							{({ payload }) => {
+								if (!payload) return null;
+								const col = allColumns.find((c) => c.id === payload.columnId) ?? allColumns[0];
+								if (!col) return null;
+								const existing = payload.filterId ? filters.find((f) => f.id === payload.filterId) : undefined;
+								return (
+									<FilterEditor
+										key={`${col.id}-${payload.filterId ?? "new"}`}
+										columns={allColumns}
+										column={col}
+										initial={existing}
+										locale={locale}
+										allowColumnSelect={payload.allowSelect}
+										onApply={(columnId, op, val) => {
+											applyFilter(columnId, op, val, payload.filterId);
+											filterPop.close();
+										}}
+									/>
+								);
+							}}
+						</PopoverContent>
+					</Popover>
+				)}
+			</GridRoot>
+		</RecordTableContext.Provider>
 	);
 }
 
-export const RecordTable = Object.assign(RecordTableRoot, {
+export type RecordTableComponent = (<T>(props: RecordTableProps<T>) => ReactElement) & {
+	Footer: ComponentType<{ children: ReactNode }>;
+	FilterBar: <T = unknown>(props: RecordTableFilterBarProps<T>) => ReactElement | null;
+	ColumnsButton: <T = unknown>(props: RecordTableColumnsButtonProps<T>) => ReactElement | null;
+};
+
+export const RecordTable: RecordTableComponent = Object.assign(RecordTableRoot, {
 	Footer,
-});
+	FilterBar: RecordTableFilterBar,
+	ColumnsButton: RecordTableColumnsButton,
+}) as RecordTableComponent;

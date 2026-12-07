@@ -1,6 +1,6 @@
 # RecordTable
 
-`RecordTable` is a dense record grid with typed display cells, inline editing, searchable pickers, cell save marks, a selection bar, pinned header, first column and totals row, sorting, row selection, keyboard navigation, row virtualization, and a row context menu.
+`RecordTable` is a dense record grid with typed display cells, inline editing, searchable pickers, cell save marks, a selection bar, column menus, typed filters with a filter bar, column hiding and reordering, pinned header, first column and totals row, sorting, row selection, keyboard navigation, row virtualization, and a row context menu.
 
 ## When to use
 
@@ -15,6 +15,10 @@
 | `aria-label` | `string` | Accessible name for the `<table role="grid">`. Defaults to `"Records"` or `"السجلات"`. |
 | `locale` | `"en" \| "ar"` | Formats numbers, currencies, dates, and totals (`en-US` or `ar-EG-u-nu-arab`). |
 | `sort` / `defaultSort` / `onSortChange` | `SortState` | Controlled or uncontrolled column sort (`{ columnId, direction } \| null`). |
+| `filters` / `defaultFilters` / `onFiltersChange` | `ColumnFilter[]` | Controlled or uncontrolled column filters (`{ id, columnId, operator, value }`). |
+| `onColumnFilter` | `(columnId: string) => boolean` | Return `true` when the host filters that column itself (for example on the server). `RecordTable` keeps the filter chip but skips client-side row filtering for that column. |
+| `columnOrder` / `defaultColumnOrder` / `onColumnOrderChange` | `string[]` | Controlled or uncontrolled column ID order. The first column always stays pinned first. |
+| `hiddenColumns` / `defaultHiddenColumns` / `onHiddenColumnsChange` | `string[]` | Controlled or uncontrolled hidden column IDs. The first column cannot be hidden. |
 | `selection` / `defaultSelection` / `onSelectionChange` | `string[]` | Controlled or uncontrolled selected row IDs. |
 | `activeCell` / `defaultActiveCell` / `onActiveCellChange` | `CellRef \| null` | Controlled or uncontrolled active cell (`{ rowId, columnId }`). |
 | `aggregates` / `defaultAggregates` / `onAggregatesChange` | `Record<string, Aggregate>` | Controlled or uncontrolled totals calculation per column. |
@@ -51,13 +55,34 @@ Native date editors initialize supported timestamps and ISO date strings as `YYY
 
 Pass `selectionBar={({ rowIds }) => ...}` to display a bar above the table whenever rows are selected. The bar renders the localized selected count, a Clear button, and the returned actions. Destructive actions such as Delete should carry `data-agent-confirm` with the number of selected rows so the agent bridge requires confirmation.
 
-## Sorting and totals
+## Sorting, column menu, and totals
 
-Activating a column header cycles through ascending, descending, and unsorted order. Sorting uses accessor values rather than formatted text, and empty values stay last in both directions. Unsorted order follows `data`.
+Activating a column header in a React table opens the column menu with Sort ascending, Sort descending, Filter, Hide column, and a Totals submenu. The first column is pinned and its Hide column action is disabled. Sorting uses accessor values rather than formatted text, and empty values stay last in both directions. Unsorted order follows `data`.
 
-Totals use `aggregates[columnId]`, then the column's `aggregate`. The default is `"count"` for the first column and `"none"` for the others. The menu offers `"none"`, `"count"`, `"empty"`, `"filled"`, and `"percentFilled"`; number and currency columns also offer `"sum"`, `"avg"`, `"min"`, and `"max"`. Empty means `null`, `undefined`, or an empty string. Numeric calculations use number values and show an em dash when none are available. Totals include all supplied rows, including rows outside the virtualized viewport.
+Totals use `aggregates[columnId]`, then the column's `aggregate`. The default is `"count"` for the first column and `"none"` for the others. Both the column menu's Totals submenu and the totals row offer `"none"`, `"count"`, `"empty"`, `"filled"`, and `"percentFilled"`; number and currency columns also offer `"sum"`, `"avg"`, `"min"`, and `"max"`. Empty means `null`, `undefined`, or an empty string. Numeric calculations use number values and show an em dash when none are available. Totals include all matching rows, including rows outside the virtualized viewport.
 
 In React tables, totals cells without a calculation stay visually blank until hovered or focused, when they show Calculate. Each control keeps an accessible name while its prompt is hidden. Configured totals remain visible.
+
+## Filters and filter bar
+
+Use `RecordTable.FilterBar` in the `Card` head (`actions`) to render the Filter button with a localized active-filter count badge and add-filter popover. When one or more filters are active, `RecordTable` renders the filter bar above the table with one chip per filter, `+ Add filter`, and `Clear`. Press a chip to edit its operator or value, press its remove button to remove it, or press `Clear` to remove all filters. Values and counts format with locale digits (`ar-EG-u-nu-arab` in Arabic).
+
+Operators depend on the column type:
+
+- **Text and URL**: `contains`, `notContains`, `is`, `isNot`, `empty`, `notEmpty`.
+- **Number and currency**: `eq` (equal), `gt` (greater than), `lt` (less than), `empty`, `notEmpty`. Numeric filter input accepts Arabic-Indic digits.
+- **Tag**: `is`, `isNot`.
+- **Person**: `is`, `isNot`, `empty`, `notEmpty`.
+- **Boolean**: `isTrue`, `isFalse`.
+- **Date**: `is`, `before`, `after`, `empty`, `notEmpty` (compared by UTC calendar day).
+
+When no rows match the active filters, the table body displays the `empty` slot while the column headers and filter bar stay visible.
+
+## Columns panel and reordering
+
+Use `RecordTable.ColumnsButton` in the `Card` head (`actions`) to open the Columns popover. It lists every column with a visibility [Switch](../Switch/Switch.md) and a drag handle. The first column stays pinned and cannot move or hide. Reorder columns in the panel by pointer drag or by pressing `Alt+ArrowUp` and `Alt+ArrowDown` on a drag handle, which announces the new position through `@ui-sdk/core` `createReorder`.
+
+Movable column headers can also be dragged to a new position by pointer directly in the table header. In RTL, drags and arrow keys mirror along the inline axis.
 
 ## Keyboard and accessibility
 
@@ -80,6 +105,8 @@ In React tables, totals cells without a calculation stay visually blank until ho
 | `Space` | Data cell | Toggle selection for the current row. |
 | `Shift+ArrowUp` / `Shift+ArrowDown` | Checkbox column | Extend row selection along the checkbox column. |
 | `Enter` | Read-only first-column cell with `onRowOpen` | Open the record. |
+| `Enter` or `Space` | Column header cell | Open the column menu. |
+| `Alt+ArrowUp` / `Alt+ArrowDown` | Columns panel drag handle | Move the column up or down and announce the new position. |
 | `Shift+F10` or `ContextMenu` | Row cell | Open `rowMenu` for the row or current selection. |
 
 When `Enter`, `Tab`, or `Shift+Tab` moves focus after editing, the table scrolls to reveal the destination cell. Movement stops at the first or last row or column; `Tab` does not wrap to another row.
@@ -89,7 +116,8 @@ When `Enter`, `Tab`, or `Shift+Tab` moves focus after editing, the table scrolls
 - Selection checkboxes use the drawn mark recipe from [Checkbox](../Checkbox/Checkbox.md).
 - Saved cell marks use the drawn mark recipe and fade out. Under reduced motion, the check fades in and out without stroke drawing.
 - The selection bar enters and exits with the standard enter and exit recipe. Under reduced motion, it fades without travel.
-- Context, picker, and totals popups use the standard popup enter and exit transitions. Reduced motion replaces movement with a fade.
+- Moved columns use the D36 reorder recipe (sliding along the moved axis); reduced motion replaces movement with a fade.
+- Context, column, picker, filter, columns, and totals popups use the standard popup enter and exit transitions. Reduced motion replaces movement with a fade.
 
 ## OpenUI
 

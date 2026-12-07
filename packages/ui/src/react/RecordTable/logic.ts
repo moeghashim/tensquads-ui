@@ -2,7 +2,17 @@
 
 import type { Locale } from "../../schemas/index.js";
 import { initialsFor } from "../internal/initials.js";
-import type { Aggregate, CellValue, ColumnAlign, ColumnType, InputKind, RecordColumn, SortState } from "./types.js";
+import type {
+	Aggregate,
+	CellValue,
+	ColumnAlign,
+	ColumnFilter,
+	ColumnType,
+	FilterOperator,
+	InputKind,
+	RecordColumn,
+	SortState,
+} from "./types.js";
 
 export { initialsFor };
 
@@ -225,6 +235,161 @@ export function aggregateShortLabels(locale: Locale): Record<Aggregate, string> 
 		min: "Min",
 		max: "Max",
 	};
+}
+
+export function aggregateOptionsFor(type: ColumnType): Aggregate[] {
+	return [
+		"none",
+		"count",
+		"empty",
+		"filled",
+		"percentFilled",
+		...(isNum(type) ? (["sum", "avg", "min", "max"] as const) : []),
+	];
+}
+
+export const valuelessOperators = new Set<FilterOperator>(["empty", "notEmpty", "isTrue", "isFalse"]);
+
+export function operatorsFor(type: ColumnType): FilterOperator[] {
+	if (type === "boolean") return ["isTrue", "isFalse"];
+	if (type === "number" || type === "currency") return ["eq", "gt", "lt", "empty", "notEmpty"];
+	if (type === "tag") return ["is", "isNot"];
+	if (type === "person") return ["is", "isNot", "empty", "notEmpty"];
+	if (type === "date") return ["is", "before", "after", "empty", "notEmpty"];
+	return ["contains", "notContains", "is", "isNot", "empty", "notEmpty"];
+}
+
+export function operatorLabels(locale: Locale): Record<FilterOperator, string> {
+	if (locale === "ar") {
+		return {
+			contains: "يحتوي على",
+			notContains: "لا يحتوي على",
+			is: "هي",
+			isNot: "ليست",
+			eq: "يساوي",
+			gt: "أكبر من",
+			lt: "أقل من",
+			before: "قبل",
+			after: "بعد",
+			empty: "فارغ",
+			notEmpty: "غير فارغ",
+			isTrue: "نعم",
+			isFalse: "لا",
+		};
+	}
+	return {
+		contains: "contains",
+		notContains: "does not contain",
+		is: "is",
+		isNot: "is not",
+		eq: "equal",
+		gt: "greater than",
+		lt: "less than",
+		before: "before",
+		after: "after",
+		empty: "is empty",
+		notEmpty: "is not empty",
+		isTrue: "is true",
+		isFalse: "is false",
+	};
+}
+
+export function parseFilterNumber(raw: string): number {
+	const cleaned = normalizeNumericInput(raw).replace(/[\s,\u066c]/g, "");
+	if (!cleaned) return Number.NaN;
+	return Number(cleaned);
+}
+
+const DAY_MS = 86_400_000;
+
+export function matchesFilter<T>(
+	row: T,
+	col: Pick<RecordColumn<T>, "type" | "accessor" | "options">,
+	filter: ColumnFilter,
+): boolean {
+	const v = col.accessor(row);
+	const blank = isEmpty(v);
+	switch (filter.operator) {
+		case "empty":
+			return blank;
+		case "notEmpty":
+			return !blank;
+		case "isTrue":
+			return v === true;
+		case "isFalse":
+			return v !== true;
+	}
+	const q = filter.value.trim();
+	if (!q) return true;
+	if (filter.operator === "eq" || filter.operator === "gt" || filter.operator === "lt") {
+		const n = parseFilterNumber(q);
+		if (Number.isNaN(n)) return true;
+		const rv = typeof v === "number" ? v : typeof v === "string" ? parseFilterNumber(v) : Number.NaN;
+		if (Number.isNaN(rv)) return false;
+		if (filter.operator === "gt") return rv > n;
+		if (filter.operator === "lt") return rv < n;
+		return rv === n;
+	}
+	if (
+		col.type === "date" &&
+		(filter.operator === "is" || filter.operator === "before" || filter.operator === "after")
+	) {
+		if (blank || (typeof v !== "string" && typeof v !== "number")) return false;
+		const tv = parseDateTimestamp(v);
+		const tq = parseDateTimestamp(q);
+		if (Number.isNaN(tv) || Number.isNaN(tq)) return false;
+		const dayV = Math.floor(tv / DAY_MS);
+		const dayQ = Math.floor(tq / DAY_MS);
+		if (filter.operator === "before") return dayV < dayQ;
+		if (filter.operator === "after") return dayV > dayQ;
+		return dayV === dayQ;
+	}
+	const s = blank ? "" : String(v).toLowerCase();
+	const ql = q.toLowerCase();
+	if (filter.operator === "is") return s === ql;
+	if (filter.operator === "isNot") return s !== ql;
+	const hit = s.includes(ql);
+	return filter.operator === "notContains" ? !hit : hit;
+}
+
+export function formatFilterValue<T>(col: RecordColumn<T>, filter: ColumnFilter, locale: Locale): string {
+	if (valuelessOperators.has(filter.operator)) return "";
+	const raw = filter.value.trim();
+	if (!raw) return "…";
+	if (col.type === "number" || col.type === "currency") {
+		const n = parseFilterNumber(raw);
+		if (!Number.isNaN(n)) {
+			if (col.format) return col.format(n);
+			if (col.type === "currency") return formatCurrency(n, locale, col.currency);
+			return formatNumber(n, locale);
+		}
+	}
+	if (col.type === "date") {
+		return formatDate(raw, locale);
+	}
+	if ((col.type === "tag" || col.type === "person") && col.options) {
+		const opt = col.options.find((o) => o.value === raw);
+		if (opt?.label) return opt.label;
+	}
+	return raw;
+}
+
+export function resolveMovableOrder<T>(allColumns: RecordColumn<T>[], order: readonly string[]): string[] {
+	const pinnedId = allColumns[0]?.id;
+	const valid = new Set(allColumns.map((c) => c.id));
+	const seen = new Set<string>();
+	const result: string[] = [];
+	for (const id of order) {
+		if (id === pinnedId || !valid.has(id) || seen.has(id)) continue;
+		seen.add(id);
+		result.push(id);
+	}
+	for (const col of allColumns) {
+		if (col.id === pinnedId || seen.has(col.id)) continue;
+		seen.add(col.id);
+		result.push(col.id);
+	}
+	return result;
 }
 
 export function computeAggregate<T>(kind: Aggregate, col: RecordColumn<T>, rows: T[], locale: Locale): string | null {

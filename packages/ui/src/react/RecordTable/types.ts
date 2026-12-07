@@ -50,6 +50,28 @@ export type SortState = {
 	direction: "asc" | "desc";
 } | null;
 
+export type FilterOperator =
+	| "contains"
+	| "notContains"
+	| "is"
+	| "isNot"
+	| "eq"
+	| "gt"
+	| "lt"
+	| "before"
+	| "after"
+	| "empty"
+	| "notEmpty"
+	| "isTrue"
+	| "isFalse";
+
+export type ColumnFilter = {
+	id: string;
+	columnId: string;
+	operator: FilterOperator;
+	value: string;
+};
+
 export type RowMenuTarget = {
 	rowId: string;
 	rowIds: string[];
@@ -58,6 +80,28 @@ export type RowMenuTarget = {
 
 export type SelectionBarTarget = {
 	rowIds: string[];
+};
+
+export type RecordTableFilterBarProps<T = unknown> = {
+	columns?: RecordColumn<T>[];
+	filters?: ColumnFilter[];
+	defaultFilters?: ColumnFilter[];
+	onFiltersChange?: (filters: ColumnFilter[]) => void;
+	locale?: Locale;
+	mode?: "button" | "bar";
+	className?: string;
+};
+
+export type RecordTableColumnsButtonProps<T = unknown> = {
+	columns?: RecordColumn<T>[];
+	columnOrder?: string[];
+	defaultColumnOrder?: string[];
+	onColumnOrderChange?: (order: string[]) => void;
+	hiddenColumns?: string[];
+	defaultHiddenColumns?: string[];
+	onHiddenColumnsChange?: (ids: string[]) => void;
+	locale?: Locale;
+	className?: string;
 };
 
 export type RecordTableProps<T> = {
@@ -71,6 +115,16 @@ export type RecordTableProps<T> = {
 	sort?: SortState;
 	defaultSort?: SortState;
 	onSortChange?: (sort: SortState) => void;
+	filters?: ColumnFilter[];
+	defaultFilters?: ColumnFilter[];
+	onFiltersChange?: (filters: ColumnFilter[]) => void;
+	onColumnFilter?: (columnId: string) => boolean;
+	columnOrder?: string[];
+	defaultColumnOrder?: string[];
+	onColumnOrderChange?: (order: string[]) => void;
+	hiddenColumns?: string[];
+	defaultHiddenColumns?: string[];
+	onHiddenColumnsChange?: (ids: string[]) => void;
 	selection?: string[];
 	defaultSelection?: string[];
 	onSelectionChange?: (ids: string[]) => void;

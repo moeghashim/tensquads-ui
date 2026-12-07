@@ -40,13 +40,15 @@ test.describe("RecordTable", () => {
 		const productsGrid = page.getByRole("grid", { name: "Products", exact: true }).first();
 		await expect(productsGrid).toBeVisible();
 
-		// Sorting cycles ascending -> descending -> none (starts desc on Price in preview).
+		// Sorting via column menu (starts desc on Price in preview).
 		const priceHeader = productsGrid.getByRole("columnheader", { name: "Price" });
 		await expect(priceHeader).toHaveAttribute("aria-sort", "descending");
 		await priceHeader.getByRole("button", { name: "Price" }).click();
-		await expect(priceHeader).toHaveAttribute("aria-sort", "none");
-		await priceHeader.getByRole("button", { name: "Price" }).click();
+		await page.getByRole("menuitem", { name: "Sort ascending" }).click();
 		await expect(priceHeader).toHaveAttribute("aria-sort", "ascending");
+		await priceHeader.getByRole("button", { name: "Price" }).click();
+		await page.getByRole("menuitem", { name: "Sort descending" }).click();
+		await expect(priceHeader).toHaveAttribute("aria-sort", "descending");
 
 		// Keyboard navigation with one Tab stop.
 		const cell00 = productsGrid.locator('[data-cell="0:0"]');
@@ -245,5 +247,110 @@ test.describe("RecordTable", () => {
 
 		await expect(stockCell).toBeFocused();
 		await expect(stockCell).toBeInViewport({ ratio: 1 });
+	});
+
+	test("column menu, typed filters, Clear, empty slot, hiding, and keyboard column reorder", async ({ page }) => {
+		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		const card = page.getByTestId("record-table-products-card");
+		const grid = card.getByRole("grid", { name: "Products", exact: true });
+		await expect(grid).toBeVisible();
+
+		// 1. Column menu: first column cannot be hidden; Stock Totals submenu updates totals row.
+		await grid.getByRole("columnheader", { name: "Product" }).getByRole("button", { name: "Product" }).click();
+		await expect(page.getByRole("menuitem", { name: "Hide column" })).toHaveAttribute("aria-disabled", "true");
+		await page.keyboard.press("Escape");
+
+		await grid.getByRole("columnheader", { name: "Stock" }).getByRole("button", { name: "Stock" }).click();
+		await page.getByRole("menuitem", { name: "Totals" }).hover();
+		const maxOption = page.getByRole("menuitemradio", { name: "Max" });
+		await expect(maxOption).toBeVisible();
+		await maxOption.click();
+		await expect(grid.locator("tfoot")).toContainText("Max 64");
+
+		// 2. Filters: add text filter from Filter button in Card head.
+		const filterBtn = card.getByRole("button", { name: /^Filter/ });
+		await filterBtn.click();
+		await page.getByLabel("Value for Product").fill("Oud");
+		await page.getByRole("button", { name: "Apply filter" }).click();
+		await expect(filterBtn.locator('[data-slot="record-table-filter-count"]')).toHaveText("1");
+		await expect(grid.locator("tbody tr[data-row-id]")).toHaveCount(1);
+
+		// Clear removes all filters and restores all 10 rows.
+		await card.getByRole("button", { name: "Clear" }).click();
+		await expect(grid.locator("tbody tr[data-row-id]")).toHaveCount(10);
+		await expect(filterBtn.locator('[data-slot="record-table-filter-count"]')).toHaveCount(0);
+
+		// Tag filter via Status column menu.
+		await grid.getByRole("columnheader", { name: "Status" }).getByRole("button", { name: "Status" }).click();
+		await page.getByRole("menuitem", { name: "Filter" }).click();
+		await page.getByRole("combobox", { name: "Value for Status" }).click();
+		await page.getByRole("option", { name: "Live" }).click();
+		await page.getByRole("button", { name: "Apply filter" }).click();
+		await expect(card.locator('[data-slot="record-table-filter-chip"]')).toHaveCount(1);
+
+		// Number filter via Stock column menu (less than 10).
+		await grid.getByRole("columnheader", { name: "Stock" }).getByRole("button", { name: "Stock" }).click();
+		await page.getByRole("menuitem", { name: "Filter" }).click();
+		await page.getByRole("combobox", { name: "Operator for Stock" }).click();
+		await page.getByRole("option", { name: "less than" }).click();
+		await page.getByLabel("Value for Stock").fill("10");
+		await page.getByRole("button", { name: "Apply filter" }).click();
+		await expect(filterBtn.locator('[data-slot="record-table-filter-count"]')).toHaveText("2");
+		await expect(grid.locator("tbody tr[data-row-id]")).toHaveCount(2);
+
+		// Clear and test boolean filter (Featured is true) + date filter (Updated after 2026-12-05).
+		await card.getByRole("button", { name: "Clear" }).click();
+		await grid.getByRole("columnheader", { name: "Featured" }).getByRole("button", { name: "Featured" }).click();
+		await page.getByRole("menuitem", { name: "Filter" }).click();
+		await page.getByRole("button", { name: "Apply filter" }).click();
+		await expect(grid.locator("tbody tr[data-row-id]")).toHaveCount(6);
+
+		await grid.getByRole("columnheader", { name: "Updated" }).getByRole("button", { name: "Updated" }).click();
+		await page.getByRole("menuitem", { name: "Filter" }).click();
+		await page.getByRole("combobox", { name: "Operator for Updated" }).click();
+		await page.getByRole("option", { name: "after" }).click();
+		await page.getByLabel("Value for Updated").fill("2026-12-05");
+		await page.getByRole("button", { name: "Apply filter" }).click();
+		await expect(grid.locator("tbody tr[data-row-id]")).toHaveCount(1);
+
+		// 3. Empty slot: impossible currency filter shows EmptyState while header and filter bar stay.
+		await grid.getByRole("columnheader", { name: "Price" }).getByRole("button", { name: "Price" }).click();
+		await page.getByRole("menuitem", { name: "Filter" }).click();
+		await page.getByRole("combobox", { name: "Operator for Price" }).click();
+		await page.getByRole("option", { name: "greater than" }).click();
+		await page.getByLabel("Value for Price").fill("9999");
+		await page.getByRole("button", { name: "Apply filter" }).click();
+		await expect(card.getByText("No products match these filters")).toBeVisible();
+		await expect(grid.getByRole("columnheader", { name: "Product" })).toBeVisible();
+		await expect(card.locator('[data-slot="record-table-filter-bar"]')).toBeVisible();
+		await card.getByRole("button", { name: "Clear filters" }).click();
+		await expect(grid.locator("tbody tr[data-row-id]")).toHaveCount(10);
+
+		// 4. Columns panel: hide Category via Switch, reorder Status with Alt+ArrowUp/Down.
+		const columnsBtn = card.getByRole("button", { name: "Columns" });
+		await columnsBtn.click();
+		const panel = page.getByRole("dialog", { name: "Columns" });
+		await expect(panel).toBeVisible();
+		await expect(panel.getByRole("switch", { name: "Product" })).toBeDisabled();
+
+		await panel.getByRole("switch", { name: "Category" }).click();
+		await expect(grid.getByRole("columnheader", { name: "Category" })).toHaveCount(0);
+		await panel.getByRole("switch", { name: "Category" }).click();
+		await expect(grid.getByRole("columnheader", { name: "Category" })).toBeVisible();
+
+		const statusHandle = panel.getByRole("button", { name: "Reorder column Status" });
+		await statusHandle.focus();
+		await page.keyboard.press("Alt+ArrowUp");
+		const headersAfterUp = await grid
+			.locator("thead th[data-th]")
+			.evaluateAll((els) => els.map((e) => e.getAttribute("data-th")));
+		expect(headersAfterUp.slice(0, 4)).toEqual(["product", "price", "status", "stock"]);
+
+		await page.keyboard.press("Alt+ArrowDown");
+		const headersAfterDown = await grid
+			.locator("thead th[data-th]")
+			.evaluateAll((els) => els.map((e) => e.getAttribute("data-th")));
+		expect(headersAfterDown.slice(0, 4)).toEqual(["product", "price", "stock", "status"]);
+		await page.keyboard.press("Escape");
 	});
 });
