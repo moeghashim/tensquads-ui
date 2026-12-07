@@ -43,6 +43,7 @@ Set `type: "agent"` on a column with `squadmate` (a squadmate slug), `agentState
 
 - **Header**: renders the squadmate's small SVG avatar, the column name (with full text in `title` when narrowed), coverage (`"28 of 40"`, formatted with locale digits, counting non-empty accessor values among all matching rows, including those outside the virtualized viewport), and `Run`, or `Pause` while `running`. Agent columns default to a wider width (`310px`) so the full header name shows on desktop without clipping the coverage or button.
 - **Cell states**: `done` shows the truncated text with its full text in `title`; `running` shows a [Skeleton](../Skeleton/Skeleton.md) line and `"Running"` in the running colour; `queued` shows the clock icon and `"Queued"`; `failed` shows `"Failed"` in the danger colour and a `Retry` button. Pending and failed states have word labels; completed cells show their result text. State transitions are announced politely through a single `aria-live="polite"` status region per table.
+- **Text direction**: completed text uses `dir="auto"` and aligns to its own start edge. Arabic results read right to left in an English grid, and English results read left to right in an Arabic grid. Controls and state labels follow the page direction.
 - **Keyboard**: `Run`/`Pause` and `Retry` are grid controls within the single grid Tab stop; pressing `Enter` or `Space` on the agent header activates `Run`/`Pause`, and pressing `Enter` or `Space` on a failed agent cell activates `Retry`. Inline editing does not apply to agent cells.
 
 The first column displays an initials tile alongside the title chip when its formatted value is nonempty and no custom `cell` renderer is provided. Title tiles and person avatars follow the [DataTable initials rule](../DataTable/DataTable.md). An optional second detail line is configured with `detail` (`(row: T) => string`) and `detailMono` (`boolean`, for monospaced values such as SKUs at `text-xs` in the secondary colour) while keeping the 36 px row height.
@@ -80,11 +81,11 @@ At narrow widths, chips wrap within the filter bar. Long values truncate first, 
 
 In the Card head, pass `columns`, `locale`, and the same controlled `filters` and `onFiltersChange` to both `RecordTable.FilterBar` and `RecordTable`. The button has its own state when rendered outside the table; `defaultFilters` alone does not connect them. Inside `RecordTable.Footer`, the button inherits the table's columns, locale, and filter state when those props are omitted.
 
-Rows must match every active client-side filter. Filtering runs before sorting and totals. Text and URL comparisons ignore case and trim the filter value. Filters remain active when their column is hidden.
+Rows must match every active client-side filter. Filtering runs before sorting and totals. Text, URL, and agent comparisons ignore case and trim the filter value. Filters remain active when their column is hidden.
 
 Operators depend on the column type:
 
-- **Text and URL**: `contains`, `notContains`, `is`, `isNot`, `empty`, `notEmpty`.
+- **Text, URL, and agent**: `contains`, `notContains`, `is`, `isNot`, `empty`, `notEmpty`.
 - **Number and currency**: `eq` (equal), `gt` (greater than), `lt` (less than), `empty`, `notEmpty`. Numeric filter input accepts Arabic-Indic digits.
 - **Tag**: `is`, `isNot` (exact option values, including case and whitespace).
 - **Person**: `is`, `isNot` (exact option values, including case and whitespace), `empty`, `notEmpty`.
