@@ -1,0 +1,10 @@
+{
+  "markerAbsentWhileChunkHeld": true,
+  "animationReadsWhileHeld": [],
+  "animationReadsAfterRelease": [
+    {
+      "hydrated": "true"
+    }
+  ],
+  "firstKeyboardInteractionWorked": true
+}
