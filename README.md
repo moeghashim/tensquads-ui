@@ -134,7 +134,7 @@ All pages use the shared site header with navigation, Search, language and Light
 
 The site header and footer span the viewport, with 24 px inline gutters at 1024 px and above and 16 px below. The header stays 64 px tall at every width. Below 1024 px, open Menu in the header for site navigation, plus area navigation on docs pages. Escape closes the drawer and returns focus to Menu.
 
-Browse `/templates` for copyable page examples. All templates shows a featured Team board and six layout miniatures in a grid that fills the available main column. The index has no right rail; its sidebar groups filter the cards. Selecting Workspace, Data or Conversation sets the `group` URL parameter; All templates clears it. See the [template index](llms.txt#templates) for the available layouts.
+Browse `/templates` for copyable page examples. All templates shows a featured Team board and a grid of layout miniatures that fills the available main column. The index has no right rail; its sidebar groups filter the cards. Selecting Workspace, Data or Conversation sets the `group` URL parameter; All templates clears it. See the [template index](llms.txt#templates) for the available layouts.
 
 Each `/templates/<name>` page has grouped template navigation and Preview, Code and Components used tabs. At 1280 px and above, a right rail holds On this page and Ask your agent. Below 1280 px, On this page becomes a disclosure under the title. Text blocks stay narrow while the stage, code and tables span the main column.
 

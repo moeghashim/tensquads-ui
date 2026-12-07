@@ -21,7 +21,8 @@ import {
 	MenuSubTrigger,
 	MenuTrigger,
 } from "../Menu/Menu.js";
-import { aggregateLabels, aggregateOptionsFor, columnAlign } from "./logic.js";
+import { Squadmate } from "../Squadmate/Squadmate.js";
+import { aggregateLabels, aggregateOptionsFor, columnAlign, formatNumber } from "./logic.js";
 import { GridCellPart } from "./parts.js";
 import type { Aggregate, RecordColumn, SortState } from "./types.js";
 
@@ -63,6 +64,7 @@ export function HeaderCell<T>({
 	onDirectSort,
 	onAction,
 	onAggregateChange,
+	agentCoverage,
 }: {
 	tableId: string;
 	column: RecordColumn<T>;
@@ -80,6 +82,7 @@ export function HeaderCell<T>({
 	onDirectSort: () => void;
 	onAction: (action: HeaderAction) => void;
 	onAggregateChange: (kind: Aggregate) => void;
+	agentCoverage?: { filled: number; total: number };
 }): ReactElement {
 	const align = columnAlign(column);
 	const colSort = sort?.columnId === column.id ? sort.direction : null;
@@ -118,10 +121,68 @@ export function HeaderCell<T>({
 			)}
 			data-th={column.id}
 			aria-colindex={colIndex + (selectable ? 2 : 1)}
-			aria-sort={ariaSort}
+			aria-sort={column.type === "agent" ? undefined : ariaSort}
 			className={thClass}
 		>
-			{!interactive ? (
+			{column.type === "agent" ? (
+				<div
+					className="ts-rt-th__agent"
+					data-slot="record-table-agent-header"
+					onPointerDown={(e) => {
+						if (!pinned && interactive && !(e.target instanceof Element && e.target.closest("button"))) {
+							onPointerDown?.(e);
+						}
+					}}
+				>
+					<span className="ts-rt-th__agent-id">
+						{column.squadmate && (
+							<span className="ts-rt-th__agent-mate" aria-hidden="true">
+								<Squadmate
+									agent={column.squadmate}
+									state={column.running ? "running" : "idle"}
+									size={20}
+									locale={locale}
+								/>
+							</span>
+						)}
+						<span className="ts-rt-th__agent-name" title={column.header}>
+							{column.header}
+						</span>
+					</span>
+					<span className="ts-rt-th__agent-meta">
+						{agentCoverage && (
+							<span className="ts-rt-th__coverage" data-slot="record-table-agent-coverage">
+								{ar
+									? `${formatNumber(agentCoverage.filled, locale)} من ${formatNumber(agentCoverage.total, locale)}`
+									: `${formatNumber(agentCoverage.filled, locale)} of ${formatNumber(agentCoverage.total, locale)}`}
+							</span>
+						)}
+						<button
+							type="button"
+							tabIndex={-1}
+							className="ts-rt-th__run"
+							data-running={column.running ? "" : undefined}
+							aria-label={
+								column.running
+									? ar
+										? `إيقاف ${column.header}`
+										: `Pause ${column.header}`
+									: ar
+										? `تشغيل ${column.header}`
+										: `Run ${column.header}`
+							}
+							onClick={(e) => {
+								e.stopPropagation();
+								if (column.running) column.onPause?.();
+								else column.onRun?.();
+							}}
+						>
+							<HeaderIcon name={column.running ? "end" : "play"} size={11} />
+							<span>{column.running ? (ar ? "إيقاف" : "Pause") : ar ? "تشغيل" : "Run"}</span>
+						</button>
+					</span>
+				</div>
+			) : !interactive ? (
 				<button type="button" className="ts-rt-th__btn" tabIndex={-1} onClick={onDirectSort}>
 					<span className="ts-rt-trunc">{column.header}</span>
 					{colSort && (

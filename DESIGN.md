@@ -169,6 +169,11 @@ Template: [List and table](https://tensquads-ui-preview.mohanadgh.workers.dev/te
 
 DataTable rules (`design/agent-ui/components/DataTable/README.md`): newest first; at most six columns; numbers right-aligned in tabular numerals; status as a `Badge` with a word; no zebra stripes; no vertical rules.
 
+**Choosing between `DataTable` and `RecordTable`:**
+
+- Use `DataTable` for read-only lists and reports (up to six columns, single-row selection, no inline editing).
+- Use `RecordTable` for editable records, typed columns (`text`, `number`, `currency`, `url`, `person`, `tag`, `date`, `boolean`), multi-row selection, column filters, totals, and squadmate-driven `agent` columns. Template: [Products](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/products).
+
 ### 4.3 Detail
 
 Reference: [AgentDetail.dc.html](/design/screens/AgentDetail.dc.html), [AgentImages.dc.html](/design/screens/AgentImages.dc.html). Live: [/dashboards/admin?view=images](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/admin?view=images) (list with a selected item).

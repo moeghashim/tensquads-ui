@@ -577,6 +577,7 @@ export { createRadioGroupController, Radio, RadioGroup, RadioIndicator } from ".
 export type { RatingItemProps, RatingProps } from "./Rating/Rating.js";
 export { createRatingController, Rating, RatingItem } from "./Rating/Rating.js";
 export type {
+	AgentCellState,
 	Aggregate,
 	CellRef,
 	CellSaveStatus,

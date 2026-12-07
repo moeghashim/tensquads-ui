@@ -183,6 +183,50 @@ export function TemplateMiniature({ id, locale }: { id: TemplateName; locale: Lo
 				</div>
 			);
 
+		case "products":
+			return (
+				<div className="mini-products" aria-hidden="true">
+					<div className="mini-list__head">
+						<span className="mini-line is-head" />
+						<div className="mini-list__tools">
+							<span className="mini-input" />
+							<span className="mini-pill" />
+							<span className="mini-btn is-solid" />
+						</div>
+					</div>
+					<div className="mini-sheet">
+						<div className="mini-sheet__row is-th">
+							<span />
+							<span />
+							<span className="mini-sheet__agent-head">
+								<Squadmate agent="alexandria" state="idle" size={12} locale={locale} />
+								<i className="mini-pill" />
+							</span>
+						</div>
+						<div className="mini-sheet__row">
+							<span className="is-strong" />
+							<span className="is-num is-active" />
+							<span className="mini-line is-sub" />
+						</div>
+						<div className="mini-sheet__row">
+							<span className="is-strong" />
+							<span className="is-num" />
+							<i className="mini-b is-info" />
+						</div>
+						<div className="mini-sheet__row">
+							<span className="is-strong" />
+							<span className="is-num" />
+							<span className="mini-line is-sub" />
+						</div>
+						<div className="mini-sheet__row is-foot">
+							<span />
+							<span className="is-num" />
+							<span />
+						</div>
+					</div>
+				</div>
+			);
+
 		case "settings":
 			return (
 				<div className="mini-set" aria-hidden="true">

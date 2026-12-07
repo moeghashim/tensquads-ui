@@ -790,6 +790,182 @@ export const templates = {
 			},
 		},
 	},
+	products: {
+		file: "Products.tsx",
+		group: "data",
+		highlightComponents: ["RecordTable", "Squadmate", "Card"],
+		components: [
+			{
+				name: "Sidebar",
+				role: {
+					en: "Workspace navigation and squad list via AppShell.",
+					ar: "تنقّل مساحة العمل وقائمة الفريق عبر AppShell.",
+				},
+			},
+			{
+				name: "PageHeader",
+				role: {
+					en: "Products heading, subtitle and Demo data badge.",
+					ar: "عنوان المنتجات والوصف وشارة البيانات التجريبية.",
+				},
+			},
+			{
+				name: "Card",
+				role: {
+					en: "Flush catalog card with search, Filter, Columns and Add product in its header.",
+					ar: "بطاقة الكتالوج بحواف ممتدة تضم البحث والتصفية والأعمدة وإضافة منتج في ترويستها.",
+				},
+			},
+			{
+				name: "Input",
+				role: {
+					en: "Search box to filter products by name, SKU or description.",
+					ar: "حقل بحث لتصفية المنتجات حسب الاسم أو الرمز أو الوصف.",
+				},
+			},
+			{
+				name: "RecordTable",
+				role: {
+					en: "Editable 8-column grid with inline editing, filters, column controls, selection bar, totals and an agent column.",
+					ar: "جدول قابل للتعديل من ٨ أعمدة مع التعديل المضمن والتصفية والأعمدة وشريط التحديد والإجماليات وعمود الوكيل.",
+				},
+			},
+			{
+				name: "Squadmate",
+				role: {
+					en: "Alexandria avatar in the agent column header and selection bar action.",
+					ar: "شخصية الإسكندرية في ترويسة عمود الوكيل وزر شريط التحديد.",
+				},
+			},
+			{
+				name: "Button",
+				role: {
+					en: "Add product, selection bar bulk actions and empty-state recovery.",
+					ar: "زر إضافة منتج وإجراءات شريط التحديد واستعادة الحالة الفارغة.",
+				},
+			},
+			{
+				name: "Badge",
+				role: {
+					en: "Demo data indicator and product status or category tags.",
+					ar: "مؤشر البيانات التجريبية وشارات الحالة والفئة.",
+				},
+			},
+			{
+				name: "EmptyState",
+				role: {
+					en: "Clear filters state when search or filters return zero products.",
+					ar: "حالة فارغة مع مسح التصفيات عند عدم تطابق أي منتج.",
+				},
+			},
+		],
+		en: {
+			title: "Products",
+			description: "Edit prices, stock and squadmate-written descriptions in one virtualized record grid.",
+			docs: {
+				whenToUse: [
+					"Managing a catalog where store owners edit prices, stock, tags and booleans directly in the grid.",
+					"Reviewing and running a squadmate agent column with coverage, cell states and Retry controls.",
+				],
+				whenNotToUse: [
+					{
+						text: "For a simple read-only list without inline editing or multi-row selection, use List and table instead.",
+						alternative: "List and table",
+					},
+					{
+						text: "For inspecting one record in a sticky side panel beside the list, use List and detail instead.",
+						alternative: "List and detail",
+					},
+				],
+				layoutRows: [
+					[
+						"Desktop (>= 960 px)",
+						"Card header keeps search, Filter, Columns and Add product inline; pinned Product column and totals row stay fixed while scrolling.",
+					],
+					[
+						"Phone (< 960 px)",
+						"Search spans its own row above Filter, Columns and Add product; the grid scrolls horizontally inside the card with zero page overflow.",
+					],
+					[
+						"Right to left (ar)",
+						"Pinned columns, arrow keys, currency formatting (SAR with Arabic-Indic digits) and agent states mirror automatically.",
+					],
+				],
+				motionRows: [
+					[
+						"Drawn marks",
+						"--ts-duration-enter (240ms)",
+						"Saved cell check marks draw in and fade out after an inline commit.",
+					],
+					[
+						"Enter and exit",
+						"--ts-duration-enter (240ms)",
+						"Selection bar, column menu, filter popover and columns panel enter and exit smoothly.",
+					],
+					[
+						"Reorder",
+						"--ts-duration-enter (240ms)",
+						"Reordered columns glide to their new position along the inline axis.",
+					],
+				],
+				motionNote:
+					"Under prefers-reduced-motion: reduce, the scripted agent run resolves directly to its end states without skeleton shimmer.",
+			},
+		},
+		ar: {
+			title: "المنتجات",
+			description: "عدّل الأسعار والمخزون وأوصاف الوكيل في جدول سجلات واحد قابل للتعديل.",
+			docs: {
+				whenToUse: [
+					"لإدارة كتالوج يحتاج فيه المالك لتعديل الأسعار والمخزون والحالات مباشرة داخل الجدول.",
+					"لمراجعة وتشغيل عمود وكيل مع نسبة التغطية وحالات الخلايا وإعادة المحاولة.",
+				],
+				whenNotToUse: [
+					{
+						text: "لقائمة قراءة فقط دون تعديل مضمّن أو تحديد متعدد، استخدم القائمة والجدول بدلًا منه.",
+						alternative: "القائمة والجدول",
+					},
+					{
+						text: "لمعاينة سجل واحد في لوحة تفاصيل جانبية، استخدم القائمة والتفاصيل بدلًا منه.",
+						alternative: "القائمة والتفاصيل",
+					},
+				],
+				layoutRows: [
+					[
+						"سطح المكتب (>= ٩٦٠ بكسل)",
+						"تبقى أدوات البحث والتصفية والأعمدة وإضافة منتج في سطر واحد مع تثبيت عمود المنتج وصف الإجماليات.",
+					],
+					[
+						"الهاتف (< ٩٦٠ بكسل)",
+						"يمتد حقل البحث على سطر مستقل ويتحرّك الجدول أفقيًا داخل البطاقة دون تمرير أفقي للصفحة.",
+					],
+					[
+						"من اليمين إلى اليسار (ar)",
+						"تنعكس الأعمدة المثبّتة وأسهم لوحة المفاتيح وتنسيق الريال السعودي بالأرقام العربية تلقائيًا.",
+					],
+				],
+				motionRows: [
+					[
+						"العلامات المرسومة",
+						"--ts-duration-enter (٢٤٠ مللي ثانية)",
+						"تُرسم علامة الحفظ بعد تعديل الخلية ثم تتلاشى.",
+					],
+					[
+						"الدخول والخروج",
+						"--ts-duration-enter (٢٤٠ مللي ثانية)",
+						"يدخل شريط التحديد والقوائم المنبثقة بسلاسة ويخرج بتلاشي.",
+					],
+					[
+						"إعادة الترتيب",
+						"--ts-duration-enter (٢٤٠ مللي ثانية)",
+						"تنزلق الأعمدة المعاد ترتيبها إلى موضعها الجديد.",
+					],
+				],
+				motionNote:
+					"عند تفعيل prefers-reduced-motion: reduce يعرض تشغيل الوكيل التجريبي النتائج النهائية مباشرة دون وميض.",
+			},
+		},
+	},
 	settings: {
 		file: "Settings.tsx",
 		group: "workspace",
