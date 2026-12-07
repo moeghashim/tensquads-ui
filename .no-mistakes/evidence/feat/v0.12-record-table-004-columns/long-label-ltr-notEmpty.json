@@ -1,0 +1,19 @@
+{
+  "viewport": 390,
+  "dir": "ltr",
+  "operator": "notEmpty",
+  "editBox": {
+    "x": 39,
+    "y": 26,
+    "width": 296,
+    "height": 12
+  },
+  "removeBox": {
+    "x": 337,
+    "y": 22,
+    "width": 20,
+    "height": 20
+  },
+  "visibleAtCenter": true,
+  "overflow": 0
+}

@@ -1,0 +1,7 @@
+{
+  "command": "MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" PREVIEW_PORT=5191 mise exec -- pnpm exec playwright test e2e/chip-live-evidence.spec.ts --workers=1 --reporter=line",
+  "exitCode": 0,
+  "result": "2 passed (9.1s)",
+  "oracle": "User intent: chips remain inside the filter bar and remove buttons remain visible. Checked zero horizontal overflow, label bounds inside edit button, nonoverlapping removal bounds, full viewport visibility and center hit target; actual preview removal eliminates the chip.",
+  "surface": "Production-built localhost preview for long-value interaction; real FilterChipsBar server-rendered into Chromium with production token and chip styles for adversarial long labels, LTR/RTL, valued and valueless operators."
+}

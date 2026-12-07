@@ -1,0 +1,176 @@
+[
+  {
+    "dir": "ltr",
+    "operator": "notContains",
+    "viewport": 390,
+    "layout": {
+      "bar": {
+        "left": 9,
+        "right": 381,
+        "width": 372
+      },
+      "chip": {
+        "left": 29,
+        "right": 361,
+        "width": 332
+      },
+      "edit": {
+        "left": 40,
+        "right": 334,
+        "width": 294
+      },
+      "labels": [
+        {
+          "left": 40,
+          "right": 154.375,
+          "width": 114.375
+        },
+        {
+          "left": 158.375,
+          "right": 191.71875,
+          "width": 33.34375
+        },
+        {
+          "left": 195.71875,
+          "right": 334,
+          "width": 138.28125
+        }
+      ],
+      "remove": {
+        "left": 336,
+        "right": 356,
+        "width": 20
+      },
+      "overflow": 0
+    },
+    "remove": "clicked; chip removed; synthetic row visible"
+  },
+  {
+    "dir": "ltr",
+    "operator": "notEmpty",
+    "viewport": 390,
+    "layout": {
+      "bar": {
+        "left": 9,
+        "right": 381,
+        "width": 372
+      },
+      "chip": {
+        "left": 29,
+        "right": 361,
+        "width": 332
+      },
+      "edit": {
+        "left": 40,
+        "right": 334,
+        "width": 294
+      },
+      "labels": [
+        {
+          "left": 40,
+          "right": 277.703125,
+          "width": 237.703125
+        },
+        {
+          "left": 281.703125,
+          "right": 334,
+          "width": 52.296875
+        }
+      ],
+      "remove": {
+        "left": 336,
+        "right": 356,
+        "width": 20
+      },
+      "overflow": 0
+    },
+    "remove": "clicked; chip removed; synthetic row visible"
+  },
+  {
+    "dir": "rtl",
+    "operator": "notContains",
+    "viewport": 390,
+    "layout": {
+      "bar": {
+        "left": 9,
+        "right": 381,
+        "width": 372
+      },
+      "chip": {
+        "left": 29,
+        "right": 361,
+        "width": 332
+      },
+      "edit": {
+        "left": 56,
+        "right": 350,
+        "width": 294
+      },
+      "labels": [
+        {
+          "left": 235.625,
+          "right": 350,
+          "width": 114.375
+        },
+        {
+          "left": 198.28125,
+          "right": 231.625,
+          "width": 33.34375
+        },
+        {
+          "left": 56,
+          "right": 194.28125,
+          "width": 138.28125
+        }
+      ],
+      "remove": {
+        "left": 34,
+        "right": 54,
+        "width": 20
+      },
+      "overflow": 0
+    },
+    "remove": "clicked; chip removed; synthetic row visible"
+  },
+  {
+    "dir": "rtl",
+    "operator": "notEmpty",
+    "viewport": 390,
+    "layout": {
+      "bar": {
+        "left": 9,
+        "right": 381,
+        "width": 372
+      },
+      "chip": {
+        "left": 29,
+        "right": 361,
+        "width": 332
+      },
+      "edit": {
+        "left": 56,
+        "right": 350,
+        "width": 294
+      },
+      "labels": [
+        {
+          "left": 112.296875,
+          "right": 350,
+          "width": 237.703125
+        },
+        {
+          "left": 56,
+          "right": 108.296875,
+          "width": 52.296875
+        }
+      ],
+      "remove": {
+        "left": 34,
+        "right": 54,
+        "width": 20
+      },
+      "overflow": 0
+    },
+    "remove": "clicked; chip removed; synthetic row visible"
+  }
+]
