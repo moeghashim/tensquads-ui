@@ -27,7 +27,7 @@
 | `selectionBar` | `(target: SelectionBarTarget) => ReactNode` | Actions rendered in the selection bar while one or more rows are selected (`target.rowIds`). |
 | `onRowOpen` | `(rowId: string) => void` | Called when the first column title chip is pressed or Enter is pressed on a read-only first-column cell. |
 | `rowMenu` | `(target: RowMenuTarget) => ReactNode` | Returns `MenuItem` elements for right-click, long press, or `Shift+F10`. |
-| `empty` | `ReactNode` | Rendered when `data` is empty (typically [EmptyState](../EmptyState/EmptyState.md)). |
+| `empty` | `ReactNode` | Rendered when no rows remain after filtering (typically [EmptyState](../EmptyState/EmptyState.md)). |
 | `selectable` | `boolean` | Shows the checkbox column and enables Space, Shift+click, Shift+arrows, and drag selection. Defaults to `true`. |
 | `maxHeight` | `number \| string` | Constrains the scroll container height for vertical scrolling and virtualization. |
 | `children` | `ReactNode` | Accepts `RecordTable.Footer` for an action row below the totals row. |
@@ -67,6 +67,10 @@ In React tables, totals cells without a calculation stay visually blank until ho
 
 `RecordTable.FilterBar` provides the Filter button only. Use it in the `Card` head (`actions`) to render the Filter button with a localized active-filter count badge and add-filter popover. When one or more filters are active, `RecordTable` renders the filter bar above the table with one chip per filter, `+ Add filter`, and `Clear`. Press a chip to edit its operator or value, press its remove button to remove it, or press `Clear` to remove all filters. Values and counts format with locale digits (`ar-EG-u-nu-arab` in Arabic).
 
+In the Card head, pass `columns`, `locale`, and the same controlled `filters` and `onFiltersChange` to both `RecordTable.FilterBar` and `RecordTable`. The button has its own state when rendered outside the table; `defaultFilters` alone does not connect them. Inside `RecordTable.Footer`, the button inherits the table's columns, locale, and filter state when those props are omitted.
+
+Rows must match every active client-side filter. Filtering runs before sorting and totals. Text and URL comparisons ignore case and trim the filter value. Filters remain active when their column is hidden.
+
 Operators depend on the column type:
 
 - **Text and URL**: `contains`, `notContains`, `is`, `isNot`, `empty`, `notEmpty`.
@@ -81,6 +85,8 @@ When no rows match the active filters, the table body displays the `empty` slot 
 ## Columns panel and reordering
 
 Use `RecordTable.ColumnsButton` in the `Card` head (`actions`) to open the Columns popover. It lists every column with a visibility [Switch](../Switch/Switch.md) and a drag handle. The first column stays pinned and cannot move or hide. Reorder columns in the panel by pointer drag or by pressing `Alt+ArrowUp` and `Alt+ArrowDown` on a drag handle, which announces the new position through `@ui-sdk/core` `createReorder`.
+
+In the Card head, pass `columns`, `locale`, and the same controlled `columnOrder` / `onColumnOrderChange` and `hiddenColumns` / `onHiddenColumnsChange` to both `RecordTable.ColumnsButton` and `RecordTable`. The panel's `defaultColumnOrder` and `defaultHiddenColumns` initialize only its own state outside the table. Inside `RecordTable.Footer`, omitted props inherit the corresponding table state. Controlled order changes persist only when the host updates `columnOrder`.
 
 Movable column headers can also be dragged to a new position by pointer directly in the table header. In RTL, drags and arrow keys mirror along the inline axis.
 
