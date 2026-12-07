@@ -51,8 +51,8 @@ export const recordTableGrid = definePrimitive({
 			attrs: (state, { props, api }) => ({
 				role: "gridcell",
 				tabindex: api.grid.tabIndex(state, props),
-				"data-grid-row": props.row,
-				"data-grid-col": props.col,
+				"data-grid-row": String(props.row),
+				"data-grid-col": String(props.col),
 				"data-active": api.grid.isActive(state, props) ? "" : undefined,
 			}),
 			on: {
