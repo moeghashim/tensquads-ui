@@ -12,7 +12,7 @@ import {
 	MenuRadioItem,
 	MenuTrigger,
 } from "../Menu/Menu.js";
-import { aggregateLabels, aggregateShortLabels, columnAlign, computeAggregate, isNum } from "./logic.js";
+import { aggregateLabels, aggregateOptionsFor, aggregateShortLabels, columnAlign, computeAggregate } from "./logic.js";
 import { GridCellPart } from "./parts.js";
 import type { Aggregate, RecordColumn } from "./types.js";
 
@@ -70,14 +70,7 @@ function AggregateCell<T>({
 
 	const val = computeAggregate(kind, col, rows, locale);
 	const align = columnAlign(col);
-	const opts: Aggregate[] = [
-		"none",
-		"count",
-		"empty",
-		"filled",
-		"percentFilled",
-		...(isNum(col.type) ? (["sum", "avg", "min", "max"] as const) : []),
-	];
+	const opts = aggregateOptionsFor(col.type);
 	const tdClass = [
 		"ts-rt-td",
 		colIndex === 0 && "ts-rt-pin-first",

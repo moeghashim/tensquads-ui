@@ -6,6 +6,7 @@ import { EmptyState } from "../../../../packages/ui/src/react/EmptyState/EmptySt
 import { MenuItem, MenuSeparator } from "../../../../packages/ui/src/react/Menu/Menu";
 import {
 	type CellSaveStatus,
+	type ColumnFilter,
 	type RecordColumn,
 	RecordTable,
 	type RowMenuTarget,
@@ -195,6 +196,19 @@ function generateThousandRows(locale: Locale): BulkRow[] {
 export function RecordTablePreview({ locale, stream }: { locale: Locale; stream: string | null }) {
 	const ar = locale === "ar";
 	const [rows, setRows] = useState<ProductRow[]>(() => productRows(locale));
+	const [filters, setFilters] = useState<ColumnFilter[]>([]);
+	const [columnOrder, setColumnOrder] = useState<string[]>([
+		"product",
+		"price",
+		"stock",
+		"status",
+		"category",
+		"owner",
+		"url",
+		"updated",
+		"featured",
+	]);
+	const [hiddenColumns, setHiddenColumns] = useState<string[]>([]);
 	const [selection, setSelection] = useState<string[]>([]);
 	const [cellStatus, setCellStatus] = useState<Record<string, CellSaveStatus>>({});
 	const [barRows, setBarRows] = useState<ProductRow[]>(() => productRows(locale).slice(0, 5));
@@ -475,6 +489,24 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 				data-testid="record-table-products-card"
 				title={ar ? "المنتجات" : "Products"}
 				count={new Intl.NumberFormat(ar ? "ar-EG-u-nu-arab" : "en-US").format(rows.length)}
+				actions={
+					<div className="ts-rt-toolbar">
+						<RecordTable.FilterBar
+							columns={columns}
+							filters={filters}
+							onFiltersChange={setFilters}
+							locale={locale}
+						/>
+						<RecordTable.ColumnsButton
+							columns={columns}
+							columnOrder={columnOrder}
+							onColumnOrderChange={setColumnOrder}
+							hiddenColumns={hiddenColumns}
+							onHiddenColumnsChange={setHiddenColumns}
+							locale={locale}
+						/>
+					</div>
+				}
 			>
 				<RecordTable
 					aria-label={ar ? "المنتجات" : "Products"}
@@ -484,6 +516,12 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 					locale={locale}
 					defaultSort={{ columnId: "price", direction: "desc" }}
 					defaultActiveCell={{ rowId: "p-01", columnId: "price" }}
+					filters={filters}
+					onFiltersChange={setFilters}
+					columnOrder={columnOrder}
+					onColumnOrderChange={setColumnOrder}
+					hiddenColumns={hiddenColumns}
+					onHiddenColumnsChange={setHiddenColumns}
 					selection={selection}
 					onSelectionChange={setSelection}
 					onCellCommit={handleCellCommit}
@@ -493,8 +531,31 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 					rowMenu={renderRowMenu}
 					empty={
 						<EmptyState
-							title={ar ? "لا توجد منتجات" : "No products"}
-							description={ar ? "أضف منتجًا جديدًا للبدء." : "Add a product to get started."}
+							title={
+								filters.length > 0
+									? ar
+										? "لا توجد منتجات تطابق هذه التصفيات"
+										: "No products match these filters"
+									: ar
+										? "لا توجد منتجات"
+										: "No products"
+							}
+							description={
+								filters.length > 0
+									? ar
+										? `امسح تصفية أو عدّلها لعرض جميع المنتجات (${new Intl.NumberFormat("ar-EG-u-nu-arab").format(rows.length)}).`
+										: `Clear or adjust a filter to see all ${rows.length} products.`
+									: ar
+										? "أضف منتجًا جديدًا للبدء."
+										: "Add a product to get started."
+							}
+							action={
+								filters.length > 0 ? (
+									<Button variant="soft" size="sm" onClick={() => setFilters([])}>
+										{ar ? "مسح التصفيات" : "Clear filters"}
+									</Button>
+								) : undefined
+							}
 						/>
 					}
 				>
