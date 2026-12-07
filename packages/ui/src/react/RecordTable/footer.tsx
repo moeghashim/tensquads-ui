@@ -12,6 +12,7 @@ import {
 	MenuTrigger,
 } from "../Menu/Menu.js";
 import { aggregateLabels, aggregateShortLabels, columnAlign, computeAggregate, isNum } from "./logic.js";
+import { GridCellPart } from "./parts.js";
 import type { Aggregate, RecordColumn } from "./types.js";
 
 function InlineIcon({ name, size = 12 }: { name: keyof typeof ICON_PATHS; size?: number }) {
@@ -34,6 +35,7 @@ function InlineIcon({ name, size = 12 }: { name: keyof typeof ICON_PATHS; size?:
 }
 
 export function AggregateRow<T>({
+	tableId,
 	columns,
 	rows,
 	aggregates,
@@ -42,6 +44,7 @@ export function AggregateRow<T>({
 	interactive = true,
 	onChange,
 }: {
+	tableId: string;
 	columns: RecordColumn<T>[];
 	rows: T[];
 	aggregates: Record<string, Aggregate>;
@@ -56,8 +59,17 @@ export function AggregateRow<T>({
 
 	return (
 		<tfoot className="ts-rt-tfoot">
-			<tr>
-				{selectable && <td className="ts-rt-td ts-rt-pin-check" aria-hidden="true" />}
+			<tr aria-rowindex={rows.length + 2}>
+				{selectable && (
+					<GridCellPart
+						id={`${tableId}-total-check`}
+						row={rows.length + 1}
+						col={0}
+						aria-colindex={1}
+						className="ts-rt-td ts-rt-pin-check"
+						aria-label={locale === "ar" ? "الإجماليات" : "Totals"}
+					/>
+				)}
 				{columns.map((col, ci) => {
 					const kind: Aggregate = aggregates[col.id] ?? col.aggregate ?? (ci === 0 ? "count" : "none");
 					const val = computeAggregate(kind, col, rows, locale);
@@ -79,64 +91,71 @@ export function AggregateRow<T>({
 						.filter(Boolean)
 						.join(" ");
 
-					if (!interactive) {
-						return (
-							<td key={col.id} className={tdClass}>
-								{val ? (
+					return (
+						<GridCellPart
+							key={col.id}
+							id={`${tableId}-total-${col.id}`}
+							row={rows.length + 1}
+							col={ci + (selectable ? 1 : 0)}
+							aria-colindex={ci + (selectable ? 2 : 1)}
+							className={tdClass}
+						>
+							{!interactive ? (
+								val ? (
 									<div className="ts-rt-total">
 										<span className="ts-rt-total__label">{shortLabels[kind]}</span>
 										<span className="ts-rt-total__val">{val}</span>
 									</div>
-								) : null}
-							</td>
-						);
-					}
-
-					return (
-						<td key={col.id} className={tdClass}>
-							<Menu>
-								<MenuTrigger
-									render={(triggerProps) => (
-										<button
-											{...triggerProps}
-											type="button"
-											className="ts-rt-calc"
-											data-empty={val ? undefined : ""}
-											data-first={ci === 0 ? "" : undefined}
+								) : null
+							) : (
+								<Menu>
+									<MenuTrigger
+										render={(triggerProps) => (
+											<button
+												{...triggerProps}
+												tabIndex={-1}
+												type="button"
+												className="ts-rt-calc"
+												data-empty={val ? undefined : ""}
+												data-first={ci === 0 ? "" : undefined}
+											>
+												{val ? (
+													<>
+														<span className="ts-rt-total__label">{shortLabels[kind]}</span>{" "}
+														<span className="ts-rt-total__val">{val}</span>
+														<span className="ts-rt-sr">{` (${col.header})`}</span>
+													</>
+												) : (
+													<>
+														<span>{calculateLabel}</span>
+														<span className="ts-rt-sr">{` ${col.header}`}</span>
+														<InlineIcon name="chevron" size={12} />
+													</>
+												)}
+											</button>
+										)}
+									/>
+									<MenuContent side="top" align="start" sideOffset={4}>
+										<MenuRadioGroup
+											value={kind}
+											onValueChange={(next) => onChange(col.id, next as Aggregate)}
 										>
-											{val ? (
-												<>
-													<span className="ts-rt-total__label">{shortLabels[kind]}</span>{" "}
-													<span className="ts-rt-total__val">{val}</span>
-													<span className="ts-rt-sr">{` (${col.header})`}</span>
-												</>
-											) : (
-												<>
-													<span>{calculateLabel}</span>
-													<span className="ts-rt-sr">{` ${col.header}`}</span>
-													<InlineIcon name="chevron" size={12} />
-												</>
-											)}
-										</button>
-									)}
-								/>
-								<MenuContent side="top" align="start" sideOffset={4}>
-									<MenuRadioGroup value={kind} onValueChange={(next) => onChange(col.id, next as Aggregate)}>
-										<MenuGroupLabel>
-											{calculateLabel} · {col.header}
-										</MenuGroupLabel>
-										{opts.map((opt) => (
-											<MenuRadioItem key={opt} value={opt}>
-												<MenuItemIndicator>
-													<InlineIcon name="check" size={12} />
-												</MenuItemIndicator>
-												{labels[opt]}
-											</MenuRadioItem>
-										))}
-									</MenuRadioGroup>
-								</MenuContent>
-							</Menu>
-						</td>
+											<MenuGroupLabel>
+												{calculateLabel} · {col.header}
+											</MenuGroupLabel>
+											{opts.map((opt) => (
+												<MenuRadioItem key={opt} value={opt}>
+													<MenuItemIndicator>
+														<InlineIcon name="check" size={12} />
+													</MenuItemIndicator>
+													{labels[opt]}
+												</MenuRadioItem>
+											))}
+										</MenuRadioGroup>
+									</MenuContent>
+								</Menu>
+							)}
+						</GridCellPart>
 					);
 				})}
 			</tr>

@@ -60,12 +60,38 @@ test.describe("RecordTable", () => {
 		expect(initialRowCount).toBeLessThan(60);
 
 		const scrollContainer = bulkGrid.locator("..");
+		const fullHeight = await scrollContainer.evaluate((el) => el.scrollHeight);
+		expect(await bulkGrid.locator('[tabindex="0"]').count()).toBe(1);
 		await scrollContainer.evaluate((el) => {
 			el.scrollTop = el.scrollHeight;
 		});
 		await expect(bulkGrid.locator('tbody tr[data-row-id="row-1000"]')).toBeVisible();
 		const scrolledRowCount = await bulkGrid.locator("tbody tr[data-row-id]").count();
 		expect(scrolledRowCount).toBeLessThan(60);
+		await expect(bulkGrid.locator('[tabindex="0"]')).toHaveCount(1);
+		expect(await scrollContainer.evaluate((el) => el.scrollHeight)).toBe(fullHeight);
+		await bulkGrid.locator('[data-cell="0:0"]').focus();
+		await scrollContainer.evaluate((el) => {
+			el.scrollTop = el.scrollHeight;
+		});
+		await expect(bulkGrid.locator('tbody tr[data-row-id="row-1000"]')).toBeVisible();
+		expect(await scrollContainer.evaluate((el) => el.scrollHeight)).toBe(fullHeight);
+	});
+
+	test("added product IDs remain unique after deleting an original product", async ({ page }) => {
+		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		const preview = page.getByTestId("record-table-preview");
+		const grid = page.getByRole("grid", { name: "Products", exact: true }).first();
+		const add = preview.getByRole("button", { name: "+ Add product", exact: true });
+		await add.click();
+		await expect(grid.locator('[data-row-id="p-new-11"]')).toHaveCount(1);
+		await grid.locator('[data-row-id="p-01"] [data-cell]').first().focus();
+		await page.keyboard.press("Shift+F10");
+		await page.getByRole("menuitem", { name: "Delete product", exact: true }).click();
+		await expect(grid.locator('[data-row-id="p-01"]')).toHaveCount(0);
+		await add.click();
+		await expect(grid.locator('[data-row-id="p-new-11"]')).toHaveCount(1);
+		await expect(grid.locator('[data-row-id="p-new-12"]')).toHaveCount(1);
 	});
 
 	test("RTL arrow keys follow screen direction in Arabic", async ({ page }) => {

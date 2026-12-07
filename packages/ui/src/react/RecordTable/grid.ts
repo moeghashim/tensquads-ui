@@ -51,10 +51,26 @@ export const recordTableGrid = definePrimitive({
 			attrs: (state, { props, api }) => ({
 				role: "gridcell",
 				tabindex: api.grid.tabIndex(state, props),
+				"data-grid-row": props.row,
+				"data-grid-col": props.col,
 				"data-active": api.grid.isActive(state, props) ? "" : undefined,
 			}),
 			on: {
-				keydown: (event, { api }) => {
+				keydown: (event, { api, el }) => {
+					if (event.defaultPrevented) return;
+					if (
+						el &&
+						event.target === el &&
+						!el.hasAttribute("data-cell") &&
+						(event.key === "Enter" || event.key === " ")
+					) {
+						const control = el.querySelector<HTMLElement>("button, [role=checkbox]");
+						if (control) {
+							event.preventDefault();
+							control.click();
+							return;
+						}
+					}
 					api.grid.keydown(event);
 				},
 				pointerdown: (event, { api, props }) => {

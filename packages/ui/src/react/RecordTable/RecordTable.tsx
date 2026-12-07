@@ -3,7 +3,6 @@
 // Adapted from Signalt's record table (github.com/Codehagen/Table, MIT).
 
 import type { GridCell } from "@ui-sdk/core";
-import { createParts } from "@ui-sdk/react/primitive";
 import {
 	Children,
 	isValidElement,
@@ -23,18 +22,13 @@ import { Checkbox, CheckboxIndicator } from "../Checkbox/Checkbox.js";
 import { Menu, MenuContent, MenuContextTrigger } from "../Menu/Menu.js";
 import { DefaultCell, formatCellText } from "./cells.js";
 import { AggregateRow } from "./footer.js";
-import { recordTableGrid } from "./grid.js";
 import { useControllableState } from "./hooks.js";
 import { columnAlign, isEmpty, nextSortState, sortRows } from "./logic.js";
+import { GridCellPart, GridRoot } from "./parts.js";
 import type { Aggregate, CellRef, RecordTableProps, RowMenuTarget, SortState } from "./types.js";
 import { ROW_HEIGHT, useRowVirtualizer, VirtualRows } from "./virtual.js";
 
 export type * from "./types.js";
-
-const { Root: GridRoot, Cell: GridCellPart } = createParts(recordTableGrid, {
-	root: "div",
-	cell: "td",
-});
 
 function Footer({ children }: { children: ReactNode }) {
 	return <>{children}</>;
@@ -114,9 +108,13 @@ function RecordTableRoot<T>({
 
 	const tableId = useId();
 	const scrollRef = useRef<HTMLDivElement | null>(null);
-	const lastCheckedIndexRef = useRef<number | null>(null);
+	const lastCheckedRowRef = useRef<string | null>(null);
 	const shiftCheckRef = useRef(false);
 	const lastPointerTargetRef = useRef<RowMenuTarget | null>(null);
+	const [controlCell, setControlCell] = useState<{
+		area: "header" | "footer" | "selection";
+		col: number;
+	} | null>(null);
 	const [scrolledInline, setScrolledInline] = useState(false);
 	const [menuTarget, setMenuTarget] = useState<RowMenuTarget | null>(null);
 	const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
@@ -143,7 +141,7 @@ function RecordTableRoot<T>({
 
 	const { virtual, connect: connectVirtual } = useRowVirtualizer({
 		count: rows.length,
-		keepIndex: activeRowIdx >= 0 ? activeRowIdx : null,
+		keepIndex: rows.length ? Math.max(0, activeRowIdx) : null,
 	});
 
 	const [scrollEl, setScrollEl] = useState<HTMLDivElement | null>(null);
@@ -166,30 +164,37 @@ function RecordTableRoot<T>({
 	const handleGridReveal = useCallback(
 		(cell: GridCell) => {
 			if (typeof scrollRef.current?.scrollTo === "function") {
-				virtual.scrollToIndex(cell.row);
+				if (cell.row > 0 && cell.row <= rows.length) virtual.scrollToIndex(cell.row - 1);
 			}
 		},
-		[virtual],
+		[virtual, rows.length],
 	);
 
 	const handleGridMove = useCallback(
 		(cell: GridCell) => {
-			const rowId = ids[cell.row];
-			const col = columns[cell.col];
+			if (cell.row === 0 || cell.row === rows.length + 1) {
+				setControlCell({ area: cell.row === 0 ? "header" : "footer", col: cell.col });
+				return;
+			}
+			const rowId = ids[cell.row - 1];
+			const col = columns[Math.max(0, cell.col - (selectable ? 1 : 0))];
 			if (!rowId || !col) return;
+			setControlCell(selectable && cell.col === 0 ? { area: "selection", col: 0 } : null);
 			setActive({ rowId, columnId: col.id });
 		},
-		[ids, columns, setActive],
+		[ids, columns, rows.length, selectable, setActive],
 	);
 
 	const toggleRowSelection = useCallback(
 		(rowId: string, rowIdx: number, nextChecked?: boolean, shiftKey = false) => {
+			const anchorIndex =
+				lastCheckedRowRef.current === null ? undefined : rowIndexMap.get(lastCheckedRowRef.current);
 			setSelection((prev) => {
 				const next = new Set(prev);
 				const shouldSelect = nextChecked !== undefined ? nextChecked : !next.has(rowId);
-				if (shiftKey && lastCheckedIndexRef.current !== null) {
-					const start = Math.min(lastCheckedIndexRef.current, rowIdx);
-					const end = Math.max(lastCheckedIndexRef.current, rowIdx);
+				if (shiftKey && anchorIndex !== undefined) {
+					const start = Math.min(anchorIndex, rowIdx);
+					const end = Math.max(anchorIndex, rowIdx);
 					for (let i = start; i <= end; i += 1) {
 						const id = ids[i];
 						if (!id) continue;
@@ -202,9 +207,9 @@ function RecordTableRoot<T>({
 				}
 				return [...next];
 			});
-			lastCheckedIndexRef.current = rowIdx;
+			lastCheckedRowRef.current = rowId;
 		},
-		[ids, setSelection],
+		[ids, rowIndexMap, setSelection],
 	);
 
 	const targetFor = useCallback(
@@ -220,21 +225,21 @@ function RecordTableRoot<T>({
 		(e: ReactMouseEvent) => {
 			const el = e.target instanceof Element ? e.target : null;
 			const tr = el?.closest<HTMLElement>("tr[data-row-id]");
-			if (!tr?.dataset.rowId) {
+			if (!tr?.dataset.rowId || !rowIndexMap.has(tr.dataset.rowId)) {
 				lastPointerTargetRef.current = null;
 				return;
 			}
 			const col = el?.closest<HTMLElement>("[data-col]")?.dataset.col ?? null;
 			lastPointerTargetRef.current = targetFor(tr.dataset.rowId, col);
 		},
-		[targetFor],
+		[rowIndexMap, targetFor],
 	);
 
 	const onContextMenuCapture = useCallback(
 		(e: ReactMouseEvent) => {
 			const el = e.target instanceof Element ? e.target : null;
 			const tr = el?.closest<HTMLElement>("tr[data-row-id]");
-			if (!tr?.dataset.rowId || el?.closest("input, textarea")) {
+			if (!tr?.dataset.rowId || !rowIndexMap.has(tr.dataset.rowId) || el?.closest("input, textarea")) {
 				e.stopPropagation();
 				return;
 			}
@@ -242,21 +247,15 @@ function RecordTableRoot<T>({
 			setMenuAnchor(null);
 			setMenuTarget(targetFor(tr.dataset.rowId, col));
 		},
-		[targetFor],
+		[rowIndexMap, targetFor],
 	);
 
 	const onKeyDownCapture = useCallback(
 		(e: KeyboardEvent) => {
 			if (!((e.shiftKey && e.key === "F10") || e.key === "ContextMenu")) return;
 			const el = e.target instanceof HTMLElement ? e.target : null;
-			if (active) {
-				e.preventDefault();
-				setMenuAnchor(el);
-				setMenuTarget(targetFor(active.rowId, active.columnId));
-				return;
-			}
 			const tr = el?.closest<HTMLElement>("tr[data-row-id]");
-			if (!tr?.dataset.rowId) {
+			if (!tr?.dataset.rowId || !rowIndexMap.has(tr.dataset.rowId)) {
 				e.stopPropagation();
 				return;
 			}
@@ -265,7 +264,7 @@ function RecordTableRoot<T>({
 			setMenuAnchor(el);
 			setMenuTarget(targetFor(tr.dataset.rowId, col));
 		},
-		[active, targetFor],
+		[rowIndexMap, targetFor],
 	);
 
 	const resolvedLabel = ariaLabel ?? (locale === "ar" ? "السجلات" : "Records");
@@ -279,6 +278,16 @@ function RecordTableRoot<T>({
 			: 10,
 	);
 
+	const gridRow =
+		controlCell?.area === "header" || rows.length === 0
+			? 0
+			: controlCell?.area === "footer"
+				? rows.length + 1
+				: Math.max(0, activeRowIdx) + 1;
+	const gridCol = controlCell
+		? Math.min(controlCell.col, colCount - 1)
+		: Math.max(0, activeColIdx) + (selectable ? 1 : 0);
+
 	const tableContent = (
 		<div
 			ref={setScrollNode}
@@ -290,7 +299,7 @@ function RecordTableRoot<T>({
 				// biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: Semantic table with interactive APG grid navigation.
 				role="grid"
 				aria-label={resolvedLabel}
-				aria-rowcount={rows.length + 1}
+				aria-rowcount={rows.length ? rows.length + 2 : 1}
 				aria-colcount={colCount}
 				className="ts-rt-table"
 				data-scrolled-inline={scrolledInline ? "" : undefined}
@@ -306,9 +315,17 @@ function RecordTableRoot<T>({
 				<thead>
 					<tr aria-rowindex={1}>
 						{selectable && (
-							<th scope="col" aria-colindex={1} className="ts-rt-th ts-rt-pin-check">
+							<GridCellPart
+								id={`${tableId}-header-check`}
+								row={0}
+								col={0}
+								render={(props) => <th {...props} role="columnheader" />}
+								aria-colindex={1}
+								className="ts-rt-th ts-rt-pin-check"
+							>
 								<span className="ts-rt-check-cell">
 									<Checkbox
+										render={(props) => <button {...props} tabIndex={-1} />}
 										checked={allSelected ? true : someSelected ? "indeterminate" : false}
 										aria-label={selectAllLabel}
 										onCheckedChange={(checked) => {
@@ -326,7 +343,7 @@ function RecordTableRoot<T>({
 										<CheckboxIndicator />
 									</Checkbox>
 								</span>
-							</th>
+							</GridCellPart>
 						)}
 						{columns.map((col, ci) => {
 							const align = columnAlign(col);
@@ -341,9 +358,12 @@ function RecordTableRoot<T>({
 								.filter(Boolean)
 								.join(" ");
 							return (
-								<th
+								<GridCellPart
+									id={`${tableId}-header-${col.id}`}
+									row={0}
+									col={ci + (selectable ? 1 : 0)}
+									render={(props) => <th {...props} role="columnheader" />}
 									key={col.id}
-									scope="col"
 									data-th={col.id}
 									aria-colindex={ci + (selectable ? 2 : 1)}
 									aria-sort={ariaSort}
@@ -352,12 +372,13 @@ function RecordTableRoot<T>({
 									<button
 										type="button"
 										className="ts-rt-th__btn"
+										tabIndex={-1}
 										onClick={() => setSort(nextSortState(sort, col.id))}
 									>
 										<span className="ts-rt-trunc">{col.header}</span>
 										{colSort && <SortIcon direction={colSort} />}
 									</button>
-								</th>
+								</GridCellPart>
 							);
 						})}
 					</tr>
@@ -402,7 +423,10 @@ function RecordTableRoot<T>({
 										className="ts-rt-tr"
 									>
 										{selectable && (
-											<td
+											<GridCellPart
+												id={`${tableId}-${rowId}-check`}
+												row={ri + 1}
+												col={0}
 												aria-colindex={1}
 												className="ts-rt-td ts-rt-pin-check"
 												onPointerDown={(e) => {
@@ -414,6 +438,7 @@ function RecordTableRoot<T>({
 											>
 												<span className="ts-rt-check-cell">
 													<Checkbox
+														render={(props) => <button {...props} tabIndex={-1} />}
 														checked={selected}
 														aria-label={selectRowLabel}
 														onCheckedChange={(checked) => {
@@ -425,7 +450,7 @@ function RecordTableRoot<T>({
 														<CheckboxIndicator />
 													</Checkbox>
 												</span>
-											</td>
+											</GridCellPart>
 										)}
 										{columns.map((col, ci) => {
 											const align = columnAlign(col);
@@ -445,20 +470,15 @@ function RecordTableRoot<T>({
 												<GridCellPart
 													key={col.id}
 													id={`${tableId}-${ri}:${ci}`}
-													row={ri}
-													col={ci}
+													row={ri + 1}
+													col={ci + (selectable ? 1 : 0)}
 													data-col={col.id}
 													data-cell={`${ri}:${ci}`}
 													aria-colindex={ci + (selectable ? 2 : 1)}
 													aria-label={emptyLabel}
 													className={tdClass}
-													onFocus={() => {
-														if (active?.rowId !== rowId || active?.columnId !== col.id) {
-															setActive({ rowId, columnId: col.id });
-														}
-													}}
 													onKeyDown={(e) => {
-														if (e.target !== e.currentTarget) return;
+														if (e.target !== e.currentTarget || e.defaultPrevented) return;
 														if (e.key === " " && selectable) {
 															e.preventDefault();
 															toggleRowSelection(rowId, ri);
@@ -504,6 +524,7 @@ function RecordTableRoot<T>({
 				</tbody>
 				{rows.length > 0 && (
 					<AggregateRow
+						tableId={tableId}
 						columns={columns}
 						rows={rows}
 						aggregates={aggregates}
@@ -521,11 +542,15 @@ function RecordTableRoot<T>({
 
 	return (
 		<GridRoot
-			rows={rows.length}
-			cols={columns.length}
+			rows={rows.length ? rows.length + 2 : 1}
+			cols={colCount}
 			pageSize={pageSize}
-			activeRow={activeRowIdx}
-			activeCol={activeColIdx}
+			activeRow={gridRow}
+			activeCol={gridCol}
+			onFocusCapture={(event) => {
+				const cell = (event.target as HTMLElement).closest<HTMLElement>("[data-grid-row]");
+				if (cell) handleGridMove({ row: Number(cell.dataset.gridRow), col: Number(cell.dataset.gridCol) });
+			}}
 			onMove={handleGridMove}
 			onReveal={handleGridReveal}
 			data-slot="record-table"
@@ -538,9 +563,15 @@ function RecordTableRoot<T>({
 						if (!open) {
 							setMenuTarget(null);
 							setMenuAnchor(null);
-						} else if (!menuTarget && lastPointerTargetRef.current) {
+						} else if (
+							!menuTarget &&
+							lastPointerTargetRef.current &&
+							rowIndexMap.has(lastPointerTargetRef.current.rowId)
+						) {
 							setMenuAnchor(null);
-							setMenuTarget(lastPointerTargetRef.current);
+							setMenuTarget(
+								targetFor(lastPointerTargetRef.current.rowId, lastPointerTargetRef.current.columnId),
+							);
 						}
 					}}
 				>

@@ -1,5 +1,5 @@
 import { TensquadsRenderer } from "@tensquads/ui/openui";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Button } from "../../../../packages/ui/src/react/Button/Button";
 import { Card } from "../../../../packages/ui/src/react/Card/Card";
 import { EmptyState } from "../../../../packages/ui/src/react/EmptyState/EmptyState";
@@ -192,6 +192,7 @@ function generateThousandRows(locale: Locale): BulkRow[] {
 export function RecordTablePreview({ locale, stream }: { locale: Locale; stream: string | null }) {
 	const ar = locale === "ar";
 	const [rows, setRows] = useState<ProductRow[]>(() => productRows(locale));
+	const nextProductNumber = useRef(11);
 	const [lastEvent, setLastEvent] = useState<string | null>(null);
 	const thousandRows = useMemo(() => generateThousandRows(locale), [locale]);
 
@@ -375,7 +376,7 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 							variant="ghost"
 							size="sm"
 							onClick={() => {
-								const nextNum = rows.length + 1;
+								const nextNum = nextProductNumber.current++;
 								const newId = `p-new-${nextNum}`;
 								setRows((prev) => [
 									...prev,

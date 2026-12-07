@@ -313,15 +313,18 @@
 	}
 
 	/* Active cell 2 px ring box */
+	.ts-rt-th:focus-visible,
 	.ts-rt-td:focus-visible {
 		outline: 2px solid var(--ts-ring);
 		outline-offset: -2px;
 	}
 
+	.ts-rt-th[data-active]:focus-visible,
 	.ts-rt-td[data-active]:focus-visible {
 		outline: none;
 	}
 
+	.ts-rt-th[data-active]::after,
 	.ts-rt-td[data-active]::after {
 		content: "";
 		position: absolute;

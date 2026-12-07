@@ -1,7 +1,7 @@
 // Adapted from Signalt's record table (github.com/Codehagen/Table, MIT).
 
 import { createVirtualizer, type VirtualItem, type Virtualizer } from "@ui-sdk/core";
-import { type ReactNode, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { Fragment, type ReactNode, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 const FIRST_ROWS = 40;
 export const ROW_HEIGHT = 36;
@@ -60,20 +60,26 @@ export function VirtualRows({
 	const fallback = useMemo(() => firstRows(count), [count]);
 	const unmeasured = !measured || (measured.length === 0 && count > 0);
 	const items = unmeasured ? fallback : measured;
-	const first = items[0];
 	const last = items.at(-1);
-	const top = first ? first.start : 0;
 	const bottom = unmeasured ? 0 : last ? Math.max(0, virtual.size() - (last.start + last.size)) : 0;
 
 	return (
 		<>
-			{top > 0 && (
-				// biome-ignore lint/a11y/noAriaHiddenOnFocusable: Non-focusable virtualization spacer row.
-				<tr aria-hidden="true" className="ts-rt-spacer">
-					<td colSpan={span} style={{ blockSize: top }} aria-hidden="true" />
-				</tr>
-			)}
-			{items.map((item) => renderRow(item.index))}
+			{items.map((item, index) => {
+				const previous = items[index - 1];
+				const gap = item.start - (previous ? previous.start + previous.size : 0);
+				return (
+					<Fragment key={item.key}>
+						{gap > 0 && (
+							// biome-ignore lint/a11y/noAriaHiddenOnFocusable: Non-focusable virtualization spacer row.
+							<tr aria-hidden="true" className="ts-rt-spacer">
+								<td colSpan={span} style={{ blockSize: gap }} aria-hidden="true" />
+							</tr>
+						)}
+						{renderRow(item.index)}
+					</Fragment>
+				);
+			})}
 			{bottom > 0 && (
 				// biome-ignore lint/a11y/noAriaHiddenOnFocusable: Non-focusable virtualization spacer row.
 				<tr aria-hidden="true" className="ts-rt-spacer">

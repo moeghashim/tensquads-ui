@@ -33,6 +33,7 @@
 
 - The grid uses a semantic `<table role="grid">` with `aria-rowcount`, `aria-colcount`, `aria-sort` on column headers, and `aria-rowindex` and `aria-colindex` on cells so assistive technology knows each cell's position when rows are virtualized.
 - One Tab stop enters the grid (`createGridFocus`). Arrow keys move between cells and follow screen direction in RTL. `Home` and `End` move to the row ends; `Ctrl`/`Cmd` + `Home` or `End` move to the first and last cells; `PageUp` and `PageDown` move one page.
+- Arrow keys also reach the header, selection column, and totals. Press `Enter` or `Space` on a header to sort, on a selection cell to toggle its checkbox, or on an interactive total to open its menu.
 - Pressing `Enter` on a first-column cell calls `onRowOpen`. Pressing `Space` on a cell toggles selection for that row. `Shift` + click on a row checkbox selects a range.
 - `Shift+F10`, the ContextMenu key, right-click, or long press opens `rowMenu`. Destructive menu items marked with `data-agent-confirm` keep that attribute for the agent bridge.
 

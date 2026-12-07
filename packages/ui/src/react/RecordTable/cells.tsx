@@ -46,7 +46,7 @@ export function DefaultCell<T>({ row, col, locale }: { row: T; col: RecordColumn
 					className="ts-rt-bool__check"
 					checked={checked}
 					readOnly
-					tabIndex={-1}
+					render={(props) => <button {...props} tabIndex={-1} />}
 					aria-label={`${col.header}: ${stateLabel}`}
 				>
 					<CheckboxIndicator />
