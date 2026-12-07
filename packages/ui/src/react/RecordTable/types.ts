@@ -88,7 +88,6 @@ export type RecordTableFilterBarProps<T = unknown> = {
 	defaultFilters?: ColumnFilter[];
 	onFiltersChange?: (filters: ColumnFilter[]) => void;
 	locale?: Locale;
-	mode?: "button" | "bar";
 	className?: string;
 };
 

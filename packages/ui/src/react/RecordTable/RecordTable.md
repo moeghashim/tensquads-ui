@@ -65,15 +65,15 @@ In React tables, totals cells without a calculation stay visually blank until ho
 
 ## Filters and filter bar
 
-Use `RecordTable.FilterBar` in the `Card` head (`actions`) to render the Filter button with a localized active-filter count badge and add-filter popover. When one or more filters are active, `RecordTable` renders the filter bar above the table with one chip per filter, `+ Add filter`, and `Clear`. Press a chip to edit its operator or value, press its remove button to remove it, or press `Clear` to remove all filters. Values and counts format with locale digits (`ar-EG-u-nu-arab` in Arabic).
+`RecordTable.FilterBar` provides the Filter button only. Use it in the `Card` head (`actions`) to render the Filter button with a localized active-filter count badge and add-filter popover. When one or more filters are active, `RecordTable` renders the filter bar above the table with one chip per filter, `+ Add filter`, and `Clear`. Press a chip to edit its operator or value, press its remove button to remove it, or press `Clear` to remove all filters. Values and counts format with locale digits (`ar-EG-u-nu-arab` in Arabic).
 
 Operators depend on the column type:
 
 - **Text and URL**: `contains`, `notContains`, `is`, `isNot`, `empty`, `notEmpty`.
 - **Number and currency**: `eq` (equal), `gt` (greater than), `lt` (less than), `empty`, `notEmpty`. Numeric filter input accepts Arabic-Indic digits.
-- **Tag**: `is`, `isNot`.
-- **Person**: `is`, `isNot`, `empty`, `notEmpty`.
-- **Boolean**: `isTrue`, `isFalse`.
+- **Tag**: `is`, `isNot` (exact option values, including case and whitespace).
+- **Person**: `is`, `isNot` (exact option values, including case and whitespace), `empty`, `notEmpty`.
+- **Boolean**: `isTrue`, `isFalse`. Both exclude empty cells.
 - **Date**: `is`, `before`, `after`, `empty`, `notEmpty` (compared by UTC calendar day).
 
 When no rows match the active filters, the table body displays the `empty` slot while the column headers and filter bar stay visible.

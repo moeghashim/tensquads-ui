@@ -10,7 +10,7 @@ import { Badge } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
 import { Field, FieldError, FieldLabel } from "../Field/Field.js";
 import { Input } from "../Input/Input.js";
-import { createPopoverController, Popover, PopoverContent, PopoverTrigger } from "../Popover/Popover.js";
+import { Popover, PopoverContent, PopoverTrigger } from "../Popover/Popover.js";
 import {
 	Select,
 	SelectContent,
@@ -92,7 +92,10 @@ export function FilterEditor<T>({
 	const dateOp = col.type === "date" && (op === "is" || op === "before" || op === "after");
 	const hasOptions = Boolean(col.options && (col.type === "tag" || col.type === "person"));
 
-	const invalid = needsValue && (value.trim() === "" || (numericOp && Number.isNaN(parseFilterNumber(value))));
+	const invalid =
+		needsValue &&
+		((col.type === "tag" || col.type === "person" ? value === "" : value.trim() === "") ||
+			(numericOp && Number.isNaN(parseFilterNumber(value))));
 	const showError = checked && invalid;
 
 	const handleColumnChange = (nextId: string | null) => {
@@ -354,7 +357,6 @@ export function RecordTableFilterBar<T = unknown>({
 	defaultFilters = [],
 	onFiltersChange,
 	locale: localeProp,
-	mode = "button",
 	className,
 }: RecordTableFilterBarProps<T>): ReactElement | null {
 	const ctx = useRecordTableContext<T>();
@@ -373,72 +375,13 @@ export function RecordTableFilterBar<T = unknown>({
 	const setFilters = filtersProp !== undefined || !ctx ? setLocalFilters : ctx.setFilters;
 
 	const [open, setOpen] = useState(false);
-	const [barPop] = useState(() =>
-		createPopoverController<{ columnId: string; filterId?: string; allowSelect?: boolean }>(),
-	);
-
-	const applyFilter = (columnId: string, operator: FilterOperator, value: string, filterId?: string) => {
-		if (filterId) {
-			setFilters((prev) => prev.map((f) => (f.id === filterId ? { ...f, columnId, operator, value } : f)));
-		} else {
-			const nextId = `${idBase}-f-${counter}`;
-			setCounter((n) => n + 1);
-			setFilters((prev) => [...prev, { id: nextId, columnId, operator, value }]);
-		}
+	const applyFilter = (columnId: string, operator: FilterOperator, value: string) => {
+		const nextId = `${idBase}-f-${counter}`;
+		setCounter((n) => n + 1);
+		setFilters((prev) => [...prev, { id: nextId, columnId, operator, value }]);
 	};
 
 	if (columns.length === 0) return null;
-
-	if (mode === "bar") {
-		return (
-			<>
-				<FilterChipsBar
-					filters={filters}
-					columns={columns}
-					locale={locale}
-					className={className}
-					onEdit={(filter, anchor) => {
-						void barPop.open({ payload: { columnId: filter.columnId, filterId: filter.id }, anchor });
-					}}
-					onAdd={(anchor) => {
-						const firstCol = columns[0];
-						if (!firstCol) return;
-						void barPop.open({ payload: { columnId: firstCol.id, allowSelect: true }, anchor });
-					}}
-					onRemove={(id) => setFilters((prev) => prev.filter((f) => f.id !== id))}
-					onClear={() => setFilters([])}
-				/>
-				<Popover controller={barPop}>
-					<PopoverContent<{ columnId: string; filterId?: string; allowSelect?: boolean }>
-						align="start"
-						sideOffset={6}
-						className="ts-rt-filter-pop"
-					>
-						{({ payload }) => {
-							if (!payload) return null;
-							const col = columns.find((c) => c.id === payload.columnId) ?? columns[0];
-							if (!col) return null;
-							const existing = payload.filterId ? filters.find((f) => f.id === payload.filterId) : undefined;
-							return (
-								<FilterEditor
-									key={`${col.id}-${payload.filterId ?? "new"}`}
-									columns={columns}
-									column={col}
-									initial={existing}
-									locale={locale}
-									allowColumnSelect={payload.allowSelect}
-									onApply={(columnId, op, val) => {
-										applyFilter(columnId, op, val, payload.filterId);
-										barPop.close();
-									}}
-								/>
-							);
-						}}
-					</PopoverContent>
-				</Popover>
-			</>
-		);
-	}
 
 	const firstCol = columns[0]!;
 	const countText = filters.length > 0 ? formatNumber(filters.length, locale) : null;

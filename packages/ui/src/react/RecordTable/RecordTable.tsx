@@ -247,8 +247,14 @@ function RecordTableRoot<T>({
 	const footerSlot = slots.find((slot) => slot.type === Footer);
 
 	const rows = useMemo(() => {
-		const liveFilters = filters.filter((f) => valuelessOperators.has(f.operator) || f.value.trim() !== "");
 		const colById = new Map(allColumns.map((c) => [c.id, c]));
+		const liveFilters = filters.filter((f) => {
+			const type = colById.get(f.columnId)?.type;
+			return (
+				valuelessOperators.has(f.operator) ||
+				(type === "tag" || type === "person" ? f.value !== "" : f.value.trim() !== "")
+			);
+		});
 		const hostFiltered = new Map<string, boolean>();
 		const localFilters = liveFilters.filter((f) => {
 			let handled = hostFiltered.get(f.columnId);

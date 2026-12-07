@@ -133,10 +133,10 @@ export function useColumnReorder({
 		inst.update({ onCommit, labels, offset, locale, orientation });
 	});
 
+	const state = useSyncExternalStore(inst.store.subscribe, inst.store.get, inst.store.get);
 	useEffect(() => {
-		const s = inst.store.get();
-		if (!s.moving && !sameOrder(s.value, value)) inst.store.set({ value });
-	}, [inst, value]);
+		if (!state.moving && !sameOrder(state.value, value)) inst.store.set({ value });
+	}, [inst, value, state.value, state.moving]);
 
 	useEffect(
 		() => () => {
@@ -145,6 +145,5 @@ export function useColumnReorder({
 		[inst],
 	);
 
-	const state = useSyncExternalStore(inst.store.subscribe, inst.store.get, inst.store.get);
 	return { state, order: inst.reorder.order(state), reorder: inst.reorder };
 }

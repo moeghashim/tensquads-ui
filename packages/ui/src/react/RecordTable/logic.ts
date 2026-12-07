@@ -317,7 +317,12 @@ export function matchesFilter<T>(
 		case "isTrue":
 			return v === true;
 		case "isFalse":
-			return v !== true;
+			return !blank && v !== true;
+	}
+	if ((col.type === "tag" || col.type === "person") && (filter.operator === "is" || filter.operator === "isNot")) {
+		if (filter.value === "") return true;
+		const hit = v === filter.value;
+		return filter.operator === "is" ? hit : !hit;
 	}
 	const q = filter.value.trim();
 	if (!q) return true;
@@ -354,7 +359,7 @@ export function matchesFilter<T>(
 
 export function formatFilterValue<T>(col: RecordColumn<T>, filter: ColumnFilter, locale: Locale): string {
 	if (valuelessOperators.has(filter.operator)) return "";
-	const raw = filter.value.trim();
+	const raw = col.type === "tag" || col.type === "person" ? filter.value : filter.value.trim();
 	if (!raw) return "…";
 	if (col.type === "number" || col.type === "currency") {
 		const n = parseFilterNumber(raw);
