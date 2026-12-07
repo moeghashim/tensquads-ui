@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { createParser } from "@openuidev/lang-core";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { useState } from "react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { createTensquadsLibrary } from "../../openui/index.js";
 import { TensquadsRenderer } from "../../openui/TensquadsRenderer.js";
@@ -426,6 +427,110 @@ describe("RecordTable component", () => {
 		expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
 		fireEvent.keyDown(total, { key: "Enter" });
 		expect(screen.getAllByRole("menuitemradio").length).toBeGreaterThan(0);
+	});
+
+	it.each(["header", "footer", "selection"] as const)(
+		"honors controlled active-cell changes after navigating to %s",
+		(area) => {
+			const initial = { rowId: "p1", columnId: "name" };
+			const requested = { rowId: "p3", columnId: "price" };
+			const props = {
+				"aria-label": "Products",
+				data: SAMPLE_PRODUCTS,
+				getRowId: (row: Product) => row.id,
+				columns: COLUMNS,
+			};
+			const { rerender } = render(<RecordTable {...props} activeCell={initial} />);
+			const grid = screen.getByRole("grid");
+			const control = grid.querySelector<HTMLElement>(
+				area === "header"
+					? 'thead [data-grid-col="1"]'
+					: area === "footer"
+						? 'tfoot [data-grid-col="1"]'
+						: 'tbody [data-grid-row="1"][data-grid-col="0"]',
+			)!;
+			fireEvent.focusIn(control);
+			expect(control).toHaveAttribute("data-active", "");
+			rerender(<RecordTable {...props} activeCell={{ ...initial }} />);
+			expect(control).toHaveAttribute("data-active", "");
+
+			rerender(<RecordTable {...props} activeCell={requested} />);
+			const target = grid.querySelector<HTMLElement>('[data-cell="2:1"]')!;
+			expect(target).toHaveAttribute("data-active", "");
+			expect(target).toHaveAttribute("tabindex", "0");
+			expect(control).not.toHaveAttribute("data-active");
+			expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+
+			rerender(<RecordTable {...props} activeCell={initial} />);
+			expect(grid.querySelector('[data-cell="0:0"]')).toHaveAttribute("data-active", "");
+			expect(control).not.toHaveAttribute("data-active");
+			fireEvent.focusIn(control);
+			rerender(<RecordTable {...props} activeCell={null} />);
+			expect(grid.querySelector('[data-cell="0:0"]')).toHaveAttribute("data-active", "");
+			expect(control).not.toHaveAttribute("data-active");
+		},
+	);
+
+	it("clears local control navigation when the host starts controlling an empty active cell", () => {
+		const props = {
+			"aria-label": "Products",
+			data: SAMPLE_PRODUCTS,
+			getRowId: (row: Product) => row.id,
+			columns: COLUMNS,
+		};
+		const { rerender } = render(<RecordTable {...props} />);
+		const header = screen.getByRole("columnheader", { name: "Product" });
+		fireEvent.focusIn(header);
+		expect(header).toHaveAttribute("data-active", "");
+		rerender(<RecordTable {...props} activeCell={null} />);
+		expect(header).not.toHaveAttribute("data-active");
+		expect(screen.getByRole("grid").querySelector('[data-cell="0:0"]')).toHaveAttribute("tabindex", "0");
+	});
+
+	it("keeps selection-column navigation when a controlled host accepts the move", () => {
+		function ControlledTable() {
+			const [activeCell, setActiveCell] = useState({ rowId: "p1", columnId: "name" });
+			return (
+				<RecordTable
+					aria-label="Products"
+					data={SAMPLE_PRODUCTS}
+					getRowId={(row) => row.id}
+					columns={COLUMNS}
+					activeCell={activeCell}
+					onActiveCellChange={(next) => {
+						if (next) setActiveCell(next);
+					}}
+				/>
+			);
+		}
+		render(<ControlledTable />);
+		const grid = screen.getByRole("grid");
+		const selection = grid.querySelector<HTMLElement>('tbody [data-grid-row="1"][data-grid-col="0"]')!;
+		fireEvent.focusIn(selection);
+		fireEvent.keyDown(selection, { key: "ArrowDown" });
+		const next = grid.querySelector<HTMLElement>('tbody [data-grid-row="2"][data-grid-col="0"]')!;
+		expect(next).toHaveAttribute("data-active", "");
+		expect(next).toHaveAttribute("tabindex", "0");
+	});
+
+	it("applies late streamed sort changes and clears them without remounting", () => {
+		const prefix =
+			'root = RecordTable("Stream products", [{id: "price", header: "Price", type: "number"}], [{id: "a", cells: {price: 20}}, {id: "b", cells: {price: 10}}]';
+		const { rerender } = render(<TensquadsRenderer stream={`${prefix})`} />);
+		const grid = screen.getByRole("grid", { name: "Stream products" });
+		const rowIds = () =>
+			Array.from(grid.querySelectorAll("tbody tr[data-row-id]"), (row) => row.getAttribute("data-row-id"));
+		expect(rowIds()).toEqual(["a", "b"]);
+		rerender(<TensquadsRenderer stream={`${prefix}, {columnId: "price", direction: "asc"})`} />);
+		expect(screen.getByRole("grid", { name: "Stream products" })).toBe(grid);
+		expect(rowIds()).toEqual(["b", "a"]);
+		expect(within(grid).getByRole("columnheader", { name: "Price" })).toHaveAttribute("aria-sort", "ascending");
+		rerender(<TensquadsRenderer stream={`${prefix}, {columnId: "price", direction: "desc"})`} />);
+		expect(rowIds()).toEqual(["a", "b"]);
+		expect(within(grid).getByRole("columnheader", { name: "Price" })).toHaveAttribute("aria-sort", "descending");
+		rerender(<TensquadsRenderer stream={`${prefix}, null)`} />);
+		expect(rowIds()).toEqual(["a", "b"]);
+		expect(within(grid).getByRole("columnheader", { name: "Price" })).toHaveAttribute("aria-sort", "none");
 	});
 
 	it("renders empty slot when data is empty", () => {

@@ -66,7 +66,7 @@ export const RecordTableOpenUI: OpenUIComponentDefinition = defineComponent({
 			data: props.rows,
 			getRowId: (row) => row.id,
 			columns,
-			defaultSort: props.sort ?? null,
+			sort: props.sort ?? null,
 			locale,
 			selectable: false,
 			interactiveTotals: false,

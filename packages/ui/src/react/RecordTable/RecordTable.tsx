@@ -114,6 +114,7 @@ function RecordTableRoot<T>({
 	const [controlCell, setControlCell] = useState<{
 		area: "header" | "footer" | "selection";
 		col: number;
+		active: CellRef | null | undefined;
 	} | null>(null);
 	const [scrolledInline, setScrolledInline] = useState(false);
 	const [menuTarget, setMenuTarget] = useState<RowMenuTarget | null>(null);
@@ -173,16 +174,17 @@ function RecordTableRoot<T>({
 	const handleGridMove = useCallback(
 		(cell: GridCell) => {
 			if (cell.row === 0 || cell.row === rows.length + 1) {
-				setControlCell({ area: cell.row === 0 ? "header" : "footer", col: cell.col });
+				setControlCell({ area: cell.row === 0 ? "header" : "footer", col: cell.col, active: activeProp });
 				return;
 			}
 			const rowId = ids[cell.row - 1];
 			const col = columns[Math.max(0, cell.col - (selectable ? 1 : 0))];
 			if (!rowId || !col) return;
-			setControlCell(selectable && cell.col === 0 ? { area: "selection", col: 0 } : null);
-			setActive({ rowId, columnId: col.id });
+			const nextActive = { rowId, columnId: col.id };
+			setControlCell(selectable && cell.col === 0 ? { area: "selection", col: 0, active: nextActive } : null);
+			setActive(nextActive);
 		},
-		[ids, columns, rows.length, selectable, setActive],
+		[ids, columns, rows.length, selectable, activeProp, setActive],
 	);
 
 	const toggleRowSelection = useCallback(
@@ -278,14 +280,24 @@ function RecordTableRoot<T>({
 			: 10,
 	);
 
+	const currentControlCell =
+		activeProp === undefined ||
+		controlCell?.active === activeProp ||
+		(activeProp !== null &&
+			controlCell?.active?.rowId === activeProp.rowId &&
+			controlCell?.active?.columnId === activeProp.columnId)
+			? controlCell
+			: null;
+	if (controlCell && !currentControlCell) setControlCell(null);
+
 	const gridRow =
-		controlCell?.area === "header" || rows.length === 0
+		currentControlCell?.area === "header" || rows.length === 0
 			? 0
-			: controlCell?.area === "footer"
+			: currentControlCell?.area === "footer"
 				? rows.length + 1
 				: Math.max(0, activeRowIdx) + 1;
-	const gridCol = controlCell
-		? Math.min(controlCell.col, colCount - 1)
+	const gridCol = currentControlCell
+		? Math.min(currentControlCell.col, colCount - 1)
 		: Math.max(0, activeColIdx) + (selectable ? 1 : 0);
 
 	const tableContent = (
