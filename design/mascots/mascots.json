@@ -19,7 +19,16 @@
       "png": "mascots/png/petra.png",
       "jpeg": "mascots/jpeg/petra.jpg",
       "cardPng": "mascots/cards/png/petra.png",
-      "cardJpeg": "mascots/cards/jpeg/petra.jpg"
+      "cardJpeg": "mascots/cards/jpeg/petra.jpg",
+      "portrait": "mascots/portraits/petra.png",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/petra-320.webp",
+        "640": "mascots/portraits/web/petra-640.webp"
+      },
+      "portraitSize": {
+        "width": 1128,
+        "height": 1394
+      }
     }
   },
   {
@@ -42,7 +51,16 @@
       "png": "mascots/png/pisa.png",
       "jpeg": "mascots/jpeg/pisa.jpg",
       "cardPng": "mascots/cards/png/pisa.png",
-      "cardJpeg": "mascots/cards/jpeg/pisa.jpg"
+      "cardJpeg": "mascots/cards/jpeg/pisa.jpg",
+      "portrait": "mascots/portraits/pisa.png",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/pisa-320.webp",
+        "640": "mascots/portraits/web/pisa-640.webp"
+      },
+      "portraitSize": {
+        "width": 1128,
+        "height": 1394
+      }
     }
   },
   {
@@ -65,7 +83,16 @@
       "png": "mascots/png/kyoto.png",
       "jpeg": "mascots/jpeg/kyoto.jpg",
       "cardPng": "mascots/cards/png/kyoto.png",
-      "cardJpeg": "mascots/cards/jpeg/kyoto.jpg"
+      "cardJpeg": "mascots/cards/jpeg/kyoto.jpg",
+      "portrait": "mascots/portraits/kyoto.png",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/kyoto-320.webp",
+        "640": "mascots/portraits/web/kyoto-640.webp"
+      },
+      "portraitSize": {
+        "width": 1128,
+        "height": 1394
+      }
     }
   },
   {
@@ -88,7 +115,16 @@
       "png": "mascots/png/rio.png",
       "jpeg": "mascots/jpeg/rio.jpg",
       "cardPng": "mascots/cards/png/rio.png",
-      "cardJpeg": "mascots/cards/jpeg/rio.jpg"
+      "cardJpeg": "mascots/cards/jpeg/rio.jpg",
+      "portrait": "mascots/portraits/rio.png",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/rio-320.webp",
+        "640": "mascots/portraits/web/rio-640.webp"
+      },
+      "portraitSize": {
+        "width": 1128,
+        "height": 1394
+      }
     }
   },
   {
@@ -111,7 +147,16 @@
       "png": "mascots/png/zurich.png",
       "jpeg": "mascots/jpeg/zurich.jpg",
       "cardPng": "mascots/cards/png/zurich.png",
-      "cardJpeg": "mascots/cards/jpeg/zurich.jpg"
+      "cardJpeg": "mascots/cards/jpeg/zurich.jpg",
+      "portrait": "mascots/portraits/zurich.png",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/zurich-320.webp",
+        "640": "mascots/portraits/web/zurich-640.webp"
+      },
+      "portraitSize": {
+        "width": 1129,
+        "height": 1393
+      }
     }
   },
   {
@@ -134,7 +179,16 @@
       "png": "mascots/png/giza.png",
       "jpeg": "mascots/jpeg/giza.jpg",
       "cardPng": "mascots/cards/png/giza.png",
-      "cardJpeg": "mascots/cards/jpeg/giza.jpg"
+      "cardJpeg": "mascots/cards/jpeg/giza.jpg",
+      "portrait": "mascots/portraits/giza.png",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/giza-320.webp",
+        "640": "mascots/portraits/web/giza-640.webp"
+      },
+      "portraitSize": {
+        "width": 1128,
+        "height": 1394
+      }
     }
   },
   {
@@ -157,7 +211,16 @@
       "png": "mascots/png/machu.png",
       "jpeg": "mascots/jpeg/machu.jpg",
       "cardPng": "mascots/cards/png/machu.png",
-      "cardJpeg": "mascots/cards/jpeg/machu.jpg"
+      "cardJpeg": "mascots/cards/jpeg/machu.jpg",
+      "portrait": "mascots/portraits/machu.png",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/machu-320.webp",
+        "640": "mascots/portraits/web/machu-640.webp"
+      },
+      "portraitSize": {
+        "width": 1128,
+        "height": 1394
+      }
     }
   },
   {
@@ -180,7 +243,16 @@
       "png": "mascots/png/angkor.png",
       "jpeg": "mascots/jpeg/angkor.jpg",
       "cardPng": "mascots/cards/png/angkor.png",
-      "cardJpeg": "mascots/cards/jpeg/angkor.jpg"
+      "cardJpeg": "mascots/cards/jpeg/angkor.jpg",
+      "portrait": "mascots/portraits/angkor.png",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/angkor-320.webp",
+        "640": "mascots/portraits/web/angkor-640.webp"
+      },
+      "portraitSize": {
+        "width": 1129,
+        "height": 1393
+      }
     }
   },
   {
@@ -203,7 +275,16 @@
       "png": "mascots/png/delphi.png",
       "jpeg": "mascots/jpeg/delphi.jpg",
       "cardPng": "mascots/cards/png/delphi.png",
-      "cardJpeg": "mascots/cards/jpeg/delphi.jpg"
+      "cardJpeg": "mascots/cards/jpeg/delphi.jpg",
+      "portrait": "mascots/portraits/delphi.png",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/delphi-320.webp",
+        "640": "mascots/portraits/web/delphi-640.webp"
+      },
+      "portraitSize": {
+        "width": 1128,
+        "height": 1394
+      }
     }
   },
   {
@@ -226,7 +307,16 @@
       "png": "mascots/png/sydney.png",
       "jpeg": "mascots/jpeg/sydney.jpg",
       "cardPng": "mascots/cards/png/sydney.png",
-      "cardJpeg": "mascots/cards/jpeg/sydney.jpg"
+      "cardJpeg": "mascots/cards/jpeg/sydney.jpg",
+      "portrait": "mascots/portraits/sydney.png",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/sydney-320.webp",
+        "640": "mascots/portraits/web/sydney-640.webp"
+      },
+      "portraitSize": {
+        "width": 1128,
+        "height": 1394
+      }
     }
   },
   {
@@ -249,7 +339,16 @@
       "png": "mascots/png/greenwich.png",
       "jpeg": "mascots/jpeg/greenwich.jpg",
       "cardPng": "mascots/cards/png/greenwich.png",
-      "cardJpeg": "mascots/cards/jpeg/greenwich.jpg"
+      "cardJpeg": "mascots/cards/jpeg/greenwich.jpg",
+      "portrait": "mascots/portraits/greenwich.png",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/greenwich-320.webp",
+        "640": "mascots/portraits/web/greenwich-640.webp"
+      },
+      "portraitSize": {
+        "width": 1128,
+        "height": 1394
+      }
     }
   },
   {
@@ -272,7 +371,16 @@
       "png": "mascots/png/alexandria.png",
       "jpeg": "mascots/jpeg/alexandria.jpg",
       "cardPng": "mascots/cards/png/alexandria.png",
-      "cardJpeg": "mascots/cards/jpeg/alexandria.jpg"
+      "cardJpeg": "mascots/cards/jpeg/alexandria.jpg",
+      "portrait": "mascots/portraits/alexandria.png",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/alexandria-320.webp",
+        "640": "mascots/portraits/web/alexandria-640.webp"
+      },
+      "portraitSize": {
+        "width": 1128,
+        "height": 1394
+      }
     }
   },
   {
@@ -295,7 +403,16 @@
       "png": "mascots/png/venice.png",
       "jpeg": "mascots/jpeg/venice.jpg",
       "cardPng": "mascots/cards/png/venice.png",
-      "cardJpeg": "mascots/cards/jpeg/venice.jpg"
+      "cardJpeg": "mascots/cards/jpeg/venice.jpg",
+      "portrait": "mascots/portraits/venice.png",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/venice-320.webp",
+        "640": "mascots/portraits/web/venice-640.webp"
+      },
+      "portraitSize": {
+        "width": 1129,
+        "height": 1393
+      }
     }
   }
 ]

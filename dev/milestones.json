@@ -236,6 +236,14 @@
         "002-design-sync",
         "003-compact-type"
       ]
+    },
+    {
+      "id": "v0.12-brand",
+      "status": "active",
+      "tasks": [
+        "001-design-sync",
+        "002-brand-site"
+      ]
     }
   ]
 }

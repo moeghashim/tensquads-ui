@@ -25,9 +25,9 @@ async function listFiles(checkout, directory) {
 	return found.sort();
 }
 const repository = "https://github.com/moeghashim/tensquads-design-system.git";
-const defaultCommit = "644fd15aa8c18dbb0ec5c83181426a7719a5dc4f";
+const defaultCommit = "4af36e323e838782146291f75712404a0e57db06";
 const root = resolve("design");
-const commit = process.argv[2] ?? defaultCommit;
+const commit = (process.argv[2] === "--" ? process.argv[3] : process.argv[2]) ?? defaultCommit;
 if (!/^[0-9a-f]{40}$/i.test(commit)) throw new Error("Pass a full 40-character commit SHA.");
 
 const temporary = await mkdtemp(resolve(".design-sync-"));
@@ -60,20 +60,28 @@ try {
 		]),
 		["mascots/mascots.json", "mascots/mascots.json"],
 		...(await listFiles(checkout, "mascots/avatars")).map((path) => [path, path]),
+		...(await listFiles(checkout, "mascots/portraits/web")).map((path) => [path, path]),
 		...(await listFiles(checkout, "screens"))
 			.filter((path) => !path.startsWith("screens/inventory/"))
 			.map((path) => [path, path]),
 		...(await listFiles(checkout, "pages")).map((path) => [path, path]),
 		...[
+			"app-icon.svg",
+			"app-icon-512.png",
 			"apple-touch-icon.png",
+			"favicon-16.png",
 			"favicon-32.png",
 			"favicon.svg",
 			"logo-512.png",
 			"logo-dark-512.png",
 			"logo-dark.svg",
+			"logo-mono.svg",
+			"logo-mono-reversed.svg",
 			"logo.svg",
 			"wordmark.svg",
 			"wordmark-dark.svg",
+			"wordmark-mono.svg",
+			"wordmark-mono-reversed.svg",
 		].map((name) => [`logo/${name}`, `logo/${name}`]),
 	];
 	const hashes = {};
@@ -95,7 +103,9 @@ try {
 	await rm(root, { recursive: true, force: true });
 	await rename(staging, root);
 	console.log(`Synced ${Object.keys(hashes).length} files from ${commit}.`);
-	console.log("Skipped previews, bundle.css, screen inventories, PNG/JPEG mascot lineups, and mascot cards.");
+	console.log(
+		"Skipped previews, bundle.css, screen inventories, logo sources, PNG portrait masters, PNG/JPEG mascot lineups, and mascot cards.",
+	);
 } finally {
 	await rm(temporary, { recursive: true, force: true });
 }
