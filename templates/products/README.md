@@ -25,4 +25,6 @@ Set `lang` and `dir` on `<html>`. For Arabic, pass `locale="ar"` and set `lang="
 
 ## Replace the sample content
 
-Pass `initialProducts` from your backend or replace the local state with server mutations in `onCellCommit`. Replace the scripted `startAgentRun`, `pauseAgentRun`, and `handleCellRetry` handlers with your catalog agent job API; `RecordTable` never starts or stops work by itself.
+The sample starts with 40 products and keeps edits in local state. Run fills unfinished Arabic descriptions; the selection action fills the selected rows. The fill is scripted, uses no model or API key, and starts only after a user action. Pause returns running cells to queued, and Retry completes a failed cell. With reduced motion, fills complete immediately.
+
+Pass `initialProducts` from your backend or replace the local state with server mutations in `handleCellCommit` (passed to `onCellCommit`). Replace the scripted `startAgentRun`, `pauseAgentRun`, and `handleCellRetry` handlers with your catalog agent job API, following the [agent column contract](../../packages/ui/src/react/RecordTable/RecordTable.md#agent-column).
