@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import { type Product, Products } from "../../../templates/products/Products";
 
@@ -32,6 +32,7 @@ function stubBrowser() {
 
 afterEach(() => {
 	cleanup();
+	vi.useRealTimers();
 	vi.unstubAllGlobals();
 });
 
@@ -79,4 +80,45 @@ test("derives unique product IDs on Add product and Duplicate when initialProduc
 	expect(afterDuplicate).toContain("p-41");
 	expect(afterDuplicate).toContain("p-42");
 	expect(afterDuplicate).toContain("p-43");
+});
+
+test.each(["Add product", "Duplicate"])("%s never reuses a deleted product ID with pending work", (action) => {
+	stubBrowser();
+	vi.useFakeTimers();
+	const product: Product = {
+		id: "p-40",
+		sku: "HOST-0040",
+		name: { en: "Pending product", ar: "منتج" },
+		price: 500,
+		stock: 10,
+		status: "live",
+		category: "perfume",
+		updated: "2026-12-04",
+		featured: false,
+		description: "",
+		draftDescription: "وصف المنتج",
+		descState: "queued",
+	};
+	render(<Products initialProducts={[product, { ...product, id: "p-01", descState: "done" }]} />);
+	const grid = screen.getByRole("grid", { name: "Products" });
+	const cell = (id: string) => grid.querySelector<HTMLElement>(`tr[data-row-id="${id}"] td[data-col="product"]`)!;
+	fireEvent.click(screen.getByRole("button", { name: "Run", exact: true }));
+	fireEvent.contextMenu(cell("p-40"));
+	fireEvent.click(screen.getByRole("menuitem", { name: "Delete product", exact: true }));
+	if (action === "Duplicate") {
+		fireEvent.contextMenu(cell("p-01"));
+		fireEvent.click(screen.getByRole("menuitem", { name: "Duplicate" }));
+	} else {
+		fireEvent.click(screen.getByRole("button", { name: "Add product" }));
+	}
+	const ids = Array.from(grid.querySelectorAll("tbody tr[data-row-id]"), (row) => row.getAttribute("data-row-id"));
+	expect(ids).toHaveLength(2);
+	expect(ids).toContain("p-41");
+	expect(ids).not.toContain("p-40");
+	const newState = () =>
+		grid.querySelector('tr[data-row-id="p-41"] [data-agent-state]')!.getAttribute("data-agent-state");
+	const expectedState = action === "Duplicate" ? "done" : "queued";
+	expect(newState()).toBe(expectedState);
+	act(() => vi.advanceTimersByTime(500));
+	expect(newState()).toBe(expectedState);
 });

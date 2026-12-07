@@ -763,10 +763,8 @@ function prefersReducedMotion(): boolean {
 }
 
 function nextProductNumber(rows: readonly Product[]): number {
-	const existingIds = new Set<string>();
 	let maxNum = 0;
 	for (const row of rows) {
-		existingIds.add(row.id);
 		const match = /^p-(\d+)$/.exec(row.id);
 		if (match) {
 			const parsed = Number.parseInt(match[1]!, 10);
@@ -775,11 +773,7 @@ function nextProductNumber(rows: readonly Product[]): number {
 			}
 		}
 	}
-	let candidate = maxNum + 1;
-	while (existingIds.has(`p-${candidate}`)) {
-		candidate += 1;
-	}
-	return candidate;
+	return maxNum + 1;
 }
 
 export type ProductsProps = {
@@ -794,6 +788,10 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 	const numberFmt = useMemo(() => new Intl.NumberFormat(ar ? "ar-EG-u-nu-arab" : "en-US"), [ar]);
 
 	const [products, setProducts] = useState<Product[]>(() => initialProducts ?? createInitialProducts());
+	const nextProductNumberRef = useRef<number | null>(null);
+	if (nextProductNumberRef.current === null) {
+		nextProductNumberRef.current = nextProductNumber(products);
+	}
 	const [searchQuery, setSearchQuery] = useState("");
 	const [filters, setFilters] = useState<ColumnFilter[]>([]);
 	const [columnOrder, setColumnOrder] = useState<string[]>([
@@ -926,8 +924,8 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 	}, []);
 
 	const handleAddProduct = useCallback(() => {
+		const num = nextProductNumberRef.current!++;
 		setProducts((prev) => {
-			const num = nextProductNumber(prev);
 			const newProduct: Product = {
 				id: `p-${num}`,
 				sku: `NEW-${String(num).padStart(4, "0")}`,
@@ -1137,10 +1135,10 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 			<MenuItem onSelect={() => setSelection([target.rowId])}>{t.rowMenu.open}</MenuItem>
 			<MenuItem
 				onSelect={() => {
+					const num = nextProductNumberRef.current!++;
 					setProducts((prev) => {
 						const source = prev.find((p) => p.id === target.rowId);
 						if (!source) return prev;
-						const num = nextProductNumber(prev);
 						return [
 							...prev,
 							{
