@@ -1,0 +1,2 @@
+import { defineConfig } from '@playwright/test';
+export default defineConfig({testDir:'../e2e', workers:2, reporter:[['list'],['json',{outputFile:'~/.no-mistakes/evidence/01M97YTCZG1WE050QA02WEY6E5/preview-results.json'}]], outputDir:'~/.no-mistakes/evidence/01M97YTCZG1WE050QA02WEY6E5/preview-traces',use:{baseURL:'http://127.0.0.1:5197',browserName:'chromium',screenshot:'on',trace:'retain-on-failure'},webServer:{command:'pnpm --filter @tensquads/preview run preview',url:'http://127.0.0.1:5197',timeout:120000}});

@@ -1,0 +1,12 @@
+{
+  "title": "URL native date normalization and boolean commits",
+  "status": "passed",
+  "url": "http://127.0.0.1:5191/",
+  "events": [
+    "[{\"id\":\"a\",\"col\":\"url\",\"value\":\"https://example.test/changed\"},{\"id\":\"a\",\"col\":\"date\",\"value\":\"2026-12-08\"},{\"id\":\"b\",\"col\":\"date\",\"value\":\"2026-12-08\"},{\"id\":\"a\",\"col\":\"flag\",\"value\":false},{\"id\":\"a\",\"col\":\"flag\",\"value\":true}]"
+  ],
+  "rows": [
+    "[{\"id\":\"a\",\"name\":\"★ Royal Oud\",\"price\":890,\"stock\":9,\"tag\":\"Live\",\"person\":\"Noura Ali\",\"url\":\"https://example.test/changed\",\"date\":\"2026-12-08\",\"flag\":true},{\"id\":\"b\",\"name\":\"★ نورة العتيبي\",\"price\":640,\"stock\":10,\"tag\":\"Draft\",\"person\":\"Khalid Ali\",\"url\":\"https://example.test/b\",\"date\":\"2026-12-08\",\"flag\":false},{\"id\":\"c\",\"name\":\"100ml Rose Attar\",\"price\":520,\"stock\":11,\"tag\":\"Live\",\"person\":\"Noura Ali\",\"url\":\"https://example.test/c\",\"date\":\"2026-12-05\",\"flag\":true}]"
+  ],
+  "selected": []
+}

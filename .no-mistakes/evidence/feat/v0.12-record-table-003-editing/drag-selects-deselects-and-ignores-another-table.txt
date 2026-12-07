@@ -1,0 +1,12 @@
+{
+  "title": "drag selects deselects and ignores another table",
+  "status": "passed",
+  "url": "http://127.0.0.1:5190/components/RecordTable?locale=en&dir=ltr&theme=light",
+  "events": [],
+  "rows": [],
+  "selected": [
+    "p-01",
+    "p-02",
+    "p-03"
+  ]
+}

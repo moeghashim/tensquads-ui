@@ -1,0 +1,53 @@
+import {chromium,expect} from '@playwright/test';
+import {writeFile} from 'node:fs/promises';
+const evidence='~/.no-mistakes/evidence/01M97YTCZG1WE050QA02WEY6E5';
+const browser=await chromium.launch();
+const page=await browser.newPage({viewport:{width:1600,height:1000}});
+page.setDefaultTimeout(6000);
+const results=[];const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+const grid=page.getByRole('grid',{name:'Synthetic catalog',exact:true});
+const cell=(id,col)=>grid.locator(`[data-row-id="${id}"] [data-col="${col}"]`);
+const check=id=>grid.locator(`[data-row-id="${id}"] [role="checkbox"]`).first();
+async function fresh(query=''){await page.goto('http://127.0.0.1:5191/'+query);await expect(grid).toBeVisible();}
+async function shot(name){await page.screenshot({path:`${evidence}/${name}.png`,fullPage:true});}
+async function scenario(name,fn){if(process.env.SCENARIO && !name.startsWith(process.env.SCENARIO))return;try{await fresh();await fn();results.push({name,result:'pass'});}catch(e){results.push({name,result:'fail',error:String(e)});await shot(`failure-${results.length}`);}console.log(JSON.stringify(results.at(-1)));}
+try{
+await scenario('Text editing starts with Enter on editable first column even with onRowOpen, typing replaces, pointer retains caret, Escape cancels, outside click commits',async()=>{
+const name=cell('r0','name');await name.focus();await page.keyboard.press('Enter');let input=name.getByRole('textbox');await expect(input).toBeFocused();await input.fill('Changed name');await input.click();await expect(input).toBeFocused();await input.press('Escape');await expect(name).toContainText('— 2026 & Beta');await expect(page.locator('#opens')).toHaveText('[]');
+await name.focus();await page.keyboard.press('Z');input=name.getByRole('textbox');await expect(input).toHaveValue('Z');await input.fill('New name');await page.getByRole('heading',{level:1}).click();await expect(name).toContainText('New name');await expect(page.locator('#commits')).toContainText('New name');await shot('text-committed');
+});
+await scenario('Numeric raw values and F2; invalid numbers cannot commit; Enter moves down; Tab and Shift+Tab commit and move across',async()=>{
+const price=cell('r0','price');await price.focus();await page.keyboard.press('F2');let input=price.getByRole('textbox');await expect(input).toHaveValue('100');await expect(input).toHaveAttribute('inputmode','decimal');await input.fill('wrong');await input.press('Enter');await expect(input).toHaveAttribute('aria-invalid','true');await expect(page.locator('#commits')).toHaveText('[]');await shot('invalid-number');await input.fill('123.45');await input.press('Enter');await expect(cell('r1','price')).toBeFocused();await expect(price).toContainText('123.45');
+await price.click();input=price.getByRole('textbox');await input.fill('125');await input.press('Tab');await expect(cell('r0','stock')).toBeFocused();await page.keyboard.press('Enter');input=cell('r0','stock').getByRole('textbox');await expect(input).toHaveAttribute('inputmode','numeric');await input.fill('8.5');await input.press('Tab');await expect(input).toHaveAttribute('aria-invalid','true');await input.fill('8');await input.press('Shift+Tab');await expect(price).toBeFocused();await expect(cell('r0','stock')).toContainText('8');
+});
+await scenario('URL and timestamp/ISO dates initialize correctly; native date typing starts editing and Enter commits after clicking inside',async()=>{
+await cell('r0','url').click();let input=cell('r0','url').getByRole('textbox');await expect(input).toHaveAttribute('type','url');await input.fill('https://example.test/new');await input.press('Tab');await expect(cell('r0','date')).toBeFocused();
+await page.keyboard.press('2');input=cell('r0','date').locator('input');await expect(input).toHaveAttribute('type','date');await input.press('Escape');await cell('r0','date').click();input=cell('r0','date').locator('input');await expect(input).toHaveValue('2026-12-04');await input.fill('2026-12-08');await input.click();await expect(input).toBeFocused();await input.press('Enter');await expect(cell('r0','date')).toContainText('Dec 8, 2026');await expect(cell('r1','date')).toBeFocused();await page.keyboard.press('F2');await expect(cell('r1','date').locator('input')).toHaveValue('2026-12-04');await page.keyboard.press('Escape');await shot('date-committed');
+});
+await scenario('Tag and person pickers search, retain focus on pointer interaction, show current option, and Enter commits and moves down',async()=>{
+await cell('r0','tag').click();let combo=page.getByRole('combobox',{name:'Status',exact:true});await expect(page.getByRole('option',{name:'Live',exact:true})).toHaveAttribute('aria-selected','true');await combo.click();await expect(combo).toBeFocused();await combo.fill('Draft');await shot('tag-picker');await combo.press('Enter');await expect(cell('r0','tag')).toContainText('Draft');await expect(cell('r1','tag')).toBeFocused();
+await cell('r0','person').focus();await page.keyboard.press('S');combo=page.getByRole('combobox',{name:'Owner',exact:true});await expect(combo).toHaveValue('S');await combo.click();await expect(combo).toBeFocused();await combo.fill('Sara');await expect(page.getByRole('option',{name:'Sara Khan'})).toBeVisible();await shot('person-picker');await combo.press('Enter');await expect(cell('r0','person')).toContainText('Sara Khan');await expect(cell('r1','person')).toBeFocused();
+});
+await scenario('Boolean click and Space toggle immediately without entering a text editor',async()=>{
+const flag=cell('r0','flag');await flag.click();await expect(flag.getByRole('checkbox')).toHaveAttribute('aria-checked','true');await flag.focus();await page.keyboard.press('Space');await expect(flag.getByRole('checkbox')).toHaveAttribute('aria-checked','false');await expect(page.locator('#commits')).toContainText('"value":false');
+});
+await scenario('Host save status displays delayed saving indicator and drawn saved mark, including reduced motion',async()=>{
+await page.getByRole('button',{name:'Show saving',exact:true}).click();await expect(cell('r0','price').getByRole('status',{name:'Saving',exact:true})).toBeVisible();await shot('saving-mark');await page.getByRole('button',{name:'Show saved',exact:true}).click();await expect(cell('r0','price').getByRole('status',{name:'Saved',exact:true})).toBeVisible();await shot('saved-mark');await page.emulateMedia({reducedMotion:'reduce'});await page.getByRole('button',{name:'Reset marks'}).click();await page.getByRole('button',{name:'Show saved',exact:true}).click();await expect(cell('r0','price').getByRole('status',{name:'Saved',exact:true})).toBeVisible();await shot('saved-reduced-motion');await page.emulateMedia({reducedMotion:'no-preference'});
+});
+await scenario('Drag checkbox range selects rows, selection bar counts and clear/delete act only on selected rows',async()=>{
+const a=await check('r0').boundingBox(),mid=await check('r1').boundingBox();await page.mouse.move(a.x+a.width/2,a.y+a.height/2);await page.mouse.down();await page.mouse.move(mid.x+mid.width/2,mid.y+mid.height/2,{steps:5});await expect(page.locator('[data-slot="record-table-selection-bar"]').first()).toBeVisible();const b=await check('r4').boundingBox();await page.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:12});await page.mouse.up();await expect(page.locator('#selection')).toHaveText('["r0","r1","r2","r3","r4"]');const bar=page.locator('[data-slot="record-table-selection-bar"]').first();await expect(bar).toContainText('5 selected');await expect(bar.getByRole('button',{name:'Delete',exact:true})).toHaveAttribute('data-agent-confirm','Delete 5 records');await shot('drag-selection-bar');await bar.getByRole('button',{name:'Clear',exact:true}).click();await expect(page.locator('#selection')).toHaveText('[]');await check('r0').click();await bar.getByRole('button',{name:'Delete',exact:true}).click();await expect(grid.locator('[data-row-id="r0"]')).toHaveCount(0);await expect(grid.locator('[data-row-id="r1"]')).toHaveCount(1);
+});
+await scenario('Held Shift click and sorting preserve identity anchor; dragging across independent table cannot select foreign range',async()=>{
+await fresh('?small=1');await check('r0').click();await check('r3').click({modifiers:['Shift'],delay:180});await expect(page.locator('#selection')).toHaveText('["r0","r1","r2","r3"]');await page.locator('[data-slot="record-table-selection-bar"]').first().getByRole('button',{name:'Clear',exact:true}).click();
+await check('r2').click();const sort=grid.getByRole('button',{name:'Name',exact:true});await sort.click();await sort.click();await check('r4').click({modifiers:['Shift'],delay:180});await expect.poll(async()=>JSON.parse(await page.locator('#selection').innerText()).sort()).toEqual(['r2','r3','r4']);await shot('held-shift-sorted');
+await fresh();const a=await check('r0').boundingBox();const other=page.getByRole('grid',{name:'Other catalog',exact:true});const b=await other.locator('[data-row-id="r4"] [role="checkbox"]').boundingBox();await page.mouse.move(a.x+a.width/2,a.y+a.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.up();await expect(page.locator('#selection')).toHaveText('[]');await shot('foreign-table-drag');
+});
+await scenario('Shift arrows extend selection across unmounted virtual rows and reveal/focus targets in both directions',async()=>{
+await check('r0').click();const first=grid.locator('[data-row-id="r0"] td[data-grid-col="0"]');await first.focus();for(let i=1;i<=45;i++){await page.keyboard.press('Shift+ArrowDown');await expect(grid.locator(`[data-row-id="r${i}"] td[data-grid-col="0"]`)).toBeFocused();}
+await expect(page.locator('#selection')).toContainText('r45');const target=grid.locator('[data-row-id="r45"] td[data-grid-col="0"]');await expect(target).toBeInViewport();for(let i=44;i>=0;i--){await page.keyboard.press('Shift+ArrowUp');await expect(grid.locator(`[data-row-id="r${i}"] td[data-grid-col="0"]`)).toBeFocused();}await expect(first).toBeInViewport();await shot('virtual-range');
+});
+await scenario('Symbol-leading initials render letter initials in RecordTable and DataTable in English and Arabic',async()=>{
+await expect(cell('r0','name').locator('.ts-rt-tile')).toHaveText('BE');await expect(page.locator('#entity .ts-data-table__tile')).toHaveText('BE');await expect(page.locator('#arabic-entity .ts-data-table__tile')).toHaveText('عم');await shot('symbol-initials');
+});
+}finally{await writeFile(`${evidence}/${process.env.SCENARIO?'selection-recheck':'live-scenarios'}.json`,JSON.stringify({results,pageErrors:errors},null,2));await browser.close();}
+if(results.some(r=>r.result==='fail'))process.exitCode=1;

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Text editor: Enter beats row opening; F2, typing, Escape, Tab, Shift+Tab and outside commit",
+    "result": "pass"
+  },
+  {
+    "name": "Numeric editors: raw currency, invalid guard, integer guard and save states",
+    "result": "pass"
+  },
+  {
+    "name": "URL and date editors: supported date representations, pointer focus, Enter and type-to-edit",
+    "result": "pass"
+  },
+  {
+    "name": "Tag and person pickers: search, current selection, pointer retention, Enter moves down and Escape cancels",
+    "result": "pass"
+  },
+  {
+    "name": "Boolean click and Space commit immediately without changing row selection",
+    "result": "pass"
+  },
+  {
+    "name": "Drag selects a contiguous range and ignores rows in another table",
+    "result": "pass"
+  },
+  {
+    "name": "Held Shift click preserves the identity anchor after sorting",
+    "result": "pass"
+  },
+  {
+    "name": "Shift arrows extend selection through unmounted rows and reveal focus in both directions",
+    "result": "pass"
+  },
+  {
+    "name": "Selection bar count and destructive metadata track rows; Delete and Clear update host",
+    "result": "pass"
+  },
+  {
+    "name": "Symbol-leading English and Arabic names show letter initials in RecordTable and EntityCell",
+    "result": "pass"
+  }
+]

@@ -1,0 +1,7 @@
+Target: 5fafd6930bb56ded9a0e950c41d23566fef8be32
+Production preview build: exit 0.
+Final production Playwright run: 7 passed, exit 0.
+Final disposable real-component host run: 8 passed, exit 0.
+Initial disposable-driver issues: ambiguous selection checkbox locator and row movement when selection bar appeared; corrected driver, no product changes.
+Prior configured install/verify command was reported failed with exit 1; full suite and static checks intentionally not rerun in this targeted phase.
+Disposable host and preview servers stopped after testing.

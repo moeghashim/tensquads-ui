@@ -1,0 +1,10 @@
+{
+  "scenario": "Read-only selection example and bulk price/delete",
+  "priceAfterBulk": "SAR 900.00",
+  "unselectedPrice": "SAR 480.00",
+  "remainingRowIds": [
+    "p-04",
+    "p-05"
+  ],
+  "result": "pass"
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Shift arrows reveal and focus virtualized rows downward and upward",
+  "status": "passed",
+  "url": "http://127.0.0.1:5190/components/RecordTable?locale=en&dir=ltr&theme=light",
+  "events": [],
+  "rows": [],
+  "selected": [
+    "p-01",
+    "p-02",
+    "p-03",
+    "row-1",
+    "row-2",
+    "row-3",
+    "row-4",
+    "row-5",
+    "row-6",
+    "row-7",
+    "row-8",
+    "row-9",
+    "row-10",
+    "row-11",
+    "row-12",
+    "row-13",
+    "row-14"
+  ]
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "name": "Editable first-column Enter, F2, typing, Escape and pointer caret retain editing",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Number and currency raw values, validation, Tab, Shift+Tab and outside commit",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "URL and timestamp/ISO date editors initialize and commit Enter down",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Tag and person search, checked value, pointer focus and keyboard Enter down",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Boolean pointer and Space toggle immediately without selecting row",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Host saving then saved marks render including reduced motion",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Drag checkbox range selects and deselects; foreign table does not extend range",
+    "result": "fail",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 7\n\n- Array []\n+ Array [\n+   \"r1\",\n+   \"r2\",\n+   \"r3\",\n+   \"r4\",\n+   \"r5\",\n+ ]"
+  },
+  {
+    "name": "Held Shift click and sorted range use row identity",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Shift arrows reveal and focus virtual rows down and up",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Selection bar guarded delete removes selected rows and Clear hides bar",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Letter-based initials skip symbol and numeric words in both table surfaces",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  }
+]

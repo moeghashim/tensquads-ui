@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'.',testMatch:'host.spec.ts',workers:1,reporter:[['list'],['json',{outputFile:'~/.no-mistakes/evidence/01M97YTCZG1WE050QA02WEY6E5/host-results.json'}]],outputDir:'~/.no-mistakes/evidence/01M97YTCZG1WE050QA02WEY6E5/host-traces',use:{baseURL:'http://127.0.0.1:5198',viewport:{width:1550,height:1000},screenshot:'on',trace:'retain-on-failure'}});

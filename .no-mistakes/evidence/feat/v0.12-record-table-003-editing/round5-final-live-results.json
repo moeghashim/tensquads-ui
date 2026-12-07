@@ -1,0 +1,53 @@
+{
+  "results": [
+    {
+      "name": "Text editing starts with Enter on editable first column even with onRowOpen, typing replaces, pointer retains caret, Escape cancels, outside click commits",
+      "result": "pass"
+    },
+    {
+      "name": "Numeric raw values and F2; invalid numbers cannot commit; Enter moves down; Tab and Shift+Tab commit and move across",
+      "result": "pass"
+    },
+    {
+      "name": "URL and timestamp/ISO dates initialize correctly; native date typing starts editing and Enter commits after clicking inside",
+      "result": "pass"
+    },
+    {
+      "name": "Tag and person pickers search, retain focus on pointer interaction, show current option, and Enter commits and moves down",
+      "result": "pass"
+    },
+    {
+      "name": "Boolean click and Space toggle immediately without entering a text editor",
+      "result": "pass"
+    },
+    {
+      "name": "Host save status displays delayed saving indicator and drawn saved mark, including reduced motion",
+      "result": "pass"
+    },
+    {
+      "name": "Drag checkbox range selects rows, selection bar counts and clear/delete act only on selected rows",
+      "result": "pass"
+    },
+    {
+      "name": "Held Shift click and sorting preserve identity anchor; dragging across independent table cannot select foreign range",
+      "result": "pass"
+    },
+    {
+      "name": "Shift arrows extend selection across unmounted virtual rows and reveal/focus targets in both directions",
+      "result": "pass"
+    },
+    {
+      "name": "Symbol-leading initials render letter initials in RecordTable and DataTable in English and Arabic",
+      "result": "pass"
+    }
+  ],
+  "pageErrors": [],
+  "oracle": "PLAN.md D54 and task 003 acceptance criteria; synthetic known raw values, host-observed commits and focus, exact selection membership.",
+  "driver_corrections": [
+    "Recompute drag endpoint after selection bar changes layout.",
+    "Use six-row synthetic fixture to keep sorted anchor targets mounted.",
+    "Compare selection membership without requiring undocumented callback array order.",
+    "Jump directly to foreign table instead of traversing legitimate source rows.",
+    "Use rendered initials tile selector."
+  ]
+}

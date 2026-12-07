@@ -1,0 +1,12 @@
+{
+  "title": "leading symbols and numeric prefixes yield letter initials in both table surfaces",
+  "status": "passed",
+  "url": "http://127.0.0.1:5191/",
+  "events": [
+    "[]"
+  ],
+  "rows": [
+    "[{\"id\":\"a\",\"name\":\"★ Royal Oud\",\"price\":890,\"stock\":9,\"tag\":\"Live\",\"person\":\"Noura Ali\",\"url\":\"https://example.test/a\",\"date\":1796342400000,\"flag\":true},{\"id\":\"b\",\"name\":\"★ نورة العتيبي\",\"price\":640,\"stock\":10,\"tag\":\"Draft\",\"person\":\"Khalid Ali\",\"url\":\"https://example.test/b\",\"date\":\"2026-12-04T00:00:00Z\",\"flag\":false},{\"id\":\"c\",\"name\":\"100ml Rose Attar\",\"price\":520,\"stock\":11,\"tag\":\"Live\",\"person\":\"Noura Ali\",\"url\":\"https://example.test/c\",\"date\":\"2026-12-05\",\"flag\":true}]"
+  ],
+  "selected": []
+}

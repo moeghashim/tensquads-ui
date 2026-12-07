@@ -1,0 +1,9 @@
+Current target: 5fafd6930bb56ded9a0e950c41d23566fef8be32
+Production preview build: pnpm run build:preview, exit 0.
+RecordTable browser tests: exit 0 (first targeted invocation).
+RecordTable plus route-filtered locale/theme smoke: exit 0.
+Supplemental host driver: initial exit 1 due to test driver clicking a non-pointer checkbox indicator and drag coordinates shifting as the bar opens; corrected checkbox target passed, corrected drag path passed in focused drag rerun exit 0. No product failure remained.
+Preview bulk-action driver: exit 0.
+The upstream configured install && verify command was supplied as exit 1. It was not rerun: this assigned phase prohibits full-suite and static-analysis execution. Its resolution belongs to the outer executor.
+No product or retained test files changed. Disposable host and browser/server processes were stopped and generated worktree artifacts removed before returning.
+Oracle: PLAN.md D54 and task 003. These assertions reject lost edits, invalid-number commits, incorrect focus movement, stale sort indices, selection in another table, missing save marks, and symbol-derived initials.

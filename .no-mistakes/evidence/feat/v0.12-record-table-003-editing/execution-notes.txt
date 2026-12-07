@@ -1,0 +1,12 @@
+Oracle: PLAN.md D54 and dev/milestones/v0.12-record-table/003 acceptance criteria, plus recorded decisions R1-R8.
+The real RecordTable and DataTable components ran in a disposable Vite React host with 120 synthetic rows on localhost:5199. The built preview ran on localhost:5198.
+Configured baseline install && verify: exit 1 (provided by outer executor; not rerun in this phase).
+Targeted command: MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" PREVIEW_PORT=5198 SMOKE_ROUTES='["/components/RecordTable"]' mise exec -- pnpm exec playwright test e2e/record-table.spec.ts e2e/locale-theme-smoke-*.spec.ts --workers=2 --reporter=list --output=<evidence>/playwright
+Result: exit 0; 6 passed, including the production build and RecordTable locale/theme smoke with axe, RTL and mobile overflow checks.
+MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- pnpm exec node .local-validation/drive.mjs: exit 1. Final run found native-date Enter, first-column Enter, and date type-to-edit failures. All other checks passed except the initial drag driver path; see corrected drag run below.
+MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- pnpm exec node .local-validation/drag.mjs: exit 0. Corrected the pointer driver to follow the target after selection-bar layout changes and jump directly to the foreign table without traversing own rows. Select, deselect and foreign-table guard passed.
+MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- pnpm exec node .local-validation/preview.mjs: exit 0. Observed date Enter failure in built product: editor still open, no commit event; Tab then committed Dec 8, 2026. Verified selection-bar example is read-only and bulk price action works.
+Earlier harness setup errors (nonexistent base.css import, wrong DataTable props, unavailable clock.uninstall) were corrected before final evidence. final-live-results.json incorporates the corrected drag result.
+Screenshots were inspected for the date failure and selection actions. Smoke screenshots cover en/ar, light/dark, 1440px/390px.
+Browser children closed in finally blocks. Vite and preview servers stopped intentionally (exit 130). Disposable app, build, test outputs and local Worker state removed; installed dependencies preserved. No source changes made.
+Reproduction sources are retained as repro-* artifacts. Copy them back into .local-validation with their original basenames to re-run from the repository root.

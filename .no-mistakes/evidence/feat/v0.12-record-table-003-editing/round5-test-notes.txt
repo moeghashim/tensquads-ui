@@ -1,0 +1,5 @@
+Targeted built preview: pnpm exec playwright test e2e/record-table.spec.ts --workers=1 --reporter=line — exit 0; built preview via Playwright webServer completed.
+Targeted route smoke: PREVIEW_PORT=5190 PREVIEW_PREBUILT=1 SMOKE_ROUTES=["/components/RecordTable"] pnpm exec playwright test e2e/locale-theme-smoke-.*.spec.ts --grep "smoke /components/RecordTable" --workers=1 --reporter=line — exit 0. en/ar x light/dark, 1440/390 screenshots, axe, overflow.
+An initial smoke filename glob did not match tests (exit 1); corrected to Playwright regular expression and passed.
+Real source component host on localhost:5191: pnpm exec node .validation/drive.mjs; nine scenario groups passed on final main driver attempt; sorted/cross-table scenario rechecked with SCENARIO=Held and passed (exit 0). Driver-only corrections recorded in final-live-results. No product code changed.
+Configured full install && verify was supplied by outer executor as exit 1; not rerun here because this assigned phase explicitly prohibits full-suite and static-analysis execution. Its status remains owned by outer executor. No dependencies installed or global configuration changed.

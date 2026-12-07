@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "name": "Text editing starts with Enter on editable first column even with onRowOpen, typing replaces, pointer retains caret, Escape cancels, outside click commits",
+      "result": "pass"
+    },
+    {
+      "name": "Numeric raw values and F2; invalid numbers cannot commit; Enter moves down; Tab and Shift+Tab commit and move across",
+      "result": "pass"
+    },
+    {
+      "name": "URL and timestamp/ISO dates initialize correctly; native date typing starts editing and Enter commits after clicking inside",
+      "result": "pass"
+    },
+    {
+      "name": "Tag and person pickers search, retain focus on pointer interaction, show current option, and Enter commits and moves down",
+      "result": "pass"
+    },
+    {
+      "name": "Boolean click and Space toggle immediately without entering a text editor",
+      "result": "pass"
+    },
+    {
+      "name": "Host save status displays delayed saving indicator and drawn saved mark, including reduced motion",
+      "result": "pass"
+    },
+    {
+      "name": "Drag checkbox range selects rows, selection bar counts and clear/delete act only on selected rows",
+      "result": "pass"
+    },
+    {
+      "name": "Held Shift click and sorting preserve identity anchor; dragging across independent table cannot select foreign range",
+      "result": "fail",
+      "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  locator('#selection')\nExpected: \"[\\\"r4\\\",\\\"r3\\\",\\\"r2\\\"]\"\nReceived: \"[\\\"r2\\\",\\\"r4\\\",\\\"r3\\\"]\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveText\" locator('#selection') with timeout 5000ms\n  - waiting for locator('#selection')\n    14 × locator resolved to <output id=\"selection\">[\"r2\",\"r4\",\"r3\"]</output>\n       - unexpected value \"[\"r2\",\"r4\",\"r3\"]\"\n"
+    },
+    {
+      "name": "Shift arrows extend selection across unmounted virtual rows and reveal/focus targets in both directions",
+      "result": "pass"
+    },
+    {
+      "name": "Symbol-leading initials render letter initials in RecordTable and DataTable in English and Arabic",
+      "result": "pass"
+    }
+  ],
+  "pageErrors": []
+}

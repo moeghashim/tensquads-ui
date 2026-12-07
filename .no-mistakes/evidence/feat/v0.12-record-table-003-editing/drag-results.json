@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Drag checkbox range selects and deselects; foreign table does not extend range",
+    "result": "pass",
+    "live": true,
+    "selection": [],
+    "events": [],
+    "evidence": "drag-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  }
+]

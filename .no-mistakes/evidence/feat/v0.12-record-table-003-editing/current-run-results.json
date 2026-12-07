@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Editable first-column Enter, F2, typing, Escape and pointer caret retain editing",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Number and currency raw values, validation, Tab, Shift+Tab and outside commit",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "URL and timestamp/ISO date editors initialize and commit Enter down",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Tag and person search, checked value, pointer focus and keyboard Enter down",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Boolean pointer and Space toggle immediately without selecting row",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Host saving then saved marks render including reduced motion",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Drag checkbox range selects and deselects; foreign table does not extend range",
+    "result": "pass",
+    "live": true,
+    "selection": [],
+    "events": [],
+    "evidence": "drag-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Held Shift click and sorted range use row identity",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Shift arrows reveal and focus virtual rows down and up",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Selection bar guarded delete removes selected rows and Clear hides bar",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Letter-based initials skip symbol and numeric words in both table surfaces",
+    "result": "pass",
+    "live": true,
+    "evidence": "contract-results.json",
+    "reason": "Real RecordTable in local Chromium with synthetic catalog; oracle: D54 and task 003."
+  },
+  {
+    "name": "Production preview selection-only example stays read-only and bulk price/delete affect selected rows",
+    "result": "pass",
+    "live": true,
+    "evidence": "preview-bulk-results.json",
+    "reason": "Real built preview in Chromium; numeric price increment and remaining row IDs observed."
+  },
+  {
+    "name": "Production preview native date and price/tag editing, save marks, cancellation and selection",
+    "result": "pass",
+    "live": true,
+    "evidence": "preview-tests.json",
+    "reason": "Executed e2e/record-table.spec.ts against production preview, exit 0."
+  },
+  {
+    "name": "Production preview renders in en/ar, light/dark and mobile without accessibility or page overflow violations",
+    "result": "pass",
+    "live": true,
+    "evidence": "preview-tests.json and smoke-components-recordtable-*.png",
+    "reason": "Executed route-filtered locale/theme smoke with axe and desktop/mobile screenshots, exit 0."
+  }
+]
