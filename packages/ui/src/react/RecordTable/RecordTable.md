@@ -29,9 +29,15 @@
 
 `RecordColumn<T>` supports `"text"`, `"number"`, `"currency"`, `"url"`, `"person"`, `"tag"`, `"date"`, and `"boolean"`. Numbers and currencies use tabular numerals aligned to the inline end. Currency columns default to `"SAR"` and format with `Intl.NumberFormat` unless `format` is provided. Person columns render an [Avatar](../Avatar/Avatar.md) with initials and name. Tag columns render a [Badge](../Badge/Badge.md) using the matching option's tone. Boolean columns render a read-only [Checkbox](../Checkbox/Checkbox.md).
 
+## Sorting and totals
+
+Activating a column header cycles through ascending, descending, and unsorted order. Sorting uses accessor values rather than formatted text, and empty values stay last in both directions. Unsorted order follows `data`.
+
+Totals use `aggregates[columnId]`, then the column's `aggregate`. The default is `"count"` for the first column and `"none"` for the others. The menu offers `"none"`, `"count"`, `"empty"`, `"filled"`, and `"percentFilled"`; number and currency columns also offer `"sum"`, `"avg"`, `"min"`, and `"max"`. Empty means `null`, `undefined`, or an empty string. Numeric calculations use number values and show an em dash when none are available. Totals include all supplied rows, including rows outside the virtualized viewport.
+
 ## Keyboard and accessibility
 
-- The grid uses a semantic `<table role="grid">` with `aria-rowcount`, `aria-colcount`, `aria-sort` on column headers, and `aria-rowindex` and `aria-colindex` on cells so assistive technology knows each cell's position when rows are virtualized.
+- The grid uses a semantic `<table role="grid">` with `aria-rowcount`, `aria-colcount`, `aria-sort` on column headers, `aria-rowindex` on rows, and `aria-colindex` on cells so assistive technology knows each cell's position when rows are virtualized. Selection enables `aria-multiselectable`.
 - One Tab stop enters the grid (`createGridFocus`). Arrow keys move between cells and follow screen direction in RTL. `Home` and `End` move to the row ends; `Ctrl`/`Cmd` + `Home` or `End` move to the first and last cells; `PageUp` and `PageDown` move one page.
 - Arrow keys also reach the header, selection column, and totals. Press `Enter` or `Space` on a header to sort, on a selection cell to toggle its checkbox, or on an interactive total to open its menu.
 - Pressing `Enter` on a first-column cell calls `onRowOpen`. Pressing `Space` on a cell toggles selection for that row. `Shift` + click on a row checkbox selects a range.
@@ -44,7 +50,7 @@
 
 ## OpenUI
 
-`RecordTable` provides a read-only OpenUI definition: `RecordTable(label, columns, rows, sort, locale)`. Columns declare `id`, `header`, `type`, and optional `aggregate`, `currency`, `align`, and `options`. Rows pass `id` and `cells` with string, number, boolean, or null values. Streamed tables omit selection checkboxes and menus.
+`RecordTable` provides a read-only OpenUI definition: `RecordTable(label, columns, rows, sort, locale)`. Columns declare `id`, `header`, `type`, and optional `aggregate`, `currency`, `align`, and `options`. Rows pass `id` and `cells` with string, number, boolean, or null values. Streamed tables omit selection checkboxes and menus, and display static totals using each column's `aggregate`. Header sorting remains interactive; a changed streamed `sort` replaces the local sort choice.
 
 ```tsx
 import { MenuItem, RecordTable, type RecordColumn } from "@tensquads/ui/react";
