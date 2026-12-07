@@ -70,4 +70,83 @@ test.describe("Products template", () => {
 		await expect(agentHeader.getByRole("button", { name: "Run Arabic description" })).toBeVisible();
 		await expect(grid.locator('[data-agent-state="running"]')).toHaveCount(0);
 	});
+
+	for (const action of ["Run", "Pause"] as const) {
+		test(`finishes a cell save when ${action} cancels agent work`, async ({ page }) => {
+			await page.goto("/templates/products?locale=en&theme=light&frame=true");
+			await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+			await page.clock.install();
+			await page.clock.pauseAt(new Date(Date.now() + 1000));
+			const grid = page.getByRole("grid", { name: "Products" });
+			if (action === "Pause") await grid.getByRole("button", { name: "Run Arabic description" }).click();
+			const priceCell = grid.locator('[data-row-id="p-01"] td[data-col="price"]');
+			await priceCell.click();
+			await priceCell.getByRole("textbox").fill("950");
+			await priceCell.getByRole("textbox").press("Enter");
+			await grid.getByRole("button", { name: `${action} Arabic description` }).click();
+			await page.clock.runFor(200);
+			await expect(priceCell).toContainText("SAR 950.00");
+			await expect(priceCell.getByRole("status", { name: "Saved", exact: true })).toBeAttached();
+		});
+	}
+
+	for (const reducedMotion of [false, true]) {
+		test(`requeues canceled rows when replacing a run with reduced motion ${reducedMotion}`, async ({ page }) => {
+			await page.goto("/templates/products?locale=en&theme=light&frame=true");
+			await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+			await page.clock.install();
+			await page.clock.pauseAt(new Date(Date.now() + 1000));
+			const grid = page.getByRole("grid", { name: "Products" });
+			await grid.locator('[data-row-id="p-01"] [role="checkbox"]').click();
+			await grid.getByRole("button", { name: "Run Arabic description" }).click();
+			await expect(grid.locator('[data-row-id="p-04"] [data-agent-state="running"]')).toBeAttached();
+			if (reducedMotion) await page.emulateMedia({ reducedMotion: "reduce" });
+			await page.getByRole("button", { name: "Ask Alexandria to write descriptions" }).click();
+			await expect(grid.locator('[data-row-id="p-04"] [data-agent-state="queued"]')).toBeAttached();
+			await page.clock.runFor(420);
+			await expect(grid.locator('[data-row-id="p-01"] [data-agent-state="done"]')).toBeAttached();
+			await expect(grid.locator('[data-agent-state="running"]')).toHaveCount(0);
+			await expect(grid.getByRole("button", { name: "Run Arabic description" })).toBeVisible();
+		});
+	}
+
+	test("keeps retries owned through bulk completion and replacement", async ({ page }) => {
+		await page.goto("/templates/products?locale=en&theme=light&frame=true");
+		await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+		await page.clock.install();
+		await page.clock.pauseAt(new Date(Date.now() + 1000));
+		const grid = page.getByRole("grid", { name: "Products" });
+		const bar = page.locator('[data-slot="record-table-selection-bar"]');
+		const p07 = grid.locator('[data-row-id="p-07"]');
+		await p07.locator('[role="checkbox"]').click();
+		await bar.getByRole("button", { name: "Ask Alexandria to write descriptions" }).click();
+		await page.clock.runFor(420);
+		await expect(p07.locator('[data-agent-state="failed"]')).toBeAttached();
+		await bar.getByRole("button", { name: "Clear", exact: true }).click();
+		await grid.locator('[data-row-id="p-01"] [role="checkbox"]').click();
+		await bar.getByRole("button", { name: "Ask Alexandria to write descriptions" }).click();
+		await page.clock.runFor(100);
+		await p07.getByRole("button", { name: /Retry/ }).click();
+		await page.clock.runFor(320);
+		await expect(grid.getByRole("button", { name: "Pause Arabic description" })).toBeVisible();
+		await expect(p07.locator('[data-agent-state="running"]')).toBeAttached();
+		await bar.getByRole("button", { name: "Ask Alexandria to write descriptions" }).click();
+		await expect(p07.locator('[data-agent-state="queued"]')).toBeAttached();
+		await page.clock.runFor(420);
+		await expect(grid.getByRole("button", { name: "Run Arabic description" })).toBeVisible();
+	});
+
+	test("duplicates a running row as queued work", async ({ page }) => {
+		await page.goto("/templates/products?locale=en&theme=light&frame=true");
+		await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+		await page.clock.install();
+		await page.clock.pauseAt(new Date(Date.now() + 1000));
+		const grid = page.getByRole("grid", { name: "Products" });
+		await grid.getByRole("button", { name: "Run Arabic description" }).click();
+		await grid.locator('[data-row-id="p-04"] td[data-col="product"]').click({ button: "right" });
+		await page.getByRole("menuitem", { name: "Duplicate", exact: true }).click();
+		await page.getByRole("textbox", { name: /Search products/ }).fill("ABY-0214");
+		await expect(grid.locator('[data-row-id="p-41"] [data-agent-state="queued"]')).toBeAttached();
+	});
+
 });

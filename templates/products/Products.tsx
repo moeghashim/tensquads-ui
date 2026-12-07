@@ -791,35 +791,42 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 	const [cellStatus, setCellStatus] = useState<Record<string, CellSaveStatus>>({});
 	const [agentRunning, setAgentRunning] = useState(false);
 
-	const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+	const agentTimersRef = useRef(new Set<ReturnType<typeof setTimeout>>());
+	const saveTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 	const productsRef = useRef(products);
 	productsRef.current = products;
 	const failedOnceRef = useRef(false);
 	const nextProductNumRef = useRef(41);
 
-	const clearTimers = useCallback(() => {
-		for (const id of timersRef.current) clearTimeout(id);
-		timersRef.current = [];
+	const clearAgentTimers = useCallback(() => {
+		for (const id of agentTimersRef.current) clearTimeout(id);
+		agentTimersRef.current.clear();
 	}, []);
 
-	useEffect(() => clearTimers, [clearTimers]);
+	useEffect(
+		() => () => {
+			clearAgentTimers();
+			for (const id of saveTimersRef.current) clearTimeout(id);
+		},
+		[clearAgentTimers],
+	);
 
 	const pauseAgentRun = useCallback(() => {
-		clearTimers();
+		clearAgentTimers();
 		setAgentRunning(false);
 		setProducts((prev) => prev.map((p) => (p.descState === "running" ? { ...p, descState: "queued" } : p)));
-	}, [clearTimers]);
+	}, [clearAgentTimers]);
 
 	const startAgentRun = useCallback(
 		(targetRowIds?: string[]) => {
-			clearTimers();
+			pauseAgentRun();
 			const targetSet = targetRowIds && targetRowIds.length > 0 ? new Set(targetRowIds) : null;
 
 			if (prefersReducedMotion()) {
 				setAgentRunning(false);
 				setProducts((prev) =>
 					prev.map((p) => {
-						const match = targetSet ? targetSet.has(p.id) : p.descState === "queued" || p.descState === "failed";
+						const match = targetSet ? targetSet.has(p.id) : p.descState !== "done";
 						if (!match) return p;
 						return { ...p, description: p.draftDescription, descState: "done" };
 					}),
@@ -869,16 +876,15 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 								return p;
 							}),
 						);
-						if (!nextRowId) {
-							setAgentRunning(false);
-						}
+						agentTimersRef.current.delete(doneTimer);
+						setAgentRunning(agentTimersRef.current.size > 0);
 					},
 					stepMs * (index + 1),
 				);
-				timersRef.current.push(doneTimer);
+				agentTimersRef.current.add(doneTimer);
 			});
 		},
-		[clearTimers],
+		[pauseAgentRun],
 	);
 
 	const handleCellRetry = useCallback((rowId: string) => {
@@ -888,13 +894,16 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 			);
 			return;
 		}
+		setAgentRunning(true);
 		setProducts((prev) => prev.map((p) => (p.id === rowId ? { ...p, descState: "running" } : p)));
 		const timer = setTimeout(() => {
 			setProducts((prev) =>
 				prev.map((p) => (p.id === rowId ? { ...p, description: p.draftDescription, descState: "done" } : p)),
 			);
+			agentTimersRef.current.delete(timer);
+			setAgentRunning(agentTimersRef.current.size > 0);
 		}, 350);
-		timersRef.current.push(timer);
+		agentTimersRef.current.add(timer);
 	}, []);
 
 	const handleAddProduct = useCallback(() => {
@@ -940,7 +949,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 		const timer = setTimeout(() => {
 			setCellStatus((prev) => ({ ...prev, [key]: "saved" }));
 		}, 160);
-		timersRef.current.push(timer);
+		saveTimersRef.current.push(timer);
 	}, []);
 
 	const searchedProducts = useMemo(() => {
@@ -1116,6 +1125,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 							...source,
 							id: `p-${num}`,
 							sku: `${source.sku}-COPY`,
+							descState: source.descState === "running" ? "queued" : source.descState,
 						},
 					]);
 				}}
