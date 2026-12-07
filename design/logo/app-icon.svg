@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="TenSquads app icon" width="128" height="128"><title>TenSquads app icon</title><rect width="128" height="128" rx="29" fill="#151515"/><g transform="translate(14.8 17.45) scale(.77)"><g transform="matrix(1 0 -.176327 1 11 0)">
+    <circle cx="36.5" cy="23.5" r="9.5" fill="#F2927D"/>
+    <path d="M18 56 Q18 48 25 45 L39 39 Q47 36 47 44 V89 C47 98 41 104 32.5 104 C24 104 18 98 18 89 Z" fill="#F2927D"/>
+    <path d="M90 32 C106 32 115 43 115 59 V74 C115 93 103 104 85 104 C67 104 56 93 56 77 V64 C56 49 65 41 77 37 L87 33 Q89 32 90 32 Z M85 49 C78 49 74 54 74 61 V74 C74 82 78 87 85 87 C92 87 97 82 97 74 V61 C97 54 92 49 85 49 Z" fill="#FFF8F1" fill-rule="evenodd"/>
+  </g></g></svg>
