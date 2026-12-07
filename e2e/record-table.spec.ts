@@ -226,4 +226,24 @@ test.describe("RecordTable", () => {
 		await bar.getByRole("button", { name: "Clear" }).click();
 		await expect(bar).toHaveCount(0);
 	});
+
+	test("Tab after editing reveals a destination column that starts outside a narrow viewport", async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		const grid = page.getByTestId("record-table-products-card").getByRole("grid", { name: "Products", exact: true });
+		await expect(grid).toBeVisible();
+
+		const row = grid.locator('tbody tr[data-row-id="p-01"]');
+		const priceCell = row.locator('[data-col="price"]');
+		const stockCell = row.locator('[data-col="stock"]');
+		await expect(stockCell).not.toBeInViewport({ ratio: 1 });
+
+		await priceCell.click();
+		const priceInput = grid.getByRole("textbox", { name: /Price for Royal Cambodian Oud/ });
+		await expect(priceInput).toBeFocused();
+		await priceInput.press("Tab");
+
+		await expect(stockCell).toBeFocused();
+		await expect(stockCell).toBeInViewport({ ratio: 1 });
+	});
 });

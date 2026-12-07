@@ -1410,4 +1410,60 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 		expect(within(bar).getByText("٣ محدّدة")).toBeInTheDocument();
 		expect(within(bar).getByRole("button", { name: "مسح" })).toBeInTheDocument();
 	});
+
+	it("sets scroll padding for pinned columns and sticky rows and reveals the destination cell after edit", () => {
+		const scrollIntoView = HTMLElement.prototype.scrollIntoView as ReturnType<typeof vi.fn>;
+		scrollIntoView.mockClear();
+
+		const onCommit = vi.fn();
+		const { rerender } = render(
+			<RecordTable
+				aria-label="Wide products"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS}
+				onCellCommit={onCommit}
+			/>,
+		);
+
+		const grid = screen.getByRole("grid", { name: "Wide products" });
+		const scroll = grid.parentElement!;
+		expect(scroll.style.getPropertyValue("--ts-rt-pinned-inline-start")).toBe("190px");
+		expect(scroll.style.getPropertyValue("--ts-rt-sticky-block-start")).toBe("36px");
+		expect(scroll.style.getPropertyValue("--ts-rt-sticky-block-end")).toBe("36px");
+
+		// Tab from price (col 1) to stock (col 2) calls scrollIntoView on the destination cell.
+		const priceCell = grid.querySelector<HTMLElement>('[data-cell="0:1"]')!;
+		const stockCell = grid.querySelector<HTMLElement>('[data-cell="0:2"]')!;
+		fireEvent.click(priceCell);
+		const priceInput = screen.getByRole("textbox", { name: "Price for Oud Reserve" });
+		scrollIntoView.mockClear();
+		fireEvent.keyDown(priceInput, { key: "Tab" });
+		expect(stockCell).toHaveFocus();
+		expect(scrollIntoView).toHaveBeenCalledWith({ block: "nearest", inline: "nearest" });
+		expect(scrollIntoView.mock.instances[0]).toBe(stockCell);
+
+		// Shift+Tab from stock (col 2) back to price (col 1) calls scrollIntoView on price.
+		fireEvent.click(stockCell);
+		const stockInput = screen.getByRole("textbox", { name: "Stock for Oud Reserve" });
+		scrollIntoView.mockClear();
+		fireEvent.keyDown(stockInput, { key: "Tab", shiftKey: true });
+		expect(priceCell).toHaveFocus();
+		expect(scrollIntoView).toHaveBeenCalledWith({ block: "nearest", inline: "nearest" });
+		expect(scrollIntoView.mock.instances[0]).toBe(priceCell);
+
+		// Without selection column or rows, scroll padding reflects only the remaining sticky parts.
+		rerender(
+			<RecordTable
+				aria-label="Wide products"
+				data={[]}
+				getRowId={(r) => r.id}
+				columns={[{ ...EDITABLE_COLUMNS[0]!, width: 220 }, ...EDITABLE_COLUMNS.slice(1)]}
+				selectable={false}
+			/>,
+		);
+		expect(scroll.style.getPropertyValue("--ts-rt-pinned-inline-start")).toBe("220px");
+		expect(scroll.style.getPropertyValue("--ts-rt-sticky-block-start")).toBe("36px");
+		expect(scroll.style.getPropertyValue("--ts-rt-sticky-block-end")).toBe("0px");
+	});
 });

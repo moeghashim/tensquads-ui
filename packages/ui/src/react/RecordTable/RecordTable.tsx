@@ -5,6 +5,7 @@
 import type { GridCell, GridFocusReason } from "@ui-sdk/core";
 import {
 	Children,
+	type CSSProperties,
 	isValidElement,
 	type KeyboardEvent,
 	type ReactElement,
@@ -41,6 +42,9 @@ import type { Aggregate, CellRef, RecordColumn, RecordTableProps, RowMenuTarget,
 import { ROW_HEIGHT, useRowVirtualizer, VirtualRows } from "./virtual.js";
 
 export type * from "./types.js";
+
+const CHECK_COL_WIDTH = 40;
+const DEFAULT_COL_WIDTH = 150;
 
 type EditingCell = {
 	rowId: string;
@@ -291,6 +295,19 @@ function RecordTableRoot<T>({
 			setControlCell(selectionCell ? { area: "selection", col: 0, active: nextActive } : null);
 			setActive(nextActive);
 			handleGridReveal({ row: rr + 1, col: selectionCell ? 0 : cc + (selectable ? 1 : 0) });
+			const revealAndFocus = (container: HTMLElement, target: HTMLElement) => {
+				target.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+				const cellRect = target.getBoundingClientRect();
+				const viewRect = container.getBoundingClientRect();
+				if (viewRect.width > 0 && cellRect.width > 0) {
+					if (cellRect.right > viewRect.right) {
+						container.scrollLeft += cellRect.right - viewRect.right;
+					} else if (cellRect.left < viewRect.left) {
+						container.scrollLeft -= viewRect.left - cellRect.left;
+					}
+				}
+				target.focus({ preventScroll: true });
+			};
 			const findAndFocus = () => {
 				const container = scrollRef.current;
 				if (!container) return false;
@@ -299,13 +316,13 @@ function RecordTableRoot<T>({
 					if (tr.dataset.rowId !== rowId) continue;
 					if (selectionCell) {
 						const check = tr.querySelector<HTMLElement>('td[data-grid-col="0"]');
-						check?.focus({ preventScroll: true });
+						if (check) revealAndFocus(container, check);
 						return !!check;
 					}
 					const cells = tr.querySelectorAll<HTMLElement>("td[data-col]");
 					for (const td of cells) {
 						if (td.dataset.col === col.id) {
-							td.focus({ preventScroll: true });
+							revealAndFocus(container, td);
 							return true;
 						}
 					}
@@ -414,7 +431,16 @@ function RecordTableRoot<T>({
 	const resolvedLabel = ariaLabel ?? (locale === "ar" ? "السجلات" : "Records");
 	const selectAllLabel = locale === "ar" ? "تحديد كل الصفوف" : "Select all rows";
 	const colCount = columns.length + (selectable ? 1 : 0);
-	const totalWidth = (selectable ? 40 : 0) + columns.reduce((sum, col) => sum + (col.width ?? 150), 0);
+	const pinnedInlineStart =
+		(selectable ? CHECK_COL_WIDTH : 0) + (columns[0] ? (columns[0].width ?? DEFAULT_COL_WIDTH) : 0);
+	const totalWidth =
+		(selectable ? CHECK_COL_WIDTH : 0) + columns.reduce((sum, col) => sum + (col.width ?? DEFAULT_COL_WIDTH), 0);
+	const scrollStyle = {
+		...(maxHeight !== undefined ? { maxBlockSize: maxHeight } : undefined),
+		"--ts-rt-pinned-inline-start": `${pinnedInlineStart}px`,
+		"--ts-rt-sticky-block-start": `${ROW_HEIGHT}px`,
+		"--ts-rt-sticky-block-end": `${rows.length > 0 ? ROW_HEIGHT : 0}px`,
+	} as CSSProperties;
 	const pageSize = Math.max(
 		5,
 		scrollEl && scrollEl.clientHeight > ROW_HEIGHT * 2
@@ -443,12 +469,7 @@ function RecordTableRoot<T>({
 		: Math.max(0, activeColIdx) + (selectable ? 1 : 0);
 
 	const tableContent = (
-		<div
-			ref={setScrollNode}
-			className="ts-rt-scroll"
-			onScroll={handleScroll}
-			style={maxHeight !== undefined ? { maxBlockSize: maxHeight } : undefined}
-		>
+		<div ref={setScrollNode} className="ts-rt-scroll" onScroll={handleScroll} style={scrollStyle}>
 			<table
 				// biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: Semantic table with interactive APG grid navigation.
 				role="grid"
@@ -462,9 +483,9 @@ function RecordTableRoot<T>({
 				style={{ minInlineSize: totalWidth }}
 			>
 				<colgroup>
-					{selectable && <col style={{ inlineSize: 40 }} />}
+					{selectable && <col style={{ inlineSize: CHECK_COL_WIDTH }} />}
 					{columns.map((col) => (
-						<col key={col.id} style={{ inlineSize: col.width ?? 150 }} />
+						<col key={col.id} style={{ inlineSize: col.width ?? DEFAULT_COL_WIDTH }} />
 					))}
 				</colgroup>
 				<thead>

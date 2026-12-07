@@ -68,6 +68,9 @@
 		max-inline-size: 100%;
 		overflow: auto;
 		overscroll-behavior-inline: contain;
+		scroll-padding-inline-start: var(--ts-rt-pinned-inline-start, 0px);
+		scroll-padding-block-start: var(--ts-rt-sticky-block-start, 0px);
+		scroll-padding-block-end: var(--ts-rt-sticky-block-end, 0px);
 	}
 
 	.ts-rt-table {
