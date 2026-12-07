@@ -1,14 +1,15 @@
 import { readFileSync } from "node:fs";
 import { createParser } from "@openuidev/lang-core";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { createTensquadsLibrary } from "../../openui/index.js";
 import { TensquadsRenderer } from "../../openui/TensquadsRenderer.js";
+import { Button } from "../Button/Button.js";
 import { EmptyState } from "../EmptyState/EmptyState.js";
 import { MenuItem } from "../Menu/Menu.js";
 import { formatCellText } from "./cells.js";
-import { computeAggregate, sortRows } from "./logic.js";
+import { computeAggregate, initialsFor, sortRows } from "./logic.js";
 import { RecordTable } from "./RecordTable.js";
 import type { RecordColumn } from "./types.js";
 
@@ -725,5 +726,390 @@ describe("RecordTable component", () => {
 			expect(within(grid).queryByRole("button", { name: /Calculate|حساب الإجمالي/ })).toBeNull();
 			unmount();
 		}
+	});
+});
+
+describe("RecordTable editing, save marks, drag select, and selection bar", () => {
+	afterEach(() => {
+		vi.useRealTimers();
+		cleanup();
+	});
+
+	const EDITABLE_COLUMNS: RecordColumn<Product>[] = [
+		{ id: "name", header: "Product", type: "text", editable: true, accessor: (r) => r.name },
+		{ id: "price", header: "Price", type: "currency", currency: "SAR", editable: true, accessor: (r) => r.price },
+		{
+			id: "stock",
+			header: "Stock",
+			type: "number",
+			editable: true,
+			inputType: "numeric",
+			accessor: (r) => r.stock,
+		},
+		{
+			id: "status",
+			header: "Status",
+			type: "tag",
+			editable: true,
+			accessor: (r) => r.status,
+			options: [
+				{ value: "Live", tone: "success" },
+				{ value: "Draft", tone: "default" },
+				{ value: "Out of stock", tone: "danger" },
+			],
+		},
+		{
+			id: "owner",
+			header: "Owner",
+			type: "person",
+			editable: true,
+			accessor: (r) => r.owner,
+			options: [{ value: "Noura Ali" }, { value: "Khalid Omar" }, { value: "Sara Noor" }],
+		},
+		{ id: "url", header: "URL", type: "url", editable: true, accessor: (r) => r.url },
+		{ id: "updated", header: "Updated", type: "date", editable: true, accessor: (r) => r.updated },
+		{ id: "featured", header: "Featured", type: "boolean", editable: true, accessor: (r) => r.featured },
+	];
+
+	it("skips words that do not start with a letter in initialsFor", () => {
+		expect(initialsFor("Amber & Musk Bukhoor 60g")).toBe("AM");
+		expect(initialsFor("Royal Cambodian Oud 100ml")).toBe("RC");
+		expect(initialsFor("عود & مسك ٦٠ جم")).toBe("عم");
+		expect(initialsFor("— 2026 & Beta")).toBe("BE");
+	});
+
+	it("opens text, currency, number, url, and date editors with raw values and expected input attributes", () => {
+		const onCommit = vi.fn();
+		const rowsWithEmpty: Product[] = [
+			...SAMPLE_PRODUCTS,
+			{ ...SAMPLE_PRODUCTS[0]!, id: "p4", name: "Empty Price", price: null },
+		];
+		render(
+			<RecordTable
+				aria-label="Editable products"
+				data={rowsWithEmpty}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS}
+				onCellCommit={onCommit}
+			/>,
+		);
+		const grid = screen.getByRole("grid", { name: "Editable products" });
+
+		// Currency shows raw number "1000" with decimal inputMode, not "SAR 1,000.00".
+		const priceCell = grid.querySelector<HTMLElement>('[data-cell="0:1"]')!;
+		fireEvent.click(priceCell);
+		const priceInput = screen.getByRole("textbox", { name: "Price for Oud Reserve" });
+		expect(priceInput).toHaveValue("1000");
+		expect(priceInput).toHaveAttribute("inputmode", "decimal");
+		fireEvent.keyDown(priceInput, { key: "Escape" });
+
+		// Empty numeric cell opens empty.
+		const emptyPriceCell = grid.querySelector<HTMLElement>('[data-cell="3:1"]')!;
+		fireEvent.click(emptyPriceCell);
+		const emptyPriceInput = screen.getByRole("textbox", { name: "Price for Empty Price" });
+		expect(emptyPriceInput).toHaveValue("");
+		fireEvent.keyDown(emptyPriceInput, { key: "Escape" });
+
+		// Numeric inputType uses numeric inputMode.
+		const stockCell = grid.querySelector<HTMLElement>('[data-cell="0:2"]')!;
+		fireEvent.click(stockCell);
+		const stockInput = screen.getByRole("textbox", { name: "Stock for Oud Reserve" });
+		expect(stockInput).toHaveValue("9");
+		expect(stockInput).toHaveAttribute("inputmode", "numeric");
+		fireEvent.keyDown(stockInput, { key: "Escape" });
+
+		// URL uses type="url" and inputMode="url".
+		const urlCell = grid.querySelector<HTMLElement>('[data-cell="0:5"]')!;
+		fireEvent.click(urlCell);
+		const urlInput = screen.getByRole("textbox", { name: "URL for Oud Reserve" });
+		expect(urlInput).toHaveAttribute("type", "url");
+		expect(urlInput).toHaveAttribute("inputmode", "url");
+		expect(urlInput).toHaveValue("store.sa/oud");
+		fireEvent.keyDown(urlInput, { key: "Escape" });
+
+		// Date uses type="date" and raw ISO date value.
+		const dateCell = grid.querySelector<HTMLElement>('[data-cell="0:6"]')!;
+		fireEvent.click(dateCell);
+		const dateInput = grid.querySelector<HTMLInputElement>('input[type="date"]')!;
+		expect(dateInput).toHaveValue("2026-12-04");
+		fireEvent.change(dateInput, { target: { value: "2026-12-09" } });
+		fireEvent.submit(dateInput.closest("form")!);
+		expect(onCommit).toHaveBeenCalledWith("p1", "updated", "2026-12-09");
+	});
+
+	it("supports Enter, F2, typing, Tab, Shift+Tab, Escape, and blur commit", () => {
+		const onCommit = vi.fn();
+		render(
+			<RecordTable
+				aria-label="Editable products"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS}
+				onCellCommit={onCommit}
+			/>,
+		);
+		const grid = screen.getByRole("grid", { name: "Editable products" });
+
+		// Enter starts edit; submit (Enter) commits and moves down.
+		const priceCell0 = grid.querySelector<HTMLElement>('[data-cell="0:1"]')!;
+		priceCell0.focus();
+		fireEvent.keyDown(priceCell0, { key: "Enter" });
+		const input0 = screen.getByRole("textbox", { name: "Price for Oud Reserve" });
+		fireEvent.change(input0, { target: { value: "750" } });
+		fireEvent.submit(input0.closest("form")!);
+		expect(onCommit).toHaveBeenLastCalledWith("p1", "price", "750");
+		expect(grid.querySelector<HTMLElement>('[data-cell="1:1"]')).toHaveAttribute("data-active", "");
+
+		// F2 starts edit; Tab commits and moves to inline end.
+		const priceCell1 = grid.querySelector<HTMLElement>('[data-cell="1:1"]')!;
+		priceCell1.focus();
+		fireEvent.keyDown(priceCell1, { key: "F2" });
+		const input1 = screen.getByRole("textbox", { name: "Price for Rose Attar" });
+		fireEvent.change(input1, { target: { value: "120" } });
+		fireEvent.keyDown(input1, { key: "Tab" });
+		expect(onCommit).toHaveBeenLastCalledWith("p2", "price", "120");
+		expect(grid.querySelector<HTMLElement>('[data-cell="1:2"]')).toHaveAttribute("data-active", "");
+
+		// Typing a character starts edit with that character; Shift+Tab commits and moves to inline start.
+		const stockCell1 = grid.querySelector<HTMLElement>('[data-cell="1:2"]')!;
+		stockCell1.focus();
+		fireEvent.keyDown(stockCell1, { key: "5" });
+		const stockInput = screen.getByRole("textbox", { name: "Stock for Rose Attar" });
+		expect(stockInput).toHaveValue("5");
+		fireEvent.keyDown(stockInput, { key: "Tab", shiftKey: true });
+		expect(onCommit).toHaveBeenLastCalledWith("p2", "stock", "5");
+		expect(grid.querySelector<HTMLElement>('[data-cell="1:1"]')).toHaveAttribute("data-active", "");
+
+		// Escape cancels without committing.
+		onCommit.mockClear();
+		fireEvent.click(priceCell1);
+		const cancelInput = screen.getByRole("textbox", { name: "Price for Rose Attar" });
+		fireEvent.change(cancelInput, { target: { value: "9999" } });
+		fireEvent.keyDown(cancelInput, { key: "Escape" });
+		expect(onCommit).not.toHaveBeenCalled();
+
+		// Blur commits.
+		fireEvent.click(priceCell1);
+		const blurInput = screen.getByRole("textbox", { name: "Price for Rose Attar" });
+		fireEvent.change(blurInput, { target: { value: "210" } });
+		fireEvent.blur(blurInput);
+		expect(onCommit).toHaveBeenCalledWith("p2", "price", "210");
+	});
+
+	it("rejects invalid numbers with the Field error style and does not commit", () => {
+		const onCommit = vi.fn();
+		render(
+			<RecordTable
+				aria-label="Editable products"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS}
+				onCellCommit={onCommit}
+			/>,
+		);
+		const grid = screen.getByRole("grid", { name: "Editable products" });
+		const priceCell = grid.querySelector<HTMLElement>('[data-cell="0:1"]')!;
+		fireEvent.click(priceCell);
+		const input = screen.getByRole("textbox", { name: "Price for Oud Reserve" });
+		fireEvent.change(input, { target: { value: "abc" } });
+		fireEvent.submit(input.closest("form")!);
+
+		expect(onCommit).not.toHaveBeenCalled();
+		expect(input).toHaveAttribute("aria-invalid", "true");
+		expect(input.closest('[data-slot="field"]')).toHaveAttribute("data-invalid");
+		expect(screen.getByText("Enter a valid number")).toHaveAttribute("data-slot", "field-error");
+
+		// Typing a valid number clears the error and commits.
+		fireEvent.change(input, { target: { value: "880.50" } });
+		expect(input).not.toHaveAttribute("aria-invalid", "true");
+		fireEvent.submit(input.closest("form")!);
+		expect(onCommit).toHaveBeenCalledWith("p1", "price", "880.50");
+	});
+
+	it("opens searchable tag and person pickers with checked current values", () => {
+		const onCommit = vi.fn();
+		render(
+			<RecordTable
+				aria-label="Editable products"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS}
+				onCellCommit={onCommit}
+			/>,
+		);
+		const grid = screen.getByRole("grid", { name: "Editable products" });
+
+		// Tag picker
+		const statusCell = grid.querySelector<HTMLElement>('[data-cell="0:3"]')!;
+		fireEvent.click(statusCell);
+		const combo = screen.getByRole("combobox", { name: "Status" });
+		const liveOption = screen.getByRole("option", { name: "Live" });
+		expect(liveOption).toHaveAttribute("aria-selected", "true");
+		fireEvent.change(combo, { target: { value: "Out" } });
+		const outOption = screen.getByRole("option", { name: "Out of stock" });
+		fireEvent.click(outOption);
+		expect(onCommit).toHaveBeenCalledWith("p1", "status", "Out of stock");
+
+		// Person picker
+		const ownerCell = grid.querySelector<HTMLElement>('[data-cell="0:4"]')!;
+		fireEvent.click(ownerCell);
+		const ownerCombo = screen.getByRole("combobox", { name: "Owner" });
+		expect(screen.getByRole("option", { name: "Noura Ali" })).toHaveAttribute("aria-selected", "true");
+		fireEvent.change(ownerCombo, { target: { value: "Sara" } });
+		fireEvent.click(screen.getByRole("option", { name: "Sara Noor" }));
+		expect(onCommit).toHaveBeenCalledWith("p1", "owner", "Sara Noor");
+	});
+
+	it("toggles editable boolean cells immediately on click or Space", () => {
+		const onCommit = vi.fn();
+		render(
+			<RecordTable
+				aria-label="Editable products"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS}
+				onCellCommit={onCommit}
+			/>,
+		);
+		const grid = screen.getByRole("grid", { name: "Editable products" });
+		const boolCell0 = grid.querySelector<HTMLElement>('[data-cell="0:7"]')!;
+		fireEvent.click(boolCell0);
+		expect(onCommit).toHaveBeenLastCalledWith("p1", "featured", false);
+
+		const boolCell1 = grid.querySelector<HTMLElement>('[data-cell="1:7"]')!;
+		boolCell1.focus();
+		fireEvent.keyDown(boolCell1, { key: " " });
+		expect(onCommit).toHaveBeenLastCalledWith("p2", "featured", true);
+	});
+
+	it("shows the saving dot after 150 ms and the drawn saved check mark", () => {
+		vi.useFakeTimers();
+		const { rerender } = render(
+			<RecordTable
+				aria-label="Save marks"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS}
+				cellStatus={{ "p1:price": "saving" }}
+			/>,
+		);
+
+		// Before 150 ms: no saving dot.
+		expect(screen.queryByRole("status", { name: "Saving" })).toBeNull();
+		act(() => {
+			vi.advanceTimersByTime(149);
+		});
+		expect(screen.queryByRole("status", { name: "Saving" })).toBeNull();
+		act(() => {
+			vi.advanceTimersByTime(1);
+		});
+		const savingMark = screen.getByRole("status", { name: "Saving" });
+		expect(savingMark).toHaveAttribute("data-save-status", "saving");
+
+		// Saved state shows drawn mark immediately.
+		rerender(
+			<RecordTable
+				aria-label="Save marks"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS}
+				cellStatus={{ "p1:price": "saved" }}
+			/>,
+		);
+		const savedMark = screen.getByRole("status", { name: "Saved" });
+		expect(savedMark).toHaveAttribute("data-save-status", "saved");
+		expect(savedMark).toHaveAttribute("data-ts-play", "");
+		expect(savedMark.querySelector("[data-ts-stroke]")).not.toBeNull();
+	});
+
+	it("supports drag to select and Shift+arrows on the checkbox column", () => {
+		const onSelectionChange = vi.fn();
+		render(
+			<RecordTable
+				aria-label="Selectable products"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS.slice(0, 3)}
+				onSelectionChange={onSelectionChange}
+			/>,
+		);
+		const grid = screen.getByRole("grid", { name: "Selectable products" });
+		const row0CheckCell = grid.querySelector<HTMLElement>('tr[data-ri="0"] td.ts-rt-check-td')!;
+		const row2Tr = grid.querySelector<HTMLElement>('tr[data-ri="2"]')!;
+
+		// Drag from row 0 to row 2.
+		fireEvent.pointerDown(row0CheckCell, { button: 0, pointerType: "mouse", clientX: 10, clientY: 10 });
+		fireEvent.pointerMove(row2Tr, { clientX: 10, clientY: 80 });
+		fireEvent.pointerUp(window);
+		expect(onSelectionChange).toHaveBeenLastCalledWith(["p1", "p2", "p3"]);
+
+		// Shift+ArrowDown on checkbox column extends selection.
+		const onShiftSelect = vi.fn();
+		cleanup();
+		render(
+			<RecordTable
+				aria-label="Shift arrow products"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS.slice(0, 3)}
+				onSelectionChange={onShiftSelect}
+			/>,
+		);
+		const shiftGrid = screen.getByRole("grid", { name: "Shift arrow products" });
+		const check0 = shiftGrid.querySelector<HTMLElement>('tr[data-ri="0"] td.ts-rt-check-td')!;
+		check0.focus();
+		fireEvent.keyDown(check0, { key: "ArrowDown", shiftKey: true });
+		expect(onShiftSelect).toHaveBeenLastCalledWith(["p1", "p2"]);
+	});
+
+	it("renders the selection bar with count, Clear, and data-agent-confirm on Delete", () => {
+		function Harness() {
+			const [sel, setSel] = useState<string[]>(["p1", "p2"]);
+			return (
+				<RecordTable
+					aria-label="Bar table"
+					data={SAMPLE_PRODUCTS}
+					getRowId={(r) => r.id}
+					columns={EDITABLE_COLUMNS.slice(0, 3)}
+					selection={sel}
+					onSelectionChange={setSel}
+					selectionBar={({ rowIds }) => (
+						<Button variant="danger" size="sm" data-agent-confirm={`Delete ${rowIds.length} products`}>
+							Delete
+						</Button>
+					)}
+				/>
+			);
+		}
+		render(<Harness />);
+		const bar = screen.getByRole("region", { name: "Selection actions" });
+		expect(bar).toHaveAttribute("data-slot", "record-table-selection-bar");
+		expect(within(bar).getByText("2 selected")).toBeInTheDocument();
+		const delBtn = within(bar).getByRole("button", { name: "Delete" });
+		expect(delBtn).toHaveAttribute("data-agent-confirm", "Delete 2 products");
+
+		fireEvent.click(within(bar).getByRole("button", { name: "Clear" }));
+		expect(screen.queryByRole("region", { name: "Selection actions" })).toBeNull();
+	});
+
+	it("renders localized Arabic count and Clear in the selection bar", () => {
+		render(
+			<RecordTable
+				aria-label="جدول التحديد"
+				locale="ar"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS.slice(0, 2)}
+				defaultSelection={["p1", "p2", "p3"]}
+				selectionBar={({ rowIds }) => (
+					<Button variant="danger" size="sm" data-agent-confirm={`حذف ${rowIds.length} منتجات`}>
+						حذف
+					</Button>
+				)}
+			/>,
+		);
+		const bar = screen.getByRole("region", { name: "إجراءات التحديد" });
+		expect(within(bar).getByText("٣ محدّدة")).toBeInTheDocument();
+		expect(within(bar).getByRole("button", { name: "مسح" })).toBeInTheDocument();
 	});
 });

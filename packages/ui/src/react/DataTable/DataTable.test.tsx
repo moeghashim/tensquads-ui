@@ -34,6 +34,17 @@ describe("DataTable", () => {
 		expect(getByText("NG")).toBeInTheDocument();
 	});
 
+	it("skips words that do not start with a letter when deriving initials", () => {
+		render(
+			<>
+				<EntityCell name="Amber & Musk Bukhoor 60g" detail="Perfume" />
+				<EntityCell name="عود & مسك ٦٠ جم" detail="عطور" />
+			</>,
+		);
+		expect(screen.getByText("AM")).toBeInTheDocument();
+		expect(screen.getByText("عم")).toBeInTheDocument();
+	});
+
 	it("renders an informational status as an info Badge", () => {
 		render(<StatusCell label="Processing" tone="info" />);
 		expect(screen.getByText("Processing")).toHaveAttribute("data-slot", "badge");

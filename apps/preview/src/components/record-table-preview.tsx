@@ -5,9 +5,11 @@ import { Card } from "../../../../packages/ui/src/react/Card/Card";
 import { EmptyState } from "../../../../packages/ui/src/react/EmptyState/EmptyState";
 import { MenuItem, MenuSeparator } from "../../../../packages/ui/src/react/Menu/Menu";
 import {
+	type CellSaveStatus,
 	type RecordColumn,
 	RecordTable,
 	type RowMenuTarget,
+	type SelectionBarTarget,
 } from "../../../../packages/ui/src/react/RecordTable/RecordTable";
 import type { Locale } from "../../../../packages/ui/src/schemas";
 
@@ -193,6 +195,10 @@ function generateThousandRows(locale: Locale): BulkRow[] {
 export function RecordTablePreview({ locale, stream }: { locale: Locale; stream: string | null }) {
 	const ar = locale === "ar";
 	const [rows, setRows] = useState<ProductRow[]>(() => productRows(locale));
+	const [selection, setSelection] = useState<string[]>([]);
+	const [cellStatus, setCellStatus] = useState<Record<string, CellSaveStatus>>({});
+	const [barRows, setBarRows] = useState<ProductRow[]>(() => productRows(locale).slice(0, 5));
+	const [barSelection, setBarSelection] = useState<string[]>(["p-01", "p-02", "p-03"]);
 	const nextProductNumber = useRef(11);
 	const [lastEvent, setLastEvent] = useState<string | null>(null);
 	const thousandRows = useMemo(() => generateThousandRows(locale), [locale]);
@@ -215,6 +221,7 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 				type: "currency",
 				currency: "SAR",
 				width: 128,
+				editable: true,
 				accessor: (r) => r.price,
 				aggregate: "avg",
 			},
@@ -223,6 +230,8 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 				header: ar ? "المخزون" : "Stock",
 				type: "number",
 				width: 96,
+				editable: true,
+				inputType: "numeric",
 				accessor: (r) => r.stock,
 				aggregate: "sum",
 			},
@@ -231,6 +240,7 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 				header: ar ? "الحالة" : "Status",
 				type: "tag",
 				width: 128,
+				editable: true,
 				accessor: (r) => r.status,
 				options: [
 					{ value: "Live", label: ar ? "نشط" : "Live", tone: "success" },
@@ -243,20 +253,35 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 				header: ar ? "الفئة" : "Category",
 				type: "tag",
 				width: 112,
+				editable: true,
 				accessor: (r) => r.category,
+				options: [
+					{ value: ar ? "عطور" : "Perfume", tone: "default" },
+					{ value: ar ? "ملابس" : "Clothing", tone: "default" },
+					{ value: ar ? "تمور" : "Dates", tone: "default" },
+					{ value: ar ? "قهوة" : "Coffee", tone: "default" },
+				],
 			},
 			{
 				id: "owner",
 				header: ar ? "المسؤول" : "Owner",
 				type: "person",
 				width: 160,
+				editable: true,
 				accessor: (r) => r.owner,
+				options: [
+					{ value: ar ? "نورة العتيبي" : "Noura Al-Otaibi" },
+					{ value: ar ? "خالد الحربي" : "Khalid Al-Harbi" },
+					{ value: ar ? "سارة القحطاني" : "Sara Al-Qahtani" },
+					{ value: ar ? "عمر الدوسري" : "Omar Al-Dosari" },
+				],
 			},
 			{
 				id: "url",
 				header: ar ? "الرابط" : "URL",
 				type: "url",
 				width: 196,
+				editable: true,
 				accessor: (r) => r.url,
 			},
 			{
@@ -264,6 +289,7 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 				header: ar ? "آخر تحديث" : "Updated",
 				type: "date",
 				width: 124,
+				editable: true,
 				accessor: (r) => r.updated,
 			},
 			{
@@ -271,6 +297,7 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 				header: ar ? "مميز" : "Featured",
 				type: "boolean",
 				width: 88,
+				editable: true,
 				accessor: (r) => r.featured,
 			},
 		],
@@ -326,6 +353,37 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 		[ar],
 	);
 
+	const handleCellCommit = (rowId: string, columnId: string, value: string | boolean) => {
+		setRows((prev) =>
+			prev.map((row) => {
+				if (row.id !== rowId) return row;
+				if (columnId === "price") {
+					const next = value === "" ? 0 : Number(value);
+					return Number.isNaN(next) ? row : { ...row, price: next };
+				}
+				if (columnId === "stock") {
+					const next = value === "" ? 0 : Number(value);
+					return Number.isNaN(next) ? row : { ...row, stock: next };
+				}
+				if (columnId === "status") {
+					return { ...row, status: String(value) as ProductRow["status"] };
+				}
+				if (columnId === "category") return { ...row, category: String(value) };
+				if (columnId === "owner") return { ...row, owner: String(value) };
+				if (columnId === "url") return { ...row, url: String(value) };
+				if (columnId === "updated") return { ...row, updated: String(value) };
+				if (columnId === "featured") return { ...row, featured: Boolean(value) };
+				return row;
+			}),
+		);
+		const key = `${rowId}:${columnId}`;
+		setCellStatus((prev) => ({ ...prev, [key]: "saving" }));
+		void Promise.resolve().then(() => {
+			setCellStatus((prev) => ({ ...prev, [key]: "saved" }));
+		});
+		setLastEvent(`commit:${rowId}:${columnId}=${String(value)}`);
+	};
+
 	const renderRowMenu = (target: RowMenuTarget) => {
 		const count = target.rowIds.length;
 		const deleteLabel = ar
@@ -345,6 +403,7 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 					onSelect={() => {
 						const remove = new Set(target.rowIds);
 						setRows((prev) => prev.filter((r) => !remove.has(r.id)));
+						setSelection((prev) => prev.filter((id) => !remove.has(id)));
 						setLastEvent(`delete:${target.rowIds.join(",")}`);
 					}}
 				>
@@ -354,10 +413,66 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 		);
 	};
 
+	const renderSelectionBar = (
+		{ rowIds }: SelectionBarTarget,
+		onUpdateRows: typeof setRows,
+		onClearSelection: () => void,
+	) => {
+		const count = rowIds.length;
+		const confirmText = ar
+			? count > 1
+				? `حذف ${count} منتجات`
+				: "حذف منتج واحد"
+			: count > 1
+				? `Delete ${count} products`
+				: "Delete 1 product";
+		return (
+			<>
+				<Button
+					variant="soft"
+					size="sm"
+					onClick={() => {
+						const selectedSet = new Set(rowIds);
+						onUpdateRows((prev) => prev.map((r) => (selectedSet.has(r.id) ? { ...r, status: "Live" } : r)));
+						setLastEvent(`bulk-status:${rowIds.join(",")}`);
+					}}
+				>
+					{ar ? "تعيين الحالة" : "Set status"}
+				</Button>
+				<Button
+					variant="soft"
+					size="sm"
+					onClick={() => {
+						const selectedSet = new Set(rowIds);
+						onUpdateRows((prev) => prev.map((r) => (selectedSet.has(r.id) ? { ...r, price: r.price + 10 } : r)));
+						setLastEvent(`bulk-price:${rowIds.join(",")}`);
+					}}
+				>
+					{ar ? "تغيير السعر" : "Change price"}
+				</Button>
+				<Button
+					variant="danger"
+					size="sm"
+					data-agent-confirm={confirmText}
+					style={{ marginInlineStart: "auto" }}
+					onClick={() => {
+						const remove = new Set(rowIds);
+						onUpdateRows((prev) => prev.filter((r) => !remove.has(r.id)));
+						onClearSelection();
+						setLastEvent(`bulk-delete:${rowIds.join(",")}`);
+					}}
+				>
+					{ar ? "حذف" : "Delete"}
+				</Button>
+			</>
+		);
+	};
+
 	return (
 		<div className="gallery component-list" data-testid="record-table-preview">
 			<Card
 				flush
+				data-testid="record-table-products-card"
 				title={ar ? "المنتجات" : "Products"}
 				count={new Intl.NumberFormat(ar ? "ar-EG-u-nu-arab" : "en-US").format(rows.length)}
 			>
@@ -369,6 +484,11 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 					locale={locale}
 					defaultSort={{ columnId: "price", direction: "desc" }}
 					defaultActiveCell={{ rowId: "p-01", columnId: "price" }}
+					selection={selection}
+					onSelectionChange={setSelection}
+					onCellCommit={handleCellCommit}
+					cellStatus={cellStatus}
+					selectionBar={(target) => renderSelectionBar(target, setRows, () => setSelection([]))}
 					onRowOpen={(rowId) => setLastEvent(`row-open:${rowId}`)}
 					rowMenu={renderRowMenu}
 					empty={
@@ -415,6 +535,24 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 					{lastEvent}
 				</p>
 			)}
+
+			<Card
+				flush
+				data-testid="record-table-selection-card"
+				title={ar ? "شريط التحديد" : "Selection bar"}
+				count={new Intl.NumberFormat(ar ? "ar-EG-u-nu-arab" : "en-US").format(barRows.length)}
+			>
+				<RecordTable
+					aria-label={ar ? "المنتجات المحددة" : "Selected products"}
+					data={barRows}
+					getRowId={(r) => r.id}
+					columns={columns.slice(0, 5)}
+					locale={locale}
+					selection={barSelection}
+					onSelectionChange={setBarSelection}
+					selectionBar={(target) => renderSelectionBar(target, setBarRows, () => setBarSelection([]))}
+				/>
+			</Card>
 
 			<Card
 				flush

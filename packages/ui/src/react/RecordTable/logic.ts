@@ -1,7 +1,63 @@
 // Adapted from Signalt's record table (github.com/Codehagen/Table, MIT).
 
 import type { Locale } from "../../schemas/index.js";
-import type { Aggregate, CellValue, ColumnAlign, ColumnType, RecordColumn, SortState } from "./types.js";
+import { initialsFor } from "../internal/initials.js";
+import type { Aggregate, CellValue, ColumnAlign, ColumnType, InputKind, RecordColumn, SortState } from "./types.js";
+
+export { initialsFor };
+
+export function inputPropsFor(kind: InputKind, columnType?: ColumnType) {
+	if (columnType === "date" && kind === "text") {
+		return { type: "date" } as const;
+	}
+	switch (kind) {
+		case "email":
+			return { type: "email", inputMode: "email" } as const;
+		case "tel":
+			return { type: "tel", inputMode: "tel" } as const;
+		case "url":
+			return { type: "url", inputMode: "url" } as const;
+		case "numeric":
+			return { type: "text", inputMode: "numeric" } as const;
+		case "decimal":
+			return { type: "text", inputMode: "decimal" } as const;
+		default:
+			return { type: "text" } as const;
+	}
+}
+
+export function kindOf(col: { type: ColumnType; inputType?: InputKind }): InputKind {
+	if (col.inputType) return col.inputType;
+	if (col.type === "url") return "url";
+	if (col.type === "number" || col.type === "currency") return "decimal";
+	return "text";
+}
+
+export function textEditable(type: ColumnType): boolean {
+	return type === "text" || type === "number" || type === "currency" || type === "url" || type === "date";
+}
+
+export function normalizeNumericInput(raw: string): string {
+	return raw
+		.trim()
+		.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+		.replace(/[\u06f0-\u06f9]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+		.replace(/\u066b/g, ".");
+}
+
+export function isValidNumericInput(raw: string, kind: InputKind): boolean {
+	const normalized = normalizeNumericInput(raw);
+	if (normalized === "") return true;
+	if (kind === "numeric") {
+		return /^[+-]?\d+$/.test(normalized);
+	}
+	return /^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(normalized) && Number.isFinite(Number(normalized));
+}
+
+export function rawEditorValue(value: CellValue): string {
+	if (isEmpty(value)) return "";
+	return String(value);
+}
 
 export function intlLocaleFor(locale: Locale): string {
 	return locale === "ar" ? "ar-EG-u-nu-arab" : "en-US";
@@ -196,10 +252,4 @@ export function computeAggregate<T>(kind: Aggregate, col: RecordColumn<T>, rows:
 		case "max":
 			return calc((arr) => Math.max(...arr));
 	}
-}
-
-export function initialsFor(name: string): string {
-	const words = name.trim().split(/\s+/).filter(Boolean);
-	const initials = words.length > 1 ? `${words[0]?.[0] ?? ""}${words[1]?.[0] ?? ""}` : (words[0] ?? "").slice(0, 2);
-	return initials.toLocaleUpperCase("en");
 }

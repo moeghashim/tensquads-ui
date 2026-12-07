@@ -579,13 +579,16 @@ export { createRatingController, Rating, RatingItem } from "./Rating/Rating.js";
 export type {
 	Aggregate,
 	CellRef,
+	CellSaveStatus,
 	CellValue,
 	ColumnAlign,
 	ColumnOption,
 	ColumnType,
+	InputKind,
 	RecordColumn,
 	RecordTableProps,
 	RowMenuTarget,
+	SelectionBarTarget,
 	SortState,
 } from "./RecordTable/RecordTable.js";
 export { RecordTable } from "./RecordTable/RecordTable.js";

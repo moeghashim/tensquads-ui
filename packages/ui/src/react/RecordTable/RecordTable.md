@@ -1,35 +1,51 @@
 # RecordTable
 
-`RecordTable` is a dense record grid with typed display cells, pinned header, first column and totals row, sorting, row selection, keyboard navigation, row virtualization, and a row context menu.
+`RecordTable` is a dense record grid with typed display cells, inline editing, searchable pickers, cell save marks, a selection bar, pinned header, first column and totals row, sorting, row selection, keyboard navigation, row virtualization, and a row context menu.
 
 ## When to use
 
-- Use `RecordTable` for dense catalogs, inventory sheets, and multi-row workflows that need typed columns, sorting, totals, multi-row selection, keyboard cell navigation, or hundreds of virtualized rows.
+- Use `RecordTable` for dense catalogs, inventory sheets, and multi-row workflows that need inline editing, typed columns, sorting, totals, multi-row selection, keyboard cell navigation, or hundreds of virtualized rows.
 - Use [DataTable](../DataTable/DataTable.md) for simple read-only lists with up to six columns and single-row selection.
 
 | Prop | Type | Behaviour |
 | --- | --- | --- |
 | `data` | `T[]` | Records to display. |
 | `getRowId` | `(row: T) => string` | Returns a stable string ID for each record. |
-| `columns` | `RecordColumn<T>[]` | Column definitions (`id`, `header`, `type`, `accessor`, `width`, `aggregate`, `currency`, `options`, `cell`, `detail`, `detailMono`, `format`, `align`). |
+| `columns` | `RecordColumn<T>[]` | Column definitions (`id`, `header`, `type`, `accessor`, `width`, `editable`, `inputType`, `aggregate`, `currency`, `options`, `cell`, `detail`, `detailMono`, `format`, `align`). |
 | `aria-label` | `string` | Accessible name for the `<table role="grid">`. Defaults to `"Records"` or `"السجلات"`. |
 | `locale` | `"en" \| "ar"` | Formats numbers, currencies, dates, and totals (`en-US` or `ar-EG-u-nu-arab`). |
 | `sort` / `defaultSort` / `onSortChange` | `SortState` | Controlled or uncontrolled column sort (`{ columnId, direction } \| null`). |
 | `selection` / `defaultSelection` / `onSelectionChange` | `string[]` | Controlled or uncontrolled selected row IDs. |
 | `activeCell` / `defaultActiveCell` / `onActiveCellChange` | `CellRef \| null` | Controlled or uncontrolled active cell (`{ rowId, columnId }`). |
 | `aggregates` / `defaultAggregates` / `onAggregatesChange` | `Record<string, Aggregate>` | Controlled or uncontrolled totals calculation per column. |
+| `onCellCommit` | `(rowId: string, columnId: string, value: string \| boolean) => void` | Called when an inline edit or boolean toggle commits a valid value. |
+| `cellStatus` | `Record<string, "saving" \| "saved">` | Per-cell save mark keyed by `"${rowId}:${columnId}"`. `"saving"` appears after 150 ms; `"saved"` draws a check mark and fades out. |
+| `selectionBar` | `(target: SelectionBarTarget) => ReactNode` | Actions rendered in the selection bar while one or more rows are selected (`target.rowIds`). |
 | `onRowOpen` | `(rowId: string) => void` | Called when the first column title chip is pressed or Enter is pressed on a first-column cell. |
 | `rowMenu` | `(target: RowMenuTarget) => ReactNode` | Returns `MenuItem` elements for right-click, long press, or `Shift+F10`. |
 | `empty` | `ReactNode` | Rendered when `data` is empty (typically [EmptyState](../EmptyState/EmptyState.md)). |
-| `selectable` | `boolean` | Shows the checkbox column and enables Space/Shift+click selection. Defaults to `true`. |
+| `selectable` | `boolean` | Shows the checkbox column and enables Space, Shift+click, Shift+arrows, and drag selection. Defaults to `true`. |
 | `maxHeight` | `number \| string` | Constrains the scroll container height for vertical scrolling and virtualization. |
 | `children` | `ReactNode` | Accepts `RecordTable.Footer` for an action row below the totals row. |
 
 ## Column types
 
-`RecordColumn<T>` supports `"text"`, `"number"`, `"currency"`, `"url"`, `"person"`, `"tag"`, `"date"`, and `"boolean"`. Numbers and currencies use tabular numerals aligned to the inline end. Currency columns default to `"SAR"` and format with `Intl.NumberFormat` unless `format` is provided. Person columns render an [Avatar](../Avatar/Avatar.md) with initials and name. Tag columns render a [Badge](../Badge/Badge.md) using the matching option's tone. Boolean columns render a read-only [Checkbox](../Checkbox/Checkbox.md) (empty values render blank).
+`RecordColumn<T>` supports `"text"`, `"number"`, `"currency"`, `"url"`, `"person"`, `"tag"`, `"date"`, and `"boolean"`. Numbers and currencies use tabular numerals aligned to the inline end. Currency columns default to `"SAR"` and format with `Intl.NumberFormat` unless `format` is provided. Person columns render an [Avatar](../Avatar/Avatar.md) with initials and name. Tag columns render a [Badge](../Badge/Badge.md) using the matching option's tone. Boolean columns render a [Checkbox](../Checkbox/Checkbox.md) (empty values render blank).
 
-The first column displays an initials tile alongside the title chip when its formatted value is nonempty and no custom `cell` renderer is provided. An optional second detail line is configured with `detail` (`(row: T) => string`) and `detailMono` (`boolean`, for monospaced values such as SKUs at `text-xs` in the secondary colour) while keeping the 36 px row height.
+The first column displays an initials tile alongside the title chip when its formatted value is nonempty and no custom `cell` renderer is provided. Initials use words that start with a letter in any script. An optional second detail line is configured with `detail` (`(row: T) => string`) and `detailMono` (`boolean`, for monospaced values such as SKUs at `text-xs` in the secondary colour) while keeping the 36 px row height.
+
+## Inline editing and save marks
+
+Set `editable: true` on a column and handle `onCellCommit(rowId, columnId, value)` to let the host save changes:
+
+- **Text, number, currency, url, and date** columns edit in an [Input](../Input/Input.md) wrapped in a [Field](../Field/Field.md). `inputType` (`"text"`, `"email"`, `"tel"`, `"url"`, `"numeric"`, `"decimal"`) overrides the default `type` and `inputMode` (`decimal` for numbers and prices, `url` for URLs, `date` for dates). Numeric editors display the raw number rather than the formatted string. An invalid number does not commit and displays the Field invalid style and error message.
+- **Tag and person** columns with `options` open a searchable [Combobox](../Combobox/Combobox.md) showing the option tones or avatars, with the current value checked.
+- **Boolean** columns toggle immediately on click or `Space` and commit the new boolean value.
+- **`cellStatus`** displays a pulsing saving dot after 150 ms for `"saving"` and a drawn green check mark that fades out for `"saved"`. The host owns the save lifecycle and sets `cellStatus` keys as `"${rowId}:${columnId}"`.
+
+## Selection bar
+
+Pass `selectionBar={({ rowIds }) => ...}` to display a bar above the table whenever rows are selected. The bar renders the localized selected count, a Clear button, and the returned actions. Destructive actions such as Delete should carry `data-agent-confirm` with the number of selected rows so the agent bridge requires confirmation.
 
 ## Sorting and totals
 
@@ -42,33 +58,52 @@ In React tables, totals cells without a calculation stay visually blank until ho
 ## Keyboard and accessibility
 
 - The grid uses a semantic `<table role="grid">` with `aria-rowcount`, `aria-colcount`, `aria-sort` on column headers, `aria-rowindex` on rows, and `aria-colindex` on cells so assistive technology knows each cell's position when rows are virtualized. Selection enables `aria-multiselectable`.
-- One Tab stop enters the grid (`createGridFocus`). Arrow keys move between cells and follow screen direction in RTL. `Home` and `End` move to the row ends; `Ctrl`/`Cmd` + `Home` or `End` move to the first and last cells; `PageUp` and `PageDown` move one page.
-- Arrow keys also reach the header, selection column, and totals. Press `Enter` or `Space` on a header to sort, on a selection cell to toggle its checkbox, or on an interactive total to open its menu.
-- Pressing `Enter` on a first-column cell calls `onRowOpen`. Pressing `Space` on a cell toggles selection for that row. `Shift` + click on a row checkbox selects a range.
-- `Shift+F10`, the ContextMenu key, right-click, or long press opens `rowMenu`. Destructive menu items marked with `data-agent-confirm` keep that attribute for the agent bridge.
+- One Tab stop enters the grid (`createGridFocus`). Arrow keys move between cells and follow screen direction in RTL.
+- Pressing and dragging over the checkbox column selects or deselects every row passed.
+
+| Key | Context | Action |
+| --- | --- | --- |
+| `ArrowUp` / `ArrowDown` / `ArrowLeft` / `ArrowRight` | Grid cell | Move active cell in screen direction (RTL-aware). |
+| `Home` / `End` | Grid cell | Move to start or end of the current row. |
+| `Ctrl`/`Cmd` + `Home` / `End` | Grid cell | Move to the first or last cell in the grid. |
+| `PageUp` / `PageDown` | Grid cell | Move one page up or down. |
+| `Enter` or `F2` | Editable cell | Start inline editing or open the option picker. |
+| Printable key | Text or numeric editable cell | Start inline editing with that character. |
+| `Enter` | Text or numeric editor | Commit and move to the cell below. |
+| `Tab` / `Shift+Tab` | Inline editor | Commit and move to the inline end or inline start cell. |
+| `Escape` | Inline editor or picker | Cancel and restore the previous value. |
+| `Space` | Editable boolean cell | Toggle value and commit immediately. |
+| `Space` | Data cell | Toggle selection for the current row. |
+| `Shift+ArrowUp` / `Shift+ArrowDown` | Checkbox column | Extend row selection along the checkbox column. |
+| `Enter` | First-column cell with `onRowOpen` | Open the record. |
+| `Shift+F10` or `ContextMenu` | Row cell | Open `rowMenu` for the row or current selection. |
 
 ## Motion
 
 - Selection checkboxes use the drawn mark recipe from [Checkbox](../Checkbox/Checkbox.md).
-- Context and totals menus use the standard popup enter and exit transitions from [Menu](../Menu/Menu.md). Reduced motion replaces movement with a fade.
+- Saved cell marks use the drawn mark recipe and fade out. Under reduced motion, the check fades in and out without stroke drawing.
+- The selection bar enters and exits with the standard enter and exit recipe. Under reduced motion, it fades without travel.
+- Context, picker, and totals popups use the standard popup enter and exit transitions. Reduced motion replaces movement with a fade.
 
 ## OpenUI
 
-`RecordTable` provides a read-only OpenUI definition: `RecordTable(label, columns, rows, sort, locale)`. Columns declare `id`, `header`, `type`, and optional `aggregate`, `currency`, `align`, and `options`. Rows pass `id` and `cells` with string, number, boolean, or null values. Streamed tables omit selection checkboxes and menus, and display static totals using each column's `aggregate`. Header sorting remains interactive; a changed streamed `sort` replaces the local sort choice.
+`RecordTable` provides a read-only OpenUI definition: `RecordTable(label, columns, rows, sort, locale)`. Columns declare `id`, `header`, `type`, and optional `aggregate`, `currency`, `align`, and `options`. Rows pass `id` and `cells` with string, number, boolean, or null values. Streamed tables omit editing, selection checkboxes, selection bars, and menus, and display static totals using each column's `aggregate`. Header sorting remains interactive; a changed streamed `sort` replaces the local sort choice.
 
 ```tsx
-import { MenuItem, RecordTable, type RecordColumn } from "@tensquads/ui/react";
+import { Button, MenuItem, RecordTable, type CellSaveStatus, type RecordColumn } from "@tensquads/ui/react";
+import { useState } from "react";
 
 type Product = { id: string; name: string; price: number; stock: number; status: string };
 
 const columns: RecordColumn<Product>[] = [
   { id: "name", header: "Product", type: "text", accessor: (r) => r.name, aggregate: "count" },
-  { id: "price", header: "Price", type: "currency", currency: "SAR", accessor: (r) => r.price, aggregate: "avg" },
-  { id: "stock", header: "Stock", type: "number", accessor: (r) => r.stock, aggregate: "sum" },
+  { id: "price", header: "Price", type: "currency", currency: "SAR", editable: true, accessor: (r) => r.price, aggregate: "avg" },
+  { id: "stock", header: "Stock", type: "number", editable: true, inputType: "numeric", accessor: (r) => r.stock, aggregate: "sum" },
   {
     id: "status",
     header: "Status",
     type: "tag",
+    editable: true,
     accessor: (r) => r.status,
     options: [
       { value: "Live", tone: "success" },
@@ -77,16 +112,32 @@ const columns: RecordColumn<Product>[] = [
   },
 ];
 
-<RecordTable
-  aria-label="Products"
-  data={products}
-  getRowId={(r) => r.id}
-  columns={columns}
-  onRowOpen={(id) => console.log("Open", id)}
-  rowMenu={({ rowIds }) => (
-    <MenuItem data-agent-confirm={`Delete ${rowIds.length} products`}>Delete</MenuItem>
-  )}
-/>;
+function ProductsGrid({ initial }: { initial: Product[] }) {
+  const [rows, setRows] = useState(initial);
+  const [cellStatus, setCellStatus] = useState<Record<string, CellSaveStatus>>({});
+
+  return (
+    <RecordTable
+      aria-label="Products"
+      data={rows}
+      getRowId={(r) => r.id}
+      columns={columns}
+      cellStatus={cellStatus}
+      onCellCommit={(rowId, columnId, value) => {
+        setRows((prev) => prev.map((r) => (r.id === rowId ? { ...r, [columnId]: value } : r)));
+        setCellStatus((prev) => ({ ...prev, [`${rowId}:${columnId}`]: "saved" }));
+      }}
+      selectionBar={({ rowIds }) => (
+        <Button variant="danger" size="sm" data-agent-confirm={`Delete ${rowIds.length} products`}>
+          Delete
+        </Button>
+      )}
+      rowMenu={({ rowIds }) => (
+        <MenuItem data-agent-confirm={`Delete ${rowIds.length} products`}>Delete</MenuItem>
+      )}
+    />
+  );
+}
 ```
 
 Credits: `RecordTable` is adapted from Signalt's record table (`github.com/Codehagen/Table`, MIT).
