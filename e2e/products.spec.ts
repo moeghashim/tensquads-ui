@@ -97,7 +97,7 @@ test.describe("Products template", () => {
 			await page.clock.install();
 			await page.clock.pauseAt(new Date(Date.now() + 1000));
 			const grid = page.getByRole("grid", { name: "Products" });
-			await grid.locator('[data-row-id="p-01"] [role="checkbox"]').click();
+			await grid.getByRole("checkbox", { name: "Select Royal Cambodian Oud 100ml", exact: true }).click();
 			await grid.getByRole("button", { name: "Run Arabic description" }).click();
 			await expect(grid.locator('[data-row-id="p-04"] [data-agent-state="running"]')).toBeAttached();
 			if (reducedMotion) await page.emulateMedia({ reducedMotion: "reduce" });
@@ -118,19 +118,25 @@ test.describe("Products template", () => {
 		const grid = page.getByRole("grid", { name: "Products" });
 		const bar = page.locator('[data-slot="record-table-selection-bar"]');
 		const p07 = grid.locator('[data-row-id="p-07"]');
-		await p07.locator('[role="checkbox"]').click();
+		const search = page.getByRole("searchbox", { name: "Search products" });
+		await search.fill("COF-0402");
+		await p07.getByRole("checkbox", { name: "Select Khawlani Arabica Whole Bean", exact: true }).click();
 		await bar.getByRole("button", { name: "Ask Alexandria to write descriptions" }).click();
 		await page.clock.runFor(420);
 		await expect(p07.locator('[data-agent-state="failed"]')).toBeAttached();
 		await bar.getByRole("button", { name: "Clear", exact: true }).click();
-		await grid.locator('[data-row-id="p-01"] [role="checkbox"]').click();
+		await search.fill("");
+		await grid.getByRole("checkbox", { name: "Select Royal Cambodian Oud 100ml", exact: true }).click();
 		await bar.getByRole("button", { name: "Ask Alexandria to write descriptions" }).click();
 		await page.clock.runFor(100);
+		await search.fill("COF-0402");
 		await p07.getByRole("button", { name: /Retry/ }).click();
 		await page.clock.runFor(320);
 		await expect(grid.getByRole("button", { name: "Pause Arabic description" })).toBeVisible();
 		await expect(p07.locator('[data-agent-state="running"]')).toBeAttached();
+		await search.fill("");
 		await bar.getByRole("button", { name: "Ask Alexandria to write descriptions" }).click();
+		await search.fill("COF-0402");
 		await expect(p07.locator('[data-agent-state="queued"]')).toBeAttached();
 		await page.clock.runFor(420);
 		await expect(grid.getByRole("button", { name: "Run Arabic description" })).toBeVisible();
@@ -145,8 +151,7 @@ test.describe("Products template", () => {
 		await grid.getByRole("button", { name: "Run Arabic description" }).click();
 		await grid.locator('[data-row-id="p-04"] td[data-col="product"]').click({ button: "right" });
 		await page.getByRole("menuitem", { name: "Duplicate", exact: true }).click();
-		await page.getByRole("textbox", { name: /Search products/ }).fill("ABY-0214");
+		await page.getByRole("searchbox", { name: /Search products/ }).fill("ABY-0214");
 		await expect(grid.locator('[data-row-id="p-41"] [data-agent-state="queued"]')).toBeAttached();
 	});
-
 });
