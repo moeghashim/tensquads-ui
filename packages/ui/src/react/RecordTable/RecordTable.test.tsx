@@ -950,6 +950,75 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 		await waitFor(() => expect(grid.querySelector('[data-cell="1:6"]')).toHaveFocus());
 	});
 
+	it("ignores Enter, Escape, and Tab during IME composition and commits after composition ends", () => {
+		const onCommit = vi.fn();
+		render(
+			<RecordTable
+				aria-label="Editable products"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS}
+				onCellCommit={onCommit}
+			/>,
+		);
+		const grid = screen.getByRole("grid", { name: "Editable products" });
+		const cell0 = grid.querySelector<HTMLElement>('[data-cell="0:0"]')!;
+		fireEvent.click(cell0);
+
+		const input = screen.getByRole("textbox", { name: "Product for Oud Reserve" });
+		fireEvent.change(input, { target: { value: "日本語" } });
+
+		for (const key of ["Enter", "Escape", "Tab"] as const) {
+			expect(fireEvent.keyDown(input, { key, isComposing: true })).toBe(true);
+			expect(fireEvent.keyDown(input, { key, keyCode: 229 })).toBe(true);
+			expect(onCommit).not.toHaveBeenCalled();
+			expect(screen.getByRole("textbox", { name: "Product for Oud Reserve" })).toBeInTheDocument();
+		}
+
+		// After composition ends, Enter commits and moves down.
+		fireEvent.keyDown(input, { key: "Enter" });
+		expect(onCommit).toHaveBeenCalledExactlyOnceWith("p1", "name", "日本語");
+		expect(screen.queryByRole("textbox", { name: "Product for Oud Reserve" })).not.toBeInTheDocument();
+		expect(grid.querySelector<HTMLElement>('[data-cell="1:0"]')).toHaveAttribute("data-active", "");
+	});
+
+	it("ignores IME composing keys in OptionPicker and on editable grid cells", () => {
+		const onCommit = vi.fn();
+		render(
+			<RecordTable
+				aria-label="Editable products"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS}
+				onCellCommit={onCommit}
+			/>,
+		);
+		const grid = screen.getByRole("grid", { name: "Editable products" });
+		const nameCell = grid.querySelector<HTMLElement>('[data-cell="0:0"]')!;
+		nameCell.focus();
+
+		// Composing keys on a grid cell do not start inline editing.
+		expect(fireEvent.keyDown(nameCell, { key: "Enter", isComposing: true })).toBe(true);
+		expect(fireEvent.keyDown(nameCell, { key: "a", keyCode: 229 })).toBe(true);
+		expect(grid.querySelector('[data-slot="record-table-editor"]')).toBeNull();
+
+		// Open OptionPicker on the Status tag column.
+		const statusCell = grid.querySelector<HTMLElement>('[data-cell="0:3"]')!;
+		fireEvent.click(statusCell);
+		const pickerInput = screen.getByRole("combobox", { name: "Status" });
+
+		for (const key of ["Escape", "Tab"] as const) {
+			expect(fireEvent.keyDown(pickerInput, { key, isComposing: true })).toBe(true);
+			expect(fireEvent.keyDown(pickerInput, { key, keyCode: 229 })).toBe(true);
+			expect(screen.getByRole("combobox", { name: "Status" })).toBeInTheDocument();
+		}
+		expect(onCommit).not.toHaveBeenCalled();
+
+		// Escape after composition ends dismisses the picker.
+		fireEvent.keyDown(pickerInput, { key: "Escape" });
+		expect(screen.queryByRole("combobox", { name: "Status" })).not.toBeInTheDocument();
+	});
+
 	it("rejects invalid numbers with the Field error style and does not commit", () => {
 		const onCommit = vi.fn();
 		render(
@@ -2304,5 +2373,46 @@ describe("RecordTable agent column", () => {
 		expect(narrowName).toHaveAttribute("title", "Arabic description");
 		expect(screen.getByRole("button", { name: "Run Arabic description" })).toBeInTheDocument();
 		expect(container.querySelector('[data-slot="record-table-agent-coverage"]')?.textContent).toBe("1 of 4");
+	});
+
+	it("calls column and table onCellRetry when clicking Retry in a first-column agent cell", () => {
+		const tableRetry = vi.fn();
+		const columnRetry = vi.fn();
+		const onRowOpen = vi.fn();
+
+		const makeFirstColAgent = (overrides?: Partial<RecordColumn<AgentRow>>): RecordColumn<AgentRow>[] => {
+			const [nameCol, agentCol] = makeColumns(overrides);
+			return [agentCol!, nameCol!];
+		};
+
+		const { rerender } = render(
+			<RecordTable
+				aria-label="Products"
+				data={AGENT_ROWS}
+				getRowId={(r) => r.id}
+				columns={makeFirstColAgent()}
+				onCellRetry={tableRetry}
+			/>,
+		);
+
+		fireEvent.click(screen.getByRole("button", { name: "Retry Arabic description" }));
+		expect(tableRetry).toHaveBeenCalledExactlyOnceWith("r4", "arabicDesc");
+
+		tableRetry.mockClear();
+		rerender(
+			<RecordTable
+				aria-label="Products"
+				data={AGENT_ROWS}
+				getRowId={(r) => r.id}
+				columns={makeFirstColAgent({ onCellRetry: columnRetry })}
+				onCellRetry={tableRetry}
+				onRowOpen={onRowOpen}
+			/>,
+		);
+
+		fireEvent.click(screen.getByRole("button", { name: "Retry Arabic description" }));
+		expect(columnRetry).toHaveBeenCalledExactlyOnceWith("r4", "arabicDesc");
+		expect(tableRetry).not.toHaveBeenCalled();
+		expect(onRowOpen).not.toHaveBeenCalled();
 	});
 });

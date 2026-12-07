@@ -2,7 +2,7 @@
 
 // Adapted from Signalt's record table (github.com/Codehagen/Table, MIT).
 
-import { useEffect, useRef, useState } from "react";
+import { type KeyboardEvent as ReactKeyboardEvent, useEffect, useRef, useState } from "react";
 import { ICON_PATHS } from "../../icons/icons.js";
 import type { Locale } from "../../schemas/index.js";
 import { Avatar } from "../Avatar/Avatar.js";
@@ -23,6 +23,10 @@ import { initialsFor, inputPropsFor, isNum, isValidNumericInput, normalizeNumeri
 import type { CellSaveStatus, ColumnAlign, ColumnOption, ColumnType, InputKind } from "./types.js";
 
 export type EditMove = "down" | "end" | "start" | "stay" | "blur";
+
+export function isImeComposing(event: Pick<ReactKeyboardEvent, "nativeEvent" | "keyCode">): boolean {
+	return event.nativeEvent.isComposing || event.keyCode === 229;
+}
 
 const QUIET_INPUT = {
 	autoComplete: "off",
@@ -122,6 +126,7 @@ export function TextEditor({
 					}}
 					onKeyDown={(e) => {
 						e.stopPropagation();
+						if (isImeComposing(e)) return;
 						if (e.key === "Escape") {
 							e.preventDefault();
 							cancel();
@@ -218,6 +223,7 @@ export function OptionPicker({
 					aria-label={header}
 					onKeyDown={(e) => {
 						e.stopPropagation();
+						if (isImeComposing(e)) return;
 						if (e.key === "Escape") {
 							e.preventDefault();
 							finish(null, "stay");

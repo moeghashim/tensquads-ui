@@ -26,7 +26,7 @@
 | `onCellRetry` | `(rowId: string, columnId: string) => void` | Called when Retry is activated on a failed `agent` cell. |
 | `cellStatus` | `Record<string, "saving" \| "saved">` | Per-cell save mark keyed by `"${rowId}:${columnId}"`. `"saving"` appears after 150 ms; `"saved"` draws a check mark and fades out. |
 | `selectionBar` | `(target: SelectionBarTarget) => ReactNode` | Actions rendered in the selection bar while one or more rows are selected (`target.rowIds`). |
-| `onRowOpen` | `(rowId: string) => void` | Called when the first column title chip is pressed or Enter is pressed on a read-only first-column cell. |
+| `onRowOpen` | `(rowId: string) => void` | Called when the first column title chip is pressed or Enter is pressed on a read-only first-column cell, except failed agent cells (see [Agent column](#agent-column)). |
 | `rowMenu` | `(target: RowMenuTarget) => ReactNode` | Returns `MenuItem` elements for right-click, long press, or `Shift+F10`. |
 | `empty` | `ReactNode` | Rendered when no rows remain after filtering (typically [EmptyState](../EmptyState/EmptyState.md)). |
 | `selectable` | `boolean` | Shows the checkbox column and enables Space, Shift+click, Shift+arrows, and drag selection. Defaults to `true`. |
@@ -40,6 +40,8 @@
 ## Agent column
 
 Set `type: "agent"` on a column with `squadmate` (a squadmate slug), `agentState(row)` (`"queued"`, `"running"`, `"done"`, or `"failed"`), `running`, `onRun`, `onPause`, and `onCellRetry(rowId, columnId)` (on the table or column). The table never starts or stops work by itself; it only calls the host. If `agentState` is omitted, an empty accessor value resolves to `queued` and a non-empty value to `done`. A column-level `onCellRetry` takes precedence over the table-level callback.
+
+Retry also works when the agent column is first. A failed first-column agent cell shows Retry instead of the title chip that opens the record. Activating Retry calls `onCellRetry` without calling `onRowOpen`.
 
 - **Header**: renders the squadmate's small SVG avatar, the column name (with full text in `title` when narrowed), coverage (`"28 of 40"`, formatted with locale digits, counting non-empty accessor values among all matching rows, including those outside the virtualized viewport), and `Run`, or `Pause` while `running`. Agent columns default to a wider width (`310px`) so the full header name shows on desktop without clipping the coverage or button.
 - **Cell states**: `done` shows the truncated text with its full text in `title`; `running` shows a [Skeleton](../Skeleton/Skeleton.md) line and `"Running"` in the running colour; `queued` shows the clock icon and `"Queued"`; `failed` shows `"Failed"` in the danger colour and a `Retry` button. Pending and failed states have word labels; completed cells show their result text. State transitions are announced politely through a single `aria-live="polite"` status region per table.
@@ -108,6 +110,8 @@ Movable column headers can also be dragged to a new position by pointer directly
 - One Tab stop enters the grid (`createGridFocus`). Arrow keys move between cells and follow screen direction in RTL.
 - Pressing and dragging over the checkbox column selects or deselects every row passed.
 
+During IME composition, composing key events do not start editing from a grid cell or trigger the input editor's Enter, Escape, or Tab actions. Picker search also leaves composing Escape and Tab events to the IME. These shortcuts resume after composition ends.
+
 | Key | Context | Action |
 | --- | --- | --- |
 | `ArrowUp` / `ArrowDown` / `ArrowLeft` / `ArrowRight` | Grid cell | Move active cell in screen direction (RTL-aware). |
@@ -122,7 +126,7 @@ Movable column headers can also be dragged to a new position by pointer directly
 | `Space` | Editable boolean cell | Toggle value and commit immediately. |
 | `Space` | Data cell | Toggle selection for the current row. |
 | `Shift+ArrowUp` / `Shift+ArrowDown` | Checkbox column | Extend row selection along the checkbox column. |
-| `Enter` | Read-only first-column cell with `onRowOpen` | Open the record. |
+| `Enter` | Read-only first-column cell with `onRowOpen`, except failed agent cells | Open the record. |
 | `Enter` or `Space` | Column header cell | Open the column menu, or activate `Run`/`Pause` on an `agent` column header. |
 | `Enter` or `Space` | Failed `agent` cell | Activate `Retry` for that cell. |
 | `Alt+ArrowUp` / `Alt+ArrowDown` | Columns panel drag handle | Move the column up or down and announce the new position. |

@@ -28,7 +28,7 @@ import { agentStateLabel, DefaultCell, formatCellText, resolveAgentState } from 
 import { RecordTableColumnsButton } from "./columns-panel.js";
 import { RecordTableContext, type RecordTableContextValue } from "./context.js";
 import { useDragSelect } from "./drag-select.js";
-import { CellSaveMark, type EditMove, OptionPicker, TextEditor } from "./editors.js";
+import { CellSaveMark, type EditMove, isImeComposing, OptionPicker, TextEditor } from "./editors.js";
 import { FilterChipsBar, FilterEditor, RecordTableFilterBar } from "./filters.js";
 import { AggregateRow } from "./footer.js";
 import { type HeaderAction, HeaderCell } from "./header.js";
@@ -972,7 +972,13 @@ function RecordTableRoot<T>({
 														startEdit(row, col);
 													}}
 													onKeyDown={(e) => {
-														if (isEditing || e.target !== e.currentTarget || e.defaultPrevented) return;
+														if (
+															isEditing ||
+															e.target !== e.currentTarget ||
+															e.defaultPrevented ||
+															isImeComposing(e)
+														)
+															return;
 														if (
 															isAgent &&
 															agentState === "failed" &&
@@ -1062,7 +1068,7 @@ function RecordTableRoot<T>({
 																		</span>
 																	)}
 																	<div className="ts-rt-product__copy">
-																		{onRowOpen ? (
+																		{onRowOpen && !(isAgent && agentState === "failed") ? (
 																			<button
 																				type="button"
 																				tabIndex={-1}
@@ -1074,11 +1080,23 @@ function RecordTableRoot<T>({
 																					onRowOpen(rowId);
 																				}}
 																			>
-																				<DefaultCell row={row} col={col} locale={locale} />
+																				<DefaultCell
+																					row={row}
+																					col={col}
+																					locale={locale}
+																					rowLabel={firstColText || undefined}
+																					onRetry={handleRetry}
+																				/>
 																			</button>
 																		) : (
 																			<span className="ts-rt-title-chip ts-rt-title-chip--static">
-																				<DefaultCell row={row} col={col} locale={locale} />
+																				<DefaultCell
+																					row={row}
+																					col={col}
+																					locale={locale}
+																					rowLabel={firstColText || undefined}
+																					onRetry={handleRetry}
+																				/>
 																			</span>
 																		)}
 																		{col.detail?.(row) ? (
