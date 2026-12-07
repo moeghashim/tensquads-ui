@@ -236,7 +236,7 @@ export function AgentStatus() {
 }
 ```
 
-The same `/squadmates` entry exports the roster and SVG drawing helpers, which stay the source for motion, Agent loop states and small avatars (static v2 portraits appear on `/foundations/mascots`). Shared schemas also map between role IDs such as `master` and character slugs such as `petra`.
+The same `/squadmates` entry exports the roster and SVG drawing helpers. Shared schemas also map between role IDs such as `master` and character slugs such as `petra`. See [Site](#site) for the portrait and SVG artwork used on the site.
 
 See the [Squadmate contract](packages/ui/src/react/Squadmate/Squadmate.md) for `animated` and motion accessibility. The bilingual [Mascot motion guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion) shows the states and timings.
 
