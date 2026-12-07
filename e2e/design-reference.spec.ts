@@ -349,21 +349,38 @@ test("logo foundations page groups brand v2 assets and every download link retur
 		"App icon and favicons",
 	]);
 	const figures = page.locator(".foundation-assets figure");
-	await expect(figures).toHaveCount(16);
+	const expectedTiles = [
+		["logo.svg", "light"],
+		["logo-dark.svg", "dark"],
+		["logo-512.png", "light"],
+		["logo-dark-512.png", "dark"],
+		["wordmark.svg", "light"],
+		["wordmark-dark.svg", "dark"],
+		["logo-mono.svg", "light"],
+		["logo-mono-reversed.svg", "dark"],
+		["wordmark-mono.svg", "light"],
+		["wordmark-mono-reversed.svg", "dark"],
+		["app-icon.svg", "light"],
+		["app-icon-512.png", "light"],
+		["favicon.svg", "light"],
+		["favicon-32.png", "light"],
+		["favicon-16.png", "light"],
+		["apple-touch-icon.png", "light"],
+	] as const;
+	await expect(figures).toHaveCount(expectedTiles.length);
 
-	for (const figure of await figures.all()) {
+	for (const [file, expectedTheme] of expectedTiles) {
+		const figure = figures.filter({ has: page.locator(`figcaption a[download="${file}"]`) });
+		await expect(figure).toHaveCount(1);
 		const link = figure.locator("figcaption a[download]");
-		const file = await link.getAttribute("download");
 		const href = await link.getAttribute("href");
-		expect(file).toBeTruthy();
 		expect(href).toBeTruthy();
-		const expectedTheme = file?.includes("-dark") || file?.includes("-mono-reversed") ? "dark" : "light";
 		await expect(figure.locator(".foundation-assets__image")).toHaveAttribute("data-theme", expectedTheme);
 		const img = figure.locator("img");
 		await img.scrollIntoViewIfNeeded();
 		await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
 		const response = await request.get(href as string);
-		expect(response.status(), file ?? "").toBe(200);
+		expect(response.status(), file).toBe(200);
 	}
 });
 
