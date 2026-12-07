@@ -32,16 +32,20 @@
 
 `RecordColumn<T>` supports `"text"`, `"number"`, `"currency"`, `"url"`, `"person"`, `"tag"`, `"date"`, and `"boolean"`. Numbers and currencies use tabular numerals aligned to the inline end. Currency columns default to `"SAR"` and format with `Intl.NumberFormat` unless `format` is provided. Person columns render an [Avatar](../Avatar/Avatar.md) with initials and name. Tag columns render a [Badge](../Badge/Badge.md) using the matching option's tone. Boolean columns render a [Checkbox](../Checkbox/Checkbox.md) (empty values render blank).
 
-The first column displays an initials tile alongside the title chip when its formatted value is nonempty and no custom `cell` renderer is provided. Initials use words that start with a letter in any script. An optional second detail line is configured with `detail` (`(row: T) => string`) and `detailMono` (`boolean`, for monospaced values such as SKUs at `text-xs` in the secondary colour) while keeping the 36 px row height.
+The first column displays an initials tile alongside the title chip when its formatted value is nonempty and no custom `cell` renderer is provided. Title tiles and person avatars follow the [DataTable initials rule](../DataTable/DataTable.md). An optional second detail line is configured with `detail` (`(row: T) => string`) and `detailMono` (`boolean`, for monospaced values such as SKUs at `text-xs` in the secondary colour) while keeping the 36 px row height.
 
 ## Inline editing and save marks
 
 Set `editable: true` on a column and handle `onCellCommit(rowId, columnId, value)` to let the host save changes:
 
+The host must update `data` after a commit. Input editors and pickers commit strings, including number and currency editors; convert numeric strings to numbers before storing them. Boolean cells commit booleans. Numeric input accepts Arabic-Indic and Persian digits and the Arabic decimal separator, and normalizes them before committing. Empty numeric input commits an empty string; the host decides how to store it.
+
 - **Text, number, currency, url, and date** columns edit in an [Input](../Input/Input.md) wrapped in a [Field](../Field/Field.md). `inputType` (`"text"`, `"email"`, `"tel"`, `"url"`, `"numeric"`, `"decimal"`) overrides the default `type` and `inputMode` (`decimal` for numbers and prices, `url` for URLs, `date` for dates). Numeric editors display the raw number rather than the formatted string. An invalid number does not commit and displays the Field invalid style and error message.
 - **Tag and person** columns with `options` open a searchable [Combobox](../Combobox/Combobox.md) showing the option tones or avatars, with the current value checked.
 - **Boolean** columns toggle immediately on click or `Space` and commit the new boolean value.
 - **`cellStatus`** displays a pulsing saving dot after 150 ms for `"saving"` and a drawn green check mark that fades out for `"saved"`. The host owns the save lifecycle and sets `cellStatus` keys as `"${rowId}:${columnId}"`.
+
+Native date editors initialize supported timestamps and ISO date strings as `YYYY-MM-DD` and commit that date string. Clicking outside an input editor commits a valid draft. Pickers commit only when an option is chosen; clicking outside dismisses the search without changing the value.
 
 ## Selection bar
 
