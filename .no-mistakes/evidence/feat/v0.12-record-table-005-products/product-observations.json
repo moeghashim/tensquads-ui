@@ -1,0 +1,6 @@
+[
+  "RecordTable demo: all four worded states rendered; completed text title preserved; coverage 1 of 4; Run, Pause and Retry reached host callbacks.",
+  "Products full scripted run completed without credentials: coverage 28 of 40 → 39 of 40 with one failed row; Retry changed that row running → done and coverage reached 40 of 40.",
+  "Products column chooser hid and restored Category; Add product created NEW-0041 with a queued description.",
+  "Products direct preview rendered en/ar × light/dark at 1440/390px; Arabic used RTL and Arabic-Indic prices; document had no horizontal overflow."
+]

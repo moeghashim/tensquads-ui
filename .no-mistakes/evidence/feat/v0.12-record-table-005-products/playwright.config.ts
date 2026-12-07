@@ -1,0 +1,3 @@
+import {defineConfig} from '@playwright/test';
+const evidence='~/.no-mistakes/evidence/01M98EZDVHH1X1Q1RN2P3KSVA6';
+export default defineConfig({testDir:'..',testMatch:['e2e/products.spec.ts','.local-test/live.spec.ts'],fullyParallel:false,workers:1,reporter:[['line'],['json',{outputFile:evidence+'/browser-results.json'}]],outputDir:evidence+'/browser-output',use:{baseURL:'http://127.0.0.1:5197',viewport:{width:1440,height:900},screenshot:'only-on-failure',trace:'retain-on-failure'},webServer:{cwd:process.cwd(),command:'npm_config_manage_package_manager_versions=false pnpm --dir apps/preview exec wrangler dev --config dist/server/wrangler.json --ip 127.0.0.1 --port 5197',url:'http://127.0.0.1:5197',reuseExistingServer:false,timeout:120000}});
