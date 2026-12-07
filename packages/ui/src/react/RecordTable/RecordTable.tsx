@@ -310,6 +310,7 @@ function RecordTableRoot<T>({
 			scrollEl.style.setProperty("--ts-rt-viewport-inline", `${scrollEl.clientWidth}px`);
 		};
 		measureViewport();
+		if (typeof ResizeObserver === "undefined") return;
 		const observer = new ResizeObserver(measureViewport);
 		observer.observe(scrollEl);
 		return () => observer.disconnect();
