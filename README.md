@@ -113,7 +113,7 @@ The library ships these components today. Each row links to its reference and it
 
 ## Site
 
-The home page spans the full viewport width inside the site gutters (24 px at 1024 px and above, 16 px below) without a site sidebar. Text blocks keep a readable measure while the component wall, browse grid, and stream demo use the full width. The home page shows a wall of working components with squadmates. Its hero displays the package version, and its stats count the catalog components, supported locales, themes and OpenUI components from their source definitions. Use the group tabs under “Browse by what you're building” to see component previews, then select a card to open its reference. Browse `/foundations` for the Design guide, tokens, Signal and the squadmates. The [Design guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/guide) serves [DESIGN.md](DESIGN.md) in English in both locales. The token and artwork pages read their values and assets from the synced design source.
+The home page spans the full viewport width inside the site gutters (24 px at 1024 px and above, 16 px below) without a site sidebar. Text blocks keep a readable measure while the component wall, browse grid, and stream demo use the full width. The home page shows a wall of working components with squadmates. Its hero displays the package version, and its stats count the catalog components, supported locales, themes and OpenUI components from their source definitions. Use the group tabs under “Browse by what you're building” to see component previews, then select a card to open its reference. Browse `/foundations` for the Design guide, tokens, the Signal logo and the squadmates. The site header shows the Signal lockup, and `/foundations/logo` provides the Signal mark, the lockup, the one-colour versions and the app icon with its favicons. `/foundations/mascots` displays the v2 squadmate portraits, while the SVG drawings stay the source for motion, Agent loop states and small avatars. The [Design guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/guide) serves [DESIGN.md](DESIGN.md) in English in both locales. The token and artwork pages read their values and assets from the synced design source.
 
 The [Motion page](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/motion) shows the motion recipes and their tokens in English and Arabic. Use Play on a recipe or Play all to run the examples. The Reduced motion switch previews the alternatives. When the system requests reduced motion, the switch stays on and is disabled. See [DESIGN.md](DESIGN.md#motion) for when to use each recipe.
 
@@ -236,7 +236,7 @@ export function AgentStatus() {
 }
 ```
 
-The same `/squadmates` entry exports the roster and SVG drawing helpers. Shared schemas also map between role IDs such as `master` and character slugs such as `petra`.
+The same `/squadmates` entry exports the roster and SVG drawing helpers, which stay the source for motion, Agent loop states and small avatars (static v2 portraits appear on `/foundations/mascots`). Shared schemas also map between role IDs such as `master` and character slugs such as `petra`.
 
 See the [Squadmate contract](packages/ui/src/react/Squadmate/Squadmate.md) for `animated` and motion accessibility. The bilingual [Mascot motion guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion) shows the states and timings.
 

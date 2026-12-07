@@ -307,3 +307,85 @@ test("the nested mascot motion page marks only its own sidebar link current", as
 	);
 	await expect(sidebar.getByRole("link", { name: "Mascots", exact: true })).not.toHaveAttribute("aria-current");
 });
+
+test("site header shows the Signal lockup and document links the app icon favicons", async ({ page, request }) => {
+	await openPreview(page, enLight, "/");
+	const brand = page.getByRole("banner").getByRole("link", { name: "Design system" });
+	await expect(brand).toBeVisible();
+	const markGroup = brand.locator(".site-brand__mark");
+	await expect(markGroup).toHaveAttribute("dir", "ltr");
+	const images = markGroup.locator("img");
+	await expect(images).toHaveCount(2);
+	await expect(images.first()).toHaveAttribute("alt", "");
+	await expect(images.first()).toHaveAttribute("src", /wordmark/);
+	await expect(images.first()).toBeVisible();
+	await expect.poll(() => images.first().evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+	await expect(images.nth(1)).toHaveAttribute("alt", "");
+	await expect(images.nth(1)).toHaveAttribute("src", /wordmark-dark/);
+	await expect(images.nth(1)).toBeHidden();
+
+	const iconChecks = [
+		['head link[rel="icon"][type="image/svg+xml"]', /favicon/],
+		['head link[rel="icon"][type="image/png"][sizes="32x32"]', /favicon-32/],
+		['head link[rel="icon"][type="image/png"][sizes="16x16"]', /favicon-16/],
+		['head link[rel="apple-touch-icon"]', /apple-touch-icon/],
+	] as const;
+	for (const [selector, pattern] of iconChecks) {
+		const link = page.locator(selector);
+		await expect(link).toHaveAttribute("href", pattern);
+		const href = await link.getAttribute("href");
+		expect(href).toBeTruthy();
+		const response = await request.get(href as string);
+		expect(response.status(), selector).toBe(200);
+	}
+});
+
+test("logo foundations page groups brand v2 assets and every download link returns 200", async ({ page, request }) => {
+	await openPreview(page, enLight, "/foundations/logo");
+	await expect(page.locator("main section h2")).toHaveText([
+		"Signal mark",
+		"Lockup",
+		"One colour",
+		"App icon and favicons",
+	]);
+	const figures = page.locator(".foundation-assets figure");
+	await expect(figures).toHaveCount(16);
+
+	for (const figure of await figures.all()) {
+		const link = figure.locator("figcaption a[download]");
+		const file = await link.getAttribute("download");
+		const href = await link.getAttribute("href");
+		expect(file).toBeTruthy();
+		expect(href).toBeTruthy();
+		const expectedTheme = file?.includes("-dark") || file?.includes("-mono-reversed") ? "dark" : "light";
+		await expect(figure.locator(".foundation-assets__image")).toHaveAttribute("data-theme", expectedTheme);
+		const img = figure.locator("img");
+		await img.scrollIntoViewIfNeeded();
+		await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+		const response = await request.get(href as string);
+		expect(response.status(), file ?? "").toBe(200);
+	}
+});
+
+test("mascots foundations page loads all 13 v2 WebP portraits with reserved dimensions", async ({ page }) => {
+	await openPreview(page, enLight, "/foundations/mascots");
+	const cards = page.locator(".foundation-mascot");
+	await expect(cards).toHaveCount(13);
+
+	for (const card of await cards.all()) {
+		const portrait = card.locator(":scope > img");
+		await portrait.scrollIntoViewIfNeeded();
+		await expect(portrait).toHaveAttribute("alt", "");
+		await expect(portrait).toHaveAttribute("src", /-640.*\.webp$/);
+		await expect(portrait).toHaveAttribute("srcset", /320w.*640w/);
+		await expect(portrait).toHaveAttribute("width", /^\d+$/);
+		await expect(portrait).toHaveAttribute("height", /^\d+$/);
+		await expect(portrait).toHaveAttribute("loading", "lazy");
+		await expect(portrait).toHaveAttribute("decoding", "async");
+		await expect.poll(() => portrait.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+	}
+
+	const firstDisclosure = cards.first().locator("details.foundation-disclosure");
+	await firstDisclosure.locator("summary").click();
+	await expect(firstDisclosure.locator(".squadmate-state-grid img")).toHaveCount(10);
+});
