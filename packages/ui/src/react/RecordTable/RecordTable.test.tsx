@@ -899,12 +899,7 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 	it("Enter edits an editable first-column cell when row opening is enabled", () => {
 		const onRowOpen = vi.fn();
 		render(
-			<RecordTable
-				data={SAMPLE_PRODUCTS}
-				getRowId={(r) => r.id}
-				columns={EDITABLE_COLUMNS}
-				onRowOpen={onRowOpen}
-			/>,
+			<RecordTable data={SAMPLE_PRODUCTS} getRowId={(r) => r.id} columns={EDITABLE_COLUMNS} onRowOpen={onRowOpen} />,
 		);
 		const cell = screen.getByRole("grid").querySelector<HTMLElement>('[data-cell="0:0"]')!;
 		fireEvent.keyDown(cell, { key: "Enter" });

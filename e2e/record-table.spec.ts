@@ -3,11 +3,9 @@ import { expect, test } from "@playwright/test";
 test.describe("RecordTable", () => {
 	test("native date Enter commits and moves down after pointer interaction", async ({ page }) => {
 		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
-		const grid = page
-			.getByTestId("record-table-products-card")
-			.getByRole("grid", { name: "Products", exact: true });
-		const cell = grid.locator('tbody tr[data-row-id]').first().locator('[data-col="updated"]');
-		const nextCell = grid.locator('tbody tr[data-row-id]').nth(1).locator('[data-col="updated"]');
+		const grid = page.getByTestId("record-table-products-card").getByRole("grid", { name: "Products", exact: true });
+		const cell = grid.locator("tbody tr[data-row-id]").first().locator('[data-col="updated"]');
+		const nextCell = grid.locator("tbody tr[data-row-id]").nth(1).locator('[data-col="updated"]');
 		await cell.click();
 		const input = cell.getByLabel(/Updated for/);
 		await input.fill("2026-12-08");
@@ -21,11 +19,9 @@ test.describe("RecordTable", () => {
 
 	test("typing on a native date cell opens its editor", async ({ page }) => {
 		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
-		const grid = page
-			.getByTestId("record-table-products-card")
-			.getByRole("grid", { name: "Products", exact: true });
-		const cell = grid.locator('tbody tr[data-row-id]').first().locator('[data-col="updated"]');
-		const oldDate = await cell.innerText();
+		const grid = page.getByTestId("record-table-products-card").getByRole("grid", { name: "Products", exact: true });
+		const cell = grid.locator("tbody tr[data-row-id]").first().locator('[data-col="updated"]');
+		const oldDate = await cell.textContent();
 		await cell.focus();
 		await page.keyboard.press("2");
 		const input = cell.getByLabel(/Updated for/);
