@@ -926,6 +926,41 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 		expect(onCommit).toHaveBeenCalledWith("p1", "price", "880.50");
 	});
 
+	it.each([
+		[0, "Revised product"],
+		[1, "1100"],
+		[2, "12"],
+		[5, "https://store.sa/revised"],
+		[6, "2026-12-09"],
+	] as const)("keeps the editor in column %s focused during pointer interaction", (ci, value) => {
+		const onCommit = vi.fn();
+		render(
+			<RecordTable
+				data={SAMPLE_PRODUCTS}
+				getRowId={(r) => r.id}
+				columns={EDITABLE_COLUMNS}
+				onCellCommit={onCommit}
+			/>,
+		);
+		const cell = screen.getByRole("grid").querySelector<HTMLElement>(`[data-cell="0:${ci}"]`)!;
+		fireEvent.pointerDown(cell, { button: 0, pointerType: "mouse" });
+		fireEvent.click(cell);
+		const input = cell.querySelector<HTMLInputElement>("input:not([type=hidden])")!;
+		fireEvent.change(input, { target: { value } });
+		expect(input).toHaveFocus();
+		fireEvent.pointerDown(input, { button: 0, pointerType: "mouse" });
+		fireEvent.mouseDown(input, { button: 0 });
+		fireEvent.pointerUp(input, { button: 0, pointerType: "mouse" });
+		fireEvent.mouseUp(input, { button: 0 });
+		fireEvent.click(input);
+		expect(cell).toHaveAttribute("data-editing");
+		expect(input).toHaveFocus();
+		expect(input).toHaveValue(value);
+		expect(onCommit).not.toHaveBeenCalled();
+		fireEvent.submit(input.closest("form")!);
+		expect(onCommit).toHaveBeenCalledExactlyOnceWith("p1", EDITABLE_COLUMNS[ci]!.id, value);
+	});
+
 	it("opens searchable tag and person pickers with checked current values", () => {
 		const onCommit = vi.fn();
 		render(
@@ -945,8 +980,17 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 		const combo = screen.getByRole("combobox", { name: "Status" });
 		const liveOption = screen.getByRole("option", { name: "Live" });
 		expect(liveOption).toHaveAttribute("aria-selected", "true");
+		fireEvent.pointerDown(combo, { button: 0, pointerType: "mouse" });
+		fireEvent.click(combo);
+		expect(combo).toHaveFocus();
+		expect(statusCell).toHaveAttribute("data-editing");
+		expect(onCommit).not.toHaveBeenCalled();
 		fireEvent.change(combo, { target: { value: "Out" } });
 		const outOption = screen.getByRole("option", { name: "Out of stock" });
+		fireEvent.pointerDown(outOption, { button: 0, pointerType: "mouse" });
+		fireEvent.mouseDown(outOption, { button: 0 });
+		fireEvent.pointerUp(outOption, { button: 0, pointerType: "mouse" });
+		fireEvent.mouseUp(outOption, { button: 0 });
 		fireEvent.click(outOption);
 		expect(onCommit).toHaveBeenCalledWith("p1", "status", "Out of stock");
 
@@ -955,8 +999,17 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 		fireEvent.click(ownerCell);
 		const ownerCombo = screen.getByRole("combobox", { name: "Owner" });
 		expect(screen.getByRole("option", { name: "Noura Ali" })).toHaveAttribute("aria-selected", "true");
+		fireEvent.pointerDown(ownerCombo, { button: 0, pointerType: "mouse" });
+		fireEvent.click(ownerCombo);
+		expect(ownerCombo).toHaveFocus();
+		expect(ownerCell).toHaveAttribute("data-editing");
 		fireEvent.change(ownerCombo, { target: { value: "Sara" } });
-		fireEvent.click(screen.getByRole("option", { name: "Sara Noor" }));
+		const saraOption = screen.getByRole("option", { name: "Sara Noor" });
+		fireEvent.pointerDown(saraOption, { button: 0, pointerType: "mouse" });
+		fireEvent.mouseDown(saraOption, { button: 0 });
+		fireEvent.pointerUp(saraOption, { button: 0, pointerType: "mouse" });
+		fireEvent.mouseUp(saraOption, { button: 0 });
+		fireEvent.click(saraOption);
 		expect(onCommit).toHaveBeenCalledWith("p1", "owner", "Sara Noor");
 	});
 
