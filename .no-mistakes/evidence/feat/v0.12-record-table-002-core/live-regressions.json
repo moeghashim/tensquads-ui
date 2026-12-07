@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Selection range follows row identity after reversing sort",
+    "result": "pass"
+  },
+  {
+    "name": "Focused checkbox context menu deletes its row; headers never open row menu",
+    "result": "pass"
+  },
+  {
+    "name": "Keyboard reaches sort, select-all and totals through one grid Tab stop",
+    "result": "pass"
+  },
+  {
+    "name": "Typed display and boolean read-only states match synthetic product data",
+    "result": "pass"
+  },
+  {
+    "name": "Virtual scrolling keeps geometry and pinned header, first column and totals",
+    "result": "pass"
+  },
+  {
+    "name": "Controlled active cell supersedes header and selection navigation",
+    "result": "pass"
+  },
+  {
+    "name": "Totals choices match independently worked ten-product stock values",
+    "result": "pass"
+  },
+  {
+    "name": "Read-only OpenUI accepts later streamed sort and keeps header sorting interactive",
+    "result": "pass"
+  }
+]
