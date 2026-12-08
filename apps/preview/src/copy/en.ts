@@ -265,6 +265,7 @@ const en = {
 			Suggestions: "Show follow-up prompts above the composer.",
 			LiveRuns: "Track live squadmate runs with filters and timers.",
 			TaskQueue: "Monitor running tasks, reorder the queue and retry failures.",
+			WebsiteBuildFrame: "Preview a generated website assembling section by section with research notes.",
 			Accordion: "Expand and collapse sections from their headings.",
 			Breadcrumbs: "Show the current page inside its hierarchy.",
 			PageHeader: "Introduce a page and its actions.",

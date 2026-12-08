@@ -315,6 +315,9 @@ for (const locale of ["en", "ar"] as const) {
 				await expect(fixtureRegion.locator("[data-slot='live-runs']")).toBeVisible();
 			} else if (component.name === "TaskQueue") {
 				await expect(fixtureRegion.locator("[data-slot='task-queue']")).toBeVisible();
+			} else if (component.name === "WebsiteBuildFrame") {
+				await expect(fixtureRegion.locator("[data-slot='website-build-frame']")).toBeVisible();
+				await expect(fixtureRegion.getByText("nightgriddle.sa")).toBeVisible();
 			} else if (component.name === "ChatLauncher") {
 				await expect(
 					fixtureRegion.getByRole("button", {

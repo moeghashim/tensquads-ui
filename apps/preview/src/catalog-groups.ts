@@ -82,6 +82,7 @@ export const catalogGroups = {
 		"Suggestions",
 		"LiveRuns",
 		"TaskQueue",
+		"WebsiteBuildFrame",
 	],
 	app: [
 		"Accordion",

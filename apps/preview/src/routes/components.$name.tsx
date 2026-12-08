@@ -165,6 +165,7 @@ import {
 	TimeInputPreview,
 	TokenInputPreview,
 } from "../components/text-entry-previews";
+import { WebsiteBuildFrameExample } from "../components/website-build-frame-example";
 import { MiniMapExample, WorkflowCardExample } from "../components/workflow-examples";
 import { siteCopy } from "../copy";
 import { markdownPath } from "../markdown-path";
@@ -1175,6 +1176,8 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "MiniMap") return <MiniMapExample locale={locale} direction={direction} />;
 	if (name === "WorkflowCard") return <WorkflowCardExample locale={locale} stream={stream ?? null} />;
 	if (name === "GoalCard") return <GoalCardExample key={locale} locale={locale} stream={stream ?? null} />;
+	if (name === "WebsiteBuildFrame")
+		return <WebsiteBuildFrameExample key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;
 	if (name === "ThemeToggle")
