@@ -1,0 +1,516 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → RecordTable Calm Comps — Index (http://127.0.0.1:5197/index.html)
+- title: "RecordTable Calm Comps — Index" [url=http://127.0.0.1:5197/index.html]
+- main:
+  - heading "RecordTable · Calm direction comps" [level=1]
+  - text: "Static HTML comps for amending the Look section of PLAN.md D54. Tokens only, logical properties, IBM Plex Sans / IBM Plex Sans Arabic, icons from icons.ts."
+  - list:
+    - listitem "compare-en-light.html" [ref=e1]:
+      - link "compare-en-light.html" [ref=e2]
+      - text: "Today's Sheet look and the proposed Calm look stacked at 1440 px for direct comparison."
+    - listitem "calm-en-light.html" [ref=e3]:
+      - link "calm-en-light.html" [ref=e4]
+      - text: "Full Products page in the store app shell (1440 px, English, light, 12 rows)."
+    - listitem "calm-en-dark.html" [ref=e5]:
+      - link "calm-en-dark.html" [ref=e6]
+      - text: "Full Products page in dark theme (1440 px, English, dark, 12 rows)."
+    - listitem "calm-ar-light.html" [ref=e7]:
+      - link "calm-ar-light.html" [ref=e8]
+      - text: "Full Products page in Arabic RTL light theme (Arabic-Indic digits, currency in header)."
+    - listitem "calm-ar-dark.html" [ref=e9]:
+      - link "calm-ar-dark.html" [ref=e10]
+      - text: "Full Products page in Arabic RTL dark theme."
+    - listitem "calm-states-en-light.html" [ref=e11]:
+      - link "calm-states-en-light.html" [ref=e12]
+      - text: "Row hover + picker cell hover with chevron, active cell ring after click, inline edit, Featured rest vs hover, failed agent with Retry, and 2-row selection bar."
+    - listitem "calm-compact-en-light.html" [ref=e13]:
+      - link "calm-compact-en-light.html" [ref=e14]
+      - text: "Compact density (36 px rows, 24 px thumbnail, 1-line names) with the Columns & Density popover showing SKU hidden by default."
+    - listitem "calm-390-en-light.html" [ref=e15]:
+      - link "calm-390-en-light.html" [ref=e16]
+      - text: "390 px mobile view in English LTR with pinned first column edge line, inline body scroll, and zero page overflow."
+    - listitem "calm-390-ar-light.html" [ref=e17]:
+      - link "calm-390-ar-light.html" [ref=e18]
+      - text: "390 px mobile view in Arabic RTL with pinned first column on the inline-start edge and zero page overflow."
+- title: "RecordTable Compare — Today vs Calm (EN Light)" [url=http://127.0.0.1:5197/compare-en-light.html]
+- main:
+  - region:
+    - heading "Today · Option A \"Sheet\" (D54)" [level=2]
+    - text: "36 px rows, column dividers, bold everywhere, pills on Status/Category/Low, flush toolbar controls, active ring at rest."
+    - region "Today's RecordTable" [ref=e1]:
+      - heading "Products" [level=3]
+      - text: "40"
+      - textbox "Search products" [ref=e2] [placeholder="Search products"]
+      - button "Filter" [ref=e3]
+      - button "Columns" [ref=e4]
+      - button "Add product" [ref=e5]
+      - grid:
+        - checkbox "Select all" [ref=e6]
+        - text: "Product\n				 Price \n				 Stock\n				 Status\n				 Category\n				 Updated\n				 Featured\n				\n					\n						 Arabic description\n						 28 of 40"
+        - button "Run" [ref=e7]
+        - checkbox "Royal Cambodian Oud 100ml" [ref=e8]
+        - text: "RC Royal Cambodian Oud 100ml OUD-0104\n				 SAR 890.00\n				 14\n				 Live\n				 Perfume\n				 Dec 4, 2026"
+        - checkbox "Featured: Royal Cambodian Oud 100ml" [ref=e9] [checked]
+        - text: "عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية."
+        - checkbox "Taif Rose Attar 12ml" [ref=e10]
+        - text: "TR Taif Rose Attar 12ml OUD-0118\n				 SAR 640.00\n				 Low 4\n				 Live\n				 Perfume\n				 Dec 3, 2026"
+        - checkbox "Featured: Taif Rose Attar 12ml" [ref=e11] [checked]
+        - text: "قطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية."
+        - checkbox "Silk Linen Abaya — Sand Collection" [ref=e12]
+        - text: "SL Silk Linen Abaya — Sand Collection ABY-0209\n				 SAR 520.00\n				 19\n				 Live\n				 Clothing\n				 Dec 5, 2026"
+        - checkbox "Featured: Silk Linen Abaya — Sand Collection" [ref=e13] [checked]
+        - text: "عباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية."
+        - checkbox "Najdi Bisht Abaya" [ref=e14]
+        - text: "NB Najdi Bisht Abaya ABY-0214\n				 SAR 480.00\n				 0\n				 Out of stock\n				 Clothing\n				 Nov 29, 2026"
+        - checkbox "Featured: Najdi Bisht Abaya" [ref=e15]
+        - text: "Queued"
+        - checkbox "Sukkari Rutab Gift Box 2kg" [ref=e16]
+        - text: "SR Sukkari Rutab Gift Box 2kg DAT-0301\n				 SAR 310.00\n				 38\n				 Live\n				 Dates\n				 Dec 6, 2026"
+        - checkbox "Featured: Sukkari Rutab Gift Box 2kg" [ref=e17] [checked]
+        - text: "تمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة."
+        - checkbox "Ajwa Madinah Reserve 1kg" [ref=e18]
+        - text: "AM Ajwa Madinah Reserve 1kg DAT-0308\n				 SAR 265.00\n				 Low 3\n				 Live\n				 Dates\n				 Dec 2, 2026"
+        - checkbox "Featured: Ajwa Madinah Reserve 1kg" [ref=e19] [checked]
+        - text: "عجوة المدينة المختارة بعناية من مزارع العالية بقوام طري."
+        - checkbox "Khawlani Arabica Whole Bean 500g" [ref=e20]
+        - text: "KA Khawlani Arabica Whole Bean 500g COF-0402\n				 SAR 185.00\n				 52\n				 Live\n				 Coffee\n				 Dec 5, 2026"
+        - checkbox "Featured: Khawlani Arabica Whole Bean 500g" [ref=e21]
+        - text: "Queued"
+        - checkbox "Saudi Cardamom Qahwa Blend" [ref=e22]
+        - text: "SC Saudi Cardamom Qahwa Blend COF-0411\n				 SAR 145.00\n				 64\n				 Live\n				 Coffee\n				 Dec 4, 2026"
+        - checkbox "Featured: Saudi Cardamom Qahwa Blend" [ref=e23] [checked]
+        - text: "قهوة عربية شقراء محمّصة بدرجة خفيفة مع هيل أخضر فاخر.\n			\n		\n		\n			\n				\n				Count  40\n				 Avg  SAR 303.00\n				 Sum  1,095\n				\n				\n				\n				\n				 Filled  70%"
+      - text: "+ Add product"
+  - region:
+    - heading "Proposed · \"Calm\"" [level=2]
+    - text: "56 px rows, row hairlines only, 40 px thumbnail + 2-line regular name, Status-only pill, currency in header, quiet Featured & totals, unified search bar with 12 px gap."
+    - region "Products" [ref=e24]:
+      - search:
+        - button "All 40" [ref=e25]
+        - textbox "Search products" [ref=e26] [placeholder="Search products"]
+        - button "Filter" [ref=e27]
+        - button "Columns" [ref=e28]
+      - grid:
+        - checkbox "Products" [ref=e29]
+        - button "Product" [ref=e30]
+        - button "Price · SAR" [ref=e31]
+        - button "Stock" [ref=e32]
+        - button "Status" [ref=e33]
+        - button "Category" [ref=e34]
+        - button "Updated" [ref=e35]
+        - button "Featured" [ref=e36]
+        - text: "Arabic description"
+        - button "Run Arabic description" [ref=e37]: "28/40"
+        - checkbox "Royal Cambodian Oud 100ml" [ref=e38]
+        - text: "Royal Cambodian Oud 100ml\n						\n					 890.00 14\n						\n							 Live\n							\n						\n					 Perfume Dec 4, 2026 عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية."
+        - checkbox "Taif Rose Attar 12ml" [ref=e39]
+        - text: "Taif Rose Attar 12ml\n						\n					 640.00 4 · Low\n						\n							 Live\n							\n						\n					 Perfume Dec 3, 2026 قطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية."
+        - checkbox "Silk Linen Abaya — Sand Collection" [ref=e40]
+        - text: "Silk Linen Abaya — Sand Collection\n						\n					 520.00 19\n						\n							 Live\n							\n						\n					 Clothing Dec 5, 2026 عباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية."
+        - checkbox "Najdi Bisht Abaya" [ref=e41]
+        - text: "Najdi Bisht Abaya\n						\n					 480.00 0\n						\n							 Out of stock\n							\n						\n					 Clothing Nov 29, 2026 Running"
+        - checkbox "Sukkari Rutab Gift Box 2kg" [ref=e42]
+        - text: "Sukkari Rutab Gift Box 2kg\n						\n					 310.00 38\n						\n							 Live\n							\n						\n					 Dates Dec 6, 2026 تمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة."
+        - checkbox "Ajwa Madinah Reserve 1kg" [ref=e43]
+        - text: "Ajwa Madinah Reserve 1kg\n						\n					 265.00 3 · Low\n						\n							 Live\n							\n						\n					 Dates Dec 2, 2026 عجوة المدينة المختارة بعناية من مزارع العالية بقوام طري."
+        - checkbox "Khawlani Arabica Whole Bean 500g" [ref=e44]
+        - text: "Khawlani Arabica Whole Bean 500g\n						\n					 185.00 52\n						\n							 Live\n							\n						\n					 Coffee Dec 5, 2026 Failed"
+        - button "Retry" [ref=e45]
+        - checkbox "Saudi Cardamom Qahwa Blend" [ref=e46]
+        - text: "Saudi Cardamom Qahwa Blend\n						\n					 145.00 64\n						\n							 Live\n							\n						\n					 Coffee Dec 4, 2026 قهوة عربية شقراء محمّصة بدرجة خفيفة مع هيل أخضر فا…[+83 chars]"
+- title: "RecordTable Calm — EN light" [url=http://127.0.0.1:5197/calm-en-light.html]
+- complementary "Store workspace":
+  - navigation "Store workspace" [ref=e1]:
+    - text: "Moe's store\n					 Store workspace"
+    - heading "Workspace" [level=2]
+    - link "Overview" [ref=e2]
+    - link "Products" [ref=e3]
+    - link "Orders" [ref=e4]
+    - link "Customers" [ref=e5]
+    - link "Rules" [ref=e6]
+    - link "Chat" [ref=e7]
+    - heading "Your squad" [level=2]
+    - text: "Petra\n							 Runs 5 squads\n						\n						\n					\n						\n						\n							 Alexandria\n							 Catalog\n						\n						\n					\n						\n						\n							 Pisa\n							 Orders\n	…[+203 chars]"
+- main:
+  - banner:
+    - heading "Products" [level=1]
+    - text: "Edit prices, stock and agent descriptions in one grid.\n				\n					Demo data"
+    - button "Add product" [ref=e8]
+  - region "Products" [ref=e9]:
+    - search:
+      - button "All 40" [ref=e10]
+      - textbox "Search products" [ref=e11] [placeholder="Search products"]
+      - button "Filter" [ref=e12]
+      - button "Columns" [ref=e13]
+    - grid:
+      - checkbox "Products" [ref=e14]
+      - button "Product" [ref=e15]
+      - button "Price · SAR" [ref=e16]
+      - button "Stock" [ref=e17]
+      - button "Status" [ref=e18]
+      - button "Category" [ref=e19]
+      - button "Updated" [ref=e20]
+      - button "Featured" [ref=e21]
+      - text: "Arabic description"
+      - button "Run Arabic description" [ref=e22]: "28/40"
+      - checkbox "Royal Cambodian Oud 100ml" [ref=e23]
+      - text: "Royal Cambodian Oud 100ml\n						\n					 890.00 14\n						\n							 Live\n							\n						\n					 Perfume Dec 4, 2026 عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية."
+      - checkbox "Taif Rose Attar 12ml" [ref=e24]
+      - text: "Taif Rose Attar 12ml\n						\n					 640.00 4 · Low\n						\n							 Live\n							\n						\n					 Perfume Dec 3, 2026 قطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية."
+      - checkbox "Silk Linen Abaya — Sand Collection" [ref=e25]
+      - text: "Silk Linen Abaya — Sand Collection\n						\n					 520.00 19\n						\n							 Live\n							\n						\n					 Clothing Dec 5, 2026 عباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية."
+      - checkbox "Najdi Bisht Abaya" [ref=e26]
+      - text: "Najdi Bisht Abaya\n						\n					 480.00 0\n						\n							 Out of stock\n							\n						\n					 Clothing Nov 29, 2026 Running"
+      - checkbox "Sukkari Rutab Gift Box 2kg" [ref=e27]
+      - text: "Sukkari Rutab Gift Box 2kg\n						\n					 310.00 38\n						\n							 Live\n							\n						\n					 Dates Dec 6, 2026 تمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة."
+      - checkbox "Ajwa Madinah Reserve 1kg" [ref=e28]
+      - text: "Ajwa Madinah Reserve 1kg\n						\n					 265.00 3 · Low\n						\n							 Live\n							\n						\n					 Dates Dec 2, 2026 عجوة المدينة المختارة بعناية من مزارع العالية بقوام طري."
+      - checkbox "Khawlani Arabica Whole Bean 500g" [ref=e29]
+      - text: "Khawlani Arabica Whole Bean 500g\n						\n					 185.00 52\n						\n							 Live\n							\n						\n					 Coffee Dec 5, 2026 Failed"
+      - button "Retry" [ref=e30]
+      - checkbox "Saudi Cardamom Qahwa Blend" [ref=e31]
+      - text: "Saudi Cardamom Qahwa Blend\n						\n					 145.00 64\n						\n							 Live\n							\n						\n					 Coffee Dec 4, 2026 قهوة عربية شقراء محمّصة بدرجة خفيفة مع هيل أخضر فاخر."
+      - checkbox "Amber & Musk Bukhoor 60g" [ref=e32]
+      - text: "Amber & Musk Bukhoor 60g\n						\n					 135.00 27\n						\n							 Draft\n							\n						\n					 Perfume Dec 1, 2026 Queued"
+      - checkbox "Segai Dates with Roasted Almonds" [ref=e33]
+      - text: "Segai Dates with Roasted Almonds\n						\n					 120.00 2 · Low\n						\n							 Live\n							\n						\n					 Dates Nov 30, 2026 حبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ."
+      - checkbox "Single-Origin Jazan Espresso" [ref=e34]
+      - text: "Single-Origin Jazan Espresso\n						\n					 95.00 0\n						\n							 Out of stock\n							\n						\n					 Coffee Nov 28, 2026 تحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف."
+      - checkbox "Cotton Under-Abaya Dress" [ref=e35]
+      - text: "Cotton Under-Abaya Dress\n						\n					 85.00 41\n						\n							 Draft\n							\n						\n					 Clothing Nov 25, 2026 Queued\n	\n\n				\n	\n		\n		 40 products\n		 Avg 303.00\n		 Sum 1,095\n		\n		\n		\n		\n		 70% filled"
+- title: "RecordTable Calm — EN dark" [url=http://127.0.0.1:5197/calm-en-dark.html]
+- complementary "Store workspace":
+  - navigation "Store workspace" [ref=e1]:
+    - text: "Moe's store\n					 Store workspace"
+    - heading "Workspace" [level=2]
+    - link "Overview" [ref=e2]
+    - link "Products" [ref=e3]
+    - link "Orders" [ref=e4]
+    - link "Customers" [ref=e5]
+    - link "Rules" [ref=e6]
+    - link "Chat" [ref=e7]
+    - heading "Your squad" [level=2]
+    - text: "Petra\n							 Runs 5 squads\n						\n						\n					\n						\n						\n							 Alexandria\n							 Catalog\n						\n						\n					\n						\n						\n							 Pisa\n							 Orders\n	…[+203 chars]"
+- main:
+  - banner:
+    - heading "Products" [level=1]
+    - text: "Edit prices, stock and agent descriptions in one grid.\n				\n					Demo data"
+    - button "Add product" [ref=e8]
+  - region "Products" [ref=e9]:
+    - search:
+      - button "All 40" [ref=e10]
+      - textbox "Search products" [ref=e11] [placeholder="Search products"]
+      - button "Filter" [ref=e12]
+      - button "Columns" [ref=e13]
+    - grid:
+      - checkbox "Products" [ref=e14]
+      - button "Product" [ref=e15]
+      - button "Price · SAR" [ref=e16]
+      - button "Stock" [ref=e17]
+      - button "Status" [ref=e18]
+      - button "Category" [ref=e19]
+      - button "Updated" [ref=e20]
+      - button "Featured" [ref=e21]
+      - text: "Arabic description"
+      - button "Run Arabic description" [ref=e22]: "28/40"
+      - checkbox "Royal Cambodian Oud 100ml" [ref=e23]
+      - text: "Royal Cambodian Oud 100ml\n						\n					 890.00 14\n						\n							 Live\n							\n						\n					 Perfume Dec 4, 2026 عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية."
+      - checkbox "Taif Rose Attar 12ml" [ref=e24]
+      - text: "Taif Rose Attar 12ml\n						\n					 640.00 4 · Low\n						\n							 Live\n							\n						\n					 Perfume Dec 3, 2026 قطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية."
+      - checkbox "Silk Linen Abaya — Sand Collection" [ref=e25]
+      - text: "Silk Linen Abaya — Sand Collection\n						\n					 520.00 19\n						\n							 Live\n							\n						\n					 Clothing Dec 5, 2026 عباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية."
+      - checkbox "Najdi Bisht Abaya" [ref=e26]
+      - text: "Najdi Bisht Abaya\n						\n					 480.00 0\n						\n							 Out of stock\n							\n						\n					 Clothing Nov 29, 2026 Running"
+      - checkbox "Sukkari Rutab Gift Box 2kg" [ref=e27]
+      - text: "Sukkari Rutab Gift Box 2kg\n						\n					 310.00 38\n						\n							 Live\n							\n						\n					 Dates Dec 6, 2026 تمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة."
+      - checkbox "Ajwa Madinah Reserve 1kg" [ref=e28]
+      - text: "Ajwa Madinah Reserve 1kg\n						\n					 265.00 3 · Low\n						\n							 Live\n							\n						\n					 Dates Dec 2, 2026 عجوة المدينة المختارة بعناية من مزارع العالية بقوام طري."
+      - checkbox "Khawlani Arabica Whole Bean 500g" [ref=e29]
+      - text: "Khawlani Arabica Whole Bean 500g\n						\n					 185.00 52\n						\n							 Live\n							\n						\n					 Coffee Dec 5, 2026 Failed"
+      - button "Retry" [ref=e30]
+      - checkbox "Saudi Cardamom Qahwa Blend" [ref=e31]
+      - text: "Saudi Cardamom Qahwa Blend\n						\n					 145.00 64\n						\n							 Live\n							\n						\n					 Coffee Dec 4, 2026 قهوة عربية شقراء محمّصة بدرجة خفيفة مع هيل أخضر فاخر."
+      - checkbox "Amber & Musk Bukhoor 60g" [ref=e32]
+      - text: "Amber & Musk Bukhoor 60g\n						\n					 135.00 27\n						\n							 Draft\n							\n						\n					 Perfume Dec 1, 2026 Queued"
+      - checkbox "Segai Dates with Roasted Almonds" [ref=e33]
+      - text: "Segai Dates with Roasted Almonds\n						\n					 120.00 2 · Low\n						\n							 Live\n							\n						\n					 Dates Nov 30, 2026 حبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ."
+      - checkbox "Single-Origin Jazan Espresso" [ref=e34]
+      - text: "Single-Origin Jazan Espresso\n						\n					 95.00 0\n						\n							 Out of stock\n							\n						\n					 Coffee Nov 28, 2026 تحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف."
+      - checkbox "Cotton Under-Abaya Dress" [ref=e35]
+      - text: "Cotton Under-Abaya Dress\n						\n					 85.00 41\n						\n							 Draft\n							\n						\n					 Clothing Nov 25, 2026 Queued\n	\n\n				\n	\n		\n		 40 products\n		 Avg 303.00\n		 Sum 1,095\n		\n		\n		\n		\n		 70% filled"
+- title: "RecordTable Calm — AR light" [url=http://127.0.0.1:5197/calm-ar-light.html]
+- complementary "مساحة المتجر":
+  - navigation "مساحة المتجر" [ref=e1]:
+    - text: "متجر مهند\n					 مساحة المتجر"
+    - heading "مساحة العمل" [level=2]
+    - link "نظرة عامة" [ref=e2]
+    - link "المنتجات" [ref=e3]
+    - link "الطلبات" [ref=e4]
+    - link "العملاء" [ref=e5]
+    - link "القواعد" [ref=e6]
+    - link "المحادثة" [ref=e7]
+    - heading "فريقك" [level=2]
+    - text: "بترا\n							 تدير ٥ فرق\n						\n						\n					\n						\n						\n							 الإسكندرية\n							 الكتالوج\n						\n						\n					\n						\n						\n							 بيزا\n							 الطلبات\n			…[+197 chars]"
+- main:
+  - banner:
+    - heading "المنتجات" [level=1]
+    - text: "عدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n				\n					بيانات تجريبية"
+    - button "إضافة منتج" [ref=e8]
+  - region "المنتجات" [ref=e9]:
+    - search:
+      - button "الكل ٤٠" [ref=e10]
+      - textbox "ابحث في المنتجات" [ref=e11] [placeholder="ابحث في المنتجات"]
+      - button "تصفية" [ref=e12]
+      - button "الأعمدة" [ref=e13]
+    - grid:
+      - checkbox "المنتجات" [ref=e14]
+      - button "المنتج" [ref=e15]
+      - button "السعر · ر.س." [ref=e16]
+      - button "المخزون" [ref=e17]
+      - button "الحالة" [ref=e18]
+      - button "الفئة" [ref=e19]
+      - button "آخر تحديث" [ref=e20]
+      - button "مميز" [ref=e21]
+      - text: "الوصف العربي"
+      - button "تشغيل الوصف العربي" [ref=e22]: "٢٨/٤٠"
+      - checkbox "عود كمبودي ملكي ١٠٠ مل" [ref=e23]
+      - text: "عود كمبودي ملكي ١٠٠ مل\n						\n					 ٨٩٠٫٠٠ ١٤\n						\n							 نشط\n							\n						\n					 عطور ٤ ديسمبر ٢٠٢٦ عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية."
+      - checkbox "دهن ورد طائفي ١٢ مل" [ref=e24]
+      - text: "دهن ورد طائفي ١٢ مل\n						\n					 ٦٤٠٫٠٠ ٤ · منخفض\n						\n							 نشط\n							\n						\n					 عطور ٣ ديسمبر ٢٠٢٦ قطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية."
+      - checkbox "عباية كتان حرير — مجموعة رملي" [ref=e25]
+      - text: "عباية كتان حرير — مجموعة رملي\n						\n					 ٥٢٠٫٠٠ ١٩\n						\n							 نشط\n							\n						\n					 ملابس ٥ ديسمبر ٢٠٢٦ عباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية."
+      - checkbox "عباية بشت نجدي" [ref=e26]
+      - text: "عباية بشت نجدي\n						\n					 ٤٨٠٫٠٠ ٠\n						\n							 نفد المخزون\n							\n						\n					 ملابس ٢٩ نوفمبر ٢٠٢٦ قيد العمل"
+      - checkbox "صندوق هدايا تمر سكري ٢ كجم" [ref=e27]
+      - text: "صندوق هدايا تمر سكري ٢ كجم\n						\n					 ٣١٠٫٠٠ ٣٨\n						\n							 نشط\n							\n						\n					 تمور ٦ ديسمبر ٢٠٢٦ تمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة."
+      - checkbox "تمر عجوة المدينة الفاخر ١ كجم" [ref=e28]
+      - text: "تمر عجوة المدينة الفاخر ١ كجم\n						\n					 ٢٦٥٫٠٠ ٣ · منخفض\n						\n							 نشط\n							\n						\n					 تمور ٢ ديسمبر ٢٠٢٦ عجوة المدينة المختارة بعناية من مزارع العالية بقوام طري."
+      - checkbox "قهوة خولانية حبوب كاملة ٥٠٠ جم" [ref=e29]
+      - text: "قهوة خولانية حبوب كاملة ٥٠٠ جم\n						\n					 ١٨٥٫٠٠ ٥٢\n						\n							 نشط\n							\n						\n					 قهوة ٥ ديسمبر ٢٠٢٦ فشل"
+      - button "إعادة" [ref=e30]
+      - checkbox "خلطة قهوة سعودية بالهيل" [ref=e31]
+      - text: "خلطة قهوة سعودية بالهيل\n						\n					 ١٤٥٫٠٠ ٦٤\n						\n							 نشط\n							\n						\n					 قهوة ٤ ديسمبر ٢٠٢٦ قهوة عربية شقراء محمّصة بدرجة خفيفة مع هيل أخضر فاخر."
+      - checkbox "بخور عنبر ومسك ٦٠ جم" [ref=e32]
+      - text: "بخور عنبر ومسك ٦٠ جم\n						\n					 ١٣٥٫٠٠ ٢٧\n						\n							 مسودة\n							\n						\n					 عطور ١ ديسمبر ٢٠٢٦ في الانتظار"
+      - checkbox "تمر صقعي محشي باللوز المحمّص" [ref=e33]
+      - text: "تمر صقعي محشي باللوز المحمّص\n						\n					 ١٢٠٫٠٠ ٢ · منخفض\n						\n							 نشط\n							\n						\n					 تمور ٣٠ نوفمبر ٢٠٢٦ حبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ."
+      - checkbox "إسبريسو جازان أحادي المصدر" [ref=e34]
+      - text: "إسبريسو جازان أحادي المصدر\n						\n					 ٩٥٫٠٠ ٠\n						\n							 نفد المخزون\n							\n						\n					 قهوة ٢٨ نوفمبر ٢٠٢٦ تحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف."
+      - checkbox "فستان قطني تحت العباية" [ref=e35]
+      - text: "فستان قطني تحت العباية\n						\n					 ٨٥٫٠٠ ٤١\n						\n							 مسودة\n							\n						\n					 ملابس ٢٥ نوفمبر ٢٠٢٦ في الانتظار\n	\n\n				\n	\n		\n		 ٤٠ منتجًا\n		 المتوسط ٣٠٣…[+45 chars]"
+- title: "RecordTable Calm — AR dark" [url=http://127.0.0.1:5197/calm-ar-dark.html]
+- complementary "مساحة المتجر":
+  - navigation "مساحة المتجر" [ref=e1]:
+    - text: "متجر مهند\n					 مساحة المتجر"
+    - heading "مساحة العمل" [level=2]
+    - link "نظرة عامة" [ref=e2]
+    - link "المنتجات" [ref=e3]
+    - link "الطلبات" [ref=e4]
+    - link "العملاء" [ref=e5]
+    - link "القواعد" [ref=e6]
+    - link "المحادثة" [ref=e7]
+    - heading "فريقك" [level=2]
+    - text: "بترا\n							 تدير ٥ فرق\n						\n						\n					\n						\n						\n							 الإسكندرية\n							 الكتالوج\n						\n						\n					\n						\n						\n							 بيزا\n							 الطلبات\n			…[+197 chars]"
+- main:
+  - banner:
+    - heading "المنتجات" [level=1]
+    - text: "عدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n				\n					بيانات تجريبية"
+    - button "إضافة منتج" [ref=e8]
+  - region "المنتجات" [ref=e9]:
+    - search:
+      - button "الكل ٤٠" [ref=e10]
+      - textbox "ابحث في المنتجات" [ref=e11] [placeholder="ابحث في المنتجات"]
+      - button "تصفية" [ref=e12]
+      - button "الأعمدة" [ref=e13]
+    - grid:
+      - checkbox "المنتجات" [ref=e14]
+      - button "المنتج" [ref=e15]
+      - button "السعر · ر.س." [ref=e16]
+      - button "المخزون" [ref=e17]
+      - button "الحالة" [ref=e18]
+      - button "الفئة" [ref=e19]
+      - button "آخر تحديث" [ref=e20]
+      - button "مميز" [ref=e21]
+      - text: "الوصف العربي"
+      - button "تشغيل الوصف العربي" [ref=e22]: "٢٨/٤٠"
+      - checkbox "عود كمبودي ملكي ١٠٠ مل" [ref=e23]
+      - text: "عود كمبودي ملكي ١٠٠ مل\n						\n					 ٨٩٠٫٠٠ ١٤\n						\n							 نشط\n							\n						\n					 عطور ٤ ديسمبر ٢٠٢٦ عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية."
+      - checkbox "دهن ورد طائفي ١٢ مل" [ref=e24]
+      - text: "دهن ورد طائفي ١٢ مل\n						\n					 ٦٤٠٫٠٠ ٤ · منخفض\n						\n							 نشط\n							\n						\n					 عطور ٣ ديسمبر ٢٠٢٦ قطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية."
+      - checkbox "عباية كتان حرير — مجموعة رملي" [ref=e25]
+      - text: "عباية كتان حرير — مجموعة رملي\n						\n					 ٥٢٠٫٠٠ ١٩\n						\n							 نشط\n							\n						\n					 ملابس ٥ ديسمبر ٢٠٢٦ عباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية."
+      - checkbox "عباية بشت نجدي" [ref=e26]
+      - text: "عباية بشت نجدي\n						\n					 ٤٨٠٫٠٠ ٠\n						\n							 نفد المخزون\n							\n						\n					 ملابس ٢٩ نوفمبر ٢٠٢٦ قيد العمل"
+      - checkbox "صندوق هدايا تمر سكري ٢ كجم" [ref=e27]
+      - text: "صندوق هدايا تمر سكري ٢ كجم\n						\n					 ٣١٠٫٠٠ ٣٨\n						\n							 نشط\n							\n						\n					 تمور ٦ ديسمبر ٢٠٢٦ تمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة."
+      - checkbox "تمر عجوة المدينة الفاخر ١ كجم" [ref=e28]
+      - text: "تمر عجوة المدينة الفاخر ١ كجم\n						\n					 ٢٦٥٫٠٠ ٣ · منخفض\n						\n							 نشط\n							\n						\n					 تمور ٢ ديسمبر ٢٠٢٦ عجوة المدينة المختارة بعناية من مزارع العالية بقوام طري."
+      - checkbox "قهوة خولانية حبوب كاملة ٥٠٠ جم" [ref=e29]
+      - text: "قهوة خولانية حبوب كاملة ٥٠٠ جم\n						\n					 ١٨٥٫٠٠ ٥٢\n						\n							 نشط\n							\n						\n					 قهوة ٥ ديسمبر ٢٠٢٦ فشل"
+      - button "إعادة" [ref=e30]
+      - checkbox "خلطة قهوة سعودية بالهيل" [ref=e31]
+      - text: "خلطة قهوة سعودية بالهيل\n						\n					 ١٤٥٫٠٠ ٦٤\n						\n							 نشط\n							\n						\n					 قهوة ٤ ديسمبر ٢٠٢٦ قهوة عربية شقراء محمّصة بدرجة خفيفة مع هيل أخضر فاخر."
+      - checkbox "بخور عنبر ومسك ٦٠ جم" [ref=e32]
+      - text: "بخور عنبر ومسك ٦٠ جم\n						\n					 ١٣٥٫٠٠ ٢٧\n						\n							 مسودة\n							\n						\n					 عطور ١ ديسمبر ٢٠٢٦ في الانتظار"
+      - checkbox "تمر صقعي محشي باللوز المحمّص" [ref=e33]
+      - text: "تمر صقعي محشي باللوز المحمّص\n						\n					 ١٢٠٫٠٠ ٢ · منخفض\n						\n							 نشط\n							\n						\n					 تمور ٣٠ نوفمبر ٢٠٢٦ حبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ."
+      - checkbox "إسبريسو جازان أحادي المصدر" [ref=e34]
+      - text: "إسبريسو جازان أحادي المصدر\n						\n					 ٩٥٫٠٠ ٠\n						\n							 نفد المخزون\n							\n						\n					 قهوة ٢٨ نوفمبر ٢٠٢٦ تحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف."
+      - checkbox "فستان قطني تحت العباية" [ref=e35]
+      - text: "فستان قطني تحت العباية\n						\n					 ٨٥٫٠٠ ٤١\n						\n							 مسودة\n							\n						\n					 ملابس ٢٥ نوفمبر ٢٠٢٦ في الانتظار\n	\n\n				\n	\n		\n		 ٤٠ منتجًا\n		 المتوسط ٣٠٣…[+45 chars]"
+- title: "RecordTable Calm — EN light Compact" [url=http://127.0.0.1:5197/calm-compact-en-light.html]
+- complementary "Store workspace":
+  - navigation "Store workspace" [ref=e1]:
+    - text: "Moe's store\n					 Store workspace"
+    - heading "Workspace" [level=2]
+    - link "Overview" [ref=e2]
+    - link "Products" [ref=e3]
+    - link "Orders" [ref=e4]
+    - link "Customers" [ref=e5]
+    - link "Rules" [ref=e6]
+    - link "Chat" [ref=e7]
+    - heading "Your squad" [level=2]
+    - text: "Petra\n							 Runs 5 squads\n						\n						\n					\n						\n						\n							 Alexandria\n							 Catalog\n						\n						\n					\n						\n						\n							 Pisa\n							 Orders\n	…[+203 chars]"
+- main:
+  - banner:
+    - heading "Products" [level=1]
+    - text: "Edit prices, stock and agent descriptions in one grid.\n				\n					Demo data"
+    - button "Add product" [ref=e8]
+  - region "Products" [ref=e9]:
+    - search:
+      - button "All 40" [ref=e10]
+      - textbox "Search products" [ref=e11] [placeholder="Search products"]
+      - button "Filter" [ref=e12]
+      - button "Columns" [ref=e13]
+    - grid:
+      - checkbox "Products" [ref=e14]
+      - button "Product" [ref=e15]
+      - button "Price · SAR" [ref=e16]
+      - button "Stock" [ref=e17]
+      - button "Status" [ref=e18]
+      - button "Category" [ref=e19]
+      - button "Updated" [ref=e20]
+      - button "Featured" [ref=e21]
+      - text: "Arabic description"
+      - button "Run Arabic description" [ref=e22]: "28/40"
+      - checkbox "Royal Cambodian Oud 100ml" [ref=e23]
+      - text: "Royal Cambodian Oud 100ml\n						\n					 890.00 14\n						\n							 Live\n							\n						\n					 Perfume Dec 4, 2026 عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية."
+      - checkbox "Taif Rose Attar 12ml" [ref=e24]
+      - text: "Taif Rose Attar 12ml\n						\n					 640.00 4 · Low\n						\n							 Live\n							\n						\n					 Perfume Dec 3, 2026 قطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية."
+      - checkbox "Silk Linen Abaya — Sand Collection" [ref=e25]
+      - text: "Silk Linen Abaya — Sand Collection\n						\n					 520.00 19\n						\n							 Live\n							\n						\n					 Clothing Dec 5, 2026 عباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية."
+      - checkbox "Najdi Bisht Abaya" [ref=e26]
+      - text: "Najdi Bisht Abaya\n						\n					 480.00 0\n						\n							 Out of stock\n							\n						\n					 Clothing Nov 29, 2026 Running"
+      - checkbox "Sukkari Rutab Gift Box 2kg" [ref=e27]
+      - text: "Sukkari Rutab Gift Box 2kg\n						\n					 310.00 38\n						\n							 Live\n							\n						\n					 Dates Dec 6, 2026 تمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة."
+      - checkbox "Ajwa Madinah Reserve 1kg" [ref=e28]
+      - text: "Ajwa Madinah Reserve 1kg\n						\n					 265.00 3 · Low\n						\n							 Live\n							\n						\n					 Dates Dec 2, 2026 عجوة المدينة المختارة بعناية من مزارع العالية بقوام طري."
+      - checkbox "Khawlani Arabica Whole Bean 500g" [ref=e29]
+      - text: "Khawlani Arabica Whole Bean 500g\n						\n					 185.00 52\n						\n							 Live\n							\n						\n					 Coffee Dec 5, 2026 Failed"
+      - button "Retry" [ref=e30]
+      - checkbox "Saudi Cardamom Qahwa Blend" [ref=e31]
+      - text: "Saudi Cardamom Qahwa Blend\n						\n					 145.00 64\n						\n							 Live\n							\n						\n					 Coffee Dec 4, 2026 قهوة عربية شقراء محمّصة بدرجة خفيفة مع هيل أخضر فاخر."
+      - checkbox "Amber & Musk Bukhoor 60g" [ref=e32]
+      - text: "Amber & Musk Bukhoor 60g\n						\n					 135.00 27\n						\n							 Draft\n							\n						\n					 Perfume Dec 1, 2026 Queued"
+      - checkbox "Segai Dates with Roasted Almonds" [ref=e33]
+      - text: "Segai Dates with Roasted Almonds\n						\n					 120.00 2 · Low\n						\n							 Live\n							\n						\n					 Dates Nov 30, 2026 حبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ."
+      - checkbox "Single-Origin Jazan Espresso" [ref=e34]
+      - text: "Single-Origin Jazan Espresso\n						\n					 95.00 0\n						\n							 Out of stock\n							\n						\n					 Coffee Nov 28, 2026 تحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف."
+      - checkbox "Cotton Under-Abaya Dress" [ref=e35]
+      - text: "Cotton Under-Abaya Dress\n						\n					 85.00 41\n						\n							 Draft\n							\n						\n					 Clothing Nov 25, 2026 Queued\n	\n\n				\n	\n		\n		 40 products\n		 Avg 303.00\n		 Sum 1,095\n		\n		\n		\n		\n		 70% filled"
+    - dialog "Columns":
+      - text: "Row density"
+      - group "Row density":
+        - button "Calm" [ref=e36]
+        - button "Compact" [ref=e37]
+      - text: "Columns\n			\n				\n					\n					 Product\n					 Pinned\n				\n					\n					 SKU"
+      - switch "SKU" [ref=e38]
+      - text: "Price"
+      - switch "Price" [ref=e39] [checked]
+      - text: "Stock"
+      - switch "Stock" [ref=e40] [checked]
+      - text: "Status"
+      - switch "Status" [ref=e41] [checked]
+      - text: "Category"
+      - switch "Category" [ref=e42] [checked]
+      - text: "Updated"
+      - switch "Updated" [ref=e43] [checked]
+      - text: "Featured"
+      - switch "Featured" [ref=e44] [checked]
+      - text: "Arabic description"
+      - switch "Arabic description" [ref=e45] [checked]
+- title: "RecordTable Calm — EN light States" [url=http://127.0.0.1:5197/calm-states-en-light.html]
+- complementary "Store workspace":
+  - navigation "Store workspace" [ref=e1]:
+    - text: "Moe's store\n					 Store workspace"
+    - heading "Workspace" [level=2]
+    - link "Overview" [ref=e2]
+    - link "Products" [ref=e3]
+    - link "Orders" [ref=e4]
+    - link "Customers" [ref=e5]
+    - link "Rules" [ref=e6]
+    - link "Chat" [ref=e7]
+    - heading "Your squad" [level=2]
+    - text: "Petra\n							 Runs 5 squads\n						\n						\n					\n						\n						\n							 Alexandria\n							 Catalog\n						\n						\n					\n						\n						\n							 Pisa\n							 Orders\n	…[+203 chars]"
+- main:
+  - banner:
+    - heading "Products" [level=1]
+    - text: "Edit prices, stock and agent descriptions in one grid.\n				\n					Demo data"
+    - button "Add product" [ref=e8]
+  - text: "Rows 1–2: selected + selection bar\n	 Row 3: row hover, Status picker hover (+ chevron), Featured yes checkbox\n	 Row 4: active cell ring (Price) after click\n	 Ro…[+137 chars]"
+  - region "Products" [ref=e9]:
+    - search:
+      - button "All 40" [ref=e10]
+      - textbox "Search products" [ref=e11] [placeholder="Search products"]
+      - button "Filter" [ref=e12]
+      - button "Columns" [ref=e13]
+    - region "2 selected" [ref=e14]:
+      - text: "2 selected"
+      - button "Clear" [ref=e15]
+      - button "Set status" [ref=e16]
+      - button "Change price" [ref=e17]
+      - button "Ask Alexandria" [ref=e18]
+      - button "Delete" [ref=e19]
+    - grid:
+      - checkbox "Products" [ref=e20]
+      - button "Product" [ref=e21]
+      - button "Price · SAR" [ref=e22]
+      - button "Stock" [ref=e23]
+      - button "Status" [ref=e24]
+      - button "Category" [ref=e25]
+      - button "Updated" [ref=e26]
+      - button "Featured" [ref=e27]
+      - text: "Arabic description"
+      - button "Run Arabic description" [ref=e28]: "28/40"
+      - checkbox "Royal Cambodian Oud 100ml" [ref=e29] [checked]
+      - text: "Royal Cambodian Oud 100ml\n						\n					 890.00 14\n						\n							 Live\n							\n						\n					 Perfume Dec 4, 2026 عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية."
+      - checkbox "Taif Rose Attar 12ml" [ref=e30] [checked]
+      - text: "Taif Rose Attar 12ml\n						\n					 640.00 4 · Low\n						\n							 Live\n							\n						\n					 Perfume Dec 3, 2026 قطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية."
+      - checkbox "Silk Linen Abaya — Sand Collection" [ref=e31]
+      - text: "Silk Linen Abaya — Sand Collection\n						\n					 520.00 19\n						\n							 Live\n							\n						\n					 Clothing Dec 5, 2026"
+      - checkbox "Featured: Silk Linen Abaya — Sand Collection" [ref=e32] [checked]
+      - text: "عباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية."
+      - checkbox "Najdi Bisht Abaya" [ref=e33]
+      - text: "Najdi Bisht Abaya\n						\n					 480.00 0\n						\n							 Out of stock\n							\n						\n					 Clothing Nov 29, 2026 Running"
+      - checkbox "Sukkari Rutab Gift Box 2kg" [ref=e34]
+      - text: "Sukkari Rutab Gift Box 2kg"
+      - textbox "Price: Sukkari Rutab Gift Box 2kg" [ref=e35]
+      - text: "38\n						\n							 Live\n							\n						\n					 Dates Dec 6, 2026 تمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة."
+      - checkbox "Ajwa Madinah Reserve 1kg" [ref=e36]
+      - text: "Ajwa Madinah Reserve 1kg\n						\n					 265.00 3 · Low\n						\n							 Live\n							\n						\n					 Dates Dec 2, 2026 عجوة المدينة المختارة بعناية من مزارع العالية بقوام طري."
+      - checkbox "Khawlani Arabica Whole Bean 500g" [ref=e37]
+      - text: "Khawlani Arabica Whole Bean 500g\n						\n					 185.00 52\n						\n							 Live\n							\n						\n					 Coffee Dec 5, 2026"
+      - checkbox "Featured: Khawlani Arabica Whole Bean 500g" [ref=e38]
+      - text: "Failed"
+      - button "Retry" [ref=e39]
+      - checkbox "Saudi Cardamom Qahwa Blend" [ref=e40]
+      - text: "Saudi Cardamom Qahwa Blend\n						\n					 145.00 64\n						\n							 Live\n							\n						\n					 Coffee Dec 4, 2026 قهوة عربية شقراء محمّصة بدرجة خفيفة مع هيل أخضر فاخر."
+      - checkbox "Amber & Musk Bukhoor 60g" [ref=e41]
+      - text: "Amber & Musk Bukhoor 60g\n						\n					 135.00 27\n						\n							 Draft\n							\n						\n					 Perfume Dec 1, 2026 Queued"
+      - checkbox "Segai Dates with Roasted Almonds" [ref=e42]
+      - text: "Segai Dates with Roasted Almonds\n						\n					 120.00 2 · Low\n						\n							 Live\n							\n						\n					 Dates Nov 30, 2026 حبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ."
+      - checkbox "Single-Origin Jazan Espresso" [ref=e43]
+      - text: "Single-Origin Jazan Espresso\n						\n					 95.00 0\n						\n							 Out of stock\n							\n						\n					 Coffee Nov 28, 2026 تحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف."
+      - checkbox "Cotton Under-Abaya Dress" [ref=e44]
+      - text: "Cotton Under-Abaya Dress\n						\n					 85.00 41\n						\n							 Draft\n							\n						\n					 Clothing Nov 25, 2026 Queued\n	\n\n				\n	\n		\n		 40 products\n		 Avg 303.00\n		 Sum 1,095\n		\n		\n		\n		\n		 70% filled"
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.

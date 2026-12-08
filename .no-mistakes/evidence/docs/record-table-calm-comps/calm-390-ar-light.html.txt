@@ -1,0 +1,43 @@
+- title: "RecordTable Calm — AR light 390px" [url=http://127.0.0.1:5197/apps/preview/.impeccable/mocks/record-table-calm/calm-390-ar-light.html]
+- complementary "مساحة المتجر":
+  - button "فتح القائمة" [ref=e1]
+  - text: "متجر مهند"
+- main:
+  - banner:
+    - heading "المنتجات" [level=1]
+    - text: "عدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n				\n					بيانات تجريبية"
+    - button "إضافة منتج" [ref=e2]
+  - region "المنتجات" [ref=e3]:
+    - search:
+      - button "الكل ٤٠" [ref=e4]
+      - textbox "ابحث في المنتجات" [ref=e5] [placeholder="ابحث في المنتجات"]
+      - button "تصفية" [ref=e6]
+      - button "الأعمدة" [ref=e7]
+    - generic [ref=e8] [scrollable]:
+      - grid:
+        - checkbox "المنتجات" [ref=e9]
+        - button "المنتج" [ref=e10]
+        - button "السعر · ر.س." [ref=e11]
+        - button "المخزون" [ref=e12]
+        - button "الحالة" [ref=e13]
+        - button "الفئة" [ref=e14]
+        - button "آخر تحديث" [ref=e15]
+        - button "مميز" [ref=e16]
+        - button "تشغيل الوصف العربي" [ref=e17]: "٢٨/٤٠"
+        - checkbox "عود كمبودي ملكي ١٠٠ مل" [ref=e18]
+        - text: "عود كمبودي ملكي ١٠٠ مل\n						\n					 ٨٩٠٫٠٠ ١٤\n						\n							 نشط\n							\n						\n					 عطور ٤ ديسمبر ٢٠٢٦"
+        - checkbox "دهن ورد طائفي ١٢ مل" [ref=e19]
+        - text: "دهن ورد طائفي ١٢ مل\n						\n					 ٦٤٠٫٠٠ ٤ · منخفض\n						\n							 نشط\n							\n						\n					 عطور ٣ ديسمبر ٢٠٢٦"
+        - checkbox "عباية كتان حرير — مجموعة رملي" [ref=e20]
+        - text: "عباية كتان حرير — مجموعة رملي\n						\n					 ٥٢٠٫٠٠ ١٩\n						\n							 نشط\n							\n						\n					 ملابس ٥ ديسمبر ٢٠٢٦"
+        - checkbox "عباية بشت نجدي" [ref=e21]
+        - text: "عباية بشت نجدي\n						\n					 ٤٨٠٫٠٠ ٠\n						\n							 نفد المخزون\n							\n						\n					 ملابس ٢٩ نوفمبر ٢٠٢٦ قيد العمل"
+        - checkbox "صندوق هدايا تمر سكري ٢ كجم" [ref=e22]
+        - text: "صندوق هدايا تمر سكري ٢ كجم\n						\n					 ٣١٠٫٠٠ ٣٨\n						\n							 نشط\n							\n						\n					 تمور ٦ ديسمبر ٢٠٢٦"
+        - checkbox "تمر عجوة المدينة الفاخر ١ كجم" [ref=e23]
+        - text: "تمر عجوة المدينة الفاخر ١ كجم\n						\n					 ٢٦٥٫٠٠ ٣ · منخفض\n						\n							 نشط\n							\n						\n					 تمور ٢ ديسمبر ٢٠٢٦"
+        - checkbox "قهوة خولانية حبوب كاملة ٥٠٠ جم" [ref=e24]
+        - text: "قهوة خولانية حبوب كاملة ٥٠٠ جم\n						\n					 ١٨٥٫٠٠ ٥٢\n						\n							 نشط\n							\n						\n					 قهوة ٥ ديسمبر ٢٠٢٦ فشل"
+        - button "إعادة" [ref=e25]
+        - checkbox "خلطة قهوة سعودية بالهيل" [ref=e26]
+        - text: "خلطة قهوة سعودية بالهيل\n						\n					 ١٤٥٫٠٠ ٦٤\n						\n							 نشط\n							\n						\n					 قهوة ٤ ديسمبر ٢٠٢٦\n	\n\n				\n	\n		\n		 ٤٠ منتجًا\n		 المتوسط ٣٠٣٫٠٠\n		 المجموع ١٬٠٩٥\n		\n		\n		\n		\n		 ٧٠٪ مكتمل"

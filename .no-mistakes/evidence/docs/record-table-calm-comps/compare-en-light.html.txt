@@ -1,0 +1,86 @@
+- title: "RecordTable Compare — Today vs Calm (EN Light)" [url=http://127.0.0.1:5197/apps/preview/.impeccable/mocks/record-table-calm/compare-en-light.html]
+- main:
+  - region:
+    - heading "Today · Option A \"Sheet\" (D54)" [level=2]
+    - text: "36 px rows, column dividers, bold everywhere, pills on Status/Category/Low, flush toolbar controls, active ring at rest."
+    - region "Today's RecordTable" [ref=e1]:
+      - heading "Products" [level=3]
+      - text: "40"
+      - textbox "Search products" [ref=e2] [placeholder="Search products"]
+      - button "Filter" [ref=e3]
+      - button "Columns" [ref=e4]
+      - button "Add product" [ref=e5]
+      - grid:
+        - checkbox "Select all" [ref=e6]
+        - text: "Product\n				 Price \n				 Stock\n				 Status\n				 Category\n				 Updated\n				 Featured\n				\n					\n						 Arabic description\n						 28 of 40"
+        - button "Run" [ref=e7]
+        - checkbox "Royal Cambodian Oud 100ml" [ref=e8]
+        - text: "RC Royal Cambodian Oud 100ml OUD-0104\n				 SAR 890.00\n				 14\n				 Live\n				 Perfume\n				 Dec 4, 2026"
+        - checkbox "Featured: Royal Cambodian Oud 100ml" [ref=e9] [checked]
+        - text: "عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية."
+        - checkbox "Taif Rose Attar 12ml" [ref=e10]
+        - text: "TR Taif Rose Attar 12ml OUD-0118\n				 SAR 640.00\n				 Low 4\n				 Live\n				 Perfume\n				 Dec 3, 2026"
+        - checkbox "Featured: Taif Rose Attar 12ml" [ref=e11] [checked]
+        - text: "قطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية."
+        - checkbox "Silk Linen Abaya — Sand Collection" [ref=e12]
+        - text: "SL Silk Linen Abaya — Sand Collection ABY-0209\n				 SAR 520.00\n				 19\n				 Live\n				 Clothing\n				 Dec 5, 2026"
+        - checkbox "Featured: Silk Linen Abaya — Sand Collection" [ref=e13] [checked]
+        - text: "عباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية."
+        - checkbox "Najdi Bisht Abaya" [ref=e14]
+        - text: "NB Najdi Bisht Abaya ABY-0214\n				 SAR 480.00\n				 0\n				 Out of stock\n				 Clothing\n				 Nov 29, 2026"
+        - checkbox "Featured: Najdi Bisht Abaya" [ref=e15]
+        - text: "Queued"
+        - checkbox "Sukkari Rutab Gift Box 2kg" [ref=e16]
+        - text: "SR Sukkari Rutab Gift Box 2kg DAT-0301\n				 SAR 310.00\n				 38\n				 Live\n				 Dates\n				 Dec 6, 2026"
+        - checkbox "Featured: Sukkari Rutab Gift Box 2kg" [ref=e17] [checked]
+        - text: "تمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة."
+        - checkbox "Ajwa Madinah Reserve 1kg" [ref=e18]
+        - text: "AM Ajwa Madinah Reserve 1kg DAT-0308\n				 SAR 265.00\n				 Low 3\n				 Live\n				 Dates\n				 Dec 2, 2026"
+        - checkbox "Featured: Ajwa Madinah Reserve 1kg" [ref=e19] [checked]
+        - text: "عجوة المدينة المختارة بعناية من مزارع العالية بقوام طري."
+        - checkbox "Khawlani Arabica Whole Bean 500g" [ref=e20]
+        - text: "KA Khawlani Arabica Whole Bean 500g COF-0402\n				 SAR 185.00\n				 52\n				 Live\n				 Coffee\n				 Dec 5, 2026"
+        - checkbox "Featured: Khawlani Arabica Whole Bean 500g" [ref=e21]
+        - text: "Queued"
+        - checkbox "Saudi Cardamom Qahwa Blend" [ref=e22]
+        - text: "SC Saudi Cardamom Qahwa Blend COF-0411\n				 SAR 145.00\n				 64\n				 Live\n				 Coffee\n				 Dec 4, 2026"
+        - checkbox "Featured: Saudi Cardamom Qahwa Blend" [ref=e23] [checked]
+        - text: "قهوة عربية شقراء محمّصة بدرجة خفيفة مع هيل أخضر فاخر.\n			\n		\n		\n			\n				\n				Count  40\n				 Avg  SAR 303.00\n				 Sum  1,095\n				\n				\n				\n				\n				 Filled  70%"
+      - text: "+ Add product"
+  - region:
+    - heading "Proposed · \"Calm\"" [level=2]
+    - text: "56 px rows, row hairlines only, 40 px thumbnail + 2-line regular name, Status-only pill, currency in header, quiet Featured & totals, unified search bar with 12 px gap."
+    - region "Products" [ref=e24]:
+      - search:
+        - button "All 40" [ref=e25]
+        - textbox "Search products" [ref=e26] [placeholder="Search products"]
+        - button "Filter" [ref=e27]
+        - button "Columns" [ref=e28]
+      - grid:
+        - checkbox "Products" [ref=e29]
+        - button "Product" [ref=e30]
+        - button "Price · SAR" [ref=e31]
+        - button "Stock" [ref=e32]
+        - button "Status" [ref=e33]
+        - button "Category" [ref=e34]
+        - button "Updated" [ref=e35]
+        - button "Featured" [ref=e36]
+        - text: "Arabic description"
+        - button "Run Arabic description" [ref=e37]: "28/40"
+        - checkbox "Royal Cambodian Oud 100ml" [ref=e38]
+        - text: "Royal Cambodian Oud 100ml\n						\n					 890.00 14\n						\n							 Live\n							\n						\n					 Perfume Dec 4, 2026 عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية."
+        - checkbox "Taif Rose Attar 12ml" [ref=e39]
+        - text: "Taif Rose Attar 12ml\n						\n					 640.00 4 · Low\n						\n							 Live\n							\n						\n					 Perfume Dec 3, 2026 قطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية."
+        - checkbox "Silk Linen Abaya — Sand Collection" [ref=e40]
+        - text: "Silk Linen Abaya — Sand Collection\n						\n					 520.00 19\n						\n							 Live\n							\n						\n					 Clothing Dec 5, 2026 عباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية."
+        - checkbox "Najdi Bisht Abaya" [ref=e41]
+        - text: "Najdi Bisht Abaya\n						\n					 480.00 0\n						\n							 Out of stock\n							\n						\n					 Clothing Nov 29, 2026 Running"
+        - checkbox "Sukkari Rutab Gift Box 2kg" [ref=e42]
+        - text: "Sukkari Rutab Gift Box 2kg\n						\n					 310.00 38\n						\n							 Live\n							\n						\n					 Dates Dec 6, 2026 تمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة."
+        - checkbox "Ajwa Madinah Reserve 1kg" [ref=e43]
+        - text: "Ajwa Madinah Reserve 1kg\n						\n					 265.00 3 · Low\n						\n							 Live\n							\n						\n					 Dates Dec 2, 2026 عجوة المدينة المختارة بعناية من مزارع العالية بقوام طري."
+        - checkbox "Khawlani Arabica Whole Bean 500g" [ref=e44]
+        - text: "Khawlani Arabica Whole Bean 500g\n						\n					 185.00 52\n						\n							 Live\n							\n						\n					 Coffee Dec 5, 2026 Failed"
+        - button "Retry" [ref=e45]
+        - checkbox "Saudi Cardamom Qahwa Blend" [ref=e46]
+        - text: "Saudi Cardamom Qahwa Blend\n						\n					 145.00 64\n						\n							 Live\n							\n						\n					 Coffee Dec 4, 2026 قهوة عربية شقراء محمّصة بدرجة خفيفة مع هيل أخضر فا…[+83 chars]"

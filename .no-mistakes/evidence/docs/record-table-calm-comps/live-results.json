@@ -1,0 +1,85 @@
+{
+  "base": "http://127.0.0.1:58864",
+  "results": [
+    {
+      "page": "compare-en-light.html",
+      "direction": "ltr",
+      "rows": 8,
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "page": "calm-en-light.html",
+      "direction": "ltr",
+      "rows": 12,
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "page": "calm-en-dark.html",
+      "direction": "ltr",
+      "rows": 12,
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "page": "calm-ar-light.html",
+      "direction": "rtl",
+      "rows": 12,
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "page": "calm-ar-dark.html",
+      "direction": "rtl",
+      "rows": 12,
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "scenario": "Desktop index, comparison, English/Arabic light/dark comps",
+      "result": "pass"
+    },
+    {
+      "scenario": "Compact menu and precomposed hover, active, editing, selection and retry states",
+      "result": "pass"
+    },
+    {
+      "page": "mobile-en",
+      "before": {
+        "page": 390,
+        "viewport": 390,
+        "body": 920,
+        "client": 356,
+        "pin": 57,
+        "offset": 0
+      },
+      "after": {
+        "pin": 57,
+        "offset": 500,
+        "page": 390
+      }
+    },
+    {
+      "page": "mobile-ar",
+      "before": {
+        "page": 390,
+        "viewport": 390,
+        "body": 920,
+        "client": 356,
+        "pin": 149,
+        "offset": 0
+      },
+      "after": {
+        "pin": 149,
+        "offset": -500,
+        "page": 390
+      }
+    },
+    {
+      "scenario": "390px LTR and RTL scroll with pinned first column and no page overflow",
+      "result": "pass"
+    }
+  ],
+  "pageErrors": []
+}

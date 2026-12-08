@@ -1,0 +1,210 @@
+[
+  {
+    "file": "compare-en-light.html",
+    "title": "RecordTable Compare \u2014 Today vs Calm (EN Light)",
+    "dir": "ltr",
+    "theme": "light",
+    "viewport": 1440,
+    "pageWidth": 1440,
+    "rows": 8,
+    "rowHeight": 57,
+    "firstColumn": {
+      "x": 89,
+      "width": 212
+    },
+    "footerVisible": true,
+    "activeCells": 0,
+    "brokenImages": 0,
+    "scroll": {
+      "width": 1342,
+      "content": 1342,
+      "left": 0
+    }
+  },
+  {
+    "file": "calm-en-light.html",
+    "title": "RecordTable Calm \u2014 EN light",
+    "dir": "ltr",
+    "theme": "light",
+    "viewport": 1440,
+    "pageWidth": 1440,
+    "rows": 12,
+    "rowHeight": 57,
+    "firstColumn": {
+      "x": 346,
+      "width": 212
+    },
+    "footerVisible": true,
+    "activeCells": 0,
+    "brokenImages": 0,
+    "scroll": {
+      "width": 1077,
+      "content": 1077,
+      "left": 0
+    }
+  },
+  {
+    "file": "calm-en-dark.html",
+    "title": "RecordTable Calm \u2014 EN dark",
+    "dir": "ltr",
+    "theme": "dark",
+    "viewport": 1440,
+    "pageWidth": 1440,
+    "rows": 12,
+    "rowHeight": 57,
+    "firstColumn": {
+      "x": 346,
+      "width": 212
+    },
+    "footerVisible": true,
+    "activeCells": 0,
+    "brokenImages": 0,
+    "scroll": {
+      "width": 1077,
+      "content": 1077,
+      "left": 0
+    }
+  },
+  {
+    "file": "calm-ar-light.html",
+    "title": "RecordTable Calm \u2014 AR light",
+    "dir": "rtl",
+    "theme": "light",
+    "viewport": 1440,
+    "pageWidth": 1440,
+    "rows": 12,
+    "rowHeight": 57,
+    "firstColumn": {
+      "x": 882,
+      "width": 212
+    },
+    "footerVisible": true,
+    "activeCells": 0,
+    "brokenImages": 0,
+    "scroll": {
+      "width": 1077,
+      "content": 1077,
+      "left": 0
+    }
+  },
+  {
+    "file": "calm-ar-dark.html",
+    "title": "RecordTable Calm \u2014 AR dark",
+    "dir": "rtl",
+    "theme": "dark",
+    "viewport": 1440,
+    "pageWidth": 1440,
+    "rows": 12,
+    "rowHeight": 57,
+    "firstColumn": {
+      "x": 882,
+      "width": 212
+    },
+    "footerVisible": true,
+    "activeCells": 0,
+    "brokenImages": 0,
+    "scroll": {
+      "width": 1077,
+      "content": 1077,
+      "left": 0
+    }
+  },
+  {
+    "file": "calm-states-en-light.html",
+    "title": "RecordTable Calm \u2014 EN light States",
+    "dir": "ltr",
+    "theme": "light",
+    "viewport": 1440,
+    "pageWidth": 1440,
+    "rows": 12,
+    "rowHeight": 57,
+    "firstColumn": {
+      "x": 346,
+      "width": 212
+    },
+    "footerVisible": true,
+    "activeCells": 1,
+    "brokenImages": 0,
+    "scroll": {
+      "width": 1077,
+      "content": 1077,
+      "left": 0
+    }
+  },
+  {
+    "file": "calm-compact-en-light.html",
+    "title": "RecordTable Calm \u2014 EN light Compact",
+    "dir": "ltr",
+    "theme": "light",
+    "viewport": 1440,
+    "pageWidth": 1440,
+    "rows": 12,
+    "rowHeight": 37,
+    "firstColumn": {
+      "x": 346,
+      "width": 212
+    },
+    "footerVisible": true,
+    "activeCells": 0,
+    "brokenImages": 0,
+    "scroll": {
+      "width": 1077,
+      "content": 1077,
+      "left": 0
+    }
+  },
+  {
+    "file": "calm-390-en-light.html",
+    "title": "RecordTable Calm \u2014 EN light 390px",
+    "dir": "ltr",
+    "theme": "light",
+    "viewport": 390,
+    "pageWidth": 390,
+    "rows": 8,
+    "rowHeight": 57,
+    "firstColumn": {
+      "x": 57,
+      "width": 184
+    },
+    "footerVisible": true,
+    "activeCells": 0,
+    "brokenImages": 0,
+    "scroll": {
+      "width": 356,
+      "content": 920,
+      "left": 0
+    },
+    "afterScroll": {
+      "left": 400,
+      "firstX": 57,
+      "pageWidth": 390
+    }
+  },
+  {
+    "file": "calm-390-ar-light.html",
+    "title": "RecordTable Calm \u2014 AR light 390px",
+    "dir": "rtl",
+    "theme": "light",
+    "viewport": 390,
+    "pageWidth": 390,
+    "rows": 8,
+    "rowHeight": 57,
+    "firstColumn": {
+      "x": 149,
+      "width": 184
+    },
+    "footerVisible": true,
+    "activeCells": 0,
+    "brokenImages": 0,
+    "scroll": {
+      "width": 356,
+      "content": 920,
+      "left": 0
+    },
+    "afterScroll": {
+      "left": -400,
+      "firstX": 149,
+      "pageWidth": 390
+    }
+  }
+]

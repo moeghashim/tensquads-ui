@@ -1,0 +1,5 @@
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(await page.locator('[data-editing] input').count()>0)
+
+    at ~/.no-mistakes/evidence/01M9AT2XMHAFSTNC9QTBHBA34Z/drive-calm.cjs:23:96

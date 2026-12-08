@@ -1,0 +1,125 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → RecordTable Calm Comps — Index (http://127.0.0.1:5197/index.html)
+- title: "RecordTable Calm Comps — Index" [url=http://127.0.0.1:5197/index.html]
+- main:
+  - heading "RecordTable · Calm direction comps" [level=1]
+  - text: "Static HTML comps for amending the Look section of PLAN.md D54. Tokens only, logical properties, IBM Plex Sans / IBM Plex Sans Arabic, icons from icons.ts."
+  - list:
+    - listitem "compare-en-light.html" [ref=e1]:
+      - link "compare-en-light.html" [ref=e2]
+      - text: "Today's Sheet look and the proposed Calm look stacked at 1440 px for direct comparison."
+    - listitem "calm-en-light.html" [ref=e3]:
+      - link "calm-en-light.html" [ref=e4]
+      - text: "Full Products page in the store app shell (1440 px, English, light, 12 rows)."
+    - listitem "calm-en-dark.html" [ref=e5]:
+      - link "calm-en-dark.html" [ref=e6]
+      - text: "Full Products page in dark theme (1440 px, English, dark, 12 rows)."
+    - listitem "calm-ar-light.html" [ref=e7]:
+      - link "calm-ar-light.html" [ref=e8]
+      - text: "Full Products page in Arabic RTL light theme (Arabic-Indic digits, currency in header)."
+    - listitem "calm-ar-dark.html" [ref=e9]:
+      - link "calm-ar-dark.html" [ref=e10]
+      - text: "Full Products page in Arabic RTL dark theme."
+    - listitem "calm-states-en-light.html" [ref=e11]:
+      - link "calm-states-en-light.html" [ref=e12]
+      - text: "Row hover + picker cell hover with chevron, active cell ring after click, inline edit, Featured rest vs hover, failed agent with Retry, and 2-row selection bar."
+    - listitem "calm-compact-en-light.html" [ref=e13]:
+      - link "calm-compact-en-light.html" [ref=e14]
+      - text: "Compact density (36 px rows, 24 px thumbnail, 1-line names) with the Columns & Density popover showing SKU hidden by default."
+    - listitem "calm-390-en-light.html" [ref=e15]:
+      - link "calm-390-en-light.html" [ref=e16]
+      - text: "390 px mobile view in English LTR with pinned first column edge line, inline body scroll, and zero page overflow."
+    - listitem "calm-390-ar-light.html" [ref=e17]:
+      - link "calm-390-ar-light.html" [ref=e18]
+      - text: "390 px mobile view in Arabic RTL with pinned first column on the inline-start edge and zero page overflow."
+- title: "RecordTable Calm — EN light 390px" [url=http://127.0.0.1:5197/calm-390-en-light.html]
+- complementary "Store workspace":
+  - button "Open navigation" [ref=e1]
+  - text: "Moe's store"
+- main:
+  - banner:
+    - heading "Products" [level=1]
+    - text: "Edit prices, stock and agent descriptions in one grid.\n				\n					Demo data"
+    - button "Add product" [ref=e2]
+  - region "Products" [ref=e3]:
+    - search:
+      - button "All 40" [ref=e4]
+      - textbox "Search products" [ref=e5] [placeholder="Search products"]
+      - button "Filter" [ref=e6]
+      - button "Columns" [ref=e7]
+    - generic [ref=e8] [scrollable]:
+      - grid:
+        - checkbox "Products" [ref=e9]
+        - button "Product" [ref=e10]
+        - button "Price · SAR" [ref=e11]
+        - button "Stock" [ref=e12]
+        - button "Status" [ref=e13]
+        - button "Category" [ref=e14]
+        - button "Updated" [ref=e15]
+        - button "Featured" [ref=e16]
+        - text: "Arabic description"
+        - button "Run Arabic description" [ref=e17]: "28/40"
+        - checkbox "Royal Cambodian Oud 100ml" [ref=e18]
+        - text: "Royal Cambodian Oud 100ml\n						\n					 890.00 14\n						\n							 Live\n							\n						\n					 Perfume Dec 4, 2026 عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية."
+        - checkbox "Taif Rose Attar 12ml" [ref=e19]
+        - text: "Taif Rose Attar 12ml\n						\n					 640.00 4 · Low\n						\n							 Live\n							\n						\n					 Perfume Dec 3, 2026 قطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية."
+        - checkbox "Silk Linen Abaya — Sand Collection" [ref=e20]
+        - text: "Silk Linen Abaya — Sand Collection\n						\n					 520.00 19\n						\n							 Live\n							\n						\n					 Clothing Dec 5, 2026 عباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية."
+        - checkbox "Najdi Bisht Abaya" [ref=e21]
+        - text: "Najdi Bisht Abaya\n						\n					 480.00 0\n						\n							 Out of stock\n							\n						\n					 Clothing Nov 29, 2026 Running"
+        - checkbox "Sukkari Rutab Gift Box 2kg" [ref=e22]
+        - text: "Sukkari Rutab Gift Box 2kg\n						\n					 310.00 38\n						\n							 Live\n							\n						\n					 Dates Dec 6, 2026 تمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة."
+        - checkbox "Ajwa Madinah Reserve 1kg" [ref=e23]
+        - text: "Ajwa Madinah Reserve 1kg\n						\n					 265.00 3 · Low\n						\n							 Live\n							\n						\n					 Dates Dec 2, 2026 عجوة المدينة المختارة بعناية من مزارع العالية بقوام طري."
+        - checkbox "Khawlani Arabica Whole Bean 500g" [ref=e24]
+        - text: "Khawlani Arabica Whole Bean 500g\n						\n					 185.00 52\n						\n							 Live\n							\n						\n					 Coffee Dec 5, 2026 Failed"
+        - button "Retry" [ref=e25]
+        - checkbox "Saudi Cardamom Qahwa Blend" [ref=e26]
+        - text: "Saudi Cardamom Qahwa Blend\n						\n					 145.00 64\n						\n							 Live\n							\n						\n					 Coffee Dec 4, 2026 قهوة عربية شقراء محمّصة بدرجة خفيفة مع هيل أخضر فا…[+83 chars]"
+{"locale":"en","before":{"page":390,"viewport":390,"scroll":0,"client":356,"width":920,"pinnedX":57,"lastX":801,"dir":"ltr"},"after":{"page":390,"viewport":390,"scroll":500,"pinnedX":57,"lastX":301}}
+- title: "RecordTable Calm — AR light 390px" [url=http://127.0.0.1:5197/calm-390-ar-light.html]
+- complementary "مساحة المتجر":
+  - button "فتح القائمة" [ref=e1]
+  - text: "متجر مهند"
+- main:
+  - banner:
+    - heading "المنتجات" [level=1]
+    - text: "عدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.\n				\n					بيانات تجريبية"
+    - button "إضافة منتج" [ref=e2]
+  - region "المنتجات" [ref=e3]:
+    - search:
+      - button "الكل ٤٠" [ref=e4]
+      - textbox "ابحث في المنتجات" [ref=e5] [placeholder="ابحث في المنتجات"]
+      - button "تصفية" [ref=e6]
+      - button "الأعمدة" [ref=e7]
+    - generic [ref=e8] [scrollable]:
+      - grid:
+        - checkbox "المنتجات" [ref=e9]
+        - button "المنتج" [ref=e10]
+        - button "السعر · ر.س." [ref=e11]
+        - button "المخزون" [ref=e12]
+        - button "الحالة" [ref=e13]
+        - button "الفئة" [ref=e14]
+        - button "آخر تحديث" [ref=e15]
+        - button "مميز" [ref=e16]
+        - button "تشغيل الوصف العربي" [ref=e17]: "٢٨/٤٠"
+        - checkbox "عود كمبودي ملكي ١٠٠ مل" [ref=e18]
+        - text: "عود كمبودي ملكي ١٠٠ مل\n						\n					 ٨٩٠٫٠٠ ١٤\n						\n							 نشط\n							\n						\n					 عطور ٤ ديسمبر ٢٠٢٦"
+        - checkbox "دهن ورد طائفي ١٢ مل" [ref=e19]
+        - text: "دهن ورد طائفي ١٢ مل\n						\n					 ٦٤٠٫٠٠ ٤ · منخفض\n						\n							 نشط\n							\n						\n					 عطور ٣ ديسمبر ٢٠٢٦"
+        - checkbox "عباية كتان حرير — مجموعة رملي" [ref=e20]
+        - text: "عباية كتان حرير — مجموعة رملي\n						\n					 ٥٢٠٫٠٠ ١٩\n						\n							 نشط\n							\n						\n					 ملابس ٥ ديسمبر ٢٠٢٦"
+        - checkbox "عباية بشت نجدي" [ref=e21]
+        - text: "عباية بشت نجدي\n						\n					 ٤٨٠٫٠٠ ٠\n						\n							 نفد المخزون\n							\n						\n					 ملابس ٢٩ نوفمبر ٢٠٢٦ قيد العمل"
+        - checkbox "صندوق هدايا تمر سكري ٢ كجم" [ref=e22]
+        - text: "صندوق هدايا تمر سكري ٢ كجم\n						\n					 ٣١٠٫٠٠ ٣٨\n						\n							 نشط\n							\n						\n					 تمور ٦ ديسمبر ٢٠٢٦"
+        - checkbox "تمر عجوة المدينة الفاخر ١ كجم" [ref=e23]
+        - text: "تمر عجوة المدينة الفاخر ١ كجم\n						\n					 ٢٦٥٫٠٠ ٣ · منخفض\n						\n							 نشط\n							\n						\n					 تمور ٢ ديسمبر ٢٠٢٦"
+        - checkbox "قهوة خولانية حبوب كاملة ٥٠٠ جم" [ref=e24]
+        - text: "قهوة خولانية حبوب كاملة ٥٠٠ جم\n						\n					 ١٨٥٫٠٠ ٥٢\n						\n							 نشط\n							\n						\n					 قهوة ٥ ديسمبر ٢٠٢٦ فشل"
+        - button "إعادة" [ref=e25]
+        - checkbox "خلطة قهوة سعودية بالهيل" [ref=e26]
+        - text: "خلطة قهوة سعودية بالهيل\n						\n					 ١٤٥٫٠٠ ٦٤\n						\n							 نشط\n							\n						\n					 قهوة ٤ ديسمبر ٢٠٢٦\n	\n\n				\n	\n		\n		 ٤٠ منتجًا\n		 المتوسط ٣٠٣٫٠٠\n		 المجموع ١٬٠٩٥\n		\n		\n		\n		\n		 ٧٠٪ مكتمل"
+{"locale":"ar","before":{"page":390,"viewport":390,"scroll":0,"client":356,"width":920,"pinnedX":149,"lastX":-547,"dir":"rtl"},"after":{"page":390,"viewport":390,"scroll":-500,"pinnedX":149,"lastX":-47}}
+PASS: EN/LTR and AR/RTL mobile table scrolls, first column stays pinned, page stays within 390px.
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.

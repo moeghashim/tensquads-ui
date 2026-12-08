@@ -1,0 +1,60 @@
+- title: "RecordTable Calm — EN dark" [url=http://127.0.0.1:5197/apps/preview/.impeccable/mocks/record-table-calm/calm-en-dark.html]
+- complementary "Store workspace":
+  - navigation "Store workspace" [ref=e1]:
+    - text: "Moe's store\n					 Store workspace"
+    - heading "Workspace" [level=2]
+    - link "Overview" [ref=e2]
+    - link "Products" [ref=e3]
+    - link "Orders" [ref=e4]
+    - link "Customers" [ref=e5]
+    - link "Rules" [ref=e6]
+    - link "Chat" [ref=e7]
+    - heading "Your squad" [level=2]
+    - text: "Petra\n							 Runs 5 squads\n						\n						\n					\n						\n						\n							 Alexandria\n							 Catalog\n						\n						\n					\n						\n						\n							 Pisa\n							 Orders\n	…[+203 chars]"
+- main:
+  - banner:
+    - heading "Products" [level=1]
+    - text: "Edit prices, stock and agent descriptions in one grid.\n				\n					Demo data"
+    - button "Add product" [ref=e8]
+  - region "Products" [ref=e9]:
+    - search:
+      - button "All 40" [ref=e10]
+      - textbox "Search products" [ref=e11] [placeholder="Search products"]
+      - button "Filter" [ref=e12]
+      - button "Columns" [ref=e13]
+    - grid:
+      - checkbox "Products" [ref=e14]
+      - button "Product" [ref=e15]
+      - button "Price · SAR" [ref=e16]
+      - button "Stock" [ref=e17]
+      - button "Status" [ref=e18]
+      - button "Category" [ref=e19]
+      - button "Updated" [ref=e20]
+      - button "Featured" [ref=e21]
+      - text: "Arabic description"
+      - button "Run Arabic description" [ref=e22]: "28/40"
+      - checkbox "Royal Cambodian Oud 100ml" [ref=e23]
+      - text: "Royal Cambodian Oud 100ml\n						\n					 890.00 14\n						\n							 Live\n							\n						\n					 Perfume Dec 4, 2026 عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية."
+      - checkbox "Taif Rose Attar 12ml" [ref=e24]
+      - text: "Taif Rose Attar 12ml\n						\n					 640.00 4 · Low\n						\n							 Live\n							\n						\n					 Perfume Dec 3, 2026 قطفة أولى من ورد الطائف المقطّر تقليدياً بنفحات زهرية نقية."
+      - checkbox "Silk Linen Abaya — Sand Collection" [ref=e25]
+      - text: "Silk Linen Abaya — Sand Collection\n						\n					 520.00 19\n						\n							 Live\n							\n						\n					 Clothing Dec 5, 2026 عباية يومية خفيفة من الكتان الممزوج بالحرير بقصّة انسيابية."
+      - checkbox "Najdi Bisht Abaya" [ref=e26]
+      - text: "Najdi Bisht Abaya\n						\n					 480.00 0\n						\n							 Out of stock\n							\n						\n					 Clothing Nov 29, 2026 Running"
+      - checkbox "Sukkari Rutab Gift Box 2kg" [ref=e27]
+      - text: "Sukkari Rutab Gift Box 2kg\n						\n					 310.00 38\n						\n							 Live\n							\n						\n					 Dates Dec 6, 2026 تمر سكري رطب فاخر من القصيم في علبة هدايا مبطّنة."
+      - checkbox "Ajwa Madinah Reserve 1kg" [ref=e28]
+      - text: "Ajwa Madinah Reserve 1kg\n						\n					 265.00 3 · Low\n						\n							 Live\n							\n						\n					 Dates Dec 2, 2026 عجوة المدينة المختارة بعناية من مزارع العالية بقوام طري."
+      - checkbox "Khawlani Arabica Whole Bean 500g" [ref=e29]
+      - text: "Khawlani Arabica Whole Bean 500g\n						\n					 185.00 52\n						\n							 Live\n							\n						\n					 Coffee Dec 5, 2026 Failed"
+      - button "Retry" [ref=e30]
+      - checkbox "Saudi Cardamom Qahwa Blend" [ref=e31]
+      - text: "Saudi Cardamom Qahwa Blend\n						\n					 145.00 64\n						\n							 Live\n							\n						\n					 Coffee Dec 4, 2026 قهوة عربية شقراء محمّصة بدرجة خفيفة مع هيل أخضر فاخر."
+      - checkbox "Amber & Musk Bukhoor 60g" [ref=e32]
+      - text: "Amber & Musk Bukhoor 60g\n						\n					 135.00 27\n						\n							 Draft\n							\n						\n					 Perfume Dec 1, 2026 Queued"
+      - checkbox "Segai Dates with Roasted Almonds" [ref=e33]
+      - text: "Segai Dates with Roasted Almonds\n						\n					 120.00 2 · Low\n						\n							 Live\n							\n						\n					 Dates Nov 30, 2026 حبات صقعي محمّصة باللوز الكامل وتغليف محكم للحفظ."
+      - checkbox "Single-Origin Jazan Espresso" [ref=e34]
+      - text: "Single-Origin Jazan Espresso\n						\n					 95.00 0\n						\n							 Out of stock\n							\n						\n					 Coffee Nov 28, 2026 تحميص متوسط لإيحاءات الشوكولاتة الداكنة والتين المجفف."
+      - checkbox "Cotton Under-Abaya Dress" [ref=e35]
+      - text: "Cotton Under-Abaya Dress\n						\n					 85.00 41\n						\n							 Draft\n							\n						\n					 Clothing Nov 25, 2026 Queued\n	\n\n				\n	\n		\n		 40 products\n		 Avg 303.00\n		 Sum 1,095\n		\n		\n		\n		\n		 70% filled"
