@@ -1,5 +1,11 @@
 import { TensquadsRenderer } from "@tensquads/ui/openui";
-import { Button, StageTrack, type StageTrackStage } from "@tensquads/ui/react";
+import {
+	SegmentedControl,
+	SegmentedControlIndicator,
+	SegmentedControlItem,
+	StageTrack,
+	type StageTrackStage,
+} from "@tensquads/ui/react";
 import { useState } from "react";
 import type { Locale } from "../state";
 
@@ -56,27 +62,47 @@ export function StageTrackPreview({ locale, stream }: { locale: Locale; stream: 
 
 	return (
 		<div className="component-list">
-			<StageTrack
-				stages={stages}
-				activeStageId={activeId}
-				title={current?.title}
-				ownerTag={current?.ownerTag}
-				locale={locale}
-				aria-label={ar ? "معاينة تفاعلية لمراحل التقدم" : "Interactive stage track"}
-			/>
-
-			<div className="component-row">
-				{stages.map((stage) => (
-					<Button
-						key={stage.id}
-						size="sm"
-						variant={stage.id === activeId ? "solid" : "soft"}
-						aria-pressed={stage.id === activeId}
-						onClick={() => setActiveId(stage.id)}
+			<div
+				style={{
+					display: "flex",
+					flexDirection: "column",
+					gap: "var(--ts-space-4)",
+				}}
+			>
+				<div
+					style={{
+						display: "flex",
+						flexWrap: "wrap",
+						alignItems: "center",
+						justifyContent: "space-between",
+						gap: "var(--ts-space-3)",
+					}}
+				>
+					<SegmentedControl
+						aria-label={ar ? "المرحلة" : "Stage"}
+						value={activeId}
+						onValueChange={(next) => {
+							if (typeof next === "string") setActiveId(next);
+						}}
+						style={{ flexWrap: "wrap", borderRadius: "var(--ts-radius-xl)" }}
 					>
-						{stage.label}
-					</Button>
-				))}
+						<SegmentedControlIndicator />
+						{stages.map((stage) => (
+							<SegmentedControlItem key={stage.id} value={stage.id}>
+								{stage.label}
+							</SegmentedControlItem>
+						))}
+					</SegmentedControl>
+				</div>
+
+				<StageTrack
+					stages={stages}
+					activeStageId={activeId}
+					title={current?.title}
+					ownerTag={current?.ownerTag}
+					locale={locale}
+					aria-label={ar ? "معاينة تفاعلية لمراحل التقدم" : "Interactive stage track"}
+				/>
 			</div>
 
 			<section className="component-list" aria-label={ar ? "عينة OpenUI" : "OpenUI fixture"}>
