@@ -1,0 +1,526 @@
+.ob-kiosk {
+	min-inline-size: 0;
+	color: var(--ts-text);
+	font-family: var(--ts-text-sm-font-family);
+	font-size: var(--ts-text-sm-font-size);
+	line-height: var(--ts-text-sm-line-height);
+}
+
+.ob-kiosk__icon {
+	display: inline-block;
+	flex: none;
+	vertical-align: middle;
+}
+
+.ob-kiosk__tabular {
+	font-variant-numeric: tabular-nums;
+}
+
+.ob-kiosk__flex-btn {
+	flex: 1 1 0;
+}
+
+.ob-kiosk__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--ts-space-4);
+	flex-wrap: wrap;
+	margin-block-end: var(--ts-space-5);
+}
+
+.ob-kiosk__head-copy {
+	min-inline-size: 0;
+}
+
+.ob-kiosk__title {
+	margin: 0;
+	color: var(--ts-text-emphasis);
+	font-family: var(--ts-heading-lg-font-family);
+	font-size: var(--ts-heading-lg-font-size);
+	line-height: var(--ts-heading-lg-line-height);
+	font-weight: var(--ts-heading-lg-font-weight);
+	letter-spacing: var(--ts-heading-lg-letter-spacing);
+}
+
+.ob-kiosk__subtitle {
+	margin: var(--ts-space-1) 0 0;
+	color: var(--ts-text-secondary);
+	font-family: var(--ts-text-sm-font-family);
+	font-size: var(--ts-text-sm-font-size);
+	line-height: var(--ts-text-sm-line-height);
+	font-weight: var(--ts-text-sm-font-weight);
+	letter-spacing: var(--ts-text-sm-letter-spacing);
+}
+
+.ob-kiosk__seg-scroll {
+	max-inline-size: 100%;
+	overflow-x: auto;
+	padding: 2px;
+	margin: -2px;
+}
+
+.ob-kiosk__seg.ts-segmented-control {
+	border-radius: var(--ts-radius-lg);
+	background: var(--ts-segmented-track);
+	padding: var(--ts-space-1);
+}
+
+.ob-kiosk__seg .ts-segmented-control__item {
+	min-inline-size: auto;
+	min-block-size: var(--ts-control-sm);
+	border-radius: var(--ts-radius-md);
+	font-size: var(--ts-text-xs-font-size);
+	line-height: var(--ts-text-xs-line-height);
+	font-weight: 500;
+}
+
+.ob-kiosk__seg .ts-segmented-control__indicator {
+	border-radius: var(--ts-radius-md);
+}
+
+/* Cantina dietary and allergen filter card */
+.ob-kiosk__filters {
+	margin-block-end: var(--ts-space-4);
+}
+
+.ob-kiosk__filter-rows {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ts-space-3);
+}
+
+.ob-kiosk__filter-row {
+	display: flex;
+	align-items: center;
+	gap: var(--ts-space-3);
+	flex-wrap: wrap;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.ob-kiosk__filter-label {
+	min-inline-size: 5rem;
+	color: var(--ts-text-secondary);
+	font-size: var(--ts-text-xs-font-size);
+	line-height: var(--ts-text-xs-line-height);
+	font-weight: 600;
+}
+
+.ob-kiosk__filter-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ts-space-2);
+}
+
+/* Main two-column kiosk layout */
+.ob-kiosk__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 21rem;
+	gap: var(--ts-space-5);
+	align-items: start;
+}
+
+.ob-kiosk__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--ts-space-4);
+	min-inline-size: 0;
+}
+
+/* Menu item cards */
+.ob-kiosk-card {
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 0;
+	overflow: hidden;
+	background: var(--ts-surface);
+	border: 1px solid var(--ts-border-subtle);
+	border-radius: var(--ts-radius-2xl);
+	box-shadow: var(--ts-shadow-100);
+	transition: opacity var(--ts-duration-basic) var(--ts-ease-basic);
+}
+
+.ob-kiosk-card--excluded {
+	background: var(--ts-surface-secondary);
+}
+
+.ob-kiosk-card__media {
+	position: relative;
+	aspect-ratio: 16 / 10;
+	background: var(--ts-surface-secondary);
+	overflow: hidden;
+}
+
+.ob-kiosk-card__media img {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+	transition: opacity var(--ts-duration-basic) var(--ts-ease-basic);
+}
+
+.ob-kiosk-card__photo-badge {
+	position: absolute;
+	inset-block-start: var(--ts-space-3);
+	inset-inline-start: var(--ts-space-3);
+	display: inline-flex;
+	border-radius: var(--ts-radius-full);
+	background: var(--ts-surface);
+	box-shadow: var(--ts-shadow-100);
+}
+
+.ob-kiosk-card__body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	gap: var(--ts-space-2);
+	padding: var(--ts-space-4);
+}
+
+.ob-kiosk-card__top {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--ts-space-2);
+}
+
+.ob-kiosk-card__name {
+	margin: 0;
+	color: var(--ts-text-emphasis);
+	font-size: var(--ts-text-sm-font-size);
+	line-height: var(--ts-text-sm-line-height);
+	font-weight: 600;
+}
+
+.ob-kiosk-card__price {
+	color: var(--ts-text-emphasis);
+	font-size: var(--ts-text-sm-font-size);
+	line-height: var(--ts-text-sm-line-height);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.ob-kiosk-card__desc {
+	margin: 0;
+	flex: 1;
+	color: var(--ts-text-secondary);
+	font-size: var(--ts-text-xs-font-size);
+	line-height: var(--ts-text-xs-line-height);
+}
+
+.ob-kiosk-card__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ts-space-1);
+}
+
+.ob-kiosk-card__actions {
+	display: flex;
+	align-items: center;
+	gap: var(--ts-space-2);
+	margin-block-start: var(--ts-space-2);
+}
+
+/* Order summary */
+.ob-kiosk__order-aside {
+	position: sticky;
+	inset-block-start: var(--ts-space-6);
+	min-inline-size: 0;
+}
+
+.ob-kiosk__empty {
+	margin: 0 0 var(--ts-space-4);
+	color: var(--ts-text-secondary);
+	font-size: var(--ts-text-sm-font-size);
+	line-height: var(--ts-text-sm-line-height);
+}
+
+.ob-kiosk__order-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ts-space-3);
+	margin: 0 0 var(--ts-space-4);
+	padding: 0;
+	list-style: none;
+}
+
+.ob-kiosk__order-row {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--ts-space-2);
+	padding-block-end: var(--ts-space-3);
+	border-block-end: 1px solid var(--ts-border-subtle);
+}
+
+.ob-kiosk__order-info {
+	min-inline-size: 0;
+}
+
+.ob-kiosk__order-name {
+	color: var(--ts-text-emphasis);
+	font-size: var(--ts-text-sm-font-size);
+	line-height: var(--ts-text-sm-line-height);
+	font-weight: 500;
+}
+
+.ob-kiosk__order-mods {
+	margin-block-start: var(--ts-space-1);
+	color: var(--ts-text-secondary);
+	font-size: var(--ts-text-xs-font-size);
+	line-height: var(--ts-text-xs-line-height);
+}
+
+.ob-kiosk__order-price {
+	color: var(--ts-text-emphasis);
+	font-size: var(--ts-text-sm-font-size);
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.ob-kiosk__qty {
+	display: inline-flex;
+	align-items: center;
+	flex: none;
+	gap: var(--ts-space-1);
+	padding: var(--ts-space-1);
+	border-radius: var(--ts-radius-lg);
+	background: var(--ts-surface-secondary);
+}
+
+.ob-kiosk__qty-btn {
+	display: grid;
+	place-items: center;
+	inline-size: 24px;
+	block-size: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--ts-radius-md);
+	background: var(--ts-surface);
+	color: var(--ts-text-emphasis);
+	font-family: var(--ts-font-sans);
+	font-size: var(--ts-text-sm-font-size);
+	line-height: 1;
+	cursor: pointer;
+	transition:
+		background var(--ts-duration-basic) var(--ts-ease-basic),
+		transform var(--ts-duration-press) var(--ts-ease-pop);
+}
+
+.ob-kiosk__qty-btn:hover {
+	background: var(--ts-ghost-hover);
+}
+
+.ob-kiosk__qty-btn:active {
+	transform: scale(0.97);
+}
+
+.ob-kiosk__qty-btn:focus-visible {
+	outline: 2px solid var(--ts-ring);
+	outline-offset: 2px;
+}
+
+.ob-kiosk__qty-val {
+	min-inline-size: 1.25rem;
+	text-align: center;
+	color: var(--ts-text-emphasis);
+	font-size: var(--ts-text-xs-font-size);
+	font-weight: 600;
+}
+
+.ob-kiosk__totals {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ts-space-2);
+	margin-block-end: var(--ts-space-4);
+}
+
+.ob-kiosk__total-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--ts-space-2);
+	color: var(--ts-text-secondary);
+	font-size: var(--ts-text-sm-font-size);
+	line-height: var(--ts-text-sm-line-height);
+}
+
+.ob-kiosk__total-row--grand {
+	padding-block-start: var(--ts-space-2);
+	border-block-start: 1px solid var(--ts-border-subtle);
+	color: var(--ts-text-emphasis);
+	font-weight: 600;
+}
+
+.ob-kiosk__checkout-btn {
+	inline-size: 100%;
+}
+
+/* Checkout confirmation */
+.ob-kiosk__receipt-card {
+	max-inline-size: 36rem;
+	margin-inline: auto;
+}
+
+.ob-kiosk__receipt-head {
+	display: flex;
+	align-items: center;
+	gap: var(--ts-space-3);
+	margin-block-end: var(--ts-space-4);
+}
+
+.ob-kiosk__receipt-meta {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--ts-space-1);
+	min-inline-size: 0;
+}
+
+.ob-kiosk__confirm-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--ts-space-1);
+}
+
+.ob-kiosk__receipt-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ts-space-2);
+}
+
+/* Customise sheet inside Drawer */
+.ob-kiosk-sheet.ts-drawer__content:is([data-side="left"], [data-side="right"]) {
+	inline-size: min(100%, 30rem);
+}
+
+.ob-kiosk-sheet__hero {
+	margin-inline: calc(var(--ts-space-5) * -1);
+	margin-block-start: calc(var(--ts-space-5) * -1);
+	aspect-ratio: 16 / 9;
+	background: var(--ts-surface-secondary);
+	overflow: hidden;
+	flex: none;
+}
+
+.ob-kiosk-sheet__hero img {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+}
+
+.ob-kiosk-card--excluded .ob-kiosk-card__media img {
+	opacity: 0.45;
+}
+
+.ob-kiosk-sheet__head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--ts-space-3);
+}
+
+.ob-kiosk-sheet__price {
+	color: var(--ts-text-emphasis);
+	font-family: var(--ts-heading-lg-font-family);
+	font-size: var(--ts-heading-lg-font-size);
+	line-height: var(--ts-heading-lg-line-height);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.ob-kiosk-sheet__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ts-space-4);
+}
+
+.ob-kiosk-sheet__note {
+	padding: var(--ts-space-3);
+	border-radius: var(--ts-radius-lg);
+	background: var(--ts-warning-surface);
+	color: var(--ts-warning-surface-text);
+	font-size: var(--ts-text-xs-font-size);
+	line-height: var(--ts-text-xs-line-height);
+}
+
+.ob-kiosk-sheet__note--safe {
+	background: var(--ts-success-surface);
+	color: var(--ts-success-surface-text);
+}
+
+.ob-kiosk-sheet__group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ts-space-2);
+}
+
+.ob-kiosk-sheet__label {
+	color: var(--ts-text-secondary);
+	font-size: var(--ts-text-xs-font-size);
+	line-height: var(--ts-text-xs-line-height);
+	font-weight: 600;
+}
+
+.ob-kiosk-sheet__toggles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--ts-space-2);
+}
+
+.ob-kiosk-sheet__toggle-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--ts-space-2);
+	padding: var(--ts-space-2) var(--ts-space-3);
+	border-radius: var(--ts-radius-lg);
+	background: var(--ts-surface-secondary);
+}
+
+.ob-kiosk-sheet__toggle-text {
+	color: var(--ts-text-emphasis);
+	font-size: var(--ts-text-xs-font-size);
+	line-height: var(--ts-text-xs-line-height);
+	cursor: pointer;
+}
+
+.ob-kiosk-sheet__actions {
+	justify-content: stretch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ob-kiosk-card,
+	.ob-kiosk__qty-btn {
+		transition: none;
+	}
+
+	.ob-kiosk__qty-btn:active {
+		transform: none;
+	}
+}
+
+@media (max-width: 60rem) {
+	.ob-kiosk__layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ob-kiosk__order-aside {
+		position: static;
+	}
+}
+
+@media (max-width: 32.5rem) {
+	.ob-kiosk__grid,
+	.ob-kiosk-sheet__toggles {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ob-kiosk-sheet__hero {
+		margin-inline: calc(var(--ts-space-4) * -1);
+		margin-block-start: calc(var(--ts-space-4) * -1);
+	}
+}
