@@ -32,6 +32,7 @@ import {
 	buildInitialOrder,
 	calculateOrderTotals,
 	calculateUnitPrice,
+	customisationPriceLabel,
 	filterItemsByCategory,
 	formatNumber,
 	formatSar,
@@ -367,7 +368,7 @@ export function MenuKiosk({ menu, locale = "en", initialItems, onCheckout, onPub
 									<div className="ob-kiosk-card__top">
 										<h3 className="ob-kiosk-card__name">{item.name}</h3>
 										<span className="ob-kiosk-card__price ob-kiosk__tabular">
-											{formatSar(item.price, locale)}
+											{formatSar(calculateUnitPrice(menuDef, item, item.defaults), locale)}
 										</span>
 									</div>
 									<p className="ob-kiosk-card__desc">{item.tagline}</p>
@@ -565,7 +566,16 @@ export function MenuKiosk({ menu, locale = "en", initialItems, onCheckout, onPub
 													<SegmentedControlIndicator />
 													{group.choices.map((choice) => (
 														<SegmentedControlItem key={choice.id} value={choice.id}>
-															{choice.label}
+															{customisationPriceLabel(
+																menuDef,
+																customisingItem,
+																{
+																	...customisingItem.defaults,
+																	options: { ...customisingItem.defaults.options, [group.id]: choice.id },
+																},
+																choice.label,
+																locale,
+															)}
 														</SegmentedControlItem>
 													))}
 												</SegmentedControl>
@@ -580,11 +590,16 @@ export function MenuKiosk({ menu, locale = "en", initialItems, onCheckout, onPub
 										<div className="ob-kiosk-sheet__toggles">
 											{menuDef.toggles.map((toggle) => {
 												const checked = draft.toggles.includes(toggle.id);
-												const isDefault = customisingItem.defaults.toggles.includes(toggle.id);
-												const showDelta = toggle.delta > 0 && !isDefault;
-												const toggleLabel = showDelta
-													? `${toggle.label} (+${formatSar(toggle.delta, locale)})`
-													: toggle.label;
+												const toggleLabel = customisationPriceLabel(
+													menuDef,
+													customisingItem,
+													{
+														...customisingItem.defaults,
+														toggles: [...customisingItem.defaults.toggles, toggle.id],
+													},
+													toggle.label,
+													locale,
+												);
 												const toggleId = `${uid}-toggle-${toggle.id}`;
 												return (
 													<div key={toggle.id} className="ob-kiosk-sheet__toggle-row">

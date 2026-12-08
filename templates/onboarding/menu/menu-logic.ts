@@ -76,6 +76,20 @@ export function calculateUnitPrice(
 	return roundCurrency(Math.max(1, price));
 }
 
+export function customisationPriceLabel(
+	menu: MenuDefinition,
+	item: MenuItem,
+	customisation: MenuCustomisation,
+	label: string,
+	locale: Locale,
+): string {
+	const delta = roundCurrency(
+		calculateUnitPrice(menu, item, customisation) - calculateUnitPrice(menu, item, item.defaults),
+	);
+	if (delta === 0) return label;
+	return `${label} (${delta > 0 ? "+" : "−"}${formatSar(Math.abs(delta), locale)})`;
+}
+
 export function buildInitialOrder(menu: MenuDefinition, seeds: readonly OrderSeed[]): OrderLineItem[] {
 	const lines: OrderLineItem[] = [];
 	for (const seed of seeds) {
@@ -210,8 +224,7 @@ export function summarizeCustomisation(
 		if (!value) continue;
 		const choice = group.choices.find((c) => c.id === value);
 		if (choice) {
-			// Strip price delta suffix like " (+SAR 8)" for concise summary
-			parts.push(choice.label.replace(/\s*\([^)]*\)\s*$/, ""));
+			parts.push(choice.label);
 		}
 	}
 	for (const toggle of menu.toggles) {
@@ -219,6 +232,8 @@ export function summarizeCustomisation(
 		const isDefault = item.defaults.toggles.includes(toggle.id);
 		if (isSelected && !isDefault) {
 			parts.push(`+ ${toggle.label}`);
+		} else if (isDefault && !isSelected) {
+			parts.push(menu.ui.without(toggle.label));
 		}
 	}
 	return parts.join(" · ");

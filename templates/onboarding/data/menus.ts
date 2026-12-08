@@ -142,6 +142,7 @@ export interface MenuUiCopy {
 	readonly launchCta: string;
 	readonly decreaseQty: (name: string) => string;
 	readonly increaseQty: (name: string) => string;
+	readonly without: (label: string) => string;
 	readonly dietaryHeading: string;
 	readonly allergensHeading: string;
 	readonly allergenFree: string;
@@ -255,6 +256,7 @@ const SHARED_UI: Record<Locale, MenuUiCopy> = {
 		launchCta: "Publish store with Petra",
 		decreaseQty: (name) => `Decrease ${name} quantity`,
 		increaseQty: (name) => `Increase ${name} quantity`,
+		without: (label) => `No ${label}`,
 		dietaryHeading: "Dietary",
 		allergensHeading: "Allergens",
 		allergenFree: "Allergen-free",
@@ -295,6 +297,7 @@ const SHARED_UI: Record<Locale, MenuUiCopy> = {
 		launchCta: "انشر المتجر مع بترا",
 		decreaseQty: (name) => `تقليل كمية ${name}`,
 		increaseQty: (name) => `زيادة كمية ${name}`,
+		without: (label) => `بدون ${label}`,
 		dietaryHeading: "النظام الغذائي",
 		allergensHeading: "مسببات الحساسية",
 		allergenFree: "خالٍ من مسببات الحساسية",
@@ -469,7 +472,7 @@ const BURGERS_MENUS: Record<Locale, MenuDefinition> = {
 				choices: [
 					{ id: "single", label: "Single", delta: -4 },
 					{ id: "double", label: "Double", delta: 0 },
-					{ id: "triple", label: "Triple (+SAR 8)", delta: 8 },
+					{ id: "triple", label: "Triple", delta: 8 },
 				],
 			},
 			{
@@ -667,7 +670,7 @@ const BURGERS_MENUS: Record<Locale, MenuDefinition> = {
 				choices: [
 					{ id: "single", label: "سنجل", delta: -4 },
 					{ id: "double", label: "دبل", delta: 0 },
-					{ id: "triple", label: "تريبل (+٨ ر.س)", delta: 8 },
+					{ id: "triple", label: "تريبل", delta: 8 },
 				],
 			},
 			{
@@ -810,8 +813,8 @@ const CAFE_MENUS: Record<Locale, MenuDefinition> = {
 				label: "Milk",
 				choices: [
 					{ id: "whole", label: "Whole", delta: 0 },
-					{ id: "oat", label: "Oat (+SAR 3)", delta: 3 },
-					{ id: "almond", label: "Almond (+SAR 3)", delta: 3 },
+					{ id: "oat", label: "Oat", delta: 3 },
+					{ id: "almond", label: "Almond", delta: 3 },
 					{ id: "none", label: "No milk", delta: 0 },
 				],
 			},
@@ -831,7 +834,7 @@ const CAFE_MENUS: Record<Locale, MenuDefinition> = {
 				choices: [
 					{ id: "regular", label: "Regular", delta: 0 },
 					{ id: "decaf", label: "Decaf", delta: 0 },
-					{ id: "extra_shot", label: "Extra shot (+SAR 5)", delta: 5 },
+					{ id: "extra_shot", label: "Extra shot", delta: 5 },
 				],
 			},
 		],
@@ -937,8 +940,8 @@ const CAFE_MENUS: Record<Locale, MenuDefinition> = {
 				label: "الحليب",
 				choices: [
 					{ id: "whole", label: "كامل الدسم", delta: 0 },
-					{ id: "oat", label: "شوفان (+٣ ر.س)", delta: 3 },
-					{ id: "almond", label: "لوز (+٣ ر.س)", delta: 3 },
+					{ id: "oat", label: "شوفان", delta: 3 },
+					{ id: "almond", label: "لوز", delta: 3 },
 					{ id: "none", label: "بدون حليب", delta: 0 },
 				],
 			},
@@ -958,7 +961,7 @@ const CAFE_MENUS: Record<Locale, MenuDefinition> = {
 				choices: [
 					{ id: "regular", label: "عادي", delta: 0 },
 					{ id: "decaf", label: "منزوع", delta: 0 },
-					{ id: "extra_shot", label: "شوت إضافي (+٥ ر.س)", delta: 5 },
+					{ id: "extra_shot", label: "شوت إضافي", delta: 5 },
 				],
 			},
 		],

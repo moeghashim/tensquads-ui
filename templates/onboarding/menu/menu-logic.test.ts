@@ -191,6 +191,24 @@ describe("menu-logic", () => {
 		expect(formatNumber(4, "ar")).toBe("٤");
 	});
 
+	it.each(["en", "ar"] as const)("distinguishes every default toggle removal in %s summaries", (locale) => {
+		for (const kind of ["burgers", "cafe", "cantina"] as const) {
+			const menu = getMenu(kind, locale);
+			for (const item of menu.items.filter((entry) => entry.customisable)) {
+				const defaultSummary = summarizeCustomisation(menu, item, item.defaults);
+				for (const toggleId of item.defaults.toggles) {
+					const toggle = menu.toggles.find((entry) => entry.id === toggleId)!;
+					const summary = summarizeCustomisation(menu, item, {
+						...item.defaults,
+						toggles: item.defaults.toggles.filter((id) => id !== toggleId),
+					});
+					expect(summary).not.toBe(defaultSummary);
+					expect(summary).toContain(`${locale === "en" ? "No" : "بدون"} ${toggle.label}`);
+				}
+			}
+		}
+	});
+
 	it("summarizes customisations cleanly without price delta suffixes", () => {
 		const menu = getMenu("burgers", "en");
 		const classic = menu.items.find((i) => i.id === "classic_smash")!;
