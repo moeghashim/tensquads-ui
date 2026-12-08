@@ -1,0 +1,131 @@
+{
+  "oracle": "Task 001 approved HTML comps and generator; D58 is the visual reference. This validates comp reviewability, not future production onboarding implementation.",
+  "results": [
+    {
+      "pageInventory": [
+        {
+          "href": "flow-en-light.html",
+          "title": "Onboarding demo — Storyboard",
+          "images": 14
+        },
+        {
+          "href": "interview-en-light.html",
+          "title": "Onboarding demo — Interview",
+          "images": 12
+        },
+        {
+          "href": "interview-ar-light.html",
+          "title": "عرض تعريفي — المقابلة",
+          "images": 12
+        },
+        {
+          "href": "interview-fallback-en-light.html",
+          "title": "Onboarding demo — Fallback",
+          "images": 10
+        },
+        {
+          "href": "squad-panel-en-light.html",
+          "title": "Onboarding demo — Squad panel",
+          "images": 14
+        },
+        {
+          "href": "research-live-en-light.html",
+          "title": "Onboarding demo — Market research (live)",
+          "images": 8
+        },
+        {
+          "href": "research-en-light.html",
+          "title": "Onboarding demo — Market research",
+          "images": 8
+        },
+        {
+          "href": "research-ar-light.html",
+          "title": "عرض تعريفي — دراسة السوق",
+          "images": 8
+        },
+        {
+          "href": "research-en-dark.html",
+          "title": "Onboarding demo — Market research",
+          "images": 8
+        },
+        {
+          "href": "research-390-en-light.html",
+          "title": "Onboarding demo — Market research",
+          "images": 8
+        },
+        {
+          "href": "website-build-en-light.html",
+          "title": "Onboarding demo — Building website",
+          "images": 14
+        },
+        {
+          "href": "website-done-en-light.html",
+          "title": "Onboarding demo — Website ready",
+          "images": 17
+        },
+        {
+          "href": "website-ar-light.html",
+          "title": "عرض تعريفي — الموقع جاهز",
+          "images": 17
+        },
+        {
+          "href": "menu-burgers-en-light.html",
+          "title": "Onboarding demo — Burgers menu",
+          "images": 19
+        },
+        {
+          "href": "menu-burgers-customise-en-light.html",
+          "title": "Onboarding demo — Customise burger",
+          "images": 9
+        },
+        {
+          "href": "menu-burgers-checkout-en-light.html",
+          "title": "Onboarding demo — Order confirmed",
+          "images": 9
+        },
+        {
+          "href": "menu-burgers-ar-light.html",
+          "title": "عرض تعريفي — قائمة البرجر",
+          "images": 19
+        },
+        {
+          "href": "menu-burgers-en-dark.html",
+          "title": "Onboarding demo — Burgers menu",
+          "images": 19
+        },
+        {
+          "href": "menu-burgers-390-en-light.html",
+          "title": "Onboarding demo — Burgers menu",
+          "images": 19
+        },
+        {
+          "href": "menu-cafe-en-light.html",
+          "title": "Onboarding demo — Café menu",
+          "images": 14
+        },
+        {
+          "href": "menu-cantina-en-light.html",
+          "title": "Onboarding demo — Cantina menu",
+          "images": 15
+        }
+      ]
+    },
+    {
+      "name": "Reviewer opens all approved comps from the index; screens, labels and local images render without external requests",
+      "result": "pass"
+    },
+    {
+      "name": "Reviewer exercises the comp controls: squad panel, competitor selection and gap, website device and why, menu quantities and checkout link",
+      "result": "pass"
+    },
+    {
+      "name": "Reviewer opens Arabic, dark, fallback and phone comps; Arabic direction and phone layouts remain usable",
+      "result": "pass"
+    },
+    {
+      "name": "Reviewer regenerates comps in a disposable workspace and opens generated interview with working squad toggle",
+      "result": "pass"
+    }
+  ],
+  "externalRequests": []
+}
