@@ -1,0 +1,523 @@
+{
+  "animations": [
+    {
+      "state": "idle",
+      "size": 96,
+      "animations": [
+        {
+          "target": "pa-av__motion",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 3600,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "none",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "waiting",
+      "size": 96,
+      "animations": [
+        {
+          "target": "pa-av__motion",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 3200,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "none",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "planning",
+      "size": 96,
+      "animations": [
+        {
+          "target": "pa-av__motion",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 2400,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "none",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        },
+        {
+          "target": "pa-dot-1",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 1800,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "both",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        },
+        {
+          "target": "pa-dot-2",
+          "timing": {
+            "delay": 300,
+            "direction": "normal",
+            "duration": 1800,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "both",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "running",
+      "size": 96,
+      "animations": [
+        {
+          "target": "pa-av__motion",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 600,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "none",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "checking",
+      "size": 96,
+      "animations": [
+        {
+          "target": "pa-av__motion",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 1600,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "none",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "done",
+      "size": 96,
+      "animations": [
+        {
+          "target": "pa-av__motion",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 900,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "both",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "state": "running"
+        },
+        {
+          "target": "pa-av__badge pa-av__badge--bottom",
+          "timing": {
+            "delay": 120,
+            "direction": "normal",
+            "duration": 700,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "both",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "sentback",
+      "size": 96,
+      "animations": [
+        {
+          "target": "pa-av__motion",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 600,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "both",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "state": "running"
+        },
+        {
+          "target": "pa-av__motion",
+          "timing": {
+            "delay": 600,
+            "direction": "normal",
+            "duration": 4000,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "none",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "blocked",
+      "size": 96,
+      "animations": [
+        {
+          "target": "pa-av__motion",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 2400,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "none",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        },
+        {
+          "target": "pa-av__badge pa-av__badge--bottom",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 2000,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "none",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "escalated",
+      "size": 96,
+      "animations": [
+        {
+          "target": "pa-av__motion",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 1400,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "none",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        },
+        {
+          "target": "pa-ring",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 1400,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "both",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "dropped",
+      "size": 96,
+      "animations": [
+        {
+          "target": "pa-av__motion",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 4200,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "none",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        },
+        {
+          "target": "pa-z-1",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 3000,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "both",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        },
+        {
+          "target": "pa-z-2",
+          "timing": {
+            "delay": 1200,
+            "direction": "normal",
+            "duration": 3000,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "both",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "running",
+      "size": 64,
+      "animations": [
+        {
+          "target": "pa-av__motion",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 600,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "none",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "running",
+      "size": 32,
+      "animations": [
+        {
+          "target": "pa-av__motion",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 600,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "none",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "running",
+      "size": 24,
+      "animations": []
+    },
+    {
+      "state": "escalated",
+      "size": 64,
+      "animations": [
+        {
+          "target": "pa-av__motion",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 1400,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "none",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        },
+        {
+          "target": "pa-ring",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 1400,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "both",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "escalated",
+      "size": 24,
+      "animations": [
+        {
+          "target": "pa-ring",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 1400,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "both",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "escalated",
+      "size": 20,
+      "animations": [
+        {
+          "target": "pa-ring",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 1400,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "both",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "planning",
+      "size": 64,
+      "animations": [
+        {
+          "target": "pa-av__motion",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 2400,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "none",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        },
+        {
+          "target": "pa-dot-1",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 1800,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "both",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        },
+        {
+          "target": "pa-dot-2",
+          "timing": {
+            "delay": 300,
+            "direction": "normal",
+            "duration": 1800,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "both",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "state": "planning",
+      "size": 24,
+      "animations": [
+        {
+          "target": "pa-dot-1",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 1800,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "both",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        },
+        {
+          "target": "pa-dot-2",
+          "timing": {
+            "delay": 300,
+            "direction": "normal",
+            "duration": 1800,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "both",
+            "iterationStart": 0,
+            "iterations": null
+          },
+          "state": "running"
+        }
+      ]
+    }
+  ],
+  "done": [
+    {
+      "playState": "finished",
+      "iterations": 1
+    }
+  ]
+}

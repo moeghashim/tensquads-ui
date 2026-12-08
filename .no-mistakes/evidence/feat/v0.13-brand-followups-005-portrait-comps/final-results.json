@@ -1,0 +1,26 @@
+{
+  "results": [
+    {
+      "name": "Navigate the overview and all five comp pages with loaded portraits and locale/theme switches",
+      "result": "pass"
+    },
+    {
+      "name": "Inspect all 13 head/bust/full crops and both small-size options at specified sizes",
+      "result": "pass"
+    },
+    {
+      "name": "Review all ten state badges at 20\u2013160 px, including minimum-size specimens",
+      "result": "pass"
+    },
+    {
+      "name": "Play each state, replay Done, pause, and enforce badge-only and reduced-motion guards",
+      "result": "pass"
+    },
+    {
+      "name": "View six contexts at 1440/390 px in en/ar and light/dark; compare Head/Bust and A/B; one waterfall performer",
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "note": "Initial Pause assertion raced the browser animation update. Diagnostic confirmed Pause works; motion-only rerun waits for observable animation state and passed. No product changes."
+}

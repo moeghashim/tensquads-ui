@@ -1,0 +1,26 @@
+{
+  "results": [
+    {
+      "name": "Navigate the overview and all five comp pages with loaded portraits and locale/theme switches",
+      "result": "pass"
+    },
+    {
+      "name": "Inspect all 13 head/bust/full crops and both small-size options at specified sizes",
+      "result": "pass"
+    },
+    {
+      "name": "Review all ten state badges at 20–160 px, including minimum-size specimens",
+      "result": "pass"
+    },
+    {
+      "name": "Play each state, replay Done, pause, and enforce badge-only and reduced-motion guards",
+      "result": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(await page.evaluate(()=>document.getAnimations().every(a=>a.playState==='paused'||a.playState==='finished')))\n\n    at file://{run-worktree}/.portrait-qa.mjs:66:2\n    at async run (file://{run-worktree}/.portrait-qa.mjs:12:33)\n    at async file://{run-worktree}/.portrait-qa.mjs:51:1"
+    },
+    {
+      "name": "View six contexts at 1440/390 px in en/ar and light/dark; compare Head/Bust and A/B; one waterfall performer",
+      "result": "pass"
+    }
+  ],
+  "errors": []
+}

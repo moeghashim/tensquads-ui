@@ -1,0 +1,9 @@
+{
+  "results": [
+    {
+      "name": "Play each state, replay Done, pause, and enforce badge-only and reduced-motion guards",
+      "result": "pass"
+    }
+  ],
+  "errors": []
+}
