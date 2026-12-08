@@ -1903,14 +1903,14 @@ const badgesPage = pageShell({
 				<tbody>${badgeRows}</tbody>
 			</table>
 		</div>
-		<h2 class="pa-h2">${bi("Badge legibility close-up (20 px and 24 px, Option A vs Option B)", "تفحص وضوح الشارة (٢٠ و٢٤ بكسل، الخيار أ مقابل ب)")}</h2>
-		<p class="pa-sub">${bi("All five badged states shown at 20 px and 24 px without a tile (Option A) and with a tile (Option B).", "الحالات الخمس ذات الشارات بحجم ٢٠ و٢٤ بكسل بلا خلفية (الخيار أ) ومع دائرة خلفية (الخيار ب).")}</p>
+		<h2 class="pa-h2">${bi("Badge legibility close-up (20 px and 24 px, Bust (Chosen) vs Head (Not chosen))", "تفحص وضوح الشارة (٢٠ و٢٤ بكسل، الصدر (مختار) مقابل الرأس (غير مختار))")}</h2>
+		<p class="pa-sub">${bi("All five badged states shown at 20 px and 24 px in the Bust (Chosen) crop and the Head (Not chosen) crop.", "الحالات الخمس ذات الشارات بحجم ٢٠ و٢٤ بكسل بقصّ الصدر (مختار) وقصّ الرأس (غير مختار).")}</p>
 		<div class="pa-compare-grid">
-			${["a", "b"]
+			${["bust", "head"]
 				.map(
-					(opt) => `<section class="pa-card">
+					(crop) => `<section class="pa-card">
 				<div class="pa-surface-box__head">
-					<h3>${opt === "a" ? bi("Option A (Chosen) — No tile", "الخيار أ (مختار) — بلا خلفية") : bi("Option B (Not chosen) — Round tile", "الخيار ب (غير مختار) — دائرة خلفية")}</h3>
+					<h3>${crop === "bust" ? bi("Bust · Chosen — round tile", "صدر · مختار — دائرة خلفية") : bi("Head · Not chosen", "رأس · غير مختار")}</h3>
 				</div>
 				<div class="pa-size-strip">
 					${["planning", "done", "blocked", "escalated", "dropped"]
@@ -1918,7 +1918,7 @@ const badgesPage = pageShell({
 							[20, 24]
 								.map(
 									(s) =>
-										`<figure class="pa-size-item" style="margin:0">${renderPortrait({ slug: "petra", size: s, option: opt, state: st })}<figcaption>${st} · ${s}</figcaption></figure>`,
+										`<figure class="pa-size-item" style="margin:0">${renderPortrait({ slug: "petra", size: s, crop, state: st })}<figcaption>${st} · ${s}</figcaption></figure>`,
 								)
 								.join(""),
 						)
@@ -2054,8 +2054,8 @@ const motionPage = pageShell({
 function renderContextColumn(opt) {
 	const label =
 		opt === "a"
-			? bi("Option A (Chosen) — No tile", "الخيار أ (مختار) — بلا خلفية")
-			: bi("Option B (Not chosen) — Round tile", "الخيار ب (غير مختار) — دائرة خلفية");
+			? bi("Option A (Chosen) — no tile at 64 px and up", "الخيار أ (مختار) — بلا خلفية من ٦٤ بكسل فأعلى")
+			: bi("Option B (Not chosen) — round tile at 64 px and up", "الخيار ب (غير مختار) — دائرة خلفية من ٦٤ بكسل فأعلى");
 	const colCls = opt === "a" ? "pa-ctx-col--a" : "pa-ctx-col--b";
 
 	// 1. Sidebar rows (40 px featured Petra + 28 px squad rows)
