@@ -1,0 +1,58 @@
+# HoursGrid
+
+An hours-by-row coverage table with open spans, an optional highlighted plan row, and a marked gap window.
+
+## When to use
+
+- Use `HoursGrid` to compare opening hours, shift coverage, or availability across rows and highlight an uncovered time gap.
+- Use [DataTable](../DataTable/DataTable.md) for general tabular records with text or numeric columns.
+- Use [RunWaterfall](../RunWaterfall/RunWaterfall.md) for nested background job timelines with live playheads and step inspection.
+
+```tsx
+import { Card, HoursGrid } from "@tensquads/ui/react";
+
+export function OpeningHoursCard() {
+	return (
+		<Card
+			title="When they are open"
+			subtitle="Hourly coverage from 11:00 to 03:00"
+		>
+			<HoursGrid
+				caption="Competitor opening hours"
+				startHour={11}
+				endHour={3}
+				rows={[
+					{ id: "griddle", label: "Griddle & Co.", spans: [{ start: 12, end: 1 }] },
+					{ id: "olaya-smash", label: "Olaya Smash House", spans: [{ start: 13, end: 0.5 }] },
+					{ id: "stack-bun", label: "Stack & Bun", spans: [{ start: 11.5, end: 0 }] },
+					{ id: "your-spot", label: "Your spot", spans: [{ start: 18, end: 3 }] },
+				]}
+				highlightedRowId="your-spot"
+				gap={{ start: 1, end: 3, label: "0 open after 01:00" }}
+				locale="en"
+			/>
+		</Card>
+	);
+}
+```
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| `caption` | `string` | Visually hidden `<caption>` naming the table for assistive technology. |
+| `startHour` | `number` | First hour column on the 24-hour clock (`0`–`23`). |
+| `endHour` | `number` | Exclusive end hour (`0`–`24`). Values less than or equal to `startHour` cross midnight. |
+| `rows` | `HoursGridRow[]` | Rows with `id`, `label`, and `spans` (`{ start, end }[]`). Spans where `end <= start` cross midnight. |
+| `highlightedRowId` | `string` | Optional row ID highlighted as the owner's plan using the strong tone (`--ts-primary-solid`). |
+| `gap` | `{ start: number; end: number; label: string }` | Optional uncovered time window. Outlines gap columns and renders a visible success `Badge` with `label`. |
+| `locale` | `"en" \| "ar"` | Formats hour headers with `Intl` (`en-US` or `ar-EG-u-nu-arab`) and localizes screen-reader cell states. Defaults to `"en"`. |
+
+## Keyboard and accessibility
+
+- Renders a semantic HTML `<table>` with `<caption>`, `<th scope="col">` hour headers (announcing full hours such as `22:00` or `٢٢:٠٠`), and `<th scope="row">` row labels so screen readers announce cells as `"Griddle & Co., 22:00, open"`.
+- The gap window is never communicated by colour alone: `gap.label` renders as a visible `Badge`, and empty gap cells announce `"closed, gap"` (`"مغلق، فجوة"` in Arabic).
+- The scroll frame is keyboard focusable (`tabIndex={0}`) with a 2 px `--ts-ring` focus outline so keyboard users can scroll wide tables horizontally.
+- In right-to-left (`dir="rtl"`), hour columns and row headers mirror automatically using logical CSS properties, and narrow viewports scroll inline inside the grid frame without overflowing the page.
+
+## OpenUI
+
+Use `HoursGrid(caption, startHour, endHour, rows, highlightedRowId, gap, locale)` where each row has `{ id, label, spans: [{ start, end }] }` and `gap` has `{ start, end, label }`.

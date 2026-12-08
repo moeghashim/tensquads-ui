@@ -1,6 +1,6 @@
 # tensquads UI component index
 
-@tensquads/ui is a React component library with 92 documented components. Live gallery: https://tensquads-ui-preview.mohanadgh.workers.dev/components. Install and setup: README.md. Agent skill: .agents/skills/tensquads-ui/SKILL.md.
+@tensquads/ui is a React component library with 93 documented components. Live gallery: https://tensquads-ui-preview.mohanadgh.workers.dev/components. Install and setup: README.md. Agent skill: .agents/skills/tensquads-ui/SKILL.md.
 
 ## Start here
 
@@ -49,6 +49,7 @@
 - [Form](packages/ui/src/react/Form/Form.md): Import `Form` and `FormProps` from `@tensquads/ui/react`. Form composes a native form and the library FieldSet. It prevents page navigation on submit, forwards native form props, and calls `onSubmit` when enabled. `disabled` disables the field set and blocks submission. In OpenUI forms, supported controls participate in form state and submit together. Name the form with `aria-label` or `aria-labelledby`. Compose its fields and submit button from the library.
 - [GenerationQueue](packages/ui/src/react/GenerationQueue/GenerationQueue.md): A gallery of image, video and audio generation jobs in their live states, with a type filter and cancel, retry and open actions.
 - [GoalCard](packages/ui/src/react/GoalCard/GoalCard.md): `GoalCard` displays one goal a squadmate is working toward. It combines a progress ring (`role="meter"`), sub-goals with easing progress bars and drawn checks, an optional next step with Run now and Skip actions, and blockers that fold away once resolved.
+- [HoursGrid](packages/ui/src/react/HoursGrid/HoursGrid.md): An hours-by-row coverage table with open spans, an optional highlighted plan row, and a marked gap window.
 - [HoverCard](packages/ui/src/react/HoverCard/HoverCard.md): Import `HoverCard`, its parts, `createHoverCardController`, and the matching prop types from `@tensquads/ui/react`. HoverCard wraps UI SDK's `@ui-sdk/react/hover-card` parts: `HoverCard`, `HoverCardTrigger`, `HoverCardContent`, and `HoverCardArrow`. Each part keeps its UI SDK `data-slot`, `render` prop, open-state API, and forwarded props.
 - [InlineEdit](packages/ui/src/react/InlineEdit/InlineEdit.md): Turns plain text into a single-line text input in place with Save and Cancel controls, validation, and keyboard commit or cancel.
 - [Input](packages/ui/src/react/Input/Input.md): Import `Input` and `InputProps` from `@tensquads/ui/react`. Input wraps UI SDK's `Input` from `@ui-sdk/react/input`, preserving its native input, `data-slot`, `render`, value handling, and forwarded props. Use it in a `Field` or provide an `aria-label`.

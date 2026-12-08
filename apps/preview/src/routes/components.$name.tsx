@@ -132,6 +132,7 @@ import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure, type DocsTocItem }
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { GenerationQueuePreview } from "../components/generation-queue-preview";
 import { GoalCardExample } from "../components/goal-card-example";
+import { HoursGridPreview } from "../components/hours-grid-preview";
 import {
 	AccordionPreview,
 	BreadcrumbsPreview,
@@ -1191,6 +1192,9 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	}
 	if (name === "RecordTable") {
 		return <RecordTablePreview key={locale} locale={locale} stream={stream ?? null} />;
+	}
+	if (name === "HoursGrid") {
+		return <HoursGridPreview key={locale} locale={locale} stream={stream ?? null} />;
 	}
 	if (name === "ApprovalCard") return <ApprovalCardPreview locale={locale} stream={stream ?? null} />;
 	if (name === "BulkGeneration") return <BulkGenerationPreview locale={locale} stream={stream ?? null} />;

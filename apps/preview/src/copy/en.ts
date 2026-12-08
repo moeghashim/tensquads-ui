@@ -238,6 +238,7 @@ const en = {
 			Bars: "Rank values with horizontal bars.",
 			Distribution: "Show the parts of a whole.",
 			DataTable: "Display labelled columns and records.",
+			HoursGrid: "Compare hourly coverage across rows and mark an uncovered gap.",
 			RecordTable: "Dense record grid with typed cells, sorting, totals, selection, and virtualization.",
 			Card: "Group related dashboard content.",
 			Timeline: "List dated events with status tones.",

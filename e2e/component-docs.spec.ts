@@ -68,6 +68,7 @@ for (const name of registryOrder) {
 				"GenerationQueue",
 				"GoalCard",
 				"HoverCard",
+				"HoursGrid",
 				"InlineEdit",
 				"Input",
 				"Kbd",
@@ -117,7 +118,8 @@ for (const name of registryOrder) {
 		else if (name === "Chat") await expect(page.locator(".chat-preview")).toBeVisible();
 		else if (["ApprovalCard", "OwnerMessageView"].includes(name))
 			await expect(page.locator(".owner-message-preview")).toBeVisible();
-		else if (name === "DataTable") await expect(page.getByRole("table").first()).toBeVisible();
+		else if (name === "DataTable" || name === "HoursGrid")
+			await expect(page.getByRole("table").first()).toBeVisible();
 		else if (name === "EmptyState") await expect(page.locator("[data-slot='empty-state']").first()).toBeVisible();
 		else if (name === "Sidebar") await expect(page.locator(".sidebar-preview")).toBeVisible();
 		else if (name === "Toolbar") await expect(page.locator(".toolbar-preview").getByRole("toolbar")).toBeVisible();
