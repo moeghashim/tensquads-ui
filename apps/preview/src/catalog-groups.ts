@@ -78,6 +78,7 @@ export const catalogGroups = {
 		"OwnerMessageView",
 		"RunWaterfall",
 		"Squadmate",
+		"StageTrack",
 		"StarterCards",
 		"Suggestions",
 		"LiveRuns",

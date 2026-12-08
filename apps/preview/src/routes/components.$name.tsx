@@ -148,6 +148,7 @@ import {
 import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } from "../components/overlay-previews";
 import { RecordTablePreview } from "../components/record-table-preview";
 import { RunWaterfallPreview } from "../components/run-waterfall-preview";
+import { StageTrackPreview } from "../components/stage-track-preview";
 import { AlertBannerPreview, KbdPreview, MeterPreview, SkeletonPreview } from "../components/status-feedback-previews";
 import {
 	AvatarPreview,
@@ -1178,6 +1179,7 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "GoalCard") return <GoalCardExample key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "WebsiteBuildFrame")
 		return <WebsiteBuildFrameExample key={locale} locale={locale} stream={stream ?? null} />;
+	if (name === "StageTrack") return <StageTrackPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;
 	if (name === "ThemeToggle")

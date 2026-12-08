@@ -706,6 +706,12 @@ export {
 	squadmateCharacterName,
 	squadmateStateLabel,
 } from "./Squadmate/Squadmate.js";
+export type {
+	StageTrackProps,
+	StageTrackStage,
+	StageTrackStatus,
+} from "./StageTrack/StageTrack.js";
+export { StageTrack, stageTrackAccessibleName, stageTrackStatusLabel } from "./StageTrack/StageTrack.js";
 export type { StarterCardIconName, StarterCardItem, StarterCardsProps } from "./StarterCards/StarterCards.js";
 export { StarterCards } from "./StarterCards/StarterCards.js";
 export type { StatTileDelta, StatTileProps } from "./StatTile/StatTile.js";

@@ -257,6 +257,7 @@ const en = {
 			PhoneInput: "Enter a Saudi mobile number with a fixed +966 prefix.",
 			RollingNumber: "Roll changed digits vertically when a number updates.",
 			Squadmate: "Show a squadmate and its state.",
+			StageTrack: "Track ordered stages with squadmate owners and an active step.",
 			Avatar: "Show a person or squadmate with optional presence.",
 			AvatarStack: "Show overlapping avatars with an overflow count.",
 			RunWaterfall: "Track a long background job across squadmates on a time axis.",

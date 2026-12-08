@@ -90,6 +90,7 @@ for (const name of registryOrder) {
 				"Skeleton",
 				"Slider",
 				"SplitButton",
+				"StageTrack",
 				"StarterCards",
 				"StatusIcon",
 				"Suggestions",

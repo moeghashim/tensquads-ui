@@ -48,6 +48,7 @@ import "../react/Skeleton/Skeleton.openui.js";
 import "../react/Slider/Slider.openui.js";
 import "../react/SplitButton/SplitButton.openui.js";
 import "../react/Squadmate/Squadmate.openui.js";
+import "../react/StageTrack/StageTrack.openui.js";
 import "../react/StarterCards/StarterCards.openui.js";
 import "../react/StatTile/StatTile.openui.js";
 import "../react/StatusIcon/StatusIcon.openui.js";
