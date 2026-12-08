@@ -40,20 +40,12 @@ const SAMPLE_SECTIONS: WebsiteBuildSection[] = [
 ];
 
 describe("WebsiteBuildFrame", () => {
-	it("names the frame group and preserves host accessible names", () => {
-		const { rerender } = render(<WebsiteBuildFrame address="example.test" sections={[]} />);
-		expect(screen.getByRole("group", { name: "Website build preview" })).toBeInTheDocument();
-		rerender(<WebsiteBuildFrame address="example.test" sections={[]} locale="ar" />);
-		expect(screen.getByRole("group", { name: "معاينة بناء الموقع" })).toBeInTheDocument();
-		rerender(<WebsiteBuildFrame address="example.test" sections={[]} aria-label="Custom preview" />);
-		expect(screen.getByRole("group", { name: "Custom preview" })).toBeInTheDocument();
-		rerender(
-			<>
-				<h2 id="preview-title">Named site</h2>
-				<WebsiteBuildFrame address="example.test" sections={[]} aria-labelledby="preview-title" />
-			</>,
-		);
-		expect(screen.getByRole("group", { name: "Named site" })).not.toHaveAttribute("aria-label");
+	it("forwards the host keyboard handler", () => {
+		const onKeyDown = vi.fn();
+		render(<WebsiteBuildFrame address="example.test" sections={[]} onKeyDown={onKeyDown} />);
+		fireEvent.keyDown(screen.getByRole("radio", { name: "Mobile" }), { key: "ArrowRight" });
+		expect(onKeyDown).toHaveBeenCalledOnce();
+		expect(onKeyDown.mock.calls[0]?.[0].key).toBe("ArrowRight");
 	});
 
 	it.each(["Enter", " "])("toggles a section on %s without handling descendant keys twice", (key) => {
@@ -159,12 +151,6 @@ describe("WebsiteBuildFrame", () => {
 			expect(opener).toHaveFocus();
 			expect(onSelectedSectionChange).toHaveBeenLastCalledWith(null);
 
-			fireEvent.click(entry === "surface" ? section : opener);
-			const mobile = screen.getByRole("radio", { name: "Mobile" });
-			mobile.focus();
-			fireEvent.keyDown(mobile, { key: "Escape" });
-			expect(screen.queryByText(/0 of 6 Olaya competitors/)).not.toBeInTheDocument();
-			expect(opener).toHaveFocus();
 		},
 	);
 

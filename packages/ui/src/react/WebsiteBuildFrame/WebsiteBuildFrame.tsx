@@ -38,7 +38,6 @@ export type WebsiteBuildSection = {
 };
 
 export type WebsiteBuildFrameLabels = {
-	frameLabel: string;
 	addressLabel: string;
 	deviceLabel: string;
 	desktop: string;
@@ -80,7 +79,6 @@ export type WebsiteBuildFrameProps = Omit<ComponentProps<"div">, "children"> & {
 function defaultLabels(locale: Locale): WebsiteBuildFrameLabels {
 	if (locale === "ar") {
 		return {
-			frameLabel: "معاينة بناء الموقع",
 			addressLabel: "عنوان الموقع",
 			deviceLabel: "معاينة الجهاز",
 			desktop: "سطح المكتب",
@@ -99,7 +97,6 @@ function defaultLabels(locale: Locale): WebsiteBuildFrameLabels {
 		};
 	}
 	return {
-		frameLabel: "Website build preview",
 		addressLabel: "Site address",
 		deviceLabel: "Device preview",
 		desktop: "Desktop",
@@ -178,7 +175,6 @@ export function WebsiteBuildFrame({
 	locale = "en",
 	labels: labelOverrides,
 	className,
-	onKeyDown,
 	...props
 }: WebsiteBuildFrameProps) {
 	const baseId = useId();
@@ -227,13 +223,11 @@ export function WebsiteBuildFrame({
 		);
 	};
 
-	const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-		onKeyDown?.(event);
-		if (event.defaultPrevented) return;
+	const handleEscape = (event: KeyboardEvent<HTMLElement>, focusTarget = openerRef.current) => {
 		if (event.key === "Escape" && activeSelectedId !== null) {
 			event.stopPropagation();
 			selectSection(null);
-			openerRef.current?.focus();
+			focusTarget?.focus();
 		}
 	};
 
@@ -242,10 +236,7 @@ export function WebsiteBuildFrame({
 
 	return (
 		<div
-			role="group"
-			aria-label={props["aria-labelledby"] ? undefined : uiLabels.frameLabel}
 			{...props}
-			onKeyDown={handleKeyDown}
 			data-slot="website-build-frame"
 			data-device={activeDevice}
 			data-status={status}
@@ -317,6 +308,7 @@ export function WebsiteBuildFrame({
 												aria-expanded={isSelected}
 												className="ts-wbf__step"
 												onClick={(event) => toggleSection(section.id, event.currentTarget)}
+												onKeyDown={(event) => handleEscape(event, event.currentTarget)}
 											>
 												<span
 													className={`ts-wbf__step-icon ts-wbf__step-icon--${section.state}`}
@@ -373,6 +365,7 @@ export function WebsiteBuildFrame({
 										className="ts-wbf__section"
 										onClick={(event) => handleSectionClick(section.id, event)}
 										onKeyDown={(event) => {
+											handleEscape(event);
 											if (event.target !== event.currentTarget) return;
 											if (event.key === "Enter" || event.key === " ") {
 												event.preventDefault();
