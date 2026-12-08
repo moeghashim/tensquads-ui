@@ -1,0 +1,62 @@
+{
+  "normal": [
+    {
+      "stage": "Website, current",
+      "properties": [
+        "opacity"
+      ]
+    },
+    {
+      "stage": "Website, current",
+      "properties": [
+        "opacity"
+      ]
+    },
+    {
+      "stage": "Website, current",
+      "properties": [
+        "opacity"
+      ]
+    },
+    {
+      "stage": "Website, current",
+      "properties": [
+        "opacity"
+      ]
+    },
+    {
+      "stage": "Website, current",
+      "properties": [
+        "opacity"
+      ]
+    },
+    {
+      "stage": "Website, current",
+      "properties": [
+        "opacity"
+      ]
+    },
+    {
+      "stage": "Website, current",
+      "properties": [
+        "opacity"
+      ]
+    },
+    {
+      "stage": "Website, current",
+      "properties": [
+        "opacity"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "kind": "animation",
+      "property": "opacity",
+      "trusted": true,
+      "finishedBeforeRecorder": true,
+      "runningBeforeRecorder": 0,
+      "entries": []
+    }
+  ]
+}

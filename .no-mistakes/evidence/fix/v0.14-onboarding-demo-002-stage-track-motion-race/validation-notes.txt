@@ -1,0 +1,10 @@
+Local Chromium against production preview build at 127.0.0.1:5197.
+Oracle: D58 allows opacity fades only under reduced motion.
+Unmodified target spec drives mount and Market, Launch, Idea, Website changes.
+Temporary afterEach harness adds real CSS animation and transition probes inside the rendered StageTrack.
+A capture-phase listener calls Animation.finish() on browser-created effects before the recorder bubble listener; trusted events and zero running effects are asserted.
+Nested @layer/@media keyframes exercise CSSOM lookup.
+Target: opacity recorded and accepted; transform recorded and rejected by opacity-only oracle for both event types. Exit 0.
+Base recorder from 80ce9c5: same completed opacity probe records no entry. Expected reproduction exit 1.
+Initial harness setup errors were corrected: semantic region selector and observation after document bubbling.
+Baseline verify success supplied by outer executor.

@@ -1,0 +1,35 @@
+[WebServer] (node:22521) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 1 test using 1 worker
+
+(node:22552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/1] e2e/local-base-motion.ts:13:1 › StageTrack fades only on mount and stage changes under reduced motion (D58)
+  1) e2e/local-base-motion.ts:13:1 › StageTrack fades only on mount and stage changes under reduced motion (D58) 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 0
+    Received array:  []
+
+       at local-base-validation.spec.ts:60
+
+      58 |       expect(result.trusted).toBe(true);
+      59 |       expect(result.finishedBeforeRecorder).toBe(true);
+    > 60 |       expect(result.entries).toHaveLength(1);
+         |                              ^
+      61 |       expect(result.entries[0].properties).toEqual([property]);
+      62 |     }
+      63 |   }
+        at {run-worktree}/e2e/local-base-validation.spec.ts:60:30
+
+    Error Context: .local-motion-validation/base-results/local-base-validation-Stag-79832-s-under-reduced-motion-D58-/error-context.md
+
+
+  1 failed
+    e2e/local-base-motion.ts:13:1 › StageTrack fades only on mount and stage changes under reduced motion (D58) 

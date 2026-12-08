@@ -1,0 +1,84 @@
+{
+  "normal": [
+    {
+      "stage": "Website, current",
+      "targetSlot": "stage-track-owner",
+      "properties": [
+        "opacity"
+      ]
+    },
+    {
+      "stage": "Website, current",
+      "targetSlot": "stage-track-owner",
+      "properties": [
+        "opacity"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "kind": "animation",
+      "property": "opacity",
+      "trusted": true,
+      "finishedBeforeRecorder": true,
+      "runningBeforeRecorder": 0,
+      "entries": [
+        {
+          "stage": "Website, current",
+          "targetSlot": "probe-animation-opacity",
+          "properties": [
+            "opacity"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "animation",
+      "property": "transform",
+      "trusted": true,
+      "finishedBeforeRecorder": true,
+      "runningBeforeRecorder": 0,
+      "entries": [
+        {
+          "stage": "Website, current",
+          "targetSlot": "probe-animation-transform",
+          "properties": [
+            "transform"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "transition",
+      "property": "opacity",
+      "trusted": true,
+      "finishedBeforeRecorder": true,
+      "runningBeforeRecorder": 0,
+      "entries": [
+        {
+          "stage": "Website, current",
+          "targetSlot": "probe-transition-opacity",
+          "properties": [
+            "opacity"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "transition",
+      "property": "transform",
+      "trusted": true,
+      "finishedBeforeRecorder": true,
+      "runningBeforeRecorder": 0,
+      "entries": [
+        {
+          "stage": "Website, current",
+          "targetSlot": "probe-transition-transform",
+          "properties": [
+            "transform"
+          ]
+        }
+      ]
+    }
+  ]
+}
