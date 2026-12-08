@@ -1,4 +1,12 @@
-import { type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactNode, useId, useState } from "react";
+import {
+	type ComponentProps,
+	type KeyboardEvent,
+	type MouseEvent,
+	type ReactNode,
+	useId,
+	useRef,
+	useState,
+} from "react";
 import { ICON_PATHS, type IconName } from "../../icons/icons.js";
 import type { AgentSlug, Locale } from "../../schemas/index.js";
 import { Badge, type BadgeTone } from "../Badge/Badge.js";
@@ -170,9 +178,11 @@ export function WebsiteBuildFrame({
 	locale = "en",
 	labels: labelOverrides,
 	className,
+	onKeyDown,
 	...props
 }: WebsiteBuildFrameProps) {
 	const baseId = useId();
+	const openerRef = useRef<HTMLElement | null>(null);
 	const [localDevice, setLocalDevice] = useState<WebsiteBuildDevice>(defaultDevice);
 	const [localFrameLocale, setLocalFrameLocale] = useState<Locale>(defaultFrameLocale ?? locale);
 	const [localSelectedId, setLocalSelectedId] = useState<string | null>(defaultSelectedSectionId);
@@ -204,19 +214,26 @@ export function WebsiteBuildFrame({
 		onSelectedSectionChange?.(id);
 	};
 
-	const toggleSection = (id: string) => {
+	const toggleSection = (id: string, opener: HTMLElement | null) => {
+		openerRef.current = opener;
 		selectSection(activeSelectedId === id ? null : id);
 	};
 
 	const handleSectionClick = (id: string, event: MouseEvent<HTMLElement>) => {
 		if (isNestedInteractive(event.target, event.currentTarget)) return;
-		toggleSection(id);
+		toggleSection(
+			id,
+			event.currentTarget.querySelector<HTMLButtonElement>('[data-slot="website-build-frame-section-trigger"]'),
+		);
 	};
 
-	const handleSectionKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+	const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+		onKeyDown?.(event);
+		if (event.defaultPrevented) return;
 		if (event.key === "Escape" && activeSelectedId !== null) {
 			event.stopPropagation();
 			selectSection(null);
+			openerRef.current?.focus();
 		}
 	};
 
@@ -226,6 +243,7 @@ export function WebsiteBuildFrame({
 	return (
 		<div
 			{...props}
+			onKeyDown={handleKeyDown}
 			data-slot="website-build-frame"
 			data-device={activeDevice}
 			data-status={status}
@@ -296,7 +314,7 @@ export function WebsiteBuildFrame({
 												aria-current={isSelected ? "true" : undefined}
 												aria-expanded={isSelected}
 												className="ts-wbf__step"
-												onClick={() => toggleSection(section.id)}
+												onClick={(event) => toggleSection(section.id, event.currentTarget)}
 											>
 												<span
 													className={`ts-wbf__step-icon ts-wbf__step-icon--${section.state}`}
@@ -352,7 +370,6 @@ export function WebsiteBuildFrame({
 										data-selected={isSelected ? "true" : "false"}
 										className="ts-wbf__section"
 										onClick={(event) => handleSectionClick(section.id, event)}
-										onKeyDown={handleSectionKeyDown}
 									>
 										<div className="ts-wbf__section-head">
 											<button
@@ -361,7 +378,7 @@ export function WebsiteBuildFrame({
 												aria-expanded={isSelected}
 												aria-controls={whyId}
 												className="ts-wbf__section-trigger"
-												onClick={() => toggleSection(section.id)}
+												onClick={(event) => toggleSection(section.id, event.currentTarget)}
 											>
 												<span className="ts-wbf__section-tags">
 													<SectionTag tag={section.tag} tone={section.tagTone} />

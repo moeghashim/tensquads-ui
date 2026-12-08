@@ -104,6 +104,42 @@ describe("WebsiteBuildFrame", () => {
 		expect(onSelectedSectionChange).toHaveBeenLastCalledWith(null);
 	});
 
+	it.each(["rail", "trigger", "surface"] as const)(
+		"closes a why note opened from the %s on Escape and restores focus to its opener",
+		(entry) => {
+			const onSelectedSectionChange = vi.fn();
+			const { container } = render(
+				<WebsiteBuildFrame
+					address="nightgriddle.sa"
+					sections={SAMPLE_SECTIONS}
+					onSelectedSectionChange={onSelectedSectionChange}
+				/>,
+			);
+			const section = container.querySelector('[data-section-id="hero"]') as HTMLElement;
+			const rail = screen.getByRole("list", { name: "Build steps" });
+			const step = within(rail).getByRole("button", { name: /Hero & late-night promise/ });
+			const trigger = within(section).getByRole("button");
+			const opener = entry === "rail" ? step : trigger;
+
+			opener.focus();
+			fireEvent.click(entry === "surface" ? section : opener);
+			expect(opener).toHaveAttribute("aria-expanded", "true");
+			expect(screen.getByText(/0 of 6 Olaya competitors/)).toBeInTheDocument();
+			fireEvent.keyDown(opener, { key: "Escape" });
+			expect(screen.queryByText(/0 of 6 Olaya competitors/)).not.toBeInTheDocument();
+			expect(opener).toHaveAttribute("aria-expanded", "false");
+			expect(opener).toHaveFocus();
+			expect(onSelectedSectionChange).toHaveBeenLastCalledWith(null);
+
+			fireEvent.click(entry === "surface" ? section : opener);
+			const mobile = screen.getByRole("radio", { name: "Mobile" });
+			mobile.focus();
+			fireEvent.keyDown(mobile, { key: "Escape" });
+			expect(screen.queryByText(/0 of 6 Olaya competitors/)).not.toBeInTheDocument();
+			expect(opener).toHaveFocus();
+		},
+	);
+
 	it("ignores clicks on nested interactive children inside a section", () => {
 		const onCta = vi.fn();
 		const first = SAMPLE_SECTIONS[0];
