@@ -1,0 +1,22 @@
+{
+  "productRun": {
+    "startTime": "2026-12-08T15:02:38.838Z",
+    "duration": 13804.314,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "docsRun": {
+    "startTime": "2026-12-08T15:03:23.025Z",
+    "duration": 1898.4099999999999,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "productionPreviewPort": 5197,
+  "previewStopped": true,
+  "browserClosed": true,
+  "sourceChanges": false
+}
