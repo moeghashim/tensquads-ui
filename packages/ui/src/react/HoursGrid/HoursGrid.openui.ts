@@ -6,12 +6,12 @@ import { registerComponent } from "../../openui/registration-store.js";
 import { HoursGrid } from "./HoursGrid.js";
 
 const HoursSpanSchema = z.object({
-	start: z.number().min(0).max(48).describe("Opening hour on the 24-hour clock (e.g. 12 or 11.5)"),
+	start: z.number().min(0).lt(24).describe("Opening hour on the 24-hour clock (e.g. 12 or 11.5)"),
 	end: z
 		.number()
 		.min(0)
-		.max(48)
-		.describe("Closing hour on the 24-hour clock; may be less than start when crossing midnight"),
+		.lt(24)
+		.describe("Closing hour on the 24-hour clock; crosses midnight when end <= start; equal endpoints cover 24 hours"),
 });
 
 const HoursRowSchema = z.object({
@@ -21,8 +21,8 @@ const HoursRowSchema = z.object({
 });
 
 const HoursGapSchema = z.object({
-	start: z.number().min(0).max(48).describe("Start hour of the uncovered gap window"),
-	end: z.number().min(0).max(48).describe("End hour of the uncovered gap window"),
+	start: z.number().min(0).lt(24).describe("Start hour of the uncovered gap window"),
+	end: z.number().min(0).lt(24).describe("End hour of the uncovered gap window"),
 	label: z.string().min(1).describe("Visible text describing the gap"),
 });
 

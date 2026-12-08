@@ -41,9 +41,9 @@ export function OpeningHoursCard() {
 | `caption` | `string` | Visually hidden `<caption>` naming the table for assistive technology. |
 | `startHour` | `number` | First hour column on the 24-hour clock (`0`–`23`). |
 | `endHour` | `number` | Exclusive end hour (`0`–`24`). Values less than or equal to `startHour` cross midnight. |
-| `rows` | `HoursGridRow[]` | Rows with `id`, `label`, and `spans` (`{ start, end }[]`). Spans where `end <= start` cross midnight. |
+| `rows` | `HoursGridRow[]` | Rows with `id`, `label`, and `spans` (`{ start, end }[]`). Span endpoints are clock hours from `0` up to but excluding `24`, including fractional hours. Spans where `end <= start` cross midnight; equal endpoints cover 24 hours. |
 | `highlightedRowId` | `string` | Optional row ID highlighted as the owner's plan using the strong tone (`--ts-primary-solid`). |
-| `gap` | `{ start: number; end: number; label: string }` | Optional uncovered time window. Outlines gap columns and renders a visible success `Badge` with `label`. |
+| `gap` | `{ start: number; end: number; label: string }` | Optional uncovered time window with the same endpoint rules as row spans, including 24-hour coverage for equal endpoints. Outlines gap columns and renders a visible success `Badge` with `label`. |
 | `locale` | `"en" \| "ar"` | Formats hour headers with `Intl` (`en-US` or `ar-EG-u-nu-arab`) and localizes screen-reader cell states. Defaults to `"en"`. |
 
 ## Keyboard and accessibility

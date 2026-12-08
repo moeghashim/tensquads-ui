@@ -37,25 +37,11 @@ type HourColumn = {
 	isGap: boolean;
 };
 
-function normalizeClockHour(value: number): number {
-	const truncated = Math.trunc(value);
-	return ((truncated % 24) + 24) % 24;
-}
-
 function normalizeSpanIntervals(span: HoursSpan): ReadonlyArray<readonly [number, number]> {
 	if (!Number.isFinite(span.start) || !Number.isFinite(span.end)) return [];
-	if (span.start === span.end) return [];
-	if (span.end > span.start && span.end > 24) {
-		return [[span.start, span.end]];
-	}
-	if (span.start === 0 && span.end === 24) {
-		return [
-			[0, 24],
-			[24, 48],
-		];
-	}
-	const s = ((span.start % 24) + 24) % 24;
-	const e = ((span.end % 24) + 24) % 24;
+	if (span.start < 0 || span.start >= 24 || span.end < 0 || span.end >= 24) return [];
+	const s = span.start;
+	const e = span.end;
 	if (e > s) {
 		return [
 			[s, e],
@@ -82,11 +68,10 @@ export function buildHourColumns(
 	gap?: HoursGridGap,
 	locale: Locale = "en",
 ): HourColumn[] {
-	const start = normalizeClockHour(startHour);
-	const rawEnd = Math.trunc(endHour);
-	const endMod = normalizeClockHour(rawEnd);
-	const count =
-		rawEnd === 24 && start === 0 ? 24 : endMod > start ? endMod - start : endMod < start ? 24 - start + endMod : 24;
+	if (!Number.isInteger(startHour) || startHour < 0 || startHour > 23) return [];
+	if (!Number.isInteger(endHour) || endHour < 0 || endHour > 24) return [];
+	const start = startHour;
+	const count = endHour > start ? endHour - start : 24 - start + endHour;
 
 	const intlLocale = locale === "ar" ? "ar-EG-u-nu-arab" : "en-US";
 	const hourFormatter = new Intl.NumberFormat(intlLocale, {

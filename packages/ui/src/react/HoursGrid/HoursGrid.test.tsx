@@ -4,6 +4,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { TensquadsRenderer } from "../../openui/TensquadsRenderer.js";
 import { buildHourColumns, HoursGrid, type HoursGridRow, isHourInSpan } from "./HoursGrid.js";
+import { HoursGridOpenUI } from "./HoursGrid.openui.js";
 
 afterEach(cleanup);
 
@@ -42,7 +43,7 @@ describe("HoursGrid logic", () => {
 		expect(cols.filter((c) => c.isGap).map((c) => c.hour)).toEqual([1, 2]);
 	});
 
-	it("handles spans across midnight, fractional hours, and unwrapped hours", () => {
+	it("handles spans across midnight and fractional hours", () => {
 		expect(isHourInSpan(11, { start: 12, end: 1 })).toBe(false);
 		expect(isHourInSpan(12, { start: 12, end: 1 })).toBe(true);
 		expect(isHourInSpan(24, { start: 12, end: 1 })).toBe(true);
@@ -54,9 +55,41 @@ describe("HoursGrid logic", () => {
 		expect(isHourInSpan(11, { start: 11.5, end: 0 })).toBe(false);
 		expect(isHourInSpan(12, { start: 11.5, end: 0 })).toBe(true);
 		expect(isHourInSpan(24, { start: 11.5, end: 0 })).toBe(false);
+	});
 
-		expect(isHourInSpan(25, { start: 18, end: 27 })).toBe(true);
-		expect(isHourInSpan(27, { start: 18, end: 27 })).toBe(false);
+	it("rejects extended clock hours in spans, gaps, and view endpoints", () => {
+		expect(isHourInSpan(25, { start: 18, end: 27 })).toBe(false);
+		expect(isHourInSpan(25, { start: 24, end: 3 })).toBe(false);
+		expect(buildHourColumns(24, 3)).toEqual([]);
+		expect(buildHourColumns(18, 27)).toEqual([]);
+		expect(buildHourColumns(0, 24, { start: 18, end: 27, label: "Gap" }).some((c) => c.isGap)).toBe(false);
+	});
+
+	it("accepts clock hours and rejects extended endpoints in the OpenUI schema", () => {
+		const props = {
+			caption: "Hours",
+			startHour: 0,
+			endHour: 24,
+			rows: [{ id: "row", label: "Row", spans: [{ start: 12, end: 23.5 }] }],
+			gap: { start: 9, end: 9, label: "Full-day gap" },
+		};
+		expect(HoursGridOpenUI.props.safeParse(props).success).toBe(true);
+		for (const endpoint of ["start", "end"] as const) {
+			expect(
+				HoursGridOpenUI.props.safeParse({
+					...props,
+					rows: [{ id: "row", label: "Row", spans: [{ start: 12, end: 3, [endpoint]: 24 }] }],
+				}).success,
+			).toBe(false);
+			expect(
+				HoursGridOpenUI.props.safeParse({
+					...props,
+					gap: { ...props.gap, [endpoint]: 24 },
+				}).success,
+			).toBe(false);
+		}
+		expect(HoursGridOpenUI.props.safeParse({ ...props, startHour: 24 }).success).toBe(false);
+		expect(HoursGridOpenUI.props.safeParse({ ...props, endHour: 27 }).success).toBe(false);
 	});
 
 	it("formats hours with Arabic-Indic digits for ar locale", () => {
@@ -67,6 +100,56 @@ describe("HoursGrid logic", () => {
 });
 
 describe("HoursGrid component", () => {
+	it.each([0, 11])("covers every hour for equal span and gap endpoints from %i", (startHour) => {
+		render(
+			<HoursGrid
+				caption="Full day"
+				startHour={startHour}
+				endHour={startHour === 0 ? 24 : startHour}
+				rows={[
+					{ id: "open", label: "Always open", spans: [{ start: 9, end: 9 }] },
+					{ id: "plan", label: "Plan", spans: [{ start: 9, end: 9 }] },
+					{ id: "closed", label: "Closed", spans: [] },
+				]}
+				highlightedRowId="plan"
+				gap={{ start: 9, end: 9, label: "Full-day gap" }}
+			/>,
+		);
+		const table = screen.getByRole("table", { name: "Full day" });
+		const headers = within(table).getAllByRole("columnheader");
+		expect(headers).toHaveLength(24);
+		for (const header of headers) expect(header).toHaveAttribute("data-gap", "true");
+		for (const [label, state] of [
+			["Always open", "open"],
+			["Plan", "highlighted"],
+			["Closed", "gap"],
+		] as const) {
+			const row = screen.getByRole("rowheader", { name: label }).closest("tr") as HTMLTableRowElement;
+			const cells = within(row).getAllByRole("cell");
+			expect(cells).toHaveLength(24);
+			for (const cell of cells) expect(cell).toHaveAttribute("data-state", state);
+		}
+	});
+
+	it.each(["en", "ar"] as const)("renders full-day spans and gaps through OpenUI in %s", (locale) => {
+		render(
+			<TensquadsRenderer
+				stream={
+					'root = HoursGrid("Full day", 0, 24, [{id: "open", label: "Always open", spans: [{start: 9, end: 9}]}], null, {start: 9, end: 9, label: "Full-day gap"})'
+				}
+				locale={locale}
+			/>,
+		);
+		const row = screen.getByRole("rowheader", { name: "Always open" }).closest("tr") as HTMLTableRowElement;
+		const cells = within(row).getAllByRole("cell");
+		expect(cells).toHaveLength(24);
+		for (const cell of cells) {
+			expect(cell).toHaveAttribute("data-state", "open");
+			expect(cell).toHaveAttribute("data-gap", "true");
+			expect(cell).toHaveTextContent(locale === "ar" ? "مفتوح" : "open");
+		}
+	});
+
 	it("renders a real HTML table with col and row headers and readable cell states", () => {
 		render(
 			<HoursGrid

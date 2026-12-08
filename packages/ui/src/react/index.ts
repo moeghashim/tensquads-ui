@@ -392,7 +392,7 @@ export type {
 	HoursGridRow,
 	HoursSpan,
 } from "./HoursGrid/HoursGrid.js";
-export { buildHourColumns, HoursGrid, isHourInSpan } from "./HoursGrid/HoursGrid.js";
+export { HoursGrid } from "./HoursGrid/HoursGrid.js";
 export type {
 	HoverCardArrowProps,
 	HoverCardContentProps,
