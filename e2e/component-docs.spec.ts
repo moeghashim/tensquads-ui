@@ -320,9 +320,15 @@ test("ThemeToggle stage changes only its effective preview theme", async ({ page
 			const example = phone ? page.frameLocator("iframe.comp-stage-phone").locator("body") : canvas;
 			if (phone) {
 				await expect(page.frameLocator("iframe.comp-stage-phone").locator("html")).toHaveAttribute(
+					"data-theme",
+					"dark",
+				);
+				await expect(page.frameLocator("iframe.comp-stage-phone").locator("html")).toHaveAttribute(
 					"data-hydrated",
 					"true",
 				);
+			} else {
+				await expect(canvas).toHaveAttribute("data-theme", "dark");
 			}
 			await example.getByRole("button", { name: "Switch to light theme" }).click();
 			await expect(canvas).toHaveAttribute("data-theme", "light");
