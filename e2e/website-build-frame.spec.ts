@@ -27,11 +27,8 @@ test("WebsiteBuildFrame opens one why note and dismisses from either entry point
 	const hero = frame.locator('[data-section-id="hero"]');
 	const story = frame.locator('[data-section-id="story"]');
 	await hero.getByRole("button", { name: "Order from interactive menu", exact: true }).click();
-	await expect(hero.locator('[data-slot="website-build-frame-section-trigger"]')).toHaveAttribute(
-		"aria-expanded",
-		"true",
-	);
-	const trigger = story.locator('[data-slot="website-build-frame-section-trigger"]');
+	await expect(hero.locator('[data-slot="accordion-trigger"]')).toHaveAttribute("aria-expanded", "true");
+	const trigger = story.locator('[data-slot="accordion-trigger"]');
 	await trigger.press("Enter");
 	await expect(notes).toHaveCount(1);
 	await expect(notes).toContainText("119 customer reviews");
@@ -80,7 +77,7 @@ test("WebsiteBuildFrame reduced motion keeps sections and notes still", async ({
 	await expect(
 		sectionMotion.evaluateAll((elements) => elements.flatMap((element) => element.getAnimations()).length),
 	).resolves.toBe(0);
-	await frame.locator('[data-section-id="story"] [data-slot="website-build-frame-section-trigger"]').click();
+	await frame.locator('[data-section-id="story"] [data-slot="accordion-trigger"]').click();
 	await expect(frame.locator('[data-slot="website-build-frame-why"]')).toContainText("119 customer reviews");
 	await expect(
 		sectionMotion.evaluateAll((elements) => elements.flatMap((element) => element.getAnimations()).length),

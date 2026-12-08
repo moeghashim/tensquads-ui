@@ -278,10 +278,7 @@ export function WebsiteBuildFrame({
 
 	const handleSectionClick = (id: string, event: MouseEvent<HTMLElement>) => {
 		if (isNestedInteractive(event.target, event.currentTarget)) return;
-		toggleSection(
-			id,
-			event.currentTarget.querySelector<HTMLButtonElement>('[data-slot="website-build-frame-section-trigger"]'),
-		);
+		toggleSection(id, event.currentTarget.querySelector<HTMLButtonElement>('[data-slot="accordion-trigger"]'));
 	};
 
 	const handleEscape = (event: KeyboardEvent<HTMLElement>, fallbackFocus?: HTMLElement | null) => {
@@ -433,7 +430,7 @@ export function WebsiteBuildFrame({
 													onClick={(event) => handleSectionClick(section.id, event)}
 													onKeyDown={(event) => {
 														const trigger = event.currentTarget.querySelector<HTMLButtonElement>(
-															'[data-slot="website-build-frame-section-trigger"]',
+															'[data-slot="accordion-trigger"]',
 														);
 														handleEscape(event, trigger);
 														if (event.target !== event.currentTarget) return;
@@ -446,9 +443,6 @@ export function WebsiteBuildFrame({
 													<AccordionHeader render={<div />} className="ts-wbf__section-head">
 														<AccordionTrigger
 															className="ts-wbf__section-trigger"
-															render={
-																<button type="button" data-slot="website-build-frame-section-trigger" />
-															}
 															onClick={(event) => {
 																openerRef.current = event.currentTarget;
 															}}

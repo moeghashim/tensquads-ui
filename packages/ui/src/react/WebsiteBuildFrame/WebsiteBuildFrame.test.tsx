@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/TensquadsRenderer.js";
@@ -53,10 +53,36 @@ describe("WebsiteBuildFrame", () => {
 		expect(onKeyDown.mock.calls[0]?.[0].key).toBe("ArrowRight");
 	});
 
+	it("preserves UI SDK accordion slots on every section trigger", async () => {
+		const { container } = render(<WebsiteBuildFrame address="nightgriddle.sa" sections={SAMPLE_SECTIONS} />);
+		expect(container.querySelector('[data-slot="accordion"]')).not.toBeNull();
+		const items = Array.from(container.querySelectorAll<HTMLElement>('[data-slot="accordion-item"]'));
+		expect(items).toHaveLength(SAMPLE_SECTIONS.length);
+		const sections = Array.from(container.querySelectorAll<HTMLElement>('[data-slot="website-build-frame-section"]'));
+		expect(sections).toHaveLength(SAMPLE_SECTIONS.length);
+		for (const section of sections) {
+			expect(section.querySelector('[data-slot="accordion-header"]')).not.toBeNull();
+			const trigger = section.querySelector<HTMLButtonElement>('[data-slot="accordion-trigger"]');
+			expect(trigger).not.toBeNull();
+			expect(trigger).toHaveAttribute("data-slot", "accordion-trigger");
+			expect(trigger).toHaveAttribute("aria-expanded", "false");
+			if (!trigger) continue;
+			fireEvent.click(trigger);
+			expect(trigger).toHaveAttribute("aria-expanded", "true");
+			await waitFor(() => {
+				const controlsId = trigger.getAttribute("aria-controls");
+				expect(controlsId).toBeTruthy();
+				const panel = section.querySelector<HTMLElement>('[data-slot="accordion-panel"]');
+				expect(panel).not.toBeNull();
+				expect(panel).toHaveAttribute("id", controlsId);
+			});
+		}
+	});
+
 	it.each(["Enter", " "])("toggles a section on %s without handling descendant keys twice", (key) => {
 		const { container } = render(<WebsiteBuildFrame address="example.test" sections={SAMPLE_SECTIONS} />);
 		const section = container.querySelector('[data-section-id="hero"]') as HTMLElement;
-		const trigger = within(section).getByRole("button");
+		const trigger = section.querySelector<HTMLButtonElement>('[data-slot="accordion-trigger"]') as HTMLButtonElement;
 		fireEvent.keyDown(section, { key });
 		expect(trigger).toHaveAttribute("aria-expanded", "true");
 		fireEvent.keyDown(trigger, { key });
@@ -102,8 +128,12 @@ describe("WebsiteBuildFrame", () => {
 
 		const heroSection = container.querySelector('[data-section-id="hero"]') as HTMLElement;
 		const menuSection = container.querySelector('[data-section-id="menu"]') as HTMLElement;
-		const heroTrigger = within(heroSection).getByRole("button");
-		const menuTrigger = within(menuSection).getByRole("button");
+		const heroTrigger = heroSection.querySelector<HTMLButtonElement>(
+			'[data-slot="accordion-trigger"]',
+		) as HTMLButtonElement;
+		const menuTrigger = menuSection.querySelector<HTMLButtonElement>(
+			'[data-slot="accordion-trigger"]',
+		) as HTMLButtonElement;
 
 		// Click opens hero why note
 		fireEvent.click(heroSection);
@@ -143,7 +173,9 @@ describe("WebsiteBuildFrame", () => {
 			const section = container.querySelector('[data-section-id="hero"]') as HTMLElement;
 			const rail = screen.getByRole("list", { name: "Build steps" });
 			const step = within(rail).getByRole("button", { name: /Hero & late-night promise/ });
-			const trigger = within(section).getByRole("button");
+			const trigger = section.querySelector<HTMLButtonElement>(
+				'[data-slot="accordion-trigger"]',
+			) as HTMLButtonElement;
 			const opener = entry === "rail" ? step : trigger;
 
 			opener.focus();
@@ -323,7 +355,9 @@ describe("WebsiteBuildFrame", () => {
 		expect(heroSection).toHaveAttribute("data-selected", "true");
 		expect(menuSection).toHaveAttribute("data-selected", "false");
 
-		fireEvent.click(within(menuSection).getByRole("button"));
+		fireEvent.click(
+			menuSection.querySelector<HTMLButtonElement>('[data-slot="accordion-trigger"]') as HTMLButtonElement,
+		);
 		expect(onSelectedSectionChange).toHaveBeenLastCalledWith("menu");
 		expect(heroSection).toHaveAttribute("data-selected", "true");
 		expect(menuSection).toHaveAttribute("data-selected", "false");
