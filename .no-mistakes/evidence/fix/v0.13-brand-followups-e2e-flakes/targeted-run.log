@@ -1,0 +1,48 @@
+[WebServer] (node:22335) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 25 tests using 4 workers
+
+(node:22369) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:22367) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:22366) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:22368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/25] e2e/canvas.spec.ts:138:1 › Canvas renders edges and supports viewport gestures
+[2/25] e2e/nodes-builder.spec.ts:207:1 › build a flow with keys, then undo the move and connection
+[3/25] e2e/nodes-builder.spec.ts:257:1 › jump and tidy from commands and shortcut, with one undo per layout
+[4/25] e2e/openui/fixtures.spec.ts:10:2 › every component fixture parses and renders in en
+[5/25] e2e/openui/fixtures.spec.ts:10:2 › every component fixture parses and renders in ar
+[6/25] e2e/record-table.spec.ts:12:2 › RecordTable › native date Enter commits and moves down after pointer interaction
+[7/25] e2e/record-table.spec.ts:28:2 › RecordTable › typing on a native date cell opens its editor
+[8/25] e2e/record-table.spec.ts:44:2 › RecordTable › keyboard navigation, sorting, selection, row menu, and virtualization
+[9/25] e2e/record-table.spec.ts:137:2 › RecordTable › added product IDs remain unique after deleting an original product
+[10/25] e2e/record-table.spec.ts:153:2 › RecordTable › RTL arrow keys follow screen direction in Arabic
+[11/25] e2e/record-table.spec.ts:179:2 › RecordTable › inline editing by keyboard and pointer, Escape, tag picker, save marks, and selection bar
+[12/25] e2e/record-table.spec.ts:240:2 › RecordTable › Tab after editing reveals a destination column that starts outside a narrow viewport
+[13/25] e2e/record-table.spec.ts:260:2 › RecordTable › column menu, typed filters, Clear, empty slot, hiding, and keyboard column reorder
+[14/25] e2e/record-table.spec.ts:370:2 › RecordTable › RTL pointer drag on a movable column header mirrors toward the inline end
+[15/25] e2e/record-table.spec.ts:407:2 › RecordTable › long filter chip labels stay clear of removal in both directions
+[16/25] e2e/record-table.spec.ts:454:2 › RecordTable › long filter chip stays inside the filter bar at mobile width with remove button visible
+[17/25] e2e/templates.spec.ts:404:1 › list search and status filters can be cleared from the empty state
+[18/25] e2e/templates.spec.ts:421:1 › orders clear combined filters with one pointer click
+[19/25] e2e/templates.spec.ts:444:1 › settings save the chosen approval mode and switch state
+[20/25] e2e/templates.spec.ts:460:1 › chat submits an inline form and locks it until replay
+[21/25] e2e/templates.spec.ts:476:1 › the app shell supplies its text styles without the preview baseline
+[22/25] e2e/templates.spec.ts:532:1 › orders open a bottom sheet on mobile
+[23/25] e2e/templates.spec.ts:597:1 › team board opens run timeline bottom sheet on phones
+[24/25] e2e/templates.spec.ts:618:2 › team board continues typing after a en typed mention
+[25/25] e2e/templates.spec.ts:618:2 › team board continues typing after a en button mention
+  25 passed (15.8s)

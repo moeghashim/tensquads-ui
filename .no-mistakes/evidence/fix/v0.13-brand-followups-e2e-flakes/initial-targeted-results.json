@@ -1,0 +1,1313 @@
+{
+  "config": {
+    "argv": [
+      "~/.local/share/mise/installs/node/26.13.1/bin/node",
+      "{run-worktree}/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      ".local-test.config.ts",
+      "e2e/record-table.spec.ts",
+      "e2e/templates.spec.ts",
+      "e2e/canvas.spec.ts",
+      "e2e/nodes-builder.spec.ts",
+      "e2e/openui/fixtures.spec.ts",
+      "--grep",
+      "RecordTable|list search and status|orders clear combined|settings save the chosen|chat submits an inline|app shell supplies|orders open a bottom|team board opens run timeline|team board continues typing|Canvas renders edges|build a flow with keys|jump and tidy|every component fixture parses"
+    ],
+    "configFile": "{run-worktree}/.local-test.config.ts",
+    "rootDir": "{run-worktree}/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "",
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "snapshotDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5187",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "locale": "en-US",
+          "colorScheme": "light",
+          "launchOptions": {
+            "args": [
+              "--disable-lcd-text",
+              "--font-render-hinting=none"
+            ]
+          },
+          "screenshot": "on",
+          "trace": "on"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/targeted-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 4,
+    "webServer": {
+      "command": "pnpm --filter @tensquads/preview run preview",
+      "url": "http://127.0.0.1:5187",
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "canvas.spec.ts",
+      "file": "canvas.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Canvas renders edges and supports viewport gestures",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3450,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:29:37.196Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/canvas-Canvas-renders-edges-and-supports-viewport-gestures/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/canvas-Canvas-renders-edges-and-supports-viewport-gestures/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d65359ccff3355b68920-a6a50f13216040fc90f9",
+          "file": "canvas.spec.ts",
+          "line": 138,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "nodes-builder.spec.ts",
+      "file": "nodes-builder.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "build a flow with keys, then undo the move and connection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1509,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:29:37.196Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/nodes-builder-build-a-flow-617ca-ndo-the-move-and-connection/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/nodes-builder-build-a-flow-617ca-ndo-the-move-and-connection/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-8c0f525ec2b7ffc5997a",
+          "file": "nodes-builder.spec.ts",
+          "line": 207,
+          "column": 1
+        },
+        {
+          "title": "jump and tidy from commands and shortcut, with one undo per layout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1478,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:29:37.198Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/nodes-builder-jump-and-tid-e8241-ut-with-one-undo-per-layout/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/nodes-builder-jump-and-tid-e8241-ut-with-one-undo-per-layout/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-5585baf7a826ed265823",
+          "file": "nodes-builder.spec.ts",
+          "line": 257,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "openui/fixtures.spec.ts",
+      "file": "openui/fixtures.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "every component fixture parses and renders in en",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 904,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:29:37.508Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/openui-fixtures-every-comp-15ec3-re-parses-and-renders-in-en/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/openui-fixtures-every-comp-15ec3-re-parses-and-renders-in-en/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8122bb7694edec319d3-4f50058ec42cb0fb5998",
+          "file": "openui/fixtures.spec.ts",
+          "line": 10,
+          "column": 2
+        },
+        {
+          "title": "every component fixture parses and renders in ar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 930,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:29:38.570Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/openui-fixtures-every-comp-5eeb6-re-parses-and-renders-in-ar/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/openui-fixtures-every-comp-5eeb6-re-parses-and-renders-in-ar/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8122bb7694edec319d3-beaa5813cc3d5743b1eb",
+          "file": "openui/fixtures.spec.ts",
+          "line": 10,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "record-table.spec.ts",
+      "file": "record-table.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "RecordTable",
+          "file": "record-table.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "native date Enter commits and moves down after pointer interaction",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1225,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T14:29:38.930Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-n-fad67-n-after-pointer-interaction/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-n-fad67-n-after-pointer-interaction/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "13c10795c60cc85e52e5-5af8b774a258c215c922",
+              "file": "record-table.spec.ts",
+              "line": 12,
+              "column": 2
+            },
+            {
+              "title": "typing on a native date cell opens its editor",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 877,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T14:29:38.954Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-t-7e22d--date-cell-opens-its-editor/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-t-7e22d--date-cell-opens-its-editor/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "13c10795c60cc85e52e5-1bd6b6f294f291135c2c",
+              "file": "record-table.spec.ts",
+              "line": 28,
+              "column": 2
+            },
+            {
+              "title": "keyboard navigation, sorting, selection, row menu, and virtualization",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2942,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T14:29:39.669Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-k-fdce4-row-menu-and-virtualization/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-k-fdce4-row-menu-and-virtualization/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "13c10795c60cc85e52e5-7b6970690eec825114a8",
+              "file": "record-table.spec.ts",
+              "line": 44,
+              "column": 2
+            },
+            {
+              "title": "added product IDs remain unique after deleting an original product",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1212,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T14:29:39.912Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-a-ae1de-eleting-an-original-product/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-a-ae1de-eleting-an-original-product/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "13c10795c60cc85e52e5-e0ba3c67913672874654",
+              "file": "record-table.spec.ts",
+              "line": 137,
+              "column": 2
+            },
+            {
+              "title": "RTL arrow keys follow screen direction in Arabic",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 936,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T14:29:40.211Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-R-17a8e--screen-direction-in-Arabic/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-R-17a8e--screen-direction-in-Arabic/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "13c10795c60cc85e52e5-4103e163249e41429dfc",
+              "file": "record-table.spec.ts",
+              "line": 153,
+              "column": 2
+            },
+            {
+              "title": "inline editing by keyboard and pointer, Escape, tag picker, save marks, and selection bar",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2036,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T14:29:40.914Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-i-bf3d0-ave-marks-and-selection-bar/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-i-bf3d0-ave-marks-and-selection-bar/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "13c10795c60cc85e52e5-ecb47970d3765dce7133",
+              "file": "record-table.spec.ts",
+              "line": 179,
+              "column": 2
+            },
+            {
+              "title": "Tab after editing reveals a destination column that starts outside a narrow viewport",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1139,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T14:29:41.186Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-T-eaca7-s-outside-a-narrow-viewport/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-T-eaca7-s-outside-a-narrow-viewport/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "13c10795c60cc85e52e5-2f148967930958b369c2",
+              "file": "record-table.spec.ts",
+              "line": 240,
+              "column": 2
+            },
+            {
+              "title": "column menu, typed filters, Clear, empty slot, hiding, and keyboard column reorder",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 9957,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T14:29:41.202Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-c-6adee-and-keyboard-column-reorder/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-c-6adee-and-keyboard-column-reorder/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "13c10795c60cc85e52e5-a156c81610700c82b435",
+              "file": "record-table.spec.ts",
+              "line": 260,
+              "column": 2
+            },
+            {
+              "title": "RTL pointer drag on a movable column header mirrors toward the inline end",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2018,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T14:29:42.376Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-R-81233-rrors-toward-the-inline-end/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-R-81233-rrors-toward-the-inline-end/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "13c10795c60cc85e52e5-034a936833ccbf378187",
+              "file": "record-table.spec.ts",
+              "line": 370,
+              "column": 2
+            },
+            {
+              "title": "long filter chip labels stay clear of removal in both directions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 670,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T14:29:42.691Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-l-16414--removal-in-both-directions/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-l-16414--removal-in-both-directions/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "13c10795c60cc85e52e5-b40c2cf092d37187c427",
+              "file": "record-table.spec.ts",
+              "line": 407,
+              "column": 2
+            },
+            {
+              "title": "long filter chip stays inside the filter bar at mobile width with remove button visible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1229,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T14:29:43.028Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-l-1d59d--with-remove-button-visible/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/record-table-RecordTable-l-1d59d--with-remove-button-visible/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "13c10795c60cc85e52e5-12032ccee890d0b92604",
+              "file": "record-table.spec.ts",
+              "line": 454,
+              "column": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "templates.spec.ts",
+      "file": "templates.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "list search and status filters can be cleared from the empty state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 784,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:29:43.411Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-list-search-and--a8010-leared-from-the-empty-state/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-list-search-and--a8010-leared-from-the-empty-state/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-7e9ff9bb348f7946334a",
+          "file": "templates.spec.ts",
+          "line": 404,
+          "column": 1
+        },
+        {
+          "title": "orders clear combined filters with one pointer click",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 1714,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:29:44.237Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-orders-clear-com-92107-ters-with-one-pointer-click/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-orders-clear-com-92107-ters-with-one-pointer-click/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-b9da5b25c2805e4e2033",
+          "file": "templates.spec.ts",
+          "line": 421,
+          "column": 1
+        },
+        {
+          "title": "settings save the chosen approval mode and switch state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1268,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:29:44.315Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-settings-save-th-4c8e0-roval-mode-and-switch-state/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-settings-save-th-4c8e0-roval-mode-and-switch-state/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-aa23655c885f47ce59d5",
+          "file": "templates.spec.ts",
+          "line": 444,
+          "column": 1
+        },
+        {
+          "title": "chat submits an inline form and locks it until replay",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 951,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:29:44.533Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-chat-submits-an--b18eb-m-and-locks-it-until-replay/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-chat-submits-an--b18eb-m-and-locks-it-until-replay/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-67abee0f784b2a05390d",
+          "file": "templates.spec.ts",
+          "line": 460,
+          "column": 1
+        },
+        {
+          "title": "the app shell supplies its text styles without the preview baseline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 795,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:29:45.522Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-the-app-shell-su-c1f69-ithout-the-preview-baseline/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-the-app-shell-su-c1f69-ithout-the-preview-baseline/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-59d1a93b7b40780dd03c",
+          "file": "templates.spec.ts",
+          "line": 476,
+          "column": 1
+        },
+        {
+          "title": "orders open a bottom sheet on mobile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1738,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:29:45.658Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-orders-open-a-bottom-sheet-on-mobile/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-orders-open-a-bottom-sheet-on-mobile/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-424a7239d9bca12bcbfe",
+          "file": "templates.spec.ts",
+          "line": 532,
+          "column": 1
+        },
+        {
+          "title": "team board opens run timeline bottom sheet on phones",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 2456,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:29:45.997Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-team-board-opens-689ec-line-bottom-sheet-on-phones/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-team-board-opens-689ec-line-bottom-sheet-on-phones/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-6277ec91bbb49549217d",
+          "file": "templates.spec.ts",
+          "line": 597,
+          "column": 1
+        },
+        {
+          "title": "team board continues typing after a en typed mention",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 733,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:29:46.354Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-team-board-conti-872e3-ng-after-a-en-typed-mention/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-team-board-conti-872e3-ng-after-a-en-typed-mention/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-e0b4efc337475b9862bf",
+          "file": "templates.spec.ts",
+          "line": 618,
+          "column": 2
+        },
+        {
+          "title": "team board continues typing after a en button mention",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 823,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:29:47.139Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-team-board-conti-89309-g-after-a-en-button-mention/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9B0FGZH7YW2HWFZX3B49WW2/browser-results/templates-team-board-conti-89309-g-after-a-en-button-mention/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-727b657f34d26492bf74",
+          "file": "templates.spec.ts",
+          "line": 618,
+          "column": 2
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T14:29:35.482Z",
+    "duration": 15849.576,
+    "expected": 25,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

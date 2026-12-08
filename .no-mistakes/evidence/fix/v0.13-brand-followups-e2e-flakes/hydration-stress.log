@@ -1,0 +1,58 @@
+[WebServer] (node:22454) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 15 tests using 4 workers
+
+(node:22488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:22487) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:22486) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:22489) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/15] e2e/local-hydration-evidence.spec.ts:4:1 › delayed JavaScript hydration preserves the first RecordTable edit
+[2/15] e2e/record-table.spec.ts:28:2 › RecordTable › typing on a native date cell opens its editor
+[3/15] e2e/record-table.spec.ts:12:2 › RecordTable › native date Enter commits and moves down after pointer interaction
+[4/15] e2e/record-table.spec.ts:179:2 › RecordTable › inline editing by keyboard and pointer, Escape, tag picker, save marks, and selection bar
+[5/15] e2e/record-table.spec.ts:260:2 › RecordTable › column menu, typed filters, Clear, empty slot, hiding, and keyboard column reorder
+(node:22507) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[6/15] e2e/local-hydration-evidence.spec.ts:4:1 › delayed JavaScript hydration preserves the first RecordTable edit
+(node:22512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[7/15] e2e/record-table.spec.ts:12:2 › RecordTable › native date Enter commits and moves down after pointer interaction
+[8/15] e2e/record-table.spec.ts:28:2 › RecordTable › typing on a native date cell opens its editor
+[9/15] e2e/record-table.spec.ts:260:2 › RecordTable › column menu, typed filters, Clear, empty slot, hiding, and keyboard column reorder
+(node:22519) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[10/15] e2e/record-table.spec.ts:179:2 › RecordTable › inline editing by keyboard and pointer, Escape, tag picker, save marks, and selection bar
+(node:22526) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[11/15] e2e/local-hydration-evidence.spec.ts:4:1 › delayed JavaScript hydration preserves the first RecordTable edit
+[12/15] e2e/record-table.spec.ts:12:2 › RecordTable › native date Enter commits and moves down after pointer interaction
+(node:22532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[13/15] e2e/record-table.spec.ts:28:2 › RecordTable › typing on a native date cell opens its editor
+[14/15] e2e/record-table.spec.ts:179:2 › RecordTable › inline editing by keyboard and pointer, Escape, tag picker, save marks, and selection bar
+[15/15] e2e/record-table.spec.ts:260:2 › RecordTable › column menu, typed filters, Clear, empty slot, hiding, and keyboard column reorder
+  15 passed (20.0s)
