@@ -1,0 +1,7 @@
+Local HoursGrid validation: production preview build exit 0; existing HoursGrid docs and en/ar OpenUI fixture browser checks exit 0; disposable live Playwright scenarios exit 0.
+Independent oracle: task 003 and HoursGrid documented clock-hour, exclusive-end, full-day equal-endpoint, gap and RTL contracts.
+Observed: 16 headers from 11:00 through 02:00; overnight coverage and gap at 01..02; highlighted plan through 02; split-shift closures at 15..17 and 23. React full-day views starting 0 and 11 each have 24 open cells, 24 highlighted plan cells and 24 closed gap cells; OpenUI full-day view has 24 open and 24 closed gap cells. Overnight 18..03 has nine correct open hours, extended 18..27 has no open cells.
+Mobile en/ar x light/dark: localized headers, mirrored RTL columns, ArrowRight/ArrowLeft scroll frame, no page overflow at 390px, no Axe violations.
+Visual inspection: English desktop, Arabic dark mobile, and synthetic full-day screenshots inspected; four mobile screenshots retained.
+Baseline supplied by outer executor: configured install + full verify exit 1; not repeated under targeted-only test-phase instructions.
+Disposable browser harness imported real HoursGrid and TensquadsRenderer; synthetic local data only. No product changes.

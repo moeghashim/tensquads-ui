@@ -1,0 +1,73 @@
+import {test,expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import {writeFile} from 'node:fs/promises';
+import {openPreview} from './helpers/preview';
+const evidence='~/.no-mistakes/evidence/01M9B6BXVT622RER2GZGQW4BSQ';
+const state={locale:'en',direction:'ltr',theme:'light'} as const;
+
+test('overnight coverage, gap, highlighted plan, and split shifts',async({page})=>{
+ await openPreview(page,state,'/components/HoursGrid');
+ const table=page.getByRole('table',{name:'Competitor opening hours'}).first();
+ await expect(table.getByRole('columnheader')).toHaveText(['11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00','22:00','23:00','00:00','01:00','02:00']);
+ const row=table.getByRole('row').filter({has:page.getByRole('rowheader',{name:'Griddle & Co.',exact:true})});
+ await expect(row.locator('[data-hour="11"]')).toHaveAttribute('data-state','closed');
+ await expect(row.locator('[data-hour="12"]')).toHaveAttribute('data-state','open');
+ await expect(row.locator('[data-hour="0"]')).toHaveAttribute('data-state','open');
+ await expect(row.locator('[data-hour="1"]')).toHaveAttribute('data-state','gap');
+ await expect(row.locator('[data-hour="1"]')).toHaveText('closed, gap');
+ const plan=table.getByRole('row').filter({has:page.getByRole('rowheader',{name:'Your spot',exact:true})});
+ await expect(plan).toHaveAttribute('data-highlighted','true');
+ await expect(plan.locator('[data-hour="2"]')).toHaveAttribute('data-state','highlighted');
+ const split=page.getByRole('table',{name:'Daily shift coverage'});
+ const shift=split.getByRole('row').filter({has:page.getByRole('rowheader',{name:'Griddle & Co.',exact:true})});
+ for(const [hour,status] of [[12,'open'],[14,'open'],[15,'closed'],[17,'closed'],[18,'open'],[22,'open'],[23,'closed']] as const) await expect(shift.locator(`[data-hour="${hour}"]`)).toHaveAttribute('data-state',status);
+ await expect(split.locator('[data-gap], [data-highlighted]')).toHaveCount(0);
+ await expect(page.getByText('0 open after 01:00',{exact:true}).first()).toBeVisible();
+ await page.screenshot({path:`${evidence}/hoursgrid-en-desktop.png`,fullPage:true});
+ await writeFile(`${evidence}/rendered-hours.json`,JSON.stringify(await page.locator('[data-slot="hours-grid-table"]').evaluateAll(t=>t.map(x=>({caption:x.querySelector('caption')?.textContent,rows:Array.from(x.querySelectorAll('tbody tr')).map(r=>({label:r.querySelector('th')?.textContent,cells:Array.from(r.querySelectorAll('td')).map(c=>({hour:c.getAttribute('data-hour'),state:c.getAttribute('data-state'),text:c.textContent}))}))}))),null,2));
+});
+
+test('390px inline keyboard scrolling and mirrored Arabic in both themes',async({page})=>{
+ for(const locale of ['en','ar'] as const) for(const theme of ['light','dark'] as const){
+ await page.setViewportSize({width:390,height:844});
+ await openPreview(page,{locale,direction:locale==='ar'?'rtl':'ltr',theme},'/components/HoursGrid');
+ const table=page.getByRole('table',{name:locale==='en'?'Competitor opening hours':'ساعات عمل المنافسين'}).first();
+ const frame=table.locator('..');
+ await expect(table.getByRole('columnheader').first()).toHaveText(locale==='en'?'11:00':'١١:٠٠');
+ await expect(frame).toHaveAttribute('tabindex','0');
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
+ expect(await frame.evaluate(e=>e.scrollWidth>e.clientWidth)).toBe(true);
+ const first=await table.getByRole('columnheader').first().boundingBox();
+ const last=await table.getByRole('columnheader').last().boundingBox();
+ expect(locale==='ar'?first!.x>last!.x:first!.x<last!.x).toBe(true);
+ await frame.focus(); await expect(frame).toBeFocused();
+ await frame.press(locale==='ar'?'ArrowLeft':'ArrowRight');
+ await expect.poll(()=>frame.evaluate(e=>Math.abs(e.scrollLeft))).toBeGreaterThan(0);
+ await page.screenshot({path:`${evidence}/hoursgrid-${locale}-${theme}-mobile.png`,fullPage:true});
+ expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+ }
+});
+
+test('equal endpoints cover full day in React and real OpenUI renderer; extended spans remain invalid',async({page})=>{
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('http://127.0.0.1:5194/.hoursgrid-live.html');
+ for(const caption of ['Full day from 0','Full day from 11','OpenUI full day']){
+ const table=page.getByRole('table',{name:caption,exact:true});
+ await expect(table.getByRole('columnheader')).toHaveCount(24);
+ await expect(table.locator('th[data-gap="true"]')).toHaveCount(24);
+ for(const [name,status] of [['Always open','open'],['Closed','gap']] as const){
+ const row=table.getByRole('row').filter({has:page.getByRole('rowheader',{name,exact:true})});
+ await expect(row.locator(`td[data-state="${status}"]`)).toHaveCount(24);
+ }
+ if(caption!=='OpenUI full day'){
+ const plan=table.getByRole('row').filter({has:page.getByRole('rowheader',{name:'Plan',exact:true})});
+ await expect(plan.locator('td[data-state="highlighted"]')).toHaveCount(24);
+ const invalid=table.getByRole('row').filter({has:page.getByRole('rowheader',{name:'Invalid extended',exact:true})});
+ await expect(invalid.locator('td[data-state="gap"]')).toHaveCount(24);
+ const night=table.getByRole('row').filter({has:page.getByRole('rowheader',{name:'Overnight',exact:true})});
+ await expect(night.locator('td[data-state="open"]')).toHaveCount(9);
+ for(const hour of [0,1,2,18,19,20,21,22,23]) await expect(night.locator(`[data-hour="${hour}"]`)).toHaveAttribute('data-state','open');
+ }
+ }
+ await page.screenshot({path:`${evidence}/hoursgrid-full-day-boundaries.png`,fullPage:true});
+});

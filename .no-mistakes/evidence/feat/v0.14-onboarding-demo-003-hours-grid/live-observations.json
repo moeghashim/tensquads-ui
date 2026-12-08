@@ -1,0 +1,136 @@
+[
+  {
+    "name": "React overnight, fractional and split-shift example",
+    "details": {
+      "hours": [
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00",
+        "21:00",
+        "22:00",
+        "23:00",
+        "00:00",
+        "01:00",
+        "02:00"
+      ],
+      "gap": "01:00–03:00; owner remains open"
+    }
+  },
+  {
+    "name": "390px en light keyboard scrolling, mirroring and OpenUI",
+    "details": {
+      "dimensions": {
+        "viewport": 390,
+        "content": 390
+      },
+      "overflow": {
+        "width": 316,
+        "content": 608
+      },
+      "headerPositions": [
+        197,
+        225
+      ],
+      "scrollLeft": 40
+    }
+  },
+  {
+    "name": "390px en dark keyboard scrolling, mirroring and OpenUI",
+    "details": {
+      "dimensions": {
+        "viewport": 390,
+        "content": 390
+      },
+      "overflow": {
+        "width": 316,
+        "content": 608
+      },
+      "headerPositions": [
+        197,
+        225
+      ],
+      "scrollLeft": 40
+    }
+  },
+  {
+    "name": "390px ar light keyboard scrolling, mirroring and OpenUI",
+    "details": {
+      "dimensions": {
+        "viewport": 390,
+        "content": 390
+      },
+      "overflow": {
+        "width": 316,
+        "content": 608
+      },
+      "headerPositions": [
+        169,
+        141
+      ],
+      "scrollLeft": -40
+    }
+  },
+  {
+    "name": "390px ar dark keyboard scrolling, mirroring and OpenUI",
+    "details": {
+      "dimensions": {
+        "viewport": 390,
+        "content": 390
+      },
+      "overflow": {
+        "width": 316,
+        "content": 608
+      },
+      "headerPositions": [
+        169,
+        141
+      ],
+      "scrollLeft": -40
+    }
+  },
+  {
+    "name": "Equal endpoints cover a full day in React and OpenUI",
+    "details": {
+      "startHour": 0,
+      "endHour": 24,
+      "openCells": 24,
+      "gapCells": 24
+    }
+  },
+  {
+    "name": "Equal endpoints cover a full day in React and OpenUI",
+    "details": {
+      "startHour": 11,
+      "endHour": 11,
+      "openCells": 24,
+      "gapCells": 24
+    }
+  },
+  {
+    "name": "Clock-hour overnight span remains open in early-morning view",
+    "details": {
+      "span": "18–03",
+      "view": "00–03",
+      "openHours": [
+        "00",
+        "01",
+        "02"
+      ]
+    }
+  },
+  {
+    "name": "OpenUI validates clock-hour contract",
+    "details": {
+      "validFullDay": true,
+      "extendedSpanAccepted": false,
+      "extendedGapAccepted": false
+    }
+  }
+]

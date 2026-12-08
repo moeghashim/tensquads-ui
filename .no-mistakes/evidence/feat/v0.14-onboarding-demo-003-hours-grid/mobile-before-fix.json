@@ -1,0 +1,264 @@
+{
+  "config": {
+    "argv": [
+      "~/.local/share/mise/installs/node/26.13.1/bin/node",
+      "{run-worktree}/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/hours-grid.spec.ts",
+      "--workers=1",
+      "--reporter=line,json",
+      "--output=~/.no-mistakes/evidence/01M9B6BXVT622RER2GZGQW4BSQ/mobile-before-fix"
+    ],
+    "configFile": "{run-worktree}/playwright.config.ts",
+    "rootDir": "{run-worktree}/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "~/.no-mistakes/evidence/01M9B6BXVT622RER2GZGQW4BSQ/mobile-before-fix",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "~/.no-mistakes/evidence/01M9B6BXVT622RER2GZGQW4BSQ/mobile-before-fix",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "snapshotDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5201",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "locale": "en-US",
+          "colorScheme": "light",
+          "launchOptions": {
+            "args": [
+              "--disable-lcd-text",
+              "--font-render-hinting=none"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "pnpm --filter @tensquads/preview run preview",
+      "url": "http://127.0.0.1:5201",
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "hours-grid.spec.ts",
+      "file": "hours-grid.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "HoursGrid en phone frame contains overflow and supports keyboard scrolling",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 477,
+                  "error": {
+                    "message": "Error: Document is wider than the 390px viewport\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m390\u001b[39m\nReceived:    \u001b[31m640\u001b[39m",
+                    "stack": "Error: Document is wider than the 390px viewport\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m390\u001b[39m\nReceived:    \u001b[31m640\u001b[39m\n    at expectNoHorizontalScroll ({run-worktree}/e2e/helpers/preview.ts:139:93)\n    at {run-worktree}/e2e/hours-grid.spec.ts:14:3",
+                    "location": {
+                      "file": "{run-worktree}/e2e/helpers/preview.ts",
+                      "column": 93,
+                      "line": 139
+                    },
+                    "snippet": "   at helpers/preview.ts:139\n\n  137 | \t\tcontent: document.documentElement.scrollWidth,\n  138 | \t}));\n> 139 | \texpect(dimensions.content, `Document is wider than the ${dimensions.viewport}px viewport`).toBeLessThanOrEqual(\n      | \t                                                                                           ^\n  140 | \t\tdimensions.viewport,\n  141 | \t);\n  142 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/helpers/preview.ts",
+                        "column": 93,
+                        "line": 139
+                      },
+                      "message": "Error: Document is wider than the 390px viewport\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m390\u001b[39m\nReceived:    \u001b[31m640\u001b[39m\n\n   at helpers/preview.ts:139\n\n  137 | \t\tcontent: document.documentElement.scrollWidth,\n  138 | \t}));\n> 139 | \texpect(dimensions.content, `Document is wider than the ${dimensions.viewport}px viewport`).toBeLessThanOrEqual(\n      | \t                                                                                           ^\n  140 | \t\tdimensions.viewport,\n  141 | \t);\n  142 | }\n    at expectNoHorizontalScroll ({run-worktree}/e2e/helpers/preview.ts:139:93)\n    at {run-worktree}/e2e/hours-grid.spec.ts:14:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T16:25:10.234Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M9B6BXVT622RER2GZGQW4BSQ/mobile-before-fix/hours-grid-HoursGrid-en-ph-fad7f-supports-keyboard-scrolling/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/helpers/preview.ts",
+                    "column": 93,
+                    "line": 139
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e95c981f3e865b2b7add-d25684125c3d31756668",
+          "file": "hours-grid.spec.ts",
+          "line": 7,
+          "column": 2
+        },
+        {
+          "title": "HoursGrid ar phone frame contains overflow and supports keyboard scrolling",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 355,
+                  "error": {
+                    "message": "Error: Document is wider than the 390px viewport\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m390\u001b[39m\nReceived:    \u001b[31m638\u001b[39m",
+                    "stack": "Error: Document is wider than the 390px viewport\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m390\u001b[39m\nReceived:    \u001b[31m638\u001b[39m\n    at expectNoHorizontalScroll ({run-worktree}/e2e/helpers/preview.ts:139:93)\n    at {run-worktree}/e2e/hours-grid.spec.ts:14:3",
+                    "location": {
+                      "file": "{run-worktree}/e2e/helpers/preview.ts",
+                      "column": 93,
+                      "line": 139
+                    },
+                    "snippet": "   at helpers/preview.ts:139\n\n  137 | \t\tcontent: document.documentElement.scrollWidth,\n  138 | \t}));\n> 139 | \texpect(dimensions.content, `Document is wider than the ${dimensions.viewport}px viewport`).toBeLessThanOrEqual(\n      | \t                                                                                           ^\n  140 | \t\tdimensions.viewport,\n  141 | \t);\n  142 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/helpers/preview.ts",
+                        "column": 93,
+                        "line": 139
+                      },
+                      "message": "Error: Document is wider than the 390px viewport\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m390\u001b[39m\nReceived:    \u001b[31m638\u001b[39m\n\n   at helpers/preview.ts:139\n\n  137 | \t\tcontent: document.documentElement.scrollWidth,\n  138 | \t}));\n> 139 | \texpect(dimensions.content, `Document is wider than the ${dimensions.viewport}px viewport`).toBeLessThanOrEqual(\n      | \t                                                                                           ^\n  140 | \t\tdimensions.viewport,\n  141 | \t);\n  142 | }\n    at expectNoHorizontalScroll ({run-worktree}/e2e/helpers/preview.ts:139:93)\n    at {run-worktree}/e2e/hours-grid.spec.ts:14:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T16:25:10.987Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M9B6BXVT622RER2GZGQW4BSQ/mobile-before-fix/hours-grid-HoursGrid-ar-ph-b32b9-supports-keyboard-scrolling/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/helpers/preview.ts",
+                    "column": 93,
+                    "line": 139
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e95c981f3e865b2b7add-e1923eee3e914850d40b",
+          "file": "hours-grid.spec.ts",
+          "line": 7,
+          "column": 2
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T16:25:08.827Z",
+    "duration": 2614.291,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

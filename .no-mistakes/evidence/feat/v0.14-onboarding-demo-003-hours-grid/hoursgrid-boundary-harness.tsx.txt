@@ -1,0 +1,15 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { HoursGrid } from './packages/ui/src/react/HoursGrid/HoursGrid';
+import { TensquadsRenderer } from './packages/ui/src/openui/TensquadsRenderer';
+import './packages/ui/src/tokens/tokens.css';
+import './packages/ui/src/styles/styles.css';
+const rows = [
+ {id:'always',label:'Always open',spans:[{start:9,end:9}]},
+ {id:'plan',label:'Plan',spans:[{start:9,end:9}]},
+ {id:'closed',label:'Closed',spans:[]},
+ {id:'overnight',label:'Overnight',spans:[{start:18,end:3}]},
+ {id:'extended',label:'Invalid extended',spans:[{start:18,end:27}]},
+];
+const stream = 'root = HoursGrid("OpenUI full day", 0, 24, [{id:"always",label:"Always open",spans:[{start:9,end:9}]},{id:"closed",label:"Closed",spans:[]}], null, {start:9,end:9,label:"Full-day gap"}, "en")';
+createRoot(document.getElementById('root')!).render(<main style={{padding:24}}><h1>HoursGrid boundary validation · synthetic data</h1>{[0,11].map(start=><HoursGrid key={start} caption={`Full day from ${start}`} startHour={start} endHour={start===0?24:start} rows={rows} highlightedRowId="plan" gap={{start:9,end:9,label:'Full-day gap'}}/>)}<TensquadsRenderer stream={stream} locale="en"/></main>);

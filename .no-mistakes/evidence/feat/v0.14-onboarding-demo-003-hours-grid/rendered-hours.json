@@ -1,0 +1,1347 @@
+[
+  {
+    "caption": "Competitor opening hours",
+    "rows": [
+      {
+        "label": "Griddle & Co.",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "13",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "14",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "15",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "16",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "17",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "18",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "0",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "1",
+            "state": "gap",
+            "text": "closed, gap"
+          },
+          {
+            "hour": "2",
+            "state": "gap",
+            "text": "closed, gap"
+          }
+        ]
+      },
+      {
+        "label": "Olaya Smash House",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "13",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "14",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "15",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "16",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "17",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "18",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "0",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "1",
+            "state": "gap",
+            "text": "closed, gap"
+          },
+          {
+            "hour": "2",
+            "state": "gap",
+            "text": "closed, gap"
+          }
+        ]
+      },
+      {
+        "label": "Stack & Bun",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "13",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "14",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "15",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "16",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "17",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "18",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "0",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "1",
+            "state": "gap",
+            "text": "closed, gap"
+          },
+          {
+            "hour": "2",
+            "state": "gap",
+            "text": "closed, gap"
+          }
+        ]
+      },
+      {
+        "label": "Copper Grill",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "13",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "14",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "15",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "16",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "17",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "18",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "0",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "1",
+            "state": "gap",
+            "text": "closed, gap"
+          },
+          {
+            "hour": "2",
+            "state": "gap",
+            "text": "closed, gap"
+          }
+        ]
+      },
+      {
+        "label": "Lane 9 Burgers",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "13",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "14",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "15",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "16",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "17",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "18",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "0",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "1",
+            "state": "gap",
+            "text": "closed, gap"
+          },
+          {
+            "hour": "2",
+            "state": "gap",
+            "text": "closed, gap"
+          }
+        ]
+      },
+      {
+        "label": "Cedar Patty",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "13",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "14",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "15",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "16",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "17",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "18",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "0",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "1",
+            "state": "gap",
+            "text": "closed, gap"
+          },
+          {
+            "hour": "2",
+            "state": "gap",
+            "text": "closed, gap"
+          }
+        ]
+      },
+      {
+        "label": "Your spot",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "13",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "14",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "15",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "16",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "17",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "18",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "0",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "1",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "2",
+            "state": "highlighted",
+            "text": "open"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "caption": "Daily shift coverage",
+    "rows": [
+      {
+        "label": "Griddle & Co.",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "13",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "14",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "15",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "16",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "17",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "18",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "closed",
+            "text": "closed"
+          }
+        ]
+      },
+      {
+        "label": "Copper Grill",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "13",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "14",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "15",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "16",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "17",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "18",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "closed",
+            "text": "closed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "caption": "Competitor opening hours",
+    "rows": [
+      {
+        "label": "Griddle & Co.",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "13",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "14",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "15",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "16",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "17",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "18",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "0",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "1",
+            "state": "gap",
+            "text": "closed, gap"
+          },
+          {
+            "hour": "2",
+            "state": "gap",
+            "text": "closed, gap"
+          }
+        ]
+      },
+      {
+        "label": "Olaya Smash House",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "13",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "14",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "15",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "16",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "17",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "18",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "0",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "1",
+            "state": "gap",
+            "text": "closed, gap"
+          },
+          {
+            "hour": "2",
+            "state": "gap",
+            "text": "closed, gap"
+          }
+        ]
+      },
+      {
+        "label": "Stack & Bun",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "13",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "14",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "15",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "16",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "17",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "18",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "0",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "1",
+            "state": "gap",
+            "text": "closed, gap"
+          },
+          {
+            "hour": "2",
+            "state": "gap",
+            "text": "closed, gap"
+          }
+        ]
+      },
+      {
+        "label": "Copper Grill",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "13",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "14",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "15",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "16",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "17",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "18",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "0",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "1",
+            "state": "gap",
+            "text": "closed, gap"
+          },
+          {
+            "hour": "2",
+            "state": "gap",
+            "text": "closed, gap"
+          }
+        ]
+      },
+      {
+        "label": "Lane 9 Burgers",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "13",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "14",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "15",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "16",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "17",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "18",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "0",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "1",
+            "state": "gap",
+            "text": "closed, gap"
+          },
+          {
+            "hour": "2",
+            "state": "gap",
+            "text": "closed, gap"
+          }
+        ]
+      },
+      {
+        "label": "Cedar Patty",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "13",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "14",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "15",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "16",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "17",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "18",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "0",
+            "state": "open",
+            "text": "open"
+          },
+          {
+            "hour": "1",
+            "state": "gap",
+            "text": "closed, gap"
+          },
+          {
+            "hour": "2",
+            "state": "gap",
+            "text": "closed, gap"
+          }
+        ]
+      },
+      {
+        "label": "Your spot",
+        "cells": [
+          {
+            "hour": "11",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "12",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "13",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "14",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "15",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "16",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "17",
+            "state": "closed",
+            "text": "closed"
+          },
+          {
+            "hour": "18",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "19",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "20",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "21",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "22",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "23",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "0",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "1",
+            "state": "highlighted",
+            "text": "open"
+          },
+          {
+            "hour": "2",
+            "state": "highlighted",
+            "text": "open"
+          }
+        ]
+      }
+    ]
+  }
+]
