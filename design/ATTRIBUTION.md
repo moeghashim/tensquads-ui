@@ -2,7 +2,7 @@
 
 This repository is the reference for how tensquads looks, and the single source of the design. It holds the product screens, the approved page designs, Agent-UI and the squad mascots. It is served at <https://10squads.com/design> from this repository. The page is `index.html` here.
 
-![The thirteen squad mascots](mascots/lineup.png)
+![The thirteen squad mascots](mascots/lineup.jpg)
 
 ## Contents
 
@@ -52,7 +52,7 @@ Use `logo/wordmark.svg` on light surfaces and `logo/wordmark-dark.svg` on dark s
 
 Each agent has one clay collectible character. Each body takes its shape from the place the agent is named after. Every mascot has soft studio light, warm brown eyes, a small nose, an open smile, stout hands and walnut lace-up boots. No mascot wears glasses.
 
-The v2 portraits in `mascots/portraits/` were generated with ImageGen from the GPT-6.2 Sol clay set as identity references. They are the static hero portraits and feed the static PNG, JPEG, card and line-up renders. Optimized WebP derivatives live in `mascots/portraits/web/`. The SVG drawings in `scripts/squadmates/mascots.ts` stay the source for motion, Agent loop states and small avatars.
+The mascots have two sources. The v2 portrait PNG masters in `mascots/portraits/` were generated with ImageGen from the GPT-6.2 Sol clay set as identity references. No script draws them. They feed `mascots/portraits/web/`, `mascots/png/`, `mascots/jpeg/`, `mascots/cards/` and the line-up (`mascots/lineup.png`, `mascots/lineup.jpg`). The SVG drawings in `scripts/squadmates/` are the source for `mascots/svg/`, `mascots/states/`, `mascots/avatars/` and motion.
 
 | Mascot | Role | Named after | Shape | Pose | Colour |
 |---|---|---|---|---|---|
@@ -76,7 +76,7 @@ The exact colours are in `mascots/mascots.json`.
 
 - Use the files here. Do not redraw a mascot by hand.
 - The logo is the Signal wordmark, not a mascot. Use `logo/wordmark.svg` on light surfaces and `logo/wordmark-dark.svg` on dark ones. Use `logo/logo.svg` and `logo/logo-dark.svg` for the standalone mark, and `logo/app-icon.svg` for favicons, app icons and avatars.
-- Do not change the shape, the colour or the face of a mascot. A change is made in `scripts/squadmates/mascots.ts`, and then every file is built again.
+- Do not change the shape, the colour or the face of a mascot. The SVG drawings (`mascots/svg/`, `mascots/states/` and `mascots/avatars/`) come from `scripts/squadmates/`. Run `npm run build` to rebuild them. The v2 portraits come from the PNG masters in `mascots/portraits/`. No script draws them. To change a portrait, replace its master, run `node scripts/portraits.mjs` (needs `cwebp`) to rebuild `mascots/portraits/web/`, then run `npm run build` to rebuild `mascots/png/`, `mascots/jpeg/`, `mascots/cards/` and the line-up.
 - Do not edit `agent-ui/tokens.css`, `agent-ui/previews/` or `index.html` by hand. Change the source, then build again.
 - Show a mascot on a light surface. The PNG has a clear background. The JPEG has a white one.
 
@@ -87,6 +87,15 @@ The build needs Node.js and Playwright with Chromium.
 ```sh
 npm install
 npx playwright install chromium
+npm run build
+```
+
+`npm run build` rebuilds the SVG outputs (`mascots/svg/`, `mascots/states/`, `mascots/avatars/`) from `scripts/squadmates/`. It also rebuilds `mascots/png/`, `mascots/jpeg/`, `mascots/cards/`, the line-up, `logo/`, `agent-ui/tokens.css`, `agent-ui/previews/` and `index.html`.
+
+When a portrait master in `mascots/portraits/` changes, rebuild the WebP copies first. This step needs `cwebp` (for example `brew install webp`).
+
+```sh
+node scripts/portraits.mjs
 npm run build
 ```
 

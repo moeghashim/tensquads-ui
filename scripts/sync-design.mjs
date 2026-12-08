@@ -25,7 +25,7 @@ async function listFiles(checkout, directory) {
 	return found.sort();
 }
 const repository = "https://github.com/moeghashim/tensquads-design-system.git";
-const defaultCommit = "4af36e323e838782146291f75712404a0e57db06";
+const defaultCommit = "8336595c6eb14eebfdc3f740d49a7e3b312bcd44";
 const root = resolve("design");
 const commit = (process.argv[2] === "--" ? process.argv[3] : process.argv[2]) ?? defaultCommit;
 if (!/^[0-9a-f]{40}$/i.test(commit)) throw new Error("Pass a full 40-character commit SHA.");
