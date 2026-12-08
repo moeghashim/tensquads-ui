@@ -1,0 +1,12 @@
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {Squadmate,SQUADMATES} from '../packages/ui/dist/squadmates/index.js';
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
+const root=process.cwd();
+const fonts=readFileSync('packages/ui/dist/fonts.css','utf8').replaceAll('./fonts/','/packages/ui/dist/fonts/');
+const styles='';
+const content=SQUADMATES.map(m=>`<section><h2>${m.name}</h2>${[false,true].map(animated=>[24,64,128].map(size=>renderToStaticMarkup(React.createElement(Squadmate,{agent:m.name.toLowerCase(),state:'dropped',size,animated}))).join('')).join('')}</section>`).join('');
+writeFileSync('.local-font-test/sleep.html',`<!doctype html><html><head><style>${fonts}\n${styles}\nbody{font-family:'IBM Plex Sans';padding:24px;background:#fff8f1}section{display:inline-flex;gap:16px;align-items:center;margin:16px;padding:16px;background:white}h2{width:100px}</style></head><body><h1>Built package · dropped sleep badges</h1>${content}</body></html>`);
+const files=readdirSync('packages/ui/dist/fonts',{recursive:true});
+if(files.some(x=>/inter/i.test(x)))throw Error('Inter asset shipped');
+writeFileSync('~/.no-mistakes/evidence/01M9AZ7AENAVX1PJ3YFQTV4DDW/package-fonts.json',JSON.stringify({build:'pnpm run build exited 0',files},null,2));

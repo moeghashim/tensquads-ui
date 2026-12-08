@@ -1,0 +1,19 @@
+{
+  "build": "pnpm run build exited 0",
+  "files": [
+    "README.md",
+    "ibm-plex-sans",
+    "ibm-plex-sans-arabic",
+    "jetbrains-mono",
+    "ibm-plex-sans/IBMPlexSans-Medium.woff2",
+    "ibm-plex-sans/IBMPlexSans-Regular.woff2",
+    "ibm-plex-sans/IBMPlexSans-SemiBold.woff2",
+    "ibm-plex-sans/OFL.txt",
+    "ibm-plex-sans-arabic/IBMPlexSansArabic-Medium.woff2",
+    "ibm-plex-sans-arabic/IBMPlexSansArabic-Regular.woff2",
+    "ibm-plex-sans-arabic/IBMPlexSansArabic-SemiBold.woff2",
+    "ibm-plex-sans-arabic/OFL.txt",
+    "jetbrains-mono/JetBrainsMono-Regular.woff2",
+    "jetbrains-mono/OFL.txt"
+  ]
+}
