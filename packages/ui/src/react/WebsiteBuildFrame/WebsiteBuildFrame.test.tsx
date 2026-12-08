@@ -150,7 +150,6 @@ describe("WebsiteBuildFrame", () => {
 			expect(opener).toHaveAttribute("aria-expanded", "false");
 			expect(opener).toHaveFocus();
 			expect(onSelectedSectionChange).toHaveBeenLastCalledWith(null);
-
 		},
 	);
 
