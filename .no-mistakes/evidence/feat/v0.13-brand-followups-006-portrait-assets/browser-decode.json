@@ -1,0 +1,418 @@
+[
+  {
+    "asset": "mascots/portraits/avatar/petra-bust-64.webp",
+    "width": 64,
+    "height": 64,
+    "transparent": 1446,
+    "visible": 2650,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/petra-bust-128.webp",
+    "width": 128,
+    "height": 128,
+    "transparent": 5949,
+    "visible": 10435,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/petra-full-160.webp",
+    "width": 160,
+    "height": 198,
+    "transparent": 14878,
+    "visible": 16802,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/petra-full-320.webp",
+    "width": 320,
+    "height": 396,
+    "transparent": 59818,
+    "visible": 66902,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/pisa-bust-64.webp",
+    "width": 64,
+    "height": 64,
+    "transparent": 1666,
+    "visible": 2430,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/pisa-bust-128.webp",
+    "width": 128,
+    "height": 128,
+    "transparent": 6838,
+    "visible": 9546,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/pisa-full-160.webp",
+    "width": 160,
+    "height": 198,
+    "transparent": 16656,
+    "visible": 15024,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/pisa-full-320.webp",
+    "width": 320,
+    "height": 396,
+    "transparent": 66914,
+    "visible": 59806,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/kyoto-bust-64.webp",
+    "width": 64,
+    "height": 64,
+    "transparent": 1280,
+    "visible": 2816,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/kyoto-bust-128.webp",
+    "width": 128,
+    "height": 128,
+    "transparent": 5321,
+    "visible": 11063,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/kyoto-full-160.webp",
+    "width": 160,
+    "height": 198,
+    "transparent": 15470,
+    "visible": 16210,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/kyoto-full-320.webp",
+    "width": 320,
+    "height": 396,
+    "transparent": 62277,
+    "visible": 64443,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/rio-bust-64.webp",
+    "width": 64,
+    "height": 64,
+    "transparent": 1358,
+    "visible": 2738,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/rio-bust-128.webp",
+    "width": 128,
+    "height": 128,
+    "transparent": 5560,
+    "visible": 10824,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/rio-full-160.webp",
+    "width": 160,
+    "height": 198,
+    "transparent": 15494,
+    "visible": 16186,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/rio-full-320.webp",
+    "width": 320,
+    "height": 396,
+    "transparent": 62340,
+    "visible": 64380,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/zurich-bust-64.webp",
+    "width": 64,
+    "height": 64,
+    "transparent": 1091,
+    "visible": 3005,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/zurich-bust-128.webp",
+    "width": 128,
+    "height": 128,
+    "transparent": 4510,
+    "visible": 11874,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/zurich-full-160.webp",
+    "width": 160,
+    "height": 198,
+    "transparent": 16145,
+    "visible": 15535,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/zurich-full-320.webp",
+    "width": 320,
+    "height": 395,
+    "transparent": 64842,
+    "visible": 61558,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/giza-bust-64.webp",
+    "width": 64,
+    "height": 64,
+    "transparent": 1788,
+    "visible": 2308,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/giza-bust-128.webp",
+    "width": 128,
+    "height": 128,
+    "transparent": 7290,
+    "visible": 9094,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/giza-full-160.webp",
+    "width": 160,
+    "height": 198,
+    "transparent": 17678,
+    "visible": 14002,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/giza-full-320.webp",
+    "width": 320,
+    "height": 396,
+    "transparent": 71124,
+    "visible": 55596,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/machu-bust-64.webp",
+    "width": 64,
+    "height": 64,
+    "transparent": 1538,
+    "visible": 2558,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/machu-bust-128.webp",
+    "width": 128,
+    "height": 128,
+    "transparent": 6344,
+    "visible": 10040,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/machu-full-160.webp",
+    "width": 160,
+    "height": 198,
+    "transparent": 15574,
+    "visible": 16106,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/machu-full-320.webp",
+    "width": 320,
+    "height": 396,
+    "transparent": 62724,
+    "visible": 63996,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/angkor-bust-64.webp",
+    "width": 64,
+    "height": 64,
+    "transparent": 1914,
+    "visible": 2182,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/angkor-bust-128.webp",
+    "width": 128,
+    "height": 128,
+    "transparent": 7806,
+    "visible": 8578,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/angkor-full-160.webp",
+    "width": 160,
+    "height": 198,
+    "transparent": 17790,
+    "visible": 13890,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/angkor-full-320.webp",
+    "width": 320,
+    "height": 395,
+    "transparent": 71375,
+    "visible": 55025,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/delphi-bust-64.webp",
+    "width": 64,
+    "height": 64,
+    "transparent": 1546,
+    "visible": 2550,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/delphi-bust-128.webp",
+    "width": 128,
+    "height": 128,
+    "transparent": 6385,
+    "visible": 9999,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/delphi-full-160.webp",
+    "width": 160,
+    "height": 198,
+    "transparent": 15099,
+    "visible": 16581,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/delphi-full-320.webp",
+    "width": 320,
+    "height": 396,
+    "transparent": 60894,
+    "visible": 65826,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/sydney-bust-64.webp",
+    "width": 64,
+    "height": 64,
+    "transparent": 1544,
+    "visible": 2552,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/sydney-bust-128.webp",
+    "width": 128,
+    "height": 128,
+    "transparent": 6326,
+    "visible": 10058,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/sydney-full-160.webp",
+    "width": 160,
+    "height": 198,
+    "transparent": 17034,
+    "visible": 14646,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/sydney-full-320.webp",
+    "width": 320,
+    "height": 396,
+    "transparent": 68405,
+    "visible": 58315,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/greenwich-bust-64.webp",
+    "width": 64,
+    "height": 64,
+    "transparent": 1754,
+    "visible": 2342,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/greenwich-bust-128.webp",
+    "width": 128,
+    "height": 128,
+    "transparent": 7166,
+    "visible": 9218,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/greenwich-full-160.webp",
+    "width": 160,
+    "height": 198,
+    "transparent": 17156,
+    "visible": 14524,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/greenwich-full-320.webp",
+    "width": 320,
+    "height": 396,
+    "transparent": 68974,
+    "visible": 57746,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/alexandria-bust-64.webp",
+    "width": 64,
+    "height": 64,
+    "transparent": 1222,
+    "visible": 2874,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/alexandria-bust-128.webp",
+    "width": 128,
+    "height": 128,
+    "transparent": 5065,
+    "visible": 11319,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/alexandria-full-160.webp",
+    "width": 160,
+    "height": 198,
+    "transparent": 15191,
+    "visible": 16489,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/alexandria-full-320.webp",
+    "width": 320,
+    "height": 396,
+    "transparent": 61196,
+    "visible": 65524,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/venice-bust-64.webp",
+    "width": 64,
+    "height": 64,
+    "transparent": 1443,
+    "visible": 2653,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/venice-bust-128.webp",
+    "width": 128,
+    "height": 128,
+    "transparent": 5931,
+    "visible": 10453,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/venice-full-160.webp",
+    "width": 160,
+    "height": 198,
+    "transparent": 16371,
+    "visible": 15309,
+    "valid": true
+  },
+  {
+    "asset": "mascots/portraits/avatar/venice-full-320.webp",
+    "width": 320,
+    "height": 395,
+    "transparent": 65704,
+    "visible": 60696,
+    "valid": true
+  }
+]

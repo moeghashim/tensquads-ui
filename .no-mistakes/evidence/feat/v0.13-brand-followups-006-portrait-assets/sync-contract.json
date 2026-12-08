@@ -1,0 +1,9 @@
+{
+  "command": "scripts/sync-design.mjs f9af04b0bbb5b2ec895f17589848cc17a48aaee9 (disposable working directory)",
+  "exit": 0,
+  "syncedFiles": 422,
+  "byteIdenticalToCommittedDesign": true,
+  "pngPortraitMastersSynced": 0,
+  "avatarCrops": 52,
+  "mascotsWithFourVariantsAndBoundedSquareCropData": 13
+}

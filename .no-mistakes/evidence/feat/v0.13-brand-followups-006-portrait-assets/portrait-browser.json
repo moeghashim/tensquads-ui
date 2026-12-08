@@ -1,0 +1,423 @@
+{
+  "surface": "Disposable localhost viewer serving original committed WebP assets",
+  "browser": "Playwright Chromium",
+  "images": [
+    {
+      "name": "Petra bust 64",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/petra-bust-64.webp",
+      "width": 64,
+      "height": 64,
+      "visiblePixels": 2650,
+      "transparentPixels": 1446
+    },
+    {
+      "name": "Petra bust 128",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/petra-bust-128.webp",
+      "width": 128,
+      "height": 128,
+      "visiblePixels": 10435,
+      "transparentPixels": 5949
+    },
+    {
+      "name": "Petra full 160",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/petra-full-160.webp",
+      "width": 160,
+      "height": 198,
+      "visiblePixels": 16802,
+      "transparentPixels": 14878
+    },
+    {
+      "name": "Petra full 320",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/petra-full-320.webp",
+      "width": 320,
+      "height": 396,
+      "visiblePixels": 66902,
+      "transparentPixels": 59818
+    },
+    {
+      "name": "Pisa bust 64",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/pisa-bust-64.webp",
+      "width": 64,
+      "height": 64,
+      "visiblePixels": 2430,
+      "transparentPixels": 1666
+    },
+    {
+      "name": "Pisa bust 128",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/pisa-bust-128.webp",
+      "width": 128,
+      "height": 128,
+      "visiblePixels": 9546,
+      "transparentPixels": 6838
+    },
+    {
+      "name": "Pisa full 160",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/pisa-full-160.webp",
+      "width": 160,
+      "height": 198,
+      "visiblePixels": 15024,
+      "transparentPixels": 16656
+    },
+    {
+      "name": "Pisa full 320",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/pisa-full-320.webp",
+      "width": 320,
+      "height": 396,
+      "visiblePixels": 59806,
+      "transparentPixels": 66914
+    },
+    {
+      "name": "Kyoto bust 64",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/kyoto-bust-64.webp",
+      "width": 64,
+      "height": 64,
+      "visiblePixels": 2816,
+      "transparentPixels": 1280
+    },
+    {
+      "name": "Kyoto bust 128",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/kyoto-bust-128.webp",
+      "width": 128,
+      "height": 128,
+      "visiblePixels": 11063,
+      "transparentPixels": 5321
+    },
+    {
+      "name": "Kyoto full 160",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/kyoto-full-160.webp",
+      "width": 160,
+      "height": 198,
+      "visiblePixels": 16210,
+      "transparentPixels": 15470
+    },
+    {
+      "name": "Kyoto full 320",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/kyoto-full-320.webp",
+      "width": 320,
+      "height": 396,
+      "visiblePixels": 64443,
+      "transparentPixels": 62277
+    },
+    {
+      "name": "Rio bust 64",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/rio-bust-64.webp",
+      "width": 64,
+      "height": 64,
+      "visiblePixels": 2738,
+      "transparentPixels": 1358
+    },
+    {
+      "name": "Rio bust 128",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/rio-bust-128.webp",
+      "width": 128,
+      "height": 128,
+      "visiblePixels": 10824,
+      "transparentPixels": 5560
+    },
+    {
+      "name": "Rio full 160",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/rio-full-160.webp",
+      "width": 160,
+      "height": 198,
+      "visiblePixels": 16186,
+      "transparentPixels": 15494
+    },
+    {
+      "name": "Rio full 320",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/rio-full-320.webp",
+      "width": 320,
+      "height": 396,
+      "visiblePixels": 64380,
+      "transparentPixels": 62340
+    },
+    {
+      "name": "Zurich bust 64",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/zurich-bust-64.webp",
+      "width": 64,
+      "height": 64,
+      "visiblePixels": 3005,
+      "transparentPixels": 1091
+    },
+    {
+      "name": "Zurich bust 128",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/zurich-bust-128.webp",
+      "width": 128,
+      "height": 128,
+      "visiblePixels": 11874,
+      "transparentPixels": 4510
+    },
+    {
+      "name": "Zurich full 160",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/zurich-full-160.webp",
+      "width": 160,
+      "height": 198,
+      "visiblePixels": 15535,
+      "transparentPixels": 16145
+    },
+    {
+      "name": "Zurich full 320",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/zurich-full-320.webp",
+      "width": 320,
+      "height": 395,
+      "visiblePixels": 61558,
+      "transparentPixels": 64842
+    },
+    {
+      "name": "Giza bust 64",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/giza-bust-64.webp",
+      "width": 64,
+      "height": 64,
+      "visiblePixels": 2308,
+      "transparentPixels": 1788
+    },
+    {
+      "name": "Giza bust 128",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/giza-bust-128.webp",
+      "width": 128,
+      "height": 128,
+      "visiblePixels": 9094,
+      "transparentPixels": 7290
+    },
+    {
+      "name": "Giza full 160",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/giza-full-160.webp",
+      "width": 160,
+      "height": 198,
+      "visiblePixels": 14002,
+      "transparentPixels": 17678
+    },
+    {
+      "name": "Giza full 320",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/giza-full-320.webp",
+      "width": 320,
+      "height": 396,
+      "visiblePixels": 55596,
+      "transparentPixels": 71124
+    },
+    {
+      "name": "Machu bust 64",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/machu-bust-64.webp",
+      "width": 64,
+      "height": 64,
+      "visiblePixels": 2558,
+      "transparentPixels": 1538
+    },
+    {
+      "name": "Machu bust 128",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/machu-bust-128.webp",
+      "width": 128,
+      "height": 128,
+      "visiblePixels": 10040,
+      "transparentPixels": 6344
+    },
+    {
+      "name": "Machu full 160",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/machu-full-160.webp",
+      "width": 160,
+      "height": 198,
+      "visiblePixels": 16106,
+      "transparentPixels": 15574
+    },
+    {
+      "name": "Machu full 320",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/machu-full-320.webp",
+      "width": 320,
+      "height": 396,
+      "visiblePixels": 63996,
+      "transparentPixels": 62724
+    },
+    {
+      "name": "Angkor bust 64",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/angkor-bust-64.webp",
+      "width": 64,
+      "height": 64,
+      "visiblePixels": 2182,
+      "transparentPixels": 1914
+    },
+    {
+      "name": "Angkor bust 128",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/angkor-bust-128.webp",
+      "width": 128,
+      "height": 128,
+      "visiblePixels": 8578,
+      "transparentPixels": 7806
+    },
+    {
+      "name": "Angkor full 160",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/angkor-full-160.webp",
+      "width": 160,
+      "height": 198,
+      "visiblePixels": 13890,
+      "transparentPixels": 17790
+    },
+    {
+      "name": "Angkor full 320",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/angkor-full-320.webp",
+      "width": 320,
+      "height": 395,
+      "visiblePixels": 55025,
+      "transparentPixels": 71375
+    },
+    {
+      "name": "Delphi bust 64",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/delphi-bust-64.webp",
+      "width": 64,
+      "height": 64,
+      "visiblePixels": 2550,
+      "transparentPixels": 1546
+    },
+    {
+      "name": "Delphi bust 128",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/delphi-bust-128.webp",
+      "width": 128,
+      "height": 128,
+      "visiblePixels": 9999,
+      "transparentPixels": 6385
+    },
+    {
+      "name": "Delphi full 160",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/delphi-full-160.webp",
+      "width": 160,
+      "height": 198,
+      "visiblePixels": 16581,
+      "transparentPixels": 15099
+    },
+    {
+      "name": "Delphi full 320",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/delphi-full-320.webp",
+      "width": 320,
+      "height": 396,
+      "visiblePixels": 65826,
+      "transparentPixels": 60894
+    },
+    {
+      "name": "Sydney bust 64",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/sydney-bust-64.webp",
+      "width": 64,
+      "height": 64,
+      "visiblePixels": 2552,
+      "transparentPixels": 1544
+    },
+    {
+      "name": "Sydney bust 128",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/sydney-bust-128.webp",
+      "width": 128,
+      "height": 128,
+      "visiblePixels": 10058,
+      "transparentPixels": 6326
+    },
+    {
+      "name": "Sydney full 160",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/sydney-full-160.webp",
+      "width": 160,
+      "height": 198,
+      "visiblePixels": 14646,
+      "transparentPixels": 17034
+    },
+    {
+      "name": "Sydney full 320",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/sydney-full-320.webp",
+      "width": 320,
+      "height": 396,
+      "visiblePixels": 58315,
+      "transparentPixels": 68405
+    },
+    {
+      "name": "Greenwich bust 64",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/greenwich-bust-64.webp",
+      "width": 64,
+      "height": 64,
+      "visiblePixels": 2342,
+      "transparentPixels": 1754
+    },
+    {
+      "name": "Greenwich bust 128",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/greenwich-bust-128.webp",
+      "width": 128,
+      "height": 128,
+      "visiblePixels": 9218,
+      "transparentPixels": 7166
+    },
+    {
+      "name": "Greenwich full 160",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/greenwich-full-160.webp",
+      "width": 160,
+      "height": 198,
+      "visiblePixels": 14524,
+      "transparentPixels": 17156
+    },
+    {
+      "name": "Greenwich full 320",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/greenwich-full-320.webp",
+      "width": 320,
+      "height": 396,
+      "visiblePixels": 57746,
+      "transparentPixels": 68974
+    },
+    {
+      "name": "Alexandria bust 64",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/alexandria-bust-64.webp",
+      "width": 64,
+      "height": 64,
+      "visiblePixels": 2874,
+      "transparentPixels": 1222
+    },
+    {
+      "name": "Alexandria bust 128",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/alexandria-bust-128.webp",
+      "width": 128,
+      "height": 128,
+      "visiblePixels": 11319,
+      "transparentPixels": 5065
+    },
+    {
+      "name": "Alexandria full 160",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/alexandria-full-160.webp",
+      "width": 160,
+      "height": 198,
+      "visiblePixels": 16489,
+      "transparentPixels": 15191
+    },
+    {
+      "name": "Alexandria full 320",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/alexandria-full-320.webp",
+      "width": 320,
+      "height": 396,
+      "visiblePixels": 65524,
+      "transparentPixels": 61196
+    },
+    {
+      "name": "Venice bust 64",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/venice-bust-64.webp",
+      "width": 64,
+      "height": 64,
+      "visiblePixels": 2653,
+      "transparentPixels": 1443
+    },
+    {
+      "name": "Venice bust 128",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/venice-bust-128.webp",
+      "width": 128,
+      "height": 128,
+      "visiblePixels": 10453,
+      "transparentPixels": 5931
+    },
+    {
+      "name": "Venice full 160",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/venice-full-160.webp",
+      "width": 160,
+      "height": 198,
+      "visiblePixels": 15309,
+      "transparentPixels": 16371
+    },
+    {
+      "name": "Venice full 320",
+      "url": "http://127.0.0.1:5196/design/mascots/portraits/avatar/venice-full-320.webp",
+      "width": 320,
+      "height": 395,
+      "visiblePixels": 60696,
+      "transparentPixels": 65704
+    }
+  ],
+  "errors": []
+}

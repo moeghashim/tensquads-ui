@@ -1,0 +1,338 @@
+{
+  "oracle": "Pinned upstream design-system commit f9af04b0bbb5b2ec895f17589848cc17a48aaee9 fetched by the real sync CLI; task 006 dimensions and exclusions.",
+  "sync": {
+    "exit": 0,
+    "files": 422,
+    "committedTreeMatchesFreshSync": true,
+    "pngMasters": 0,
+    "cropFiles": 52
+  },
+  "metadata": {
+    "roster": 13,
+    "allCropBoxesSquareAndInsideMaster": true
+  },
+  "assets": [
+    {
+      "path": "mascots/portraits/avatar/petra-bust-64.webp",
+      "kind": "bust",
+      "width": 64,
+      "bytes": 1784
+    },
+    {
+      "path": "mascots/portraits/avatar/petra-bust-128.webp",
+      "kind": "bust",
+      "width": 128,
+      "bytes": 4398
+    },
+    {
+      "path": "mascots/portraits/avatar/petra-full-160.webp",
+      "kind": "full",
+      "width": 160,
+      "bytes": 8016
+    },
+    {
+      "path": "mascots/portraits/avatar/petra-full-320.webp",
+      "kind": "full",
+      "width": 320,
+      "bytes": 20164
+    },
+    {
+      "path": "mascots/portraits/avatar/pisa-bust-64.webp",
+      "kind": "bust",
+      "width": 64,
+      "bytes": 2000
+    },
+    {
+      "path": "mascots/portraits/avatar/pisa-bust-128.webp",
+      "kind": "bust",
+      "width": 128,
+      "bytes": 4888
+    },
+    {
+      "path": "mascots/portraits/avatar/pisa-full-160.webp",
+      "kind": "full",
+      "width": 160,
+      "bytes": 7874
+    },
+    {
+      "path": "mascots/portraits/avatar/pisa-full-320.webp",
+      "kind": "full",
+      "width": 320,
+      "bytes": 19908
+    },
+    {
+      "path": "mascots/portraits/avatar/kyoto-bust-64.webp",
+      "kind": "bust",
+      "width": 64,
+      "bytes": 2198
+    },
+    {
+      "path": "mascots/portraits/avatar/kyoto-bust-128.webp",
+      "kind": "bust",
+      "width": 128,
+      "bytes": 5266
+    },
+    {
+      "path": "mascots/portraits/avatar/kyoto-full-160.webp",
+      "kind": "full",
+      "width": 160,
+      "bytes": 8238
+    },
+    {
+      "path": "mascots/portraits/avatar/kyoto-full-320.webp",
+      "kind": "full",
+      "width": 320,
+      "bytes": 20774
+    },
+    {
+      "path": "mascots/portraits/avatar/rio-bust-64.webp",
+      "kind": "bust",
+      "width": 64,
+      "bytes": 1916
+    },
+    {
+      "path": "mascots/portraits/avatar/rio-bust-128.webp",
+      "kind": "bust",
+      "width": 128,
+      "bytes": 4478
+    },
+    {
+      "path": "mascots/portraits/avatar/rio-full-160.webp",
+      "kind": "full",
+      "width": 160,
+      "bytes": 7574
+    },
+    {
+      "path": "mascots/portraits/avatar/rio-full-320.webp",
+      "kind": "full",
+      "width": 320,
+      "bytes": 18534
+    },
+    {
+      "path": "mascots/portraits/avatar/zurich-bust-64.webp",
+      "kind": "bust",
+      "width": 64,
+      "bytes": 2004
+    },
+    {
+      "path": "mascots/portraits/avatar/zurich-bust-128.webp",
+      "kind": "bust",
+      "width": 128,
+      "bytes": 5108
+    },
+    {
+      "path": "mascots/portraits/avatar/zurich-full-160.webp",
+      "kind": "full",
+      "width": 160,
+      "bytes": 7778
+    },
+    {
+      "path": "mascots/portraits/avatar/zurich-full-320.webp",
+      "kind": "full",
+      "width": 320,
+      "bytes": 18728
+    },
+    {
+      "path": "mascots/portraits/avatar/giza-bust-64.webp",
+      "kind": "bust",
+      "width": 64,
+      "bytes": 1644
+    },
+    {
+      "path": "mascots/portraits/avatar/giza-bust-128.webp",
+      "kind": "bust",
+      "width": 128,
+      "bytes": 4030
+    },
+    {
+      "path": "mascots/portraits/avatar/giza-full-160.webp",
+      "kind": "full",
+      "width": 160,
+      "bytes": 7110
+    },
+    {
+      "path": "mascots/portraits/avatar/giza-full-320.webp",
+      "kind": "full",
+      "width": 320,
+      "bytes": 17452
+    },
+    {
+      "path": "mascots/portraits/avatar/machu-bust-64.webp",
+      "kind": "bust",
+      "width": 64,
+      "bytes": 1742
+    },
+    {
+      "path": "mascots/portraits/avatar/machu-bust-128.webp",
+      "kind": "bust",
+      "width": 128,
+      "bytes": 4232
+    },
+    {
+      "path": "mascots/portraits/avatar/machu-full-160.webp",
+      "kind": "full",
+      "width": 160,
+      "bytes": 7532
+    },
+    {
+      "path": "mascots/portraits/avatar/machu-full-320.webp",
+      "kind": "full",
+      "width": 320,
+      "bytes": 18828
+    },
+    {
+      "path": "mascots/portraits/avatar/angkor-bust-64.webp",
+      "kind": "bust",
+      "width": 64,
+      "bytes": 1736
+    },
+    {
+      "path": "mascots/portraits/avatar/angkor-bust-128.webp",
+      "kind": "bust",
+      "width": 128,
+      "bytes": 4064
+    },
+    {
+      "path": "mascots/portraits/avatar/angkor-full-160.webp",
+      "kind": "full",
+      "width": 160,
+      "bytes": 6876
+    },
+    {
+      "path": "mascots/portraits/avatar/angkor-full-320.webp",
+      "kind": "full",
+      "width": 320,
+      "bytes": 17220
+    },
+    {
+      "path": "mascots/portraits/avatar/delphi-bust-64.webp",
+      "kind": "bust",
+      "width": 64,
+      "bytes": 2076
+    },
+    {
+      "path": "mascots/portraits/avatar/delphi-bust-128.webp",
+      "kind": "bust",
+      "width": 128,
+      "bytes": 5140
+    },
+    {
+      "path": "mascots/portraits/avatar/delphi-full-160.webp",
+      "kind": "full",
+      "width": 160,
+      "bytes": 7978
+    },
+    {
+      "path": "mascots/portraits/avatar/delphi-full-320.webp",
+      "kind": "full",
+      "width": 320,
+      "bytes": 19878
+    },
+    {
+      "path": "mascots/portraits/avatar/sydney-bust-64.webp",
+      "kind": "bust",
+      "width": 64,
+      "bytes": 2014
+    },
+    {
+      "path": "mascots/portraits/avatar/sydney-bust-128.webp",
+      "kind": "bust",
+      "width": 128,
+      "bytes": 5052
+    },
+    {
+      "path": "mascots/portraits/avatar/sydney-full-160.webp",
+      "kind": "full",
+      "width": 160,
+      "bytes": 7526
+    },
+    {
+      "path": "mascots/portraits/avatar/sydney-full-320.webp",
+      "kind": "full",
+      "width": 320,
+      "bytes": 19116
+    },
+    {
+      "path": "mascots/portraits/avatar/greenwich-bust-64.webp",
+      "kind": "bust",
+      "width": 64,
+      "bytes": 1780
+    },
+    {
+      "path": "mascots/portraits/avatar/greenwich-bust-128.webp",
+      "kind": "bust",
+      "width": 128,
+      "bytes": 4188
+    },
+    {
+      "path": "mascots/portraits/avatar/greenwich-full-160.webp",
+      "kind": "full",
+      "width": 160,
+      "bytes": 7042
+    },
+    {
+      "path": "mascots/portraits/avatar/greenwich-full-320.webp",
+      "kind": "full",
+      "width": 320,
+      "bytes": 17528
+    },
+    {
+      "path": "mascots/portraits/avatar/alexandria-bust-64.webp",
+      "kind": "bust",
+      "width": 64,
+      "bytes": 2004
+    },
+    {
+      "path": "mascots/portraits/avatar/alexandria-bust-128.webp",
+      "kind": "bust",
+      "width": 128,
+      "bytes": 4742
+    },
+    {
+      "path": "mascots/portraits/avatar/alexandria-full-160.webp",
+      "kind": "full",
+      "width": 160,
+      "bytes": 7720
+    },
+    {
+      "path": "mascots/portraits/avatar/alexandria-full-320.webp",
+      "kind": "full",
+      "width": 320,
+      "bytes": 19026
+    },
+    {
+      "path": "mascots/portraits/avatar/venice-bust-64.webp",
+      "kind": "bust",
+      "width": 64,
+      "bytes": 2074
+    },
+    {
+      "path": "mascots/portraits/avatar/venice-bust-128.webp",
+      "kind": "bust",
+      "width": 128,
+      "bytes": 4936
+    },
+    {
+      "path": "mascots/portraits/avatar/venice-full-160.webp",
+      "kind": "full",
+      "width": 160,
+      "bytes": 8100
+    },
+    {
+      "path": "mascots/portraits/avatar/venice-full-320.webp",
+      "kind": "full",
+      "width": 320,
+      "bytes": 20430
+    }
+  ],
+  "drift": {
+    "damaged": {
+      "exit": 1,
+      "output": "Hash mismatch: mascots/portraits/avatar/petra-bust-64.webp"
+    },
+    "restored": {
+      "exit": 0,
+      "output": "Design reference is clean (422 files)."
+    }
+  }
+}

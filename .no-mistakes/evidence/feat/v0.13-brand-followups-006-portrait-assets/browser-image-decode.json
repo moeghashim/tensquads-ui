@@ -1,0 +1,371 @@
+{
+  "surface": "isolated Chromium asset consumer over localhost HTTP; disposable gallery, not Squadmate integration",
+  "allDecoded": true,
+  "oracle": "D56: square bust crops at 64/128; full portraits 160/320 px wide, preserving portraitSize aspect ratio",
+  "results": [
+    {
+      "alt": "Petra bust 64",
+      "width": 64,
+      "height": 64,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/petra-bust-64.webp"
+    },
+    {
+      "alt": "Petra bust 128",
+      "width": 128,
+      "height": 128,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/petra-bust-128.webp"
+    },
+    {
+      "alt": "Petra full 160",
+      "width": 160,
+      "height": 198,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/petra-full-160.webp"
+    },
+    {
+      "alt": "Petra full 320",
+      "width": 320,
+      "height": 396,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/petra-full-320.webp"
+    },
+    {
+      "alt": "Pisa bust 64",
+      "width": 64,
+      "height": 64,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/pisa-bust-64.webp"
+    },
+    {
+      "alt": "Pisa bust 128",
+      "width": 128,
+      "height": 128,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/pisa-bust-128.webp"
+    },
+    {
+      "alt": "Pisa full 160",
+      "width": 160,
+      "height": 198,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/pisa-full-160.webp"
+    },
+    {
+      "alt": "Pisa full 320",
+      "width": 320,
+      "height": 396,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/pisa-full-320.webp"
+    },
+    {
+      "alt": "Kyoto bust 64",
+      "width": 64,
+      "height": 64,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/kyoto-bust-64.webp"
+    },
+    {
+      "alt": "Kyoto bust 128",
+      "width": 128,
+      "height": 128,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/kyoto-bust-128.webp"
+    },
+    {
+      "alt": "Kyoto full 160",
+      "width": 160,
+      "height": 198,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/kyoto-full-160.webp"
+    },
+    {
+      "alt": "Kyoto full 320",
+      "width": 320,
+      "height": 396,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/kyoto-full-320.webp"
+    },
+    {
+      "alt": "Rio bust 64",
+      "width": 64,
+      "height": 64,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/rio-bust-64.webp"
+    },
+    {
+      "alt": "Rio bust 128",
+      "width": 128,
+      "height": 128,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/rio-bust-128.webp"
+    },
+    {
+      "alt": "Rio full 160",
+      "width": 160,
+      "height": 198,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/rio-full-160.webp"
+    },
+    {
+      "alt": "Rio full 320",
+      "width": 320,
+      "height": 396,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/rio-full-320.webp"
+    },
+    {
+      "alt": "Zurich bust 64",
+      "width": 64,
+      "height": 64,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/zurich-bust-64.webp"
+    },
+    {
+      "alt": "Zurich bust 128",
+      "width": 128,
+      "height": 128,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/zurich-bust-128.webp"
+    },
+    {
+      "alt": "Zurich full 160",
+      "width": 160,
+      "height": 198,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/zurich-full-160.webp"
+    },
+    {
+      "alt": "Zurich full 320",
+      "width": 320,
+      "height": 395,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/zurich-full-320.webp"
+    },
+    {
+      "alt": "Giza bust 64",
+      "width": 64,
+      "height": 64,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/giza-bust-64.webp"
+    },
+    {
+      "alt": "Giza bust 128",
+      "width": 128,
+      "height": 128,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/giza-bust-128.webp"
+    },
+    {
+      "alt": "Giza full 160",
+      "width": 160,
+      "height": 198,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/giza-full-160.webp"
+    },
+    {
+      "alt": "Giza full 320",
+      "width": 320,
+      "height": 396,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/giza-full-320.webp"
+    },
+    {
+      "alt": "Machu bust 64",
+      "width": 64,
+      "height": 64,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/machu-bust-64.webp"
+    },
+    {
+      "alt": "Machu bust 128",
+      "width": 128,
+      "height": 128,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/machu-bust-128.webp"
+    },
+    {
+      "alt": "Machu full 160",
+      "width": 160,
+      "height": 198,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/machu-full-160.webp"
+    },
+    {
+      "alt": "Machu full 320",
+      "width": 320,
+      "height": 396,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/machu-full-320.webp"
+    },
+    {
+      "alt": "Angkor bust 64",
+      "width": 64,
+      "height": 64,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/angkor-bust-64.webp"
+    },
+    {
+      "alt": "Angkor bust 128",
+      "width": 128,
+      "height": 128,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/angkor-bust-128.webp"
+    },
+    {
+      "alt": "Angkor full 160",
+      "width": 160,
+      "height": 198,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/angkor-full-160.webp"
+    },
+    {
+      "alt": "Angkor full 320",
+      "width": 320,
+      "height": 395,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/angkor-full-320.webp"
+    },
+    {
+      "alt": "Delphi bust 64",
+      "width": 64,
+      "height": 64,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/delphi-bust-64.webp"
+    },
+    {
+      "alt": "Delphi bust 128",
+      "width": 128,
+      "height": 128,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/delphi-bust-128.webp"
+    },
+    {
+      "alt": "Delphi full 160",
+      "width": 160,
+      "height": 198,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/delphi-full-160.webp"
+    },
+    {
+      "alt": "Delphi full 320",
+      "width": 320,
+      "height": 396,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/delphi-full-320.webp"
+    },
+    {
+      "alt": "Sydney bust 64",
+      "width": 64,
+      "height": 64,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/sydney-bust-64.webp"
+    },
+    {
+      "alt": "Sydney bust 128",
+      "width": 128,
+      "height": 128,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/sydney-bust-128.webp"
+    },
+    {
+      "alt": "Sydney full 160",
+      "width": 160,
+      "height": 198,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/sydney-full-160.webp"
+    },
+    {
+      "alt": "Sydney full 320",
+      "width": 320,
+      "height": 396,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/sydney-full-320.webp"
+    },
+    {
+      "alt": "Greenwich bust 64",
+      "width": 64,
+      "height": 64,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/greenwich-bust-64.webp"
+    },
+    {
+      "alt": "Greenwich bust 128",
+      "width": 128,
+      "height": 128,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/greenwich-bust-128.webp"
+    },
+    {
+      "alt": "Greenwich full 160",
+      "width": 160,
+      "height": 198,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/greenwich-full-160.webp"
+    },
+    {
+      "alt": "Greenwich full 320",
+      "width": 320,
+      "height": 396,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/greenwich-full-320.webp"
+    },
+    {
+      "alt": "Alexandria bust 64",
+      "width": 64,
+      "height": 64,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/alexandria-bust-64.webp"
+    },
+    {
+      "alt": "Alexandria bust 128",
+      "width": 128,
+      "height": 128,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/alexandria-bust-128.webp"
+    },
+    {
+      "alt": "Alexandria full 160",
+      "width": 160,
+      "height": 198,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/alexandria-full-160.webp"
+    },
+    {
+      "alt": "Alexandria full 320",
+      "width": 320,
+      "height": 396,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/alexandria-full-320.webp"
+    },
+    {
+      "alt": "Venice bust 64",
+      "width": 64,
+      "height": 64,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/venice-bust-64.webp"
+    },
+    {
+      "alt": "Venice bust 128",
+      "width": 128,
+      "height": 128,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/venice-bust-128.webp"
+    },
+    {
+      "alt": "Venice full 160",
+      "width": 160,
+      "height": 198,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/venice-full-160.webp"
+    },
+    {
+      "alt": "Venice full 320",
+      "width": 320,
+      "height": 395,
+      "loaded": true,
+      "url": "design/mascots/portraits/avatar/venice-full-320.webp"
+    }
+  ]
+}

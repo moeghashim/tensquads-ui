@@ -1,0 +1,372 @@
+{
+  "browser": "Playwright Chromium",
+  "url": "http://127.0.0.1:5197/portrait-gallery.html",
+  "allDecoded": true,
+  "dimensionsVerified": true,
+  "images": [
+    {
+      "alt": "Petra bust 64",
+      "width": 64,
+      "height": 64,
+      "size": 64,
+      "kind": "bust"
+    },
+    {
+      "alt": "Petra bust 128",
+      "width": 128,
+      "height": 128,
+      "size": 128,
+      "kind": "bust"
+    },
+    {
+      "alt": "Petra full 160",
+      "width": 160,
+      "height": 198,
+      "size": 160,
+      "kind": "full"
+    },
+    {
+      "alt": "Petra full 320",
+      "width": 320,
+      "height": 396,
+      "size": 320,
+      "kind": "full"
+    },
+    {
+      "alt": "Pisa bust 64",
+      "width": 64,
+      "height": 64,
+      "size": 64,
+      "kind": "bust"
+    },
+    {
+      "alt": "Pisa bust 128",
+      "width": 128,
+      "height": 128,
+      "size": 128,
+      "kind": "bust"
+    },
+    {
+      "alt": "Pisa full 160",
+      "width": 160,
+      "height": 198,
+      "size": 160,
+      "kind": "full"
+    },
+    {
+      "alt": "Pisa full 320",
+      "width": 320,
+      "height": 396,
+      "size": 320,
+      "kind": "full"
+    },
+    {
+      "alt": "Kyoto bust 64",
+      "width": 64,
+      "height": 64,
+      "size": 64,
+      "kind": "bust"
+    },
+    {
+      "alt": "Kyoto bust 128",
+      "width": 128,
+      "height": 128,
+      "size": 128,
+      "kind": "bust"
+    },
+    {
+      "alt": "Kyoto full 160",
+      "width": 160,
+      "height": 198,
+      "size": 160,
+      "kind": "full"
+    },
+    {
+      "alt": "Kyoto full 320",
+      "width": 320,
+      "height": 396,
+      "size": 320,
+      "kind": "full"
+    },
+    {
+      "alt": "Rio bust 64",
+      "width": 64,
+      "height": 64,
+      "size": 64,
+      "kind": "bust"
+    },
+    {
+      "alt": "Rio bust 128",
+      "width": 128,
+      "height": 128,
+      "size": 128,
+      "kind": "bust"
+    },
+    {
+      "alt": "Rio full 160",
+      "width": 160,
+      "height": 198,
+      "size": 160,
+      "kind": "full"
+    },
+    {
+      "alt": "Rio full 320",
+      "width": 320,
+      "height": 396,
+      "size": 320,
+      "kind": "full"
+    },
+    {
+      "alt": "Zurich bust 64",
+      "width": 64,
+      "height": 64,
+      "size": 64,
+      "kind": "bust"
+    },
+    {
+      "alt": "Zurich bust 128",
+      "width": 128,
+      "height": 128,
+      "size": 128,
+      "kind": "bust"
+    },
+    {
+      "alt": "Zurich full 160",
+      "width": 160,
+      "height": 198,
+      "size": 160,
+      "kind": "full"
+    },
+    {
+      "alt": "Zurich full 320",
+      "width": 320,
+      "height": 395,
+      "size": 320,
+      "kind": "full"
+    },
+    {
+      "alt": "Giza bust 64",
+      "width": 64,
+      "height": 64,
+      "size": 64,
+      "kind": "bust"
+    },
+    {
+      "alt": "Giza bust 128",
+      "width": 128,
+      "height": 128,
+      "size": 128,
+      "kind": "bust"
+    },
+    {
+      "alt": "Giza full 160",
+      "width": 160,
+      "height": 198,
+      "size": 160,
+      "kind": "full"
+    },
+    {
+      "alt": "Giza full 320",
+      "width": 320,
+      "height": 396,
+      "size": 320,
+      "kind": "full"
+    },
+    {
+      "alt": "Machu bust 64",
+      "width": 64,
+      "height": 64,
+      "size": 64,
+      "kind": "bust"
+    },
+    {
+      "alt": "Machu bust 128",
+      "width": 128,
+      "height": 128,
+      "size": 128,
+      "kind": "bust"
+    },
+    {
+      "alt": "Machu full 160",
+      "width": 160,
+      "height": 198,
+      "size": 160,
+      "kind": "full"
+    },
+    {
+      "alt": "Machu full 320",
+      "width": 320,
+      "height": 396,
+      "size": 320,
+      "kind": "full"
+    },
+    {
+      "alt": "Angkor bust 64",
+      "width": 64,
+      "height": 64,
+      "size": 64,
+      "kind": "bust"
+    },
+    {
+      "alt": "Angkor bust 128",
+      "width": 128,
+      "height": 128,
+      "size": 128,
+      "kind": "bust"
+    },
+    {
+      "alt": "Angkor full 160",
+      "width": 160,
+      "height": 198,
+      "size": 160,
+      "kind": "full"
+    },
+    {
+      "alt": "Angkor full 320",
+      "width": 320,
+      "height": 395,
+      "size": 320,
+      "kind": "full"
+    },
+    {
+      "alt": "Delphi bust 64",
+      "width": 64,
+      "height": 64,
+      "size": 64,
+      "kind": "bust"
+    },
+    {
+      "alt": "Delphi bust 128",
+      "width": 128,
+      "height": 128,
+      "size": 128,
+      "kind": "bust"
+    },
+    {
+      "alt": "Delphi full 160",
+      "width": 160,
+      "height": 198,
+      "size": 160,
+      "kind": "full"
+    },
+    {
+      "alt": "Delphi full 320",
+      "width": 320,
+      "height": 396,
+      "size": 320,
+      "kind": "full"
+    },
+    {
+      "alt": "Sydney bust 64",
+      "width": 64,
+      "height": 64,
+      "size": 64,
+      "kind": "bust"
+    },
+    {
+      "alt": "Sydney bust 128",
+      "width": 128,
+      "height": 128,
+      "size": 128,
+      "kind": "bust"
+    },
+    {
+      "alt": "Sydney full 160",
+      "width": 160,
+      "height": 198,
+      "size": 160,
+      "kind": "full"
+    },
+    {
+      "alt": "Sydney full 320",
+      "width": 320,
+      "height": 396,
+      "size": 320,
+      "kind": "full"
+    },
+    {
+      "alt": "Greenwich bust 64",
+      "width": 64,
+      "height": 64,
+      "size": 64,
+      "kind": "bust"
+    },
+    {
+      "alt": "Greenwich bust 128",
+      "width": 128,
+      "height": 128,
+      "size": 128,
+      "kind": "bust"
+    },
+    {
+      "alt": "Greenwich full 160",
+      "width": 160,
+      "height": 198,
+      "size": 160,
+      "kind": "full"
+    },
+    {
+      "alt": "Greenwich full 320",
+      "width": 320,
+      "height": 396,
+      "size": 320,
+      "kind": "full"
+    },
+    {
+      "alt": "Alexandria bust 64",
+      "width": 64,
+      "height": 64,
+      "size": 64,
+      "kind": "bust"
+    },
+    {
+      "alt": "Alexandria bust 128",
+      "width": 128,
+      "height": 128,
+      "size": 128,
+      "kind": "bust"
+    },
+    {
+      "alt": "Alexandria full 160",
+      "width": 160,
+      "height": 198,
+      "size": 160,
+      "kind": "full"
+    },
+    {
+      "alt": "Alexandria full 320",
+      "width": 320,
+      "height": 396,
+      "size": 320,
+      "kind": "full"
+    },
+    {
+      "alt": "Venice bust 64",
+      "width": 64,
+      "height": 64,
+      "size": 64,
+      "kind": "bust"
+    },
+    {
+      "alt": "Venice bust 128",
+      "width": 128,
+      "height": 128,
+      "size": 128,
+      "kind": "bust"
+    },
+    {
+      "alt": "Venice full 160",
+      "width": 160,
+      "height": 198,
+      "size": 160,
+      "kind": "full"
+    },
+    {
+      "alt": "Venice full 320",
+      "width": 320,
+      "height": 395,
+      "size": 320,
+      "kind": "full"
+    }
+  ]
+}
