@@ -36,7 +36,7 @@ describe("MenuKiosk", () => {
 		const onCheckout = vi.fn();
 		render(<MenuKiosk menu="cafe" locale={locale} initialItems={[]} onCheckout={onCheckout} />);
 		const card = screen.getByRole("heading", { name: matcha.name }).closest("article")!;
-		expect(within(card).getByText(formatSar(25, locale))).toBeInTheDocument();
+		expect(within(card).getByText(formatSar(25, locale), { normalizer: (text) => text })).toBeInTheDocument();
 		fireEvent.click(within(card).getByRole("button", { name: `${menu.ui.add} ${matcha.name}` }));
 		fireEvent.click(screen.getByRole("button", { name: menu.ui.checkout }));
 		expect(onCheckout.mock.calls[0]?.[0].lines[0].unitPrice).toBe(25);
@@ -53,9 +53,7 @@ describe("MenuKiosk", () => {
 		] as const) {
 			const item = menu.items.find((entry) => entry.id === itemId)!;
 			const onCheckout = vi.fn();
-			const view = render(
-				<MenuKiosk menu="burgers" locale={locale} initialItems={[]} onCheckout={onCheckout} />,
-			);
+			const view = render(<MenuKiosk menu="burgers" locale={locale} initialItems={[]} onCheckout={onCheckout} />);
 			fireEvent.click(screen.getByRole("button", { name: `${menu.ui.customise} ${item.name}` }));
 			const dialog = await screen.findByRole("dialog", { name: item.name });
 			const label = `${locale === "en" ? "Triple" : "تريبل"} (+${formatSar(increase, locale)})`;
@@ -75,25 +73,28 @@ describe("MenuKiosk", () => {
 		["ar", "burgers", "classic_smash", "pickles", "بدون مخلل البيت"],
 		["en", "cantina", "mole_poblano", "extra_tortillas", "No Extra corn tortillas"],
 		["ar", "cantina", "mole_poblano", "extra_tortillas", "بدون تورتيلا ذرة إضافية"],
-	] as const)("retains %s %s removals in the order and confirmation", async (locale, kind, itemId, toggleId, removal) => {
-		const menu = getMenu(kind, locale);
-		const item = menu.items.find((entry) => entry.id === itemId)!;
-		const toggle = menu.toggles.find((entry) => entry.id === toggleId)!;
-		render(<MenuKiosk menu={kind} locale={locale} initialItems={[]} />);
-		fireEvent.click(screen.getByRole("button", { name: `${menu.ui.add} ${item.name}` }));
-		fireEvent.click(screen.getByRole("button", { name: `${menu.ui.customise} ${item.name}` }));
-		const dialog = await screen.findByRole("dialog", { name: item.name });
-		fireEvent.click(within(dialog).getByRole("switch", { name: toggle.label }));
-		fireEvent.click(within(dialog).getByRole("button", { name: new RegExp(menu.ui.addToOrder) }));
-		await act(async () => Promise.resolve());
-		const summary = screen.getByRole("complementary", { name: menu.ui.orderSummary });
-		const rows = within(summary).getAllByRole("listitem");
-		expect(rows).toHaveLength(2);
-		expect(rows[0]).not.toHaveTextContent(removal);
-		expect(rows[1]).toHaveTextContent(removal);
-		fireEvent.click(screen.getByRole("button", { name: menu.ui.checkout }));
-		expect(screen.getByText(new RegExp(removal))).toBeInTheDocument();
-	});
+	] as const)(
+		"retains %s %s removals in the order and confirmation",
+		async (locale, kind, itemId, toggleId, removal) => {
+			const menu = getMenu(kind, locale);
+			const item = menu.items.find((entry) => entry.id === itemId)!;
+			const toggle = menu.toggles.find((entry) => entry.id === toggleId)!;
+			render(<MenuKiosk menu={kind} locale={locale} initialItems={[]} />);
+			fireEvent.click(screen.getByRole("button", { name: `${menu.ui.add} ${item.name}` }));
+			fireEvent.click(screen.getByRole("button", { name: `${menu.ui.customise} ${item.name}` }));
+			const dialog = await screen.findByRole("dialog", { name: item.name });
+			fireEvent.click(within(dialog).getByRole("switch", { name: toggle.label }));
+			fireEvent.click(within(dialog).getByRole("button", { name: new RegExp(menu.ui.addToOrder) }));
+			await act(async () => Promise.resolve());
+			const summary = screen.getByRole("complementary", { name: menu.ui.orderSummary });
+			const rows = within(summary).getAllByRole("listitem");
+			expect(rows).toHaveLength(2);
+			expect(rows[0]).not.toHaveTextContent(removal);
+			expect(rows[1]).toHaveTextContent(removal);
+			fireEvent.click(screen.getByRole("button", { name: menu.ui.checkout }));
+			expect(screen.getByText(new RegExp(removal))).toBeInTheDocument();
+		},
+	);
 
 	it("renders Burgers menu with WebP srcSet, width/height, and SAR totals", () => {
 		render(<MenuKiosk menu="burgers" locale="en" />);

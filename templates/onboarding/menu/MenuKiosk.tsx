@@ -571,7 +571,10 @@ export function MenuKiosk({ menu, locale = "en", initialItems, onCheckout, onPub
 																customisingItem,
 																{
 																	...customisingItem.defaults,
-																	options: { ...customisingItem.defaults.options, [group.id]: choice.id },
+																	options: {
+																		...customisingItem.defaults.options,
+																		[group.id]: choice.id,
+																	},
 																},
 																choice.label,
 																locale,
