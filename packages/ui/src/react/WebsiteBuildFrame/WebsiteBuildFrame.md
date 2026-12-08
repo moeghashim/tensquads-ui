@@ -59,13 +59,19 @@ import { Button, WebsiteBuildFrame } from "@tensquads/ui/react";
 />;
 ```
 
+The host supplies each section's build state. `queued` shows a skeleton and hides the visible title, body, and children. `building` shows the title, supplied body and children, a building indicator, and a skeleton. `done` shows the supplied content without a skeleton. Changing `status` updates the overall badge and builder portrait state; update `sections` separately to advance the build.
+
+Switching the frame locale changes its built-in labels, `lang`, and `dir`. It does not translate section content. Use `onFrameLocaleChange` to supply translated tags, titles, step labels, body, children, and why notes, as in the [component page example](../../../../../apps/preview/src/components/website-build-frame-example.tsx).
+
 ## Accessibility and RTL
 
-Device and site-language switches use `SegmentedControl` with localized accessible names. Each section exposes a button trigger with `aria-expanded` and `aria-controls` for its "why" note; clicking the section surface or pressing `Enter` or `Space` toggles the note, and `Escape` closes it. Clicking nested interactive elements such as links or buttons inside `children` does not toggle the note. The framed site content applies `lang` and `dir` from the active frame locale, so an Arabic site mirrors right to left inside an English page.
+Device and site-language switches use `SegmentedControl` with localized accessible names. Each section exposes a button trigger with `aria-expanded` and `aria-controls` for its "why" note. Click the section surface, or press `Enter` or `Space` on its trigger or side-list button, to toggle the note. `Escape` from a section or side-list button closes the note and returns focus to the opening button. Clicking nested interactive elements such as links or buttons inside `children` does not toggle the note. The framed site content applies `lang` and `dir` from the active frame locale, so an Arabic site mirrors right to left inside an English page.
 
 ## OpenUI
 
 Use `WebsiteBuildFrame(address, sections, device, locale, status, agent, showSteps)`. Each section object takes `id`, `tag`, `title`, `why`, and `state`, plus optional `tagTone`, `stepLabel`, `body`, and `variant`.
+
+OpenUI requires at least one section and accepts `body` as text only; React `body` and `children` accept React nodes. OpenUI `device` and `locale` initialize the interactive switches. Supply section text in that locale; switching the language changes labels and direction without translating the stream's text.
 
 ## Motion
 
