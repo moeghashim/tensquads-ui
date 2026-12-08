@@ -1,0 +1,59 @@
+@layer tensquads {
+	/* D57: keep every text-entry control at 16 px on touch screens so iOS Safari does not zoom the page. */
+	@media (pointer: coarse) {
+		:is(
+			[data-slot="input"].ts-input:not(.ts-copy-field__input),
+			[data-slot="input"].ts-input.ts-rt-editor__input,
+			[data-slot="field-control"].ts-field__control,
+			[data-slot="textarea"].ts-textarea,
+			.ts-inspector [data-slot="textarea"].ts-inspector__textarea,
+			.ts-chat__textarea,
+			[data-slot="combobox-input"],
+			[data-slot="combobox-input"].ts-rt-editor__input,
+			[data-slot="autocomplete-input"],
+			[data-slot="select-input"],
+			[data-slot="number-input-control"].ts-number-input__control,
+			.ts-currency-input__control,
+			.ts-phone-input__control,
+			[data-slot="password-input-control"].ts-password-input__control,
+			[data-slot="otp-input"] input,
+			[data-slot="time-input"].ts-time-input,
+			[data-slot="token-input-editor"].ts-token-input__editor,
+			.ts-command-palette__search input,
+			.ts-date-range-picker__input input
+		) {
+			font-size: var(--ts-text-md-font-size);
+			line-height: var(--ts-text-md-line-height);
+		}
+
+		/* Single-line controls fixed at --ts-control-sm (28 px) grow so 24 px line-height text does not clip. */
+		:is(
+			[data-slot="input"].ts-input:not(.ts-copy-field__input, .ts-rt-editor__input),
+			[data-slot="field-control"].ts-field__control,
+			.ts-combobox-control,
+			[data-slot="combobox-input"]:not(.ts-rt-editor__input),
+			.ts-autocomplete-control,
+			[data-slot="autocomplete-input"],
+			[data-slot="select-input"],
+			[data-slot="number-input-group"].ts-number-input__group,
+			[data-slot="password-input"].ts-password-input,
+			[data-slot="time-input"].ts-time-input,
+			.ts-inspector [data-slot="field"].ts-inspector__row
+		) {
+			block-size: auto;
+			min-block-size: var(--ts-control-lg);
+		}
+
+		/* Keep wrapped combobox and autocomplete inputs filling their grown wrapper height. */
+		[data-slot="combobox"] .ts-combobox-control [data-slot="combobox-input"],
+		[data-slot="autocomplete"] .ts-autocomplete-control [data-slot="autocomplete-input"] {
+			block-size: 100%;
+			min-block-size: 0;
+		}
+
+		/* Center 24 px line-height text inside the 40 px chat composer row. */
+		.ts-chat__textarea {
+			padding-block: calc((var(--ts-control-xl) - var(--ts-text-md-line-height)) / 2);
+		}
+	}
+}

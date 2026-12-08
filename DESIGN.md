@@ -318,6 +318,8 @@ One family: `--ts-font-sans` (IBM Plex Sans, then IBM Plex Sans Arabic for Arabi
 
 Rules: app screens and templates use the Compact scale (PLAN.md D52) — three text sizes (24, 14 and 12), apart from StatTile values, which are the largest text after the title. The site home hero and long-form docs text keep their larger sizes. Text in the app is never smaller than `--ts-text-xs-font-size` (12 px). Numbers that line up (stats, tables, counts) use `font-variant-numeric: tabular-nums`. Keep prose under 75ch (built: `design-system.css` `.reference-prose`); the chat demo lead caps at 62ch (`chat-demo.css` `.chat-hero__lead`).
 
+Touch screens (PLAN.md D57): inside `@media (pointer: coarse)`, every text-entry control uses `--ts-text-md-font-size` (16 px) and `--ts-text-md-line-height` (24 px) so iOS Safari does not zoom the page when a field receives focus. Desktop sizes stay unchanged; standard inputs keep `--ts-input-text-*` (14 px). Single-line fields may grow taller on touch so text is never clipped. Keep user zoom enabled in the viewport meta: do not set `maximum-scale` or `user-scalable=no`.
+
 ### Spacing
 
 The grid is 4 px (`--ts-space-1`).

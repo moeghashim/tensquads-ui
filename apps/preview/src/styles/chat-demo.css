@@ -789,6 +789,13 @@
 	block-size: var(--ts-control-sm);
 	font-size: var(--ts-text-xs-font-size);
 }
+@media (pointer: coarse) {
+	.chat-demo__plan .ts-form .ts-input {
+		font-size: var(--ts-text-md-font-size);
+		block-size: auto;
+		min-block-size: var(--ts-control-sm);
+	}
+}
 .chat-demo__plan .ts-form .ts-switch,
 .chat-demo__plan .ts-form > [data-slot="field-set"] > [data-slot="segmented-control"] {
 	justify-self: end;
