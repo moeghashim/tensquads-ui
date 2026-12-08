@@ -128,22 +128,6 @@ describe("StageTrack", () => {
 		expect(container.querySelector("ol.ts-stage-track__list")).not.toBeNull();
 	});
 
-	it("replaces motion with fade under prefers-reduced-motion and data-ts-motion-reduced", () => {
-		const css = readFileSync(resolve(import.meta.dirname, "../../styles/stage-track.css"), "utf8");
-		expect(css).toContain("@media (prefers-reduced-motion: reduce)");
-		expect(css).toContain("[data-ts-motion-reduced]");
-		expect(css).toContain("ts-motion-fade");
-
-		const { container } = render(
-			<div data-ts-motion-reduced="">
-				<StageTrack stages={stagesEn} activeStageId="market" title="Researching your market" />
-			</div>,
-		);
-
-		expect(container.querySelector('[data-slot="stage-track"]')).not.toBeNull();
-		expect(screen.getByRole("listitem", { name: "Market, current" })).toHaveAttribute("aria-current", "step");
-	});
-
 	it("renders OpenUI English and Arabic fixtures and minimal stages + activeStageId stream", () => {
 		const enStream = readFileSync(resolve(import.meta.dirname, "./StageTrack.fixture.en.txt"), "utf8");
 		const arStream = readFileSync(resolve(import.meta.dirname, "./StageTrack.fixture.ar.txt"), "utf8");

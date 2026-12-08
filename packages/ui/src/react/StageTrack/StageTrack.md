@@ -38,4 +38,4 @@ Use `StageTrack(stages, activeStageId, title?, ownerTag?, activeState?)` where e
 
 ## Motion
 
-Segment fills transition inline size over `--ts-duration-enter` and `--ts-ease-move`, and the active owner enters with `--ts-duration-enter` and `--ts-ease-pop` while its `Squadmate` animates. Under `prefers-reduced-motion` or `data-ts-motion-reduced`, movement is replaced with a fade over `--ts-duration-basic` and `--ts-ease-basic`.
+Segment fills transition inline size over `--ts-duration-enter` and `--ts-ease-move`, and the active owner enters with `--ts-duration-enter` and `--ts-ease-pop` while its `Squadmate` animates. The owner wrapper and rail honour both `prefers-reduced-motion` and `[data-ts-motion-reduced]`: movement is replaced with a fade over `--ts-duration-basic` and `--ts-ease-basic`. The active owner's portrait follows Squadmate's own motion rules (D56).
