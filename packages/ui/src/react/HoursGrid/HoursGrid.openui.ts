@@ -11,7 +11,9 @@ const HoursSpanSchema = z.object({
 		.number()
 		.min(0)
 		.lt(24)
-		.describe("Closing hour on the 24-hour clock; crosses midnight when end <= start; equal endpoints cover 24 hours"),
+		.describe(
+			"Closing hour on the 24-hour clock; crosses midnight when end <= start; equal endpoints cover 24 hours",
+		),
 });
 
 const HoursRowSchema = z.object({
