@@ -28,6 +28,22 @@
       "portraitSize": {
         "width": 1128,
         "height": 1394
+      },
+      "avatar": {
+        "bust": {
+          "64": "mascots/portraits/avatar/petra-bust-64.webp",
+          "128": "mascots/portraits/avatar/petra-bust-128.webp"
+        },
+        "full": {
+          "160": "mascots/portraits/avatar/petra-full-160.webp",
+          "320": "mascots/portraits/avatar/petra-full-320.webp"
+        }
+      },
+      "avatarCrop": {
+        "x": 79,
+        "y": 0,
+        "width": 948,
+        "height": 948
       }
     }
   },
@@ -60,6 +76,22 @@
       "portraitSize": {
         "width": 1128,
         "height": 1394
+      },
+      "avatar": {
+        "bust": {
+          "64": "mascots/portraits/avatar/pisa-bust-64.webp",
+          "128": "mascots/portraits/avatar/pisa-bust-128.webp"
+        },
+        "full": {
+          "160": "mascots/portraits/avatar/pisa-full-160.webp",
+          "320": "mascots/portraits/avatar/pisa-full-320.webp"
+        }
+      },
+      "avatarCrop": {
+        "x": 113,
+        "y": 0,
+        "width": 959,
+        "height": 959
       }
     }
   },
@@ -92,6 +124,22 @@
       "portraitSize": {
         "width": 1128,
         "height": 1394
+      },
+      "avatar": {
+        "bust": {
+          "64": "mascots/portraits/avatar/kyoto-bust-64.webp",
+          "128": "mascots/portraits/avatar/kyoto-bust-128.webp"
+        },
+        "full": {
+          "160": "mascots/portraits/avatar/kyoto-full-160.webp",
+          "320": "mascots/portraits/avatar/kyoto-full-320.webp"
+        }
+      },
+      "avatarCrop": {
+        "x": 96,
+        "y": 7,
+        "width": 948,
+        "height": 948
       }
     }
   },
@@ -124,6 +172,22 @@
       "portraitSize": {
         "width": 1128,
         "height": 1394
+      },
+      "avatar": {
+        "bust": {
+          "64": "mascots/portraits/avatar/rio-bust-64.webp",
+          "128": "mascots/portraits/avatar/rio-bust-128.webp"
+        },
+        "full": {
+          "160": "mascots/portraits/avatar/rio-full-160.webp",
+          "320": "mascots/portraits/avatar/rio-full-320.webp"
+        }
+      },
+      "avatarCrop": {
+        "x": 79,
+        "y": 14,
+        "width": 948,
+        "height": 948
       }
     }
   },
@@ -156,6 +220,22 @@
       "portraitSize": {
         "width": 1129,
         "height": 1393
+      },
+      "avatar": {
+        "bust": {
+          "64": "mascots/portraits/avatar/zurich-bust-64.webp",
+          "128": "mascots/portraits/avatar/zurich-bust-128.webp"
+        },
+        "full": {
+          "160": "mascots/portraits/avatar/zurich-full-160.webp",
+          "320": "mascots/portraits/avatar/zurich-full-320.webp"
+        }
+      },
+      "avatarCrop": {
+        "x": 90,
+        "y": 77,
+        "width": 881,
+        "height": 881
       }
     }
   },
@@ -188,6 +268,22 @@
       "portraitSize": {
         "width": 1128,
         "height": 1394
+      },
+      "avatar": {
+        "bust": {
+          "64": "mascots/portraits/avatar/giza-bust-64.webp",
+          "128": "mascots/portraits/avatar/giza-bust-128.webp"
+        },
+        "full": {
+          "160": "mascots/portraits/avatar/giza-full-160.webp",
+          "320": "mascots/portraits/avatar/giza-full-320.webp"
+        }
+      },
+      "avatarCrop": {
+        "x": 67,
+        "y": 21,
+        "width": 948,
+        "height": 948
       }
     }
   },
@@ -220,6 +316,22 @@
       "portraitSize": {
         "width": 1128,
         "height": 1394
+      },
+      "avatar": {
+        "bust": {
+          "64": "mascots/portraits/avatar/machu-bust-64.webp",
+          "128": "mascots/portraits/avatar/machu-bust-128.webp"
+        },
+        "full": {
+          "160": "mascots/portraits/avatar/machu-full-160.webp",
+          "320": "mascots/portraits/avatar/machu-full-320.webp"
+        }
+      },
+      "avatarCrop": {
+        "x": 96,
+        "y": 0,
+        "width": 970,
+        "height": 970
       }
     }
   },
@@ -252,6 +364,22 @@
       "portraitSize": {
         "width": 1129,
         "height": 1393
+      },
+      "avatar": {
+        "bust": {
+          "64": "mascots/portraits/avatar/angkor-bust-64.webp",
+          "128": "mascots/portraits/avatar/angkor-bust-128.webp"
+        },
+        "full": {
+          "160": "mascots/portraits/avatar/angkor-full-160.webp",
+          "320": "mascots/portraits/avatar/angkor-full-320.webp"
+        }
+      },
+      "avatarCrop": {
+        "x": 56,
+        "y": 0,
+        "width": 971,
+        "height": 971
       }
     }
   },
@@ -284,6 +412,22 @@
       "portraitSize": {
         "width": 1128,
         "height": 1394
+      },
+      "avatar": {
+        "bust": {
+          "64": "mascots/portraits/avatar/delphi-bust-64.webp",
+          "128": "mascots/portraits/avatar/delphi-bust-128.webp"
+        },
+        "full": {
+          "160": "mascots/portraits/avatar/delphi-full-160.webp",
+          "320": "mascots/portraits/avatar/delphi-full-320.webp"
+        }
+      },
+      "avatarCrop": {
+        "x": 51,
+        "y": 0,
+        "width": 1015,
+        "height": 1015
       }
     }
   },
@@ -316,6 +460,22 @@
       "portraitSize": {
         "width": 1128,
         "height": 1394
+      },
+      "avatar": {
+        "bust": {
+          "64": "mascots/portraits/avatar/sydney-bust-64.webp",
+          "128": "mascots/portraits/avatar/sydney-bust-128.webp"
+        },
+        "full": {
+          "160": "mascots/portraits/avatar/sydney-full-160.webp",
+          "320": "mascots/portraits/avatar/sydney-full-320.webp"
+        }
+      },
+      "avatarCrop": {
+        "x": 79,
+        "y": 35,
+        "width": 948,
+        "height": 948
       }
     }
   },
@@ -348,6 +508,22 @@
       "portraitSize": {
         "width": 1128,
         "height": 1394
+      },
+      "avatar": {
+        "bust": {
+          "64": "mascots/portraits/avatar/greenwich-bust-64.webp",
+          "128": "mascots/portraits/avatar/greenwich-bust-128.webp"
+        },
+        "full": {
+          "160": "mascots/portraits/avatar/greenwich-full-160.webp",
+          "320": "mascots/portraits/avatar/greenwich-full-320.webp"
+        }
+      },
+      "avatarCrop": {
+        "x": 56,
+        "y": 0,
+        "width": 970,
+        "height": 970
       }
     }
   },
@@ -380,6 +556,22 @@
       "portraitSize": {
         "width": 1128,
         "height": 1394
+      },
+      "avatar": {
+        "bust": {
+          "64": "mascots/portraits/avatar/alexandria-bust-64.webp",
+          "128": "mascots/portraits/avatar/alexandria-bust-128.webp"
+        },
+        "full": {
+          "160": "mascots/portraits/avatar/alexandria-full-160.webp",
+          "320": "mascots/portraits/avatar/alexandria-full-320.webp"
+        }
+      },
+      "avatarCrop": {
+        "x": 62,
+        "y": 7,
+        "width": 936,
+        "height": 936
       }
     }
   },
@@ -412,6 +604,22 @@
       "portraitSize": {
         "width": 1129,
         "height": 1393
+      },
+      "avatar": {
+        "bust": {
+          "64": "mascots/portraits/avatar/venice-bust-64.webp",
+          "128": "mascots/portraits/avatar/venice-bust-128.webp"
+        },
+        "full": {
+          "160": "mascots/portraits/avatar/venice-full-160.webp",
+          "320": "mascots/portraits/avatar/venice-full-320.webp"
+        }
+      },
+      "avatarCrop": {
+        "x": 90,
+        "y": 84,
+        "width": 903,
+        "height": 903
       }
     }
   }
