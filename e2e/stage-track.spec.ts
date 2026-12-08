@@ -36,7 +36,10 @@ test("StageTrack fades only on mount and stage changes under reduced motion (D58
 						),
 					);
 					return [
-						{ stage: root.querySelector('[aria-current="step"]')?.getAttribute("aria-label") ?? null, properties },
+						{
+							stage: root.querySelector('[aria-current="step"]')?.getAttribute("aria-label") ?? null,
+							properties,
+						},
 					];
 				}),
 			);
