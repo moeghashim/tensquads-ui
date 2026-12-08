@@ -1,7 +1,7 @@
 {
   "version": 1,
   "decision": "PLAN.md D56",
-  "note": "Head crops (sizes < 64 px) are square in master pixels, centred on each mascot's face with eyes ~44% from top. Full frames (sizes >= 64 px) show the whole portrait contained in a square box.",
+  "note": "Head crops (sizes < 64 px) are square in master pixels, centred on each mascot's face with eyes ~44% from top. Bust crops (sizes < 64 px) are square in master pixels holding the whole top silhouette with a small margin above, face near centre, and bottom edge at the chest, shown inside a round --ts-surface-secondary tile. Full frames (sizes >= 64 px) show the whole portrait contained in a square box.",
   "crops": {
     "petra": {
       "id": "master",
@@ -28,6 +28,20 @@
           "y": 232,
           "width": 677,
           "height": 677
+        }
+      },
+      "bust": {
+        "normalized": {
+          "x": 0.07,
+          "y": 0,
+          "width": 0.8404,
+          "height": 0.6801
+        },
+        "pixels": {
+          "x": 79,
+          "y": 0,
+          "width": 948,
+          "height": 948
         }
       },
       "full": {
@@ -72,6 +86,20 @@
           "height": 654
         }
       },
+      "bust": {
+        "normalized": {
+          "x": 0.1002,
+          "y": 0,
+          "width": 0.8502,
+          "height": 0.6879
+        },
+        "pixels": {
+          "x": 113,
+          "y": 0,
+          "width": 959,
+          "height": 959
+        }
+      },
       "full": {
         "normalized": {
           "x": 0,
@@ -112,6 +140,20 @@
           "y": 184,
           "width": 722,
           "height": 722
+        }
+      },
+      "bust": {
+        "normalized": {
+          "x": 0.0851,
+          "y": 0.005,
+          "width": 0.8404,
+          "height": 0.6801
+        },
+        "pixels": {
+          "x": 96,
+          "y": 7,
+          "width": 948,
+          "height": 948
         }
       },
       "full": {
@@ -156,6 +198,20 @@
           "height": 677
         }
       },
+      "bust": {
+        "normalized": {
+          "x": 0.07,
+          "y": 0.01,
+          "width": 0.8404,
+          "height": 0.6801
+        },
+        "pixels": {
+          "x": 79,
+          "y": 14,
+          "width": 948,
+          "height": 948
+        }
+      },
       "full": {
         "normalized": {
           "x": 0,
@@ -196,6 +252,20 @@
           "y": 207,
           "width": 700,
           "height": 700
+        }
+      },
+      "bust": {
+        "normalized": {
+          "x": 0.0797,
+          "y": 0.0553,
+          "width": 0.7803,
+          "height": 0.6324
+        },
+        "pixels": {
+          "x": 90,
+          "y": 77,
+          "width": 881,
+          "height": 881
         }
       },
       "full": {
@@ -240,6 +310,20 @@
           "height": 677
         }
       },
+      "bust": {
+        "normalized": {
+          "x": 0.0594,
+          "y": 0.0151,
+          "width": 0.8404,
+          "height": 0.6801
+        },
+        "pixels": {
+          "x": 67,
+          "y": 21,
+          "width": 948,
+          "height": 948
+        }
+      },
       "full": {
         "normalized": {
           "x": 0,
@@ -280,6 +364,20 @@
           "y": 232,
           "width": 677,
           "height": 677
+        }
+      },
+      "bust": {
+        "normalized": {
+          "x": 0.0851,
+          "y": 0,
+          "width": 0.8599,
+          "height": 0.6958
+        },
+        "pixels": {
+          "x": 96,
+          "y": 0,
+          "width": 970,
+          "height": 970
         }
       },
       "full": {
@@ -324,6 +422,20 @@
           "height": 655
         }
       },
+      "bust": {
+        "normalized": {
+          "x": 0.0496,
+          "y": 0,
+          "width": 0.8601,
+          "height": 0.6971
+        },
+        "pixels": {
+          "x": 56,
+          "y": 0,
+          "width": 971,
+          "height": 971
+        }
+      },
       "full": {
         "normalized": {
           "x": 0,
@@ -364,6 +476,20 @@
           "y": 176,
           "width": 677,
           "height": 677
+        }
+      },
+      "bust": {
+        "normalized": {
+          "x": 0.0452,
+          "y": 0,
+          "width": 0.8998,
+          "height": 0.7281
+        },
+        "pixels": {
+          "x": 51,
+          "y": 0,
+          "width": 1015,
+          "height": 1015
         }
       },
       "full": {
@@ -408,6 +534,20 @@
           "height": 677
         }
       },
+      "bust": {
+        "normalized": {
+          "x": 0.07,
+          "y": 0.0251,
+          "width": 0.8404,
+          "height": 0.6801
+        },
+        "pixels": {
+          "x": 79,
+          "y": 35,
+          "width": 948,
+          "height": 948
+        }
+      },
       "full": {
         "normalized": {
           "x": 0,
@@ -448,6 +588,20 @@
           "y": 343,
           "width": 677,
           "height": 677
+        }
+      },
+      "bust": {
+        "normalized": {
+          "x": 0.0496,
+          "y": 0,
+          "width": 0.8599,
+          "height": 0.6958
+        },
+        "pixels": {
+          "x": 56,
+          "y": 0,
+          "width": 970,
+          "height": 970
         }
       },
       "full": {
@@ -492,6 +646,20 @@
           "height": 677
         }
       },
+      "bust": {
+        "normalized": {
+          "x": 0.055,
+          "y": 0.005,
+          "width": 0.8298,
+          "height": 0.6714
+        },
+        "pixels": {
+          "x": 62,
+          "y": 7,
+          "width": 936,
+          "height": 936
+        }
+      },
       "full": {
         "normalized": {
           "x": 0,
@@ -532,6 +700,20 @@
           "y": 204,
           "width": 677,
           "height": 677
+        }
+      },
+      "bust": {
+        "normalized": {
+          "x": 0.0797,
+          "y": 0.0603,
+          "width": 0.7998,
+          "height": 0.6482
+        },
+        "pixels": {
+          "x": 90,
+          "y": 84,
+          "width": 903,
+          "height": 903
         }
       },
       "full": {

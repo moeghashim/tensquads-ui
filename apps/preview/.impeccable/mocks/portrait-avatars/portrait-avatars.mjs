@@ -229,20 +229,50 @@ const HEAD_CROP_SPEC = {
 	venice: { cx: 0.485, eyeY: 0.36, w: 0.6 },
 };
 
+// Bust crop boxes picked by eye on the 13 v2 portraits.
+// Each bust crop is a square in master pixels that holds the whole top
+// silhouette (finial, headset, tower top, pyramid peak, scrolls, sails) with a
+// small margin above it, the face near centre, and the bottom edge at the chest.
+const BUST_CROP_SPEC = {
+	petra: { cx: 0.49, y: 0.0, w: 0.84 },
+	pisa: { cx: 0.525, y: 0.0, w: 0.85 },
+	kyoto: { cx: 0.505, y: 0.005, w: 0.84 },
+	rio: { cx: 0.49, y: 0.01, w: 0.84 },
+	zurich: { cx: 0.47, y: 0.055, w: 0.78 },
+	giza: { cx: 0.48, y: 0.015, w: 0.84 },
+	machu: { cx: 0.515, y: 0.0, w: 0.86 },
+	angkor: { cx: 0.48, y: 0.0, w: 0.86 },
+	delphi: { cx: 0.495, y: 0.0, w: 0.9 },
+	sydney: { cx: 0.49, y: 0.025, w: 0.84 },
+	greenwich: { cx: 0.48, y: 0.0, w: 0.86 },
+	alexandria: { cx: 0.47, y: 0.005, w: 0.83 },
+	venice: { cx: 0.48, y: 0.06, w: 0.8 },
+};
+
 const round4 = (n) => Math.round(n * 10000) / 10000;
 
 const CROPS = {};
 for (const m of MASCOTS) {
 	const slug = m.name.toLowerCase();
 	const { width: mw, height: mh } = m.files.portraitSize;
-	const spec = HEAD_CROP_SPEC[slug];
-	const boxPx = Math.round(spec.w * mw);
-	const wNorm = boxPx / mw;
-	const hNorm = boxPx / mh;
-	const xNorm = Math.max(0, Math.min(1 - wNorm, spec.cx - wNorm / 2));
-	const yNorm = Math.max(0, Math.min(1 - hNorm, spec.eyeY - 0.44 * hNorm));
-	const xPx = Math.round(xNorm * mw);
-	const yPx = Math.round(yNorm * mh);
+
+	const hSpec = HEAD_CROP_SPEC[slug];
+	const hBoxPx = Math.round(hSpec.w * mw);
+	const hwNorm = hBoxPx / mw;
+	const hhNorm = hBoxPx / mh;
+	const hxNorm = Math.max(0, Math.min(1 - hwNorm, hSpec.cx - hwNorm / 2));
+	const hyNorm = Math.max(0, Math.min(1 - hhNorm, hSpec.eyeY - 0.44 * hhNorm));
+	const hxPx = Math.round(hxNorm * mw);
+	const hyPx = Math.round(hyNorm * mh);
+
+	const bSpec = BUST_CROP_SPEC[slug];
+	const bBoxPx = Math.round(bSpec.w * mw);
+	const bwNorm = bBoxPx / mw;
+	const bhNorm = bBoxPx / mh;
+	const bxNorm = Math.max(0, Math.min(1 - bwNorm, bSpec.cx - bwNorm / 2));
+	const byNorm = Math.max(0, Math.min(1 - bhNorm, bSpec.y));
+	const bxPx = Math.round(bxNorm * mw);
+	const byPx = Math.round(byNorm * mh);
 
 	CROPS[slug] = {
 		id: m.id,
@@ -253,12 +283,21 @@ for (const m of MASCOTS) {
 		masterSize: { width: mw, height: mh },
 		head: {
 			normalized: {
-				x: round4(xPx / mw),
-				y: round4(yPx / mh),
-				width: round4(boxPx / mw),
-				height: round4(boxPx / mh),
+				x: round4(hxPx / mw),
+				y: round4(hyPx / mh),
+				width: round4(hBoxPx / mw),
+				height: round4(hBoxPx / mh),
 			},
-			pixels: { x: xPx, y: yPx, width: boxPx, height: boxPx },
+			pixels: { x: hxPx, y: hyPx, width: hBoxPx, height: hBoxPx },
+		},
+		bust: {
+			normalized: {
+				x: round4(bxPx / mw),
+				y: round4(byPx / mh),
+				width: round4(bBoxPx / mw),
+				height: round4(bBoxPx / mh),
+			},
+			pixels: { x: bxPx, y: byPx, width: bBoxPx, height: bBoxPx },
 		},
 		full: {
 			normalized: { x: 0, y: 0, width: 1, height: 1 },
@@ -273,7 +312,7 @@ writeFileSync(
 		{
 			version: 1,
 			decision: "PLAN.md D56",
-			note: "Head crops (sizes < 64 px) are square in master pixels, centred on each mascot's face with eyes ~44% from top. Full frames (sizes >= 64 px) show the whole portrait contained in a square box.",
+			note: "Head crops (sizes < 64 px) are square in master pixels, centred on each mascot's face with eyes ~44% from top. Bust crops (sizes < 64 px) are square in master pixels holding the whole top silhouette with a small margin above, face near centre, and bottom edge at the chest, shown inside a round --ts-surface-secondary tile. Full frames (sizes >= 64 px) show the whole portrait contained in a square box.",
 			crops: CROPS,
 		},
 		null,
@@ -517,11 +556,15 @@ body {
 	block-size: 100%;
 	transform-origin: 50% 86%;
 }
-.pa-av[data-crop="head"] .pa-av__motion {
+.pa-av[data-crop="head"] .pa-av__motion,
+.pa-av[data-crop="bust"] .pa-av__motion {
 	transform-origin: 50% 65%;
 }
 
-/* Clipping frame: Option A (transparent cut-out) vs Option B (--ts-surface-secondary tile) */
+/* Clipping frame: below 64 px crops are always clipped to a circle;
+   bust always sits inside the --ts-surface-secondary round tile so the
+   transparent area around the silhouette reads cleanly.
+   At 64 px and up, Option A is transparent cut-out and Option B is the round tile. */
 .pa-av__frame {
 	position: relative;
 	inline-size: 100%;
@@ -531,7 +574,8 @@ body {
 	align-items: center;
 	justify-content: center;
 }
-.pa-av[data-crop="head"] .pa-av__frame {
+.pa-av[data-crop="head"] .pa-av__frame,
+.pa-av[data-crop="bust"] .pa-av__frame {
 	border-radius: var(--ts-radius-full);
 }
 .pa-av[data-option="a"] .pa-av__frame {
@@ -542,14 +586,20 @@ body {
 	border-radius: var(--ts-radius-full);
 	box-shadow: inset 0 0 0 1px var(--ts-border-subtle);
 }
+.pa-av[data-crop="bust"] .pa-av__frame {
+	background: var(--ts-surface-secondary);
+	border-radius: var(--ts-radius-full);
+	box-shadow: inset 0 0 0 1px var(--ts-border-subtle);
+}
 
-/* Head crop image positioning: direction-invariant physical crop inside dir="ltr" span */
+/* Head & bust crop image positioning: direction-invariant physical crop inside dir="ltr" span */
 .pa-av__crop {
 	position: absolute;
 	inset: 0;
 	display: block;
 }
-.pa-av[data-crop="head"] .pa-av__img {
+.pa-av[data-crop="head"] .pa-av__img,
+.pa-av[data-crop="bust"] .pa-av__img {
 	position: absolute;
 	inset-block-start: 0;
 	inset-inline-start: 0;
@@ -1250,6 +1300,113 @@ body {
 }
 .pa-mock-chat__thinking .pa-av { --pa-cutout: var(--ts-surface-secondary); }
 
+.pa-controls-sep {
+	inline-size: 1px;
+	block-size: 1.25rem;
+	background: var(--ts-border-subtle);
+	margin-inline: var(--ts-space-1);
+}
+.pa-note {
+	display: flex;
+	align-items: center;
+	gap: var(--ts-space-2);
+	padding-inline: var(--ts-space-4);
+	padding-block: var(--ts-space-3);
+	border-radius: var(--ts-radius-xl);
+	background: var(--ts-surface-secondary);
+	border: 1px solid var(--ts-border-subtle);
+	color: var(--ts-text-emphasis);
+	font-size: var(--ts-text-sm-font-size);
+	margin-block-end: var(--ts-space-4);
+}
+.pa-table tr.pa-crop-head-row td {
+	border-block-end-style: dashed;
+}
+.pa-table tr.pa-crop-bust-row td {
+	border-block-end: 2px solid var(--ts-border);
+}
+.pa-table tr.pa-crop-bust-row:last-child td {
+	border-block-end: 0;
+}
+.pa-crop-tag {
+	display: inline-flex;
+	align-items: center;
+	padding-inline: var(--ts-space-2);
+	padding-block: 1px;
+	border-radius: var(--ts-radius-full);
+	font-size: 11px;
+	font-weight: 600;
+	background: var(--ts-surface-secondary);
+	color: var(--ts-text-secondary);
+}
+.pa-crop-tag--bust {
+	background: var(--ts-info-surface);
+	color: var(--ts-info-surface-text);
+}
+
+/* Look-alike strip: all 13 mascots in one row at 24 px and 32 px */
+.pa-look-alike {
+	background: var(--ts-surface);
+	border: 1px solid var(--ts-border-subtle);
+	border-radius: var(--ts-radius-2xl);
+	box-shadow: var(--ts-shadow-100);
+	padding: var(--ts-space-5);
+	overflow-x: auto;
+}
+.pa-look-alike__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--ts-space-2);
+	margin-block-end: var(--ts-space-4);
+}
+.pa-look-alike__head h3 {
+	margin: 0;
+	font-size: var(--ts-text-sm-font-size);
+	font-weight: 600;
+	color: var(--ts-text-emphasis);
+}
+.pa-look-alike__head p {
+	margin: 0;
+	font-size: var(--ts-text-xs-font-size);
+	color: var(--ts-text-secondary);
+}
+.pa-look-alike__grid {
+	display: grid;
+	grid-template-columns: 7.5rem repeat(13, minmax(3.25rem, 1fr));
+	align-items: center;
+	row-gap: var(--ts-space-3);
+	column-gap: var(--ts-space-2);
+}
+.pa-look-alike__col-head {
+	text-align: center;
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--ts-text-secondary);
+	white-space: nowrap;
+}
+.pa-look-alike__row-label {
+	display: flex;
+	align-items: center;
+	gap: var(--ts-space-1-5);
+	font-size: var(--ts-text-xs-font-size);
+	font-weight: 600;
+	color: var(--ts-text-emphasis);
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.pa-look-alike__cell {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.pa-look-alike__divider {
+	grid-column: 1 / -1;
+	block-size: 1px;
+	background: var(--ts-border-subtle);
+}
+
 .pa-ic { display: inline-block; flex: none; vertical-align: middle; }
 `;
 
@@ -1322,14 +1479,15 @@ function renderBadge(state, size, animated) {
 	return "";
 }
 
-function renderPortrait({ slug, size = 64, option = "a", state = "idle", animated = false }) {
+function renderPortrait({ slug, size = 64, option = "a", crop = "head", state = "idle", animated = false }) {
 	const cropInfo = CROPS[slug];
 	if (!cropInfo) throw new Error(`Unknown mascot slug: ${slug}`);
-	const isHead = size < 64;
+	const isSmallCrop = size < 64;
+	const effectiveCrop = isSmallCrop ? (crop === "bust" ? "bust" : "head") : "full";
 	const isSmall = size <= 24;
-	const src = isHead ? `${PORTRAIT_REL}/${slug}-640.webp` : `${PORTRAIT_REL}/${slug}-320.webp`;
-	const n = cropInfo.head.normalized;
-	const imgStyle = isHead
+	const src = isSmallCrop ? `${PORTRAIT_REL}/${slug}-640.webp` : `${PORTRAIT_REL}/${slug}-320.webp`;
+	const n = isSmallCrop ? cropInfo[effectiveCrop].normalized : null;
+	const imgStyle = n
 		? `style="--crop-x:${n.x};--crop-y:${n.y};--crop-w:${n.width};--crop-h:${n.height}"`
 		: "";
 	const attrs = [
@@ -1337,7 +1495,7 @@ function renderPortrait({ slug, size = 64, option = "a", state = "idle", animate
 		`style="--pa-size:${size}px"`,
 		`data-slug="${slug}"`,
 		`data-size="${size}"`,
-		`data-crop="${isHead ? "head" : "full"}"`,
+		`data-crop="${effectiveCrop}"`,
 		`data-option="${option}"`,
 		`data-state="${state}"`,
 		isSmall ? `data-small=""` : "",
@@ -1453,14 +1611,14 @@ const indexPage = pageShell({
 	body: `
 		<div class="pa-index-grid">
 			<a class="pa-card pa-index-card" href="crops.html">
-				<span class="pa-pill">${bi("13 mascots × 8 sizes", "١٣ شخصية × ٨ أحجام")}</span>
+				<span class="pa-pill">${bi("13 mascots · Head, Bust & Full", "١٣ شخصية · رأس وصدر وكامل")}</span>
 				<h2>${bi("1. Crops", "١. القصّ")}</h2>
-				<p>${bi("Head crops under 64 px and whole-mascot frames at 64 px and up, with exact boxes in portrait-crops.json.", "قصّ الرأس لأقل من ٦٤ بكسل وإطار الشخصية الكاملة من ٦٤ بكسل فأعلى، مع الإحداثيات في portrait-crops.json.")}</p>
+				<p>${bi("Head and bust crops under 64 px side by side, plus whole-mascot frames at 64 px and up, with exact boxes in portrait-crops.json.", "قصّ الرأس والصدر لأقل من ٦٤ بكسل جنباً إلى جنب، وإطار الشخصية الكاملة من ٦٤ بكسل فأعلى، مع الإحداثيات في portrait-crops.json.")}</p>
 			</a>
 			<a class="pa-card pa-index-card" href="small-sizes.html">
-				<span class="pa-pill pa-pill--info">${bi("Open choice: A or B", "خيار مفتوح: أ أو ب")}</span>
-				<h2>${bi("2. Small sizes (Option A vs B)", "٢. الأحجام الصغيرة (الخيار أ مقابل ب)")}</h2>
-				<p>${bi("Option A (cut-out portrait, no tile) side by side with Option B (round tile in --ts-surface-secondary) on surface and canvas.", "الخيار أ (صورة مقصوصة بلا خلفية) بجانب الخيار ب (دائرة بلون --ts-surface-secondary) على الأسطح الفاتحة والداكنة.")}</p>
+				<span class="pa-pill pa-pill--info">${bi("Two open choices: Head/Bust & A/B", "خياران مفتوحان: رأس/صدر وأ/ب")}</span>
+				<h2>${bi("2. Small sizes & Option A vs B", "٢. الأحجام الصغيرة والخيار أ مقابل ب")}</h2>
+				<p>${bi("Look-alike strip for all 13 mascots, Head vs Bust at 20–48 px, and Option A vs B at 64–160 px (where A and B differ).", "شريط مقارنة الشخصيات الـ ١٣، والرأس مقابل الصدر عند ٢٠–٤٨ بكسل، والخيار أ مقابل ب عند ٦٤–١٦٠ بكسل.")}</p>
 			</a>
 			<a class="pa-card pa-index-card" href="badges.html">
 				<span class="pa-pill">${bi("10 states · clamped scale", "١٠ حالات · مقياس محدود")}</span>
@@ -1485,26 +1643,54 @@ const indexPage = pageShell({
 // Page 1: Crops (crops.html)
 // ---------------------------------------------------------------------------
 
-const ALL_SIZES = [20, 24, 32, 40, 48, 64, 96, 160];
+const SMALL_SIZES = [20, 24, 32, 40, 48];
+const LARGE_SIZES = [64, 96, 160];
+const ALL_SIZES = [...SMALL_SIZES, ...LARGE_SIZES];
 
 const cropsRows = MASCOTS.map((m) => {
 	const slug = m.name.toLowerCase();
 	const c = CROPS[slug];
 	const h = c.head.pixels;
-	const n = c.head.normalized;
-	const sizeCells = ALL_SIZES.map(
-		(s) => `<td class="pa-size-cell">${renderPortrait({ slug, size: s, option: "b" })}</td>`,
+	const hn = c.head.normalized;
+	const b = c.bust.pixels;
+	const bn = c.bust.normalized;
+
+	const headCells = SMALL_SIZES.map(
+		(s) => `<td class="pa-size-cell">${renderPortrait({ slug, size: s, option: "b", crop: "head" })}</td>`,
 	).join("");
-	return `<tr>
-		<td>
+	const bustCells = SMALL_SIZES.map(
+		(s) => `<td class="pa-size-cell">${renderPortrait({ slug, size: s, option: "b", crop: "bust" })}</td>`,
+	).join("");
+	const fullCells = LARGE_SIZES.map(
+		(s) => `<td class="pa-size-cell" rowspan="2">${renderPortrait({ slug, size: s, option: "b" })}</td>`,
+	).join("");
+
+	return `<tr class="pa-crop-head-row">
+		<td rowspan="2">
 			<div class="pa-mate-meta">
 				<strong>${bi(m.name, AR_NAMES[slug])}</strong>
 				<span>${bi(m.role, AR_ROLES[m.role] ?? m.role)}</span>
-				<span class="pa-box-spec">${h.x}, ${h.y}, ${h.width}×${h.height}</span>
-				<span class="pa-box-spec">(${n.x}, ${n.y}, ${n.width}, ${n.height})</span>
 			</div>
 		</td>
-		${sizeCells}
+		<td>
+			<div class="pa-mate-meta">
+				<span><span class="pa-crop-tag">${bi("Head", "رأس")}</span></span>
+				<span class="pa-box-spec">${h.x}, ${h.y}, ${h.width}×${h.height}</span>
+				<span class="pa-box-spec">(${hn.x}, ${hn.y}, ${hn.width}, ${hn.height})</span>
+			</div>
+		</td>
+		${headCells}
+		${fullCells}
+	</tr>
+	<tr class="pa-crop-bust-row">
+		<td>
+			<div class="pa-mate-meta">
+				<span><span class="pa-crop-tag pa-crop-tag--bust">${bi("Bust", "صدر")}</span></span>
+				<span class="pa-box-spec">${b.x}, ${b.y}, ${b.width}×${b.height}</span>
+				<span class="pa-box-spec">(${bn.x}, ${bn.y}, ${bn.width}, ${bn.height})</span>
+			</div>
+		</td>
+		${bustCells}
 	</tr>`;
 }).join("");
 
@@ -1512,19 +1698,21 @@ const cropsPage = pageShell({
 	file: "crops.html",
 	eyebrowEn: "1 of 5 · Crops",
 	eyebrowAr: "١ من ٥ · القصّ",
-	titleEn: "Head crops and whole-mascot frames",
-	titleAr: "قصّ الرأس وإطارات الشخصية الكاملة",
+	titleEn: "Head crops, bust crops, and whole-mascot frames",
+	titleAr: "قصّ الرأس وقصّ الصدر وإطارات الشخصية الكاملة",
 	leadEn:
-		"Below 64 px each mascot uses an individual square head crop from the 640 px WebP (sharp at 2×) so the face fills the circle with eyes slightly above centre. At 64 px and up the full portrait renders from the 320 px WebP. Exact normalized and master-pixel boxes are written to portrait-crops.json.",
+		"Below 64 px every crop is clipped to a circle. Each mascot has both a tight Head crop (face fills the circle) and a Bust crop (whole top silhouette with a small margin above, face near centre, chest at bottom, inside a round --ts-surface-secondary tile). At 64 px and up the full portrait renders from the 320 px WebP. Exact normalized and master-pixel boxes for head, bust, and full are written to portrait-crops.json.",
 	leadAr:
-		"أقل من ٦٤ بكسل تستخدم كل شخصية قصّاً مربعاً مخصصاً للرأس من ملف 640 WebP (واضح على شاشات 2×) بحيث يملأ الوجه الدائرة وتجلس العينان أعلى المنتصف قليلاً. عند ٦٤ بكسل فأعلى تظهر الشخصية كاملة من ملف 320 WebP. الإحداثيات محفوظة في portrait-crops.json.",
+		"أقل من ٦٤ بكسل يُقص كل إطار داخل دائرة. لكل شخصية قصّ رأس ضيّق (يملأ الوجه الدائرة) وقصّ صدر (يحفظ كامل الشكل العلوي بهامش صغير فوقه، والوجه قرب المنتصف، والحافة السفلية عند الصدر، داخل دائرة بلون --ts-surface-secondary). عند ٦٤ بكسل فأعلى تظهر الشخصية كاملة من ملف 320 WebP. الإحداثيات محفوظة في portrait-crops.json.",
 	body: `
 		<div class="pa-table-wrap">
 			<table class="pa-table">
 				<thead>
 					<tr>
-						<th>${bi("Squadmate & head box (master px / norm)", "العضو وإطار الرأس (بكسل الأصل / نسبي)")}</th>
-						${ALL_SIZES.map((s) => `<th class="pa-size-cell">${s} px<br><span style="font-weight:400">${s < 64 ? bi("head", "رأس") : bi("full", "كامل")}</span></th>`).join("")}
+						<th>${bi("Squadmate", "العضو")}</th>
+						<th>${bi("Crop & box (master px / norm)", "القصّ والإطار (بكسل الأصل / نسبي)")}</th>
+						${SMALL_SIZES.map((s) => `<th class="pa-size-cell">${s} px<br><span style="font-weight:400">${bi("head / bust", "رأس / صدر")}</span></th>`).join("")}
+						${LARGE_SIZES.map((s) => `<th class="pa-size-cell">${s} px<br><span style="font-weight:400">${bi("full", "كامل")}</span></th>`).join("")}
 					</tr>
 				</thead>
 				<tbody>${cropsRows}</tbody>
@@ -1534,12 +1722,71 @@ const cropsPage = pageShell({
 });
 
 // ---------------------------------------------------------------------------
-// Page 2: Small sizes — Option A vs Option B (small-sizes.html)
+// Page 2: Small sizes — Look-alike strip, Head vs Bust (20–48 px), A vs B (64–160 px)
 // ---------------------------------------------------------------------------
 
 const SAMPLE_SLUGS = ["petra", "pisa", "kyoto", "zurich", "giza", "delphi", "alexandria", "venice"];
 
-function optionPanel(option, surfaceMod) {
+function lookAlikeStrip() {
+	const headers = MASCOTS.map((m) => {
+		const slug = m.name.toLowerCase();
+		return `<div class="pa-look-alike__col-head">${bi(m.name, AR_NAMES[slug])}</div>`;
+	}).join("");
+
+	const makeRow = (size, crop) => {
+		const tag =
+			crop === "bust"
+				? `<span class="pa-crop-tag pa-crop-tag--bust">${bi("Bust", "صدر")}</span>`
+				: `<span class="pa-crop-tag">${bi("Head", "رأس")}</span>`;
+		const cells = MASCOTS.map((m) => {
+			const slug = m.name.toLowerCase();
+			return `<div class="pa-look-alike__cell">${renderPortrait({ slug, size, option: "b", crop })}</div>`;
+		}).join("");
+		return `<div class="pa-look-alike__row-label"><span>${size} px</span>${tag}</div>${cells}`;
+	};
+
+	return `<section class="pa-look-alike" id="pa-look-alike">
+		<div class="pa-look-alike__head">
+			<h3>${bi("All 13 mascots side by side — Head vs Bust at 24 px and 32 px", "الشخصيات الـ ١٣ في صف واحد — الرأس مقابل الصدر عند ٢٤ و٣٢ بكسل")}</h3>
+			<p>${bi("Watch Petra vs Kyoto (coral) and Giza vs Angkor (orange): Bust keeps the finial, headset, pyramid peak and temple spire legible.", "لاحظ بترا مقابل كيوتو (المرجاني) والجيزة مقابل أنغكور (البرتقالي): يحفظ قصّ الصدر القمة والسماعة والهرم والبرج واضحة.")}</p>
+		</div>
+		<div class="pa-look-alike__grid">
+			<div></div>
+			${headers}
+			${makeRow(24, "head")}
+			${makeRow(24, "bust")}
+			<div class="pa-look-alike__divider"></div>
+			${makeRow(32, "head")}
+			${makeRow(32, "bust")}
+		</div>
+	</section>`;
+}
+
+function smallCropPanel(crop, surfaceMod) {
+	const isBust = crop === "bust";
+	const title = isBust
+		? bi("Bust — Whole top silhouette in round tile (--ts-surface-secondary)", "الصدر — الشكل العلوي كاملاً داخل دائرة (--ts-surface-secondary)")
+		: bi("Head — Tight face crop clipped to circle", "الرأس — قصّ ضيّق للوجه داخل دائرة");
+	const surfaceTag =
+		surfaceMod === "canvas"
+			? bi("On --ts-canvas (Sidebar / ground)", "على --ts-canvas (الشريط الجانبي / الخلفية)")
+			: bi("On --ts-surface (Card)", "على --ts-surface (بطاقة)");
+
+	const sizeRows = SMALL_SIZES.map((s) => {
+		const mates = SAMPLE_SLUGS.map((slug) => renderPortrait({ slug, size: s, option: "b", crop })).join("");
+		return `<div class="pa-roster-row"><span class="pa-roster-row__label">${s} px</span>${mates}</div>`;
+	}).join("");
+
+	return `<section class="pa-surface-box${surfaceMod === "canvas" ? " pa-surface-box--canvas" : ""}">
+		<div class="pa-surface-box__head">
+			<h3>${title}</h3>
+			<span class="pa-pill">${surfaceTag}</span>
+		</div>
+		${sizeRows}
+	</section>`;
+}
+
+function largeOptionPanel(option, surfaceMod) {
 	const isA = option === "a";
 	const title = isA
 		? bi("Option A — Cut-out, no tile", "الخيار أ — صورة مقصوصة بلا خلفية")
@@ -1549,8 +1796,8 @@ function optionPanel(option, surfaceMod) {
 			? bi("On --ts-canvas (Sidebar / ground)", "على --ts-canvas (الشريط الجانبي / الخلفية)")
 			: bi("On --ts-surface (Card)", "على --ts-surface (بطاقة)");
 
-	const sizeRows = ALL_SIZES.map((s) => {
-		const count = s >= 160 ? 3 : s >= 96 ? 4 : s >= 64 ? 6 : SAMPLE_SLUGS.length;
+	const sizeRows = LARGE_SIZES.map((s) => {
+		const count = s >= 160 ? 3 : s >= 96 ? 4 : 6;
 		const mates = SAMPLE_SLUGS.slice(0, count)
 			.map((slug) => renderPortrait({ slug, size: s, option }))
 			.join("");
@@ -1568,24 +1815,43 @@ function optionPanel(option, surfaceMod) {
 
 const smallSizesPage = pageShell({
 	file: "small-sizes.html",
-	eyebrowEn: "2 of 5 · Open choice (A or B)",
-	eyebrowAr: "٢ من ٥ · خيار مفتوح (أ أو ب)",
-	titleEn: "Small sizes: Option A vs Option B",
-	titleAr: "الأحجام الصغيرة: الخيار أ مقابل الخيار ب",
+	eyebrowEn: "2 of 5 · Open choices (Head/Bust & A/B)",
+	eyebrowAr: "٢ من ٥ · خياران مفتوحان (رأس/صدر وأ/ب)",
+	titleEn: "Small sizes (Head vs Bust) and large tiles (Option A vs B)",
+	titleAr: "الأحجام الصغيرة (الرأس مقابل الصدر) والكبيرة (الخيار أ مقابل ب)",
 	leadEn:
-		"Compare Option A (cut-out portrait with no tile behind it) against Option B (portrait clipped to a round tile in --ts-surface-secondary) across every size, on both Card (--ts-surface) and ground (--ts-canvas). Switch light and dark in the header to inspect contrast.",
+		"Below 64 px, every crop is clipped to a circle, so Options A and B look identical there. The real small-size choice is Head vs Bust (with Bust shown inside the round --ts-surface-secondary tile so the silhouette reads cleanly). Options A and B differ only at 64 px and up. Switch light and dark in the header to inspect contrast.",
 	leadAr:
-		"قارن بين الخيار أ (صورة مقصوصة بلا دائرة خلفية) والخيار ب (صورة داخل دائرة بلون --ts-surface-secondary) عبر جميع الأحجام، على البطاقة (--ts-surface) والخلفية (--ts-canvas). بدّل بين الفاتح والداكن في الأعلى لفحص التباين.",
+		"أقل من ٦٤ بكسل يُقص كل إطار داخل دائرة، لذا يتطابق الخياران أ وب هناك. الخيار الفعلي للأحجام الصغيرة هو الرأس مقابل الصدر (يظهر الصدر داخل دائرة بلون --ts-surface-secondary لإبراز الشكل العلوي). يختلف الخياران أ وب فقط عند ٦٤ بكسل فأعلى. بدّل الفاتح والداكن في الأعلى لفحص التباين.",
 	body: `
-		<h2 class="pa-h2">${bi("On Card surface (--ts-surface)", "على سطح البطاقة (--ts-surface)")}</h2>
+		<h2 class="pa-h2">${bi("Look-alike strip (all 13 mascots at 24 px and 32 px)", "شريط مقارنة الشخصيات المتشابهة (الـ ١٣ شخصية عند ٢٤ و٣٢ بكسل)")}</h2>
+		${lookAlikeStrip()}
+
+		<h2 class="pa-h2">${bi("Choice 1 · Small sizes (20–48 px): Head vs Bust on Card (--ts-surface)", "الخيار ١ · الأحجام الصغيرة (٢٠–٤٨ بكسل): الرأس مقابل الصدر على البطاقة (--ts-surface)")}</h2>
 		<div class="pa-compare-grid">
-			${optionPanel("a", "surface")}
-			${optionPanel("b", "surface")}
+			${smallCropPanel("head", "surface")}
+			${smallCropPanel("bust", "surface")}
 		</div>
-		<h2 class="pa-h2">${bi("On page ground and Sidebar (--ts-canvas)", "على الخلفية والشريط الجانبي (--ts-canvas)")}</h2>
+
+		<h2 class="pa-h2">${bi("Small sizes (20–48 px): Head vs Bust on ground and Sidebar (--ts-canvas)", "الأحجام الصغيرة (٢٠–٤٨ بكسل): الرأس مقابل الصدر على الخلفية والشريط الجانبي (--ts-canvas)")}</h2>
 		<div class="pa-compare-grid">
-			${optionPanel("a", "canvas")}
-			${optionPanel("b", "canvas")}
+			${smallCropPanel("head", "canvas")}
+			${smallCropPanel("bust", "canvas")}
+		</div>
+
+		<h2 class="pa-h2">${bi("Choice 2 · Large sizes (64, 96, 160 px): Option A vs Option B", "الخيار ٢ · الأحجام الكبيرة (٦٤ و٩٦ و١٦٠ بكسل): الخيار أ مقابل الخيار ب")}</h2>
+		<div class="pa-note">
+			<span class="pa-pill pa-pill--info">${bi("64 px and up only", "٦٤ بكسل فأعلى فقط")}</span>
+			<span>${bi("Options A and B differ only at 64 px and up. Below 64 px a crop is always clipped to a circle.", "يختلف الخياران أ وب فقط عند ٦٤ بكسل فأعلى. أقل من ٦٤ بكسل يُقص الإطار دائماً داخل دائرة.")}</span>
+		</div>
+		<div class="pa-compare-grid">
+			${largeOptionPanel("a", "surface")}
+			${largeOptionPanel("b", "surface")}
+		</div>
+		<div style="block-size:var(--ts-space-4)"></div>
+		<div class="pa-compare-grid">
+			${largeOptionPanel("a", "canvas")}
+			${largeOptionPanel("b", "canvas")}
 		</div>
 	`,
 });
@@ -1789,7 +2055,7 @@ function renderContextColumn(opt) {
 	const sidebarHtml = `<div class="pa-mock-sidebar">
 		<div class="pa-mock-sidebar__section">${bi("Squad", "الفريق")}</div>
 		<div class="pa-mock-agent-row pa-mock-agent-row--active">
-			${renderPortrait({ slug: "petra", size: 40, option: opt, state: "idle" })}
+			${renderPortrait({ slug: "petra", size: 40, option: opt, crop: "bust", state: "idle" })}
 			<div class="pa-mock-agent-row__info">
 				<span class="pa-mock-agent-row__name">${bi("Petra", "بترا")}</span>
 				<span class="pa-mock-agent-row__role">${bi("Lead", "القائدة")}</span>
@@ -1804,7 +2070,7 @@ function renderContextColumn(opt) {
 		]
 			.map(
 				(r) => `<div class="pa-mock-agent-row">
-			${renderPortrait({ slug: r.slug, size: 28, option: opt, state: "idle" })}
+			${renderPortrait({ slug: r.slug, size: 28, option: opt, crop: "bust", state: "idle" })}
 			<div class="pa-mock-agent-row__info">
 				<span class="pa-mock-agent-row__name">${bi(r.en, r.ar)}</span>
 				<span class="pa-mock-agent-row__role">${bi(r.roleEn, r.roleAr)}</span>
@@ -1824,7 +2090,7 @@ function renderContextColumn(opt) {
 			</div>
 			<div class="pa-mock-stack">
 				${["petra", "pisa", "kyoto", "rio"]
-					.map((slug) => `<span class="pa-mock-stack__item">${renderPortrait({ slug, size: 32, option: opt, state: "idle" })}</span>`)
+					.map((slug) => `<span class="pa-mock-stack__item">${renderPortrait({ slug, size: 32, option: opt, crop: "bust", state: "idle" })}</span>`)
 					.join("")}
 				<span class="pa-mock-stack__more">${bi("+3", "+٣")}</span>
 			</div>
@@ -1844,7 +2110,7 @@ function renderContextColumn(opt) {
 					<th>
 						<div class="pa-mock-rt__agent-th">
 							<span class="pa-mock-rt__agent-id">
-								${renderPortrait({ slug: "alexandria", size: 24, option: opt, state: "running", animated: true })}
+								${renderPortrait({ slug: "alexandria", size: 24, option: opt, crop: "bust", state: "running", animated: true })}
 								<span>${bi("Alexandria · SEO", "الإسكندرية · الوصف")}</span>
 							</span>
 							<span class="pa-pill pa-pill--info">${bi("Running", "قيد العمل")}</span>
@@ -1877,7 +2143,7 @@ function renderContextColumn(opt) {
 		</div>
 		<div class="pa-mock-wf__row">
 			<div class="pa-mock-wf__lane">
-				${renderPortrait({ slug: "machu", size: 28, option: opt, state: "done" })}
+				${renderPortrait({ slug: "machu", size: 28, option: opt, crop: "bust", state: "done" })}
 				<div>
 					<div class="pa-mock-approval__title">${bi("Machu", "ماتشو")}</div>
 					<div class="pa-mock-approval__meta">${bi("Price audit", "مراجعة الأسعار")}</div>
@@ -1887,7 +2153,7 @@ function renderContextColumn(opt) {
 		</div>
 		<div class="pa-mock-wf__row">
 			<div class="pa-mock-wf__lane">
-				${renderPortrait({ slug: "petra", size: 28, option: opt, state: "running", animated: true })}
+				${renderPortrait({ slug: "petra", size: 28, option: opt, crop: "bust", state: "running", animated: true })}
 				<div>
 					<div class="pa-mock-approval__title">${bi("Petra", "بترا")}</div>
 					<div class="pa-mock-approval__meta">${bi("Drafting copy", "كتابة النصوص")}</div>
@@ -1897,7 +2163,7 @@ function renderContextColumn(opt) {
 		</div>
 		<div class="pa-mock-wf__row">
 			<div class="pa-mock-wf__lane">
-				${renderPortrait({ slug: "angkor", size: 28, option: opt, state: "waiting" })}
+				${renderPortrait({ slug: "angkor", size: 28, option: opt, crop: "bust", state: "waiting" })}
 				<div>
 					<div class="pa-mock-approval__title">${bi("Angkor", "أنغكور")}</div>
 					<div class="pa-mock-approval__meta">${bi("Publish page", "نشر الصفحة")}</div>
@@ -1911,7 +2177,7 @@ function renderContextColumn(opt) {
 	const approvalHtml = `<div class="pa-card">
 		<div class="pa-card--inset pa-mock-approval">
 			<div class="pa-mock-approval__head">
-				${renderPortrait({ slug: "zurich", size: 32, option: opt, state: "escalated", animated: true })}
+				${renderPortrait({ slug: "zurich", size: 32, option: opt, crop: "bust", state: "escalated", animated: true })}
 				<div style="flex:1;min-inline-size:0">
 					<div class="pa-mock-approval__title">${bi("Issue refund for order #1048", "إصدار استرداد للطلب #1048")}</div>
 					<div class="pa-mock-approval__meta">${bi("Zurich · $420.00 · Needs your approval", "زيورخ · ١٬٥٧٥٫٠٠ ر.س. · بانتظار موافقتك")}</div>
@@ -1929,14 +2195,14 @@ function renderContextColumn(opt) {
 	const chatHtml = `<div class="pa-card pa-mock-chat">
 		<div class="pa-mock-chat__user">${bi("Check why Riyadh shipping took 4 days last week.", "تحقق من سبب استغراق شحن الرياض ٤ أيام الأسبوع الماضي.")}</div>
 		<div class="pa-mock-chat__turn">
-			${renderPortrait({ slug: "petra", size: 32, option: opt, state: "idle" })}
+			${renderPortrait({ slug: "petra", size: 32, option: opt, crop: "bust", state: "idle" })}
 			<div>
 				<div class="pa-mock-approval__title">${bi("Petra", "بترا")}</div>
 				<div style="color:var(--ts-text)">${bi("I asked Kyoto to pull the carrier tickets and Pisa to compare dispatch times.", "طلبت من كيوتو مراجعة تذاكر الشحن ومن بيزا مقارنة أوقات الإرسال.")}</div>
 			</div>
 		</div>
 		<div class="pa-mock-chat__thinking">
-			${renderPortrait({ slug: "kyoto", size: 24, option: opt, state: "planning", animated: true })}
+			${renderPortrait({ slug: "kyoto", size: 24, option: opt, crop: "bust", state: "planning", animated: true })}
 			<span>${bi("Kyoto is planning · checking 14 carrier tickets…", "كيوتو تخطط · فحص ١٤ تذكرة شحن…")}</span>
 		</div>
 	</div>`;
@@ -1963,6 +2229,13 @@ function ctxSection(titleEn, titleAr, key) {
 	`;
 }
 
+const CONTEXT_CROP_MAP = Object.fromEntries(
+	Object.entries(CROPS).map(([slug, c]) => [
+		slug,
+		{ head: c.head.normalized, bust: c.bust.normalized },
+	]),
+);
+
 const inContextPage = pageShell({
 	file: "in-context.html",
 	eyebrowEn: "5 of 5 · In context",
@@ -1970,10 +2243,13 @@ const inContextPage = pageShell({
 	titleEn: "Portrait squadmates in product surfaces",
 	titleAr: "صور أعضاء الفريق داخل واجهات المنتج",
 	leadEn:
-		"Six product contexts built with plain HTML and design tokens: Sidebar rows, AvatarStack, RecordTable agent header, RunWaterfall with one running performer, ApprovalCard, and the Chat thinking row. Compare Option A and Option B at 1440 px and 390 px, in English and Arabic, light and dark.",
+		"Six product contexts built with plain HTML and design tokens: Sidebar rows, AvatarStack, RecordTable agent header, RunWaterfall with one running performer, ApprovalCard, and the Chat thinking row. All avatars here are under 64 px (clipped to a circle); switch between Bust (default) and Head in the header to compare small-size framing. Options A and B differ only at 64 px and up.",
 	leadAr:
-		"ست واجهات من المنتج مبنية بـ HTML ورموز التصميم فقط: صفوف الشريط الجانبي، ومكدّس الصور، ورأس عمود الوكيل في RecordTable، وRunWaterfall مع عضو واحد متحرك، وبطاقة الموافقة، وصف التفكير في المحادثة. قارن الخيارين أ وب على ١٤٤٠ و٣٩٠ بكسل.",
+		"ست واجهات من المنتج مبنية بـ HTML ورموز التصميم فقط: صفوف الشريط الجانبي، ومكدّس الصور، ورأس عمود الوكيل في RecordTable، وRunWaterfall مع عضو واحد متحرك، وبطاقة الموافقة، وصف التفكير في المحادثة. جميع الصور هنا أصغر من ٦٤ بكسل (مقصوصة داخل دائرة)؛ بدّل بين الصدر (الافتراضي) والرأس في الأعلى. يختلف الخياران أ وب عند ٦٤ بكسل فأعلى فقط.",
 	extraControls: `
+		<button type="button" class="pa-btn" id="pa-crop-bust" aria-pressed="true">${bi("Bust", "صدر")}</button>
+		<button type="button" class="pa-btn" id="pa-crop-head" aria-pressed="false">${bi("Head", "رأس")}</button>
+		<span class="pa-controls-sep" aria-hidden="true"></span>
 		<button type="button" class="pa-btn" id="pa-opt-both" aria-pressed="true">${bi("A & B", "أ و ب")}</button>
 		<button type="button" class="pa-btn" id="pa-opt-a" aria-pressed="false">${bi("Option A", "الخيار أ")}</button>
 		<button type="button" class="pa-btn" id="pa-opt-b" aria-pressed="false">${bi("Option B", "الخيار ب")}</button>
@@ -1988,23 +2264,54 @@ const inContextPage = pageShell({
 	].join(""),
 	script: `
 (function(){
+	const CROP_MAP = ${JSON.stringify(CONTEXT_CROP_MAP)};
 	const params = new URLSearchParams(location.search);
-	const btns = {
+	const optBtns = {
 		both: document.getElementById("pa-opt-both"),
 		a: document.getElementById("pa-opt-a"),
 		b: document.getElementById("pa-opt-b"),
 	};
+	const cropBtns = {
+		bust: document.getElementById("pa-crop-bust"),
+		head: document.getElementById("pa-crop-head"),
+	};
 	function setOpt(mode) {
 		document.body.dataset.showOption = mode;
-		for (const [k, btn] of Object.entries(btns)) {
+		for (const [k, btn] of Object.entries(optBtns)) {
 			btn.setAttribute("aria-pressed", String(k === mode));
 		}
 	}
-	const q = params.get("option");
-	if (q === "a" || q === "b") setOpt(q);
+	function setCrop(mode) {
+		document.body.dataset.smallCrop = mode;
+		for (const [k, btn] of Object.entries(cropBtns)) {
+			btn.setAttribute("aria-pressed", String(k === mode));
+		}
+		document.querySelectorAll(".pa-av[data-slug]").forEach((el) => {
+			if (Number(el.dataset.size) >= 64) return;
+			const slug = el.dataset.slug;
+			const n = CROP_MAP[slug] && CROP_MAP[slug][mode];
+			if (!n) return;
+			el.dataset.crop = mode;
+			const img = el.querySelector(".pa-av__img");
+			if (img) {
+				img.style.setProperty("--crop-x", String(n.x));
+				img.style.setProperty("--crop-y", String(n.y));
+				img.style.setProperty("--crop-w", String(n.width));
+				img.style.setProperty("--crop-h", String(n.height));
+			}
+		});
+	}
+	const qOpt = params.get("option");
+	if (qOpt === "a" || qOpt === "b") setOpt(qOpt);
 	else setOpt("both");
-	for (const [k, btn] of Object.entries(btns)) {
+	const qCrop = params.get("crop");
+	if (qCrop === "head") setCrop("head");
+	else setCrop("bust");
+	for (const [k, btn] of Object.entries(optBtns)) {
 		btn.addEventListener("click", () => setOpt(k));
+	}
+	for (const [k, btn] of Object.entries(cropBtns)) {
+		btn.addEventListener("click", () => setCrop(k));
 	}
 })();
 `,

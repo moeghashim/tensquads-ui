@@ -1770,11 +1770,15 @@ body {
 	block-size: 100%;
 	transform-origin: 50% 86%;
 }
-.pa-av[data-crop="head"] .pa-av__motion {
+.pa-av[data-crop="head"] .pa-av__motion,
+.pa-av[data-crop="bust"] .pa-av__motion {
 	transform-origin: 50% 65%;
 }
 
-/* Clipping frame: Option A (transparent cut-out) vs Option B (--ts-surface-secondary tile) */
+/* Clipping frame: below 64 px crops are always clipped to a circle;
+   bust always sits inside the --ts-surface-secondary round tile so the
+   transparent area around the silhouette reads cleanly.
+   At 64 px and up, Option A is transparent cut-out and Option B is the round tile. */
 .pa-av__frame {
 	position: relative;
 	inline-size: 100%;
@@ -1784,7 +1788,8 @@ body {
 	align-items: center;
 	justify-content: center;
 }
-.pa-av[data-crop="head"] .pa-av__frame {
+.pa-av[data-crop="head"] .pa-av__frame,
+.pa-av[data-crop="bust"] .pa-av__frame {
 	border-radius: var(--ts-radius-full);
 }
 .pa-av[data-option="a"] .pa-av__frame {
@@ -1795,14 +1800,20 @@ body {
 	border-radius: var(--ts-radius-full);
 	box-shadow: inset 0 0 0 1px var(--ts-border-subtle);
 }
+.pa-av[data-crop="bust"] .pa-av__frame {
+	background: var(--ts-surface-secondary);
+	border-radius: var(--ts-radius-full);
+	box-shadow: inset 0 0 0 1px var(--ts-border-subtle);
+}
 
-/* Head crop image positioning: direction-invariant physical crop inside dir="ltr" span */
+/* Head & bust crop image positioning: direction-invariant physical crop inside dir="ltr" span */
 .pa-av__crop {
 	position: absolute;
 	inset: 0;
 	display: block;
 }
-.pa-av[data-crop="head"] .pa-av__img {
+.pa-av[data-crop="head"] .pa-av__img,
+.pa-av[data-crop="bust"] .pa-av__img {
 	position: absolute;
 	inset-block-start: 0;
 	inset-inline-start: 0;
@@ -2503,6 +2514,113 @@ body {
 }
 .pa-mock-chat__thinking .pa-av { --pa-cutout: var(--ts-surface-secondary); }
 
+.pa-controls-sep {
+	inline-size: 1px;
+	block-size: 1.25rem;
+	background: var(--ts-border-subtle);
+	margin-inline: var(--ts-space-1);
+}
+.pa-note {
+	display: flex;
+	align-items: center;
+	gap: var(--ts-space-2);
+	padding-inline: var(--ts-space-4);
+	padding-block: var(--ts-space-3);
+	border-radius: var(--ts-radius-xl);
+	background: var(--ts-surface-secondary);
+	border: 1px solid var(--ts-border-subtle);
+	color: var(--ts-text-emphasis);
+	font-size: var(--ts-text-sm-font-size);
+	margin-block-end: var(--ts-space-4);
+}
+.pa-table tr.pa-crop-head-row td {
+	border-block-end-style: dashed;
+}
+.pa-table tr.pa-crop-bust-row td {
+	border-block-end: 2px solid var(--ts-border);
+}
+.pa-table tr.pa-crop-bust-row:last-child td {
+	border-block-end: 0;
+}
+.pa-crop-tag {
+	display: inline-flex;
+	align-items: center;
+	padding-inline: var(--ts-space-2);
+	padding-block: 1px;
+	border-radius: var(--ts-radius-full);
+	font-size: 11px;
+	font-weight: 600;
+	background: var(--ts-surface-secondary);
+	color: var(--ts-text-secondary);
+}
+.pa-crop-tag--bust {
+	background: var(--ts-info-surface);
+	color: var(--ts-info-surface-text);
+}
+
+/* Look-alike strip: all 13 mascots in one row at 24 px and 32 px */
+.pa-look-alike {
+	background: var(--ts-surface);
+	border: 1px solid var(--ts-border-subtle);
+	border-radius: var(--ts-radius-2xl);
+	box-shadow: var(--ts-shadow-100);
+	padding: var(--ts-space-5);
+	overflow-x: auto;
+}
+.pa-look-alike__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--ts-space-2);
+	margin-block-end: var(--ts-space-4);
+}
+.pa-look-alike__head h3 {
+	margin: 0;
+	font-size: var(--ts-text-sm-font-size);
+	font-weight: 600;
+	color: var(--ts-text-emphasis);
+}
+.pa-look-alike__head p {
+	margin: 0;
+	font-size: var(--ts-text-xs-font-size);
+	color: var(--ts-text-secondary);
+}
+.pa-look-alike__grid {
+	display: grid;
+	grid-template-columns: 7.5rem repeat(13, minmax(3.25rem, 1fr));
+	align-items: center;
+	row-gap: var(--ts-space-3);
+	column-gap: var(--ts-space-2);
+}
+.pa-look-alike__col-head {
+	text-align: center;
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--ts-text-secondary);
+	white-space: nowrap;
+}
+.pa-look-alike__row-label {
+	display: flex;
+	align-items: center;
+	gap: var(--ts-space-1-5);
+	font-size: var(--ts-text-xs-font-size);
+	font-weight: 600;
+	color: var(--ts-text-emphasis);
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.pa-look-alike__cell {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.pa-look-alike__divider {
+	grid-column: 1 / -1;
+	block-size: 1px;
+	background: var(--ts-border-subtle);
+}
+
 .pa-ic { display: inline-block; flex: none; vertical-align: middle; }
 </style>
 </head>
@@ -2512,6 +2630,9 @@ body {
 		<nav class="pa-nav" aria-label="Comp pages"><a href="index.html"><span class="l-en">Overview</span><span class="l-ar">نظرة عامة</span></a><a href="crops.html"><span class="l-en">1. Crops</span><span class="l-ar">١. القصّ</span></a><a href="small-sizes.html"><span class="l-en">2. Small sizes</span><span class="l-ar">٢. الأحجام الصغيرة</span></a><a href="badges.html"><span class="l-en">3. Badges</span><span class="l-ar">٣. الشارات</span></a><a href="motion.html"><span class="l-en">4. Motion</span><span class="l-ar">٤. الحركة</span></a><a href="in-context.html" aria-current="page"><span class="l-en">5. In context</span><span class="l-ar">٥. في السياق</span></a></nav>
 		<div class="pa-controls">
 			
+		<button type="button" class="pa-btn" id="pa-crop-bust" aria-pressed="true"><span class="l-en">Bust</span><span class="l-ar">صدر</span></button>
+		<button type="button" class="pa-btn" id="pa-crop-head" aria-pressed="false"><span class="l-en">Head</span><span class="l-ar">رأس</span></button>
+		<span class="pa-controls-sep" aria-hidden="true"></span>
 		<button type="button" class="pa-btn" id="pa-opt-both" aria-pressed="true"><span class="l-en">A & B</span><span class="l-ar">أ و ب</span></button>
 		<button type="button" class="pa-btn" id="pa-opt-a" aria-pressed="false"><span class="l-en">Option A</span><span class="l-ar">الخيار أ</span></button>
 		<button type="button" class="pa-btn" id="pa-opt-b" aria-pressed="false"><span class="l-en">Option B</span><span class="l-ar">الخيار ب</span></button>
@@ -2524,7 +2645,7 @@ body {
 <main class="pa-main">
 	<div class="pa-eyebrow"><span class="l-en">5 of 5 · In context</span><span class="l-ar">٥ من ٥ · في السياق</span></div>
 	<h1 class="pa-h1"><span class="l-en">Portrait squadmates in product surfaces</span><span class="l-ar">صور أعضاء الفريق داخل واجهات المنتج</span></h1>
-	<p class="pa-lead"><span class="l-en">Six product contexts built with plain HTML and design tokens: Sidebar rows, AvatarStack, RecordTable agent header, RunWaterfall with one running performer, ApprovalCard, and the Chat thinking row. Compare Option A and Option B at 1440 px and 390 px, in English and Arabic, light and dark.</span><span class="l-ar">ست واجهات من المنتج مبنية بـ HTML ورموز التصميم فقط: صفوف الشريط الجانبي، ومكدّس الصور، ورأس عمود الوكيل في RecordTable، وRunWaterfall مع عضو واحد متحرك، وبطاقة الموافقة، وصف التفكير في المحادثة. قارن الخيارين أ وب على ١٤٤٠ و٣٩٠ بكسل.</span></p>
+	<p class="pa-lead"><span class="l-en">Six product contexts built with plain HTML and design tokens: Sidebar rows, AvatarStack, RecordTable agent header, RunWaterfall with one running performer, ApprovalCard, and the Chat thinking row. All avatars here are under 64 px (clipped to a circle); switch between Bust (default) and Head in the header to compare small-size framing. Options A and B differ only at 64 px and up.</span><span class="l-ar">ست واجهات من المنتج مبنية بـ HTML ورموز التصميم فقط: صفوف الشريط الجانبي، ومكدّس الصور، ورأس عمود الوكيل في RecordTable، وRunWaterfall مع عضو واحد متحرك، وبطاقة الموافقة، وصف التفكير في المحادثة. جميع الصور هنا أصغر من ٦٤ بكسل (مقصوصة داخل دائرة)؛ بدّل بين الصدر (الافتراضي) والرأس في الأعلى. يختلف الخياران أ وب عند ٦٤ بكسل فأعلى فقط.</span></p>
 	
 		<h2 class="pa-h2"><span class="l-en">Sidebar rows (40 px featured, 28 px squad)</span><span class="l-ar">صفوف الشريط الجانبي (٤٠ بكسل للقائدة، ٢٨ بكسل للفريق)</span></h2>
 		<div class="pa-ctx-pair">
@@ -2533,11 +2654,11 @@ body {
 				<div class="pa-mock-sidebar">
 		<div class="pa-mock-sidebar__section"><span class="l-en">Squad</span><span class="l-ar">الفريق</span></div>
 		<div class="pa-mock-agent-row pa-mock-agent-row--active">
-			<span class="pa-av" style="--pa-size:40px" data-slug="petra" data-size="40" data-crop="head" data-option="a" data-state="idle" role="img" aria-label="Petra, idle">
+			<span class="pa-av" style="--pa-size:40px" data-slug="petra" data-size="40" data-crop="bust" data-option="a" data-state="idle" role="img" aria-label="Petra, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.1853;--crop-y:0.1664;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.07;--crop-y:0;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2550,11 +2671,11 @@ body {
 			<span class="pa-dot-online" aria-label="Online"></span>
 		</div>
 		<div class="pa-mock-agent-row">
-			<span class="pa-av" style="--pa-size:28px" data-slug="pisa" data-size="28" data-crop="head" data-option="a" data-state="idle" role="img" aria-label="Pisa, idle">
+			<span class="pa-av" style="--pa-size:28px" data-slug="pisa" data-size="28" data-crop="bust" data-option="a" data-state="idle" role="img" aria-label="Pisa, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/pisa-640.webp" alt="" style="--crop-x:0.2154;--crop-y:0.2238;--crop-w:0.5798;--crop-h:0.4692" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/pisa-640.webp" alt="" style="--crop-x:0.1002;--crop-y:0;--crop-w:0.8502;--crop-h:0.6879" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2566,11 +2687,11 @@ body {
 			</div>
 			<span class="pa-dot-online"></span>
 		</div><div class="pa-mock-agent-row">
-			<span class="pa-av" style="--pa-size:28px" data-slug="kyoto" data-size="28" data-crop="head" data-option="a" data-state="idle" role="img" aria-label="Kyoto, idle">
+			<span class="pa-av" style="--pa-size:28px" data-slug="kyoto" data-size="28" data-crop="bust" data-option="a" data-state="idle" role="img" aria-label="Kyoto, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/kyoto-640.webp" alt="" style="--crop-x:0.1853;--crop-y:0.132;--crop-w:0.6401;--crop-h:0.5179" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/kyoto-640.webp" alt="" style="--crop-x:0.0851;--crop-y:0.005;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2582,11 +2703,11 @@ body {
 			</div>
 			<span class="pa-dot-online"></span>
 		</div><div class="pa-mock-agent-row">
-			<span class="pa-av" style="--pa-size:28px" data-slug="rio" data-size="28" data-crop="head" data-option="a" data-state="idle" role="img" aria-label="Rio, idle">
+			<span class="pa-av" style="--pa-size:28px" data-slug="rio" data-size="28" data-crop="bust" data-option="a" data-state="idle" role="img" aria-label="Rio, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/rio-640.webp" alt="" style="--crop-x:0.18;--crop-y:0.1664;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/rio-640.webp" alt="" style="--crop-x:0.07;--crop-y:0.01;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2598,11 +2719,11 @@ body {
 			</div>
 			<span class="pa-dot-online"></span>
 		</div><div class="pa-mock-agent-row">
-			<span class="pa-av" style="--pa-size:28px" data-slug="zurich" data-size="28" data-crop="head" data-option="a" data-state="idle" role="img" aria-label="Zurich, idle">
+			<span class="pa-av" style="--pa-size:28px" data-slug="zurich" data-size="28" data-crop="bust" data-option="a" data-state="idle" role="img" aria-label="Zurich, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/zurich-640.webp" alt="" style="--crop-x:0.1249;--crop-y:0.1486;--crop-w:0.62;--crop-h:0.5025" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/zurich-640.webp" alt="" style="--crop-x:0.0797;--crop-y:0.0553;--crop-w:0.7803;--crop-h:0.6324" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2621,11 +2742,11 @@ body {
 				<div class="pa-mock-sidebar">
 		<div class="pa-mock-sidebar__section"><span class="l-en">Squad</span><span class="l-ar">الفريق</span></div>
 		<div class="pa-mock-agent-row pa-mock-agent-row--active">
-			<span class="pa-av" style="--pa-size:40px" data-slug="petra" data-size="40" data-crop="head" data-option="b" data-state="idle" role="img" aria-label="Petra, idle">
+			<span class="pa-av" style="--pa-size:40px" data-slug="petra" data-size="40" data-crop="bust" data-option="b" data-state="idle" role="img" aria-label="Petra, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.1853;--crop-y:0.1664;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.07;--crop-y:0;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2638,11 +2759,11 @@ body {
 			<span class="pa-dot-online" aria-label="Online"></span>
 		</div>
 		<div class="pa-mock-agent-row">
-			<span class="pa-av" style="--pa-size:28px" data-slug="pisa" data-size="28" data-crop="head" data-option="b" data-state="idle" role="img" aria-label="Pisa, idle">
+			<span class="pa-av" style="--pa-size:28px" data-slug="pisa" data-size="28" data-crop="bust" data-option="b" data-state="idle" role="img" aria-label="Pisa, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/pisa-640.webp" alt="" style="--crop-x:0.2154;--crop-y:0.2238;--crop-w:0.5798;--crop-h:0.4692" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/pisa-640.webp" alt="" style="--crop-x:0.1002;--crop-y:0;--crop-w:0.8502;--crop-h:0.6879" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2654,11 +2775,11 @@ body {
 			</div>
 			<span class="pa-dot-online"></span>
 		</div><div class="pa-mock-agent-row">
-			<span class="pa-av" style="--pa-size:28px" data-slug="kyoto" data-size="28" data-crop="head" data-option="b" data-state="idle" role="img" aria-label="Kyoto, idle">
+			<span class="pa-av" style="--pa-size:28px" data-slug="kyoto" data-size="28" data-crop="bust" data-option="b" data-state="idle" role="img" aria-label="Kyoto, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/kyoto-640.webp" alt="" style="--crop-x:0.1853;--crop-y:0.132;--crop-w:0.6401;--crop-h:0.5179" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/kyoto-640.webp" alt="" style="--crop-x:0.0851;--crop-y:0.005;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2670,11 +2791,11 @@ body {
 			</div>
 			<span class="pa-dot-online"></span>
 		</div><div class="pa-mock-agent-row">
-			<span class="pa-av" style="--pa-size:28px" data-slug="rio" data-size="28" data-crop="head" data-option="b" data-state="idle" role="img" aria-label="Rio, idle">
+			<span class="pa-av" style="--pa-size:28px" data-slug="rio" data-size="28" data-crop="bust" data-option="b" data-state="idle" role="img" aria-label="Rio, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/rio-640.webp" alt="" style="--crop-x:0.18;--crop-y:0.1664;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/rio-640.webp" alt="" style="--crop-x:0.07;--crop-y:0.01;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2686,11 +2807,11 @@ body {
 			</div>
 			<span class="pa-dot-online"></span>
 		</div><div class="pa-mock-agent-row">
-			<span class="pa-av" style="--pa-size:28px" data-slug="zurich" data-size="28" data-crop="head" data-option="b" data-state="idle" role="img" aria-label="Zurich, idle">
+			<span class="pa-av" style="--pa-size:28px" data-slug="zurich" data-size="28" data-crop="bust" data-option="b" data-state="idle" role="img" aria-label="Zurich, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/zurich-640.webp" alt="" style="--crop-x:0.1249;--crop-y:0.1486;--crop-w:0.62;--crop-h:0.5025" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/zurich-640.webp" alt="" style="--crop-x:0.0797;--crop-y:0.0553;--crop-w:0.7803;--crop-h:0.6324" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2717,38 +2838,38 @@ body {
 				<div class="pa-mock-approval__meta"><span class="l-en">7 squadmates assigned · 5 online</span><span class="l-ar">٧ أعضاء معيّنون · ٥ متصلون</span></div>
 			</div>
 			<div class="pa-mock-stack">
-				<span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="petra" data-size="32" data-crop="head" data-option="a" data-state="idle" role="img" aria-label="Petra, idle">
+				<span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="petra" data-size="32" data-crop="bust" data-option="a" data-state="idle" role="img" aria-label="Petra, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.1853;--crop-y:0.1664;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.07;--crop-y:0;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
 		
-	</span></span><span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="pisa" data-size="32" data-crop="head" data-option="a" data-state="idle" role="img" aria-label="Pisa, idle">
+	</span></span><span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="pisa" data-size="32" data-crop="bust" data-option="a" data-state="idle" role="img" aria-label="Pisa, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/pisa-640.webp" alt="" style="--crop-x:0.2154;--crop-y:0.2238;--crop-w:0.5798;--crop-h:0.4692" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/pisa-640.webp" alt="" style="--crop-x:0.1002;--crop-y:0;--crop-w:0.8502;--crop-h:0.6879" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
 		
-	</span></span><span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="kyoto" data-size="32" data-crop="head" data-option="a" data-state="idle" role="img" aria-label="Kyoto, idle">
+	</span></span><span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="kyoto" data-size="32" data-crop="bust" data-option="a" data-state="idle" role="img" aria-label="Kyoto, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/kyoto-640.webp" alt="" style="--crop-x:0.1853;--crop-y:0.132;--crop-w:0.6401;--crop-h:0.5179" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/kyoto-640.webp" alt="" style="--crop-x:0.0851;--crop-y:0.005;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
 		
-	</span></span><span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="rio" data-size="32" data-crop="head" data-option="a" data-state="idle" role="img" aria-label="Rio, idle">
+	</span></span><span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="rio" data-size="32" data-crop="bust" data-option="a" data-state="idle" role="img" aria-label="Rio, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/rio-640.webp" alt="" style="--crop-x:0.18;--crop-y:0.1664;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/rio-640.webp" alt="" style="--crop-x:0.07;--crop-y:0.01;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2768,38 +2889,38 @@ body {
 				<div class="pa-mock-approval__meta"><span class="l-en">7 squadmates assigned · 5 online</span><span class="l-ar">٧ أعضاء معيّنون · ٥ متصلون</span></div>
 			</div>
 			<div class="pa-mock-stack">
-				<span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="petra" data-size="32" data-crop="head" data-option="b" data-state="idle" role="img" aria-label="Petra, idle">
+				<span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="petra" data-size="32" data-crop="bust" data-option="b" data-state="idle" role="img" aria-label="Petra, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.1853;--crop-y:0.1664;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.07;--crop-y:0;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
 		
-	</span></span><span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="pisa" data-size="32" data-crop="head" data-option="b" data-state="idle" role="img" aria-label="Pisa, idle">
+	</span></span><span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="pisa" data-size="32" data-crop="bust" data-option="b" data-state="idle" role="img" aria-label="Pisa, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/pisa-640.webp" alt="" style="--crop-x:0.2154;--crop-y:0.2238;--crop-w:0.5798;--crop-h:0.4692" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/pisa-640.webp" alt="" style="--crop-x:0.1002;--crop-y:0;--crop-w:0.8502;--crop-h:0.6879" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
 		
-	</span></span><span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="kyoto" data-size="32" data-crop="head" data-option="b" data-state="idle" role="img" aria-label="Kyoto, idle">
+	</span></span><span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="kyoto" data-size="32" data-crop="bust" data-option="b" data-state="idle" role="img" aria-label="Kyoto, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/kyoto-640.webp" alt="" style="--crop-x:0.1853;--crop-y:0.132;--crop-w:0.6401;--crop-h:0.5179" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/kyoto-640.webp" alt="" style="--crop-x:0.0851;--crop-y:0.005;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
 		
-	</span></span><span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="rio" data-size="32" data-crop="head" data-option="b" data-state="idle" role="img" aria-label="Rio, idle">
+	</span></span><span class="pa-mock-stack__item"><span class="pa-av" style="--pa-size:32px" data-slug="rio" data-size="32" data-crop="bust" data-option="b" data-state="idle" role="img" aria-label="Rio, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/rio-640.webp" alt="" style="--crop-x:0.18;--crop-y:0.1664;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/rio-640.webp" alt="" style="--crop-x:0.07;--crop-y:0.01;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2828,11 +2949,11 @@ body {
 					<th>
 						<div class="pa-mock-rt__agent-th">
 							<span class="pa-mock-rt__agent-id">
-								<span class="pa-av" style="--pa-size:24px" data-slug="alexandria" data-size="24" data-crop="head" data-option="a" data-state="running" data-small="" data-animated="" role="img" aria-label="Alexandria, running">
+								<span class="pa-av" style="--pa-size:24px" data-slug="alexandria" data-size="24" data-crop="bust" data-option="a" data-state="running" data-small="" data-animated="" role="img" aria-label="Alexandria, running">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/alexandria-640.webp" alt="" style="--crop-x:0.1596;--crop-y:0.1062;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/alexandria-640.webp" alt="" style="--crop-x:0.055;--crop-y:0.005;--crop-w:0.8298;--crop-h:0.6714" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2876,11 +2997,11 @@ body {
 					<th>
 						<div class="pa-mock-rt__agent-th">
 							<span class="pa-mock-rt__agent-id">
-								<span class="pa-av" style="--pa-size:24px" data-slug="alexandria" data-size="24" data-crop="head" data-option="b" data-state="running" data-small="" data-animated="" role="img" aria-label="Alexandria, running">
+								<span class="pa-av" style="--pa-size:24px" data-slug="alexandria" data-size="24" data-crop="bust" data-option="b" data-state="running" data-small="" data-animated="" role="img" aria-label="Alexandria, running">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/alexandria-640.webp" alt="" style="--crop-x:0.1596;--crop-y:0.1062;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/alexandria-640.webp" alt="" style="--crop-x:0.055;--crop-y:0.005;--crop-w:0.8298;--crop-h:0.6714" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2923,11 +3044,11 @@ body {
 		</div>
 		<div class="pa-mock-wf__row">
 			<div class="pa-mock-wf__lane">
-				<span class="pa-av" style="--pa-size:28px" data-slug="machu" data-size="28" data-crop="head" data-option="a" data-state="done" role="img" aria-label="Machu, done">
+				<span class="pa-av" style="--pa-size:28px" data-slug="machu" data-size="28" data-crop="bust" data-option="a" data-state="done" role="img" aria-label="Machu, done">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/machu-640.webp" alt="" style="--crop-x:0.18;--crop-y:0.1664;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/machu-640.webp" alt="" style="--crop-x:0.0851;--crop-y:0;--crop-w:0.8599;--crop-h:0.6958" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2947,11 +3068,11 @@ body {
 		</div>
 		<div class="pa-mock-wf__row">
 			<div class="pa-mock-wf__lane">
-				<span class="pa-av" style="--pa-size:28px" data-slug="petra" data-size="28" data-crop="head" data-option="a" data-state="running" data-animated="" role="img" aria-label="Petra, running">
+				<span class="pa-av" style="--pa-size:28px" data-slug="petra" data-size="28" data-crop="bust" data-option="a" data-state="running" data-animated="" role="img" aria-label="Petra, running">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.1853;--crop-y:0.1664;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.07;--crop-y:0;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2966,11 +3087,11 @@ body {
 		</div>
 		<div class="pa-mock-wf__row">
 			<div class="pa-mock-wf__lane">
-				<span class="pa-av" style="--pa-size:28px" data-slug="angkor" data-size="28" data-crop="head" data-option="a" data-state="waiting" role="img" aria-label="Angkor, waiting">
+				<span class="pa-av" style="--pa-size:28px" data-slug="angkor" data-size="28" data-crop="bust" data-option="a" data-state="waiting" role="img" aria-label="Angkor, waiting">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/angkor-640.webp" alt="" style="--crop-x:0.1895;--crop-y:0.2132;--crop-w:0.5802;--crop-h:0.4702" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/angkor-640.webp" alt="" style="--crop-x:0.0496;--crop-y:0;--crop-w:0.8601;--crop-h:0.6971" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -2994,11 +3115,11 @@ body {
 		</div>
 		<div class="pa-mock-wf__row">
 			<div class="pa-mock-wf__lane">
-				<span class="pa-av" style="--pa-size:28px" data-slug="machu" data-size="28" data-crop="head" data-option="b" data-state="done" role="img" aria-label="Machu, done">
+				<span class="pa-av" style="--pa-size:28px" data-slug="machu" data-size="28" data-crop="bust" data-option="b" data-state="done" role="img" aria-label="Machu, done">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/machu-640.webp" alt="" style="--crop-x:0.18;--crop-y:0.1664;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/machu-640.webp" alt="" style="--crop-x:0.0851;--crop-y:0;--crop-w:0.8599;--crop-h:0.6958" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -3018,11 +3139,11 @@ body {
 		</div>
 		<div class="pa-mock-wf__row">
 			<div class="pa-mock-wf__lane">
-				<span class="pa-av" style="--pa-size:28px" data-slug="petra" data-size="28" data-crop="head" data-option="b" data-state="running" data-animated="" role="img" aria-label="Petra, running">
+				<span class="pa-av" style="--pa-size:28px" data-slug="petra" data-size="28" data-crop="bust" data-option="b" data-state="running" data-animated="" role="img" aria-label="Petra, running">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.1853;--crop-y:0.1664;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.07;--crop-y:0;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -3037,11 +3158,11 @@ body {
 		</div>
 		<div class="pa-mock-wf__row">
 			<div class="pa-mock-wf__lane">
-				<span class="pa-av" style="--pa-size:28px" data-slug="angkor" data-size="28" data-crop="head" data-option="b" data-state="waiting" role="img" aria-label="Angkor, waiting">
+				<span class="pa-av" style="--pa-size:28px" data-slug="angkor" data-size="28" data-crop="bust" data-option="b" data-state="waiting" role="img" aria-label="Angkor, waiting">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/angkor-640.webp" alt="" style="--crop-x:0.1895;--crop-y:0.2132;--crop-w:0.5802;--crop-h:0.4702" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/angkor-640.webp" alt="" style="--crop-x:0.0496;--crop-y:0;--crop-w:0.8601;--crop-h:0.6971" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -3065,11 +3186,11 @@ body {
 				<div class="pa-card">
 		<div class="pa-card--inset pa-mock-approval">
 			<div class="pa-mock-approval__head">
-				<span class="pa-av" style="--pa-size:32px" data-slug="zurich" data-size="32" data-crop="head" data-option="a" data-state="escalated" data-animated="" role="img" aria-label="Zurich, escalated">
+				<span class="pa-av" style="--pa-size:32px" data-slug="zurich" data-size="32" data-crop="bust" data-option="a" data-state="escalated" data-animated="" role="img" aria-label="Zurich, escalated">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/zurich-640.webp" alt="" style="--crop-x:0.1249;--crop-y:0.1486;--crop-w:0.62;--crop-h:0.5025" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/zurich-640.webp" alt="" style="--crop-x:0.0797;--crop-y:0.0553;--crop-w:0.7803;--crop-h:0.6324" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -3100,11 +3221,11 @@ body {
 				<div class="pa-card">
 		<div class="pa-card--inset pa-mock-approval">
 			<div class="pa-mock-approval__head">
-				<span class="pa-av" style="--pa-size:32px" data-slug="zurich" data-size="32" data-crop="head" data-option="b" data-state="escalated" data-animated="" role="img" aria-label="Zurich, escalated">
+				<span class="pa-av" style="--pa-size:32px" data-slug="zurich" data-size="32" data-crop="bust" data-option="b" data-state="escalated" data-animated="" role="img" aria-label="Zurich, escalated">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/zurich-640.webp" alt="" style="--crop-x:0.1249;--crop-y:0.1486;--crop-w:0.62;--crop-h:0.5025" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/zurich-640.webp" alt="" style="--crop-x:0.0797;--crop-y:0.0553;--crop-w:0.7803;--crop-h:0.6324" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -3139,11 +3260,11 @@ body {
 				<div class="pa-card pa-mock-chat">
 		<div class="pa-mock-chat__user"><span class="l-en">Check why Riyadh shipping took 4 days last week.</span><span class="l-ar">تحقق من سبب استغراق شحن الرياض ٤ أيام الأسبوع الماضي.</span></div>
 		<div class="pa-mock-chat__turn">
-			<span class="pa-av" style="--pa-size:32px" data-slug="petra" data-size="32" data-crop="head" data-option="a" data-state="idle" role="img" aria-label="Petra, idle">
+			<span class="pa-av" style="--pa-size:32px" data-slug="petra" data-size="32" data-crop="bust" data-option="a" data-state="idle" role="img" aria-label="Petra, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.1853;--crop-y:0.1664;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.07;--crop-y:0;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -3155,11 +3276,11 @@ body {
 			</div>
 		</div>
 		<div class="pa-mock-chat__thinking">
-			<span class="pa-av" style="--pa-size:24px" data-slug="kyoto" data-size="24" data-crop="head" data-option="a" data-state="planning" data-small="" data-animated="" role="img" aria-label="Kyoto, planning">
+			<span class="pa-av" style="--pa-size:24px" data-slug="kyoto" data-size="24" data-crop="bust" data-option="a" data-state="planning" data-small="" data-animated="" role="img" aria-label="Kyoto, planning">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/kyoto-640.webp" alt="" style="--crop-x:0.1853;--crop-y:0.132;--crop-w:0.6401;--crop-h:0.5179" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/kyoto-640.webp" alt="" style="--crop-x:0.0851;--crop-y:0.005;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -3179,11 +3300,11 @@ body {
 				<div class="pa-card pa-mock-chat">
 		<div class="pa-mock-chat__user"><span class="l-en">Check why Riyadh shipping took 4 days last week.</span><span class="l-ar">تحقق من سبب استغراق شحن الرياض ٤ أيام الأسبوع الماضي.</span></div>
 		<div class="pa-mock-chat__turn">
-			<span class="pa-av" style="--pa-size:32px" data-slug="petra" data-size="32" data-crop="head" data-option="b" data-state="idle" role="img" aria-label="Petra, idle">
+			<span class="pa-av" style="--pa-size:32px" data-slug="petra" data-size="32" data-crop="bust" data-option="b" data-state="idle" role="img" aria-label="Petra, idle">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.1853;--crop-y:0.1664;--crop-w:0.6002;--crop-h:0.4857" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/petra-640.webp" alt="" style="--crop-x:0.07;--crop-y:0;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -3195,11 +3316,11 @@ body {
 			</div>
 		</div>
 		<div class="pa-mock-chat__thinking">
-			<span class="pa-av" style="--pa-size:24px" data-slug="kyoto" data-size="24" data-crop="head" data-option="b" data-state="planning" data-small="" data-animated="" role="img" aria-label="Kyoto, planning">
+			<span class="pa-av" style="--pa-size:24px" data-slug="kyoto" data-size="24" data-crop="bust" data-option="b" data-state="planning" data-small="" data-animated="" role="img" aria-label="Kyoto, planning">
 		<span class="pa-av__motion">
 			<span class="pa-av__frame">
 				<span class="pa-av__crop" dir="ltr">
-					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/kyoto-640.webp" alt="" style="--crop-x:0.1853;--crop-y:0.132;--crop-w:0.6401;--crop-h:0.5179" loading="eager" decoding="sync">
+					<img class="pa-av__img" src="../../../../../design/mascots/portraits/web/kyoto-640.webp" alt="" style="--crop-x:0.0851;--crop-y:0.005;--crop-w:0.8404;--crop-h:0.6801" loading="eager" decoding="sync">
 				</span>
 			</span>
 		</span>
@@ -3243,23 +3364,54 @@ body {
 })();
 
 (function(){
+	const CROP_MAP = {"petra":{"head":{"x":0.1853,"y":0.1664,"width":0.6002,"height":0.4857},"bust":{"x":0.07,"y":0,"width":0.8404,"height":0.6801}},"pisa":{"head":{"x":0.2154,"y":0.2238,"width":0.5798,"height":0.4692},"bust":{"x":0.1002,"y":0,"width":0.8502,"height":0.6879}},"kyoto":{"head":{"x":0.1853,"y":0.132,"width":0.6401,"height":0.5179},"bust":{"x":0.0851,"y":0.005,"width":0.8404,"height":0.6801}},"rio":{"head":{"x":0.18,"y":0.1664,"width":0.6002,"height":0.4857},"bust":{"x":0.07,"y":0.01,"width":0.8404,"height":0.6801}},"zurich":{"head":{"x":0.1249,"y":0.1486,"width":0.62,"height":0.5025},"bust":{"x":0.0797,"y":0.0553,"width":0.7803,"height":0.6324}},"giza":{"head":{"x":0.18,"y":0.2166,"width":0.6002,"height":0.4857},"bust":{"x":0.0594,"y":0.0151,"width":0.8404,"height":0.6801}},"machu":{"head":{"x":0.18,"y":0.1664,"width":0.6002,"height":0.4857},"bust":{"x":0.0851,"y":0,"width":0.8599,"height":0.6958}},"angkor":{"head":{"x":0.1895,"y":0.2132,"width":0.5802,"height":0.4702},"bust":{"x":0.0496,"y":0,"width":0.8601,"height":0.6971}},"delphi":{"head":{"x":0.1853,"y":0.1263,"width":0.6002,"height":0.4857},"bust":{"x":0.0452,"y":0,"width":0.8998,"height":0.7281}},"sydney":{"head":{"x":0.1498,"y":0.2066,"width":0.6002,"height":0.4857},"bust":{"x":0.07,"y":0.0251,"width":0.8404,"height":0.6801}},"greenwich":{"head":{"x":0.18,"y":0.2461,"width":0.6002,"height":0.4857},"bust":{"x":0.0496,"y":0,"width":0.8599,"height":0.6958}},"alexandria":{"head":{"x":0.1596,"y":0.1062,"width":0.6002,"height":0.4857},"bust":{"x":0.055,"y":0.005,"width":0.8298,"height":0.6714}},"venice":{"head":{"x":0.1851,"y":0.1464,"width":0.5996,"height":0.486},"bust":{"x":0.0797,"y":0.0603,"width":0.7998,"height":0.6482}}};
 	const params = new URLSearchParams(location.search);
-	const btns = {
+	const optBtns = {
 		both: document.getElementById("pa-opt-both"),
 		a: document.getElementById("pa-opt-a"),
 		b: document.getElementById("pa-opt-b"),
 	};
+	const cropBtns = {
+		bust: document.getElementById("pa-crop-bust"),
+		head: document.getElementById("pa-crop-head"),
+	};
 	function setOpt(mode) {
 		document.body.dataset.showOption = mode;
-		for (const [k, btn] of Object.entries(btns)) {
+		for (const [k, btn] of Object.entries(optBtns)) {
 			btn.setAttribute("aria-pressed", String(k === mode));
 		}
 	}
-	const q = params.get("option");
-	if (q === "a" || q === "b") setOpt(q);
+	function setCrop(mode) {
+		document.body.dataset.smallCrop = mode;
+		for (const [k, btn] of Object.entries(cropBtns)) {
+			btn.setAttribute("aria-pressed", String(k === mode));
+		}
+		document.querySelectorAll(".pa-av[data-slug]").forEach((el) => {
+			if (Number(el.dataset.size) >= 64) return;
+			const slug = el.dataset.slug;
+			const n = CROP_MAP[slug] && CROP_MAP[slug][mode];
+			if (!n) return;
+			el.dataset.crop = mode;
+			const img = el.querySelector(".pa-av__img");
+			if (img) {
+				img.style.setProperty("--crop-x", String(n.x));
+				img.style.setProperty("--crop-y", String(n.y));
+				img.style.setProperty("--crop-w", String(n.width));
+				img.style.setProperty("--crop-h", String(n.height));
+			}
+		});
+	}
+	const qOpt = params.get("option");
+	if (qOpt === "a" || qOpt === "b") setOpt(qOpt);
 	else setOpt("both");
-	for (const [k, btn] of Object.entries(btns)) {
+	const qCrop = params.get("crop");
+	if (qCrop === "head") setCrop("head");
+	else setCrop("bust");
+	for (const [k, btn] of Object.entries(optBtns)) {
 		btn.addEventListener("click", () => setOpt(k));
+	}
+	for (const [k, btn] of Object.entries(cropBtns)) {
+		btn.addEventListener("click", () => setCrop(k));
 	}
 })();
 

@@ -1770,11 +1770,15 @@ body {
 	block-size: 100%;
 	transform-origin: 50% 86%;
 }
-.pa-av[data-crop="head"] .pa-av__motion {
+.pa-av[data-crop="head"] .pa-av__motion,
+.pa-av[data-crop="bust"] .pa-av__motion {
 	transform-origin: 50% 65%;
 }
 
-/* Clipping frame: Option A (transparent cut-out) vs Option B (--ts-surface-secondary tile) */
+/* Clipping frame: below 64 px crops are always clipped to a circle;
+   bust always sits inside the --ts-surface-secondary round tile so the
+   transparent area around the silhouette reads cleanly.
+   At 64 px and up, Option A is transparent cut-out and Option B is the round tile. */
 .pa-av__frame {
 	position: relative;
 	inline-size: 100%;
@@ -1784,7 +1788,8 @@ body {
 	align-items: center;
 	justify-content: center;
 }
-.pa-av[data-crop="head"] .pa-av__frame {
+.pa-av[data-crop="head"] .pa-av__frame,
+.pa-av[data-crop="bust"] .pa-av__frame {
 	border-radius: var(--ts-radius-full);
 }
 .pa-av[data-option="a"] .pa-av__frame {
@@ -1795,14 +1800,20 @@ body {
 	border-radius: var(--ts-radius-full);
 	box-shadow: inset 0 0 0 1px var(--ts-border-subtle);
 }
+.pa-av[data-crop="bust"] .pa-av__frame {
+	background: var(--ts-surface-secondary);
+	border-radius: var(--ts-radius-full);
+	box-shadow: inset 0 0 0 1px var(--ts-border-subtle);
+}
 
-/* Head crop image positioning: direction-invariant physical crop inside dir="ltr" span */
+/* Head & bust crop image positioning: direction-invariant physical crop inside dir="ltr" span */
 .pa-av__crop {
 	position: absolute;
 	inset: 0;
 	display: block;
 }
-.pa-av[data-crop="head"] .pa-av__img {
+.pa-av[data-crop="head"] .pa-av__img,
+.pa-av[data-crop="bust"] .pa-av__img {
 	position: absolute;
 	inset-block-start: 0;
 	inset-inline-start: 0;
@@ -2502,6 +2513,113 @@ body {
 	align-self: flex-start;
 }
 .pa-mock-chat__thinking .pa-av { --pa-cutout: var(--ts-surface-secondary); }
+
+.pa-controls-sep {
+	inline-size: 1px;
+	block-size: 1.25rem;
+	background: var(--ts-border-subtle);
+	margin-inline: var(--ts-space-1);
+}
+.pa-note {
+	display: flex;
+	align-items: center;
+	gap: var(--ts-space-2);
+	padding-inline: var(--ts-space-4);
+	padding-block: var(--ts-space-3);
+	border-radius: var(--ts-radius-xl);
+	background: var(--ts-surface-secondary);
+	border: 1px solid var(--ts-border-subtle);
+	color: var(--ts-text-emphasis);
+	font-size: var(--ts-text-sm-font-size);
+	margin-block-end: var(--ts-space-4);
+}
+.pa-table tr.pa-crop-head-row td {
+	border-block-end-style: dashed;
+}
+.pa-table tr.pa-crop-bust-row td {
+	border-block-end: 2px solid var(--ts-border);
+}
+.pa-table tr.pa-crop-bust-row:last-child td {
+	border-block-end: 0;
+}
+.pa-crop-tag {
+	display: inline-flex;
+	align-items: center;
+	padding-inline: var(--ts-space-2);
+	padding-block: 1px;
+	border-radius: var(--ts-radius-full);
+	font-size: 11px;
+	font-weight: 600;
+	background: var(--ts-surface-secondary);
+	color: var(--ts-text-secondary);
+}
+.pa-crop-tag--bust {
+	background: var(--ts-info-surface);
+	color: var(--ts-info-surface-text);
+}
+
+/* Look-alike strip: all 13 mascots in one row at 24 px and 32 px */
+.pa-look-alike {
+	background: var(--ts-surface);
+	border: 1px solid var(--ts-border-subtle);
+	border-radius: var(--ts-radius-2xl);
+	box-shadow: var(--ts-shadow-100);
+	padding: var(--ts-space-5);
+	overflow-x: auto;
+}
+.pa-look-alike__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--ts-space-2);
+	margin-block-end: var(--ts-space-4);
+}
+.pa-look-alike__head h3 {
+	margin: 0;
+	font-size: var(--ts-text-sm-font-size);
+	font-weight: 600;
+	color: var(--ts-text-emphasis);
+}
+.pa-look-alike__head p {
+	margin: 0;
+	font-size: var(--ts-text-xs-font-size);
+	color: var(--ts-text-secondary);
+}
+.pa-look-alike__grid {
+	display: grid;
+	grid-template-columns: 7.5rem repeat(13, minmax(3.25rem, 1fr));
+	align-items: center;
+	row-gap: var(--ts-space-3);
+	column-gap: var(--ts-space-2);
+}
+.pa-look-alike__col-head {
+	text-align: center;
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--ts-text-secondary);
+	white-space: nowrap;
+}
+.pa-look-alike__row-label {
+	display: flex;
+	align-items: center;
+	gap: var(--ts-space-1-5);
+	font-size: var(--ts-text-xs-font-size);
+	font-weight: 600;
+	color: var(--ts-text-emphasis);
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.pa-look-alike__cell {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.pa-look-alike__divider {
+	grid-column: 1 / -1;
+	block-size: 1px;
+	background: var(--ts-border-subtle);
+}
 
 .pa-ic { display: inline-block; flex: none; vertical-align: middle; }
 </style>
