@@ -347,12 +347,14 @@
 	.foundation-assets__image { display: grid; place-items: center; block-size: 8rem; padding: var(--ts-space-4); border: var(--site-rule); border-radius: var(--ts-radius-2xl); background: var(--ts-surface-secondary); }
 	.foundation-assets__image img { max-inline-size: min(100%, 12rem); max-block-size: var(--ts-space-16); }
 	.foundation-assets a { color: var(--ts-text-emphasis); overflow-wrap: anywhere; }
-	.foundation-mascot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--ts-space-3); padding: var(--ts-space-4); border: var(--site-rule); border-radius: var(--ts-radius-2xl); background: var(--ts-surface); }
-	.foundation-mascot > img { inline-size: var(--ts-space-16); block-size: auto; object-fit: contain; }
+	.foundation-mascot { display: grid; grid-template-columns: calc(var(--ts-space-10) * 4) minmax(0, 1fr); align-items: start; gap: var(--ts-space-4); padding: var(--ts-space-4); border: var(--site-rule); border-radius: var(--ts-radius-2xl); background: var(--ts-surface); }
+	.foundation-mascot > img { display: block; inline-size: calc(var(--ts-space-10) * 4); max-inline-size: 100%; block-size: auto; object-fit: contain; }
+	.foundation-mascot__details { display: grid; gap: var(--ts-space-3); min-inline-size: 0; }
+	.foundation-mascot__header { display: grid; justify-items: start; gap: var(--ts-space-1); }
 	.foundation-mascot h2, .foundation-mascot p { margin: 0; }
 	.foundation-mascot p { color: var(--ts-text-secondary); text-align: match-parent; }
 	.foundation-mascot__palette { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ts-space-2); margin: 0; }
-	.foundation-mascot__palette, .foundation-mascot details { grid-column: 1 / -1; }
+	.foundation-mascot details { grid-column: 1 / -1; }
 	.foundation-mascot__palette dd { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ts-space-1); }
 	.foundation-mascot__palette span { inline-size: var(--ts-space-4); block-size: var(--ts-space-4); border-radius: var(--ts-radius-xs); }
 
@@ -534,6 +536,8 @@
 		.foundation-table__usage { display: none; }
 		.colour-mode, .colour-mode__example, .foundation-grid a { padding: var(--ts-space-2); }
 		.foundation-assets:has(.foundation-mascot) { grid-template-columns: minmax(0, 1fr); }
+		.foundation-mascot { grid-template-columns: minmax(0, 1fr); }
+		.foundation-mascot > img { justify-self: center; }
 		.site-footer { margin-block-start: var(--ts-space-10); }
 	}
 	@media (max-width: 22.1875rem) {

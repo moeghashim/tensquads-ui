@@ -395,6 +395,7 @@ test("mascots foundations page loads all 13 v2 WebP portraits with reserved dime
 		await expect(portrait).toHaveAttribute("alt", "");
 		await expect(portrait).toHaveAttribute("src", /-640.*\.webp$/);
 		await expect(portrait).toHaveAttribute("srcset", /320w.*640w/);
+		await expect(portrait).toHaveAttribute("sizes", "160px");
 		await expect(portrait).toHaveAttribute("width", /^\d+$/);
 		await expect(portrait).toHaveAttribute("height", /^\d+$/);
 		await expect(portrait).toHaveAttribute("loading", "lazy");
