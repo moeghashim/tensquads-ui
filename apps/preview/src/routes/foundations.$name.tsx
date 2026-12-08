@@ -398,6 +398,7 @@ function Mascots({ locale }: { locale: Locale }) {
 							sizes="160px"
 							width={width}
 							height={height}
+							style={{ aspectRatio: `${width} / ${height}` }}
 							alt=""
 							loading="lazy"
 							decoding="async"
