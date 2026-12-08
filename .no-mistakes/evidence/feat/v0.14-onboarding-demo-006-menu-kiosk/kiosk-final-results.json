@@ -1,0 +1,31 @@
+{
+  "results": [
+    {
+      "name": "Browse all three local menus in English/Arabic and light/dark at desktop/mobile widths; categories, WebP images and layout work without external requests",
+      "result": "pass"
+    },
+    {
+      "name": "Matcha quick add charges displayed SAR 25; extra shot charges SAR 30 and checkout adds 15% VAT in both locales",
+      "result": "pass"
+    },
+    {
+      "name": "Every burger Triple option shows its actual increase and charged amount in English and Arabic",
+      "result": "pass"
+    },
+    {
+      "name": "Removing default burger pickles or Cantina tortillas creates a distinguishable order line and receipt in both locales",
+      "result": "pass"
+    },
+    {
+      "name": "Keyboard users change categories/options/toppings, remain in the customise sheet, return focus on Escape, and update quantities through empty checkout guard",
+      "result": "pass"
+    },
+    {
+      "name": "Cantina dietary/allergen filters combine and clear exclusions; Arabic mobile dark layout stays usable",
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "execution_notes": "Production build exit 0. Initial development run loaded upstream OpenUI devtools; production has zero external requests. Production keyboard rerun waits for observable dialog dismissal, replacing the immediate hidden-state probe that raced dismissal. All final scenarios pass. No product changes."
+}

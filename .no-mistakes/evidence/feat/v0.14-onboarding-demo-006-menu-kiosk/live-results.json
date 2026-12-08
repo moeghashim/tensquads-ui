@@ -1,0 +1,287 @@
+{
+  "surface": "Production Vite build of the real MenuKiosk mounted with React at localhost:5196; synthetic empty orders populated through UI actions",
+  "oracle": "Task 006/D58, accepted R1/R2, worked totals: SAR99 +15%=113.85; Matcha25/30; Triple42/54/50/56",
+  "results": [
+    {
+      "name": "Browse all three local demo menus in English/Arabic, light/dark, desktop/390px; categories and WebP photos load without overflow or external calls",
+      "result": "pass",
+      "details": [
+        "burgers/en/light/1440: all photos decoded, category taps worked, no overflow",
+        "burgers/en/light/390: all photos decoded, category taps worked, no overflow",
+        "burgers/en/dark/1440: all photos decoded, category taps worked, no overflow",
+        "burgers/en/dark/390: all photos decoded, category taps worked, no overflow",
+        "burgers/ar/light/1440: all photos decoded, category taps worked, no overflow",
+        "burgers/ar/light/390: all photos decoded, category taps worked, no overflow",
+        "burgers/ar/dark/1440: all photos decoded, category taps worked, no overflow",
+        "burgers/ar/dark/390: all photos decoded, category taps worked, no overflow",
+        "cafe/en/light/1440: all photos decoded, category taps worked, no overflow",
+        "cafe/en/light/390: all photos decoded, category taps worked, no overflow",
+        "cafe/en/dark/1440: all photos decoded, category taps worked, no overflow",
+        "cafe/en/dark/390: all photos decoded, category taps worked, no overflow",
+        "cafe/ar/light/1440: all photos decoded, category taps worked, no overflow",
+        "cafe/ar/light/390: all photos decoded, category taps worked, no overflow",
+        "cafe/ar/dark/1440: all photos decoded, category taps worked, no overflow",
+        "cafe/ar/dark/390: all photos decoded, category taps worked, no overflow",
+        "cantina/en/light/1440: all photos decoded, category taps worked, no overflow",
+        "cantina/en/light/390: all photos decoded, category taps worked, no overflow",
+        "cantina/en/dark/1440: all photos decoded, category taps worked, no overflow",
+        "cantina/en/dark/390: all photos decoded, category taps worked, no overflow",
+        "cantina/ar/light/1440: all photos decoded, category taps worked, no overflow",
+        "cantina/ar/light/390: all photos decoded, category taps worked, no overflow",
+        "cantina/ar/dark/1440: all photos decoded, category taps worked, no overflow",
+        "cantina/ar/dark/390: all photos decoded, category taps worked, no overflow"
+      ]
+    },
+    {
+      "name": "Customise burgers by keyboard, trap/restore focus, charge advertised Triple prices, and distinguish every default topping removal in both locales",
+      "result": "pass",
+      "details": [
+        "en/classic_smash: Triple +8, charged 42",
+        "en/classic_smash: retained removals House pickles, Crisp lettuce, Roma tomato, Grilled onions, House sauce",
+        "en/truffle_swiss: Triple +12, charged 54",
+        "en/truffle_swiss: retained removals Grilled onions, Cremini mushrooms, House sauce",
+        "en/nashville_chicken: Triple +12, charged 50",
+        "en/nashville_chicken: retained removals House pickles, Crisp lettuce, House sauce",
+        "en/smoky_bbq: Triple +12, charged 56",
+        "en/smoky_bbq: retained removals House pickles, Grilled onions, Smoked beef bacon, House sauce",
+        "ar/classic_smash: Triple +8, charged 42",
+        "ar/classic_smash: retained removals مخلل البيت, خس طازج, طماطم, بصل مشوي, صلصة البيت",
+        "ar/truffle_swiss: Triple +12, charged 54",
+        "ar/truffle_swiss: retained removals بصل مشوي, فطر كريميني, صلصة البيت",
+        "ar/nashville_chicken: Triple +12, charged 50",
+        "ar/nashville_chicken: retained removals مخلل البيت, خس طازج, صلصة البيت",
+        "ar/smoky_bbq: Triple +12, charged 56",
+        "ar/smoky_bbq: retained removals مخلل البيت, بصل مشوي, لحم مقدد مدخّن, صلصة البيت"
+      ]
+    },
+    {
+      "name": "Quick-add Matcha at its displayed SAR 25 and customise oat milk plus an extra shot for SAR 30 in both locales",
+      "result": "pass",
+      "details": [
+        {
+          "locale": "en",
+          "quickAdd": 28.75,
+          "custom": {
+            "menu": "cafe",
+            "lines": [
+              {
+                "key": "matcha|caffeine=extra_shot&milk=oat&sugar=less&temp=iced|",
+                "itemId": "matcha",
+                "unitPrice": 30,
+                "quantity": 1,
+                "customisation": {
+                  "options": {
+                    "temp": "iced",
+                    "milk": "oat",
+                    "sugar": "less",
+                    "caffeine": "extra_shot"
+                  },
+                  "toggles": []
+                }
+              }
+            ],
+            "totals": {
+              "itemCount": 1,
+              "subtotal": 30,
+              "vat": 4.5,
+              "total": 34.5
+            }
+          }
+        },
+        {
+          "locale": "ar",
+          "quickAdd": 28.75,
+          "custom": {
+            "menu": "cafe",
+            "lines": [
+              {
+                "key": "matcha|caffeine=extra_shot&milk=oat&sugar=less&temp=iced|",
+                "itemId": "matcha",
+                "unitPrice": 30,
+                "quantity": 1,
+                "customisation": {
+                  "options": {
+                    "temp": "iced",
+                    "milk": "oat",
+                    "sugar": "less",
+                    "caffeine": "extra_shot"
+                  },
+                  "toggles": []
+                }
+              }
+            ],
+            "totals": {
+              "itemCount": 1,
+              "subtotal": 30,
+              "vat": 4.5,
+              "total": 34.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Toggle Cantina dietary/allergen filters, inspect incompatible dishes, and retain removed tortillas through checkout in both locales",
+      "result": "pass",
+      "details": [
+        {
+          "locale": "en",
+          "order": {
+            "menu": "cantina",
+            "lines": [
+              {
+                "key": "mole_poblano|spice=medium|extra_tortillas",
+                "itemId": "mole_poblano",
+                "unitPrice": 68,
+                "quantity": 1,
+                "customisation": {
+                  "options": {
+                    "spice": "medium"
+                  },
+                  "toggles": [
+                    "extra_tortillas"
+                  ]
+                }
+              },
+              {
+                "key": "mole_poblano|spice=medium|",
+                "itemId": "mole_poblano",
+                "unitPrice": 68,
+                "quantity": 1,
+                "customisation": {
+                  "options": {
+                    "spice": "medium"
+                  },
+                  "toggles": []
+                }
+              }
+            ],
+            "totals": {
+              "itemCount": 2,
+              "subtotal": 136,
+              "vat": 20.4,
+              "total": 156.4
+            }
+          }
+        },
+        {
+          "locale": "ar",
+          "order": {
+            "menu": "cantina",
+            "lines": [
+              {
+                "key": "mole_poblano|spice=medium|extra_tortillas",
+                "itemId": "mole_poblano",
+                "unitPrice": 68,
+                "quantity": 1,
+                "customisation": {
+                  "options": {
+                    "spice": "medium"
+                  },
+                  "toggles": [
+                    "extra_tortillas"
+                  ]
+                }
+              },
+              {
+                "key": "mole_poblano|spice=medium|",
+                "itemId": "mole_poblano",
+                "unitPrice": 68,
+                "quantity": 1,
+                "customisation": {
+                  "options": {
+                    "spice": "medium"
+                  },
+                  "toggles": []
+                }
+              }
+            ],
+            "totals": {
+              "itemCount": 2,
+              "subtotal": 136,
+              "vat": 20.4,
+              "total": 156.4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Merge identical items, change quantities by keyboard, remove to empty with checkout disabled, then confirm 15% VAT and start a fresh local order",
+      "result": "pass",
+      "details": {
+        "menu": "burgers",
+        "lines": [
+          {
+            "key": "classic_smash|bun=brioche&cheese=american&heat=mild&patties=double|lettuce,onions,pickles,sauce,tomato",
+            "itemId": "classic_smash",
+            "unitPrice": 34,
+            "quantity": 1,
+            "customisation": {
+              "options": {
+                "patties": "double",
+                "cheese": "american",
+                "heat": "mild",
+                "bun": "brioche"
+              },
+              "toggles": [
+                "pickles",
+                "lettuce",
+                "tomato",
+                "onions",
+                "sauce"
+              ]
+            }
+          },
+          {
+            "key": "truffle_swiss|bun=brioche&cheese=swiss&heat=mild&patties=single|mushrooms,onions,sauce",
+            "itemId": "truffle_swiss",
+            "unitPrice": 42,
+            "quantity": 1,
+            "customisation": {
+              "options": {
+                "patties": "single",
+                "cheese": "swiss",
+                "heat": "mild",
+                "bun": "brioche"
+              },
+              "toggles": [
+                "mushrooms",
+                "onions",
+                "sauce"
+              ]
+            }
+          },
+          {
+            "key": "fries||",
+            "itemId": "fries",
+            "unitPrice": 14,
+            "quantity": 1,
+            "customisation": {
+              "options": {},
+              "toggles": []
+            }
+          },
+          {
+            "key": "cola||",
+            "itemId": "cola",
+            "unitPrice": 9,
+            "quantity": 1,
+            "customisation": {
+              "options": {},
+              "toggles": []
+            }
+          }
+        ],
+        "totals": {
+          "itemCount": 4,
+          "subtotal": 99,
+          "vat": 14.85,
+          "total": 113.85
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "external": []
+}

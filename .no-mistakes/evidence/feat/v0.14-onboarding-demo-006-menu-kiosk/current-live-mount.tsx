@@ -1,0 +1,14 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {MenuKiosk} from '../templates/onboarding/menu/MenuKiosk';
+import '@tensquads/ui/fonts.css';
+import '@tensquads/ui/tokens.css';
+import '@tensquads/ui/styles.css';
+import '../templates/onboarding/menu/menu-kiosk.css';
+const q=new URLSearchParams(location.search);
+const locale=q.get('locale')==='ar'?'ar':'en';
+document.documentElement.lang=locale;
+document.documentElement.dir=locale==='ar'?'rtl':'ltr';
+document.documentElement.dataset.theme=q.get('theme')||'light';
+document.body.style.cssText='margin:0;padding:20px;background:var(--ts-canvas);color:var(--ts-text);font-family:var(--ts-font-sans)';
+createRoot(document.getElementById('root')!).render(<MenuKiosk menu={(q.get('menu')||'burgers') as any} locale={locale} onCheckout={o=>{document.body.dataset.checkout=JSON.stringify(o)}} />);

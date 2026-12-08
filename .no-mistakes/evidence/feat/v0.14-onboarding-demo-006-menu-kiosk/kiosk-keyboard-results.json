@@ -1,0 +1,10 @@
+{
+  "results": [
+    {
+      "name": "Keyboard users change categories/options/toppings, remain in the customise sheet, return focus on Escape, and update quantities through empty checkout guard",
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "external": []
+}

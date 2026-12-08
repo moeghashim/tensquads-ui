@@ -1,0 +1,47 @@
+FAIL Browse all three local menus in English/Arabic and light/dark at desktop/mobile widths; categories, WebP images and layout work without external requests expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 14
+
+- Array []
++ Array [
++   "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
++   "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
++   "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
++   "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
++   "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
++   "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
++   "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
++   "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
++   "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
++   "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
++   "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
++   "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
++ ]
+PASS Matcha quick add charges displayed SAR 25; extra shot charges SAR 30 and checkout adds 15% VAT in both locales
+FAIL Every burger Triple option shows its actual increase and charged amount in English and Arabic expect(locator).toHaveText(expected) failed
+
+Locator: locator('.ob-kiosk__order-price')
+Expected: "SAR 42"
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toHaveText" locator('.ob-kiosk__order-price') with timeout 5000ms
+  - waiting for locator('.ob-kiosk__order-price')
+
+PASS Removing default burger pickles or Cantina tortillas creates a distinguishable order line and receipt in both locales
+FAIL Keyboard users change categories/options/toppings, remain in the customise sheet, return focus on Escape, and update quantities through empty checkout guard expect(locator).not.toBeVisible() failed
+
+Locator:  getByRole('dialog')
+Expected: not visible
+Received: visible
+Timeout:  5000ms
+
+Call log:
+  - Expect "not toBeVisible" getByRole('dialog') with timeout 5000ms
+  - waiting for getByRole('dialog')
+    14 × locator resolved to <div data-open="" role="dialog" tabindex="-1" data-expanded="" aria-modal="true" data-side="right" data-driver="pointer" id="ui-sdk-_r_b_-content" data-snap-point="content" data-slot="drawer-content" aria-labelledby="ui-sdk-_r_b_-title" class="ts-drawer__content ob-kiosk-sheet" aria-describedby="ui-sdk-_r_b_-description">…</div>
+       - unexpected value "visible"
+
+PASS Cantina dietary/allergen filters combine and clear exclusions; Arabic mobile dark layout stays usable

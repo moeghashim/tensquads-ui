@@ -1,0 +1,56 @@
+{
+  "results": [
+    {
+      "name": "Browse all three local menus in English/Arabic and light/dark at desktop/mobile widths; categories, WebP images and layout work without external requests",
+      "result": "fail",
+      "error": "expect(received).toEqual(expected) // deep equality\n\n- Expected  -  1\n+ Received  + 14\n\n- Array []\n+ Array [\n+   \"https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164\",\n+   \"https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164\",\n+   \"https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164\",\n+   \"https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164\",\n+   \"https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164\",\n+   \"https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164\",\n+   \"https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164\",\n+   \"https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164\",\n+   \"https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164\",\n+   \"https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164\",\n+   \"https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164\",\n+   \"https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164\",\n+ ]"
+    },
+    {
+      "name": "Matcha quick add charges displayed SAR 25; extra shot charges SAR 30 and checkout adds 15% VAT in both locales",
+      "result": "pass"
+    },
+    {
+      "name": "Every burger Triple option shows its actual increase and charged amount in English and Arabic",
+      "result": "fail",
+      "error": "expect(locator).toHaveText(expected) failed\n\nLocator: locator('.ob-kiosk__order-price')\nExpected: \"SAR 42\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveText\" locator('.ob-kiosk__order-price') with timeout 5000ms\n  - waiting for locator('.ob-kiosk__order-price')\n"
+    },
+    {
+      "name": "Removing default burger pickles or Cantina tortillas creates a distinguishable order line and receipt in both locales",
+      "result": "pass"
+    },
+    {
+      "name": "Keyboard users change categories/options/toppings, remain in the customise sheet, return focus on Escape, and update quantities through empty checkout guard",
+      "result": "fail",
+      "error": "expect(locator).not.toBeVisible() failed\n\nLocator:  getByRole('dialog')\nExpected: not visible\nReceived: visible\nTimeout:  5000ms\n\nCall log:\n  - Expect \"not toBeVisible\" getByRole('dialog') with timeout 5000ms\n  - waiting for getByRole('dialog')\n    14 × locator resolved to <div data-open=\"\" role=\"dialog\" tabindex=\"-1\" data-expanded=\"\" aria-modal=\"true\" data-side=\"right\" data-driver=\"pointer\" id=\"ui-sdk-_r_b_-content\" data-snap-point=\"content\" data-slot=\"drawer-content\" aria-labelledby=\"ui-sdk-_r_b_-title\" class=\"ts-drawer__content ob-kiosk-sheet\" aria-describedby=\"ui-sdk-_r_b_-description\">…</div>\n       - unexpected value \"visible\"\n"
+    },
+    {
+      "name": "Cantina dietary/allergen filters combine and clear exclusions; Arabic mobile dark layout stays usable",
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "external": [
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164",
+    "https://cdn.jsdelivr.net/npm/@openuidev/devtools@0/dist/devtools.browser.js?t=5989164"
+  ]
+}

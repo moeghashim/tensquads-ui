@@ -1,0 +1,9 @@
+PASS Browse all three local menus in English/Arabic and light/dark at desktop/mobile widths; categories, WebP images and layout work without external requests
+PASS Matcha quick add charges displayed SAR 25; extra shot charges SAR 30 and checkout adds 15% VAT in both locales
+PASS Every burger Triple option shows its actual increase and charged amount in English and Arabic
+PASS Removing default burger pickles or Cantina tortillas creates a distinguishable order line and receipt in both locales
+FAIL Keyboard users change categories/options/toppings, remain in the customise sheet, return focus on Escape, and update quantities through empty checkout guard locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('dialog').getByRole('button', { name: 'Cancel', exact: true })[22m
+
+PASS Cantina dietary/allergen filters combine and clear exclusions; Arabic mobile dark layout stays usable
