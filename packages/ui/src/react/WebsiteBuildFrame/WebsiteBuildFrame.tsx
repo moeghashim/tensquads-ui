@@ -193,7 +193,11 @@ function isNestedInteractive(target: EventTarget | null, currentTarget: EventTar
 	if (!(target instanceof Element)) return false;
 	let node: Element | null = target;
 	while (node && node !== currentTarget) {
-		if (node.matches(NESTED_INTERACTIVE_SELECTOR) || hasNonNegativeTabIndex(node)) {
+		if (
+			node.matches(NESTED_INTERACTIVE_SELECTOR) ||
+			hasNonNegativeTabIndex(node) ||
+			(node instanceof HTMLLabelElement && node.control !== null)
+		) {
 			return true;
 		}
 		node = node.parentElement;

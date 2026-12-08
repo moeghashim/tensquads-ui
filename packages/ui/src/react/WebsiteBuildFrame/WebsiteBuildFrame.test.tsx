@@ -177,6 +177,56 @@ describe("WebsiteBuildFrame", () => {
 		expect(heroSection).toHaveAttribute("data-selected", "false");
 	});
 
+	it.each([
+		["building", "body", "wrapped"],
+		["building", "body", "for"],
+		["building", "children", "wrapped"],
+		["building", "children", "for"],
+		["done", "body", "wrapped"],
+		["done", "body", "for"],
+		["done", "children", "wrapped"],
+		["done", "children", "for"],
+	] as const)("activates a %s section's %s %s label without toggling its why note", (state, slot, association) => {
+		const onSelectedSectionChange = vi.fn();
+		const content =
+			association === "wrapped" ? (
+				<label>
+					<input type="checkbox" />
+					<span>Delivery</span>
+				</label>
+			) : (
+				<>
+					<input id="delivery" type="checkbox" />
+					<label htmlFor="delivery">
+						<span>Delivery</span>
+					</label>
+				</>
+			);
+		const { container } = render(
+			<WebsiteBuildFrame
+				address="example.test"
+				sections={[{ id: "delivery", tag: "Delivery", title: "Delivery options", why: "Local demand", state, [slot]: content }]}
+				onSelectedSectionChange={onSelectedSectionChange}
+			/>,
+		);
+		const section = container.querySelector('[data-section-id="delivery"]') as HTMLElement;
+		const checkbox = screen.getByRole("checkbox", { name: "Delivery" });
+		const labelText = within(section).getByText("Delivery", { selector: "label span" });
+
+		fireEvent.click(labelText);
+		expect(checkbox).toBeChecked();
+		expect(section).toHaveAttribute("data-selected", "false");
+		expect(onSelectedSectionChange).not.toHaveBeenCalled();
+
+		fireEvent.click(section);
+		expect(section).toHaveAttribute("data-selected", "true");
+		onSelectedSectionChange.mockClear();
+		fireEvent.click(labelText);
+		expect(checkbox).not.toBeChecked();
+		expect(section).toHaveAttribute("data-selected", "true");
+		expect(onSelectedSectionChange).not.toHaveBeenCalled();
+	});
+
 	it("toggles a nested div-rendered Switch in a section body without changing the why note state", () => {
 		const onCheckedChange = vi.fn();
 		const first = SAMPLE_SECTIONS[0];
