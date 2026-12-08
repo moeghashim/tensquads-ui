@@ -1,0 +1,553 @@
+{
+  "version": 1,
+  "decision": "PLAN.md D56",
+  "note": "Head crops (sizes < 64 px) are square in master pixels, centred on each mascot's face with eyes ~44% from top. Full frames (sizes >= 64 px) show the whole portrait contained in a square box.",
+  "crops": {
+    "petra": {
+      "id": "master",
+      "name": "Petra",
+      "arabicName": "بترا",
+      "role": "Master",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/petra-320.webp",
+        "640": "mascots/portraits/web/petra-640.webp"
+      },
+      "masterSize": {
+        "width": 1128,
+        "height": 1394
+      },
+      "head": {
+        "normalized": {
+          "x": 0.1853,
+          "y": 0.1664,
+          "width": 0.6002,
+          "height": 0.4857
+        },
+        "pixels": {
+          "x": 209,
+          "y": 232,
+          "width": 677,
+          "height": 677
+        }
+      },
+      "full": {
+        "normalized": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1128,
+          "height": 1394
+        }
+      }
+    },
+    "pisa": {
+      "id": "orders",
+      "name": "Pisa",
+      "arabicName": "بيزا",
+      "role": "Orders",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/pisa-320.webp",
+        "640": "mascots/portraits/web/pisa-640.webp"
+      },
+      "masterSize": {
+        "width": 1128,
+        "height": 1394
+      },
+      "head": {
+        "normalized": {
+          "x": 0.2154,
+          "y": 0.2238,
+          "width": 0.5798,
+          "height": 0.4692
+        },
+        "pixels": {
+          "x": 243,
+          "y": 312,
+          "width": 654,
+          "height": 654
+        }
+      },
+      "full": {
+        "normalized": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1128,
+          "height": 1394
+        }
+      }
+    },
+    "kyoto": {
+      "id": "support",
+      "name": "Kyoto",
+      "arabicName": "كيوتو",
+      "role": "Support",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/kyoto-320.webp",
+        "640": "mascots/portraits/web/kyoto-640.webp"
+      },
+      "masterSize": {
+        "width": 1128,
+        "height": 1394
+      },
+      "head": {
+        "normalized": {
+          "x": 0.1853,
+          "y": 0.132,
+          "width": 0.6401,
+          "height": 0.5179
+        },
+        "pixels": {
+          "x": 209,
+          "y": 184,
+          "width": 722,
+          "height": 722
+        }
+      },
+      "full": {
+        "normalized": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1128,
+          "height": 1394
+        }
+      }
+    },
+    "rio": {
+      "id": "marketing",
+      "name": "Rio",
+      "arabicName": "ريو",
+      "role": "Marketing",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/rio-320.webp",
+        "640": "mascots/portraits/web/rio-640.webp"
+      },
+      "masterSize": {
+        "width": 1128,
+        "height": 1394
+      },
+      "head": {
+        "normalized": {
+          "x": 0.18,
+          "y": 0.1664,
+          "width": 0.6002,
+          "height": 0.4857
+        },
+        "pixels": {
+          "x": 203,
+          "y": 232,
+          "width": 677,
+          "height": 677
+        }
+      },
+      "full": {
+        "normalized": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1128,
+          "height": 1394
+        }
+      }
+    },
+    "zurich": {
+      "id": "finance",
+      "name": "Zurich",
+      "arabicName": "زيورخ",
+      "role": "Finance",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/zurich-320.webp",
+        "640": "mascots/portraits/web/zurich-640.webp"
+      },
+      "masterSize": {
+        "width": 1129,
+        "height": 1393
+      },
+      "head": {
+        "normalized": {
+          "x": 0.1249,
+          "y": 0.1486,
+          "width": 0.62,
+          "height": 0.5025
+        },
+        "pixels": {
+          "x": 141,
+          "y": 207,
+          "width": 700,
+          "height": 700
+        }
+      },
+      "full": {
+        "normalized": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1129,
+          "height": 1393
+        }
+      }
+    },
+    "giza": {
+      "id": "inventory",
+      "name": "Giza",
+      "arabicName": "الجيزة",
+      "role": "Inventory",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/giza-320.webp",
+        "640": "mascots/portraits/web/giza-640.webp"
+      },
+      "masterSize": {
+        "width": 1128,
+        "height": 1394
+      },
+      "head": {
+        "normalized": {
+          "x": 0.18,
+          "y": 0.2166,
+          "width": 0.6002,
+          "height": 0.4857
+        },
+        "pixels": {
+          "x": 203,
+          "y": 302,
+          "width": 677,
+          "height": 677
+        }
+      },
+      "full": {
+        "normalized": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1128,
+          "height": 1394
+        }
+      }
+    },
+    "machu": {
+      "id": "market",
+      "name": "Machu",
+      "arabicName": "ماتشو",
+      "role": "Market researcher",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/machu-320.webp",
+        "640": "mascots/portraits/web/machu-640.webp"
+      },
+      "masterSize": {
+        "width": 1128,
+        "height": 1394
+      },
+      "head": {
+        "normalized": {
+          "x": 0.18,
+          "y": 0.1664,
+          "width": 0.6002,
+          "height": 0.4857
+        },
+        "pixels": {
+          "x": 203,
+          "y": 232,
+          "width": 677,
+          "height": 677
+        }
+      },
+      "full": {
+        "normalized": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1128,
+          "height": 1394
+        }
+      }
+    },
+    "angkor": {
+      "id": "website",
+      "name": "Angkor",
+      "arabicName": "أنغكور",
+      "role": "Website builder",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/angkor-320.webp",
+        "640": "mascots/portraits/web/angkor-640.webp"
+      },
+      "masterSize": {
+        "width": 1129,
+        "height": 1393
+      },
+      "head": {
+        "normalized": {
+          "x": 0.1895,
+          "y": 0.2132,
+          "width": 0.5802,
+          "height": 0.4702
+        },
+        "pixels": {
+          "x": 214,
+          "y": 297,
+          "width": 655,
+          "height": 655
+        }
+      },
+      "full": {
+        "normalized": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1129,
+          "height": 1393
+        }
+      }
+    },
+    "delphi": {
+      "id": "analytics",
+      "name": "Delphi",
+      "arabicName": "دلفي",
+      "role": "Analytics",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/delphi-320.webp",
+        "640": "mascots/portraits/web/delphi-640.webp"
+      },
+      "masterSize": {
+        "width": 1128,
+        "height": 1394
+      },
+      "head": {
+        "normalized": {
+          "x": 0.1853,
+          "y": 0.1263,
+          "width": 0.6002,
+          "height": 0.4857
+        },
+        "pixels": {
+          "x": 209,
+          "y": 176,
+          "width": 677,
+          "height": 677
+        }
+      },
+      "full": {
+        "normalized": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1128,
+          "height": 1394
+        }
+      }
+    },
+    "sydney": {
+      "id": "hr",
+      "name": "Sydney",
+      "arabicName": "سيدني",
+      "role": "People",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/sydney-320.webp",
+        "640": "mascots/portraits/web/sydney-640.webp"
+      },
+      "masterSize": {
+        "width": 1128,
+        "height": 1394
+      },
+      "head": {
+        "normalized": {
+          "x": 0.1498,
+          "y": 0.2066,
+          "width": 0.6002,
+          "height": 0.4857
+        },
+        "pixels": {
+          "x": 169,
+          "y": 288,
+          "width": 677,
+          "height": 677
+        }
+      },
+      "full": {
+        "normalized": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1128,
+          "height": 1394
+        }
+      }
+    },
+    "greenwich": {
+      "id": "places",
+      "name": "Greenwich",
+      "arabicName": "غرينتش",
+      "role": "Places",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/greenwich-320.webp",
+        "640": "mascots/portraits/web/greenwich-640.webp"
+      },
+      "masterSize": {
+        "width": 1128,
+        "height": 1394
+      },
+      "head": {
+        "normalized": {
+          "x": 0.18,
+          "y": 0.2461,
+          "width": 0.6002,
+          "height": 0.4857
+        },
+        "pixels": {
+          "x": 203,
+          "y": 343,
+          "width": 677,
+          "height": 677
+        }
+      },
+      "full": {
+        "normalized": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1128,
+          "height": 1394
+        }
+      }
+    },
+    "alexandria": {
+      "id": "catalog",
+      "name": "Alexandria",
+      "arabicName": "الإسكندرية",
+      "role": "Catalog",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/alexandria-320.webp",
+        "640": "mascots/portraits/web/alexandria-640.webp"
+      },
+      "masterSize": {
+        "width": 1128,
+        "height": 1394
+      },
+      "head": {
+        "normalized": {
+          "x": 0.1596,
+          "y": 0.1062,
+          "width": 0.6002,
+          "height": 0.4857
+        },
+        "pixels": {
+          "x": 180,
+          "y": 148,
+          "width": 677,
+          "height": 677
+        }
+      },
+      "full": {
+        "normalized": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1128,
+          "height": 1394
+        }
+      }
+    },
+    "venice": {
+      "id": "channels",
+      "name": "Venice",
+      "arabicName": "البندقية",
+      "role": "Channels",
+      "portraitWeb": {
+        "320": "mascots/portraits/web/venice-320.webp",
+        "640": "mascots/portraits/web/venice-640.webp"
+      },
+      "masterSize": {
+        "width": 1129,
+        "height": 1393
+      },
+      "head": {
+        "normalized": {
+          "x": 0.1851,
+          "y": 0.1464,
+          "width": 0.5996,
+          "height": 0.486
+        },
+        "pixels": {
+          "x": 209,
+          "y": 204,
+          "width": 677,
+          "height": 677
+        }
+      },
+      "full": {
+        "normalized": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1129,
+          "height": 1393
+        }
+      }
+    }
+  }
+}
