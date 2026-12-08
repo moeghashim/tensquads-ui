@@ -1,11 +1,16 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { createElement } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/TensquadsRenderer.js";
 import { Button } from "../Button/Button.js";
+import { Switch, SwitchThumb } from "../Switch/Switch.js";
 import { WebsiteBuildFrame, type WebsiteBuildSection } from "./WebsiteBuildFrame.js";
 
+beforeEach(() => {
+	Element.prototype.getAnimations = () => [];
+});
 afterEach(cleanup);
 
 const SAMPLE_SECTIONS: WebsiteBuildSection[] = [
@@ -170,6 +175,110 @@ describe("WebsiteBuildFrame", () => {
 		fireEvent.click(screen.getByRole("button", { name: "Order from interactive menu" }));
 		expect(onCta).toHaveBeenCalledTimes(1);
 		expect(heroSection).toHaveAttribute("data-selected", "false");
+	});
+
+	it("toggles a nested div-rendered Switch in a section body without changing the why note state", () => {
+		const onCheckedChange = vi.fn();
+		const first = SAMPLE_SECTIONS[0];
+		expect(first).toBeDefined();
+		if (!first) return;
+		const sections: WebsiteBuildSection[] = [
+			{
+				...first,
+				body: (
+					<Switch aria-label="Late-night delivery" render={<div />} onCheckedChange={onCheckedChange}>
+						<SwitchThumb />
+					</Switch>
+				),
+			},
+		];
+		const { container } = render(
+			<WebsiteBuildFrame address="nightgriddle.sa" sections={sections} defaultSelectedSectionId="hero" />,
+		);
+		const heroSection = container.querySelector('[data-section-id="hero"]') as HTMLElement;
+		const toggle = screen.getByRole("switch", { name: "Late-night delivery" });
+
+		expect(heroSection).toHaveAttribute("data-selected", "true");
+		expect(toggle).toHaveAttribute("aria-checked", "false");
+
+		fireEvent.click(toggle);
+		expect(toggle).toHaveAttribute("aria-checked", "true");
+		expect(onCheckedChange).toHaveBeenCalledTimes(1);
+		expect(heroSection).toHaveAttribute("data-selected", "true");
+	});
+
+	it("ignores clicks on ARIA interactive roles, contenteditable, and non-negative tabindex while allowing inert descendants", () => {
+		const first = SAMPLE_SECTIONS[0];
+		expect(first).toBeDefined();
+		if (!first) return;
+		const sections: WebsiteBuildSection[] = [
+			{
+				...first,
+				body: (
+					<div>
+						{createElement("div", { role: "checkbox", "aria-checked": "false", "aria-label": "Extra cheese" })}
+						{createElement("div", { role: "slider", "aria-valuenow": 5, "aria-label": "Spice level" })}
+						<div contentEditable suppressContentEditableWarning data-testid="editable">
+							Note
+						</div>
+						{createElement("div", { tabIndex: 0, "data-testid": "focusable" }, "Focusable card")}
+						<div contentEditable={false} data-testid="non-editable">
+							Static label
+						</div>
+						<div tabIndex={-1} data-testid="neg-tabindex">
+							Programmatic focus only
+						</div>
+					</div>
+				),
+			},
+		];
+		const { container } = render(<WebsiteBuildFrame address="nightgriddle.sa" sections={sections} />);
+		const heroSection = container.querySelector('[data-section-id="hero"]') as HTMLElement;
+
+		fireEvent.click(screen.getByRole("checkbox", { name: "Extra cheese" }));
+		fireEvent.click(screen.getByRole("slider", { name: "Spice level" }));
+		fireEvent.click(screen.getByTestId("editable"));
+		fireEvent.click(screen.getByTestId("focusable"));
+		expect(heroSection).toHaveAttribute("data-selected", "false");
+
+		fireEvent.click(screen.getByTestId("non-editable"));
+		expect(heroSection).toHaveAttribute("data-selected", "true");
+
+		fireEvent.click(screen.getByTestId("neg-tabindex"));
+		expect(heroSection).toHaveAttribute("data-selected", "false");
+	});
+
+	it("supports controlled selectedSectionId", () => {
+		const onSelectedSectionChange = vi.fn();
+		const { container, rerender } = render(
+			<WebsiteBuildFrame
+				address="nightgriddle.sa"
+				selectedSectionId="hero"
+				onSelectedSectionChange={onSelectedSectionChange}
+				sections={SAMPLE_SECTIONS}
+			/>,
+		);
+		const heroSection = container.querySelector('[data-section-id="hero"]') as HTMLElement;
+		const menuSection = container.querySelector('[data-section-id="menu"]') as HTMLElement;
+
+		expect(heroSection).toHaveAttribute("data-selected", "true");
+		expect(menuSection).toHaveAttribute("data-selected", "false");
+
+		fireEvent.click(within(menuSection).getByRole("button"));
+		expect(onSelectedSectionChange).toHaveBeenLastCalledWith("menu");
+		expect(heroSection).toHaveAttribute("data-selected", "true");
+		expect(menuSection).toHaveAttribute("data-selected", "false");
+
+		rerender(
+			<WebsiteBuildFrame
+				address="nightgriddle.sa"
+				selectedSectionId="menu"
+				onSelectedSectionChange={onSelectedSectionChange}
+				sections={SAMPLE_SECTIONS}
+			/>,
+		);
+		expect(heroSection).toHaveAttribute("data-selected", "false");
+		expect(menuSection).toHaveAttribute("data-selected", "true");
 	});
 
 	it("switches device width and mirrors frame content dir/lang when frame locale changes inside an English page", () => {

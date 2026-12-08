@@ -216,6 +216,12 @@
 		white-space: nowrap;
 	}
 
+	.ts-wbf__content,
+	.ts-wbf__accordion-item,
+	.ts-wbf__why-panel {
+		min-inline-size: 0;
+	}
+
 	.ts-wbf__body {
 		padding: var(--ts-space-5);
 		display: flex;
@@ -375,6 +381,11 @@
 		flex-direction: column;
 		gap: var(--ts-space-2);
 		animation: ts-wbf-why-in var(--ts-duration-enter) var(--ts-ease-enter) both;
+	}
+
+	.ts-wbf__why-panel[data-closed] .ts-wbf__why,
+	.ts-wbf__why-panel[data-ending-style] .ts-wbf__why {
+		animation: none;
 	}
 
 	.ts-wbf__why-head {

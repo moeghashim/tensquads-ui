@@ -1,9 +1,17 @@
 import {
+	Accordion,
+	AccordionHeader,
+	AccordionItem,
+	AccordionPanel,
+	AccordionTrigger,
+	createAccordionController,
+} from "@ui-sdk/react/accordion";
+import {
 	type ComponentProps,
 	type KeyboardEvent,
 	type MouseEvent,
 	type ReactNode,
-	useId,
+	useMemo,
 	useRef,
 	useState,
 } from "react";
@@ -149,10 +157,48 @@ function SectionTag({ tag, tone = "default" }: { tag: string; tone?: WebsiteBuil
 	);
 }
 
+const NESTED_INTERACTIVE_SELECTOR = [
+	"a",
+	"button",
+	"input",
+	"select",
+	"textarea",
+	"summary",
+	'[role="button"]',
+	'[role="link"]',
+	'[role="switch"]',
+	'[role="checkbox"]',
+	'[role="radio"]',
+	'[role="slider"]',
+	'[role="spinbutton"]',
+	'[role="textbox"]',
+	'[role="combobox"]',
+	'[role="menuitem"]',
+	'[role="menuitemcheckbox"]',
+	'[role="menuitemradio"]',
+	'[role="tab"]',
+	'[role="option"]',
+	'[contenteditable]:not([contenteditable="false"])',
+].join(", ");
+
+function hasNonNegativeTabIndex(element: Element): boolean {
+	const value = element.getAttribute("tabindex");
+	if (value === null) return false;
+	const trimmed = value.trim();
+	if (!/^\+?\d+$/.test(trimmed)) return false;
+	return Number.parseInt(trimmed, 10) >= 0;
+}
+
 function isNestedInteractive(target: EventTarget | null, currentTarget: EventTarget | null): boolean {
 	if (!(target instanceof Element)) return false;
-	const interactive = target.closest('a, button, input, select, textarea, summary, [role="button"], [role="link"]');
-	return Boolean(interactive && interactive !== currentTarget);
+	let node: Element | null = target;
+	while (node && node !== currentTarget) {
+		if (node.matches(NESTED_INTERACTIVE_SELECTOR) || hasNonNegativeTabIndex(node)) {
+			return true;
+		}
+		node = node.parentElement;
+	}
+	return false;
 }
 
 export function WebsiteBuildFrame({
@@ -177,15 +223,25 @@ export function WebsiteBuildFrame({
 	className,
 	...props
 }: WebsiteBuildFrameProps) {
-	const baseId = useId();
 	const openerRef = useRef<HTMLElement | null>(null);
+	const [accordion] = useState(() => createAccordionController<string>());
 	const [localDevice, setLocalDevice] = useState<WebsiteBuildDevice>(defaultDevice);
 	const [localFrameLocale, setLocalFrameLocale] = useState<Locale>(defaultFrameLocale ?? locale);
 	const [localSelectedId, setLocalSelectedId] = useState<string | null>(defaultSelectedSectionId);
 
 	const activeDevice = device ?? localDevice;
 	const activeFrameLocale = frameLocale ?? localFrameLocale;
-	const activeSelectedId = selectedSectionId !== undefined ? selectedSectionId : localSelectedId;
+	const isControlledSelection = selectedSectionId !== undefined;
+	const activeSelectedId = isControlledSelection ? selectedSectionId : localSelectedId;
+
+	const accordionValue = useMemo(
+		() => (isControlledSelection ? (selectedSectionId ? [selectedSectionId] : []) : undefined),
+		[isControlledSelection, selectedSectionId],
+	);
+	const accordionDefaultValue = useMemo(
+		() => (!isControlledSelection && defaultSelectedSectionId ? [defaultSelectedSectionId] : undefined),
+		[isControlledSelection, defaultSelectedSectionId],
+	);
 
 	const uiLabels: WebsiteBuildFrameLabels = { ...defaultLabels(locale), ...labelOverrides };
 	const frameLabels: WebsiteBuildFrameLabels = { ...defaultLabels(activeFrameLocale), ...labelOverrides };
@@ -205,14 +261,15 @@ export function WebsiteBuildFrame({
 		onFrameLocaleChange?.(next);
 	};
 
-	const selectSection = (id: string | null) => {
-		if (selectedSectionId === undefined) setLocalSelectedId(id);
-		onSelectedSectionChange?.(id);
+	const handleAccordionValueChange = (nextValue: string[]) => {
+		const nextId = nextValue[0] ?? null;
+		if (!isControlledSelection) setLocalSelectedId(nextId);
+		onSelectedSectionChange?.(nextId);
 	};
 
 	const toggleSection = (id: string, opener: HTMLElement | null) => {
 		openerRef.current = opener;
-		selectSection(activeSelectedId === id ? null : id);
+		accordion.toggle(id);
 	};
 
 	const handleSectionClick = (id: string, event: MouseEvent<HTMLElement>) => {
@@ -223,11 +280,11 @@ export function WebsiteBuildFrame({
 		);
 	};
 
-	const handleEscape = (event: KeyboardEvent<HTMLElement>, focusTarget = openerRef.current) => {
+	const handleEscape = (event: KeyboardEvent<HTMLElement>, fallbackFocus?: HTMLElement | null) => {
 		if (event.key === "Escape" && activeSelectedId !== null) {
 			event.stopPropagation();
-			selectSection(null);
-			focusTarget?.focus();
+			accordion.closeAll();
+			(openerRef.current ?? fallbackFocus)?.focus();
 		}
 	};
 
@@ -345,119 +402,148 @@ export function WebsiteBuildFrame({
 						</div>
 
 						<div
-							className="ts-wbf__body"
+							className="ts-wbf__content"
 							data-slot="website-build-frame-content"
 							lang={activeFrameLocale}
 							dir={frameDir}
 						>
-							{sections.map((section) => {
-								const isSelected = activeSelectedId === section.id;
-								const whyId = `${baseId}-why-${section.id}`;
-								const isHero = section.variant === "hero";
+							<Accordion
+								className="ts-wbf__body"
+								controller={accordion}
+								value={accordionValue}
+								defaultValue={accordionDefaultValue}
+								onValueChange={handleAccordionValueChange}
+							>
+								{sections.map((section) => {
+									const isHero = section.variant === "hero";
 
-								return (
-									<article
-										key={section.id}
-										data-slot="website-build-frame-section"
-										data-section-id={section.id}
-										data-state={section.state}
-										data-selected={isSelected ? "true" : "false"}
-										className="ts-wbf__section"
-										onClick={(event) => handleSectionClick(section.id, event)}
-										onKeyDown={(event) => {
-											handleEscape(event);
-											if (event.target !== event.currentTarget) return;
-											if (event.key === "Enter" || event.key === " ") {
-												event.preventDefault();
-												toggleSection(
-													section.id,
-													event.currentTarget.querySelector<HTMLButtonElement>(
-														'[data-slot="website-build-frame-section-trigger"]',
-													),
-												);
-											}
-										}}
-									>
-										<div className="ts-wbf__section-head">
-											<button
-												type="button"
-												data-slot="website-build-frame-section-trigger"
-												aria-expanded={isSelected}
-												aria-controls={whyId}
-												className="ts-wbf__section-trigger"
-												onClick={(event) => toggleSection(section.id, event.currentTarget)}
-											>
-												<span className="ts-wbf__section-tags">
-													<SectionTag tag={section.tag} tone={section.tagTone} />
-													{section.state === "building" ? (
-														<span
-															className="ts-wbf__building-pill"
-															data-slot="website-build-frame-building"
-														>
-															<span className="ts-wbf__building-dot" aria-hidden="true" />
-															{frameLabels.sectionStateBuilding}
-														</span>
-													) : null}
-												</span>
-												{section.state !== "queued" ? (
-													<span
-														className={
-															isHero
-																? "ts-wbf__section-title ts-wbf__section-title--hero"
-																: "ts-wbf__section-title"
+									return (
+										<AccordionItem key={section.id} value={section.id} className="ts-wbf__accordion-item">
+											{(itemState) => (
+												<article
+													data-slot="website-build-frame-section"
+													data-section-id={section.id}
+													data-state={section.state}
+													data-selected={itemState.open ? "true" : "false"}
+													className="ts-wbf__section"
+													onClick={(event) => handleSectionClick(section.id, event)}
+													onKeyDown={(event) => {
+														const trigger = event.currentTarget.querySelector<HTMLButtonElement>(
+															'[data-slot="website-build-frame-section-trigger"]',
+														);
+														handleEscape(event, trigger);
+														if (event.target !== event.currentTarget) return;
+														if (event.key === "Enter" || event.key === " ") {
+															event.preventDefault();
+															toggleSection(section.id, trigger);
 														}
-													>
-														{section.title}
-													</span>
-												) : (
-													<span className="ts-motion-sr-text">
-														{section.title} — {frameLabels.sectionStateQueued}
-													</span>
-												)}
-											</button>
-										</div>
+													}}
+												>
+													<AccordionHeader render={<div />} className="ts-wbf__section-head">
+														<AccordionTrigger
+															className="ts-wbf__section-trigger"
+															render={
+																<button type="button" data-slot="website-build-frame-section-trigger" />
+															}
+															onClick={(event) => {
+																openerRef.current = event.currentTarget;
+															}}
+															onKeyDown={(event) => {
+																if (event.key === "Enter" || event.key === " ") {
+																	openerRef.current = event.currentTarget;
+																}
+																handleEscape(event, event.currentTarget);
+															}}
+														>
+															<span className="ts-wbf__section-tags">
+																<SectionTag tag={section.tag} tone={section.tagTone} />
+																{section.state === "building" ? (
+																	<span
+																		className="ts-wbf__building-pill"
+																		data-slot="website-build-frame-building"
+																	>
+																		<span className="ts-wbf__building-dot" aria-hidden="true" />
+																		{frameLabels.sectionStateBuilding}
+																	</span>
+																) : null}
+															</span>
+															{section.state !== "queued" ? (
+																<span
+																	className={
+																		isHero
+																			? "ts-wbf__section-title ts-wbf__section-title--hero"
+																			: "ts-wbf__section-title"
+																	}
+																>
+																	{section.title}
+																</span>
+															) : (
+																<span className="ts-motion-sr-text">
+																	{section.title} — {frameLabels.sectionStateQueued}
+																</span>
+															)}
+														</AccordionTrigger>
+													</AccordionHeader>
 
-										{section.state === "queued" ? (
-											<div className="ts-wbf__skeleton-block" data-slot="website-build-frame-skeleton">
-												<Skeleton variant="text" lines={2} width="65%" />
-											</div>
-										) : null}
+													{section.state === "queued" ? (
+														<div
+															className="ts-wbf__skeleton-block"
+															data-slot="website-build-frame-skeleton"
+														>
+															<Skeleton variant="text" lines={2} width="65%" />
+														</div>
+													) : null}
 
-										{section.state === "building" ? (
-											<div className="ts-wbf__section-content ts-wbf__section-content--building">
-												{section.body ? <div className="ts-wbf__section-body">{section.body}</div> : null}
-												{section.children ? (
-													<div className="ts-wbf__section-children">{section.children}</div>
-												) : null}
-												<div className="ts-wbf__skeleton-block" data-slot="website-build-frame-skeleton">
-													<Skeleton variant="rect" height="4.5rem" />
-												</div>
-											</div>
-										) : null}
+													{section.state === "building" ? (
+														<div className="ts-wbf__section-content ts-wbf__section-content--building">
+															{section.body ? (
+																<div className="ts-wbf__section-body">{section.body}</div>
+															) : null}
+															{section.children ? (
+																<div className="ts-wbf__section-children">{section.children}</div>
+															) : null}
+															<div
+																className="ts-wbf__skeleton-block"
+																data-slot="website-build-frame-skeleton"
+															>
+																<Skeleton variant="rect" height="4.5rem" />
+															</div>
+														</div>
+													) : null}
 
-										{section.state === "done" ? (
-											<div className="ts-wbf__section-content">
-												{section.body ? <div className="ts-wbf__section-body">{section.body}</div> : null}
-												{section.children ? (
-													<div className="ts-wbf__section-children">{section.children}</div>
-												) : null}
-											</div>
-										) : null}
+													{section.state === "done" ? (
+														<div className="ts-wbf__section-content">
+															{section.body ? (
+																<div className="ts-wbf__section-body">{section.body}</div>
+															) : null}
+															{section.children ? (
+																<div className="ts-wbf__section-children">{section.children}</div>
+															) : null}
+														</div>
+													) : null}
 
-										{isSelected ? (
-											<div id={whyId} data-slot="website-build-frame-why" className="ts-wbf__why">
-												<div className="ts-wbf__why-head">
-													<Squadmate agent={agent} state="done" size={24} locale={activeFrameLocale} />
-													<span className="ts-wbf__why-title">
-														{frameLabels.whyTitle(frameBuilderName)}
-													</span>
-												</div>
-												<p className="ts-wbf__why-body">{section.why}</p>
-											</div>
-										) : null}
-									</article>
-								);
-							})}
+													<AccordionPanel className="ts-wbf__why-panel">
+														<div data-slot="website-build-frame-why" className="ts-wbf__why">
+															<div className="ts-wbf__why-head">
+																<Squadmate
+																	agent={agent}
+																	state="done"
+																	size={24}
+																	locale={activeFrameLocale}
+																/>
+																<span className="ts-wbf__why-title">
+																	{frameLabels.whyTitle(frameBuilderName)}
+																</span>
+															</div>
+															<p className="ts-wbf__why-body">{section.why}</p>
+														</div>
+													</AccordionPanel>
+												</article>
+											)}
+										</AccordionItem>
+									);
+								})}
+							</Accordion>
 						</div>
 					</div>
 				</div>
