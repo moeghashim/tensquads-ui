@@ -1390,7 +1390,8 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 		},
 	);
 
-	it.each(["ArrowDown", "ArrowUp"])("reveals and focuses virtualized selection using %s", async (key) => {
+	it.each(["ArrowDown", "ArrowUp"])("reveals and focuses virtualized selection using %s", (key) => {
+		vi.useFakeTimers();
 		const height = vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(180);
 		const scrollTo = vi.fn(function (this: HTMLElement, options: ScrollToOptions) {
 			this.scrollTop = options.top ?? 0;
@@ -1416,12 +1417,14 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 			const grid = screen.getByRole("grid");
 			const selectionCell = (index: number) =>
 				grid.querySelector<HTMLElement>(`tr[data-row-id="row-${index}"] [data-grid-col="0"]`);
-			await waitFor(() => expect(selectionCell(start)).not.toBeNull());
+			act(() => vi.advanceTimersToNextFrame());
+			expect(selectionCell(start)).not.toBeNull();
 			selectionCell(start)!.focus();
 			for (let step = 1; step <= 45; step++) {
 				fireEvent.keyDown(document.activeElement!, { key, shiftKey: true });
 				const index = start + (key === "ArrowDown" ? step : -step);
-				await waitFor(() => expect(selectionCell(index)).toHaveFocus());
+				act(() => vi.advanceTimersToNextFrame());
+				expect(selectionCell(index)).toHaveFocus();
 				expect(selectionCell(index)!.closest("tr")).toHaveAttribute("aria-selected", "true");
 			}
 			expect(scrollTo).toHaveBeenCalled();
