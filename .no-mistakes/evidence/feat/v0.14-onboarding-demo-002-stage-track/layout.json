@@ -1,0 +1,34 @@
+[
+  {
+    "locale": "en",
+    "theme": "light",
+    "order": "left to right",
+    "mobile": "390px, no horizontal page overflow",
+    "axe": "no violations",
+    "openuiCurrent": "Market, current"
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "order": "left to right",
+    "mobile": "390px, no horizontal page overflow",
+    "axe": "no violations",
+    "openuiCurrent": "Market, current"
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "order": "right to left",
+    "mobile": "390px, no horizontal page overflow",
+    "axe": "no violations",
+    "openuiCurrent": "السوق، حاليًا"
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "order": "right to left",
+    "mobile": "390px, no horizontal page overflow",
+    "axe": "no violations",
+    "openuiCurrent": "السوق، حاليًا"
+  }
+]

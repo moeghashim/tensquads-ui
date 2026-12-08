@@ -1,0 +1,133 @@
+{
+  "snapshots": [
+    {
+      "stage": "Launch",
+      "names": [
+        {
+          "name": "Idea, done",
+          "current": null
+        },
+        {
+          "name": "Market, done",
+          "current": null
+        },
+        {
+          "name": "Website, done",
+          "current": null
+        },
+        {
+          "name": "Menu, done",
+          "current": null
+        },
+        {
+          "name": "Launch, current",
+          "current": "step"
+        }
+      ]
+    },
+    {
+      "stage": "Idea",
+      "names": [
+        {
+          "name": "Idea, current",
+          "current": "step"
+        },
+        {
+          "name": "Market, upcoming",
+          "current": null
+        },
+        {
+          "name": "Website, upcoming",
+          "current": null
+        },
+        {
+          "name": "Menu, upcoming",
+          "current": null
+        },
+        {
+          "name": "Launch, upcoming",
+          "current": null
+        }
+      ]
+    },
+    {
+      "stage": "Market",
+      "names": [
+        {
+          "name": "Idea, done",
+          "current": null
+        },
+        {
+          "name": "Market, current",
+          "current": "step"
+        },
+        {
+          "name": "Website, upcoming",
+          "current": null
+        },
+        {
+          "name": "Menu, upcoming",
+          "current": null
+        },
+        {
+          "name": "Launch, upcoming",
+          "current": null
+        }
+      ]
+    }
+  ],
+  "keyboard": "ArrowRight moves Market to Website and focuses Website",
+  "animations": [
+    {
+      "target": "Website, current",
+      "iterations": null
+    },
+    {
+      "target": "Website, current",
+      "iterations": null
+    },
+    {
+      "target": "Website, current",
+      "iterations": null
+    },
+    {
+      "target": "Website, current",
+      "iterations": null
+    },
+    {
+      "target": "Website, current",
+      "iterations": null
+    },
+    {
+      "target": "Website, current",
+      "iterations": null
+    }
+  ],
+  "portraits": [
+    {
+      "name": "Petra, Done",
+      "rasterPortrait": false,
+      "drawing": true
+    },
+    {
+      "name": "Machu, Done",
+      "rasterPortrait": false,
+      "drawing": true
+    },
+    {
+      "name": "Angkor, Planning",
+      "rasterPortrait": false,
+      "drawing": true
+    },
+    {
+      "name": "Alexandria, Idle",
+      "rasterPortrait": false,
+      "drawing": true
+    },
+    {
+      "name": "Rio, Idle",
+      "rasterPortrait": false,
+      "drawing": true
+    }
+  ]
+}

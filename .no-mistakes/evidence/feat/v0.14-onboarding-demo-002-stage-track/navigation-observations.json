@@ -1,0 +1,153 @@
+{
+  "observations": [
+    {
+      "selected": "Idea",
+      "stages": [
+        {
+          "name": "Idea, current",
+          "current": "step"
+        },
+        {
+          "name": "Market, upcoming",
+          "current": null
+        },
+        {
+          "name": "Website, upcoming",
+          "current": null
+        },
+        {
+          "name": "Menu, upcoming",
+          "current": null
+        },
+        {
+          "name": "Launch, upcoming",
+          "current": null
+        }
+      ]
+    },
+    {
+      "selected": "Launch",
+      "stages": [
+        {
+          "name": "Idea, done",
+          "current": null
+        },
+        {
+          "name": "Market, done",
+          "current": null
+        },
+        {
+          "name": "Website, done",
+          "current": null
+        },
+        {
+          "name": "Menu, done",
+          "current": null
+        },
+        {
+          "name": "Launch, current",
+          "current": "step"
+        }
+      ]
+    },
+    {
+      "selected": "Market",
+      "stages": [
+        {
+          "name": "Idea, done",
+          "current": null
+        },
+        {
+          "name": "Market, current",
+          "current": "step"
+        },
+        {
+          "name": "Website, upcoming",
+          "current": null
+        },
+        {
+          "name": "Menu, upcoming",
+          "current": null
+        },
+        {
+          "name": "Launch, upcoming",
+          "current": null
+        }
+      ]
+    }
+  ],
+  "keyboard": "ArrowRight focused and selected Website",
+  "owners": [
+    {
+      "name": "Petra, Done",
+      "tag": "IMG",
+      "source": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewB",
+      "inlineSvg": false
+    },
+    {
+      "name": "Machu, Done",
+      "tag": "IMG",
+      "source": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewB",
+      "inlineSvg": false
+    },
+    {
+      "name": "Angkor, Planning",
+      "tag": "SPAN",
+      "inlineSvg": true
+    },
+    {
+      "name": "Alexandria, Idle",
+      "tag": "IMG",
+      "source": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewB",
+      "inlineSvg": false
+    },
+    {
+      "name": "Rio, Idle",
+      "tag": "IMG",
+      "source": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewB",
+      "inlineSvg": false
+    }
+  ],
+  "animations": [
+    {
+      "target": "Website, current",
+      "iterations": 1
+    },
+    {
+      "target": "Menu, upcoming",
+      "iterations": 1
+    },
+    {
+      "target": "Launch, upcoming",
+      "iterations": 1
+    },
+    {
+      "target": "Website, current",
+      "iterations": 1
+    },
+    {
+      "target": "Website, current",
+      "iterations": null
+    },
+    {
+      "target": "Website, current",
+      "iterations": null
+    },
+    {
+      "target": "Website, current",
+      "iterations": null
+    },
+    {
+      "target": "Website, current",
+      "iterations": null
+    },
+    {
+      "target": "Website, current",
+      "iterations": null
+    },
+    {
+      "target": "Website, current",
+      "iterations": null
+    }
+  ]
+}

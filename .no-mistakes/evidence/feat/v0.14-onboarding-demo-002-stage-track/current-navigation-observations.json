@@ -1,0 +1,250 @@
+[
+  {
+    "selected": "Idea",
+    "title": "Getting to know your idea",
+    "owner": "Petra · Lead",
+    "items": [
+      {
+        "name": "Idea, current",
+        "current": "step",
+        "state": "current"
+      },
+      {
+        "name": "Market, upcoming",
+        "current": null,
+        "state": "upcoming"
+      },
+      {
+        "name": "Website, upcoming",
+        "current": null,
+        "state": "upcoming"
+      },
+      {
+        "name": "Menu, upcoming",
+        "current": null,
+        "state": "upcoming"
+      },
+      {
+        "name": "Launch, upcoming",
+        "current": null,
+        "state": "upcoming"
+      }
+    ]
+  },
+  {
+    "selected": "Market",
+    "title": "Researching your market",
+    "owner": "Machu · Market researcher",
+    "items": [
+      {
+        "name": "Idea, done",
+        "current": null,
+        "state": "done"
+      },
+      {
+        "name": "Market, current",
+        "current": "step",
+        "state": "current"
+      },
+      {
+        "name": "Website, upcoming",
+        "current": null,
+        "state": "upcoming"
+      },
+      {
+        "name": "Menu, upcoming",
+        "current": null,
+        "state": "upcoming"
+      },
+      {
+        "name": "Launch, upcoming",
+        "current": null,
+        "state": "upcoming"
+      }
+    ]
+  },
+  {
+    "selected": "Website",
+    "title": "Building your website",
+    "owner": "Angkor · Website builder",
+    "items": [
+      {
+        "name": "Idea, done",
+        "current": null,
+        "state": "done"
+      },
+      {
+        "name": "Market, done",
+        "current": null,
+        "state": "done"
+      },
+      {
+        "name": "Website, current",
+        "current": "step",
+        "state": "current"
+      },
+      {
+        "name": "Menu, upcoming",
+        "current": null,
+        "state": "upcoming"
+      },
+      {
+        "name": "Launch, upcoming",
+        "current": null,
+        "state": "upcoming"
+      }
+    ]
+  },
+  {
+    "selected": "Menu",
+    "title": "Interactive menu",
+    "owner": "Alexandria · Catalog",
+    "items": [
+      {
+        "name": "Idea, done",
+        "current": null,
+        "state": "done"
+      },
+      {
+        "name": "Market, done",
+        "current": null,
+        "state": "done"
+      },
+      {
+        "name": "Website, done",
+        "current": null,
+        "state": "done"
+      },
+      {
+        "name": "Menu, current",
+        "current": "step",
+        "state": "current"
+      },
+      {
+        "name": "Launch, upcoming",
+        "current": null,
+        "state": "upcoming"
+      }
+    ]
+  },
+  {
+    "selected": "Launch",
+    "title": "Ready to launch",
+    "owner": "Rio · Marketing",
+    "items": [
+      {
+        "name": "Idea, done",
+        "current": null,
+        "state": "done"
+      },
+      {
+        "name": "Market, done",
+        "current": null,
+        "state": "done"
+      },
+      {
+        "name": "Website, done",
+        "current": null,
+        "state": "done"
+      },
+      {
+        "name": "Menu, done",
+        "current": null,
+        "state": "done"
+      },
+      {
+        "name": "Launch, current",
+        "current": "step",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "keyboard": "ArrowLeft",
+    "focusAndCurrent": "Menu"
+  },
+  {
+    "keyboard": "ArrowLeft",
+    "focusAndCurrent": "Website"
+  },
+  {
+    "keyboard": "ArrowLeft",
+    "focusAndCurrent": "Market"
+  },
+  {
+    "keyboard": "ArrowLeft",
+    "focusAndCurrent": "Idea"
+  },
+  {
+    "normalMotion": [
+      {
+        "stage": "Idea, done",
+        "iterations": "1"
+      },
+      {
+        "stage": "Market, done",
+        "iterations": "1"
+      },
+      {
+        "stage": "Market, done",
+        "iterations": "1"
+      },
+      {
+        "stage": "Website, current",
+        "iterations": "1"
+      },
+      {
+        "stage": "Website, current",
+        "iterations": "1"
+      },
+      {
+        "stage": "Website, current",
+        "iterations": "Infinity"
+      },
+      {
+        "stage": "Website, current",
+        "iterations": "Infinity"
+      },
+      {
+        "stage": "Website, current",
+        "iterations": "Infinity"
+      },
+      {
+        "stage": "Website, current",
+        "iterations": "Infinity"
+      },
+      {
+        "stage": "Website, current",
+        "iterations": "Infinity"
+      },
+      {
+        "stage": "Website, current",
+        "iterations": "Infinity"
+      }
+    ]
+  },
+  {
+    "rtlPositions": [
+      {
+        "name": "الفكرة، تم",
+        "x": 941.40625
+      },
+      {
+        "name": "السوق، تم",
+        "x": 793.8125
+      },
+      {
+        "name": "الموقع، حاليًا",
+        "x": 646.203125
+      },
+      {
+        "name": "القائمة، لاحقًا",
+        "x": 498.609375
+      },
+      {
+        "name": "الإطلاق، لاحقًا",
+        "x": 351
+      }
+    ]
+  }
+]

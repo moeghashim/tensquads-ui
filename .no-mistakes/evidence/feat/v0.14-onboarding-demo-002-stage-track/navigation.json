@@ -1,0 +1,130 @@
+{
+  "observed": [
+    {
+      "stage": "Idea",
+      "items": [
+        {
+          "name": "Idea, current",
+          "state": "current"
+        },
+        {
+          "name": "Market, upcoming",
+          "state": "upcoming"
+        },
+        {
+          "name": "Website, upcoming",
+          "state": "upcoming"
+        },
+        {
+          "name": "Menu, upcoming",
+          "state": "upcoming"
+        },
+        {
+          "name": "Launch, upcoming",
+          "state": "upcoming"
+        }
+      ]
+    },
+    {
+      "stage": "Market",
+      "items": [
+        {
+          "name": "Idea, done",
+          "state": "done"
+        },
+        {
+          "name": "Market, current",
+          "state": "current"
+        },
+        {
+          "name": "Website, upcoming",
+          "state": "upcoming"
+        },
+        {
+          "name": "Menu, upcoming",
+          "state": "upcoming"
+        },
+        {
+          "name": "Launch, upcoming",
+          "state": "upcoming"
+        }
+      ]
+    },
+    {
+      "stage": "Website",
+      "items": [
+        {
+          "name": "Idea, done",
+          "state": "done"
+        },
+        {
+          "name": "Market, done",
+          "state": "done"
+        },
+        {
+          "name": "Website, current",
+          "state": "current"
+        },
+        {
+          "name": "Menu, upcoming",
+          "state": "upcoming"
+        },
+        {
+          "name": "Launch, upcoming",
+          "state": "upcoming"
+        }
+      ]
+    },
+    {
+      "stage": "Menu",
+      "items": [
+        {
+          "name": "Idea, done",
+          "state": "done"
+        },
+        {
+          "name": "Market, done",
+          "state": "done"
+        },
+        {
+          "name": "Website, done",
+          "state": "done"
+        },
+        {
+          "name": "Menu, current",
+          "state": "current"
+        },
+        {
+          "name": "Launch, upcoming",
+          "state": "upcoming"
+        }
+      ]
+    },
+    {
+      "stage": "Launch",
+      "items": [
+        {
+          "name": "Idea, done",
+          "state": "done"
+        },
+        {
+          "name": "Market, done",
+          "state": "done"
+        },
+        {
+          "name": "Website, done",
+          "state": "done"
+        },
+        {
+          "name": "Menu, done",
+          "state": "done"
+        },
+        {
+          "name": "Launch, current",
+          "state": "current"
+        }
+      ]
+    }
+  ],
+  "keyboard": "ArrowLeft from Launch selects Menu and retains focus"
+}

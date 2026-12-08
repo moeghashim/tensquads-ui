@@ -1,0 +1,214 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → tensquads design system (http://127.0.0.1:5196/components/StageTrack?locale=en&dir=ltr&theme=light)
+- title: "tensquads design system" [url=http://127.0.0.1:5196/components/StageTrack?locale=en&dir=ltr&theme=light]
+- main "StageTrack" [ref=e1]:
+  - navigation "Page breadcrumb" [ref=e2]:
+    - link "Components" [ref=e3]
+    - link "Chat and agents" [ref=e4]
+    - text: "StageTrack"
+  - banner:
+    - heading "StageTrack" [level=1]
+    - text: "OpenUI Track ordered stages with squadmate owners and an active step."
+    - button "Copy prompt" [ref=e5]
+    - status
+    - button "Copy code" [ref=e6]
+    - status
+    - button "Copy page" [ref=e7]
+    - status
+  - region "Live examples" [ref=e8]:
+    - heading "Live examples" [level=2]
+    - radiogroup "Stage views":
+      - radio "Preview" [ref=e9] [checked]
+      - radio "Code" [ref=e10]
+      - radio "OpenUI" [ref=e11]
+    - radiogroup "Preview language":
+      - radio "English" [ref=e12] [checked]
+      - radio "العربية" [ref=e13]
+    - radiogroup "Preview theme":
+      - radio "Light" [ref=e14] [checked]
+      - radio "Dark" [ref=e15]
+    - radiogroup "Preview width":
+      - radio "Fit" [ref=e16] [checked]
+      - radio "390px" [ref=e17]
+    - button "Expand" [ref=e18]
+    - radiogroup "Stage":
+      - radio "Idea" [ref=e19]
+      - radio "Market" [ref=e20]
+      - radio "Website" [ref=e21] [checked]
+      - radio "Menu" [ref=e22]
+      - radio "Launch" [ref=e23]
+    - region "Interactive stage track" [ref=e24]:
+      - heading "Building your website" [level=2]
+      - text: "Angkor · Website builder"
+      - list:
+        - listitem "Idea, done" [ref=e25]:
+          - image "Petra, Done"
+        - listitem "Market, done" [ref=e26]:
+          - image "Machu, Done"
+        - listitem "Website, current" [ref=e27]:
+          - img "Angkor, Planning"
+        - listitem "Menu, upcoming" [ref=e28]:
+          - image "Alexandria, Idle"
+        - listitem "Launch, upcoming" [ref=e29]:
+          - image "Rio, Idle"
+    - region "OpenUI fixture" [ref=e30]:
+      - region "Researching your market" [ref=e31]:
+        - heading "Researching your market" [level=2]
+        - text: "Machu · Market researcher"
+        - list:
+          - listitem "Idea, done" [ref=e32]:
+            - image "Petra, Done"
+          - listitem "Market, current" [ref=e33]:
+            - img "Machu, Planning"
+          - listitem "Website, upcoming" [ref=e34]:
+            - image "Angkor, Idle"
+          - listitem "Menu, upcoming" [ref=e35]:
+            - image "Alexandria, Idle"
+          - listitem "Launch, upcoming" [ref=e36]:
+            - image "Rio, Idle"
+  - region "API reference" [ref=e37]:
+    - region "Description" [ref=e38]:
+      - heading "Description" [level=2]
+      - text: "StageTrack  shows an ordered sequence of stages with optional squadmate owners above a segmented progress rail and stage labels below. Stages before the active stage fill as done, the active stage highlights with its owner in motion, and later stages stay upcoming."
+    - region "Props" [ref=e39]:
+      - heading "Props" [level=2]
+      - table: "Prop Type Behaviour stages readonly StageTrackStage[]Ordered list of stages with  id, label, and optional  owner (AgentSlug).activeStageId string Controlled identifier of the current stage. Earlier stages are \"done\", the match is \"current\", and later stages are \"upcoming\".title string Optional heading for the current stage shown at the inline start of the header row.ownerTag string Optional owner label rendered inside  Badge  with  tone=\"info\" at the inline end of the header row.activeState AgentState Loop state passed to the active stage's  Squadmate. Defaults to \"planning\".locale\"en\" | \"ar\"Locale for stage accessible names and squadmate names. Defaults to \"en\"."
+      - heading "Accessibility and RTL" [level=3]
+      - text: "StageTrack  renders a <section> containing an ordered list (<ol>). The active stage carries  aria-current=\"step\", and each list item carries a localized accessible name with its state (for example \"Market, current\" in English and gender-neutral \"السوق، حاليًا\" in Arabic). Only the active stage's  Squadmate  animates (D33). Layout uses logical CSS properties so the stage order and header mirror automatically in RTL, and portraits shrink at phone widths to fit 390 px without horizontal overflow."
+      - heading "OpenUI" [level=3]
+      - text: "Use  StageTrack(stages, activeStageId, title?, ownerTag?, activeState?) where each stage has  id, label, and optional  owner."
+      - heading "Motion" [level=3]
+      - text: "Segment fills transition inline size over --ts-duration-enter  and --ts-ease-move, and the active owner enters with --ts-duration-enter  and --ts-ease-pop  while its  Squadmate  animates. The owner wrapper and rail honour both  prefers-reduced-motion  and [data-ts-motion-reduced]: movement is replaced with a fade over --ts-duration-basic  and --ts-ease-basic. The active owner's portrait follows Squadmate's own motion rules (D56)."
+    - region "Usage" [ref=e40]:
+      - heading "Usage" [level=2]
+      - text: "tsx"
+      - button "Copy" [ref=e41]
+      - status
+      - text: "import { StageTrack } from \"@tensquads/ui/react\";\n\n<StageTrack\n	stages={[\n		{ id: \"idea\", label: \"Idea\", owner: \"petra\" },\n		{ id: \"market\", label: \"Market\", owner: \"machu\" },\n		{ id: \"website\", label: \"Website\", owner: \"angkor\" },\n		{ id: \"menu\", label: \"Menu\", owner: \"alexandria\" },\n		{ id: \"launch\", label: \"Launch\", owner: \"rio\" },\n	]}\n	activeStageId=\"market\"\n	title=\"Researching your market\"\n	ownerTag=\"Machu · Market researcher\"\n/>;"
+  - heading "OpenUI fixture" [level=2]
+  - generic "Show fixture source" [ref=e43]
+  - navigation "Component pages" [ref=e44]:
+    - link "Previous: Squadmate" [ref=e45]
+    - link "Next: StarterCards" [ref=e46]
+@@ -32 +32 @@
+-      - radio "Idea" [ref=e19]
++      - radio "Idea" [ref=e19] [checked] [focused]
+@@ -34 +34 @@
+-      - radio "Website" [ref=e21] [checked]
++      - radio "Website" [ref=e21]
+@@ -38,2 +38,2 @@
+-      - heading "Building your website" [level=2]
+-      - text: "Angkor · Website builder"
++      - heading "Getting to know your idea" [level=2]
++      - text: "Petra · Lead"
+@@ -41,6 +41,6 @@
+-        - listitem "Idea, done" [ref=e25]:
+-          - image "Petra, Done"
+-        - listitem "Market, done" [ref=e26]:
+-          - image "Machu, Done"
+-        - listitem "Website, current" [ref=e27]:
+-          - img "Angkor, Planning"
++        - listitem "Idea, current" [ref=e47]:
++          - img "Petra, Planning"
++        - listitem "Market, upcoming" [ref=e48]:
++          - image "Machu, Idle"
++        - listitem "Website, upcoming" [ref=e49]:
++          - image "Angkor, Idle"
+
+@@ -32,2 +32,2 @@
+-      - radio "Idea" [ref=e19] [checked] [focused]
+-      - radio "Market" [ref=e20]
++      - radio "Idea" [ref=e19]
++      - radio "Market" [ref=e20] [checked] [focused]
+@@ -38,2 +38,2 @@
+-      - heading "Getting to know your idea" [level=2]
+-      - text: "Petra · Lead"
++      - heading "Researching your market" [level=2]
++      - text: "Machu · Market researcher"
+@@ -41,4 +41,4 @@
+-        - listitem "Idea, current" [ref=e47]:
+-          - img "Petra, Planning"
+-        - listitem "Market, upcoming" [ref=e48]:
+-          - image "Machu, Idle"
++        - listitem "Idea, done" [ref=e50]:
++          - image "Petra, Done"
++        - listitem "Market, current" [ref=e51]:
++          - img "Machu, Planning"
+
+@@ -33,2 +33,2 @@
+-      - radio "Market" [ref=e20] [checked] [focused]
+-      - radio "Website" [ref=e21]
++      - radio "Market" [ref=e20]
++      - radio "Website" [ref=e21] [checked] [focused]
+@@ -38,2 +38,2 @@
+-      - heading "Researching your market" [level=2]
+-      - text: "Machu · Market researcher"
++      - heading "Building your website" [level=2]
++      - text: "Angkor · Website builder"
+@@ -43,4 +43,4 @@
+-        - listitem "Market, current" [ref=e51]:
+-          - img "Machu, Planning"
+-        - listitem "Website, upcoming" [ref=e49]:
+-          - image "Angkor, Idle"
++        - listitem "Market, done" [ref=e52]:
++          - image "Machu, Done"
++        - listitem "Website, current" [ref=e53]:
++          - img "Angkor, Planning"
+
+@@ -34,2 +34,2 @@
+-      - radio "Website" [ref=e21] [checked] [focused]
+-      - radio "Menu" [ref=e22]
++      - radio "Website" [ref=e21]
++      - radio "Menu" [ref=e22] [checked] [focused]
+@@ -38,2 +38,2 @@
+-      - heading "Building your website" [level=2]
+-      - text: "Angkor · Website builder"
++      - heading "Interactive menu" [level=2]
++      - text: "Alexandria · Catalog"
+@@ -45,4 +45,4 @@
+-        - listitem "Website, current" [ref=e53]:
+-          - img "Angkor, Planning"
+-        - listitem "Menu, upcoming" [ref=e28]:
+-          - image "Alexandria, Idle"
++        - listitem "Website, done" [ref=e54]:
++          - image "Angkor, Done"
++        - listitem "Menu, current" [ref=e55]:
++          - img "Alexandria, Planning"
+
+@@ -35,2 +35,2 @@
+-      - radio "Menu" [ref=e22] [checked] [focused]
+-      - radio "Launch" [ref=e23]
++      - radio "Menu" [ref=e22]
++      - radio "Launch" [ref=e23] [checked] [focused]
+@@ -38,2 +38,2 @@
+-      - heading "Interactive menu" [level=2]
+-      - text: "Alexandria · Catalog"
++      - heading "Ready to launch" [level=2]
++      - text: "Rio · Marketing"
+@@ -47,4 +47,4 @@
+-        - listitem "Menu, current" [ref=e55]:
+-          - img "Alexandria, Planning"
+-        - listitem "Launch, upcoming" [ref=e29]:
+-          - image "Rio, Idle"
++        - listitem "Menu, done" [ref=e56]:
++          - image "Alexandria, Done"
++        - listitem "Launch, current" [ref=e57]:
++          - img "Rio, Planning"
+
+@@ -35,2 +35,2 @@
+-      - radio "Menu" [ref=e22]
+-      - radio "Launch" [ref=e23] [checked] [focused]
++      - radio "Menu" [ref=e22] [checked] [focused]
++      - radio "Launch" [ref=e23]
+@@ -38,2 +38,2 @@
+-      - heading "Ready to launch" [level=2]
+-      - text: "Rio · Marketing"
++      - heading "Interactive menu" [level=2]
++      - text: "Alexandria · Catalog"
+@@ -47,4 +47,3 @@
+-        - listitem "Menu, done" [ref=e56]:
+-          - image "Alexandria, Done"
+-        - listitem "Launch, current" [ref=e57]:
+-          - img "Rio, Planning"
++        - listitem "Menu, current" [ref=e58]
++        - listitem "Launch, upcoming" [ref=e59]:
++          - image "Rio, Idle"

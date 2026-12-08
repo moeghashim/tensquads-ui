@@ -1,0 +1,114 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → tensquads design system (http://127.0.0.1:5198/components/StageTrack?locale=en&dir=ltr&theme=light)
+- title: "tensquads design system" [url=http://127.0.0.1:5198/components/StageTrack?locale=en&dir=ltr&theme=light]
+- region "Interactive stage track" [ref=e1]:
+  - heading "Building your website" [level=2]
+  - text: "Angkor · Website builder"
+  - list:
+    - listitem "Idea, done" [ref=e2]:
+      - image "Petra, Done"
+    - listitem "Market, done" [ref=e3]:
+      - image "Machu, Done"
+    - listitem "Website, current" [ref=e4]:
+      - img "Angkor, Planning"
+    - listitem "Menu, upcoming" [ref=e5]:
+      - image "Alexandria, Idle"
+    - listitem "Launch, upcoming" [ref=e6]:
+      - image "Rio, Idle"
+- title: "tensquads design system" [url=http://127.0.0.1:5198/components/StageTrack?locale=en&dir=ltr&theme=light]
+- region "Interactive stage track" [ref=e1]:
+  - heading "Getting to know your idea" [level=2]
+  - text: "Petra · Lead"
+  - list:
+    - listitem "Idea, current" [ref=e7]:
+      - img "Petra, Planning"
+    - listitem "Market, upcoming" [ref=e8]:
+      - image "Machu, Idle"
+    - listitem "Website, upcoming" [ref=e9]:
+      - image "Angkor, Idle"
+    - listitem "Menu, upcoming" [ref=e5]:
+      - image "Alexandria, Idle"
+    - listitem "Launch, upcoming" [ref=e6]:
+      - image "Rio, Idle"
+{"selected":"Idea","observed":[{"name":"Idea, current","state":"current","current":"step","images":[],"inlineSVGs":1},{"name":"Market, upcoming","state":"upcoming","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Website, upcoming","state":"upcoming","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Menu, upcoming","state":"upcoming","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Launch, upcoming","state":"upcoming","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0}]}
+@@ -2,2 +2,2 @@
+-  - heading "Getting to know your idea" [level=2]
+-  - text: "Petra · Lead"
++  - heading "Researching your market" [level=2]
++  - text: "Machu · Market researcher"
+@@ -5,4 +5,4 @@
+-    - listitem "Idea, current" [ref=e7]:
+-      - img "Petra, Planning"
+-    - listitem "Market, upcoming" [ref=e8]:
+-      - image "Machu, Idle"
++    - listitem "Idea, done" [ref=e10]:
++      - image "Petra, Done"
++    - listitem "Market, current" [ref=e11]:
++      - img "Machu, Planning"
+
+{"selected":"Market","observed":[{"name":"Idea, done","state":"done","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Market, current","state":"current","current":"step","images":[],"inlineSVGs":1},{"name":"Website, upcoming","state":"upcoming","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Menu, upcoming","state":"upcoming","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Launch, upcoming","state":"upcoming","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0}]}
+@@ -2,2 +2,2 @@
+-  - heading "Researching your market" [level=2]
+-  - text: "Machu · Market researcher"
++  - heading "Building your website" [level=2]
++  - text: "Angkor · Website builder"
+@@ -7,4 +7,4 @@
+-    - listitem "Market, current" [ref=e11]:
+-      - img "Machu, Planning"
+-    - listitem "Website, upcoming" [ref=e9]:
+-      - image "Angkor, Idle"
++    - listitem "Market, done" [ref=e12]:
++      - image "Machu, Done"
++    - listitem "Website, current" [ref=e13]:
++      - img "Angkor, Planning"
+
+{"selected":"Website","observed":[{"name":"Idea, done","state":"done","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Market, done","state":"done","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Website, current","state":"current","current":"step","images":[],"inlineSVGs":1},{"name":"Menu, upcoming","state":"upcoming","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Launch, upcoming","state":"upcoming","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0}]}
+@@ -2,2 +2,2 @@
+-  - heading "Building your website" [level=2]
+-  - text: "Angkor · Website builder"
++  - heading "Interactive menu" [level=2]
++  - text: "Alexandria · Catalog"
+@@ -9,4 +9,4 @@
+-    - listitem "Website, current" [ref=e13]:
+-      - img "Angkor, Planning"
+-    - listitem "Menu, upcoming" [ref=e5]:
+-      - image "Alexandria, Idle"
++    - listitem "Website, done" [ref=e14]:
++      - image "Angkor, Done"
++    - listitem "Menu, current" [ref=e15]:
++      - img "Alexandria, Planning"
+
+{"selected":"Menu","observed":[{"name":"Idea, done","state":"done","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Market, done","state":"done","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Website, done","state":"done","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Menu, current","state":"current","current":"step","images":[],"inlineSVGs":1},{"name":"Launch, upcoming","state":"upcoming","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0}]}
+@@ -2,2 +2,2 @@
+-  - heading "Interactive menu" [level=2]
+-  - text: "Alexandria · Catalog"
++  - heading "Ready to launch" [level=2]
++  - text: "Rio · Marketing"
+@@ -11,4 +11,4 @@
+-    - listitem "Menu, current" [ref=e15]:
+-      - img "Alexandria, Planning"
+-    - listitem "Launch, upcoming" [ref=e6]:
+-      - image "Rio, Idle"
++    - listitem "Menu, done" [ref=e16]:
++      - image "Alexandria, Done"
++    - listitem "Launch, current" [ref=e17]:
++      - img "Rio, Planning"
+
+{"selected":"Launch","observed":[{"name":"Idea, done","state":"done","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Market, done","state":"done","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Website, done","state":"done","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Menu, done","state":"done","current":null,"images":[{"format":"SVG data URL","complete":true}],"inlineSVGs":0},{"name":"Launch, current","state":"current","current":"step","images":[],"inlineSVGs":1}]}
+@@ -2,2 +2,2 @@
+-  - heading "Ready to launch" [level=2]
+-  - text: "Rio · Marketing"
++  - heading "Interactive menu" [level=2]
++  - text: "Alexandria · Catalog"
+@@ -11,4 +11,3 @@
+-    - listitem "Menu, done" [ref=e16]:
+-      - image "Alexandria, Done"
+-    - listitem "Launch, current" [ref=e17]:
+-      - img "Rio, Planning"
++    - listitem "Menu, current" [ref=e18]
++    - listitem "Launch, upcoming" [ref=e19]:
++      - image "Rio, Idle"
+
+Keyboard ArrowRight selects Menu; all first/middle/last stage states correct. Artwork is legacy SVG, contrary to task D56.
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+[ok | 3395ms]

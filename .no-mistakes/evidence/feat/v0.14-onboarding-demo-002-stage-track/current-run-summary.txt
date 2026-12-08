@@ -1,0 +1,6 @@
+Target: a5b7a4b4b8272231777420ff48e673e924b073c7
+Production preview build completed during first Playwright launch. Initial launch stopped at test collection because OPENUI_COMPONENTS was not a JSON array; corrected to ["StageTrack"].
+Targeted production-preview Playwright run: exit 0, StageTrack docs, StageTrack-only smoke, en/ar StageTrack OpenUI fixtures, reduced-motion mount and stage changes.
+Supplemental real Chromium navigation: exit 0; all five stages; four ArrowLeft selections; current-only looping motion; RTL mirrored positions; screenshots saved.
+Browser closed. Preview server stopped deliberately with SIGINT, exit 130. Generated preview build, local Wrangler data, and test-results removed. No source changes.
+Supplied configured baseline: exit 1; full verification not rerun because this test phase prohibits full-suite and static checks.
