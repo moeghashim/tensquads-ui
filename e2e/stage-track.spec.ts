@@ -28,11 +28,13 @@ test("StageTrack fades only on mount and stage changes under reduced motion (D58
 					}
 					const properties = Array.from(
 						new Set(
-							effect.getKeyframes().flatMap((frame) =>
-								Object.keys(frame).filter(
-									(key) => !["offset", "computedOffset", "easing", "composite"].includes(key),
+							effect
+								.getKeyframes()
+								.flatMap((frame) =>
+									Object.keys(frame).filter(
+										(key) => !["offset", "computedOffset", "easing", "composite"].includes(key),
+									),
 								),
-							),
 						),
 					);
 					return [
@@ -76,10 +78,7 @@ test("StageTrack fades only on mount and stage changes under reduced motion (D58
 		);
 		await expect
 			.poll(() =>
-				page.evaluate(
-					(name) => window.stageTrackMotion.some((entry) => entry.stage === `${name}, current`),
-					stage,
-				),
+				page.evaluate((name) => window.stageTrackMotion.some((entry) => entry.stage === `${name}, current`), stage),
 			)
 			.toBe(true);
 		await expectFadeOnly();
