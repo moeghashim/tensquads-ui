@@ -1,0 +1,1 @@
+Executed the real sync CLI with no commit argument in an isolated workspace directory. It fetched commit 8336595c6eb14eebfdc3f740d49a7e3b312bcd44 and emitted 370 files. Every emitted design asset, including ATTRIBUTION.md, is byte-identical to the submitted output. Oracle: task 001 pins upstream 8336595 and requires the corrected upstream attribution.

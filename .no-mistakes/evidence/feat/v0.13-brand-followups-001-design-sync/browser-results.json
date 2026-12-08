@@ -1,0 +1,855 @@
+{
+  "oracle": "Task 001 and PLAN.md D56 Fonts; expected IBM Plex Sans, rejecting Inter or missing sleep glyphs",
+  "results": [
+    "All 26 exported SVGs rendered; all 52 sleep glyphs requested and actually used IBM Plex Sans (Chromium platform-font report).",
+    "Production-built sidebar reference route loaded its unchanged iframe; both sleep glyphs are visible and request IBM Plex Sans. The reference HTML retains its existing system fallback (no embedded webfont)."
+  ],
+  "platformFonts": [
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    [
+      {
+        "familyName": "IBM Plex Sans SmBld",
+        "postScriptName": "IBMPlexSans-SmBld",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ]
+  ],
+  "artworkTexts": [
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 5.53125,
+        "height": 14.666666984558105
+      }
+    },
+    {
+      "text": "z",
+      "family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "bounds": {
+        "width": 4.020833492279053,
+        "height": 10
+      }
+    }
+  ],
+  "sidebarFonts": [
+    {
+      "text": "z",
+      "font": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "width": 6.2916669845581055
+    },
+    {
+      "text": "z",
+      "font": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "width": 4.75
+    }
+  ]
+}

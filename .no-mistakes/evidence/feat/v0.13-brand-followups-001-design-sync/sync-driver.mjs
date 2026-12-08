@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFile, writeFile, appendFile} from 'node:fs/promises';
+import {checkDesign} from '../scripts/design-check.mjs';
+const evidence='~/.no-mistakes/evidence/01M9AE16HDXCMNT3J99FFCMTM2';
+const expected='8336595c6eb14eebfdc3f740d49a7e3b312bcd44';
+const manifest=JSON.parse(await readFile('.local-test-sync/design/MANIFEST.json'));
+assert.equal(manifest.commit,expected);
+for(const name of Object.keys(manifest.files)) assert.deepEqual(await readFile('design/'+name),await readFile('.local-test-sync/design/'+name),name);
+await checkDesign('.local-test-sync/design');
+await writeFile(evidence+'/synced-ATTRIBUTION.md',await readFile('.local-test-sync/design/ATTRIBUTION.md'));
+const asset='.local-test-sync/design/mascots/avatars/petra-dropped.svg';
+const original=await readFile(asset);
+await appendFile(asset,'\ncorrupt');
+await assert.rejects(()=>checkDesign('.local-test-sync/design'),/Hash mismatch: mascots\/avatars\/petra-dropped.svg/);
+await writeFile(asset,original);
+await checkDesign('.local-test-sync/design');
+await writeFile(evidence+'/sync-output.txt',`Real default design:sync fetched ${expected} from GitHub and emitted ${Object.keys(manifest.files).length} files.\nAll emitted files are byte-identical to the submitted design/ files (excluding dated MANIFEST metadata).\nThe public ATTRIBUTION output is attached; its rule separates script-built SVGs from PNG portrait masters and their derivatives.\nReal checkDesign consumer accepted the fresh output, rejected deliberately corrupted Petra SVG with Hash mismatch, and accepted the restored asset.\nOracle: task 001 pinned upstream commit and permitted-file boundary.\n`);
+console.log('Pinned upstream sync output matches submitted assets and attribution; corruption rejected, restored copy accepted.');

@@ -1,0 +1,5 @@
+Real default design:sync fetched 8336595c6eb14eebfdc3f740d49a7e3b312bcd44 from GitHub and emitted 370 files.
+All emitted files are byte-identical to the submitted design/ files (excluding dated MANIFEST metadata).
+The public ATTRIBUTION output is attached; its rule separates script-built SVGs from PNG portrait masters and their derivatives.
+Real checkDesign consumer accepted the fresh output, rejected deliberately corrupted Petra SVG with Hash mismatch, and accepted the restored asset.
+Oracle: task 001 pinned upstream commit and permitted-file boundary.
