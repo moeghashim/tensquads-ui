@@ -8,7 +8,7 @@ The `motion/` comp plays each D36 recipe on real component classes; use Play and
 
 The `date-range/` and `list-detail/` folders hold English light, English dark and Arabic light comps. `date-range/kit.mjs` holds the shared page setup, the calendar model and the picker's CSS, which is the spec for task 003. Both scripts inline the library and template CSS, so the comps use real component classes.
 
-The `mascot-motion/` folder contains one motion guide comp. Run `node apps/preview/.impeccable/mocks/mascot-motion/mascot-motion.mjs` from the repository root to rebuild `mascot-motion.html` from the generated token CSS, bundled Inter fonts and library squadmate drawing source.
+The `mascot-motion/` folder contains one motion guide comp. Run `node apps/preview/.impeccable/mocks/mascot-motion/mascot-motion.mjs` from the repository root to rebuild `mascot-motion.html` from the generated token CSS, [bundled fonts](../../../../packages/ui/src/fonts/README.md) and library squadmate drawing source.
 
 The `site/` folder holds English light, English dark and Arabic light comps for the site redesign and polish: the three-column component page (`component-page.mjs`, using `ApprovalCard`), the components index (`components-index.mjs`), the home page (`home.mjs`), the Templates index (`templates-index.mjs`), and the template detail page (`templates-page.mjs`, using `Team board`). Shared header, footer, catalog metadata and live preview specimens live in `site/parts.mjs`, which builds on `date-range/kit.mjs`.
 
