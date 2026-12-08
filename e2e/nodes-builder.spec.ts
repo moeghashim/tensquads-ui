@@ -207,6 +207,7 @@ test("Nodes builder layout and panels in en", async ({ page }) => {
 test("build a flow with keys, then undo the move and connection", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto("/nodes");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 	await command(page, "Transform");
 	const inserted = step(page, "step-1");
 	await expect(inserted).toHaveAttribute("aria-selected", "true");
@@ -256,6 +257,7 @@ test("drag to add a step, connect it, move it, and undo", async ({ page }) => {
 test("jump and tidy from commands and shortcut, with one undo per layout", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto("/nodes");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 	const guide = page.getByRole("button", { name: "Guide", exact: true });
 	await page.getByRole("button", { name: "Hide guide" }).click();
 	await expect(guide).toBeFocused();

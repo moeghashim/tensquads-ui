@@ -232,6 +232,7 @@ test("Canvas renders edges and supports viewport gestures", async ({ page }) => 
 	expect(await world.evaluate((element) => getComputedStyle(element).transform)).toBe(overlayBefore);
 
 	await page.reload();
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 	await root.waitFor({ state: "visible" });
 	await root.scrollIntoViewIfNeeded();
 	const node = root.locator('[data-node-id="start"]');

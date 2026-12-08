@@ -20,6 +20,7 @@ for (const locale of ["en", "ar"] as const) {
 			await page.goto(
 				`/components/${component.name}?locale=${locale}&dir=${locale === "ar" ? "rtl" : "ltr"}&theme=light`,
 			);
+			await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 			await expect(page.getByRole("heading", { name: component.name, level: 1, exact: true })).toBeVisible();
 			const fixtureRegion = page.getByRole("region", {
 				name: locale === "en" ? "OpenUI fixture" : "عينة OpenUI",
