@@ -233,6 +233,10 @@
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
 	}
 
+	.docs-main .foundation-assets.foundation-mascots {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+	}
+
 	/* Motion recipes and mascot motion overrides inside DocsLayout main */
 	.docs-main.motion-recipes {
 		padding-block-start: var(--ts-space-6);
