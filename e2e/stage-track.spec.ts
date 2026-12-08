@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { openPreview } from "./helpers/preview";
 
-type TrackMotion = { stage: string | null; properties: string[] };
+type TrackMotion = { stage: string | null; targetSlot: string | null; properties: string[] };
 
 declare global {
 	interface Window {
@@ -14,6 +14,44 @@ test("StageTrack fades only on mount and stage changes under reduced motion (D58
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.addInitScript(() => {
 		window.stageTrackMotion = [];
+		const getStage = (root: Element) =>
+			root.querySelector('[aria-current="step"]')?.getAttribute("aria-label") ?? null;
+		const getTargetSlot = (target: Element) =>
+			target.getAttribute("data-slot") ?? target.closest("[data-slot]")?.getAttribute("data-slot") ?? null;
+		const getTrackRoot = (target: EventTarget | null) => {
+			if (!(target instanceof Element) || target.closest('[data-slot="squadmate"]')) return null;
+			return target.closest('[data-slot="stage-track"]');
+		};
+		const collectKeyframeProperties = (rules: CSSRuleList, name: string, properties: Set<string>) => {
+			for (const rule of Array.from(rules)) {
+				if (rule instanceof CSSKeyframesRule) {
+					if (rule.name !== name) continue;
+					for (const frame of Array.from(rule.cssRules)) {
+						if (!(frame instanceof CSSKeyframeRule)) continue;
+						for (let index = 0; index < frame.style.length; index += 1) {
+							const property = frame.style.item(index);
+							if (property) properties.add(property);
+						}
+					}
+				} else if ("cssRules" in rule) {
+					const nested = (rule as CSSGroupingRule).cssRules;
+					if (nested) collectKeyframeProperties(nested, name, properties);
+				}
+			}
+		};
+		const findKeyframeProperties = (name: string) => {
+			const properties = new Set<string>();
+			for (const sheet of Array.from(document.styleSheets)) {
+				let rules: CSSRuleList;
+				try {
+					rules = sheet.cssRules;
+				} catch {
+					continue;
+				}
+				collectKeyframeProperties(rules, name, properties);
+			}
+			return Array.from(properties);
+		};
 		window.stageTrackRunningMotion = () =>
 			Array.from(document.querySelectorAll('[data-slot="stage-track"]')).flatMap((root) =>
 				root.getAnimations({ subtree: true }).flatMap((animation) => {
@@ -39,15 +77,31 @@ test("StageTrack fades only on mount and stage changes under reduced motion (D58
 					);
 					return [
 						{
-							stage: root.querySelector('[aria-current="step"]')?.getAttribute("aria-label") ?? null,
+							stage: getStage(root),
+							targetSlot: getTargetSlot(effect.target),
 							properties,
 						},
 					];
 				}),
 			);
-		const record = () => window.stageTrackMotion.push(...window.stageTrackRunningMotion());
-		document.addEventListener("animationstart", record);
-		document.addEventListener("transitionrun", record);
+		document.addEventListener("transitionrun", (event) => {
+			const root = getTrackRoot(event.target);
+			if (!root || !(event.target instanceof Element)) return;
+			window.stageTrackMotion.push({
+				stage: getStage(root),
+				targetSlot: getTargetSlot(event.target),
+				properties: [event.propertyName],
+			});
+		});
+		document.addEventListener("animationstart", (event) => {
+			const root = getTrackRoot(event.target);
+			if (!root || !(event.target instanceof Element)) return;
+			window.stageTrackMotion.push({
+				stage: getStage(root),
+				targetSlot: getTargetSlot(event.target),
+				properties: findKeyframeProperties(event.animationName),
+			});
+		});
 	});
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/StageTrack");
 	const track = page.getByRole("region", { name: "Interactive stage track", exact: true });
