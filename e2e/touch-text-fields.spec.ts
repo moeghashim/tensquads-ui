@@ -146,6 +146,12 @@ test.describe("Touch screens (pointer: coarse)", () => {
 	});
 
 	registerControlChecks("touch");
+
+	test("Chat demo store-plan field uses 16px", async ({ page }) => {
+		await openPreview(page, enLight, "/chat");
+		await expectFontSize(page.getByRole("textbox", { name: "Store name" }), "16px");
+		await expectNoHorizontalScroll(page);
+	});
 });
 
 test.describe("Desktop screens (pointer: fine)", () => {
