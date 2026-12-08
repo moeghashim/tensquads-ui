@@ -275,7 +275,7 @@
       "status": "active",
       "tasks": [
         "001-plan-and-comps",
-        "002-progress-track",
+        "002-stage-track",
         "003-hours-grid",
         "004-competitor-map",
         "005-website-build-frame",
