@@ -39,58 +39,57 @@ for (const width of [1440, 390]) {
 		await testInfo.attach("mascot-layout.png", { body: image, contentType: "image/png" });
 	});
 
-	test(
-		`mascot portraits reserve layout before loading at ${width}px on a 2x screen`,
-		async ({ browser }, testInfo) => {
-			const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 2 });
-			const page = await context.newPage();
-			let releaseImages: () => void = () => {};
-			const imageGate = new Promise<void>((resolve) => {
-				releaseImages = resolve;
-			});
-			await page.route(/-\d+(?:-[^/]*)?\.webp$/, async (route) => {
-				await imageGate;
-				await route.continue();
-			});
-			try {
-				await openPreview(page, enLight, "/foundations/mascots");
-				const cards = page.locator(".foundation-mascot");
-				await expect(cards).toHaveCount(13);
-				const geometry = () =>
-					cards.evaluateAll((elements) =>
-						elements.map((element) => {
-							const box = element.getBoundingClientRect();
-							return {
-								x: box.x,
-								y: box.y + window.scrollY,
-								width: box.width,
-								height: box.height,
-							};
-						}),
-					);
-				for (const card of await cards.all()) await card.scrollIntoViewIfNeeded();
-				expect(
-					await cards
-						.locator(":scope > img")
-						.evaluateAll((elements) => elements.every((el) => (el as HTMLImageElement).naturalWidth === 0)),
-				).toBe(true);
-				const before = await geometry();
-				releaseImages();
-				for (const image of await cards.locator(":scope > img").all()) {
-					await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
-					await expect
-						.poll(() => image.evaluate((el: HTMLImageElement) => el.currentSrc))
-						.toMatch(/-320(?:-[^/]*)?\.webp$/);
-				}
-				expect(await geometry()).toEqual(before);
-				await testInfo.attach("reserved-layout.json", {
-					body: JSON.stringify({ width, deviceScaleFactor: 2, before, after: await geometry() }, null, 2),
-					contentType: "application/json",
-				});
-			} finally {
-				releaseImages();
-				await context.close();
+	test(`mascot portraits reserve layout before loading at ${width}px on a 2x screen`, async ({
+		browser,
+	}, testInfo) => {
+		const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 2 });
+		const page = await context.newPage();
+		let releaseImages: () => void = () => {};
+		const imageGate = new Promise<void>((resolve) => {
+			releaseImages = resolve;
+		});
+		await page.route(/-\d+(?:-[^/]*)?\.webp$/, async (route) => {
+			await imageGate;
+			await route.continue();
+		});
+		try {
+			await openPreview(page, enLight, "/foundations/mascots");
+			const cards = page.locator(".foundation-mascot");
+			await expect(cards).toHaveCount(13);
+			const geometry = () =>
+				cards.evaluateAll((elements) =>
+					elements.map((element) => {
+						const box = element.getBoundingClientRect();
+						return {
+							x: box.x,
+							y: box.y + window.scrollY,
+							width: box.width,
+							height: box.height,
+						};
+					}),
+				);
+			for (const card of await cards.all()) await card.scrollIntoViewIfNeeded();
+			expect(
+				await cards
+					.locator(":scope > img")
+					.evaluateAll((elements) => elements.every((el) => (el as HTMLImageElement).naturalWidth === 0)),
+			).toBe(true);
+			const before = await geometry();
+			releaseImages();
+			for (const image of await cards.locator(":scope > img").all()) {
+				await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+				await expect
+					.poll(() => image.evaluate((el: HTMLImageElement) => el.currentSrc))
+					.toMatch(/-320(?:-[^/]*)?\.webp$/);
 			}
-		},
-	);
+			expect(await geometry()).toEqual(before);
+			await testInfo.attach("reserved-layout.json", {
+				body: JSON.stringify({ width, deviceScaleFactor: 2, before, after: await geometry() }, null, 2),
+				contentType: "application/json",
+			});
+		} finally {
+			releaseImages();
+			await context.close();
+		}
+	});
 }
