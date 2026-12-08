@@ -1,0 +1,50 @@
+const base='http://127.0.0.1:5197/apps/preview/.impeccable/mocks/portrait-avatars/';
+const check=(ok,msg)=>{if(!ok)throw new Error(msg);};
+const shot=async name=>{const data=(await page.screenshot({fullPage:true})).toString('base64'); for(let n=0;n<data.length;n+=8000) console.log('IMAGECHUNK '+name+' '+data.slice(n,n+8000));};
+await openTab(base+'badges.html');
+try {
+ await page.setViewportSize({width:1440,height:1000});
+ console.log((await snapshot(page)).tree);
+ const badges=await page.evaluate(()=>Array.from(document.querySelectorAll('.pa-compare-grid .pa-card')).map(el=>({label:el.querySelector('h3').innerText,avatars:Array.from(el.querySelectorAll('.pa-av')).map(a=>({crop:a.dataset.crop,size:a.dataset.size,state:a.dataset.state,loaded:a.querySelector('img').complete&&a.querySelector('img').naturalWidth>0}))})));
+ check(badges.length===2,'two crop comparison cards');
+ check(badges[0].label==='Bust · Chosen — round tile'&&badges[1].label==='Head · Not chosen','D56 close-up labels');
+ for(const [i,crop] of ['bust','head'].entries()) {
+  check(badges[i].avatars.length===10,'ten portraits per comparison');
+  for(const state of ['planning','done','blocked','escalated','dropped']) for(const size of ['20','24']) check(badges[i].avatars.some(a=>a.crop===crop&&a.size===size&&a.state===state&&a.loaded),'crop/state/size image loaded');
+ }
+ console.log('RESULT badge-closeup '+JSON.stringify(badges));
+ await shot('badges-en-light.jpg');
+ await page.locator('#pa-locale').click(); console.log((await snapshot(page)).diff);
+ await page.locator('#pa-theme').click(); console.log((await snapshot(page)).diff);
+ await page.setViewportSize({width:390,height:844});
+ check(await page.evaluate(()=>Array.from(document.querySelectorAll('h3')).some(h=>h.innerText==='صدر · مختار — دائرة خلفية')),'Arabic chosen bust heading');
+ check(await page.evaluate(()=>Array.from(document.querySelectorAll('h3')).some(h=>h.innerText==='رأس · غير مختار')),'Arabic rejected head heading');
+ await shot('badges-ar-dark-mobile.jpg');
+ await page.goto(base+'in-context.html');
+ await page.setViewportSize({width:1440,height:1000}); console.log((await snapshot(page)).tree);
+ const context=await page.evaluate(()=>({mode:document.body.dataset.showOption,crop:document.body.dataset.smallCrop,labels:Array.from(document.querySelectorAll('.pa-ctx-col--a .pa-ctx-label')).map(x=>x.innerText),avatars:Array.from(document.querySelectorAll('.pa-ctx-col--a .pa-av')).map(a=>({size:a.dataset.size,crop:a.dataset.crop,loaded:a.querySelector('img').complete&&a.querySelector('img').naturalWidth>0}))}));
+ check(context.mode==='a'&&context.crop==='bust','chosen context defaults');
+ check(context.labels.length===6&&context.labels.every(t=>t==='Option A (Chosen) — no tile at 64 px and up'),'six size-qualified Option A labels');
+ check(context.avatars.every(a=>Number(a.size)<64&&a.crop==='bust'&&a.loaded),'small context avatars keep bust');
+ console.log('RESULT context-defaults '+JSON.stringify(context)); await shot('context-en-light.jpg');
+ await page.locator('#pa-opt-both').click(); console.log((await snapshot(page)).diff);
+ check(await page.locator('#pa-opt-both').getAttribute('aria-pressed')==='true','comparison selected');
+ const labels=await page.evaluate(()=>Array.from(document.querySelectorAll('.pa-ctx-col--b .pa-ctx-label')).map(x=>x.innerText));
+ check(labels.length===6&&labels.every(t=>t==='Option B (Not chosen) — round tile at 64 px and up'),'six size-qualified B labels');
+ await page.locator('#pa-crop-head').click(); console.log((await snapshot(page)).diff);
+ check(await page.evaluate(()=>Array.from(document.querySelectorAll('.pa-av')).every(a=>a.dataset.crop==='head')),'head switch changes actual displayed crops');
+ await page.locator('#pa-crop-bust').click(); console.log((await snapshot(page)).diff);
+ check(await page.evaluate(()=>Array.from(document.querySelectorAll('.pa-av')).every(a=>a.dataset.crop==='bust')),'bust switch restores chosen crop');
+ await page.locator('#pa-locale').click(); console.log((await snapshot(page)).diff);
+ await page.locator('#pa-theme').click(); console.log((await snapshot(page)).diff);
+ await page.setViewportSize({width:390,height:844});
+ const arLabels=await page.evaluate(()=>Array.from(document.querySelectorAll('.pa-ctx-label')).map(x=>x.innerText));
+ check(arLabels.length===12&&arLabels.every(t=>t.includes('٦٤ بكسل فأعلى')),'Arabic context labels retain 64px limit');
+ await shot('context-ar-dark-mobile-comparison.jpg');
+ console.log('RESULT context-switches English/Arabic labels, A/B comparison and head/bust switches passed');
+ await page.goto(base+'small-sizes.html'); await page.setViewportSize({width:1440,height:1000}); console.log((await snapshot(page,{interactive:true})).tree);
+ const boundary=await page.evaluate(()=>Array.from(document.querySelectorAll('.pa-av')).filter(a=>['48','64'].includes(a.dataset.size)).map(a=>({size:a.dataset.size,crop:a.dataset.crop,option:a.dataset.option,loaded:a.querySelector('img').complete&&a.querySelector('img').naturalWidth>0})));
+ check(boundary.some(a=>a.size==='48'&&a.crop==='bust')&&boundary.some(a=>a.size==='64'&&a.option==='a'),'boundary cases present');
+ check(boundary.every(a=>a.loaded&&(a.size==='64'?a.crop==='full':['head','bust'].includes(a.crop))),'64 boundary uses full portrait; small uses crops');
+ await shot('size-boundary-en-light.jpg'); console.log('RESULT generated-size-boundary '+JSON.stringify(boundary));
+} finally {await closeTab(page);}

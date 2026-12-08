@@ -1,0 +1,806 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → All ten states across every size — Portrait squadmate comps (D56) (http://127.0.0.1:5197/apps/preview/.impeccable/mocks/portrait-avatars/badges.html)
+- title: "All ten states across every size — Portrait squadmate comps (D56)" [url=http://127.0.0.1:5197/apps/preview/.impeccable/mocks/portrait-avatars/badges.html]
+- banner:
+  - navigation "Comp pages" [ref=e1]:
+    - link "Overview" [ref=e2]
+    - link "1. Crops" [ref=e3]
+    - link "2. Small sizes" [ref=e4]
+    - link "3. Badges" [ref=e5]
+    - link "4. Motion" [ref=e6]
+    - link "5. In context" [ref=e7]
+  - button "العربية" [ref=e8]
+  - button "Dark" [ref=e9]
+- main:
+  - text: "3 of 5 · State badges"
+  - heading [level=1]: "All ten states across every size"
+  - text: "Every state keeps the exact badge shapes and status colours from packages/ui/src/squadmates/draw.ts (and IBM Plex Sans for the sleep 'z' marks per D56). To keep…[+302 chars]"
+  - table:
+    - text: "State\n						 20 px 10 px  badge 24 px 11 px  badge 32 px 13 px  badge 40 px 14 px  badge 48 px 16 px  badge 64 px 18 px  badge 96 px 24 px  badge 160 px 36 px  …[+79 chars]"
+    - img "Petra, idle"
+    - img "Petra, idle"
+    - img "Petra, idle"
+    - img "Petra, idle"
+    - img "Petra, idle"
+    - img "Petra, idle"
+    - img "Petra, idle"
+    - img "Petra, idle"
+    - text: "Waiting\n				 waiting\n				 No badge (motion + label)"
+    - img "Pisa, waiting"
+    - img "Pisa, waiting"
+    - img "Pisa, waiting"
+    - img "Pisa, waiting"
+    - img "Pisa, waiting"
+    - img "Pisa, waiting"
+    - img "Pisa, waiting"
+    - img "Pisa, waiting"
+    - text: "Planning\n				 planning\n				 Badge from draw.ts"
+    - img "Kyoto, planning"
+    - img "Kyoto, planning"
+    - img "Kyoto, planning"
+    - img "Kyoto, planning"
+    - img "Kyoto, planning"
+    - img "Kyoto, planning"
+    - img "Kyoto, planning"
+    - img "Kyoto, planning"
+    - text: "Running\n				 running\n				 No badge (motion + label)"
+    - img "Rio, running"
+    - img "Rio, running"
+    - img "Rio, running"
+    - img "Rio, running"
+    - img "Rio, running"
+    - img "Rio, running"
+    - img "Rio, running"
+    - img "Rio, running"
+    - text: "Checking\n				 checking\n				 No badge (motion + label)"
+    - img "Zurich, checking"
+    - img "Zurich, checking"
+    - img "Zurich, checking"
+    - img "Zurich, checking"
+    - img "Zurich, checking"
+    - img "Zurich, checking"
+    - img "Zurich, checking"
+    - img "Zurich, checking"
+    - text: "Done\n				 done\n				 Badge from draw.ts"
+    - img "Giza, done"
+    - img "Giza, done"
+    - img "Giza, done"
+    - img "Giza, done"
+    - img "Giza, done"
+    - img "Giza, done"
+    - img "Giza, done"
+    - img "Giza, done"
+    - text: "Sent back\n				 sentback\n				 No badge (motion + label)"
+    - img "Machu, sentback"
+    - img "Machu, sentback"
+    - img "Machu, sentback"
+    - img "Machu, sentback"
+    - img "Machu, sentback"
+    - img "Machu, sentback"
+    - img "Machu, sentback"
+    - img "Machu, sentback"
+    - text: "Blocked\n				 blocked\n				 Badge from draw.ts"
+    - img "Angkor, blocked"
+    - img "Angkor, blocked"
+    - img "Angkor, blocked"
+    - img "Angkor, blocked"
+    - img "Angkor, blocked"
+    - img "Angkor, blocked"
+    - img "Angkor, blocked"
+    - img "Angkor, blocked"
+    - text: "Escalated\n				 escalated\n				 Badge from draw.ts"
+    - img "Delphi, escalated"
+    - img "Delphi, escalated"
+    - img "Delphi, escalated"
+    - img "Delphi, escalated"
+    - img "Delphi, escalated"
+    - img "Delphi, escalated"
+    - img "Delphi, escalated"
+    - img "Delphi, escalated"
+    - text: "Dropped\n				 dropped\n				 Badge from draw.ts"
+    - img "Sydney, dropped"
+    - img "Sydney, dropped"
+    - img "Sydney, dropped"
+    - img "Sydney, dropped"
+    - img "Sydney, dropped"
+    - img "Sydney, dropped"
+    - img "Sydney, dropped"
+    - img "Sydney, dropped"
+  - heading [level=2]: "Badge legibility close-up (20 px and 24 px, Bust (Chosen) vs Head (Not chosen))"
+  - text: "All five badged states shown at 20 px and 24 px in the Bust (Chosen) crop and the Head (Not chosen) crop."
+  - region:
+    - heading [level=3]: "Bust · Chosen — round tile"
+    - img "Petra, planning"
+    - text: "planning · 20"
+    - img "Petra, planning"
+    - text: "planning · 24"
+    - img "Petra, done"
+    - text: "done · 20"
+    - img "Petra, done"
+    - text: "done · 24"
+    - img "Petra, blocked"
+    - text: "blocked · 20"
+    - img "Petra, blocked"
+    - text: "blocked · 24"
+    - img "Petra, escalated"
+    - text: "escalated · 20"
+    - img "Petra, escalated"
+    - text: "escalated · 24"
+    - img "Petra, dropped"
+    - text: "dropped · 20"
+    - img "Petra, dropped"
+    - text: "dropped · 24"
+  - region:
+    - heading [level=3]: "Head · Not chosen"
+    - img "Petra, planning"
+    - text: "planning · 20"
+    - img "Petra, planning"
+    - text: "planning · 24"
+    - img "Petra, done"
+    - text: "done · 20"
+    - img "Petra, done"
+    - text: "done · 24"
+    - img "Petra, blocked"
+    - text: "blocked · 20"
+    - img "Petra, blocked"
+    - text: "blocked · 24"
+    - img "Petra, escalated"
+    - text: "escalated · 20"
+    - img "Petra, escalated"
+    - text: "escalated · 24"
+    - img "Petra, dropped"
+    - text: "dropped · 20"
+    - img "Petra, dropped"
+    - text: "dropped · 24"
+RESULT badge-closeup [{"label":"Bust · Chosen — round tile","avatars":[{"crop":"bust","size":"20","state":"planning","loaded":true},{"crop":"bust","size":"24","state":"planning","loaded":true},{"crop":"bust","size":"20","state":"done","loaded":true},{"crop":"bust","size":"24","state":"done","loaded":true},{"crop":"bust","size":"20","state":"blocked","loaded":true},{"crop":"bust","size":"24","state":"blocked","loaded":true},{"crop":"bust","size":"20","state":"escalated","loaded":true},{"crop":"bust","size":"24","state":"escalated","loaded":true},{"crop":"bust","size":"20","state":"dropped","loaded":true},{"crop":"bust","size":"24","state":"dropped","loaded":true}]},{"label":"Head · Not chosen","avatars":[{"crop":"head","size":"20","state":"planning","loaded":true},{"crop":"head","size":"24","state":"planning","loaded":true},{"crop":"head","size":"20","state":"done","loaded":true},{"crop":"head","size":"24","state":"done","loaded":true},{"crop":"head","size":"20","state":"blocked","loaded":true},{"crop":"head","size":"24","state":"blocked","loaded":true},{"crop":"head","size":"20","state":"escalated","loaded":true},{"crop":"head","size":"24","state":"escalated","loaded":true},{"crop":"head","size":"20","state":"dropped","loaded":true},{"crop":"head","size":"24","state":"dropped","loaded":true}]}]
+@@ -3,8 +3,8 @@
+-    - link "Overview" [ref=e2]
+-    - link "1. Crops" [ref=e3]
+-    - link "2. Small sizes" [ref=e4]
+-    - link "3. Badges" [ref=e5]
+-    - link "4. Motion" [ref=e6]
+-    - link "5. In context" [ref=e7]
+-  - button "العربية" [ref=e8]
+-  - button "Dark" [ref=e9]
++    - link "نظرة عامة" [ref=e2]
++    - link "١. القصّ" [ref=e3]
++    - link "٢. الأحجام الصغيرة" [ref=e4]
++    - link "٣. الشارات" [ref=e5]
++    - link "٤. الحركة" [ref=e6]
++    - link "٥. في السياق" [ref=e7]
++  - button "English" [ref=e8] [focused]
++  - button "داكن" [ref=e9]
+@@ -12,3 +12,3 @@
+-  - text: "3 of 5 · State badges"
+-  - heading [level=1]: "All ten states across every size"
+-  - text: "Every state keeps the exact badge shapes and status colours from packages/ui/src/squadmates/draw.ts (and IBM Plex Sans for the sleep 'z' marks per D56). To keep…[+302 chars]"
++  - text: "٣ من ٥ · شارات الحالة"
++  - heading [level=1]: "جميع الحالات العشر عبر كل الأحجام"
++  - text: "تحافظ كل حالة على أشكال الشارات وألوانها الحالية من draw.ts (مع خط IBM Plex Sans لعلامتي النوم z وفق D56). وللحفاظ على وضوح الشارة عند ٢٠ و٢٤ بكسل، يُضبط قطر ال…[+144 chars]"
+@@ -16 +16 @@
+-    - text: "State\n						 20 px 10 px  badge 24 px 11 px  badge 32 px 13 px  badge 40 px 14 px  badge 48 px 16 px  badge 64 px 18 px  badge 96 px 24 px  badge 160 px 36 px  …[+79 chars]"
++    - text: "الحالة\n						 20 px 10 px  شارة 24 px 11 px  شارة 32 px 13 px  شارة 40 px 14 px  شارة 48 px 16 px  شارة 64 px 18 px  شارة 96 px 24 px  شارة 160 px 36 px  شارة\n	…[+73 chars]"
+@@ -25 +25 @@
+-    - text: "Waiting\n				 waiting\n				 No badge (motion + label)"
++    - text: "بانتظارك\n				 waiting\n				 بلا شارة (حركة + نص)"
+@@ -34 +34 @@
+-    - text: "Planning\n				 planning\n				 Badge from draw.ts"
++    - text: "تخطيط\n				 planning\n				 شارة من draw.ts"
+@@ -43 +43 @@
+-    - text: "Running\n				 running\n				 No badge (motion + label)"
++    - text: "قيد العمل\n				 running\n				 بلا شارة (حركة + نص)"
+@@ -52 +52 @@
+-    - text: "Checking\n				 checking\n				 No badge (motion + label)"
++    - text: "قيد التحقق\n				 checking\n				 بلا شارة (حركة + نص)"
+@@ -61 +61 @@
+-    - text: "Done\n				 done\n				 Badge from draw.ts"
++    - text: "تم\n				 done\n				 شارة من draw.ts"
+@@ -70 +70 @@
+-    - text: "Sent back\n				 sentback\n				 No badge (motion + label)"
++    - text: "إعادة للتعديل\n				 sentback\n				 بلا شارة (حركة + نص)"
+@@ -79 +79 @@
+-    - text: "Blocked\n				 blocked\n				 Badge from draw.ts"
++    - text: "معلّق\n				 blocked\n				 شارة من draw.ts"
+@@ -88 +88 @@
+-    - text: "Escalated\n				 escalated\n				 Badge from draw.ts"
++    - text: "بانتظار قرارك\n				 escalated\n				 شارة من draw.ts"
+@@ -97 +97 @@
+-    - text: "Dropped\n				 dropped\n				 Badge from draw.ts"
++    - text: "أُلغي\n				 dropped\n				 شارة من draw.ts"
+@@ -106,2 +106,2 @@
+-  - heading [level=2]: "Badge legibility close-up (20 px and 24 px, Bust (Chosen) vs Head (Not chosen))"
+-  - text: "All five badged states shown at 20 px and 24 px in the Bust (Chosen) crop and the Head (Not chosen) crop."
++  - heading [level=2]: "تفحص وضوح الشارة (٢٠ و٢٤ بكسل، الصدر (مختار) مقابل الرأس (غير مختار))"
++  - text: "الحالات الخمس ذات الشارات بحجم ٢٠ و٢٤ بكسل بقصّ الصدر (مختار) وقصّ الرأس (غير مختار)."
+@@ -109 +109 @@
+-    - heading [level=3]: "Bust · Chosen — round tile"
++    - heading [level=3]: "صدر · مختار — دائرة خلفية"
+@@ -131 +131 @@
+-    - heading [level=3]: "Head · Not chosen"
++    - heading [level=3]: "رأس · غير مختار"
+
+@@ -9,2 +9,2 @@
+-  - button "English" [ref=e8] [focused]
+-  - button "داكن" [ref=e9]
++  - button "English" [ref=e8]
++  - button "داكن" [ref=e9] [focused]
+
+- title: "Portrait squadmates in product surfaces — Portrait squadmate comps (D56)" [url=http://127.0.0.1:5197/apps/preview/.impeccable/mocks/portrait-avatars/in-context.html]
+- banner:
+  - navigation "Comp pages" [ref=e1]:
+    - link "Overview" [ref=e2]
+    - link "1. Crops" [ref=e3]
+    - link "2. Small sizes" [ref=e4]
+    - link "3. Badges" [ref=e5]
+    - link "4. Motion" [ref=e6]
+    - link "5. In context" [ref=e7]
+  - button "Bust" [ref=e8]
+  - button "Head (Not chosen)" [ref=e9]
+  - button "Option A" [ref=e10]
+  - button "Option B (Not chosen)" [ref=e11]
+  - button "A & B" [ref=e12]
+  - button "العربية" [ref=e13]
+  - button "Dark" [ref=e14]
+- main:
+  - text: "5 of 5 · In context"
+  - heading [level=1]: "Portrait squadmates in product surfaces"
+  - text: "Six product contexts built with plain HTML and design tokens: Sidebar rows, AvatarStack, RecordTable agent header, RunWaterfall with one running performer, Appr…[+182 chars]"
+  - heading [level=2]: "Sidebar rows (40 px featured, 28 px squad)"
+  - text: "Option A (Chosen) — no tile at 64 px and up\n				\n		 Squad"
+  - img "Petra, idle"
+  - text: "Petra\n				 Lead"
+  - img "Pisa, idle"
+  - text: "Pisa\n				 Orders"
+  - img "Kyoto, idle"
+  - text: "Kyoto\n				 Support"
+  - img "Rio, idle"
+  - text: "Rio\n				 Marketing"
+  - img "Zurich, idle"
+  - text: "Zurich\n				 Finance"
+  - heading [level=2]: "AvatarStack (32 px overlapping)"
+  - text: "Option A (Chosen) — no tile at 64 px and up\n				\n		\n			\n				 Store launch squad\n				 7 squadmates assigned · 5 online"
+  - img "Petra, idle"
+  - img "Pisa, idle"
+  - img "Kyoto, idle"
+  - img "Rio, idle"
+  - text: "+3"
+  - heading [level=2]: "RecordTable agent header (24 px)"
+  - text: "Option A (Chosen) — no tile at 64 px and up\n				\n		\n			 Products\n			 28 of 40 enriched"
+  - table:
+    - text: "Product"
+    - img "Alexandria, running"
+    - text: "Alexandria · SEO\n							\n							 Running\n						\n					\n				\n			\n			\n				\n					 Linen overshirt\n					 Done\n				\n				\n					 Ceramic pour-over\n					 Running\n				\n		…[+44 chars]"
+  - heading [level=2]: "RunWaterfall step list (28 px, one running performer)"
+  - text: "Option A (Chosen) — no tile at 64 px and up\n				\n		\n			 Autumn catalog launch\n			 1 running · 14m 20s"
+  - img "Machu, done"
+  - text: "Machu\n					 Price audit\n				\n			\n			 6m 10s"
+  - img "Petra, running"
+  - text: "Petra\n					 Drafting copy\n				\n			\n			 Running · 8m 10s"
+  - img "Angkor, waiting"
+  - text: "Angkor\n					 Publish page\n				\n			\n			 Queued"
+  - heading [level=2]: "ApprovalCard (32 px, escalated)"
+  - text: "Option A (Chosen) — no tile at 64 px and up"
+  - img "Zurich, escalated"
+  - text: "Issue refund for order #1048\n					 Zurich · $420.00 · Needs your approval\n				\n			\n			 Customer returned 2 damaged items. Photos verified by Kyoto."
+  - button "Approve refund" [ref=e15]
+  - button "Decline" [ref=e16]
+  - heading [level=2]: "Chat thinking row (32 px reply, 24 px planning)"
+  - text: "Option A (Chosen) — no tile at 64 px and up\n				\n		 Check why Riyadh shipping took 4 days last week."
+  - img "Petra, idle"
+  - text: "Petra\n				 I asked Kyoto to pull the carrier tickets and Pisa to compare dispatch times."
+  - img "Kyoto, planning"
+  - text: "Kyoto is planning · checking 14 carrier tickets…"
+RESULT context-defaults {"mode":"a","crop":"bust","labels":["Option A (Chosen) — no tile at 64 px and up","Option A (Chosen) — no tile at 64 px and up","Option A (Chosen) — no tile at 64 px and up","Option A (Chosen) — no tile at 64 px and up","Option A (Chosen) — no tile at 64 px and up","Option A (Chosen) — no tile at 64 px and up"],"avatars":[{"size":"40","crop":"bust","loaded":true},{"size":"28","crop":"bust","loaded":true},{"size":"28","crop":"bust","loaded":true},{"size":"28","crop":"bust","loaded":true},{"size":"28","crop":"bust","loaded":true},{"size":"32","crop":"bust","loaded":true},{"size":"32","crop":"bust","loaded":true},{"size":"32","crop":"bust","loaded":true},{"size":"32","crop":"bust","loaded":true},{"size":"24","crop":"bust","loaded":true},{"size":"28","crop":"bust","loaded":true},{"size":"28","crop":"bust","loaded":true},{"size":"28","crop":"bust","loaded":true},{"size":"32","crop":"bust","loaded":true},{"size":"32","crop":"bust","loaded":true},{"size":"24","crop":"bust","loaded":true}]}
+@@ -13 +13 @@
+-  - button "A & B" [ref=e12]
++  - button "A & B" [ref=e12] [focused]
+@@ -31,0 +31,10 @@
++  - text: "Zurich\n				 Finance\n			\n			\n		\n	\n			\n			\n				 Option B (Not chosen) — round tile at 64 px and up\n				\n		 Squad"
++  - img "Petra, idle"
++  - text: "Petra\n				 Lead"
++  - img "Pisa, idle"
++  - text: "Pisa\n				 Orders"
++  - img "Kyoto, idle"
++  - text: "Kyoto\n				 Support"
++  - img "Rio, idle"
++  - text: "Rio\n				 Marketing"
++  - img "Zurich, idle"
+@@ -38,0 +48,5 @@
++  - text: "+3\n			\n		\n	\n			\n			\n				 Option B (Not chosen) — round tile at 64 px and up\n				\n		\n			\n				 Store launch squad\n				 7 squadmates assigned · 5 online"
++  - img "Petra, idle"
++  - img "Pisa, idle"
++  - img "Kyoto, idle"
++  - img "Rio, idle"
+@@ -45,0 +60,5 @@
++  - text: "Option B (Not chosen) — round tile at 64 px and up\n				\n		\n			 Products\n			 28 of 40 enriched"
++  - table:
++    - text: "Product"
++    - img "Alexandria, running"
++    - text: "Alexandria · SEO\n							\n							 Running\n						\n					\n				\n			\n			\n				\n					 Linen overshirt\n					 Done\n				\n				\n					 Ceramic pour-over\n					 Running\n				\n		…[+44 chars]"
+@@ -52,0 +72,6 @@
++  - text: "Angkor\n					 Publish page\n				\n			\n			 Queued\n		\n	\n			\n			\n				 Option B (Not chosen) — round tile at 64 px and up\n				\n		\n			 Autumn catalog launch\n			 1 running · 14m 20s"
++  - img "Machu, done"
++  - text: "Machu\n					 Price audit\n				\n			\n			 6m 10s"
++  - img "Petra, running"
++  - text: "Petra\n					 Drafting copy\n				\n			\n			 Running · 8m 10s"
++  - img "Angkor, waiting"
+@@ -59,0 +85,5 @@
++  - text: "Option B (Not chosen) — round tile at 64 px and up"
++  - img "Zurich, escalated"
++  - text: "Issue refund for order #1048\n					 Zurich · $420.00 · Needs your approval\n				\n			\n			 Customer returned 2 damaged items. Photos verified by Kyoto."
++  - button "Approve refund" [ref=e17]
++  - button "Decline" [ref=e18]
+@@ -64,0 +95,4 @@
++  - text: "Kyoto is planning · checking 14 carrier tickets…\n		\n	\n			\n			\n				Option B (Not chosen) — round tile at 64 px and up\n				\n		 Check why Riyadh shipping took 4 days last week."
++  - img "Petra, idle"
++  - text: "Petra\n				 I asked Kyoto to pull the carrier tickets and Pisa to compare dispatch times."
++  - img "Kyoto, planning"
+
+@@ -10 +10 @@
+-  - button "Head (Not chosen)" [ref=e9]
++  - button "Head (Not chosen)" [ref=e9] [focused]
+@@ -13 +13 @@
+-  - button "A & B" [ref=e12] [focused]
++  - button "A & B" [ref=e12]
+
+@@ -9,2 +9,2 @@
+-  - button "Bust" [ref=e8]
+-  - button "Head (Not chosen)" [ref=e9] [focused]
++  - button "Bust" [ref=e8] [focused]
++  - button "Head (Not chosen)" [ref=e9]
+
+- title: "Portrait squadmates in product surfaces — Portrait squadmate comps (D56)" [url=http://127.0.0.1:5197/apps/preview/.impeccable/mocks/portrait-avatars/in-context.html]
+- banner:
+  - navigation "Comp pages" [ref=e1]:
+    - link "نظرة عامة" [ref=e2]
+    - link "١. القصّ" [ref=e3]
+    - link "٢. الأحجام الصغيرة" [ref=e4]
+    - link "٣. الشارات" [ref=e5]
+    - link "٤. الحركة" [ref=e6]
+    - link "٥. في السياق" [ref=e7]
+  - button "صدر" [ref=e8]
+  - button "رأس (غير مختار)" [ref=e9]
+  - button "الخيار أ" [ref=e10]
+  - button "الخيار ب (غير مختار)" [ref=e11]
+  - button "أ و ب" [ref=e12]
+  - button "English" [ref=e13] [focused]
+  - button "داكن" [ref=e14]
+- main:
+  - text: "٥ من ٥ · في السياق"
+  - heading [level=1]: "صور أعضاء الفريق داخل واجهات المنتج"
+  - text: "ست واجهات من المنتج مبنية بـ HTML ورموز التصميم فقط: صفوف الشريط الجانبي، ومكدّس الصور، ورأس عمود الوكيل في RecordTable، وRunWaterfall مع عضو واحد متحرك، وبطاقة…[+192 chars]"
+  - heading [level=2]: "صفوف الشريط الجانبي (٤٠ بكسل للقائدة، ٢٨ بكسل للفريق)"
+  - text: "الخيار أ (مختار) — بلا خلفية من ٦٤ بكسل فأعلى\n				\n		 الفريق"
+  - img "Petra, idle"
+  - text: "بترا\n				 القائدة"
+  - img "Pisa, idle"
+  - text: "بيزا\n				 الطلبات"
+  - img "Kyoto, idle"
+  - text: "كيوتو\n				 الدعم"
+  - img "Rio, idle"
+  - text: "ريو\n				 التسويق"
+  - img "Zurich, idle"
+  - text: "زيورخ\n				 المالية\n			\n			\n		\n	\n			\n			\n				 الخيار ب (غير مختار) — دائرة خلفية من ٦٤ بكسل فأعلى\n				\n		 الفريق"
+  - img "Petra, idle"
+  - text: "بترا\n				 القائدة"
+  - img "Pisa, idle"
+  - text: "بيزا\n				 الطلبات"
+  - img "Kyoto, idle"
+  - text: "كيوتو\n				 الدعم"
+  - img "Rio, idle"
+  - text: "ريو\n				 التسويق"
+  - img "Zurich, idle"
+  - text: "زيورخ\n				 المالية"
+  - heading [level=2]: "مكدّس الصور (٣٢ بكسل متداخل)"
+  - text: "الخيار أ (مختار) — بلا خلفية من ٦٤ بكسل فأعلى\n				\n		\n			\n				 فريق إطلاق المتجر\n				 ٧ أعضاء معيّنون · ٥ متصلون"
+  - img "Petra, idle"
+  - img "Pisa, idle"
+  - img "Kyoto, idle"
+  - img "Rio, idle"
+  - text: "+٣\n			\n		\n	\n			\n			\n				 الخيار ب (غير مختار) — دائرة خلفية من ٦٤ بكسل فأعلى\n				\n		\n			\n				 فريق إطلاق المتجر\n				 ٧ أعضاء معيّنون · ٥ متصلون"
+  - img "Petra, idle"
+  - img "Pisa, idle"
+  - img "Kyoto, idle"
+  - img "Rio, idle"
+  - text: "+٣"
+  - heading [level=2]: "رأس عمود الوكيل في RecordTable (٢٤ بكسل)"
+  - text: "الخيار أ (مختار) — بلا خلفية من ٦٤ بكسل فأعلى\n				\n		\n			 المنتجات\n			 ٢٨ من ٤٠ مكتمل"
+  - table:
+    - text: "المنتج"
+    - img "Alexandria, running"
+    - text: "الإسكندرية · الوصف\n							\n							 قيد العمل\n						\n					\n				\n			\n			\n				\n					 قميص كتان\n					 تم\n				\n				\n					 إبريق تقطير خزفي\n					 قيد العمل\n				\n				\n					 حقيبة منسوجة\n					 فشل · إعادة"
+  - text: "الخيار ب (غير مختار) — دائرة خلفية من ٦٤ بكسل فأعلى\n				\n		\n			 المنتجات\n			 ٢٨ من ٤٠ مكتمل"
+  - table:
+    - text: "المنتج"
+    - img "Alexandria, running"
+    - text: "الإسكندرية · الوصف\n							\n							 قيد العمل\n						\n					\n				\n			\n			\n				\n					 قميص كتان\n					 تم\n				\n				\n					 إبريق تقطير خزفي\n					 قيد العمل\n				\n				\n					 حقيبة منسوجة\n					 فشل · إعادة"
+  - heading [level=2]: "قائمة خطوات RunWaterfall (٢٨ بكسل، متحرك واحد)"
+  - text: "الخيار أ (مختار) — بلا خلفية من ٦٤ بكسل فأعلى\n				\n		\n			 إطلاق كتالوج الخريف\n			 ١ قيد العمل · ١٤ د ٢٠ ث"
+  - img "Machu, done"
+  - text: "ماتشو\n					 مراجعة الأسعار\n				\n			\n			 ٦ د ١٠ ث"
+  - img "Petra, running"
+  - text: "بترا\n					 كتابة النصوص\n				\n			\n			 قيد العمل · ٨ د ١٠ ث"
+  - img "Angkor, waiting"
+  - text: "أنغكور\n					 نشر الصفحة\n				\n			\n			 في الانتظار\n		\n	\n			\n			\n				 الخيار ب (غير مختار) — دائرة خلفية من ٦٤ بكسل فأعلى\n				\n		\n			 إطلاق كتالوج الخريف\n			 ١ قيد العمل · ١٤ د ٢٠ ث"
+  - img "Machu, done"
+  - text: "ماتشو\n					 مراجعة الأسعار\n				\n			\n			 ٦ د ١٠ ث"
+  - img "Petra, running"
+  - text: "بترا\n					 كتابة النصوص\n				\n			\n			 قيد العمل · ٨ د ١٠ ث"
+  - img "Angkor, waiting"
+  - text: "أنغكور\n					 نشر الصفحة\n				\n			\n			 في الانتظار"
+  - heading [level=2]: "بطاقة الموافقة (٣٢ بكسل، بانتظار قرارك)"
+  - text: "الخيار أ (مختار) — بلا خلفية من ٦٤ بكسل فأعلى"
+  - img "Zurich, escalated"
+  - text: "إصدار استرداد للطلب #1048\n					 زيورخ · ١٬٥٧٥٫٠٠ ر.س. · بانتظار موافقتك\n				\n			\n			 أعاد العميل قطعتين تالفتين. تحققت كيوتو من الصور."
+  - button "الموافقة على الاسترداد" [ref=e15]
+  - button "رفض" [ref=e16]
+  - text: "الخيار ب (غير مختار) — دائرة خلفية من ٦٤ بكسل فأعلى"
+  - img "Zurich, escalated"
+  - text: "إصدار استرداد للطلب #1048\n					 زيورخ · ١٬٥٧٥٫٠٠ ر.س. · بانتظار موافقتك\n				\n			\n			 أعاد العميل قطعتين تالفتين. تحققت كيوتو من الصور."
+  - button "الموافقة على الاسترداد" [ref=e17]
+  - button "رفض" [ref=e18]
+  - heading [level=2]: "صف التفكير في المحادثة (٣٢ بكسل للرد، ٢٤ بكسل للتخطيط)"
+  - text: "الخيار أ (مختار) — بلا خلفية من ٦٤ بكسل فأعلى\n				\n		 تحقق من سبب استغراق شحن الرياض ٤ أيام الأسبوع الماضي."
+  - img "Petra, idle"
+  - text: "بترا\n				 طلبت من كيوتو مراجعة تذاكر الشحن ومن بيزا مقارنة أوقات الإرسال."
+  - img "Kyoto, planning"
+  - text: "كيوتو تخطط · فحص ١٤ تذكرة شحن…\n		\n	\n			\n			\n				الخيار ب (غير مختار) — دائرة خلفية من ٦٤ بكسل فأعلى\n				\n		 تحقق من سبب استغراق شحن الرياض ٤ أيام الأسبوع الماضي."
+  - img "Petra, idle"
+  - text: "بترا\n				 طلبت من كيوتو مراجعة تذاكر الشحن ومن بيزا مقارنة أوقات الإرسال."
+  - img "Kyoto, planning"
+  - text: "كيوتو تخطط · فحص ١٤ تذكرة شحن…"
+@@ -14,2 +14,2 @@
+-  - button "English" [ref=e13] [focused]
+-  - button "داكن" [ref=e14]
++  - button "English" [ref=e13]
++  - button "داكن" [ref=e14] [focused]
+
+RESULT context-switches English/Arabic labels, A/B comparison and head/bust switches passed
+# note: interactive (clickable / focusable) elements only.
+- title: "Small sizes (Bust vs Head) and large tiles (Option A vs B) — Portrait squadmate comps (D56)" [url=http://127.0.0.1:5197/apps/preview/.impeccable/mocks/portrait-avatars/small-sizes.html]
+- banner:
+  - navigation "Comp pages" [ref=e1]:
+    - link "Overview" [ref=e2]
+    - link "1. Crops" [ref=e3]
+    - link "2. Small sizes" [ref=e4]
+    - link "3. Badges" [ref=e5]
+    - link "4. Motion" [ref=e6]
+    - link "5. In context" [ref=e7]
+  - button "العربية" [ref=e8]
+  - button "Dark" [ref=e9]
+- main:
+  - text: "2 of 5 · Decision record (Bust & Option A chosen)"
+  - heading [level=1]: "Small sizes (Bust vs Head) and large tiles (Option A vs B)"
+  - text: "Moe chose Bust below 64 px and Option A at 64 px and up, and approved the motion, on 2026-12-08 (PLAN.md D56). Head and Option B remain below labeled Not chosen…[+86 chars]"
+  - heading [level=2]: "Look-alike strip (all 13 mascots at 24 px and 32 px)"
+  - region:
+    - heading [level=3]: "All 13 mascots side by side — Head vs Bust at 24 px and 32 px"
+    - text: "Watch Petra vs Kyoto (coral) and Giza vs Angkor (orange): Bust keeps the finial, headset, pyramid peak and temple spire legible.\n		\n		\n			\n			Petra Pisa Kyoto R…[+97 chars]"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Rio, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Machu, idle"
+    - img "Angkor, idle"
+    - img "Delphi, idle"
+    - img "Sydney, idle"
+    - img "Greenwich, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "24 px Bust · Chosen"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Rio, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Machu, idle"
+    - img "Angkor, idle"
+    - img "Delphi, idle"
+    - img "Sydney, idle"
+    - img "Greenwich, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "32 px Head · Not chosen"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Rio, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Machu, idle"
+    - img "Angkor, idle"
+    - img "Delphi, idle"
+    - img "Sydney, idle"
+    - img "Greenwich, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "32 px Bust · Chosen"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Rio, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Machu, idle"
+    - img "Angkor, idle"
+    - img "Delphi, idle"
+    - img "Sydney, idle"
+    - img "Greenwich, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+  - heading [level=2]: "Decision 1 · Small sizes (20–48 px): Head (Not chosen) vs Bust (Chosen) on Card (--ts-surface)"
+  - region:
+    - heading [level=3]: "Head (Not chosen) — Tight face crop clipped to circle"
+    - text: "On --ts-surface (Card)\n		\n		20 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "24 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "32 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "40 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "48 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+  - region:
+    - heading [level=3]: "Bust (Chosen) — Whole top silhouette in round tile (--ts-surface-secondary)"
+    - text: "On --ts-surface (Card)\n		\n		20 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "24 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "32 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "40 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "48 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+  - heading [level=2]: "Small sizes (20–48 px): Head (Not chosen) vs Bust (Chosen) on ground and Sidebar (--ts-canvas)"
+  - region:
+    - heading [level=3]: "Head (Not chosen) — Tight face crop clipped to circle"
+    - text: "On --ts-canvas (Sidebar / ground)\n		\n		20 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "24 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "32 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "40 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "48 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+  - region:
+    - heading [level=3]: "Bust (Chosen) — Whole top silhouette in round tile (--ts-surface-secondary)"
+    - text: "On --ts-canvas (Sidebar / ground)\n		\n		20 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "24 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "32 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "40 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+    - text: "48 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - img "Alexandria, idle"
+    - img "Venice, idle"
+  - heading [level=2]: "Decision 2 · Large sizes (64, 96, 160 px): Option A (Chosen) vs Option B (Not chosen)"
+  - text: "64 px and up only\n			 Options A and B differ only at 64 px and up. Below 64 px a crop is always clipped to a circle."
+  - region:
+    - heading [level=3]: "Option A (Chosen) — Cut-out, no tile"
+    - text: "On --ts-surface (Card)\n		\n		64 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - text: "96 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - text: "160 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+  - region:
+    - heading [level=3]: "Option B (Not chosen) — Round tile (--ts-surface-secondary)"
+    - text: "On --ts-surface (Card)\n		\n		64 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - text: "96 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - text: "160 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+  - region:
+    - heading [level=3]: "Option A (Chosen) — Cut-out, no tile"
+    - text: "On --ts-canvas (Sidebar / ground)\n		\n		64 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - text: "96 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - text: "160 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+  - region:
+    - heading [level=3]: "Option B (Not chosen) — Round tile (--ts-surface-secondary)"
+    - text: "On --ts-canvas (Sidebar / ground)\n		\n		64 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - img "Giza, idle"
+    - img "Delphi, idle"
+    - text: "96 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+    - img "Zurich, idle"
+    - text: "160 px"
+    - img "Petra, idle"
+    - img "Pisa, idle"
+    - img "Kyoto, idle"
+RESULT generated-size-boundary [{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"head","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"48","crop":"bust","option":"b","loaded":true},{"size":"64","crop":"full","option":"a","loaded":true},{"size":"64","crop":"full","option":"a","loaded":true},{"size":"64","crop":"full","option":"a","loaded":true},{"size":"64","crop":"full","option":"a","loaded":true},{"size":"64","crop":"full","option":"a","loaded":true},{"size":"64","crop":"full","option":"a","loaded":true},{"size":"64","crop":"full","option":"b","loaded":true},{"size":"64","crop":"full","option":"b","loaded":true},{"size":"64","crop":"full","option":"b","loaded":true},{"size":"64","crop":"full","option":"b","loaded":true},{"size":"64","crop":"full","option":"b","loaded":true},{"size":"64","crop":"full","option":"b","loaded":true},{"size":"64","crop":"full","option":"a","loaded":true},{"size":"64","crop":"full","option":"a","loaded":true},{"size":"64","crop":"full","option":"a","loaded":true},{"size":"64","crop":"full","option":"a","loaded":true},{"size":"64","crop":"full","option":"a","loaded":true},{"size":"64","crop":"full","option":"a","loaded":true},{"size":"64","crop":"full","option":"b","loaded":true},{"size":"64","crop":"full","option":"b","loaded":true},{"size":"64","crop":"full","option":"b","loaded":true},{"size":"64","crop":"full","option":"b","loaded":true},{"size":"64","crop":"full","option":"b","loaded":true},{"size":"64","crop":"full","option":"b","loaded":true}]
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+Captured badges-en-light.jpg
+Captured badges-ar-dark-mobile.jpg
+Captured context-en-light.jpg
+Captured context-ar-dark-mobile-comparison.jpg
+Captured size-boundary-en-light.jpg
+None
+Exit: 0
