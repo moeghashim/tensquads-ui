@@ -1,0 +1,776 @@
+{
+  "config": {
+    "argv": [
+      "~/.local/share/mise/installs/node/26.13.1/bin/node",
+      "{run-worktree}/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/mascot-portrait-layout.spec.ts",
+      "--workers=1",
+      "--reporter=line,json",
+      "--output=~/.no-mistakes/evidence/01M9AFS0W83EFY41S5QKN2H5D7/playwright"
+    ],
+    "configFile": "{run-worktree}/playwright.config.ts",
+    "rootDir": "{run-worktree}/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "~/.no-mistakes/evidence/01M9AFS0W83EFY41S5QKN2H5D7/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "~/.no-mistakes/evidence/01M9AFS0W83EFY41S5QKN2H5D7/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "snapshotDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5194",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "locale": "en-US",
+          "colorScheme": "light",
+          "launchOptions": {
+            "args": [
+              "--disable-lcd-text",
+              "--font-render-hinting=none"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "pnpm --filter @tensquads/preview run preview",
+      "url": "http://127.0.0.1:5194",
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "mascot-portrait-layout.spec.ts",
+      "file": "mascot-portrait-layout.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "mascot portraits fit at 1440px in en light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3823,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25",
+                    "location": {
+                      "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                      "column": 25,
+                      "line": 28
+                    },
+                    "snippet": "  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                        "column": 25,
+                        "line": 28
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n\n  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T09:46:34.860Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M9AFS0W83EFY41S5QKN2H5D7/playwright/mascot-portrait-layout-mas-ca345-s-fit-at-1440px-in-en-light/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                    "column": 25,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cd167104cc1125b92ad2-44fb43e3c06c921ef04b",
+          "file": "mascot-portrait-layout.spec.ts",
+          "line": 16,
+          "column": 3
+        },
+        {
+          "title": "mascot portraits fit at 1440px in en dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 852,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25",
+                    "location": {
+                      "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                      "column": 25,
+                      "line": 28
+                    },
+                    "snippet": "  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                        "column": 25,
+                        "line": 28
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n\n  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T09:46:40.101Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M9AFS0W83EFY41S5QKN2H5D7/playwright/mascot-portrait-layout-mas-2effd-ts-fit-at-1440px-in-en-dark/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                    "column": 25,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cd167104cc1125b92ad2-58ff860a754f7ec01845",
+          "file": "mascot-portrait-layout.spec.ts",
+          "line": 16,
+          "column": 3
+        },
+        {
+          "title": "mascot portraits fit at 1440px in ar light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 800,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25",
+                    "location": {
+                      "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                      "column": 25,
+                      "line": 28
+                    },
+                    "snippet": "  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                        "column": 25,
+                        "line": 28
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n\n  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T09:46:41.596Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M9AFS0W83EFY41S5QKN2H5D7/playwright/mascot-portrait-layout-mas-de281-s-fit-at-1440px-in-ar-light/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                    "column": 25,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cd167104cc1125b92ad2-04cfd8ed36e6c9921578",
+          "file": "mascot-portrait-layout.spec.ts",
+          "line": 16,
+          "column": 3
+        },
+        {
+          "title": "mascot portraits fit at 1440px in ar dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 483,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25",
+                    "location": {
+                      "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                      "column": 25,
+                      "line": 28
+                    },
+                    "snippet": "  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                        "column": 25,
+                        "line": 28
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n\n  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T09:46:42.871Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M9AFS0W83EFY41S5QKN2H5D7/playwright/mascot-portrait-layout-mas-61501-ts-fit-at-1440px-in-ar-dark/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                    "column": 25,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cd167104cc1125b92ad2-7c48f7870c6554fa3fa4",
+          "file": "mascot-portrait-layout.spec.ts",
+          "line": 16,
+          "column": 3
+        },
+        {
+          "title": "mascot portraits reserve layout before loading at 1440px on a 2x screen",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4143,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 37\u001b[39m\n\u001b[31m+ Received  + 37\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[2m      \"y\": 262,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[2m      \"y\": 262,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 574.71875,\u001b[39m\n\u001b[31m+     \"y\": 575,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[32m-     \"y\": 574.71875,\u001b[39m\n\u001b[31m+     \"y\": 575,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 887.4375,\u001b[39m\n\u001b[31m+     \"y\": 888,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[32m-     \"y\": 887.4375,\u001b[39m\n\u001b[31m+     \"y\": 888,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 1200.15625,\u001b[39m\n\u001b[31m+     \"y\": 1201,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[32m-     \"y\": 1200.15625,\u001b[39m\n\u001b[31m+     \"y\": 1201,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 1512.875,\u001b[39m\n\u001b[31m+     \"y\": 1514,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[32m-     \"y\": 1512.875,\u001b[39m\n\u001b[31m+     \"y\": 1514,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 1825.59375,\u001b[39m\n\u001b[31m+     \"y\": 1827,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[32m-     \"y\": 1825.59375,\u001b[39m\n\u001b[31m+     \"y\": 1827,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.40625,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 296.5,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 2138.3125,\u001b[39m\n\u001b[31m+     \"y\": 2140,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 37\u001b[39m\n\u001b[31m+ Received  + 37\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[2m      \"y\": 262,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[2m      \"y\": 262,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 574.71875,\u001b[39m\n\u001b[31m+     \"y\": 575,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[32m-     \"y\": 574.71875,\u001b[39m\n\u001b[31m+     \"y\": 575,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 887.4375,\u001b[39m\n\u001b[31m+     \"y\": 888,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[32m-     \"y\": 887.4375,\u001b[39m\n\u001b[31m+     \"y\": 888,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 1200.15625,\u001b[39m\n\u001b[31m+     \"y\": 1201,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[32m-     \"y\": 1200.15625,\u001b[39m\n\u001b[31m+     \"y\": 1201,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 1512.875,\u001b[39m\n\u001b[31m+     \"y\": 1514,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[32m-     \"y\": 1512.875,\u001b[39m\n\u001b[31m+     \"y\": 1514,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 1825.59375,\u001b[39m\n\u001b[31m+     \"y\": 1827,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[32m-     \"y\": 1825.59375,\u001b[39m\n\u001b[31m+     \"y\": 1827,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.40625,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 296.5,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 2138.3125,\u001b[39m\n\u001b[31m+     \"y\": 2140,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m  ]\u001b[22m\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:84:29",
+                    "location": {
+                      "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                      "column": 29,
+                      "line": 84
+                    },
+                    "snippet": "  82 | \t\t\t\tawait expect.poll(() => image.evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(/-320(?:-[^/]*)?\\.webp$/);\n  83 | \t\t\t}\n> 84 | \t\t\texpect(await geometry()).toEqual(before);\n     | \t\t\t                         ^\n  85 | \t\t\tawait testInfo.attach(\"reserved-layout.json\", { body: JSON.stringify({ width, deviceScaleFactor: 2, before, after: await geometry() }, null, 2), contentType: \"application/json\" });\n  86 | \t\t} finally {\n  87 | \t\t\treleaseImages();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                        "column": 29,
+                        "line": 84
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 37\u001b[39m\n\u001b[31m+ Received  + 37\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[2m      \"y\": 262,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[2m      \"y\": 262,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 574.71875,\u001b[39m\n\u001b[31m+     \"y\": 575,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[32m-     \"y\": 574.71875,\u001b[39m\n\u001b[31m+     \"y\": 575,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 887.4375,\u001b[39m\n\u001b[31m+     \"y\": 888,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[32m-     \"y\": 887.4375,\u001b[39m\n\u001b[31m+     \"y\": 888,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 1200.15625,\u001b[39m\n\u001b[31m+     \"y\": 1201,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[32m-     \"y\": 1200.15625,\u001b[39m\n\u001b[31m+     \"y\": 1201,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 1512.875,\u001b[39m\n\u001b[31m+     \"y\": 1514,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[32m-     \"y\": 1512.875,\u001b[39m\n\u001b[31m+     \"y\": 1514,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 1825.59375,\u001b[39m\n\u001b[31m+     \"y\": 1827,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 297,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 732,\u001b[22m\n\u001b[32m-     \"y\": 1825.59375,\u001b[39m\n\u001b[31m+     \"y\": 1827,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 296.40625,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 296.5,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 428,\u001b[22m\n\u001b[2m      \"x\": 288,\u001b[22m\n\u001b[32m-     \"y\": 2138.3125,\u001b[39m\n\u001b[31m+     \"y\": 2140,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m  ]\u001b[22m\n\n  82 | \t\t\t\tawait expect.poll(() => image.evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(/-320(?:-[^/]*)?\\.webp$/);\n  83 | \t\t\t}\n> 84 | \t\t\texpect(await geometry()).toEqual(before);\n     | \t\t\t                         ^\n  85 | \t\t\tawait testInfo.attach(\"reserved-layout.json\", { body: JSON.stringify({ width, deviceScaleFactor: 2, before, after: await geometry() }, null, 2), contentType: \"application/json\" });\n  86 | \t\t} finally {\n  87 | \t\t\treleaseImages();\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:84:29"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T09:46:43.700Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M9AFS0W83EFY41S5QKN2H5D7/playwright/mascot-portrait-layout-mas-58f3c-ng-at-1440px-on-a-2x-screen/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                    "column": 29,
+                    "line": 84
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cd167104cc1125b92ad2-fd82900911ff6623a6ad",
+          "file": "mascot-portrait-layout.spec.ts",
+          "line": 53,
+          "column": 2
+        },
+        {
+          "title": "mascot portraits fit at 390px in en light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2425,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25",
+                    "location": {
+                      "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                      "column": 25,
+                      "line": 28
+                    },
+                    "snippet": "  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                        "column": 25,
+                        "line": 28
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n\n  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T09:46:50.612Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M9AFS0W83EFY41S5QKN2H5D7/playwright/mascot-portrait-layout-mas-44c16-ts-fit-at-390px-in-en-light/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                    "column": 25,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cd167104cc1125b92ad2-e43ce854071a3f4b73e9",
+          "file": "mascot-portrait-layout.spec.ts",
+          "line": 16,
+          "column": 3
+        },
+        {
+          "title": "mascot portraits fit at 390px in en dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4243,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25",
+                    "location": {
+                      "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                      "column": 25,
+                      "line": 28
+                    },
+                    "snippet": "  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                        "column": 25,
+                        "line": 28
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n\n  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T09:46:54.805Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M9AFS0W83EFY41S5QKN2H5D7/playwright/mascot-portrait-layout-mas-ea0bd-its-fit-at-390px-in-en-dark/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                    "column": 25,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cd167104cc1125b92ad2-31a6922490e9453f20e1",
+          "file": "mascot-portrait-layout.spec.ts",
+          "line": 16,
+          "column": 3
+        },
+        {
+          "title": "mascot portraits fit at 390px in ar light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2655,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25",
+                    "location": {
+                      "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                      "column": 25,
+                      "line": 28
+                    },
+                    "snippet": "  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                        "column": 25,
+                        "line": 28
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n\n  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T09:47:00.343Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M9AFS0W83EFY41S5QKN2H5D7/playwright/mascot-portrait-layout-mas-be828-ts-fit-at-390px-in-ar-light/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                    "column": 25,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cd167104cc1125b92ad2-1412c9605e17ad6d33f6",
+          "file": "mascot-portrait-layout.spec.ts",
+          "line": 16,
+          "column": 3
+        },
+        {
+          "title": "mascot portraits fit at 390px in ar dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2744,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25",
+                    "location": {
+                      "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                      "column": 25,
+                      "line": 28
+                    },
+                    "snippet": "  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                        "column": 25,
+                        "line": 28
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m197.7304964539007\u001b[39m\nReceived: \u001b[31m198\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m0.26950354609928695\u001b[39m\n\n  26 | \t\t\t\texpect(box?.width).toBeCloseTo(160, 1);\n  27 | \t\t\t\tconst ratio = mascots[index].files.portraitSize;\n> 28 | \t\t\t\texpect(box?.height).toBeCloseTo((160 * ratio.height) / ratio.width, 1);\n     | \t\t\t\t                    ^\n  29 | \t\t\t\tawait expect(card.locator(\"p\").first()).toHaveText(mascots[index].namedAfter);\n  30 | \t\t\t\tfor (const value of Object.values(mascots[index].palette)) {\n  31 | \t\t\t\t\tawait expect(card.locator(\"dd\")).toContainText([value]);\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:28:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T09:47:04.547Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M9AFS0W83EFY41S5QKN2H5D7/playwright/mascot-portrait-layout-mas-24752-its-fit-at-390px-in-ar-dark/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                    "column": 25,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cd167104cc1125b92ad2-4223bba8600226d4a64c",
+          "file": "mascot-portrait-layout.spec.ts",
+          "line": 16,
+          "column": 3
+        },
+        {
+          "title": "mascot portraits reserve layout before loading at 390px on a 2x screen",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4713,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 38\u001b[39m\n\u001b[31m+ Received  + 38\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[2m      \"y\": 389,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 893.71875,\u001b[39m\n\u001b[31m+     \"y\": 894,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 1398.4375,\u001b[39m\n\u001b[31m+     \"y\": 1399,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 1903.15625,\u001b[39m\n\u001b[31m+     \"y\": 1904,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.40625,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 488.5,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 2407.875,\u001b[39m\n\u001b[31m+     \"y\": 2409,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 2912.28125,\u001b[39m\n\u001b[31m+     \"y\": 2913.5,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 3417,\u001b[39m\n\u001b[31m+     \"y\": 3418.5,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.40625,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 488.5,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 3921.71875,\u001b[39m\n\u001b[31m+     \"y\": 3923.5,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 4426.125,\u001b[39m\n\u001b[31m+     \"y\": 4428,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 4930.84375,\u001b[39m\n\u001b[31m+     \"y\": 4933,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 5435.5625,\u001b[39m\n\u001b[31m+     \"y\": 5438,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 5940.28125,\u001b[39m\n\u001b[31m+     \"y\": 5943,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.40625,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 488.5,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 6445,\u001b[39m\n\u001b[31m+     \"y\": 6448,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 38\u001b[39m\n\u001b[31m+ Received  + 38\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[2m      \"y\": 389,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 893.71875,\u001b[39m\n\u001b[31m+     \"y\": 894,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 1398.4375,\u001b[39m\n\u001b[31m+     \"y\": 1399,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 1903.15625,\u001b[39m\n\u001b[31m+     \"y\": 1904,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.40625,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 488.5,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 2407.875,\u001b[39m\n\u001b[31m+     \"y\": 2409,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 2912.28125,\u001b[39m\n\u001b[31m+     \"y\": 2913.5,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 3417,\u001b[39m\n\u001b[31m+     \"y\": 3418.5,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.40625,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 488.5,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 3921.71875,\u001b[39m\n\u001b[31m+     \"y\": 3923.5,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 4426.125,\u001b[39m\n\u001b[31m+     \"y\": 4428,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 4930.84375,\u001b[39m\n\u001b[31m+     \"y\": 4933,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 5435.5625,\u001b[39m\n\u001b[31m+     \"y\": 5438,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 5940.28125,\u001b[39m\n\u001b[31m+     \"y\": 5943,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.40625,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 488.5,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 6445,\u001b[39m\n\u001b[31m+     \"y\": 6448,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m  ]\u001b[22m\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:84:29",
+                    "location": {
+                      "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                      "column": 29,
+                      "line": 84
+                    },
+                    "snippet": "  82 | \t\t\t\tawait expect.poll(() => image.evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(/-320(?:-[^/]*)?\\.webp$/);\n  83 | \t\t\t}\n> 84 | \t\t\texpect(await geometry()).toEqual(before);\n     | \t\t\t                         ^\n  85 | \t\t\tawait testInfo.attach(\"reserved-layout.json\", { body: JSON.stringify({ width, deviceScaleFactor: 2, before, after: await geometry() }, null, 2), contentType: \"application/json\" });\n  86 | \t\t} finally {\n  87 | \t\t\treleaseImages();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                        "column": 29,
+                        "line": 84
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 38\u001b[39m\n\u001b[31m+ Received  + 38\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[2m      \"y\": 389,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 893.71875,\u001b[39m\n\u001b[31m+     \"y\": 894,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 1398.4375,\u001b[39m\n\u001b[31m+     \"y\": 1399,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 1903.15625,\u001b[39m\n\u001b[31m+     \"y\": 1904,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.40625,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 488.5,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 2407.875,\u001b[39m\n\u001b[31m+     \"y\": 2409,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 2912.28125,\u001b[39m\n\u001b[31m+     \"y\": 2913.5,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 3417,\u001b[39m\n\u001b[31m+     \"y\": 3418.5,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.40625,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 488.5,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 3921.71875,\u001b[39m\n\u001b[31m+     \"y\": 3923.5,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 4426.125,\u001b[39m\n\u001b[31m+     \"y\": 4428,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 4930.84375,\u001b[39m\n\u001b[31m+     \"y\": 4933,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 5435.5625,\u001b[39m\n\u001b[31m+     \"y\": 5438,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.71875,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.71875,\u001b[39m\n\u001b[31m+     \"height\": 489,\u001b[39m\n\u001b[31m+     \"imageHeight\": 198,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 5940.28125,\u001b[39m\n\u001b[31m+     \"y\": 5943,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"height\": 488.40625,\u001b[39m\n\u001b[32m-     \"imageHeight\": 197.40625,\u001b[39m\n\u001b[31m+     \"height\": 488.5,\u001b[39m\n\u001b[31m+     \"imageHeight\": 197.5,\u001b[39m\n\u001b[2m      \"imageWidth\": 160,\u001b[22m\n\u001b[2m      \"width\": 358,\u001b[22m\n\u001b[2m      \"x\": 16,\u001b[22m\n\u001b[32m-     \"y\": 6445,\u001b[39m\n\u001b[31m+     \"y\": 6448,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m  ]\u001b[22m\n\n  82 | \t\t\t\tawait expect.poll(() => image.evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(/-320(?:-[^/]*)?\\.webp$/);\n  83 | \t\t\t}\n> 84 | \t\t\texpect(await geometry()).toEqual(before);\n     | \t\t\t                         ^\n  85 | \t\t\tawait testInfo.attach(\"reserved-layout.json\", { body: JSON.stringify({ width, deviceScaleFactor: 2, before, after: await geometry() }, null, 2), contentType: \"application/json\" });\n  86 | \t\t} finally {\n  87 | \t\t\treleaseImages();\n    at {run-worktree}/e2e/mascot-portrait-layout.spec.ts:84:29"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T09:47:08.453Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M9AFS0W83EFY41S5QKN2H5D7/playwright/mascot-portrait-layout-mas-4acee-ing-at-390px-on-a-2x-screen/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/mascot-portrait-layout.spec.ts",
+                    "column": 29,
+                    "line": 84
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cd167104cc1125b92ad2-57eccde0eb84d9c254b7",
+          "file": "mascot-portrait-layout.spec.ts",
+          "line": 53,
+          "column": 2
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T09:46:27.837Z",
+    "duration": 45857.789,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 10,
+    "flaky": 0
+  }
+}

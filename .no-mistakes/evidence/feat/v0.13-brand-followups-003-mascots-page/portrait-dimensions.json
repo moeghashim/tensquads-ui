@@ -1,0 +1,246 @@
+[
+  {
+    "viewport": 1440,
+    "portraits": [
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/petra-320-BRijQGQx.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/pisa-320-Di0LNRpf.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/kyoto-320-BpZiDKDl.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/rio-320-DacpvJlZ.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.40625,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 197,
+        "reservedWidth": 160,
+        "reservedHeight": 197,
+        "currentSrc": "http://127.0.0.1:5198/assets/zurich-320-9NA1-BVv.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/giza-320-Cbq1zCGx.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/machu-320-DqRktsv_.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.40625,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 197,
+        "reservedWidth": 160,
+        "reservedHeight": 197,
+        "currentSrc": "http://127.0.0.1:5198/assets/angkor-320-CZcbLXPC.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/delphi-320-DE2hC4Yz.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/sydney-320-CsybtLGy.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/greenwich-320-DY9rwA8_.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/alexandria-320-nj2UlddQ.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.40625,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 197,
+        "reservedWidth": 160,
+        "reservedHeight": 197,
+        "currentSrc": "http://127.0.0.1:5198/assets/venice-320-v1RuLCHl.webp"
+      }
+    ]
+  },
+  {
+    "viewport": 390,
+    "portraits": [
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/petra-320-BRijQGQx.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/pisa-320-Di0LNRpf.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/kyoto-320-BpZiDKDl.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/rio-320-DacpvJlZ.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.40625,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 197,
+        "reservedWidth": 160,
+        "reservedHeight": 197,
+        "currentSrc": "http://127.0.0.1:5198/assets/zurich-320-9NA1-BVv.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/giza-320-Cbq1zCGx.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/machu-320-DqRktsv_.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.40625,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 197,
+        "reservedWidth": 160,
+        "reservedHeight": 197,
+        "currentSrc": "http://127.0.0.1:5198/assets/angkor-320-CZcbLXPC.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/delphi-320-DE2hC4Yz.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/sydney-320-CsybtLGy.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/greenwich-320-DY9rwA8_.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.71875,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 198,
+        "reservedWidth": 160,
+        "reservedHeight": 198,
+        "currentSrc": "http://127.0.0.1:5198/assets/alexandria-320-nj2UlddQ.webp"
+      },
+      {
+        "width": 160,
+        "height": 197.40625,
+        "intrinsicWidth": 160,
+        "intrinsicHeight": 197,
+        "reservedWidth": 160,
+        "reservedHeight": 197,
+        "currentSrc": "http://127.0.0.1:5198/assets/venice-320-v1RuLCHl.webp"
+      }
+    ]
+  }
+]

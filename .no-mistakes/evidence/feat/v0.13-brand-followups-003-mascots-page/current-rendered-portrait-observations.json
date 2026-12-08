@@ -1,0 +1,1002 @@
+[
+  {
+    "width": 1440,
+    "locale": "en",
+    "theme": "light",
+    "pageOverflow": false,
+    "portraits": [
+      {
+        "name": "Petra",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/petra-320-BRijQGQx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Pisa",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/pisa-320-Di0LNRpf.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Kyoto",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/kyoto-320-BpZiDKDl.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Rio",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/rio-320-DacpvJlZ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Zurich",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/zurich-320-9NA1-BVv.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Giza",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/giza-320-Cbq1zCGx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Machu",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/machu-320-DqRktsv_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Angkor",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/angkor-320-CZcbLXPC.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Delphi",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/delphi-320-DE2hC4Yz.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Sydney",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/sydney-320-CsybtLGy.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Greenwich",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/greenwich-320-DY9rwA8_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Alexandria",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/alexandria-320-nj2UlddQ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Venice",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/venice-320-v1RuLCHl.webp",
+        "clippedText": []
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "locale": "en",
+    "theme": "dark",
+    "pageOverflow": false,
+    "portraits": [
+      {
+        "name": "Petra",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/petra-320-BRijQGQx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Pisa",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/pisa-320-Di0LNRpf.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Kyoto",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/kyoto-320-BpZiDKDl.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Rio",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/rio-320-DacpvJlZ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Zurich",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/zurich-320-9NA1-BVv.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Giza",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/giza-320-Cbq1zCGx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Machu",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/machu-320-DqRktsv_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Angkor",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/angkor-320-CZcbLXPC.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Delphi",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/delphi-320-DE2hC4Yz.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Sydney",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/sydney-320-CsybtLGy.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Greenwich",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/greenwich-320-DY9rwA8_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Alexandria",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/alexandria-320-nj2UlddQ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Venice",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/venice-320-v1RuLCHl.webp",
+        "clippedText": []
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "locale": "ar",
+    "theme": "light",
+    "pageOverflow": false,
+    "portraits": [
+      {
+        "name": "بترا",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/petra-320-BRijQGQx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "بيزا",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/pisa-320-Di0LNRpf.webp",
+        "clippedText": []
+      },
+      {
+        "name": "كيوتو",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/kyoto-320-BpZiDKDl.webp",
+        "clippedText": []
+      },
+      {
+        "name": "ريو",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/rio-320-DacpvJlZ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "زيورخ",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/zurich-320-9NA1-BVv.webp",
+        "clippedText": []
+      },
+      {
+        "name": "الجيزة",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/giza-320-Cbq1zCGx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "ماتشو",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/machu-320-DqRktsv_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "أنغكور",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/angkor-320-CZcbLXPC.webp",
+        "clippedText": []
+      },
+      {
+        "name": "دلفي",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/delphi-320-DE2hC4Yz.webp",
+        "clippedText": []
+      },
+      {
+        "name": "سيدني",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/sydney-320-CsybtLGy.webp",
+        "clippedText": []
+      },
+      {
+        "name": "غرينتش",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/greenwich-320-DY9rwA8_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "الإسكندرية",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/alexandria-320-nj2UlddQ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "البندقية",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/venice-320-v1RuLCHl.webp",
+        "clippedText": []
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "locale": "ar",
+    "theme": "dark",
+    "pageOverflow": false,
+    "portraits": [
+      {
+        "name": "بترا",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/petra-320-BRijQGQx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "بيزا",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/pisa-320-Di0LNRpf.webp",
+        "clippedText": []
+      },
+      {
+        "name": "كيوتو",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/kyoto-320-BpZiDKDl.webp",
+        "clippedText": []
+      },
+      {
+        "name": "ريو",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/rio-320-DacpvJlZ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "زيورخ",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/zurich-320-9NA1-BVv.webp",
+        "clippedText": []
+      },
+      {
+        "name": "الجيزة",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/giza-320-Cbq1zCGx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "ماتشو",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/machu-320-DqRktsv_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "أنغكور",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/angkor-320-CZcbLXPC.webp",
+        "clippedText": []
+      },
+      {
+        "name": "دلفي",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/delphi-320-DE2hC4Yz.webp",
+        "clippedText": []
+      },
+      {
+        "name": "سيدني",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/sydney-320-CsybtLGy.webp",
+        "clippedText": []
+      },
+      {
+        "name": "غرينتش",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/greenwich-320-DY9rwA8_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "الإسكندرية",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/alexandria-320-nj2UlddQ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "البندقية",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/venice-320-v1RuLCHl.webp",
+        "clippedText": []
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "locale": "en",
+    "theme": "light",
+    "pageOverflow": false,
+    "portraits": [
+      {
+        "name": "Petra",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/petra-320-BRijQGQx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Pisa",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/pisa-320-Di0LNRpf.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Kyoto",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/kyoto-320-BpZiDKDl.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Rio",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/rio-320-DacpvJlZ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Zurich",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/zurich-320-9NA1-BVv.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Giza",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/giza-320-Cbq1zCGx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Machu",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/machu-320-DqRktsv_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Angkor",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/angkor-320-CZcbLXPC.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Delphi",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/delphi-320-DE2hC4Yz.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Sydney",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/sydney-320-CsybtLGy.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Greenwich",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/greenwich-320-DY9rwA8_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Alexandria",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/alexandria-320-nj2UlddQ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Venice",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/venice-320-v1RuLCHl.webp",
+        "clippedText": []
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "locale": "en",
+    "theme": "dark",
+    "pageOverflow": false,
+    "portraits": [
+      {
+        "name": "Petra",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/petra-320-BRijQGQx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Pisa",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/pisa-320-Di0LNRpf.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Kyoto",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/kyoto-320-BpZiDKDl.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Rio",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/rio-320-DacpvJlZ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Zurich",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/zurich-320-9NA1-BVv.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Giza",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/giza-320-Cbq1zCGx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Machu",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/machu-320-DqRktsv_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Angkor",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/angkor-320-CZcbLXPC.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Delphi",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/delphi-320-DE2hC4Yz.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Sydney",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/sydney-320-CsybtLGy.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Greenwich",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/greenwich-320-DY9rwA8_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Alexandria",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/alexandria-320-nj2UlddQ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "Venice",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/venice-320-v1RuLCHl.webp",
+        "clippedText": []
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "locale": "ar",
+    "theme": "light",
+    "pageOverflow": false,
+    "portraits": [
+      {
+        "name": "بترا",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/petra-320-BRijQGQx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "بيزا",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/pisa-320-Di0LNRpf.webp",
+        "clippedText": []
+      },
+      {
+        "name": "كيوتو",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/kyoto-320-BpZiDKDl.webp",
+        "clippedText": []
+      },
+      {
+        "name": "ريو",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/rio-320-DacpvJlZ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "زيورخ",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/zurich-320-9NA1-BVv.webp",
+        "clippedText": []
+      },
+      {
+        "name": "الجيزة",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/giza-320-Cbq1zCGx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "ماتشو",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/machu-320-DqRktsv_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "أنغكور",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/angkor-320-CZcbLXPC.webp",
+        "clippedText": []
+      },
+      {
+        "name": "دلفي",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/delphi-320-DE2hC4Yz.webp",
+        "clippedText": []
+      },
+      {
+        "name": "سيدني",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/sydney-320-CsybtLGy.webp",
+        "clippedText": []
+      },
+      {
+        "name": "غرينتش",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/greenwich-320-DY9rwA8_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "الإسكندرية",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/alexandria-320-nj2UlddQ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "البندقية",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/venice-320-v1RuLCHl.webp",
+        "clippedText": []
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "locale": "ar",
+    "theme": "dark",
+    "pageOverflow": false,
+    "portraits": [
+      {
+        "name": "بترا",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/petra-320-BRijQGQx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "بيزا",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/pisa-320-Di0LNRpf.webp",
+        "clippedText": []
+      },
+      {
+        "name": "كيوتو",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/kyoto-320-BpZiDKDl.webp",
+        "clippedText": []
+      },
+      {
+        "name": "ريو",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/rio-320-DacpvJlZ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "زيورخ",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/zurich-320-9NA1-BVv.webp",
+        "clippedText": []
+      },
+      {
+        "name": "الجيزة",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/giza-320-Cbq1zCGx.webp",
+        "clippedText": []
+      },
+      {
+        "name": "ماتشو",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/machu-320-DqRktsv_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "أنغكور",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/angkor-320-CZcbLXPC.webp",
+        "clippedText": []
+      },
+      {
+        "name": "دلفي",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/delphi-320-DE2hC4Yz.webp",
+        "clippedText": []
+      },
+      {
+        "name": "سيدني",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/sydney-320-CsybtLGy.webp",
+        "clippedText": []
+      },
+      {
+        "name": "غرينتش",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/greenwich-320-DY9rwA8_.webp",
+        "clippedText": []
+      },
+      {
+        "name": "الإسكندرية",
+        "width": 160,
+        "height": 197.71875,
+        "naturalWidth": 160,
+        "naturalHeight": 198,
+        "source": "http://127.0.0.1:5197/assets/alexandria-320-nj2UlddQ.webp",
+        "clippedText": []
+      },
+      {
+        "name": "البندقية",
+        "width": 160,
+        "height": 197.40625,
+        "naturalWidth": 160,
+        "naturalHeight": 197,
+        "source": "http://127.0.0.1:5197/assets/venice-320-v1RuLCHl.webp",
+        "clippedText": []
+      }
+    ]
+  }
+]
