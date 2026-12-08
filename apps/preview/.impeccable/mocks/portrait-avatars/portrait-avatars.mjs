@@ -311,8 +311,8 @@ writeFileSync(
 	`${JSON.stringify(
 		{
 			version: 1,
-			decision: "PLAN.md D56",
-			note: "Head crops (sizes < 64 px) are square in master pixels, centred on each mascot's face with eyes ~44% from top. Bust crops (sizes < 64 px) are square in master pixels holding the whole top silhouette with a small margin above, face near centre, and bottom edge at the chest, shown inside a round --ts-surface-secondary tile. Full frames (sizes >= 64 px) show the whole portrait contained in a square box.",
+			decision: "Moe chose Bust below 64 px and Option A at 64 px and up, and approved the motion, on 2026-12-08 (PLAN.md D56).",
+			note: "Head crops (sizes < 64 px) are square in master pixels, centred on each mascot's face with eyes ~44% from top (Not chosen; kept as record). Bust crops (sizes < 64 px, Chosen) are square in master pixels holding the whole top silhouette with a small margin above, face near centre, and bottom edge at the chest, shown inside a round --ts-surface-secondary tile. Full frames (sizes >= 64 px, Option A chosen) show the whole portrait contained in a square box with no tile.",
 			crops: CROPS,
 		},
 		null,
@@ -1374,7 +1374,7 @@ body {
 }
 .pa-look-alike__grid {
 	display: grid;
-	grid-template-columns: 7.5rem repeat(13, minmax(3.25rem, 1fr));
+	grid-template-columns: 10.5rem repeat(13, minmax(3.25rem, 1fr));
 	align-items: center;
 	row-gap: var(--ts-space-3);
 	column-gap: var(--ts-space-2);
@@ -1609,16 +1609,20 @@ const indexPage = pageShell({
 	leadAr:
 		"نماذج HTML ثابتة لكيفية عمل صور الفريق الـ ١٣ كأيقونات شخصية، وشارات حالة، وحركة للصورة كاملة عبر tensquads وبنّاء. تدعم كل صفحة التبديل بين العربية والإنجليزية والوضعين الفاتح والداكن.",
 	body: `
+		<div class="pa-note">
+			<span class="pa-pill pa-pill--success">${bi("Approved · 2026-12-08", "معتمد · 2026-12-08")}</span>
+			<span>${bi("Moe chose Bust below 64 px and Option A at 64 px and up, and approved the motion, on 2026-12-08 (PLAN.md D56).", "اختار Moe قصّ الصدر لأقل من ٦٤ بكسل والخيار أ عند ٦٤ بكسل فأعلى، واعتمد الحركة، في 2026-12-08 (PLAN.md D56).")}</span>
+		</div>
 		<div class="pa-index-grid">
 			<a class="pa-card pa-index-card" href="crops.html">
-				<span class="pa-pill">${bi("13 mascots · Head, Bust & Full", "١٣ شخصية · رأس وصدر وكامل")}</span>
+				<span class="pa-pill">${bi("13 mascots · Bust (Chosen), Head (Not chosen) & Full", "١٣ شخصية · الصدر (مختار)، الرأس (غير مختار)، وكامل")}</span>
 				<h2>${bi("1. Crops", "١. القصّ")}</h2>
-				<p>${bi("Head and bust crops under 64 px side by side, plus whole-mascot frames at 64 px and up, with exact boxes in portrait-crops.json.", "قصّ الرأس والصدر لأقل من ٦٤ بكسل جنباً إلى جنب، وإطار الشخصية الكاملة من ٦٤ بكسل فأعلى، مع الإحداثيات في portrait-crops.json.")}</p>
+				<p>${bi("Bust (chosen) and Head (not chosen) crops under 64 px side by side, plus whole-mascot frames at 64 px and up, with exact boxes in portrait-crops.json.", "قصّ الصدر (مختار) والرأس (غير مختار) لأقل من ٦٤ بكسل جنباً إلى جنب، وإطار الشخصية الكاملة من ٦٤ بكسل فأعلى، مع الإحداثيات في portrait-crops.json.")}</p>
 			</a>
 			<a class="pa-card pa-index-card" href="small-sizes.html">
-				<span class="pa-pill pa-pill--info">${bi("Two open choices: Head/Bust & A/B", "خياران مفتوحان: رأس/صدر وأ/ب")}</span>
+				<span class="pa-pill pa-pill--success">${bi("Chosen: Bust (<64 px) & Option A (≥64 px)", "المختار: الصدر (<٦٤) والخيار أ (≥٦٤)")}</span>
 				<h2>${bi("2. Small sizes & Option A vs B", "٢. الأحجام الصغيرة والخيار أ مقابل ب")}</h2>
-				<p>${bi("Look-alike strip for all 13 mascots, Head vs Bust at 20–48 px, and Option A vs B at 64–160 px (where A and B differ).", "شريط مقارنة الشخصيات الـ ١٣، والرأس مقابل الصدر عند ٢٠–٤٨ بكسل، والخيار أ مقابل ب عند ٦٤–١٦٠ بكسل.")}</p>
+				<p>${bi("Decision record: look-alike strip for all 13 mascots, Bust (chosen) vs Head (not chosen) at 20–48 px, and Option A (chosen) vs Option B (not chosen) at 64–160 px.", "سجل القرار: شريط مقارنة الشخصيات الـ ١٣، والصدر (مختار) مقابل الرأس (غير مختار) عند ٢٠–٤٨ بكسل، والخيار أ (مختار) مقابل الخيار ب (غير مختار) عند ٦٤–١٦٠ بكسل.")}</p>
 			</a>
 			<a class="pa-card pa-index-card" href="badges.html">
 				<span class="pa-pill">${bi("10 states · clamped scale", "١٠ حالات · مقياس محدود")}</span>
@@ -1662,7 +1666,7 @@ const cropsRows = MASCOTS.map((m) => {
 		(s) => `<td class="pa-size-cell">${renderPortrait({ slug, size: s, option: "b", crop: "bust" })}</td>`,
 	).join("");
 	const fullCells = LARGE_SIZES.map(
-		(s) => `<td class="pa-size-cell" rowspan="2">${renderPortrait({ slug, size: s, option: "b" })}</td>`,
+		(s) => `<td class="pa-size-cell" rowspan="2">${renderPortrait({ slug, size: s, option: "a" })}</td>`,
 	).join("");
 
 	return `<tr class="pa-crop-head-row">
@@ -1674,7 +1678,7 @@ const cropsRows = MASCOTS.map((m) => {
 		</td>
 		<td>
 			<div class="pa-mate-meta">
-				<span><span class="pa-crop-tag">${bi("Head", "رأس")}</span></span>
+				<span><span class="pa-crop-tag">${bi("Head · Not chosen", "رأس · غير مختار")}</span></span>
 				<span class="pa-box-spec">${h.x}, ${h.y}, ${h.width}×${h.height}</span>
 				<span class="pa-box-spec">(${hn.x}, ${hn.y}, ${hn.width}, ${hn.height})</span>
 			</div>
@@ -1685,7 +1689,7 @@ const cropsRows = MASCOTS.map((m) => {
 	<tr class="pa-crop-bust-row">
 		<td>
 			<div class="pa-mate-meta">
-				<span><span class="pa-crop-tag pa-crop-tag--bust">${bi("Bust", "صدر")}</span></span>
+				<span><span class="pa-crop-tag pa-crop-tag--bust">${bi("Bust · Chosen", "صدر · مختار")}</span></span>
 				<span class="pa-box-spec">${b.x}, ${b.y}, ${b.width}×${b.height}</span>
 				<span class="pa-box-spec">(${bn.x}, ${bn.y}, ${bn.width}, ${bn.height})</span>
 			</div>
@@ -1736,8 +1740,8 @@ function lookAlikeStrip() {
 	const makeRow = (size, crop) => {
 		const tag =
 			crop === "bust"
-				? `<span class="pa-crop-tag pa-crop-tag--bust">${bi("Bust", "صدر")}</span>`
-				: `<span class="pa-crop-tag">${bi("Head", "رأس")}</span>`;
+				? `<span class="pa-crop-tag pa-crop-tag--bust">${bi("Bust · Chosen", "صدر · مختار")}</span>`
+				: `<span class="pa-crop-tag">${bi("Head · Not chosen", "رأس · غير مختار")}</span>`;
 		const cells = MASCOTS.map((m) => {
 			const slug = m.name.toLowerCase();
 			return `<div class="pa-look-alike__cell">${renderPortrait({ slug, size, option: "b", crop })}</div>`;
@@ -1765,8 +1769,8 @@ function lookAlikeStrip() {
 function smallCropPanel(crop, surfaceMod) {
 	const isBust = crop === "bust";
 	const title = isBust
-		? bi("Bust — Whole top silhouette in round tile (--ts-surface-secondary)", "الصدر — الشكل العلوي كاملاً داخل دائرة (--ts-surface-secondary)")
-		: bi("Head — Tight face crop clipped to circle", "الرأس — قصّ ضيّق للوجه داخل دائرة");
+		? bi("Bust (Chosen) — Whole top silhouette in round tile (--ts-surface-secondary)", "الصدر (مختار) — الشكل العلوي كاملاً داخل دائرة (--ts-surface-secondary)")
+		: bi("Head (Not chosen) — Tight face crop clipped to circle", "الرأس (غير مختار) — قصّ ضيّق للوجه داخل دائرة");
 	const surfaceTag =
 		surfaceMod === "canvas"
 			? bi("On --ts-canvas (Sidebar / ground)", "على --ts-canvas (الشريط الجانبي / الخلفية)")
@@ -1789,8 +1793,8 @@ function smallCropPanel(crop, surfaceMod) {
 function largeOptionPanel(option, surfaceMod) {
 	const isA = option === "a";
 	const title = isA
-		? bi("Option A — Cut-out, no tile", "الخيار أ — صورة مقصوصة بلا خلفية")
-		: bi("Option B — Round tile (--ts-surface-secondary)", "الخيار ب — دائرة بلون --ts-surface-secondary");
+		? bi("Option A (Chosen) — Cut-out, no tile", "الخيار أ (مختار) — صورة مقصوصة بلا خلفية")
+		: bi("Option B (Not chosen) — Round tile (--ts-surface-secondary)", "الخيار ب (غير مختار) — دائرة بلون --ts-surface-secondary");
 	const surfaceTag =
 		surfaceMod === "canvas"
 			? bi("On --ts-canvas (Sidebar / ground)", "على --ts-canvas (الشريط الجانبي / الخلفية)")
@@ -1815,31 +1819,31 @@ function largeOptionPanel(option, surfaceMod) {
 
 const smallSizesPage = pageShell({
 	file: "small-sizes.html",
-	eyebrowEn: "2 of 5 · Open choices (Head/Bust & A/B)",
-	eyebrowAr: "٢ من ٥ · خياران مفتوحان (رأس/صدر وأ/ب)",
-	titleEn: "Small sizes (Head vs Bust) and large tiles (Option A vs B)",
-	titleAr: "الأحجام الصغيرة (الرأس مقابل الصدر) والكبيرة (الخيار أ مقابل ب)",
+	eyebrowEn: "2 of 5 · Decision record (Bust & Option A chosen)",
+	eyebrowAr: "٢ من ٥ · سجل القرار (اختير الصدر والخيار أ)",
+	titleEn: "Small sizes (Bust vs Head) and large tiles (Option A vs B)",
+	titleAr: "الأحجام الصغيرة (الصدر مقابل الرأس) والكبيرة (الخيار أ مقابل ب)",
 	leadEn:
-		"Below 64 px, every crop is clipped to a circle, so Options A and B look identical there. The real small-size choice is Head vs Bust (with Bust shown inside the round --ts-surface-secondary tile so the silhouette reads cleanly). Options A and B differ only at 64 px and up. Switch light and dark in the header to inspect contrast.",
+		"Moe chose Bust below 64 px and Option A at 64 px and up, and approved the motion, on 2026-12-08 (PLAN.md D56). Head and Option B remain below labeled Not chosen as the record of the choice. Switch light and dark in the header to inspect contrast.",
 	leadAr:
-		"أقل من ٦٤ بكسل يُقص كل إطار داخل دائرة، لذا يتطابق الخياران أ وب هناك. الخيار الفعلي للأحجام الصغيرة هو الرأس مقابل الصدر (يظهر الصدر داخل دائرة بلون --ts-surface-secondary لإبراز الشكل العلوي). يختلف الخياران أ وب فقط عند ٦٤ بكسل فأعلى. بدّل الفاتح والداكن في الأعلى لفحص التباين.",
+		"اختار Moe قصّ الصدر لأقل من ٦٤ بكسل والخيار أ عند ٦٤ بكسل فأعلى، واعتمد الحركة، في 2026-12-08 (PLAN.md D56). يبقى قصّ الرأس والخيار ب أدناه بوسم «غير مختار» كسجل للقرار. بدّل الفاتح والداكن في الأعلى لفحص التباين.",
 	body: `
 		<h2 class="pa-h2">${bi("Look-alike strip (all 13 mascots at 24 px and 32 px)", "شريط مقارنة الشخصيات المتشابهة (الـ ١٣ شخصية عند ٢٤ و٣٢ بكسل)")}</h2>
 		${lookAlikeStrip()}
 
-		<h2 class="pa-h2">${bi("Choice 1 · Small sizes (20–48 px): Head vs Bust on Card (--ts-surface)", "الخيار ١ · الأحجام الصغيرة (٢٠–٤٨ بكسل): الرأس مقابل الصدر على البطاقة (--ts-surface)")}</h2>
+		<h2 class="pa-h2">${bi("Decision 1 · Small sizes (20–48 px): Head (Not chosen) vs Bust (Chosen) on Card (--ts-surface)", "القرار ١ · الأحجام الصغيرة (٢٠–٤٨ بكسل): الرأس (غير مختار) مقابل الصدر (مختار) على البطاقة (--ts-surface)")}</h2>
 		<div class="pa-compare-grid">
 			${smallCropPanel("head", "surface")}
 			${smallCropPanel("bust", "surface")}
 		</div>
 
-		<h2 class="pa-h2">${bi("Small sizes (20–48 px): Head vs Bust on ground and Sidebar (--ts-canvas)", "الأحجام الصغيرة (٢٠–٤٨ بكسل): الرأس مقابل الصدر على الخلفية والشريط الجانبي (--ts-canvas)")}</h2>
+		<h2 class="pa-h2">${bi("Small sizes (20–48 px): Head (Not chosen) vs Bust (Chosen) on ground and Sidebar (--ts-canvas)", "الأحجام الصغيرة (٢٠–٤٨ بكسل): الرأس (غير مختار) مقابل الصدر (مختار) على الخلفية والشريط الجانبي (--ts-canvas)")}</h2>
 		<div class="pa-compare-grid">
 			${smallCropPanel("head", "canvas")}
 			${smallCropPanel("bust", "canvas")}
 		</div>
 
-		<h2 class="pa-h2">${bi("Choice 2 · Large sizes (64, 96, 160 px): Option A vs Option B", "الخيار ٢ · الأحجام الكبيرة (٦٤ و٩٦ و١٦٠ بكسل): الخيار أ مقابل الخيار ب")}</h2>
+		<h2 class="pa-h2">${bi("Decision 2 · Large sizes (64, 96, 160 px): Option A (Chosen) vs Option B (Not chosen)", "القرار ٢ · الأحجام الكبيرة (٦٤ و٩٦ و١٦٠ بكسل): الخيار أ (مختار) مقابل الخيار ب (غير مختار)")}</h2>
 		<div class="pa-note">
 			<span class="pa-pill pa-pill--info">${bi("64 px and up only", "٦٤ بكسل فأعلى فقط")}</span>
 			<span>${bi("Options A and B differ only at 64 px and up. Below 64 px a crop is always clipped to a circle.", "يختلف الخياران أ وب فقط عند ٦٤ بكسل فأعلى. أقل من ٦٤ بكسل يُقص الإطار دائماً داخل دائرة.")}</span>
@@ -1906,7 +1910,7 @@ const badgesPage = pageShell({
 				.map(
 					(opt) => `<section class="pa-card">
 				<div class="pa-surface-box__head">
-					<h3>${opt === "a" ? bi("Option A — No tile", "الخيار أ — بلا خلفية") : bi("Option B — Round tile", "الخيار ب — دائرة خلفية")}</h3>
+					<h3>${opt === "a" ? bi("Option A (Chosen) — No tile", "الخيار أ (مختار) — بلا خلفية") : bi("Option B (Not chosen) — Round tile", "الخيار ب (غير مختار) — دائرة خلفية")}</h3>
 				</div>
 				<div class="pa-size-strip">
 					${["planning", "done", "blocked", "escalated", "dropped"]
@@ -2048,7 +2052,10 @@ const motionPage = pageShell({
 // ---------------------------------------------------------------------------
 
 function renderContextColumn(opt) {
-	const label = opt === "a" ? bi("Option A — No tile", "الخيار أ — بلا خلفية") : bi("Option B — Round tile", "الخيار ب — دائرة خلفية");
+	const label =
+		opt === "a"
+			? bi("Option A (Chosen) — No tile", "الخيار أ (مختار) — بلا خلفية")
+			: bi("Option B (Not chosen) — Round tile", "الخيار ب (غير مختار) — دائرة خلفية");
 	const colCls = opt === "a" ? "pa-ctx-col--a" : "pa-ctx-col--b";
 
 	// 1. Sidebar rows (40 px featured Petra + 28 px squad rows)
@@ -2243,16 +2250,16 @@ const inContextPage = pageShell({
 	titleEn: "Portrait squadmates in product surfaces",
 	titleAr: "صور أعضاء الفريق داخل واجهات المنتج",
 	leadEn:
-		"Six product contexts built with plain HTML and design tokens: Sidebar rows, AvatarStack, RecordTable agent header, RunWaterfall with one running performer, ApprovalCard, and the Chat thinking row. All avatars here are under 64 px (clipped to a circle); switch between Bust (default) and Head in the header to compare small-size framing. Options A and B differ only at 64 px and up.",
+		"Six product contexts built with plain HTML and design tokens: Sidebar rows, AvatarStack, RecordTable agent header, RunWaterfall with one running performer, ApprovalCard, and the Chat thinking row. Defaults to Bust and Option A (chosen on 2026-12-08, PLAN.md D56). Use the header switches to inspect Head (Not chosen) or Option B (Not chosen).",
 	leadAr:
-		"ست واجهات من المنتج مبنية بـ HTML ورموز التصميم فقط: صفوف الشريط الجانبي، ومكدّس الصور، ورأس عمود الوكيل في RecordTable، وRunWaterfall مع عضو واحد متحرك، وبطاقة الموافقة، وصف التفكير في المحادثة. جميع الصور هنا أصغر من ٦٤ بكسل (مقصوصة داخل دائرة)؛ بدّل بين الصدر (الافتراضي) والرأس في الأعلى. يختلف الخياران أ وب عند ٦٤ بكسل فأعلى فقط.",
+		"ست واجهات من المنتج مبنية بـ HTML ورموز التصميم فقط: صفوف الشريط الجانبي، ومكدّس الصور، ورأس عمود الوكيل في RecordTable، وRunWaterfall مع عضو واحد متحرك، وبطاقة الموافقة، وصف التفكير في المحادثة. الإعداد الافتراضي هو الصدر والخيار أ (المعتمد في 2026-12-08، PLAN.md D56). استخدم أزرار التبديل في الأعلى لمعاينة الرأس (غير مختار) أو الخيار ب (غير مختار).",
 	extraControls: `
 		<button type="button" class="pa-btn" id="pa-crop-bust" aria-pressed="true">${bi("Bust", "صدر")}</button>
-		<button type="button" class="pa-btn" id="pa-crop-head" aria-pressed="false">${bi("Head", "رأس")}</button>
+		<button type="button" class="pa-btn" id="pa-crop-head" aria-pressed="false">${bi("Head (Not chosen)", "رأس (غير مختار)")}</button>
 		<span class="pa-controls-sep" aria-hidden="true"></span>
-		<button type="button" class="pa-btn" id="pa-opt-both" aria-pressed="true">${bi("A & B", "أ و ب")}</button>
-		<button type="button" class="pa-btn" id="pa-opt-a" aria-pressed="false">${bi("Option A", "الخيار أ")}</button>
-		<button type="button" class="pa-btn" id="pa-opt-b" aria-pressed="false">${bi("Option B", "الخيار ب")}</button>
+		<button type="button" class="pa-btn" id="pa-opt-a" aria-pressed="true">${bi("Option A", "الخيار أ")}</button>
+		<button type="button" class="pa-btn" id="pa-opt-b" aria-pressed="false">${bi("Option B (Not chosen)", "الخيار ب (غير مختار)")}</button>
+		<button type="button" class="pa-btn" id="pa-opt-both" aria-pressed="false">${bi("A & B", "أ و ب")}</button>
 	`,
 	body: [
 		ctxSection("Sidebar rows (40 px featured, 28 px squad)", "صفوف الشريط الجانبي (٤٠ بكسل للقائدة، ٢٨ بكسل للفريق)", "sidebarHtml"),
@@ -2302,8 +2309,8 @@ const inContextPage = pageShell({
 		});
 	}
 	const qOpt = params.get("option");
-	if (qOpt === "a" || qOpt === "b") setOpt(qOpt);
-	else setOpt("both");
+	if (qOpt === "both" || qOpt === "b") setOpt(qOpt);
+	else setOpt("a");
 	const qCrop = params.get("crop");
 	if (qCrop === "head") setCrop("head");
 	else setCrop("bust");

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "decision": "PLAN.md D56",
-  "note": "Head crops (sizes < 64 px) are square in master pixels, centred on each mascot's face with eyes ~44% from top. Bust crops (sizes < 64 px) are square in master pixels holding the whole top silhouette with a small margin above, face near centre, and bottom edge at the chest, shown inside a round --ts-surface-secondary tile. Full frames (sizes >= 64 px) show the whole portrait contained in a square box.",
+  "decision": "Moe chose Bust below 64 px and Option A at 64 px and up, and approved the motion, on 2026-12-08 (PLAN.md D56).",
+  "note": "Head crops (sizes < 64 px) are square in master pixels, centred on each mascot's face with eyes ~44% from top (Not chosen; kept as record). Bust crops (sizes < 64 px, Chosen) are square in master pixels holding the whole top silhouette with a small margin above, face near centre, and bottom edge at the chest, shown inside a round --ts-surface-secondary tile. Full frames (sizes >= 64 px, Option A chosen) show the whole portrait contained in a square box with no tile.",
   "crops": {
     "petra": {
       "id": "master",

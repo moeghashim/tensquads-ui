@@ -2588,7 +2588,7 @@ body {
 }
 .pa-look-alike__grid {
 	display: grid;
-	grid-template-columns: 7.5rem repeat(13, minmax(3.25rem, 1fr));
+	grid-template-columns: 10.5rem repeat(13, minmax(3.25rem, 1fr));
 	align-items: center;
 	row-gap: var(--ts-space-3);
 	column-gap: var(--ts-space-2);
@@ -2631,11 +2631,11 @@ body {
 		<div class="pa-controls">
 			
 		<button type="button" class="pa-btn" id="pa-crop-bust" aria-pressed="true"><span class="l-en">Bust</span><span class="l-ar">صدر</span></button>
-		<button type="button" class="pa-btn" id="pa-crop-head" aria-pressed="false"><span class="l-en">Head</span><span class="l-ar">رأس</span></button>
+		<button type="button" class="pa-btn" id="pa-crop-head" aria-pressed="false"><span class="l-en">Head (Not chosen)</span><span class="l-ar">رأس (غير مختار)</span></button>
 		<span class="pa-controls-sep" aria-hidden="true"></span>
-		<button type="button" class="pa-btn" id="pa-opt-both" aria-pressed="true"><span class="l-en">A & B</span><span class="l-ar">أ و ب</span></button>
-		<button type="button" class="pa-btn" id="pa-opt-a" aria-pressed="false"><span class="l-en">Option A</span><span class="l-ar">الخيار أ</span></button>
-		<button type="button" class="pa-btn" id="pa-opt-b" aria-pressed="false"><span class="l-en">Option B</span><span class="l-ar">الخيار ب</span></button>
+		<button type="button" class="pa-btn" id="pa-opt-a" aria-pressed="true"><span class="l-en">Option A</span><span class="l-ar">الخيار أ</span></button>
+		<button type="button" class="pa-btn" id="pa-opt-b" aria-pressed="false"><span class="l-en">Option B (Not chosen)</span><span class="l-ar">الخيار ب (غير مختار)</span></button>
+		<button type="button" class="pa-btn" id="pa-opt-both" aria-pressed="false"><span class="l-en">A & B</span><span class="l-ar">أ و ب</span></button>
 	
 			<button type="button" class="pa-btn" id="pa-locale" aria-pressed="false"><span class="l-en">العربية</span><span class="l-ar">English</span></button>
 			<button type="button" class="pa-btn" id="pa-theme" aria-pressed="false"><svg class="pa-ic" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5z"/></svg> <span class="l-en">Dark</span><span class="l-ar">داكن</span></button>
@@ -2645,12 +2645,12 @@ body {
 <main class="pa-main">
 	<div class="pa-eyebrow"><span class="l-en">5 of 5 · In context</span><span class="l-ar">٥ من ٥ · في السياق</span></div>
 	<h1 class="pa-h1"><span class="l-en">Portrait squadmates in product surfaces</span><span class="l-ar">صور أعضاء الفريق داخل واجهات المنتج</span></h1>
-	<p class="pa-lead"><span class="l-en">Six product contexts built with plain HTML and design tokens: Sidebar rows, AvatarStack, RecordTable agent header, RunWaterfall with one running performer, ApprovalCard, and the Chat thinking row. All avatars here are under 64 px (clipped to a circle); switch between Bust (default) and Head in the header to compare small-size framing. Options A and B differ only at 64 px and up.</span><span class="l-ar">ست واجهات من المنتج مبنية بـ HTML ورموز التصميم فقط: صفوف الشريط الجانبي، ومكدّس الصور، ورأس عمود الوكيل في RecordTable، وRunWaterfall مع عضو واحد متحرك، وبطاقة الموافقة، وصف التفكير في المحادثة. جميع الصور هنا أصغر من ٦٤ بكسل (مقصوصة داخل دائرة)؛ بدّل بين الصدر (الافتراضي) والرأس في الأعلى. يختلف الخياران أ وب عند ٦٤ بكسل فأعلى فقط.</span></p>
+	<p class="pa-lead"><span class="l-en">Six product contexts built with plain HTML and design tokens: Sidebar rows, AvatarStack, RecordTable agent header, RunWaterfall with one running performer, ApprovalCard, and the Chat thinking row. Defaults to Bust and Option A (chosen on 2026-12-08, PLAN.md D56). Use the header switches to inspect Head (Not chosen) or Option B (Not chosen).</span><span class="l-ar">ست واجهات من المنتج مبنية بـ HTML ورموز التصميم فقط: صفوف الشريط الجانبي، ومكدّس الصور، ورأس عمود الوكيل في RecordTable، وRunWaterfall مع عضو واحد متحرك، وبطاقة الموافقة، وصف التفكير في المحادثة. الإعداد الافتراضي هو الصدر والخيار أ (المعتمد في 2026-12-08، PLAN.md D56). استخدم أزرار التبديل في الأعلى لمعاينة الرأس (غير مختار) أو الخيار ب (غير مختار).</span></p>
 	
 		<h2 class="pa-h2"><span class="l-en">Sidebar rows (40 px featured, 28 px squad)</span><span class="l-ar">صفوف الشريط الجانبي (٤٠ بكسل للقائدة، ٢٨ بكسل للفريق)</span></h2>
 		<div class="pa-ctx-pair">
 			<div class="pa-ctx-col--a">
-				<div class="pa-ctx-label"><span><span class="l-en">Option A — No tile</span><span class="l-ar">الخيار أ — بلا خلفية</span></span></div>
+				<div class="pa-ctx-label"><span><span class="l-en">Option A (Chosen) — No tile</span><span class="l-ar">الخيار أ (مختار) — بلا خلفية</span></span></div>
 				<div class="pa-mock-sidebar">
 		<div class="pa-mock-sidebar__section"><span class="l-en">Squad</span><span class="l-ar">الفريق</span></div>
 		<div class="pa-mock-agent-row pa-mock-agent-row--active">
@@ -2738,7 +2738,7 @@ body {
 	</div>
 			</div>
 			<div class="pa-ctx-col--b">
-				<div class="pa-ctx-label"><span><span class="l-en">Option B — Round tile</span><span class="l-ar">الخيار ب — دائرة خلفية</span></span></div>
+				<div class="pa-ctx-label"><span><span class="l-en">Option B (Not chosen) — Round tile</span><span class="l-ar">الخيار ب (غير مختار) — دائرة خلفية</span></span></div>
 				<div class="pa-mock-sidebar">
 		<div class="pa-mock-sidebar__section"><span class="l-en">Squad</span><span class="l-ar">الفريق</span></div>
 		<div class="pa-mock-agent-row pa-mock-agent-row--active">
@@ -2830,7 +2830,7 @@ body {
 		<h2 class="pa-h2"><span class="l-en">AvatarStack (32 px overlapping)</span><span class="l-ar">مكدّس الصور (٣٢ بكسل متداخل)</span></h2>
 		<div class="pa-ctx-pair">
 			<div class="pa-ctx-col--a">
-				<div class="pa-ctx-label"><span><span class="l-en">Option A — No tile</span><span class="l-ar">الخيار أ — بلا خلفية</span></span></div>
+				<div class="pa-ctx-label"><span><span class="l-en">Option A (Chosen) — No tile</span><span class="l-ar">الخيار أ (مختار) — بلا خلفية</span></span></div>
 				<div class="pa-card">
 		<div class="pa-mock-stack-bar">
 			<div>
@@ -2881,7 +2881,7 @@ body {
 	</div>
 			</div>
 			<div class="pa-ctx-col--b">
-				<div class="pa-ctx-label"><span><span class="l-en">Option B — Round tile</span><span class="l-ar">الخيار ب — دائرة خلفية</span></span></div>
+				<div class="pa-ctx-label"><span><span class="l-en">Option B (Not chosen) — Round tile</span><span class="l-ar">الخيار ب (غير مختار) — دائرة خلفية</span></span></div>
 				<div class="pa-card">
 		<div class="pa-mock-stack-bar">
 			<div>
@@ -2936,7 +2936,7 @@ body {
 		<h2 class="pa-h2"><span class="l-en">RecordTable agent header (24 px)</span><span class="l-ar">رأس عمود الوكيل في RecordTable (٢٤ بكسل)</span></h2>
 		<div class="pa-ctx-pair">
 			<div class="pa-ctx-col--a">
-				<div class="pa-ctx-label"><span><span class="l-en">Option A — No tile</span><span class="l-ar">الخيار أ — بلا خلفية</span></span></div>
+				<div class="pa-ctx-label"><span><span class="l-en">Option A (Chosen) — No tile</span><span class="l-ar">الخيار أ (مختار) — بلا خلفية</span></span></div>
 				<div class="pa-mock-rt">
 		<div class="pa-mock-rt__head">
 			<strong style="color:var(--ts-text-emphasis)"><span class="l-en">Products</span><span class="l-ar">المنتجات</span></strong>
@@ -2984,7 +2984,7 @@ body {
 	</div>
 			</div>
 			<div class="pa-ctx-col--b">
-				<div class="pa-ctx-label"><span><span class="l-en">Option B — Round tile</span><span class="l-ar">الخيار ب — دائرة خلفية</span></span></div>
+				<div class="pa-ctx-label"><span><span class="l-en">Option B (Not chosen) — Round tile</span><span class="l-ar">الخيار ب (غير مختار) — دائرة خلفية</span></span></div>
 				<div class="pa-mock-rt">
 		<div class="pa-mock-rt__head">
 			<strong style="color:var(--ts-text-emphasis)"><span class="l-en">Products</span><span class="l-ar">المنتجات</span></strong>
@@ -3036,7 +3036,7 @@ body {
 		<h2 class="pa-h2"><span class="l-en">RunWaterfall step list (28 px, one running performer)</span><span class="l-ar">قائمة خطوات RunWaterfall (٢٨ بكسل، متحرك واحد)</span></h2>
 		<div class="pa-ctx-pair">
 			<div class="pa-ctx-col--a">
-				<div class="pa-ctx-label"><span><span class="l-en">Option A — No tile</span><span class="l-ar">الخيار أ — بلا خلفية</span></span></div>
+				<div class="pa-ctx-label"><span><span class="l-en">Option A (Chosen) — No tile</span><span class="l-ar">الخيار أ (مختار) — بلا خلفية</span></span></div>
 				<div class="pa-card pa-mock-wf">
 		<div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2)">
 			<strong style="color:var(--ts-text-emphasis)"><span class="l-en">Autumn catalog launch</span><span class="l-ar">إطلاق كتالوج الخريف</span></strong>
@@ -3107,7 +3107,7 @@ body {
 	</div>
 			</div>
 			<div class="pa-ctx-col--b">
-				<div class="pa-ctx-label"><span><span class="l-en">Option B — Round tile</span><span class="l-ar">الخيار ب — دائرة خلفية</span></span></div>
+				<div class="pa-ctx-label"><span><span class="l-en">Option B (Not chosen) — Round tile</span><span class="l-ar">الخيار ب (غير مختار) — دائرة خلفية</span></span></div>
 				<div class="pa-card pa-mock-wf">
 		<div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2)">
 			<strong style="color:var(--ts-text-emphasis)"><span class="l-en">Autumn catalog launch</span><span class="l-ar">إطلاق كتالوج الخريف</span></strong>
@@ -3182,7 +3182,7 @@ body {
 		<h2 class="pa-h2"><span class="l-en">ApprovalCard (32 px, escalated)</span><span class="l-ar">بطاقة الموافقة (٣٢ بكسل، بانتظار قرارك)</span></h2>
 		<div class="pa-ctx-pair">
 			<div class="pa-ctx-col--a">
-				<div class="pa-ctx-label"><span><span class="l-en">Option A — No tile</span><span class="l-ar">الخيار أ — بلا خلفية</span></span></div>
+				<div class="pa-ctx-label"><span><span class="l-en">Option A (Chosen) — No tile</span><span class="l-ar">الخيار أ (مختار) — بلا خلفية</span></span></div>
 				<div class="pa-card">
 		<div class="pa-card--inset pa-mock-approval">
 			<div class="pa-mock-approval__head">
@@ -3217,7 +3217,7 @@ body {
 	</div>
 			</div>
 			<div class="pa-ctx-col--b">
-				<div class="pa-ctx-label"><span><span class="l-en">Option B — Round tile</span><span class="l-ar">الخيار ب — دائرة خلفية</span></span></div>
+				<div class="pa-ctx-label"><span><span class="l-en">Option B (Not chosen) — Round tile</span><span class="l-ar">الخيار ب (غير مختار) — دائرة خلفية</span></span></div>
 				<div class="pa-card">
 		<div class="pa-card--inset pa-mock-approval">
 			<div class="pa-mock-approval__head">
@@ -3256,7 +3256,7 @@ body {
 		<h2 class="pa-h2"><span class="l-en">Chat thinking row (32 px reply, 24 px planning)</span><span class="l-ar">صف التفكير في المحادثة (٣٢ بكسل للرد، ٢٤ بكسل للتخطيط)</span></h2>
 		<div class="pa-ctx-pair">
 			<div class="pa-ctx-col--a">
-				<div class="pa-ctx-label"><span><span class="l-en">Option A — No tile</span><span class="l-ar">الخيار أ — بلا خلفية</span></span></div>
+				<div class="pa-ctx-label"><span><span class="l-en">Option A (Chosen) — No tile</span><span class="l-ar">الخيار أ (مختار) — بلا خلفية</span></span></div>
 				<div class="pa-card pa-mock-chat">
 		<div class="pa-mock-chat__user"><span class="l-en">Check why Riyadh shipping took 4 days last week.</span><span class="l-ar">تحقق من سبب استغراق شحن الرياض ٤ أيام الأسبوع الماضي.</span></div>
 		<div class="pa-mock-chat__turn">
@@ -3296,7 +3296,7 @@ body {
 	</div>
 			</div>
 			<div class="pa-ctx-col--b">
-				<div class="pa-ctx-label"><span><span class="l-en">Option B — Round tile</span><span class="l-ar">الخيار ب — دائرة خلفية</span></span></div>
+				<div class="pa-ctx-label"><span><span class="l-en">Option B (Not chosen) — Round tile</span><span class="l-ar">الخيار ب (غير مختار) — دائرة خلفية</span></span></div>
 				<div class="pa-card pa-mock-chat">
 		<div class="pa-mock-chat__user"><span class="l-en">Check why Riyadh shipping took 4 days last week.</span><span class="l-ar">تحقق من سبب استغراق شحن الرياض ٤ أيام الأسبوع الماضي.</span></div>
 		<div class="pa-mock-chat__turn">
@@ -3402,8 +3402,8 @@ body {
 		});
 	}
 	const qOpt = params.get("option");
-	if (qOpt === "a" || qOpt === "b") setOpt(qOpt);
-	else setOpt("both");
+	if (qOpt === "both" || qOpt === "b") setOpt(qOpt);
+	else setOpt("a");
 	const qCrop = params.get("crop");
 	if (qCrop === "head") setCrop("head");
 	else setCrop("bust");
