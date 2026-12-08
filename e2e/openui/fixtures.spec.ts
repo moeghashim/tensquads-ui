@@ -286,7 +286,7 @@ for (const locale of ["en", "ar"] as const) {
 			} else if (["BarChart", "Bars", "Distribution"].includes(component.name)) {
 				const slot = component.name === "BarChart" ? "bar-chart" : component.name.toLowerCase();
 				await expect(fixtureRegion.locator(`[data-slot="${slot}"]`)).toBeVisible();
-			} else if (component.name === "DataTable") {
+			} else if (component.name === "DataTable" || component.name === "HoursGrid") {
 				await expect(fixtureRegion.getByRole("table")).toBeVisible();
 			} else if (component.name === "RecordTable") {
 				await expect(fixtureRegion.getByRole("grid")).toBeVisible();

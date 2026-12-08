@@ -387,6 +387,13 @@ export type {
 } from "./GoalCard/GoalCard.js";
 export { GoalCard } from "./GoalCard/GoalCard.js";
 export type {
+	HoursGridGap,
+	HoursGridProps,
+	HoursGridRow,
+	HoursSpan,
+} from "./HoursGrid/HoursGrid.js";
+export { HoursGrid } from "./HoursGrid/HoursGrid.js";
+export type {
 	HoverCardArrowProps,
 	HoverCardContentProps,
 	HoverCardProps,

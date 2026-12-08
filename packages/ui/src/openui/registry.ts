@@ -29,6 +29,7 @@ import "../react/Field/Field.openui.js";
 import "../react/FileInput/FileInput.openui.js";
 import "../react/Form/Form.openui.js";
 import "../react/HoverCard/HoverCard.openui.js";
+import "../react/HoursGrid/HoursGrid.openui.js";
 import "../react/Input/Input.openui.js";
 import "../react/Kbd/Kbd.openui.js";
 import "../react/Menu/Menu.openui.js";

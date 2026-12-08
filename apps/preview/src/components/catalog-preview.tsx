@@ -30,6 +30,7 @@ import {
 	FieldLabel,
 	Form,
 	GenerationQueue,
+	HoursGrid,
 	InlineEdit,
 	Input,
 	Inspector,
@@ -376,6 +377,33 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 							cells: { company: locale === "ar" ? "فرز الدعم" : "Support triage", plan: copy.starter },
 						},
 					]}
+				/>
+			);
+		case "HoursGrid":
+			return (
+				<HoursGrid
+					caption={locale === "ar" ? "ساعات العمل" : "Opening hours"}
+					startHour={20}
+					endHour={3}
+					rows={[
+						{
+							id: "griddle",
+							label: locale === "ar" ? "غريدل آند كو" : "Griddle & Co.",
+							spans: [{ start: 20, end: 1 }],
+						},
+						{
+							id: "your-spot",
+							label: locale === "ar" ? "موقعك المقترح" : "Your spot",
+							spans: [{ start: 20, end: 3 }],
+						},
+					]}
+					highlightedRowId="your-spot"
+					gap={{
+						start: 1,
+						end: 3,
+						label: locale === "ar" ? "لا أحد مفتوح بعد ٠١:٠٠" : "0 open after 01:00",
+					}}
+					locale={locale}
 				/>
 			);
 		case "RecordTable":
