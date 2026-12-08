@@ -1,0 +1,736 @@
+[
+  {
+    "label": "Input",
+    "fields": [
+      {
+        "name": "Empty",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": ""
+      },
+      {
+        "name": "Placeholder",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": ""
+      },
+      {
+        "name": "Filled",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": "Northstar"
+      },
+      {
+        "name": "Search projects",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": "Northstar"
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "Field",
+    "fields": [
+      {
+        "name": "input",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": ""
+      },
+      {
+        "name": "Enter a name",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": ""
+      },
+      {
+        "name": "input",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": "Northstar"
+      },
+      {
+        "name": "input",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": "Northstar"
+      },
+      {
+        "name": "input",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": ""
+      },
+      {
+        "name": "Enter a name",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": "Northstar"
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "Textarea",
+    "fields": [
+      {
+        "name": "Add handling instructions for Giza",
+        "tag": "TEXTAREA",
+        "font": "16px",
+        "line": "24px",
+        "height": 84,
+        "innerHeight": 66,
+        "value": "Wrap stoneware mugs individually and include the Arabic return card."
+      },
+      {
+        "name": "textarea",
+        "tag": "TEXTAREA",
+        "font": "16px",
+        "line": "24px",
+        "height": 84,
+        "innerHeight": 66,
+        "value": "Note exceeding the maximum allowed length."
+      },
+      {
+        "name": "Add handling instructions for Giza",
+        "tag": "TEXTAREA",
+        "font": "16px",
+        "line": "24px",
+        "height": 90,
+        "innerHeight": 72,
+        "value": "Wrap stoneware mugs individually."
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "Chat",
+    "fields": [
+      {
+        "name": "Message",
+        "tag": "TEXTAREA",
+        "font": "16px",
+        "line": "24px",
+        "height": 40,
+        "innerHeight": 24,
+        "value": ""
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "Combobox",
+    "fields": [
+      {
+        "name": "Search cities",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 34,
+        "value": "Riyadh"
+      },
+      {
+        "name": "Search cities",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 34,
+        "value": "Riyadh"
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "Autocomplete",
+    "fields": [
+      {
+        "name": "Search SKU or product name",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 34,
+        "value": "Linen throw, sand"
+      },
+      {
+        "name": "Search SKU or product name",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": "Linen throw, sand"
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "NumberInput",
+    "fields": [
+      {
+        "name": "number-input-control",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 34,
+        "innerHeight": 34,
+        "value": "500"
+      },
+      {
+        "name": "number-input-control",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 34,
+        "innerHeight": 34,
+        "value": "15,000"
+      },
+      {
+        "name": "number-input-control",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 34,
+        "innerHeight": 34,
+        "value": "500"
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "CurrencyInput",
+    "fields": [
+      {
+        "name": "number-input-control",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 24,
+        "innerHeight": 24,
+        "value": "1,250.50"
+      },
+      {
+        "name": "number-input-control",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 24,
+        "innerHeight": 24,
+        "value": "0.00"
+      },
+      {
+        "name": "Credit limit",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 24,
+        "innerHeight": 24,
+        "value": "1,250.50"
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "PhoneInput",
+    "fields": [
+      {
+        "name": "55 000 0000",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 24,
+        "innerHeight": 24,
+        "value": "55 412 8890"
+      },
+      {
+        "name": "55 000 0000",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 24,
+        "innerHeight": 24,
+        "value": "55 412"
+      },
+      {
+        "name": "Mobile number",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 24,
+        "innerHeight": 24,
+        "value": "55 412 8890"
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "PasswordInput",
+    "fields": [
+      {
+        "name": "password-input-control",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 20,
+        "innerHeight": 20,
+        "value": "whsec_9a82f4e1c7b0"
+      },
+      {
+        "name": "password-input-control",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 20,
+        "innerHeight": 20,
+        "value": "whsec"
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "OtpInput",
+    "fields": [
+      {
+        "name": "otp-input-control",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 86,
+        "innerHeight": 86,
+        "value": "482"
+      },
+      {
+        "name": "otp-input-control",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 86,
+        "innerHeight": 86,
+        "value": "482917"
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "TimeInput",
+    "fields": [
+      {
+        "name": "hour",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 28,
+        "innerHeight": 24,
+        "value": "05"
+      },
+      {
+        "name": "minute",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 28,
+        "innerHeight": 24,
+        "value": "30"
+      },
+      {
+        "name": "AM/PM",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 28,
+        "innerHeight": 24,
+        "value": "PM"
+      },
+      {
+        "name": "hour",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 28,
+        "innerHeight": 24,
+        "value": "23"
+      },
+      {
+        "name": "minute",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 28,
+        "innerHeight": 24,
+        "value": "45"
+      },
+      {
+        "name": "hour",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 28,
+        "innerHeight": 24,
+        "value": "05"
+      },
+      {
+        "name": "minute",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 28,
+        "innerHeight": 24,
+        "value": "30"
+      },
+      {
+        "name": "AM/PM",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 28,
+        "innerHeight": 24,
+        "value": "PM"
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "TokenInput",
+    "fields": [
+      {
+        "name": "token-input-editor",
+        "tag": "DIV",
+        "font": "16px",
+        "line": "24px",
+        "height": 66,
+        "innerHeight": 56,
+        "value": "​Riyadh tag​​Jeddah tag​"
+      },
+      {
+        "name": "token-input-editor",
+        "tag": "DIV",
+        "font": "16px",
+        "line": "24px",
+        "height": 34,
+        "innerHeight": 24,
+        "value": ""
+      },
+      {
+        "name": "token-input-editor",
+        "tag": "DIV",
+        "font": "16px",
+        "line": "24px",
+        "height": 66,
+        "innerHeight": 56,
+        "value": "​Riyadh tag​​Jeddah tag​"
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "DateRangePicker",
+    "fields": [
+      {
+        "name": "Start date",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 30,
+        "innerHeight": 30,
+        "value": "10/10/2026"
+      },
+      {
+        "name": "End date",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 30,
+        "innerHeight": 30,
+        "value": "10/23/2026"
+      },
+      {
+        "name": "Start date",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 30,
+        "innerHeight": 30,
+        "value": ""
+      },
+      {
+        "name": "End date",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 30,
+        "innerHeight": 30,
+        "value": ""
+      },
+      {
+        "name": "Start date",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 30,
+        "innerHeight": 30,
+        "value": "10/10/2026"
+      },
+      {
+        "name": "End date",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 30,
+        "innerHeight": 30,
+        "value": "10/23/2026"
+      },
+      {
+        "name": "Start date",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 30,
+        "innerHeight": 30,
+        "value": "10/10/2026"
+      },
+      {
+        "name": "End date",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 30,
+        "innerHeight": 30,
+        "value": "10/23/2026"
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "Inspector",
+    "fields": [
+      {
+        "name": "input",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": "Petra"
+      },
+      {
+        "name": "textarea",
+        "tag": "TEXTAREA",
+        "font": "16px",
+        "line": "24px",
+        "height": 100,
+        "innerHeight": 84,
+        "value": "Help customers with their orders."
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "Feedback",
+    "fields": [],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "InlineEdit active",
+    "fields": [
+      {
+        "name": "Packing note",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": "Touch edit — packing note"
+      },
+      {
+        "name": "Delivery note",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": "Deliver after 17:00 to the north gate, call on arrival."
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "RecordTable price editing",
+    "fields": [
+      {
+        "name": "Price for Royal Cambodian Oud 100ml",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 35,
+        "innerHeight": 33,
+        "value": "123"
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "RecordTable filter",
+    "fields": [
+      {
+        "name": "Value",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": "Bag"
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "Products search",
+    "fields": [
+      {
+        "name": "Search products",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 36,
+        "innerHeight": 32,
+        "value": "bag"
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "Chat Store plan",
+    "fields": [
+      {
+        "name": "input",
+        "tag": "INPUT",
+        "font": "16px",
+        "line": "24px",
+        "height": 28,
+        "innerHeight": 24,
+        "value": "Touch store — long name"
+      },
+      {
+        "name": "Try a message",
+        "tag": "TEXTAREA",
+        "font": "16px",
+        "line": "24px",
+        "height": 40,
+        "innerHeight": 24,
+        "value": ""
+      }
+    ],
+    "width": {
+      "viewport": 390,
+      "content": 390
+    }
+  },
+  {
+    "label": "touch pointer and zoom policy",
+    "coarse": true,
+    "viewport": "width=device-width, initial-scale=1"
+  },
+  {
+    "label": "Coarse pointer on wide touch screen, sidebar search",
+    "font": "16px",
+    "value": "Input"
+  },
+  {
+    "label": "Desktop Chat Store name retains 12px",
+    "fine": true,
+    "font": "12px"
+  }
+]
