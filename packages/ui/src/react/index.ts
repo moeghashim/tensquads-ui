@@ -846,6 +846,16 @@ export {
 	treeFromPaths,
 	visibleTreeRows,
 } from "./Tree/Tree.js";
+export type {
+	WebsiteBuildDevice,
+	WebsiteBuildFrameLabels,
+	WebsiteBuildFrameProps,
+	WebsiteBuildSection,
+	WebsiteBuildSectionState,
+	WebsiteBuildStatus,
+	WebsiteBuildTagTone,
+} from "./WebsiteBuildFrame/WebsiteBuildFrame.js";
+export { WebsiteBuildFrame } from "./WebsiteBuildFrame/WebsiteBuildFrame.js";
 export type { WorkflowCardAction, WorkflowCardProps, WorkflowCardStat } from "./WorkflowCard/WorkflowCard.js";
 export { WorkflowCard } from "./WorkflowCard/WorkflowCard.js";
 export { edgePath, NODE_METRICS, portPosition } from "./workflow/geometry.js";

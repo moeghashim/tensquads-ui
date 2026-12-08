@@ -101,6 +101,7 @@ for (const name of registryOrder) {
 				"TokenInput",
 				"Toolbar",
 				"Tree",
+				"WebsiteBuildFrame",
 			].includes(name)
 		)
 			await expect(usage).toBeVisible();

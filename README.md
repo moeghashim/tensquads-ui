@@ -108,6 +108,7 @@ The library ships these components today. Each row links to its reference and it
 | [Toolbar](packages/ui/src/react/Toolbar/Toolbar.md) | It groups up to six icon controls in a floating toolbar. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Toolbar) |
 | [Tooltip](packages/ui/src/react/Tooltip/Tooltip.md) | A short hint shown when a control receives focus or hover. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tooltip) |
 | [Tree](packages/ui/src/react/Tree/Tree.md) | Expandable hierarchy with inline-start indentation and RTL-mirrored chevrons. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tree) |
+| [WebsiteBuildFrame](packages/ui/src/react/WebsiteBuildFrame/WebsiteBuildFrame.md) | A browser frame with device and locale switches, build-state sections, research why notes, and an optional side list of build steps. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/WebsiteBuildFrame) |
 | [WorkflowCard](packages/ui/src/react/WorkflowCard/WorkflowCard.md) | A workflow summary with a graph thumbnail and three stats in order: runs in the last seven days, grader pass rate, and last run. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/WorkflowCard) |
 
 <!-- components:end -->
