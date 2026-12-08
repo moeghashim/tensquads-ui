@@ -14,7 +14,7 @@ After task 006. Build PLAN.md D56 in the library. The approved comp from task 00
 - `squadmateMarkup`, `SQUADMATE_PARTS` and `SQUADMATE_CSS` stay exported. Mark them `@deprecated` in their declarations and docs. The library no longer uses them.
 
 ## Acceptance criteria
-- [ ] `Squadmate` renders the agent's portrait as an `<img>` with a 1× and 2× `srcSet` from the synced crops: the head crop below 64 px and the whole mascot at 64 px and up, with the small-size treatment Moe chose. `width` and `height` are set. The accessible name does not change (`Petra, Planning`; `بترا، تخطيط`).
+- [ ] `Squadmate` renders the agent's portrait as an `<img>` with a 1× and 2× `srcSet` from the synced crops: below 64 px the bust crop, clipped to a round tile in `--ts-surface-secondary`; at 64 px and up the whole mascot as a cut-out with no tile (D56). `width` and `height` are set. The accessible name does not change (`Petra, Planning`; `بترا، تخطيط`).
 - [ ] The state badge sits on the portrait as in the comp, for every state and at every size.
 - [ ] `animated` plays the comp's motion for the state, with motion tokens. Done plays once on entry. A new `state` restarts the motion. Under `prefers-reduced-motion` nothing moves. At 24 px and below only the badge moves.
 - [ ] The package ships the WebP crops in `dist/` and loads them with `new URL(…, import.meta.url)`. A Vite build and a webpack 5 build of a small consumer both resolve every image, and `pnpm run check` runs that proof. `check:git-install` still passes.
