@@ -205,7 +205,16 @@ describe("WebsiteBuildFrame", () => {
 		const { container } = render(
 			<WebsiteBuildFrame
 				address="example.test"
-				sections={[{ id: "delivery", tag: "Delivery", title: "Delivery options", why: "Local demand", state, [slot]: content }]}
+				sections={[
+					{
+						id: "delivery",
+						tag: "Delivery",
+						title: "Delivery options",
+						why: "Local demand",
+						state,
+						[slot]: content,
+					},
+				]}
 				onSelectedSectionChange={onSelectedSectionChange}
 			/>,
 		);
