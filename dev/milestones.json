@@ -269,6 +269,19 @@
         "007-squadmate-portraits",
         "008-portrait-site-pages"
       ]
+    },
+    {
+      "id": "v0.14-onboarding-demo",
+      "status": "active",
+      "tasks": [
+        "001-plan-and-comps",
+        "002-progress-track",
+        "003-hours-grid",
+        "004-competitor-map",
+        "005-website-build-frame",
+        "006-menu-kiosk",
+        "007-onboarding-template"
+      ]
     }
   ]
 }
