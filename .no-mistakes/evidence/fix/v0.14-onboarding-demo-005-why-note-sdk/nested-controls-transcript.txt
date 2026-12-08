@@ -1,0 +1,327 @@
+✔︎ Opened a new tab and set it active: tabs[0], page →  (http://127.0.0.1:5188/)
+- title: "" [url=http://127.0.0.1:5188/]
+- main:
+  - heading "Website build disclosure — synthetic local consumer" [level=1]
+  - button "Mode: uncontrolled" [ref=e1]
+  - label:
+    - checkbox "Accept selection requests" [ref=e2] [checked]
+    - text: "Accept selection requests"
+  - text: "none"
+  - radiogroup "Device preview":
+    - radio "Desktop" [ref=e3] [checked]
+    - radio "Mobile" [ref=e4]
+  - radiogroup "Site language":
+    - radio "English" [ref=e5] [checked]
+    - radio "العربية" [ref=e6]
+  - region:
+    - banner:
+      - heading [level=2]:
+        - img "Angkor, Running skill"
+        - text: "Angkor Build steps"
+    - list "Build steps":
+      - listitem:
+        - button "Delivery options building-body building-body Building" [ref=e7]
+      - listitem:
+        - button "Delivery options building-children building-children Building" [ref=e8]
+      - listitem:
+        - button "Delivery options done-body done-body Done" [ref=e9]
+      - listitem:
+        - button "Delivery options done-children done-children Done" [ref=e10]
+  - text: "disposable.example Building"
+  - article [ref=e11]:
+    - button "building-body Building Delivery options building-body" [ref=e12]
+    - label:
+      - checkbox "Wrapped delivery building-body" [ref=e13]
+      - text: "Wrapped delivery  building-body"
+    - checkbox "Associated delivery building-body" [ref=e14]
+    - label: "Associated delivery  building-body"
+    - button "Action building-body: 0" [ref=e15]
+    - switch "Late delivery building-body" [ref=e16]
+    - textbox "Instructions building-body" [ref=e17] [placeholder="Instructions"]
+    - textbox "Editable building-body" [ref=e18]: "Editable note"
+    - generic "Focusable building-body" [ref=e19]
+    - text: "Inert surface  building-body"
+  - article [ref=e20]:
+    - button "building-children Building Delivery options building-children" [ref=e21]
+    - label:
+      - checkbox "Wrapped delivery building-children" [ref=e22]
+      - text: "Wrapped delivery  building-children"
+    - checkbox "Associated delivery building-children" [ref=e23]
+    - label: "Associated delivery  building-children"
+    - button "Action building-children: 0" [ref=e24]
+    - switch "Late delivery building-children" [ref=e25]
+    - textbox "Instructions building-children" [ref=e26] [placeholder="Instructions"]
+    - textbox "Editable building-children" [ref=e27]: "Editable note"
+    - generic "Focusable building-children" [ref=e28]
+    - text: "Inert surface  building-children"
+  - article [ref=e29]:
+    - button "done-body Delivery options done-body" [ref=e30]
+    - label:
+      - checkbox "Wrapped delivery done-body" [ref=e31]
+      - text: "Wrapped delivery  done-body"
+    - checkbox "Associated delivery done-body" [ref=e32]
+    - label: "Associated delivery  done-body"
+    - button "Action done-body: 0" [ref=e33]
+    - switch "Late delivery done-body" [ref=e34]
+    - textbox "Instructions done-body" [ref=e35] [placeholder="Instructions"]
+    - textbox "Editable done-body" [ref=e36]: "Editable note"
+    - generic "Focusable done-body" [ref=e37]
+    - text: "Inert surface  done-body"
+    - region "done-bodyDelivery options done-body" [ref=e38]:
+      - image "Angkor, Done"
+      - text: "Why Angkor built this Research explains done-body"
+  - article [ref=e39]:
+    - button "done-children Delivery options done-children" [ref=e40]
+    - label:
+      - checkbox "Wrapped delivery done-children" [ref=e41]
+      - text: "Wrapped delivery  done-children"
+    - checkbox "Associated delivery done-children" [ref=e42]
+    - label: "Associated delivery  done-children"
+    - button "Action done-children: 0" [ref=e43]
+    - switch "Late delivery done-children" [ref=e44]
+    - textbox "Instructions done-children" [ref=e45] [placeholder="Instructions"]
+    - textbox "Editable done-children" [ref=e46]: "Editable note"
+    - generic "Focusable done-children" [ref=e47]
+    - text: "Inert surface  done-children"
+- title: "" [url=http://127.0.0.1:5188/]
+- article [ref=e11]:
+  - button "building-body Building Delivery options building-body" [ref=e12]
+  - label:
+    - checkbox "Wrapped delivery building-body" [ref=e13]
+    - text: "Wrapped delivery  building-body"
+  - checkbox "Associated delivery building-body" [ref=e14]
+  - label: "Associated delivery  building-body"
+  - button "Action building-body: 1" [ref=e48]
+  - switch "Late delivery building-body" [ref=e16] [checked]
+  - textbox "Instructions building-body" [ref=e17] [placeholder="Instructions"]: "Leave at door"
+  - textbox "Editable building-body" [ref=e18]: "Editable note"
+  - generic "Focusable building-body" [ref=e19] [focused]
+  - text: "Inert surface  building-body"
+PASS building-body, note closed: label activation/deactivation, button, div Switch, text input, editable, focusable; note selection and callback unchanged
+@@ -8,2 +8,2 @@
+-  - button "Action building-body: 1" [ref=e48]
+-  - switch "Late delivery building-body" [ref=e16] [checked]
++  - button "Action building-body: 2" [ref=e49]
++  - switch "Late delivery building-body" [ref=e16]
+@@ -14,0 +14,3 @@
++  - region "building-bodyBuildingDelivery options building-body" [ref=e50]:
++    - image "Angkor, Done"
++    - text: "Why Angkor built this Research explains building-body"
+
+PASS building-body, note open: label activation/deactivation, button, div Switch, text input, editable, focusable; note selection and callback unchanged
+@@ -12 +12 @@
+-  - generic "Focusable building-body" [ref=e19] [focused]
++  - generic "Focusable building-body" [ref=e19]
+@@ -14,3 +14,0 @@
+-  - region "building-bodyBuildingDelivery options building-body" [ref=e50]:
+-    - image "Angkor, Done"
+-    - text: "Why Angkor built this Research explains building-body"
+
+PASS building-body: inert content still closes why note
+- title: "" [url=http://127.0.0.1:5188/]
+- article [ref=e20]:
+  - button "building-children Building Delivery options building-children" [ref=e21]
+  - label:
+    - checkbox "Wrapped delivery building-children" [ref=e22]
+    - text: "Wrapped delivery  building-children"
+  - checkbox "Associated delivery building-children" [ref=e23]
+  - label: "Associated delivery  building-children"
+  - button "Action building-children: 1" [ref=e51]
+  - switch "Late delivery building-children" [ref=e25] [checked]
+  - textbox "Instructions building-children" [ref=e26] [placeholder="Instructions"]: "Leave at door"
+  - textbox "Editable building-children" [ref=e27]: "Editable note"
+  - generic "Focusable building-children" [ref=e28] [focused]
+  - text: "Inert surface  building-children"
+PASS building-children, note closed: label activation/deactivation, button, div Switch, text input, editable, focusable; note selection and callback unchanged
+@@ -8,2 +8,2 @@
+-  - button "Action building-children: 1" [ref=e51]
+-  - switch "Late delivery building-children" [ref=e25] [checked]
++  - button "Action building-children: 2" [ref=e52]
++  - switch "Late delivery building-children" [ref=e25]
+@@ -14,0 +14,3 @@
++  - region "building-childrenBuildingDelivery options building-children" [ref=e53]:
++    - image "Angkor, Done"
++    - text: "Why Angkor built this Research explains building-children"
+
+PASS building-children, note open: label activation/deactivation, button, div Switch, text input, editable, focusable; note selection and callback unchanged
+@@ -12 +12 @@
+-  - generic "Focusable building-children" [ref=e28] [focused]
++  - generic "Focusable building-children" [ref=e28]
+@@ -14,3 +14,0 @@
+-  - region "building-childrenBuildingDelivery options building-children" [ref=e53]:
+-    - image "Angkor, Done"
+-    - text: "Why Angkor built this Research explains building-children"
+
+PASS building-children: inert content still closes why note
+- title: "" [url=http://127.0.0.1:5188/]
+- article [ref=e29]:
+  - button "done-body Delivery options done-body" [ref=e30]
+  - label:
+    - checkbox "Wrapped delivery done-body" [ref=e31]
+    - text: "Wrapped delivery  done-body"
+  - checkbox "Associated delivery done-body" [ref=e32]
+  - label: "Associated delivery  done-body"
+  - button "Action done-body: 1" [ref=e54]
+  - switch "Late delivery done-body" [ref=e34] [checked]
+  - textbox "Instructions done-body" [ref=e35] [placeholder="Instructions"]: "Leave at door"
+  - textbox "Editable done-body" [ref=e36]: "Editable note"
+  - generic "Focusable done-body" [ref=e37] [focused]
+  - text: "Inert surface  done-body"
+PASS done-body, note closed: label activation/deactivation, button, div Switch, text input, editable, focusable; note selection and callback unchanged
+@@ -8,2 +8,2 @@
+-  - button "Action done-body: 1" [ref=e54]
+-  - switch "Late delivery done-body" [ref=e34] [checked]
++  - button "Action done-body: 2" [ref=e55]
++  - switch "Late delivery done-body" [ref=e34]
+@@ -14,0 +14,3 @@
++  - region "done-bodyDelivery options done-body" [ref=e56]:
++    - image "Angkor, Done"
++    - text: "Why Angkor built this Research explains done-body"
+
+PASS done-body, note open: label activation/deactivation, button, div Switch, text input, editable, focusable; note selection and callback unchanged
+@@ -12 +12 @@
+-  - generic "Focusable done-body" [ref=e37] [focused]
++  - generic "Focusable done-body" [ref=e37]
+@@ -14,3 +14,0 @@
+-  - region "done-bodyDelivery options done-body" [ref=e56]:
+-    - image "Angkor, Done"
+-    - text: "Why Angkor built this Research explains done-body"
+
+PASS done-body: inert content still closes why note
+- title: "" [url=http://127.0.0.1:5188/]
+- article [ref=e39]:
+  - button "done-children Delivery options done-children" [ref=e40]
+  - label:
+    - checkbox "Wrapped delivery done-children" [ref=e41]
+    - text: "Wrapped delivery  done-children"
+  - checkbox "Associated delivery done-children" [ref=e42]
+  - label: "Associated delivery  done-children"
+  - button "Action done-children: 1" [ref=e57]
+  - switch "Late delivery done-children" [ref=e44] [checked]
+  - textbox "Instructions done-children" [ref=e45] [placeholder="Instructions"]: "Leave at door"
+  - textbox "Editable done-children" [ref=e46]: "Editable note"
+  - generic "Focusable done-children" [ref=e47] [focused]
+  - text: "Inert surface  done-children"
+PASS done-children, note closed: label activation/deactivation, button, div Switch, text input, editable, focusable; note selection and callback unchanged
+@@ -8,2 +8,2 @@
+-  - button "Action done-children: 1" [ref=e57]
+-  - switch "Late delivery done-children" [ref=e44] [checked]
++  - button "Action done-children: 2" [ref=e58]
++  - switch "Late delivery done-children" [ref=e44]
+@@ -14,0 +14,3 @@
++  - region "done-childrenDelivery options done-children" [ref=e59]:
++    - image "Angkor, Done"
++    - text: "Why Angkor built this Research explains done-children"
+
+PASS done-children, note open: label activation/deactivation, button, div Switch, text input, editable, focusable; note selection and callback unchanged
+@@ -12 +12 @@
+-  - generic "Focusable done-children" [ref=e47] [focused]
++  - generic "Focusable done-children" [ref=e47]
+@@ -14,3 +14,0 @@
+-  - region "done-childrenDelivery options done-children" [ref=e59]:
+-    - image "Angkor, Done"
+-    - text: "Why Angkor built this Research explains done-children"
+
+PASS done-children: inert content still closes why note
+- title: "" [url=http://127.0.0.1:5188/]
+- main:
+  - heading "Website build disclosure — synthetic local consumer" [level=1]
+  - button "Mode: controlled" [ref=e60]
+  - label:
+    - checkbox "Accept selection requests" [ref=e2]
+    - text: "Accept selection requests"
+  - text: "building-body"
+  - radiogroup "Device preview":
+    - radio "Desktop" [ref=e3] [checked]
+    - radio "Mobile" [ref=e4]
+  - radiogroup "Site language":
+    - radio "English" [ref=e5] [checked]
+    - radio "العربية" [ref=e6]
+  - region:
+    - banner:
+      - heading [level=2]:
+        - img "Angkor, Running skill"
+        - text: "Angkor Build steps"
+    - list "Build steps":
+      - listitem:
+        - button "Delivery options building-body building-body Building" [ref=e7]
+      - listitem:
+        - button "Delivery options building-children building-children Building" [ref=e8]
+      - listitem:
+        - button "Delivery options done-body done-body Done" [ref=e9]
+      - listitem:
+        - button "Delivery options done-children done-children Done" [ref=e10]
+  - text: "disposable.example Building"
+  - article [ref=e11]:
+    - button "building-body Building Delivery options building-body" [ref=e12] [focused]
+    - label:
+      - checkbox "Wrapped delivery building-body" [ref=e13]
+      - text: "Wrapped delivery  building-body"
+    - checkbox "Associated delivery building-body" [ref=e14]
+    - label: "Associated delivery  building-body"
+    - button "Action building-body: 0" [ref=e15]
+    - switch "Late delivery building-body" [ref=e16]
+    - textbox "Instructions building-body" [ref=e17] [placeholder="Instructions"]
+    - textbox "Editable building-body" [ref=e18]: "Editable note"
+    - generic "Focusable building-body" [ref=e19]
+    - text: "Inert surface  building-body"
+  - article [ref=e20]:
+    - button "building-children Building Delivery options building-children" [ref=e21]
+    - label:
+      - checkbox "Wrapped delivery building-children" [ref=e22]
+      - text: "Wrapped delivery  building-children"
+    - checkbox "Associated delivery building-children" [ref=e23]
+    - label: "Associated delivery  building-children"
+    - button "Action building-children: 0" [ref=e24]
+    - switch "Late delivery building-children" [ref=e25]
+    - textbox "Instructions building-children" [ref=e26] [placeholder="Instructions"]
+    - textbox "Editable building-children" [ref=e27]: "Editable note"
+    - generic "Focusable building-children" [ref=e28]
+    - text: "Inert surface  building-children"
+  - article [ref=e29]:
+    - button "done-body Delivery options done-body" [ref=e30]
+    - label:
+      - checkbox "Wrapped delivery done-body" [ref=e31]
+      - text: "Wrapped delivery  done-body"
+    - checkbox "Associated delivery done-body" [ref=e32]
+    - label: "Associated delivery  done-body"
+    - button "Action done-body: 0" [ref=e33]
+    - switch "Late delivery done-body" [ref=e34]
+    - textbox "Instructions done-body" [ref=e35] [placeholder="Instructions"]
+    - textbox "Editable done-body" [ref=e36]: "Editable note"
+    - generic "Focusable done-body" [ref=e37]
+    - text: "Inert surface  done-body"
+    - region "done-bodyDelivery options done-body" [ref=e38]:
+      - image "Angkor, Done"
+      - text: "Why Angkor built this Research explains done-body"
+  - article [ref=e39]:
+    - button "done-children Delivery options done-children" [ref=e40]
+    - label:
+      - checkbox "Wrapped delivery done-children" [ref=e41]
+      - text: "Wrapped delivery  done-children"
+    - checkbox "Associated delivery done-children" [ref=e42]
+    - label: "Associated delivery  done-children"
+    - button "Action done-children: 0" [ref=e43]
+    - switch "Late delivery done-children" [ref=e44]
+    - textbox "Instructions done-children" [ref=e45] [placeholder="Instructions"]
+    - textbox "Editable done-children" [ref=e46]: "Editable note"
+    - generic "Focusable done-children" [ref=e47]
+    - text: "Inert surface  done-children"
+- iframe:
+  - button "Open selection tools" [ref=f1e1]
+PASS controlled selection: refused request leaves old panel open and emits requested section id
+@@ -5 +5 @@
+-    - checkbox "Accept selection requests" [ref=e2]
++    - checkbox "Accept selection requests" [ref=e2] [checked]
+@@ -7 +7 @@
+-  - text: "building-body"
++  - text: "null"
+@@ -68,3 +68,0 @@
+-    - region "done-bodyDelivery options done-body" [ref=e38]:
+-      - image "Angkor, Done"
+-      - text: "Why Angkor built this Research explains done-body"
+
+PASS controlled selection: accepted callback moves panel; Escape closes it
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+[ok | 38898ms]

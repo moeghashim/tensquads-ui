@@ -1,0 +1,31 @@
+
+  VITE v8.0.0  ready in 424 ms
+
+  ➜  Local:   http://127.0.0.1:5198/
+11:51:29 AM [vite] (client) ✨ new dependencies optimized: react-dom/client
+11:51:29 AM [vite] (client) ✨ new dependencies optimized: @ui-sdk/react/accordion, @ui-sdk/react/segmented-control, @ui-sdk/react/switch
+11:51:29 AM [vite] (client) ✨ optimized dependencies changed. reloading
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Accounts.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/SignIn.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/AgentImages.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/AgentDetail.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Traffic.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Rules.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Agents.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Main.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Chat.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Home.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Onboarding.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/pages/squadmates-sidebar/sidebar.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/pages/squadmates-sidebar/sidebar.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Accounts.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/AgentDetail.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/AgentImages.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Agents.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Chat.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Home.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Main.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Onboarding.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Rules.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/SignIn.dc.html
+11:52:19 AM [vite] (client) page reload apps/preview/dist/client/design/screens/Traffic.dc.html

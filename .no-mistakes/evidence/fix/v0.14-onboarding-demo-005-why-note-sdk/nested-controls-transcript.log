@@ -1,0 +1,1400 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → WebsiteBuildFrame local contract checks (http://127.0.0.1:5198/.phase-test/index.html)
+- title: "WebsiteBuildFrame local contract checks" [url=http://127.0.0.1:5198/.phase-test/index.html]
+- main:
+  - heading "Real component with synthetic nested controls" [level=1]
+  - text: "Demo data. Local isolated contract fixture."
+  - button "Mode: uncontrolled" [ref=e1]
+  - button "Host select done-children" [ref=e2]
+  - text: "[]0"
+  - radiogroup "Device preview":
+    - radio "Desktop" [ref=e3] [checked]
+    - radio "Mobile" [ref=e4]
+  - radiogroup "Site language":
+    - radio "English" [ref=e5] [checked]
+    - radio "العربية" [ref=e6]
+  - region:
+    - banner:
+      - heading [level=2]:
+        - img "Angkor, Running skill"
+        - text: "Angkor Build steps"
+    - list "Build steps":
+      - listitem:
+        - button "building-body Demo data Building" [ref=e7]
+      - listitem:
+        - button "building-children Demo data Building" [ref=e8]
+      - listitem:
+        - button "done-body Demo data Done" [ref=e9]
+      - listitem:
+        - button "done-children Demo data Done" [ref=e10]
+  - text: "local-demo.test Building"
+  - article [ref=e11]:
+    - button "Demo data Building building-body" [ref=e12]
+    - text: "Plain section text"
+    - button "Action building-body" [ref=e13]
+    - link "Link building-body" [ref=e14]
+    - label:
+      - checkbox "Wrapped building-body" [ref=e15]
+      - text: "Delivery wrapped  building-body"
+    - checkbox "Associated building-body" [ref=e16]
+    - label: "Delivery associated  building-body"
+    - combobox "Choice building-body" [ref=e17]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name building-body" [ref=e18]
+    - textbox "Note building-body" [ref=e19]
+    - switch "Switch building-body" [ref=e20]
+    - textbox "Editable building-body" [ref=e21]: "Edit me"
+    - generic "Focusable child" [ref=e22]
+    - generic "Details building-body Nested details content" [ref=e23]
+    - label: "Unassociated inert label"
+  - article [ref=e25]:
+    - button "Demo data Building building-children" [ref=e26]
+    - text: "Plain section text"
+    - button "Action building-children" [ref=e27]
+    - link "Link building-children" [ref=e28]
+    - label:
+      - checkbox "Wrapped building-children" [ref=e29]
+      - text: "Delivery wrapped  building-children"
+    - checkbox "Associated building-children" [ref=e30]
+    - label: "Delivery associated  building-children"
+    - combobox "Choice building-children" [ref=e31]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name building-children" [ref=e32]
+    - textbox "Note building-children" [ref=e33]
+    - switch "Switch building-children" [ref=e34]
+    - textbox "Editable building-children" [ref=e35]: "Edit me"
+    - generic "Focusable child" [ref=e36]
+    - generic "Details building-children Nested details content" [ref=e37]
+    - label: "Unassociated inert label"
+  - article [ref=e39]:
+    - button "Demo data done-body" [ref=e40]
+    - text: "Plain section text"
+    - button "Action done-body" [ref=e41]
+    - link "Link done-body" [ref=e42]
+    - label:
+      - checkbox "Wrapped done-body" [ref=e43]
+      - text: "Delivery wrapped  done-body"
+    - checkbox "Associated done-body" [ref=e44]
+    - label: "Delivery associated  done-body"
+    - combobox "Choice done-body" [ref=e45]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name done-body" [ref=e46]
+    - textbox "Note done-body" [ref=e47]
+    - switch "Switch done-body" [ref=e48]
+    - textbox "Editable done-body" [ref=e49]: "Edit me"
+    - generic "Focusable child" [ref=e50]
+    - generic "Details done-body Nested details content" [ref=e51]
+    - label: "Unassociated inert label"
+  - article [ref=e53]:
+    - button "Demo data done-children" [ref=e54]
+    - text: "Plain section text"
+    - button "Action done-children" [ref=e55]
+    - link "Link done-children" [ref=e56]
+    - label:
+      - checkbox "Wrapped done-children" [ref=e57]
+      - text: "Delivery wrapped  done-children"
+    - checkbox "Associated done-children" [ref=e58]
+    - label: "Delivery associated  done-children"
+    - combobox "Choice done-children" [ref=e59]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name done-children" [ref=e60]
+    - textbox "Note done-children" [ref=e61]
+    - switch "Switch done-children" [ref=e62]
+    - textbox "Editable done-children" [ref=e63]: "Edit me"
+    - generic "Focusable child" [ref=e64]
+    - generic "Details done-children Nested details content" [ref=e65]
+    - label: "Unassociated inert label"
+@@ -34 +34 @@
+-      - checkbox "Wrapped building-body" [ref=e15]
++      - checkbox "Wrapped building-body" [ref=e15] [checked] [focused]
+
+@@ -34 +34 @@
+-      - checkbox "Wrapped building-body" [ref=e15] [checked] [focused]
++      - checkbox "Wrapped building-body" [ref=e15] [checked]
+@@ -36 +36 @@
+-    - checkbox "Associated building-body" [ref=e16]
++    - checkbox "Associated building-body" [ref=e16] [checked] [focused]
+
+@@ -6 +6 @@
+-  - text: "[]0"
++  - text: "[]1"
+@@ -31 +31 @@
+-    - button "Action building-body" [ref=e13]
++    - button "Action building-body" [ref=e13] [focused]
+@@ -36 +36 @@
+-    - checkbox "Associated building-body" [ref=e16] [checked] [focused]
++    - checkbox "Associated building-body" [ref=e16] [checked]
+
+- title: "WebsiteBuildFrame local contract checks" [url=http://127.0.0.1:5198/.phase-test/index.html#building-body-target]
+- main:
+  - heading "Real component with synthetic nested controls" [level=1]
+  - text: "Demo data. Local isolated contract fixture."
+  - button "Mode: uncontrolled" [ref=e1]
+  - button "Host select done-children" [ref=e2]
+  - text: "[]1"
+  - radiogroup "Device preview":
+    - radio "Desktop" [ref=e3] [checked]
+    - radio "Mobile" [ref=e4]
+  - radiogroup "Site language":
+    - radio "English" [ref=e5] [checked]
+    - radio "العربية" [ref=e6]
+  - region:
+    - banner:
+      - heading [level=2]:
+        - img "Angkor, Running skill"
+        - text: "Angkor Build steps"
+    - list "Build steps":
+      - listitem:
+        - button "building-body Demo data Building" [ref=e7]
+      - listitem:
+        - button "building-children Demo data Building" [ref=e8]
+      - listitem:
+        - button "done-body Demo data Done" [ref=e9]
+      - listitem:
+        - button "done-children Demo data Done" [ref=e10]
+  - text: "local-demo.test Building"
+  - article [ref=e11]:
+    - button "Demo data Building building-body" [ref=e12]
+    - text: "Plain section text"
+    - button "Action building-body" [ref=e13]
+    - link "Link building-body" [ref=e14] [focused]
+    - label:
+      - checkbox "Wrapped building-body" [ref=e15] [checked]
+      - text: "Delivery wrapped  building-body"
+    - checkbox "Associated building-body" [ref=e16] [checked]
+    - label: "Delivery associated  building-body"
+    - combobox "Choice building-body" [ref=e17]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name building-body" [ref=e18]
+    - textbox "Note building-body" [ref=e19]
+    - switch "Switch building-body" [ref=e20]
+    - textbox "Editable building-body" [ref=e21]: "Edit me"
+    - generic "Focusable child" [ref=e22]
+    - generic "Details building-body Nested details content" [ref=e23]
+    - label: "Unassociated inert label"
+  - article [ref=e25]:
+    - button "Demo data Building building-children" [ref=e26]
+    - text: "Plain section text"
+    - button "Action building-children" [ref=e27]
+    - link "Link building-children" [ref=e28]
+    - label:
+      - checkbox "Wrapped building-children" [ref=e29]
+      - text: "Delivery wrapped  building-children"
+    - checkbox "Associated building-children" [ref=e30]
+    - label: "Delivery associated  building-children"
+    - combobox "Choice building-children" [ref=e31]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name building-children" [ref=e32]
+    - textbox "Note building-children" [ref=e33]
+    - switch "Switch building-children" [ref=e34]
+    - textbox "Editable building-children" [ref=e35]: "Edit me"
+    - generic "Focusable child" [ref=e36]
+    - generic "Details building-children Nested details content" [ref=e37]
+    - label: "Unassociated inert label"
+  - article [ref=e39]:
+    - button "Demo data done-body" [ref=e40]
+    - text: "Plain section text"
+    - button "Action done-body" [ref=e41]
+    - link "Link done-body" [ref=e42]
+    - label:
+      - checkbox "Wrapped done-body" [ref=e43]
+      - text: "Delivery wrapped  done-body"
+    - checkbox "Associated done-body" [ref=e44]
+    - label: "Delivery associated  done-body"
+    - combobox "Choice done-body" [ref=e45]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name done-body" [ref=e46]
+    - textbox "Note done-body" [ref=e47]
+    - switch "Switch done-body" [ref=e48]
+    - textbox "Editable done-body" [ref=e49]: "Edit me"
+    - generic "Focusable child" [ref=e50]
+    - generic "Details done-body Nested details content" [ref=e51]
+    - label: "Unassociated inert label"
+  - article [ref=e53]:
+    - button "Demo data done-children" [ref=e54]
+    - text: "Plain section text"
+    - button "Action done-children" [ref=e55]
+    - link "Link done-children" [ref=e56]
+    - label:
+      - checkbox "Wrapped done-children" [ref=e57]
+      - text: "Delivery wrapped  done-children"
+    - checkbox "Associated done-children" [ref=e58]
+    - label: "Delivery associated  done-children"
+    - combobox "Choice done-children" [ref=e59]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name done-children" [ref=e60]
+    - textbox "Note done-children" [ref=e61]
+    - switch "Switch done-children" [ref=e62]
+    - textbox "Editable done-children" [ref=e63]: "Edit me"
+    - generic "Focusable child" [ref=e64]
+    - generic "Details done-children Nested details content" [ref=e65]
+    - label: "Unassociated inert label"
+@@ -39,2 +39,2 @@
+-      - option "Pickup" (selected)
+-      - option "Delivery"
++      - option "Pickup"
++      - option "Delivery" (selected)
+
+@@ -32 +32 @@
+-    - link "Link building-body" [ref=e14] [focused]
++    - link "Link building-body" [ref=e14]
+@@ -41 +41 @@
+-    - textbox "Name building-body" [ref=e18]
++    - textbox "Name building-body" [ref=e18] [focused]
+
+@@ -41 +41 @@
+-    - textbox "Name building-body" [ref=e18] [focused]
++    - textbox "Name building-body" [ref=e18] [focused]: "First"
+
+@@ -41,2 +41,2 @@
+-    - textbox "Name building-body" [ref=e18] [focused]: "First"
+-    - textbox "Note building-body" [ref=e19]
++    - textbox "Name building-body" [ref=e18]: "First"
++    - textbox "Note building-body" [ref=e19] [focused]
+
+@@ -42 +42 @@
+-    - textbox "Note building-body" [ref=e19] [focused]
++    - textbox "Note building-body" [ref=e19]
+@@ -44 +44 @@
+-    - textbox "Editable building-body" [ref=e21]: "Edit me"
++    - textbox "Editable building-body" [ref=e21] [focused]: "Edit me"
+
+@@ -43,2 +43,2 @@
+-    - switch "Switch building-body" [ref=e20]
+-    - textbox "Editable building-body" [ref=e21] [focused]: "Edit me"
++    - switch "Switch building-body" [ref=e20] [checked] [focused]
++    - textbox "Editable building-body" [ref=e21]: "Edit me"
+
+@@ -43 +43 @@
+-    - switch "Switch building-body" [ref=e20] [checked] [focused]
++    - switch "Switch building-body" [ref=e20] [checked]
+@@ -45 +45 @@
+-    - generic "Focusable child" [ref=e22]
++    - generic "Focusable child" [ref=e22] [focused]
+
+@@ -45 +45 @@
+-    - generic "Focusable child" [ref=e22] [focused]
++    - generic "Focusable child" [ref=e22]
+
+PASS building-body: nested button/link descendants, wrapped and for-associated labels, input/select/textarea, div Switch, contenteditable, tabindex and summary; disclosure closed
+@@ -6 +6 @@
+-  - text: "[]1"
++  - text: "[\"building-body\"]1"
+@@ -29 +29 @@
+-    - button "Demo data Building building-body" [ref=e12]
++    - button "Demo data Building building-body" [ref=e12] [focused]
+@@ -48,0 +48,3 @@
++    - region "Demo dataBuildingbuilding-body" [ref=e67]:
++      - image "Angkor, Done"
++      - text: "Why Angkor built this Research rationale for building-body"
+
+@@ -29 +29 @@
+-    - button "Demo data Building building-body" [ref=e12] [focused]
++    - button "Demo data Building building-body" [ref=e12]
+@@ -34 +34 @@
+-      - checkbox "Wrapped building-body" [ref=e15] [checked]
++      - checkbox "Wrapped building-body" [ref=e15] [focused]
+
+@@ -34 +34 @@
+-      - checkbox "Wrapped building-body" [ref=e15] [focused]
++      - checkbox "Wrapped building-body" [ref=e15]
+@@ -36 +36 @@
+-    - checkbox "Associated building-body" [ref=e16] [checked]
++    - checkbox "Associated building-body" [ref=e16] [focused]
+
+@@ -6 +6 @@
+-  - text: "[\"building-body\"]1"
++  - text: "[\"building-body\"]2"
+@@ -31 +31 @@
+-    - button "Action building-body" [ref=e13]
++    - button "Action building-body" [ref=e13] [focused]
+@@ -36 +36 @@
+-    - checkbox "Associated building-body" [ref=e16] [focused]
++    - checkbox "Associated building-body" [ref=e16]
+
+@@ -31,2 +31,2 @@
+-    - button "Action building-body" [ref=e13] [focused]
+-    - link "Link building-body" [ref=e14]
++    - button "Action building-body" [ref=e13]
++    - link "Link building-body" [ref=e14] [focused]
+
+@@ -39,2 +39,2 @@
+-      - option "Pickup"
+-      - option "Delivery" (selected)
++      - option "Pickup" (selected)
++      - option "Delivery"
+
+@@ -32 +32 @@
+-    - link "Link building-body" [ref=e14] [focused]
++    - link "Link building-body" [ref=e14]
+@@ -41 +41 @@
+-    - textbox "Name building-body" [ref=e18]: "First"
++    - textbox "Name building-body" [ref=e18] [focused]: "First"
+
+@@ -41 +41 @@
+-    - textbox "Name building-body" [ref=e18] [focused]: "First"
++    - textbox "Name building-body" [ref=e18] [focused]: "Second"
+
+@@ -41,2 +41,2 @@
+-    - textbox "Name building-body" [ref=e18] [focused]: "Second"
+-    - textbox "Note building-body" [ref=e19]
++    - textbox "Name building-body" [ref=e18]: "Second"
++    - textbox "Note building-body" [ref=e19] [focused]
+
+@@ -42 +42 @@
+-    - textbox "Note building-body" [ref=e19] [focused]
++    - textbox "Note building-body" [ref=e19]
+@@ -44 +44 @@
+-    - textbox "Editable building-body" [ref=e21]: "Edit me"
++    - textbox "Editable building-body" [ref=e21] [focused]: "Edit me"
+
+@@ -43,2 +43,2 @@
+-    - switch "Switch building-body" [ref=e20] [checked]
+-    - textbox "Editable building-body" [ref=e21] [focused]: "Edit me"
++    - switch "Switch building-body" [ref=e20] [focused]
++    - textbox "Editable building-body" [ref=e21]: "Edit me"
+
+@@ -43 +43 @@
+-    - switch "Switch building-body" [ref=e20] [focused]
++    - switch "Switch building-body" [ref=e20]
+@@ -45 +45 @@
+-    - generic "Focusable child" [ref=e22]
++    - generic "Focusable child" [ref=e22] [focused]
+
+@@ -45 +45 @@
+-    - generic "Focusable child" [ref=e22] [focused]
++    - generic "Focusable child" [ref=e22]
+
+PASS building-body: nested button/link descendants, wrapped and for-associated labels, input/select/textarea, div Switch, contenteditable, tabindex and summary; disclosure open
+@@ -6 +6 @@
+-  - text: "[\"building-body\"]2"
++  - text: "[\"building-body\",null]2"
+@@ -48,3 +48,0 @@
+-    - region "Demo dataBuildingbuilding-body" [ref=e67]:
+-      - image "Angkor, Done"
+-      - text: "Why Angkor built this Research rationale for building-body"
+
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null]2"
++  - text: "[\"building-body\",null,\"building-body\"]2"
+@@ -48,0 +48,3 @@
++    - region "Demo dataBuildingbuilding-body" [ref=e68]:
++      - image "Angkor, Done"
++      - text: "Why Angkor built this Research rationale for building-body"
+
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\"]2"
++  - text: "[\"building-body\",null,\"building-body\",null]2"
+@@ -29 +29 @@
+-    - button "Demo data Building building-body" [ref=e12]
++    - button "Demo data Building building-body" [ref=e12] [focused]
+@@ -48,3 +48,0 @@
+-    - region "Demo dataBuildingbuilding-body" [ref=e68]:
+-      - image "Angkor, Done"
+-      - text: "Why Angkor built this Research rationale for building-body"
+
+@@ -29 +29 @@
+-    - button "Demo data Building building-body" [ref=e12] [focused]
++    - button "Demo data Building building-body" [ref=e12]
+@@ -54 +54 @@
+-      - checkbox "Wrapped building-children" [ref=e29]
++      - checkbox "Wrapped building-children" [ref=e29] [checked] [focused]
+
+@@ -54 +54 @@
+-      - checkbox "Wrapped building-children" [ref=e29] [checked] [focused]
++      - checkbox "Wrapped building-children" [ref=e29] [checked]
+@@ -56 +56 @@
+-    - checkbox "Associated building-children" [ref=e30]
++    - checkbox "Associated building-children" [ref=e30] [checked] [focused]
+
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null]2"
++  - text: "[\"building-body\",null,\"building-body\",null]3"
+@@ -51 +51 @@
+-    - button "Action building-children" [ref=e27]
++    - button "Action building-children" [ref=e27] [focused]
+@@ -56 +56 @@
+-    - checkbox "Associated building-children" [ref=e30] [checked] [focused]
++    - checkbox "Associated building-children" [ref=e30] [checked]
+
+- title: "WebsiteBuildFrame local contract checks" [url=http://127.0.0.1:5198/.phase-test/index.html#building-children-target]
+- main:
+  - heading "Real component with synthetic nested controls" [level=1]
+  - text: "Demo data. Local isolated contract fixture."
+  - button "Mode: uncontrolled" [ref=e1]
+  - button "Host select done-children" [ref=e2]
+  - text: "[\"building-body\",null,\"building-body\",null]3"
+  - radiogroup "Device preview":
+    - radio "Desktop" [ref=e3] [checked]
+    - radio "Mobile" [ref=e4]
+  - radiogroup "Site language":
+    - radio "English" [ref=e5] [checked]
+    - radio "العربية" [ref=e6]
+  - region:
+    - banner:
+      - heading [level=2]:
+        - img "Angkor, Running skill"
+        - text: "Angkor Build steps"
+    - list "Build steps":
+      - listitem:
+        - button "building-body Demo data Building" [ref=e7]
+      - listitem:
+        - button "building-children Demo data Building" [ref=e8]
+      - listitem:
+        - button "done-body Demo data Done" [ref=e9]
+      - listitem:
+        - button "done-children Demo data Done" [ref=e10]
+  - text: "local-demo.test Building"
+  - article [ref=e11]:
+    - button "Demo data Building building-body" [ref=e12]
+    - text: "Plain section text"
+    - button "Action building-body" [ref=e13]
+    - link "Link building-body" [ref=e14]
+    - label:
+      - checkbox "Wrapped building-body" [ref=e15]
+      - text: "Delivery wrapped  building-body"
+    - checkbox "Associated building-body" [ref=e16]
+    - label: "Delivery associated  building-body"
+    - combobox "Choice building-body" [ref=e17]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name building-body" [ref=e18]: "Second"
+    - textbox "Note building-body" [ref=e19]
+    - switch "Switch building-body" [ref=e20]
+    - textbox "Editable building-body" [ref=e21]: "Edit me"
+    - generic "Focusable child" [ref=e22]
+    - generic "Details building-body Nested details content" [ref=e23]
+    - label: "Unassociated inert label"
+  - article [ref=e25]:
+    - button "Demo data Building building-children" [ref=e26]
+    - text: "Plain section text"
+    - button "Action building-children" [ref=e27]
+    - link "Link building-children" [ref=e28] [focused]
+    - label:
+      - checkbox "Wrapped building-children" [ref=e29] [checked]
+      - text: "Delivery wrapped  building-children"
+    - checkbox "Associated building-children" [ref=e30] [checked]
+    - label: "Delivery associated  building-children"
+    - combobox "Choice building-children" [ref=e31]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name building-children" [ref=e32]
+    - textbox "Note building-children" [ref=e33]
+    - switch "Switch building-children" [ref=e34]
+    - textbox "Editable building-children" [ref=e35]: "Edit me"
+    - generic "Focusable child" [ref=e36]
+    - generic "Details building-children Nested details content" [ref=e37]
+    - label: "Unassociated inert label"
+  - article [ref=e39]:
+    - button "Demo data done-body" [ref=e40]
+    - text: "Plain section text"
+    - button "Action done-body" [ref=e41]
+    - link "Link done-body" [ref=e42]
+    - label:
+      - checkbox "Wrapped done-body" [ref=e43]
+      - text: "Delivery wrapped  done-body"
+    - checkbox "Associated done-body" [ref=e44]
+    - label: "Delivery associated  done-body"
+    - combobox "Choice done-body" [ref=e45]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name done-body" [ref=e46]
+    - textbox "Note done-body" [ref=e47]
+    - switch "Switch done-body" [ref=e48]
+    - textbox "Editable done-body" [ref=e49]: "Edit me"
+    - generic "Focusable child" [ref=e50]
+    - generic "Details done-body Nested details content" [ref=e51]
+    - label: "Unassociated inert label"
+  - article [ref=e53]:
+    - button "Demo data done-children" [ref=e54]
+    - text: "Plain section text"
+    - button "Action done-children" [ref=e55]
+    - link "Link done-children" [ref=e56]
+    - label:
+      - checkbox "Wrapped done-children" [ref=e57]
+      - text: "Delivery wrapped  done-children"
+    - checkbox "Associated done-children" [ref=e58]
+    - label: "Delivery associated  done-children"
+    - combobox "Choice done-children" [ref=e59]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name done-children" [ref=e60]
+    - textbox "Note done-children" [ref=e61]
+    - switch "Switch done-children" [ref=e62]
+    - textbox "Editable done-children" [ref=e63]: "Edit me"
+    - generic "Focusable child" [ref=e64]
+    - generic "Details done-children Nested details content" [ref=e65]
+    - label: "Unassociated inert label"
+@@ -59,2 +59,2 @@
+-      - option "Pickup" (selected)
+-      - option "Delivery"
++      - option "Pickup"
++      - option "Delivery" (selected)
+
+@@ -52 +52 @@
+-    - link "Link building-children" [ref=e28] [focused]
++    - link "Link building-children" [ref=e28]
+@@ -61 +61 @@
+-    - textbox "Name building-children" [ref=e32]
++    - textbox "Name building-children" [ref=e32] [focused]
+
+@@ -61 +61 @@
+-    - textbox "Name building-children" [ref=e32] [focused]
++    - textbox "Name building-children" [ref=e32] [focused]: "First"
+
+@@ -61,2 +61,2 @@
+-    - textbox "Name building-children" [ref=e32] [focused]: "First"
+-    - textbox "Note building-children" [ref=e33]
++    - textbox "Name building-children" [ref=e32]: "First"
++    - textbox "Note building-children" [ref=e33] [focused]
+
+@@ -62 +62 @@
+-    - textbox "Note building-children" [ref=e33] [focused]
++    - textbox "Note building-children" [ref=e33]
+@@ -64 +64 @@
+-    - textbox "Editable building-children" [ref=e35]: "Edit me"
++    - textbox "Editable building-children" [ref=e35] [focused]: "Edit me"
+
+@@ -63,2 +63,2 @@
+-    - switch "Switch building-children" [ref=e34]
+-    - textbox "Editable building-children" [ref=e35] [focused]: "Edit me"
++    - switch "Switch building-children" [ref=e34] [checked] [focused]
++    - textbox "Editable building-children" [ref=e35]: "Edit me"
+
+@@ -63 +63 @@
+-    - switch "Switch building-children" [ref=e34] [checked] [focused]
++    - switch "Switch building-children" [ref=e34] [checked]
+@@ -65 +65 @@
+-    - generic "Focusable child" [ref=e36]
++    - generic "Focusable child" [ref=e36] [focused]
+
+@@ -20 +20 @@
+-        - button "building-body Demo data Building" [ref=e7]
++        - button "building-body Demo data" [ref=e7]
+@@ -22 +22 @@
+-        - button "building-children Demo data Building" [ref=e8]
++        - button "building-children Demo data" [ref=e8]
+@@ -24 +24 @@
+-        - button "done-body Demo data Done" [ref=e9]
++        - button "done-body Demo data" [ref=e9]
+@@ -27 +27 @@
+-  - text: "local-demo.test Building"
++  - text: "Building"
+@@ -38,5 +38,0 @@
+-    - combobox "Choice building-body" [ref=e17]:
+-      - option "Pickup" (selected)
+-      - option "Delivery"
+-    - textbox "Name building-body" [ref=e18]: "Second"
+-    - textbox "Note building-body" [ref=e19]
+@@ -65 +60 @@
+-    - generic "Focusable child" [ref=e36] [focused]
++    - generic "Focusable child" [ref=e36]
+
+PASS building-children: nested button/link descendants, wrapped and for-associated labels, input/select/textarea, div Switch, contenteditable, tabindex and summary; disclosure closed
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null]3"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\"]3"
+@@ -44 +44 @@
+-    - button "Demo data Building building-children" [ref=e26]
++    - button "Demo data Building building-children" [ref=e26] [focused]
+@@ -63,0 +63,3 @@
++    - region "Demo dataBuildingbuilding-children" [ref=e69]:
++      - image "Angkor, Done"
++      - text: "Why Angkor built this Research rationale for building-children"
+
+@@ -44 +44 @@
+-    - button "Demo data Building building-children" [ref=e26] [focused]
++    - button "Demo data Building building-children" [ref=e26]
+@@ -49 +49 @@
+-      - checkbox "Wrapped building-children" [ref=e29] [checked]
++      - checkbox "Wrapped building-children" [ref=e29] [focused]
+
+@@ -49 +49 @@
+-      - checkbox "Wrapped building-children" [ref=e29] [focused]
++      - checkbox "Wrapped building-children" [ref=e29]
+@@ -51 +51 @@
+-    - checkbox "Associated building-children" [ref=e30] [checked]
++    - checkbox "Associated building-children" [ref=e30] [focused]
+
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\"]3"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\"]4"
+@@ -46 +46 @@
+-    - button "Action building-children" [ref=e27]
++    - button "Action building-children" [ref=e27] [focused]
+@@ -51 +51 @@
+-    - checkbox "Associated building-children" [ref=e30] [focused]
++    - checkbox "Associated building-children" [ref=e30]
+
+@@ -46,2 +46,2 @@
+-    - button "Action building-children" [ref=e27] [focused]
+-    - link "Link building-children" [ref=e28]
++    - button "Action building-children" [ref=e27]
++    - link "Link building-children" [ref=e28] [focused]
+
+@@ -54,2 +54,2 @@
+-      - option "Pickup"
+-      - option "Delivery" (selected)
++      - option "Pickup" (selected)
++      - option "Delivery"
+
+@@ -47 +47 @@
+-    - link "Link building-children" [ref=e28] [focused]
++    - link "Link building-children" [ref=e28]
+@@ -56 +56 @@
+-    - textbox "Name building-children" [ref=e32]: "First"
++    - textbox "Name building-children" [ref=e32] [focused]: "First"
+
+@@ -56 +56 @@
+-    - textbox "Name building-children" [ref=e32] [focused]: "First"
++    - textbox "Name building-children" [ref=e32] [focused]: "Second"
+
+@@ -56,2 +56,2 @@
+-    - textbox "Name building-children" [ref=e32] [focused]: "Second"
+-    - textbox "Note building-children" [ref=e33]
++    - textbox "Name building-children" [ref=e32]: "Second"
++    - textbox "Note building-children" [ref=e33] [focused]
+
+@@ -57 +57 @@
+-    - textbox "Note building-children" [ref=e33] [focused]
++    - textbox "Note building-children" [ref=e33]
+@@ -59 +59 @@
+-    - textbox "Editable building-children" [ref=e35]: "Edit me"
++    - textbox "Editable building-children" [ref=e35] [focused]: "Edit me"
+
+@@ -58,2 +58,2 @@
+-    - switch "Switch building-children" [ref=e34] [checked]
+-    - textbox "Editable building-children" [ref=e35] [focused]: "Edit me"
++    - switch "Switch building-children" [ref=e34] [focused]
++    - textbox "Editable building-children" [ref=e35]: "Edit me"
+
+@@ -58 +58 @@
+-    - switch "Switch building-children" [ref=e34] [focused]
++    - switch "Switch building-children" [ref=e34]
+@@ -60 +60 @@
+-    - generic "Focusable child" [ref=e36]
++    - generic "Focusable child" [ref=e36] [focused]
+
+@@ -60 +60 @@
+-    - generic "Focusable child" [ref=e36] [focused]
++    - generic "Focusable child" [ref=e36]
+
+PASS building-children: nested button/link descendants, wrapped and for-associated labels, input/select/textarea, div Switch, contenteditable, tabindex and summary; disclosure open
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\"]4"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null]4"
+@@ -63,3 +63,0 @@
+-    - region "Demo dataBuildingbuilding-children" [ref=e69]:
+-      - image "Angkor, Done"
+-      - text: "Why Angkor built this Research rationale for building-children"
+
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null]4"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\"]4"
+@@ -63,0 +63,3 @@
++    - region "Demo dataBuildingbuilding-children" [ref=e70]:
++      - image "Angkor, Done"
++      - text: "Why Angkor built this Research rationale for building-children"
+
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\"]4"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null]4"
+@@ -44 +44 @@
+-    - button "Demo data Building building-children" [ref=e26]
++    - button "Demo data Building building-children" [ref=e26] [focused]
+@@ -63,3 +63,0 @@
+-    - region "Demo dataBuildingbuilding-children" [ref=e70]:
+-      - image "Angkor, Done"
+-      - text: "Why Angkor built this Research rationale for building-children"
+
+@@ -44 +44 @@
+-    - button "Demo data Building building-children" [ref=e26] [focused]
++    - button "Demo data Building building-children" [ref=e26]
+@@ -69 +69 @@
+-      - checkbox "Wrapped done-body" [ref=e43]
++      - checkbox "Wrapped done-body" [ref=e43] [checked] [focused]
+
+@@ -69 +69 @@
+-      - checkbox "Wrapped done-body" [ref=e43] [checked] [focused]
++      - checkbox "Wrapped done-body" [ref=e43] [checked]
+@@ -71 +71 @@
+-    - checkbox "Associated done-body" [ref=e44]
++    - checkbox "Associated done-body" [ref=e44] [checked] [focused]
+
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null]4"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null]5"
+@@ -66 +66 @@
+-    - button "Action done-body" [ref=e41]
++    - button "Action done-body" [ref=e41] [focused]
+@@ -71 +71 @@
+-    - checkbox "Associated done-body" [ref=e44] [checked] [focused]
++    - checkbox "Associated done-body" [ref=e44] [checked]
+
+- title: "WebsiteBuildFrame local contract checks" [url=http://127.0.0.1:5198/.phase-test/index.html#done-body-target]
+- main:
+  - heading "Real component with synthetic nested controls" [level=1]
+  - text: "Demo data. Local isolated contract fixture."
+  - button "Mode: uncontrolled" [ref=e1]
+  - button "Host select done-children" [ref=e2]
+  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null]5"
+  - radiogroup "Device preview":
+    - radio "Desktop" [ref=e3] [checked]
+    - radio "Mobile" [ref=e4]
+  - radiogroup "Site language":
+    - radio "English" [ref=e5] [checked]
+    - radio "العربية" [ref=e6]
+  - region:
+    - banner:
+      - heading [level=2]:
+        - img "Angkor, Running skill"
+        - text: "Angkor Build steps"
+    - list "Build steps":
+      - listitem:
+        - button "building-body Demo data" [ref=e7]
+      - listitem:
+        - button "building-children Demo data" [ref=e8]
+      - listitem:
+        - button "done-body Demo data" [ref=e9]
+      - listitem:
+        - button "done-children Demo data Done" [ref=e10]
+  - text: "Building"
+  - article [ref=e11]:
+    - button "Demo data Building building-body" [ref=e12]
+    - text: "Plain section text"
+    - button "Action building-body" [ref=e13]
+    - link "Link building-body" [ref=e14]
+    - label:
+      - checkbox "Wrapped building-body" [ref=e15]
+      - text: "Delivery wrapped  building-body"
+    - checkbox "Associated building-body" [ref=e16]
+    - label: "Delivery associated  building-body"
+    - switch "Switch building-body" [ref=e20]
+    - textbox "Editable building-body" [ref=e21]: "Edit me"
+    - generic "Focusable child" [ref=e22]
+    - generic "Details building-body Nested details content" [ref=e23]
+    - label: "Unassociated inert label"
+  - article [ref=e25]:
+    - button "Demo data Building building-children" [ref=e26]
+    - text: "Plain section text"
+    - button "Action building-children" [ref=e27]
+    - link "Link building-children" [ref=e28]
+    - label:
+      - checkbox "Wrapped building-children" [ref=e29]
+      - text: "Delivery wrapped  building-children"
+    - checkbox "Associated building-children" [ref=e30]
+    - label: "Delivery associated  building-children"
+    - combobox "Choice building-children" [ref=e31]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name building-children" [ref=e32]: "Second"
+    - textbox "Note building-children" [ref=e33]
+    - switch "Switch building-children" [ref=e34]
+    - textbox "Editable building-children" [ref=e35]: "Edit me"
+    - generic "Focusable child" [ref=e36]
+    - generic "Details building-children Nested details content" [ref=e37]
+    - label: "Unassociated inert label"
+  - article [ref=e39]:
+    - button "Demo data done-body" [ref=e40]
+    - text: "Plain section text"
+    - button "Action done-body" [ref=e41]
+    - link "Link done-body" [ref=e42] [focused]
+    - label:
+      - checkbox "Wrapped done-body" [ref=e43] [checked]
+      - text: "Delivery wrapped  done-body"
+    - checkbox "Associated done-body" [ref=e44] [checked]
+    - label: "Delivery associated  done-body"
+    - combobox "Choice done-body" [ref=e45]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name done-body" [ref=e46]
+    - textbox "Note done-body" [ref=e47]
+    - switch "Switch done-body" [ref=e48]
+    - textbox "Editable done-body" [ref=e49]: "Edit me"
+    - generic "Focusable child" [ref=e50]
+    - generic "Details done-body Nested details content" [ref=e51]
+    - label: "Unassociated inert label"
+  - article [ref=e53]:
+    - button "Demo data done-children" [ref=e54]
+    - text: "Plain section text"
+    - button "Action done-children" [ref=e55]
+    - link "Link done-children" [ref=e56]
+    - label:
+      - checkbox "Wrapped done-children" [ref=e57]
+      - text: "Delivery wrapped  done-children"
+    - checkbox "Associated done-children" [ref=e58]
+    - label: "Delivery associated  done-children"
+    - combobox "Choice done-children" [ref=e59]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name done-children" [ref=e60]
+    - textbox "Note done-children" [ref=e61]
+    - switch "Switch done-children" [ref=e62]
+    - textbox "Editable done-children" [ref=e63]: "Edit me"
+    - generic "Focusable child" [ref=e64]
+    - generic "Details done-children Nested details content" [ref=e65]
+    - label: "Unassociated inert label"
+@@ -74,2 +74,2 @@
+-      - option "Pickup" (selected)
+-      - option "Delivery"
++      - option "Pickup"
++      - option "Delivery" (selected)
+
+@@ -67 +67 @@
+-    - link "Link done-body" [ref=e42] [focused]
++    - link "Link done-body" [ref=e42]
+@@ -76 +76 @@
+-    - textbox "Name done-body" [ref=e46]
++    - textbox "Name done-body" [ref=e46] [focused]
+
+@@ -76 +76 @@
+-    - textbox "Name done-body" [ref=e46] [focused]
++    - textbox "Name done-body" [ref=e46] [focused]: "First"
+
+@@ -76,2 +76,2 @@
+-    - textbox "Name done-body" [ref=e46] [focused]: "First"
+-    - textbox "Note done-body" [ref=e47]
++    - textbox "Name done-body" [ref=e46]: "First"
++    - textbox "Note done-body" [ref=e47] [focused]
+
+@@ -77 +77 @@
+-    - textbox "Note done-body" [ref=e47] [focused]
++    - textbox "Note done-body" [ref=e47]
+@@ -79 +79 @@
+-    - textbox "Editable done-body" [ref=e49]: "Edit me"
++    - textbox "Editable done-body" [ref=e49] [focused]: "Edit me"
+
+@@ -78,2 +78,2 @@
+-    - switch "Switch done-body" [ref=e48]
+-    - textbox "Editable done-body" [ref=e49] [focused]: "Edit me"
++    - switch "Switch done-body" [ref=e48] [checked] [focused]
++    - textbox "Editable done-body" [ref=e49]: "Edit me"
+
+@@ -78 +78 @@
+-    - switch "Switch done-body" [ref=e48] [checked] [focused]
++    - switch "Switch done-body" [ref=e48] [checked]
+@@ -80 +80 @@
+-    - generic "Focusable child" [ref=e50]
++    - generic "Focusable child" [ref=e50] [focused]
+
+@@ -80 +80 @@
+-    - generic "Focusable child" [ref=e50] [focused]
++    - generic "Focusable child" [ref=e50]
+
+PASS done-body: nested button/link descendants, wrapped and for-associated labels, input/select/textarea, div Switch, contenteditable, tabindex and summary; disclosure closed
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null]5"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\"]5"
+@@ -64 +64 @@
+-    - button "Demo data done-body" [ref=e40]
++    - button "Demo data done-body" [ref=e40] [focused]
+@@ -83,0 +83,3 @@
++    - region "Demo datadone-body" [ref=e71]:
++      - image "Angkor, Done"
++      - text: "Why Angkor built this Research rationale for done-body"
+
+@@ -64 +64 @@
+-    - button "Demo data done-body" [ref=e40] [focused]
++    - button "Demo data done-body" [ref=e40]
+@@ -69 +69 @@
+-      - checkbox "Wrapped done-body" [ref=e43] [checked]
++      - checkbox "Wrapped done-body" [ref=e43] [focused]
+
+@@ -69 +69 @@
+-      - checkbox "Wrapped done-body" [ref=e43] [focused]
++      - checkbox "Wrapped done-body" [ref=e43]
+@@ -71 +71 @@
+-    - checkbox "Associated done-body" [ref=e44] [checked]
++    - checkbox "Associated done-body" [ref=e44] [focused]
+
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\"]5"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\"]6"
+@@ -66 +66 @@
+-    - button "Action done-body" [ref=e41]
++    - button "Action done-body" [ref=e41] [focused]
+@@ -71 +71 @@
+-    - checkbox "Associated done-body" [ref=e44] [focused]
++    - checkbox "Associated done-body" [ref=e44]
+
+@@ -66,2 +66,2 @@
+-    - button "Action done-body" [ref=e41] [focused]
+-    - link "Link done-body" [ref=e42]
++    - button "Action done-body" [ref=e41]
++    - link "Link done-body" [ref=e42] [focused]
+
+@@ -74,2 +74,2 @@
+-      - option "Pickup"
+-      - option "Delivery" (selected)
++      - option "Pickup" (selected)
++      - option "Delivery"
+
+@@ -67 +67 @@
+-    - link "Link done-body" [ref=e42] [focused]
++    - link "Link done-body" [ref=e42]
+@@ -76 +76 @@
+-    - textbox "Name done-body" [ref=e46]: "First"
++    - textbox "Name done-body" [ref=e46] [focused]: "First"
+
+@@ -76 +76 @@
+-    - textbox "Name done-body" [ref=e46] [focused]: "First"
++    - textbox "Name done-body" [ref=e46] [focused]: "Second"
+
+@@ -76,2 +76,2 @@
+-    - textbox "Name done-body" [ref=e46] [focused]: "Second"
+-    - textbox "Note done-body" [ref=e47]
++    - textbox "Name done-body" [ref=e46]: "Second"
++    - textbox "Note done-body" [ref=e47] [focused]
+
+@@ -77 +77 @@
+-    - textbox "Note done-body" [ref=e47] [focused]
++    - textbox "Note done-body" [ref=e47]
+@@ -79 +79 @@
+-    - textbox "Editable done-body" [ref=e49]: "Edit me"
++    - textbox "Editable done-body" [ref=e49] [focused]: "Edit me"
+
+@@ -78,2 +78,2 @@
+-    - switch "Switch done-body" [ref=e48] [checked]
+-    - textbox "Editable done-body" [ref=e49] [focused]: "Edit me"
++    - switch "Switch done-body" [ref=e48] [focused]
++    - textbox "Editable done-body" [ref=e49]: "Edit me"
+
+@@ -78 +78 @@
+-    - switch "Switch done-body" [ref=e48] [focused]
++    - switch "Switch done-body" [ref=e48]
+@@ -80 +80 @@
+-    - generic "Focusable child" [ref=e50]
++    - generic "Focusable child" [ref=e50] [focused]
+
+@@ -80 +80 @@
+-    - generic "Focusable child" [ref=e50] [focused]
++    - generic "Focusable child" [ref=e50]
+
+PASS done-body: nested button/link descendants, wrapped and for-associated labels, input/select/textarea, div Switch, contenteditable, tabindex and summary; disclosure open
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\"]6"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null]6"
+@@ -83,3 +83,0 @@
+-    - region "Demo datadone-body" [ref=e71]:
+-      - image "Angkor, Done"
+-      - text: "Why Angkor built this Research rationale for done-body"
+
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null]6"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\"]6"
+@@ -83,0 +83,3 @@
++    - region "Demo datadone-body" [ref=e72]:
++      - image "Angkor, Done"
++      - text: "Why Angkor built this Research rationale for done-body"
+
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\"]6"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null]6"
+@@ -64 +64 @@
+-    - button "Demo data done-body" [ref=e40]
++    - button "Demo data done-body" [ref=e40] [focused]
+@@ -83,3 +83,0 @@
+-    - region "Demo datadone-body" [ref=e72]:
+-      - image "Angkor, Done"
+-      - text: "Why Angkor built this Research rationale for done-body"
+
+@@ -13,14 +13,0 @@
+-  - region:
+-    - banner:
+-      - heading [level=2]:
+-        - img "Angkor, Running skill"
+-        - text: "Angkor Build steps"
+-    - list "Build steps":
+-      - listitem:
+-        - button "building-body Demo data" [ref=e7]
+-      - listitem:
+-        - button "building-children Demo data" [ref=e8]
+-      - listitem:
+-        - button "done-body Demo data" [ref=e9]
+-      - listitem:
+-        - button "done-children Demo data Done" [ref=e10]
+@@ -53,3 +39,0 @@
+-    - combobox "Choice building-children" [ref=e31]:
+-      - option "Pickup" (selected)
+-      - option "Delivery"
+@@ -64 +47 @@
+-    - button "Demo data done-body" [ref=e40] [focused]
++    - button "Demo data done-body" [ref=e40]
+@@ -89 +72 @@
+-      - checkbox "Wrapped done-children" [ref=e57]
++      - checkbox "Wrapped done-children" [ref=e57] [checked] [focused]
+
+@@ -72 +72 @@
+-      - checkbox "Wrapped done-children" [ref=e57] [checked] [focused]
++      - checkbox "Wrapped done-children" [ref=e57] [checked]
+@@ -74 +74 @@
+-    - checkbox "Associated done-children" [ref=e58]
++    - checkbox "Associated done-children" [ref=e58] [checked] [focused]
+
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null]6"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null]7"
+@@ -69 +69 @@
+-    - button "Action done-children" [ref=e55]
++    - button "Action done-children" [ref=e55] [focused]
+@@ -74 +74 @@
+-    - checkbox "Associated done-children" [ref=e58] [checked] [focused]
++    - checkbox "Associated done-children" [ref=e58] [checked]
+
+- title: "WebsiteBuildFrame local contract checks" [url=http://127.0.0.1:5198/.phase-test/index.html#done-children-target]
+- main:
+  - heading "Real component with synthetic nested controls" [level=1]
+  - text: "Demo data. Local isolated contract fixture."
+  - button "Mode: uncontrolled" [ref=e1]
+  - button "Host select done-children" [ref=e2]
+  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null]7"
+  - radiogroup "Device preview":
+    - radio "Desktop" [ref=e3] [checked]
+    - radio "Mobile" [ref=e4]
+  - radiogroup "Site language":
+    - radio "English" [ref=e5] [checked]
+    - radio "العربية" [ref=e6]
+  - text: "Building"
+  - article [ref=e11]:
+    - button "Demo data Building building-body" [ref=e12]
+    - text: "Plain section text"
+    - button "Action building-body" [ref=e13]
+    - link "Link building-body" [ref=e14]
+    - label:
+      - checkbox "Wrapped building-body" [ref=e15]
+      - text: "Delivery wrapped  building-body"
+    - checkbox "Associated building-body" [ref=e16]
+    - label: "Delivery associated  building-body"
+    - switch "Switch building-body" [ref=e20]
+    - textbox "Editable building-body" [ref=e21]: "Edit me"
+    - generic "Focusable child" [ref=e22]
+    - generic "Details building-body Nested details content" [ref=e23]
+    - label: "Unassociated inert label"
+  - article [ref=e25]:
+    - button "Demo data Building building-children" [ref=e26]
+    - text: "Plain section text"
+    - button "Action building-children" [ref=e27]
+    - link "Link building-children" [ref=e28]
+    - label:
+      - checkbox "Wrapped building-children" [ref=e29]
+      - text: "Delivery wrapped  building-children"
+    - checkbox "Associated building-children" [ref=e30]
+    - label: "Delivery associated  building-children"
+    - textbox "Name building-children" [ref=e32]: "Second"
+    - textbox "Note building-children" [ref=e33]
+    - switch "Switch building-children" [ref=e34]
+    - textbox "Editable building-children" [ref=e35]: "Edit me"
+    - generic "Focusable child" [ref=e36]
+    - generic "Details building-children Nested details content" [ref=e37]
+    - label: "Unassociated inert label"
+  - article [ref=e39]:
+    - button "Demo data done-body" [ref=e40]
+    - text: "Plain section text"
+    - button "Action done-body" [ref=e41]
+    - link "Link done-body" [ref=e42]
+    - label:
+      - checkbox "Wrapped done-body" [ref=e43]
+      - text: "Delivery wrapped  done-body"
+    - checkbox "Associated done-body" [ref=e44]
+    - label: "Delivery associated  done-body"
+    - combobox "Choice done-body" [ref=e45]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name done-body" [ref=e46]: "Second"
+    - textbox "Note done-body" [ref=e47]
+    - switch "Switch done-body" [ref=e48]
+    - textbox "Editable done-body" [ref=e49]: "Edit me"
+    - generic "Focusable child" [ref=e50]
+    - generic "Details done-body Nested details content" [ref=e51]
+    - label: "Unassociated inert label"
+  - article [ref=e53]:
+    - button "Demo data done-children" [ref=e54]
+    - text: "Plain section text"
+    - button "Action done-children" [ref=e55]
+    - link "Link done-children" [ref=e56] [focused]
+    - label:
+      - checkbox "Wrapped done-children" [ref=e57] [checked]
+      - text: "Delivery wrapped  done-children"
+    - checkbox "Associated done-children" [ref=e58] [checked]
+    - label: "Delivery associated  done-children"
+    - combobox "Choice done-children" [ref=e59]:
+      - option "Pickup" (selected)
+      - option "Delivery"
+    - textbox "Name done-children" [ref=e60]
+    - textbox "Note done-children" [ref=e61]
+    - switch "Switch done-children" [ref=e62]
+    - textbox "Editable done-children" [ref=e63]: "Edit me"
+    - generic "Focusable child" [ref=e64]
+    - generic "Details done-children Nested details content" [ref=e65]
+    - label: "Unassociated inert label"
+@@ -77,2 +77,2 @@
+-      - option "Pickup" (selected)
+-      - option "Delivery"
++      - option "Pickup"
++      - option "Delivery" (selected)
+
+@@ -70 +70 @@
+-    - link "Link done-children" [ref=e56] [focused]
++    - link "Link done-children" [ref=e56]
+@@ -79 +79 @@
+-    - textbox "Name done-children" [ref=e60]
++    - textbox "Name done-children" [ref=e60] [focused]
+
+@@ -79 +79 @@
+-    - textbox "Name done-children" [ref=e60] [focused]
++    - textbox "Name done-children" [ref=e60] [focused]: "First"
+
+@@ -79,2 +79,2 @@
+-    - textbox "Name done-children" [ref=e60] [focused]: "First"
+-    - textbox "Note done-children" [ref=e61]
++    - textbox "Name done-children" [ref=e60]: "First"
++    - textbox "Note done-children" [ref=e61] [focused]
+
+@@ -80 +80 @@
+-    - textbox "Note done-children" [ref=e61] [focused]
++    - textbox "Note done-children" [ref=e61]
+@@ -82 +82 @@
+-    - textbox "Editable done-children" [ref=e63]: "Edit me"
++    - textbox "Editable done-children" [ref=e63] [focused]: "Edit me"
+
+@@ -81,2 +81,2 @@
+-    - switch "Switch done-children" [ref=e62]
+-    - textbox "Editable done-children" [ref=e63] [focused]: "Edit me"
++    - switch "Switch done-children" [ref=e62] [checked] [focused]
++    - textbox "Editable done-children" [ref=e63]: "Edit me"
+
+@@ -81 +81 @@
+-    - switch "Switch done-children" [ref=e62] [checked] [focused]
++    - switch "Switch done-children" [ref=e62] [checked]
+@@ -83 +83 @@
+-    - generic "Focusable child" [ref=e64]
++    - generic "Focusable child" [ref=e64] [focused]
+
+@@ -83 +83 @@
+-    - generic "Focusable child" [ref=e64] [focused]
++    - generic "Focusable child" [ref=e64]
+
+PASS done-children: nested button/link descendants, wrapped and for-associated labels, input/select/textarea, div Switch, contenteditable, tabindex and summary; disclosure closed
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null]7"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null,\"done-children\"]7"
+@@ -67 +67 @@
+-    - button "Demo data done-children" [ref=e54]
++    - button "Demo data done-children" [ref=e54] [focused]
+@@ -86,0 +86,3 @@
++    - region "Demo datadone-children" [ref=e73]:
++      - image "Angkor, Done"
++      - text: "Why Angkor built this Research rationale for done-children"
+
+@@ -67 +67 @@
+-    - button "Demo data done-children" [ref=e54] [focused]
++    - button "Demo data done-children" [ref=e54]
+@@ -72 +72 @@
+-      - checkbox "Wrapped done-children" [ref=e57] [checked]
++      - checkbox "Wrapped done-children" [ref=e57] [focused]
+
+@@ -72 +72 @@
+-      - checkbox "Wrapped done-children" [ref=e57] [focused]
++      - checkbox "Wrapped done-children" [ref=e57]
+@@ -74 +74 @@
+-    - checkbox "Associated done-children" [ref=e58] [checked]
++    - checkbox "Associated done-children" [ref=e58] [focused]
+
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null,\"done-children\"]7"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null,\"done-children\"]8"
+@@ -69 +69 @@
+-    - button "Action done-children" [ref=e55]
++    - button "Action done-children" [ref=e55] [focused]
+@@ -74 +74 @@
+-    - checkbox "Associated done-children" [ref=e58] [focused]
++    - checkbox "Associated done-children" [ref=e58]
+
+@@ -69,2 +69,2 @@
+-    - button "Action done-children" [ref=e55] [focused]
+-    - link "Link done-children" [ref=e56]
++    - button "Action done-children" [ref=e55]
++    - link "Link done-children" [ref=e56] [focused]
+
+@@ -77,2 +77,2 @@
+-      - option "Pickup"
+-      - option "Delivery" (selected)
++      - option "Pickup" (selected)
++      - option "Delivery"
+
+@@ -70 +70 @@
+-    - link "Link done-children" [ref=e56] [focused]
++    - link "Link done-children" [ref=e56]
+@@ -79 +79 @@
+-    - textbox "Name done-children" [ref=e60]: "First"
++    - textbox "Name done-children" [ref=e60] [focused]: "First"
+
+@@ -79 +79 @@
+-    - textbox "Name done-children" [ref=e60] [focused]: "First"
++    - textbox "Name done-children" [ref=e60] [focused]: "Second"
+
+@@ -79,2 +79,2 @@
+-    - textbox "Name done-children" [ref=e60] [focused]: "Second"
+-    - textbox "Note done-children" [ref=e61]
++    - textbox "Name done-children" [ref=e60]: "Second"
++    - textbox "Note done-children" [ref=e61] [focused]
+
+@@ -80 +80 @@
+-    - textbox "Note done-children" [ref=e61] [focused]
++    - textbox "Note done-children" [ref=e61]
+@@ -82 +82 @@
+-    - textbox "Editable done-children" [ref=e63]: "Edit me"
++    - textbox "Editable done-children" [ref=e63] [focused]: "Edit me"
+
+@@ -81,2 +81,2 @@
+-    - switch "Switch done-children" [ref=e62] [checked]
+-    - textbox "Editable done-children" [ref=e63] [focused]: "Edit me"
++    - switch "Switch done-children" [ref=e62] [focused]
++    - textbox "Editable done-children" [ref=e63]: "Edit me"
+
+@@ -81 +81 @@
+-    - switch "Switch done-children" [ref=e62] [focused]
++    - switch "Switch done-children" [ref=e62]
+@@ -83 +83 @@
+-    - generic "Focusable child" [ref=e64]
++    - generic "Focusable child" [ref=e64] [focused]
+
+@@ -83 +83 @@
+-    - generic "Focusable child" [ref=e64] [focused]
++    - generic "Focusable child" [ref=e64]
+
+PASS done-children: nested button/link descendants, wrapped and for-associated labels, input/select/textarea, div Switch, contenteditable, tabindex and summary; disclosure open
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null,\"done-children\"]8"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null,\"done-children\",null]8"
+@@ -86,3 +86,0 @@
+-    - region "Demo datadone-children" [ref=e73]:
+-      - image "Angkor, Done"
+-      - text: "Why Angkor built this Research rationale for done-children"
+
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null,\"done-children\",null]8"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null,\"done-children\",null,\"done-children\"]8"
+@@ -86,0 +86,3 @@
++    - region "Demo datadone-children" [ref=e74]:
++      - image "Angkor, Done"
++      - text: "Why Angkor built this Research rationale for done-children"
+
+@@ -6 +6 @@
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null,\"done-children\",null,\"done-children\"]8"
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null,\"done-children\",null,\"done-children\",null]8"
+@@ -67 +67 @@
+-    - button "Demo data done-children" [ref=e54]
++    - button "Demo data done-children" [ref=e54] [focused]
+@@ -86,3 +86,0 @@
+-    - region "Demo datadone-children" [ref=e74]:
+-      - image "Angkor, Done"
+-      - text: "Why Angkor built this Research rationale for done-children"
+
+@@ -4 +4 @@
+-  - button "Mode: uncontrolled" [ref=e1]
++  - button "Mode: controlled" [ref=e75] [focused]
+@@ -13 +13,15 @@
+-  - text: "Building"
++  - region:
++    - banner:
++      - heading [level=2]:
++        - img "Angkor, Running skill"
++        - text: "Angkor Build steps"
++    - list "Build steps":
++      - listitem:
++        - button "building-body Demo data Building" [ref=e12]
++      - listitem:
++        - button "building-children Demo data Building" [ref=e13]
++      - listitem:
++        - button "done-body Demo data Done" [ref=e26]
++      - listitem:
++        - button "done-children Demo data Done" [ref=e27]
++  - text: "local-demo.test Building"
+@@ -15 +29 @@
+-    - button "Demo data Building building-body" [ref=e12]
++    - button "Demo data Building building-body" [ref=e40]
+@@ -17 +31 @@
+-    - button "Action building-body" [ref=e13]
++    - button "Action building-body" [ref=e41]
+@@ -24,0 +38,5 @@
++    - combobox "Choice building-body" [ref=e17]:
++      - option "Pickup" (selected)
++      - option "Delivery"
++    - textbox "Name building-body" [ref=e18]
++    - textbox "Note building-body" [ref=e19]
+@@ -30 +49 @@
+-    - button "Demo data Building building-children" [ref=e26]
++    - button "Demo data Building building-children" [ref=e54]
+@@ -32 +51 @@
+-    - button "Action building-children" [ref=e27]
++    - button "Action building-children" [ref=e55]
+@@ -39 +58,4 @@
+-    - textbox "Name building-children" [ref=e32]: "Second"
++    - combobox "Choice building-children" [ref=e31]:
++      - option "Pickup" (selected)
++      - option "Delivery"
++    - textbox "Name building-children" [ref=e32]
+@@ -47 +69 @@
+-    - button "Demo data done-body" [ref=e40]
++    - button "Demo data done-body" [ref=e76]
+@@ -49 +71 @@
+-    - button "Action done-body" [ref=e41]
++    - button "Action done-body" [ref=e77]
+@@ -59 +81 @@
+-    - textbox "Name done-body" [ref=e46]: "Second"
++    - textbox "Name done-body" [ref=e46]
+@@ -66,0 +88,3 @@
++    - region "Demo datadone-body" [ref=e78]:
++      - image "Angkor, Done"
++      - text: "Why Angkor built this Research rationale for done-body"
+@@ -67 +92 @@
+-    - button "Demo data done-children" [ref=e54] [focused]
++    - button "Demo data done-children" [ref=e79]
+@@ -69 +94 @@
+-    - button "Action done-children" [ref=e55]
++    - button "Action done-children" [ref=e80]
+@@ -79 +104 @@
+-    - textbox "Name done-children" [ref=e60]: "Second"
++    - textbox "Name done-children" [ref=e60]
+
+@@ -4,2 +4,2 @@
+-  - button "Mode: controlled" [ref=e75] [focused]
+-  - button "Host select done-children" [ref=e2]
++  - button "Mode: controlled" [ref=e75]
++  - button "Host select done-children" [ref=e2] [focused]
+@@ -88,3 +88,0 @@
+-    - region "Demo datadone-body" [ref=e78]:
+-      - image "Angkor, Done"
+-      - text: "Why Angkor built this Research rationale for done-body"
+@@ -111,0 +108,3 @@
++    - region "Demo datadone-children" [ref=e81]:
++      - image "Angkor, Done"
++      - text: "Why Angkor built this Research rationale for done-children"
+
+@@ -5,2 +5,2 @@
+-  - button "Host select done-children" [ref=e2] [focused]
+-  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null,\"done-children\",null,\"done-children\",null]8"
++  - button "Host select done-children" [ref=e2]
++  - text: "[\"building-body\",null,\"building-body\",null,\"building-children\",null,\"building-children\",null,\"done-body\",null,\"done-body\",null,\"done-children\",null,\"done-children\",null,\"building-body\"]8"
+@@ -29 +29 @@
+-    - button "Demo data Building building-body" [ref=e40]
++    - button "Demo data Building building-body" [ref=e40] [focused]
+@@ -48,0 +48 @@
++    - region "Demo dataBuildingbuilding-body" [ref=e82]
+@@ -108,3 +109,0 @@
+-    - region "Demo datadone-children" [ref=e81]:
+-      - image "Angkor, Done"
+-      - text: "Why Angkor built this Research rationale for done-children"
+
+PASS controlled selection: initial value, host update, Enter callback, one note at a time
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+[ok | 53930ms]
