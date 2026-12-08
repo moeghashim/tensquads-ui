@@ -109,7 +109,7 @@
 - [Dashboard](templates/dashboard/README.md): Show store metrics, a revenue trend, work by squad and recent activity.
 - [List and detail](templates/list-detail/README.md): Filter an orders table and show the selected order. At 1024 px and above, the detail stays beside the list. At smaller widths, selecting an order opens a bottom sheet.
 - [List and table](templates/list/README.md): Show a company table with search, a status filter and an empty state.
-- [Onboarding demo](templates/onboarding/README.md): Guided onboarding flow with a tap-only interactive menu kiosk for Burgers, Café, and Cantina in English and Arabic.
+- [Onboarding demo](templates/onboarding/README.md): Tap-only interactive menu kiosk for the onboarding demo, with Burgers, Café, and Cantina in English and Arabic.
 - [Products](templates/products/README.md): Edit a product catalog in one grid with typed columns, inline editing, filters, selection actions and a squadmate-driven description column.
 - [Settings](templates/settings/README.md): Show existing workspace rules, an edit form and operating limits.
 - [Team board](templates/team-board/README.md): People and squadmates in one live thread, with presence in the header, inline `AgentRun` cards, an `@mention` composer, and a live work pane showing `RunWaterfall` jobs and run timelines.
