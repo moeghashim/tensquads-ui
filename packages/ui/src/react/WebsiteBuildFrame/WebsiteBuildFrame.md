@@ -61,6 +61,8 @@ import { Button, WebsiteBuildFrame } from "@tensquads/ui/react";
 
 ## Accessibility and RTL
 
+The frame is a group named by `labels.frameLabel`, defaulting to "Website build preview" in English and "معاينة بناء الموقع" in Arabic. A host `aria-label` or `aria-labelledby` overrides the default name.
+
 Device and site-language switches use `SegmentedControl` with localized accessible names. Each section exposes a button trigger with `aria-expanded` and `aria-controls` for its "why" note; clicking the section surface or pressing `Enter` or `Space` toggles the note, and `Escape` closes it. Clicking nested interactive elements such as links or buttons inside `children` does not toggle the note. The framed site content applies `lang` and `dir` from the active frame locale, so an Arabic site mirrors right to left inside an English page.
 
 ## OpenUI

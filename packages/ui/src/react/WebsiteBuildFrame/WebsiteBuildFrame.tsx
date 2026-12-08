@@ -242,6 +242,8 @@ export function WebsiteBuildFrame({
 
 	return (
 		<div
+			role="group"
+			aria-label={props["aria-labelledby"] ? undefined : uiLabels.frameLabel}
 			{...props}
 			onKeyDown={handleKeyDown}
 			data-slot="website-build-frame"
@@ -370,6 +372,18 @@ export function WebsiteBuildFrame({
 										data-selected={isSelected ? "true" : "false"}
 										className="ts-wbf__section"
 										onClick={(event) => handleSectionClick(section.id, event)}
+										onKeyDown={(event) => {
+											if (event.target !== event.currentTarget) return;
+											if (event.key === "Enter" || event.key === " ") {
+												event.preventDefault();
+												toggleSection(
+													section.id,
+													event.currentTarget.querySelector<HTMLButtonElement>(
+														'[data-slot="website-build-frame-section-trigger"]',
+													),
+												);
+											}
+										}}
 									>
 										<div className="ts-wbf__section-head">
 											<button

@@ -40,6 +40,34 @@ const SAMPLE_SECTIONS: WebsiteBuildSection[] = [
 ];
 
 describe("WebsiteBuildFrame", () => {
+	it("names the frame group and preserves host accessible names", () => {
+		const { rerender } = render(<WebsiteBuildFrame address="example.test" sections={[]} />);
+		expect(screen.getByRole("group", { name: "Website build preview" })).toBeInTheDocument();
+		rerender(<WebsiteBuildFrame address="example.test" sections={[]} locale="ar" />);
+		expect(screen.getByRole("group", { name: "معاينة بناء الموقع" })).toBeInTheDocument();
+		rerender(<WebsiteBuildFrame address="example.test" sections={[]} aria-label="Custom preview" />);
+		expect(screen.getByRole("group", { name: "Custom preview" })).toBeInTheDocument();
+		rerender(
+			<>
+				<h2 id="preview-title">Named site</h2>
+				<WebsiteBuildFrame address="example.test" sections={[]} aria-labelledby="preview-title" />
+			</>,
+		);
+		expect(screen.getByRole("group", { name: "Named site" })).not.toHaveAttribute("aria-label");
+	});
+
+	it.each(["Enter", " "])("toggles a section on %s without handling descendant keys twice", (key) => {
+		const { container } = render(<WebsiteBuildFrame address="example.test" sections={SAMPLE_SECTIONS} />);
+		const section = container.querySelector('[data-section-id="hero"]') as HTMLElement;
+		const trigger = within(section).getByRole("button");
+		fireEvent.keyDown(section, { key });
+		expect(trigger).toHaveAttribute("aria-expanded", "true");
+		fireEvent.keyDown(trigger, { key });
+		expect(trigger).toHaveAttribute("aria-expanded", "true");
+		fireEvent.keyDown(section, { key });
+		expect(trigger).toHaveAttribute("aria-expanded", "false");
+	});
+
 	it("renders browser chrome, address, status badge, and all three build states", () => {
 		const { container } = render(
 			<WebsiteBuildFrame address="nightgriddle.sa" status="building" sections={SAMPLE_SECTIONS} />,
