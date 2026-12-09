@@ -1,0 +1,1046 @@
+[
+  {
+    "locale": "ar",
+    "reduced": false,
+    "phase": "initial",
+    "rows": [
+      {
+        "kind": "time",
+        "expected": "٠١:٠٠",
+        "actual": "٠١:٠٠",
+        "spoken": "٠١:٠٠",
+        "reference": "٠١:٠٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "prefixed-time",
+        "expected": "٠١:٠٠دعب",
+        "actual": "٠١:٠٠دعب",
+        "spoken": "بعد ٠١:٠٠",
+        "reference": "بعد ٠١:٠٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "time-range",
+        "expected": "٠٨:٠٠–٠٦:٠٠",
+        "actual": "٠٨:٠٠–٠٦:٠٠",
+        "spoken": "٠٦:٠٠–٠٨:٠٠",
+        "reference": "٠٦:٠٠–٠٨:٠٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "number-range",
+        "expected": "٢٥٠–١٠٠",
+        "actual": "٢٥٠–١٠٠",
+        "spoken": "١٠٠–٢٥٠",
+        "reference": "١٠٠–٢٥٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "currency",
+        "expected": ".س.ر١٤٬٨٢٠٫٥٠",
+        "actual": ".س.ر١٤٬٨٢٠٫٥٠",
+        "spoken": "‏١٤٬٨٢٠٫٥٠ ر.س.‏",
+        "reference": "‏١٤٬٨٢٠٫٥٠ ر.س.‏",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "percent",
+        "expected": "٪٤٣",
+        "actual": "٪٤٣",
+        "spoken": "٤٣٪؜",
+        "reference": "٤٣٪؜",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "grouped",
+        "expected": "١٤٬٨٢٠٫٥",
+        "actual": "١٤٬٨٢٠٫٥",
+        "spoken": "١٤٬٨٢٠٫٥",
+        "reference": "١٤٬٨٢٠٫٥",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "persian",
+        "expected": "۱۴٬۸۲۰٫۵",
+        "actual": "۱۴٬۸۲۰٫۵",
+        "spoken": "۱۴٬۸۲۰٫۵",
+        "reference": "۱۴٬۸۲۰٫۵",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "reduced": false,
+    "phase": "during",
+    "rows": [
+      {
+        "kind": "time",
+        "expected": "٠٢:٣٠",
+        "actual": "٠٢:٣٠",
+        "spoken": "٠٢:٣٠",
+        "reference": "٠٢:٣٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "prefixed-time",
+        "expected": "٠٢:٣٠دعب",
+        "actual": "٠٢:٣٠دعب",
+        "spoken": "بعد ٠٢:٣٠",
+        "reference": "بعد ٠٢:٣٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "time-range",
+        "expected": "١٧:٠٠–١٤:٠٠",
+        "actual": "١٧:٠٠–١٤:٠٠",
+        "spoken": "١٤:٠٠–١٧:٠٠",
+        "reference": "١٤:٠٠–١٧:٠٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "number-range",
+        "expected": "٣٠٠–١٢٠",
+        "actual": "٣٠٠–١٢٠",
+        "spoken": "١٢٠–٣٠٠",
+        "reference": "١٢٠–٣٠٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "currency",
+        "expected": ".س.ر٢٥٬٩٤٦٫٧٥",
+        "actual": ".س.ر٢٥٬٩٤٦٫٧٥",
+        "spoken": "‏٢٥٬٩٤٦٫٧٥ ر.س.‏",
+        "reference": "‏٢٥٬٩٤٦٫٧٥ ر.س.‏",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "percent",
+        "expected": "٪٥٨",
+        "actual": "٪٥٨",
+        "spoken": "٥٨٪؜",
+        "reference": "٥٨٪؜",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "grouped",
+        "expected": "٢٥٬٩٤٦٫٧٥",
+        "actual": "٢٥٬٩٤٦٫٧٥",
+        "spoken": "٢٥٬٩٤٦٫٧٥",
+        "reference": "٢٥٬٩٤٦٫٧٥",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "persian",
+        "expected": "۲۵٬۹۴۶٫۷۵",
+        "actual": "۲۵٬۹۴۶٫۷۵",
+        "spoken": "۲۵٬۹۴۶٫۷۵",
+        "reference": "۲۵٬۹۴۶٫۷۵",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "reduced": false,
+    "phase": "settled",
+    "rows": [
+      {
+        "kind": "time",
+        "expected": "٠٢:٣٠",
+        "actual": "٠٢:٣٠",
+        "spoken": "٠٢:٣٠",
+        "reference": "٠٢:٣٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "prefixed-time",
+        "expected": "٠٢:٣٠دعب",
+        "actual": "٠٢:٣٠دعب",
+        "spoken": "بعد ٠٢:٣٠",
+        "reference": "بعد ٠٢:٣٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "time-range",
+        "expected": "١٧:٠٠–١٤:٠٠",
+        "actual": "١٧:٠٠–١٤:٠٠",
+        "spoken": "١٤:٠٠–١٧:٠٠",
+        "reference": "١٤:٠٠–١٧:٠٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "number-range",
+        "expected": "٣٠٠–١٢٠",
+        "actual": "٣٠٠–١٢٠",
+        "spoken": "١٢٠–٣٠٠",
+        "reference": "١٢٠–٣٠٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "currency",
+        "expected": ".س.ر٢٥٬٩٤٦٫٧٥",
+        "actual": ".س.ر٢٥٬٩٤٦٫٧٥",
+        "spoken": "‏٢٥٬٩٤٦٫٧٥ ر.س.‏",
+        "reference": "‏٢٥٬٩٤٦٫٧٥ ر.س.‏",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "percent",
+        "expected": "٪٥٨",
+        "actual": "٪٥٨",
+        "spoken": "٥٨٪؜",
+        "reference": "٥٨٪؜",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "grouped",
+        "expected": "٢٥٬٩٤٦٫٧٥",
+        "actual": "٢٥٬٩٤٦٫٧٥",
+        "spoken": "٢٥٬٩٤٦٫٧٥",
+        "reference": "٢٥٬٩٤٦٫٧٥",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "persian",
+        "expected": "۲۵٬۹۴۶٫۷۵",
+        "actual": "۲۵٬۹۴۶٫۷۵",
+        "spoken": "۲۵٬۹۴۶٫۷۵",
+        "reference": "۲۵٬۹۴۶٫۷۵",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "reduced": true,
+    "phase": "initial",
+    "rows": [
+      {
+        "kind": "time",
+        "expected": "٠١:٠٠",
+        "actual": "٠١:٠٠",
+        "spoken": "٠١:٠٠",
+        "reference": "٠١:٠٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "prefixed-time",
+        "expected": "٠١:٠٠دعب",
+        "actual": "٠١:٠٠دعب",
+        "spoken": "بعد ٠١:٠٠",
+        "reference": "بعد ٠١:٠٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "time-range",
+        "expected": "٠٨:٠٠–٠٦:٠٠",
+        "actual": "٠٨:٠٠–٠٦:٠٠",
+        "spoken": "٠٦:٠٠–٠٨:٠٠",
+        "reference": "٠٦:٠٠–٠٨:٠٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "number-range",
+        "expected": "٢٥٠–١٠٠",
+        "actual": "٢٥٠–١٠٠",
+        "spoken": "١٠٠–٢٥٠",
+        "reference": "١٠٠–٢٥٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "currency",
+        "expected": ".س.ر١٤٬٨٢٠٫٥٠",
+        "actual": ".س.ر١٤٬٨٢٠٫٥٠",
+        "spoken": "‏١٤٬٨٢٠٫٥٠ ر.س.‏",
+        "reference": "‏١٤٬٨٢٠٫٥٠ ر.س.‏",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "percent",
+        "expected": "٪٤٣",
+        "actual": "٪٤٣",
+        "spoken": "٤٣٪؜",
+        "reference": "٤٣٪؜",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "grouped",
+        "expected": "١٤٬٨٢٠٫٥",
+        "actual": "١٤٬٨٢٠٫٥",
+        "spoken": "١٤٬٨٢٠٫٥",
+        "reference": "١٤٬٨٢٠٫٥",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "persian",
+        "expected": "۱۴٬۸۲۰٫۵",
+        "actual": "۱۴٬۸۲۰٫۵",
+        "spoken": "۱۴٬۸۲۰٫۵",
+        "reference": "۱۴٬۸۲۰٫۵",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "reduced": true,
+    "phase": "during",
+    "rows": [
+      {
+        "kind": "time",
+        "expected": "٠٢:٣٠",
+        "actual": "٠٢:٣٠",
+        "spoken": "٠٢:٣٠",
+        "reference": "٠٢:٣٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "prefixed-time",
+        "expected": "٠٢:٣٠دعب",
+        "actual": "٠٢:٣٠دعب",
+        "spoken": "بعد ٠٢:٣٠",
+        "reference": "بعد ٠٢:٣٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "time-range",
+        "expected": "١٧:٠٠–١٤:٠٠",
+        "actual": "١٧:٠٠–١٤:٠٠",
+        "spoken": "١٤:٠٠–١٧:٠٠",
+        "reference": "١٤:٠٠–١٧:٠٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "number-range",
+        "expected": "٣٠٠–١٢٠",
+        "actual": "٣٠٠–١٢٠",
+        "spoken": "١٢٠–٣٠٠",
+        "reference": "١٢٠–٣٠٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "currency",
+        "expected": ".س.ر٢٥٬٩٤٦٫٧٥",
+        "actual": ".س.ر٢٥٬٩٤٦٫٧٥",
+        "spoken": "‏٢٥٬٩٤٦٫٧٥ ر.س.‏",
+        "reference": "‏٢٥٬٩٤٦٫٧٥ ر.س.‏",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "percent",
+        "expected": "٪٥٨",
+        "actual": "٪٥٨",
+        "spoken": "٥٨٪؜",
+        "reference": "٥٨٪؜",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "grouped",
+        "expected": "٢٥٬٩٤٦٫٧٥",
+        "actual": "٢٥٬٩٤٦٫٧٥",
+        "spoken": "٢٥٬٩٤٦٫٧٥",
+        "reference": "٢٥٬٩٤٦٫٧٥",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "persian",
+        "expected": "۲۵٬۹۴۶٫۷۵",
+        "actual": "۲۵٬۹۴۶٫۷۵",
+        "spoken": "۲۵٬۹۴۶٫۷۵",
+        "reference": "۲۵٬۹۴۶٫۷۵",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "reduced": true,
+    "phase": "settled",
+    "rows": [
+      {
+        "kind": "time",
+        "expected": "٠٢:٣٠",
+        "actual": "٠٢:٣٠",
+        "spoken": "٠٢:٣٠",
+        "reference": "٠٢:٣٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "prefixed-time",
+        "expected": "٠٢:٣٠دعب",
+        "actual": "٠٢:٣٠دعب",
+        "spoken": "بعد ٠٢:٣٠",
+        "reference": "بعد ٠٢:٣٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "time-range",
+        "expected": "١٧:٠٠–١٤:٠٠",
+        "actual": "١٧:٠٠–١٤:٠٠",
+        "spoken": "١٤:٠٠–١٧:٠٠",
+        "reference": "١٤:٠٠–١٧:٠٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "number-range",
+        "expected": "٣٠٠–١٢٠",
+        "actual": "٣٠٠–١٢٠",
+        "spoken": "١٢٠–٣٠٠",
+        "reference": "١٢٠–٣٠٠",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "currency",
+        "expected": ".س.ر٢٥٬٩٤٦٫٧٥",
+        "actual": ".س.ر٢٥٬٩٤٦٫٧٥",
+        "spoken": "‏٢٥٬٩٤٦٫٧٥ ر.س.‏",
+        "reference": "‏٢٥٬٩٤٦٫٧٥ ر.س.‏",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "percent",
+        "expected": "٪٥٨",
+        "actual": "٪٥٨",
+        "spoken": "٥٨٪؜",
+        "reference": "٥٨٪؜",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "grouped",
+        "expected": "٢٥٬٩٤٦٫٧٥",
+        "actual": "٢٥٬٩٤٦٫٧٥",
+        "spoken": "٢٥٬٩٤٦٫٧٥",
+        "reference": "٢٥٬٩٤٦٫٧٥",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "persian",
+        "expected": "۲۵٬۹۴۶٫۷۵",
+        "actual": "۲۵٬۹۴۶٫۷۵",
+        "spoken": "۲۵٬۹۴۶٫۷۵",
+        "reference": "۲۵٬۹۴۶٫۷۵",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "reduced": false,
+    "phase": "initial",
+    "rows": [
+      {
+        "kind": "time",
+        "expected": "01:00",
+        "actual": "01:00",
+        "spoken": "01:00",
+        "reference": "01:00",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "prefixed-time",
+        "expected": "After01:00",
+        "actual": "After01:00",
+        "spoken": "After 01:00",
+        "reference": "After 01:00",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "time-range",
+        "expected": "06:00–08:00",
+        "actual": "06:00–08:00",
+        "spoken": "06:00 – 08:00",
+        "reference": "06:00 – 08:00",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "number-range",
+        "expected": "100–250",
+        "actual": "100–250",
+        "spoken": "100–250",
+        "reference": "100–250",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "currency",
+        "expected": "SAR14,820.50",
+        "actual": "SAR14,820.50",
+        "spoken": "SAR 14,820.50",
+        "reference": "SAR 14,820.50",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "percent",
+        "expected": "43%",
+        "actual": "43%",
+        "spoken": "43%",
+        "reference": "43%",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "grouped",
+        "expected": "14,820.5",
+        "actual": "14,820.5",
+        "spoken": "14,820.5",
+        "reference": "14,820.5",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "persian",
+        "expected": "۱۴٬۸۲۰٫۵",
+        "actual": "۱۴٬۸۲۰٫۵",
+        "spoken": "۱۴٬۸۲۰٫۵",
+        "reference": "۱۴٬۸۲۰٫۵",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "reduced": false,
+    "phase": "during",
+    "rows": [
+      {
+        "kind": "time",
+        "expected": "02:30",
+        "actual": "02:30",
+        "spoken": "02:30",
+        "reference": "02:30",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "prefixed-time",
+        "expected": "After02:30",
+        "actual": "After02:30",
+        "spoken": "After 02:30",
+        "reference": "After 02:30",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "time-range",
+        "expected": "14:00–17:00",
+        "actual": "14:00–17:00",
+        "spoken": "14:00 – 17:00",
+        "reference": "14:00 – 17:00",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "number-range",
+        "expected": "120–300",
+        "actual": "120–300",
+        "spoken": "120–300",
+        "reference": "120–300",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "currency",
+        "expected": "SAR25,946.75",
+        "actual": "SAR25,946.75",
+        "spoken": "SAR 25,946.75",
+        "reference": "SAR 25,946.75",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "percent",
+        "expected": "58%",
+        "actual": "58%",
+        "spoken": "58%",
+        "reference": "58%",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "grouped",
+        "expected": "25,946.75",
+        "actual": "25,946.75",
+        "spoken": "25,946.75",
+        "reference": "25,946.75",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "persian",
+        "expected": "۲۵٬۹۴۶٫۷۵",
+        "actual": "۲۵٬۹۴۶٫۷۵",
+        "spoken": "۲۵٬۹۴۶٫۷۵",
+        "reference": "۲۵٬۹۴۶٫۷۵",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "reduced": false,
+    "phase": "settled",
+    "rows": [
+      {
+        "kind": "time",
+        "expected": "02:30",
+        "actual": "02:30",
+        "spoken": "02:30",
+        "reference": "02:30",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "prefixed-time",
+        "expected": "After02:30",
+        "actual": "After02:30",
+        "spoken": "After 02:30",
+        "reference": "After 02:30",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "time-range",
+        "expected": "14:00–17:00",
+        "actual": "14:00–17:00",
+        "spoken": "14:00 – 17:00",
+        "reference": "14:00 – 17:00",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "number-range",
+        "expected": "120–300",
+        "actual": "120–300",
+        "spoken": "120–300",
+        "reference": "120–300",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "currency",
+        "expected": "SAR25,946.75",
+        "actual": "SAR25,946.75",
+        "spoken": "SAR 25,946.75",
+        "reference": "SAR 25,946.75",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "percent",
+        "expected": "58%",
+        "actual": "58%",
+        "spoken": "58%",
+        "reference": "58%",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "grouped",
+        "expected": "25,946.75",
+        "actual": "25,946.75",
+        "spoken": "25,946.75",
+        "reference": "25,946.75",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      },
+      {
+        "kind": "persian",
+        "expected": "۲۵٬۹۴۶٫۷۵",
+        "actual": "۲۵٬۹۴۶٫۷۵",
+        "spoken": "۲۵٬۹۴۶٫۷۵",
+        "reference": "۲۵٬۹۴۶٫۷۵",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": true
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "reduced": true,
+    "phase": "initial",
+    "rows": [
+      {
+        "kind": "time",
+        "expected": "01:00",
+        "actual": "01:00",
+        "spoken": "01:00",
+        "reference": "01:00",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "prefixed-time",
+        "expected": "After01:00",
+        "actual": "After01:00",
+        "spoken": "After 01:00",
+        "reference": "After 01:00",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "time-range",
+        "expected": "06:00–08:00",
+        "actual": "06:00–08:00",
+        "spoken": "06:00 – 08:00",
+        "reference": "06:00 – 08:00",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "number-range",
+        "expected": "100–250",
+        "actual": "100–250",
+        "spoken": "100–250",
+        "reference": "100–250",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "currency",
+        "expected": "SAR14,820.50",
+        "actual": "SAR14,820.50",
+        "spoken": "SAR 14,820.50",
+        "reference": "SAR 14,820.50",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "percent",
+        "expected": "43%",
+        "actual": "43%",
+        "spoken": "43%",
+        "reference": "43%",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "grouped",
+        "expected": "14,820.5",
+        "actual": "14,820.5",
+        "spoken": "14,820.5",
+        "reference": "14,820.5",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "persian",
+        "expected": "۱۴٬۸۲۰٫۵",
+        "actual": "۱۴٬۸۲۰٫۵",
+        "spoken": "۱۴٬۸۲۰٫۵",
+        "reference": "۱۴٬۸۲۰٫۵",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "reduced": true,
+    "phase": "during",
+    "rows": [
+      {
+        "kind": "time",
+        "expected": "02:30",
+        "actual": "02:30",
+        "spoken": "02:30",
+        "reference": "02:30",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "prefixed-time",
+        "expected": "After02:30",
+        "actual": "After02:30",
+        "spoken": "After 02:30",
+        "reference": "After 02:30",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "time-range",
+        "expected": "14:00–17:00",
+        "actual": "14:00–17:00",
+        "spoken": "14:00 – 17:00",
+        "reference": "14:00 – 17:00",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "number-range",
+        "expected": "120–300",
+        "actual": "120–300",
+        "spoken": "120–300",
+        "reference": "120–300",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "currency",
+        "expected": "SAR25,946.75",
+        "actual": "SAR25,946.75",
+        "spoken": "SAR 25,946.75",
+        "reference": "SAR 25,946.75",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "percent",
+        "expected": "58%",
+        "actual": "58%",
+        "spoken": "58%",
+        "reference": "58%",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "grouped",
+        "expected": "25,946.75",
+        "actual": "25,946.75",
+        "spoken": "25,946.75",
+        "reference": "25,946.75",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "persian",
+        "expected": "۲۵٬۹۴۶٫۷۵",
+        "actual": "۲۵٬۹۴۶٫۷۵",
+        "spoken": "۲۵٬۹۴۶٫۷۵",
+        "reference": "۲۵٬۹۴۶٫۷۵",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "reduced": true,
+    "phase": "settled",
+    "rows": [
+      {
+        "kind": "time",
+        "expected": "02:30",
+        "actual": "02:30",
+        "spoken": "02:30",
+        "reference": "02:30",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "prefixed-time",
+        "expected": "After02:30",
+        "actual": "After02:30",
+        "spoken": "After 02:30",
+        "reference": "After 02:30",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "time-range",
+        "expected": "14:00–17:00",
+        "actual": "14:00–17:00",
+        "spoken": "14:00 – 17:00",
+        "reference": "14:00 – 17:00",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "number-range",
+        "expected": "120–300",
+        "actual": "120–300",
+        "spoken": "120–300",
+        "reference": "120–300",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "currency",
+        "expected": "SAR25,946.75",
+        "actual": "SAR25,946.75",
+        "spoken": "SAR 25,946.75",
+        "reference": "SAR 25,946.75",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "percent",
+        "expected": "58%",
+        "actual": "58%",
+        "spoken": "58%",
+        "reference": "58%",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "grouped",
+        "expected": "25,946.75",
+        "actual": "25,946.75",
+        "spoken": "25,946.75",
+        "reference": "25,946.75",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      },
+      {
+        "kind": "persian",
+        "expected": "۲۵٬۹۴۶٫۷۵",
+        "actual": "۲۵٬۹۴۶٫۷۵",
+        "spoken": "۲۵٬۹۴۶٫۷۵",
+        "reference": "۲۵٬۹۴۶٫۷۵",
+        "regions": 1,
+        "hidden": "true",
+        "wheelsVisible": false
+      }
+    ]
+  }
+]
