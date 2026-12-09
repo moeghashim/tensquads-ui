@@ -46,6 +46,23 @@ async function assertNoPreviewPackages(fixtureDir, label) {
 	}
 }
 
+async function verifyCopyPortraitsBin(fixtureDir, label) {
+	const binPath = join(fixtureDir, "node_modules/.bin/tensquads-ui");
+	const shippedDir = join(fixtureDir, "node_modules/@tensquads/ui/packages/ui/dist/squadmates/portraits");
+	const shipped = (await readdir(shippedDir)).filter((name) => name.endsWith(".webp")).sort();
+	if (shipped.length === 0) {
+		throw new Error(`${label} shipped no portrait .webp files in ${shippedDir}.`);
+	}
+	const targetDir = join(fixtureDir, "public/squadmates/portraits");
+	runIn(fixtureDir, binPath, ["copy-portraits", targetDir]);
+	const copied = (await readdir(targetDir)).filter((name) => name.endsWith(".webp")).sort();
+	if (copied.length !== shipped.length || copied.some((name, index) => name !== shipped[index])) {
+		throw new Error(
+			`${label} tensquads-ui copy-portraits copied ${copied.length} files, expected ${shipped.length}.`,
+		);
+	}
+}
+
 const fixture = await mkdtemp(join(tmpdir(), "tensquads-ui-git-install-"));
 const run = (command, args) => runIn(fixture, command, args);
 
@@ -92,6 +109,7 @@ try {
 	}
 	run("npm", ["install", "@anthropic-ai/sdk@1.10.0"]);
 	run(process.execPath, ["--input-type=module", "-e", 'await import("@tensquads/ui/openui/server/anthropic");']);
+	await verifyCopyPortraitsBin(fixture, "npm");
 	console.log("Git dependency install built dist, omitted preview-only packages, and resolved every public subpath.");
 } finally {
 	await rm(fixture, { recursive: true, force: true });
@@ -125,6 +143,7 @@ try {
 	runIn(pnpmFixture, "npx", ["--yes", "pnpm@10.34.9", "add", gitDependency, "--store-dir", storeDir]);
 	await stat(join(pnpmFixture, "node_modules/@tensquads/ui/packages/ui/dist"));
 	await assertNoPreviewPackages(pnpmFixture, "pnpm");
+	await verifyCopyPortraitsBin(pnpmFixture, "pnpm");
 	console.log(
 		"pnpm 10.34.9 git dependency install built dist under a node_modules store path with no preview packages.",
 	);

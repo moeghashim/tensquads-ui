@@ -4,8 +4,41 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const componentsRoot = join(root, "packages/ui/src/react");
+const iconSourcePath = join(root, "packages/ui/src/icons/icons.ts");
+const iconDocPath = join(root, "packages/ui/src/icons/Icon.md");
 const outputPath = join(root, "llms.txt");
 const checkOnly = process.argv.includes("--check");
+
+const iconSource = await readFile(iconSourcePath, "utf8");
+const iconBlock = iconSource.match(/export const ICON_PATHS = \{([\s\S]*?)\} as const;/);
+if (!iconBlock) throw new Error("packages/ui/src/icons/icons.ts has no ICON_PATHS block.");
+const iconNames = Array.from(
+	iconBlock[1].matchAll(/^\s*(?:"([^"]+)"|'([^']+)'|([A-Za-z_$][\w$]*))\s*:/gm),
+	(match) => match[1] ?? match[2] ?? match[3],
+).sort((left, right) => left.localeCompare(right));
+if (iconNames.length === 0) throw new Error("packages/ui/src/icons/icons.ts has no icon names.");
+
+const iconDoc = await readFile(iconDocPath, "utf8");
+const iconsStartMarker = "<!-- icons:start -->";
+const iconsEndMarker = "<!-- icons:end -->";
+const iconsStart = iconDoc.indexOf(iconsStartMarker);
+const iconsEnd = iconDoc.indexOf(iconsEndMarker);
+if (iconsStart < 0 || iconsEnd < iconsStart) {
+	throw new Error("packages/ui/src/icons/Icon.md has no icons markers.");
+}
+const iconListSection = [
+	iconsStartMarker,
+	"",
+	iconNames.map((name) => `\`${name}\``).join(", "),
+	"",
+	iconsEndMarker,
+].join("\n");
+const nextIconDoc = iconDoc.slice(0, iconsStart) + iconListSection + iconDoc.slice(iconsEnd + iconsEndMarker.length);
+const iconSummary =
+	nextIconDoc
+		.split(/\r?\n/)
+		.find((line) => line.trim() && !line.startsWith("#"))
+		?.trim() || "Icon reference.";
 
 const guide = await readFile(join(root, "DESIGN.md"), "utf8");
 const css = await readFile(join(root, "packages/ui/src/tokens/tokens.css"), "utf8");
@@ -69,6 +102,10 @@ const generated = [
 	"",
 	...entries.map(({ name, summary, path }) => `- [${name}](${path}): ${summary}`),
 	"",
+	"## Icons",
+	"",
+	`- [Icon](packages/ui/src/icons/Icon.md): ${iconSummary}`,
+	"",
 	"## Templates",
 	"",
 	...templateEntries,
@@ -114,9 +151,13 @@ if (checkOnly) {
 	}
 	if (current !== generated) throw new Error("llms.txt is stale. Run pnpm run docs.");
 	if (readme !== nextReadme) throw new Error("README.md component table is stale. Run pnpm run docs.");
-	console.log(`llms.txt and README.md are current (${entries.length} component docs).`);
+	if (iconDoc !== nextIconDoc) throw new Error("packages/ui/src/icons/Icon.md is stale. Run pnpm run docs.");
+	console.log(
+		`llms.txt, README.md, and Icon.md are current (${entries.length} component docs, ${iconNames.length} icons).`,
+	);
 } else {
 	await writeFile(outputPath, generated);
 	await writeFile(readmePath, nextReadme);
-	console.log(`Wrote llms.txt and the README.md component table (${entries.length} component docs).`);
+	await writeFile(iconDocPath, nextIconDoc);
+	console.log(`Wrote llms.txt, README.md, and Icon.md (${entries.length} component docs, ${iconNames.length} icons).`);
 }

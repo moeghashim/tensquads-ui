@@ -17,6 +17,7 @@
 			"@tensquads/ui/fonts.css": ["../../packages/ui/src/fonts.css"],
 			"@tensquads/ui/tokens.css": ["../../packages/ui/src/tokens/tokens.css"],
 			"@tensquads/ui/styles.css": ["../../packages/ui/src/styles/styles.css"],
+			"@tensquads/ui/base.css": ["../../packages/ui/src/styles/base.css"],
 			"@tensquads/ui/*": ["../../packages/ui/src/*"]
 		}
 	},

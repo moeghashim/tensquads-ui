@@ -13,6 +13,9 @@
 		"pnpm": "10.x"
 	},
 	"packageManager": "pnpm@10.34.9",
+	"bin": {
+		"tensquads-ui": "./packages/ui/dist/cli/tensquads-ui.mjs"
+	},
 	"exports": {
 		"./tokens": {
 			"types": "./packages/ui/dist/tokens/index.d.ts",
@@ -20,7 +23,12 @@
 		},
 		"./tokens.css": "./packages/ui/dist/tokens/tokens.css",
 		"./styles.css": "./packages/ui/dist/styles/styles.css",
+		"./base.css": "./packages/ui/dist/styles/base.css",
 		"./fonts.css": "./packages/ui/dist/fonts.css",
+		"./icons": {
+			"types": "./packages/ui/dist/icons/index.d.ts",
+			"import": "./packages/ui/dist/icons/index.js"
+		},
 		"./react": {
 			"types": "./packages/ui/dist/react/index.d.ts",
 			"import": "./packages/ui/dist/react/index.js"

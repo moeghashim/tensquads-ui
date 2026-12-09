@@ -13,9 +13,10 @@ export const NODE_METRICS = {
 } as const;
 
 export type NodeSize = { width: number; height: number };
+export type GraphBounds = { x: number; y: number; width: number; height: number };
 export const DEFAULT_NODE_WIDTH = 180;
 
-export function nodeHeight(node: WorkflowNode) {
+export function nodeHeight(node: WorkflowNode): number {
 	const { headRowHeight, headBranchGap, branchRowHeight, branchGap, cardBlockPadding } = NODE_METRICS;
 	const branches = node.branches?.length ?? 0;
 	return (
@@ -25,7 +26,7 @@ export function nodeHeight(node: WorkflowNode) {
 	);
 }
 
-export function graphBounds(nodes: { x: number; y: number; width: number; height: number }[]) {
+export function graphBounds(nodes: readonly GraphBounds[]): GraphBounds | null {
 	if (!nodes.length) return null;
 	let x = Infinity;
 	let y = Infinity;

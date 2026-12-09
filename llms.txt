@@ -103,6 +103,10 @@
 - [WebsiteBuildFrame](packages/ui/src/react/WebsiteBuildFrame/WebsiteBuildFrame.md): `WebsiteBuildFrame` renders a browser frame that assembles a generated site section by section, with research-finding tags, expandable "why" notes attributed to the builder squadmate, controlled or uncontrolled device and frame-locale switches, and an optional side list of build steps.
 - [WorkflowCard](packages/ui/src/react/WorkflowCard/WorkflowCard.md): `WorkflowCard` summarizes a workflow with a fitted graph thumbnail, status, and three stats. The thumbnail mirrors in RTL and is hidden from assistive technology.
 
+## Icons
+
+- [Icon](packages/ui/src/icons/Icon.md): Import `Icon`, `ICON_NAMES`, and the `IconProps`, `IconSize`, and `IconName` types from `@tensquads/ui/icons`. `Icon` renders a 16×16 stroke SVG glyph from the synced Agent-UI icon set in the current text colour.
+
 ## Templates
 
 - [App shell](templates/app-shell/README.md): Lay out a signed-in workspace with side navigation, a page heading and a content area on the `--ts-canvas` ground.

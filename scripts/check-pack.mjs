@@ -211,7 +211,20 @@ try {
 	const imports = [];
 	for (const [path, target] of Object.entries(packageJson.exports)) {
 		if (path.endsWith(".css")) {
+			const specifier = `@tensquads/ui${path.slice(1)}`;
+			const resolved = execFileSync(
+				"node",
+				[
+					"--input-type=module",
+					"-e",
+					`import { fileURLToPath } from "node:url"; console.log(fileURLToPath(import.meta.resolve(${JSON.stringify(specifier)})));`,
+				],
+				{ cwd: fixture, encoding: "utf8" },
+			).trim();
 			const cssPath = join(installedPackage, target);
+			if ((await realpath(resolved)) !== (await realpath(cssPath))) {
+				throw new Error(`CSS export ${specifier} resolved to unexpected path: ${resolved}`);
+			}
 			const css = await readFile(cssPath, "utf8");
 			for (const [, url] of css.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
 				const fontPath = resolve(cssPath, "..", url);
@@ -252,6 +265,18 @@ try {
 		cwd: fixture,
 		stdio: "inherit",
 	});
+	execFileSync(
+		"node",
+		[
+			"--input-type=module",
+			"-e",
+			'const icons = await import("@tensquads/ui/icons"); if (typeof icons.Icon !== "function" || !Array.isArray(icons.ICON_NAMES) || icons.ICON_NAMES.length === 0) throw new Error("Missing @tensquads/ui/icons exports.");',
+		],
+		{
+			cwd: fixture,
+			stdio: "inherit",
+		},
+	);
 	execFileSync("npm", ["install", "--ignore-scripts", "@anthropic-ai/sdk@1.10.0"], {
 		cwd: fixture,
 		stdio: "inherit",

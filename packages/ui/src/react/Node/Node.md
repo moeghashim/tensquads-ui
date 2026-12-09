@@ -41,4 +41,12 @@ function arrange(graph: WorkflowGraph): WorkflowGraph {
 
 The layout orders columns by predecessors, ignores loop-closing edges for column assignment, and orders each column by its parents and branch ports. It centres columns on a shared horizontal axis, snaps positions to the grid, and puts unconnected nodes in a row below the flow. Missing sizes use estimates; pass measured widths and heights for content-sized cards. See the [layout implementation](../workflow/tidy.ts) for spacing and fallback dimensions.
 
-Coordinates are logical: `x` increases toward inline end. The host mirrors placement and connectors in RTL; `tidyLayout` takes no direction argument. `portPosition(node, "in", measuredWidth)` and `portPosition(node, { out: branchIndex }, measuredWidth)` return port centres in these graph coordinates. Request only ports the node renders. `edgePath(x1, y1, x2, y2)` returns an SVG cubic path between endpoints with horizontal tangents. These helpers and the token-derived `NODE_METRICS` are exported from `@tensquads/ui/react`; see [geometry](../workflow/geometry.ts) for their definitions.
+Coordinates are logical: `x` increases toward inline end. The host mirrors placement and connectors in RTL; `tidyLayout` takes no direction argument. `portPosition(node, "in", measuredWidth)` and `portPosition(node, { out: branchIndex }, measuredWidth)` return port centres in these graph coordinates. Request only ports the node renders. `edgePath(x1, y1, x2, y2)` returns an SVG cubic path between endpoints with horizontal tangents.
+
+`@tensquads/ui/react` also exports these workflow helpers, the `GraphBounds` and `FlowPath` types, and the `NODE_METRICS` constants:
+
+- `kindLabel(kind: WorkflowNodeKind, locale: "en" | "ar"): string` — returns the localized label for a workflow node kind.
+- `DEFAULT_NODE_WIDTH: number` (`180`) — default node width estimate in graph units before a node is measured.
+- `nodeHeight(node: WorkflowNode): number` — returns the estimated node height in graph units from its branches and `NODE_METRICS`.
+- `graphBounds(nodes: readonly GraphBounds[]): GraphBounds | null` — returns the bounding box `{ x, y, width, height }` covering all node rectangles, or `null` when `nodes` is empty.
+- `resolveFlowPath(graph: WorkflowGraph, highlightPath: boolean | undefined, selectedNodeIds: readonly string[]): FlowPath | null` — returns `{ nodes: Set<string>, edges: Set<string> }` containing the selected node IDs and their upstream and downstream node and edge IDs. Returns `null` when highlighting is disabled or no selected ID exists in the graph.
