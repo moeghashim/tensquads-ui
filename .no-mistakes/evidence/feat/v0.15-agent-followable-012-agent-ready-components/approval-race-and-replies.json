@@ -1,0 +1,425 @@
+[
+  {
+    "scenario": "pending approval en",
+    "approvedSentence": "Delete Start from Support flow",
+    "result": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c33",
+          "changes": [
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "selected",
+              "value": []
+            },
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "positions",
+              "value": {
+                "n2": {
+                  "x": 290,
+                  "y": 40
+                },
+                "n3": {
+                  "x": 290,
+                  "y": 210
+                },
+                "n4": {
+                  "x": 560,
+                  "y": 40
+                }
+              }
+            },
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "nodes",
+              "value": [
+                {
+                  "id": "n2",
+                  "title": "Réview order",
+                  "kind": "agent",
+                  "x": 290,
+                  "y": 40
+                },
+                {
+                  "id": "n3",
+                  "title": "Order review",
+                  "kind": "agent",
+                  "x": 290,
+                  "y": 210
+                },
+                {
+                  "id": "n4",
+                  "title": "Finish",
+                  "kind": "end",
+                  "x": 560,
+                  "y": 40
+                }
+              ]
+            },
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "connections",
+              "value": []
+            }
+          ]
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "events": [
+      {
+        "type": "delete",
+        "args": [
+          {
+            "nodes": [
+              "n1"
+            ],
+            "edges": []
+          },
+          {
+            "source": "agent"
+          }
+        ]
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "n2",
+          "kind": "agent",
+          "title": "Réview order",
+          "position": {
+            "x": 290,
+            "y": 40
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "agent",
+          "title": "Order review",
+          "position": {
+            "x": 290,
+            "y": 210
+          }
+        },
+        {
+          "id": "n4",
+          "kind": "end",
+          "title": "Finish",
+          "position": {
+            "x": 560,
+            "y": 40
+          }
+        }
+      ],
+      "edges": []
+    }
+  },
+  {
+    "scenario": "edge-only en",
+    "result": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c33",
+          "changes": [
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "selected",
+              "value": []
+            },
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "connections",
+              "value": []
+            }
+          ]
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "sentence": "Delete 1 connection from Support flow",
+    "events": [
+      {
+        "type": "delete",
+        "args": [
+          {
+            "nodes": [],
+            "edges": [
+              "e1"
+            ]
+          },
+          {
+            "source": "agent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "pending approval ar",
+    "approvedSentence": "حذف Start من Support flow",
+    "result": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c54",
+          "changes": [
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "selected",
+              "value": []
+            },
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "positions",
+              "value": {
+                "n2": {
+                  "x": 290,
+                  "y": 40
+                },
+                "n3": {
+                  "x": 290,
+                  "y": 210
+                },
+                "n4": {
+                  "x": 560,
+                  "y": 40
+                }
+              }
+            },
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "nodes",
+              "value": [
+                {
+                  "id": "n2",
+                  "title": "Réview order",
+                  "kind": "agent",
+                  "x": 290,
+                  "y": 40
+                },
+                {
+                  "id": "n3",
+                  "title": "Order review",
+                  "kind": "agent",
+                  "x": 290,
+                  "y": 210
+                },
+                {
+                  "id": "n4",
+                  "title": "Finish",
+                  "kind": "end",
+                  "x": 560,
+                  "y": 40
+                }
+              ]
+            },
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "connections",
+              "value": []
+            }
+          ]
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "events": [
+      {
+        "type": "delete",
+        "args": [
+          {
+            "nodes": [
+              "n1"
+            ],
+            "edges": []
+          },
+          {
+            "source": "agent"
+          }
+        ]
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "n2",
+          "kind": "agent",
+          "title": "Réview order",
+          "position": {
+            "x": 290,
+            "y": 40
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "agent",
+          "title": "Order review",
+          "position": {
+            "x": 290,
+            "y": 210
+          }
+        },
+        {
+          "id": "n4",
+          "kind": "end",
+          "title": "Finish",
+          "position": {
+            "x": 560,
+            "y": 40
+          }
+        }
+      ],
+      "edges": []
+    }
+  },
+  {
+    "scenario": "edge-only ar",
+    "result": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c54",
+          "changes": [
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "selected",
+              "value": []
+            },
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "connections",
+              "value": []
+            }
+          ]
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "sentence": "حذف اتصال واحد من Support flow",
+    "events": [
+      {
+        "type": "delete",
+        "args": [
+          {
+            "nodes": [],
+            "edges": [
+              "e1"
+            ]
+          },
+          {
+            "source": "agent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "ordinary reply",
+    "chat": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c91",
+          "result": "Pressed \"Aramex\"."
+        },
+        {
+          "step": 1,
+          "ref": "c93",
+          "changes": [
+            {
+              "component": "textarea",
+              "label": "Message",
+              "key": "value",
+              "value": "Ship express orders first"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "ref": "c94",
+          "result": "Pressed \"Send\".",
+          "changes": [
+            {
+              "component": "textarea",
+              "label": "Message",
+              "key": "value",
+              "value": ""
+            }
+          ]
+        }
+      ],
+      "appeared": [],
+      "values": {
+        "c93 Message": ""
+      }
+    },
+    "seen": [
+      {
+        "ref": "c91",
+        "component": "button",
+        "label": "Aramex",
+        "action": "press",
+        "args": []
+      },
+      {
+        "ref": "c93",
+        "component": "textarea",
+        "label": "Message",
+        "action": "setValue",
+        "args": [
+          "Ship express orders first"
+        ]
+      },
+      {
+        "ref": "c94",
+        "component": "button",
+        "label": "Send",
+        "action": "press",
+        "args": []
+      }
+    ],
+    "events": [
+      {
+        "type": "answer",
+        "args": [
+          {
+            "type": "OwnerAnswer",
+            "questionId": "q-9",
+            "text": "Aramex"
+          }
+        ]
+      },
+      {
+        "type": "send",
+        "args": [
+          "Ship express orders first"
+        ]
+      }
+    ]
+  }
+]

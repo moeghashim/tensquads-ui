@@ -1,0 +1,149 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → Agent contract validation (http://127.0.0.1:5188/)
+- title: "Agent contract validation" [url=http://127.0.0.1:5188/]
+- main:
+  - heading "Agent contract: ready (en)" [level=1]
+  - text: "Ready"
+  - heading "Host events" [level=2]
+  - text: "[]"
+- button "Open OpenUI Inspect" [ref=e1]
+No changes detected
+
+RESULT|{"group":"money","result":"pass","evidence":[{"name":"en approve","refused":{"ok":false,"error":{"step":0,"message":"Needs a person: \"Approve Issue refund ($42.00), Task T-1042\". Ask them to press \"Approve\" themselves."},"steps":[],"appeared":[],"values":{}},"allowed":{"ok":true,"steps":[{"step":0,"ref":"c1","result":"Pressed \"Approve\"."}],"appeared":[],"values":{}},"sentence":"Approve Issue refund ($42.00), Task T-1042","events":[{"name":"decision","args":[{"type":"ApprovalDecision","approvalId":"ap-1","decision":"approve","contentHash":"hash-1"}]}]},{"name":"en reject","refused":{"ok":false,"error":{"step":0,"message":"Needs a person: \"Decline Issue refund ($42.00), Task T-1042\". Ask them to press \"Decline\" themselves."},"steps":[],"appeared":[],"values":{}},"allowed":{"ok":true,"steps":[{"step":0,"ref":"c2","result":"Pressed \"Decline\"."}],"appeared":[],"values":{}},"sentence":"Decline Issue refund ($42.00), Task T-1042","events":[{"name":"decision","args":[{"type":"ApprovalDecision","approvalId":"ap-1","decision":"reject","contentHash":"hash-1"}]}]},{"name":"ar approve","refused":{"ok":false,"error":{"step":0,"message":"Needs a person: \"الموافقة على إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042\". Ask them to press \"موافقة\" themselves."},"steps":[],"appeared":[],"values":{}},"allowed":{"ok":true,"steps":[{"step":0,"ref":"c5","result":"Pressed \"موافقة\"."}],"appeared":[],"values":{}},"sentence":"الموافقة على إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042","events":[{"name":"decision","args":[{"type":"ApprovalDecision","approvalId":"ap-1","decision":"approve","contentHash":"hash-1"}]}]},{"name":"ar reject","refused":{"ok":false,"error":{"step":0,"message":"Needs a person: \"رفض إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042\". Ask them to press \"رفض\" themselves."},"steps":[],"appeared":[],"values":{}},"allowed":{"ok":true,"steps":[{"step":0,"ref":"c6","result":"Pressed \"رفض\"."}],"appeared":[],"values":{}},"sentence":"رفض إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042","events":[{"name":"decision","args":[{"type":"ApprovalDecision","approvalId":"ap-1","decision":"reject","contentHash":"hash-1"}]}]},{"name":"currency edit","refused":{"ok":false,"error":{"step":0,"message":"Needs a person: \"Edit Price for Leather Jacket\". Ask them to make this change themselves."},"steps":[],"appeared":[],"values":{"c11 Select all rows":true,"c14 Select Leather Jacket":true,"c18 Price for Leather Jacket":"420"}},"allowed":{"ok":true,"steps":[{"step":0,"ref":"c18","changes":[{"component":"input","label":"Price for Leather Jacket","key":"value","value":"199"}]}],"appeared":[],"values":{"c11 Select all rows":true,"c14 Select Leather Jacket":true,"c18 Price for Leather Jacket":"199"}},"steps":[{"ref":"c18","component":"input","label":"Price for Leather Jacket","action":"setValue","args":["199"],"confirm":"Edit Price for Leather Jacket"}],"events":[{"name":"commit","args":["p1","price","199"]}]}]}
+@@ -2,2 +2,13 @@
+-  - heading "Agent contract: ready (en)" [level=1]
+-  - text: "Ready"
++  - heading "Agent contract: table (en)" [level=1]
++  - region "Selection actions" [ref=e2]:
++    - text: "1 selected"
++    - button "Clear" [ref=e3]
++    - button "Delete selected" [ref=e4]
++  - grid "Catalog":
++    - checkbox "Select all rows" [ref=e5] [checked]
++    - button "Product" [ref=e6]
++    - button "Price" [ref=e7]
++    - gridcell:
++      - checkbox "Select Leather Jacket" [ref=e8] [checked]
++    - gridcell "Leather Jacket" [ref=e9]
++    - gridcell "199" [ref=e10] [focused]
+@@ -5 +16 @@
+-  - text: "[]"
++  - text: "[\n  {\n    \"name\": \"commit\",\n    \"args\": [\n      \"p1\",\n      \"price\",\n      \"199\"\n    ]\n  }\n]"
+
+- title: "Agent contract validation" [url=http://127.0.0.1:5188/]
+- main:
+  - heading "Agent contract: ready (en)" [level=1]
+  - text: "Ready"
+  - heading "Host events" [level=2]
+  - text: "[]"
+- button "Open OpenUI Inspect" [ref=e1]
+RESULT|{"group":"destructive","result":"pass","evidence":[{"name":"inspector","refused":{"ok":false,"error":{"step":0,"message":"Needs a person: \"Delete \"Review order\"\". Ask them to press \"Delete\" themselves."},"steps":[],"appeared":[],"values":{}},"allowed":{"ok":true,"steps":[{"step":0,"ref":"c1","result":"Pressed \"Delete\"."}],"appeared":[],"values":{}},"steps":[{"ref":"c1","component":"button","label":"Delete","action":"press","args":[],"confirm":"Delete \"Review order\""}],"events":[{"name":"inspector-delete","args":[]}]},{"name":"workflowUnpublish","refused":{"ok":false,"error":{"step":0,"message":"Needs a person: \"Unpublish the workflow “Order review”.\". Ask them to press \"Unpublish\" themselves."},"steps":[],"appeared":[],"values":{}},"allowed":{"ok":true,"steps":[{"step":0,"ref":"c3","result":"Pressed \"Unpublish\", after opening c3. c3 is closed now."}],"appeared":[],"values":{}},"steps":[{"ref":"c3","component":"menu","label":"Actions for Order review","action":"press","args":["Unpublish"]},{"ref":"c3","component":"menu","label":"Actions for Order review","action":"press","args":["Unpublish"],"confirm":"Unpublish the workflow “Order review”."}],"events":[{"name":"workflow-action","args":["unpublish"]}]},{"name":"workflowDelete","refused":{"ok":false,"error":{"step":0,"message":"Needs a person: \"Delete the workflow “Order review”.\". Ask them to press \"Delete\" themselves."},"steps":[],"appeared":[],"values":{}},"allowed":{"ok":true,"steps":[{"step":0,"ref":"c3","result":"Pressed \"Delete\", after opening c3. c3 is closed now."}],"appeared":[],"values":{}},"steps":[{"ref":"c3","component":"menu","label":"Actions for Order review","action":"press","args":["Delete"]},{"ref":"c3","component":"menu","label":"Actions for Order review","action":"press","args":["Delete"],"confirm":"Delete the workflow “Order review”."}],"events":[{"name":"workflow-action","args":["delete"]}]},{"name":"menuArchive","refused":{"ok":false,"error":{"step":0,"message":"Needs a person: \"Archive\". Ask them to press \"Archive\" themselves."},"steps":[],"appeared":[],"values":{}},"allowed":{"ok":true,"steps":[{"step":0,"ref":"c6","result":"Pressed \"Archive\", after opening c6. c6 is closed now."}],"appeared":[],"values":{}},"steps":[{"ref":"c6","component":"menu","label":"Row actions","action":"press","args":["Archive"]},{"ref":"c6","component":"menu","label":"Row actions","action":"press","args":["Archive"],"confirm":"Archive"}],"events":[{"name":"menu-action","args":[{"value":"archive"}]}]},{"name":"dialogDelete forever","refused":{"ok":false,"error":{"step":0,"message":"Needs a person: \"Delete draft\". Ask them to press \"Delete forever\" themselves."},"steps":[],"appeared":[],"values":{}},"allowed":{"ok":true,"steps":[{"step":0,"ref":"c8","result":"Pressed \"Delete forever\", after opening c8. c8 is closed now."}],"appeared":[],"values":{}},"steps":[{"ref":"c8","component":"dialog","label":"Review","action":"press","args":["Delete forever"]},{"ref":"c8","component":"dialog","label":"Review","action":"press","args":["Delete forever"],"confirm":"Delete draft"}],"events":[]},{"name":"splitDelete draft","refused":{"ok":false,"error":{"step":0,"message":"Needs a person: \"Delete draft\". Ask them to press \"Delete draft\" themselves."},"steps":[],"appeared":[],"values":{}},"allowed":{"ok":true,"steps":[{"step":0,"ref":"c15","result":"Pressed \"Delete draft\", after opening c15. c15 is closed now."}],"appeared":[],"values":{}},"steps":[{"ref":"c15","component":"menu","label":"Publish options","action":"press","args":["Delete draft"]},{"ref":"c15","component":"menu","label":"Publish options","action":"press","args":["Delete draft"],"confirm":"Delete draft"}],"events":[{"name":"split-action","args":["delete"]}]},{"name":"bulk","refused":{"ok":false,"error":{"step":0,"message":"Needs a person: \"Apply 1 change for \"Product descriptions\"\". Ask them to press \"Apply 1\" themselves."},"steps":[],"appeared":[],"values":{"c16 Include Jacket":true,"c17 Rows to review":["r1"]}},"allowed":{"ok":true,"steps":[{"step":0,"ref":"c18","result":"Pressed \"Apply 1\".","gone":["c16 Include Jacket","c17 Rows to review","c18 Apply 1"]}],"appeared":[{"ref":"c19","component":"button","actions":["press"],"label":"Undo"}],"values":{"c17 Rows to review":["r1"],"c16 Include Jacket":true}},"steps":[{"ref":"c18","component":"button","label":"Apply 1","action":"press","args":[],"confirm":"Apply 1 change for \"Product descriptions\""}],"events":[{"name":"apply","args":[["r1"]]}]},{"name":"table row","refused":{"ok":false,"error":{"step":0,"message":"Needs a person: \"Delete 1 product\". Ask them to press \"Delete product\" themselves."},"steps":[],"appeared":[],"values":{"c22 Select all rows":true,"c25 Select Leather Jacket":true,"c17 Rows to review":["r1"],"c16 Include Jacket":true}},"allowed":{"ok":true,"steps":[{"step":0,"ref":"c26","result":"Pressed \"Delete product\". c26 is closed now.","changes":[{"component":"menu","key":"open","value":false}]}],"appeared":[],"values":{"c22 Select all rows":true,"c25 Select Leather Jacket":true,"c17 Rows to review":["r1"],"c16 Include Jacket":true}},"steps":[{"ref":"c26","component":"menu","label":"Delete product","action":"press","args":["Delete product"],"confirm":"Delete 1 product"}],"events":[{"name":"row-delete","args":[["p1"]]}]},{"name":"table bulk","refused":{"ok":false,"error":{"step":0,"message":"Needs a person: \"Delete 1 products\". Ask them to press \"Delete selected\" themselves."},"steps":[],"appeared":[],"values":{"c22 Select all rows":true,"c25 Select Leather Jacket":true,"c17 Rows to review":["r1"],"c16 Include Jacket":true}},"allowed":{"ok":true,"steps":[{"step":0,"ref":"c21","result":"Pressed \"Delete selected\"."}],"appeared":[],"values":{"c22 Select all rows":true,"c25 Select Leather Jacket":true,"c17 Rows to review":["r1"],"c16 Include Jacket":true}},"steps":[{"ref":"c21","component":"button","label":"Delete selected","action":"press","args":[],"confirm":"Delete 1 products"}],"events":[{"name":"bulk-delete","args":[["p1"]]}]}]}
+@@ -2,2 +2,13 @@
+-  - heading "Agent contract: ready (en)" [level=1]
+-  - text: "Ready"
++  - heading "Agent contract: table (en)" [level=1]
++  - region "Selection actions" [ref=e2]:
++    - text: "1 selected"
++    - button "Clear" [ref=e3]
++    - button "Delete selected" [ref=e4]
++  - grid "Catalog":
++    - checkbox "Select all rows" [ref=e5] [checked]
++    - button "Product" [ref=e6]
++    - button "Price" [ref=e7]
++    - gridcell:
++      - checkbox "Select Leather Jacket" [ref=e8] [checked]
++    - gridcell "Leather Jacket" [ref=e9]
++    - gridcell "SAR 420.00" [ref=e10]
+@@ -5 +16 @@
+-  - text: "[]"
++  - text: "[\n  {\n    \"name\": \"bulk-delete\",\n    \"args\": [\n      [\n        \"p1\"\n      ]\n    ]\n  }\n]"
+
+- title: "Agent contract validation" [url=http://127.0.0.1:5188/]
+- main:
+  - heading "Agent contract: ready (en)" [level=1]
+  - text: "Ready"
+  - heading "Host events" [level=2]
+  - text: "[]"
+- button "Open OpenUI Inspect" [ref=e1]
+RESULT|{"group":"canvas","result":"pass","evidence":[{"name":"title/id actions and ambiguous title refusal","snapshot":{"ref":"c2","component":"workflow-canvas","actions":["select","move","connect"],"label":"Support flow","viewport":{"x":0,"y":0,"zoom":1},"selected":[],"positions":{"n1":{"x":0,"y":0},"n2":{"x":260,"y":0},"n3":{"x":260,"y":140},"n4":{"x":530,"y":0}},"nodes":[{"id":"n1","title":"Start","kind":"start","x":0,"y":0},{"id":"n2","title":"Réview order","kind":"agent","x":260,"y":0},{"id":"n3","title":"Order review","kind":"agent","x":260,"y":140},{"id":"n4","title":"Finish","kind":"end","x":530,"y":0}],"connections":[{"id":"e1","from":"Start","to":"Réview order"}]},"ambiguous":{"ok":false,"error":{"step":0,"message":"\"review\" matches 2 nodes: Réview order (n2), Order review (n3). Use a node id."},"steps":[],"appeared":[],"values":{}},"refused":{"ok":false,"error":{"step":0,"message":"Needs a person: \"Delete Finish from Support flow\". Ask them to make this change themselves."},"steps":[],"appeared":[],"values":{}},"removed":{"ok":true,"steps":[{"step":0,"ref":"c1","changes":[{"component":"workflow-canvas","label":"Support flow","key":"selected","value":[]},{"component":"workflow-canvas","label":"Support flow","key":"positions","value":{"n1":{"x":0,"y":0},"n2":{"x":260,"y":0},"n3":{"x":260,"y":140}}},{"component":"workflow-canvas","label":"Support flow","key":"nodes","value":[{"id":"n1","title":"Start","kind":"start","x":0,"y":0},{"id":"n2","title":"Réview order","kind":"agent","x":260,"y":0},{"id":"n3","title":"Order review","kind":"agent","x":260,"y":140}]},{"component":"workflow-canvas","label":"Support flow","key":"connections","value":[{"id":"e1","from":"Start","to":"Réview order"}]}]}],"appeared":[],"values":{}},"events":[{"name":"select","args":[{"nodes":["n4"],"edges":[]},{"reason":"imperative","source":"agent","canceled":false}]},{"name":"move","args":["n4",{"x":570,"y":40},{"reason":"imperative","source":"agent","canceled":false}]},{"name":"connect","args":[{"from":"n2","to":"n4"},{"reason":"imperative","source":"agent","canceled":false}]},{"name":"delete","args":[{"nodes":["n4"],"edges":[]},{"reason":"imperative","source":"agent","canceled":false}]}]},{"name":"en edge-only deletion","confirm":"Delete 1 connection from Support flow","events":[{"name":"select","args":[{"nodes":[],"edges":["e1"]},{"reason":"imperative","source":"agent","canceled":false}]},{"name":"delete","args":[{"nodes":[],"edges":["e1"]},{"reason":"imperative","source":"agent","canceled":false}]}]},{"name":"en mixed deletion","confirm":"Delete Start and 1 connection from Support flow","events":[{"name":"select","args":[{"nodes":["n1"],"edges":["e1"]},{"reason":"imperative","source":"agent","canceled":false}]},{"name":"delete","args":[{"nodes":["n1"],"edges":["e1"]},{"reason":"imperative","source":"agent","canceled":false}]}]},{"name":"ar edge-only deletion","confirm":"حذف اتصال واحد من Support flow","events":[{"name":"select","args":[{"nodes":[],"edges":["e1"]},{"reason":"imperative","source":"agent","canceled":false}]},{"name":"delete","args":[{"nodes":[],"edges":["e1"]},{"reason":"imperative","source":"agent","canceled":false}]}]},{"name":"ar mixed deletion","confirm":"حذف Start واتصال واحد من Support flow","events":[{"name":"select","args":[{"nodes":["n1"],"edges":["e1"]},{"reason":"imperative","source":"agent","canceled":false}]},{"name":"delete","args":[{"nodes":["n1"],"edges":["e1"]},{"reason":"imperative","source":"agent","canceled":false}]}]},{"name":"explicit removal target rejected","explicit":{"ok":false,"error":{"step":0,"message":"remove() deletes the current selection. Select the steps or connections first with select(nodes, edges), then call remove()."},"steps":[],"appeared":[],"values":{}},"events":[{"name":"select","args":[{"nodes":["n1"],"edges":[]},{"reason":"imperative","source":"agent","canceled":false}]}]},{"name":"selection changed during pending approval","deferred":{"ok":true,"steps":[{"step":0,"ref":"c1","changes":[{"component":"workflow-canvas","label":"Support flow","key":"selected","value":["node:n4"]},{"component":"workflow-canvas","label":"Support flow","key":"positions","value":{"n2":{"x":260,"y":0},"n3":{"x":260,"y":140},"n4":{"x":530,"y":0}}},{"component":"workflow-canvas","label":"Support flow","key":"nodes","value":[{"id":"n2","title":"Réview order","kind":"agent","x":260,"y":0},{"id":"n3","title":"Order review","kind":"agent","x":260,"y":140},{"id":"n4","title":"Finish","kind":"end","x":530,"y":0}]},{"component":"workflow-canvas","label":"Support flow","key":"connections","value":[]}]}],"appeared":[],"values":{}},"steps":[{"ref":"c1","component":"workflow-canvas-remove","label":"Delete from Support flow","action":"remove","args":[],"confirm":"Delete Start from Support flow"},{"ref":"c1","component":"workflow-canvas-remove","label":"Delete from Support flow","action":"remove","args":[]}],"events":[{"name":"select","args":[{"nodes":["n4"],"edges":[]},{"reason":"item-press","source":"programmatic","canceled":false}]},{"name":"delete","args":[{"nodes":["n1"],"edges":[]},{"reason":"imperative","source":"agent","canceled":false}]}]}]}
+@@ -2,2 +2,7 @@
+-  - heading "Agent contract: ready (en)" [level=1]
+-  - text: "Ready"
++  - heading "Agent contract: canvas (en)" [level=1]
++  - region "Support flow" [ref=e2]:
++    - listbox "Support flow" [ref=e3]:
++      - option "Agent: Réview order" [ref=e4]
++      - option "Agent: Order review" [ref=e5]
++      - option "End: Finish" [ref=e6] [selected]
++    - group "Delete from Support flow"
+@@ -5 +10 @@
+-  - text: "[]"
++  - text: "[\n  {\n    \"name\": \"select\",\n    \"args\": [\n      {\n        \"nodes\": [\n          \"n4\"\n        ],\n        \"edges\": []\n      },\n      {\n        \"reason\": \"item-pres…[+317 chars]"
+
+- title: "Agent contract validation" [url=http://127.0.0.1:5188/]
+- main:
+  - heading "Agent contract: ready (en)" [level=1]
+  - text: "Ready"
+  - heading "Host events" [level=2]
+  - text: "[]"
+- button "Open OpenUI Inspect" [ref=e1]
+RESULT|{"group":"palette","result":"pass","evidence":{"snapshot":{"ref":"c14","component":"workflow-palette","actions":["insert"],"label":"Node palette","more":12},"queried":[{"ref":"c14","component":"workflow-palette","actions":["insert"],"label":"Node palette","items":[{"value":"agent","label":"Agent"},{"value":"end","label":"End"},{"value":"note","label":"Note"},{"value":"file-search","label":"File search"},{"value":"guardrails","label":"Guardrails"},{"value":"mcp","label":"MCP"},{"value":"if-else","label":"If/else"},{"value":"while","label":"While"},{"value":"user-approval","label":"User approval"},{"value":"classify","label":"Classify"},{"value":"transform","label":"Transform"},{"value":"set-state","label":"Set state"}]}],"refused":{"ok":false,"error":{"step":0,"message":"No node kind \"If / else\". Available kinds: Agent (agent), End (end), Note (note), File search (file-search), Guardrails (guardrails), MCP (mcp), If/else (if-else), While (while), User approval (user-approval), Classify (classify), Transform (transform), Set state (set-state)."},"steps":[],"appeared":[],"values":{}},"events":[{"name":"insert","args":["agent",{"source":"agent"}]},{"name":"insert","args":["if-else",{"source":"agent"}]}]}}
+@@ -2,2 +2,23 @@
+-  - heading "Agent contract: ready (en)" [level=1]
+-  - text: "Ready"
++  - heading "Agent contract: palette (en)" [level=1]
++  - region "Node palette" [ref=e2]:
++    - toolbar "Node palette":
++      - group "Core":
++        - text: "Core"
++        - button "Agent" [ref=e3]
++        - button "End" [ref=e4]
++        - button "Note" [ref=e5]
++      - group "Tools":
++        - text: "Tools"
++        - button "File search" [ref=e6]
++        - button "Guardrails" [ref=e7]
++        - button "MCP" [ref=e8]
++      - group "Logic":
++        - text: "Logic"
++        - button "If/else" [ref=e9]
++        - button "While" [ref=e10]
++        - button "User approval" [ref=e11]
++        - button "Classify" [ref=e12]
++      - group "Data":
++        - text: "Data"
++        - button "Transform" [ref=e13]
++        - button "Set state" [ref=e14]
+@@ -5 +26 @@
+-  - text: "[]"
++  - text: "[\n  {\n    \"name\": \"insert\",\n    \"args\": [\n      \"agent\",\n      {\n        \"source\": \"agent\"\n      }\n    ]\n  },\n  {\n    \"name\": \"insert\",\n    \"args\": [\n      \"if-…[+60 chars]"
+
+- title: "Agent contract validation" [url=http://127.0.0.1:5188/]
+- main:
+  - heading "Agent contract: ready (en)" [level=1]
+  - text: "Ready"
+  - heading "Host events" [level=2]
+  - text: "[]"
+- button "Open OpenUI Inspect" [ref=e1]
+RESULT|{"group":"ordinary","result":"pass","evidence":[{"name":"chat and question","results":[{"ok":true,"steps":[{"step":0,"ref":"c1","result":"Pressed \"Aramex\"."}],"appeared":[],"values":{"c3 Message":""}},{"ok":true,"steps":[{"step":0,"ref":"c3","changes":[{"component":"textarea","label":"Message","key":"value","value":"Ship express orders first"}]}],"appeared":[],"values":{"c3 Message":"Ship express orders first"}},{"ok":true,"steps":[{"step":0,"ref":"c4","result":"Pressed \"Send\".","changes":[{"component":"textarea","label":"Message","key":"value","value":""}]}],"appeared":[],"values":{"c3 Message":""}}],"steps":[{"ref":"c1","component":"button","label":"Aramex","action":"press","args":[]},{"ref":"c3","component":"textarea","label":"Message","action":"setValue","args":["Ship express orders first"]},{"ref":"c4","component":"button","label":"Send","action":"press","args":[]}],"events":[{"name":"answer","args":[{"type":"OwnerAnswer","questionId":"q-9","text":"Aramex"}]},{"name":"send","args":["Ship express orders first"]}]},{"name":"ordinary text edit","steps":[{"ref":"c14","component":"input","label":"Product for Leather Jacket","action":"setValue","args":["Wool Coat"]}]}]}
+@@ -2,2 +2,15 @@
+-  - heading "Agent contract: ready (en)" [level=1]
+-  - text: "Ready"
++  - heading "Agent contract: table (en)" [level=1]
++  - region "Selection actions" [ref=e2]:
++    - text: "1 selected"
++    - button "Clear" [ref=e3]
++    - button "Delete selected" [ref=e4]
++  - grid "Catalog":
++    - checkbox "Select all rows" [ref=e5] [checked]
++    - button "Product" [ref=e6]
++    - button "Price" [ref=e7]
++    - gridcell:
++      - checkbox "Select Leather Jacket" [ref=e8] [checked]
++    - gridcell [ref=e9]:
++      - form:
++        - textbox "Product for Leather Jacket" [ref=e10] [focused]: "Wool Coat"
++    - gridcell "SAR 420.00" [ref=e11]
+
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+[ok | 5464ms]

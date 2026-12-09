@@ -1,0 +1,137 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → tensquads design system (http://127.0.0.1:5191/nodes?locale=en&dir=ltr&theme=light)
+- title: "tensquads design system" [url=http://127.0.0.1:5191/nodes?locale=en&dir=ltr&theme=light]
+- link "Skip to content" [ref=e1]
+- banner:
+  - link "Design system" [ref=e2]
+  - navigation "Primary navigation" [ref=e3]:
+    - link "Foundations" [ref=e4]
+    - link "Components" [ref=e5]
+    - link "Templates" [ref=e6]
+    - link "Nodes" [ref=e7]
+    - link "Chat" [ref=e8]
+    - link "Get started" [ref=e9]
+  - button "Search⌘K" [ref=e10]
+  - button "العربية" [ref=e11]
+  - radiogroup "Theme":
+    - radio "Light" [ref=e12] [checked]
+    - radio "Dark" [ref=e13]
+    - radio "System" [ref=e14]
+- main:
+  - region "Support triage" [ref=e15]:
+    - navigation "Breadcrumb" [ref=e16]:
+      - link "Nodes" [ref=e17]
+      - heading "Support triage" [level=1]
+    - text: "Running"
+    - button "Pause" [ref=e18]
+    - button "Guide" [ref=e19]
+    - button "Tidy layout ⌘⇧L" [ref=e20]
+  - region "Workflow canvas" [ref=e21]:
+    - listbox "Workflow canvas" [ref=e22]:
+      - option "Start" [ref=e23]
+      - option "Classify: Classify request Logic · classify Refund Question Other" [ref=e24]
+      - option "Agent: Refund agent Agent · Pisa" [ref=e25] [selected]
+      - option "Agent: Answer from FAQ Agent · Delphi" [ref=e26]
+      - option "Needs you User approval: Ask a person Logic · user approval" [ref=e27]
+      - option "End" [ref=e28]
+    - toolbar "Canvas tools":
+      - button "Pan (V)" [ref=e29]
+      - button "Select (S)" [ref=e30]
+      - separator
+      - button "Undo (⌘Z)" [ref=e31] [disabled]
+      - button "Redo (⌘⇧Z)" [ref=e32] [disabled]
+  - button "Add a step A" [ref=e33]
+  - region "Add a step" [ref=e34]:
+    - toolbar "Add a step" [ref=e35] [scrollable]:
+      - group "Core":
+        - text: "Core"
+        - button "Agent" [ref=e36]
+      - group "Logic":
+        - text: "Logic"
+        - button "Classify" [ref=e37]
+        - button "If/else" [ref=e38]
+        - button "While" [ref=e39]
+        - button "User approval" [ref=e40]
+      - group "Tools":
+        - text: "Tools"
+        - button "File search" [ref=e41]
+        - button "Guardrails" [ref=e42]
+        - button "MCP" [ref=e43]
+      - group "Data":
+        - text: "Data"
+        - button "Transform" [ref=e44]
+        - button "Set state" [ref=e45]
+      - group "Other":
+        - text: "Other"
+        - button "Note" [ref=e46]
+        - button "End" [ref=e47]
+  - complementary "How to build a workflow":
+    - heading "How to build a workflow" [level=2]
+    - button "Hide guide" [ref=e48]
+    - list:
+      - listitem: "Add A Drag a step from the palette, or press it"
+      - listitem: "Commands⌘K Jump to steps, run actions, or switch pages"
+      - listitem: "Connect Inspector Drag from the dot on a step’s edge to the next step"
+      - listitem: "Move⇧ arrows Drag a step, or nudge it with the keyboard"
+      - listitem: "Delete⌫Select a step and remove it"
+      - listitem: "Undo⌘Z Take back any change"
+  - region "Refund agent" [ref=e49] [scrollable]:
+    - banner:
+      - heading "Refund agent" [level=2]
+      - text: "Agent · selected"
+    - label: "Title"
+    - textbox "Title" [ref=e50]: "Refund agent"
+    - label: "Squadmate"
+    - combobox "Squadmate" [ref=e51]: "Pisa · Orders"
+    - label: "Instructions"
+    - textbox "Instructions" [ref=e52]: "Check the order, refund up to $20 on your own, and ask a person above that."
+    - contentinfo:
+      - region "Connections" [ref=e53]:
+        - heading "Connections" [level=3]
+        - list:
+          - listitem: "From Classify request Refund"
+          - listitem: "To End output"
+        - combobox "+ Connect to a step" [ref=e54]
+      - button "Duplicate ⌘D" [ref=e55]
+      - button "Delete step ⌫" [ref=e56]
+No changes detected
+
+Screenshot saved: palette-bottom-visible.jpg
+@@ -30 +30 @@
+-      - option "Agent: Refund agent Agent · Pisa" [ref=e25] [selected]
++      - option "Agent: Refund agent Agent · Pisa" [ref=e25]
+@@ -34,0 +34 @@
++      - option "End" [ref=e57] [selected]
+@@ -38 +39 @@
+-      - button "Undo (⌘Z)" [ref=e31] [disabled]
++      - button "Undo (⌘Z)" [ref=e31]
+@@ -64 +65 @@
+-        - button "End" [ref=e47]
++        - button "End" [ref=e47] [focused]
+@@ -75 +76 @@
+-  - region "Refund agent" [ref=e49] [scrollable]:
++  - region "End" [ref=e58]:
+@@ -77,2 +78,2 @@
+-      - heading "Refund agent" [level=2]
+-      - text: "Agent · selected"
++      - heading "End" [level=2]
++      - text: "End · selected"
+@@ -80,3 +81 @@
+-    - textbox "Title" [ref=e50]: "Refund agent"
+-    - label: "Squadmate"
+-    - combobox "Squadmate" [ref=e51]: "Pisa · Orders"
++    - textbox "Title" [ref=e50]: "End"
+@@ -84 +83 @@
+-    - textbox "Instructions" [ref=e52]: "Check the order, refund up to $20 on your own, and ask a person above that."
++    - textbox "Instructions" [ref=e52]
+@@ -86,6 +85 @@
+-      - region "Connections" [ref=e53]:
+-        - heading "Connections" [level=3]
+-        - list:
+-          - listitem: "From Classify request Refund"
+-          - listitem: "To End output"
+-        - combobox "+ Connect to a step" [ref=e54]
++      - region "Connections" [ref=e53]
+
+{ before: 6, after: 7, title: 'End' }
+Screenshot saved: palette-bottom-inserted.jpg
+[ok | 1355ms]

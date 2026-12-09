@@ -1,0 +1,20 @@
+{
+  "group": "builder-short-viewport",
+  "result": "pass",
+  "evidence": {
+    "boundary": {
+      "scrollable": true,
+      "palette": {
+        "top": 154,
+        "bottom": 560
+      },
+      "canvas": {
+        "top": 93,
+        "bottom": 589
+      },
+      "lastKind": "Agent"
+    },
+    "before": 6,
+    "after": 7
+  }
+}

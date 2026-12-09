@@ -1,0 +1,608 @@
+[system][warning] DO NOT cut a snapshot with slice() - you're hiding important context from it. Print it whole with console.log(s); a long snapshot is truncated for you, with a notice.
+
+✔︎ Opened a new tab and set it active: tabs[0], page → Agent-ready components live QA (http://127.0.0.1:5192/)
+- title: "Agent-ready components live QA" [url=http://127.0.0.1:5192/]
+- heading "Agent-ready components · live disposable host" [level=1]
+- text: "Synthetic refund, catalog and workflow data. Real React components and UI SDK agent bridge."
+- region "Support flow" [ref=e1]:
+  - listbox "Support flow" [ref=e2]:
+    - option "Start" [ref=e3]
+    - option "Agent: Review order" [ref=e4]
+    - option "Agent: Order review" [ref=e5]
+    - option "End: Finish" [ref=e6]
+- region "Node palette" [ref=e7]:
+  - toolbar "Node palette":
+    - group "Core":
+      - text: "Core"
+      - button "Agent" [ref=e8]
+      - button "End" [ref=e9]
+      - button "Note" [ref=e10]
+    - group "Tools":
+      - text: "Tools"
+      - button "File search" [ref=e11]
+      - button "Guardrails" [ref=e12]
+      - button "MCP" [ref=e13]
+    - group "Logic":
+      - text: "Logic"
+      - button "If/else" [ref=e14]
+      - button "While" [ref=e15]
+      - button "User approval" [ref=e16]
+      - button "Classify" [ref=e17]
+    - group "Data":
+      - text: "Data"
+      - button "Transform" [ref=e18]
+      - button "Set state" [ref=e19]
+- heading "Observed host events and confirmation steps" [level=2]
+- text: "{\n  \"events\": [],\n  \"steps\": []\n}"
+- button "Open OpenUI Inspect" [ref=e20]
+[
+  {
+    mode: 'approval',
+    locale: 'en',
+    denied: {
+      ok: false,
+      error: {
+        step: 0,
+        message: 'Needs a person: "Approve Issue refund ($42.00), Task T-1042". Ask them to press "Approve" themselves.'
+      },
+      steps: [],
+      appeared: [],
+      values: {}
+    },
+    approved: {
+      ok: true,
+      steps: [ { step: 0, ref: 'c17', result: 'Pressed "Approve".' } ],
+      appeared: [],
+      values: {}
+    },
+    sentence: 'Approve Issue refund ($42.00), Task T-1042',
+    hostEvents: [
+      {
+        type: 'decision',
+        args: [
+          {
+            type: 'ApprovalDecision',
+            approvalId: 'ap1',
+            decision: 'approve',
+            contentHash: 'hash'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    mode: 'approval',
+    locale: 'en',
+    denied: {
+      ok: false,
+      error: {
+        step: 0,
+        message: 'Needs a person: "Decline Issue refund ($42.00), Task T-1042". Ask them to press "Decline" themselves.'
+      },
+      steps: [],
+      appeared: [],
+      values: {}
+    },
+    approved: {
+      ok: true,
+      steps: [ { step: 0, ref: 'c18', result: 'Pressed "Decline".' } ],
+      appeared: [],
+      values: {}
+    },
+    sentence: 'Decline Issue refund ($42.00), Task T-1042',
+    hostEvents: [
+      {
+        type: 'decision',
+        args: [
+          {
+            type: 'ApprovalDecision',
+            approvalId: 'ap1',
+            decision: 'reject',
+            contentHash: 'hash'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    mode: 'approval',
+    locale: 'ar',
+    denied: {
+      ok: false,
+      error: {
+        step: 0,
+        message: 'Needs a person: "الموافقة على إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042". Ask them to press "موافقة" themselves.'
+      },
+      steps: [],
+      appeared: [],
+      values: {}
+    },
+    approved: {
+      ok: true,
+      steps: [ { step: 0, ref: 'c21', result: 'Pressed "موافقة".' } ],
+      appeared: [],
+      values: {}
+    },
+    sentence: 'الموافقة على إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042',
+    hostEvents: [
+      {
+        type: 'decision',
+        args: [
+          {
+            type: 'ApprovalDecision',
+            approvalId: 'ap1',
+            decision: 'approve',
+            contentHash: 'hash'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    mode: 'approval',
+    locale: 'ar',
+    denied: {
+      ok: false,
+      error: {
+        step: 0,
+        message: 'Needs a person: "رفض إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042". Ask them to press "رفض" themselves.'
+      },
+      steps: [],
+      appeared: [],
+      values: {}
+    },
+    approved: {
+      ok: true,
+      steps: [ { step: 0, ref: 'c22', result: 'Pressed "رفض".' } ],
+      appeared: [],
+      values: {}
+    },
+    sentence: 'رفض إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042',
+    hostEvents: [
+      {
+        type: 'decision',
+        args: [
+          {
+            type: 'ApprovalDecision',
+            approvalId: 'ap1',
+            decision: 'reject',
+            contentHash: 'hash'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    mode: 'inspector',
+    locale: 'en',
+    denied: {
+      ok: false,
+      error: {
+        step: 0,
+        message: 'Needs a person: "Delete "Review order"". Ask them to press "Delete" themselves.'
+      },
+      steps: [],
+      appeared: [],
+      values: {}
+    },
+    approved: {
+      ok: true,
+      steps: [ { step: 0, ref: 'c25', result: 'Pressed "Delete".' } ],
+      appeared: [],
+      values: {}
+    },
+    sentence: 'Delete "Review order"',
+    hostEvents: [ { type: 'inspector-delete', args: [] } ]
+  },
+  {
+    mode: 'workflow',
+    locale: 'en',
+    denied: {
+      ok: false,
+      error: {
+        step: 0,
+        message: 'Needs a person: "Unpublish the workflow “Order review”.". Ask them to press "Unpublish" themselves.'
+      },
+      steps: [],
+      appeared: [],
+      values: {}
+    },
+    approved: {
+      ok: true,
+      steps: [
+        {
+          step: 0,
+          ref: 'c27',
+          result: 'Pressed "Unpublish", after opening c27. c27 is closed now.'
+        }
+      ],
+      appeared: [],
+      values: {}
+    },
+    sentence: 'Unpublish the workflow “Order review”.',
+    hostEvents: [ { type: 'workflow', args: [ 'unpublish' ] } ]
+  },
+  {
+    mode: 'workflow',
+    locale: 'en',
+    denied: {
+      ok: false,
+      error: {
+        step: 0,
+        message: 'Needs a person: "Delete the workflow “Order review”.". Ask them to press "Delete" themselves.'
+      },
+      steps: [],
+      appeared: [],
+      values: {}
+    },
+    approved: {
+      ok: true,
+      steps: [
+        {
+          step: 0,
+          ref: 'c27',
+          result: 'Pressed "Delete", after opening c27. c27 is closed now.'
+        }
+      ],
+      appeared: [],
+      values: {}
+    },
+    sentence: 'Delete the workflow “Order review”.',
+    hostEvents: [ { type: 'workflow', args: [ 'delete' ] } ]
+  },
+  {
+    mode: 'menu',
+    locale: 'en',
+    denied: {
+      ok: false,
+      error: {
+        step: 0,
+        message: 'Needs a person: "Archive". Ask them to press "Archive" themselves.'
+      },
+      steps: [],
+      appeared: [],
+      values: {}
+    },
+    approved: {
+      ok: true,
+      steps: [
+        {
+          step: 0,
+          ref: 'c30',
+          result: 'Pressed "Archive", after opening c30. c30 is closed now.'
+        }
+      ],
+      appeared: [],
+      values: {}
+    },
+    sentence: 'Archive',
+    hostEvents: [
+      { type: 'menu', args: [ { value: 'archive' } ] }
+    ]
+  },
+  {
+    mode: 'split',
+    locale: 'en',
+    denied: {
+      ok: false,
+      error: {
+        step: 0,
+        message: 'Needs a person: "Delete draft". Ask them to press "Delete draft" themselves.'
+      },
+      steps: [],
+      appeared: [],
+      values: {}
+    },
+    approved: {
+      ok: true,
+      steps: [
+        {
+          step: 0,
+          ref: 'c33',
+          result: 'Pressed "Delete draft", after opening c33. c33 is closed now.'
+        }
+      ],
+      appeared: [],
+      values: {}
+    },
+    sentence: 'Delete draft',
+    hostEvents: [ { type: 'split', args: [ 'delete' ] } ]
+  },
+  {
+    mode: 'bulk',
+    locale: 'en',
+    denied: {
+      ok: false,
+      error: {
+        step: 0,
+        message: 'Needs a person: "Apply 1 change for "Product descriptions"". Ask them to press "Apply 1" themselves.'
+      },
+      steps: [],
+      appeared: [],
+      values: { 'c34 Include Jacket': true, 'c35 Rows to review': [ 'r1' ] }
+    },
+    approved: {
+      ok: true,
+      steps: [
+        {
+          step: 0,
+          ref: 'c36',
+          result: 'Pressed "Apply 1".',
+          gone: [ 'c34 Include Jacket', 'c35 Rows to review', 'c36 Apply 1' ]
+        }
+      ],
+      appeared: [
+        {
+          ref: 'c37',
+          component: 'button',
+          actions: [ 'press' ],
+          label: 'Undo'
+        }
+      ],
+      values: { 'c35 Rows to review': [ 'r1' ], 'c34 Include Jacket': true }
+    },
+    sentence: 'Apply 1 change for "Product descriptions"',
+    hostEvents: [ { type: 'apply', args: [] } ]
+  },
+  {
+    mode: 'dialog',
+    locale: 'en',
+    denied: {
+      ok: false,
+      error: {
+        step: 0,
+        message: 'Needs a person: "Delete draft". Ask them to press "Delete forever" themselves.'
+      },
+      steps: [],
+      appeared: [],
+      values: { 'c35 Rows to review': [ 'r1' ], 'c34 Include Jacket': true }
+    },
+    approved: {
+      ok: true,
+      steps: [
+        {
+          step: 0,
+          ref: 'c39',
+          result: 'Pressed "Delete forever", after opening c39. c39 is closed now.'
+        }
+      ],
+      appeared: [],
+      values: { 'c35 Rows to review': [ 'r1' ], 'c34 Include Jacket': true }
+    },
+    sentence: 'Delete draft',
+    hostEvents: []
+  },
+  {
+    dialogSnapshot: [
+      {
+        ref: 'c38',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Review'
+      },
+      {
+        ref: 'c39',
+        component: 'dialog',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Review',
+        open: false
+      }
+    ],
+    dialogs: [
+      {
+        slot: null,
+        label: 'OpenUI Inspect',
+        hidden: false,
+        text: 'OpenUI InspectNo events captured yet.'
+      },
+      {
+        slot: null,
+        label: 'OpenUI Debug',
+        hidden: false,
+        text: "OpenUI DebugHelpHow to use OpenUI DebugOpenUI Debug is a scratchpad for OpenUI Lang: drop in a model response and see how it parses, validates, and renders against this app's own c"
+      },
+      {
+        slot: null,
+        label: 'How to use OpenUI Debug',
+        hidden: false,
+        text: "How to use OpenUI DebugOpenUI Debug is a scratchpad for OpenUI Lang: drop in a model response and see how it parses, validates, and renders against this app's own components.1Load "
+      }
+    ]
+  },
+  {
+    mode: 'table-bulk',
+    no: {
+      ok: false,
+      error: {
+        step: 0,
+        message: 'Needs a person: "Delete 1 products". Ask them to press "Delete selected" themselves.'
+      },
+      steps: [],
+      appeared: [],
+      values: {
+        'c46 Select all rows': true,
+        'c49 Select Leather Jacket': true,
+        'c35 Rows to review': [ 'r1' ],
+        'c34 Include Jacket': true
+      }
+    },
+    yes: {
+      ok: true,
+      steps: [ { step: 0, ref: 'c45', result: 'Pressed "Delete selected".' } ],
+      appeared: [],
+      values: {
+        'c46 Select all rows': true,
+        'c49 Select Leather Jacket': true,
+        'c35 Rows to review': [ 'r1' ],
+        'c34 Include Jacket': true
+      }
+    },
+    events: [
+      { type: 'bulk-delete', args: [ [ 'p1' ] ] }
+    ],
+    confirm: 'Delete 1 products'
+  }
+]
+- title: "Agent-ready components live QA" [url=http://127.0.0.1:5192/]
+- heading "Agent-ready components · live disposable host" [level=1]
+- text: "Synthetic refund, catalog and workflow data. Real React components and UI SDK agent bridge."
+- region "Selection actions" [ref=e21]:
+  - text: "1 selected"
+  - button "Clear" [ref=e8]
+  - button "Delete selected" [ref=e9]
+- grid "Catalog":
+  - checkbox "Select all rows" [ref=e22] [checked]
+  - button "Product" [ref=e10]
+  - button "Price" [ref=e11]
+  - gridcell:
+    - checkbox "Select Leather Jacket" [ref=e23] [checked]
+  - gridcell "Leather Jacket" [ref=e24]
+  - gridcell "SAR 420.00" [ref=e25]
+- heading "Observed host events and confirmation steps" [level=2]
+- text: "{\n  \"events\": [\n    {\n      \"type\": \"bulk-delete\",\n      \"args\": [\n        [\n          \"p1\"\n        ]\n      ]\n    }\n  ],\n  \"steps\": [\n    {\n      \"action\": \"pre…[+417 chars]"
+- button "Open OpenUI Inspect" [ref=e20]
+Screenshot saved: table-bulk-confirmation.jpg
+@@ -3,4 +3,0 @@
+-- region "Selection actions" [ref=e21]:
+-  - text: "1 selected"
+-  - button "Clear" [ref=e8]
+-  - button "Delete selected" [ref=e9]
+@@ -9,2 +5,2 @@
+-  - button "Product" [ref=e10]
+-  - button "Price" [ref=e11]
++  - button "Product" [ref=e8]
++  - button "Price" [ref=e9]
+@@ -16 +12 @@
+-- text: "{\n  \"events\": [\n    {\n      \"type\": \"bulk-delete\",\n      \"args\": [\n        [\n          \"p1\"\n        ]\n      ]\n    }\n  ],\n  \"steps\": [\n    {\n      \"action\": \"pre…[+417 chars]"
++- text: "{\n  \"events\": [],\n  \"steps\": [],\n  \"last\": {\n    \"ok\": true,\n    \"steps\": [\n      {\n        \"step\": 0,\n        \"ref\": \"c45\",\n        \"result\": \"Pressed \\"Delete…[+237 chars]"
+
+No changes detected
+
+{
+  denied: {
+    ok: false,
+    error: {
+      step: 0,
+      message: 'Needs a person: "Delete 1 product". Ask them to press "Delete product" themselves.'
+    },
+    steps: [],
+    appeared: [],
+    values: {
+      'c46 Select all rows': true,
+      'c49 Select Leather Jacket': true,
+      'c35 Rows to review': [ 'r1' ],
+      'c34 Include Jacket': true
+    }
+  },
+  approved: {
+    ok: true,
+    steps: [
+      {
+        step: 0,
+        ref: 'c59',
+        result: 'Pressed "Delete product". c59 is closed now.',
+        changes: [ { component: 'menu', key: 'open', value: false } ]
+      }
+    ],
+    appeared: [],
+    values: {
+      'c46 Select all rows': true,
+      'c49 Select Leather Jacket': true,
+      'c35 Rows to review': [ 'r1' ],
+      'c34 Include Jacket': true
+    }
+  },
+  events: [
+    { type: 'row-delete', args: [ [ 'p1' ] ] }
+  ],
+  confirm: 'Delete 1 product'
+}
+@@ -3,0 +3,4 @@
++- region "Selection actions" [ref=e26]:
++  - text: "1 selected"
++  - button "Clear" [ref=e27]
++  - button "Delete selected" [ref=e28] [focused]
+@@ -12 +16 @@
+-- text: "{\n  \"events\": [],\n  \"steps\": [],\n  \"last\": {\n    \"ok\": true,\n    \"steps\": [\n      {\n        \"step\": 0,\n        \"ref\": \"c45\",\n        \"result\": \"Pressed \\"Delete…[+237 chars]"
++- text: "{\n  \"events\": [\n    {\n      \"type\": \"row-delete\",\n      \"args\": [\n        [\n          \"p1\"\n        ]\n      ]\n    }\n  ],\n  \"steps\": [\n    {\n      \"action\": \"pres…[+576 chars]"
+
+@@ -3,4 +3,0 @@
+-- region "Selection actions" [ref=e26]:
+-  - text: "1 selected"
+-  - button "Clear" [ref=e27]
+-  - button "Delete selected" [ref=e28] [focused]
+@@ -9,2 +5,2 @@
+-  - button "Product" [ref=e8]
+-  - button "Price" [ref=e9]
++  - button "Product" [ref=e27]
++  - button "Price" [ref=e28]
+@@ -16 +12 @@
+-- text: "{\n  \"events\": [\n    {\n      \"type\": \"row-delete\",\n      \"args\": [\n        [\n          \"p1\"\n        ]\n      ]\n    }\n  ],\n  \"steps\": [\n    {\n      \"action\": \"pres…[+576 chars]"
++- text: "{\n  \"events\": [],\n  \"steps\": [],\n  \"last\": {\n    \"ok\": true,\n    \"steps\": [\n      {\n        \"step\": 0,\n        \"ref\": \"c59\",\n        \"result\": \"Pressed \\"Delete…[+398 chars]"
+
+@@ -3,0 +3,4 @@
++- region "Selection actions" [ref=e29]:
++  - text: "1 selected"
++  - button "Clear" [ref=e30]
++  - button "Delete selected" [ref=e31]
+@@ -10 +14,3 @@
+-  - gridcell "SAR 420.00" [ref=e25]
++  - gridcell [ref=e25]:
++    - form:
++      - textbox "Price for Leather Jacket" [ref=e32] [focused]: "420"
+
+{
+  denied: {
+    ok: false,
+    error: {
+      step: 0,
+      message: 'Needs a person: "Edit Price for Leather Jacket". Ask them to make this change themselves.'
+    },
+    steps: [],
+    appeared: [],
+    values: {
+      'c67 Select Leather Jacket': true,
+      'c71 Price for Leather Jacket': '420',
+      'c46 Select all rows': true,
+      'c35 Rows to review': [ 'r1' ],
+      'c34 Include Jacket': true,
+      'c49 Select Leather Jacket': true
+    }
+  },
+  approved: {
+    ok: true,
+    steps: [
+      {
+        step: 0,
+        ref: 'c71',
+        changes: [
+          {
+            component: 'input',
+            label: 'Price for Leather Jacket',
+            key: 'value',
+            value: '199'
+          }
+        ]
+      }
+    ],
+    appeared: [],
+    values: {
+      'c67 Select Leather Jacket': true,
+      'c71 Price for Leather Jacket': '199',
+      'c46 Select all rows': true,
+      'c35 Rows to review': [ 'r1' ],
+      'c34 Include Jacket': true,
+      'c49 Select Leather Jacket': true
+    }
+  },
+  confirm: 'Edit Price for Leather Jacket'
+}
+@@ -16 +16 @@
+-      - textbox "Price for Leather Jacket" [ref=e32] [focused]: "420"
++      - textbox "Price for Leather Jacket" [ref=e32] [focused]: "199"
+@@ -18 +18 @@
+-- text: "{\n  \"events\": [],\n  \"steps\": [],\n  \"last\": {\n    \"ok\": true,\n    \"steps\": [\n      {\n        \"step\": 0,\n        \"ref\": \"c59\",\n        \"result\": \"Pressed \\"Delete…[+398 chars]"
++- text: "{\n  \"events\": [],\n  \"steps\": [\n    {\n      \"action\": \"setValue\",\n      \"confirm\": \"Edit Price for Leather Jacket\"\n    }\n  ],\n  \"last\": {\n    \"ok\": true,\n    \"st…[+559 chars]"
+
+Screenshot saved: currency-approved.jpg
+[ok | 3517ms]

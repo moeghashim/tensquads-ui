@@ -1,0 +1,740 @@
+[
+  {
+    "case": {
+      "mode": "approval",
+      "locale": "en",
+      "ref": "Approve",
+      "action": "press",
+      "effect": "decision",
+      "contains": [
+        "T-1042",
+        "$42.00"
+      ]
+    },
+    "refused": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "Needs a person: \"Approve Issue refund ($42.00), Task T-1042\". Ask them to press \"Approve\" themselves."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {}
+    },
+    "approved": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c17",
+          "result": "Pressed \"Approve\"."
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "sentence": "Approve Issue refund ($42.00), Task T-1042",
+    "events": [
+      {
+        "type": "decision",
+        "args": [
+          {
+            "type": "ApprovalDecision",
+            "approvalId": "ap-1",
+            "decision": "approve",
+            "contentHash": "hash-1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "mode": "approval",
+      "locale": "en",
+      "ref": "Decline",
+      "action": "press",
+      "effect": "decision",
+      "contains": [
+        "T-1042",
+        "$42.00"
+      ]
+    },
+    "refused": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "Needs a person: \"Decline Issue refund ($42.00), Task T-1042\". Ask them to press \"Decline\" themselves."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {}
+    },
+    "approved": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c18",
+          "result": "Pressed \"Decline\"."
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "sentence": "Decline Issue refund ($42.00), Task T-1042",
+    "events": [
+      {
+        "type": "decision",
+        "args": [
+          {
+            "type": "ApprovalDecision",
+            "approvalId": "ap-1",
+            "decision": "reject",
+            "contentHash": "hash-1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "mode": "approval",
+      "locale": "ar",
+      "ref": "موافقة",
+      "action": "press",
+      "effect": "decision",
+      "contains": [
+        "T-1042",
+        "٤٢٫٠٠"
+      ]
+    },
+    "refused": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "Needs a person: \"الموافقة على إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042\". Ask them to press \"موافقة\" themselves."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {}
+    },
+    "approved": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c21",
+          "result": "Pressed \"موافقة\"."
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "sentence": "الموافقة على إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042",
+    "events": [
+      {
+        "type": "decision",
+        "args": [
+          {
+            "type": "ApprovalDecision",
+            "approvalId": "ap-1",
+            "decision": "approve",
+            "contentHash": "hash-1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "mode": "approval",
+      "locale": "ar",
+      "ref": "رفض",
+      "action": "press",
+      "effect": "decision",
+      "contains": [
+        "T-1042",
+        "٤٢٫٠٠"
+      ]
+    },
+    "refused": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "Needs a person: \"رفض إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042\". Ask them to press \"رفض\" themselves."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {}
+    },
+    "approved": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c22",
+          "result": "Pressed \"رفض\"."
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "sentence": "رفض إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042",
+    "events": [
+      {
+        "type": "decision",
+        "args": [
+          {
+            "type": "ApprovalDecision",
+            "approvalId": "ap-1",
+            "decision": "reject",
+            "contentHash": "hash-1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "mode": "inspector",
+      "ref": "Delete",
+      "effect": "inspector-delete",
+      "contains": [
+        "Review order"
+      ]
+    },
+    "refused": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "Needs a person: \"Delete \"Review order\"\". Ask them to press \"Delete\" themselves."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {}
+    },
+    "approved": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c25",
+          "result": "Pressed \"Delete\"."
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "sentence": "Delete \"Review order\"",
+    "events": [
+      {
+        "type": "inspector-delete",
+        "args": []
+      }
+    ]
+  },
+  {
+    "case": {
+      "mode": "workflow",
+      "ref": "Actions for Order review",
+      "args": [
+        "Unpublish"
+      ],
+      "effect": "workflow",
+      "contains": [
+        "Order review"
+      ]
+    },
+    "refused": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "Needs a person: \"Unpublish the workflow “Order review”.\". Ask them to press \"Unpublish\" themselves."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {}
+    },
+    "approved": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c27",
+          "result": "Pressed \"Unpublish\", after opening c27. c27 is closed now."
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "sentence": "Unpublish the workflow “Order review”.",
+    "events": [
+      {
+        "type": "workflow",
+        "args": [
+          "unpublish"
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "mode": "workflow",
+      "ref": "Actions for Order review",
+      "args": [
+        "Delete"
+      ],
+      "effect": "workflow",
+      "contains": [
+        "Order review"
+      ]
+    },
+    "refused": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "Needs a person: \"Delete the workflow “Order review”.\". Ask them to press \"Delete\" themselves."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {}
+    },
+    "approved": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c27",
+          "result": "Pressed \"Delete\", after opening c27. c27 is closed now."
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "sentence": "Delete the workflow “Order review”.",
+    "events": [
+      {
+        "type": "workflow",
+        "args": [
+          "delete"
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "mode": "menu",
+      "ref": "Row actions",
+      "args": [
+        "Archive"
+      ],
+      "effect": "tensquads:menu-action",
+      "contains": [
+        "Archive"
+      ]
+    },
+    "refused": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "Needs a person: \"Archive\". Ask them to press \"Archive\" themselves."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {}
+    },
+    "approved": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c30",
+          "result": "Pressed \"Archive\", after opening c30. c30 is closed now."
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "sentence": "Archive",
+    "events": [
+      {
+        "type": "tensquads:menu-action",
+        "args": [
+          {
+            "value": "archive"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "mode": "dialog",
+      "ref": "Review",
+      "args": [
+        "Delete forever"
+      ],
+      "contains": [
+        "Delete draft"
+      ]
+    },
+    "refused": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "Needs a person: \"Delete draft\". Ask them to press \"Delete forever\" themselves."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {}
+    },
+    "approved": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c32",
+          "result": "Pressed \"Delete forever\", after opening c32. c32 is closed now."
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "sentence": "Delete draft",
+    "events": []
+  },
+  {
+    "case": {
+      "mode": "split",
+      "ref": "Publish options",
+      "args": [
+        "Delete draft"
+      ],
+      "effect": "split",
+      "contains": [
+        "Delete draft"
+      ]
+    },
+    "refused": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "Needs a person: \"Delete draft\". Ask them to press \"Delete draft\" themselves."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {}
+    },
+    "approved": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c39",
+          "result": "Pressed \"Delete draft\", after opening c39. c39 is closed now."
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "sentence": "Delete draft",
+    "events": [
+      {
+        "type": "split",
+        "args": [
+          "delete"
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "mode": "bulk",
+      "ref": "Apply 1",
+      "effect": "apply",
+      "contains": [
+        "Product descriptions"
+      ]
+    },
+    "refused": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "Needs a person: \"Apply 1 change for \"Product descriptions\"\". Ask them to press \"Apply 1\" themselves."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {
+        "c40 Include Jacket": true,
+        "c41 Rows to review": [
+          "r1"
+        ]
+      }
+    },
+    "approved": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c42",
+          "result": "Pressed \"Apply 1\".",
+          "gone": [
+            "c40 Include Jacket",
+            "c41 Rows to review",
+            "c42 Apply 1"
+          ]
+        }
+      ],
+      "appeared": [
+        {
+          "ref": "c43",
+          "component": "button",
+          "actions": [
+            "press"
+          ],
+          "label": "Undo"
+        }
+      ],
+      "values": {
+        "c41 Rows to review": [
+          "r1"
+        ],
+        "c40 Include Jacket": true
+      }
+    },
+    "sentence": "Apply 1 change for \"Product descriptions\"",
+    "events": [
+      {
+        "type": "apply",
+        "args": [
+          [
+            "r1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "mode": "table",
+      "ref": "Delete selected",
+      "effect": "bulk-delete",
+      "contains": [
+        "Delete 1 products"
+      ]
+    },
+    "refused": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "Needs a person: \"Delete 1 products\". Ask them to press \"Delete selected\" themselves."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {
+        "c46 Select all rows": true,
+        "c49 Select Leather Jacket": true,
+        "c41 Rows to review": [
+          "r1"
+        ],
+        "c40 Include Jacket": true
+      }
+    },
+    "approved": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c45",
+          "result": "Pressed \"Delete selected\".",
+          "changes": [
+            {
+              "component": "checkbox",
+              "label": "Select all rows",
+              "key": "checked",
+              "value": false
+            }
+          ],
+          "gone": [
+            "c44 Clear",
+            "c45 Delete selected",
+            "c49 Select Leather Jacket, Leather Jacket SAR 420.00"
+          ]
+        }
+      ],
+      "appeared": [],
+      "values": {
+        "c46 Select all rows": false,
+        "c41 Rows to review": [
+          "r1"
+        ],
+        "c40 Include Jacket": true,
+        "c49 Select Leather Jacket": true
+      }
+    },
+    "sentence": "Delete 1 products",
+    "events": [
+      {
+        "type": "bulk-delete",
+        "args": [
+          [
+            "p1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "mode": "table",
+      "row": true,
+      "effect": "row-delete",
+      "args": [
+        "Delete product"
+      ],
+      "contains": [
+        "Delete 1 product"
+      ]
+    },
+    "refused": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "Needs a person: \"Delete 1 product\". Ask them to press \"Delete product\" themselves."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {
+        "c46 Select all rows": true,
+        "c49 Select Leather Jacket": true,
+        "c41 Rows to review": [
+          "r1"
+        ],
+        "c40 Include Jacket": true
+      }
+    },
+    "approved": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c59",
+          "result": "Pressed \"Delete product\". c59 is closed now.",
+          "changes": [
+            {
+              "component": "menu",
+              "key": "open",
+              "value": false
+            },
+            {
+              "component": "checkbox",
+              "label": "Select all rows",
+              "key": "checked",
+              "value": false
+            }
+          ],
+          "gone": [
+            "c44 Clear",
+            "c45 Delete selected",
+            "c49 Select Leather Jacket, Leather Jacket SAR 420.00"
+          ]
+        }
+      ],
+      "appeared": [],
+      "values": {
+        "c46 Select all rows": false,
+        "c41 Rows to review": [
+          "r1"
+        ],
+        "c40 Include Jacket": true,
+        "c49 Select Leather Jacket": true
+      }
+    },
+    "sentence": "Delete 1 product",
+    "events": [
+      {
+        "type": "row-delete",
+        "args": [
+          [
+            "p1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "mode": "table",
+      "money": true,
+      "ref": "Price for Leather Jacket",
+      "action": "setValue",
+      "args": [
+        "199"
+      ],
+      "contains": [
+        "Price for Leather Jacket"
+      ]
+    },
+    "refused": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "Needs a person: \"Edit Price for Leather Jacket\". Ask them to make this change themselves."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {
+        "c67 Select Leather Jacket": true,
+        "c71 Price for Leather Jacket": "420",
+        "c46 Select all rows": true,
+        "c41 Rows to review": [
+          "r1"
+        ],
+        "c40 Include Jacket": true,
+        "c49 Select Leather Jacket": true
+      }
+    },
+    "approved": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c71",
+          "changes": [
+            {
+              "component": "input",
+              "label": "Price for Leather Jacket",
+              "key": "value",
+              "value": "199"
+            }
+          ]
+        }
+      ],
+      "appeared": [],
+      "values": {
+        "c67 Select Leather Jacket": true,
+        "c71 Price for Leather Jacket": "199",
+        "c46 Select all rows": true,
+        "c41 Rows to review": [
+          "r1"
+        ],
+        "c40 Include Jacket": true,
+        "c49 Select Leather Jacket": true
+      }
+    },
+    "sentence": "Edit Price for Leather Jacket",
+    "events": [],
+    "value": "199",
+    "commit": [
+      {
+        "type": "commit",
+        "args": [
+          "p1",
+          "price",
+          "199"
+        ]
+      }
+    ]
+  }
+]

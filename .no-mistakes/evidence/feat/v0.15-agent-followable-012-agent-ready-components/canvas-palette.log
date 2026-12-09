@@ -1,0 +1,241 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → Agent-ready components live QA (http://127.0.0.1:5192/)
+- title: "Agent-ready components live QA" [url=http://127.0.0.1:5192/]
+- heading "Agent-ready components · live disposable host" [level=1]
+- text: "Synthetic refund, catalog and workflow data. Real React components and UI SDK agent bridge."
+- region "Support flow" [ref=e1]:
+  - listbox "Support flow" [ref=e2]:
+    - option "Start" [ref=e3]
+    - option "Agent: Review order" [ref=e4]
+    - option "Agent: Order review" [ref=e5]
+    - option "End: Finish" [ref=e6]
+- region "Node palette" [ref=e7]:
+  - toolbar "Node palette":
+    - group "Core":
+      - text: "Core"
+      - button "Agent" [ref=e8]
+      - button "End" [ref=e9]
+      - button "Note" [ref=e10]
+    - group "Tools":
+      - text: "Tools"
+      - button "File search" [ref=e11]
+      - button "Guardrails" [ref=e12]
+      - button "MCP" [ref=e13]
+    - group "Logic":
+      - text: "Logic"
+      - button "If/else" [ref=e14]
+      - button "While" [ref=e15]
+      - button "User approval" [ref=e16]
+      - button "Classify" [ref=e17]
+    - group "Data":
+      - text: "Data"
+      - button "Transform" [ref=e18]
+      - button "Set state" [ref=e19]
+- heading "Observed host events and confirmation steps" [level=2]
+- text: "{\n  \"events\": [],\n  \"steps\": []\n}"
+- button "Open OpenUI Inspect" [ref=e20]
+[
+  {
+    snapshot: {
+      ref: 'c18',
+      component: 'workflow-canvas',
+      actions: [ 'select', 'move', 'connect' ],
+      label: 'Support flow',
+      viewport: { x: 0, y: 0, zoom: 1 },
+      selected: [],
+      positions: {
+        a: { x: 20, y: 20 },
+        b: { x: 280, y: 20 },
+        c: { x: 280, y: 160 },
+        d: { x: 540, y: 20 }
+      },
+      nodes: [
+        { id: 'a', title: 'Start', kind: 'start', x: 20, y: 20 },
+        {
+          id: 'b',
+          title: 'Review order',
+          kind: 'agent',
+          x: 280,
+          y: 20
+        },
+        {
+          id: 'c',
+          title: 'Order review',
+          kind: 'agent',
+          x: 280,
+          y: 160
+        },
+        { id: 'd', title: 'Finish', kind: 'end', x: 540, y: 20 }
+      ],
+      connections: [ { id: 'ab', from: 'Start', to: 'Review order' } ]
+    }
+  },
+  {
+    actions: [
+      { type: 'move', args: [ 'd', { x: 520, y: 40 }, 'agent' ] },
+      { type: 'connect', args: [ { from: 'b', to: 'd' }, 'agent' ] },
+      {
+        type: 'delete',
+        args: [ { nodes: [ 'd' ], edges: [] }, 'agent' ]
+      }
+    ],
+    ambiguity: {
+      ok: false,
+      error: {
+        step: 0,
+        message: '"review" matches 2 nodes: Review order (b), Order review (c). Use a node id.'
+      },
+      steps: [],
+      appeared: [],
+      values: {}
+    }
+  },
+  {
+    refusal: {
+      ok: false,
+      error: {
+        step: 0,
+        message: 'Needs a person: "Delete Finish from Support flow". Ask them to make this change themselves.'
+      },
+      steps: [],
+      appeared: [],
+      values: {}
+    },
+    explicit: {
+      ok: false,
+      error: {
+        step: 0,
+        message: 'remove() deletes the current selection. Select the steps or connections first with select(nodes, edges), then call remove().'
+      },
+      steps: [],
+      appeared: [],
+      values: {}
+    },
+    approvedTarget: {
+      type: 'delete',
+      args: [ { nodes: [ 'd' ], edges: [] }, 'agent' ]
+    },
+    sentence: 'Delete Finish from Support flow'
+  },
+  {
+    locale: 'en',
+    mixed: false,
+    sentence: 'Delete 1 connection from Support flow',
+    target: { nodes: [], edges: [ 'ab' ] }
+  },
+  {
+    locale: 'en',
+    mixed: true,
+    sentence: 'Delete Review order and 1 connection from Support flow',
+    target: { nodes: [ 'b' ], edges: [ 'ab' ] }
+  },
+  {
+    locale: 'ar',
+    mixed: false,
+    sentence: 'حذف اتصال واحد من Support flow',
+    target: { nodes: [], edges: [ 'ab' ] }
+  },
+  {
+    locale: 'ar',
+    mixed: true,
+    sentence: 'حذف Review order واتصال واحد من Support flow',
+    target: { nodes: [ 'b' ], edges: [ 'ab' ] }
+  },
+  {
+    pending: {
+      ok: true,
+      steps: [
+        {
+          step: 0,
+          ref: 'c17',
+          changes: [
+            {
+              component: 'workflow-canvas',
+              label: 'Support flow',
+              key: 'selected',
+              value: [Array]
+            },
+            {
+              component: 'workflow-canvas',
+              label: 'Support flow',
+              key: 'positions',
+              value: [Object]
+            },
+            {
+              component: 'workflow-canvas',
+              label: 'Support flow',
+              key: 'nodes',
+              value: [Array]
+            },
+            {
+              component: 'workflow-canvas',
+              label: 'Support flow',
+              key: 'connections',
+              value: []
+            }
+          ]
+        }
+      ],
+      appeared: [],
+      values: {}
+    },
+    events: [
+      {
+        type: 'delete',
+        args: [ { nodes: [ 'a' ], edges: [] }, 'agent' ]
+      },
+      { type: 'insert', args: [ 'if-else', { source: 'agent' } ] }
+    ],
+    remaining: [ 'Review order', 'Order review', 'Finish' ]
+  },
+  {
+    paletteQuery: [
+      {
+        ref: 'c32',
+        component: 'workflow-palette',
+        actions: [ 'insert' ],
+        label: 'Node palette',
+        items: [
+          { value: 'agent', label: 'Agent' },
+          { value: 'end', label: 'End' },
+          { value: 'note', label: 'Note' },
+          { value: 'file-search', label: 'File search' },
+          { value: 'guardrails', label: 'Guardrails' },
+          { value: 'mcp', label: 'MCP' },
+          { value: 'if-else', label: 'If/else' },
+          { value: 'while', label: 'While' },
+          { value: 'user-approval', label: 'User approval' },
+          { value: 'classify', label: 'Classify' },
+          { value: 'transform', label: 'Transform' },
+          { value: 'set-state', label: 'Set state' }
+        ]
+      }
+    ],
+    inserted: [
+      { type: 'insert', args: [ 'if-else', { source: 'agent' } ] }
+    ],
+    bad: {
+      ok: false,
+      error: {
+        step: 0,
+        message: 'No node kind "If / else". Available kinds: Agent (agent), End (end), Note (note), File search (file-search), Guardrails (guardrails), MCP (mcp), If/else (if-else), While (while), User approval (user-approval), Classify (classify), Transform (transform), Set state (set-state).'
+      },
+      steps: [],
+      appeared: [],
+      values: {}
+    }
+  }
+]
+@@ -5,4 +5,3 @@
+-    - option "Start" [ref=e3]
+-    - option "Agent: Review order" [ref=e4]
+-    - option "Agent: Order review" [ref=e5]
+-    - option "End: Finish" [ref=e6]
++    - option "Agent: Review order" [ref=e3]
++    - option "Agent: Order review" [ref=e4]
++    - option "End: Finish" [ref=e5] [selected]
+@@ -32 +31 @@
+-- text: "{\n  \"events\": [],\n  \"steps\": []\n}"
++- text: "{\n  \"events\": [\n    {\n      \"type\": \"delete\",\n      \"args\": [\n        {\n          \"nodes\": [\n            \"a\"\n          ],\n          \"edges\": []\n        },\n     …[+841 chars]"
+
+Screenshot saved: canvas-palette.jpg
+[ok | 1638ms]

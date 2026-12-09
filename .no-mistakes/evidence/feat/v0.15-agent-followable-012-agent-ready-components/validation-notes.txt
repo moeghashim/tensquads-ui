@@ -1,0 +1,17 @@
+Live validation of d99ce8e4221657b06fb595b1cad2d94d2d79dbba
+
+Surface: built @tensquads/ui public exports and real @ui-sdk/react/agent in a disposable Vite React host at localhost:5188. Actual prebuilt preview at localhost:5189 via Wrangler. Inputs and callback state are synthetic and local. No model, API key, tenant, or external service was involved.
+
+Oracle: task 012, D31/D61, public component docs, and the existing fixture-specific control expectations. Browser assertions inspect real bridge responses, rendered inputs, graph snapshots, and host callbacks. The snapshots group exercised 158 English/Arabic OpenUI fixtures plus two React Avatar presence cases. Canvas, Palette, Inspector, RecordTable, and Chat were also exercised in the action groups.
+
+Commands and outcomes:
+- Supplied successful baseline (not re-run in this phase): CI=true MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- sh -c "pnpm install --frozen-lockfile && pnpm run check:all && pnpm run e2e:gate" — exit 0, as reported by outer executor.
+- aside repl --agent chatgpt --title 'Exercising agent contracts live' --file .agent-live/run-aside.js — exit 0; fixture snapshot sweep passed. Initial action-driver errors were corrected before re-driving.
+- aside repl --agent chatgpt --title 'Rechecking agent contracts' --file .agent-live/rerun-aside.js — exit 0; all five action groups passed.
+- MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- pnpm exec playwright test --config .agent-live/playwright.config.ts e2e/nodes-builder.spec.ts --grep 'Palette scrolls within the canvas at a short desktop viewport' — exit 0.
+- aside repl --agent chatgpt --title 'Capturing builder evidence' --file .agent-live/builder-evidence.js — exit 0; short-viewport Palette remained within canvas, last insertion control increased real builder nodes from 6 to 7, screenshots exported.
+- Inspected screenshots for Canvas, Arabic approval, Arabic Avatar presence, and short-viewport builder.
+
+Resolved setup issues: Vite initially served the wrong allow-list root; corrected to this worktree. Aside disallows absolute screenshot paths, so screenshots were exported as in-memory PNG bytes and decoded directly into this evidence directory. Initial driver captured only the first RecordTable callback argument, asserted a Dialog before its close transition settled, and queued selection on the same bridge behind pending approval. Corrected the disposable driver to use the documented full callback, wait for dialog state, and change selection through the rendered node while approval was pending. No product source change was needed. Original and final transcripts are retained separately.
+
+All test-owned tabs were explicitly closed. Both local servers were stopped intentionally with SIGINT (exit 130), after their successful browser checks. No CI, push, PR, or pipeline phase was executed here.

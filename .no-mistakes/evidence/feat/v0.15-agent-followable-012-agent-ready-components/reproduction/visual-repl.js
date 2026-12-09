@@ -1,0 +1,18 @@
+await openTab('http://127.0.0.1:5193/nodes?locale=en&theme=light');
+await page.setViewportSize({width:1280,height:560});
+console.log((await snapshot(page)).tree);
+await page.locator('html[data-hydrated="true"]').waitFor();
+const palette=page.locator('#builder-palette .ts-palette');
+await palette.getByRole('button').last().scrollIntoViewIfNeeded();
+console.log((await snapshot(page)).diff);
+console.log('SCREENSHOT_PALETTE:'+Buffer.from(await page.screenshot({fullPage:false})).toString('base64'));
+await closeTab(page);
+await openTab('http://127.0.0.1:5192/');
+console.log((await snapshot(page)).tree);
+await page.evaluate(()=>window.mount({mode:'approval',locale:'ar'}));
+console.log((await snapshot(page)).diff);
+console.log('SCREENSHOT_APPROVAL:'+Buffer.from(await page.screenshot({fullPage:false})).toString('base64'));
+await page.evaluate(()=>window.mount({mode:'avatars'}));
+console.log((await snapshot(page)).diff);
+console.log('SCREENSHOT_AVATAR:'+Buffer.from(await page.screenshot({fullPage:false})).toString('base64'));
+await closeTab(page);

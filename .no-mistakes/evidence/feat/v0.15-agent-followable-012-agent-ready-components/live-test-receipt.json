@@ -1,0 +1,30 @@
+{
+  "target": "2da29075807a8bc4874b28bb2835d4dcf23c6f86",
+  "focused_unit_exit": 0,
+  "production_preview_build_and_palette_playwright_exit": 0,
+  "browser_drivers": {
+    "canvas.js": {
+      "exit": 0,
+      "log": "canvas-palette.log"
+    },
+    "confirm.js": {
+      "exit": 0,
+      "log": "confirmations.log"
+    },
+    "snapshots.js": {
+      "exit": 0,
+      "log": "snapshots.log"
+    },
+    "chat-gallery.js": {
+      "exit": 0,
+      "log": "chat-gallery.log"
+    },
+    "palette-visual.js": {
+      "exit": 0,
+      "log": "palette-visual.log"
+    }
+  },
+  "environment": "Real React components and UI SDK in disposable Vite host with synthetic graph, refund, catalog and chat data. Production Cloudflare local preview for Nodes. Aside browser one-shot sessions.",
+  "cleanup": "Servers stopped. Temporary app, preview build, Wrangler state and Playwright outputs removed. Dependencies retained. No source changes.",
+  "baseline": "Configured full command was reported as exit 1 by outer executor; not rerun in targeted phase. Initial pnpm launcher failed before tests; repository mise toolchain succeeded."
+}

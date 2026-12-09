@@ -1,0 +1,638 @@
+[
+  {
+    "snapshot": [
+      {
+        "ref": "c1",
+        "component": "workflow-canvas-remove",
+        "actions": [
+          "remove"
+        ],
+        "label": "Delete from Support flow",
+        "confirm": "Select steps to delete from Support flow"
+      },
+      {
+        "ref": "c2",
+        "component": "workflow-canvas",
+        "actions": [
+          "select",
+          "move",
+          "connect"
+        ],
+        "label": "Support flow",
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        },
+        "selected": [],
+        "positions": {
+          "n1": {
+            "x": 20,
+            "y": 40
+          },
+          "n2": {
+            "x": 290,
+            "y": 40
+          },
+          "n3": {
+            "x": 290,
+            "y": 210
+          },
+          "n4": {
+            "x": 560,
+            "y": 40
+          }
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "title": "Start",
+            "kind": "start",
+            "x": 20,
+            "y": 40
+          },
+          {
+            "id": "n2",
+            "title": "Réview order",
+            "kind": "agent",
+            "x": 290,
+            "y": 40
+          },
+          {
+            "id": "n3",
+            "title": "Order review",
+            "kind": "agent",
+            "x": 290,
+            "y": 210
+          },
+          {
+            "id": "n4",
+            "title": "Finish",
+            "kind": "end",
+            "x": 560,
+            "y": 40
+          }
+        ],
+        "connections": [
+          {
+            "id": "e1",
+            "from": "Start",
+            "to": "Réview order"
+          }
+        ]
+      },
+      {
+        "ref": "c16",
+        "component": "workflow-palette",
+        "actions": [
+          "insert"
+        ],
+        "label": "Node palette",
+        "more": 12
+      }
+    ]
+  },
+  {
+    "amb": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "\"review order\" matches 2 nodes: Réview order (n2), Order review (n3). Use a node id."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {}
+    }
+  },
+  {
+    "select": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c2",
+          "changes": [
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "selected",
+              "value": [
+                "node:n1",
+                "node:n2"
+              ]
+            }
+          ]
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "move": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c2",
+          "changes": [
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "positions",
+              "value": {
+                "n1": {
+                  "x": 20,
+                  "y": 40
+                },
+                "n2": {
+                  "x": 321,
+                  "y": 123
+                },
+                "n3": {
+                  "x": 290,
+                  "y": 210
+                },
+                "n4": {
+                  "x": 560,
+                  "y": 40
+                }
+              }
+            },
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "nodes",
+              "value": [
+                {
+                  "id": "n1",
+                  "title": "Start",
+                  "kind": "start",
+                  "x": 20,
+                  "y": 40
+                },
+                {
+                  "id": "n2",
+                  "title": "Réview order",
+                  "kind": "agent",
+                  "x": 321,
+                  "y": 123
+                },
+                {
+                  "id": "n3",
+                  "title": "Order review",
+                  "kind": "agent",
+                  "x": 290,
+                  "y": 210
+                },
+                {
+                  "id": "n4",
+                  "title": "Finish",
+                  "kind": "end",
+                  "x": 560,
+                  "y": 40
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "connect": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c2",
+          "changes": [
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "connections",
+              "value": [
+                {
+                  "id": "e1",
+                  "from": "Start",
+                  "to": "Réview order"
+                },
+                {
+                  "id": "e2",
+                  "from": "Réview order",
+                  "to": "Finish"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "insert": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c16",
+          "changes": [
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "positions",
+              "value": {
+                "n1": {
+                  "x": 20,
+                  "y": 40
+                },
+                "n2": {
+                  "x": 321,
+                  "y": 123
+                },
+                "n3": {
+                  "x": 290,
+                  "y": 210
+                },
+                "n4": {
+                  "x": 560,
+                  "y": 40
+                },
+                "new4": {
+                  "x": 40,
+                  "y": 300
+                }
+              }
+            },
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "nodes",
+              "value": [
+                {
+                  "id": "n1",
+                  "title": "Start",
+                  "kind": "start",
+                  "x": 20,
+                  "y": 40
+                },
+                {
+                  "id": "n2",
+                  "title": "Réview order",
+                  "kind": "agent",
+                  "x": 321,
+                  "y": 123
+                },
+                {
+                  "id": "n3",
+                  "title": "Order review",
+                  "kind": "agent",
+                  "x": 290,
+                  "y": 210
+                },
+                {
+                  "id": "n4",
+                  "title": "Finish",
+                  "kind": "end",
+                  "x": 560,
+                  "y": 40
+                },
+                {
+                  "id": "new4",
+                  "title": "Inserted if-else",
+                  "kind": "if-else",
+                  "x": 40,
+                  "y": 300
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "alias": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "No node kind \"If / else\". Available kinds: Agent (agent), End (end), Note (note), File search (file-search), Guardrails (guardrails), MCP (mcp), If/else (if-else), While (while), User approval (user-approval), Classify (classify), Transform (transform), Set state (set-state)."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {}
+    },
+    "denied": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "The person said no to \"Delete Start and Réview order from Support flow\"."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {}
+    },
+    "explicit": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "remove() deletes the current selection. Select the steps or connections first with select(nodes, edges), then call remove()."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {}
+    },
+    "approved": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c1",
+          "changes": [
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "selected",
+              "value": []
+            },
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "positions",
+              "value": {
+                "n2": {
+                  "x": 321,
+                  "y": 123
+                },
+                "n3": {
+                  "x": 290,
+                  "y": 210
+                },
+                "n4": {
+                  "x": 560,
+                  "y": 40
+                },
+                "new4": {
+                  "x": 40,
+                  "y": 300
+                }
+              }
+            },
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "nodes",
+              "value": [
+                {
+                  "id": "n2",
+                  "title": "Réview order",
+                  "kind": "agent",
+                  "x": 321,
+                  "y": 123
+                },
+                {
+                  "id": "n3",
+                  "title": "Order review",
+                  "kind": "agent",
+                  "x": 290,
+                  "y": 210
+                },
+                {
+                  "id": "n4",
+                  "title": "Finish",
+                  "kind": "end",
+                  "x": 560,
+                  "y": 40
+                },
+                {
+                  "id": "new4",
+                  "title": "Inserted if-else",
+                  "kind": "if-else",
+                  "x": 40,
+                  "y": 300
+                }
+              ]
+            },
+            {
+              "component": "workflow-canvas",
+              "label": "Support flow",
+              "key": "connections",
+              "value": [
+                {
+                  "id": "e2",
+                  "from": "Réview order",
+                  "to": "Finish"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "seen": [
+      {
+        "ref": "c2",
+        "component": "workflow-canvas",
+        "label": "Support flow",
+        "action": "select",
+        "args": [
+          [
+            "review order"
+          ]
+        ]
+      },
+      {
+        "ref": "c2",
+        "component": "workflow-canvas",
+        "label": "Support flow",
+        "action": "select",
+        "args": [
+          [
+            "start",
+            "n2"
+          ]
+        ]
+      },
+      {
+        "ref": "c2",
+        "component": "workflow-canvas",
+        "label": "Support flow",
+        "action": "move",
+        "args": [
+          "n2",
+          321,
+          123
+        ]
+      },
+      {
+        "ref": "c2",
+        "component": "workflow-canvas",
+        "label": "Support flow",
+        "action": "connect",
+        "args": [
+          "n2",
+          "Finish"
+        ]
+      },
+      {
+        "ref": "c16",
+        "component": "workflow-palette",
+        "label": "Node palette",
+        "action": "insert",
+        "args": [
+          "if-else"
+        ]
+      },
+      {
+        "ref": "c16",
+        "component": "workflow-palette",
+        "label": "Node palette",
+        "action": "insert",
+        "args": [
+          "If / else"
+        ]
+      },
+      {
+        "ref": "c1",
+        "component": "workflow-canvas-remove",
+        "label": "Delete from Support flow",
+        "action": "remove",
+        "args": [],
+        "confirm": "Delete Start and Réview order from Support flow"
+      },
+      {
+        "ref": "c1",
+        "component": "workflow-canvas-remove",
+        "label": "Delete from Support flow",
+        "action": "remove",
+        "args": [
+          [
+            "n4"
+          ]
+        ],
+        "confirm": "Delete Start and Réview order from Support flow"
+      },
+      {
+        "ref": "c2",
+        "component": "workflow-canvas",
+        "label": "Support flow",
+        "action": "select",
+        "args": [
+          [
+            "n1"
+          ],
+          [
+            "e1"
+          ]
+        ]
+      },
+      {
+        "ref": "c1",
+        "component": "workflow-canvas-remove",
+        "label": "Delete from Support flow",
+        "action": "remove",
+        "args": [],
+        "confirm": "Delete Start and 1 connection from Support flow"
+      }
+    ],
+    "events": [
+      {
+        "type": "move",
+        "args": [
+          "n2",
+          {
+            "x": 321,
+            "y": 123
+          },
+          {
+            "source": "agent"
+          }
+        ]
+      },
+      {
+        "type": "connect",
+        "args": [
+          {
+            "from": "n2",
+            "to": "n4"
+          },
+          {
+            "source": "agent"
+          }
+        ]
+      },
+      {
+        "type": "insert",
+        "args": [
+          "if-else",
+          {
+            "source": "agent"
+          }
+        ]
+      },
+      {
+        "type": "delete",
+        "args": [
+          {
+            "nodes": [
+              "n1"
+            ],
+            "edges": [
+              "e1"
+            ]
+          },
+          {
+            "source": "agent"
+          }
+        ]
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "n2",
+          "kind": "agent",
+          "title": "Réview order",
+          "position": {
+            "x": 321,
+            "y": 123
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "agent",
+          "title": "Order review",
+          "position": {
+            "x": 290,
+            "y": 210
+          }
+        },
+        {
+          "id": "n4",
+          "kind": "end",
+          "title": "Finish",
+          "position": {
+            "x": 560,
+            "y": 40
+          }
+        },
+        {
+          "id": "new4",
+          "kind": "if-else",
+          "title": "Inserted if-else",
+          "position": {
+            "x": 40,
+            "y": 300
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e2",
+          "from": "n2",
+          "to": "n4"
+        }
+      ]
+    }
+  }
+]

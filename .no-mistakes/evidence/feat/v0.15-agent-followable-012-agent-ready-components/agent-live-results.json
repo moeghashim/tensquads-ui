@@ -1,0 +1,5472 @@
+[
+  {
+    "group": "money",
+    "result": "pass",
+    "evidence": [
+      {
+        "name": "en approve",
+        "refused": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Approve Issue refund ($42.00), Task T-1042\". Ask them to press \"Approve\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {}
+        },
+        "allowed": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c1",
+              "result": "Pressed \"Approve\"."
+            }
+          ],
+          "appeared": [],
+          "values": {}
+        },
+        "sentence": "Approve Issue refund ($42.00), Task T-1042",
+        "events": [
+          {
+            "name": "decision",
+            "args": [
+              {
+                "type": "ApprovalDecision",
+                "approvalId": "ap-1",
+                "decision": "approve",
+                "contentHash": "hash-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "en reject",
+        "refused": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Decline Issue refund ($42.00), Task T-1042\". Ask them to press \"Decline\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {}
+        },
+        "allowed": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c2",
+              "result": "Pressed \"Decline\"."
+            }
+          ],
+          "appeared": [],
+          "values": {}
+        },
+        "sentence": "Decline Issue refund ($42.00), Task T-1042",
+        "events": [
+          {
+            "name": "decision",
+            "args": [
+              {
+                "type": "ApprovalDecision",
+                "approvalId": "ap-1",
+                "decision": "reject",
+                "contentHash": "hash-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ar approve",
+        "refused": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"الموافقة على إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042\". Ask them to press \"موافقة\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {}
+        },
+        "allowed": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c5",
+              "result": "Pressed \"موافقة\"."
+            }
+          ],
+          "appeared": [],
+          "values": {}
+        },
+        "sentence": "الموافقة على إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042",
+        "events": [
+          {
+            "name": "decision",
+            "args": [
+              {
+                "type": "ApprovalDecision",
+                "approvalId": "ap-1",
+                "decision": "approve",
+                "contentHash": "hash-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ar reject",
+        "refused": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"رفض إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042\". Ask them to press \"رفض\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {}
+        },
+        "allowed": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c6",
+              "result": "Pressed \"رفض\"."
+            }
+          ],
+          "appeared": [],
+          "values": {}
+        },
+        "sentence": "رفض إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042",
+        "events": [
+          {
+            "name": "decision",
+            "args": [
+              {
+                "type": "ApprovalDecision",
+                "approvalId": "ap-1",
+                "decision": "reject",
+                "contentHash": "hash-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "currency edit",
+        "refused": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Edit Price for Leather Jacket\". Ask them to make this change themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {
+            "c11 Select all rows": true,
+            "c14 Select Leather Jacket": true,
+            "c18 Price for Leather Jacket": "420"
+          }
+        },
+        "allowed": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c18",
+              "changes": [
+                {
+                  "component": "input",
+                  "label": "Price for Leather Jacket",
+                  "key": "value",
+                  "value": "199"
+                }
+              ]
+            }
+          ],
+          "appeared": [],
+          "values": {
+            "c11 Select all rows": true,
+            "c14 Select Leather Jacket": true,
+            "c18 Price for Leather Jacket": "199"
+          }
+        },
+        "steps": [
+          {
+            "ref": "c18",
+            "component": "input",
+            "label": "Price for Leather Jacket",
+            "action": "setValue",
+            "args": [
+              "199"
+            ],
+            "confirm": "Edit Price for Leather Jacket"
+          }
+        ],
+        "events": [
+          {
+            "name": "commit",
+            "args": [
+              "p1",
+              "price",
+              "199"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "destructive",
+    "result": "pass",
+    "evidence": [
+      {
+        "name": "inspector",
+        "refused": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Delete \"Review order\"\". Ask them to press \"Delete\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {}
+        },
+        "allowed": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c1",
+              "result": "Pressed \"Delete\"."
+            }
+          ],
+          "appeared": [],
+          "values": {}
+        },
+        "steps": [
+          {
+            "ref": "c1",
+            "component": "button",
+            "label": "Delete",
+            "action": "press",
+            "args": [],
+            "confirm": "Delete \"Review order\""
+          }
+        ],
+        "events": [
+          {
+            "name": "inspector-delete",
+            "args": []
+          }
+        ]
+      },
+      {
+        "name": "workflowUnpublish",
+        "refused": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Unpublish the workflow “Order review”.\". Ask them to press \"Unpublish\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {}
+        },
+        "allowed": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c3",
+              "result": "Pressed \"Unpublish\", after opening c3. c3 is closed now."
+            }
+          ],
+          "appeared": [],
+          "values": {}
+        },
+        "steps": [
+          {
+            "ref": "c3",
+            "component": "menu",
+            "label": "Actions for Order review",
+            "action": "press",
+            "args": [
+              "Unpublish"
+            ]
+          },
+          {
+            "ref": "c3",
+            "component": "menu",
+            "label": "Actions for Order review",
+            "action": "press",
+            "args": [
+              "Unpublish"
+            ],
+            "confirm": "Unpublish the workflow “Order review”."
+          }
+        ],
+        "events": [
+          {
+            "name": "workflow-action",
+            "args": [
+              "unpublish"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "workflowDelete",
+        "refused": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Delete the workflow “Order review”.\". Ask them to press \"Delete\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {}
+        },
+        "allowed": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c3",
+              "result": "Pressed \"Delete\", after opening c3. c3 is closed now."
+            }
+          ],
+          "appeared": [],
+          "values": {}
+        },
+        "steps": [
+          {
+            "ref": "c3",
+            "component": "menu",
+            "label": "Actions for Order review",
+            "action": "press",
+            "args": [
+              "Delete"
+            ]
+          },
+          {
+            "ref": "c3",
+            "component": "menu",
+            "label": "Actions for Order review",
+            "action": "press",
+            "args": [
+              "Delete"
+            ],
+            "confirm": "Delete the workflow “Order review”."
+          }
+        ],
+        "events": [
+          {
+            "name": "workflow-action",
+            "args": [
+              "delete"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "menuArchive",
+        "refused": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Archive\". Ask them to press \"Archive\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {}
+        },
+        "allowed": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c6",
+              "result": "Pressed \"Archive\", after opening c6. c6 is closed now."
+            }
+          ],
+          "appeared": [],
+          "values": {}
+        },
+        "steps": [
+          {
+            "ref": "c6",
+            "component": "menu",
+            "label": "Row actions",
+            "action": "press",
+            "args": [
+              "Archive"
+            ]
+          },
+          {
+            "ref": "c6",
+            "component": "menu",
+            "label": "Row actions",
+            "action": "press",
+            "args": [
+              "Archive"
+            ],
+            "confirm": "Archive"
+          }
+        ],
+        "events": [
+          {
+            "name": "menu-action",
+            "args": [
+              {
+                "value": "archive"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "dialogDelete forever",
+        "refused": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Delete draft\". Ask them to press \"Delete forever\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {}
+        },
+        "allowed": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c8",
+              "result": "Pressed \"Delete forever\", after opening c8. c8 is closed now."
+            }
+          ],
+          "appeared": [],
+          "values": {}
+        },
+        "steps": [
+          {
+            "ref": "c8",
+            "component": "dialog",
+            "label": "Review",
+            "action": "press",
+            "args": [
+              "Delete forever"
+            ]
+          },
+          {
+            "ref": "c8",
+            "component": "dialog",
+            "label": "Review",
+            "action": "press",
+            "args": [
+              "Delete forever"
+            ],
+            "confirm": "Delete draft"
+          }
+        ],
+        "events": []
+      },
+      {
+        "name": "splitDelete draft",
+        "refused": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Delete draft\". Ask them to press \"Delete draft\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {}
+        },
+        "allowed": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c15",
+              "result": "Pressed \"Delete draft\", after opening c15. c15 is closed now."
+            }
+          ],
+          "appeared": [],
+          "values": {}
+        },
+        "steps": [
+          {
+            "ref": "c15",
+            "component": "menu",
+            "label": "Publish options",
+            "action": "press",
+            "args": [
+              "Delete draft"
+            ]
+          },
+          {
+            "ref": "c15",
+            "component": "menu",
+            "label": "Publish options",
+            "action": "press",
+            "args": [
+              "Delete draft"
+            ],
+            "confirm": "Delete draft"
+          }
+        ],
+        "events": [
+          {
+            "name": "split-action",
+            "args": [
+              "delete"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "bulk",
+        "refused": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Apply 1 change for \"Product descriptions\"\". Ask them to press \"Apply 1\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {
+            "c16 Include Jacket": true,
+            "c17 Rows to review": [
+              "r1"
+            ]
+          }
+        },
+        "allowed": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c18",
+              "result": "Pressed \"Apply 1\".",
+              "gone": [
+                "c16 Include Jacket",
+                "c17 Rows to review",
+                "c18 Apply 1"
+              ]
+            }
+          ],
+          "appeared": [
+            {
+              "ref": "c19",
+              "component": "button",
+              "actions": [
+                "press"
+              ],
+              "label": "Undo"
+            }
+          ],
+          "values": {
+            "c17 Rows to review": [
+              "r1"
+            ],
+            "c16 Include Jacket": true
+          }
+        },
+        "steps": [
+          {
+            "ref": "c18",
+            "component": "button",
+            "label": "Apply 1",
+            "action": "press",
+            "args": [],
+            "confirm": "Apply 1 change for \"Product descriptions\""
+          }
+        ],
+        "events": [
+          {
+            "name": "apply",
+            "args": [
+              [
+                "r1"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "table row",
+        "refused": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Delete 1 product\". Ask them to press \"Delete product\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {
+            "c22 Select all rows": true,
+            "c25 Select Leather Jacket": true,
+            "c17 Rows to review": [
+              "r1"
+            ],
+            "c16 Include Jacket": true
+          }
+        },
+        "allowed": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c26",
+              "result": "Pressed \"Delete product\". c26 is closed now.",
+              "changes": [
+                {
+                  "component": "menu",
+                  "key": "open",
+                  "value": false
+                }
+              ]
+            }
+          ],
+          "appeared": [],
+          "values": {
+            "c22 Select all rows": true,
+            "c25 Select Leather Jacket": true,
+            "c17 Rows to review": [
+              "r1"
+            ],
+            "c16 Include Jacket": true
+          }
+        },
+        "steps": [
+          {
+            "ref": "c26",
+            "component": "menu",
+            "label": "Delete product",
+            "action": "press",
+            "args": [
+              "Delete product"
+            ],
+            "confirm": "Delete 1 product"
+          }
+        ],
+        "events": [
+          {
+            "name": "row-delete",
+            "args": [
+              [
+                "p1"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "table bulk",
+        "refused": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Delete 1 products\". Ask them to press \"Delete selected\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {
+            "c22 Select all rows": true,
+            "c25 Select Leather Jacket": true,
+            "c17 Rows to review": [
+              "r1"
+            ],
+            "c16 Include Jacket": true
+          }
+        },
+        "allowed": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c21",
+              "result": "Pressed \"Delete selected\"."
+            }
+          ],
+          "appeared": [],
+          "values": {
+            "c22 Select all rows": true,
+            "c25 Select Leather Jacket": true,
+            "c17 Rows to review": [
+              "r1"
+            ],
+            "c16 Include Jacket": true
+          }
+        },
+        "steps": [
+          {
+            "ref": "c21",
+            "component": "button",
+            "label": "Delete selected",
+            "action": "press",
+            "args": [],
+            "confirm": "Delete 1 products"
+          }
+        ],
+        "events": [
+          {
+            "name": "bulk-delete",
+            "args": [
+              [
+                "p1"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "canvas",
+    "result": "pass",
+    "evidence": [
+      {
+        "name": "title/id actions and ambiguous title refusal",
+        "snapshot": {
+          "ref": "c2",
+          "component": "workflow-canvas",
+          "actions": [
+            "select",
+            "move",
+            "connect"
+          ],
+          "label": "Support flow",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "zoom": 1
+          },
+          "selected": [],
+          "positions": {
+            "n1": {
+              "x": 0,
+              "y": 0
+            },
+            "n2": {
+              "x": 260,
+              "y": 0
+            },
+            "n3": {
+              "x": 260,
+              "y": 140
+            },
+            "n4": {
+              "x": 530,
+              "y": 0
+            }
+          },
+          "nodes": [
+            {
+              "id": "n1",
+              "title": "Start",
+              "kind": "start",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "n2",
+              "title": "Réview order",
+              "kind": "agent",
+              "x": 260,
+              "y": 0
+            },
+            {
+              "id": "n3",
+              "title": "Order review",
+              "kind": "agent",
+              "x": 260,
+              "y": 140
+            },
+            {
+              "id": "n4",
+              "title": "Finish",
+              "kind": "end",
+              "x": 530,
+              "y": 0
+            }
+          ],
+          "connections": [
+            {
+              "id": "e1",
+              "from": "Start",
+              "to": "Réview order"
+            }
+          ]
+        },
+        "ambiguous": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "\"review\" matches 2 nodes: Réview order (n2), Order review (n3). Use a node id."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {}
+        },
+        "refused": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Delete Finish from Support flow\". Ask them to make this change themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {}
+        },
+        "removed": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c1",
+              "changes": [
+                {
+                  "component": "workflow-canvas",
+                  "label": "Support flow",
+                  "key": "selected",
+                  "value": []
+                },
+                {
+                  "component": "workflow-canvas",
+                  "label": "Support flow",
+                  "key": "positions",
+                  "value": {
+                    "n1": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "n2": {
+                      "x": 260,
+                      "y": 0
+                    },
+                    "n3": {
+                      "x": 260,
+                      "y": 140
+                    }
+                  }
+                },
+                {
+                  "component": "workflow-canvas",
+                  "label": "Support flow",
+                  "key": "nodes",
+                  "value": [
+                    {
+                      "id": "n1",
+                      "title": "Start",
+                      "kind": "start",
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "id": "n2",
+                      "title": "Réview order",
+                      "kind": "agent",
+                      "x": 260,
+                      "y": 0
+                    },
+                    {
+                      "id": "n3",
+                      "title": "Order review",
+                      "kind": "agent",
+                      "x": 260,
+                      "y": 140
+                    }
+                  ]
+                },
+                {
+                  "component": "workflow-canvas",
+                  "label": "Support flow",
+                  "key": "connections",
+                  "value": [
+                    {
+                      "id": "e1",
+                      "from": "Start",
+                      "to": "Réview order"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "appeared": [],
+          "values": {}
+        },
+        "events": [
+          {
+            "name": "select",
+            "args": [
+              {
+                "nodes": [
+                  "n4"
+                ],
+                "edges": []
+              },
+              {
+                "reason": "imperative",
+                "source": "agent",
+                "canceled": false
+              }
+            ]
+          },
+          {
+            "name": "move",
+            "args": [
+              "n4",
+              {
+                "x": 570,
+                "y": 40
+              },
+              {
+                "reason": "imperative",
+                "source": "agent",
+                "canceled": false
+              }
+            ]
+          },
+          {
+            "name": "connect",
+            "args": [
+              {
+                "from": "n2",
+                "to": "n4"
+              },
+              {
+                "reason": "imperative",
+                "source": "agent",
+                "canceled": false
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "args": [
+              {
+                "nodes": [
+                  "n4"
+                ],
+                "edges": []
+              },
+              {
+                "reason": "imperative",
+                "source": "agent",
+                "canceled": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "en edge-only deletion",
+        "confirm": "Delete 1 connection from Support flow",
+        "events": [
+          {
+            "name": "select",
+            "args": [
+              {
+                "nodes": [],
+                "edges": [
+                  "e1"
+                ]
+              },
+              {
+                "reason": "imperative",
+                "source": "agent",
+                "canceled": false
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "args": [
+              {
+                "nodes": [],
+                "edges": [
+                  "e1"
+                ]
+              },
+              {
+                "reason": "imperative",
+                "source": "agent",
+                "canceled": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "en mixed deletion",
+        "confirm": "Delete Start and 1 connection from Support flow",
+        "events": [
+          {
+            "name": "select",
+            "args": [
+              {
+                "nodes": [
+                  "n1"
+                ],
+                "edges": [
+                  "e1"
+                ]
+              },
+              {
+                "reason": "imperative",
+                "source": "agent",
+                "canceled": false
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "args": [
+              {
+                "nodes": [
+                  "n1"
+                ],
+                "edges": [
+                  "e1"
+                ]
+              },
+              {
+                "reason": "imperative",
+                "source": "agent",
+                "canceled": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ar edge-only deletion",
+        "confirm": "حذف اتصال واحد من Support flow",
+        "events": [
+          {
+            "name": "select",
+            "args": [
+              {
+                "nodes": [],
+                "edges": [
+                  "e1"
+                ]
+              },
+              {
+                "reason": "imperative",
+                "source": "agent",
+                "canceled": false
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "args": [
+              {
+                "nodes": [],
+                "edges": [
+                  "e1"
+                ]
+              },
+              {
+                "reason": "imperative",
+                "source": "agent",
+                "canceled": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ar mixed deletion",
+        "confirm": "حذف Start واتصال واحد من Support flow",
+        "events": [
+          {
+            "name": "select",
+            "args": [
+              {
+                "nodes": [
+                  "n1"
+                ],
+                "edges": [
+                  "e1"
+                ]
+              },
+              {
+                "reason": "imperative",
+                "source": "agent",
+                "canceled": false
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "args": [
+              {
+                "nodes": [
+                  "n1"
+                ],
+                "edges": [
+                  "e1"
+                ]
+              },
+              {
+                "reason": "imperative",
+                "source": "agent",
+                "canceled": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "explicit removal target rejected",
+        "explicit": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "remove() deletes the current selection. Select the steps or connections first with select(nodes, edges), then call remove()."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {}
+        },
+        "events": [
+          {
+            "name": "select",
+            "args": [
+              {
+                "nodes": [
+                  "n1"
+                ],
+                "edges": []
+              },
+              {
+                "reason": "imperative",
+                "source": "agent",
+                "canceled": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "selection changed during pending approval",
+        "deferred": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c1",
+              "changes": [
+                {
+                  "component": "workflow-canvas",
+                  "label": "Support flow",
+                  "key": "selected",
+                  "value": [
+                    "node:n4"
+                  ]
+                },
+                {
+                  "component": "workflow-canvas",
+                  "label": "Support flow",
+                  "key": "positions",
+                  "value": {
+                    "n2": {
+                      "x": 260,
+                      "y": 0
+                    },
+                    "n3": {
+                      "x": 260,
+                      "y": 140
+                    },
+                    "n4": {
+                      "x": 530,
+                      "y": 0
+                    }
+                  }
+                },
+                {
+                  "component": "workflow-canvas",
+                  "label": "Support flow",
+                  "key": "nodes",
+                  "value": [
+                    {
+                      "id": "n2",
+                      "title": "Réview order",
+                      "kind": "agent",
+                      "x": 260,
+                      "y": 0
+                    },
+                    {
+                      "id": "n3",
+                      "title": "Order review",
+                      "kind": "agent",
+                      "x": 260,
+                      "y": 140
+                    },
+                    {
+                      "id": "n4",
+                      "title": "Finish",
+                      "kind": "end",
+                      "x": 530,
+                      "y": 0
+                    }
+                  ]
+                },
+                {
+                  "component": "workflow-canvas",
+                  "label": "Support flow",
+                  "key": "connections",
+                  "value": []
+                }
+              ]
+            }
+          ],
+          "appeared": [],
+          "values": {}
+        },
+        "steps": [
+          {
+            "ref": "c1",
+            "component": "workflow-canvas-remove",
+            "label": "Delete from Support flow",
+            "action": "remove",
+            "args": [],
+            "confirm": "Delete Start from Support flow"
+          },
+          {
+            "ref": "c1",
+            "component": "workflow-canvas-remove",
+            "label": "Delete from Support flow",
+            "action": "remove",
+            "args": []
+          }
+        ],
+        "events": [
+          {
+            "name": "select",
+            "args": [
+              {
+                "nodes": [
+                  "n4"
+                ],
+                "edges": []
+              },
+              {
+                "reason": "item-press",
+                "source": "programmatic",
+                "canceled": false
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "args": [
+              {
+                "nodes": [
+                  "n1"
+                ],
+                "edges": []
+              },
+              {
+                "reason": "imperative",
+                "source": "agent",
+                "canceled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "palette",
+    "result": "pass",
+    "evidence": {
+      "snapshot": {
+        "ref": "c14",
+        "component": "workflow-palette",
+        "actions": [
+          "insert"
+        ],
+        "label": "Node palette",
+        "more": 12
+      },
+      "queried": [
+        {
+          "ref": "c14",
+          "component": "workflow-palette",
+          "actions": [
+            "insert"
+          ],
+          "label": "Node palette",
+          "items": [
+            {
+              "value": "agent",
+              "label": "Agent"
+            },
+            {
+              "value": "end",
+              "label": "End"
+            },
+            {
+              "value": "note",
+              "label": "Note"
+            },
+            {
+              "value": "file-search",
+              "label": "File search"
+            },
+            {
+              "value": "guardrails",
+              "label": "Guardrails"
+            },
+            {
+              "value": "mcp",
+              "label": "MCP"
+            },
+            {
+              "value": "if-else",
+              "label": "If/else"
+            },
+            {
+              "value": "while",
+              "label": "While"
+            },
+            {
+              "value": "user-approval",
+              "label": "User approval"
+            },
+            {
+              "value": "classify",
+              "label": "Classify"
+            },
+            {
+              "value": "transform",
+              "label": "Transform"
+            },
+            {
+              "value": "set-state",
+              "label": "Set state"
+            }
+          ]
+        }
+      ],
+      "refused": {
+        "ok": false,
+        "error": {
+          "step": 0,
+          "message": "No node kind \"If / else\". Available kinds: Agent (agent), End (end), Note (note), File search (file-search), Guardrails (guardrails), MCP (mcp), If/else (if-else), While (while), User approval (user-approval), Classify (classify), Transform (transform), Set state (set-state)."
+        },
+        "steps": [],
+        "appeared": [],
+        "values": {}
+      },
+      "events": [
+        {
+          "name": "insert",
+          "args": [
+            "agent",
+            {
+              "source": "agent"
+            }
+          ]
+        },
+        {
+          "name": "insert",
+          "args": [
+            "if-else",
+            {
+              "source": "agent"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "group": "ordinary",
+    "result": "pass",
+    "evidence": [
+      {
+        "name": "chat and question",
+        "results": [
+          {
+            "ok": true,
+            "steps": [
+              {
+                "step": 0,
+                "ref": "c1",
+                "result": "Pressed \"Aramex\"."
+              }
+            ],
+            "appeared": [],
+            "values": {
+              "c3 Message": ""
+            }
+          },
+          {
+            "ok": true,
+            "steps": [
+              {
+                "step": 0,
+                "ref": "c3",
+                "changes": [
+                  {
+                    "component": "textarea",
+                    "label": "Message",
+                    "key": "value",
+                    "value": "Ship express orders first"
+                  }
+                ]
+              }
+            ],
+            "appeared": [],
+            "values": {
+              "c3 Message": "Ship express orders first"
+            }
+          },
+          {
+            "ok": true,
+            "steps": [
+              {
+                "step": 0,
+                "ref": "c4",
+                "result": "Pressed \"Send\".",
+                "changes": [
+                  {
+                    "component": "textarea",
+                    "label": "Message",
+                    "key": "value",
+                    "value": ""
+                  }
+                ]
+              }
+            ],
+            "appeared": [],
+            "values": {
+              "c3 Message": ""
+            }
+          }
+        ],
+        "steps": [
+          {
+            "ref": "c1",
+            "component": "button",
+            "label": "Aramex",
+            "action": "press",
+            "args": []
+          },
+          {
+            "ref": "c3",
+            "component": "textarea",
+            "label": "Message",
+            "action": "setValue",
+            "args": [
+              "Ship express orders first"
+            ]
+          },
+          {
+            "ref": "c4",
+            "component": "button",
+            "label": "Send",
+            "action": "press",
+            "args": []
+          }
+        ],
+        "events": [
+          {
+            "name": "answer",
+            "args": [
+              {
+                "type": "OwnerAnswer",
+                "questionId": "q-9",
+                "text": "Aramex"
+              }
+            ]
+          },
+          {
+            "name": "send",
+            "args": [
+              "Ship express orders first"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ordinary text edit",
+        "steps": [
+          {
+            "ref": "c14",
+            "component": "input",
+            "label": "Product for Leather Jacket",
+            "action": "setValue",
+            "args": [
+              "Wool Coat"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "snapshots",
+    "result": "pass",
+    "evidence": [
+      {
+        "name": "Accordion",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c73",
+            "component": "accordion",
+            "actions": [
+              "setValue",
+              "open",
+              "close",
+              "toggle",
+              "openAll",
+              "closeAll"
+            ],
+            "label": "الأقسام",
+            "value": [
+              "delivery"
+            ],
+            "items": [
+              {
+                "value": "delivery",
+                "label": "قواعد التوصيل في اليوم نفسه بالرياض"
+              },
+              {
+                "value": "refunds",
+                "label": "حد الموافقة على الاسترداد"
+              }
+            ],
+            "buttons": [
+              "قواعد التوصيل في اليوم نفسه بالرياض",
+              "حد الموافقة على الاسترداد"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Accordion",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c74",
+            "component": "accordion",
+            "actions": [
+              "setValue",
+              "open",
+              "close",
+              "toggle",
+              "openAll",
+              "closeAll"
+            ],
+            "label": "Sections",
+            "value": [
+              "delivery"
+            ],
+            "items": [
+              {
+                "value": "delivery",
+                "label": "Same-day Riyadh delivery rules"
+              },
+              {
+                "value": "refunds",
+                "label": "Refund approval threshold"
+              }
+            ],
+            "buttons": [
+              "Same-day Riyadh delivery rules",
+              "Refund approval threshold"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ActivityFeed",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c75",
+            "component": "activity-feed",
+            "actions": [],
+            "label": "سجل البحث المباشر"
+          }
+        ]
+      },
+      {
+        "name": "ActivityFeed",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c76",
+            "component": "activity-feed",
+            "actions": [],
+            "label": "Live research feed"
+          }
+        ]
+      },
+      {
+        "name": "AgentRun",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c77",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "إرسال"
+          },
+          {
+            "ref": "c78",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "عرض المسودة"
+          },
+          {
+            "ref": "c79",
+            "component": "agent-run",
+            "actions": [],
+            "label": "إعداد رسالة تأكيد الشحن — كيوتو، تم"
+          }
+        ]
+      },
+      {
+        "name": "AgentRun",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c80",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Ship"
+          },
+          {
+            "ref": "c81",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "View draft"
+          },
+          {
+            "ref": "c82",
+            "component": "agent-run",
+            "actions": [],
+            "label": "Draft dispatch confirmation — Kyoto, Done"
+          }
+        ]
+      },
+      {
+        "name": "AlertBanner",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c83",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "إعادة التخزين"
+          },
+          {
+            "ref": "c84",
+            "component": "alert-banner",
+            "actions": [
+              "dismiss",
+              "press"
+            ],
+            "label": "انخفاض مخزون الأكواب الفخارية",
+            "open": true,
+            "text": [
+              "انخفاض مخزون الأكواب الفخارية",
+              "يفيد الجيزة ببقاء ٦ قطع فقط في مركز شمال الرياض."
+            ],
+            "buttons": [
+              "إعادة التخزين",
+              "إغلاق"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "AlertBanner",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c85",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Restock"
+          },
+          {
+            "ref": "c86",
+            "component": "alert-banner",
+            "actions": [
+              "dismiss",
+              "press"
+            ],
+            "label": "Low stock on stoneware mugs",
+            "open": true,
+            "text": [
+              "Low stock on stoneware mugs",
+              "Giza reports 6 units remaining at Riyadh North Hub."
+            ],
+            "buttons": [
+              "Restock",
+              "Dismiss"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "AlertDialog",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c87",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "استرداد الطلب"
+          },
+          {
+            "ref": "c88",
+            "component": "alert-dialog",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "استرداد الطلب",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "AlertDialog",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c89",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Refund order"
+          },
+          {
+            "ref": "c90",
+            "component": "alert-dialog",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Refund order",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "ApprovalCard",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c91",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "السماح مرة واحدة",
+            "confirm": "الموافقة على استرداد (‏٤٢٫٠٠ US$), المهمة task-1042"
+          },
+          {
+            "ref": "c92",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "السماح دائمًا",
+            "confirm": "السماح دائمًا بـ استرداد (‏٤٢٫٠٠ US$), المهمة task-1042"
+          },
+          {
+            "ref": "c6",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "رفض",
+            "confirm": "رفض استرداد (‏٤٢٫٠٠ US$), المهمة task-1042"
+          }
+        ]
+      },
+      {
+        "name": "ApprovalCard",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c94",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Allow once",
+            "confirm": "Approve Refund ($42.00), Task task-1042"
+          },
+          {
+            "ref": "c95",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Always allow",
+            "confirm": "Always allow Refund ($42.00), Task task-1042"
+          },
+          {
+            "ref": "c96",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Deny",
+            "confirm": "Decline Refund ($42.00), Task task-1042"
+          }
+        ]
+      },
+      {
+        "name": "Autocomplete",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c97",
+            "component": "autocomplete",
+            "actions": [
+              "setOpen",
+              "setValue",
+              "clear"
+            ],
+            "label": "رمز المنتج أو اسمه",
+            "open": false,
+            "value": "غطاء كتان رملي",
+            "query": "غطاء كتان رملي"
+          }
+        ]
+      },
+      {
+        "name": "Autocomplete",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c98",
+            "component": "autocomplete",
+            "actions": [
+              "setOpen",
+              "setValue",
+              "clear"
+            ],
+            "label": "Product SKU or title",
+            "open": false,
+            "value": "Linen throw, sand",
+            "query": "Linen throw, sand"
+          }
+        ]
+      },
+      {
+        "name": "Avatar",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c99",
+            "component": "avatar",
+            "actions": [],
+            "label": "بترا، قيد العمل، متصل"
+          }
+        ]
+      },
+      {
+        "name": "Avatar",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c100",
+            "component": "avatar",
+            "actions": [],
+            "label": "Petra, Running skill, Online"
+          }
+        ]
+      },
+      {
+        "name": "AvatarStack",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c101",
+            "component": "avatar",
+            "actions": [],
+            "label": "مو، متصل"
+          },
+          {
+            "ref": "c102",
+            "component": "avatar",
+            "actions": [],
+            "label": "بترا، في استراحة، متصل"
+          },
+          {
+            "ref": "c103",
+            "component": "avatar",
+            "actions": [],
+            "label": "بيزا، قيد العمل، بعيد"
+          }
+        ]
+      },
+      {
+        "name": "AvatarStack",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c104",
+            "component": "avatar",
+            "actions": [],
+            "label": "Moe Ghashim, Online"
+          },
+          {
+            "ref": "c105",
+            "component": "avatar",
+            "actions": [],
+            "label": "Petra, Idle, Online"
+          },
+          {
+            "ref": "c106",
+            "component": "avatar",
+            "actions": [],
+            "label": "Pisa, Running skill, Away"
+          }
+        ]
+      },
+      {
+        "name": "Badge",
+        "locale": "ar",
+        "snapshot": []
+      },
+      {
+        "name": "Badge",
+        "locale": "en",
+        "snapshot": []
+      },
+      {
+        "name": "BarChart",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c107",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "١٥ أكتوبر: ١٢",
+            "open": false
+          },
+          {
+            "ref": "c108",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "١٦ أكتوبر: ١٤",
+            "open": false
+          },
+          {
+            "ref": "c109",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "١٧ أكتوبر: ١٠",
+            "open": false
+          },
+          {
+            "ref": "c110",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "١٨ أكتوبر: ١٨",
+            "open": false
+          },
+          {
+            "ref": "c111",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "١٩ أكتوبر: ١٦",
+            "open": false
+          },
+          {
+            "ref": "c112",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "٢٠ أكتوبر: ١٣",
+            "open": false
+          },
+          {
+            "ref": "c113",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "٢١ أكتوبر: ١٥",
+            "open": false
+          },
+          {
+            "ref": "c114",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "٢٢ أكتوبر: ١٧",
+            "open": false
+          },
+          {
+            "ref": "c115",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "٢٣ أكتوبر: ٢٠",
+            "open": false
+          },
+          {
+            "ref": "c116",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "٢٤ أكتوبر: ١٩",
+            "open": false
+          },
+          {
+            "ref": "c117",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "٢٥ أكتوبر: ٢٢",
+            "open": false
+          },
+          {
+            "ref": "c118",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "٢٦ أكتوبر: ١٨",
+            "open": false
+          },
+          {
+            "ref": "c119",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "٢٧ أكتوبر: ٢٤",
+            "open": false
+          },
+          {
+            "ref": "c120",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "٢٨ أكتوبر: ٢١",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "BarChart",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c121",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Oct 15: 12",
+            "open": false
+          },
+          {
+            "ref": "c122",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Oct 16: 14",
+            "open": false
+          },
+          {
+            "ref": "c123",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Oct 17: 10",
+            "open": false
+          },
+          {
+            "ref": "c124",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Oct 18: 18",
+            "open": false
+          },
+          {
+            "ref": "c125",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Oct 19: 16",
+            "open": false
+          },
+          {
+            "ref": "c126",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Oct 20: 13",
+            "open": false
+          },
+          {
+            "ref": "c127",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Oct 21: 15",
+            "open": false
+          },
+          {
+            "ref": "c128",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Oct 22: 17",
+            "open": false
+          },
+          {
+            "ref": "c129",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Oct 23: 20",
+            "open": false
+          },
+          {
+            "ref": "c130",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Oct 24: 19",
+            "open": false
+          },
+          {
+            "ref": "c131",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Oct 25: 22",
+            "open": false
+          },
+          {
+            "ref": "c132",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Oct 26: 18",
+            "open": false
+          },
+          {
+            "ref": "c133",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Oct 27: 24",
+            "open": false
+          },
+          {
+            "ref": "c134",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Oct 28: 21",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "Bars",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c135",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "النمو: ٤ شركات، ٢٧ فريقًا",
+            "row": "النمو ٤ شركات، ٢٧ فريقًا",
+            "open": false
+          },
+          {
+            "ref": "c136",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "الأساسية: شركتان، ٥ فرق",
+            "row": "الأساسية شركتان، ٥ فرق",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "Bars",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c137",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Growth: 4 companies, 27 squads",
+            "row": "Growth 4 companies, 27 squads",
+            "open": false
+          },
+          {
+            "ref": "c138",
+            "component": "tooltip",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Starter: 2 companies, 5 squads",
+            "row": "Starter 2 companies, 5 squads",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "Breadcrumbs",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c139",
+            "component": "breadcrumbs",
+            "actions": [],
+            "label": "مسار التنقل"
+          }
+        ]
+      },
+      {
+        "name": "Breadcrumbs",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c140",
+            "component": "breadcrumbs",
+            "actions": [],
+            "label": "Breadcrumb"
+          }
+        ]
+      },
+      {
+        "name": "BulkGeneration",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c141",
+            "component": "checkbox",
+            "actions": [
+              "setChecked"
+            ],
+            "label": "تضمين إبريق ترشيح خزفي",
+            "checked": true,
+            "value": "sku-1042"
+          },
+          {
+            "ref": "c142",
+            "component": "checkbox",
+            "actions": [
+              "setChecked"
+            ],
+            "label": "تضمين مفرش طاولة كتان",
+            "checked": false,
+            "value": "sku-1048"
+          },
+          {
+            "ref": "c143",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "إعادة محاولة مطحنة بهارات نحاسية"
+          },
+          {
+            "ref": "c144",
+            "component": "checkbox",
+            "actions": [
+              "setValue",
+              "setAll"
+            ],
+            "label": "الصفوف للمراجعة",
+            "value": [
+              "sku-1042"
+            ]
+          },
+          {
+            "ref": "c145",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "إعادة ١ فاشلة"
+          },
+          {
+            "ref": "c146",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "تطبيق ١",
+            "confirm": "تطبيق ١ تعديلًا على \"أوصاف المنتجات · عربي وإنجليزي\""
+          }
+        ]
+      },
+      {
+        "name": "BulkGeneration",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c147",
+            "component": "checkbox",
+            "actions": [
+              "setChecked"
+            ],
+            "label": "Include Ceramic pour-over kettle",
+            "checked": true,
+            "value": "sku-1042"
+          },
+          {
+            "ref": "c148",
+            "component": "checkbox",
+            "actions": [
+              "setChecked"
+            ],
+            "label": "Include Linen table runner",
+            "checked": false,
+            "value": "sku-1048"
+          },
+          {
+            "ref": "c149",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Retry Brass spice grinder"
+          },
+          {
+            "ref": "c150",
+            "component": "checkbox",
+            "actions": [
+              "setValue",
+              "setAll"
+            ],
+            "label": "Rows to review",
+            "value": [
+              "sku-1042"
+            ]
+          },
+          {
+            "ref": "c151",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Retry 1 failed"
+          },
+          {
+            "ref": "c152",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Apply 1",
+            "confirm": "Apply 1 change for \"Product descriptions · AR + EN\""
+          }
+        ]
+      },
+      {
+        "name": "Button",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c153",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "متابعة"
+          }
+        ]
+      },
+      {
+        "name": "Button",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c154",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Continue"
+          }
+        ]
+      },
+      {
+        "name": "Card",
+        "locale": "ar",
+        "snapshot": []
+      },
+      {
+        "name": "Card",
+        "locale": "en",
+        "snapshot": []
+      },
+      {
+        "name": "ChatLauncher",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c155",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "اسأل بيترا ، ٤ بانتظارك"
+          }
+        ]
+      },
+      {
+        "name": "ChatLauncher",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c156",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Ask Petra , 4 waiting"
+          }
+        ]
+      },
+      {
+        "name": "ChatReply",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c153",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "متابعة"
+          }
+        ]
+      },
+      {
+        "name": "ChatReply",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c154",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Continue"
+          }
+        ]
+      },
+      {
+        "name": "Checkbox",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c159",
+            "component": "checkbox",
+            "actions": [
+              "setChecked"
+            ],
+            "label": "إسناد تلقائي إلى بيزا",
+            "checked": true,
+            "value": "on"
+          }
+        ]
+      },
+      {
+        "name": "Checkbox",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c160",
+            "component": "checkbox",
+            "actions": [
+              "setChecked"
+            ],
+            "label": "Auto-assign to Pisa",
+            "checked": true,
+            "value": "on"
+          }
+        ]
+      },
+      {
+        "name": "Chip",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c161",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "response_schema"
+          }
+        ]
+      },
+      {
+        "name": "Chip",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c161",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "response_schema"
+          }
+        ]
+      },
+      {
+        "name": "Citation",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c163",
+            "component": "popover",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "المصدر ١",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "Citation",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c164",
+            "component": "popover",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Source 1",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "CodeBlock",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c165",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "نسخ"
+          }
+        ]
+      },
+      {
+        "name": "CodeBlock",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c166",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Copy"
+          }
+        ]
+      },
+      {
+        "name": "Combobox",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c167",
+            "component": "combobox",
+            "actions": [
+              "setOpen",
+              "setValue",
+              "clear",
+              "setQuery"
+            ],
+            "label": "مدينة الشحن",
+            "open": false,
+            "value": "الرياض",
+            "query": "الرياض"
+          }
+        ]
+      },
+      {
+        "name": "Combobox",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c168",
+            "component": "combobox",
+            "actions": [
+              "setOpen",
+              "setValue",
+              "clear",
+              "setQuery"
+            ],
+            "label": "Destination city",
+            "open": false,
+            "value": "Riyadh",
+            "query": "Riyadh"
+          }
+        ]
+      },
+      {
+        "name": "CompetitorMap",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c169",
+            "component": "competitor-map",
+            "actions": [
+              "select"
+            ],
+            "label": "حي العليا · ٢ كم",
+            "selectedId": "griddle"
+          }
+        ]
+      },
+      {
+        "name": "CompetitorMap",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c170",
+            "component": "competitor-map",
+            "actions": [
+              "select"
+            ],
+            "label": "Olaya District · 2 km",
+            "selectedId": "griddle"
+          }
+        ]
+      },
+      {
+        "name": "CopyButton",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c165",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "نسخ"
+          }
+        ]
+      },
+      {
+        "name": "CopyButton",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c166",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Copy"
+          }
+        ]
+      },
+      {
+        "name": "CopyField",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c173",
+            "component": "input",
+            "actions": [],
+            "label": "رابط الويبهوك",
+            "value": "https://api.tensquads.com/v1/webhooks/orders",
+            "disabled": true
+          },
+          {
+            "ref": "c165",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "نسخ"
+          }
+        ]
+      },
+      {
+        "name": "CopyField",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c175",
+            "component": "input",
+            "actions": [],
+            "label": "Webhook URL",
+            "value": "https://api.tensquads.com/v1/webhooks/orders",
+            "disabled": true
+          },
+          {
+            "ref": "c166",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Copy"
+          }
+        ]
+      },
+      {
+        "name": "CurrencyInput",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c177",
+            "component": "number-input",
+            "actions": [
+              "setValue",
+              "increment",
+              "decrement"
+            ],
+            "label": "حد الائتمان",
+            "value": 1250.5,
+            "min": null,
+            "max": null,
+            "step": 0.01
+          }
+        ]
+      },
+      {
+        "name": "CurrencyInput",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c178",
+            "component": "number-input",
+            "actions": [
+              "setValue",
+              "increment",
+              "decrement"
+            ],
+            "label": "Credit limit",
+            "value": 1250.5,
+            "min": null,
+            "max": null,
+            "step": 0.01
+          }
+        ]
+      },
+      {
+        "name": "DataTable",
+        "locale": "ar",
+        "snapshot": []
+      },
+      {
+        "name": "DataTable",
+        "locale": "en",
+        "snapshot": []
+      },
+      {
+        "name": "DateRangePicker",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c179",
+            "component": "date-picker",
+            "actions": [
+              "setOpen",
+              "setValue",
+              "clear",
+              "setMonth",
+              "previous",
+              "next"
+            ],
+            "label": "نطاق تاريخ الطلبات",
+            "value": [
+              "2026-10-10",
+              "2026-10-23"
+            ],
+            "month": "2026-10",
+            "open": false,
+            "min": "2026-10-01",
+            "max": "2026-11-30"
+          }
+        ]
+      },
+      {
+        "name": "DateRangePicker",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c180",
+            "component": "date-picker",
+            "actions": [
+              "setOpen",
+              "setValue",
+              "clear",
+              "setMonth",
+              "previous",
+              "next"
+            ],
+            "label": "Orders date range",
+            "value": [
+              "2026-10-10",
+              "2026-10-23"
+            ],
+            "month": "2026-10",
+            "open": false,
+            "min": "2026-10-01",
+            "max": "2026-11-30"
+          }
+        ]
+      },
+      {
+        "name": "Dialog",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c181",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "مراجعة"
+          },
+          {
+            "ref": "c182",
+            "component": "dialog",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "مراجعة",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "Dialog",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c26",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Review"
+          },
+          {
+            "ref": "c27",
+            "component": "dialog",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Review",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "Distribution",
+        "locale": "ar",
+        "snapshot": []
+      },
+      {
+        "name": "Distribution",
+        "locale": "en",
+        "snapshot": []
+      },
+      {
+        "name": "Drawer",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c185",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "تفاصيل الطلب"
+          },
+          {
+            "ref": "c186",
+            "component": "drawer",
+            "actions": [
+              "setOpen",
+              "setSnapPoint",
+              "press"
+            ],
+            "label": "تفاصيل الطلب",
+            "open": false,
+            "snapPoint": null
+          }
+        ]
+      },
+      {
+        "name": "Drawer",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c187",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Order details"
+          },
+          {
+            "ref": "c188",
+            "component": "drawer",
+            "actions": [
+              "setOpen",
+              "setSnapPoint",
+              "press"
+            ],
+            "label": "Order details",
+            "open": false,
+            "snapPoint": null
+          }
+        ]
+      },
+      {
+        "name": "EmptyState",
+        "locale": "ar",
+        "snapshot": []
+      },
+      {
+        "name": "EmptyState",
+        "locale": "en",
+        "snapshot": []
+      },
+      {
+        "name": "Field",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c189",
+            "component": "input",
+            "actions": [
+              "setValue",
+              "clear"
+            ],
+            "label": "اسم المشروع",
+            "value": "بنّاء"
+          }
+        ]
+      },
+      {
+        "name": "Field",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c191",
+            "component": "input",
+            "actions": [
+              "setValue",
+              "clear"
+            ],
+            "label": "Project name",
+            "value": "Northstar"
+          }
+        ]
+      },
+      {
+        "name": "FileInput",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c193",
+            "component": "file-input",
+            "actions": [
+              "setValue",
+              "addFiles",
+              "removeFile",
+              "clear",
+              "open"
+            ],
+            "label": "شعار رأس الفاتورة اختيار ملف",
+            "value": []
+          }
+        ]
+      },
+      {
+        "name": "FileInput",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c195",
+            "component": "file-input",
+            "actions": [
+              "setValue",
+              "addFiles",
+              "removeFile",
+              "clear",
+              "open"
+            ],
+            "label": "Invoice header logo Choose file",
+            "value": []
+          }
+        ]
+      },
+      {
+        "name": "Form",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c189",
+            "component": "input",
+            "actions": [
+              "setValue",
+              "clear"
+            ],
+            "label": "اسم المشروع",
+            "value": "بنّاء"
+          },
+          {
+            "ref": "c199",
+            "component": "input",
+            "actions": [
+              "setValue",
+              "clear"
+            ],
+            "label": "المسؤول",
+            "value": "محمد"
+          },
+          {
+            "ref": "c200",
+            "component": "switch",
+            "actions": [
+              "setChecked"
+            ],
+            "label": "تحديثات البريد",
+            "checked": true,
+            "value": "on"
+          },
+          {
+            "ref": "c201",
+            "component": "segmented-control",
+            "actions": [
+              "setValue"
+            ],
+            "label": "التخطيط",
+            "value": "first",
+            "items": [
+              {
+                "value": "first",
+                "label": "قائمة"
+              },
+              {
+                "value": "second",
+                "label": "شبكة"
+              }
+            ]
+          },
+          {
+            "ref": "c202",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "حفظ المشروع"
+          }
+        ]
+      },
+      {
+        "name": "Form",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c191",
+            "component": "input",
+            "actions": [
+              "setValue",
+              "clear"
+            ],
+            "label": "Project name",
+            "value": "Northstar"
+          },
+          {
+            "ref": "c206",
+            "component": "input",
+            "actions": [
+              "setValue",
+              "clear"
+            ],
+            "label": "Owner",
+            "value": "Moe"
+          },
+          {
+            "ref": "c207",
+            "component": "switch",
+            "actions": [
+              "setChecked"
+            ],
+            "label": "Email updates",
+            "checked": true,
+            "value": "on"
+          },
+          {
+            "ref": "c208",
+            "component": "segmented-control",
+            "actions": [
+              "setValue"
+            ],
+            "label": "Layout",
+            "value": "first",
+            "items": [
+              {
+                "value": "first",
+                "label": "List"
+              },
+              {
+                "value": "second",
+                "label": "Grid"
+              }
+            ]
+          },
+          {
+            "ref": "c209",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Save project"
+          }
+        ]
+      },
+      {
+        "name": "GenerationQueue",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c211",
+            "component": "segmented-control",
+            "actions": [
+              "setValue"
+            ],
+            "label": "تصفية حسب نوع الوسائط",
+            "value": "all",
+            "items": [
+              {
+                "value": "all",
+                "label": "الكل٦"
+              },
+              {
+                "value": "image",
+                "label": "صور٣"
+              },
+              {
+                "value": "video",
+                "label": "فيديو٢"
+              },
+              {
+                "value": "audio",
+                "label": "صوت١"
+              }
+            ]
+          },
+          {
+            "ref": "c212",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "فتح"
+          },
+          {
+            "ref": "c213",
+            "component": "progress",
+            "actions": [],
+            "label": "مفرش كتان إضاءة نهارية",
+            "value": 64,
+            "min": 0,
+            "max": 100
+          },
+          {
+            "ref": "c214",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "إلغاء"
+          },
+          {
+            "ref": "c215",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "إلغاء"
+          },
+          {
+            "ref": "c216",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "إعادة المحاولة"
+          }
+        ]
+      },
+      {
+        "name": "GenerationQueue",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c217",
+            "component": "segmented-control",
+            "actions": [
+              "setValue"
+            ],
+            "label": "Filter by media type",
+            "value": "all",
+            "items": [
+              {
+                "value": "all",
+                "label": "All6"
+              },
+              {
+                "value": "image",
+                "label": "Images3"
+              },
+              {
+                "value": "video",
+                "label": "Video2"
+              },
+              {
+                "value": "audio",
+                "label": "Audio1"
+              }
+            ]
+          },
+          {
+            "ref": "c218",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Open"
+          },
+          {
+            "ref": "c219",
+            "component": "progress",
+            "actions": [],
+            "label": "Linen runner daylight flatlay",
+            "value": 64,
+            "min": 0,
+            "max": 100
+          },
+          {
+            "ref": "c220",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Cancel"
+          },
+          {
+            "ref": "c221",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Cancel"
+          },
+          {
+            "ref": "c222",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Retry"
+          }
+        ]
+      },
+      {
+        "name": "GoalCard",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c223",
+            "component": "meter",
+            "actions": [],
+            "label": "تقدم الهدف",
+            "value": 61,
+            "min": 0,
+            "max": 100
+          },
+          {
+            "ref": "c224",
+            "component": "progress",
+            "actions": [],
+            "label": "معالجة فرق الرسوم في الدفعة MADA-1128",
+            "row": "معالجة فرق الرسوم في الدفعة MADA-1128 ٤٥٪",
+            "value": 45,
+            "min": 0,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "name": "GoalCard",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c225",
+            "component": "meter",
+            "actions": [],
+            "label": "Goal progress",
+            "value": 61,
+            "min": 0,
+            "max": 100
+          },
+          {
+            "ref": "c226",
+            "component": "progress",
+            "actions": [],
+            "label": "Reconcile fee variance on batch MADA-1128",
+            "row": "Reconcile fee variance on batch MADA-1128 45%",
+            "value": 45,
+            "min": 0,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "name": "HoursGrid",
+        "locale": "ar",
+        "snapshot": []
+      },
+      {
+        "name": "HoursGrid",
+        "locale": "en",
+        "snapshot": []
+      },
+      {
+        "name": "HoverCard",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c227",
+            "component": "hover-card",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "بيزا",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "HoverCard",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c228",
+            "component": "hover-card",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Pisa",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "Input",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c229",
+            "component": "input",
+            "actions": [
+              "setValue",
+              "clear"
+            ],
+            "label": "ابحث عن المشاريع",
+            "value": "بنّاء"
+          }
+        ]
+      },
+      {
+        "name": "Input",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c230",
+            "component": "input",
+            "actions": [
+              "setValue",
+              "clear"
+            ],
+            "label": "Search projects",
+            "value": "Northstar"
+          }
+        ]
+      },
+      {
+        "name": "Kbd",
+        "locale": "ar",
+        "snapshot": []
+      },
+      {
+        "name": "Kbd",
+        "locale": "en",
+        "snapshot": []
+      },
+      {
+        "name": "LiveRuns",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c231",
+            "component": "segmented-control",
+            "actions": [
+              "setValue"
+            ],
+            "label": "تصفية العمليات",
+            "value": "all",
+            "items": [
+              {
+                "value": "all",
+                "label": "الكل٥"
+              },
+              {
+                "value": "mine",
+                "label": "عملياتي٣"
+              },
+              {
+                "value": "needs",
+                "label": "بانتظارك١"
+              }
+            ]
+          },
+          {
+            "ref": "c232",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "فتح: مطابقة تسويات مدى اليومية",
+            "row": "مطابقة تسويات مدى اليومية زيورخ · الدفعة MADA-2026-1128 بانتظارك"
+          },
+          {
+            "ref": "c233",
+            "component": "live-runs",
+            "actions": [
+              "setFilter"
+            ],
+            "label": "العمليات الحية",
+            "filter": "all"
+          }
+        ]
+      },
+      {
+        "name": "LiveRuns",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c234",
+            "component": "segmented-control",
+            "actions": [
+              "setValue"
+            ],
+            "label": "Filter runs",
+            "value": "all",
+            "items": [
+              {
+                "value": "all",
+                "label": "All5"
+              },
+              {
+                "value": "mine",
+                "label": "Mine3"
+              },
+              {
+                "value": "needs",
+                "label": "Needs you1"
+              }
+            ]
+          },
+          {
+            "ref": "c235",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Open: Reconcile Mada settlements",
+            "row": "Reconcile Mada settlements Zurich · Batch MADA-2026-1128 Needs you"
+          },
+          {
+            "ref": "c236",
+            "component": "live-runs",
+            "actions": [
+              "setFilter"
+            ],
+            "label": "Live runs",
+            "filter": "all"
+          }
+        ]
+      },
+      {
+        "name": "Menu",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c237",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "الإجراءات"
+          },
+          {
+            "ref": "c238",
+            "component": "menu",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "الإجراءات",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "Menu",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c239",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Actions"
+          },
+          {
+            "ref": "c240",
+            "component": "menu",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Actions",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "Meter",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c241",
+            "component": "meter",
+            "actions": [],
+            "label": "الالتزام بتوصيل اليوم نفسه",
+            "value": 94,
+            "min": 0,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "name": "Meter",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c242",
+            "component": "meter",
+            "actions": [],
+            "label": "Same-day SLA compliance",
+            "value": 94,
+            "min": 0,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "name": "NumberInput",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c243",
+            "component": "number-input",
+            "actions": [
+              "setValue",
+              "increment",
+              "decrement"
+            ],
+            "label": "سقف الاسترداد التلقائي اليومي (ر.س.)",
+            "value": 500,
+            "min": 50,
+            "max": 5000,
+            "step": 50
+          }
+        ]
+      },
+      {
+        "name": "NumberInput",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c245",
+            "component": "number-input",
+            "actions": [
+              "setValue",
+              "increment",
+              "decrement"
+            ],
+            "label": "Daily auto-refund cap (SAR)",
+            "value": 500,
+            "min": 50,
+            "max": 5000,
+            "step": 50
+          }
+        ]
+      },
+      {
+        "name": "PageHeader",
+        "locale": "ar",
+        "snapshot": []
+      },
+      {
+        "name": "PageHeader",
+        "locale": "en",
+        "snapshot": []
+      },
+      {
+        "name": "Pagination",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c247",
+            "component": "pagination",
+            "actions": [
+              "setPage",
+              "next",
+              "previous",
+              "first",
+              "last"
+            ],
+            "label": "ترقيم صفحات الطلبات",
+            "page": 3
+          }
+        ]
+      },
+      {
+        "name": "Pagination",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c248",
+            "component": "pagination",
+            "actions": [
+              "setPage",
+              "next",
+              "previous",
+              "first",
+              "last"
+            ],
+            "label": "Orders pagination",
+            "page": 3
+          }
+        ]
+      },
+      {
+        "name": "PhoneInput",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c249",
+            "component": "input",
+            "actions": [
+              "setValue",
+              "clear"
+            ],
+            "label": "رقم الجوال",
+            "value": "55 412 8890"
+          }
+        ]
+      },
+      {
+        "name": "PhoneInput",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c251",
+            "component": "input",
+            "actions": [
+              "setValue",
+              "clear"
+            ],
+            "label": "Mobile number",
+            "value": "55 412 8890"
+          }
+        ]
+      },
+      {
+        "name": "Popover",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c253",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "تعيين المندوب"
+          },
+          {
+            "ref": "c254",
+            "component": "popover",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "تعيين المندوب",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "Popover",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c255",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Assign courier"
+          },
+          {
+            "ref": "c256",
+            "component": "popover",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "Assign courier",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "Progress",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c257",
+            "component": "progress",
+            "actions": [],
+            "label": "تجهيز الشحن السريع",
+            "value": 60,
+            "min": 0,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "name": "Progress",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c258",
+            "component": "progress",
+            "actions": [],
+            "label": "Prepare express dispatch",
+            "value": 60,
+            "min": 0,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "name": "Radio",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c259",
+            "component": "radio",
+            "actions": [
+              "setValue"
+            ],
+            "label": "قناة التنفيذ",
+            "value": "توصيل الرياض في اليوم نفسه",
+            "items": [
+              {
+                "value": "توصيل الرياض في اليوم نفسه",
+                "label": "توصيل الرياض في اليوم نفسه"
+              },
+              {
+                "value": "شحن وطني قياسي",
+                "label": "شحن وطني قياسي"
+              },
+              {
+                "value": "استلام من المتجر",
+                "label": "استلام من المتجر"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Radio",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c260",
+            "component": "radio",
+            "actions": [
+              "setValue"
+            ],
+            "label": "Fulfillment channel",
+            "value": "Same-day Riyadh courier",
+            "items": [
+              {
+                "value": "Same-day Riyadh courier",
+                "label": "Same-day Riyadh courier"
+              },
+              {
+                "value": "Standard national carrier",
+                "label": "Standard national carrier"
+              },
+              {
+                "value": "Store pickup",
+                "label": "Store pickup"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Rating",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c261",
+            "component": "rating",
+            "actions": [
+              "setValue"
+            ],
+            "label": "تجربة التوصيل",
+            "value": "4",
+            "max": 5
+          }
+        ]
+      },
+      {
+        "name": "Rating",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c262",
+            "component": "rating",
+            "actions": [
+              "setValue"
+            ],
+            "label": "Delivery experience",
+            "value": "4",
+            "max": 5
+          }
+        ]
+      },
+      {
+        "name": "RecordTable",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c263",
+            "component": "checkbox",
+            "actions": [],
+            "label": "مميز: نعم",
+            "row": "عود كمبودي ملكي ١٠٠ مل ٨٩٠٫٠٠ ١٤ نشط ٤ ديسمبر ٢٠٢٦",
+            "checked": true,
+            "value": "on",
+            "disabled": true
+          },
+          {
+            "ref": "c264",
+            "component": "checkbox",
+            "actions": [],
+            "label": "مميز: نعم",
+            "row": "دهن ورد طائفي ١٢ مل ٦٤٠٫٠٠ ٤ نشط ٣ ديسمبر ٢٠٢٦",
+            "checked": true,
+            "value": "on",
+            "disabled": true
+          },
+          {
+            "ref": "c265",
+            "component": "checkbox",
+            "actions": [],
+            "label": "مميز: لا",
+            "row": "عباية بشت نجدي ٤٨٠٫٠٠ ٠ نفد المخزون ٢٩ نوفمبر ٢٠٢٦",
+            "checked": false,
+            "value": "on",
+            "disabled": true
+          },
+          {
+            "ref": "c266",
+            "component": "record-table-grid",
+            "actions": [],
+            "label": "المنتجات"
+          }
+        ]
+      },
+      {
+        "name": "RecordTable",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c267",
+            "component": "checkbox",
+            "actions": [],
+            "label": "Featured: True",
+            "row": "Royal Cambodian Oud 100ml 890.00 14 Live Dec 4, 2026",
+            "checked": true,
+            "value": "on",
+            "disabled": true
+          },
+          {
+            "ref": "c268",
+            "component": "checkbox",
+            "actions": [],
+            "label": "Featured: True",
+            "row": "Taif Rose Attar 12ml 640.00 4 Live Dec 3, 2026",
+            "checked": true,
+            "value": "on",
+            "disabled": true
+          },
+          {
+            "ref": "c269",
+            "component": "checkbox",
+            "actions": [],
+            "label": "Featured: False",
+            "row": "Najdi Bisht Abaya 480.00 0 Out of stock Nov 29, 2026",
+            "checked": false,
+            "value": "on",
+            "disabled": true
+          },
+          {
+            "ref": "c270",
+            "component": "record-table-grid",
+            "actions": [],
+            "label": "Products"
+          }
+        ]
+      },
+      {
+        "name": "RollingNumber",
+        "locale": "ar",
+        "snapshot": []
+      },
+      {
+        "name": "RollingNumber",
+        "locale": "en",
+        "snapshot": []
+      },
+      {
+        "name": "RunWaterfall",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c271",
+            "component": "run-waterfall",
+            "actions": [
+              "selectStep",
+              "closeDetail",
+              "toggleFold"
+            ],
+            "label": "بحث سوق الأدوات المنزلية في الرياض",
+            "selectedStepId": null,
+            "expandedStepIds": [
+              "mr-research"
+            ],
+            "items": [
+              {
+                "value": "mr-plan",
+                "label": "تخطيط نطاق البحث"
+              },
+              {
+                "value": "mr-research",
+                "label": "بحث المنافسين والأسعار"
+              },
+              {
+                "value": "mr-compare",
+                "label": "مقارنة ٦ متاجر"
+              },
+              {
+                "value": "mr-launch",
+                "label": "إعداد مسودة خطة الإطلاق"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "RunWaterfall",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c272",
+            "component": "run-waterfall",
+            "actions": [
+              "selectStep",
+              "closeDetail",
+              "toggleFold"
+            ],
+            "label": "Research the Riyadh home-goods market",
+            "selectedStepId": null,
+            "expandedStepIds": [
+              "mr-research"
+            ],
+            "items": [
+              {
+                "value": "mr-plan",
+                "label": "Plan research scope"
+              },
+              {
+                "value": "mr-research",
+                "label": "Research competitors and pricing"
+              },
+              {
+                "value": "mr-compare",
+                "label": "Compare 6 stores"
+              },
+              {
+                "value": "mr-launch",
+                "label": "Draft the launch plan"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ScatterPlot",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c273",
+            "component": "scatter-plot",
+            "actions": [
+              "select"
+            ],
+            "label": "السعر مقابل التقييم",
+            "selectedId": "griddle"
+          }
+        ]
+      },
+      {
+        "name": "ScatterPlot",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c274",
+            "component": "scatter-plot",
+            "actions": [
+              "select"
+            ],
+            "label": "Price against rating",
+            "selectedId": "griddle"
+          }
+        ]
+      },
+      {
+        "name": "SegmentedControl",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c275",
+            "component": "segmented-control",
+            "actions": [
+              "setValue"
+            ],
+            "label": "العرض",
+            "value": "second",
+            "items": [
+              {
+                "value": "first",
+                "label": "قائمة"
+              },
+              {
+                "value": "second",
+                "label": "شبكة"
+              },
+              {
+                "value": "third",
+                "label": "لوحة"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "SegmentedControl",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c276",
+            "component": "segmented-control",
+            "actions": [
+              "setValue"
+            ],
+            "label": "View",
+            "value": "second",
+            "items": [
+              {
+                "value": "first",
+                "label": "List"
+              },
+              {
+                "value": "second",
+                "label": "Grid"
+              },
+              {
+                "value": "third",
+                "label": "Board"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Select",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c277",
+            "component": "select",
+            "actions": [
+              "setOpen",
+              "setValue",
+              "clear",
+              "setQuery"
+            ],
+            "label": "عضو الفريق المكلّف",
+            "open": false,
+            "value": "بيزا · الطلبات",
+            "query": "",
+            "placeholder": "اختر عضو فريق",
+            "items": [
+              {
+                "value": "بترا · قائدة الفريق",
+                "label": "بترا · قائدة الفريق"
+              },
+              {
+                "value": "بيزا · الطلبات",
+                "label": "بيزا · الطلبات"
+              },
+              {
+                "value": "كيوتو · الدعم",
+                "label": "كيوتو · الدعم"
+              },
+              {
+                "value": "زيورخ · المالية",
+                "label": "زيورخ · المالية"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Select",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c278",
+            "component": "select",
+            "actions": [
+              "setOpen",
+              "setValue",
+              "clear",
+              "setQuery"
+            ],
+            "label": "Assigned squadmate",
+            "open": false,
+            "value": "Pisa · Orders",
+            "query": "",
+            "placeholder": "Choose squadmate",
+            "items": [
+              {
+                "value": "Petra · Squad lead",
+                "label": "Petra · Squad lead"
+              },
+              {
+                "value": "Pisa · Orders",
+                "label": "Pisa · Orders"
+              },
+              {
+                "value": "Kyoto · Support",
+                "label": "Kyoto · Support"
+              },
+              {
+                "value": "Zurich · Finance",
+                "label": "Zurich · Finance"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Skeleton",
+        "locale": "ar",
+        "snapshot": []
+      },
+      {
+        "name": "Skeleton",
+        "locale": "en",
+        "snapshot": []
+      },
+      {
+        "name": "Slider",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c279",
+            "component": "slider",
+            "actions": [
+              "setValue"
+            ],
+            "label": "حد الموافقة التلقائية",
+            "value": 500,
+            "min": 0,
+            "max": 1000,
+            "step": 50
+          }
+        ]
+      },
+      {
+        "name": "Slider",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c280",
+            "component": "slider",
+            "actions": [
+              "setValue"
+            ],
+            "label": "Auto-approve threshold",
+            "value": 500,
+            "min": 0,
+            "max": 1000,
+            "step": 50
+          }
+        ]
+      },
+      {
+        "name": "SplitButton",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c281",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "تصدير"
+          },
+          {
+            "ref": "c282",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "خيارات تصدير إضافية"
+          },
+          {
+            "ref": "c283",
+            "component": "menu",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "خيارات تصدير إضافية",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "SplitButton",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c284",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Export"
+          },
+          {
+            "ref": "c285",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "More export options"
+          },
+          {
+            "ref": "c286",
+            "component": "menu",
+            "actions": [
+              "setOpen",
+              "press"
+            ],
+            "label": "More export options",
+            "open": false
+          }
+        ]
+      },
+      {
+        "name": "Squadmate",
+        "locale": "ar",
+        "snapshot": []
+      },
+      {
+        "name": "Squadmate",
+        "locale": "en",
+        "snapshot": []
+      },
+      {
+        "name": "StageTrack",
+        "locale": "ar",
+        "snapshot": []
+      },
+      {
+        "name": "StageTrack",
+        "locale": "en",
+        "snapshot": []
+      },
+      {
+        "name": "StarterCards",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c287",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "مراجعة إيرادات الأسبوع قارن الإجمالي اليومي بالريال ومعدل الاسترداد بالأسبوع الماضي."
+          },
+          {
+            "ref": "c288",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "فرز الموافقات المعلّقة راجع طلبات الاسترداد والدفعات التي تنتظر قرارك."
+          }
+        ]
+      },
+      {
+        "name": "StarterCards",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c289",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Review this week's revenue Compare daily SAR totals and refund rate against last week."
+          },
+          {
+            "ref": "c290",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Triage pending approvals Inspect refunds and payouts waiting on your decision."
+          }
+        ]
+      },
+      {
+        "name": "StatTile",
+        "locale": "ar",
+        "snapshot": []
+      },
+      {
+        "name": "StatTile",
+        "locale": "en",
+        "snapshot": []
+      },
+      {
+        "name": "StatusIcon",
+        "locale": "ar",
+        "snapshot": []
+      },
+      {
+        "name": "StatusIcon",
+        "locale": "en",
+        "snapshot": []
+      },
+      {
+        "name": "Suggestions",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c291",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "إعداد مطالبة الشحن"
+          },
+          {
+            "ref": "c292",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "عرض الطلبات المتأثرة"
+          },
+          {
+            "ref": "c293",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "خفض حد الاسترداد التلقائي"
+          }
+        ]
+      },
+      {
+        "name": "Suggestions",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c294",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Draft the carrier claim"
+          },
+          {
+            "ref": "c295",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "List affected orders"
+          },
+          {
+            "ref": "c296",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Lower the auto-refund cap"
+          }
+        ]
+      },
+      {
+        "name": "Switch",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c297",
+            "component": "switch",
+            "actions": [
+              "setChecked"
+            ],
+            "label": "تحديثات المنتج",
+            "checked": true,
+            "value": "on"
+          }
+        ]
+      },
+      {
+        "name": "Switch",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c298",
+            "component": "switch",
+            "actions": [
+              "setChecked"
+            ],
+            "label": "Product updates",
+            "checked": true,
+            "value": "on"
+          }
+        ]
+      },
+      {
+        "name": "Tabs",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c299",
+            "component": "tabs",
+            "actions": [
+              "setValue"
+            ],
+            "label": "أقسام الكتالوج",
+            "value": "overview",
+            "items": [
+              {
+                "value": "overview",
+                "label": "نظرة عامة"
+              },
+              {
+                "value": "fulfillment",
+                "label": "التنفيذ"
+              },
+              {
+                "value": "returns",
+                "label": "المرتجعات"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Tabs",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c300",
+            "component": "tabs",
+            "actions": [
+              "setValue"
+            ],
+            "label": "Catalog sections",
+            "value": "overview",
+            "items": [
+              {
+                "value": "overview",
+                "label": "Overview"
+              },
+              {
+                "value": "fulfillment",
+                "label": "Fulfillment"
+              },
+              {
+                "value": "returns",
+                "label": "Returns"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "TaskQueue",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c301",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "إيقاف مؤقت: مطابقة تسويات مدى اليومية",
+            "row": "مطابقة تسويات مدى اليومية مطابقة ١١٢ دفعة مع كشف الحساب البنكي ٦٨٪؜"
+          },
+          {
+            "ref": "c302",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "إلغاء: مطابقة تسويات مدى اليومية",
+            "row": "مطابقة تسويات مدى اليومية مطابقة ١١٢ دفعة مع كشف الحساب البنكي ٦٨٪؜"
+          },
+          {
+            "ref": "c303",
+            "component": "progress",
+            "actions": [],
+            "label": "مطابقة تسويات مدى اليومية",
+            "row": "مطابقة تسويات مدى اليومية مطابقة ١١٢ دفعة مع كشف الحساب البنكي",
+            "value": 68,
+            "min": 0,
+            "max": 100
+          },
+          {
+            "ref": "c304",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "إيقاف مؤقت: مزامنة المخزون عبر القنوات",
+            "row": "مزامنة المخزون عبر القنوات تحديث الكميات في سلة والمتجر ٤١٪؜"
+          },
+          {
+            "ref": "c305",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "إلغاء: مزامنة المخزون عبر القنوات",
+            "row": "مزامنة المخزون عبر القنوات تحديث الكميات في سلة والمتجر ٤١٪؜"
+          },
+          {
+            "ref": "c306",
+            "component": "progress",
+            "actions": [],
+            "label": "مزامنة المخزون عبر القنوات",
+            "row": "مزامنة المخزون عبر القنوات تحديث الكميات في سلة والمتجر",
+            "value": 41,
+            "min": 0,
+            "max": 100
+          },
+          {
+            "ref": "c307",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "إعادة المحاولة: تصدير ملخص ضريبة القيمة المضافة",
+            "row": "تصدير ملخص ضريبة القيمة المضافة زيورخ · فشل: انتهت مهلة البوابة فشل"
+          },
+          {
+            "ref": "c308",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "إعادة المحاولة: استيراد قائمة أسعار المورّد",
+            "row": "استيراد قائمة أسعار المورّد الجيزة · ألغاها مو أُلغي"
+          },
+          {
+            "ref": "c309",
+            "component": "task-queue",
+            "actions": [
+              "act",
+              "showFinished"
+            ],
+            "label": "مساحة عمل المتجر · مهام الفريق",
+            "tasks": [
+              {
+                "id": "t1",
+                "agent": "zurich",
+                "title": "مطابقة تسويات مدى اليومية",
+                "step": "مطابقة ١١٢ دفعة مع كشف الحساب البنكي",
+                "state": "running",
+                "progress": 68
+              },
+              {
+                "id": "t2",
+                "agent": "giza",
+                "title": "مزامنة المخزون عبر القنوات",
+                "step": "تحديث الكميات في سلة والمتجر",
+                "state": "running",
+                "progress": 41
+              },
+              {
+                "id": "t3",
+                "agent": "rio",
+                "title": "توليد صور المنتجات للاستوديو",
+                "meta": "ريو · ١٢ صنفًا · بعد مزامنة المخزون",
+                "state": "queued"
+              },
+              {
+                "id": "t4",
+                "agent": "pisa",
+                "title": "تجهيز كشف شحن أرامكس",
+                "meta": "بيزا · ٢٦ طلبًا",
+                "state": "queued"
+              },
+              {
+                "id": "t5",
+                "agent": "pisa",
+                "title": "إرسال تحديثات شحن الطلبات",
+                "meta": "بيزا · اكتملت خلال ٤٨ ث",
+                "state": "done"
+              },
+              {
+                "id": "t6",
+                "agent": "zurich",
+                "title": "تصدير ملخص ضريبة القيمة المضافة",
+                "meta": "زيورخ · فشل: انتهت مهلة البوابة",
+                "state": "failed"
+              },
+              {
+                "id": "t7",
+                "agent": "giza",
+                "title": "استيراد قائمة أسعار المورّد",
+                "meta": "الجيزة · ألغاها مو",
+                "state": "canceled"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "TaskQueue",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c310",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Pause: Reconcile Mada settlements",
+            "row": "Reconcile Mada settlements Matching 112 payouts against bank statement 68%"
+          },
+          {
+            "ref": "c311",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Cancel: Reconcile Mada settlements",
+            "row": "Reconcile Mada settlements Matching 112 payouts against bank statement 68%"
+          },
+          {
+            "ref": "c312",
+            "component": "progress",
+            "actions": [],
+            "label": "Reconcile Mada settlements",
+            "row": "Reconcile Mada settlements Matching 112 payouts against bank statement",
+            "value": 68,
+            "min": 0,
+            "max": 100
+          },
+          {
+            "ref": "c313",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Pause: Sync stock across channels",
+            "row": "Sync stock across channels Updating Salla and storefront counts 41%"
+          },
+          {
+            "ref": "c314",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Cancel: Sync stock across channels",
+            "row": "Sync stock across channels Updating Salla and storefront counts 41%"
+          },
+          {
+            "ref": "c315",
+            "component": "progress",
+            "actions": [],
+            "label": "Sync stock across channels",
+            "row": "Sync stock across channels Updating Salla and storefront counts",
+            "value": 41,
+            "min": 0,
+            "max": 100
+          },
+          {
+            "ref": "c316",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Retry: Export ZATCA VAT summary",
+            "row": "Export ZATCA VAT summary Zurich · Failed: gateway timed out Failed"
+          },
+          {
+            "ref": "c317",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Retry: Import supplier price sheet",
+            "row": "Import supplier price sheet Giza · Canceled by Moe Canceled"
+          },
+          {
+            "ref": "c318",
+            "component": "task-queue",
+            "actions": [
+              "act",
+              "showFinished"
+            ],
+            "label": "Store workspace · Agent tasks",
+            "tasks": [
+              {
+                "id": "t1",
+                "agent": "zurich",
+                "title": "Reconcile Mada settlements",
+                "step": "Matching 112 payouts against bank statement",
+                "state": "running",
+                "progress": 68
+              },
+              {
+                "id": "t2",
+                "agent": "giza",
+                "title": "Sync stock across channels",
+                "step": "Updating Salla and storefront counts",
+                "state": "running",
+                "progress": 41
+              },
+              {
+                "id": "t3",
+                "agent": "rio",
+                "title": "Generate studio product photos",
+                "meta": "Rio · 12 SKUs · waits for stock sync",
+                "state": "queued"
+              },
+              {
+                "id": "t4",
+                "agent": "pisa",
+                "title": "Prepare Aramex manifest",
+                "meta": "Pisa · 26 orders",
+                "state": "queued"
+              },
+              {
+                "id": "t5",
+                "agent": "pisa",
+                "title": "Send order dispatch updates",
+                "meta": "Pisa · Done in 48 s",
+                "state": "done"
+              },
+              {
+                "id": "t6",
+                "agent": "zurich",
+                "title": "Export ZATCA VAT summary",
+                "meta": "Zurich · Failed: gateway timed out",
+                "state": "failed"
+              },
+              {
+                "id": "t7",
+                "agent": "giza",
+                "title": "Import supplier price sheet",
+                "meta": "Giza · Canceled by Moe",
+                "state": "canceled"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Textarea",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c319",
+            "component": "textarea",
+            "actions": [
+              "setValue",
+              "clear"
+            ],
+            "label": "ملاحظة التغليف",
+            "value": "غلّف الأكواب الفخارية كل كوب على حدة."
+          }
+        ]
+      },
+      {
+        "name": "Textarea",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c321",
+            "component": "textarea",
+            "actions": [
+              "setValue",
+              "clear"
+            ],
+            "label": "Packing note",
+            "value": "Wrap stoneware mugs individually."
+          }
+        ]
+      },
+      {
+        "name": "TimeInput",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c323",
+            "component": "time-input",
+            "actions": [
+              "setValue",
+              "clear"
+            ],
+            "label": "آخر موعد لشحن اليوم نفسه",
+            "value": "17:30"
+          }
+        ]
+      },
+      {
+        "name": "TimeInput",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c325",
+            "component": "time-input",
+            "actions": [
+              "setValue",
+              "clear"
+            ],
+            "label": "Same-day dispatch cutoff",
+            "value": "17:30"
+          }
+        ]
+      },
+      {
+        "name": "Timeline",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c327",
+            "component": "timeline",
+            "actions": [],
+            "label": "الخط الزمني للمهمة",
+            "text": [
+              "بدء المهمة",
+              "بيزا عبر مو",
+              "تأكيد الدفع",
+              "مدى ٤٤٢١ محصّل",
+              "إصدار البوليصة",
+              "ملصق شحن أرامكس السريع"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Timeline",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c328",
+            "component": "timeline",
+            "actions": [],
+            "label": "Run timeline",
+            "text": [
+              "Run invoked",
+              "Pisa via Moe",
+              "Payment verified",
+              "Mada 4421 captured",
+              "Generating waybill",
+              "Aramex express label"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "TokenInput",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c329",
+            "component": "token-input",
+            "actions": [
+              "setValue",
+              "insert",
+              "removeToken",
+              "clear"
+            ],
+            "label": "مناطق الشحن المسموحة",
+            "value": [
+              {
+                "type": "tag",
+                "value": "الرياض",
+                "label": "الرياض",
+                "id": "t1"
+              },
+              {
+                "type": "tag",
+                "value": "جدة",
+                "label": "جدة",
+                "id": "t2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "TokenInput",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c331",
+            "component": "token-input",
+            "actions": [
+              "setValue",
+              "insert",
+              "removeToken",
+              "clear"
+            ],
+            "label": "Allowed shipping zones",
+            "value": [
+              {
+                "type": "tag",
+                "value": "Riyadh",
+                "label": "Riyadh",
+                "id": "t3"
+              },
+              {
+                "type": "tag",
+                "value": "Jeddah",
+                "label": "Jeddah",
+                "id": "t4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Tooltip",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c333",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "إضافة عنصر"
+          }
+        ]
+      },
+      {
+        "name": "Tooltip",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c335",
+            "component": "button",
+            "actions": [
+              "press"
+            ],
+            "label": "Add item"
+          }
+        ]
+      },
+      {
+        "name": "Tree",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c337",
+            "component": "tree",
+            "actions": [
+              "setExpanded",
+              "expand",
+              "collapse",
+              "expandAll",
+              "collapseAll",
+              "setValue",
+              "setChecked"
+            ],
+            "label": "كتالوج المتجر",
+            "value": "mugs",
+            "expanded": [
+              "catalog",
+              "tableware"
+            ],
+            "checked": [],
+            "items": [
+              {
+                "value": "catalog",
+                "label": "الكتالوج"
+              },
+              {
+                "value": "tableware",
+                "label": "أدوات المائدة"
+              },
+              {
+                "value": "mugs",
+                "label": "الأكواب الفخارية"
+              },
+              {
+                "value": "boards",
+                "label": "ألواح خشب الزيتون"
+              },
+              {
+                "value": "textiles",
+                "label": "منسوجات المنزل"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Tree",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c338",
+            "component": "tree",
+            "actions": [
+              "setExpanded",
+              "expand",
+              "collapse",
+              "expandAll",
+              "collapseAll",
+              "setValue",
+              "setChecked"
+            ],
+            "label": "Store catalog",
+            "value": "mugs",
+            "expanded": [
+              "catalog",
+              "tableware"
+            ],
+            "checked": [],
+            "items": [
+              {
+                "value": "catalog",
+                "label": "Catalog"
+              },
+              {
+                "value": "tableware",
+                "label": "Tableware"
+              },
+              {
+                "value": "mugs",
+                "label": "Stoneware mugs"
+              },
+              {
+                "value": "boards",
+                "label": "Olive wood boards"
+              },
+              {
+                "value": "textiles",
+                "label": "Home textiles"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "WebsiteBuildFrame",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c339",
+            "component": "segmented-control",
+            "actions": [
+              "setValue"
+            ],
+            "label": "معاينة الجهاز",
+            "value": "desktop",
+            "items": [
+              {
+                "value": "desktop",
+                "label": "سطح المكتب"
+              },
+              {
+                "value": "mobile",
+                "label": "الجوال"
+              }
+            ]
+          },
+          {
+            "ref": "c340",
+            "component": "segmented-control",
+            "actions": [
+              "setValue"
+            ],
+            "label": "لغة الموقع",
+            "value": "ar",
+            "items": [
+              {
+                "value": "en",
+                "label": "English"
+              },
+              {
+                "value": "ar",
+                "label": "العربية"
+              }
+            ]
+          },
+          {
+            "ref": "c341",
+            "component": "accordion",
+            "actions": [
+              "setValue",
+              "open",
+              "close",
+              "toggle",
+              "openAll",
+              "closeAll"
+            ],
+            "label": "أقسام الموقع",
+            "value": [],
+            "items": [
+              {
+                "value": "hero",
+                "label": "مفتوح حتى ٣ فجراً — بلا منافسبرجر سماش مقرمش في العليا، ساخن حتى ٣ فجراً"
+              },
+              {
+                "value": "story",
+                "label": "يعالج شكوى الخبز اللينمصمم ليصل مقرمشاً حتى باب بيتك"
+              },
+              {
+                "value": "menu",
+                "label": "أقل من متوسط أسعار الحيقيد البناءأربع وصفات برجر مركّزة، تُحضّر عند الطلب"
+              },
+              {
+                "value": "location",
+                "label": "العليا · ١٨:٠٠ – ٠٣:٠٠ يومياًالموقع وساعات العمل — في الانتظار"
+              }
+            ],
+            "buttons": [
+              "مفتوح حتى ٣ فجراً — بلا منافسبرجر سماش مقرمش في العليا، ساخن حتى ٣ فجراً",
+              "يعالج شكوى الخبز اللينمصمم ليصل مقرمشاً حتى باب بيتك",
+              "أقل من متوسط أسعار الحيقيد البناءأربع وصفات برجر مركّزة، تُحضّر عند الطلب",
+              "العليا · ١٨:٠٠ – ٠٣:٠٠ يومياًالموقع وساعات العمل — في الانتظار"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "WebsiteBuildFrame",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c342",
+            "component": "segmented-control",
+            "actions": [
+              "setValue"
+            ],
+            "label": "Device preview",
+            "value": "desktop",
+            "items": [
+              {
+                "value": "desktop",
+                "label": "Desktop"
+              },
+              {
+                "value": "mobile",
+                "label": "Mobile"
+              }
+            ]
+          },
+          {
+            "ref": "c343",
+            "component": "segmented-control",
+            "actions": [
+              "setValue"
+            ],
+            "label": "Site language",
+            "value": "en",
+            "items": [
+              {
+                "value": "en",
+                "label": "English"
+              },
+              {
+                "value": "ar",
+                "label": "العربية"
+              }
+            ]
+          },
+          {
+            "ref": "c344",
+            "component": "accordion",
+            "actions": [
+              "setValue",
+              "open",
+              "close",
+              "toggle",
+              "openAll",
+              "closeAll"
+            ],
+            "label": "Website sections",
+            "value": [],
+            "items": [
+              {
+                "value": "hero",
+                "label": "Open till 3 am — no one else isCrisp smash burgers in Olaya, hot until 3 am"
+              },
+              {
+                "value": "story",
+                "label": "Fixes soggy-bun complaintsBuilt for the ride home, not just the counter"
+              },
+              {
+                "value": "menu",
+                "label": "Priced under the area averageBuildingFour focused burgers, made to order"
+              },
+              {
+                "value": "location",
+                "label": "Olaya · 18:00 – 03:00 dailyLocation & hours — Queued"
+              }
+            ],
+            "buttons": [
+              "Open till 3 am — no one else isCrisp smash burgers in Olaya, hot until 3 am",
+              "Fixes soggy-bun complaintsBuilt for the ride home, not just the counter",
+              "Priced under the area averageBuildingFour focused burgers, made to order",
+              "Olaya · 18:00 – 03:00 dailyLocation & hours — Queued"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "WorkflowCard",
+        "locale": "ar",
+        "snapshot": []
+      },
+      {
+        "name": "WorkflowCard",
+        "locale": "en",
+        "snapshot": []
+      },
+      {
+        "name": "React Avatar presence",
+        "locale": "en",
+        "snapshot": [
+          {
+            "ref": "c345",
+            "component": "avatar",
+            "actions": [],
+            "label": "Moe, Online"
+          },
+          {
+            "ref": "c346",
+            "component": "avatar",
+            "actions": [],
+            "label": "Leif, In a meeting"
+          },
+          {
+            "ref": "c105",
+            "component": "avatar",
+            "actions": [],
+            "label": "Petra, Idle, Online"
+          }
+        ]
+      },
+      {
+        "name": "React Avatar presence",
+        "locale": "ar",
+        "snapshot": [
+          {
+            "ref": "c348",
+            "component": "avatar",
+            "actions": [],
+            "label": "Moe، متصل"
+          },
+          {
+            "ref": "c349",
+            "component": "avatar",
+            "actions": [],
+            "label": "Leif، In a meeting"
+          },
+          {
+            "ref": "c102",
+            "component": "avatar",
+            "actions": [],
+            "label": "بترا، في استراحة، متصل"
+          }
+        ]
+      }
+    ]
+  }
+]

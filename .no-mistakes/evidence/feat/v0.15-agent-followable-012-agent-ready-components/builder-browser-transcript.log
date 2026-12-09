@@ -1,0 +1,149 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → tensquads design system (http://127.0.0.1:5189/nodes?locale=en&theme=light)
+# note: interactive (clickable / focusable) elements only.
+- title: "tensquads design system" [url=http://127.0.0.1:5189/nodes?locale=en&theme=light]
+- link "Skip to content" [ref=e1]
+- banner:
+  - link "Design system" [ref=e2]
+  - navigation "Primary navigation" [ref=e3]:
+    - link "Foundations" [ref=e4]
+    - link "Components" [ref=e5]
+    - link "Templates" [ref=e6]
+    - link "Nodes" [ref=e7]
+    - link "Chat" [ref=e8]
+    - link "Get started" [ref=e9]
+  - button "Search⌘K" [ref=e10]
+  - button "العربية" [ref=e11]
+  - radiogroup "Theme":
+    - radio "Light" [ref=e12] [checked]
+    - radio "Dark" [ref=e13]
+    - radio "System" [ref=e14]
+- main:
+  - region "Support triage" [ref=e15]:
+    - navigation "Breadcrumb" [ref=e16]:
+      - link "Nodes" [ref=e17]
+      - heading "Support triage" [level=1]
+    - text: "Running"
+    - button "Pause" [ref=e18]
+    - button "Guide" [ref=e19]
+    - button "Tidy layout ⌘⇧L" [ref=e20]
+  - region "Workflow canvas" [ref=e21]:
+    - listbox "Workflow canvas" [ref=e22]:
+      - option "Start" [ref=e23]
+      - option "Classify: Classify request Logic · classify Refund Question Other" [ref=e24]
+      - option "Agent: Refund agent Agent · Pisa" [ref=e25] [selected]
+      - option "Agent: Answer from FAQ Agent · Delphi" [ref=e26]
+      - option "Needs you User approval: Ask a person Logic · user approval" [ref=e27]
+      - option "End" [ref=e28]
+    - toolbar "Canvas tools":
+      - button "Pan (V)" [ref=e29]
+      - button "Select (S)" [ref=e30]
+      - separator
+      - button "Undo (⌘Z)" [ref=e31] [disabled]
+      - button "Redo (⌘⇧Z)" [ref=e32] [disabled]
+  - button "Add a step A" [ref=e33]
+  - region "Add a step" [ref=e34]:
+    - toolbar "Add a step" [ref=e35] [scrollable]:
+      - group "Core":
+        - text: "Core"
+        - button "Agent" [ref=e36]
+      - group "Logic":
+        - text: "Logic"
+        - button "Classify" [ref=e37]
+        - button "If/else" [ref=e38]
+        - button "While" [ref=e39]
+        - button "User approval" [ref=e40]
+      - group "Tools":
+        - text: "Tools"
+        - button "File search" [ref=e41]
+        - button "Guardrails" [ref=e42]
+        - button "MCP" [ref=e43]
+      - group "Data":
+        - text: "Data"
+        - button "Transform" [ref=e44]
+        - button "Set state" [ref=e45]
+      - group "Other":
+        - text: "Other"
+        - button "Note" [ref=e46]
+        - button "End" [ref=e47]
+  - complementary "How to build a workflow":
+    - heading "How to build a workflow" [level=2]
+    - button "Hide guide" [ref=e48]
+    - text: "Add A Drag a step from the palette, or press it Commands⌘K Jump to steps, run actions, or switch pages Connect Inspector Drag from the dot on a step’s edge to t…[+131 chars]"
+  - region "Refund agent" [ref=e49] [scrollable]:
+    - banner:
+      - heading "Refund agent" [level=2]
+      - text: "Agent · selected"
+    - text: "Title"
+    - textbox "Title" [ref=e50]: "Refund agent"
+    - text: "Squadmate"
+    - combobox "Squadmate" [ref=e51]: "Pisa · Orders"
+    - text: "Instructions"
+    - textbox "Instructions" [ref=e52]: "Check the order, refund up to $20 on your own, and ask a person above that."
+    - contentinfo:
+      - region "Connections" [ref=e53]:
+        - heading "Connections" [level=3]
+        - text: "From Classify request Refund To End output"
+        - combobox "+ Connect to a step" [ref=e54]
+      - button "Duplicate ⌘D" [ref=e55]
+      - button "Delete step ⌫" [ref=e56]
+No changes detected
+
+@@ -30 +30 @@
+-      - option "Agent: Refund agent Agent · Pisa" [ref=e25] [selected]
++      - option "Agent: Refund agent Agent · Pisa" [ref=e25]
+@@ -34,0 +34 @@
++      - option "End" [ref=e57] [selected]
+@@ -38 +39 @@
+-      - button "Undo (⌘Z)" [ref=e31] [disabled]
++      - button "Undo (⌘Z)" [ref=e31]
+@@ -64 +65 @@
+-        - button "End" [ref=e47]
++        - button "End" [ref=e47] [focused]
+@@ -69 +70 @@
+-  - region "Refund agent" [ref=e49] [scrollable]:
++  - region "End" [ref=e58]:
+@@ -71,2 +72,2 @@
+-      - heading "Refund agent" [level=2]
+-      - text: "Agent · selected"
++      - heading "End" [level=2]
++      - text: "End · selected"
+@@ -74,3 +75 @@
+-    - textbox "Title" [ref=e50]: "Refund agent"
+-    - text: "Squadmate"
+-    - combobox "Squadmate" [ref=e51]: "Pisa · Orders"
++    - textbox "Title" [ref=e50]: "End"
+@@ -78 +77 @@
+-    - textbox "Instructions" [ref=e52]: "Check the order, refund up to $20 on your own, and ask a person above that."
++    - textbox "Instructions" [ref=e52]
+@@ -80,4 +79 @@
+-      - region "Connections" [ref=e53]:
+-        - heading "Connections" [level=3]
+-        - text: "From Classify request Refund To End output"
+-        - combobox "+ Connect to a step" [ref=e54]
++      - region "Connections" [ref=e53]
+
+RESULT|{"group":"builder-short-viewport","result":"pass","evidence":{"boundary":{"scrollable":true,"palette":{"top":154,"bottom":560},"canvas":{"top":93,"bottom":589},"lastKind":"Agent"},"before":6,"after":7}}
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+✔︎ Opened a new tab and set it active: tabs[0], page → Agent contract validation (http://127.0.0.1:5188/)
+- title: "Agent contract validation" [url=http://127.0.0.1:5188/]
+- main:
+  - heading "Agent contract: ready (en)" [level=1]
+  - text: "Ready"
+  - heading "Host events" [level=2]
+  - text: "[]"
+- button "Open OpenUI Inspect" [ref=e1]
+@@ -2,2 +2,7 @@
+-  - heading "Agent contract: ready (en)" [level=1]
+-  - text: "Ready"
++  - heading "Agent contract: approval (ar)" [level=1]
++  - region:
++    - banner:
++      - heading "إصدار استرداد" [level=2]
++    - text: "المهمة: T-1042 Refund order #1042 المبلغ ‏٤٢٫٠٠ US$الحد ‏١٠٠٫٠٠ US$"
++    - button "موافقة" [ref=e2]
++    - button "رفض" [ref=e3]
+
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+[ok | 1971ms]

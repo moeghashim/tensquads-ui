@@ -1,0 +1,1868 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → Agent-ready components live QA (http://127.0.0.1:5192/)
+- title: "Agent-ready components live QA" [url=http://127.0.0.1:5192/]
+- heading "Agent-ready components · live disposable host" [level=1]
+- text: "Synthetic refund, catalog and workflow data. Real React components and UI SDK agent bridge."
+- region "Support flow" [ref=e1]:
+  - listbox "Support flow" [ref=e2]:
+    - option "Start" [ref=e3]
+    - option "Agent: Review order" [ref=e4]
+    - option "Agent: Order review" [ref=e5]
+    - option "End: Finish" [ref=e6]
+- region "Node palette" [ref=e7]:
+  - toolbar "Node palette":
+    - group "Core":
+      - text: "Core"
+      - button "Agent" [ref=e8]
+      - button "End" [ref=e9]
+      - button "Note" [ref=e10]
+    - group "Tools":
+      - text: "Tools"
+      - button "File search" [ref=e11]
+      - button "Guardrails" [ref=e12]
+      - button "MCP" [ref=e13]
+    - group "Logic":
+      - text: "Logic"
+      - button "If/else" [ref=e14]
+      - button "While" [ref=e15]
+      - button "User approval" [ref=e16]
+      - button "Classify" [ref=e17]
+    - group "Data":
+      - text: "Data"
+      - button "Transform" [ref=e18]
+      - button "Set state" [ref=e19]
+- heading "Observed host events and confirmation steps" [level=2]
+- text: "{\n  \"events\": [],\n  \"steps\": []\n}"
+- button "Open OpenUI Inspect" [ref=e20]
+[
+  {
+    name: 'Accordion',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c17',
+        component: 'accordion',
+        actions: [
+          'setValue',
+          'open',
+          'close',
+          'toggle',
+          'openAll',
+          'closeAll'
+        ],
+        label: 'الأقسام',
+        value: [ 'delivery' ],
+        items: [
+          {
+            value: 'delivery',
+            label: 'قواعد التوصيل في اليوم نفسه بالرياض'
+          },
+          { value: 'refunds', label: 'حد الموافقة على الاسترداد' }
+        ],
+        buttons: [
+          'قواعد التوصيل في اليوم نفسه بالرياض',
+          'حد الموافقة على الاسترداد'
+        ]
+      }
+    ]
+  },
+  {
+    name: 'Accordion',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c18',
+        component: 'accordion',
+        actions: [
+          'setValue',
+          'open',
+          'close',
+          'toggle',
+          'openAll',
+          'closeAll'
+        ],
+        label: 'Sections',
+        value: [ 'delivery' ],
+        items: [
+          {
+            value: 'delivery',
+            label: 'Same-day Riyadh delivery rules'
+          },
+          { value: 'refunds', label: 'Refund approval threshold' }
+        ],
+        buttons: [
+          'Same-day Riyadh delivery rules',
+          'Refund approval threshold'
+        ]
+      }
+    ]
+  },
+  {
+    name: 'ActivityFeed',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c19',
+        component: 'activity-feed',
+        actions: [],
+        label: 'سجل البحث المباشر'
+      }
+    ]
+  },
+  {
+    name: 'ActivityFeed',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c20',
+        component: 'activity-feed',
+        actions: [],
+        label: 'Live research feed'
+      }
+    ]
+  },
+  {
+    name: 'AgentRun',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c21',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'إرسال'
+      },
+      {
+        ref: 'c22',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'عرض المسودة'
+      },
+      {
+        ref: 'c23',
+        component: 'agent-run',
+        actions: [],
+        label: 'إعداد رسالة تأكيد الشحن — كيوتو، تم'
+      }
+    ]
+  },
+  {
+    name: 'AgentRun',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c24',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Ship'
+      },
+      {
+        ref: 'c25',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'View draft'
+      },
+      {
+        ref: 'c26',
+        component: 'agent-run',
+        actions: [],
+        label: 'Draft dispatch confirmation — Kyoto, Done'
+      }
+    ]
+  },
+  {
+    name: 'AlertBanner',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c27',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'إعادة التخزين'
+      },
+      {
+        ref: 'c28',
+        component: 'alert-banner',
+        actions: [ 'dismiss', 'press' ],
+        label: 'انخفاض مخزون الأكواب الفخارية',
+        open: true,
+        text: [
+          'انخفاض مخزون الأكواب الفخارية',
+          'يفيد الجيزة ببقاء ٦ قطع فقط في مركز شمال الرياض.'
+        ],
+        buttons: [ 'إعادة التخزين', 'إغلاق' ]
+      }
+    ]
+  },
+  {
+    name: 'AlertBanner',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c29',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Restock'
+      },
+      {
+        ref: 'c30',
+        component: 'alert-banner',
+        actions: [ 'dismiss', 'press' ],
+        label: 'Low stock on stoneware mugs',
+        open: true,
+        text: [
+          'Low stock on stoneware mugs',
+          'Giza reports 6 units remaining at Riyadh North Hub.'
+        ],
+        buttons: [ 'Restock', 'Dismiss' ]
+      }
+    ]
+  },
+  {
+    name: 'AlertDialog',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c31',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'استرداد الطلب'
+      },
+      {
+        ref: 'c32',
+        component: 'alert-dialog',
+        actions: [ 'setOpen', 'press' ],
+        label: 'استرداد الطلب',
+        open: false
+      }
+    ]
+  },
+  {
+    name: 'AlertDialog',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c33',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Refund order'
+      },
+      {
+        ref: 'c34',
+        component: 'alert-dialog',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Refund order',
+        open: false
+      }
+    ]
+  },
+  {
+    name: 'ApprovalCard',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c35',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'السماح مرة واحدة',
+        confirm: 'الموافقة على استرداد (‏٤٢٫٠٠ US$), المهمة task-1042'
+      },
+      {
+        ref: 'c36',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'السماح دائمًا',
+        confirm: 'السماح دائمًا بـ استرداد (‏٤٢٫٠٠ US$), المهمة task-1042'
+      },
+      {
+        ref: 'c37',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'رفض',
+        confirm: 'رفض استرداد (‏٤٢٫٠٠ US$), المهمة task-1042'
+      }
+    ]
+  },
+  {
+    name: 'ApprovalCard',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c38',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Allow once',
+        confirm: 'Approve Refund ($42.00), Task task-1042'
+      },
+      {
+        ref: 'c39',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Always allow',
+        confirm: 'Always allow Refund ($42.00), Task task-1042'
+      },
+      {
+        ref: 'c40',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Deny',
+        confirm: 'Decline Refund ($42.00), Task task-1042'
+      }
+    ]
+  },
+  {
+    name: 'Autocomplete',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c41',
+        component: 'autocomplete',
+        actions: [ 'setOpen', 'setValue', 'clear' ],
+        label: 'رمز المنتج أو اسمه',
+        open: false,
+        value: 'غطاء كتان رملي',
+        query: 'غطاء كتان رملي'
+      }
+    ]
+  },
+  {
+    name: 'Autocomplete',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c42',
+        component: 'autocomplete',
+        actions: [ 'setOpen', 'setValue', 'clear' ],
+        label: 'Product SKU or title',
+        open: false,
+        value: 'Linen throw, sand',
+        query: 'Linen throw, sand'
+      }
+    ]
+  },
+  {
+    name: 'Avatar',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c43',
+        component: 'avatar',
+        actions: [],
+        label: 'بترا، قيد العمل، متصل'
+      }
+    ]
+  },
+  {
+    name: 'Avatar',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c44',
+        component: 'avatar',
+        actions: [],
+        label: 'Petra, Running skill, Online'
+      }
+    ]
+  },
+  {
+    name: 'AvatarStack',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c45',
+        component: 'avatar',
+        actions: [],
+        label: 'مو، متصل'
+      },
+      {
+        ref: 'c46',
+        component: 'avatar',
+        actions: [],
+        label: 'بترا، في استراحة، متصل'
+      },
+      {
+        ref: 'c47',
+        component: 'avatar',
+        actions: [],
+        label: 'بيزا، قيد العمل، بعيد'
+      }
+    ]
+  },
+  {
+    name: 'AvatarStack',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c48',
+        component: 'avatar',
+        actions: [],
+        label: 'Moe Ghashim, Online'
+      },
+      {
+        ref: 'c49',
+        component: 'avatar',
+        actions: [],
+        label: 'Petra, Idle, Online'
+      },
+      {
+        ref: 'c50',
+        component: 'avatar',
+        actions: [],
+        label: 'Pisa, Running skill, Away'
+      }
+    ]
+  },
+  { name: 'Badge', locale: 'ar', entries: [] },
+  { name: 'Badge', locale: 'en', entries: [] },
+  {
+    name: 'BarChart',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c51',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: '١٥ أكتوبر: ١٢',
+        open: false
+      },
+      {
+        ref: 'c52',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: '١٦ أكتوبر: ١٤',
+        open: false
+      },
+      {
+        ref: 'c53',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: '١٧ أكتوبر: ١٠',
+        open: false
+      },
+      {
+        ref: 'c54',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: '١٨ أكتوبر: ١٨',
+        open: false
+      },
+      {
+        ref: 'c55',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: '١٩ أكتوبر: ١٦',
+        open: false
+      },
+      {
+        ref: 'c56',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: '٢٠ أكتوبر: ١٣',
+        open: false
+      },
+      {
+        ref: 'c57',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: '٢١ أكتوبر: ١٥',
+        open: false
+      },
+      {
+        ref: 'c58',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: '٢٢ أكتوبر: ١٧',
+        open: false
+      },
+      {
+        ref: 'c59',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: '٢٣ أكتوبر: ٢٠',
+        open: false
+      },
+      {
+        ref: 'c60',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: '٢٤ أكتوبر: ١٩',
+        open: false
+      },
+      {
+        ref: 'c61',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: '٢٥ أكتوبر: ٢٢',
+        open: false
+      },
+      {
+        ref: 'c62',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: '٢٦ أكتوبر: ١٨',
+        open: false
+      },
+      {
+        ref: 'c63',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: '٢٧ أكتوبر: ٢٤',
+        open: false
+      },
+      {
+        ref: 'c64',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: '٢٨ أكتوبر: ٢١',
+        open: false
+      }
+    ]
+  },
+  {
+    name: 'BarChart',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c65',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Oct 15: 12',
+        open: false
+      },
+      {
+        ref: 'c66',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Oct 16: 14',
+        open: false
+      },
+      {
+        ref: 'c67',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Oct 17: 10',
+        open: false
+      },
+      {
+        ref: 'c68',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Oct 18: 18',
+        open: false
+      },
+      {
+        ref: 'c69',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Oct 19: 16',
+        open: false
+      },
+      {
+        ref: 'c70',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Oct 20: 13',
+        open: false
+      },
+      {
+        ref: 'c71',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Oct 21: 15',
+        open: false
+      },
+      {
+        ref: 'c72',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Oct 22: 17',
+        open: false
+      },
+      {
+        ref: 'c73',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Oct 23: 20',
+        open: false
+      },
+      {
+        ref: 'c74',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Oct 24: 19',
+        open: false
+      },
+      {
+        ref: 'c75',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Oct 25: 22',
+        open: false
+      },
+      {
+        ref: 'c76',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Oct 26: 18',
+        open: false
+      },
+      {
+        ref: 'c77',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Oct 27: 24',
+        open: false
+      },
+      {
+        ref: 'c78',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Oct 28: 21',
+        open: false
+      }
+    ]
+  },
+  {
+    name: 'Bars',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c79',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'النمو: ٤ شركات، ٢٧ فريقًا',
+        row: 'النمو ٤ شركات، ٢٧ فريقًا',
+        open: false
+      },
+      {
+        ref: 'c80',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'الأساسية: شركتان، ٥ فرق',
+        row: 'الأساسية شركتان، ٥ فرق',
+        open: false
+      }
+    ]
+  },
+  {
+    name: 'Bars',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c81',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Growth: 4 companies, 27 squads',
+        row: 'Growth 4 companies, 27 squads',
+        open: false
+      },
+      {
+        ref: 'c82',
+        component: 'tooltip',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Starter: 2 companies, 5 squads',
+        row: 'Starter 2 companies, 5 squads',
+        open: false
+      }
+    ]
+  },
+  {
+    name: 'Breadcrumbs',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c83',
+        component: 'breadcrumbs',
+        actions: [],
+        label: 'مسار التنقل'
+      }
+    ]
+  },
+  {
+    name: 'Breadcrumbs',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c84',
+        component: 'breadcrumbs',
+        actions: [],
+        label: 'Breadcrumb'
+      }
+    ]
+  },
+  {
+    name: 'BulkGeneration',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c85',
+        component: 'checkbox',
+        actions: [ 'setChecked' ],
+        label: 'تضمين إبريق ترشيح خزفي',
+        checked: true,
+        value: 'sku-1042'
+      },
+      {
+        ref: 'c86',
+        component: 'checkbox',
+        actions: [ 'setChecked' ],
+        label: 'تضمين مفرش طاولة كتان',
+        checked: false,
+        value: 'sku-1048'
+      },
+      {
+        ref: 'c87',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'إعادة محاولة مطحنة بهارات نحاسية'
+      },
+      {
+        ref: 'c88',
+        component: 'checkbox',
+        actions: [ 'setValue', 'setAll' ],
+        label: 'الصفوف للمراجعة',
+        value: [ 'sku-1042' ]
+      },
+      {
+        ref: 'c89',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'إعادة ١ فاشلة'
+      },
+      {
+        ref: 'c90',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'تطبيق ١',
+        confirm: 'تطبيق ١ تعديلًا على "أوصاف المنتجات · عربي وإنجليزي"'
+      }
+    ]
+  },
+  {
+    name: 'BulkGeneration',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c91',
+        component: 'checkbox',
+        actions: [ 'setChecked' ],
+        label: 'Include Ceramic pour-over kettle',
+        checked: true,
+        value: 'sku-1042'
+      },
+      {
+        ref: 'c92',
+        component: 'checkbox',
+        actions: [ 'setChecked' ],
+        label: 'Include Linen table runner',
+        checked: false,
+        value: 'sku-1048'
+      },
+      {
+        ref: 'c93',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Retry Brass spice grinder'
+      },
+      {
+        ref: 'c94',
+        component: 'checkbox',
+        actions: [ 'setValue', 'setAll' ],
+        label: 'Rows to review',
+        value: [ 'sku-1042' ]
+      },
+      {
+        ref: 'c95',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Retry 1 failed'
+      },
+      {
+        ref: 'c96',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Apply 1',
+        confirm: 'Apply 1 change for "Product descriptions · AR + EN"'
+      }
+    ]
+  },
+  {
+    name: 'Button',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c97',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'متابعة'
+      }
+    ]
+  },
+  {
+    name: 'Button',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c98',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Continue'
+      }
+    ]
+  },
+  { name: 'Card', locale: 'ar', entries: [] },
+  { name: 'Card', locale: 'en', entries: [] },
+  {
+    name: 'ChatLauncher',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c99',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'اسأل بيترا ، ٤ بانتظارك'
+      }
+    ]
+  },
+  {
+    name: 'ChatLauncher',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c100',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Ask Petra , 4 waiting'
+      }
+    ]
+  },
+  {
+    name: 'ChatReply',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c97',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'متابعة'
+      }
+    ]
+  },
+  {
+    name: 'ChatReply',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c98',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Continue'
+      }
+    ]
+  },
+  {
+    name: 'Checkbox',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c103',
+        component: 'checkbox',
+        actions: [ 'setChecked' ],
+        label: 'إسناد تلقائي إلى بيزا',
+        checked: true,
+        value: 'on'
+      }
+    ]
+  },
+  {
+    name: 'Checkbox',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c104',
+        component: 'checkbox',
+        actions: [ 'setChecked' ],
+        label: 'Auto-assign to Pisa',
+        checked: true,
+        value: 'on'
+      }
+    ]
+  },
+  {
+    name: 'Chip',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c105',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'response_schema'
+      }
+    ]
+  },
+  {
+    name: 'Chip',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c105',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'response_schema'
+      }
+    ]
+  },
+  {
+    name: 'Citation',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c107',
+        component: 'popover',
+        actions: [ 'setOpen', 'press' ],
+        label: 'المصدر ١',
+        open: false
+      }
+    ]
+  },
+  {
+    name: 'Citation',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c108',
+        component: 'popover',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Source 1',
+        open: false
+      }
+    ]
+  },
+  {
+    name: 'CodeBlock',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c109',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'نسخ'
+      }
+    ]
+  },
+  {
+    name: 'CodeBlock',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c110',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Copy'
+      }
+    ]
+  },
+  {
+    name: 'Combobox',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c111',
+        component: 'combobox',
+        actions: [ 'setOpen', 'setValue', 'clear', 'setQuery' ],
+        label: 'مدينة الشحن',
+        open: false,
+        value: 'الرياض',
+        query: 'الرياض'
+      }
+    ]
+  },
+  {
+    name: 'Combobox',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c112',
+        component: 'combobox',
+        actions: [ 'setOpen', 'setValue', 'clear', 'setQuery' ],
+        label: 'Destination city',
+        open: false,
+        value: 'Riyadh',
+        query: 'Riyadh'
+      }
+    ]
+  },
+  {
+    name: 'CompetitorMap',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c113',
+        component: 'competitor-map',
+        actions: [ 'select' ],
+        label: 'حي العليا · ٢ كم',
+        selectedId: 'griddle'
+      }
+    ]
+  },
+  {
+    name: 'CompetitorMap',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c114',
+        component: 'competitor-map',
+        actions: [ 'select' ],
+        label: 'Olaya District · 2 km',
+        selectedId: 'griddle'
+      }
+    ]
+  },
+  {
+    name: 'CopyButton',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c109',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'نسخ'
+      }
+    ]
+  },
+  {
+    name: 'CopyButton',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c110',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Copy'
+      }
+    ]
+  },
+  {
+    name: 'CopyField',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c117',
+        component: 'input',
+        actions: [],
+        label: 'رابط الويبهوك',
+        value: 'https://api.tensquads.com/v1/webhooks/orders',
+        disabled: true
+      },
+      {
+        ref: 'c109',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'نسخ'
+      }
+    ]
+  },
+  {
+    name: 'CopyField',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c119',
+        component: 'input',
+        actions: [],
+        label: 'Webhook URL',
+        value: 'https://api.tensquads.com/v1/webhooks/orders',
+        disabled: true
+      },
+      {
+        ref: 'c110',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Copy'
+      }
+    ]
+  },
+  {
+    name: 'CurrencyInput',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c121',
+        component: 'number-input',
+        actions: [ 'setValue', 'increment', 'decrement' ],
+        label: 'حد الائتمان',
+        value: 1250.5,
+        min: null,
+        max: null,
+        step: 0.01
+      }
+    ]
+  },
+  {
+    name: 'CurrencyInput',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c122',
+        component: 'number-input',
+        actions: [ 'setValue', 'increment', 'decrement' ],
+        label: 'Credit limit',
+        value: 1250.5,
+        min: null,
+        max: null,
+        step: 0.01
+      }
+    ]
+  },
+  { name: 'DataTable', locale: 'ar', entries: [] },
+  { name: 'DataTable', locale: 'en', entries: [] },
+  {
+    name: 'DateRangePicker',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c123',
+        component: 'date-picker',
+        actions: [
+          'setOpen',
+          'setValue',
+          'clear',
+          'setMonth',
+          'previous',
+          'next'
+        ],
+        label: 'نطاق تاريخ الطلبات',
+        value: [ '2026-10-10', '2026-10-23' ],
+        month: '2026-10',
+        open: false,
+        min: '2026-10-01',
+        max: '2026-11-30'
+      }
+    ]
+  },
+  {
+    name: 'DateRangePicker',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c124',
+        component: 'date-picker',
+        actions: [
+          'setOpen',
+          'setValue',
+          'clear',
+          'setMonth',
+          'previous',
+          'next'
+        ],
+        label: 'Orders date range',
+        value: [ '2026-10-10', '2026-10-23' ],
+        month: '2026-10',
+        open: false,
+        min: '2026-10-01',
+        max: '2026-11-30'
+      }
+    ]
+  },
+  {
+    name: 'Dialog',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c125',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'مراجعة'
+      },
+      {
+        ref: 'c126',
+        component: 'dialog',
+        actions: [ 'setOpen', 'press' ],
+        label: 'مراجعة',
+        open: false
+      }
+    ]
+  },
+  {
+    name: 'Dialog',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c127',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Review'
+      },
+      {
+        ref: 'c128',
+        component: 'dialog',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Review',
+        open: false
+      }
+    ]
+  },
+  { name: 'Distribution', locale: 'ar', entries: [] },
+  { name: 'Distribution', locale: 'en', entries: [] },
+  {
+    name: 'Drawer',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c129',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'تفاصيل الطلب'
+      },
+      {
+        ref: 'c130',
+        component: 'drawer',
+        actions: [ 'setOpen', 'setSnapPoint', 'press' ],
+        label: 'تفاصيل الطلب',
+        open: false,
+        snapPoint: null
+      }
+    ]
+  },
+  {
+    name: 'Drawer',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c131',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Order details'
+      },
+      {
+        ref: 'c132',
+        component: 'drawer',
+        actions: [ 'setOpen', 'setSnapPoint', 'press' ],
+        label: 'Order details',
+        open: false,
+        snapPoint: null
+      }
+    ]
+  },
+  { name: 'EmptyState', locale: 'ar', entries: [] },
+  { name: 'EmptyState', locale: 'en', entries: [] },
+  {
+    name: 'Field',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c133',
+        component: 'input',
+        actions: [ 'setValue', 'clear' ],
+        label: 'اسم المشروع',
+        value: 'بنّاء'
+      }
+    ]
+  },
+  {
+    name: 'Field',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c135',
+        component: 'input',
+        actions: [ 'setValue', 'clear' ],
+        label: 'Project name',
+        value: 'Northstar'
+      }
+    ]
+  },
+  {
+    name: 'FileInput',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c137',
+        component: 'file-input',
+        actions: [ 'setValue', 'addFiles', 'removeFile', 'clear', 'open' ],
+        label: 'شعار رأس الفاتورة اختيار ملف',
+        value: []
+      }
+    ]
+  },
+  {
+    name: 'FileInput',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c139',
+        component: 'file-input',
+        actions: [ 'setValue', 'addFiles', 'removeFile', 'clear', 'open' ],
+        label: 'Invoice header logo Choose file',
+        value: []
+      }
+    ]
+  },
+  {
+    name: 'Form',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c133',
+        component: 'input',
+        actions: [ 'setValue', 'clear' ],
+        label: 'اسم المشروع',
+        value: 'بنّاء'
+      },
+      {
+        ref: 'c143',
+        component: 'input',
+        actions: [ 'setValue', 'clear' ],
+        label: 'المسؤول',
+        value: 'محمد'
+      },
+      {
+        ref: 'c144',
+        component: 'switch',
+        actions: [ 'setChecked' ],
+        label: 'تحديثات البريد',
+        checked: true,
+        value: 'on'
+      },
+      {
+        ref: 'c145',
+        component: 'segmented-control',
+        actions: [ 'setValue' ],
+        label: 'التخطيط',
+        value: 'first',
+        items: [
+          { value: 'first', label: 'قائمة' },
+          { value: 'second', label: 'شبكة' }
+        ]
+      },
+      {
+        ref: 'c146',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'حفظ المشروع'
+      }
+    ]
+  },
+  {
+    name: 'Form',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c135',
+        component: 'input',
+        actions: [ 'setValue', 'clear' ],
+        label: 'Project name',
+        value: 'Northstar'
+      },
+      {
+        ref: 'c150',
+        component: 'input',
+        actions: [ 'setValue', 'clear' ],
+        label: 'Owner',
+        value: 'Moe'
+      },
+      {
+        ref: 'c151',
+        component: 'switch',
+        actions: [ 'setChecked' ],
+        label: 'Email updates',
+        checked: true,
+        value: 'on'
+      },
+      {
+        ref: 'c152',
+        component: 'segmented-control',
+        actions: [ 'setValue' ],
+        label: 'Layout',
+        value: 'first',
+        items: [
+          { value: 'first', label: 'List' },
+          { value: 'second', label: 'Grid' }
+        ]
+      },
+      {
+        ref: 'c153',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Save project'
+      }
+    ]
+  },
+  {
+    name: 'GenerationQueue',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c155',
+        component: 'segmented-control',
+        actions: [ 'setValue' ],
+        label: 'تصفية حسب نوع الوسائط',
+        value: 'all',
+        items: [
+          { value: 'all', label: 'الكل٦' },
+          { value: 'image', label: 'صور٣' },
+          { value: 'video', label: 'فيديو٢' },
+          { value: 'audio', label: 'صوت١' }
+        ]
+      },
+      {
+        ref: 'c156',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'فتح'
+      },
+      {
+        ref: 'c157',
+        component: 'progress',
+        actions: [],
+        label: 'مفرش كتان إضاءة نهارية',
+        value: 64,
+        min: 0,
+        max: 100
+      },
+      {
+        ref: 'c158',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'إلغاء'
+      },
+      {
+        ref: 'c159',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'إلغاء'
+      },
+      {
+        ref: 'c160',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'إعادة المحاولة'
+      }
+    ]
+  },
+  {
+    name: 'GenerationQueue',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c161',
+        component: 'segmented-control',
+        actions: [ 'setValue' ],
+        label: 'Filter by media type',
+        value: 'all',
+        items: [
+          { value: 'all', label: 'All6' },
+          { value: 'image', label: 'Images3' },
+          { value: 'video', label: 'Video2' },
+          { value: 'audio', label: 'Audio1' }
+        ]
+      },
+      {
+        ref: 'c162',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Open'
+      },
+      {
+        ref: 'c163',
+        component: 'progress',
+        actions: [],
+        label: 'Linen runner daylight flatlay',
+        value: 64,
+        min: 0,
+        max: 100
+      },
+      {
+        ref: 'c164',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Cancel'
+      },
+      {
+        ref: 'c165',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Cancel'
+      },
+      {
+        ref: 'c166',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Retry'
+      }
+    ]
+  },
+  {
+    name: 'GoalCard',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c167',
+        component: 'meter',
+        actions: [],
+        label: 'تقدم الهدف',
+        value: 61,
+        min: 0,
+        max: 100
+      },
+      {
+        ref: 'c168',
+        component: 'progress',
+        actions: [],
+        label: 'معالجة فرق الرسوم في الدفعة MADA-1128',
+        row: 'معالجة فرق الرسوم في الدفعة MADA-1128 ٤٥٪',
+        value: 45,
+        min: 0,
+        max: 100
+      }
+    ]
+  },
+  {
+    name: 'GoalCard',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c169',
+        component: 'meter',
+        actions: [],
+        label: 'Goal progress',
+        value: 61,
+        min: 0,
+        max: 100
+      },
+      {
+        ref: 'c170',
+        component: 'progress',
+        actions: [],
+        label: 'Reconcile fee variance on batch MADA-1128',
+        row: 'Reconcile fee variance on batch MADA-1128 45%',
+        value: 45,
+        min: 0,
+        max: 100
+      }
+    ]
+  },
+  { name: 'HoursGrid', locale: 'ar', entries: [] },
+  { name: 'HoursGrid', locale: 'en', entries: [] },
+  {
+    name: 'HoverCard',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c171',
+        component: 'hover-card',
+        actions: [ 'setOpen', 'press' ],
+        label: 'بيزا',
+        open: false
+      }
+    ]
+  },
+  {
+    name: 'HoverCard',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c172',
+        component: 'hover-card',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Pisa',
+        open: false
+      }
+    ]
+  },
+  {
+    name: 'Input',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c173',
+        component: 'input',
+        actions: [ 'setValue', 'clear' ],
+        label: 'ابحث عن المشاريع',
+        value: 'بنّاء'
+      }
+    ]
+  },
+  {
+    name: 'Input',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c174',
+        component: 'input',
+        actions: [ 'setValue', 'clear' ],
+        label: 'Search projects',
+        value: 'Northstar'
+      }
+    ]
+  },
+  { name: 'Kbd', locale: 'ar', entries: [] },
+  { name: 'Kbd', locale: 'en', entries: [] },
+  {
+    name: 'LiveRuns',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c175',
+        component: 'segmented-control',
+        actions: [ 'setValue' ],
+        label: 'تصفية العمليات',
+        value: 'all',
+        items: [
+          { value: 'all', label: 'الكل٥' },
+          { value: 'mine', label: 'عملياتي٣' },
+          { value: 'needs', label: 'بانتظارك١' }
+        ]
+      },
+      {
+        ref: 'c176',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'فتح: مطابقة تسويات مدى اليومية',
+        row: 'مطابقة تسويات مدى اليومية زيورخ · الدفعة MADA-2026-1128 بانتظارك'
+      },
+      {
+        ref: 'c177',
+        component: 'live-runs',
+        actions: [ 'setFilter' ],
+        label: 'العمليات الحية',
+        filter: 'all'
+      }
+    ]
+  },
+  {
+    name: 'LiveRuns',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c178',
+        component: 'segmented-control',
+        actions: [ 'setValue' ],
+        label: 'Filter runs',
+        value: 'all',
+        items: [
+          { value: 'all', label: 'All5' },
+          { value: 'mine', label: 'Mine3' },
+          { value: 'needs', label: 'Needs you1' }
+        ]
+      },
+      {
+        ref: 'c179',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Open: Reconcile Mada settlements',
+        row: 'Reconcile Mada settlements Zurich · Batch MADA-2026-1128 Needs you'
+      },
+      {
+        ref: 'c180',
+        component: 'live-runs',
+        actions: [ 'setFilter' ],
+        label: 'Live runs',
+        filter: 'all'
+      }
+    ]
+  },
+  {
+    name: 'Menu',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c181',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'الإجراءات'
+      },
+      {
+        ref: 'c182',
+        component: 'menu',
+        actions: [ 'setOpen', 'press' ],
+        label: 'الإجراءات',
+        open: false
+      }
+    ]
+  },
+  {
+    name: 'Menu',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c183',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Actions'
+      },
+      {
+        ref: 'c184',
+        component: 'menu',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Actions',
+        open: false
+      }
+    ]
+  },
+  {
+    name: 'Meter',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c185',
+        component: 'meter',
+        actions: [],
+        label: 'الالتزام بتوصيل اليوم نفسه',
+        value: 94,
+        min: 0,
+        max: 100
+      }
+    ]
+  },
+  {
+    name: 'Meter',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c186',
+        component: 'meter',
+        actions: [],
+        label: 'Same-day SLA compliance',
+        value: 94,
+        min: 0,
+        max: 100
+      }
+    ]
+  },
+  {
+    name: 'NumberInput',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c187',
+        component: 'number-input',
+        actions: [ 'setValue', 'increment', 'decrement' ],
+        label: 'سقف الاسترداد التلقائي اليومي (ر.س.)',
+        value: 500,
+        min: 50,
+        max: 5000,
+        step: 50
+      }
+    ]
+  },
+  {
+    name: 'NumberInput',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c189',
+        component: 'number-input',
+        actions: [ 'setValue', 'increment', 'decrement' ],
+        label: 'Daily auto-refund cap (SAR)',
+        value: 500,
+        min: 50,
+        max: 5000,
+        step: 50
+      }
+    ]
+  },
+  { name: 'PageHeader', locale: 'ar', entries: [] },
+  { name: 'PageHeader', locale: 'en', entries: [] },
+  {
+    name: 'Pagination',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c191',
+        component: 'pagination',
+        actions: [ 'setPage', 'next', 'previous', 'first', 'last' ],
+        label: 'ترقيم صفحات الطلبات',
+        page: 3
+      }
+    ]
+  },
+  {
+    name: 'Pagination',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c192',
+        component: 'pagination',
+        actions: [ 'setPage', 'next', 'previous', 'first', 'last' ],
+        label: 'Orders pagination',
+        page: 3
+      }
+    ]
+  },
+  {
+    name: 'PhoneInput',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c193',
+        component: 'input',
+        actions: [ 'setValue', 'clear' ],
+        label: 'رقم الجوال',
+        value: '55 412 8890'
+      }
+    ]
+  },
+  {
+    name: 'PhoneInput',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c195',
+        component: 'input',
+        actions: [ 'setValue', 'clear' ],
+        label: 'Mobile number',
+        value: '55 412 8890'
+      }
+    ]
+  },
+  {
+    name: 'Popover',
+    locale: 'ar',
+    entries: [
+      {
+        ref: 'c197',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'تعيين المندوب'
+      },
+      {
+        ref: 'c198',
+        component: 'popover',
+        actions: [ 'setOpen', 'press' ],
+        label: 'تعيين المندوب',
+        open: false
+      }
+    ]
+  },
+  {
+    name: 'Popover',
+    locale: 'en',
+    entries: [
+      {
+        ref: 'c199',
+        component: 'button',
+        actions: [ 'press' ],
+        label: 'Assign courier'
+      },
+      {
+        ref: 'c200',
+        component: 'popover',
+        actions: [ 'setOpen', 'press' ],
+        label: 'Assign courier',
+        open: false
+      }
+    ]
+  },
+  ... 59 more items
+]
+- title: "Agent-ready components live QA" [url=http://127.0.0.1:5192/]
+- heading "Agent-ready components · live disposable host" [level=1]
+- text: "Synthetic refund, catalog and workflow data. Real React components and UI SDK agent bridge."
+- img "Moe, Online": "Online"
+- img "ليلى، بعيد": "بعيد"
+- img "Custom, Available for review": "Available for review"
+- img "Petra, Idle, Offline": "Offline"
+- heading "Observed host events and confirmation steps" [level=2]
+- text: "{\n  \"events\": [],\n  \"steps\": []\n}"
+- button "Open OpenUI Inspect" [ref=e20]
+Screenshot saved: avatar-presence.jpg
+[ok | 7641ms]
