@@ -66,7 +66,7 @@ The host supplies each section's build state. `queued` shows a skeleton and hide
 - `title` is the visible section heading rendered inside the framed website.
 - `tag` is the short research-finding pill shown above `title` inside the framed website and as the secondary line in the build steps list.
 - `stepLabel` is an optional short label for the build steps list when `title` is a full-length marketing headline. For example, pair `title: "Crisp smash burgers in Olaya, hot until 3 am"` and `tag: "Open till 3 am — no one else is"` with `stepLabel: "Hero & late-night promise"`.
-- When `stepLabel` is omitted, the step list falls back to `title`. When the resolved step label (`stepLabel` or `title`) is the same as `tag`, the step list shows that text once and omits the duplicate tag line.
+- When `stepLabel` is omitted, the step list falls back to `title`. The secondary tag line is omitted when `tag` is blank or matches the resolved step label after trimming leading and trailing whitespace. The comparison is case-sensitive; displayed text keeps its original whitespace.
 
 Switching the frame locale changes its built-in labels, `lang`, and `dir`. It does not translate section content. Use `onFrameLocaleChange` to supply translated tags, titles, step labels, body, children, and why notes, as in the [component page example](../../../../../apps/preview/src/components/website-build-frame-example.tsx).
 
