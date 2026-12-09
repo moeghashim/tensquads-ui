@@ -1,0 +1,9 @@
+Final live drive: MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- pnpm exec node .local-frame-validation/drive.mjs — exit 0.
+Local server: pnpm exec vite --config .local-frame-validation/vite.config.mjs (127.0.0.1:5187).
+Real source TensquadsRenderer and WebsiteBuildFrame; synthetic OpenUI chunks and existing en/ar fixtures; isolated Playwright Chromium context.
+Oracle: task 008 acceptance criteria and recorded R1 decision. Rejects stale defaults, reader choices resetting on unchanged arguments, frame unmount during incomplete trailing status/agent, and labels following site rather than page locale.
+Aside incognito attempt failed because its profile was disconnected; used repository Playwright instead.
+Two preliminary driver runs failed due to driver mistakes: ended streaming while the last agent value was still incomplete; then used the wrong exact Arabic radio name (جوال instead of الجوال). Fixed the driver and reran all scenarios successfully. failure.png is from the second preliminary driver run; it shows correctly localized product controls. No product changes were required.
+Final screenshots 01–05 and live-stream-transcript.json belong to the successful complete run. No browser page errors or renderer validation errors occurred in that run.
+All disposable browser/server children stopped and host files removed after capture.
+Baseline supplied by outer executor: CI=true MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- sh -c "pnpm install --frozen-lockfile && pnpm run check:all && pnpm run e2e:gate" — successful. Not repeated here.

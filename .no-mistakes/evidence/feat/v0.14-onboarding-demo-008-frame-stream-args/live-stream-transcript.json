@@ -1,0 +1,400 @@
+{
+  "surface": "Local Vite consumer of real TensquadsRenderer, synthetic OpenUI input",
+  "log": [
+    {
+      "step": "Incomplete first section: no broken frame",
+      "rendered": []
+    },
+    {
+      "step": "Sections arrive first: desktop English defaults",
+      "rendered": [
+        {
+          "device": "desktop",
+          "locale": "en",
+          "status": "building",
+          "contentLanguage": "en",
+          "contentDirection": "ltr",
+          "radios": [
+            {
+              "label": "Desktop",
+              "checked": "true"
+            },
+            {
+              "label": "Mobile",
+              "checked": "false"
+            },
+            {
+              "label": "English",
+              "checked": "true"
+            },
+            {
+              "label": "العربية",
+              "checked": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Partial late device: prior frame retained",
+      "rendered": [
+        {
+          "device": "desktop",
+          "locale": "en",
+          "status": "building",
+          "contentLanguage": "en",
+          "contentDirection": "ltr",
+          "radios": [
+            {
+              "label": "Desktop",
+              "checked": "true"
+            },
+            {
+              "label": "Mobile",
+              "checked": "false"
+            },
+            {
+              "label": "English",
+              "checked": "true"
+            },
+            {
+              "label": "العربية",
+              "checked": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Late device alone: mobile applies",
+      "rendered": [
+        {
+          "device": "mobile",
+          "locale": "en",
+          "status": "building",
+          "contentLanguage": "en",
+          "contentDirection": "ltr",
+          "radios": [
+            {
+              "label": "Desktop",
+              "checked": "false"
+            },
+            {
+              "label": "Mobile",
+              "checked": "true"
+            },
+            {
+              "label": "English",
+              "checked": "true"
+            },
+            {
+              "label": "العربية",
+              "checked": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Partial late locale: mobile frame retained",
+      "rendered": [
+        {
+          "device": "mobile",
+          "locale": "en",
+          "status": "building",
+          "contentLanguage": "en",
+          "contentDirection": "ltr",
+          "radios": [
+            {
+              "label": "Desktop",
+              "checked": "false"
+            },
+            {
+              "label": "Mobile",
+              "checked": "true"
+            },
+            {
+              "label": "English",
+              "checked": "true"
+            },
+            {
+              "label": "العربية",
+              "checked": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Late Arabic site language: RTL content and English controls",
+      "rendered": [
+        {
+          "device": "mobile",
+          "locale": "ar",
+          "status": "building",
+          "contentLanguage": "ar",
+          "contentDirection": "rtl",
+          "radios": [
+            {
+              "label": "Desktop",
+              "checked": "false"
+            },
+            {
+              "label": "Mobile",
+              "checked": "true"
+            },
+            {
+              "label": "English",
+              "checked": "false"
+            },
+            {
+              "label": "العربية",
+              "checked": "true"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Reader retains Desktop/English and open why note after , \"rea",
+      "rendered": [
+        {
+          "device": "desktop",
+          "locale": "en",
+          "status": "building",
+          "contentLanguage": "en",
+          "contentDirection": "ltr",
+          "radios": [
+            {
+              "label": "Desktop",
+              "checked": "true"
+            },
+            {
+              "label": "Mobile",
+              "checked": "false"
+            },
+            {
+              "label": "English",
+              "checked": "true"
+            },
+            {
+              "label": "العربية",
+              "checked": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Reader retains Desktop/English and open why note after , \"ready\"",
+      "rendered": [
+        {
+          "device": "desktop",
+          "locale": "en",
+          "status": "ready",
+          "contentLanguage": "en",
+          "contentDirection": "ltr",
+          "radios": [
+            {
+              "label": "Desktop",
+              "checked": "true"
+            },
+            {
+              "label": "Mobile",
+              "checked": "false"
+            },
+            {
+              "label": "English",
+              "checked": "true"
+            },
+            {
+              "label": "العربية",
+              "checked": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Reader retains Desktop/English and open why note after , \"ready\", \"ang",
+      "rendered": [
+        {
+          "device": "desktop",
+          "locale": "en",
+          "status": "ready",
+          "contentLanguage": "en",
+          "contentDirection": "ltr",
+          "radios": [
+            {
+              "label": "Desktop",
+              "checked": "true"
+            },
+            {
+              "label": "Mobile",
+              "checked": "false"
+            },
+            {
+              "label": "English",
+              "checked": "true"
+            },
+            {
+              "label": "العربية",
+              "checked": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Reader retains Desktop/English and open why note after , \"ready\", \"angkor\", true)",
+      "rendered": [
+        {
+          "device": "desktop",
+          "locale": "en",
+          "status": "ready",
+          "contentLanguage": "en",
+          "contentDirection": "ltr",
+          "radios": [
+            {
+              "label": "Desktop",
+              "checked": "true"
+            },
+            {
+              "label": "Mobile",
+              "checked": "false"
+            },
+            {
+              "label": "English",
+              "checked": "true"
+            },
+            {
+              "label": "العربية",
+              "checked": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "A changed streamed device remounts with the streamed site locale",
+      "rendered": [
+        {
+          "device": "desktop",
+          "locale": "ar",
+          "status": "ready",
+          "contentLanguage": "ar",
+          "contentDirection": "rtl",
+          "radios": [
+            {
+              "label": "Desktop",
+              "checked": "true"
+            },
+            {
+              "label": "Mobile",
+              "checked": "false"
+            },
+            {
+              "label": "English",
+              "checked": "false"
+            },
+            {
+              "label": "العربية",
+              "checked": "true"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Arabic page, English framed site: Arabic control labels and LTR site content",
+      "rendered": [
+        {
+          "device": "mobile",
+          "locale": "en",
+          "status": "ready",
+          "contentLanguage": "en",
+          "contentDirection": "ltr",
+          "radios": [
+            {
+              "label": "سطح المكتب",
+              "checked": "false"
+            },
+            {
+              "label": "الجوال",
+              "checked": "true"
+            },
+            {
+              "label": "English",
+              "checked": "true"
+            },
+            {
+              "label": "العربية",
+              "checked": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Existing English OpenUI fixture renders",
+      "rendered": [
+        {
+          "device": "desktop",
+          "locale": "en",
+          "status": "building",
+          "contentLanguage": "en",
+          "contentDirection": "ltr",
+          "radios": [
+            {
+              "label": "Desktop",
+              "checked": "true"
+            },
+            {
+              "label": "Mobile",
+              "checked": "false"
+            },
+            {
+              "label": "English",
+              "checked": "true"
+            },
+            {
+              "label": "العربية",
+              "checked": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Existing Arabic OpenUI fixture renders",
+      "rendered": [
+        {
+          "device": "desktop",
+          "locale": "ar",
+          "status": "building",
+          "contentLanguage": "ar",
+          "contentDirection": "rtl",
+          "radios": [
+            {
+              "label": "سطح المكتب",
+              "checked": "true"
+            },
+            {
+              "label": "الجوال",
+              "checked": "false"
+            },
+            {
+              "label": "English",
+              "checked": "false"
+            },
+            {
+              "label": "العربية",
+              "checked": "true"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pageErrors": []
+}
