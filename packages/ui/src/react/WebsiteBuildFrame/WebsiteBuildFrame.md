@@ -71,7 +71,7 @@ Device and site-language switches use `SegmentedControl` with localized accessib
 
 Use `WebsiteBuildFrame(address, sections, device, locale, status, agent, showSteps)`. Each section object takes `id`, `tag`, `title`, `why`, and `state`, plus optional `tagTone`, `stepLabel`, `body`, and `variant`.
 
-OpenUI requires at least one section and accepts `body` as text only; React `body` and `children` accept React nodes. OpenUI `device` and `locale` initialize the interactive switches. Supply section text in that locale; switching the language changes labels and direction without translating the stream's text.
+OpenUI requires at least one section and accepts `body` as text only; React `body` and `children` accept React nodes. OpenUI `device` and `locale` set the initial device mode and framed site language, even when they arrive later in a stream; outer control labels follow the renderer locale. Updates to other arguments keep the reader's switches while the streamed `device` and `locale` stay unchanged. Supply section text in that locale; switching the language changes labels and direction without translating the stream's text.
 
 ## Motion
 
