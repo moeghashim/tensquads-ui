@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Controlled map and table synchronize details with disclosed demo data",
+    "result": "pass"
+  },
+  {
+    "name": "Keyboard moves focus in number order without selection until Enter or Space, including wrapping",
+    "result": "pass"
+  },
+  {
+    "name": "English and Arabic OpenUI fixtures stay interactive; all locale/theme pages fit 390px and pass accessibility",
+    "result": "pass"
+  },
+  {
+    "name": "Real OpenUI renderer applies late null and non-first selection, hides null radius, and preserves subsequent reader interaction",
+    "result": "pass"
+  },
+  {
+    "name": "React uncontrolled selection supports custom details and explicitly hidden details",
+    "result": "pass"
+  }
+]
