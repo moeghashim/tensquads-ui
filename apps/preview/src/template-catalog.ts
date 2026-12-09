@@ -884,7 +884,7 @@ export const templates = {
 					],
 					[
 						"Phone (< 960 px)",
-						"Search spans the top row of the bar above the view picker, Filter and Columns; the grid scrolls horizontally inside the card with zero page overflow.",
+						"The shell uses a top bar. The search-and-filter bar stays on one row between 640 and 960 px; below 640 px, search spans its own top row above the view picker, Filter and Columns. The grid scrolls horizontally inside the card with zero page overflow.",
 					],
 					[
 						"Right to left (ar)",
@@ -937,7 +937,7 @@ export const templates = {
 					],
 					[
 						"الهاتف (< ٩٦٠ بكسل)",
-						"يمتد حقل البحث في الصف العلوي من الشريط فوق منتقي العرض والتصفية والأعمدة، ويتحرّك الجدول أفقيًا داخل البطاقة دون تمرير أفقي للصفحة.",
+						"يستخدم هيكل التطبيق شريطًا علويًا. يبقى شريط البحث والتصفية في صف واحد بين ٦٤٠ و٩٦٠ بكسل؛ وعند عرض أقل من ٦٤٠ بكسل، يمتد البحث في صف علوي مستقل فوق منتقي العرض والتصفية والأعمدة. يتحرّك الجدول أفقيًا داخل البطاقة دون تمرير أفقي للصفحة.",
 					],
 					[
 						"من اليمين إلى اليسار (ar)",
