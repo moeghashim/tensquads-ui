@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import "../openui/registry.js";
@@ -17,12 +17,13 @@ import { RecordTable } from "./RecordTable/RecordTable.js";
 import { WorkflowCard } from "./WorkflowCard/WorkflowCard.js";
 
 let allowDecision = false;
+let approvalWait: Promise<boolean> | undefined;
 const seenSteps: Array<{ ref: string; action: string; confirm?: string }> = [];
 
 const agent = createAgent({
 	allow: (step) => {
 		seenSteps.push({ ref: step.ref, action: step.action, confirm: step.confirm });
-		return !step.confirm || allowDecision;
+		return step.confirm && approvalWait ? approvalWait : !step.confirm || allowDecision;
 	},
 });
 
@@ -50,6 +51,7 @@ afterAll(() => {
 
 afterEach(() => {
 	allowDecision = false;
+	approvalWait = undefined;
 	seenSteps.length = 0;
 	cleanup();
 });
@@ -328,9 +330,9 @@ describe("Canvas and Palette agent actions and readable snapshots", () => {
 		// Select, move, connect by title (case-insensitive)
 		const actRes = await agent.act({
 			steps: [
-				{ ref: "Support flow", action: "select", args: [["finish"]] },
-				{ ref: "Support flow", action: "move", args: ["finish", 520, 40] },
-				{ ref: "Support flow", action: "connect", args: ["n2", "finish"] },
+				{ ref: snap!.ref, action: "select", args: [["finish"]] },
+				{ ref: snap!.ref, action: "move", args: ["finish", 520, 40] },
+				{ ref: snap!.ref, action: "connect", args: ["n2", "finish"] },
 			],
 		});
 		expect(actRes.ok, actRes.error?.message).toBe(true);
@@ -340,19 +342,141 @@ describe("Canvas and Palette agent actions and readable snapshots", () => {
 
 		// Ambiguous title ("review" matches both "Review order" and "Order review") is refused
 		const ambig = await agent.act({
-			steps: [{ ref: "Support flow", action: "move", args: ["review", 300, 50] }],
+			steps: [{ ref: snap!.ref, action: "move", args: ["review", 300, 50] }],
 		});
 		expect(ambig.ok).toBe(false);
 		expect(ambig.error?.message).toContain("matches 2 nodes");
 
-		// Remove carries confirm sentence and resolves title
 		allowDecision = true;
 		const rem = await agent.act({
-			steps: [{ ref: "Delete from Support flow", action: "remove", args: [["Finish"]] }],
+			steps: [{ ref: "Delete from Support flow", action: "remove" }],
 		});
 		expect(rem.ok, rem.error?.message).toBe(true);
 		expect(seenSteps.at(-1)?.confirm).toBe("Delete Finish from Support flow");
 		expect(onDelete).toHaveBeenCalledWith({ nodes: ["n4"], edges: [] }, expect.anything());
+	});
+
+	it.each([
+		{ locale: "en", nodes: ["Start"], edges: [], sentence: "Delete Start from Support flow", ids: ["n1"] },
+		{ locale: "en", nodes: [], edges: ["e1"], sentence: "Delete 1 connection from Support flow", ids: [] },
+		{
+			locale: "en", nodes: ["Start", "Finish"], edges: [],
+			sentence: "Delete Start and Finish from Support flow", ids: ["n1", "n4"],
+		},
+		{
+			locale: "en", nodes: ["Start"], edges: ["e1"],
+			sentence: "Delete Start and 1 connection from Support flow", ids: ["n1"],
+		},
+		{
+			locale: "ar", nodes: ["Start"], edges: ["e1"],
+			sentence: "حذف Start واتصال واحد من Support flow", ids: ["n1"],
+		},
+		{
+			locale: "ar", nodes: ["Start", "Finish"], edges: [],
+			sentence: "حذف Start وFinish من Support flow", ids: ["n1", "n4"],
+		},
+	] satisfies Array<{ locale: "en" | "ar"; nodes: string[]; edges: string[]; sentence: string; ids: string[] }>)(
+		"confirms the selected nodes and edges: $sentence",
+		async ({ locale, nodes, edges, sentence, ids }) => {
+			const onDelete = vi.fn();
+			render(<Canvas graph={graph} label="Support flow" locale={locale} onDelete={onDelete} />);
+			const canvas = agent.snapshot().find((entry) => !entry.offPage && entry.component === "workflow-canvas");
+			expect(canvas).toBeDefined();
+			const selected = await agent.act({ steps: [{ ref: canvas!.ref, action: "select", args: [nodes, edges] }] });
+			expect(selected.ok, selected.error?.message).toBe(true);
+			allowDecision = true;
+			const removed = await agent.act({
+				steps: [{ ref: locale === "ar" ? "حذف من Support flow" : "Delete from Support flow", action: "remove" }],
+			});
+			expect(removed.ok, removed.error?.message).toBe(true);
+			expect(seenSteps.at(-1)?.confirm).toBe(sentence);
+			expect(onDelete).toHaveBeenCalledExactlyOnceWith({ nodes: ids, edges }, expect.anything());
+		},
+	);
+
+	it.each([
+		{ locale: "en", nodes: [], edges: ["e1", "e2"], sentence: "Delete 2 connections from Support flow" },
+		{ locale: "ar", nodes: [], edges: ["e1", "e2"], sentence: "حذف 2 اتصالات من Support flow" },
+		{ locale: "ar", nodes: ["n1"], edges: ["e1", "e2"], sentence: "حذف Start واتصالين من Support flow" },
+		{ locale: "ar", nodes: ["n1"], edges: ["e1", "e2", "e3"], sentence: "حذف Start و3 اتصالات من Support flow" },
+	] satisfies Array<{ locale: "en" | "ar"; nodes: string[]; edges: string[]; sentence: string }>)(
+		"counts multiple selected connections: $sentence",
+		async ({ locale, nodes, edges, sentence }) => {
+			const onDelete = vi.fn();
+			const connectedGraph: WorkflowGraph = {
+				...graph,
+				edges: [
+					...graph.edges,
+					{ id: "e2", from: "n2", to: "n4" },
+					{ id: "e3", from: "n3", to: "n4" },
+				],
+			};
+			render(<Canvas graph={connectedGraph} label="Support flow" locale={locale} onDelete={onDelete} />);
+			const canvas = agent.snapshot().find((entry) => !entry.offPage && entry.component === "workflow-canvas");
+			expect(canvas).toBeDefined();
+			const selected = await agent.act({
+				steps: [{ ref: canvas!.ref, action: "select", args: [nodes, edges] }],
+			});
+			expect(selected.ok, selected.error?.message).toBe(true);
+			allowDecision = true;
+			const removed = await agent.act({
+				steps: [{ ref: locale === "ar" ? "حذف من Support flow" : "Delete from Support flow", action: "remove" }],
+			});
+			expect(removed.ok, removed.error?.message).toBe(true);
+			expect(seenSteps.at(-1)?.confirm).toBe(sentence);
+			expect(onDelete).toHaveBeenCalledExactlyOnceWith({ nodes, edges }, expect.anything());
+		},
+	);
+
+	it.each([{ args: ["Finish"] }, { args: [undefined] }, { args: [[], ["e1"]] }])(
+		"refuses removal arguments $args without deleting another target",
+		async ({ args }) => {
+			const onDelete = vi.fn();
+			render(<Canvas graph={graph} label="Support flow" selection={{ nodes: ["n1"], edges: [] }} onDelete={onDelete} />);
+			allowDecision = true;
+			const removed = await agent.act({ steps: [{ ref: "Delete from Support flow", action: "remove", args }] });
+			expect(removed.ok).toBe(false);
+			expect(removed.error?.message).toContain(
+				"remove() deletes the current selection. Select the steps or connections first with select(nodes, edges), then call remove().",
+			);
+			expect(onDelete).not.toHaveBeenCalled();
+		},
+	);
+
+	it.each(["en", "ar"] as const)("guides selection without deleting when empty in %s", async (locale) => {
+		const onDelete = vi.fn();
+		render(<Canvas graph={graph} label="Support flow" locale={locale} onDelete={onDelete} />);
+		allowDecision = true;
+		await agent.act({
+			steps: [{ ref: locale === "ar" ? "حذف من Support flow" : "Delete from Support flow", action: "remove" }],
+		});
+		expect(seenSteps.at(-1)?.confirm).toBe(
+			locale === "ar" ? "حدّد خطوات لحذفها من Support flow" : "Select steps to delete from Support flow",
+		);
+		expect(onDelete).not.toHaveBeenCalled();
+	});
+
+	it("never deletes a new selection while approval of the old selection is pending", async () => {
+		const onDelete = vi.fn();
+		const view = render(
+			<Canvas graph={graph} label="Support flow" selection={{ nodes: ["n1"], edges: [] }} onDelete={onDelete} />,
+		);
+		let approve!: (value: boolean) => void;
+		approvalWait = new Promise<boolean>((resolve) => {
+			approve = resolve;
+		});
+		const removal = agent.act({ steps: [{ ref: "Delete from Support flow", action: "remove" }] });
+		await waitFor(() => expect(seenSteps.at(-1)?.confirm).toBe("Delete Start from Support flow"));
+		view.rerender(
+			<Canvas graph={graph} label="Support flow" selection={{ nodes: ["n4"], edges: [] }} onDelete={onDelete} />,
+		);
+		const replacement = agent.snapshot().find((entry) => !entry.offPage && entry.component === "workflow-canvas-remove");
+		expect(replacement?.confirm).toBe("Delete Finish from Support flow");
+		approve(true);
+		await removal;
+		for (const [target] of onDelete.mock.calls) {
+			expect(target).toEqual({ nodes: ["n1"], edges: [] });
+		}
 	});
 
 	it("Palette exposes insert(kind) and lists available kinds in snapshot", async () => {

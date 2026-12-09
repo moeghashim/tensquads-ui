@@ -686,10 +686,14 @@ const {
 	Connection,
 } = createParts(canvas, { root: "div", overlay: "div", world: "div", node: "div", path: "path", connection: "path" });
 
+function canvasSelectionKey({ nodes, edges }: CanvasSelection): string {
+	return JSON.stringify([[...nodes].sort(), [...edges].sort()]);
+}
+
 type CanvasRemoveOptions = {
 	graph?: WorkflowGraph;
-	titles?: Record<string, string>;
 	selected?: CanvasSelection;
+	selectionKey?: string;
 	onDelete?: CanvasProps["onDelete"];
 };
 
@@ -697,32 +701,29 @@ const canvasRemove = definePrimitive({
 	name: "workflow-canvas-remove",
 	options: {
 		graph: "value",
-		titles: "value",
 		selected: "value",
+		selectionKey: "string",
 		onDelete: "callback",
 	},
 	state: (_options: CanvasRemoveOptions) => ({}),
-	api: (context) => ({
-		remove: (nodes?: string[] | string, edges: string[] = []) => {
-			const { graph, titles, selected, onDelete } = context.options();
-			if (!graph || !onDelete) return false;
-			let target: CanvasSelection;
-			if (nodes === undefined && edges.length === 0) {
-				target = selected ? inGraph(selected, graph) : { nodes: [], edges: [] };
-			} else {
-				const rawNodes = typeof nodes === "string" ? [nodes] : Array.isArray(nodes) ? nodes : [];
-				const resolvedNodes: string[] = [];
-				for (const ref of rawNodes) {
-					const resolved = resolveCanvasNode(ref, graph, titles);
-					if (resolved.status === "ambiguous") throw new Error(ambiguousNodeError(ref, resolved.matches));
-					if (resolved.status === "ok") resolvedNodes.push(resolved.id);
+	api: (context) => {
+		const createdSelectionKey = context.options().selectionKey;
+		return {
+			remove: (...args: unknown[]) => {
+				if (args.length > 0) {
+					throw new Error(
+						"remove() deletes the current selection. Select the steps or connections first with select(nodes, edges), then call remove().",
+					);
 				}
-				target = inGraph({ nodes: resolvedNodes, edges: Array.isArray(edges) ? edges : [] }, graph);
-			}
-			if (target.nodes.length === 0 && target.edges.length === 0) return false;
-			return !dispatch(context, "onDelete", target, { reason: "imperative" });
-		},
-	}),
+				const { graph, selected, onDelete } = context.options();
+				if (!graph || !selected || !onDelete) return false;
+				const target = inGraph(selected, graph);
+				if (canvasSelectionKey(target) !== createdSelectionKey) return false;
+				if (target.nodes.length === 0 && target.edges.length === 0) return false;
+				return !dispatch(context, "onDelete", target, { reason: "imperative" });
+			},
+		};
+	},
 	slots: (slot) => ({
 		root: slot<{ label: string; confirm: string }>({
 			props: { label: "string", confirm: "string" },
@@ -913,15 +914,31 @@ export function Canvas({
 		[graph.edges, titles],
 	);
 	const removeLabel = locale === "ar" ? `حذف من ${label}` : `Delete from ${label}`;
+	const selectionKey = canvasSelectionKey(selectedIds);
 	const selectedNodeTitles = selectedIds.nodes.map((id) => titles[id] ?? id);
+	const connectionCount = selectedIds.edges.length;
+	const removeTargets = [...selectedNodeTitles];
+	if (connectionCount > 0) {
+		removeTargets.push(
+			locale === "ar"
+				? selectedNodeTitles.length === 0
+					? `${connectionCount} اتصالات`
+					: connectionCount === 1
+						? "اتصال واحد"
+						: connectionCount === 2
+							? "اتصالين"
+							: `${connectionCount} اتصالات`
+				: `${connectionCount} ${connectionCount === 1 ? "connection" : "connections"}`,
+		);
+	}
 	const removeConfirm =
-		selectedNodeTitles.length > 0
+		removeTargets.length > 0
 			? locale === "ar"
-				? `حذف ${selectedNodeTitles.join("، ")} من ${label}`
-				: `Delete ${selectedNodeTitles.join(", ")} from ${label}`
+				? `حذف ${removeTargets.join(" و")} من ${label}`
+				: `Delete ${removeTargets.join(" and ")} from ${label}`
 			: locale === "ar"
-				? `حذف خطوات من ${label}`
-				: `Delete steps from ${label}`;
+				? `حدّد خطوات لحذفها من ${label}`
+				: `Select steps to delete from ${label}`;
 	const [, setSizeVersion] = useState(0);
 	useImperativeHandle(
 		ref,
@@ -1129,9 +1146,10 @@ export function Canvas({
 			</World>
 			{onDelete && (
 				<RemoveRoot
+					key={selectionKey}
 					graph={graph}
-					titles={titles}
 					selected={selectedIds}
+					selectionKey={selectionKey}
 					onDelete={onDelete}
 					label={removeLabel}
 					confirm={removeConfirm}

@@ -142,13 +142,15 @@ describe("Without allow, destructive and money actions fail with UI SDK Needs a 
 			/>,
 		);
 
+		const canvas = agent.snapshot().find((entry) => !entry.offPage && entry.component === "workflow-canvas");
+		expect(canvas).toBeDefined();
 		const selectRes = await agent.act({
-			steps: [{ ref: "Order workflow", action: "select", args: [["Review order"]] }],
+			steps: [{ ref: canvas!.ref, action: "select", args: [["Review order"]] }],
 		});
 		expect(selectRes.ok, selectRes.error?.message).toBe(true);
 
 		const removeRes = await agent.act({
-			steps: [{ ref: "Delete from Order workflow", action: "remove", args: [["Review order"]] }],
+			steps: [{ ref: "Delete from Order workflow", action: "remove" }],
 		});
 		expect(removeRes.ok).toBe(false);
 		expect(removeRes.error?.message).toMatch(/needs a person/i);
