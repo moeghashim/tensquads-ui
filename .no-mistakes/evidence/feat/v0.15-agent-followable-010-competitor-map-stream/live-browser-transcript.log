@@ -1,0 +1,205 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → CompetitorMap streaming QA (http://127.0.0.1:5198/)
+- title: "CompetitorMap streaming QA" [url=http://127.0.0.1:5198/]
+- main:
+  - heading "CompetitorMap — synthetic streaming inputs" [level=1]
+  - text: "Local consumer of the real OpenUI renderer. Demo data."
+  - navigation "Stream controls" [ref=e1]:
+    - button "Partial first place" [ref=e2]
+    - button "Partial second place" [ref=e3]
+    - button "Partial spot" [ref=e4]
+    - button "First valid map" [ref=e5]
+    - button "Invalid places" [ref=e6]
+    - button "Missing position" [ref=e7]
+    - button "Late selected id" [ref=e8]
+    - button "Valid selected cedar" [ref=e9]
+    - button "Final valid map" [ref=e10]
+    - button "End stream" [ref=e11]
+  - status: "Partial first place · Streaming"
+- button "Open OpenUI Inspect" [ref=e12]
+Verified: partial first place shows no premature map
+@@ -6 +6 @@
+-    - button "Partial second place" [ref=e3]
++    - button "Partial second place" [ref=e3] [focused]
+@@ -15 +15 @@
+-  - status: "Partial first place · Streaming"
++  - status: "Partial second place · Streaming"
+
+Verified: partial second place shows no premature map
+@@ -6,2 +6,2 @@
+-    - button "Partial second place" [ref=e3] [focused]
+-    - button "Partial spot" [ref=e4]
++    - button "Partial second place" [ref=e3]
++    - button "Partial spot" [ref=e4] [focused]
+@@ -15 +15 @@
+-  - status: "Partial second place · Streaming"
++  - status: "Partial spot · Streaming"
+
+Verified: partial spot shows no premature map
+@@ -7,2 +7,2 @@
+-    - button "Partial spot" [ref=e4] [focused]
+-    - button "First valid map" [ref=e5]
++    - button "Partial spot" [ref=e4]
++    - button "First valid map" [ref=e5] [focused]
+@@ -15 +15,7 @@
+-  - status: "Partial spot · Streaming"
++  - status: "First valid map · Streaming"
++  - region "2 km" [ref=e13]:
++    - text: "2 km Your spot"
++    - button "1, Cedar Kitchen" [ref=e14]: "1"
++    - button "2, Dune Cafe" [ref=e15]: "2"
++    - button "3, Palm Oven" [ref=e16]: "3"
++    - text: "Cedar Kitchen Reviews 4.6 (120)"
+
+Verified: first valid parse renders a map
+Verified: all three synthetic pins render
+@@ -8 +8 @@
+-    - button "First valid map" [ref=e5] [focused]
++    - button "First valid map" [ref=e5]
+@@ -11 +11 @@
+-    - button "Late selected id" [ref=e8]
++    - button "Late selected id" [ref=e8] [focused]
+@@ -15 +15 @@
+-  - status: "First valid map · Streaming"
++  - status: "Late selected id · Streaming"
+@@ -21 +21 @@
+-    - text: "Cedar Kitchen Reviews 4.6 (120)"
++    - text: "Palm Oven Reviews 4.8 (95)"
+
+Verified: late selectedId selects Palm Oven
+@@ -11,2 +11,2 @@
+-    - button "Late selected id" [ref=e8] [focused]
+-    - button "Valid selected cedar" [ref=e9]
++    - button "Late selected id" [ref=e8]
++    - button "Valid selected cedar" [ref=e9] [focused]
+@@ -15 +15 @@
+-  - status: "Late selected id · Streaming"
++  - status: "Valid selected cedar · Streaming"
+@@ -21 +21 @@
+-    - text: "Palm Oven Reviews 4.8 (95)"
++    - text: "Cedar Kitchen Reviews 4.6 (120)"
+
+Verified: changed streamed selectedId resets to Cedar Kitchen
+@@ -12 +12 @@
+-    - button "Valid selected cedar" [ref=e9] [focused]
++    - button "Valid selected cedar" [ref=e9]
+@@ -19 +19 @@
+-    - button "2, Dune Cafe" [ref=e15]: "2"
++    - button "2, Dune Cafe" [ref=e15] [focused]: "2"
+@@ -21 +21 @@
+-    - text: "Cedar Kitchen Reviews 4.6 (120)"
++    - text: "Dune Cafe Reviews 4.4 (80)"
+
+Verified: reader selects Dune Cafe
+@@ -9 +9 @@
+-    - button "Invalid places" [ref=e6]
++    - button "Invalid places" [ref=e6] [focused]
+@@ -15 +15 @@
+-  - status: "Valid selected cedar · Streaming"
++  - status: "Invalid places · Streaming"
+@@ -19 +19 @@
+-    - button "2, Dune Cafe" [ref=e15] [focused]: "2"
++    - button "2, Dune Cafe" [ref=e15]: "2"
+
+Verified: empty places chunk retains visible map
+Verified: empty places chunk retains reader selection
+@@ -9,2 +9,2 @@
+-    - button "Invalid places" [ref=e6] [focused]
+-    - button "Missing position" [ref=e7]
++    - button "Invalid places" [ref=e6]
++    - button "Missing position" [ref=e7] [focused]
+@@ -15 +15 @@
+-  - status: "Invalid places · Streaming"
++  - status: "Missing position · Streaming"
+
+Verified: missing position retains all last valid pins
+Verified: missing position retains reader selection
+Screenshot captured: invalid-chunk-map-retained.png
+@@ -10 +10 @@
+-    - button "Missing position" [ref=e7] [focused]
++    - button "Missing position" [ref=e7]
+@@ -13 +13 @@
+-    - button "Final valid map" [ref=e10]
++    - button "Final valid map" [ref=e10] [focused]
+@@ -15,3 +15,3 @@
+-  - status: "Missing position · Streaming"
+-  - region "2 km" [ref=e13]:
+-    - text: "2 km Your spot"
++  - status: "Final valid map · Streaming"
++  - region "Synthetic district · 2 km" [ref=e17]:
++    - text: "Synthetic district · 2 km Your spot"
+
+@@ -13,3 +13,3 @@
+-    - button "Final valid map" [ref=e10] [focused]
+-    - button "End stream" [ref=e11]
+-  - status: "Final valid map · Streaming"
++    - button "Final valid map" [ref=e10]
++    - button "End stream" [ref=e11] [focused]
++  - status: "Final valid map · Ended"
+
+Verified: completed stream displays every pin
+Verified: final valid props with unchanged id retain reader selection
+Verified: reader-selected details survive stream completion
+Screenshot captured: completed-map.png
+- title: "CompetitorMap streaming QA" [url=http://127.0.0.1:5198/]
+- main:
+  - heading "CompetitorMap — synthetic streaming inputs" [level=1]
+  - text: "Local consumer of the real OpenUI renderer. Demo data."
+  - navigation "Stream controls" [ref=e1]:
+    - button "Partial first place" [ref=e2]
+    - button "Partial second place" [ref=e3]
+    - button "Partial spot" [ref=e4]
+    - button "First valid map" [ref=e5]
+    - button "Invalid places" [ref=e6]
+    - button "Missing position" [ref=e7]
+    - button "Late selected id" [ref=e8]
+    - button "Valid selected cedar" [ref=e9]
+    - button "Final valid map" [ref=e10]
+    - button "End stream" [ref=e11]
+  - status: "Partial first place · Streaming"
+- button "Open OpenUI Inspect" [ref=e12]
+@@ -8 +8 @@
+-    - button "First valid map" [ref=e5]
++    - button "First valid map" [ref=e5] [focused]
+@@ -15 +15,7 @@
+-  - status: "Partial first place · Streaming"
++  - status: "First valid map · Streaming"
++  - region "2 km" [ref=e13]:
++    - text: "2 km Your spot"
++    - button "1, Cedar Kitchen" [ref=e14]: "1"
++    - button "2, Dune Cafe" [ref=e15]: "2"
++    - button "3, Palm Oven" [ref=e16]: "3"
++    - text: "Cedar Kitchen Reviews 4.6 (120)"
+
+@@ -8,2 +8,2 @@
+-    - button "First valid map" [ref=e5] [focused]
+-    - button "Invalid places" [ref=e6]
++    - button "First valid map" [ref=e5]
++    - button "Invalid places" [ref=e6] [focused]
+@@ -15 +15 @@
+-  - status: "First valid map · Streaming"
++  - status: "Invalid places · Streaming"
+
+Verified: invalid final candidate remains tolerated while streaming
+@@ -9 +9 @@
+-    - button "Invalid places" [ref=e6] [focused]
++    - button "Invalid places" [ref=e6]
+@@ -14,8 +14,3 @@
+-    - button "End stream" [ref=e11]
+-  - status: "Invalid places · Streaming"
+-  - region "2 km" [ref=e13]:
+-    - text: "2 km Your spot"
+-    - button "1, Cedar Kitchen" [ref=e14]: "1"
+-    - button "2, Dune Cafe" [ref=e15]: "2"
+-    - button "3, Palm Oven" [ref=e16]: "3"
+-    - text: "Cedar Kitchen Reviews 4.6 (120)"
++    - button "End stream" [ref=e11] [focused]
++  - status: "Invalid places · Ended"
++  - alert: "Invalid completed props rejected[\n  {\n    \"origin\": \"array\",\n    \"code\": \"too_small\",\n    \"minimum\": 1,\n    \"inclusive\": true,\n    \"path\": [\n      \"places\"\n    ],\n    \"message\": \"Too small: expected array to have >=1 items\"\n  }\n]"
+
+Verified: invalid completed props throw into host error boundary
+Verified: completed invalid stream does not silently retain stale map
+Screenshot captured: invalid-completed-stream.png
+All four task-010 live scenarios passed using the real renderer and synthetic local inputs.
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+[ok | 7905ms]
