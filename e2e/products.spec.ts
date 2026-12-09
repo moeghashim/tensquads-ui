@@ -25,7 +25,7 @@ test.describe("Products template", () => {
 		await expect(priceInput).toBeVisible();
 		await priceInput.fill("950");
 		await priceInput.press("Enter");
-		await expect(priceCell).toContainText("SAR 950.00");
+		await expect(priceCell).toContainText("950.00");
 
 		// 2. Add a filter and verify filtered rows, then clear
 		await page.getByRole("button", { name: "Filter" }).click();
@@ -85,7 +85,7 @@ test.describe("Products template", () => {
 			await priceCell.getByRole("textbox").press("Enter");
 			await grid.getByRole("button", { name: `${action} Arabic description` }).click();
 			await page.clock.runFor(200);
-			await expect(priceCell).toContainText("SAR 950.00");
+			await expect(priceCell).toContainText("950.00");
 			await expect(priceCell.getByRole("status", { name: "Saved", exact: true })).toBeAttached();
 		});
 	}
@@ -153,5 +153,57 @@ test.describe("Products template", () => {
 		await page.getByRole("menuitem", { name: "Duplicate", exact: true }).click();
 		await page.getByRole("searchbox", { name: /Search products/ }).fill("ABY-0214");
 		await expect(grid.locator('[data-row-id="p-41"] [data-agent-state="queued"]')).toBeAttached();
+	});
+
+	test("uses the Calm defaults, filters by view picker, and adds a product from the PageHeader", async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto("/templates/products?locale=en&theme=light&frame=true");
+		await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+
+		const grid = page.getByRole("grid", { name: "Products" });
+		await expect(grid).toBeVisible();
+
+		// Calm defaults: comfortable density, currency in header, SKU hidden, totals off, no active cell at rest.
+		await expect(grid).toHaveAttribute("data-density", "comfortable");
+		await expect(grid.getByRole("columnheader", { name: /Price · SAR/ })).toBeVisible();
+		await expect(grid.getByRole("columnheader", { name: "SKU" })).toHaveCount(0);
+		await expect(grid.locator("tfoot")).toHaveCount(0);
+		await expect(grid.locator("[data-active]")).toHaveCount(0);
+		const firstRow = grid.locator('tbody tr[data-row-id="p-01"]');
+		await expect(firstRow.locator('td[data-col="status"] [data-slot="badge"]')).toHaveCount(1);
+		await expect(firstRow.locator('td[data-col="category"] [data-slot="badge"]')).toHaveCount(0);
+
+		// View picker switches between All, Draft, Out of stock, and Live.
+		const viewTrigger = page.locator("button[data-view]");
+		await expect(viewTrigger).toHaveAttribute("data-view", "all");
+		await expect(viewTrigger).toHaveAccessibleName("All 40");
+		await viewTrigger.click();
+		await expect(page.getByRole("menuitemradio", { name: /^All/ })).toHaveAttribute("aria-checked", "true");
+		await page.getByRole("menuitemradio", { name: /^Draft/ }).click();
+		await expect(page.getByRole("menu")).toHaveCount(0);
+		await expect(viewTrigger).toHaveAttribute("data-view", "draft");
+		await expect(grid.locator("tbody tr[data-row-id]")).toHaveCount(3);
+
+		await viewTrigger.click();
+		await page.getByRole("menuitemradio", { name: /^Out of stock/ }).click();
+		await expect(page.getByRole("menu")).toHaveCount(0);
+		await expect(viewTrigger).toHaveAttribute("data-view", "oos");
+		await expect(grid.locator("tbody tr[data-row-id]")).toHaveCount(3);
+
+		await viewTrigger.click();
+		await page.getByRole("menuitemradio", { name: /^Live/ }).click();
+		await expect(page.getByRole("menu")).toHaveCount(0);
+		await expect(viewTrigger).toHaveAttribute("data-view", "live");
+		await expect(grid.locator('tbody tr[data-row-id="p-04"]')).toHaveCount(0);
+
+		// Add product sits in the PageHeader and inserts a new row (switching back to All so it is visible).
+		const pageHeaderActions = page.locator('[data-slot="page-header-actions"]');
+		const addBtn = pageHeaderActions.getByRole("button", { name: "Add product", exact: true });
+		await expect(addBtn).toBeVisible();
+		await addBtn.click();
+		await expect(viewTrigger).toHaveAttribute("data-view", "all");
+		await expect(viewTrigger).toContainText("41");
+		await page.getByRole("searchbox", { name: "Search products" }).fill("NEW-0041");
+		await expect(grid.locator('tbody tr[data-row-id="p-41"]')).toHaveCount(1);
 	});
 });

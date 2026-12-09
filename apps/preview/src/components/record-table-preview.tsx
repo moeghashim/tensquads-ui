@@ -220,6 +220,8 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 	const [cellStatus, setCellStatus] = useState<Record<string, CellSaveStatus>>({});
 	const [barRows, setBarRows] = useState<ProductRow[]>(() => productRows(locale).slice(0, 5));
 	const [barSelection, setBarSelection] = useState<string[]>(["p-01", "p-02", "p-03"]);
+	const [stateRows, setStateRows] = useState<ProductRow[]>(() => productRows(locale).slice(0, 4));
+	const [stateCellStatus, setStateCellStatus] = useState<Record<string, CellSaveStatus>>({});
 	const [agentRunning, setAgentRunning] = useState(false);
 	const [agentStates, setAgentStates] = useState<Record<string, { state: AgentCellState; text: string }>>({
 		"p-01": { state: "done", text: "عود كمبودي فاخر بعبق خشبي دافئ يدوم طويلاً للمناسبات الرسمية." },
@@ -680,6 +682,51 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 					{lastEvent}
 				</p>
 			)}
+
+			<Card
+				flush
+				data-testid="record-table-states-card"
+				title={
+					ar ? "حالات الخلايا — التمرير، الخلية النشطة، والتعديل" : "Cell states — hover, active cell, and editing"
+				}
+				subtitle={
+					ar
+						? "مرّر فوق صف لعرض تظليل التمرير وسهم الاختيار ومربع التحديد. انقر على خلية أو تنقّل بالأسهم لإظهار حلقة الخلية النشطة. انقر على السعر أو الحالة للتعديل المباشر."
+						: "Hover a row for hover fills, picker chevrons and boolean checkboxes. Click any cell or move with arrow keys to show the active-cell ring. Click Price or Status to edit inline."
+				}
+			>
+				<RecordTable
+					aria-label={ar ? "حالات الخلايا" : "Cell states"}
+					data={stateRows}
+					getRowId={(r) => r.id}
+					columns={columns
+						.filter((column) => ["product", "price", "stock", "status", "featured"].includes(column.id))
+						.map(({ aggregate: _aggregate, ...column }) => column)}
+					locale={locale}
+					cellStatus={stateCellStatus}
+					onCellCommit={(rowId, columnId, value) => {
+						setStateRows((prev) =>
+							prev.map((row) => {
+								if (row.id !== rowId) return row;
+								if (columnId === "price") {
+									const next = value === "" ? 0 : Number(value);
+									return Number.isNaN(next) ? row : { ...row, price: next };
+								}
+								if (columnId === "stock") {
+									const next = value === "" ? 0 : Number(value);
+									return Number.isNaN(next) ? row : { ...row, stock: next };
+								}
+								if (columnId === "status") return { ...row, status: String(value) as ProductRow["status"] };
+								if (columnId === "featured") return { ...row, featured: Boolean(value) };
+								return row;
+							}),
+						);
+						const key = `${rowId}:${columnId}`;
+						setStateCellStatus((prev) => ({ ...prev, [key]: "saved" }));
+						setLastEvent(`states-commit:${rowId}:${columnId}=${String(value)}`);
+					}}
+				/>
+			</Card>
 
 			<Card
 				flush
