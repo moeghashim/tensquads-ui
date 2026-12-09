@@ -14,7 +14,6 @@ A stylised SVG area map with numbered competitor pins, a dashed radius, the owne
 | `defaultSelectedId` | `string \| null` | Initial selected place id when uncontrolled. Defaults to the first place in number order. |
 | `onSelectedChange` | `(id: string \| null) => void` | Called when a pin is selected. Pair this with a table or list to keep both in sync. |
 | `renderDetails` | `((place: CompetitorMapPlace) => ReactNode) \| null` | Custom renderer for the details card under the map. Pass `null` to hide details. |
-| `details` | `ReactNode` | Custom slot content rendered under the map instead of the default details card. |
 
 ```tsx
 import { CompetitorMap } from "@tensquads/ui/react";

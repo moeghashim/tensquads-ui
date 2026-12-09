@@ -60,7 +60,6 @@ export interface CompetitorMapProps extends Omit<HTMLAttributes<HTMLDivElement>,
 	defaultSelectedId?: string | null;
 	onSelectedChange?: (id: string | null) => void;
 	renderDetails?: ((place: CompetitorMapPlace) => ReactNode) | null;
-	details?: ReactNode;
 }
 
 interface CompetitorMapOptions {
@@ -274,7 +273,6 @@ export function CompetitorMap({
 	defaultSelectedId,
 	onSelectedChange,
 	renderDetails,
-	details,
 	className,
 	...rest
 }: CompetitorMapProps) {
@@ -301,9 +299,7 @@ export function CompetitorMap({
 
 	const selectedPlace = sortedPlaces.find((place) => place.id === activeSelectedId) ?? null;
 	const detailsContent =
-		details !== undefined ? (
-			details
-		) : renderDetails === null ? null : renderDetails && selectedPlace ? (
+		renderDetails === null ? null : renderDetails && selectedPlace ? (
 			renderDetails(selectedPlace)
 		) : selectedPlace?.details ? (
 			<DefaultPlaceDetails place={selectedPlace} locale={locale} />

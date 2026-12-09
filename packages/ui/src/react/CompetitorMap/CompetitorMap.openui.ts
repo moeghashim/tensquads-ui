@@ -67,8 +67,8 @@ function CompetitorMapOpenUIView({ props }: { props: z.infer<typeof competitorMa
 	return createElement(CompetitorMap, {
 		places: data.places,
 		spot: data.spot,
-		radius: data.radius ?? undefined,
-		defaultSelectedId: data.selectedId ?? undefined,
+		radius: data.radius,
+		defaultSelectedId: data.selectedId,
 		areaLabel: data.areaLabel ?? undefined,
 		label: data.label ?? undefined,
 		locale,

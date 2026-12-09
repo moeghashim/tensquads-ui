@@ -256,6 +256,7 @@ export function CompetitorMapPreview({ locale, stream }: { locale: Locale; strea
 
 	return (
 		<div className="gallery component-list">
+			<p>{ar ? "بيانات تجريبية" : "Demo data"}</p>
 			<div className="dashboard-grid">
 				<Card
 					title={ar ? "من هم المنافسون" : "Who the competitors are"}
@@ -297,6 +298,7 @@ export function CompetitorMapPreview({ locale, stream }: { locale: Locale; strea
 			</div>
 
 			<section className="component-list" aria-label={ar ? "عينة OpenUI" : "OpenUI fixture"}>
+				<p>{ar ? "بيانات تجريبية" : "Demo data"}</p>
 				<TensquadsRenderer stream={stream} locale={locale} />
 			</section>
 		</div>

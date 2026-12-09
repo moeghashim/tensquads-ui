@@ -191,7 +191,7 @@ describe("CompetitorMap", () => {
 		expect(pin3).toHaveFocus();
 	});
 
-	it("supports custom renderDetails, details slot, and hiding details with null", () => {
+	it("supports custom renderDetails and hiding details with null", () => {
 		const { rerender } = render(
 			<CompetitorMap places={PLACES} spot={SPOT} renderDetails={(place) => <p>Custom: {place.name}</p>} />,
 		);
@@ -201,8 +201,34 @@ describe("CompetitorMap", () => {
 		expect(screen.queryByText("Custom: Griddle & Co.")).not.toBeInTheDocument();
 		expect(screen.queryByText("Classic Double Smash · SAR 41")).not.toBeInTheDocument();
 
-		rerender(<CompetitorMap places={PLACES} spot={SPOT} details={<p>Slot content</p>} />);
+		rerender(<CompetitorMap places={PLACES} spot={SPOT} renderDetails={() => <p>Slot content</p>} />);
 		expect(screen.getByText("Slot content")).toBeInTheDocument();
+	});
+
+	it.each([
+		{ args: "", ring: true, selected: "1, Griddle & Co.", fact: "Classic Double Smash · SAR 41" },
+		{ args: ", null, null", ring: false, selected: null, fact: null },
+		{ args: ", null", ring: false, selected: "1, Griddle & Co.", fact: "Classic Double Smash · SAR 41" },
+		{ args: ', "2 km", null', ring: true, selected: null, fact: null },
+		{ args: ', "2 km", "stack-bun"', ring: true, selected: "3, Stack & Bun", fact: "4.2 (195)" },
+	])("preserves OpenUI radius and initial selection for arguments '$args'", ({ args, ring, selected, fact }) => {
+		const onError = vi.fn();
+		const stream = `root = CompetitorMap(${JSON.stringify(PLACES)}, ${JSON.stringify(SPOT)}${args})`;
+		const { container } = render(<TensquadsRenderer stream={stream} locale="en" onError={onError} />);
+
+		expect(onError.mock.calls.flatMap((call) => call[0] ?? [])).toEqual([]);
+		expect(container.querySelectorAll("svg circle")).toHaveLength(ring ? 1 : 0);
+		if (selected) {
+			expect(screen.getByRole("button", { name: selected })).toHaveAttribute("aria-pressed", "true");
+		} else {
+			expect(screen.queryAllByRole("button", { pressed: true })).toHaveLength(0);
+		}
+		if (fact) expect(screen.getByText(fact)).toBeInTheDocument();
+		else expect(screen.queryByText("Reviews")).not.toBeInTheDocument();
+
+		fireEvent.click(screen.getByRole("button", { name: "2, Olaya Smash House" }));
+		expect(screen.getByRole("button", { name: "2, Olaya Smash House" })).toHaveAttribute("aria-pressed", "true");
+		expect(screen.getByText("4.4 (288)")).toBeInTheDocument();
 	});
 
 	it("renders English and Arabic OpenUI fixtures", () => {
