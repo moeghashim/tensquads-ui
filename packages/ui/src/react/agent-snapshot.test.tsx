@@ -89,7 +89,7 @@ const fixtureControls: Record<string, readonly string[] | { noControls: string }
 	HoursGrid: { noControls: "Static opening hours" },
 	HoverCard: ["hover-card"],
 	Input: ["input"],
-	InsightCard: ["button"],
+	InsightCard: ["toggle"],
 	Kbd: { noControls: "Static keyboard shortcut" },
 	LiveRuns: ["live-runs", "segmented-control"],
 	Menu: ["menu"],

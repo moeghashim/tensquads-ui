@@ -1,10 +1,10 @@
 "use client";
 
+import { Toggle, type ToggleOptions } from "@ui-sdk/react/toggle";
 import { useState } from "react";
 import { Icon } from "../../icons/index.js";
 import type { AgentSlug, Locale } from "../../schemas/index.js";
 import { Badge } from "../Badge/Badge.js";
-import { Button } from "../Button/Button.js";
 import { Squadmate, squadmateCharacterName } from "../Squadmate/Squadmate.js";
 
 export type InsightCardMetric = {
@@ -48,9 +48,11 @@ export function InsightCard({
 	const isApplied = isControlled ? applied : localApplied;
 	const resolvedAppliedLabel = appliedLabel ?? (locale === "ar" ? "مُعتمد" : "Used");
 
-	function handleToggle() {
-		if (disabled || pending) return;
-		const next = !isApplied;
+	const handlePressedChange: NonNullable<ToggleOptions["onPressedChange"]> = (next, details) => {
+		if (disabled || pending) {
+			details.cancel();
+			return;
+		}
 		const result = onAppliedChange?.(next);
 		if (result && typeof result === "object" && "then" in result) {
 			setPending(true);
@@ -65,10 +67,14 @@ export function InsightCard({
 			);
 			return;
 		}
-		if (!isControlled && result !== false) {
+		if (result === false) {
+			details.cancel();
+			return;
+		}
+		if (!isControlled) {
 			setLocalApplied(next);
 		}
-	}
+	};
 
 	const classes = ["ts-insight-card", className].filter(Boolean).join(" ");
 	const hasFooter = Boolean(actionLabel || squadmate || isApplied);
@@ -100,17 +106,15 @@ export function InsightCard({
 								</span>
 							) : null}
 							{actionLabel ? (
-								<Button
-									type="button"
-									size="sm"
-									variant={isApplied ? "soft" : "solid"}
-									aria-pressed={isApplied}
+								<Toggle
+									pressed={isApplied}
 									disabled={disabled || pending}
-									onClick={handleToggle}
+									onPressedChange={handlePressedChange}
+									className={`ts-button ts-motion-press ts-button--sm ${isApplied ? "ts-button--soft" : "ts-button--solid"}`}
 								>
 									{isApplied ? <Icon name="check" size={14} /> : null}
 									{actionLabel}
-								</Button>
+								</Toggle>
 							) : null}
 						</div>
 					)}

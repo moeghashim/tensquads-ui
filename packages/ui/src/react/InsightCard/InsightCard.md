@@ -45,7 +45,7 @@ export function LateNightGap() {
 ## Keyboard and accessibility
 
 - Renders a semantic `<article>` (`data-slot="insight-card"`) with `data-applied="true"` or `"false"`.
-- The optional action is a toggle `<Button>` whose visible text and accessible name are always `actionLabel`, with `aria-pressed` reporting its state. When applied, `appliedLabel` renders outside the button as a visible `Badge` (`tone="success"`, `data-slot="insight-card-applied"`) with no live region so screen readers announce the state change once.
+- The optional action is a UI SDK `Toggle` whose visible text and accessible name are always `actionLabel`, with `aria-pressed` reporting its state. When applied, `appliedLabel` renders outside the button as a visible `Badge` (`tone="success"`, `data-slot="insight-card-applied"`) with no live region so screen readers announce the state change once.
 - Facts (`metric.value`, `metric.label`, `finding`) use neutral text tokens. The applied border and status badge use success tokens.
 - Keyboard users reach the toggle button with `Tab` and toggle it with `Enter` or `Space`. Focus rings follow the 2 px `--ts-ring` rule.
 
