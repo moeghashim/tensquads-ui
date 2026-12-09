@@ -1,0 +1,26 @@
+Task 016 local live validation
+Oracle: dev/milestones/v0.15-agent-followable/016-website-feedback.md and author intent.
+Baseline install + check:all + e2e:gate was supplied as successful, not rerun by this phase.
+
+Executed against production preview on 127.0.0.1:5187 and a disposable Vite consumer of public @tensquads/ui exports on 127.0.0.1:5189.
+
+Targeted existing Playwright tests:
+PREVIEW_PORT=5188 PREVIEW_PREBUILT=1 MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- pnpm exec playwright test e2e/hours-grid.spec.ts e2e/website-build-frame.spec.ts e2e/onboarding.spec.ts --reporter=list
+Exit 0. Phone gap fully visible in LTR/RTL, keyboard scrolling, website state/controls/notes, onboarding Burgers/Cafe completed.
+
+Disposable live consumer:
+MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- pnpm exec node .task016-live/drive.mjs
+Final exit 0. See live-observations.json and screenshots.
+Assertions reject a gap hidden outside the scroll frame, scrollToGap=false being ignored, mount moving page or focus, a host rerender resetting user scroll, end 24 losing coverage or including next-day midnight, invalid start 24 opening cells, and duplicate rail labels or missing distinct tags.
+Worked midnight oracle: visible hours 16,17,18,19,20,21,22,23,0,1; 18 through 23 are open for 18-to-midnight, 16,17,0,1 closed; gap 22-to-midnight marks exactly 22 and 23; 0-to-24 opens all cells. Both React and real OpenUI renderer execute with these synthetic inputs.
+
+Two-route locale/theme smoke:
+PREVIEW_PORT=5188 PREVIEW_PREBUILT=1 SMOKE_ROUTES='["/components/HoursGrid","/components/WebsiteBuildFrame"]' MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- pnpm exec playwright test e2e/locale-theme-smoke- --grep 'smoke /components/(HoursGrid|WebsiteBuildFrame) ' --reporter=list
+Exit 0. English/Arabic, light/dark, accessibility and phone overflow checks.
+An initial quoted glob matched no tests (exit 1); corrected regex selector above completed successfully.
+
+Evidence fallback: Aside opened the live preview but refused screenshot writes outside its session directory. Playwright saved images directly in the authorized evidence directory. Screenshots hours-phone-en.png and step-labels.png were visually inspected.
+
+Additional diagnostic, outside task 016 acceptance: an uncontrolled WebsiteBuildFrame opens its note on rail click, leaves it open on Escape, then closes on repeated click. This reproduced against both target public package and a disposable copy of the base commit component. It predates the label change. The existing controlled preview Escape test passes. No product fix was made for that unrelated behavior. The initial extended consumer driver failed on this extra Escape assertion; the final consumer checks the requested label contract and click toggle, while the baseline comparison establishes that Escape is not a regression from this change.
+
+Temporary consumer, copied base component, generated test reports and owned servers removed after testing. No source edits retained. CI/push/gate phases were not executed by this test phase.

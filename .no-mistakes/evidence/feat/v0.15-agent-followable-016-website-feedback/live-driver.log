@@ -1,0 +1,657 @@
+[
+  {
+    "scenario": "Preview phone en",
+    "observations": {
+      "scrollLeft": 292,
+      "gapRect": {
+        "x": 297,
+        "y": 155,
+        "width": 24,
+        "height": 22
+      },
+      "scrollRect": {
+        "x": 37,
+        "y": 151,
+        "width": 316,
+        "height": 202
+      },
+      "pageY": 0
+    }
+  },
+  {
+    "scenario": "Preview phone ar",
+    "observations": {
+      "scrollLeft": -292,
+      "gapRect": {
+        "x": 69,
+        "y": 137,
+        "width": 24,
+        "height": 22
+      },
+      "scrollRect": {
+        "x": 37,
+        "y": 133,
+        "width": 316,
+        "height": 202
+      },
+      "pageY": 0
+    }
+  },
+  {
+    "scenario": "Mount guards ltr",
+    "observations": {
+      "initialScroll": 250,
+      "afterUserScrollAndHostUpdate": 0,
+      "pageY": 600,
+      "focus": "mount"
+    }
+  },
+  {
+    "scenario": "Mount guards ltr&optout",
+    "observations": {
+      "initialScroll": 0,
+      "afterUserScrollAndHostUpdate": 0,
+      "pageY": 600,
+      "focus": "mount"
+    }
+  },
+  {
+    "scenario": "Mount guards ltr&nogap",
+    "observations": {
+      "initialScroll": 0,
+      "afterUserScrollAndHostUpdate": 0,
+      "pageY": 600,
+      "focus": "mount"
+    }
+  },
+  {
+    "scenario": "Mount guards rtl",
+    "observations": {
+      "initialScroll": -250,
+      "afterUserScrollAndHostUpdate": 0,
+      "pageY": 600,
+      "focus": "mount"
+    }
+  },
+  {
+    "scenario": "Mount guards rtl&optout",
+    "observations": {
+      "initialScroll": 0,
+      "afterUserScrollAndHostUpdate": 0,
+      "pageY": 600,
+      "focus": "mount"
+    }
+  },
+  {
+    "scenario": "Mount guards rtl&nogap",
+    "observations": {
+      "initialScroll": 0,
+      "afterUserScrollAndHostUpdate": 0,
+      "pageY": 600,
+      "focus": "mount"
+    }
+  },
+  {
+    "scenario": "midnight end 0",
+    "observations": {
+      "rows": [
+        [
+          {
+            "hour": 16,
+            "state": "closed"
+          },
+          {
+            "hour": 17,
+            "state": "closed"
+          },
+          {
+            "hour": 18,
+            "state": "open"
+          },
+          {
+            "hour": 19,
+            "state": "open"
+          },
+          {
+            "hour": 20,
+            "state": "open"
+          },
+          {
+            "hour": 21,
+            "state": "open"
+          },
+          {
+            "hour": 22,
+            "state": "open"
+          },
+          {
+            "hour": 23,
+            "state": "open"
+          },
+          {
+            "hour": 0,
+            "state": "closed"
+          },
+          {
+            "hour": 1,
+            "state": "closed"
+          }
+        ],
+        [
+          {
+            "hour": 16,
+            "state": "closed"
+          },
+          {
+            "hour": 17,
+            "state": "closed"
+          },
+          {
+            "hour": 18,
+            "state": "open"
+          },
+          {
+            "hour": 19,
+            "state": "open"
+          },
+          {
+            "hour": 20,
+            "state": "open"
+          },
+          {
+            "hour": 21,
+            "state": "open"
+          },
+          {
+            "hour": 22,
+            "state": "open"
+          },
+          {
+            "hour": 23,
+            "state": "open"
+          },
+          {
+            "hour": 0,
+            "state": "closed"
+          },
+          {
+            "hour": 1,
+            "state": "closed"
+          }
+        ],
+        [
+          {
+            "hour": 16,
+            "state": "closed"
+          },
+          {
+            "hour": 17,
+            "state": "closed"
+          },
+          {
+            "hour": 18,
+            "state": "closed"
+          },
+          {
+            "hour": 19,
+            "state": "closed"
+          },
+          {
+            "hour": 20,
+            "state": "closed"
+          },
+          {
+            "hour": 21,
+            "state": "closed"
+          },
+          {
+            "hour": 22,
+            "state": "gap"
+          },
+          {
+            "hour": 23,
+            "state": "gap"
+          },
+          {
+            "hour": 0,
+            "state": "closed"
+          },
+          {
+            "hour": 1,
+            "state": "closed"
+          }
+        ],
+        [
+          {
+            "hour": 16,
+            "state": "open"
+          },
+          {
+            "hour": 17,
+            "state": "open"
+          },
+          {
+            "hour": 18,
+            "state": "open"
+          },
+          {
+            "hour": 19,
+            "state": "open"
+          },
+          {
+            "hour": 20,
+            "state": "open"
+          },
+          {
+            "hour": 21,
+            "state": "open"
+          },
+          {
+            "hour": 22,
+            "state": "open"
+          },
+          {
+            "hour": 23,
+            "state": "open"
+          },
+          {
+            "hour": 0,
+            "state": "open"
+          },
+          {
+            "hour": 1,
+            "state": "open"
+          }
+        ]
+      ],
+      "gapHours": [
+        22,
+        23
+      ]
+    }
+  },
+  {
+    "scenario": "midnight end 24",
+    "observations": {
+      "rows": [
+        [
+          {
+            "hour": 16,
+            "state": "closed"
+          },
+          {
+            "hour": 17,
+            "state": "closed"
+          },
+          {
+            "hour": 18,
+            "state": "open"
+          },
+          {
+            "hour": 19,
+            "state": "open"
+          },
+          {
+            "hour": 20,
+            "state": "open"
+          },
+          {
+            "hour": 21,
+            "state": "open"
+          },
+          {
+            "hour": 22,
+            "state": "open"
+          },
+          {
+            "hour": 23,
+            "state": "open"
+          },
+          {
+            "hour": 0,
+            "state": "closed"
+          },
+          {
+            "hour": 1,
+            "state": "closed"
+          }
+        ],
+        [
+          {
+            "hour": 16,
+            "state": "closed"
+          },
+          {
+            "hour": 17,
+            "state": "closed"
+          },
+          {
+            "hour": 18,
+            "state": "open"
+          },
+          {
+            "hour": 19,
+            "state": "open"
+          },
+          {
+            "hour": 20,
+            "state": "open"
+          },
+          {
+            "hour": 21,
+            "state": "open"
+          },
+          {
+            "hour": 22,
+            "state": "open"
+          },
+          {
+            "hour": 23,
+            "state": "open"
+          },
+          {
+            "hour": 0,
+            "state": "closed"
+          },
+          {
+            "hour": 1,
+            "state": "closed"
+          }
+        ],
+        [
+          {
+            "hour": 16,
+            "state": "closed"
+          },
+          {
+            "hour": 17,
+            "state": "closed"
+          },
+          {
+            "hour": 18,
+            "state": "closed"
+          },
+          {
+            "hour": 19,
+            "state": "closed"
+          },
+          {
+            "hour": 20,
+            "state": "closed"
+          },
+          {
+            "hour": 21,
+            "state": "closed"
+          },
+          {
+            "hour": 22,
+            "state": "gap"
+          },
+          {
+            "hour": 23,
+            "state": "gap"
+          },
+          {
+            "hour": 0,
+            "state": "closed"
+          },
+          {
+            "hour": 1,
+            "state": "closed"
+          }
+        ],
+        [
+          {
+            "hour": 16,
+            "state": "open"
+          },
+          {
+            "hour": 17,
+            "state": "open"
+          },
+          {
+            "hour": 18,
+            "state": "open"
+          },
+          {
+            "hour": 19,
+            "state": "open"
+          },
+          {
+            "hour": 20,
+            "state": "open"
+          },
+          {
+            "hour": 21,
+            "state": "open"
+          },
+          {
+            "hour": 22,
+            "state": "open"
+          },
+          {
+            "hour": 23,
+            "state": "open"
+          },
+          {
+            "hour": 0,
+            "state": "open"
+          },
+          {
+            "hour": 1,
+            "state": "open"
+          }
+        ]
+      ],
+      "gapHours": [
+        22,
+        23
+      ]
+    }
+  },
+  {
+    "scenario": "openui end 0",
+    "observations": {
+      "rows": [
+        [
+          {
+            "hour": 16,
+            "state": "closed"
+          },
+          {
+            "hour": 17,
+            "state": "closed"
+          },
+          {
+            "hour": 18,
+            "state": "open"
+          },
+          {
+            "hour": 19,
+            "state": "open"
+          },
+          {
+            "hour": 20,
+            "state": "open"
+          },
+          {
+            "hour": 21,
+            "state": "open"
+          },
+          {
+            "hour": 22,
+            "state": "open"
+          },
+          {
+            "hour": 23,
+            "state": "open"
+          },
+          {
+            "hour": 0,
+            "state": "closed"
+          },
+          {
+            "hour": 1,
+            "state": "closed"
+          }
+        ],
+        [
+          {
+            "hour": 16,
+            "state": "closed"
+          },
+          {
+            "hour": 17,
+            "state": "closed"
+          },
+          {
+            "hour": 18,
+            "state": "open"
+          },
+          {
+            "hour": 19,
+            "state": "open"
+          },
+          {
+            "hour": 20,
+            "state": "open"
+          },
+          {
+            "hour": 21,
+            "state": "open"
+          },
+          {
+            "hour": 22,
+            "state": "open"
+          },
+          {
+            "hour": 23,
+            "state": "open"
+          },
+          {
+            "hour": 0,
+            "state": "closed"
+          },
+          {
+            "hour": 1,
+            "state": "closed"
+          }
+        ]
+      ],
+      "gapHours": [
+        22,
+        23
+      ]
+    }
+  },
+  {
+    "scenario": "openui end 24",
+    "observations": {
+      "rows": [
+        [
+          {
+            "hour": 16,
+            "state": "closed"
+          },
+          {
+            "hour": 17,
+            "state": "closed"
+          },
+          {
+            "hour": 18,
+            "state": "open"
+          },
+          {
+            "hour": 19,
+            "state": "open"
+          },
+          {
+            "hour": 20,
+            "state": "open"
+          },
+          {
+            "hour": 21,
+            "state": "open"
+          },
+          {
+            "hour": 22,
+            "state": "open"
+          },
+          {
+            "hour": 23,
+            "state": "open"
+          },
+          {
+            "hour": 0,
+            "state": "closed"
+          },
+          {
+            "hour": 1,
+            "state": "closed"
+          }
+        ],
+        [
+          {
+            "hour": 16,
+            "state": "closed"
+          },
+          {
+            "hour": 17,
+            "state": "closed"
+          },
+          {
+            "hour": 18,
+            "state": "open"
+          },
+          {
+            "hour": 19,
+            "state": "open"
+          },
+          {
+            "hour": 20,
+            "state": "open"
+          },
+          {
+            "hour": 21,
+            "state": "open"
+          },
+          {
+            "hour": 22,
+            "state": "open"
+          },
+          {
+            "hour": 23,
+            "state": "open"
+          },
+          {
+            "hour": 0,
+            "state": "closed"
+          },
+          {
+            "hour": 1,
+            "state": "closed"
+          }
+        ]
+      ],
+      "gapHours": [
+        22,
+        23
+      ]
+    }
+  },
+  {
+    "scenario": "Step labels and rail interaction",
+    "observations": {
+      "labels": [
+        "Late-night serviceDone",
+        "Location & hoursDone",
+        "  Menu preview  Done",
+        "Build menuBelow area averageDone",
+        "ContactDone"
+      ],
+      "duplicateTags": 0,
+      "distinctTag": "Below area average",
+      "whyNote": "opened and dismissed"
+    }
+  }
+]
