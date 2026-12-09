@@ -10,9 +10,9 @@ const HoursSpanSchema = z.object({
 	end: z
 		.number()
 		.min(0)
-		.lt(24)
+		.max(24)
 		.describe(
-			"Closing hour on the 24-hour clock; crosses midnight when end <= start; equal endpoints cover 24 hours",
+			"Closing hour on the 24-hour clock (0 or 24 for midnight); crosses midnight when end <= start; equal endpoints or 0 to 24 cover 24 hours",
 		),
 });
 
@@ -24,7 +24,7 @@ const HoursRowSchema = z.object({
 
 const HoursGapSchema = z.object({
 	start: z.number().min(0).lt(24).describe("Start hour of the uncovered gap window"),
-	end: z.number().min(0).lt(24).describe("End hour of the uncovered gap window"),
+	end: z.number().min(0).max(24).describe("End hour of the uncovered gap window (0 or 24 for midnight)"),
 	label: z.string().min(1).describe("Visible text describing the gap"),
 });
 

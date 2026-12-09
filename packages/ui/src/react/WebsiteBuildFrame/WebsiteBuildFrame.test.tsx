@@ -468,6 +468,47 @@ describe("WebsiteBuildFrame", () => {
 		expect(container.querySelector('[data-slot="website-build-frame-steps"]')).toBeNull();
 	});
 
+	it("shows the step label once when stepLabel or its title fallback matches tag", () => {
+		const sections: WebsiteBuildSection[] = [
+			{
+				id: "same-step-label",
+				tag: "Late-night hero",
+				title: "Crisp smash burgers in Olaya",
+				stepLabel: "Late-night hero",
+				why: "Gap after 01:00.",
+				state: "done",
+			},
+			{
+				id: "same-title-fallback",
+				tag: "Location & hours",
+				title: "Location & hours",
+				why: "Shows evening hours.",
+				state: "queued",
+			},
+			{
+				id: "distinct",
+				tag: "Priced under area average",
+				title: "Four focused burgers",
+				stepLabel: "Menu preview",
+				why: "Under SAR 38 average.",
+				state: "building",
+			},
+		];
+		const { container } = render(<WebsiteBuildFrame address="nightgriddle.sa" sections={sections} showSteps />);
+		const rail = container.querySelector('[data-slot="website-build-frame-steps"]') as HTMLElement;
+		const steps = within(rail).getAllByRole("button");
+		expect(steps).toHaveLength(3);
+
+		expect(steps[0]?.querySelector(".ts-wbf__step-title")?.textContent).toBe("Late-night hero");
+		expect(steps[0]?.querySelector(".ts-wbf__step-tag")).toBeNull();
+
+		expect(steps[1]?.querySelector(".ts-wbf__step-title")?.textContent).toBe("Location & hours");
+		expect(steps[1]?.querySelector(".ts-wbf__step-tag")).toBeNull();
+
+		expect(steps[2]?.querySelector(".ts-wbf__step-title")?.textContent).toBe("Menu preview");
+		expect(steps[2]?.querySelector(".ts-wbf__step-tag")?.textContent).toBe("Priced under area average");
+	});
+
 	it("renders Arabic RTL outer chrome and labels when locale is ar", () => {
 		const { container } = render(
 			<WebsiteBuildFrame address="nightgriddle.sa" locale="ar" status="ready" sections={SAMPLE_SECTIONS} />,

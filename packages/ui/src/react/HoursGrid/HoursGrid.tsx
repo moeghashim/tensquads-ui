@@ -1,4 +1,6 @@
-import type { ComponentProps } from "react";
+"use client";
+
+import { type ComponentProps, useEffect, useRef } from "react";
 import type { Locale } from "../../schemas/index.js";
 import { Badge } from "../Badge/Badge.js";
 
@@ -26,6 +28,7 @@ export type HoursGridProps = Omit<ComponentProps<"div">, "children"> & {
 	rows: readonly HoursGridRow[];
 	highlightedRowId?: string;
 	gap?: HoursGridGap;
+	scrollToGap?: boolean;
 	locale?: Locale;
 };
 
@@ -39,9 +42,9 @@ type HourColumn = {
 
 function normalizeSpanIntervals(span: HoursSpan): ReadonlyArray<readonly [number, number]> {
 	if (!Number.isFinite(span.start) || !Number.isFinite(span.end)) return [];
-	if (span.start < 0 || span.start >= 24 || span.end < 0 || span.end >= 24) return [];
+	if (span.start < 0 || span.start >= 24 || span.end < 0 || span.end > 24) return [];
 	const s = span.start;
-	const e = span.end;
+	const e = span.end === 24 ? 0 : span.end;
 	if (e > s) {
 		return [
 			[s, e],
@@ -53,6 +56,13 @@ function normalizeSpanIntervals(span: HoursSpan): ReadonlyArray<readonly [number
 		[s, e + 24],
 		[s + 24, e + 48],
 	];
+}
+
+function isRtlElement(element: HTMLElement): boolean {
+	const computed = getComputedStyle(element).direction;
+	if (computed === "rtl") return true;
+	if (computed === "ltr") return false;
+	return element.closest("[dir]")?.getAttribute("dir")?.toLowerCase() === "rtl";
 }
 
 export function isHourInSpan(offset: number, span: HoursSpan): boolean {
@@ -112,11 +122,34 @@ export function HoursGrid({
 	rows,
 	highlightedRowId,
 	gap,
+	scrollToGap = true,
 	locale = "en",
 	className,
 	...props
 }: HoursGridProps) {
 	const columns = buildHourColumns(startHour, endHour, gap, locale);
+	const scrollRef = useRef<HTMLDivElement | null>(null);
+	const initialScrollRef = useRef({ scrollToGap, hasGap: Boolean(gap) });
+
+	useEffect(() => {
+		if (!initialScrollRef.current.scrollToGap || !initialScrollRef.current.hasGap) return;
+		const scrollEl = scrollRef.current;
+		if (!scrollEl) return;
+		const maxScroll = scrollEl.scrollWidth - scrollEl.clientWidth;
+		if (maxScroll <= 0) return;
+		const gapHeader = scrollEl.querySelector<HTMLElement>('th[data-slot="hours-grid-hour"][data-gap="true"]');
+		if (!gapHeader) return;
+		const scrollRect = scrollEl.getBoundingClientRect();
+		const gapRect = gapHeader.getBoundingClientRect();
+		if (gapRect.left >= scrollRect.left && gapRect.right <= scrollRect.right) return;
+		if (isRtlElement(scrollEl)) {
+			const offsetFromStart = -scrollEl.scrollLeft + (scrollRect.right - gapRect.right);
+			scrollEl.scrollLeft = -Math.min(maxScroll, Math.max(0, offsetFromStart));
+		} else {
+			const offsetFromStart = scrollEl.scrollLeft + (gapRect.left - scrollRect.left);
+			scrollEl.scrollLeft = Math.min(maxScroll, Math.max(0, offsetFromStart));
+		}
+	}, []);
 
 	return (
 		<div
@@ -131,7 +164,7 @@ export function HoursGrid({
 				</div>
 			) : null}
 			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard focus lets users scroll the wide hours table inline. */}
-			<div className="ts-hours-grid__scroll" data-slot="hours-grid-scroll" tabIndex={0}>
+			<div ref={scrollRef} className="ts-hours-grid__scroll" data-slot="hours-grid-scroll" tabIndex={0}>
 				<table className="ts-hours-grid__table" data-slot="hours-grid-table">
 					<caption>{caption}</caption>
 					<thead>
