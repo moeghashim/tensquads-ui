@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { realpathSync } from "node:fs";
 import { cp, mkdir, readdir, stat } from "node:fs/promises";
-import { basename, isAbsolute, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 function defaultSourceDir() {
@@ -9,14 +9,9 @@ function defaultSourceDir() {
 }
 
 export function suggestBaseUrl(targetDir) {
-	const normalized = targetDir.replaceAll("\\", "/").replace(/\/+$/, "").replace(/^\.\//, "");
-	if (!isAbsolute(targetDir)) {
-		if (normalized === "public") return "/";
-		if (normalized.startsWith("public/")) return `/${normalized.slice("public/".length)}`;
-		if (normalized.length > 0 && !normalized.startsWith("..")) return `/${normalized}`;
-	}
-	const leaf = basename(normalized);
-	return leaf ? `/${leaf}` : "/squadmates/portraits";
+	const segments = targetDir.split(/[\\/]+/).filter(Boolean);
+	const publicIndex = segments.lastIndexOf("public");
+	return publicIndex === -1 ? null : `/${segments.slice(publicIndex + 1).join("/")}`;
 }
 
 export async function copyPortraits(targetDir, { sourceDir = defaultSourceDir() } = {}) {
@@ -64,9 +59,11 @@ export async function runCli(argv, { stdout = console.log, stderr = console.erro
 	}
 	try {
 		const result = await copyPortraits(targetDir, sourceDir ? { sourceDir } : undefined);
-		stdout(
-			`Copied ${result.count} portrait files to ${result.targetDir}. Pass baseUrl="${result.baseUrl}" to <SquadmatePortraits>.`,
-		);
+		const instruction =
+			result.baseUrl === null
+				? "Serve this folder and pass its URL to <SquadmatePortraits baseUrl=…>."
+				: `Pass baseUrl="${result.baseUrl}" to <SquadmatePortraits>.`;
+		stdout(`Copied ${result.count} portrait files to ${result.targetDir}. ${instruction}`);
 		return 0;
 	} catch (error) {
 		stderr(error instanceof Error ? error.message : String(error));
