@@ -45,20 +45,13 @@ export const ONBOARDING_STAGES: readonly OnboardingStageMeta[] = [
 	},
 ];
 
-export const AGENT_ROLES: Record<AgentSlug, Record<Locale, string>> = {
+export const AGENT_ROLES: Partial<Record<AgentSlug, Record<Locale, string>>> = {
 	petra: { en: "Lead", ar: "القائدة" },
 	machu: { en: "Market researcher", ar: "باحث السوق" },
 	angkor: { en: "Website builder", ar: "باني الموقع" },
 	alexandria: { en: "Catalog", ar: "القائمة والمنتجات" },
 	rio: { en: "Marketing", ar: "التسويق" },
 	pisa: { en: "Orders", ar: "الطلبات" },
-	kyoto: { en: "Support", ar: "الدعم" },
-	zurich: { en: "Finance", ar: "المالية" },
-	giza: { en: "Inventory", ar: "المخزون" },
-	chichen: { en: "Analytics", ar: "التحليلات" },
-	hagia: { en: "Legal", ar: "الشؤون القانونية" },
-	alhambra: { en: "Design", ar: "التصميم" },
-	timbuktu: { en: "Operations", ar: "العمليات" },
 };
 
 export interface CommonCopy {
@@ -427,7 +420,7 @@ export interface GapInsight {
 
 export interface WebsiteSectionBase {
 	readonly id: WebsiteSectionId;
-	readonly tagTone: "discovery" | "info" | "success" | "neutral";
+	readonly tagTone: "discovery" | "info" | "success" | "default";
 	readonly en: {
 		readonly label: string;
 		readonly tag: string;
@@ -934,7 +927,7 @@ const BURGERS_DATASET: PathDataset = {
 		},
 		{
 			id: "location",
-			tagTone: "neutral",
+			tagTone: "default",
 			en: {
 				label: "Location & hours",
 				tag: "Olaya District · 18:00 – 03:00 daily",
@@ -1439,7 +1432,7 @@ const CAFE_DATASET: PathDataset = {
 		},
 		{
 			id: "location",
-			tagTone: "neutral",
+			tagTone: "default",
 			en: {
 				label: "Location & hours",
 				tag: "Cedar Quarter · 06:00 – 22:00 daily",
@@ -1944,7 +1937,7 @@ const CANTINA_DATASET: PathDataset = {
 		},
 		{
 			id: "location",
-			tagTone: "neutral",
+			tagTone: "default",
 			en: {
 				label: "Location & hours",
 				tag: "Palm Promenade · 12:00 – 00:00 daily",

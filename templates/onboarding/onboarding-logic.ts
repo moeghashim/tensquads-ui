@@ -122,7 +122,7 @@ export function resolveSelectedCompetitorId(
 
 export interface ResolvedWebsiteSection {
 	readonly id: WebsiteSectionId;
-	readonly tagTone: "discovery" | "info" | "success" | "neutral";
+	readonly tagTone: "discovery" | "info" | "success" | "default";
 	readonly label: string;
 	readonly tag: string;
 	readonly headline: string;
