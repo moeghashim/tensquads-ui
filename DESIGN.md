@@ -176,17 +176,6 @@ DataTable rules (`design/agent-ui/components/DataTable/README.md`): newest first
 
 `RecordTable` uses the Calm look (PLAN.md D54), with comfortable and compact densities. See the [component reference](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RecordTable#props) for its visual rules, thumbnail, status and currency props, and unified Card head composition.
 
-`RecordTable` rules (`PLAN.md` D54, Calm look):
-
-- Two densities: `comfortable` (default, 56 px `--ts-space-14` rows, 40 px thumbnails, two-line first-column names) and `compact` (36 px rows, 24 px thumbnails, one-line names), switched in the Columns menu or controlled via `density`.
-- Row hairlines in `--ts-border-subtle` only; no column lines. Soft `--ts-surface-secondary` header band with rounded inline ends, muted 14 px labels, and sort arrows on the sorted column and header hover.
-- No semibold text inside the table. Only a tag column marked `status: true` uses a `Badge`; other tag columns are plain text, with warning and danger values in coloured text.
-- Move repeating currency units to the header with `currencyInHeader: true` (`Price · SAR`, `السعر · ر.س.`) so cells show numbers only.
-- Boolean cells show a muted check for yes and nothing for no at rest; the checkbox appears on row hover and on the active cell.
-- No active-cell ring at rest; the 2 px `--ts-ring` box shows after clicking a cell or entering the grid by keyboard.
-- Totals are quiet (no band) and off by default unless the host or person enables an aggregate.
-- Sit the table in a raised `Card` with one rounded search-and-filter bar (`.ts-rt-head` / `.ts-rt-bar`) and a `--ts-space-3` gap above the header band. Place the page's primary action in the `PageHeader`, never flush against the table.
-
 ### 4.3 Detail
 
 Reference: [AgentDetail.dc.html](/design/screens/AgentDetail.dc.html), [AgentImages.dc.html](/design/screens/AgentImages.dc.html). Live: [/dashboards/admin?view=images](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/admin?view=images) (list with a selected item).
