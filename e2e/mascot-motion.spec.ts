@@ -75,9 +75,9 @@ test("the motion controls pause, replay one-shots, and reduce motion", async ({ 
 	await page.getByRole("button", { name: "Replay one-shots" }).click();
 	await expect(done).not.toHaveAttribute("data-replay-marker", "before");
 	await expect(running).toHaveAttribute("data-replay-marker", "before");
-	const doneIterations = await done.locator(".ts-squadmate__motion").evaluate((element) =>
-		element.getAnimations().map((animation) => animation.effect?.getTiming().iterations),
-	);
+	const doneIterations = await done
+		.locator(".ts-squadmate__motion")
+		.evaluate((element) => element.getAnimations().map((animation) => animation.effect?.getTiming().iterations));
 	expect(doneIterations.length).toBeGreaterThan(0);
 	for (const iterations of doneIterations) {
 		expect(iterations).toBe(1);
