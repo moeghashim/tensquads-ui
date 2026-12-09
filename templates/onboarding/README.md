@@ -13,6 +13,8 @@ The top bar keeps the brand mark at the inline start, Petra centred with a squad
 
 ## Usage
 
+Copy the complete `templates/onboarding/` folder, including `data/`, `menu/`, and `assets/`. Keep its relative paths intact.
+
 Import `OnboardingDemo` and the template stylesheets after the `@tensquads/ui` stylesheets:
 
 ```tsx
