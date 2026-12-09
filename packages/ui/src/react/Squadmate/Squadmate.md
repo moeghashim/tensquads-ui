@@ -7,23 +7,6 @@ Import `Squadmate` and the `SquadmateProps` type from `@tensquads/ui/squadmates`
 - Below 64 px: the bust crop (`64` and `128` px WebP), clipped to a round tile in `--ts-surface-secondary` with a subtle hairline ring.
 - At 64 px and up: the full mascot cut-out (`160` and `320` px WebP) with no tile.
 
-## Server rendering
-
-Client-only Vite and webpack 5 hosts need no setup. Server-rendered hosts should serve the portrait crops from a public path and wrap the application in `SquadmatePortraits` (PLAN.md D59):
-
-1. Copy or serve the WebP files from `@tensquads/ui/squadmates/portraits/*` at a public URL path such as `/squadmates/portraits/`.
-2. Wrap the app in `SquadmatePortraits` from `@tensquads/ui/squadmates` or `@tensquads/ui/react`:
-
-```tsx
-import { SquadmatePortraits } from "@tensquads/ui/squadmates";
-
-export function App({ children }: { children: React.ReactNode }) {
-  return <SquadmatePortraits baseUrl="/squadmates/portraits">{children}</SquadmatePortraits>;
-}
-```
-
-Inside `SquadmatePortraits`, every `Squadmate` (including ones rendered by `Avatar`, `Sidebar`, `TaskQueue`, and OpenUI streams) builds `<baseUrl>/<agent>-<crop>-<size>.webp`, so the server and browser render the same `src` and `srcSet` with no hydration mismatch. Trailing slashes on `baseUrl` are normalized.
-
 The state badge sits on the portrait for states that carry one (`planning`, `done`, `blocked`, `escalated`, and `dropped`), using the library's status tokens and the same shapes at every size.
 
 Set `animated` to play whole-portrait motion for the current state. Import `@tensquads/ui/styles.css` for the layout, badge, and motion styles. Changing `state` restarts the motion immediately. The host owns crossfades between states and pausing motion off-screen or in hidden tabs. `done` plays once on entry. `sentback` droops once, then loops a quiet sigh.
@@ -41,3 +24,20 @@ The image name contains the localized character name and state. For example, Eng
 Arabic names follow the website copy in `tensquads-website/src/components/home/copy.ar.ts`. English names follow its `copy.en.ts` entries and match the roster. Arabic state labels follow PLAN.md D18.
 
 OpenUI is useful when an agent needs to include an identified squadmate image in a generated response. The definition exposes the same props and validates them with shared schemas.
+
+## Server rendering
+
+Client-only Vite and webpack 5 hosts need no setup. Server-rendered hosts should serve the portrait crops from a public path and wrap the application in `SquadmatePortraits` (PLAN.md D59):
+
+1. Copy or serve the WebP files from `@tensquads/ui/squadmates/portraits/*` at a public URL path such as `/squadmates/portraits/`.
+2. Wrap the app in `SquadmatePortraits` from `@tensquads/ui/squadmates` or `@tensquads/ui/react`:
+
+```tsx
+import { SquadmatePortraits } from "@tensquads/ui/squadmates";
+
+export function App({ children }: { children: React.ReactNode }) {
+  return <SquadmatePortraits baseUrl="/squadmates/portraits">{children}</SquadmatePortraits>;
+}
+```
+
+Use the same `baseUrl` on the server and during browser hydration. Inside `SquadmatePortraits`, every `Squadmate` (including ones rendered by `Avatar`, `Sidebar`, `TaskQueue`, and OpenUI streams) builds `<baseUrl>/<agent>-<crop>-<size>.webp`, so the server and browser render the same `src` and `srcSet` with no hydration mismatch. Trailing slashes on `baseUrl` are normalized.

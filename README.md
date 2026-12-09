@@ -243,17 +243,7 @@ See the [Squadmate contract](packages/ui/src/react/Squadmate/Squadmate.md) for c
 
 ### Server rendering
 
-Client-only Vite and webpack 5 hosts need no setup. For a server-rendered host, copy or serve the portrait crops from `@tensquads/ui/squadmates/portraits/*` at a public path (such as `/squadmates/portraits/`), then wrap the app in `SquadmatePortraits`:
-
-```tsx
-import { SquadmatePortraits } from "@tensquads/ui/squadmates";
-
-export function App({ children }: { children: React.ReactNode }) {
-  return <SquadmatePortraits baseUrl="/squadmates/portraits">{children}</SquadmatePortraits>;
-}
-```
-
-Every `Squadmate` inside `SquadmatePortraits` — including portraits rendered by `Avatar`, `Sidebar`, `TaskQueue`, and OpenUI streams — builds identical `src` and `srcSet` URLs on the server and in the browser.
+For server rendering, copy or serve the portrait crops at a public path, then wrap the app in `SquadmatePortraits` with that path as `baseUrl`. Follow the [Squadmate server-rendering setup](packages/ui/src/react/Squadmate/Squadmate.md#server-rendering) for the asset export and provider example.
 
 ## OpenUI client
 
