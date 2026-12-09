@@ -9,7 +9,7 @@ test.describe("onboarding demo", () => {
 		await page.goto("/templates/onboarding?locale=en&theme=light&frame=true");
 		await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 
-		const demoBadge = page.locator("header").getByText("Demo data", { exact: true });
+		const demoBadge = page.locator("[data-onboarding-topbar]").getByText("Demo data", { exact: true });
 		await expect(demoBadge).toBeVisible();
 
 		// Open and close Petra's squad panel
@@ -107,6 +107,6 @@ test.describe("onboarding demo", () => {
 
 		await page.getByRole("button", { name: "Start market research" }).click();
 		await expect(page.getByRole("heading", { name: "Cedar Quarter café market research", level: 1 })).toBeVisible();
-		await expect(page.locator("header").getByText("Demo data", { exact: true })).toBeVisible();
+		await expect(page.locator("[data-onboarding-topbar]").getByText("Demo data", { exact: true })).toBeVisible();
 	});
 });

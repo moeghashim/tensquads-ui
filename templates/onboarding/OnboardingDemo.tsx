@@ -15,7 +15,7 @@ import {
 	type WebsiteBuildDevice,
 } from "@tensquads/ui/react";
 import type { AgentState, Locale } from "@tensquads/ui/schemas";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { MenuKind } from "./data/menus.js";
 import {
 	AGENT_ROLES,
@@ -73,11 +73,11 @@ export function OnboardingDemo({
 	const [runningTasks, setRunningTasks] = useState<SquadRunningTask[]>(() => [...INITIAL_RUNNING_TASKS]);
 	const [scheduledTasks, setScheduledTasks] = useState<SquadScheduledTask[]>(() => [...INITIAL_SCHEDULED_TASKS]);
 
-	useEffect(() => {
+	const scrollTop = useCallback(() => {
 		if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
 			window.scrollTo(0, 0);
 		}
-	}, [stage, published]);
+	}, []);
 
 	const activeStageMeta = useMemo(
 		() =>
@@ -110,12 +110,16 @@ export function OnboardingDemo({
 		: squadmateCharacterName(activeStageMeta.agent, locale);
 	const petraName = squadmateCharacterName("petra", locale);
 
-	const handleStartResearch = useCallback((chosenPath: MenuKind) => {
-		setPath(chosenPath);
-		setAppliedGapIds(getDefaultAppliedGapIds(chosenPath));
-		setResearchPhase(prefersReducedMotion() ? "result" : "live");
-		setStage("market");
-	}, []);
+	const handleStartResearch = useCallback(
+		(chosenPath: MenuKind) => {
+			setPath(chosenPath);
+			setAppliedGapIds(getDefaultAppliedGapIds(chosenPath));
+			setResearchPhase(prefersReducedMotion() ? "result" : "live");
+			setStage("market");
+			scrollTop();
+		},
+		[scrollTop],
+	);
 
 	const handleToggleGap = useCallback((gapId: string) => {
 		setAppliedGapIds((current) =>
@@ -151,13 +155,14 @@ export function OnboardingDemo({
 		setInterviewState(INITIAL_INTERVIEW_STATE);
 		setAppliedGapIds(getDefaultAppliedGapIds("burgers"));
 		setPublished(false);
-	}, []);
+		scrollTop();
+	}, [scrollTop]);
 
 	const isNarrow = stage === "idea";
 
 	return (
 		<div className="ob-shell" data-onboarding-stage={stage} data-onboarding-path={path}>
-			<header className="ob-topbar" aria-label={common.brand}>
+			<div className="ob-topbar" data-onboarding-topbar>
 				<div className="ob-topbar__start">
 					<span className="ob-brand">
 						<SignalBrandMark size={20} />
@@ -245,7 +250,7 @@ export function OnboardingDemo({
 				<div className="ob-topbar__end">
 					<Badge>{common.demoData}</Badge>
 				</div>
-			</header>
+			</div>
 
 			<main className={`ob-main${isNarrow ? " ob-main--narrow" : ""}`} aria-label={activeStageMeta[locale].title}>
 				<StageTrack
@@ -279,7 +284,10 @@ export function OnboardingDemo({
 						onPhaseChange={setResearchPhase}
 						appliedGapIds={appliedGapIds}
 						onToggleGap={handleToggleGap}
-						onContinueToWebsite={() => setStage("website")}
+						onContinueToWebsite={() => {
+							setStage("website");
+							scrollTop();
+						}}
 					/>
 				) : null}
 
@@ -292,10 +300,12 @@ export function OnboardingDemo({
 						onContinueToMenu={() => {
 							setPublished(false);
 							setStage("menu");
+							scrollTop();
 						}}
 						onBackToResearch={() => {
 							setResearchPhase("result");
 							setStage("market");
+							scrollTop();
 						}}
 						initialBuildStep={initialWebsiteBuildStep}
 						initialDevice={initialWebsiteDevice}
