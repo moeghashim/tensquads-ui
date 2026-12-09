@@ -145,7 +145,7 @@ export function foundationMarkdown(name: FoundationName, locale: Locale) {
 					return blocks(
 						heading(2, squadmateCharacterName(agent, locale)),
 						mascot.namedAfter,
-						item("SVG", `/design/${mascot.files.svg}`),
+						item("WebP (640 px)", `/design/${mascot.files.portraitWeb["640"]}`),
 						table(
 							[copy.mascotPalette, copy.value],
 							Object.entries(mascot.palette).map(([name, value]) => [code(name), code(value)]),

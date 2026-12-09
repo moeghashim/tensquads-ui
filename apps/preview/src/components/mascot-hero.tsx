@@ -6,25 +6,25 @@ import { getMascotHeroCopy } from "../mascot-hero-copy";
 import type { Locale } from "../state";
 import "../styles/mascot-hero.css";
 
-type PosedMate = readonly [AgentSlug, string, AgentState];
+type HeroMate = readonly [AgentSlug, AgentState];
 
 const BACK = [
-	["giza", "step", "idle"],
-	["angkor", "peek", "running"],
-	["machu", "cheer", "done"],
-	["greenwich", "lean-out", "idle"],
-	["alexandria", "jump", "done"],
-	["venice", "wave", "done"],
-] as const satisfies readonly PosedMate[];
+	["giza", "idle"],
+	["angkor", "running"],
+	["machu", "done"],
+	["greenwich", "idle"],
+	["alexandria", "done"],
+	["venice", "done"],
+] as const satisfies readonly HeroMate[];
 const FRONT = [
-	["rio", "cheer", "done"],
-	["zurich", "wave", "idle"],
-	["kyoto", "lean-in", "running"],
-	["petra", "leader", "idle"],
-	["pisa", "hips", "idle"],
-	["delphi", "think", "planning"],
-	["sydney", "jump", "done"],
-] as const satisfies readonly PosedMate[];
+	["rio", "done"],
+	["zurich", "idle"],
+	["kyoto", "running"],
+	["petra", "idle"],
+	["pisa", "idle"],
+	["delphi", "planning"],
+	["sydney", "done"],
+] as const satisfies readonly HeroMate[];
 
 const rolesAr: Record<AgentRole, string> = {
 	master: "قائد الفريق",
@@ -44,7 +44,8 @@ const rolesAr: Record<AgentRole, string> = {
 const rolesEn = new Map<AgentRole, string>(SQUADMATES.map(({ id, role }) => [id, role]));
 
 function startHops(stage: HTMLDivElement) {
-	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+	const reducedMotion =
+		typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 	const drawings = Array.from(stage.querySelectorAll<HTMLElement>(".mascot-hero__drawing"));
 	let interval: number | undefined;
 	let index = 0;
@@ -69,7 +70,7 @@ function startHops(stage: HTMLDivElement) {
 	}
 
 	function sync() {
-		if (document.hidden || reducedMotion.matches) {
+		if (document.hidden || reducedMotion?.matches || stage.closest("[data-ts-motion-reduced]")) {
 			stop();
 		} else if (interval === undefined) {
 			interval = window.setInterval(tick, 420);
@@ -77,19 +78,19 @@ function startHops(stage: HTMLDivElement) {
 	}
 
 	document.addEventListener("visibilitychange", sync);
-	reducedMotion.addEventListener("change", sync);
+	reducedMotion?.addEventListener("change", sync);
 	sync();
 	return () => {
 		stop();
 		document.removeEventListener("visibilitychange", sync);
-		reducedMotion.removeEventListener("change", sync);
+		reducedMotion?.removeEventListener("change", sync);
 	};
 }
 
-function MascotRow({ row, mates, locale }: { row: "back" | "front"; mates: readonly PosedMate[]; locale: Locale }) {
+function MascotRow({ row, mates, locale }: { row: "back" | "front"; mates: readonly HeroMate[]; locale: Locale }) {
 	return (
 		<div className={`mascot-hero__row mascot-hero__row--${row}`}>
-			{mates.map(([agent, pose, state]) => {
+			{mates.map(([agent, state]) => {
 				const name = squadmateCharacterName(agent, locale);
 				const id = AGENT_SLUG_TO_ROLE[agent];
 				const role = locale === "ar" ? rolesAr[id] : rolesEn.get(id);
@@ -99,7 +100,6 @@ function MascotRow({ row, mates, locale }: { row: "back" | "front"; mates: reado
 						key={agent}
 						className="mascot-hero__mate"
 						data-agent={agent}
-						data-pose={pose}
 						// biome-ignore lint/a11y/noNoninteractiveTabindex: Focus reveals the name and role.
 						tabIndex={0}
 						aria-label={`${name}${locale === "ar" ? "،" : ","} ${role}`}

@@ -12,10 +12,11 @@ const contentTypes: Record<string, string> = {
 	".svg": "image/svg+xml",
 	".png": "image/png",
 	".jpg": "image/jpeg",
+	".webp": "image/webp",
 };
 
 export function designStatic(): Plugin {
-	const folders = ["screens", "pages", "mascots/avatars", "mascots/svg", "logo"];
+	const folders = ["screens", "pages", "mascots/avatars", "mascots/portraits/web", "mascots/svg", "logo"];
 	const paths = folders.flatMap((folder) =>
 		readdirSync(new URL(`${folder}/`, designRoot), { recursive: true, withFileTypes: true })
 			.filter((entry) => entry.isFile())

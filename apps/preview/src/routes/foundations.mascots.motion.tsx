@@ -31,25 +31,29 @@ function MascotMotionPage() {
 	const [flowVisible, setFlowVisible] = useState(false);
 
 	useEffect(() => {
-		const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-		const updatePreference = () => setSystemReduced(media.matches);
+		const media =
+			typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+		const updatePreference = () => setSystemReduced(Boolean(media?.matches));
 		const updateVisibility = () => setHidden(document.hidden);
 		updatePreference();
 		updateVisibility();
-		media.addEventListener("change", updatePreference);
+		media?.addEventListener("change", updatePreference);
 		document.addEventListener("visibilitychange", updateVisibility);
 
-		const observer = new IntersectionObserver((entries) => {
-			for (const { target, isIntersecting } of entries) {
-				target.toggleAttribute("data-in-view", isIntersecting);
-				if (target.hasAttribute("data-motion-flow")) setFlowVisible(isIntersecting);
-			}
-		});
-		for (const stage of container.current?.querySelectorAll("[data-motion-stage]") ?? []) observer.observe(stage);
+		const observer =
+			typeof IntersectionObserver === "function"
+				? new IntersectionObserver((entries) => {
+						for (const { target, isIntersecting } of entries) {
+							target.toggleAttribute("data-in-view", isIntersecting);
+							if (target.hasAttribute("data-motion-flow")) setFlowVisible(isIntersecting);
+						}
+					})
+				: null;
+		for (const stage of container.current?.querySelectorAll("[data-motion-stage]") ?? []) observer?.observe(stage);
 
 		return () => {
-			observer.disconnect();
-			media.removeEventListener("change", updatePreference);
+			observer?.disconnect();
+			media?.removeEventListener("change", updatePreference);
 			document.removeEventListener("visibilitychange", updateVisibility);
 		};
 	}, []);
@@ -82,6 +86,7 @@ function MascotMotionPage() {
 				className="mascot-motion"
 				data-paused={paused || hidden ? "" : undefined}
 				data-reduced={reduce ? "" : undefined}
+				data-ts-motion-reduced={reduce ? "" : undefined}
 			>
 				<DocsPageHeader
 					locale={locale}
@@ -193,7 +198,11 @@ function MascotMotionPage() {
 
 				<section id="spec" className="mascot-motion__section">
 					<h2>{copy.specTitle}</h2>
-					<p>{copy.specLead}</p>
+					<p>
+						{copy.specLead.split("`").map((part, index) => (
+							<Fragment key={part}>{index % 2 ? <code dir="ltr">{part}</code> : part}</Fragment>
+						))}
+					</p>
 					<table className="foundation-table mascot-motion__spec">
 						<thead>
 							<tr>
