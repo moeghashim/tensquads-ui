@@ -96,7 +96,7 @@
     },
     {
       "id": "v0.3-agent",
-      "status": "planned",
+      "status": "superseded",
       "tasks": [
         "001-agent-ready-components",
         "002-site-agent-tools"
@@ -139,7 +139,7 @@
     },
     {
       "id": "v0.5-team-board",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-team-board-comps",
         "002-status-components",
@@ -175,7 +175,7 @@
     },
     {
       "id": "v0.5-site",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-site-comps",
         "002-docs-structure",
@@ -199,7 +199,7 @@
     },
     {
       "id": "v0.8-site-polish",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-design-comps",
         "002-templates-pages",
@@ -210,7 +210,7 @@
     },
     {
       "id": "v0.9-site-layout",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-design-comps",
         "002-shell-and-templates",
@@ -258,7 +258,7 @@
     },
     {
       "id": "v0.13-brand-followups",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-design-sync",
         "002-inter-cleanup",
@@ -278,7 +278,7 @@
     },
     {
       "id": "v0.14-onboarding-demo",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-plan-and-comps",
         "002-stage-track",
@@ -288,6 +288,27 @@
         "006-menu-kiosk",
         "007-onboarding-template",
         "008-frame-stream-args"
+      ]
+    },
+    {
+      "id": "v0.15-agent-followable",
+      "status": "active",
+      "tasks": [
+        "001-plan",
+        "002-public-api",
+        "003-nextjs",
+        "004-template-guards",
+        "005-scatter-plot",
+        "006-activity-feed",
+        "007-insight-card-and-bars",
+        "008-onboarding-parts",
+        "009-rolling-number-arabic",
+        "010-competitor-map-stream",
+        "011-workflow-templates",
+        "012-agent-ready-components",
+        "013-site-agent-tools",
+        "014-consumer-docs",
+        "015-acceptance"
       ]
     }
   ]
