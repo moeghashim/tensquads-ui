@@ -1,6 +1,6 @@
 # tensquads UI component index
 
-@tensquads/ui is a React component library with 93 documented components. Live gallery: https://tensquads-ui-preview.mohanadgh.workers.dev/components. Install and setup: README.md. Agent skill: .agents/skills/tensquads-ui/SKILL.md.
+@tensquads/ui is a React component library with 94 documented components. Live gallery: https://tensquads-ui-preview.mohanadgh.workers.dev/components. Install and setup: README.md. Agent skill: .agents/skills/tensquads-ui/SKILL.md.
 
 ## Start here
 
@@ -34,6 +34,7 @@
 - [CodeBlock](packages/ui/src/react/CodeBlock/CodeBlock.md): A monospace code container with an optional filename, language badge, line numbers, and an integrated `CopyButton`. Code stays left to right in both locales.
 - [Combobox](packages/ui/src/react/Combobox/Combobox.md): Import `Combobox` and its parts (`ComboboxLabel`, `ComboboxInput`, `ComboboxTrigger`, `ComboboxClear`, `ComboboxContent`, `ComboboxList`, `ComboboxItem`, `ComboboxItemIndicator`, `ComboboxItemText`, `ComboboxEmpty`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxSeparator`, `ComboboxChips`, `ComboboxChip`, `ComboboxChipRemove`) from `@tensquads/ui/react`. They wrap `@ui-sdk/react/combobox` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, and forwarded props.
 - [CommandPalette](packages/ui/src/react/CommandPalette/CommandPalette.md): Import `CommandPalette` and `useCommandPaletteShortcut` from `@tensquads/ui/react`. Provide flat groups, labels and an `onSelect` callback for each item. The palette filters labels and keywords, and closes after an item runs.
+- [CompetitorMap](packages/ui/src/react/CompetitorMap/CompetitorMap.md): A stylised SVG area map with numbered competitor pins, a dashed radius, the owner's spot, and an optional selected place detail card.
 - [CopyButton](packages/ui/src/react/CopyButton/CopyButton.md): A button that copies a string to the clipboard, swaps its icon from Copy to Copied without shifting layout width, and announces success or failure politely.
 - [CopyField](packages/ui/src/react/CopyField/CopyField.md): A read-only monospace field with an integrated `CopyButton` for endpoints, signing secrets, and identifiers. The value defaults to left to right in both locales.
 - [CurrencyInput](packages/ui/src/react/CurrencyInput/CurrencyInput.md): A locale-formatted currency input defaulting to SAR, with Arabic-Indic digits in Arabic.

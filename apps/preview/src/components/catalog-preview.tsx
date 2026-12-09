@@ -22,6 +22,7 @@ import {
 	ChatReply,
 	ChatUserMessage,
 	Chip,
+	CompetitorMap,
 	DataTable,
 	Distribution,
 	Feedback,
@@ -375,6 +376,36 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 						{
 							id: "support-triage",
 							cells: { company: locale === "ar" ? "فرز الدعم" : "Support triage", plan: copy.starter },
+						},
+					]}
+				/>
+			);
+		case "CompetitorMap":
+			return (
+				<CompetitorMap
+					locale={locale}
+					areaLabel={locale === "ar" ? "حي العليا" : "Olaya District"}
+					radius={locale === "ar" ? "٢ كم" : "2 km"}
+					spot={{ position: { x: 50, y: 50 }, label: locale === "ar" ? "موقعك المقترح" : "Your spot" }}
+					renderDetails={null}
+					places={[
+						{
+							id: "griddle",
+							number: 1,
+							name: locale === "ar" ? "غريدل آند كو" : "Griddle & Co.",
+							position: { x: 35, y: 32 },
+						},
+						{
+							id: "olaya-smash",
+							number: 2,
+							name: locale === "ar" ? "بيت سماش العليا" : "Olaya Smash House",
+							position: { x: 64, y: 30 },
+						},
+						{
+							id: "stack-bun",
+							number: 3,
+							name: locale === "ar" ? "ستاك آند بن" : "Stack & Bun",
+							position: { x: 27, y: 62 },
 						},
 					]}
 				/>

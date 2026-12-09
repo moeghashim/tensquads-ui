@@ -124,6 +124,7 @@ import {
 	InlineEditPreview,
 	SplitButtonPreview,
 } from "../components/code-and-copy-preview";
+import { CompetitorMapPreview } from "../components/competitor-map-preview";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { extractMarkdownCode, MarkdownDocument } from "../components/docs/markdown-document";
@@ -1189,6 +1190,9 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "CommandPalette") return <CommandPalettePreview locale={locale} />;
 	if (name === "DataTable" || name === "EmptyState") {
 		return <CompaniesPreview key={name} locale={locale} stream={stream ?? null} empty={name === "EmptyState"} />;
+	}
+	if (name === "CompetitorMap") {
+		return <CompetitorMapPreview key={locale} locale={locale} stream={stream ?? null} />;
 	}
 	if (name === "RecordTable") {
 		return <RecordTablePreview key={locale} locale={locale} stream={stream ?? null} />;

@@ -267,6 +267,16 @@ export type {
 	CommandPaletteProps,
 } from "./CommandPalette/CommandPalette.js";
 export { CommandPalette, useCommandPaletteShortcut } from "./CommandPalette/CommandPalette.js";
+export type {
+	CompetitorMapDetailFact,
+	CompetitorMapDetailNote,
+	CompetitorMapPlace,
+	CompetitorMapPlaceDetails,
+	CompetitorMapPosition,
+	CompetitorMapProps,
+	CompetitorMapSpot,
+} from "./CompetitorMap/CompetitorMap.js";
+export { CompetitorMap } from "./CompetitorMap/CompetitorMap.js";
 export type { CopyButtonLabels, CopyButtonProps } from "./CopyButton/CopyButton.js";
 export { CopyButton } from "./CopyButton/CopyButton.js";
 export type { CopyFieldProps } from "./CopyField/CopyField.js";

@@ -57,6 +57,7 @@ for (const name of registryOrder) {
 				"Citation",
 				"CodeBlock",
 				"Combobox",
+				"CompetitorMap",
 				"CopyButton",
 				"CopyField",
 				"CurrencyInput",

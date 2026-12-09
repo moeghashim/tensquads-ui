@@ -56,6 +56,7 @@ export const catalogGroups = {
 		"BarChart",
 		"Bars",
 		"Distribution",
+		"CompetitorMap",
 		"DataTable",
 		"HoursGrid",
 		"RecordTable",
