@@ -1,0 +1,725 @@
+{
+  "config": {
+    "argv": [
+      "~/.local/share/mise/installs/node/26.13.1/bin/node",
+      "{run-worktree}/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      ".phase-portrait.config.ts",
+      "e2e/.phase-portrait.spec.ts",
+      "e2e/mascot-motion.spec.ts",
+      "e2e/design-reference.spec.ts",
+      "--grep",
+      "portrait|mascot-states renders|mascot-states hero|mascot hero hops|mascot motion|motion controls|Pisa moves"
+    ],
+    "configFile": "{run-worktree}/.phase-portrait.config.ts",
+    "rootDir": "{run-worktree}/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "~/.no-mistakes/evidence/01M9CVKTK1GNE3X4C9T2NH1DXQ/browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "",
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "~/.no-mistakes/evidence/01M9CVKTK1GNE3X4C9T2NH1DXQ/browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "snapshotDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5197",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "locale": "en-US",
+          "colorScheme": "light",
+          "launchOptions": {
+            "args": [
+              "--disable-lcd-text",
+              "--font-render-hinting=none"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "~/.no-mistakes/evidence/01M9CVKTK1GNE3X4C9T2NH1DXQ/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 2,
+    "webServer": {
+      "command": "pnpm --filter @tensquads/preview run preview",
+      "url": "http://127.0.0.1:5197",
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": ".phase-portrait.spec.ts",
+      "file": ".phase-portrait.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "portrait acceptance matrix /",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5551,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main .ts-squadmate img').first()\nExpected pattern: \u001b[32m/\\.webp$/\u001b[39m\nReceived string:  \u001b[31m\"data:image/webp;base64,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\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('main .ts-squadmate img').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main .ts-squadmate img').first()\u001b[22m\n\u001b[2m    14 × locator resolved to <img width=\"30\" height=\"30\" alt=\"Petra, Idle\" class=\"ts-squadmate__img\" src=\"data:image/webp;base64,UklGRvAGAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSDICAAARkERbmyFJkTW2bdu2bdu2vbNt7IyVbdu2bc/k/8Um44+ojDhn1hExAeK/ttjqmw/2tIu4M+ovAaCdCV1pTVCvdSRyD6xfwI0CxGGIG1V0JrmRQ6eHG94F7mc6N0TFn8wY4WrNpwEa7zkjWhAAVIikLNuyz5BOGayLV3Ingq/f+wQAHzJZlXbUsZ9ECp7mWpRo5g9CFD8ksibvbUR5smdJodcAQNGg2wur2ZDxCcKk2uHFOY5wt4Y3m0L6kdgsecs8Wk18hD3AJE7C+/S7tkbmdwjKMP6uzKv3fDiAix63FboySsCf0Vr4DYAKMvVJy1hyoFJaygkq7xgsnWF2UpS7+bS5KEu2HDH…/>\u001b[22m\n\u001b[2m       - unexpected value \"data:image/webp;base64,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\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main .ts-squadmate img').first()\nExpected pattern: \u001b[32m/\\.webp$/\u001b[39m\nReceived string:  \u001b[31m\"data:image/webp;base64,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\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('main .ts-squadmate img').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main .ts-squadmate img').first()\u001b[22m\n\u001b[2m    14 × locator resolved to <img width=\"30\" height=\"30\" alt=\"Petra, Idle\" class=\"ts-squadmate__img\" src=\"data:image/webp;base64,UklGRvAGAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSDICAAARkERbmyFJkTW2bdu2bdu2vbNt7IyVbdu2bc/k/8Um44+ojDhn1hExAeK/ttjqmw/2tIu4M+ovAaCdCV1pTVCvdSRyD6xfwI0CxGGIG1V0JrmRQ6eHG94F7mc6N0TFn8wY4WrNpwEa7zkjWhAAVIikLNuyz5BOGayLV3Ingq/f+wQAHzJZlXbUsZ9ECp7mWpRo5g9CFD8ksibvbUR5smdJodcAQNGg2wur2ZDxCcKk2uHFOY5wt4Y3m0L6kdgsecs8Wk18hD3AJE7C+/S7tkbmdwjKMP6uzKv3fDiAix63FboySsCf0Vr4DYAKMvVJy1hyoFJaygkq7xgsnWF2UpS7+bS5KEu2HDH…/>\u001b[22m\n\u001b[2m       - unexpected value \"data:image/webp;base64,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\"\u001b[22m\n\n    at {run-worktree}/e2e/.phase-portrait.spec.ts:36:23",
+                    "location": {
+                      "file": "{run-worktree}/e2e/.phase-portrait.spec.ts",
+                      "column": 23,
+                      "line": 36
+                    },
+                    "snippet": "  34 |    for (const img of await portraits.all()) {\n  35 |     await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete && el.naturalWidth>0)).toBe(true);\n> 36 |     await expect(img).toHaveAttribute('src',/\\.webp$/);\n     |                       ^\n  37 |     await expect(img).toHaveAttribute('alt',/\\S+/);\n  38 |    }\n  39 |    if (route==='/foundations/mascots/motion') {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/.phase-portrait.spec.ts",
+                        "column": 23,
+                        "line": 36
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main .ts-squadmate img').first()\nExpected pattern: \u001b[32m/\\.webp$/\u001b[39m\nReceived string:  \u001b[31m\"data:image/webp;base64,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\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('main .ts-squadmate img').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main .ts-squadmate img').first()\u001b[22m\n\u001b[2m    14 × locator resolved to <img width=\"30\" height=\"30\" alt=\"Petra, Idle\" class=\"ts-squadmate__img\" src=\"data:image/webp;base64,UklGRvAGAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSDICAAARkERbmyFJkTW2bdu2bdu2vbNt7IyVbdu2bc/k/8Um44+ojDhn1hExAeK/ttjqmw/2tIu4M+ovAaCdCV1pTVCvdSRyD6xfwI0CxGGIG1V0JrmRQ6eHG94F7mc6N0TFn8wY4WrNpwEa7zkjWhAAVIikLNuyz5BOGayLV3Ingq/f+wQAHzJZlXbUsZ9ECp7mWpRo5g9CFD8ksibvbUR5smdJodcAQNGg2wur2ZDxCcKk2uHFOY5wt4Y3m0L6kdgsecs8Wk18hD3AJE7C+/S7tkbmdwjKMP6uzKv3fDiAix63FboySsCf0Vr4DYAKMvVJy1hyoFJaygkq7xgsnWF2UpS7+bS5KEu2HDH…/>\u001b[22m\n\u001b[2m       - unexpected value \"data:image/webp;base64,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\"\u001b[22m\n\n\n  34 |    for (const img of await portraits.all()) {\n  35 |     await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete && el.naturalWidth>0)).toBe(true);\n> 36 |     await expect(img).toHaveAttribute('src',/\\.webp$/);\n     |                       ^\n  37 |     await expect(img).toHaveAttribute('alt',/\\S+/);\n  38 |    }\n  39 |    if (route==='/foundations/mascots/motion') {\n    at {run-worktree}/e2e/.phase-portrait.spec.ts:36:23"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T07:51:23.064Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M9CVKTK1GNE3X4C9T2NH1DXQ/browser-results/.phase-portrait-portrait-acceptance-matrix-/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/.phase-portrait.spec.ts",
+                    "column": 23,
+                    "line": 36
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ed95f6fce0249a57c649-ca53c2c87db135558e8f",
+          "file": ".phase-portrait.spec.ts",
+          "line": 8,
+          "column": 2
+        },
+        {
+          "title": "portrait acceptance matrix /foundations/mascots",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 7487,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main .ts-squadmate img').first()\nExpected pattern: \u001b[32m/\\.webp$/\u001b[39m\nReceived string:  \u001b[31m\"data:image/webp;base64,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\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('main .ts-squadmate img').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main .ts-squadmate img').first()\u001b[22m\n\u001b[2m    14 × locator resolved to <img width=\"48\" height=\"48\" alt=\"Petra, Idle\" class=\"ts-squadmate__img\" src=\"data:image/webp;base64,UklGRvAGAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSDICAAARkERbmyFJkTW2bdu2bdu2vbNt7IyVbdu2bc/k/8Um44+ojDhn1hExAeK/ttjqmw/2tIu4M+ovAaCdCV1pTVCvdSRyD6xfwI0CxGGIG1V0JrmRQ6eHG94F7mc6N0TFn8wY4WrNpwEa7zkjWhAAVIikLNuyz5BOGayLV3Ingq/f+wQAHzJZlXbUsZ9ECp7mWpRo5g9CFD8ksibvbUR5smdJodcAQNGg2wur2ZDxCcKk2uHFOY5wt4Y3m0L6kdgsecs8Wk18hD3AJE7C+/S7tkbmdwjKMP6uzKv3fDiAix63FboySsCf0Vr4DYAKMvVJy1hyoFJaygkq7xgsnWF2UpS7+bS5KEu2HDH…/>\u001b[22m\n\u001b[2m       - unexpected value \"data:image/webp;base64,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\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main .ts-squadmate img').first()\nExpected pattern: \u001b[32m/\\.webp$/\u001b[39m\nReceived string:  \u001b[31m\"data:image/webp;base64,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\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('main .ts-squadmate img').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main .ts-squadmate img').first()\u001b[22m\n\u001b[2m    14 × locator resolved to <img width=\"48\" height=\"48\" alt=\"Petra, Idle\" class=\"ts-squadmate__img\" src=\"data:image/webp;base64,UklGRvAGAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSDICAAARkERbmyFJkTW2bdu2bdu2vbNt7IyVbdu2bc/k/8Um44+ojDhn1hExAeK/ttjqmw/2tIu4M+ovAaCdCV1pTVCvdSRyD6xfwI0CxGGIG1V0JrmRQ6eHG94F7mc6N0TFn8wY4WrNpwEa7zkjWhAAVIikLNuyz5BOGayLV3Ingq/f+wQAHzJZlXbUsZ9ECp7mWpRo5g9CFD8ksibvbUR5smdJodcAQNGg2wur2ZDxCcKk2uHFOY5wt4Y3m0L6kdgsecs8Wk18hD3AJE7C+/S7tkbmdwjKMP6uzKv3fDiAix63FboySsCf0Vr4DYAKMvVJy1hyoFJaygkq7xgsnWF2UpS7+bS5KEu2HDH…/>\u001b[22m\n\u001b[2m       - unexpected value \"data:image/webp;base64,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\"\u001b[22m\n\n    at {run-worktree}/e2e/.phase-portrait.spec.ts:36:23",
+                    "location": {
+                      "file": "{run-worktree}/e2e/.phase-portrait.spec.ts",
+                      "column": 23,
+                      "line": 36
+                    },
+                    "snippet": "  34 |    for (const img of await portraits.all()) {\n  35 |     await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete && el.naturalWidth>0)).toBe(true);\n> 36 |     await expect(img).toHaveAttribute('src',/\\.webp$/);\n     |                       ^\n  37 |     await expect(img).toHaveAttribute('alt',/\\S+/);\n  38 |    }\n  39 |    if (route==='/foundations/mascots/motion') {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/.phase-portrait.spec.ts",
+                        "column": 23,
+                        "line": 36
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main .ts-squadmate img').first()\nExpected pattern: \u001b[32m/\\.webp$/\u001b[39m\nReceived string:  \u001b[31m\"data:image/webp;base64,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\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('main .ts-squadmate img').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main .ts-squadmate img').first()\u001b[22m\n\u001b[2m    14 × locator resolved to <img width=\"48\" height=\"48\" alt=\"Petra, Idle\" class=\"ts-squadmate__img\" src=\"data:image/webp;base64,UklGRvAGAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSDICAAARkERbmyFJkTW2bdu2bdu2vbNt7IyVbdu2bc/k/8Um44+ojDhn1hExAeK/ttjqmw/2tIu4M+ovAaCdCV1pTVCvdSRyD6xfwI0CxGGIG1V0JrmRQ6eHG94F7mc6N0TFn8wY4WrNpwEa7zkjWhAAVIikLNuyz5BOGayLV3Ingq/f+wQAHzJZlXbUsZ9ECp7mWpRo5g9CFD8ksibvbUR5smdJodcAQNGg2wur2ZDxCcKk2uHFOY5wt4Y3m0L6kdgsecs8Wk18hD3AJE7C+/S7tkbmdwjKMP6uzKv3fDiAix63FboySsCf0Vr4DYAKMvVJy1hyoFJaygkq7xgsnWF2UpS7+bS5KEu2HDH…/>\u001b[22m\n\u001b[2m       - unexpected value \"data:image/webp;base64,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\"\u001b[22m\n\n\n  34 |    for (const img of await portraits.all()) {\n  35 |     await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete && el.naturalWidth>0)).toBe(true);\n> 36 |     await expect(img).toHaveAttribute('src',/\\.webp$/);\n     |                       ^\n  37 |     await expect(img).toHaveAttribute('alt',/\\S+/);\n  38 |    }\n  39 |    if (route==='/foundations/mascots/motion') {\n    at {run-worktree}/e2e/.phase-portrait.spec.ts:36:23"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T07:51:23.065Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M9CVKTK1GNE3X4C9T2NH1DXQ/browser-results/.phase-portrait-portrait-a-4143b--matrix-foundations-mascots/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/.phase-portrait.spec.ts",
+                    "column": 23,
+                    "line": 36
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ed95f6fce0249a57c649-d03996dcd4491472bc40",
+          "file": ".phase-portrait.spec.ts",
+          "line": 8,
+          "column": 2
+        },
+        {
+          "title": "portrait acceptance matrix /foundations/mascots/motion",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5244,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main .ts-squadmate img').nth(13)\nExpected pattern: \u001b[32m/\\.webp$/\u001b[39m\nReceived string:  \u001b[31m\"data:image/webp;base64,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\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('main .ts-squadmate img').nth(13) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main .ts-squadmate img').nth(13)\u001b[22m\n\u001b[2m    14 × locator resolved to <img width=\"32\" height=\"32\" class=\"ts-squadmate__img\" alt=\"Delphi, Running skill\" src=\"data:image/webp;base64,UklGRhQIAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSKACAAARoITtnyFJiqi2xmvbtm2bZ45uaxs3e4+2be/Yttvuzqz4/S71j4h/5OoaERNg/nduccZVZ22jV1VrU536QxmA+/0MlXF3TB/I1r52coqaZxwAEHSP27hzWiG698eqld50CLxTsGLF+cPwzxmndTOC84Ur17f19A/09/X3dbeuW9SL0I+szjZ9EgVFhuBcnQcRyDASROzHOvNC/CRBkgAj+hs0WspxBAGQUHT7amyDWAIAITIKR2qMcTGiJ5Zwu2vY1aSCenu1hnkSBX7ZqO4yUJzB3XXMBEcSAH3UcjcY7esGAIAAKXgZMzTB6O/wyBCSb3xxT5PSbmCqP0sm8Uak/…/>\u001b[22m\n\u001b[2m       - unexpected value \"data:image/webp;base64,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\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main .ts-squadmate img').nth(13)\nExpected pattern: \u001b[32m/\\.webp$/\u001b[39m\nReceived string:  \u001b[31m\"data:image/webp;base64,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\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('main .ts-squadmate img').nth(13) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main .ts-squadmate img').nth(13)\u001b[22m\n\u001b[2m    14 × locator resolved to <img width=\"32\" height=\"32\" class=\"ts-squadmate__img\" alt=\"Delphi, Running skill\" src=\"data:image/webp;base64,UklGRhQIAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSKACAAARoITtnyFJiqi2xmvbtm2bZ45uaxs3e4+2be/Yttvuzqz4/S71j4h/5OoaERNg/nduccZVZ22jV1VrU536QxmA+/0MlXF3TB/I1r52coqaZxwAEHSP27hzWiG698eqld50CLxTsGLF+cPwzxmndTOC84Ur17f19A/09/X3dbeuW9SL0I+szjZ9EgVFhuBcnQcRyDASROzHOvNC/CRBkgAj+hs0WspxBAGQUHT7amyDWAIAITIKR2qMcTGiJ5Zwu2vY1aSCenu1hnkSBX7ZqO4yUJzB3XXMBEcSAH3UcjcY7esGAIAAKXgZMzTB6O/wyBCSb3xxT5PSbmCqP0sm8Uak/…/>\u001b[22m\n\u001b[2m       - unexpected value \"data:image/webp;base64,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\"\u001b[22m\n\n    at {run-worktree}/e2e/.phase-portrait.spec.ts:36:23",
+                    "location": {
+                      "file": "{run-worktree}/e2e/.phase-portrait.spec.ts",
+                      "column": 23,
+                      "line": 36
+                    },
+                    "snippet": "  34 |    for (const img of await portraits.all()) {\n  35 |     await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete && el.naturalWidth>0)).toBe(true);\n> 36 |     await expect(img).toHaveAttribute('src',/\\.webp$/);\n     |                       ^\n  37 |     await expect(img).toHaveAttribute('alt',/\\S+/);\n  38 |    }\n  39 |    if (route==='/foundations/mascots/motion') {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "{run-worktree}/e2e/.phase-portrait.spec.ts",
+                        "column": 23,
+                        "line": 36
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main .ts-squadmate img').nth(13)\nExpected pattern: \u001b[32m/\\.webp$/\u001b[39m\nReceived string:  \u001b[31m\"data:image/webp;base64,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\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('main .ts-squadmate img').nth(13) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main .ts-squadmate img').nth(13)\u001b[22m\n\u001b[2m    14 × locator resolved to <img width=\"32\" height=\"32\" class=\"ts-squadmate__img\" alt=\"Delphi, Running skill\" src=\"data:image/webp;base64,UklGRhQIAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSKACAAARoITtnyFJiqi2xmvbtm2bZ45uaxs3e4+2be/Yttvuzqz4/S71j4h/5OoaERNg/nduccZVZ22jV1VrU536QxmA+/0MlXF3TB/I1r52coqaZxwAEHSP27hzWiG698eqld50CLxTsGLF+cPwzxmndTOC84Ur17f19A/09/X3dbeuW9SL0I+szjZ9EgVFhuBcnQcRyDASROzHOvNC/CRBkgAj+hs0WspxBAGQUHT7amyDWAIAITIKR2qMcTGiJ5Zwu2vY1aSCenu1hnkSBX7ZqO4yUJzB3XXMBEcSAH3UcjcY7esGAIAAKXgZMzTB6O/wyBCSb3xxT5PSbmCqP0sm8Uak/…/>\u001b[22m\n\u001b[2m       - unexpected value \"data:image/webp;base64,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\"\u001b[22m\n\n\n  34 |    for (const img of await portraits.all()) {\n  35 |     await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete && el.naturalWidth>0)).toBe(true);\n> 36 |     await expect(img).toHaveAttribute('src',/\\.webp$/);\n     |                       ^\n  37 |     await expect(img).toHaveAttribute('alt',/\\S+/);\n  38 |    }\n  39 |    if (route==='/foundations/mascots/motion') {\n    at {run-worktree}/e2e/.phase-portrait.spec.ts:36:23"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T07:51:29.065Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "~/.no-mistakes/evidence/01M9CVKTK1GNE3X4C9T2NH1DXQ/browser-results/.phase-portrait-portrait-a-eeb63--foundations-mascots-motion/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "{run-worktree}/e2e/.phase-portrait.spec.ts",
+                    "column": 23,
+                    "line": 36
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ed95f6fce0249a57c649-aa0178e7ff5822292beb",
+          "file": ".phase-portrait.spec.ts",
+          "line": 8,
+          "column": 2
+        },
+        {
+          "title": "portrait acceptance matrix /reference/mascot-states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 12047,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T07:51:31.005Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ed95f6fce0249a57c649-98a47f543a33fe109824",
+          "file": ".phase-portrait.spec.ts",
+          "line": 8,
+          "column": 2
+        },
+        {
+          "title": "portrait Markdown twins match rendered state specs in both languages",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 389,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T07:51:34.603Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ed95f6fce0249a57c649-e4518283b682c834edca",
+          "file": ".phase-portrait.spec.ts",
+          "line": 56,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "design-reference.spec.ts",
+      "file": "design-reference.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "mascot-states renders expected structure",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1528,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T07:51:35.069Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f5f0ed3b5ce69d5740-3b5598af62aaa9d7917a",
+          "file": "design-reference.spec.ts",
+          "line": 15,
+          "column": 2
+        },
+        {
+          "title": "mascot-states hero mirrors row order in RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 198,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T07:51:36.601Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f5f0ed3b5ce69d5740-944181ce04b7fe48465d",
+          "file": "design-reference.spec.ts",
+          "line": 64,
+          "column": 1
+        },
+        {
+          "title": "the mascot hero hops every 420 ms and pauses when hidden or motion is reduced",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 255,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T07:51:36.803Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f5f0ed3b5ce69d5740-6d475668ab2c06211fe9",
+          "file": "design-reference.spec.ts",
+          "line": 96,
+          "column": 1
+        },
+        {
+          "title": "the nested mascot motion page marks only its own sidebar link current",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 199,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T07:51:37.063Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f5f0ed3b5ce69d5740-df45818ec31a05adb0f6",
+          "file": "design-reference.spec.ts",
+          "line": 300,
+          "column": 1
+        },
+        {
+          "title": "mascots foundations page loads all 13 v2 WebP portraits with reserved dimensions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1736,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T07:51:37.266Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "87f5f0ed3b5ce69d5740-ba5d7a754c587355ab9d",
+          "file": "design-reference.spec.ts",
+          "line": 387,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "mascot-motion.spec.ts",
+      "file": "mascot-motion.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "mascot motion respects reduced motion in en",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 964,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T07:51:39.008Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bdd7f101c445521fcaab-a4853c138491c57fceec",
+          "file": "mascot-motion.spec.ts",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "the motion controls pause, replay one-shots, and reduce motion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1854,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T07:51:39.980Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bdd7f101c445521fcaab-87bdbc931a2ddbfb774c",
+          "file": "mascot-motion.spec.ts",
+          "line": 64,
+          "column": 1
+        },
+        {
+          "title": "Pisa moves from Waiting to Planning after the state fades in",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3111,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T07:51:41.838Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bdd7f101c445521fcaab-06529b8172b259a1dd96",
+          "file": "mascot-motion.spec.ts",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "mascot motion mirrors inline direction in RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 314,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T07:51:43.119Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bdd7f101c445521fcaab-9a6385f3902e7c708a1d",
+          "file": "mascot-motion.spec.ts",
+          "line": 112,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T07:51:21.703Z",
+    "duration": 23296.07,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

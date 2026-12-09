@@ -1,0 +1,160 @@
+# tensquads design system
+
+> Design foundations and React components for tensquads and بنّاء. Build consistent interfaces for people and agents.
+
+## Start here
+
+- [Design guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/guide.md): Read this before you build a screen
+- [UI components for people and agents](https://tensquads-ui-preview.mohanadgh.workers.dev/index.md): Token-based React components and OpenUI streams for tensquads and بنّاء. Built in English and Arabic, light and dark.
+
+## Foundations
+
+- [Foundations](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations.md): The tokens and brand assets that shape every tensquads interface.
+- [Colour](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/colour.md): Semantic colours for surfaces, text, status and workflows.
+- [Typography](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/typography.md): Font families and the Agent-UI type scale.
+- [Spacing](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/spacing.md): A spacing scale based on a 4 px unit.
+- [Corner radius](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/radius.md): Corner shapes for controls, panels and pills.
+- [Shadows](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/shadow.md): Elevation and rings for panels, menus and nodes.
+- [Motion](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/motion.md): Motion confirms an action or explains a change. Reduced motion uses fades or a pressed colour.
+- [Logo](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/logo.md): Download the Signal mark, the lockup, the one-colour versions and the app icon.
+- [Mascots](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots.md): Meet the squadmates and see their loop states.
+- [Mascot motion](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion.md): One CSS animation per state moves the whole portrait and its state badge. Timing comes from the motion tokens, and every move stops under prefers-reduced-motion or [data-ts-motion-reduced].
+
+## Components
+
+- [Components](https://tensquads-ui-preview.mohanadgh.workers.dev/components.md): Build screens in React or stream the same components from an agent with OpenUI.
+- [Button](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Button.md): Run a primary or secondary action.
+- [Chip](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Chip.md): Open an attached tool or schema.
+- [CodeBlock](https://tensquads-ui-preview.mohanadgh.workers.dev/components/CodeBlock.md): Display left-to-right code with line numbers and copy.
+- [CopyButton](https://tensquads-ui-preview.mohanadgh.workers.dev/components/CopyButton.md): Copy text with a fixed-width icon swap.
+- [CopyField](https://tensquads-ui-preview.mohanadgh.workers.dev/components/CopyField.md): Show a read-only value with an integrated copy button.
+- [InlineEdit](https://tensquads-ui-preview.mohanadgh.workers.dev/components/InlineEdit.md): Edit plain text in place with keyboard commit or cancel.
+- [Menu](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Menu.md): Open a list of actions.
+- [SegmentedControl](https://tensquads-ui-preview.mohanadgh.workers.dev/components/SegmentedControl.md): Choose one of several options.
+- [SplitButton](https://tensquads-ui-preview.mohanadgh.workers.dev/components/SplitButton.md): Pair a primary action button with a secondary menu.
+- [Tooltip](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tooltip.md): Give a short hint on hover or focus.
+- [Autocomplete](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Autocomplete.md): Type text with inline suggestions.
+- [Checkbox](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Checkbox.md): Toggle one choice or a group of choices.
+- [Combobox](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Combobox.md): Search and select an option from a list.
+- [CurrencyInput](https://tensquads-ui-preview.mohanadgh.workers.dev/components/CurrencyInput.md): Enter a locale-formatted SAR amount.
+- [DateRangePicker](https://tensquads-ui-preview.mohanadgh.workers.dev/components/DateRangePicker.md): Choose a start and end date.
+- [Field](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Field.md): Label an input and show guidance.
+- [FileInput](https://tensquads-ui-preview.mohanadgh.workers.dev/components/FileInput.md): Drop or pick files and manage the attached list.
+- [Form](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Form.md): Collect values and submit them together.
+- [Input](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Input.md): Enter one line of text.
+- [NumberInput](https://tensquads-ui-preview.mohanadgh.workers.dev/components/NumberInput.md): Enter or step through numeric values.
+- [OtpInput](https://tensquads-ui-preview.mohanadgh.workers.dev/components/OtpInput.md): Enter a one-time verification code.
+- [PasswordInput](https://tensquads-ui-preview.mohanadgh.workers.dev/components/PasswordInput.md): Enter a masked secret with a reveal toggle.
+- [PhoneInput](https://tensquads-ui-preview.mohanadgh.workers.dev/components/PhoneInput.md): Enter a Saudi mobile number with a fixed +966 prefix.
+- [Radio](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Radio.md): Choose one option from a short list.
+- [Rating](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Rating.md): Collect or display a star score.
+- [Select](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Select.md): Choose an option from a dropdown list.
+- [Slider](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Slider.md): Pick a number or range along a track.
+- [Switch](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Switch.md): Turn a setting on or off.
+- [Textarea](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Textarea.md): Enter multiple lines of text.
+- [TimeInput](https://tensquads-ui-preview.mohanadgh.workers.dev/components/TimeInput.md): Enter a time of day by segment.
+- [TokenInput](https://tensquads-ui-preview.mohanadgh.workers.dev/components/TokenInput.md): Mix editable text with removable tokens.
+- [AlertBanner](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AlertBanner.md): Display an inline status or warning banner with optional action and dismiss.
+- [AlertDialog](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AlertDialog.md): Ask for explicit confirmation before continuing.
+- [Badge](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Badge.md): Name a status in a small label.
+- [Dialog](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Dialog.md): Focus attention on one task.
+- [Drawer](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Drawer.md): Open a sliding side panel or phone bottom sheet.
+- [EmptyState](https://tensquads-ui-preview.mohanadgh.workers.dev/components/EmptyState.md): Explain what will appear here.
+- [HoverCard](https://tensquads-ui-preview.mohanadgh.workers.dev/components/HoverCard.md): Preview a link on hover or keyboard focus.
+- [Kbd](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Kbd.md): Show a left-to-right keyboard shortcut keycap or combination.
+- [Meter](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Meter.md): Display a measurement within a known range and thresholds.
+- [Popover](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Popover.md): Show an anchored floating panel for quick edits.
+- [Progress](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Progress.md): Show determinate or indeterminate task progress.
+- [Skeleton](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Skeleton.md): Show loading placeholders that resolve into live content.
+- [Toast](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Toast.md): Show a short notice with an action and timeout.
+- [StatTile](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile.md): Show a metric and its trend.
+- [RollingNumber](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RollingNumber.md): Roll changed digits vertically when a number updates.
+- [StatusIcon](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatusIcon.md): Show one of eight workflow task states with a label.
+- [BarChart](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart.md): Compare values over time.
+- [Bars](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars.md): Rank values with horizontal bars.
+- [Distribution](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Distribution.md): Show the parts of a whole.
+- [DataTable](https://tensquads-ui-preview.mohanadgh.workers.dev/components/DataTable.md): Display labelled columns and records.
+- [RecordTable](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RecordTable.md): Dense record grid with typed cells, sorting, totals, selection, and virtualization.
+- [Card](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Card.md): Group related dashboard content.
+- [Timeline](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Timeline.md): List dated events with status tones.
+- [AgentRun](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AgentRun.md): Show an agent's steps, elapsed time, state, and action.
+- [ApprovalCard](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ApprovalCard.md): Ask for approval or rejection.
+- [Avatar](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Avatar.md): Show a person or squadmate with optional presence.
+- [AvatarStack](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AvatarStack.md): Show overlapping avatars with an overflow count.
+- [BranchSwitcher](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BranchSwitcher.md): Switch between reply versions.
+- [BulkGeneration](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BulkGeneration.md): Apply one instruction across many rows.
+- [Chat](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Chat.md): Compose a conversation with an agent.
+- [ChatLauncher](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ChatLauncher.md): Open the assistant conversation.
+- [ChatReply](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ChatReply.md): Render Markdown and inline OpenUI.
+- [Citation](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Citation.md): Link an inline number to a source popover.
+- [Feedback](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Feedback.md): Rate a reply with an optional note.
+- [GoalCard](https://tensquads-ui-preview.mohanadgh.workers.dev/components/GoalCard.md): Track a squadmate goal with sub-goals, next step, and blockers.
+- [GenerationQueue](https://tensquads-ui-preview.mohanadgh.workers.dev/components/GenerationQueue.md): Track image, video and audio generation jobs.
+- [OwnerMessageView](https://tensquads-ui-preview.mohanadgh.workers.dev/components/OwnerMessageView.md): Show updates from the platform.
+- [RunWaterfall](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RunWaterfall.md): Track a long background job across squadmates on a time axis.
+- [Squadmate](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Squadmate.md): Show a squadmate and its state.
+- [StarterCards](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StarterCards.md): Offer starting prompts in an empty chat.
+- [Suggestions](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Suggestions.md): Show follow-up prompts above the composer.
+- [LiveRuns](https://tensquads-ui-preview.mohanadgh.workers.dev/components/LiveRuns.md): Track live squadmate runs with filters and timers.
+- [TaskQueue](https://tensquads-ui-preview.mohanadgh.workers.dev/components/TaskQueue.md): Monitor running tasks, reorder the queue and retry failures.
+- [Accordion](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Accordion.md): Expand and collapse sections from their headings.
+- [Breadcrumbs](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Breadcrumbs.md): Show the current page inside its hierarchy.
+- [CommandPalette](https://tensquads-ui-preview.mohanadgh.workers.dev/components/CommandPalette.md): Find and run commands by keyboard.
+- [PageHeader](https://tensquads-ui-preview.mohanadgh.workers.dev/components/PageHeader.md): Introduce a page and its actions.
+- [Pagination](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Pagination.md): Move across numbered pages and step controls.
+- [Sidebar](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Sidebar.md): Navigate among sections of an app.
+- [Tabs](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tabs.md): Switch between related panels with an underline indicator.
+- [ThemeToggle](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ThemeToggle.md): Switch between light and dark.
+- [Toolbar](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Toolbar.md): Group icon controls for an area.
+- [Tree](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tree.md): Browse expandable hierarchies with logical indentation.
+- [Node](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Node.md): Show one workflow step and its ports.
+- [Canvas](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Canvas.md): Pan, zoom and connect steps.
+- [Palette](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Palette.md): Add a step to the canvas.
+- [Inspector](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Inspector.md): Edit the selected step.
+- [MiniMap](https://tensquads-ui-preview.mohanadgh.workers.dev/components/MiniMap.md): Navigate a graph that extends beyond the canvas.
+- [WorkflowCard](https://tensquads-ui-preview.mohanadgh.workers.dev/components/WorkflowCard.md): Summarize a workflow with a graph and three stats.
+
+## Templates
+
+- [Templates](https://tensquads-ui-preview.mohanadgh.workers.dev/templates.md): Copy a page layout and its styles to start a tensquads screen.
+- [Team board](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/team-board.md): People and squadmates in one live thread, with presence, AgentRuns and a RunWaterfall work pane.
+- [App shell](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/app-shell.md): Lay out a workspace with side navigation and a content area on the canvas ground.
+- [Dashboard](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/dashboard.md): Show headline metrics, a trend, a breakdown and recent activity.
+- [List and table](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/list.md): Make a set of records searchable and show an empty state when needed.
+- [List and detail](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/list-detail.md): Filter a table and show the selected order’s details.
+- [Products](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/products.md): Edit prices, stock and squadmate-written descriptions in one virtualized record grid.
+- [Settings](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/settings.md): Show existing rules, a form to add a rule and workspace limits.
+- [Chat](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/chat.md): Show a conversation with Petra, an inline form and squad hand-offs.
+
+## Get started
+
+- [Get started](https://tensquads-ui-preview.mohanadgh.workers.dev/get-started.md): Install the shared components, add their styles, and give your coding agent the project skills and component index.
+
+## Design reference
+
+- [Principles](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/principles.md): The visual language and interaction rules for Agent-UI.
+- [Product screens](https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens.md): Product prototypes for the store, the squad and platform admin.
+- [Sign up: business and mission](https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/onboarding.md): 1,440 × 1,000 px
+- [Sign in](https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/sign-in.md): 1,440 × 760 px
+- [Platform admin: all companies](https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/accounts.md): 1,440 × 1,240 px
+- [Platform admin: squad images](https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/agent-images.md): 1,440 × 1,240 px
+- [Overview](https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/main.md): 1,440 × 1,100 px
+- [Chat with the master](https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/chat.md): 1,440 × 1,100 px
+- [Squads](https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/agents.md): 1,440 × 1,100 px
+- [Squad dashboard: Support](https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/agent-detail.md): 1,440 × 1,300 px
+- [Squad traffic and messaging](https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/traffic.md): 1,440 × 1,500 px
+- [Rules and limits](https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/rules.md): 1,440 × 1,100 px
+- [Page designs](https://tensquads-ui-preview.mohanadgh.workers.dev/reference/pages.md): Explore the live homepage and the interactive squadmates sidebar design.
+- [Squadmates in the sidebar](https://tensquads-ui-preview.mohanadgh.workers.dev/reference/pages/squadmates-sidebar.md): Page designs
+- [Meet the squad](https://tensquads-ui-preview.mohanadgh.workers.dev/reference/mascot-states.md): Thirteen squadmates, each named after a place and each shaped by it. Below, every squadmate in all ten Agent loop states.
+
+## Demos
+
+- [Support triage](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes.md): Edit this demo workflow in the browser. Changes reset when you leave the page.
+- [Workflows](https://tensquads-ui-preview.mohanadgh.workers.dev/workflows.md): Open a demo workflow to explore the builder. The activity shown is sample data.
+- [Support triage](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes/support.md): Edit this demo workflow in the browser. Changes reset when you leave the page.
+- [Order review](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes/orders.md): Edit this demo workflow in the browser. Changes reset when you leave the page.
+- [Store onboarding](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes/onboarding.md): Edit this demo workflow in the browser. Changes reset when you leave the page.
+- [Chat demo](https://tensquads-ui-preview.mohanadgh.workers.dev/chat.md): Ask Petra for something. The squad does the work, and the answer comes back as real components you can edit and approve.
+- [Good morning, Moe](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/home.md): Here is your store overview for today
+- [Platform admin](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/admin.md): A view of companies, squads, and platform activity
