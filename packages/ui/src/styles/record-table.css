@@ -907,7 +907,6 @@
 		inline-size: 100%;
 		block-size: 100%;
 		min-block-size: calc(var(--ts-space-14) - 1px);
-		padding-block: var(--ts-space-2);
 		padding-inline: var(--ts-space-3);
 		min-inline-size: 0;
 		overflow: hidden;
@@ -1012,6 +1011,7 @@
 	}
 
 	.ts-rt-thumb {
+		box-sizing: border-box;
 		display: grid;
 		place-items: center;
 		flex: none;
@@ -1119,10 +1119,11 @@
 		max-inline-size: 100%;
 	}
 
-	.ts-rt-person__avatar.ts-avatar {
+	[data-slot="avatar"].ts-rt-person__avatar.ts-avatar {
 		inline-size: 20px;
 		block-size: 20px;
 		font-size: var(--ts-text-xs-font-size);
+		font-weight: 400;
 		flex: none;
 	}
 
