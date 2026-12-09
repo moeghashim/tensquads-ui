@@ -269,7 +269,9 @@
         "007-squadmate-portraits",
         "008-portrait-site-pages",
         "009-record-table-calm",
-        "010-products-calm"
+        "010-products-calm",
+        "011-portrait-base-url",
+        "012-gate-speed"
       ]
     }
   ]

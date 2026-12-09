@@ -54,6 +54,7 @@
 		"typecheck:preview": "pnpm --filter @tensquads/preview run typecheck",
 		"test:preview": "pnpm --filter @tensquads/preview run test",
 		"e2e": "playwright test",
+		"e2e:gate": "node scripts/gate-e2e.mjs",
 		"e2e:durations": "node scripts/e2e-durations.mjs",
 		"build": "node scripts/build.mjs",
 		"prepare": "node scripts/build.mjs",
