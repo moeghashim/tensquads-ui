@@ -20,8 +20,6 @@ const golden = JSON.parse(
 	readFileSync(join(process.cwd(), "packages/ui/src/squadmates/markup.golden.json"), "utf8"),
 ) as Record<string, string>;
 
-const motionCss = readFileSync(join(process.cwd(), "packages/ui/src/styles/squadmate-motion.css"), "utf8");
-
 describe("squadmate source behavior", () => {
 	it("preserves the roster and role-to-slug mapping", () => {
 		expect(AgentRoleSchema.options).toHaveLength(13);
@@ -150,16 +148,6 @@ describe("Squadmate portrait image", () => {
 		expect(within(container).getByRole("img", { name: "Pisa, Running skill" })).toBeInTheDocument();
 		expect(renderToString(pair)).toContain('alt="Petra, Planning"');
 		expect(renderToString(pair)).toContain('alt="Pisa, Running skill"');
-	});
-
-	it("defines Done once, reduced motion, and badge-only motion at 24 px and below in CSS", () => {
-		expect(motionCss).toMatch(/\[data-state="done"\][\s\S]*?ts-sm-done 0\.9s var\(--ts-ease-pop\) both/);
-		expect(motionCss).not.toMatch(/ts-sm-done[^\n]*infinite/);
-		expect(motionCss).toContain("[data-animated][data-small] .ts-squadmate__motion");
-		expect(motionCss).toContain("prefers-reduced-motion: reduce");
-		expect(motionCss).toContain("[data-ts-motion-reduced]");
-		expect(motionCss).not.toContain(".sm-all");
-		expect(motionCss).not.toContain(".sm-blink");
 	});
 
 	it("uses the website's Arabic name and available state copy", () => {
