@@ -380,7 +380,7 @@ The grid is 4 px (`--ts-space-1`).
 | Status dot or icon | `--ts-success-solid`, `--ts-danger-solid`, `--ts-warning-solid`, `--ts-info-solid` |
 | Destructive button | `--ts-danger-solid` |
 | Workflow node families only | `--ts-tint-agent`, `--ts-tint-logic`, `--ts-tint-end`, `--ts-tint-note`, `--ts-tint-tool`, `--ts-tint-data` |
-| Chart series, sparklines and chart progress bars | Purple data accent under `PLAN.md` D43. See the component docs for [BarChart](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart), [Bars](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars), [Distribution](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Distribution) and [StatTile](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile). |
+| Chart series, sparklines and chart progress bars | `--ts-chart-accent` (`--ts-purple-500` in light, `--ts-purple-300` in dark, under `PLAN.md` D43). See the component docs for [BarChart](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart), [Bars](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars), [Distribution](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Distribution), [ScatterPlot](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ScatterPlot) and [StatTile](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile). |
 | Modal backdrop | `--ts-backdrop` |
 
 Do not use the raw scales (`--ts-blue-*`, `--ts-gray-*`, `--ts-pink-*` and so on) for UI. The library uses them inside components. `--ts-pink-*` is unused; keep it unused.

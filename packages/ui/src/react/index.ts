@@ -636,6 +636,8 @@ export type {
 	RunWaterfallTimeUnit,
 } from "./RunWaterfall/RunWaterfall.js";
 export { RunWaterfall } from "./RunWaterfall/RunWaterfall.js";
+export type { ScatterPlotHighlight, ScatterPlotPoint, ScatterPlotProps } from "./ScatterPlot/ScatterPlot.js";
+export { ScatterPlot } from "./ScatterPlot/ScatterPlot.js";
 export type {
 	SegmentedControlIndicatorProps,
 	SegmentedControlItemProps,

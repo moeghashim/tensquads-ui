@@ -51,6 +51,7 @@ import {
 	Progress,
 	RecordTable,
 	RunWaterfall,
+	ScatterPlot,
 	Sidebar,
 	SidebarItem,
 	Skeleton,
@@ -408,6 +409,27 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 							name: locale === "ar" ? "ستاك آند بن" : "Stack & Bun",
 							position: { x: 27, y: 62 },
 						},
+					]}
+				/>
+			);
+		case "ScatterPlot":
+			return (
+				<ScatterPlot
+					locale={locale}
+					xLabel={locale === "ar" ? "السعر (ر.س.)" : "Price (SAR)"}
+					yLabel={locale === "ar" ? "التقييم" : "Rating"}
+					xDomain={[28, 52]}
+					yDomain={[3.6, 5.0]}
+					highlight={{ x: 34, y: 4.65, label: locale === "ar" ? "موقعك" : "Your spot" }}
+					points={[
+						{ id: "stack-bun", label: locale === "ar" ? "ستاك آند بن" : "Stack & Bun", x: 32, y: 4.2 },
+						{
+							id: "olaya-smash",
+							label: locale === "ar" ? "بيت سماش العليا" : "Olaya Smash House",
+							x: 38,
+							y: 4.4,
+						},
+						{ id: "griddle", label: locale === "ar" ? "غريدل آند كو" : "Griddle & Co.", x: 41, y: 4.6 },
 					]}
 				/>
 			);

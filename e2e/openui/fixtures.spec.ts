@@ -304,6 +304,17 @@ for (const locale of ["en", "ar"] as const) {
 						name: locale === "en" ? "1, Griddle & Co." : "١، غريدل آند كو",
 					}),
 				).toHaveAttribute("aria-pressed", "true");
+			} else if (component.name === "ScatterPlot") {
+				await expect(
+					fixtureRegion.getByRole("region", {
+						name: locale === "en" ? "Price against rating" : "السعر مقابل التقييم",
+					}),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("button", {
+						name: locale === "en" ? /Griddle & Co\./ : /غريدل آند كو/,
+					}),
+				).toHaveAttribute("aria-pressed", "true");
 			} else if (component.name === "EmptyState") {
 				await expect(fixtureRegion.locator("[data-slot='empty-state']")).toBeVisible();
 			} else if (component.name === "WorkflowCard") {
