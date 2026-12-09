@@ -57,6 +57,8 @@ import { CompetitorMap } from "@tensquads/ui/react";
 
 Use `CompetitorMap(places, spot, radius, selectedId, areaLabel, label)`. The places array must contain at least one place. The radius and selection follow the prop rules above: omitting them draws the default ring and selects the first place in number order; explicit `null` hides the ring or clears selection, respectively.
 
+While streaming, the adapter renders nothing until the props first pass validation. If a later chunk is incomplete or invalid, it keeps the last valid map visible, including the reader's selection. Each valid chunk updates the map. If the props are still invalid when streaming ends, the adapter throws the validation error.
+
 The adapter applies `selectedId` even when it arrives after the map first renders during streaming. Changing the streamed id resets selection to that id. Pins remain interactive, and updates to other arguments preserve the reader's selection while the streamed id stays unchanged.
 
 ## Motion
