@@ -1591,7 +1591,7 @@ const CANTINA_DATASET: PathDataset = {
 	priceTicks: [36, 44, 52, 60, 68],
 	hoursStart: 12,
 	hoursEnd: 24,
-	yourOpenSpan: { start: 12, end: 24 },
+	yourOpenSpan: { start: 12, end: 0 },
 	hoursGap: {
 		start: 14,
 		end: 17,
@@ -1609,7 +1609,7 @@ const CANTINA_DATASET: PathDataset = {
 			priceLevel: "mid",
 			price: 52,
 			openHour: 17,
-			closeHour: 24,
+			closeHour: 0,
 			openNow: true,
 			en: {
 				name: "Mesa Verde Grill",
@@ -1639,7 +1639,7 @@ const CANTINA_DATASET: PathDataset = {
 			priceLevel: "premium",
 			price: 62,
 			openHour: 18,
-			closeHour: 24,
+			closeHour: 0,
 			openNow: true,
 			en: {
 				name: "Baja Ember",
@@ -1759,7 +1759,7 @@ const CANTINA_DATASET: PathDataset = {
 			priceLevel: "mid",
 			price: 54,
 			openHour: 17,
-			closeHour: 24,
+			closeHour: 0,
 			openNow: true,
 			en: {
 				name: "Norte Kitchen",

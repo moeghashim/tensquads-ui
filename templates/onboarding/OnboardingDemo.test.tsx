@@ -309,6 +309,33 @@ describe("OnboardingDemo", () => {
 		);
 	});
 
+	test.each(["en", "ar"] as const)("renders Cantina midnight closing spans and the lunch gap in %s", (locale) => {
+		render(
+			<OnboardingDemo locale={locale} initialStage="market" initialPath="cantina" initialResearchPhase="result" />,
+		);
+		const grid = screen.getByRole("table", { name: getPathDataset("cantina").copy[locale].hoursCaption });
+		const labels =
+			locale === "en"
+				? ["Your spot", "Mesa Verde Grill", "Baja Ember", "Norte Kitchen"]
+				: ["موقعك المقترح", "ميسا فيردي غريل", "باها إمبر", "مطبخ نورتي"];
+		for (const label of labels) {
+			const row = within(grid).getByRole("rowheader", { name: label }).closest("tr")!;
+			expect(row.querySelector('[data-hour="22"]')).toHaveAccessibleName(locale === "en" ? "open" : "مفتوح");
+		}
+		expect(within(grid).getByRole("columnheader", { name: locale === "en" ? "23:00" : "٢٣:٠٠" })).toBeInTheDocument();
+		const owner = within(grid).getByRole("rowheader", { name: labels[0] }).closest("tr")!;
+		const competitorRows = within(grid).getAllByRole("row").slice(1, -1);
+		expect(competitorRows).toHaveLength(6);
+		for (const hour of [14, 15, 16]) {
+			for (const row of competitorRows) {
+				expect(row.querySelector(`[data-hour="${hour}"]`)).toHaveAccessibleName(
+					locale === "en" ? "closed, gap" : "مغلق، فجوة",
+				);
+			}
+			expect(owner.querySelector(`[data-hour="${hour}"]`)).toHaveAccessibleName(locale === "en" ? "open" : "مفتوح");
+		}
+	});
+
 	test("carries applied gap cards from Research into WebsiteBuildFrame", () => {
 		render(<OnboardingDemo locale="en" initialStage="market" initialPath="burgers" initialResearchPhase="result" />);
 
