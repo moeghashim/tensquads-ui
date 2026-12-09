@@ -1213,6 +1213,247 @@ export const templates = {
 			},
 		},
 	},
+	onboarding: {
+		file: "OnboardingDemo.tsx",
+		group: "conversation",
+		highlightComponents: ["StageTrack", "CompetitorMap", "WebsiteBuildFrame"],
+		components: [
+			{
+				name: "StageTrack",
+				role: {
+					en: "Stays visible under the top bar and moves through Idea, Market, Website, Menu and Launch.",
+					ar: "يبقى ظاهراً أسفل الشريط العلوي وينتقل بين الفكرة والسوق والموقع والقائمة والإطلاق.",
+				},
+			},
+			{
+				name: "CompetitorMap",
+				role: {
+					en: "Interactive district map with numbered competitor pins synced with the competitor table and detail card.",
+					ar: "خريطة حي تفاعلية بدبابيس مرقمة للمنافسين متزامنة مع الجدول وبطاقة التفاصيل.",
+				},
+			},
+			{
+				name: "HoursGrid",
+				role: {
+					en: "Hourly opening coverage comparing nearby competitors and highlighting the uncovered gap.",
+					ar: "جدول ساعات العمل بالساعة لمقارنة المنافسين وإبراز الفجوة غير المغطاة.",
+				},
+			},
+			{
+				name: "WebsiteBuildFrame",
+				role: {
+					en: "Assembles the one-page site section by section with research why notes, device and language switches.",
+					ar: "يبني صفحة الموقع قسماً تلو الآخر مع ملاحظات البحث ومبدلات الجهاز واللغة.",
+				},
+			},
+			{
+				name: "BarChart",
+				role: {
+					en: "Compares comparable dish or drink prices against the owner's planned SAR target.",
+					ar: "يقارن أسعار الأصناف المشابهة مع السعر المستهدف للمشروع بالريال.",
+				},
+			},
+			{
+				name: "StatTile",
+				role: {
+					en: "Headline market research figures and ticking live feed counts.",
+					ar: "الأرقام الرئيسية لدراسة السوق وعدادات النشاط المباشر.",
+				},
+			},
+			{
+				name: "DataTable",
+				role: {
+					en: "Selectable competitor table synced with map pins and scatter plot dots.",
+					ar: "جدول منافسين قابل للتحديد ومتزامن مع دبابيس الخريطة ونقاط التوزيع.",
+				},
+			},
+			{
+				name: "Squadmate",
+				role: {
+					en: "Portraits for Petra, Machu, Angkor, Alexandria, Pisa and Rio across every stage.",
+					ar: "صور أعضاء الفريق بترا وماتشو وأنغكور والإسكندرية وبيزا وريو في كل مرحلة.",
+				},
+			},
+			{
+				name: "Popover",
+				role: {
+					en: "Petra's squad panel in the top bar showing running and scheduled tasks.",
+					ar: "لوحة الفريق من بترا في الشريط العلوي لعرض المهام الجارية والمجدولة.",
+				},
+			},
+			{
+				name: "Drawer",
+				role: {
+					en: "Tap-only item customisation sheet inside the interactive menu kiosk.",
+					ar: "لوحة تخصيص الأصناف باللمس داخل القائمة التفاعلية.",
+				},
+			},
+			{
+				name: "SegmentedControl",
+				role: {
+					en: "Price-level filters, menu categories and item customisation choices.",
+					ar: "تصفية مستويات الأسعار وفئات القائمة وخيارات تخصيص الأصناف.",
+				},
+			},
+			{
+				name: "Switch",
+				role: {
+					en: "Open-now filter, scheduled squad task toggles and menu topping toggles.",
+					ar: "مبدل مفتوح الآن والمهام المجدولة وإضافات القائمة.",
+				},
+			},
+			{
+				name: "Card",
+				role: {
+					en: "Raised surfaces for research panels, order summary, receipt and launch confirmation.",
+					ar: "بطاقات مرتفعة للوحات البحث وملخص الطلب والإيصال وتأكيد الإطلاق.",
+				},
+			},
+			{
+				name: "Badge",
+				role: {
+					en: "Persistent Demo data label on every screen, status tones and applied insight tags.",
+					ar: "شارة البيانات التجريبية الظاهرة في كل شاشة وشارات الحالة والميزات المعتمدة.",
+				},
+			},
+			{
+				name: "Button",
+				role: {
+					en: "Quick replies, stage actions, Use this insight toggles and checkout controls.",
+					ar: "الردود السريعة وأزرار الانتقال واعتماد الفجوات وإتمام الطلب.",
+				},
+			},
+			{
+				name: "Input",
+				role: {
+					en: "Interview composer with touch-friendly 16 px text sizing.",
+					ar: "حقل كتابة الرسائل في المقابلة بحجم نص ١٦ بكسل على شاشات اللمس.",
+				},
+			},
+			{
+				name: "Skeleton",
+				role: {
+					en: "Placeholder cards while Machu streams live market findings.",
+					ar: "عناصر تحميل مؤقتة أثناء تدفق نتائج دراسة السوق من ماتشو.",
+				},
+			},
+			{
+				name: "EmptyState",
+				role: {
+					en: "Clear-filters recovery when combined research filters match zero competitors.",
+					ar: "حالة فارغة مع زر مسح التصفية عند عدم تطابق أي منافس.",
+				},
+			},
+		],
+		en: {
+			title: "Onboarding demo",
+			description:
+				"Guided five-stage squad onboarding: Petra's interview, Machu's market research, Angkor's website build and a tap-only menu kiosk.",
+			docs: {
+				whenToUse: [
+					"Showing a complete multi-agent onboarding journey from initial business idea to market research, website assembly and checkout.",
+					"Combining conversational intake with interactive maps, charts, gap cards and a tap-only ordering kiosk.",
+				],
+				whenNotToUse: [
+					{
+						text: "For a single-stage 1-on-1 chat with inline OpenUI forms, use Chat instead.",
+						alternative: "Chat",
+					},
+					{
+						text: "For ongoing team collaboration over a live thread and RunWaterfall, use Team board instead.",
+						alternative: "Team board",
+					},
+				],
+				layoutRows: [
+					[
+						"Desktop (>= 960 px)",
+						"Sticky top bar with Petra's squad panel and Demo data badge, StageTrack, then two-column research, website frame and menu layouts.",
+					],
+					[
+						"Phone (390 px)",
+						"Cards stack in one column while wide tables and HoursGrid scroll inside their frames with zero page overflow.",
+					],
+					[
+						"Right to left (ar)",
+						"Top bar, StageTrack, map pins, charts, website frame and menu kiosk mirror automatically via logical CSS.",
+					],
+				],
+				motionRows: [
+					[
+						"StageTrack",
+						"--ts-duration-enter (240ms)",
+						"Completed rails fill and only the active stage's Squadmate animates.",
+					],
+					[
+						"Content resolve",
+						"--ts-duration-enter (240ms)",
+						"Live research counts tick deterministically and WebsiteBuildFrame assembles section by section.",
+					],
+					[
+						"Enter and exit",
+						"--ts-duration-enter (240ms)",
+						"Petra's squad Popover and the menu customise Drawer animate on open and close.",
+					],
+				],
+				motionNote:
+					"Under prefers-reduced-motion: reduce or [data-ts-motion-reduced], ticking counts and website streaming resolve to their final state immediately while keeping every step reachable.",
+			},
+		},
+		ar: {
+			title: "عرض التأسيس التفاعلي",
+			description:
+				"رحلة تأسيس من خمس مراحل: مقابلة بترا، ودراسة السوق من ماتشو، وبناء الموقع من أنغكور، وقائمة تفاعلية باللمس.",
+			docs: {
+				whenToUse: [
+					"لعرض رحلة كاملة لعمل الفريق من فكرة المشروع إلى دراسة السوق وبناء الموقع وإتمام الطلب.",
+					"للجمع بين المحادثة الإرشادية والخرائط التفاعلية والمخططات وبطاقات الفجوات والقائمة التفاعلية.",
+				],
+				whenNotToUse: [
+					{
+						text: "لمحادثة فردية بمرحلة واحدة مع نماذج OpenUI المضمنة، استخدم قالب المحادثة بدلًا منه.",
+						alternative: "المحادثة",
+					},
+					{
+						text: "للتعاون المستمر في محادثة الفريق مع RunWaterfall، استخدم لوحة الفريق بدلًا منه.",
+						alternative: "لوحة الفريق",
+					},
+				],
+				layoutRows: [
+					[
+						"سطح المكتب (>= ٩٦٠ بكسل)",
+						"شريط علوي ثابت مع لوحة بترا وشارة البيانات التجريبية، ومسار المراحل، ثم شبكات البحث والموقع والقائمة.",
+					],
+					[
+						"الهاتف (٣٩٠ بكسل)",
+						"تتراص البطاقات في عمود واحد مع تمرير داخلي للجداول العريضة وجدول الساعات دون أي تجاوز أفقي.",
+					],
+					[
+						"من اليمين إلى اليسار (ar)",
+						"ينعكس الشريط العلوي ومسار المراحل والخريطة والمخططات وإطار الموقع والقائمة تلقائيًا.",
+					],
+				],
+				motionRows: [
+					[
+						"مسار المراحل",
+						"--ts-duration-enter (٢٤٠ مللي ثانية)",
+						"تمتلئ المراحل المكتملة وتتحرك شخصية المرحلة النشطة فقط.",
+					],
+					[
+						"اكتمال المحتوى",
+						"--ts-duration-enter (٢٤٠ مللي ثانية)",
+						"تتحدث أرقام البحث المباشر ويبني إطار الموقع أقسامه بالتتابع.",
+					],
+					[
+						"الدخول والخروج",
+						"--ts-duration-enter (٢٤٠ مللي ثانية)",
+						"تظهر لوحة الفريق المنبثقة ولوحة تخصيص القائمة بسلاسة.",
+					],
+				],
+				motionNote:
+					"عند تفعيل prefers-reduced-motion: reduce أو [data-ts-motion-reduced] تُعرض الحالة النهائية مباشرة دون عدّ متدرج مع بقاء كل خطوة قابلة للوصول.",
+			},
+		},
+	},
 } as const satisfies Record<string, TemplateEntry>;
 
 export type TemplateName = keyof typeof templates;

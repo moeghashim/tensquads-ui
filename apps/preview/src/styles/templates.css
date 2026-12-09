@@ -1816,4 +1816,119 @@
 			font-size: var(--ts-text-xs-font-size);
 		}
 	}
+
+	.mini-ob {
+		display: grid;
+		gap: var(--ts-space-2);
+	}
+
+	.mini-ob__top {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		gap: var(--ts-space-2);
+	}
+
+	.mini-ob__brand {
+		inline-size: 2.2rem;
+		block-size: var(--ts-space-1-5);
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-border-strong);
+	}
+
+	.mini-ob__petra {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--ts-space-1);
+		padding: var(--ts-space-0-5) var(--ts-space-2);
+		border-radius: var(--ts-radius-full);
+		border: 1px solid var(--ts-border-subtle);
+		background: var(--ts-surface);
+	}
+
+	.mini-ob__petra .mini-line {
+		inline-size: 2rem;
+	}
+
+	.mini-ob__top .mini-pill {
+		margin-inline-start: auto;
+	}
+
+	.mini-ob__track {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: var(--ts-space-1);
+	}
+
+	.mini-ob__track span {
+		block-size: var(--ts-space-1);
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-border);
+	}
+
+	.mini-ob__track span.is-done {
+		background: var(--ts-primary-solid);
+	}
+
+	.mini-ob__track span.is-active {
+		background: var(--ts-discovery-solid);
+	}
+
+	.mini-ob__cols {
+		display: grid;
+		grid-template-columns: 1.05fr 1fr;
+		gap: var(--ts-space-2);
+	}
+
+	.mini-ob__map {
+		position: relative;
+		min-block-size: 4.5rem;
+		background: var(--ts-surface-secondary);
+		overflow: hidden;
+	}
+
+	.mini-ob__ring {
+		position: absolute;
+		inset: 14% 22%;
+		border-radius: var(--ts-radius-full);
+		border: 1px dashed var(--ts-discovery-solid);
+		opacity: 0.6;
+	}
+
+	.mini-ob__pin {
+		position: absolute;
+		inline-size: var(--ts-space-2);
+		block-size: var(--ts-space-2);
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-primary-solid);
+	}
+
+	.mini-ob__pin.is-a {
+		inset-inline-start: 26%;
+		inset-block-start: 28%;
+	}
+
+	.mini-ob__pin.is-b {
+		inset-inline-start: 68%;
+		inset-block-start: 62%;
+	}
+
+	.mini-ob__pin.is-you {
+		inset-inline-start: 48%;
+		inset-block-start: 46%;
+		background: var(--ts-discovery-solid);
+	}
+
+	.mini-ob__chat {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: var(--ts-space-2);
+	}
+
+	.mini-ob__chips {
+		display: flex;
+		align-items: center;
+		gap: var(--ts-space-1);
+	}
 }

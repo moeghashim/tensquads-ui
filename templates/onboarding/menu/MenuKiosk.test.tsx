@@ -43,6 +43,23 @@ describe("MenuKiosk", () => {
 		expect(onCheckout.mock.calls[0]?.[0].totals.subtotal).toBe(25);
 	});
 
+	it.each(["en", "ar"] as const)("charges the SAR 46 Birria demo price with 15% VAT in %s", async (locale) => {
+		const menu = getMenu("cantina", locale);
+		const item = menu.items.find((entry) => entry.id === "birria_tacos")!;
+		const onCheckout = vi.fn();
+		render(<MenuKiosk menu="cantina" locale={locale} initialItems={[]} onCheckout={onCheckout} />);
+		const card = screen.getByRole("heading", { name: item.name }).closest("article")!;
+		expect(within(card).getByText(formatSar(46, locale), { normalizer: (text) => text })).toBeInTheDocument();
+		fireEvent.click(within(card).getByRole("button", { name: `${menu.ui.add} ${item.name}` }));
+		fireEvent.click(within(card).getByRole("button", { name: `${menu.ui.customise} ${item.name}` }));
+		const dialog = await screen.findByRole("dialog", { name: item.name });
+		fireEvent.click(within(dialog).getByRole("button", { name: `${menu.ui.addToOrder} · ${formatSar(46, locale)}` }));
+		await act(async () => Promise.resolve());
+		fireEvent.click(screen.getByRole("button", { name: menu.ui.checkout }));
+		expect(onCheckout.mock.calls[0]?.[0].lines[0].unitPrice).toBe(46);
+		expect(onCheckout.mock.calls[0]?.[0].totals).toEqual({ itemCount: 2, subtotal: 92, vat: 13.8, total: 105.8 });
+	});
+
 	it.each(["en", "ar"] as const)("prices every burger Triple label against its default in %s", async (locale) => {
 		const menu = getMenu("burgers", locale);
 		for (const [itemId, increase, price] of [
