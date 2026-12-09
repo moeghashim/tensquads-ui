@@ -1,0 +1,26 @@
+{
+  "results": [
+    {
+      "name": "research-filters",
+      "result": "pass"
+    },
+    {
+      "name": "cafe-fallback-price",
+      "result": "pass"
+    },
+    {
+      "name": "cantina-hours-dietary-checkout",
+      "result": "pass"
+    },
+    {
+      "name": "animated-research-build",
+      "result": "pass"
+    },
+    {
+      "name": "arabic-dark-mobile",
+      "result": "pass"
+    }
+  ],
+  "traffic": [],
+  "errors": []
+}

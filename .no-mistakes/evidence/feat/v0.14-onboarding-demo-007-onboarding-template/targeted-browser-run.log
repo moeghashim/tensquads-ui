@@ -1,0 +1,49 @@
+[WebServer] (node:58861) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 4 tests using 2 workers
+
+(node:58893) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:58892) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/4] e2e/onboarding-local-validation.spec.ts:18:1 › research filters remove unavailable pins and sync map table scatter and prices
+[2/4] e2e/onboarding-local-validation.spec.ts:44:1 › unsupported concept falls back to Cafe and default matcha charges SAR 25 in preview kiosk and receipt
+[3/4] e2e/onboarding-local-validation.spec.ts:91:1 › Arabic Cantina keeps RTL track visible and midnight hours open then checks out and resets
+[4/4] e2e/onboarding-local-validation.spec.ts:123:1 › normal motion streams research and website locally without remote calls
+  1) e2e/onboarding-local-validation.spec.ts:44:1 › unsupported concept falls back to Cafe and default matcha charges SAR 25 in preview kiosk and receipt 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('button', { name: 'Gallery Walk · quiet study bar', exact: true })
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('button', { name: 'Gallery Walk · quiet study bar', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Gallery Walk · quiet study bar', exact: true })
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      87 |  await open(page);
+      88 |  await page.getByRole('button',{name:'Specialty coffee & matcha café',exact:true}).click();
+    > 89 |  await expect(page.getByRole('button',{name:'Gallery Walk · quiet study bar',exact:true})).toHaveCount(0);
+         |                                                                                            ^
+      90 | });
+      91 | test('Arabic Cantina keeps RTL track visible and midnight hours open then checks out and resets',async({page})=>{
+      92 |  await open(page,'ar');
+        at {run-worktree}/e2e/onboarding-local-validation.spec.ts:89:92
+
+    Error Context: test-results/onboarding-local-validatio-bccb0-n-preview-kiosk-and-receipt/error-context.md
+
+
+  1 failed
+    e2e/onboarding-local-validation.spec.ts:44:1 › unsupported concept falls back to Cafe and default matcha charges SAR 25 in preview kiosk and receipt 
+  3 passed (11.1s)
