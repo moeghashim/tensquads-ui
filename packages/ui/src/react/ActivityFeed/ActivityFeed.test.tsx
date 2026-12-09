@@ -5,6 +5,11 @@ import { afterEach, describe, expect, it } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
 import { ActivityFeed, type ActivityFeedStep } from "./ActivityFeed.js";
 
+declare global {
+	var __UI_SDK_STRICT__: boolean | undefined;
+}
+globalThis.__UI_SDK_STRICT__ = true;
+
 afterEach(() => {
 	cleanup();
 });

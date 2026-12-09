@@ -1,6 +1,8 @@
 "use client";
 
-import { type ComponentPropsWithoutRef, useEffect, useRef, useState } from "react";
+import { definePrimitive } from "@ui-sdk/core";
+import { createParts } from "@ui-sdk/react/primitive";
+import type { ComponentPropsWithoutRef } from "react";
 import { ICON_PATHS } from "../../icons/icons.js";
 import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
 import { Badge, type BadgeTone } from "../Badge/Badge.js";
@@ -74,6 +76,113 @@ function formatDoneAnnouncement(labels: readonly string[], locale: Locale): stri
 	return labels.map((label) => `${label}: ${doneWord}`).join(separator);
 }
 
+function findStepState(steps: readonly ActivityFeedStep[], stepId: string): ActivityFeedStepState | undefined {
+	return steps.find((step) => step.id === stepId)?.state;
+}
+
+type ActivityFeedPrimitiveOptions = {
+	steps: readonly ActivityFeedStep[];
+	locale: Locale;
+};
+
+const activityFeedPrimitive = definePrimitive({
+	name: "activity-feed",
+	options: {
+		steps: "value",
+		locale: "string",
+	},
+	state: (options: ActivityFeedPrimitiveOptions) => ({
+		feedState: resolveFeedState(options.steps),
+		steps: options.steps,
+		announcement: "",
+	}),
+	sync: (options) => ({
+		feedState: resolveFeedState(options.steps),
+		steps: options.steps,
+	}),
+	api: (context) => {
+		let prevStates = new Map(context.options().steps.map((step) => [step.id, step.state]));
+		let announcedIds: string[] = [];
+
+		context.onOptions((options) => {
+			const nextMap = new Map(options.steps.map((step) => [step.id, step.state]));
+			const newlyDone: ActivityFeedStep[] = [];
+			for (const step of options.steps) {
+				const prevState = prevStates.get(step.id);
+				if (prevState !== undefined && prevState !== "done" && step.state === "done") {
+					newlyDone.push(step);
+				}
+			}
+			prevStates = nextMap;
+
+			if (newlyDone.length > 0) {
+				announcedIds = newlyDone.map((step) => step.id);
+				context.store.set({
+					announcement: formatDoneAnnouncement(
+						newlyDone.map((step) => step.label),
+						options.locale,
+					),
+				});
+			} else if (announcedIds.some((id) => nextMap.get(id) !== "done")) {
+				announcedIds = [];
+				context.store.set({ announcement: "" });
+			}
+		});
+
+		return {};
+	},
+	slots: (slot) => ({
+		root: slot<{ label: string }>({
+			props: { label: "string" },
+			attrs: (state, { props }) => ({
+				"aria-label": props.label,
+				"data-state": state.feedState,
+			}),
+		}),
+		step: slot<{ stepId: string }>({
+			props: { stepId: "string" },
+			attrs: (state, { props }) => ({
+				"data-state": findStepState(state.steps, props.stepId),
+			}),
+		}),
+		marker: slot<{ stepId: string }>({
+			props: { stepId: "string" },
+			attrs: (state, { props }) => ({
+				"data-state": findStepState(state.steps, props.stepId),
+				"aria-hidden": "true",
+			}),
+		}),
+		state: slot<{ stepId: string }>({
+			props: { stepId: "string" },
+			attrs: (state, { props }) => ({
+				"data-state": findStepState(state.steps, props.stepId),
+			}),
+		}),
+		live: slot<object, { announcement: string }>({
+			role: "status",
+			attrs: () => ({
+				"aria-live": "polite",
+				"aria-atomic": "true",
+			}),
+			state: (state) => ({ announcement: state.announcement }),
+		}),
+	}),
+});
+
+const {
+	Root: ActivityFeedRoot,
+	Step: ActivityFeedStepPart,
+	Marker: ActivityFeedMarker,
+	State: ActivityFeedStatePart,
+	Live: ActivityFeedLive,
+} = createParts(activityFeedPrimitive, {
+	root: "section",
+	step: "li",
+	marker: "span",
+	state: "span",
+	live: "div",
+});
+
 export function ActivityFeed({
 	heading,
 	steps,
@@ -89,43 +198,12 @@ export function ActivityFeed({
 	const squadmateState = SQUADMATE_STATE[overallState];
 	const animateSquadmate = overallState === "running" || overallState === "done";
 
-	const prevStatesRef = useRef<Map<string, ActivityFeedStepState> | null>(null);
-	const announcedIdsRef = useRef<string[]>([]);
-	const [announcement, setAnnouncement] = useState("");
-
-	useEffect(() => {
-		const previous = prevStatesRef.current;
-		const nextMap = new Map(steps.map((step) => [step.id, step.state]));
-		if (previous !== null) {
-			const newlyDone: ActivityFeedStep[] = [];
-			for (const step of steps) {
-				const prevState = previous.get(step.id);
-				if (prevState !== undefined && prevState !== "done" && step.state === "done") {
-					newlyDone.push(step);
-				}
-			}
-			if (newlyDone.length > 0) {
-				announcedIdsRef.current = newlyDone.map((step) => step.id);
-				setAnnouncement(
-					formatDoneAnnouncement(
-						newlyDone.map((step) => step.label),
-						locale,
-					),
-				);
-			} else if (announcedIdsRef.current.some((id) => nextMap.get(id) !== "done")) {
-				announcedIdsRef.current = [];
-				setAnnouncement("");
-			}
-		}
-		prevStatesRef.current = nextMap;
-	}, [steps, locale]);
-
 	return (
-		<section
+		<ActivityFeedRoot
 			{...props}
-			data-slot="activity-feed"
-			data-state={overallState}
-			aria-label={ariaLabel ?? heading}
+			steps={steps}
+			locale={locale}
+			label={ariaLabel ?? heading}
 			className={["ts-activity-feed", className].filter(Boolean).join(" ")}
 		>
 			<div className="ts-activity-feed__head" data-slot="activity-feed-head">
@@ -162,18 +240,8 @@ export function ActivityFeed({
 					const stateLabel = activityFeedStateLabel(step.state, locale);
 					const hasCount = typeof step.count === "number" && Number.isFinite(step.count);
 					return (
-						<li
-							key={step.id}
-							className="ts-activity-feed__step"
-							data-slot="activity-feed-step"
-							data-state={step.state}
-						>
-							<span
-								className="ts-activity-feed__marker"
-								data-slot="activity-feed-marker"
-								data-state={step.state}
-								aria-hidden="true"
-							>
+						<ActivityFeedStepPart key={step.id} stepId={step.id} className="ts-activity-feed__step">
+							<ActivityFeedMarker stepId={step.id} className="ts-activity-feed__marker">
 								<svg
 									viewBox="0 0 16 16"
 									width="12"
@@ -187,7 +255,7 @@ export function ActivityFeed({
 								>
 									<path d={STEP_ICON[step.state]} />
 								</svg>
-							</span>
+							</ActivityFeedMarker>
 							<div className="ts-activity-feed__body">
 								<div className="ts-activity-feed__label" data-slot="activity-feed-label">
 									{step.label}
@@ -207,28 +275,16 @@ export function ActivityFeed({
 										) : null}
 									</span>
 								) : null}
-								<span
-									className="ts-activity-feed__state"
-									data-slot="activity-feed-state"
-									data-state={step.state}
-								>
+								<ActivityFeedStatePart stepId={step.id} className="ts-activity-feed__state">
 									{stateLabel}
-								</span>
+								</ActivityFeedStatePart>
 							</div>
-						</li>
+						</ActivityFeedStepPart>
 					);
 				})}
 			</ol>
 
-			<div
-				className="ts-activity-feed__live"
-				data-slot="activity-feed-live"
-				role="status"
-				aria-live="polite"
-				aria-atomic="true"
-			>
-				{announcement}
-			</div>
-		</section>
+			<ActivityFeedLive className="ts-activity-feed__live">{({ announcement }) => announcement}</ActivityFeedLive>
+		</ActivityFeedRoot>
 	);
 }
