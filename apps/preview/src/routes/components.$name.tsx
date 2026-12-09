@@ -101,6 +101,7 @@ import { componentDocumentName } from "../catalog-groups";
 import { ActivityFeedPreview } from "../components/activity-feed-preview";
 import { LiveRunsPreview, TaskQueuePreview } from "../components/agent-ops-preview";
 import { AgentRunPreview } from "../components/agent-run-preview";
+import { BarsPreview } from "../components/bars-preview";
 import { BulkGenerationPreview } from "../components/bulk-generation-preview";
 import {
 	BranchSwitcherPreview,
@@ -135,6 +136,7 @@ import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { GenerationQueuePreview } from "../components/generation-queue-preview";
 import { GoalCardExample } from "../components/goal-card-example";
 import { HoursGridPreview } from "../components/hours-grid-preview";
+import { InsightCardPreview } from "../components/insight-card-preview";
 import {
 	AccordionPreview,
 	BreadcrumbsPreview,
@@ -1200,11 +1202,17 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "RecordTable") {
 		return <RecordTablePreview key={locale} locale={locale} stream={stream ?? null} />;
 	}
+	if (name === "Bars") {
+		return <BarsPreview key={locale} locale={locale} stream={stream ?? null} />;
+	}
 	if (name === "HoursGrid") {
 		return <HoursGridPreview key={locale} locale={locale} stream={stream ?? null} />;
 	}
 	if (name === "ScatterPlot") {
 		return <ScatterPlotPreview key={locale} locale={locale} stream={stream ?? null} />;
+	}
+	if (name === "InsightCard") {
+		return <InsightCardPreview key={locale} locale={locale} stream={stream ?? null} />;
 	}
 	if (name === "ApprovalCard") return <ApprovalCardPreview locale={locale} stream={stream ?? null} />;
 	if (name === "BulkGeneration") return <BulkGenerationPreview locale={locale} stream={stream ?? null} />;
