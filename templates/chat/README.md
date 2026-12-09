@@ -57,4 +57,4 @@ Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. Message alignment,
 - `ChatLog` is keyboard-scrollable (`tabIndex={0}`) and announces new assistant messages in a polite live region.
 - The composer input and send button have localized accessible names.
 - Inline OpenUI form controls lock after submission so duplicate turns cannot be sent.
-- Suggestion buttons fill and focus the composer for immediate keyboard editing or submission.
+- Suggestion buttons call `chat.send` immediately with the selected suggestion.

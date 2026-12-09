@@ -45,8 +45,8 @@ export function parseTemplateReadmeFiles(markdown: string): string[] {
 	return files;
 }
 
-export function parseTemplateCodeFiles(markdown: string): string[] {
-	return parseTemplateReadmeFiles(markdown).filter((file) => /\.(?:ts|tsx|css)$/.test(file));
+export function isTemplateSourceFile(path: string): boolean {
+	return /\.(?:ts|tsx|css)$/.test(path);
 }
 
 export function parseTemplateCopyIt(markdown: string): string {

@@ -24,11 +24,13 @@ Omit `../app-shell/app-shell.css` if you mount `Dashboard` inside your own shell
 
 ## Data
 
-Sample KPI metrics, 14-day revenue points, squad breakdown values and recent task records live in `templates/dashboard/Dashboard.tsx` (`defaults`). Pass `DashboardProps` to supply live data:
+Sample data lives in `templates/dashboard/Dashboard.tsx`. Numeric metric values, comparison deltas, 14-day revenue points and squad breakdown values are hardcoded in `Dashboard`, not supplied by `copy`. `DashboardProps` accepts:
 
 - `locale`: `"en" | "ar"` (defaults to `"en"`).
-- `copy`: localized heading, subtitle, badge, stat tiles, chart points and breakdown items.
-- `tasks`: `Task[]` in newest-first order (`{ id, title, squad, status, updated }`). Pass an empty array `[]` to display the `EmptyState`.
+- `copy`: localized headings, labels and default task titles. It does not supply numeric metrics or chart series.
+- `tasks`: `Task[]` in newest-first order (`{ id, title, squad }`). Pass an empty array `[]` to display the `EmptyState`.
+
+Every task renders with the completed status label ("Done" in English). To show live metrics, chart series or task statuses, change the copied `Dashboard.tsx` to accept those values and use them in the metric, chart and table mappings. Passing `copy` or `tasks` alone leaves the hardcoded sample figures in place.
 
 ## Components used
 

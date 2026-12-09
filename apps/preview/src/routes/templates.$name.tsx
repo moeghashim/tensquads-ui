@@ -43,7 +43,12 @@ import {
 	templates,
 	templatesByGroup,
 } from "../template-catalog";
-import { parseTemplateCodeFiles, parseTemplateCopyIt } from "../template-readme";
+import {
+	extractReadmeSection,
+	isTemplateSourceFile,
+	parseTemplateCopyIt,
+	parseTemplateReadmeFiles,
+} from "../template-readme";
 import "../../../../templates/app-shell/app-shell.css";
 import "../../../../templates/chat/chat.css";
 import "../../../../templates/dashboard/dashboard.css";
@@ -57,11 +62,14 @@ import "../../../../templates/team-board/team-board.css";
 import "../styles/components-index.css";
 import "../styles/templates.css";
 
-const sources = import.meta.glob<string>("../../../../templates/**/*.{ts,tsx,css}", {
-	query: "?raw",
-	import: "default",
-	eager: true,
-});
+const sources = import.meta.glob<string>(
+	["../../../../templates/**/*.{ts,tsx,css}", "!../../../../templates/**/*.test.{ts,tsx}"],
+	{
+		query: "?raw",
+		import: "default",
+		eager: true,
+	},
+);
 
 const readmes = import.meta.glob<string>("../../../../templates/*/README.md", {
 	query: "?raw",
@@ -367,7 +375,7 @@ function TemplateCodeCard({
 	copiedLabel,
 	failedLabel,
 }: {
-	files: readonly { path: string; code: string }[];
+	files: readonly { path: string; code?: string; href: string }[];
 	activeFile: string;
 	onFileChange: (file: string) => void;
 	copyLabel: string;
@@ -393,18 +401,24 @@ function TemplateCodeCard({
 						</button>
 					))}
 				</div>
-				<CopyButton
-					value={activeCode}
-					variant="ghost"
-					size="sm"
-					labels={{ copy: copyLabel, copied: copiedLabel, failed: failedLabel }}
-				/>
+				{current?.code !== undefined && (
+					<CopyButton
+						value={activeCode}
+						variant="ghost"
+						size="sm"
+						labels={{ copy: copyLabel, copied: copiedLabel, failed: failedLabel }}
+					/>
+				)}
 			</div>
 			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable code regions must be keyboard focusable */}
 			<div className="code-card__body" dir="ltr" tabIndex={0}>
-				<pre>
-					<code>{activeCode}</code>
-				</pre>
+				{current?.code !== undefined ? (
+					<pre>
+						<code>{activeCode}</code>
+					</pre>
+				) : (
+					<a href={current?.href}>Image: {activePath}</a>
+				)}
 			</div>
 		</div>
 	);
@@ -430,10 +444,12 @@ function TemplatePage() {
 		throw new Error(`Missing source for template ${name}`);
 	}
 	const copyIt = parseTemplateCopyIt(readme);
-	const codeFiles = parseTemplateCodeFiles(readme).map((relPath) => {
+	const codeFiles = parseTemplateReadmeFiles(readme).map((relPath) => {
 		const code = sources[`../../../../${path}/${relPath}`];
-		if (code === undefined) throw new Error(`Missing source file ${path}/${relPath} listed in README.md`);
-		return { path: relPath, code };
+		if (isTemplateSourceFile(relPath) && code === undefined) {
+			throw new Error(`Missing source file ${path}/${relPath} listed in README.md`);
+		}
+		return { path: relPath, code, href: `https://github.com/moeghashim/tensquads-ui/blob/main/${path}/${relPath}` };
 	});
 
 	const [stageTab, setStageTab] = useState<"preview" | "code" | "components">("preview");
@@ -891,27 +907,7 @@ function TemplatePage() {
 			<section className="doc-sec" id="layout" aria-labelledby="layout-heading">
 				<div className="sl-prose">
 					<h2 id="layout-heading">{copy.layoutTitle}</h2>
-					<p className="doc-sec__lead">{copy.layoutLead}</p>
-				</div>
-				<div className="doc-table-wrap">
-					<table className="doc-table">
-						<thead>
-							<tr>
-								<th scope="col">{copy.layoutCols[0]}</th>
-								<th scope="col">{copy.layoutCols[1]}</th>
-							</tr>
-						</thead>
-						<tbody>
-							{localized.docs.layoutRows.map(([breakpoint, behavior]) => (
-								<tr key={breakpoint}>
-									<td>
-										<strong>{breakpoint}</strong>
-									</td>
-									<td>{behavior}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
+					<TemplateCopyIt markdown={extractReadmeSection(readme, "Layout")} templateDir={path} />
 				</div>
 				{name === "app-shell" && (
 					<div id="detail-pages" className="template-preview__detail">
@@ -924,35 +920,8 @@ function TemplatePage() {
 			<section className="doc-sec" id="motion" aria-labelledby="motion-heading">
 				<div className="sl-prose">
 					<h2 id="motion-heading">{copy.motionTitle}</h2>
-					<p className="doc-sec__lead">{copy.motionLead}</p>
+					<TemplateCopyIt markdown={extractReadmeSection(readme, "Motion and reduced motion")} templateDir={path} />
 				</div>
-				<div className="doc-table-wrap">
-					<table className="doc-table">
-						<thead>
-							<tr>
-								<th scope="col">{copy.motionCols[0]}</th>
-								<th scope="col">{copy.motionCols[1]}</th>
-								<th scope="col">{copy.motionCols[2]}</th>
-							</tr>
-						</thead>
-						<tbody>
-							{localized.docs.motionRows.map(([recipe, token, behavior]) => (
-								<tr key={recipe}>
-									<td>
-										<strong>{recipe}</strong>
-									</td>
-									<td>
-										<code className="doc-type" dir="ltr">
-											{token}
-										</code>
-									</td>
-									<td>{behavior}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-				<p className="doc-motion-note sl-prose">{localized.docs.motionNote}</p>
 			</section>
 		</DocsLayout>
 	);

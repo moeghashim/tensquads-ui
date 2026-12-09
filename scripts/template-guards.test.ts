@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 import { describe, expect, test } from "vitest";
 import {
 	extractReadmeH2Headings,
@@ -69,22 +70,6 @@ function isTestFile(filePath: string): boolean {
 	return /\.test\.tsx?$/.test(filePath);
 }
 
-function stripComments(source: string): string {
-	return source.replace(/\/\*[\s\S]*?\*\/|(?<![:\\])\/\/[^\n]*/g, "");
-}
-
-function extractModuleSpecifiers(sourceText: string): string[] {
-	const cleaned = stripComments(sourceText);
-	const specifiers: string[] = [];
-	const importExportPattern =
-		/(?:^|[;\n])\s*(?:import|export)\s+(?:type\s+)?(?:[\s\S]*?\s+from\s+)?["']([^"']+)["']|(?:\bimport\s*\(\s*["']([^"']+)["']\s*\))/g;
-	for (const match of cleaned.matchAll(importExportPattern)) {
-		const specifier = match[1] ?? match[2];
-		if (specifier) specifiers.push(specifier);
-	}
-	return specifiers;
-}
-
 function validateTemplateImport({
 	specifier,
 	importerPath,
@@ -114,6 +99,28 @@ function validateTemplateImport({
 	}
 
 	return `disallowed import "${specifier}"`;
+}
+
+function validateTemplateSource(
+	source: string,
+	importerPath: string,
+	templateName: string,
+	siblingDependencies: ReadonlySet<string>,
+): string[] {
+	const errors: string[] = [];
+	for (const { fileName: specifier } of ts.preProcessFile(source, true, true).importedFiles) {
+		const error = validateTemplateImport({ specifier, importerPath, templateName, siblingDependencies });
+		if (error) errors.push(error);
+	}
+	const file = ts.createSourceFile(importerPath, source, ts.ScriptTarget.Latest, true);
+	function visit(node: ts.Node) {
+		if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "require") {
+			errors.push("require() is not allowed in templates");
+		}
+		ts.forEachChild(node, visit);
+	}
+	visit(file);
+	return errors;
 }
 
 const templateDirectories = readdirSync(templatesRoot, { withFileTypes: true })
@@ -167,6 +174,30 @@ describe("template import guard", () => {
 		).toBeNull();
 	});
 
+	test.each([
+		'import "forbidden-package";\nimport { Button } from "@tensquads/ui/react";',
+		'export * from "forbidden-package";',
+		'const module = import("forbidden-package");',
+		'const module = require("@tensquads/ui/react");',
+	])("rejects forbidden dependency fixtures: %s", (source) => {
+		expect(
+			validateTemplateSource(source, join(templatesRoot, "dashboard/fixture.tsx"), "dashboard", new Set()),
+		).not.toEqual([]);
+	});
+
+	test("accepts public imports, re-exports, dynamic imports and documented siblings", () => {
+		const source = `
+			import "./dashboard.css";
+			import { Button } from "@tensquads/ui/react";
+			export { Icon } from "@tensquads/ui/icons";
+			const module = import("react");
+			import { AppShell } from "../app-shell/AppShell";
+		`;
+		expect(
+			validateTemplateSource(source, join(templatesRoot, "dashboard/fixture.tsx"), "dashboard", new Set(["app-shell"])),
+		).toEqual([]);
+	});
+
 	test("every .ts and .tsx file under templates/ imports only allowed entries", () => {
 		const violations: string[] = [];
 
@@ -178,17 +209,8 @@ describe("template import guard", () => {
 
 			for (const filePath of tsFiles) {
 				const sourceText = readFileSync(filePath, "utf8");
-				const specifiers = extractModuleSpecifiers(sourceText);
-				for (const specifier of specifiers) {
-					const error = validateTemplateImport({
-						specifier,
-						importerPath: filePath,
-						templateName,
-						siblingDependencies,
-					});
-					if (error) {
-						violations.push(`${relative(root, filePath)}: ${error}`);
-					}
+				for (const error of validateTemplateSource(sourceText, filePath, templateName, siblingDependencies)) {
+					violations.push(`${relative(root, filePath)}: ${error}`);
 				}
 			}
 		}

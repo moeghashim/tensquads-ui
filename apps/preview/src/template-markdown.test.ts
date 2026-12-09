@@ -1,11 +1,11 @@
 // @vitest-environment node
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
 import { buildMarkdown } from "../scripts/site-markdown";
 import { markdownPath } from "./markdown-path";
 import { templateCopy, templateNames, templatePath, templates } from "./template-catalog";
-import { parseTemplateCodeFiles } from "./template-readme";
+import { extractReadmeSection, REQUIRED_TEMPLATE_README_SECTIONS } from "./template-readme";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 
@@ -31,7 +31,7 @@ describe("template Markdown twins", () => {
 
 	for (const locale of ["en", "ar"] as const) {
 		for (const name of templateNames) {
-			test(`/templates/${name}.md (${locale}) includes every HTML page heading and every README code file`, () => {
+			test(`/templates/${name}.md (${locale}) preserves page headings, template files and README sections`, () => {
 				const twinPath = markdownPath(`/templates/${name}`, locale);
 				const twin = files[twinPath];
 				expect(twin, `missing Markdown twin ${twinPath}`).toBeDefined();
@@ -59,11 +59,27 @@ describe("template Markdown twins", () => {
 				}
 
 				const readme = readFileSync(`${repoRoot}${templatePath(name)}/README.md`, "utf8");
-				for (const codeFile of parseTemplateCodeFiles(readme)) {
-					expect(headings, `${twinPath} is missing code heading ### ${codeFile}`).toContainEqual({
-						level: 3,
-						text: codeFile,
-					});
+				const directory = `${repoRoot}${templatePath(name)}`;
+				const diskFiles = readdirSync(directory, { recursive: true, withFileTypes: true })
+					.filter((entry) => entry.isFile() && entry.name !== "README.md" && !/\.test\.tsx?$/.test(entry.name))
+					.map((entry) => `${entry.parentPath}/${entry.name}`.slice(directory.length + 1))
+					.sort();
+				const fileHeadings = extractMarkdownHeadings(extractReadmeSection(twin ?? "", copy.codeTitle)).filter(
+					({ level }) => level === 3,
+				);
+				expect(fileHeadings.map(({ text }) => text).sort()).toEqual(diskFiles);
+				for (const section of REQUIRED_TEMPLATE_README_SECTIONS) {
+					const expected = extractReadmeSection(readme, section).replace(
+						/\]\((?!https?:|#)([^)]+)\)/g,
+						(_, target: string) =>
+							`](${new URL(target, `https://github.com/moeghashim/tensquads-ui/blob/main/${templatePath(name)}/`).href})`,
+					);
+					expect(extractReadmeSection(twin ?? "", section)).toBe(expected);
+				}
+				for (const asset of diskFiles.filter((file) => file.endsWith(".webp"))) {
+					expect(twin).toContain(
+						`[Image](https://github.com/moeghashim/tensquads-ui/blob/main/${templatePath(name)}/${asset})`,
+					);
 				}
 			});
 		}

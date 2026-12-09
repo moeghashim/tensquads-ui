@@ -1,6 +1,7 @@
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
+import { relative } from "node:path";
+import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
-import { parseTemplateCodeFiles } from "../apps/preview/src/template-readme";
 import { filterRoutes, isRoutePrefixSelected, isRouteSelected } from "./helpers/e2e-filters";
 import { expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
 
@@ -245,10 +246,21 @@ for (const [name, file, english] of templates) {
 			"href",
 			`https://github.com/moeghashim/tensquads-ui/tree/main/templates/${name}`,
 		);
-		const readme = await readFile(new URL(`../templates/${name}/README.md`, import.meta.url), "utf8");
-		const expectedCodeFiles = parseTemplateCodeFiles(readme);
+		const directory = fileURLToPath(new URL(`../templates/${name}/`, import.meta.url));
+		const expectedCodeFiles = (await readdir(directory, { recursive: true, withFileTypes: true }))
+			.filter((entry) => entry.isFile() && entry.name !== "README.md" && !/\.test\.tsx?$/.test(entry.name))
+			.map((entry) => relative(directory, `${entry.parentPath}/${entry.name}`))
+			.sort();
 		await stage.getByRole("radio", { name: "Code", exact: true }).click();
-		await expect(page.locator(".stage-box .code-file")).toHaveText(expectedCodeFiles);
+		await expect.poll(async () => (await page.locator(".stage-box .code-file").allTextContents()).sort())
+			.toEqual(expectedCodeFiles);
+		for (const asset of expectedCodeFiles.filter((file) => file.endsWith(".webp"))) {
+			await page.locator(".stage-box").getByRole("button", { name: asset, exact: true }).click();
+			await expect(page.locator(".stage-box").getByRole("link", { name: `Image: ${asset}`, exact: true })).toHaveAttribute(
+				"href",
+				`https://github.com/moeghashim/tensquads-ui/blob/main/templates/${name}/${asset}`,
+			);
+		}
 	});
 
 	test(`${name} copies both source files and has a Markdown twin`, async ({ page, context, request }) => {

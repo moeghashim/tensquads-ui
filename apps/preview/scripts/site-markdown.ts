@@ -35,7 +35,12 @@ import {
 import type { FileRoutesByFullPath } from "../src/routeTree.gen";
 import type { Locale } from "../src/state";
 import { templateCopy, templateNames, templatePath, templates } from "../src/template-catalog";
-import { extractReadmeSection, parseTemplateCodeFiles, parseTemplateCopyIt } from "../src/template-readme";
+import {
+	extractReadmeSection,
+	isTemplateSourceFile,
+	parseTemplateCopyIt,
+	parseTemplateReadmeFiles,
+} from "../src/template-readme";
 import { foundationMarkdown, mascotMotionMarkdown, mascotStates } from "./foundation-markdown";
 import { blocks, code, fence, heading, item, link } from "./markdown-format";
 
@@ -259,7 +264,7 @@ function routePages(locale: Locale): RoutePages {
 					`](${new URL(target, `${sourceUrl}/${path}/`).href})`,
 				);
 			const copyIt = rewriteRelativeLinks(parseTemplateCopyIt(rawReadme));
-			const codeFiles = parseTemplateCodeFiles(rawReadme);
+			const codeFiles = parseTemplateReadmeFiles(rawReadme);
 			const languageFor = (relPath: string) => {
 				if (relPath.endsWith(".css")) return "css";
 				if (relPath.endsWith(".tsx")) return "tsx";
@@ -269,29 +274,6 @@ function routePages(locale: Locale): RoutePages {
 				const body = extractReadmeSection(rawReadme, sectionName);
 				return body ? blocks(heading(2, sectionName), rewriteRelativeLinks(body)) : "";
 			};
-			const componentsTable = [
-				`| ${templateListing.compCols[0]} | ${templateListing.compCols[1]} |`,
-				"|---|---|",
-				...entry.components.map(
-					(component) =>
-						`| ${link(component.name, markdownPath(`/components/${component.name}`, locale))} | ${component.role[locale].replaceAll("|", "\\|")} |`,
-				),
-			].join("\n");
-			const layoutTable = [
-				`| ${templateListing.layoutCols[0]} | ${templateListing.layoutCols[1]} |`,
-				"|---|---|",
-				...localized.docs.layoutRows.map(
-					([breakpoint, behavior]) => `| ${breakpoint.replaceAll("|", "\\|")} | ${behavior.replaceAll("|", "\\|")} |`,
-				),
-			].join("\n");
-			const motionTable = [
-				`| ${templateListing.motionCols[0]} | ${templateListing.motionCols[1]} | ${templateListing.motionCols[2]} |`,
-				"|---|---|---|",
-				...localized.docs.motionRows.map(
-					([recipe, token, behavior]) =>
-						`| ${recipe.replaceAll("|", "\\|")} | ${code(token)} | ${behavior.replaceAll("|", "\\|")} |`,
-				),
-			].join("\n");
 
 			return page(
 				`/${path}`,
@@ -305,25 +287,30 @@ function routePages(locale: Locale): RoutePages {
 					heading(3, templateListing.notTitle),
 					localized.docs.whenNotToUse.map(({ text }) => `- ${text}`).join("\n"),
 					heading(2, templateListing.compTitle),
-					templateListing.compLead(entry.file),
-					componentsTable,
+					rewriteRelativeLinks(extractReadmeSection(rawReadme, "Components used")),
 					heading(2, templateListing.codeTitle),
 					copyIt,
 					item(templateListing.github, `https://github.com/moeghashim/tensquads-ui/tree/main/${path}`),
 					...codeFiles.map((relPath) =>
-						blocks(heading(3, relPath), fence(languageFor(relPath), source(`${path}/${relPath}`))),
+						blocks(
+							heading(3, relPath),
+							isTemplateSourceFile(relPath)
+								? fence(languageFor(relPath), source(`${path}/${relPath}`))
+								: item("Image", `${sourceUrl}/${path}/${relPath}`),
+						),
 					),
 					heading(2, templateListing.layoutTitle),
-					templateListing.layoutLead,
-					layoutTable,
+					rewriteRelativeLinks(extractReadmeSection(rawReadme, "Layout")),
 					name === "app-shell" ? blocks(heading(3, templateListing.detail), templateListing.detailBody) : "",
 					heading(2, templateListing.motionTitle),
-					templateListing.motionLead,
-					motionTable,
-					localized.docs.motionNote,
+					rewriteRelativeLinks(extractReadmeSection(rawReadme, "Motion and reduced motion")),
 					readmeSection("What it shows"),
 					readmeSection("Files"),
+					readmeSection("Copy it"),
 					readmeSection("Data"),
+					templateListing.compTitle === "Components used" ? "" : readmeSection("Components used"),
+					readmeSection("Layout"),
+					readmeSection("Motion and reduced motion"),
 					readmeSection("Right to left"),
 					readmeSection("Accessibility"),
 				),
