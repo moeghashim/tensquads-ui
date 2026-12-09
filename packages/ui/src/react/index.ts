@@ -883,6 +883,16 @@ export type {
 export { WebsiteBuildFrame } from "./WebsiteBuildFrame/WebsiteBuildFrame.js";
 export type { WorkflowCardAction, WorkflowCardProps, WorkflowCardStat } from "./WorkflowCard/WorkflowCard.js";
 export { WorkflowCard } from "./WorkflowCard/WorkflowCard.js";
-export { edgePath, NODE_METRICS, portPosition } from "./workflow/geometry.js";
-export type { NodeSize } from "./workflow/tidy.js";
+export type { FlowPath } from "./workflow/flow.js";
+export { resolveFlowPath } from "./workflow/flow.js";
+export type { GraphBounds, NodeSize } from "./workflow/geometry.js";
+export {
+	DEFAULT_NODE_WIDTH,
+	edgePath,
+	graphBounds,
+	NODE_METRICS,
+	nodeHeight,
+	portPosition,
+} from "./workflow/geometry.js";
+export { kindLabel } from "./workflow/labels.js";
 export { tidyLayout } from "./workflow/tidy.js";

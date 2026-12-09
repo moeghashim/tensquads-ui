@@ -29,7 +29,14 @@ OpenUI is useful when an agent needs to include an identified squadmate image in
 
 Client-only Vite and webpack 5 hosts need no setup. Server-rendered hosts should serve the portrait crops from a public path and wrap the application in `SquadmatePortraits` (PLAN.md D59):
 
-1. Copy or serve the WebP files from `@tensquads/ui/squadmates/portraits/*` at a public URL path such as `/squadmates/portraits/`.
+1. Run the `tensquads-ui` CLI to copy all 52 shipped WebP portrait crops into your public folder:
+
+```sh
+npx tensquads-ui copy-portraits public/squadmates/portraits
+```
+
+The crops live in `node_modules/@tensquads/ui/packages/ui/dist/squadmates/portraits/` (also exported as `@tensquads/ui/squadmates/portraits/*`). Run `tensquads-ui copy-portraits` again after every `@tensquads/ui` upgrade, for example from a `postinstall` or `predev` script in `package.json`.
+
 2. Wrap the app in `SquadmatePortraits` from `@tensquads/ui/squadmates` or `@tensquads/ui/react`:
 
 ```tsx

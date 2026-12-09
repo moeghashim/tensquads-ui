@@ -197,7 +197,10 @@ In the consumer's global stylesheet, declare the cascade order and import the li
 @import "@tensquads/ui/fonts.css";
 @import "@tensquads/ui/tokens.css";
 @import "@tensquads/ui/styles.css";
+@import "@tensquads/ui/base.css";
 ```
+
+`@tensquads/ui/base.css` adds the document defaults (root `md` typography, `--ts-text`, `--ts-canvas`, zero body margin, inherited button font, and the `:focus-visible` ring) inside `@layer tensquads`. Omit it only if your host defines its own document defaults.
 
 Set the document language and direction on `<html>`. Choose `data-theme="light"` or `data-theme="dark"`, or omit it to follow the system theme.
 
@@ -227,7 +230,7 @@ export function ProfileForm() {
 }
 ```
 
-Follow the [coding-agent reading order](#for-coding-agents). The tensquads-ui skill layers on the installed [UI SDK skill](.agents/skills/ui-sdk/SKILL.md).
+Follow the [coding-agent reading order](#for-coding-agents). Import library icons (`Icon` and `ICON_NAMES`) from `@tensquads/ui/icons`; see the [Icon reference](packages/ui/src/icons/Icon.md). The tensquads-ui skill layers on the installed [UI SDK skill](.agents/skills/ui-sdk/SKILL.md).
 
 ## Squadmate
 
@@ -247,7 +250,7 @@ See the [Squadmate contract](packages/ui/src/react/Squadmate/Squadmate.md) for c
 
 ### Server rendering
 
-For server rendering, copy or serve the portrait crops at a public path, then wrap the app in `SquadmatePortraits` with that path as `baseUrl`. Follow the [Squadmate server-rendering setup](packages/ui/src/react/Squadmate/Squadmate.md#server-rendering) for the asset export and provider example.
+For server rendering, copy the portrait crops into your public folder with `npx tensquads-ui copy-portraits public/squadmates/portraits`, then wrap the app in `SquadmatePortraits` with `baseUrl="/squadmates/portraits"`. Run the command again after every `@tensquads/ui` upgrade (for example in `postinstall` or `predev`). Follow the [Squadmate server-rendering setup](packages/ui/src/react/Squadmate/Squadmate.md#server-rendering) for the package path and provider example.
 
 ## OpenUI client
 
@@ -307,7 +310,7 @@ The SDK is an optional peer dependency. Apps that only render UI or use another 
 
 `readOpenUIRequest` limits the body to 16 KiB and the conversation to 12 turns. It accepts user and assistant turns with string content, plus structured `ChatActionTurn` entries. It converts each action into user text in the request locale, including its summary, source, name, and values. Values use JSON with sorted object keys for deterministic output. The server entry exports `ChatTurn` and `ChatActionTurn`; see [Chat](packages/ui/src/react/Chat/Chat.md) for client integration.
 
-`streamOpenUIResponse` returns plain text and supports request cancellation. `createAnthropicProvider` defaults to `claude-haiku-5-5`; pass the API key from the server environment. The server entry also exports the `OpenUIStreamProvider` and request types. For Arabic, pass `locale: "ar"` to the library and prompt builder; the prompt includes Arabic rules and examples. Provide Arabic user content in the turns.
+`streamOpenUIResponse` returns plain text and supports request cancellation. `createAnthropicProvider(apiKey, model?, options?)` defaults to `claude-haiku-5-5` and `options.maxTokens` of `1024`; pass a positive integer `maxTokens` for longer replies (invalid values throw `AnthropicProviderConfigError` before any request). Pass the API key from the server environment. The server entry also exports the `OpenUIStreamProvider` and request types. For Arabic, pass `locale: "ar"` to the library and prompt builder; the prompt includes Arabic rules and examples. Provide Arabic user content in the turns.
 
 `buildSystemPrompt` defaults to `mode: "ui"` for OpenUI-only output. Pass `mode: "chat"` for replies rendered by ChatReply. Chat mode teaches the [ChatReply format](packages/ui/src/react/ChatReply/ChatReply.md), with rules and examples in the selected locale:
 
