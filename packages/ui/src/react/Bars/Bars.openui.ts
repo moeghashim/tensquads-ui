@@ -27,7 +27,7 @@ const BarsPropsSchema = z.object({
 		.nullable()
 		.optional(),
 	highlightLabel: z.string().min(1).nullable().optional(),
-	locale: z.enum(["en", "ar"]).optional(),
+	locale: z.enum(["en", "ar"]).nullable().optional(),
 });
 
 function BarsOpenUIView({ props }: { props: z.infer<typeof BarsPropsSchema> }) {

@@ -113,6 +113,33 @@ describe("InsightCard", () => {
 		expect(container.querySelector('[data-slot="insight-card-applied"]')).toHaveTextContent("مُعتمد");
 	});
 
+	it.each(["en", "ar"] as const)("renders all optional OpenUI arguments as null in %s", (locale) => {
+		const onError = vi.fn();
+		const stream =
+			'root = InsightCard("Late-night gap", "Zero competitors after 01:00.", null, null, null, null, null, null, null)';
+		const { getByRole, getByText, queryByRole } = render(
+			<TensquadsRenderer stream={stream} locale={locale} onError={onError} />,
+		);
+		expect(getByRole("heading", { name: "Late-night gap" })).toBeInTheDocument();
+		expect(getByText("Zero competitors after 01:00.")).toBeInTheDocument();
+		expect(getByRole("article")).toHaveAttribute("data-applied", "false");
+		expect(queryByRole("button")).toBeNull();
+		expect(onError).toHaveBeenCalledWith([]);
+	});
+
+	it.each(["en", "ar"] as const)("inherits %s locale and uncontrolled state with null OpenUI props", async (locale) => {
+		const stream =
+			'root = InsightCard("Late-night gap", "Zero competitors after 01:00.", null, null, "Use this", null, null, true, null)';
+		const { getByRole, container } = render(<TensquadsRenderer stream={stream} locale={locale} />);
+		const button = getByRole("button", { name: "Use this" });
+		expect(button).toHaveAttribute("aria-pressed", "true");
+		expect(container.querySelector('[data-slot="insight-card-applied"]')).toHaveTextContent(
+			locale === "en" ? "Used" : "مُعتمد",
+		);
+		fireEvent.click(button);
+		await waitFor(() => expect(button).toHaveAttribute("aria-pressed", "false"));
+	});
+
 	it("round trips both locale fixtures and sends an action turn when pressed", async () => {
 		expect(getRegisteredComponents().map(({ name }) => name)).toContain("InsightCard");
 		for (const locale of ["en", "ar"] as const) {

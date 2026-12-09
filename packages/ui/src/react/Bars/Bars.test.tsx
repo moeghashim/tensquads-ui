@@ -105,6 +105,16 @@ describe("Bars", () => {
 		expect(container.querySelector('[data-slot="bars-legend"]')).toHaveTextContent("Target spot");
 	});
 
+	it.each(["en", "ar"] as const)("renders null OpenUI placeholders with inherited %s locale", (locale) => {
+		const onError = vi.fn();
+		const stream =
+			'root = Bars([{label: "Orders", value: 1, display: "1", highlight: true}], null, null, null, null, null)';
+		const { getByRole, container } = render(<TensquadsRenderer stream={stream} locale={locale} onError={onError} />);
+		expect(getByRole("button", { name: locale === "en" ? "Orders (You): 1" : "Orders (أنت): 1" })).toBeInTheDocument();
+		expect(container.querySelector('[data-slot="bars-target"]')).toBeNull();
+		expect(onError).toHaveBeenCalledWith([]);
+	});
+
 	it("round trips both locale fixtures and supports highlight and target in OpenUI", () => {
 		expect(getRegisteredComponents().map(({ name }) => name)).toContain("Bars");
 		for (const locale of ["en", "ar"] as const) {
