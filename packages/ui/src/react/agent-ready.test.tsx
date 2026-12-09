@@ -1,12 +1,16 @@
-import { cleanup, fireEvent, render } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import "../openui/registry.js";
+import { TensquadsRenderer } from "../openui/TensquadsRenderer.js";
 import type { WorkflowGraph } from "../schemas/workflow.js";
 import { ApprovalCard } from "./ApprovalCard/ApprovalCard.js";
+import { BulkGeneration } from "./BulkGeneration/BulkGeneration.js";
 import { Button } from "./Button/Button.js";
 import { Canvas } from "./Canvas/Canvas.js";
 import { Chat, ChatComposer } from "./Chat/Chat.js";
 import { Inspector } from "./Inspector/Inspector.js";
+import { MenuItem } from "./Menu/Menu.js";
 import { OwnerMessageView } from "./OwnerMessage/OwnerMessage.js";
 import { DEFAULT_PALETTE_SECTIONS, Palette } from "./Palette/Palette.js";
 import { RecordTable } from "./RecordTable/RecordTable.js";
@@ -51,7 +55,12 @@ afterEach(() => {
 });
 
 describe("With allow, step.confirm carries the confirmation sentence", () => {
-	it.each(["en", "ar"] as const)("ApprovalCard passes localized confirm sentence in %s", async (locale) => {
+	it.each([
+		{ locale: "en", decision: "approve" },
+		{ locale: "en", decision: "reject" },
+		{ locale: "ar", decision: "approve" },
+		{ locale: "ar", decision: "reject" },
+	] as const)("ApprovalCard confirms $decision in $locale", async ({ locale, decision }) => {
 		const onDecision = vi.fn();
 		render(
 			<ApprovalCard
@@ -73,13 +82,116 @@ describe("With allow, step.confirm carries the confirmation sentence", () => {
 		);
 
 		allowDecision = true;
-		const approveLabel = locale === "ar" ? "موافقة" : "Approve";
-		const res = await agent.act({ steps: [{ ref: approveLabel, action: "press" }] });
+		const actionLabel =
+			decision === "approve" ? (locale === "ar" ? "موافقة" : "Approve") : locale === "ar" ? "رفض" : "Decline";
+		const res = await agent.act({ steps: [{ ref: actionLabel, action: "press" }] });
 		expect(res.ok, res.error?.message).toBe(true);
 		expect(onDecision).toHaveBeenCalledTimes(1);
-		const step = seenSteps.find((s) => s.action === "press");
-		expect(step?.confirm).toContain("T-1042");
-		expect(step?.confirm).toContain(locale === "ar" ? "إصدار استرداد" : "Issue refund");
+		expect(onDecision.mock.calls[0]?.[0]).toEqual(expect.objectContaining({ decision }));
+		const sentences = {
+			en: {
+				approve: "Approve Issue refund ($42.00), Task T-1042",
+				reject: "Decline Issue refund ($42.00), Task T-1042",
+			},
+			ar: {
+				approve: "الموافقة على إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042",
+				reject: "رفض إصدار استرداد (‏٤٢٫٠٠ US$), المهمة T-1042",
+			},
+		};
+		expect(seenSteps.at(-1)?.confirm).toBe(sentences[locale][decision]);
+	});
+
+	it.each(["row", "bulk"] as const)("RecordTable %s delete carries its exact sentence", async (target) => {
+		const onDelete = vi.fn();
+		render(
+			<RecordTable
+				aria-label="Catalog"
+				data={[{ id: "p1", name: "Leather Jacket" }]}
+				getRowId={(row) => row.id}
+				columns={[{ id: "name", header: "Product", type: "text", accessor: (row) => row.name }]}
+				defaultSelection={["p1"]}
+				selectionBar={({ rowIds }) => (
+					<Button data-agent-confirm="Delete 1 products" onClick={() => onDelete(rowIds)}>
+						Delete selected
+					</Button>
+				)}
+				rowMenu={({ rowIds }) => (
+					<MenuItem data-agent-confirm="Delete 1 product" onSelect={() => onDelete(rowIds)}>
+						Delete product
+					</MenuItem>
+				)}
+			/>,
+		);
+		allowDecision = true;
+		if (target === "row") {
+			fireEvent.contextMenu(screen.getByRole("gridcell", { name: "Leather Jacket" }));
+			await screen.findByRole("menuitem", { name: "Delete product" });
+		}
+		const rowMenu = agent.snapshot().find((entry) => !entry.offPage && entry.component === "menu" && entry.open);
+		if (target === "row") expect(rowMenu).toBeDefined();
+		const result = await agent.act({
+			steps: [target === "row"
+				? { ref: rowMenu!.ref, action: "press", args: ["Delete product"] }
+				: { ref: "Delete selected", action: "press" }],
+		});
+		expect(result.ok, result.error?.message).toBe(true);
+		expect(seenSteps.at(-1)?.confirm).toBe(target === "row" ? "Delete 1 product" : "Delete 1 products");
+		expect(onDelete).toHaveBeenCalledWith(["p1"]);
+	});
+
+	it("OpenUI Menu carries the sentence and dispatches the approved action", async () => {
+		const onAction = vi.fn();
+		document.addEventListener("tensquads:menu-action", onAction);
+		try {
+			render(
+				<TensquadsRenderer
+					stream={'root = Menu("Row actions", [{ label: "Archive", value: "archive", danger: true }])'}
+				/>,
+			);
+			await screen.findByRole("button", { name: "Row actions" });
+			allowDecision = true;
+			const result = await agent.act({ steps: [{ ref: "Row actions", action: "press", args: ["Archive"] }] });
+			expect(result.ok, result.error?.message).toBe(true);
+			expect(seenSteps.at(-1)?.confirm).toBe("Archive");
+			expect(onAction).toHaveBeenCalledWith(expect.objectContaining({ detail: { value: "archive" } }));
+		} finally {
+			document.removeEventListener("tensquads:menu-action", onAction);
+		}
+	});
+
+	it("OpenUI Dialog carries the sentence and closes after approval", async () => {
+		render(
+			<TensquadsRenderer
+				stream={
+					'root = Dialog("Review", "Delete draft", "Review this draft.", "This cannot be undone.", "Cancel", "Delete forever", true)'
+				}
+			/>,
+		);
+		await screen.findByRole("button", { name: "Review" });
+		allowDecision = true;
+		const result = await agent.act({ steps: [{ ref: "Review", action: "press", args: ["Delete forever"] }] });
+		expect(result.ok, result.error?.message).toBe(true);
+		expect(seenSteps.at(-1)?.confirm).toBe("Delete draft");
+		expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+	});
+
+	it("BulkGeneration Apply carries the exact sentence and applies rows", async () => {
+		const onApply = vi.fn();
+		render(
+			<BulkGeneration
+				title="Product descriptions"
+				instruction="Two short sentences."
+				agent="rio"
+				defaultStatus="review"
+				rows={[{ id: "r1", name: "Jacket", status: "done" }]}
+				onApply={onApply}
+			/>,
+		);
+		allowDecision = true;
+		const result = await agent.act({ steps: [{ ref: "Apply 1", action: "press" }] });
+		expect(result.ok, result.error?.message).toBe(true);
+		expect(seenSteps.at(-1)?.confirm).toBe('Apply 1 change for "Product descriptions"');
+		expect(onApply).toHaveBeenCalledTimes(1);
 	});
 
 	it("Inspector delete passes confirm sentence naming the inspected node", async () => {
@@ -260,12 +372,18 @@ describe("Canvas and Palette agent actions and readable snapshots", () => {
 		const res = await agent.act({
 			steps: [
 				{ ref: "Node palette", action: "insert", args: ["agent"] },
-				{ ref: "Node palette", action: "insert", args: ["If / else"] },
+				{ ref: "Node palette", action: "insert", args: ["if-else"] },
 			],
 		});
 		expect(res.ok, res.error?.message).toBe(true);
 		expect(onInsert).toHaveBeenNthCalledWith(1, "agent", { source: "agent" });
 		expect(onInsert).toHaveBeenNthCalledWith(2, "if-else", { source: "agent" });
+		const unknown = await agent.act({ steps: [{ ref: "Node palette", action: "insert", args: ["If / else"] }] });
+		expect(unknown.ok).toBe(false);
+		expect(unknown.error?.message).toContain('No node kind "If / else"');
+		expect(unknown.error?.message).toContain("Available kinds:");
+		expect(unknown.error?.message).toContain("if-else");
+		expect(onInsert).toHaveBeenCalledTimes(2);
 	});
 });
 

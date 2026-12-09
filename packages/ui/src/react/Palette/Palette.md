@@ -8,7 +8,7 @@ Import `Palette`, `PaletteProps`, `PaletteSection`, `PaletteItem`, `PaletteInser
 
 A row press inserts the same kind without a pointer drag, so keyboard and assistive technology need no drag. The host chooses the place of a pressed row.
 
-The Palette agent bridge registers `workflow-palette` with `insert(kind)` and exposes its available node kinds as snapshot items (queryable with `agent.query({ within })`). `insert` accepts a node kind ID or a matching label and calls `onInsert(kind, { source: "agent" })`. Unknown or ambiguous labels are refused.
+The Palette agent bridge registers `workflow-palette` with `insert(kind)` and exposes its available node kinds as snapshot items (queryable with `agent.query({ within })`). `insert` accepts an exact node kind ID and calls `onInsert(kind, { source: "agent" })`. Unknown kinds are refused with an error listing the available kinds.
 
 ## Keyboard
 

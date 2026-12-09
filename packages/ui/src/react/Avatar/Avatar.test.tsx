@@ -39,13 +39,22 @@ describe("Avatar", () => {
 	it("renders initials with alt as a single named img and presence label", () => {
 		const { container } = render(<Avatar initials="MG" alt="Moe Ghashim" presence="online" />);
 		expect(screen.getAllByRole("img")).toHaveLength(1);
-		expect(screen.getByRole("img", { name: "Moe Ghashim" })).toBeInTheDocument();
+		expect(screen.getByRole("img", { name: "Moe Ghashim, Online" })).toBeInTheDocument();
 		expect(screen.getByText("MG")).toHaveAttribute("aria-hidden", "true");
-		expect(screen.getByText("Online")).toBeInTheDocument();
 		const root = document.querySelector('[data-slot="avatar"]');
 		expect(root).toHaveAttribute("data-size", "md");
 		expect(root).toHaveAttribute("data-presence", "online");
 		expectNoAriaLabelWithoutRole(container);
+	});
+
+	it.each(["en", "ar"] as const)("announces image presence and custom presence in %s", (locale) => {
+		const { rerender } = render(<Avatar src="/moe.png" alt="Moe" presence="online" locale={locale} />);
+		expect(screen.getByRole("img", { name: locale === "ar" ? "Moe، متصل" : "Moe, Online" })).toBeInTheDocument();
+		rerender(<Avatar initials="MG" alt="Moe" presence="away" presenceLabel="In a meeting" locale={locale} />);
+		expect(
+			screen.getByRole("img", { name: locale === "ar" ? "Moe، In a meeting" : "Moe, In a meeting" }),
+		).toBeInTheDocument();
+		expect(screen.getAllByRole("img")).toHaveLength(1);
 	});
 
 	it("renders initials without alt using initials as the single accessible name", () => {
@@ -72,14 +81,13 @@ describe("Avatar", () => {
 	it("renders localized Arabic presence labels and Squadmate as a single named img", () => {
 		const { container } = render(<Avatar squadmate="petra" state="running" locale="ar" size="lg" presence="away" />);
 		expect(screen.getAllByRole("img")).toHaveLength(1);
-		const img = screen.getByRole("img", { name: "بترا، قيد العمل" });
+		const img = screen.getByRole("img", { name: "بترا، قيد العمل، بعيد" });
 		expect(img).toBeInTheDocument();
-		expect(screen.getByText("بعيد")).toBeInTheDocument();
 		const root = document.querySelector('[data-slot="avatar"]');
 		expect(root).toBe(img);
 		expect(root).toHaveAttribute("data-size", "lg");
 		expect(root).toHaveAttribute("role", "img");
-		expect(root).toHaveAttribute("aria-label", "بترا، قيد العمل");
+		expect(root).toHaveAttribute("aria-label", "بترا، قيد العمل، بعيد");
 		expect(document.querySelector(".ts-avatar__mate")).toHaveAttribute("aria-hidden", "true");
 		expectNoAriaLabelWithoutRole(container);
 	});
@@ -151,8 +159,7 @@ describe("Avatar", () => {
 			/>,
 		);
 		expect(en.getAllByRole("img")).toHaveLength(1);
-		expect(en.getByRole("img", { name: "Petra, Running skill" })).toBeInTheDocument();
-		expect(en.getByText("Online")).toBeInTheDocument();
+		expect(en.getByRole("img", { name: "Petra, Running skill, Online" })).toBeInTheDocument();
 		expectNoAriaLabelWithoutRole(en.container);
 		en.unmount();
 
@@ -163,8 +170,7 @@ describe("Avatar", () => {
 			/>,
 		);
 		expect(ar.getAllByRole("img")).toHaveLength(1);
-		expect(ar.getByRole("img", { name: "بترا، قيد العمل" })).toBeInTheDocument();
-		expect(ar.getByText("متصل")).toBeInTheDocument();
+		expect(ar.getByRole("img", { name: "بترا، قيد العمل، متصل" })).toBeInTheDocument();
 		expectNoAriaLabelWithoutRole(ar.container);
 	});
 });

@@ -83,13 +83,17 @@ export function Avatar({
 			: undefined;
 	const isNamedImgRoot = Boolean(rootLabel);
 	const resolvedRole = props.role ?? (isNamedImgRoot ? "img" : undefined);
-	const resolvedAriaLabel = !isHidden
+	const baseAriaLabel = !isHidden
 		? isNamedImgRoot
 			? rootLabel
 			: resolvedRole || hasRender
 				? props["aria-label"]
 				: undefined
 		: undefined;
+	const resolvedAriaLabel =
+		resolvedRole === "img" && baseAriaLabel && resolvedPresence
+			? `${baseAriaLabel}${locale === "ar" ? "، " : ", "}${resolvedPresence}`
+			: baseAriaLabel;
 	const fallbackContent = squadmate ? (
 		<span className="ts-avatar__mate" aria-hidden={isNamedImgRoot || undefined}>
 			<Squadmate agent={squadmate} state={state} size={SIZE_PX[size]} locale={locale} />

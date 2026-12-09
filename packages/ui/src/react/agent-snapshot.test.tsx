@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { act, cleanup, render } from "@testing-library/react";
+import { cleanup, render, waitFor } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import "../openui/registry.js";
@@ -8,6 +8,7 @@ import { TensquadsRenderer } from "../openui/TensquadsRenderer.js";
 import type { WorkflowGraph } from "../schemas/workflow.js";
 import { Canvas } from "./Canvas/Canvas.js";
 import { Chat, ChatComposer, ChatHeader, ChatLog } from "./Chat/Chat.js";
+import { ChatReply } from "./ChatReply/ChatReply.js";
 import { CommandPalette } from "./CommandPalette/CommandPalette.js";
 import { Field, FieldLabel } from "./Field/Field.js";
 import { Inspector } from "./Inspector/Inspector.js";
@@ -23,25 +24,130 @@ import { Toolbar } from "./Toolbar/Toolbar.js";
 
 const BARE_ID_PATTERN = /^(?:c\d+|r\d+|[a-z]+[-_]\d+|\d+)$/i;
 
-function assertReadableSnapshot(agent: ReturnType<typeof createAgent>, context: string) {
-	const entries = agent.snapshot().filter((entry) => !entry.offPage && entry.component !== "more");
-	for (const entry of entries) {
-		const label = typeof entry.label === "string" ? entry.label.trim() : "";
-		expect(
-			label.length > 0,
-			`${context}: ${entry.component} (${entry.ref}) has no label: ${JSON.stringify(entry)}`,
-		).toBe(true);
-		expect(
-			label !== entry.ref && !BARE_ID_PATTERN.test(label),
-			`${context}: ${entry.component} (${entry.ref}) has bare id label "${label}"`,
-		).toBe(true);
-	}
+async function assertReadableSnapshot(
+	agent: ReturnType<typeof createAgent>,
+	context: string,
+	expected: readonly string[],
+) {
+	await waitFor(() => {
+		const entries = agent.snapshot().filter((entry) => !entry.offPage && entry.component !== "more");
+		for (const component of expected) {
+			expect(entries.some((entry) => entry.component === component), `${context}: missing ${component}`).toBe(true);
+		}
+		const labels = new Set<string>();
+		for (const entry of entries) {
+			const label = typeof entry.label === "string" ? entry.label.trim() : "";
+			expect(label.length > 0, `${context}: ${entry.component} (${entry.ref}) has no label`).toBe(true);
+			expect(label !== entry.ref && !BARE_ID_PATTERN.test(label), `${context}: bare id ${label}`).toBe(true);
+			const identity = `${entry.section ?? ""}:${entry.row ?? ""}:${label}`;
+			if (entry.actions.length > 0) {
+				expect(labels.has(identity), `${context}: duplicate label ${label}`).toBe(false);
+				labels.add(identity);
+			}
+		}
+	});
 }
+
+const fixtureControls: Record<string, readonly string[] | { noControls: string }> = {
+	Accordion: ["accordion"],
+	ActivityFeed: ["activity-feed"],
+	AgentRun: ["button"],
+	AlertBanner: ["button"],
+	AlertDialog: ["alert-dialog"],
+	ApprovalCard: ["button"],
+	Autocomplete: ["autocomplete"],
+	Avatar: ["avatar"],
+	AvatarStack: ["avatar"],
+	Badge: { noControls: "Static status badge" },
+	BarChart: { noControls: "Static chart" },
+	Bars: { noControls: "Static chart" },
+	Breadcrumbs: ["breadcrumbs"],
+	BulkGeneration: ["button"],
+	Button: ["button"],
+	Card: { noControls: "Static summary card" },
+	ChatLauncher: ["button"],
+	ChatReply: ["button"],
+	Checkbox: ["checkbox"],
+	Chip: ["button"],
+	Citation: ["popover"],
+	CodeBlock: ["button"],
+	Combobox: ["combobox"],
+	CompetitorMap: ["competitor-map"],
+	CopyButton: ["button"],
+	CopyField: ["button"],
+	CurrencyInput: ["number-input"],
+	DataTable: { noControls: "Read-only table" },
+	DateRangePicker: ["date-picker"],
+	Dialog: ["dialog"],
+	Distribution: { noControls: "Static chart" },
+	Drawer: ["dialog"],
+	EmptyState: { noControls: "Static empty state" },
+	Field: ["input"],
+	FileInput: ["file-input"],
+	Form: ["input", "switch", "button"],
+	GenerationQueue: ["button"],
+	GoalCard: { noControls: "No host action handler in this fixture" },
+	HoursGrid: { noControls: "Static opening hours" },
+	HoverCard: ["hover-card"],
+	Input: ["input"],
+	Kbd: { noControls: "Static keyboard shortcut" },
+	LiveRuns: ["live-runs", "segmented-control"],
+	Menu: ["menu"],
+	Meter: { noControls: "Read-only meter" },
+	NumberInput: ["number-input"],
+	PageHeader: ["button"],
+	Pagination: ["button"],
+	PhoneInput: ["input"],
+	Popover: ["popover"],
+	Progress: { noControls: "Read-only progress" },
+	Radio: ["radio-group"],
+	Rating: ["rating"],
+	RecordTable: ["button"],
+	RollingNumber: { noControls: "Static animated value" },
+	RunWaterfall: ["run-waterfall"],
+	ScatterPlot: ["scatter-plot"],
+	SegmentedControl: ["segmented-control"],
+	Select: ["select"],
+	Skeleton: { noControls: "Loading placeholder" },
+	Slider: ["slider"],
+	SplitButton: ["button", "menu"],
+	Squadmate: { noControls: "Static mascot images" },
+	StageTrack: { noControls: "Read-only workflow stages" },
+	StarterCards: ["button"],
+	StatTile: { noControls: "Static statistic" },
+	StatusIcon: { noControls: "Static status icon" },
+	Suggestions: ["button"],
+	Switch: ["switch"],
+	Tabs: ["tabs"],
+	TaskQueue: ["button"],
+	Textarea: ["textarea"],
+	TimeInput: ["time-input"],
+	Timeline: { noControls: "Static timeline" },
+	TokenInput: ["token-input"],
+	Tooltip: ["tooltip", "button"],
+	Tree: ["tree"],
+	WebsiteBuildFrame: ["segmented-control"],
+	WorkflowCard: ["menu"],
+};
+
+const reactFixtures = new Set([
+	"Canvas",
+	"Chat",
+	"CommandPalette",
+	"Inspector",
+	"MiniMap",
+	"Node",
+	"OwnerMessage",
+	"Palette",
+	"Sidebar",
+	"ThemeToggle",
+	"Toolbar",
+]);
 
 const reactRoot = join(process.cwd(), "packages/ui/src/react");
 const fixtureEntries: Array<{ name: string; locale: "en" | "ar"; path: string }> = [];
 for (const dir of readdirSync(reactRoot, { withFileTypes: true })) {
-	if (!dir.isDirectory()) continue;
+	if (!dir.isDirectory() || reactFixtures.has(dir.name)) continue;
 	const folder = join(reactRoot, dir.name);
 	for (const locale of ["en", "ar"] as const) {
 		const candidate = join(folder, `${dir.name}.fixture.${locale}.txt`);
@@ -88,12 +194,18 @@ describe("Agent snapshot readability across OpenUI fixtures", () => {
 		async ({ name, locale, path }) => {
 			const stream = readFileSync(path, "utf8");
 			const onError = vi.fn();
-			render(<TensquadsRenderer stream={stream} locale={locale} onError={onError} />);
-			await act(async () => {
-				await Promise.resolve();
-				await Promise.resolve();
-			});
-			assertReadableSnapshot(agent, `${name} (${locale})`);
+			const expected = fixtureControls[name];
+			expect(expected, `${name} needs an explicit control expectation`).toBeDefined();
+			const view = render(
+				name === "ChatReply" ? (
+					<ChatReply reply={stream} locale={locale} onError={onError} />
+				) : (
+					<TensquadsRenderer stream={stream} locale={locale} onError={onError} />
+				),
+			);
+			await waitFor(() => expect(view.container.firstElementChild).not.toBeNull());
+			await assertReadableSnapshot(agent, `${name} (${locale})`, Array.isArray(expected) ? expected : []);
+			expect(onError).not.toHaveBeenCalled();
 		},
 	);
 });
@@ -111,21 +223,21 @@ describe("Agent snapshot readability across React-only components", () => {
 		],
 	};
 
-	it("Canvas and MiniMap expose readable labels", () => {
+	it("Canvas and MiniMap expose readable labels", async () => {
 		render(
 			<Canvas graph={sampleGraph} label="Order workflow" onNodeMove={vi.fn()} onConnect={vi.fn()} onDelete={vi.fn()}>
 				<MiniMap aria-label="Workflow overview" />
 			</Canvas>,
 		);
-		assertReadableSnapshot(agent, "Canvas + MiniMap");
+		await assertReadableSnapshot(agent, "Canvas + MiniMap", ["workflow-canvas", "workflow-minimap"]);
 	});
 
-	it("Palette exposes readable labels", () => {
+	it("Palette exposes readable labels", async () => {
 		render(<Palette label="Add step" sections={DEFAULT_PALETTE_SECTIONS.en} onInsert={vi.fn()} />);
-		assertReadableSnapshot(agent, "Palette");
+		await assertReadableSnapshot(agent, "Palette", ["workflow-palette"]);
 	});
 
-	it("Inspector exposes readable labels", () => {
+	it("Inspector exposes readable labels", async () => {
 		render(
 			<Inspector
 				title="Review order"
@@ -138,10 +250,10 @@ describe("Agent snapshot readability across React-only components", () => {
 				onDelete={vi.fn()}
 			/>,
 		);
-		assertReadableSnapshot(agent, "Inspector");
+		await assertReadableSnapshot(agent, "Inspector", ["input", "switch", "button"]);
 	});
 
-	it("Chat and OwnerMessageView expose readable labels", () => {
+	it("Chat and OwnerMessageView expose readable labels", async () => {
 		render(
 			<Chat aria-label="Squad chat">
 				<ChatHeader onNewChat={vi.fn()}>Petra</ChatHeader>
@@ -162,10 +274,10 @@ describe("Agent snapshot readability across React-only components", () => {
 				<ChatComposer onSend={vi.fn()} />
 			</Chat>,
 		);
-		assertReadableSnapshot(agent, "Chat + OwnerMessageView");
+		await assertReadableSnapshot(agent, "Chat + OwnerMessageView", ["textarea", "button"]);
 	});
 
-	it("PasswordInput and OtpInput expose readable labels", () => {
+	it("PasswordInput and OtpInput expose readable labels", async () => {
 		render(
 			<div>
 				<Field>
@@ -188,10 +300,10 @@ describe("Agent snapshot readability across React-only components", () => {
 				</Field>
 			</div>,
 		);
-		assertReadableSnapshot(agent, "PasswordInput + OtpInput");
+		await assertReadableSnapshot(agent, "PasswordInput + OtpInput", ["password-input", "otp-input"]);
 	});
 
-	it("Sidebar, Toolbar, ThemeToggle, and CommandPalette expose readable labels", () => {
+	it("Sidebar, Toolbar, ThemeToggle, and CommandPalette expose readable labels", async () => {
 		render(
 			<div>
 				<Sidebar label="Workspace navigation">
@@ -232,10 +344,10 @@ describe("Agent snapshot readability across React-only components", () => {
 				/>
 			</div>,
 		);
-		assertReadableSnapshot(agent, "Sidebar + Toolbar + ThemeToggle + CommandPalette");
+		await assertReadableSnapshot(agent, "Sidebar + Toolbar + ThemeToggle + CommandPalette", ["toolbar", "button", "dialog"]);
 	});
 
-	it("RecordTable exposes readable labels", () => {
+	it("RecordTable exposes readable labels", async () => {
 		render(
 			<RecordTable
 				aria-label="Products"
@@ -255,6 +367,6 @@ describe("Agent snapshot readability across React-only components", () => {
 				onCellCommit={vi.fn()}
 			/>,
 		);
-		assertReadableSnapshot(agent, "RecordTable");
+		await assertReadableSnapshot(agent, "RecordTable", ["button"]);
 	});
 });

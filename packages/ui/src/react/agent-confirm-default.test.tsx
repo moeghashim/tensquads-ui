@@ -51,10 +51,11 @@ const sampleGraph: WorkflowGraph = {
 };
 
 describe("Without allow, destructive and money actions fail with UI SDK Needs a person", () => {
-	it("refuses ApprovalCard approve and decline without allow", async () => {
+	it.each(["en", "ar"] as const)("refuses ApprovalCard approve and decline in %s without allow", async (locale) => {
 		const onDecision = vi.fn();
 		render(
 			<ApprovalCard
+				locale={locale}
 				request={{
 					approvalId: "ap-1",
 					action: "refund",
@@ -71,14 +72,14 @@ describe("Without allow, destructive and money actions fail with UI SDK Needs a 
 			/>,
 		);
 
-		const approveRes = await agent.act({ steps: [{ ref: "Approve", action: "press" }] });
+		const approveRes = await agent.act({ steps: [{ ref: locale === "ar" ? "موافقة" : "Approve", action: "press" }] });
 		expect(approveRes.ok).toBe(false);
 		expect(approveRes.error?.message).toMatch(/needs a person/i);
 		expect(approveRes.error?.message).toContain("Issue refund");
-		expect(approveRes.error?.message).toContain("$42.00");
+		expect(approveRes.error?.message).toContain(locale === "ar" ? "٤٢٫٠٠" : "$42.00");
 		expect(approveRes.error?.message).toContain("T-1042");
 
-		const declineRes = await agent.act({ steps: [{ ref: "Decline", action: "press" }] });
+		const declineRes = await agent.act({ steps: [{ ref: locale === "ar" ? "رفض" : "Decline", action: "press" }] });
 		expect(declineRes.ok).toBe(false);
 		expect(declineRes.error?.message).toMatch(/needs a person/i);
 		expect(declineRes.error?.message).toContain("T-1042");
@@ -194,6 +195,19 @@ describe("Without allow, destructive and money actions fail with UI SDK Needs a 
 			/>,
 		);
 
+		fireEvent.contextMenu(screen.getByRole("gridcell", { name: "Leather Jacket" }));
+		await screen.findByRole("menuitem", { name: "Delete product" });
+		const rowMenu = agent.snapshot().find((entry) => !entry.offPage && entry.component === "menu" && entry.open);
+		expect(rowMenu).toBeDefined();
+		const rowRes = await agent.act({
+			steps: [{ ref: rowMenu!.ref, action: "press", args: ["Delete product"] }],
+		});
+		expect(rowRes.ok).toBe(false);
+		expect(rowRes.error?.message).toMatch(/needs a person/i);
+		expect(rowRes.error?.message).toContain("Delete 1 product");
+		const remainingItem = screen.queryByRole("menuitem", { name: "Delete product" });
+		if (remainingItem) fireEvent.keyDown(remainingItem, { key: "Escape" });
+
 		const bulkRes = await agent.act({ steps: [{ ref: "Delete selected", action: "press" }] });
 		expect(bulkRes.ok).toBe(false);
 		expect(bulkRes.error?.message).toMatch(/needs a person/i);
@@ -238,6 +252,22 @@ describe("Without allow, destructive and money actions fail with UI SDK Needs a 
 		});
 		expect(splitRes.ok).toBe(false);
 		expect(splitRes.error?.message).toMatch(/needs a person/i);
+	});
+
+	it("refuses destructive OpenUI Dialog confirmation without allow", async () => {
+		render(
+			<TensquadsRenderer
+				stream={
+					'root = Dialog("Review", "Delete draft", "Review this draft.", "This cannot be undone.", "Cancel", "Delete forever", true)'
+				}
+			/>,
+		);
+		await screen.findByRole("button", { name: "Review" });
+		const result = await agent.act({ steps: [{ ref: "Review", action: "press", args: ["Delete forever"] }] });
+		expect(result.ok).toBe(false);
+		expect(result.error?.message).toMatch(/needs a person/i);
+		expect(result.error?.message).toContain("Delete draft");
+		expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 	});
 
 	it("refuses BulkGeneration Apply without allow", async () => {

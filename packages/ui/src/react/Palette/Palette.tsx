@@ -49,16 +49,6 @@ type PalettePrimitiveOptions = {
 	disabled?: boolean;
 };
 
-function normalizePaletteWords(text: string): string[] {
-	return (
-		text
-			.normalize("NFKD")
-			.replace(/\p{Mn}/gu, "")
-			.toLowerCase()
-			.match(/\p{L}+|\p{N}+/gu) ?? []
-	);
-}
-
 const palettePrimitive = definePrimitive({
 	name: "workflow-palette",
 	options: {
@@ -74,34 +64,17 @@ const palettePrimitive = definePrimitive({
 			);
 		return {
 			items: allItems,
-			insert: (kindOrLabel: string) => {
+			insert: (kind: string) => {
 				const options = context.options();
-				if (options.disabled || !options.onInsert || typeof kindOrLabel !== "string") return false;
+				if (options.disabled || !options.onInsert || typeof kind !== "string") return false;
 				const items = allItems();
-				const exact = items.find((item) => item.value === kindOrLabel);
+				const exact = items.find((item) => item.value === kind);
 				if (exact) {
 					options.onInsert(exact.value, { source: "agent" });
 					return true;
 				}
-				const queryWords = normalizePaletteWords(kindOrLabel);
-				const matches =
-					queryWords.length === 0
-						? []
-						: items.filter((item) => {
-								const labelWords = normalizePaletteWords(item.label);
-								return queryWords.every((word) => labelWords.includes(word));
-							});
-				if (matches.length === 1 && matches[0]) {
-					options.onInsert(matches[0].value, { source: "agent" });
-					return true;
-				}
-				if (matches.length > 1) {
-					throw new Error(
-						`"${kindOrLabel}" matches ${matches.length} node kinds: ${matches.map((m) => `${m.label} (${m.value})`).join(", ")}.`,
-					);
-				}
 				throw new Error(
-					`No node kind "${kindOrLabel}". Available kinds: ${items.map((m) => `${m.label} (${m.value})`).join(", ")}.`,
+					`No node kind "${kind}". Available kinds: ${items.map((m) => `${m.label} (${m.value})`).join(", ")}.`,
 				);
 			},
 		};
