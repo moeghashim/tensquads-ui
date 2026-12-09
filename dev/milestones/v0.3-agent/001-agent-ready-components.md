@@ -7,6 +7,8 @@ priority: high
 files: ["packages/ui/src/react/**", "packages/ui/src/openui/**", "e2e/**", "llms.txt", "README.md", ".agents/skills/tensquads-ui/SKILL.md"]
 ---
 
+> Superseded (PLAN.md D61, 2026-12-09): this task was never built. It moved to `dev/milestones/v0.15-agent-followable/` as task 012, updated to the current rules. Do not build it from this file.
+
 ## Acceptance criteria
 
 ### Money and deletes need a person
