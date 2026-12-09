@@ -58,14 +58,18 @@ ${badge(state) ? `<g class="sm-badge">${badge(state)}</g>` : ""}
 </svg>`;
 }
 
+/**
+ * @deprecated Use `<Squadmate animated />` with `@tensquads/ui/styles.css` instead (PLAN.md D56).
+ */
 export const SQUADMATE_CSS = `<style>
 .sm-blink{transform-box:fill-box;transform-origin:center;animation:sm-blink 4.8s infinite}
 @keyframes sm-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){.sm-blink{animation:none}}
 </style>`;
 
-// Motion hooks in the markup. Each class group turns around its joint with transform-origin 0 0.
-// sm-raised marks a raised left arm (Petra, Machu): swing it only a little, or it crosses the face.
+/**
+ * @deprecated SVG part motion hooks are no longer used by `<Squadmate />`, which now renders v2 portraits with whole-portrait motion (PLAN.md D56).
+ */
 export const SQUADMATE_PARTS = [
 	{ name: "sm-all", joint: "the floor under the mascot" },
 	{ name: "sm-torso", joint: "above the boots" },
@@ -78,6 +82,9 @@ export const SQUADMATE_PARTS = [
 	{ name: "sm-badge", joint: "none (use transform-box: fill-box)" },
 ] as const;
 
+/**
+ * @deprecated Render `<Squadmate />` for the v2 portraits instead of raw SVG markup (PLAN.md D56).
+ */
 export function squadmateMarkup(imageId: string, state: string, size: number): string {
 	const mate = BY_ID.get(imageId);
 	if (mate == null) throw new UnknownSquadmateError(imageId);

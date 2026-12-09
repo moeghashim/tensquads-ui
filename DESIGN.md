@@ -439,7 +439,7 @@ Squadmates are the drawn agents. Petra (`petra`) is the lead. Each squad role ha
 | Agent detail header, before the title | 48 px (measured) | [AgentDetail.dc.html](/design/screens/AgentDetail.dc.html) |
 | Large showcase (foundations pages) | 64 px (default) and larger | `Squadmate.md` |
 
-Below 64 px the drawing crops to the head. At 64 px and above it shows the whole squadmate (`Squadmate.md`).
+Below 64 px the portrait shows the bust crop inside a round `--ts-surface-secondary` tile. At 64 px and above it shows the whole mascot as a cut-out with no tile (`PLAN.md` D56, `Squadmate.md`). State badges sit on the portrait at every size.
 
 ### States
 
@@ -460,14 +460,15 @@ A squadmate shows its agent loop state. Use the state that matches the agent. La
 
 The accessible name is the character name and the state, for example `Petra, Planning` and `بترا، تخطيط`. Pass `locale` so the name is right.
 
-### Motion (D33)
+### Motion (D33, D56)
 
 - Motion is off by default. Set `animated` to turn it on.
+- Whole-portrait motion moves the portrait per state (bob, sway, lean, droop, hop) and animates the state badge. Part motion and blinks are retired (D56).
 - **One performer at a time.** In a list, animate only the active or focused squadmate. All others stay still.
 - Energy follows the state. Calm states loop over 3–7 s. Busy states loop every 0.5–1.6 s. Only Escalated is loud. Done plays once on entry.
-- At 24 px and below, only the face and the badge move.
-- Under `prefers-reduced-motion`, nothing moves; the drawing and badge still show the state.
-- The approved comp `apps/preview/.impeccable/mocks/mascot-motion/` is the spec. Live: [/foundations/mascots/motion](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion).
+- At 24 px and below, only the badge moves; the portrait stays still.
+- Under `prefers-reduced-motion` or `[data-ts-motion-reduced]`, nothing moves; the portrait and badge still show the state.
+- The approved comp `apps/preview/.impeccable/mocks/portrait-avatars/` is the spec (`PLAN.md` D56). Live: [/foundations/mascots/motion](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion).
 
 ---
 
