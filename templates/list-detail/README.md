@@ -1,36 +1,67 @@
 # List and detail
 
-Filter an orders table and show the selected order. At 1024 px and above, the detail stays beside the list. At smaller widths, selecting an order opens a bottom sheet.
+Filter an orders table and show the selected order beside the list on desktop or in a bottom sheet on phones.
 
-Follows the [list and detail layout](../../DESIGN.md#43-detail) and the [approved Orders comp](../../apps/preview/.impeccable/mocks/list-detail/list-detail.mjs).
+## What it shows
 
-## Install and style
+An operational orders workspace wrapped in `AppShell` with search, a status `Menu`, a `DateRangePicker`, a paginated keyboard-selectable `DataTable` (six orders per page) and a sticky detail panel (desktop) or bottom-sheet `Dialog` (phone) with customer, payment, squadmate and refund controls. Follows the [list and detail layout](../../DESIGN.md#43-detail).
 
-```sh
-npm install github:moeghashim/tensquads-ui#<commit-sha>
-```
+## Files
 
-Copy [ListDetail.tsx](./ListDetail.tsx), [list-detail.css](./list-detail.css) and the [AppShell template](../app-shell/README.md). Keep the two template folders beside each other. Import both template styles after the library styles.
+- `ListDetail.tsx` — Renders `ListDetail`, `Order`, `ListDetailProps`, sample orders and filter/pagination logic; client file.
+- `list-detail.css` — Split master-detail grid, `12rem` search input, detail summary rows and mobile bottom-sheet styles; stylesheet, not a client file.
 
-Follow the [consumer stylesheet setup](../../README.md#styles-locale-and-theme), then add the template styles:
+## Copy it
+
+Copy `templates/list-detail/` and its sibling folder `templates/app-shell/` into your app, keeping both folders beside each other. `ListDetail` renders `AppShell` internally; do not wrap it in another shell. Import both stylesheets after the library styles following the [consumer stylesheet setup](../../README.md#styles-locale-and-theme):
 
 ```css
 @import "../app-shell/app-shell.css";
 @import "./list-detail.css";
 ```
 
-Set `lang` and `dir` on `<html>`. For Arabic, pass `locale="ar"` and set `lang="ar" dir="rtl"`. Dates, order numbers and SAR amounts use Arabic-Indic digits. Set `data-theme="light"` or `data-theme="dark"` to choose a theme.
+## Data
 
-## Use your order data
+Sample orders and localized strings live in `templates/list-detail/ListDetail.tsx`. Pass `ListDetailProps` to connect live orders:
 
-Pass `orders` newest first, with Gregorian ISO dates, prices in SAR and localized text. Pass the VAT amount from the order when available. The template otherwise calculates VAT at 15%. Set `links` to your app routes. The template includes AppShell; do not wrap it in another shell.
+- `locale`: `"en" | "ar"` (defaults to `"en"`).
+- `orders`: `readonly Order[]` in newest-first order with Gregorian ISO dates, SAR amounts and localized text (pass VAT when available; otherwise calculated at 15%).
+- `links`: `AppShellProps["links"]` for workspace navigation routes.
+- `defaultRange`: initial Gregorian date range or `null` for all dates (defaults to `2026-11-01` through `2026-11-26`).
+- `defaultSelectedId`: order ID on the first filtered page to open on desktop.
+- `onExport`, `onContact`, `onRefundRequest`: action callbacks; each button is disabled without its callback, and Refund also requires a paid order.
 
-Set `defaultRange` to the initial dates or `null` for all dates. If omitted, it filters to 1–26 November 2026. Set `defaultSelectedId` to an order on the first filtered page to show its detail on desktop. Replace the example date presets and payment copy with values for your page.
+Search matches customer name or order number. Archived orders start hidden. Changing a filter resets to page 1 and closes the detail panel; changing pages closes the detail panel; Clear filters resets search, status and dates while keeping archived orders hidden.
 
-Search matches the customer name or order number. Archived orders are hidden by default. Pages contain six orders. Changing a filter returns to the first page and closes the detail. Changing pages also closes the detail. Clear filters removes the search, status and date restrictions and keeps archived orders hidden.
+## Components used
 
-Bind `onExport` to export the filtered orders. Bind `onContact` to start a customer conversation and `onRefundRequest` to open your refund confirmation flow. The Refund button marks the amount and order number with `data-agent-confirm` so the agent bridge requires a person. The callback should request confirmation before moving money.
+- `Sidebar` (via `AppShell`) — workspace navigation frame.
+- `PageHeader` — Orders title, subtitle and CSV Export action.
+- `Card` — raised containers for the orders table and sticky detail summary.
+- `Input` — order number and customer search field.
+- `Menu`, `MenuRadioGroup` — status filter dropdown.
+- `DateRangePicker` — Gregorian date range filter with presets.
+- `DataTable` — keyboard-selectable orders table.
+- `Dialog` — bottom-sheet order detail drawer below `1024px`.
+- `Button` — pagination, Export, Contact customer and agent-confirmed Refund actions.
+- `Squadmate` — assigned squadmate handling the selected order.
+- `EmptyState` — one-click Clear filters state when no orders match.
 
-Each action is disabled without its callback. Refund also requires a paid order. In the preview, Export downloads a CSV. Refund and Contact customer show sample-data alerts.
+## Layout
 
-Press Enter or Space on a row to select it. While the desktop detail is open, Up and Down move between rows and update it. Escape closes the detail and returns focus to the selected row.
+- Desktop (`>= 1024px`): two-column grid (`minmax(0, 1fr) clamp(16rem, calc(50% - 8rem), 23rem)`) keeping the orders table and sticky detail panel side by side.
+- Tablet and phone (`< 1024px`): single-column table (`minmax(0, 1fr)`); selecting a row opens a bottom-sheet `Dialog`. Below `47.5rem` (`760px`), the `12rem` search field expands to `100%` width.
+
+## Motion and reduced motion
+
+The status `Menu`, `DateRangePicker` popup and mobile bottom-sheet `Dialog` enter and exit with `--ts-duration-enter` (240 ms). Buttons use `--ts-duration-press` (100 ms). Under `prefers-reduced-motion: reduce`, popups and the bottom sheet cross-fade without translation.
+
+## Right to left
+
+Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. The split columns, pagination chevrons, date picker, and `Intl`-formatted dates, order numbers and SAR amounts (Arabic-Indic digits) mirror automatically.
+
+## Accessibility
+
+- The orders table, search input, status menu, date picker and detail panel each have localized accessible names.
+- The Refund button sets `data-agent-confirm` with the SAR amount and order number so agent bridges require human confirmation before moving money (PLAN.md D31).
+- Keyboard: press Enter or Space on a row to select it; while the desktop detail is open, ArrowUp and ArrowDown move between rows and update the detail; Escape closes the detail panel or bottom sheet and returns focus to the selected row.

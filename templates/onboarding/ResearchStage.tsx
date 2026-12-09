@@ -1,3 +1,4 @@
+import { Icon } from "@tensquads/ui/icons";
 import {
 	Badge,
 	Button,
@@ -30,7 +31,6 @@ import {
 	type PathDataset,
 	type PriceFilter,
 } from "./data/onboarding-data.js";
-import { OnboardingIcon } from "./onboarding-icons.js";
 import {
 	filterCompetitors,
 	formatOnboardingDecimal,
@@ -267,7 +267,7 @@ export function ResearchStage({
 								return (
 									<div key={step.id} className="ob-feed-row" data-step-status={status}>
 										<span className={`ob-feed-status ob-feed-status--${status}`}>
-											<OnboardingIcon name={iconName} size={12} />
+											<Icon name={iconName} size={14} />
 										</span>
 										<div className="ob-feed-body">
 											<div className="ob-feed-text">{localized.text}</div>
@@ -640,7 +640,7 @@ export function ResearchStage({
 								<Badge tone="info">{localized.badge}</Badge>
 								{applied ? (
 									<Badge tone="success">
-										<OnboardingIcon name="check" size={12} />
+										<Icon name="check" size={14} />
 										{copy.usedLabel}
 									</Badge>
 								) : null}
@@ -655,7 +655,7 @@ export function ResearchStage({
 									aria-pressed={applied}
 									onClick={() => onToggleGap(gap.id)}
 								>
-									{applied ? <OnboardingIcon name="check" size={13} /> : null}
+									{applied ? <Icon name="check" size={14} /> : null}
 									{applied ? copy.usedLabel : copy.useThis}
 								</Button>
 							</div>

@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+import { parseTemplateCodeFiles } from "../apps/preview/src/template-readme";
 import { filterRoutes, isRoutePrefixSelected, isRouteSelected } from "./helpers/e2e-filters";
 import { expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
 
@@ -242,8 +243,12 @@ for (const [name, file, english] of templates) {
 		await expect(page.frameLocator(".stage-frame").getByRole("heading", { name: english, level: 1 })).toBeVisible();
 		await expect(page.getByRole("link", { name: /GitHub/ }).first()).toHaveAttribute(
 			"href",
-			`https://github.com/moeghashim/tensquads-ui/blob/main/templates/${name}/${file}`,
+			`https://github.com/moeghashim/tensquads-ui/tree/main/templates/${name}`,
 		);
+		const readme = await readFile(new URL(`../templates/${name}/README.md`, import.meta.url), "utf8");
+		const expectedCodeFiles = parseTemplateCodeFiles(readme);
+		await stage.getByRole("radio", { name: "Code", exact: true }).click();
+		await expect(page.locator(".stage-box .code-file")).toHaveText(expectedCodeFiles);
 	});
 
 	test(`${name} copies both source files and has a Markdown twin`, async ({ page, context, request }) => {
@@ -272,6 +277,29 @@ for (const [name, file, english] of templates) {
 			"href",
 			`/templates/${name}.md`,
 		);
+
+		const htmlHeadings = await page.locator("main h1, main h2, main h3").evaluateAll((nodes) =>
+			nodes.map((node) => ({
+				level: Number(node.tagName.slice(1)),
+				text: (node.textContent ?? "").trim(),
+			})),
+		);
+		const twinHeadings: Array<{ level: number; text: string }> = [];
+		let inFence = false;
+		for (const line of markdown.split(/\r?\n/)) {
+			if (/^```/.test(line.trim())) {
+				inFence = !inFence;
+				continue;
+			}
+			if (inFence) continue;
+			const match = /^(#{1,6})\s+(.+)$/.exec(line.trim());
+			if (match?.[1] && match[2]) {
+				twinHeadings.push({ level: match[1].length, text: match[2].trim() });
+			}
+		}
+		for (const heading of htmlHeadings) {
+			expect(twinHeadings, `${name}.md missing heading h${heading.level} "${heading.text}"`).toContainEqual(heading);
+		}
 	});
 }
 

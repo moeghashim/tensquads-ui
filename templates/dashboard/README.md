@@ -2,26 +2,61 @@
 
 Show store metrics, a revenue trend, work by squad and recent activity.
 
-Follows [Overview](../../design/screens/Main.dc.html) and the [dashboard layout](../../DESIGN.md#41-dashboard).
+## What it shows
 
-## Install and style
+An overview dashboard with six headline `StatTile` metrics, a 14-day `BarChart` revenue trend, a ranked `Bars` breakdown of tasks completed by squad and a recent-activity `DataTable` with an `EmptyState` fallback. Follows [Overview](../../design/screens/Main.dc.html) and the [dashboard layout](../../DESIGN.md#41-dashboard).
 
-```sh
-npm install github:moeghashim/tensquads-ui#<commit-sha>
-```
+## Files
 
-Copy [Dashboard.tsx](./Dashboard.tsx) and [dashboard.css](./dashboard.css). Import the CSS after the library styles in your global stylesheet.
+- `Dashboard.tsx` — Renders `Dashboard`, sample metrics and `DashboardProps`; client file.
+- `dashboard.css` — 3:2 chart and breakdown grid and responsive stacking; stylesheet, not a client file.
 
-Follow the [consumer stylesheet setup](../../README.md#styles-locale-and-theme), then add the template styles:
+## Copy it
+
+Copy `templates/dashboard/` into your app. For a complete workspace page inside `AppShell`, also copy `templates/app-shell/` as a sibling folder. Import the CSS files after the library styles following the [consumer stylesheet setup](../../README.md#styles-locale-and-theme):
 
 ```css
+@import "../app-shell/app-shell.css";
 @import "./dashboard.css";
 ```
 
-Place the component inside [AppShell](../app-shell/README.md) and import its `app-shell.css` for a complete workspace page.
+Omit `../app-shell/app-shell.css` if you mount `Dashboard` inside your own shell.
 
-Set `lang` and `dir` on `<html>`. For Arabic, pass `locale="ar"` and set `lang="ar" dir="rtl"`. Set `data-theme="light"` or `data-theme="dark"` to choose a theme. Pass `copy` to override the localized defaults.
+## Data
 
-## Replace the sample content
+Sample KPI metrics, 14-day revenue points, squad breakdown values and recent task records live in `templates/dashboard/Dashboard.tsx` (`defaults`). Pass `DashboardProps` to supply live data:
 
-Replace the sample metrics, chart points and breakdown values with your data. Pass recent records as `tasks` in newest-first order. Pass an empty array to show the empty state.
+- `locale`: `"en" | "ar"` (defaults to `"en"`).
+- `copy`: localized heading, subtitle, badge, stat tiles, chart points and breakdown items.
+- `tasks`: `Task[]` in newest-first order (`{ id, title, squad, status, updated }`). Pass an empty array `[]` to display the `EmptyState`.
+
+## Components used
+
+- `PageHeader` — overview title, subtitle and sample-data badge.
+- `Badge` — marks sample figures in the header.
+- `StatTile` — six headline metrics with comparison deltas and trend sparklines.
+- `Card` — raised containers for the revenue chart, squad breakdown and recent activity table.
+- `BarChart` — 14-day daily revenue trend.
+- `Bars` — ranked horizontal bars of tasks completed by squad.
+- `DataTable` — recent squad activity with status cells.
+- `EmptyState` — quiet placeholder when `tasks` is empty.
+
+## Layout
+
+- Desktop (`> 60rem` / `960px`): three-column `StatTile` grid above a `minmax(0, 3fr) minmax(0, 2fr)` chart and breakdown row, followed by a full-width recent activity card.
+- Mobile (`<= 60rem` / `960px`): stat tiles and chart cards stack into a single column (`minmax(0, 1fr)`) with zero horizontal page overflow.
+
+## Motion and reduced motion
+
+`BarChart` and `Bars` use the reveal-once recipe (`--ts-duration-enter`, 240 ms) when entering view. Under `prefers-reduced-motion: reduce`, charts render at their final values immediately.
+
+## Right to left
+
+Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. Stat alignment, horizontal bars, table columns and Arabic-Indic numbers mirror automatically.
+
+## Accessibility
+
+- `PageHeader` renders the page `<h1>`; each `Card` provides a section heading.
+- `BarChart` and `Bars` expose readable accessible labels and values for screen readers.
+- `DataTable` renders semantic column headers (`<th scope="col">`) and status labels that never rely on colour alone.
+- Every interactive control is reachable with Tab and shows the 2 px `--ts-ring` focus indicator on `:focus-visible`.

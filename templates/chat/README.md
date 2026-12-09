@@ -2,26 +2,59 @@
 
 Show a conversation with Petra, an inline form action and squad hand-offs.
 
-Follows [Chat](../../design/screens/Chat.dc.html) and the [chat layout](../../DESIGN.md#45-chat).
+## What it shows
 
-## Install and style
+A one-on-one assistant workspace with Petra, a scrolling `Chat` log, mixed Markdown and inline OpenUI form replies rendered by `ChatReply` (PLAN.md D22, D23), a composer and a side panel of squad hand-offs and follow-up suggestions. Follows [Chat](../../design/screens/Chat.dc.html) and the [chat layout](../../DESIGN.md#45-chat).
 
-```sh
-npm install github:moeghashim/tensquads-ui#<commit-sha>
-```
+## Files
 
-Copy [ChatPage.tsx](./ChatPage.tsx) and [chat.css](./chat.css). Import the CSS after the library styles in your global stylesheet.
+- `ChatPage.tsx` — Renders `ChatPage`, the scripted demo transport and `ChatPageProps`; client file.
+- `chat.css` — Two-column chat and hand-offs grid, message column widths and responsive stacking; stylesheet, not a client file.
 
-Follow the [consumer stylesheet setup](../../README.md#styles-locale-and-theme), then add the template styles:
+## Copy it
+
+Copy `templates/chat/` into your app. For a complete workspace page inside `AppShell`, also copy `templates/app-shell/` as a sibling folder. Import the CSS files after the library styles following the [consumer stylesheet setup](../../README.md#styles-locale-and-theme):
 
 ```css
+@import "../app-shell/app-shell.css";
 @import "./chat.css";
 ```
 
-Place the component inside [AppShell](../app-shell/README.md) and import its `app-shell.css` for a complete workspace page.
+Omit `../app-shell/app-shell.css` if you mount `ChatPage` inside your own shell.
 
-Set `lang` and `dir` on `<html>`. For Arabic, pass `locale="ar"` and set `lang="ar" dir="rtl"`. Set `data-theme="light"` or `data-theme="dark"` to choose a theme. Pass `copy` to override the localized defaults.
+## Data
 
-## Replace the sample content
+Sample conversation turns, inline OpenUI form markup, suggestions and squad hand-offs live in `templates/chat/ChatPage.tsx` (`defaults`). Pass `ChatPageProps` to customize:
 
-Replace the sample conversation and hand-offs. The sample transport returns scripted text. Replace the scripted transport in `useChat` to connect your agent, and replace the sample reply and its action with your agent's messages. Pass `onReplay` to reset the conversation in place by remounting the component with a new key.
+- `locale`: `"en" | "ar"` (defaults to `"en"`).
+- `copy`: localized title, subtitle, sample turns, suggestions and hand-off labels.
+- `onReplay`: callback to reset the conversation in place by remounting the component with a new key.
+
+Replace the scripted transport in `useChat` inside `ChatPage.tsx` with your live chat endpoint to stream real replies and handle submitted action turns.
+
+## Components used
+
+- `Chat`, `ChatHeader`, `ChatLog`, `ChatMessage`, `ChatReply`, `ChatComposer` — conversation surface, inline OpenUI forms and message input.
+- `Squadmate` — Petra in the chat header and assigned squadmates in the hand-offs card.
+- `Card` — side panel listing squad hand-offs and follow-up suggestions.
+- `Button` — replay control, suggestion pills and inline form submission.
+
+## Layout
+
+- Desktop (`> 56.25rem` / `900px`): two-column grid (`minmax(0, 8fr) minmax(0, 4fr)`) placing the chat surface beside the squad hand-offs card. Message prose caps at `48rem` (`768px`).
+- Mobile (`<= 56.25rem` / `900px`): stacks into a single column (`minmax(0, 1fr)`) with the chat surface first and hand-offs below.
+
+## Motion and reduced motion
+
+Replay, suggestion and send buttons use the press recipe (`--ts-duration-press`, 100 ms). New action turns and replies enter smoothly (`--ts-duration-enter`, 240 ms). Under `prefers-reduced-motion: reduce`, press scaling is disabled and new turns fade in without vertical shift.
+
+## Right to left
+
+Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. Message alignment, composer controls, send arrow and the side panel mirror automatically through logical CSS properties.
+
+## Accessibility
+
+- `ChatLog` is keyboard-scrollable (`tabIndex={0}`) and announces new assistant messages in a polite live region.
+- The composer input and send button have localized accessible names.
+- Inline OpenUI form controls lock after submission so duplicate turns cannot be sent.
+- Suggestion buttons fill and focus the composer for immediate keyboard editing or submission.

@@ -2,39 +2,61 @@
 
 Edit a product catalog in one grid with typed columns, inline editing, filters, selection actions and a squadmate-driven description column.
 
-Follows [RecordTable](../../packages/ui/src/react/RecordTable/RecordTable.md) and the [list layout](../../DESIGN.md#42-list-and-table).
+## What it shows
 
-## Install and style
+A Calm-styled editable product catalog wrapped in `AppShell` using `RecordTable`, with an All/Live/Draft/Out of stock view picker, search, Filter and Columns controls in one rounded bar, inline cell editing, bulk selection actions and an Alexandria agent column for filling Arabic descriptions. Follows [RecordTable](../../packages/ui/src/react/RecordTable/RecordTable.md) and the [list layout](../../DESIGN.md#42-list-and-table).
 
-```sh
-npm install github:moeghashim/tensquads-ui#<commit-sha>
-```
+## Files
 
-Copy [Products.tsx](./Products.tsx) and [products.css](./products.css), along with [AppShell](../app-shell/README.md). Import the CSS after the library styles in your global stylesheet.
+- `Products.tsx` — Renders `Products`, `Product`, `ProductsProps`, `createInitialProducts` (40 sample products) and scripted agent-column handlers; client file.
+- `products.css` — Catalog card header, view picker count alignment and responsive bar spacing; stylesheet, not a client file.
 
-Follow the [consumer stylesheet setup](../../README.md#styles-locale-and-theme), then add the template styles:
+## Copy it
+
+Copy `templates/products/` and its sibling folder `templates/app-shell/` into your app, keeping both folders beside each other. `Products` renders `AppShell` internally; do not wrap it in another shell. Import both stylesheets after the library styles following the [consumer stylesheet setup](../../README.md#styles-locale-and-theme):
 
 ```css
 @import "../app-shell/app-shell.css";
 @import "./products.css";
 ```
 
-Set `lang` and `dir` on `<html>`. For Arabic, pass `locale="ar"` and set `lang="ar" dir="rtl"`. Set `data-theme="light"` or `data-theme="dark"` to choose a theme.
+## Data
 
-## Catalog controls
+Sample catalog records (40 products) live in `templates/products/Products.tsx` (`createInitialProducts`). Pass `ProductsProps` to wire live data:
 
-The template starts in the All view with comfortable density. Product cells show one-letter thumbnail fallbacks. SKU is a separate column, hidden by default, but search still matches it. Price shows the currency in its header. Only Status uses badges in the grid; Category is plain text. Totals start off. Use Columns to show SKU or change density, and a column header's Totals submenu to enable a calculation.
+- `locale`: `"en" | "ar"` (defaults to `"en"`).
+- `links`: `AppShellProps["links"]` for workspace navigation routes.
+- `initialProducts`: `readonly Product[]` with `id`, `name`, `sku`, `category`, `price`, `stock`, `status`, `featured`, `updatedAt` and `arabicDescription`.
 
-The Card head holds one search-and-filter bar with the All, Live, Draft and Out of stock view picker, search, Filter and Columns. Views match product status. Their counts cover the whole catalog, before search and column filters. Search and column filters further narrow the selected view.
+Replace local state mutations in `handleCellCommit` (`onCellCommit`) with server mutations, and replace `startAgentRun`, `pauseAgentRun` and `handleCellRetry` with your catalog agent API following the [agent column contract](../../packages/ui/src/react/RecordTable/RecordTable.md#agent-column). Add product and Duplicate allocate `p-<number>` IDs above the highest initial ID; use backend IDs when persisting.
 
-Add product sits in the PageHeader. It creates a draft and switches to All while keeping search and column filters. The empty state's Clear filters action resets the view to All and clears both search and column filters.
+## Components used
 
-## Replace the sample content
+- `Sidebar` (via `AppShell`) — workspace navigation and squad list.
+- `PageHeader` — Products heading, subtitle, Demo data badge and Add product primary action.
+- `Card` — raised catalog card holding the search-and-filter bar and `RecordTable`.
+- `Input` — search box matching product name, SKU (even when hidden) or description.
+- `Menu`, `MenuRadioGroup` — All, Live, Draft and Out of stock view picker.
+- `RecordTable` — Calm editable grid with comfortable/compact density, thumbnails, hidden SKU column, currency in header, status badges, opt-in totals and an agent column.
+- `Squadmate` — Alexandria portrait in the agent column header and selection bar.
+- `Icon` (`@tensquads/ui/icons`) — `plus`, `updown` and `search` glyphs.
+- `Button`, `Badge`, `EmptyState` — Add product, selection bar actions, Demo data and status tags, and Clear filters recovery.
 
-The sample starts with 40 products and keeps edits in local state. Run fills unfinished Arabic descriptions; the selection action fills the selected rows. The fill is scripted, uses no model or API key, and starts only after a user action. Pause returns running cells to queued, and Retry completes a failed cell. With reduced motion, fills complete immediately.
+## Layout
 
-Starting a new fill replaces pending agent work and returns canceled running cells to queued. Duplicating a running product also queues its description. Agent controls leave pending cell saves intact.
+- Desktop (`>= 960px`): `AppShell` sidebar (`248px`) beside the catalog card; Add product sits in `PageHeader`, and the `Card` head holds one single-row search-and-filter bar above the pinned grid.
+- Tablet and phone (`< 960px`): `AppShell` collapses to a `56px` top bar. The search-and-filter bar stays on one row from `640px` to `960px`; below `640px`, search takes its own row above the view picker, Filter and Columns. The grid scrolls horizontally inside the card with zero page overflow.
 
-Add product and Duplicate allocate `p-<number>` IDs above the highest matching initial ID. The counter lasts for the mounted template and never reuses deleted IDs. Use your backend's ID allocation when persisting new products.
+## Motion and reduced motion
 
-Pass `initialProducts` from your backend or replace the local state with server mutations in `handleCellCommit` (passed to `onCellCommit`). Replace the scripted `startAgentRun`, `pauseAgentRun`, and `handleCellRetry` handlers with your catalog agent job API, following the [agent column contract](../../packages/ui/src/react/RecordTable/RecordTable.md#agent-column).
+Saved cell marks draw in (`--ts-duration-enter`, 240 ms); selection bar and popovers enter and exit smoothly; reordered columns glide along the inline axis. Under `prefers-reduced-motion: reduce`, the scripted agent run resolves directly to its end states without skeleton shimmer and transitions fade.
+
+## Right to left
+
+Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. The pinned first column, arrow-key navigation, column reordering, SAR formatting (Arabic-Indic digits) and agent states mirror automatically.
+
+## Accessibility
+
+- The grid, search field, view picker, filter controls, row menu and selection bar each have localized accessible names.
+- Delete actions in the row menu and selection bar carry `data-agent-confirm` with the row count so agent bridges require human confirmation (PLAN.md D31).
+- Keyboard: arrow keys move between cells; Enter, F2 or typing edits inline; Enter commits and moves down; Tab commits and moves inline-end; Escape cancels; Shift+F10 opens the row menu.

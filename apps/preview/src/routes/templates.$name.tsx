@@ -13,7 +13,7 @@ import {
 	SegmentedControlIndicator,
 	SegmentedControlItem,
 } from "@tensquads/ui/react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppShell } from "../../../../templates/app-shell/AppShell";
 import { ChatPage } from "../../../../templates/chat/ChatPage";
 import { Dashboard } from "../../../../templates/dashboard/Dashboard";
@@ -43,6 +43,7 @@ import {
 	templates,
 	templatesByGroup,
 } from "../template-catalog";
+import { parseTemplateCodeFiles, parseTemplateCopyIt } from "../template-readme";
 import "../../../../templates/app-shell/app-shell.css";
 import "../../../../templates/chat/chat.css";
 import "../../../../templates/dashboard/dashboard.css";
@@ -56,7 +57,13 @@ import "../../../../templates/team-board/team-board.css";
 import "../styles/components-index.css";
 import "../styles/templates.css";
 
-const sources = import.meta.glob<string>("../../../../templates/*/*.{tsx,css}", {
+const sources = import.meta.glob<string>("../../../../templates/**/*.{ts,tsx,css}", {
+	query: "?raw",
+	import: "default",
+	eager: true,
+});
+
+const readmes = import.meta.glob<string>("../../../../templates/*/README.md", {
 	query: "?raw",
 	import: "default",
 	eager: true,
@@ -283,48 +290,108 @@ function ScaledStageFrame({ src, title, mode }: { src: string; title: string; mo
 	);
 }
 
+function renderInlineCopyIt(text: string, templateDir: string) {
+	const parts: ReactNode[] = [];
+	const tokenPattern = /\[([^\]]+)\]\(([^)]+)\)|`([^`]+)`/g;
+	let lastIndex = 0;
+	for (const match of text.matchAll(tokenPattern)) {
+		const index = match.index ?? 0;
+		if (index > lastIndex) parts.push(text.slice(lastIndex, index));
+		if (match[1] && match[2]) {
+			const href = match[2].startsWith("http")
+				? match[2]
+				: new URL(match[2], `https://github.com/moeghashim/tensquads-ui/blob/main/${templateDir}/`).href;
+			parts.push(
+				<a key={`link-${index}`} href={href}>
+					{match[1]}
+				</a>,
+			);
+		} else if (match[3]) {
+			parts.push(<code key={`code-${index}`}>{match[3]}</code>);
+		}
+		lastIndex = index + match[0].length;
+	}
+	if (lastIndex < text.length) parts.push(text.slice(lastIndex));
+	return parts;
+}
+
+function TemplateCopyIt({ markdown, templateDir }: { markdown: string; templateDir: string }) {
+	const blocks: Array<{ type: "paragraph"; text: string } | { type: "code"; text: string }> = [];
+	const lines = markdown.split(/\r?\n/);
+	let index = 0;
+	while (index < lines.length) {
+		const line = lines[index] ?? "";
+		if (!line.trim()) {
+			index += 1;
+			continue;
+		}
+		if (line.trim().startsWith("```")) {
+			const codeLines: string[] = [];
+			index += 1;
+			while (index < lines.length && !(lines[index] ?? "").trim().startsWith("```")) {
+				codeLines.push(lines[index] ?? "");
+				index += 1;
+			}
+			index += 1;
+			blocks.push({ type: "code", text: codeLines.join("\n").trimEnd() });
+			continue;
+		}
+		const paragraphLines: string[] = [];
+		while (index < lines.length && (lines[index] ?? "").trim() && !(lines[index] ?? "").trim().startsWith("```")) {
+			paragraphLines.push((lines[index] ?? "").trim());
+			index += 1;
+		}
+		blocks.push({ type: "paragraph", text: paragraphLines.join(" ") });
+	}
+
+	return (
+		<div className="doc-sec__lead" lang="en" dir="ltr">
+			{blocks.map((block) =>
+				block.type === "code" ? (
+					<pre key={`code:${block.text}`} className="doc-copy-it__code">
+						<code>{block.text}</code>
+					</pre>
+				) : (
+					<p key={`p:${block.text}`}>{renderInlineCopyIt(block.text, templateDir)}</p>
+				),
+			)}
+		</div>
+	);
+}
+
 function TemplateCodeCard({
-	tsxFile,
-	cssFile,
-	source,
-	styles,
+	files,
 	activeFile,
 	onFileChange,
 	copyLabel,
 	copiedLabel,
 	failedLabel,
 }: {
-	tsxFile: string;
-	cssFile: string;
-	source: string;
-	styles: string;
-	activeFile: "tsx" | "css";
-	onFileChange: (file: "tsx" | "css") => void;
+	files: readonly { path: string; code: string }[];
+	activeFile: string;
+	onFileChange: (file: string) => void;
 	copyLabel: string;
 	copiedLabel: string;
 	failedLabel: string;
 }) {
-	const activeCode = activeFile === "tsx" ? source : styles;
+	const current = files.find((item) => item.path === activeFile) ?? files[0];
+	const activeCode = current?.code ?? "";
+	const activePath = current?.path ?? "";
 	return (
 		<div className="code-card">
 			<div className="code-card__bar">
 				<div className="code-card__files" dir="ltr">
-					<button
-						type="button"
-						className={activeFile === "tsx" ? "code-file is-active" : "code-file"}
-						aria-pressed={activeFile === "tsx"}
-						onClick={() => onFileChange("tsx")}
-					>
-						{tsxFile}
-					</button>
-					<button
-						type="button"
-						className={activeFile === "css" ? "code-file is-active" : "code-file"}
-						aria-pressed={activeFile === "css"}
-						onClick={() => onFileChange("css")}
-					>
-						{cssFile}
-					</button>
+					{files.map((item) => (
+						<button
+							key={item.path}
+							type="button"
+							className={activePath === item.path ? "code-file is-active" : "code-file"}
+							aria-pressed={activePath === item.path}
+							onClick={() => onFileChange(item.path)}
+						>
+							{item.path}
+						</button>
+					))}
 				</div>
 				<CopyButton
 					value={activeCode}
@@ -358,7 +425,16 @@ function TemplatePage() {
 	const styleFile = `${path}/${cssFilename}`;
 	const source = sources[`../../../../${file}`];
 	const styles = sources[`../../../../${styleFile}`];
-	if (source === undefined || styles === undefined) throw new Error(`Missing source for template ${name}`);
+	const readme = readmes[`../../../../${path}/README.md`];
+	if (source === undefined || styles === undefined || readme === undefined) {
+		throw new Error(`Missing source for template ${name}`);
+	}
+	const copyIt = parseTemplateCopyIt(readme);
+	const codeFiles = parseTemplateCodeFiles(readme).map((relPath) => {
+		const code = sources[`../../../../${path}/${relPath}`];
+		if (code === undefined) throw new Error(`Missing source file ${path}/${relPath} listed in README.md`);
+		return { path: relPath, code };
+	});
 
 	const [stageTab, setStageTab] = useState<"preview" | "code" | "components">("preview");
 	const [stageLocale, setStageLocale] = useState<Locale | null>(null);
@@ -366,7 +442,7 @@ function TemplatePage() {
 	const [stageWidthChoice, setStageWidthChoice] = useState<"fit" | "phone" | null>(null);
 	const [compactViewport, setCompactViewport] = useState(false);
 	const [expanded, setExpanded] = useState(false);
-	const [codeFile, setCodeFile] = useState<"tsx" | "css">("tsx");
+	const [codeFile, setCodeFile] = useState<string>(codeFiles[0]?.path ?? entry.file);
 	const prevNameRef = useRef(name);
 
 	useIsomorphicLayoutEffect(() => {
@@ -383,9 +459,9 @@ function TemplatePage() {
 		if (prevNameRef.current === name) return;
 		prevNameRef.current = name;
 		setStageTab("preview");
-		setCodeFile("tsx");
+		setCodeFile(codeFiles[0]?.path ?? entry.file);
 		setExpanded(false);
-	}, [name]);
+	}, [name, codeFiles, entry.file]);
 
 	const previewLocale = stageLocale ?? locale;
 	const explicitDir = search.dir === "rtl" || search.dir === "ltr" ? search.dir : undefined;
@@ -560,7 +636,7 @@ function TemplatePage() {
 							variant="ghost"
 							size="sm"
 							pill
-							render={<a href={`https://github.com/moeghashim/tensquads-ui/blob/main/${file}`} />}
+							render={<a href={`https://github.com/moeghashim/tensquads-ui/tree/main/${path}`} />}
 						>
 							{copy.github}
 						</Button>
@@ -687,10 +763,7 @@ function TemplatePage() {
 				{stageTab === "code" && (
 					<div className="stage-panel--inset">
 						<TemplateCodeCard
-							tsxFile={entry.file}
-							cssFile={cssFilename}
-							source={source}
-							styles={styles}
+							files={codeFiles}
 							activeFile={codeFile}
 							onFileChange={setCodeFile}
 							copyLabel={copy.copyCode}
@@ -803,13 +876,10 @@ function TemplatePage() {
 			<section className="doc-sec" id="code" aria-labelledby="code-heading">
 				<div className="sl-prose">
 					<h2 id="code-heading">{copy.codeTitle}</h2>
-					<p className="doc-sec__lead">{copy.codeLead(entry.file, cssFilename)}</p>
+					<TemplateCopyIt markdown={copyIt} templateDir={path} />
 				</div>
 				<TemplateCodeCard
-					tsxFile={entry.file}
-					cssFile={cssFilename}
-					source={source}
-					styles={styles}
+					files={codeFiles}
 					activeFile={codeFile}
 					onFileChange={setCodeFile}
 					copyLabel={copy.copyCode}
