@@ -20,11 +20,12 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { ICON_PATHS } from "../../icons/icons.js";
 import { Checkbox, CheckboxIndicator } from "../Checkbox/Checkbox.js";
 import { animateLayoutChanges, measureLayout } from "../internal/motion/layout.js";
 import { Menu, MenuContent, MenuContextTrigger } from "../Menu/Menu.js";
 import { createPopoverController, Popover, PopoverContent } from "../Popover/Popover.js";
-import { agentStateLabel, DefaultCell, formatCellText, resolveAgentState } from "./cells.js";
+import { agentStateLabel, CellThumbnail, DefaultCell, formatCellText, resolveAgentState } from "./cells.js";
 import { RecordTableColumnsButton } from "./columns-panel.js";
 import { RecordTableContext, type RecordTableContextValue } from "./context.js";
 import { useDragSelect } from "./drag-select.js";
@@ -35,7 +36,7 @@ import { type HeaderAction, HeaderCell } from "./header.js";
 import { useControllableState } from "./hooks.js";
 import {
 	columnAlign,
-	initialsFor,
+	firstLetterFor,
 	isEmpty,
 	kindOf,
 	matchesFilter,
@@ -57,12 +58,13 @@ import type {
 	FilterOperator,
 	RecordColumn,
 	RecordTableColumnsButtonProps,
+	RecordTableDensity,
 	RecordTableFilterBarProps,
 	RecordTableProps,
 	RowMenuTarget,
 	SortState,
 } from "./types.js";
-import { ROW_HEIGHT, useRowVirtualizer, VirtualRows } from "./virtual.js";
+import { ROW_HEIGHT_COMFORTABLE, ROW_HEIGHT_COMPACT, useRowVirtualizer, VirtualRows } from "./virtual.js";
 
 export type * from "./types.js";
 
@@ -101,6 +103,9 @@ function RecordTableRoot<T>({
 	columns: allColumns,
 	"aria-label": ariaLabel,
 	locale = "en",
+	density: densityProp,
+	defaultDensity = "comfortable",
+	onDensityChange,
 	className,
 	children,
 	sort: sortProp,
@@ -136,6 +141,12 @@ function RecordTableRoot<T>({
 	maxHeight,
 	interactiveTotals = true,
 }: InternalRecordTableProps<T>): ReactElement {
+	const [density, setDensity] = useControllableState<RecordTableDensity>({
+		value: densityProp,
+		defaultValue: defaultDensity,
+		onChange: onDensityChange,
+	});
+	const [engaged, setEngaged] = useState(false);
 	const [sort, setSort] = useControllableState<SortState>({
 		value: sortProp,
 		defaultValue: defaultSort,
@@ -302,9 +313,16 @@ function RecordTableRoot<T>({
 	const activeRowIdx = active ? (rowIndexMap.get(active.rowId) ?? -1) : -1;
 	const activeColIdx = active ? columns.findIndex((c) => c.id === active.columnId) : -1;
 
+	const rowHeight = density === "compact" ? ROW_HEIGHT_COMPACT : ROW_HEIGHT_COMFORTABLE;
+	const headerHeight = density === "compact" ? 36 : 40;
+	const hasTotals =
+		rows.length > 0 && columns.some((col) => (aggregates[col.id] ?? col.aggregate ?? "none") !== "none");
+	const totalGridRows = rows.length ? rows.length + 1 + (hasTotals ? 1 : 0) : 1;
+
 	const { virtual, connect: connectVirtual } = useRowVirtualizer({
 		count: rows.length,
 		keepIndex: rows.length ? Math.max(0, activeRowIdx) : null,
+		rowHeight,
 	});
 
 	const [scrollEl, setScrollEl] = useState<HTMLDivElement | null>(null);
@@ -380,7 +398,8 @@ function RecordTableRoot<T>({
 
 	const handleGridMove = useCallback(
 		(cell: GridCell, details?: { from: GridCell | null; reason: GridFocusReason; shift: boolean }) => {
-			if (cell.row === 0 || cell.row === rows.length + 1) {
+			setEngaged(true);
+			if (cell.row === 0 || (hasTotals && cell.row === rows.length + 1)) {
 				setControlCell({ area: cell.row === 0 ? "header" : "footer", col: cell.col, active: activeProp });
 				return;
 			}
@@ -398,7 +417,7 @@ function RecordTableRoot<T>({
 				extendSelectionRange(fromIdx, toIdx);
 			}
 		},
-		[ids, columns, rows.length, selectable, activeProp, setActive, extendSelectionRange],
+		[ids, columns, rows.length, hasTotals, selectable, activeProp, setActive, extendSelectionRange],
 	);
 
 	const toggleRowSelection = useCallback(
@@ -437,6 +456,7 @@ function RecordTableRoot<T>({
 			const col = columns[cc];
 			if (!rowId || !col) return;
 			const nextActive = { rowId, columnId: col.id };
+			setEngaged(true);
 			setControlCell(selectionCell ? { area: "selection", col: 0, active: nextActive } : null);
 			setActive(nextActive);
 			handleGridReveal({ row: rr + 1, col: selectionCell ? 0 : cc + (selectable ? 1 : 0) });
@@ -685,13 +705,13 @@ function RecordTableRoot<T>({
 	const scrollStyle = {
 		...(maxHeight !== undefined ? { maxBlockSize: maxHeight } : undefined),
 		"--ts-rt-pinned-inline-start": `${pinnedInlineStart}px`,
-		"--ts-rt-sticky-block-start": `${ROW_HEIGHT}px`,
-		"--ts-rt-sticky-block-end": `${rows.length > 0 ? ROW_HEIGHT : 0}px`,
+		"--ts-rt-sticky-block-start": `${headerHeight}px`,
+		"--ts-rt-sticky-block-end": `${hasTotals ? headerHeight : 0}px`,
 	} as CSSProperties;
 	const pageSize = Math.max(
 		5,
-		scrollEl && scrollEl.clientHeight > ROW_HEIGHT * 2
-			? Math.floor((scrollEl.clientHeight - ROW_HEIGHT * 2) / ROW_HEIGHT)
+		scrollEl && scrollEl.clientHeight > headerHeight * 2
+			? Math.floor((scrollEl.clientHeight - headerHeight * 2) / rowHeight)
 			: 10,
 	);
 
@@ -708,7 +728,7 @@ function RecordTableRoot<T>({
 	const gridRow =
 		currentControlCell?.area === "header" || rows.length === 0
 			? 0
-			: currentControlCell?.area === "footer"
+			: currentControlCell?.area === "footer" && hasTotals
 				? rows.length + 1
 				: Math.max(0, activeRowIdx) + 1;
 	const gridCol = currentControlCell
@@ -719,6 +739,8 @@ function RecordTableRoot<T>({
 		() => ({
 			columns: allColumns as RecordColumn<unknown>[],
 			locale,
+			density,
+			setDensity,
 			filters,
 			setFilters,
 			columnOrder,
@@ -726,7 +748,18 @@ function RecordTableRoot<T>({
 			hiddenColumns,
 			setHiddenColumns,
 		}),
-		[allColumns, locale, filters, setFilters, columnOrder, setColumnOrder, hiddenColumns, setHiddenColumns],
+		[
+			allColumns,
+			locale,
+			density,
+			setDensity,
+			filters,
+			setFilters,
+			columnOrder,
+			setColumnOrder,
+			hiddenColumns,
+			setHiddenColumns,
+		],
 	);
 
 	const tableContent = (
@@ -735,10 +768,11 @@ function RecordTableRoot<T>({
 				// biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: Semantic table with interactive APG grid navigation.
 				role="grid"
 				aria-label={resolvedLabel}
-				aria-rowcount={rows.length ? rows.length + 2 : 1}
+				aria-rowcount={totalGridRows}
 				aria-colcount={colCount}
 				aria-multiselectable={selectable || undefined}
 				className="ts-rt-table"
+				data-density={density}
 				data-scrolled-inline={scrolledInline ? "" : undefined}
 				data-selectable={selectable ? "true" : "false"}
 				style={{ minInlineSize: totalWidth }}
@@ -784,7 +818,7 @@ function RecordTableRoot<T>({
 						)}
 						{columns.map((col, ci) => {
 							const isPinned = ci === 0;
-							const aggKind: Aggregate = aggregates[col.id] ?? col.aggregate ?? (isPinned ? "count" : "none");
+							const aggKind: Aggregate = aggregates[col.id] ?? col.aggregate ?? "none";
 							return (
 								<HeaderCell
 									key={col.id}
@@ -848,6 +882,7 @@ function RecordTableRoot<T>({
 							virtual={virtual}
 							count={rows.length}
 							span={colCount}
+							rowHeight={rowHeight}
 							getRowKey={(ri) => ids[ri] ?? String(ri)}
 							renderRow={(ri) => {
 								const row = rows[ri];
@@ -920,6 +955,8 @@ function RecordTableRoot<T>({
 											const align = columnAlign(col);
 											const isAgent = col.type === "agent";
 											const isEditable = Boolean(col.editable && !isAgent);
+											const isPicker =
+												isEditable && Boolean(col.options && (col.type === "tag" || col.type === "person"));
 											const agentState = isAgent ? resolveAgentState(row, col) : null;
 											const handleRetry = isAgent
 												? () => {
@@ -959,11 +996,13 @@ function RecordTableRoot<T>({
 													data-col={col.id}
 													data-cell={`${ri}:${ci}`}
 													data-editable={isEditable ? "" : undefined}
+													data-picker={isPicker ? "" : undefined}
 													data-editing={isEditing ? "" : undefined}
 													aria-colindex={ci + (selectable ? 2 : 1)}
 													aria-label={isEditing ? undefined : emptyLabel}
 													className={tdClass}
 													onClick={(e) => {
+														setEngaged(true);
 														if (!isEditable || isEditing) return;
 														const targetEl = e.target instanceof Element ? e.target : null;
 														if (!targetEl || !e.currentTarget.contains(targetEl)) return;
@@ -1036,6 +1075,7 @@ function RecordTableRoot<T>({
 																initial={editing.initial}
 																value={isEmpty(cellVal) ? null : String(cellVal)}
 																variant={col.type === "person" ? "person" : "tag"}
+																isStatus={Boolean(col.status)}
 																locale={locale}
 																header={col.header}
 																onValueChange={(val, move = "stay") =>
@@ -1062,10 +1102,15 @@ function RecordTableRoot<T>({
 															{align === "end" && <CellSaveMark status={status} locale={locale} />}
 															{ci === 0 ? (
 																<div className="ts-rt-product">
-																	{!col.cell && firstColText && (
-																		<span className="ts-rt-tile" aria-hidden="true">
-																			{initialsFor(firstColText)}
-																		</span>
+																	{!col.cell && col.thumbnail && firstColText && (
+																		<CellThumbnail
+																			src={
+																				typeof col.thumbnail === "function"
+																					? col.thumbnail(row)
+																					: null
+																			}
+																			fallback={firstLetterFor(firstColText)}
+																		/>
 																	)}
 																	<div className="ts-rt-product__copy">
 																		{onRowOpen && !(isAgent && agentState === "failed") ? (
@@ -1076,6 +1121,7 @@ function RecordTableRoot<T>({
 																				data-row-open={rowId}
 																				onClick={(e) => {
 																					e.stopPropagation();
+																					setEngaged(true);
 																					setActive({ rowId, columnId: col.id });
 																					onRowOpen(rowId);
 																				}}
@@ -1085,6 +1131,7 @@ function RecordTableRoot<T>({
 																					col={col}
 																					locale={locale}
 																					rowLabel={firstColText || undefined}
+																					hideThumbnail
 																					onRetry={handleRetry}
 																				/>
 																			</button>
@@ -1095,6 +1142,7 @@ function RecordTableRoot<T>({
 																					col={col}
 																					locale={locale}
 																					rowLabel={firstColText || undefined}
+																					hideThumbnail
 																					onRetry={handleRetry}
 																				/>
 																			</span>
@@ -1121,6 +1169,24 @@ function RecordTableRoot<T>({
 																	onRetry={handleRetry}
 																/>
 															)}
+															{isPicker && (
+																<span className="ts-rt-picker-chevron" aria-hidden="true">
+																	<svg
+																		className="ts-rt-icon"
+																		width={13}
+																		height={13}
+																		viewBox="0 0 16 16"
+																		fill="none"
+																		stroke="currentColor"
+																		strokeWidth="1.5"
+																		strokeLinecap="round"
+																		strokeLinejoin="round"
+																		aria-hidden="true"
+																	>
+																		<path d={ICON_PATHS.chevron} />
+																	</svg>
+																</span>
+															)}
 															{align !== "end" && <CellSaveMark status={status} locale={locale} />}
 														</div>
 													)}
@@ -1133,7 +1199,7 @@ function RecordTableRoot<T>({
 						/>
 					)}
 				</tbody>
-				{rows.length > 0 && (
+				{hasTotals && (
 					<AggregateRow
 						tableId={tableId}
 						columns={columns}
@@ -1154,11 +1220,12 @@ function RecordTableRoot<T>({
 	return (
 		<RecordTableContext.Provider value={ctxValue}>
 			<GridRoot
-				rows={rows.length ? rows.length + 2 : 1}
+				rows={totalGridRows}
 				cols={colCount}
 				pageSize={pageSize}
 				activeRow={gridRow}
 				activeCol={gridCol}
+				showActive={engaged || activeProp != null}
 				onFocusCapture={(event) => {
 					const target = event.target as HTMLElement;
 					if (!scrollRef.current?.contains(target)) return;
@@ -1169,6 +1236,7 @@ function RecordTableRoot<T>({
 				onMove={handleGridMove}
 				onReveal={handleGridReveal}
 				data-slot="record-table"
+				data-density={density}
 				className={["ts-record-table", className].filter(Boolean).join(" ")}
 			>
 				{interactiveTotals && filters.length > 0 && (

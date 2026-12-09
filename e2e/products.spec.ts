@@ -13,7 +13,7 @@ test.describe("Products template", () => {
 		const agentHeader = grid.getByRole("columnheader", { name: /Arabic description/ });
 		await expect(agentHeader).toBeVisible();
 		await expect(agentHeader.locator(".ts-rt-th__agent-name")).toHaveAttribute("title", "Arabic description");
-		await expect(agentHeader.locator('[data-slot="record-table-agent-coverage"]')).toHaveText("28 of 40");
+		await expect(agentHeader.locator('[data-slot="record-table-agent-coverage"]')).toHaveText("28/40");
 		const runBtn = agentHeader.getByRole("button", { name: "Run Arabic description" });
 		await expect(runBtn).toBeVisible();
 

@@ -199,7 +199,7 @@ test.describe("RecordTable", () => {
 
 		// Escape cancels and keeps old value.
 		await page.keyboard.press("Escape");
-		await expect(priceCell0).toContainText("SAR 890.00");
+		await expect(priceCell0).toContainText("890.00");
 
 		// Edit by keyboard (Enter), commit new value with Enter, verify saved mark.
 		await priceCell0.focus();
@@ -207,7 +207,7 @@ test.describe("RecordTable", () => {
 		const priceInput2 = grid.getByRole("textbox", { name: /Price for Royal Cambodian Oud/ });
 		await priceInput2.fill("910");
 		await page.keyboard.press("Enter");
-		await expect(priceCell0).toContainText("SAR 910.00");
+		await expect(priceCell0).toContainText("910.00");
 		await expect(priceCell0.locator('[data-save-status="saved"]')).toHaveAttribute("data-ts-play", "");
 
 		// Tag picker: click Status cell, verify current option is selected, filter and pick Draft.
@@ -356,7 +356,7 @@ test.describe("RecordTable", () => {
 			.evaluateAll((els) => els.map((e) => e.getAttribute("data-th")));
 		expect(headersAfterUp.slice(0, 4)).toEqual(["product", "price", "status", "stock"]);
 		await expect(page.locator('[data-ui-sdk-announcer="assertive"]')).toHaveText(
-			/Status moved to position 3 of \d+\./,
+			/Status moved to position 4 of \d+\./,
 		);
 
 		await page.keyboard.press("Alt+ArrowDown");
@@ -474,5 +474,45 @@ test.describe("RecordTable", () => {
 		await expect(removeBtn).toBeInViewport({ ratio: 1 });
 		await removeBtn.click();
 		await expect(chips).toHaveCount(0);
+	});
+
+	test("shows no active-cell ring at rest, activates after a click, and switches density in Columns menu", async ({
+		page,
+	}) => {
+		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		const card = page.getByTestId("record-table-products-card");
+		const grid = card.getByRole("grid", { name: "Products", exact: true });
+		await expect(grid).toBeVisible();
+
+		// Calm defaults: comfortable density, currency in header, no active-cell ring at rest.
+		await expect(grid).toHaveAttribute("data-density", "comfortable");
+		await expect(grid.getByRole("columnheader", { name: /Price · SAR/ })).toBeVisible();
+		await expect(grid.locator("[data-active]")).toHaveCount(0);
+
+		// Ring activates after clicking a cell.
+		const productCell = grid.locator('[data-cell="0:0"]');
+		await productCell.click();
+		await expect(productCell).toHaveAttribute("data-active", "");
+
+		// Columns menu switches density and reflects on/off column switches accurately.
+		await card.getByRole("button", { name: "Columns" }).click();
+		const panel = page.getByRole("dialog", { name: "Columns" });
+		await expect(panel).toBeVisible();
+		await expect(panel.getByRole("switch", { name: "SKU" })).toHaveAttribute("aria-checked", "false");
+		await expect(panel.getByRole("switch", { name: "Price" })).toHaveAttribute("aria-checked", "true");
+
+		const comfortableBtn = panel.getByRole("button", { name: "Comfortable" });
+		const compactBtn = panel.getByRole("button", { name: "Compact" });
+		await expect(comfortableBtn).toHaveAttribute("aria-pressed", "true");
+		await expect(compactBtn).toHaveAttribute("aria-pressed", "false");
+
+		await compactBtn.click();
+		await expect(compactBtn).toHaveAttribute("aria-pressed", "true");
+		await expect(grid).toHaveAttribute("data-density", "compact");
+
+		await comfortableBtn.click();
+		await expect(comfortableBtn).toHaveAttribute("aria-pressed", "true");
+		await expect(grid).toHaveAttribute("data-density", "comfortable");
+		await page.keyboard.press("Escape");
 	});
 });

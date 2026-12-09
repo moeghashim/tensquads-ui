@@ -590,6 +590,7 @@ export type {
 	InputKind,
 	RecordColumn,
 	RecordTableColumnsButtonProps,
+	RecordTableDensity,
 	RecordTableFilterBarProps,
 	RecordTableProps,
 	RowMenuTarget,

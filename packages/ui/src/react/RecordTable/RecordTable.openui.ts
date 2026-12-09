@@ -12,6 +12,8 @@ const ColumnSchema = z.object({
 	type: z.enum(["text", "number", "currency", "url", "person", "tag", "date", "boolean"]),
 	aggregate: z.enum(["none", "count", "empty", "filled", "percentFilled", "sum", "avg", "min", "max"]).optional(),
 	currency: z.string().optional(),
+	currencyInHeader: z.boolean().optional(),
+	status: z.boolean().optional(),
 	align: z.enum(["start", "end", "center"]).optional(),
 	options: z
 		.array(
@@ -41,13 +43,15 @@ type StreamRow = z.infer<typeof RowSchema>;
 
 export const RecordTableOpenUI: OpenUIComponentDefinition = defineComponent({
 	name: "RecordTable",
-	description: "A read-only record grid with typed columns, sorting, and totals.",
+	description:
+		"A Calm-styled read-only record grid with comfortable or compact density, typed columns, status badges, currency headers, sorting, and optional totals.",
 	props: z.object({
 		label: z.string(),
 		columns: z.array(ColumnSchema),
 		rows: z.array(RowSchema),
 		sort: SortSchema,
 		locale: z.enum(["en", "ar"]).optional(),
+		density: z.enum(["comfortable", "compact"]).optional(),
 	}),
 	component: function OpenUIRecordTable({ props }) {
 		const incomingSort = props.sort ?? null;
@@ -67,6 +71,8 @@ export const RecordTableOpenUI: OpenUIComponentDefinition = defineComponent({
 			type: col.type,
 			aggregate: col.aggregate,
 			currency: col.currency,
+			currencyInHeader: col.currencyInHeader,
+			status: col.status,
 			align: col.align,
 			options: col.options,
 			accessor: (row) => row.cells[col.id] ?? null,
@@ -80,6 +86,7 @@ export const RecordTableOpenUI: OpenUIComponentDefinition = defineComponent({
 			sort: localSort.value,
 			onSortChange: (value) => setLocalSort({ incoming: incomingSort, value }),
 			locale,
+			density: props.density,
 			selectable: false,
 			interactiveTotals: false,
 		} as Parameters<typeof RecordTable<StreamRow>>[0]);

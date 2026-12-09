@@ -106,6 +106,32 @@ export function formatCurrency(value: number, locale: Locale, currency = "SAR"):
 	}).format(value);
 }
 
+export function formatCurrencyAmount(value: number, locale: Locale): string {
+	return new Intl.NumberFormat(intlLocaleFor(locale), {
+		minimumFractionDigits: 2,
+		maximumFractionDigits: 2,
+	}).format(value);
+}
+
+export function formatCurrencyUnit(currency = "SAR", locale: Locale = "en"): string {
+	const parts = new Intl.NumberFormat(intlLocaleFor(locale), {
+		style: "currency",
+		currency,
+	}).formatToParts(0);
+	const unit = parts
+		.find((part) => part.type === "currency")
+		?.value.replace(/[\u200e\u200f\u061c]/g, "")
+		.trim();
+	return unit || currency;
+}
+
+export function firstLetterFor(text: string): string {
+	const trimmed = text.trim();
+	if (!trimmed) return "";
+	const first = Array.from(trimmed)[0] ?? "";
+	return first.toUpperCase();
+}
+
 export function formatPercent(ratio: number, locale: Locale): string {
 	return new Intl.NumberFormat(intlLocaleFor(locale), {
 		style: "percent",
@@ -403,7 +429,9 @@ export function computeAggregate<T>(kind: Aggregate, col: RecordColumn<T>, rows:
 	const blanks = vals.filter(isEmpty).length;
 	const formatNumeric = (n: number) => {
 		if (col.format) return col.format(n);
-		if (col.type === "currency") return formatCurrency(n, locale, col.currency);
+		if (col.type === "currency") {
+			return col.currencyInHeader ? formatCurrencyAmount(n, locale) : formatCurrency(n, locale, col.currency);
+		}
 		return formatNumber(n, locale, { maximumFractionDigits: 2 });
 	};
 	const nums = vals.filter((v): v is number => typeof v === "number" && !Number.isNaN(v));

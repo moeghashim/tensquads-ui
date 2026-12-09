@@ -1,8 +1,10 @@
 import { TensquadsRenderer } from "@tensquads/ui/openui";
 import { useMemo, useRef, useState } from "react";
+import { ICON_PATHS } from "../../../../packages/ui/src/icons/icons";
 import { Button } from "../../../../packages/ui/src/react/Button/Button";
 import { Card } from "../../../../packages/ui/src/react/Card/Card";
 import { EmptyState } from "../../../../packages/ui/src/react/EmptyState/EmptyState";
+import { Input } from "../../../../packages/ui/src/react/Input/Input";
 import { MenuItem, MenuSeparator } from "../../../../packages/ui/src/react/Menu/Menu";
 import {
 	type AgentCellState,
@@ -10,6 +12,7 @@ import {
 	type ColumnFilter,
 	type RecordColumn,
 	RecordTable,
+	type RecordTableDensity,
 	type RowMenuTarget,
 	type SelectionBarTarget,
 } from "../../../../packages/ui/src/react/RecordTable/RecordTable";
@@ -197,9 +200,12 @@ function generateThousandRows(locale: Locale): BulkRow[] {
 export function RecordTablePreview({ locale, stream }: { locale: Locale; stream: string | null }) {
 	const ar = locale === "ar";
 	const [rows, setRows] = useState<ProductRow[]>(() => productRows(locale));
+	const [searchQuery, setSearchQuery] = useState("");
+	const [density, setDensity] = useState<RecordTableDensity>("comfortable");
 	const [filters, setFilters] = useState<ColumnFilter[]>([]);
 	const [columnOrder, setColumnOrder] = useState<string[]>([
 		"product",
+		"sku",
 		"price",
 		"stock",
 		"status",
@@ -209,7 +215,7 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 		"updated",
 		"featured",
 	]);
-	const [hiddenColumns, setHiddenColumns] = useState<string[]>([]);
+	const [hiddenColumns, setHiddenColumns] = useState<string[]>(["sku"]);
 	const [selection, setSelection] = useState<string[]>([]);
 	const [cellStatus, setCellStatus] = useState<Record<string, CellSaveStatus>>({});
 	const [barRows, setBarRows] = useState<ProductRow[]>(() => productRows(locale).slice(0, 5));
@@ -224,6 +230,14 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 	const nextProductNumber = useRef(11);
 	const [lastEvent, setLastEvent] = useState<string | null>(null);
 	const thousandRows = useMemo(() => generateThousandRows(locale), [locale]);
+	const filteredRows = useMemo(() => {
+		const q = searchQuery.trim().toLowerCase();
+		if (!q) return rows;
+		return rows.filter(
+			(r) =>
+				r.name.toLowerCase().includes(q) || r.sku.toLowerCase().includes(q) || r.category.toLowerCase().includes(q),
+		);
+	}, [rows, searchQuery]);
 
 	const columns = useMemo<RecordColumn<ProductRow>[]>(
 		() => [
@@ -232,16 +246,23 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 				header: ar ? "المنتج" : "Product",
 				type: "text",
 				width: 244,
+				thumbnail: true,
 				accessor: (r) => r.name,
-				detail: (r) => r.sku,
-				detailMono: true,
 				aggregate: "count",
+			},
+			{
+				id: "sku",
+				header: ar ? "الرمز" : "SKU",
+				type: "text",
+				width: 112,
+				accessor: (r) => r.sku,
 			},
 			{
 				id: "price",
 				header: ar ? "السعر" : "Price",
 				type: "currency",
 				currency: "SAR",
+				currencyInHeader: true,
 				width: 128,
 				editable: true,
 				accessor: (r) => r.price,
@@ -255,12 +276,31 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 				editable: true,
 				inputType: "numeric",
 				accessor: (r) => r.stock,
+				cell: (r) => {
+					const num = new Intl.NumberFormat(ar ? "ar-EG-u-nu-arab" : "en-US").format(r.stock);
+					if (r.stock === 0) {
+						return (
+							<span className="ts-rt-num ts-rt-tag-text" data-tone="danger">
+								{num}
+							</span>
+						);
+					}
+					if (r.stock < 5) {
+						return (
+							<span className="ts-rt-num ts-rt-tag-text" data-tone="warning">
+								{ar ? `${num} · منخفض` : `${num} · Low`}
+							</span>
+						);
+					}
+					return <span className="ts-rt-num">{num}</span>;
+				},
 				aggregate: "sum",
 			},
 			{
 				id: "status",
 				header: ar ? "الحالة" : "Status",
 				type: "tag",
+				status: true,
 				width: 128,
 				editable: true,
 				accessor: (r) => r.status,
@@ -333,6 +373,7 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 				header: ar ? "المنتج" : "Product",
 				type: "text",
 				width: 220,
+				thumbnail: true,
 				accessor: (r) => r.name,
 				aggregate: "count",
 			},
@@ -341,6 +382,7 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 				header: ar ? "السعر" : "Price",
 				type: "currency",
 				currency: "SAR",
+				currencyInHeader: true,
 				width: 130,
 				accessor: (r) => r.price,
 				aggregate: "avg",
@@ -357,6 +399,7 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 				id: "status",
 				header: ar ? "الحالة" : "Status",
 				type: "tag",
+				status: true,
 				width: 120,
 				accessor: (r) => r.status,
 				options: [
@@ -492,38 +535,64 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 
 	return (
 		<div className="gallery component-list" data-testid="record-table-preview">
-			<Card
-				flush
-				data-testid="record-table-products-card"
-				title={ar ? "المنتجات" : "Products"}
-				count={new Intl.NumberFormat(ar ? "ar-EG-u-nu-arab" : "en-US").format(rows.length)}
-				actions={
-					<div className="ts-rt-toolbar">
-						<RecordTable.FilterBar
-							columns={columns}
-							filters={filters}
-							onFiltersChange={setFilters}
-							locale={locale}
-						/>
-						<RecordTable.ColumnsButton
-							columns={columns}
-							columnOrder={columnOrder}
-							onColumnOrderChange={setColumnOrder}
-							hiddenColumns={hiddenColumns}
-							onHiddenColumnsChange={setHiddenColumns}
-							locale={locale}
-						/>
-					</div>
-				}
-			>
+			<Card flush data-testid="record-table-products-card">
+				<div className="ts-rt-head">
+					<search className="ts-rt-bar">
+						<div className="ts-rt-bar__search">
+							<span className="ts-rt-bar__search-icon" aria-hidden="true">
+								<svg
+									width={15}
+									height={15}
+									viewBox="0 0 16 16"
+									fill="none"
+									stroke="currentColor"
+									strokeWidth="1.5"
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									aria-hidden="true"
+								>
+									<path d={ICON_PATHS.search} />
+								</svg>
+							</span>
+							<Input
+								type="search"
+								className="ts-rt-bar__input"
+								aria-label={ar ? "ابحث في المنتجات" : "Search products"}
+								placeholder={ar ? "ابحث في المنتجات" : "Search products"}
+								value={searchQuery}
+								onValueChange={setSearchQuery}
+							/>
+						</div>
+						<span className="ts-rt-bar__sep" aria-hidden="true" />
+						<div className="ts-rt-bar__actions">
+							<RecordTable.FilterBar
+								columns={columns}
+								filters={filters}
+								onFiltersChange={setFilters}
+								locale={locale}
+							/>
+							<RecordTable.ColumnsButton
+								columns={columns}
+								columnOrder={columnOrder}
+								onColumnOrderChange={setColumnOrder}
+								hiddenColumns={hiddenColumns}
+								onHiddenColumnsChange={setHiddenColumns}
+								density={density}
+								onDensityChange={setDensity}
+								locale={locale}
+							/>
+						</div>
+					</search>
+				</div>
 				<RecordTable
 					aria-label={ar ? "المنتجات" : "Products"}
-					data={rows}
+					data={filteredRows}
 					getRowId={(r) => r.id}
 					columns={columns}
 					locale={locale}
+					density={density}
+					onDensityChange={setDensity}
 					defaultSort={{ columnId: "price", direction: "desc" }}
-					defaultActiveCell={{ rowId: "p-01", columnId: "price" }}
 					filters={filters}
 					onFiltersChange={setFilters}
 					columnOrder={columnOrder}
@@ -540,7 +609,7 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 					empty={
 						<EmptyState
 							title={
-								filters.length > 0
+								filters.length > 0 || searchQuery.trim()
 									? ar
 										? "لا توجد منتجات تطابق هذه التصفيات"
 										: "No products match these filters"
@@ -549,7 +618,7 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 										: "No products"
 							}
 							description={
-								filters.length > 0
+								filters.length > 0 || searchQuery.trim()
 									? ar
 										? `امسح تصفية أو عدّلها لعرض جميع المنتجات (${new Intl.NumberFormat("ar-EG-u-nu-arab").format(rows.length)}).`
 										: `Clear or adjust a filter to see all ${rows.length} products.`
@@ -558,8 +627,15 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 										: "Add a product to get started."
 							}
 							action={
-								filters.length > 0 ? (
-									<Button variant="soft" size="sm" onClick={() => setFilters([])}>
+								filters.length > 0 || searchQuery.trim() ? (
+									<Button
+										variant="soft"
+										size="sm"
+										onClick={() => {
+											setFilters([]);
+											setSearchQuery("");
+										}}
+									>
 										{ar ? "مسح التصفيات" : "Clear filters"}
 									</Button>
 								) : undefined
@@ -615,7 +691,10 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 					aria-label={ar ? "المنتجات المحددة" : "Selected products"}
 					data={barRows}
 					getRowId={(r) => r.id}
-					columns={columns.slice(0, 5).map(({ editable: _editable, ...column }) => column)}
+					columns={columns
+						.filter((column) => column.id !== "sku")
+						.slice(0, 5)
+						.map(({ editable: _editable, aggregate: _aggregate, ...column }) => column)}
 					locale={locale}
 					selection={barSelection}
 					onSelectionChange={setBarSelection}
@@ -648,16 +727,15 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 							header: ar ? "المنتج" : "Product",
 							type: "text",
 							width: 244,
+							thumbnail: true,
 							accessor: (r) => r.name,
-							detail: (r) => r.sku,
-							detailMono: true,
-							aggregate: "count",
 						},
 						{
 							id: "price",
 							header: ar ? "السعر" : "Price",
 							type: "currency",
 							currency: "SAR",
+							currencyInHeader: true,
 							width: 128,
 							accessor: (r) => r.price,
 						},
@@ -685,7 +763,8 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 
 			<Card
 				flush
-				title={ar ? "جدول افتراضي (١٠٠٠ صف)" : "Virtualized grid (1,000 rows)"}
+				data-testid="record-table-compact-card"
+				title={ar ? "كثافة مضغوطة — جدول افتراضي (١٠٠٠ صف)" : "Compact density — virtualized grid (1,000 rows)"}
 				count={ar ? "١٠٠٠" : "1,000"}
 			>
 				<RecordTable
@@ -693,6 +772,7 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 					data={thousandRows}
 					getRowId={(r) => r.id}
 					columns={bulkColumns}
+					density="compact"
 					locale={locale}
 					maxHeight={320}
 				/>
