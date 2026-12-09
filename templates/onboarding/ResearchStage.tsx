@@ -1,8 +1,5 @@
 import {
 	Badge,
-	BarChart,
-	type BarChartKey,
-	type BarChartPoint,
 	Button,
 	Card,
 	CompetitorMap,
@@ -348,18 +345,26 @@ export function ResearchStage({
 		},
 	}));
 
-	const barKeys: BarChartKey[] = [
-		{ key: "you", label: copy.yourSpot, tone: "strong" },
-		{ key: "competitors", label: copy.tableTitle, tone: "subtle" },
-	];
-
-	const barPoints: BarChartPoint[] = [
-		{ label: copy.yourSpot, segments: [{ key: "you", value: dataset.yourTargetPrice }] },
+	const priceRows = [
+		{ id: "your-spot", name: copy.yourSpot, price: dataset.yourTargetPrice, isYou: true },
 		...filteredCompetitors.map((comp) => ({
-			label: comp[locale].name,
-			segments: [{ key: "competitors", value: comp.price }],
+			id: comp.id,
+			name: comp[locale].name,
+			price: comp.price,
+			isYou: false,
 		})),
 	];
+
+	const maxPrice = Math.max(dataset.yourTargetPrice, ...dataset.competitors.map((comp) => comp.price), 1);
+	const targetPct = (dataset.yourTargetPrice / maxPrice) * 100;
+	const yourPlanLegend =
+		locale === "ar"
+			? `خطتك (${formatOnboardingSar(dataset.yourTargetPrice, locale)})`
+			: `Your plan (${formatOnboardingSar(dataset.yourTargetPrice, locale)})`;
+	const areaAvgLegend =
+		locale === "ar"
+			? `متوسط الحي (${formatOnboardingSar(dataset.areaAvgPrice, locale)})`
+			: `Area avg (${formatOnboardingSar(dataset.areaAvgPrice, locale)})`;
 
 	const hoursRows: readonly HoursGridRow[] = [
 		...filteredCompetitors.map((comp) => ({
@@ -487,13 +492,45 @@ export function ResearchStage({
 
 			<div className="ob-grid-2">
 				<Card title={copy.priceChartTitle} subtitle={copy.priceChartSubtitle}>
-					<BarChart
-						label={copy.priceChartLabel}
-						points={barPoints}
-						keys={barKeys}
-						locale={locale}
-						formatValue={(value) => formatOnboardingSar(value, locale)}
-					/>
+					<ul className="ob-price-list" aria-label={copy.priceChartTitle}>
+						{priceRows.map((row) => {
+							const widthPct = (row.price / maxPrice) * 100;
+							const priceText = formatOnboardingSar(row.price, locale);
+							const itemLabel = locale === "ar" ? `${row.name}، ${priceText}` : `${row.name}, ${priceText}`;
+							return (
+								<li key={row.id} className="ob-price-row" aria-label={itemLabel}>
+									<span className="ob-price-row__label">{row.name}</span>
+									<div className="ob-price-row__track" aria-hidden="true">
+										<div
+											className={
+												row.isYou ? "ob-price-row__fill ob-price-row__fill--you" : "ob-price-row__fill"
+											}
+											style={{ inlineSize: `${widthPct.toFixed(1)}%` }}
+										/>
+										<span
+											className="ob-price-row__target"
+											style={{ insetInlineStart: `${targetPct.toFixed(1)}%` }}
+										/>
+									</div>
+									<span className="ob-price-row__val">{priceText}</span>
+								</li>
+							);
+						})}
+					</ul>
+					<div className="ob-price-legend">
+						<span className="ob-price-legend__item">
+							<span className="ob-price-legend__swatch ob-price-legend__swatch--you" aria-hidden="true" />
+							{yourPlanLegend}
+						</span>
+						<span className="ob-price-legend__item">
+							<span className="ob-price-legend__swatch" aria-hidden="true" />
+							{areaAvgLegend}
+						</span>
+						<span className="ob-price-legend__item">
+							<span className="ob-price-legend__swatch ob-price-legend__swatch--target" aria-hidden="true" />
+							{copy.yourSpot}
+						</span>
+					</div>
 				</Card>
 
 				<Card title={copy.scatterTitle} subtitle={copy.scatterSubtitle}>

@@ -52,6 +52,11 @@ test.describe("onboarding demo", () => {
 		await expect(mapRegion.getByRole("button", { name: "3, Stack & Bun" })).toHaveAttribute("aria-pressed", "true");
 		await expect(mapRegion.getByText("House Single Burger · SAR 32")).toBeVisible();
 
+		// Price comparison list shows Your spot plus all 6 competitors
+		const priceList = page.getByRole("list", { name: "Comparable classic burger price" });
+		await expect(priceList.getByRole("listitem")).toHaveCount(7);
+		await expect(priceList.getByRole("listitem", { name: "Griddle & Co., SAR 41" })).toBeVisible();
+
 		// Apply the third gap card ("Use this") and continue to Website
 		const thirdGap = page.locator('[data-gap-id="gap-speed"]');
 		await expect(thirdGap).toHaveAttribute("data-applied", "false");
