@@ -1,10 +1,10 @@
-import { Icon } from "@tensquads/ui/icons/Icon";
-import { Button, Inspector, type InspectorField, squadmateCharacterName } from "@tensquads/ui/react";
-import { kindLabel } from "@tensquads/ui/react/workflow/labels";
+"use client";
+
+import { Icon } from "@tensquads/ui/icons";
+import { Button, Inspector, type InspectorField, kindLabel, squadmateCharacterName } from "@tensquads/ui/react";
 import { AGENT_ROLE_TO_SLUG, WORKFLOW_KIND_ICON, type WorkflowGraph, type WorkflowNode } from "@tensquads/ui/schemas";
 import { Select, SelectContent, SelectItem, SelectItemIndicator, SelectTrigger } from "@ui-sdk/react/select";
-import type { Locale } from "../../state";
-import { builderCopy } from "./copy";
+import { builderCopy, type WorkflowLocale } from "./copy";
 import type { StepSettings } from "./demo-workflows";
 
 const squadmates = [
@@ -29,7 +29,7 @@ export function StepInspector({
 	graph: WorkflowGraph;
 	settings?: StepSettings;
 	nameOf: (node: WorkflowNode) => string;
-	locale: Locale;
+	locale: WorkflowLocale;
 	onTitle: (value: string) => void;
 	onSettings: (patch: Partial<StepSettings>) => void;
 	onConnections: (port: number | undefined, targets: string[]) => void;
@@ -123,8 +123,7 @@ export function StepInspector({
 									>
 										<SelectTrigger
 											aria-label={prompt}
-											className="builder-connect-trigger"
-											render={<Button variant="ghost" size="sm" />}
+											className="ts-button ts-button--ghost ts-button--sm builder-connect-trigger"
 										>
 											<span>{prompt}</span>
 											<Icon name="chevron" size={14} />
@@ -150,7 +149,7 @@ export function StepInspector({
 							<Button
 								className="builder-delete"
 								size="sm"
-								variant="soft"
+								variant="danger"
 								onClick={onDelete}
 								data-agent-confirm={copy.deleteConfirm(title)}
 							>

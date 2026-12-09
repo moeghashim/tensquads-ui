@@ -1,6 +1,6 @@
 # Palette
 
-`Palette` lists workflow node kinds in named sections. Press a row to ask the host to insert that kind. It does not position itself. A host can float it at `page-gutter` from the inline start of the canvas, aligned at the top with the Inspector.
+`Palette` lists workflow node kinds in named sections. Press a row to ask the host to insert that kind. It does not position itself. A host can float it from the inline start of the canvas, aligned at the top with the Inspector (using `--builder-panel-gutter`, 24 px at 1024 px and up and 16 px below, in `templates/workflow-builder/workflow-builder.css`, or `--ts-page-gutter` in standalone canvases).
 
 Import `Palette`, `PaletteProps`, `PaletteSection`, `PaletteItem`, `PaletteInsertDetails`, and `DEFAULT_PALETTE_SECTIONS` from `@tensquads/ui/react`. Supply localized `label`, `sections`, and `onInsert`. The default sections contain Core, Tools, Logic, and Data in order for English and Arabic. Start is omitted.
 

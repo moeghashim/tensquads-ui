@@ -166,7 +166,7 @@ Template: [List and table](https://tensquads-ui-preview.mohanadgh.workers.dev/te
 | Title row | `PageHeader` | `--ts-space-6` after |
 | Table | One `Card` with a `title` and `count`. Its head holds the tools: a search `Input` (12rem, measured, `styles.css` `.dashboard-table-tools`) and at most one `Button`. Body: `DataTable`. | tools gap `--ts-space-1` |
 | Empty | `EmptyState` inside the same Card | — |
-| Card grid | `WorkflowCard` or squad cards in an auto-fit grid, gap `--ts-space-4` (built) | — |
+| Card grid | `WorkflowCard` or squad cards in an `auto-fill` grid with a `20rem` minimum (`repeat(auto-fill, minmax(min(100%, 20rem), 1fr))`), gap `--ts-space-4` (`templates/workflows/workflows.css`) | — |
 
 DataTable rules (`design/agent-ui/components/DataTable/README.md`): newest first; at most six columns; numbers right-aligned in tabular numerals; status as a `Badge` with a word; no zebra stripes; no vertical rules.
 
@@ -264,7 +264,7 @@ The library log and composer cap at 48rem (measured, `chat.css`). At 56.25rem an
 ### 4.6 Builder
 
 Reference: the builder spec in `design/agent-ui/README.md` ("Layout of the builder") and `design/agent-ui/components/{Canvas,Palette,Inspector,Toolbar,MiniMap}/README.md`. There is no `.dc.html` builder screen. Live: [/nodes](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes).
-Template: [Workflow builder demo](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes)
+Templates: `templates/workflow-builder/` ([Workflow builder demo](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes)) and `templates/workflows/` ([Workflows](https://tensquads-ui-preview.mohanadgh.workers.dev/workflows))
 
 ```
 | site header: logo · nav (Nodes active) · Search · locale · theme |
@@ -277,15 +277,15 @@ Template: [Workflow builder demo](https://tensquads-ui-preview.mohanadgh.workers
 | Region | Component | Value |
 |---|---|---|
 | Site header | Shared full-width header: Menu (below 1024 px), logo, navigation (`Nodes` current), Search, locale, theme | height `--ts-space-16` (64 px), inline padding `--ts-space-6` (24 px at 1024 px and up, `--ts-space-4` below); site footer hidden (`site-layout.css`) |
-| Toolbar row | Builder row under the header: breadcrumb (`Nodes / workflow`, title `--ts-panel-title-font-weight`), status `Badge`, Pause/Resume, Guide and Tidy layout | height `--ts-space-12` (48 px), inline padding `--ts-space-6` (`--ts-space-4` below 1024 px), `--ts-border-subtle` rule under it (`nodes-builder.css`) |
-| Canvas | `Canvas` with `Node` and `BranchNode` | fills the rest of the viewport; ground `--ts-canvas`, grid `--ts-dot-grid` |
-| Palette | `Palette` in a floating panel | width `--ts-palette-width` + `--ts-space-4`; inline-start `--builder-panel-gutter` aligned to the header gutters, top offset `--builder-panel-gap`; `--ts-panel`, `--ts-radius-2xl`, `--ts-shadow-overlay` |
-| Inspector | `Inspector` | width `--ts-inspector-width`; inline-end `--builder-panel-gutter` aligned to the header gutters, top and bottom `--builder-panel-gap` |
+| Toolbar row | Builder row under the header: breadcrumb (`Nodes / workflow`, title `--ts-text-sm-font-size` with `--ts-panel-title-font-weight`), status `Badge`, Pause/Resume, Guide and Tidy layout | height `--ts-space-12` (48 px), inline padding `--ts-space-6` (`--ts-space-4` below 1024 px), `--ts-border-subtle` rule under it (`templates/workflow-builder/workflow-builder.css`) |
+| Canvas | `Canvas` with `Node` (nodes with `branches` render branch ports inside `Node`) | fills the rest of the viewport; ground `--ts-canvas`, grid `--ts-dot-grid` |
+| Palette | `Palette` in a floating panel | width `--ts-palette-width` + `--ts-space-4`; inline-start `--builder-panel-gutter` (24 px at 1024 px and up, 16 px below) aligned to the header gutters, top offset `--builder-panel-gap`; `--ts-panel`, `--ts-radius-2xl`, `--ts-shadow-overlay` |
+| Inspector | `Inspector` | width `--ts-inspector-width`; inline-end `--builder-panel-gutter` (24 px at 1024 px and up, 16 px below) aligned to the header gutters, top and bottom `--builder-panel-gap` |
 | Toolbar | `Toolbar` | bottom centre, 56 px minimum height (measured, `toolbar.css`), `--ts-toolbar-bg`, `--ts-shadow-toolbar` |
-| MiniMap | `MiniMap` | bottom inline-end by default; the demo uses inline-start (`nodes/builder.tsx`) aligned to `--builder-panel-gutter`. The map appears only when the graph is larger than the view. |
+| MiniMap | `MiniMap` | bottom inline-end by default; the template uses inline-start (`templates/workflow-builder/WorkflowBuilder.tsx`) aligned to `--builder-panel-gutter`. The map appears only when the graph is larger than the view. |
 | Commands | `CommandPalette` | On builder pages, `⌘K` / `Ctrl+K` and the header Search button open the builder palette, which lists Add node, Jump to, Actions (including Add a step) and site pages. `A` focuses the Palette when not typing. |
 
-When the canvas is shown, panels float over it without pushing it. Their inline gutter (`--builder-panel-gutter`) matches the header (`--ts-space-6` at 1024 px and up, `--ts-space-4` below), and their block offset (`--builder-panel-gap`) is `--ts-space-5`, reduced to `--ts-space-3` at 71rem and below, where the palette and inspector become sheets (measured, `nodes-builder.css`). Below 1024 px, the header Menu button opens the site-navigation drawer and the builder actions collapse into a Workflow actions `Menu`. On phones, a vertical step summary replaces the canvas.
+When the canvas is shown, panels float over it without pushing it. Their inline gutter (`--builder-panel-gutter`) matches the header (`--ts-space-6` at 1024 px and up, `--ts-space-4` below), and their block offset (`--builder-panel-gap`) is `--ts-space-5`, reduced to `--ts-space-3` at 71rem and below, where the palette and inspector become sheets (measured, `templates/workflow-builder/workflow-builder.css`). Below 1024 px, the header Menu button opens the site-navigation drawer and the builder actions collapse into a Workflow actions `Menu`. On phones (`<= 40rem`), a vertical step summary replaces the canvas.
 
 ### 4.7 Team board
 
@@ -317,7 +317,7 @@ One family: `--ts-font-sans` (IBM Plex Sans, then IBM Plex Sans Arabic for Arabi
 | Use | Token style | Size / weight |
 |---|---|---|
 | Page title (PageHeader) | `--ts-heading-lg-*` (`page-header.css`, PLAN.md D52) | 24/28, 600 |
-| Nodes builder header and site page titles | `--ts-page-title-*` | 36/40, 590 |
+| Site page titles | `--ts-page-title-*` | 36/40, 590 |
 | Marketing or site hero only | `--ts-heading-2xl-*` to `--ts-heading-5xl-*` | 36–72, 600 |
 | Section heading in a docs page | `--ts-heading-xs-*` or `--ts-panel-title-*` | 16/24, 600 |
 | Card title | `--ts-text-sm-font-size`, weight 600 (`card.css`) | 14/20 |

@@ -161,7 +161,7 @@ for (const width of [1440, 390]) {
 		const canvas = page.locator('[data-slot="workflow-canvas"]');
 		const panel = page.locator("#builder-inspector");
 		const remove = panel.getByRole("button", { name: "Delete step" });
-		const duplicate = panel.getByRole("button", { name: "Duplicate" });
+		const duplicate = panel.getByRole("button", { name: "Duplicate step" });
 		for (const key of ["Enter", "Delete", "Backspace"]) {
 			const count = await steps(page).count();
 			await (key === "Enter" ? remove : duplicate).focus();
@@ -263,7 +263,7 @@ test("drag to add a step, connect it, move it, and undo", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto("/nodes");
 	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-	const palette = page.getByRole("toolbar", { name: "Add a step" });
+	const palette = page.getByRole("toolbar", { name: "Step palette" });
 	await drag(page, palette.getByRole("button", { name: "Transform" }), { x: 433, y: 635 });
 	const inserted = step(page, "step-1");
 	await expect(inserted).toHaveAttribute("aria-selected", "true");
@@ -349,7 +349,7 @@ test("workflow cards open the localized demos and edits end when leaving the pag
 	}
 	await page.waitForLoadState("networkidle");
 	await expect(title).toHaveValue("Refund agent");
-	await page.getByRole("button", { name: "Duplicate" }).click();
+	await page.getByRole("button", { name: "Duplicate step" }).click();
 	await expect(step(page, "step-1")).toHaveAttribute("aria-selected", "true");
 	await expect(title).toHaveValue("Refund agent copy");
 	const remove = page.getByRole("button", { name: "Delete step" });
@@ -588,4 +588,29 @@ test("Builder minimap and panels align to inline edges in RTL", async ({ page })
 	const surface = (await canvas.boundingBox())!;
 	const map = (await minimap.boundingBox())!;
 	expect(Math.abs(surface.x + surface.width - map.x - map.width - 24)).toBeLessThanOrEqual(2);
+});
+
+test("Workflows Arabic page formats metrics with Arabic digits and Markdown twins include Undo, edges, and stats", async ({
+	page,
+	request,
+}) => {
+	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/workflows");
+	const grid = page.locator(".workflow-list__grid");
+	await expect(grid).toContainText("٢٤");
+	await expect(grid).toContainText("٩٦٪");
+	await expect(grid).toContainText("٠");
+
+	const nodesMd = await request.get("/nodes.md");
+	expect(nodesMd.ok()).toBe(true);
+	const nodesText = await nodesMd.text();
+	expect(nodesText).toContain("Undo `⌘Z`");
+	expect(nodesText).toContain("Classify request (Refund) → Refund agent");
+	expect(nodesText).toContain("Duplicate step `⌘D`");
+
+	const workflowsMd = await request.get("/workflows.md");
+	expect(workflowsMd.ok()).toBe(true);
+	const workflowsText = await workflowsMd.text();
+	expect(workflowsText).toContain("**Runs in 7 days**: 24");
+	expect(workflowsText).toContain("**Grader pass rate**: 96%");
+	expect(workflowsText).toContain("**Last run**: Yesterday");
 });
