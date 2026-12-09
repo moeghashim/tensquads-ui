@@ -10,8 +10,8 @@ A stylised SVG area map with numbered competitor pins, a dashed radius, the owne
 | `radius` | `number \| string \| null` | A string label (such as `"2 km"`) appends to `areaLabel` when not already present and draws the default dashed radius; a number sets the dashed circle radius as a percentage of the map height (`12` to `48`); `0` or `null` hides the radius ring. |
 | `label` | `string` | Accessible name for the map region. Defaults to the resolved area label or `"Competitor map"` / `"خريطة المنافسين"`. |
 | `locale` | `"en" \| "ar"` | Locale for pin numerals, accessible pin names, and default region label. Defaults to `"en"`. |
-| `selectedId` | `string \| null` | Controlled selected place id. |
-| `defaultSelectedId` | `string \| null` | Initial selected place id when uncontrolled. Defaults to the first place in number order. |
+| `selectedId` | `string \| null` | Controlled selected place id. Pass `null` for no selection or details. |
+| `defaultSelectedId` | `string \| null` | Initial selected place id when uncontrolled. Defaults to the first place in number order; `null` starts with no selection. Later changes to this prop do not update selection. |
 | `onSelectedChange` | `(id: string \| null) => void` | Called when a pin is selected. Pair this with a table or list to keep both in sync. |
 | `renderDetails` | `((place: CompetitorMapPlace) => ReactNode) \| null` | Custom renderer for the details card under the map. Pass `null` to hide details. |
 
@@ -55,7 +55,9 @@ import { CompetitorMap } from "@tensquads/ui/react";
 
 ## OpenUI
 
-Use `CompetitorMap(places, spot, radius, selectedId, areaLabel, label)`. The streamed `selectedId` sets the initial selected place while keeping pins interactive for the reader.
+Use `CompetitorMap(places, spot, radius, selectedId, areaLabel, label)`. The places array must contain at least one place. The radius and selection follow the prop rules above: omitting them draws the default ring and selects the first place in number order; explicit `null` hides the ring or clears selection, respectively.
+
+The adapter applies `selectedId` even when it arrives after the map first renders during streaming. Changing the streamed id resets selection to that id. Pins remain interactive, and updates to other arguments preserve the reader's selection while the streamed id stays unchanged.
 
 ## Motion
 
