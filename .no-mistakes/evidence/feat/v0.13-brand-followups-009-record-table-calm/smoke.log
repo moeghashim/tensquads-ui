@@ -1,0 +1,12 @@
+[WebServer] (node:43014) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 1 test using 1 worker
+
+(node:43045) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/1] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /components/RecordTable renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+  1 passed (22.9s)

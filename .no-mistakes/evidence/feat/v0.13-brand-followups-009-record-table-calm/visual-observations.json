@@ -1,0 +1,126 @@
+{
+  "comfortable": {
+    "density": "comfortable",
+    "rowHeight": 59,
+    "thumbnailWidth": 42,
+    "semiboldText": [
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "NA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "KA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "SA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "SA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "OA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "OA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "KA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "NA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "NA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "KA"
+      }
+    ],
+    "textWeights": [
+      "500",
+      "400",
+      "600"
+    ]
+  },
+  "compact": {
+    "density": "compact",
+    "rowHeight": 36,
+    "thumbnailWidth": 26,
+    "semiboldText": [
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "NA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "KA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "SA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "SA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "OA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "OA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "KA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "NA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "NA"
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "KA"
+      }
+    ],
+    "textWeights": [
+      "500",
+      "400",
+      "600"
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "label": "comfortable English light",
+    "density": "comfortable",
+    "rowHeight": 56,
+    "thumbnail": {
+      "width": 40,
+      "height": 40,
+      "text": "R"
+    },
+    "heavyText": [],
+    "header": {
+      "weight": "500",
+      "color": "rgb(93, 93, 93)",
+      "background": "rgb(249, 249, 249)",
+      "borderInline": "0px",
+      "borderBlock": "0px"
+    },
+    "cell": {
+      "weight": "400",
+      "color": "rgb(40, 40, 40)",
+      "background": "rgb(255, 255, 255)",
+      "borderInline": "0px",
+      "borderBlock": "1px"
+    },
+    "badgeColumns": [
+      "status"
+    ],
+    "currencyHeader": "Price · SAR",
+    "price": "890.00",
+    "totals": true,
+    "active": 0
+  },
+  {
+    "label": "compact English light",
+    "density": "compact",
+    "rowHeight": 36,
+    "thumbnail": {
+      "width": 24,
+      "height": 24,
+      "text": "R"
+    },
+    "heavyText": [],
+    "header": {
+      "weight": "500",
+      "color": "rgb(93, 93, 93)",
+      "background": "rgb(249, 249, 249)",
+      "borderInline": "0px",
+      "borderBlock": "0px"
+    },
+    "cell": {
+      "weight": "400",
+      "color": "rgb(40, 40, 40)",
+      "background": "rgb(249, 249, 249)",
+      "borderInline": "0px",
+      "borderBlock": "1px"
+    },
+    "badgeColumns": [
+      "status"
+    ],
+    "currencyHeader": "Price · SAR",
+    "price": "890.00",
+    "totals": true,
+    "active": 0
+  },
+  {
+    "label": "boolean editing",
+    "pointer": "true to false committed",
+    "keyboard": "false to true committed",
+    "ring": "active on keyboard focus"
+  },
+  {
+    "label": "Products template external Columns control",
+    "density": "compact"
+  },
+  {
+    "label": "no configured aggregates",
+    "totals": "absent"
+  },
+  {
+    "label": "mobile en light",
+    "overflow": 0,
+    "pinnedBefore": 71,
+    "pinnedAfter": 71,
+    "left": 500,
+    "width": 328,
+    "scrollWidth": 1316
+  },
+  {
+    "label": "mobile en dark",
+    "overflow": 0,
+    "pinnedBefore": 71,
+    "pinnedAfter": 71,
+    "left": 500,
+    "width": 328,
+    "scrollWidth": 1316
+  },
+  {
+    "label": "mobile ar light",
+    "overflow": 0,
+    "pinnedBefore": 75,
+    "pinnedAfter": 75,
+    "left": -500,
+    "width": 328,
+    "scrollWidth": 1316
+  },
+  {
+    "label": "mobile ar dark",
+    "overflow": 0,
+    "pinnedBefore": 75,
+    "pinnedAfter": 75,
+    "left": -500,
+    "width": 328,
+    "scrollWidth": 1316
+  }
+]

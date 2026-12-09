@@ -1,0 +1,34 @@
+[WebServer] (node:41848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 19 tests using 2 workers
+
+(node:41882) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:41881) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/19] e2e/products.spec.ts:75:3 › Products template › finishes a cell save when Run cancels agent work
+[2/19] e2e/products.spec.ts:4:2 › Products template › edits a price, adds a filter, uses the selection bar, and runs the scripted agent fill
+[3/19] e2e/products.spec.ts:75:3 › Products template › finishes a cell save when Pause cancels agent work
+[4/19] e2e/products.spec.ts:94:3 › Products template › requeues canceled rows when replacing a run with reduced motion false
+[5/19] e2e/products.spec.ts:94:3 › Products template › requeues canceled rows when replacing a run with reduced motion true
+[6/19] e2e/products.spec.ts:113:2 › Products template › keeps retries owned through bulk completion and replacement
+[7/19] e2e/products.spec.ts:145:2 › Products template › duplicates a running row as queued work
+[8/19] e2e/record-table.spec.ts:12:2 › RecordTable › native date Enter commits and moves down after pointer interaction
+[9/19] e2e/record-table.spec.ts:28:2 › RecordTable › typing on a native date cell opens its editor
+[10/19] e2e/record-table.spec.ts:44:2 › RecordTable › keyboard navigation, sorting, selection, row menu, and virtualization
+[11/19] e2e/record-table.spec.ts:137:2 › RecordTable › added product IDs remain unique after deleting an original product
+[12/19] e2e/record-table.spec.ts:153:2 › RecordTable › RTL arrow keys follow screen direction in Arabic
+[13/19] e2e/record-table.spec.ts:179:2 › RecordTable › inline editing by keyboard and pointer, Escape, tag picker, save marks, and selection bar
+[14/19] e2e/record-table.spec.ts:240:2 › RecordTable › Tab after editing reveals a destination column that starts outside a narrow viewport
+[15/19] e2e/record-table.spec.ts:260:2 › RecordTable › column menu, typed filters, Clear, empty slot, hiding, and keyboard column reorder
+[16/19] e2e/record-table.spec.ts:370:2 › RecordTable › RTL pointer drag on a movable column header mirrors toward the inline end
+[17/19] e2e/record-table.spec.ts:407:2 › RecordTable › long filter chip labels stay clear of removal in both directions
+[18/19] e2e/record-table.spec.ts:454:2 › RecordTable › long filter chip stays inside the filter bar at mobile width with remove button visible
+[19/19] e2e/record-table.spec.ts:479:2 › RecordTable › shows no active-cell ring at rest, activates after a click, and switches density in Columns menu
+  19 passed (25.6s)

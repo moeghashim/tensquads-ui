@@ -1,0 +1,13 @@
+[WebServer] (node:43442) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 2 tests using 1 worker
+
+(node:43473) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/2] e2e/calm-live-evidence.spec.ts:4:1 › Calm live visual states, boolean toggles, search recovery, and default totals
+[2/2] e2e/calm-live-evidence.spec.ts:52:1 › Products template Columns density controls the real grid and preserves editing
+  2 passed (3.6s)
