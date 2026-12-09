@@ -1,6 +1,6 @@
 # ActivityFeed
 
-`ActivityFeed` displays a host-driven list of live work steps (`queued`, `running`, `done`) with visible markers and state text, optional rolling counts, optional detail lines, and an optional `Squadmate` in the matching state. The host owns all state transitions and counts; the component has no internal timers.
+`ActivityFeed` displays a host-driven list of live work steps (`queued`, `running`, `done`) with visible markers and state text, optional rolling counts, optional detail lines, and an optional `Squadmate` in the matching state. The host owns all state transitions and counts; the component has no internal timers. The feed is built on a `@ui-sdk/core` primitive.
 
 | Prop | Type | Behaviour |
 | --- | --- | --- |
