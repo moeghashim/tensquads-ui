@@ -231,6 +231,36 @@ describe("CompetitorMap", () => {
 		expect(screen.getByText("4.4 (288)")).toBeInTheDocument();
 	});
 
+	it.each([null, "stack-bun"])("applies late selection %s and preserves reader clicks", (selectedId) => {
+		const onError = vi.fn();
+		const prefix = `root = CompetitorMap(${JSON.stringify(PLACES)}, ${JSON.stringify(SPOT)}`;
+		const { container, rerender } = render(
+			<TensquadsRenderer stream={prefix} isStreaming={true} onError={onError} />,
+		);
+		expect(screen.getByRole("button", { name: "1, Griddle & Co." })).toHaveAttribute("aria-pressed", "true");
+
+		const stream = `${prefix}, null, ${JSON.stringify(selectedId)}`;
+		rerender(<TensquadsRenderer stream={stream} isStreaming={true} onError={onError} />);
+		expect(container.querySelectorAll("svg circle")).toHaveLength(0);
+		if (selectedId === null) {
+			expect(screen.queryAllByRole("button", { pressed: true })).toHaveLength(0);
+			expect(screen.queryByText("Reviews")).not.toBeInTheDocument();
+		} else {
+			expect(screen.getByRole("button", { name: "3, Stack & Bun" })).toHaveAttribute("aria-pressed", "true");
+			expect(screen.getByText("4.2 (195)")).toBeInTheDocument();
+		}
+
+		rerender(<TensquadsRenderer stream={`${stream})`} isStreaming={false} onError={onError} />);
+		fireEvent.click(screen.getByRole("button", { name: "2, Olaya Smash House" }));
+		expect(screen.getByRole("button", { name: "2, Olaya Smash House" })).toHaveAttribute("aria-pressed", "true");
+		expect(screen.getByText("4.4 (288)")).toBeInTheDocument();
+
+		rerender(<TensquadsRenderer stream={`${stream}, "Olaya District")`} isStreaming={false} onError={onError} />);
+		expect(screen.getByRole("button", { name: "2, Olaya Smash House" })).toHaveAttribute("aria-pressed", "true");
+		expect(screen.getByText("4.4 (288)")).toBeInTheDocument();
+		expect(onError.mock.calls.flatMap((call) => call[0] ?? [])).toEqual([]);
+	});
+
 	it("renders English and Arabic OpenUI fixtures", () => {
 		const enFixture = readFileSync(
 			resolve(process.cwd(), "packages/ui/src/react/CompetitorMap/CompetitorMap.fixture.en.txt"),

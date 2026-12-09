@@ -65,6 +65,7 @@ function CompetitorMapOpenUIView({ props }: { props: z.infer<typeof competitorMa
 	}
 	const data = parsed.data;
 	return createElement(CompetitorMap, {
+		key: JSON.stringify(data.selectedId),
 		places: data.places,
 		spot: data.spot,
 		radius: data.radius,
