@@ -1,0 +1,12 @@
+$ pnpm run e2e:gate
+
+> @tensquads/ui@0.1.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (3ad462ed2d56f16f55f88ae70ab7b7802c80cce8, 1 commit from HEAD)
+[e2e:gate] mode: none
+[e2e:gate] env: (none)
+[e2e:gate] specs (0): none
+[e2e:gate] skipping Playwright (mode=none)
+
+EXIT 0

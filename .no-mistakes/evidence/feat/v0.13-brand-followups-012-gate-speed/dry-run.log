@@ -1,0 +1,17 @@
+$ pnpm run e2e:gate --dry-run
+
+> @tensquads/ui@0.1.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: v0.13-live (63018f3c1b7cbaa7d72643bfc8f0834d7b33bd98, 1 commit from HEAD)
+[e2e:gate] mode: selected
+[e2e:gate] env: SMOKE_ROUTES=["/components/Timeline"] E2E_ROUTES=["/components/Timeline"] OPENUI_COMPONENTS=["Timeline"]
+[e2e:gate] specs (5):
+  - e2e/agent-docs.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/openui/fixtures.spec.ts
+  - e2e/page-width.spec.ts
+[e2e:gate] dry-run: pnpm exec playwright test e2e/agent-docs.spec.ts e2e/component-docs.spec.ts e2e/locale-theme-smoke-1.spec.ts e2e/openui/fixtures.spec.ts e2e/page-width.spec.ts
+
+EXIT 0

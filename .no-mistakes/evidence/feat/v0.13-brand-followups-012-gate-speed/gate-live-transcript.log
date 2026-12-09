@@ -1,0 +1,288 @@
+=== docs-none.log ===
+$ pnpm run e2e:gate
+
+> @tensquads/ui@0.1.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: v0.13-live (9f7928d941a1a683dba6a23a742f8a19de171982, 1 commit from HEAD)
+[e2e:gate] mode: none
+[e2e:gate] env: (none)
+[e2e:gate] specs (0): none
+[e2e:gate] skipping Playwright (mode=none)
+
+EXIT 0
+
+
+=== main-nearest.log ===
+$ pnpm run e2e:gate
+
+> @tensquads/ui@0.1.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (0b1d4cf7932b454167e8956bf7c3d47ca3b1043e, 1 commit from HEAD)
+[e2e:gate] mode: none
+[e2e:gate] env: (none)
+[e2e:gate] specs (0): none
+[e2e:gate] skipping Playwright (mode=none)
+
+EXIT 0
+
+
+=== selected-real-playwright.log ===
+$ pnpm run e2e:gate
+
+> @tensquads/ui@0.1.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: v0.13-live (63018f3c1b7cbaa7d72643bfc8f0834d7b33bd98, 1 commit from HEAD)
+[e2e:gate] mode: selected
+[e2e:gate] env: SMOKE_ROUTES=["/components/Timeline"] E2E_ROUTES=["/components/Timeline"] OPENUI_COMPONENTS=["Timeline"]
+[e2e:gate] specs (5):
+  - e2e/agent-docs.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/openui/fixtures.spec.ts
+  - e2e/page-width.spec.ts
+
+Running 5 tests using 1 worker
+
+(node:17688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/5] e2e/agent-docs.spec.ts:2:2 › synthetic child validates gate filters
+e2e/agent-docs.spec.ts:2:2 › synthetic child validates gate filters
+EXECUTED_SPEC e2e/agent-docs.spec.ts
+
+[2/5] e2e/component-docs.spec.ts:2:2 › synthetic child validates gate filters
+e2e/component-docs.spec.ts:2:2 › synthetic child validates gate filters
+EXECUTED_SPEC e2e/component-docs.spec.ts
+
+[3/5] e2e/locale-theme-smoke-1.spec.ts:2:2 › synthetic child validates gate filters
+e2e/locale-theme-smoke-1.spec.ts:2:2 › synthetic child validates gate filters
+EXECUTED_SPEC e2e/locale-theme-smoke-1.spec.ts
+
+[4/5] e2e/openui/fixtures.spec.ts:2:2 › synthetic child validates gate filters
+e2e/openui/fixtures.spec.ts:2:2 › synthetic child validates gate filters
+EXECUTED_SPEC e2e/openui/fixtures.spec.ts
+
+[5/5] e2e/page-width.spec.ts:2:2 › synthetic child validates gate filters
+e2e/page-width.spec.ts:2:2 › synthetic child validates gate filters
+EXECUTED_SPEC e2e/page-width.spec.ts
+
+  5 passed (270ms)
+
+EXIT 0
+
+
+=== dry-run.log ===
+$ pnpm run e2e:gate --dry-run
+
+> @tensquads/ui@0.1.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: v0.13-live (63018f3c1b7cbaa7d72643bfc8f0834d7b33bd98, 1 commit from HEAD)
+[e2e:gate] mode: selected
+[e2e:gate] env: SMOKE_ROUTES=["/components/Timeline"] E2E_ROUTES=["/components/Timeline"] OPENUI_COMPONENTS=["Timeline"]
+[e2e:gate] specs (5):
+  - e2e/agent-docs.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/openui/fixtures.spec.ts
+  - e2e/page-width.spec.ts
+[e2e:gate] dry-run: pnpm exec playwright test e2e/agent-docs.spec.ts e2e/component-docs.spec.ts e2e/locale-theme-smoke-1.spec.ts e2e/openui/fixtures.spec.ts e2e/page-width.spec.ts
+
+EXIT 0
+
+
+=== shared-full.log ===
+$ pnpm run e2e:gate
+
+> @tensquads/ui@0.1.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: v0.13-live (5a83633ba2b8b5233a97fc878ae9ec6ea79c3945, 1 commit from HEAD)
+[e2e:gate] mode: full
+[e2e:gate] env: (none)
+[e2e:gate] specs (full suite, 2 planned):
+  - e2e/a.spec.ts
+  - e2e/b.spec.ts
+
+Running 2 tests using 1 worker
+
+(node:18160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/2] e2e/a.spec.ts:1:47 › sandbox a
+e2e/a.spec.ts:1:47 › sandbox a
+SANDBOX a
+
+[2/2] e2e/b.spec.ts:1:47 › sandbox b
+e2e/b.spec.ts:1:47 › sandbox b
+SANDBOX b
+
+  2 passed (225ms)
+
+EXIT 0
+
+
+=== unavailable-plan-full.log ===
+$ pnpm run e2e:gate
+
+> @tensquads/ui@0.1.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (0b1d4cf7932b454167e8956bf7c3d47ca3b1043e, 1 commit from HEAD)
+[e2e:gate] plan: unavailable (falling back to full suite)
+[e2e:gate] mode: full
+[e2e:gate] env: (none)
+[e2e:gate] specs: full suite
+
+Running 2 tests using 1 worker
+
+(node:18441) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/2] e2e/a.spec.ts:1:47 › sandbox a
+e2e/a.spec.ts:1:47 › sandbox a
+SANDBOX a
+
+[2/2] e2e/b.spec.ts:1:47 › sandbox b
+e2e/b.spec.ts:1:47 › sandbox b
+SANDBOX b
+
+  2 passed (205ms)
+
+EXIT 0
+
+
+=== no-base-full.log ===
+$ pnpm run e2e:gate
+
+> @tensquads/ui@0.1.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: none found (falling back to full suite)
+[e2e:gate] mode: full
+[e2e:gate] env: (none)
+[e2e:gate] specs: full suite
+
+Running 2 tests using 1 worker
+
+(node:18509) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/2] e2e/a.spec.ts:1:47 › sandbox a
+e2e/a.spec.ts:1:47 › sandbox a
+SANDBOX a
+
+[2/2] e2e/b.spec.ts:1:47 › sandbox b
+e2e/b.spec.ts:1:47 › sandbox b
+SANDBOX b
+
+  2 passed (189ms)
+
+EXIT 0
+
+
+=== child-failure-propagated.log ===
+$ pnpm run e2e:gate
+
+> @tensquads/ui@0.1.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: v0.13-live (63018f3c1b7cbaa7d72643bfc8f0834d7b33bd98, 1 commit from HEAD)
+[e2e:gate] mode: selected
+[e2e:gate] env: SMOKE_ROUTES=["/components/Timeline"] E2E_ROUTES=["/components/Timeline"] OPENUI_COMPONENTS=["Timeline"]
+[e2e:gate] specs (5):
+  - e2e/agent-docs.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/openui/fixtures.spec.ts
+  - e2e/page-width.spec.ts
+
+Running 5 tests using 1 worker
+
+(node:17982) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/5] e2e/agent-docs.spec.ts:2:2 › synthetic child validates gate filters
+  1) e2e/agent-docs.spec.ts:2:2 › synthetic child validates gate filters ───────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      1 | import {test,expect} from "@playwright/test";
+      2 |  test("synthetic child validates gate filters",()=>{
+    > 3 | expect(false).toBe(true); console.log("EXECUTED_SPEC","e2e/agent-docs.spec.ts");
+        |               ^
+      4 |  expect(process.env.SMOKE_ROUTES).toBe(Buffer.from('WyIvY29tcG9uZW50cy9UaW1lbGluZSJd','base64').toString());
+      5 |  expect(process.env.E2E_ROUTES).toBe(Buffer.from('WyIvY29tcG9uZW50cy9UaW1lbGluZSJd','base64').toString());
+      6 |  expect(process.env.OPENUI_COMPONENTS).toBe('["Timeline"]');
+        at {run-worktree}/.gate-live/e2e/agent-docs.spec.ts:3:15
+
+    Error Context: test-results/agent-docs-synthetic-child-validates-gate-filters/error-context.md
+
+
+(node:17983) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[2/5] e2e/component-docs.spec.ts:2:2 › synthetic child validates gate filters
+e2e/component-docs.spec.ts:2:2 › synthetic child validates gate filters
+EXECUTED_SPEC e2e/component-docs.spec.ts
+
+[3/5] e2e/locale-theme-smoke-1.spec.ts:2:2 › synthetic child validates gate filters
+e2e/locale-theme-smoke-1.spec.ts:2:2 › synthetic child validates gate filters
+EXECUTED_SPEC e2e/locale-theme-smoke-1.spec.ts
+
+[4/5] e2e/openui/fixtures.spec.ts:2:2 › synthetic child validates gate filters
+e2e/openui/fixtures.spec.ts:2:2 › synthetic child validates gate filters
+EXECUTED_SPEC e2e/openui/fixtures.spec.ts
+
+[5/5] e2e/page-width.spec.ts:2:2 › synthetic child validates gate filters
+e2e/page-width.spec.ts:2:2 › synthetic child validates gate filters
+EXECUTED_SPEC e2e/page-width.spec.ts
+
+  1 failed
+    e2e/agent-docs.spec.ts:2:2 › synthetic child validates gate filters ────────────────────────────
+  4 passed (420ms)
+ ELIFECYCLE  Command failed with exit code 1.
+
+EXIT 1
+
+
+=== report-failure-exit.log ===
+$ pnpm exec playwright test --config report-probe.config.ts
+
+Running 1 test using 1 worker
+
+(node:18517) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/1] report-probe/fail.spec.ts:1:47 › intentional local failure exits without serving HTML
+  1) report-probe/fail.spec.ts:1:47 › intentional local failure exits without serving HTML ─────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "expected"
+    Received: "actual"
+
+    > 1 | import {test,expect} from "@playwright/test"; test("intentional local failure exits without serving HTML",()=>{expect("actual").toBe("expected");});
+        |                                                                                                                                 ^
+        at {run-worktree}/.gate-live/report-probe/fail.spec.ts:1:129
+
+    Error Context: test-results/fail-intentional-local-failure-exits-without-serving-HTML/error-context.md
+
+
+  1 failed
+    report-probe/fail.spec.ts:1:47 › intentional local failure exits without serving HTML ──────────
+
+EXIT 1

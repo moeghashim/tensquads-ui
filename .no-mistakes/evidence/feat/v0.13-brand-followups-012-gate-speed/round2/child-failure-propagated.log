@@ -1,0 +1,67 @@
+$ pnpm run e2e:gate
+
+> @tensquads/ui@0.1.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: v0.13-live (451bf70d9f2cb2f84701f99b22681bf922c1a08a, 1 commit from HEAD)
+[e2e:gate] mode: selected
+[e2e:gate] env: SMOKE_ROUTES=["/components/Timeline"] E2E_ROUTES=["/components/Timeline"] OPENUI_COMPONENTS=["Timeline"]
+[e2e:gate] specs (5):
+  - e2e/agent-docs.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/openui/fixtures.spec.ts
+  - e2e/page-width.spec.ts
+
+Running 5 tests using 1 worker
+
+(node:27048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/5] e2e/agent-docs.spec.ts:2:2 › synthetic child validates gate filters
+  1) e2e/agent-docs.spec.ts:2:2 › synthetic child validates gate filters ───────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      1 | import {test,expect} from "@playwright/test";
+      2 |  test("synthetic child validates gate filters",()=>{
+    > 3 | expect(false).toBe(true); console.log("EXECUTED_SPEC","e2e/agent-docs.spec.ts");
+        |               ^
+      4 |  expect(process.env.SMOKE_ROUTES).toBe(Buffer.from('WyIvY29tcG9uZW50cy9UaW1lbGluZSJd','base64').toString());
+      5 |  expect(process.env.E2E_ROUTES).toBe(Buffer.from('WyIvY29tcG9uZW50cy9UaW1lbGluZSJd','base64').toString());
+      6 |  expect(process.env.OPENUI_COMPONENTS).toBe('["Timeline"]');
+        at {run-worktree}/.gate-live/e2e/agent-docs.spec.ts:3:15
+
+    Error Context: test-results/agent-docs-synthetic-child-validates-gate-filters/error-context.md
+
+
+(node:27049) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[2/5] e2e/component-docs.spec.ts:2:2 › synthetic child validates gate filters
+e2e/component-docs.spec.ts:2:2 › synthetic child validates gate filters
+EXECUTED_SPEC e2e/component-docs.spec.ts
+
+[3/5] e2e/locale-theme-smoke-1.spec.ts:2:2 › synthetic child validates gate filters
+e2e/locale-theme-smoke-1.spec.ts:2:2 › synthetic child validates gate filters
+EXECUTED_SPEC e2e/locale-theme-smoke-1.spec.ts
+
+[4/5] e2e/openui/fixtures.spec.ts:2:2 › synthetic child validates gate filters
+e2e/openui/fixtures.spec.ts:2:2 › synthetic child validates gate filters
+EXECUTED_SPEC e2e/openui/fixtures.spec.ts
+
+[5/5] e2e/page-width.spec.ts:2:2 › synthetic child validates gate filters
+e2e/page-width.spec.ts:2:2 › synthetic child validates gate filters
+EXECUTED_SPEC e2e/page-width.spec.ts
+
+  1 failed
+    e2e/agent-docs.spec.ts:2:2 › synthetic child validates gate filters ────────────────────────────
+  4 passed (422ms)
+ ELIFECYCLE  Command failed with exit code 1.
+
+EXIT 1

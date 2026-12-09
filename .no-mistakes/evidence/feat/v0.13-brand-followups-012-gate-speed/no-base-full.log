@@ -1,0 +1,27 @@
+$ pnpm run e2e:gate
+
+> @tensquads/ui@0.1.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: none found (falling back to full suite)
+[e2e:gate] mode: full
+[e2e:gate] env: (none)
+[e2e:gate] specs: full suite
+
+Running 2 tests using 1 worker
+
+(node:18509) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/2] e2e/a.spec.ts:1:47 › sandbox a
+e2e/a.spec.ts:1:47 › sandbox a
+SANDBOX a
+
+[2/2] e2e/b.spec.ts:1:47 › sandbox b
+e2e/b.spec.ts:1:47 › sandbox b
+SANDBOX b
+
+  2 passed (189ms)
+
+EXIT 0

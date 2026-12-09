@@ -1,0 +1,12 @@
+Current target: a247aa61380180fe2ed12f3b4d323f2faae943cb
+Driver: mise exec -- python3 <evidence>/round2/gate-live-driver.py
+Driver exit: 0
+Real executable surfaces: Git, scripts/gate-e2e.mjs, scripts/e2e-select.mjs, pnpm, Playwright, project HTML reporter configuration.
+Isolation: disposable .gate-live repository under current worktree; operator Git data/config excluded; source/catalog copied from current target; dependencies reused read-only.
+Synthetic inputs: docs changes, Timeline fixture change, shared package change, two-spec fallback suite, missing selector module, missing base refs, deliberately failing child specs.
+Selected plan: five child specs, only /components/Timeline for smoke/crawl and Timeline for OpenUI. Child specs independently asserted those exact filters. CI selector output is retained.
+Runtime cases: docs-only skip with nearest milestone and main; selection/filter propagation plus dry-run; shared full-suite dispatch; missing-base and unavailable-plan fallback; failure propagation; failed local report exits without serving HTML.
+No repository-wide suite was rerun. Synthetic child specs test gate orchestration, not preview component correctness.
+Configured install + verify baseline: supplied by outer executor as successful; not rerun here.
+Declarative command stages: parsed semantically, not executed. Review-fixer instructions have no live surface in this test phase; invoking a review agent or pipeline is prohibited.
+Cleanup: disposable repository removed after all subprocesses exited. No source changes.

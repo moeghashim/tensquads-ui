@@ -1,0 +1,30 @@
+{
+  "mode": "selected",
+  "specs": [
+    "e2e/agent-docs.spec.ts",
+    "e2e/component-docs.spec.ts",
+    "e2e/locale-theme-smoke-1.spec.ts",
+    "e2e/openui/fixtures.spec.ts",
+    "e2e/page-width.spec.ts"
+  ],
+  "smokeRoutes": [
+    "/components/Timeline"
+  ],
+  "crawlRoutes": [
+    "/components/Timeline"
+  ],
+  "openuiComponents": [
+    "Timeline"
+  ],
+  "shards": [
+    1,
+    2,
+    3
+  ],
+  "shardCount": 3,
+  "reasons": [
+    "Component fixture changed: packages/ui/src/react/Timeline/Timeline.fixture.en.txt -> Timeline"
+  ],
+  "predictedSeconds": 118.01,
+  "totalSeconds": 1296.43
+}

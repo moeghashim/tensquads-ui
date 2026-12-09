@@ -1,0 +1,27 @@
+$ pnpm exec playwright test --config report-probe.config.ts
+
+Running 1 test using 1 worker
+
+(node:27586) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/1] report-probe/fail.spec.ts:1:47 › intentional local failure exits without serving HTML
+  1) report-probe/fail.spec.ts:1:47 › intentional local failure exits without serving HTML ─────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "expected"
+    Received: "actual"
+
+    > 1 | import {test,expect} from "@playwright/test"; test("intentional local failure exits without serving HTML",()=>{expect("actual").toBe("expected");});
+        |                                                                                                                                 ^
+        at {run-worktree}/.gate-live/report-probe/fail.spec.ts:1:129
+
+    Error Context: test-results/fail-intentional-local-failure-exits-without-serving-HTML/error-context.md
+
+
+  1 failed
+    report-probe/fail.spec.ts:1:47 › intentional local failure exits without serving HTML ──────────
+
+EXIT 1

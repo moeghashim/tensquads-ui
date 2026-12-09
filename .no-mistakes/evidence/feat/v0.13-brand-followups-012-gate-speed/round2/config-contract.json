@@ -1,0 +1,23 @@
+{
+  "parser": "PyYAML safe_load + shlex",
+  "testCommandStages": [
+    [
+      "pnpm",
+      "install",
+      "--frozen-lockfile"
+    ],
+    [
+      "pnpm",
+      "run",
+      "check:all"
+    ],
+    [
+      "pnpm",
+      "run",
+      "e2e:gate"
+    ]
+  ],
+  "defaultPRBase": "main",
+  "runtimeExecuted": false,
+  "scope": "Declarative command contract only. Review-fixer model behavior was not executed; this phase cannot invoke another pipeline phase."
+}
