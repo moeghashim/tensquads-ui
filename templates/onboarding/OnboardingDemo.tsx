@@ -141,12 +141,12 @@ export function OnboardingDemo({
 					id: "r-goal",
 					agent: "rio",
 					state: "planning",
-					en: { title: "Draft launch announcement", detail: common.goalAssigned },
-					ar: { title: "إعداد إعلان الإطلاق", detail: common.goalAssigned },
+					en: { title: "Draft launch announcement", detail: COMMON_COPY.en.goalAssigned },
+					ar: { title: "إعداد إعلان الإطلاق", detail: COMMON_COPY.ar.goalAssigned },
 				},
 			];
 		});
-	}, [common.goalAssigned]);
+	}, []);
 
 	const handleRestart = useCallback(() => {
 		setStage("idea");

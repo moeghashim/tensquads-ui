@@ -59,6 +59,26 @@ describe("OnboardingDemo", () => {
 		expect(screen.getByText("Draft launch announcement")).toBeTruthy();
 	});
 
+	test.each(["en", "ar"] as const)("localizes an assigned goal after switching from %s", (locale) => {
+		const labels = {
+			en: { action: "Assign goal", title: "Draft launch announcement", detail: "Goal queued for Petra" },
+			ar: { action: "تعيين هدف", title: "إعداد إعلان الإطلاق", detail: "أُضيف الهدف إلى قائمة بترا" },
+		};
+		const { rerender } = render(<OnboardingDemo locale={locale} initialSquadOpen />);
+		fireEvent.click(screen.getByRole("button", { name: labels[locale].action }));
+		expect(
+			within(screen.getByText(labels[locale].title).parentElement!).getByText(labels[locale].detail),
+		).toBeInTheDocument();
+
+		const nextLocale = locale === "en" ? "ar" : "en";
+		rerender(<OnboardingDemo locale={nextLocale} initialSquadOpen />);
+		expect(
+			within(screen.getByText(labels[nextLocale].title).parentElement!).getByText(labels[nextLocale].detail),
+		).toBeInTheDocument();
+		fireEvent.click(screen.getByRole("button", { name: labels[nextLocale].action }));
+		expect(screen.getAllByText(labels[nextLocale].title)).toHaveLength(1);
+	});
+
 	test("handles honest fallback in English and Arabic and updates working composer placeholder", () => {
 		render(<OnboardingDemo locale="en" />);
 
