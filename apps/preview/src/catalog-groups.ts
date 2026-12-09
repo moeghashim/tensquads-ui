@@ -64,6 +64,7 @@ export const catalogGroups = {
 		"Timeline",
 	],
 	chat: [
+		"ActivityFeed",
 		"AgentRun",
 		"ApprovalCard",
 		"Avatar",

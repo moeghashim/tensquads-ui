@@ -247,6 +247,7 @@ const en = {
 			ChatReply: "Render Markdown and inline OpenUI.",
 			ChatLauncher: "Open the assistant conversation.",
 			AgentRun: "Show an agent's steps, elapsed time, state, and action.",
+			ActivityFeed: "Display host-driven live work steps with rolling counts and a matching squadmate.",
 			ApprovalCard: "Ask for approval or rejection.",
 			BranchSwitcher: "Switch between reply versions.",
 			Citation: "Link an inline number to a source popover.",

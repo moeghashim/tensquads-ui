@@ -1,5 +1,6 @@
 import { TensquadsRenderer } from "@tensquads/ui/openui";
 import {
+	ActivityFeed,
 	AgentRun,
 	Avatar,
 	AvatarStack,
@@ -760,6 +761,31 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 							prompt: locale === "ar" ? "تعليق صوتي عربي للمنتج" : "Product intro voiceover",
 							status: "done",
 							seconds: 14,
+						},
+					]}
+				/>
+			);
+		case "ActivityFeed":
+			return (
+				<ActivityFeed
+					heading={locale === "ar" ? "سجل البحث المباشر" : "Live research feed"}
+					subtitle={locale === "ar" ? "ماتشو · باحث السوق" : "Machu · Market researcher"}
+					squadmate="machu"
+					locale={locale}
+					steps={[
+						{
+							id: "map",
+							label: locale === "ar" ? "رصد المنافسين في الحي" : "Mapping nearby competitors",
+							state: "done",
+							count: 6,
+							countLabel: locale === "ar" ? "مواقع" : "places",
+						},
+						{
+							id: "reviews",
+							label: locale === "ar" ? "قراءة تقييمات العملاء" : "Reading customer reviews",
+							state: "running",
+							count: 840,
+							countLabel: locale === "ar" ? "تقييمًا" : "reviews",
 						},
 					]}
 				/>
