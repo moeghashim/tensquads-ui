@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { getMenu } from "./data/menus.js";
+import { getPathDataset } from "./data/onboarding-data.js";
 import { OnboardingDemo } from "./OnboardingDemo.js";
+import { formatOnboardingSar } from "./onboarding-logic.js";
 
 function stubBrowser(reducedMotion = true) {
 	vi.stubGlobal("matchMedia", (query: string) => ({
@@ -95,6 +98,70 @@ describe("OnboardingDemo", () => {
 		expect(screen.getByText("No competitors match the current filters.")).toBeTruthy();
 		fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
 		expect(screen.getByRole("table", { name: "District burger competitors" })).toBeTruthy();
+	});
+
+	test.each(["burgers", "cafe", "cantina"] as const)(
+		"keeps filtered %s pins selectable and labels individual competitor prices",
+		(path) => {
+			for (const locale of ["en", "ar"] as const) {
+				const dataset = getPathDataset(path);
+				const copy = dataset.copy[locale];
+				const view = render(
+					<OnboardingDemo
+						locale={locale}
+						initialStage="market"
+						initialPath={path}
+						initialResearchPhase="result"
+					/>,
+				);
+				const map = screen.getByRole("region", { name: new RegExp(dataset.districtLabel[locale]) });
+				expect(within(map).getAllByRole("button")).toHaveLength(6);
+				fireEvent.click(screen.getByRole("radio", { name: copy.filterBudget }));
+				const pins = within(map).getAllByRole("button");
+				expect(pins.map((pin) => pin.textContent)).toEqual(locale === "en" ? ["3", "5"] : ["٣", "٥"]);
+				const table = screen.getByRole("table", { name: copy.tableCaption });
+				const prices = screen.getByRole("list", { name: copy.priceChartTitle });
+				expect(within(table).getAllByRole("row")).toHaveLength(3);
+				expect(within(prices).getAllByRole("listitem")).toHaveLength(3);
+				for (const pin of pins) {
+					fireEvent.click(pin);
+					expect(pin.getAttribute("aria-pressed")).toBe("true");
+					const name = pin.getAttribute("aria-label")!.split(/[,،] /)[1]!;
+					expect(
+						within(table)
+							.getByRole("row", { name: new RegExp(name) })
+							.getAttribute("aria-selected"),
+					).toBe("true");
+					expect(within(map).getByText(name)).toBeTruthy();
+				}
+				expect(screen.getAllByText(locale === "en" ? "Competitors" : "المنافسون").length).toBeGreaterThan(0);
+				expect(screen.queryByText(/^(Area avg|متوسط الحي) \(/)).toBeNull();
+				fireEvent.click(screen.getByRole("switch", { name: copy.filterOpenNow }));
+				expect(
+					within(map)
+						.queryAllByRole("button")
+						.map((pin) => pin.textContent),
+				).toEqual(path === "cantina" ? [] : locale === "en" ? ["3"] : ["٣"]);
+				fireEvent.click(screen.getByRole("radio", { name: copy.filterAll }));
+				fireEvent.click(screen.getByRole("switch", { name: copy.filterOpenNow }));
+				expect(within(map).getAllByRole("button")).toHaveLength(6);
+				view.unmount();
+			}
+		},
+	);
+
+	test.each([
+		["en", "Halal filter on by default", "Halal"],
+		["ar", "فلتر الحلال مفعّل افتراضيًا", "حلال"],
+	] as const)("describes Cantina's default dietary filter accurately in %s", (locale, claim, filter) => {
+		const view = render(<OnboardingDemo locale={locale} initialStage="website" initialPath="cantina" />);
+		expect(screen.getByText(new RegExp(claim))).toBeTruthy();
+		const birria = getMenu("cantina", locale).items.find((item) => item.id === "birria_tacos")!;
+		const preview = screen.getByAltText(birria.name).parentElement!;
+		expect(within(preview).getByText(formatOnboardingSar(46, locale), { normalizer: (text) => text })).toBeTruthy();
+		view.unmount();
+		render(<OnboardingDemo locale={locale} initialStage="menu" initialPath="cantina" />);
+		expect(screen.getByRole("button", { name: filter, exact: true }).getAttribute("aria-pressed")).toBe("true");
 	});
 
 	test("carries applied gap cards from Research into WebsiteBuildFrame", () => {

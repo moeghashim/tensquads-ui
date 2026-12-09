@@ -184,7 +184,6 @@ export function ResearchStage({
 		[dataset.competitors, priceFilter, openNowOnly],
 	);
 
-	const visibleIds = useMemo(() => new Set(filteredCompetitors.map((comp) => comp.id)), [filteredCompetitors]);
 	const resolvedSelectedId = useMemo(
 		() => resolveSelectedCompetitorId(filteredCompetitors, selectedId),
 		[filteredCompetitors, selectedId],
@@ -292,12 +291,11 @@ export function ResearchStage({
 		);
 	}
 
-	const mapPlaces: CompetitorMapPlace[] = dataset.competitors.map((comp) => ({
+	const mapPlaces: CompetitorMapPlace[] = filteredCompetitors.map((comp) => ({
 		id: comp.id,
 		number: comp.pin,
 		name: comp[locale].name,
 		position: { x: comp.x, y: comp.y },
-		dimmed: !visibleIds.has(comp.id),
 		details: {
 			badge: comp[locale].priceLabel,
 			facts: [
@@ -361,10 +359,7 @@ export function ResearchStage({
 		locale === "ar"
 			? `خطتك (${formatOnboardingSar(dataset.yourTargetPrice, locale)})`
 			: `Your plan (${formatOnboardingSar(dataset.yourTargetPrice, locale)})`;
-	const areaAvgLegend =
-		locale === "ar"
-			? `متوسط الحي (${formatOnboardingSar(dataset.areaAvgPrice, locale)})`
-			: `Area avg (${formatOnboardingSar(dataset.areaAvgPrice, locale)})`;
+	const competitorsLegend = locale === "ar" ? "المنافسون" : "Competitors";
 
 	const hoursRows: readonly HoursGridRow[] = [
 		...filteredCompetitors.map((comp) => ({
@@ -524,7 +519,7 @@ export function ResearchStage({
 						</span>
 						<span className="ob-price-legend__item">
 							<span className="ob-price-legend__swatch" aria-hidden="true" />
-							{areaAvgLegend}
+							{competitorsLegend}
 						</span>
 						<span className="ob-price-legend__item">
 							<span className="ob-price-legend__swatch ob-price-legend__swatch--target" aria-hidden="true" />
