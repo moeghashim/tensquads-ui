@@ -1,0 +1,489 @@
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "Machu, Running skill"
+    - heading "Consumer research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Mapping nearby competitors 6 places Done
+      - listitem: Reading customer reviews Synthetic local records 1,240 reviews Running
+      - listitem: Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Queued
+    - status
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"running\",\"count\":840}], \"machu\")"
+  - checkbox "Streaming" [checked]
+  - text: Streaming
+  - region "Streamed research":
+    - img "Machu, Running skill"
+    - heading "Streamed research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Reading customer reviews 840 Running
+    - status
+  - status "Stream errors"
+- button "Open OpenUI Inspect"
+PASS: Initial completed steps are silent
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "Machu, Running skill"
+    - heading "Consumer research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Mapping nearby competitors 6 places Done
+      - listitem: Reading customer reviews Synthetic local records 1,241 reviews Running
+      - listitem: Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Queued
+    - status
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"running\",\"count\":840}], \"machu\")"
+  - checkbox "Streaming" [checked]
+  - text: Streaming
+  - region "Streamed research":
+    - img "Machu, Running skill"
+    - heading "Streamed research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Reading customer reviews 840 Running
+    - status
+  - status "Stream errors"
+- button "Open OpenUI Inspect"
+PASS: Count-only host update renders English Intl grouping
+PASS: Count-only update does not announce
+PASS: Exactly one polite live region in feed
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "Machu, Done"
+    - heading "Consumer research" [level=2]
+    - text: Done
+    - list:
+      - listitem: Mapping nearby competitors 6 places Done
+      - listitem: Reading customer reviews Synthetic local records 1,241 reviews Done
+      - listitem: Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Done
+    - status: "Reading customer reviews: Done. Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport: Done"
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"running\",\"count\":840}], \"machu\")"
+  - checkbox "Streaming" [checked]
+  - text: Streaming
+  - region "Streamed research":
+    - img "Machu, Running skill"
+    - heading "Streamed research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Reading customer reviews 840 Running
+    - status
+  - status "Stream errors"
+- button "Open OpenUI Inspect"
+PASS: Completion is announced
+PASS: All completed steps set feed done
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "Machu, Done"
+    - heading "Consumer research" [level=2]
+    - text: Done
+    - list:
+      - listitem: Mapping nearby competitors 6 places Done
+      - listitem: Reading customer reviews Synthetic local records 1,242 reviews Done
+      - listitem: Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Done
+    - status: "Reading customer reviews: Done. Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport: Done"
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"running\",\"count\":840}], \"machu\")"
+  - checkbox "Streaming" [checked]
+  - text: Streaming
+  - region "Streamed research":
+    - img "Machu, Running skill"
+    - heading "Streamed research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Reading customer reviews 840 Running
+    - status
+  - status "Stream errors"
+- button "Open OpenUI Inspect"
+PASS: Count update retains completion announcement
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "Machu, Running skill"
+    - heading "Consumer research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Mapping nearby competitors 6 places Done
+      - listitem: Reading customer reviews Synthetic local records 1,242 reviews Running
+      - listitem: Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Queued
+    - status
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"running\",\"count\":840}], \"machu\")"
+  - checkbox "Streaming" [checked]
+  - text: Streaming
+  - region "Streamed research":
+    - img "Machu, Running skill"
+    - heading "Streamed research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Reading customer reviews 840 Running
+    - status
+  - status "Stream errors"
+- button "Open OpenUI Inspect"
+PASS: Reset clears prior completion announcement
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "Machu, Done"
+    - heading "Consumer research" [level=2]
+    - text: Done
+    - list:
+      - listitem: Mapping nearby competitors 6 places Done
+      - listitem: Reading customer reviews Synthetic local records 1,242 reviews Done
+      - listitem: Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Done
+    - status: "Reading customer reviews: Done. Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport: Done"
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"running\",\"count\":840}], \"machu\")"
+  - checkbox "Streaming" [checked]
+  - text: Streaming
+  - region "Streamed research":
+    - img "Machu, Running skill"
+    - heading "Streamed research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Reading customer reviews 840 Running
+    - status
+  - status "Stream errors"
+- button "Open OpenUI Inspect"
+PASS: Second completion updates cleared live region
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "ماتشو، تم"
+    - heading "Consumer research" [level=2]
+    - text: تم
+    - list:
+      - listitem: رصد المنافسين في الحي ٦ places تم
+      - listitem: قراءة تقييمات العملاء Synthetic local records ١٬٢٤٢ تقييمًا تم
+      - listitem: فحص مصادر البحث والمراجعات التفصيلية لجميع المنافسين المحتملين في المنطقة والبحث عن فرص العمل الجديدة تم
+    - status: "Reading customer reviews: Done. Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport: Done"
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"running\",\"count\":840}], \"machu\")"
+  - checkbox "Streaming" [checked]
+  - text: Streaming
+  - region "Streamed research":
+    - img "ماتشو، قيد العمل"
+    - heading "Streamed research" [level=2]
+    - text: قيد العمل
+    - list:
+      - listitem: Reading customer reviews ٨٤٠ قيد العمل
+    - status
+  - status "Stream errors"
+- button "Open OpenUI Inspect"
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "ماتشو، قيد العمل"
+    - heading "Consumer research" [level=2]
+    - text: قيد العمل
+    - list:
+      - listitem: رصد المنافسين في الحي ٦ places تم
+      - listitem: قراءة تقييمات العملاء Synthetic local records ١٬٢٤٢ تقييمًا قيد العمل
+      - listitem: فحص مصادر البحث والمراجعات التفصيلية لجميع المنافسين المحتملين في المنطقة والبحث عن فرص العمل الجديدة في الانتظار
+    - status
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"running\",\"count\":840}], \"machu\")"
+  - checkbox "Streaming" [checked]
+  - text: Streaming
+  - region "Streamed research":
+    - img "ماتشو، قيد العمل"
+    - heading "Streamed research" [level=2]
+    - text: قيد العمل
+    - list:
+      - listitem: Reading customer reviews ٨٤٠ قيد العمل
+    - status
+  - status "Stream errors"
+- button "Open OpenUI Inspect"
+PASS: Arabic reset clears announcement
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "ماتشو، قيد العمل"
+    - heading "Consumer research" [level=2]
+    - text: قيد العمل
+    - list:
+      - listitem: رصد المنافسين في الحي ٦ places تم
+      - listitem: قراءة تقييمات العملاء Synthetic local records ١٬٢٤٣ تقييمًا قيد العمل
+      - listitem: فحص مصادر البحث والمراجعات التفصيلية لجميع المنافسين المحتملين في المنطقة والبحث عن فرص العمل الجديدة في الانتظار
+    - status
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"running\",\"count\":840}], \"machu\")"
+  - checkbox "Streaming" [checked]
+  - text: Streaming
+  - region "Streamed research":
+    - img "ماتشو، قيد العمل"
+    - heading "Streamed research" [level=2]
+    - text: قيد العمل
+    - list:
+      - listitem: Reading customer reviews ٨٤٠ قيد العمل
+    - status
+  - status "Stream errors"
+- button "Open OpenUI Inspect"
+PASS: Arabic count uses Arabic-Indic digits and grouping
+PASS: Arabic count-only update is silent
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "ماتشو، تم"
+    - heading "Consumer research" [level=2]
+    - text: تم
+    - list:
+      - listitem: رصد المنافسين في الحي ٦ places تم
+      - listitem: قراءة تقييمات العملاء Synthetic local records ١٬٢٤٣ تقييمًا تم
+      - listitem: فحص مصادر البحث والمراجعات التفصيلية لجميع المنافسين المحتملين في المنطقة والبحث عن فرص العمل الجديدة تم
+    - status: "قراءة تقييمات العملاء: تم، فحص مصادر البحث والمراجعات التفصيلية لجميع المنافسين المحتملين في المنطقة والبحث عن فرص العمل الجديدة: تم"
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"running\",\"count\":840}], \"machu\")"
+  - checkbox "Streaming" [checked]
+  - text: Streaming
+  - region "Streamed research":
+    - img "ماتشو، قيد العمل"
+    - heading "Streamed research" [level=2]
+    - text: قيد العمل
+    - list:
+      - listitem: Reading customer reviews ٨٤٠ قيد العمل
+    - status
+  - status "Stream errors"
+- button "Open OpenUI Inspect"
+PASS: Arabic completion announced
+PASS: Arabic long labels fit 390px viewport
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "Machu, Done"
+    - heading "Consumer research" [level=2]
+    - text: Done
+    - list:
+      - listitem: Mapping nearby competitors 6 places Done
+      - listitem: Reading customer reviews Synthetic local records 1,243 reviews Done
+      - listitem: Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Done
+    - status: "قراءة تقييمات العملاء: تم، فحص مصادر البحث والمراجعات التفصيلية لجميع المنافسين المحتملين في المنطقة والبحث عن فرص العمل الجديدة: تم"
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"running\",\"count\":840}], \"machu\")"
+  - checkbox "Streaming" [checked]
+  - text: Streaming
+  - region "Streamed research":
+    - img "Machu, Running skill"
+    - heading "Streamed research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Reading customer reviews 840 Running
+    - status
+  - status "Stream errors"
+- button "Open OpenUI Inspect"
+PASS: Unbroken English long label fits 390px viewport
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "Machu, Running skill"
+    - heading "Consumer research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Mapping nearby competitors 6 places Done
+      - listitem: Reading customer reviews Synthetic local records 1,243 reviews Running
+      - listitem: Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Queued
+    - status
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"running\",\"count\":840}], \"machu\")"
+  - checkbox "Streaming" [checked]
+  - text: Streaming
+  - region "Streamed research":
+    - img "Machu, Running skill"
+    - heading "Streamed research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Reading customer reviews 840 Running
+    - status
+  - status "Stream errors"
+- button "Open OpenUI Inspect"
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "Machu, Running skill"
+    - heading "Consumer research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Mapping nearby competitors 6 places Done
+      - listitem: Reading customer reviews Synthetic local records 1,244 reviews Running
+      - listitem: Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Queued
+    - status
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"running\",\"count\":840}], \"machu\")"
+  - checkbox "Streaming" [checked]
+  - text: Streaming
+  - region "Streamed research":
+    - img "Machu, Running skill"
+    - heading "Streamed research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Reading customer reviews 840 Running
+    - status
+  - status "Stream errors"
+- button "Open OpenUI Inspect"
+Reduced-motion active animations (D36 permits opacity fades): []
+PASS: Reduced motion replaces movement with opacity fades only, per PLAN D36
+PASS: All three state labels remain readable under reduced motion
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "Machu, Running skill"
+    - heading "Consumer research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Mapping nearby competitors 6 places Done
+      - listitem: Reading customer reviews Synthetic local records 1,244 reviews Running
+      - listitem: Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Queued
+    - status
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\""
+  - checkbox "Streaming" [checked]
+  - text: Streaming
+  - region "Streamed research":
+    - img "Machu, Running skill"
+    - heading "Streamed research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Reading customer reviews 840 Running
+    - status
+  - status "Stream errors"
+- button "Open OpenUI Inspect"
+PASS: Partial invalid streamed props retain last valid feed
+PASS: Partial streamed props retain previous label
+PASS: Partial streamed props retain previous state
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "Machu, Running skill"
+    - heading "Consumer research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Mapping nearby competitors 6 places Done
+      - listitem: Reading customer reviews Synthetic local records 1,244 reviews Running
+      - listitem: Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Queued
+    - status
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"done\",\"count\":1240}], \"machu\")"
+  - checkbox "Streaming" [checked]
+  - text: Streaming
+  - region "Streamed research":
+    - img "Machu, Done"
+    - heading "Streamed research" [level=2]
+    - text: Done
+    - list:
+      - listitem: Reading customer reviews 1,240 Done
+    - status: "Reading customer reviews: Done"
+  - status "Stream errors"
+- button "Open OpenUI Inspect"
+PASS: Complete stream advances retained feed to done
+PASS: Stream completion announces once
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count"
+  - button "Complete review"
+  - button "Reset review"
+  - button "Switch locale"
+  - region "Consumer research":
+    - img "Machu, Running skill"
+    - heading "Consumer research" [level=2]
+    - text: Running
+    - list:
+      - listitem: Mapping nearby competitors 6 places Done
+      - listitem: Reading customer reviews Synthetic local records 1,244 reviews Running
+      - listitem: Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Queued
+    - status
+  - heading "Stream controls" [level=2]
+  - text: OpenUI stream
+  - textbox "OpenUI stream": "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"done\",\"count\":1240}], \"machu\")"
+  - checkbox "Streaming"
+  - text: Streaming
+  - region "Streamed research":
+    - img "Machu, Done"
+    - heading "Streamed research" [level=2]
+    - text: Done
+    - list:
+      - listitem: Reading customer reviews 1,240 Done
+    - status: "Reading customer reviews: Done"
+  - status "Stream errors": "[]"
+- button "Open OpenUI Inspect"
+PASS: Completed stream remains visible after streaming ends
+PASS: No OpenUI rendering errors

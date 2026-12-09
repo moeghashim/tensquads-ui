@@ -1,0 +1,117 @@
+{
+  "oracle": "Task 006 acceptance criteria and R1 reset regression. Public React and OpenUI interfaces on localhost with synthetic inputs.",
+  "results": [
+    {
+      "name": "gallery-progression-reset",
+      "result": "pass",
+      "detail": {
+        "initialStates": [
+          "Done",
+          "Running",
+          "Queued"
+        ],
+        "completion": "Reading customer reviews: Done",
+        "afterReset": "",
+        "repeatCompletion": "Reading customer reviews: Done",
+        "finalAnnouncement": "Checking opening hours: Done",
+        "finalState": "done"
+      }
+    },
+    {
+      "name": "host-counts-silent",
+      "result": "pass",
+      "detail": {
+        "countBefore": "840",
+        "countAfter": "1,240",
+        "countUpdateLiveRegionMutations": [],
+        "politeRegions": 1,
+        "optionalFieldsOmitted": "readable queued step, no count or portrait"
+      }
+    },
+    {
+      "name": "reduced-motion",
+      "result": "pass",
+      "detail": {
+        "runningAnimationsBefore": 3,
+        "runningAnimationsWithPreference": 0,
+        "labels": [
+          "Done",
+          "Running",
+          "Queued"
+        ],
+        "countsReadable": true
+      }
+    },
+    {
+      "name": "localized-mobile-layout",
+      "result": "pass",
+      "detail": {
+        "gallery": [
+          {
+            "locale": "en",
+            "theme": "light",
+            "content": 390,
+            "viewport": 390,
+            "axeViolations": 0
+          },
+          {
+            "locale": "en",
+            "theme": "dark",
+            "content": 390,
+            "viewport": 390,
+            "axeViolations": 0
+          },
+          {
+            "locale": "ar",
+            "theme": "light",
+            "content": 390,
+            "viewport": 390,
+            "axeViolations": 0
+          },
+          {
+            "locale": "ar",
+            "theme": "dark",
+            "content": 390,
+            "viewport": 390,
+            "axeViolations": 0
+          }
+        ],
+        "longUnbrokenArabic": {
+          "content": 364,
+          "viewport": 364,
+          "document": 390
+        },
+        "formattedCount": "١٬٢٤٠"
+      }
+    },
+    {
+      "name": "openui-partial-stream",
+      "result": "pass",
+      "detail": {
+        "snapshots": [
+          {
+            "locale": "en",
+            "retainedLabels": [
+              "Mapping nearby competitors",
+              "Reading customer reviews",
+              "Checking opening hours"
+            ],
+            "afterCompletion": "Reading customer reviews: Done"
+          },
+          {
+            "locale": "ar",
+            "retainedLabels": [
+              "رصد المنافسين في الحي",
+              "قراءة تقييمات العملاء",
+              "فحص ساعات العمل"
+            ],
+            "afterCompletion": "قراءة تقييمات العملاء: تم"
+          }
+        ],
+        "rendererErrors": []
+      }
+    }
+  ],
+  "pageErrors": [],
+  "driverCorrection": "Initial streaming assertions passed, but the driver incorrectly treated empty onError callback arrays as errors. Flattened callback batches and reran only streaming: exit 0."
+}

@@ -1,0 +1,94 @@
+{
+  "oracle": "Task 006 acceptance criteria and R1 reset regression. Public React and OpenUI interfaces on localhost with synthetic inputs.",
+  "results": [
+    {
+      "name": "gallery-progression-reset",
+      "result": "pass",
+      "detail": {
+        "initialStates": [
+          "Done",
+          "Running",
+          "Queued"
+        ],
+        "completion": "Reading customer reviews: Done",
+        "afterReset": "",
+        "repeatCompletion": "Reading customer reviews: Done",
+        "finalAnnouncement": "Checking opening hours: Done",
+        "finalState": "done"
+      }
+    },
+    {
+      "name": "host-counts-silent",
+      "result": "pass",
+      "detail": {
+        "countBefore": "840",
+        "countAfter": "1,240",
+        "countUpdateLiveRegionMutations": [],
+        "politeRegions": 1,
+        "optionalFieldsOmitted": "readable queued step, no count or portrait"
+      }
+    },
+    {
+      "name": "reduced-motion",
+      "result": "pass",
+      "detail": {
+        "runningAnimationsBefore": 3,
+        "runningAnimationsWithPreference": 0,
+        "labels": [
+          "Done",
+          "Running",
+          "Queued"
+        ],
+        "countsReadable": true
+      }
+    },
+    {
+      "name": "localized-mobile-layout",
+      "result": "pass",
+      "detail": {
+        "gallery": [
+          {
+            "locale": "en",
+            "theme": "light",
+            "content": 390,
+            "viewport": 390,
+            "axeViolations": 0
+          },
+          {
+            "locale": "en",
+            "theme": "dark",
+            "content": 390,
+            "viewport": 390,
+            "axeViolations": 0
+          },
+          {
+            "locale": "ar",
+            "theme": "light",
+            "content": 390,
+            "viewport": 390,
+            "axeViolations": 0
+          },
+          {
+            "locale": "ar",
+            "theme": "dark",
+            "content": 390,
+            "viewport": 390,
+            "axeViolations": 0
+          }
+        ],
+        "longUnbrokenArabic": {
+          "content": 364,
+          "viewport": 364,
+          "document": 390
+        },
+        "formattedCount": "١٬٢٤٠"
+      }
+    },
+    {
+      "name": "openui-partial-stream",
+      "result": "fail",
+      "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 5\n\n- Array []\n+ Array [\n+   Array [],\n+   Array [],\n+   Array [],\n+ ]\n    at captureRawStack ({run-worktree}/node_modules/.pnpm/playwright-core@1.64.1/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep ({run-worktree}/node_modules/.pnpm/playwright@1.64.1/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toEqual ({run-worktree}/node_modules/.pnpm/playwright@1.64.1/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at {run-worktree}/.activity-validation/drive.mjs:95:55\n    at async scenario ({run-worktree}/.activity-validation/drive.mjs:10:52)\n    at async file://{run-worktree}/.activity-validation/drive.mjs:77:1"
+    }
+  ],
+  "pageErrors": []
+}

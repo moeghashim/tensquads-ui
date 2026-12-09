@@ -1,0 +1,33 @@
+{
+  "oracle": "Task 006 acceptance criteria and R1 reset regression. Public React and OpenUI interfaces on localhost with synthetic inputs.",
+  "results": [
+    {
+      "name": "openui-partial-stream",
+      "result": "pass",
+      "detail": {
+        "snapshots": [
+          {
+            "locale": "en",
+            "retainedLabels": [
+              "Mapping nearby competitors",
+              "Reading customer reviews",
+              "Checking opening hours"
+            ],
+            "afterCompletion": "Reading customer reviews: Done"
+          },
+          {
+            "locale": "ar",
+            "retainedLabels": [
+              "رصد المنافسين في الحي",
+              "قراءة تقييمات العملاء",
+              "فحص ساعات العمل"
+            ],
+            "afterCompletion": "قراءة تقييمات العملاء: تم"
+          }
+        ],
+        "rendererErrors": []
+      }
+    }
+  ],
+  "pageErrors": []
+}

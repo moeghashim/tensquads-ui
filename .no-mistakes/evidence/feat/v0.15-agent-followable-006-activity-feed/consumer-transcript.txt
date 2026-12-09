@@ -1,0 +1,120 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → ActivityFeed disposable consumer (http://127.0.0.1:5197/)
+- title: "ActivityFeed disposable consumer" [url=http://127.0.0.1:5197/]
+- main:
+  - heading "Disposable ActivityFeed consumer" [level=1]
+  - button "Increment count" [ref=e1]
+  - button "Complete review" [ref=e2]
+  - button "Reset review" [ref=e3]
+  - button "Switch locale" [ref=e4]
+  - region "Consumer research" [ref=e5]:
+    - image "Machu, Running skill"
+    - heading "Consumer research" [level=2]
+    - text: "Running"
+    - list:
+      - listitem: "Mapping nearby competitors 6 places Done"
+      - listitem: "Reading customer reviews Synthetic local records 1,240 reviews Running"
+      - listitem: "Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Queued"
+    - status
+  - heading "Stream controls" [level=2]
+  - label:
+    - text: "OpenUI stream"
+    - textbox "OpenUI stream" [ref=e6]: "root = ActivityFeed(\"Streamed research\", [{\"id\":\"reviews\",\"label\":\"Reading customer reviews\",\"state\":\"running\",\"count\":840}], \"machu\")"
+  - label:
+    - checkbox "Streaming" [ref=e7] [checked]
+    - text: "Streaming"
+  - region "Streamed research" [ref=e8]:
+    - image "Machu, Running skill"
+    - heading "Streamed research" [level=2]
+    - text: "Running"
+    - list:
+      - listitem: "Reading customer reviews 840 Running"
+    - status
+- button "Open OpenUI Inspect" [ref=e9]
+PASS: Initial completed steps are silent
+@@ -3 +3 @@
+-  - button "Increment count" [ref=e1]
++  - button "Increment count" [ref=e1] [focused]
+@@ -13 +13 @@
+-      - listitem: "Reading customer reviews Synthetic local records 1,240 reviews Running"
++      - listitem: "Reading customer reviews Synthetic local records 1,241 reviews Running"
+
+PASS: Count-only host update renders English Intl grouping
+PASS: Count-only update does not announce
+PASS: Exactly one polite live region in feed
+@@ -3,2 +3,2 @@
+-  - button "Increment count" [ref=e1] [focused]
+-  - button "Complete review" [ref=e2]
++  - button "Increment count" [ref=e1]
++  - button "Complete review" [ref=e2] [focused]
+@@ -8 +8 @@
+-    - image "Machu, Running skill"
++    - image "Machu, Done"
+@@ -10 +10 @@
+-    - text: "Running"
++    - text: "Done"
+@@ -13,3 +13,3 @@
+-      - listitem: "Reading customer reviews Synthetic local records 1,241 reviews Running"
+-      - listitem: "Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Queued"
+-    - status
++      - listitem: "Reading customer reviews Synthetic local records 1,241 reviews Done"
++      - listitem: "Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Done"
++    - status: "Reading customer reviews: Done. Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport: Done"
+
+PASS: Completion is announced
+PASS: All completed steps set feed done
+@@ -3,2 +3,2 @@
+-  - button "Increment count" [ref=e1]
+-  - button "Complete review" [ref=e2] [focused]
++  - button "Increment count" [ref=e1] [focused]
++  - button "Complete review" [ref=e2]
+@@ -13 +13 @@
+-      - listitem: "Reading customer reviews Synthetic local records 1,241 reviews Done"
++      - listitem: "Reading customer reviews Synthetic local records 1,242 reviews Done"
+
+PASS: Count update retains completion announcement
+@@ -3 +3 @@
+-  - button "Increment count" [ref=e1] [focused]
++  - button "Increment count" [ref=e1]
+@@ -5 +5 @@
+-  - button "Reset review" [ref=e3]
++  - button "Reset review" [ref=e3] [focused]
+@@ -8 +8 @@
+-    - image "Machu, Done"
++    - image "Machu, Running skill"
+@@ -10 +10 @@
+-    - text: "Done"
++    - text: "Running"
+@@ -13,3 +13,3 @@
+-      - listitem: "Reading customer reviews Synthetic local records 1,242 reviews Done"
+-      - listitem: "Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Done"
+-    - status: "Reading customer reviews: Done. Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport: Done"
++      - listitem: "Reading customer reviews Synthetic local records 1,242 reviews Running"
++      - listitem: "Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Queued"
++    - status
+
+PASS: Reset clears prior completion announcement
+@@ -4,2 +4,2 @@
+-  - button "Complete review" [ref=e2]
+-  - button "Reset review" [ref=e3] [focused]
++  - button "Complete review" [ref=e2] [focused]
++  - button "Reset review" [ref=e3]
+@@ -8 +8 @@
+-    - image "Machu, Running skill"
++    - image "Machu, Done"
+@@ -10 +10 @@
+-    - text: "Running"
++    - text: "Done"
+@@ -13,3 +13,3 @@
+-      - listitem: "Reading customer reviews Synthetic local records 1,242 reviews Running"
+-      - listitem: "Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Queued"
+-    - status
++      - listitem: "Reading customer reviews Synthetic local records 1,242 reviews Done"
++      - listitem: "Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport Done"
++    - status: "Reading customer reviews: Done. Reviewingaverylongunbrokensourceidentifierthatmustwrapatmobilewidthwithoutoverflowingthefeedandtheviewport: Done"
+
+PASS: Second completion updates cleared live region
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+Error: Path "~/.no-mistakes/evidence/01M9E6JAE75MZYN9JXE1AADE1Y/consumer-en-completed.png" escapes the session directory
+    at <eval> (repl.js:27:23)
+[error | 3674ms]
