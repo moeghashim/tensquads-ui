@@ -185,9 +185,7 @@ describe("ActivityFeed", () => {
 		for (const resetState of ["queued", "running", "removed"] as const) {
 			rerender(<ActivityFeed heading="Feed" locale={locale} steps={[{ ...step, state: "done" }]} />);
 			expect(liveRegion).toHaveTextContent(expected);
-			rerender(
-				<ActivityFeed heading="Feed" locale={locale} steps={[{ ...step, state: "done", count: 1240 }]} />,
-			);
+			rerender(<ActivityFeed heading="Feed" locale={locale} steps={[{ ...step, state: "done", count: 1240 }]} />);
 			expect(liveRegion).toHaveTextContent(expected);
 			rerender(
 				<ActivityFeed
