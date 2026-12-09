@@ -56,9 +56,12 @@ export function parseTemplateCopyIt(markdown: string): string {
 export function parseTemplateSiblingDependencies(markdown: string, templateName: string): string[] {
 	const section = extractReadmeSection(markdown, "Copy it");
 	const siblings = new Set<string>();
-	for (const match of section.matchAll(/(?:templates\/|\.\.\/)([a-z0-9-]+)\//g)) {
-		const candidate = match[1];
-		if (candidate && candidate !== templateName) siblings.add(candidate);
+	for (const sentence of section.split(/[.!?](?:\s+|$)/)) {
+		if (!/\bsibling folder\b/i.test(sentence) || /\b(?:not|without)\b|\bno\s/i.test(sentence)) continue;
+		for (const match of sentence.matchAll(/templates\/([a-z0-9-]+)\//g)) {
+			const candidate = match[1];
+			if (candidate && candidate !== templateName) siblings.add(candidate);
+		}
 	}
 	return [...siblings].sort();
 }

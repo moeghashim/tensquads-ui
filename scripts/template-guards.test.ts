@@ -128,6 +128,38 @@ const templateDirectories = readdirSync(templatesRoot, { withFileTypes: true })
 	.map((entry) => entry.name)
 	.sort();
 
+describe("template sibling declarations", () => {
+	test.each([
+		["This template does not require `templates/app-shell/`.", []],
+		["Copy `templates/products/` and its sibling folder `templates/app-shell/`.", ["app-shell"]],
+		["For a complete workspace page, also copy `templates/app-shell/` as a sibling folder.", ["app-shell"]],
+		["See [App shell](../app-shell/README.md).", []],
+		["Do not copy `templates/app-shell/` as a sibling folder.", []],
+		["Use without the sibling folder `templates/app-shell/`.", []],
+		["No sibling folder `templates/app-shell/` is needed.", []],
+		["Copy `../app-shell/` as a sibling folder.", []],
+		[
+			"This does not need a shell. Copy `templates/app-shell/` as a sibling folder. See `templates/chat/`.",
+			["app-shell"],
+		],
+	])("extracts only affirmative sibling declarations: %s", (sentence, expected) => {
+		const dependencies = parseTemplateSiblingDependencies(`## Copy it\n\n${sentence}`, "products");
+		expect(dependencies).toEqual(expected);
+		const errors = validateTemplateSource(
+			'import { AppShell } from "../app-shell/AppShell";',
+			join(templatesRoot, "products/fixture.tsx"),
+			"products",
+			new Set(dependencies),
+		);
+		expect(errors.length).toBe(expected.length === 0 ? 1 : 0);
+	});
+
+	test("onboarding declares no sibling dependencies", () => {
+		const readme = readFileSync(join(templatesRoot, "onboarding/README.md"), "utf8");
+		expect(parseTemplateSiblingDependencies(readme, "onboarding")).toEqual([]);
+	});
+});
+
 describe("template import guard", () => {
 	test("rejects internal, third-party and undeclared sibling imports", () => {
 		const importerPath = join(templatesRoot, "dashboard", "Dashboard.tsx");
