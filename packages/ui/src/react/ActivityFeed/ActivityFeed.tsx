@@ -136,7 +136,6 @@ const activityFeedPrimitive = definePrimitive({
 			props: { label: "string" },
 			attrs: (state, { props }) => ({
 				"aria-label": props.label,
-				"aria-busy": state.feedState === "running" ? "true" : undefined,
 				"data-state": state.feedState,
 			}),
 		}),

@@ -290,32 +290,4 @@ describe("ActivityFeed", () => {
 		expect(screen.getByRole("heading", { name: "سجل البحث المباشر" })).toBeInTheDocument();
 		expect(screen.getByText("قراءة تقييمات العملاء")).toBeInTheDocument();
 	});
-
-	it("sets aria-busy on the root only while a step is running", () => {
-		const { container, rerender } = render(<ActivityFeed heading="Feed" steps={SAMPLE_STEPS_EN} />);
-		const root = container.querySelector('[data-slot="activity-feed"]');
-		expect(root).toHaveAttribute("aria-busy", "true");
-
-		rerender(
-			<ActivityFeed
-				heading="Feed"
-				steps={[
-					{ id: "a", label: "Step A", state: "queued" },
-					{ id: "b", label: "Step B", state: "queued" },
-				]}
-			/>,
-		);
-		expect(root).not.toHaveAttribute("aria-busy");
-
-		rerender(
-			<ActivityFeed
-				heading="Feed"
-				steps={[
-					{ id: "a", label: "Step A", state: "done" },
-					{ id: "b", label: "Step B", state: "done" },
-				]}
-			/>,
-		);
-		expect(root).not.toHaveAttribute("aria-busy");
-	});
 });
