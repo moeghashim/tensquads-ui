@@ -22,6 +22,8 @@ Place the component inside [AppShell](../app-shell/README.md) and import its `ap
 
 Set `lang` and `dir` on `<html>`. For Arabic, pass `locale="ar"` and set `lang="ar" dir="rtl"`. Set `data-theme="light"` or `data-theme="dark"` to choose a theme. Pass `copy` to override the localized defaults.
 
+`ChatPage.tsx` is a client file (`"use client"`). A Next.js App Router server page can render it directly.
+
 ## Replace the sample content
 
 Replace the sample conversation and hand-offs. The sample transport returns scripted text. Replace the scripted transport in `useChat` to connect your agent, and replace the sample reply and its action with your agent's messages. Pass `onReplay` to reset the conversation in place by remounting the component with a new key.

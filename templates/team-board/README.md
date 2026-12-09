@@ -21,6 +21,8 @@ Follow the [consumer stylesheet setup](../../README.md#styles-locale-and-theme),
 
 Set `lang` and `dir` on `<html>`. For Arabic, pass `locale="ar"` and set `lang="ar" dir="rtl"`. Set `data-theme="light"` or `data-theme="dark"` to choose a theme.
 
+`TeamBoard.tsx` is a client file (`"use client"`). A Next.js App Router server page can render it directly.
+
 ## Connect your data and actions
 
 The template takes plain data and emits actions. It knows nothing about a server or transport.

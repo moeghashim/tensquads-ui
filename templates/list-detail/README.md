@@ -21,6 +21,8 @@ Follow the [consumer stylesheet setup](../../README.md#styles-locale-and-theme),
 
 Set `lang` and `dir` on `<html>`. For Arabic, pass `locale="ar"` and set `lang="ar" dir="rtl"`. Dates, order numbers and SAR amounts use Arabic-Indic digits. Set `data-theme="light"` or `data-theme="dark"` to choose a theme.
 
+`ListDetail.tsx` is a client file (`"use client"`). A Next.js App Router server page can render it directly.
+
 ## Use your order data
 
 Pass `orders` newest first, with Gregorian ISO dates, prices in SAR and localized text. Pass the VAT amount from the order when available. The template otherwise calculates VAT at 15%. Set `links` to your app routes. The template includes AppShell; do not wrap it in another shell.

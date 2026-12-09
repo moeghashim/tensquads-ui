@@ -22,6 +22,8 @@ Place the component inside [AppShell](../app-shell/README.md) and import its `ap
 
 Set `lang` and `dir` on `<html>`. For Arabic, pass `locale="ar"` and set `lang="ar" dir="rtl"`. Set `data-theme="light"` or `data-theme="dark"` to choose a theme. Pass `copy` to override the localized defaults.
 
+`Settings.tsx` is a client file (`"use client"`). A Next.js App Router server page can render it directly.
+
 ## Replace the sample content
 
 Pass your current `rules` and update them through `onToggleRule`. Persist form submissions through `onSave` and set `saved` when the save succeeds. Replace the sample limits with your workspace policy.

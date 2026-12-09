@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, Input, Squadmate } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
 import { type FormEvent, useEffect, useRef, useState } from "react";

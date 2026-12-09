@@ -29,6 +29,8 @@ export function DemoPage() {
 
 Follow the [library setup](../../README.md#styles-locale-and-theme) for styles, document language, direction, and theme.
 
+`OnboardingDemo.tsx`, `InterviewStage.tsx`, `ResearchStage.tsx`, `WebsiteStage.tsx`, and `menu/MenuKiosk.tsx` are client files (`"use client"`). A Next.js App Router server page can render `OnboardingDemo` or `MenuKiosk` directly.
+
 ## Interactive menu kiosk
 
 The tap-only menu kiosk (`templates/onboarding/menu/MenuKiosk.tsx`) renders Burgers (`Night Griddle`), Café (`Dunes Roastery`), and Cantina (`Sol & Comal Cantina`) in English and Arabic with SAR pricing.

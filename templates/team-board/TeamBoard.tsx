@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	AgentRun,
 	type AgentRunAction,

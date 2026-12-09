@@ -21,6 +21,8 @@ Follow the [consumer stylesheet setup](../../README.md#styles-locale-and-theme),
 
 Set `lang` and `dir` on `<html>`. For Arabic, pass `locale="ar"` and set `lang="ar" dir="rtl"`. Set `data-theme="light"` or `data-theme="dark"` to choose a theme.
 
+`Products.tsx` is a client file (`"use client"`). A Next.js App Router server page can render it directly.
+
 ## Catalog controls
 
 The template starts in the All view with comfortable density. Product cells show one-letter thumbnail fallbacks. SKU is a separate column, hidden by default, but search still matches it. Price shows the currency in its header. Only Status uses badges in the grid; Category is plain text. Totals start off. Use Columns to show SKU or change density, and a column header's Totals submenu to enable a calculation.

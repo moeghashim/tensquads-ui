@@ -20,6 +20,8 @@ Follow the [consumer stylesheet setup](../../README.md#styles-locale-and-theme),
 
 Set `lang` and `dir` on `<html>`. For Arabic, pass `locale="ar"` and set `lang="ar" dir="rtl"`. Set `data-theme="light"` or `data-theme="dark"` to choose a theme. Pass `copy` to override the localized defaults.
 
+`AppShell.tsx` has no hooks or event handlers and needs no `"use client"` directive. A Next.js App Router server page can render it directly.
+
 ## Replace the sample content
 
 Set `links` to your app routes and `current` to the active destination. The Orders destination appears when `links.orders` is set or `current="orders"`. The Team board destination appears when `links.board` is set or `current="board"`. The Products destination has its own box icon and appears when `links.products` is set or `current="products"`. Replace the brand, sidebar labels, account and sample content through `copy` and `children`. Import `appShellCopy` from `AppShell.tsx` to extend the localized defaults.
