@@ -1,0 +1,94 @@
+[
+  {
+    "step": "Keyboard Enter applies streamed card and emits one action",
+    "detail": [
+      {
+        "type": "InsightCardAction",
+        "params": {
+          "title": "Late-night gap",
+          "applied": true
+        },
+        "humanFriendlyMessage": "Use this",
+        "formName": "InsightCard",
+        "formState": {}
+      }
+    ]
+  },
+  {
+    "step": "Space reverses applied state while keeping name and focus",
+    "detail": {
+      "type": "InsightCardAction",
+      "params": {
+        "title": "Late-night gap",
+        "applied": false
+      },
+      "humanFriendlyMessage": "Use this",
+      "formName": "InsightCard",
+      "formState": {}
+    }
+  },
+  {
+    "step": "Host veto and rejection leave card unapplied",
+    "detail": [
+      {
+        "type": "InsightCardAction",
+        "params": {
+          "title": "Late-night gap",
+          "applied": true
+        },
+        "humanFriendlyMessage": "Use this",
+        "formName": "InsightCard",
+        "formState": {}
+      },
+      {
+        "type": "InsightCardAction",
+        "params": {
+          "title": "Late-night gap",
+          "applied": false
+        },
+        "humanFriendlyMessage": "Use this",
+        "formName": "InsightCard",
+        "formState": {}
+      },
+      {
+        "type": "InsightCardAction",
+        "params": {
+          "title": "Late-night gap",
+          "applied": true
+        },
+        "humanFriendlyMessage": "Use this",
+        "formName": "InsightCard",
+        "formState": {}
+      },
+      {
+        "type": "InsightCardAction",
+        "params": {
+          "title": "Late-night gap",
+          "applied": true
+        },
+        "humanFriendlyMessage": "Use this",
+        "formName": "InsightCard",
+        "formState": {}
+      }
+    ]
+  },
+  {
+    "step": "Pending host blocks repeated activation until accepted",
+    "detail": {
+      "pendingEvents": 5,
+      "applied": true
+    }
+  },
+  {
+    "step": "Controlled card reverses and reapplies; all-null optional card renders without action",
+    "detail": true
+  },
+  {
+    "step": "Unsorted input ranks owner second, target crosses all tracks, tooltip works and legacy bars omit legend",
+    "detail": "High\n40\nHigh: 40\nOwner\nYou\n20\nLow\n10\nYou\nTarget 30"
+  },
+  {
+    "step": "Null OpenUI locale inherits Arabic for owner and applied labels at 390px RTL",
+    "detail": "Late-night gap\n\nZero competitors after 01:00.\n\nمُعتمد\nUse this"
+  }
+]

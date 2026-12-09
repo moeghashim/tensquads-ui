@@ -1,0 +1,23 @@
+[WebServer] (node:15737) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 8 tests using 2 workers
+
+(node:15773) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:15772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/8] e2e/insight-card-and-bars.spec.ts:4:1 › InsightCard toggles aria-pressed while keeping its accessible name and showing the applied badge
+[2/8] e2e/insight-card-and-bars.spec.ts:30:1 › Bars target marker mirrors in RTL and neither component overflows at 360px
+[3/8] e2e/helpers/locale-theme-smoke.ts:85:2 › every parameterized file route has matching smoke URLs
+[4/8] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /components/Bars renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[5/8] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /components/InsightCard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[6/8] e2e/openui/fixtures.spec.ts:10:2 › every component fixture parses and renders in ar
+[7/8] e2e/openui/fixtures.spec.ts:10:2 › every component fixture parses and renders in en
+[8/8] e2e/openui/fixtures.spec.ts:535:1 › home demo fixture lines parse in both locales
+  8 passed (10.3s)

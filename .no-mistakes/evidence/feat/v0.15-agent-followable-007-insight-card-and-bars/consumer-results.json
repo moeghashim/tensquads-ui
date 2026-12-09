@@ -1,0 +1,78 @@
+{
+  "results": [
+    {
+      "scenario": "Controlled keyboard toggle and minimal finding",
+      "pressed": "true",
+      "focused": true,
+      "plain": "Finding without optional props\nPlain gap\n\nSynthetic neutral evidence"
+    },
+    {
+      "scenario": "OpenUI host veto, rejection, pending duplicate guard, streaming guard and accepted action",
+      "actions": [
+        {
+          "type": "InsightCardAction",
+          "params": {
+            "title": "Streamed gap",
+            "applied": true
+          },
+          "humanFriendlyMessage": "Use this",
+          "formName": "InsightCard",
+          "formState": {}
+        },
+        {
+          "type": "InsightCardAction",
+          "params": {
+            "title": "Streamed gap",
+            "applied": true
+          },
+          "humanFriendlyMessage": "Use this",
+          "formName": "InsightCard",
+          "formState": {}
+        },
+        {
+          "type": "InsightCardAction",
+          "params": {
+            "title": "Streamed gap",
+            "applied": true
+          },
+          "humanFriendlyMessage": "Use this",
+          "formName": "InsightCard",
+          "formState": {}
+        },
+        {
+          "type": "InsightCardAction",
+          "params": {
+            "title": "Streamed gap",
+            "applied": false
+          },
+          "humanFriendlyMessage": "Use this",
+          "formName": "InsightCard",
+          "formState": {}
+        }
+      ]
+    },
+    {
+      "scenario": "Bars rank, owner text, custom legend, target across tracks, target above maximum, zero boundary and legacy output",
+      "rows": [
+        "High40",
+        "OwnerYou20",
+        "Low10"
+      ],
+      "markerRatios": [
+        0.75,
+        0.75,
+        0.75,
+        0.9985294117647059,
+        0.0014705882352941176
+      ],
+      "legacy": "Legacy progress rows\nOrders\n1"
+    },
+    {
+      "scenario": "Null OpenUI locale placeholders inherit Arabic renderer locale",
+      "bars": "Stream with null placeholders\nOrders\nأنت\n1\nأنت",
+      "attribution": null,
+      "applied": "مُعتمد"
+    }
+  ],
+  "pageErrors": []
+}

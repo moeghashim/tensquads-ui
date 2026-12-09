@@ -1,0 +1,6 @@
+Targeted preview: 8 Playwright tests passed; exit 0.
+Routes: /components/InsightCard, /components/Bars.
+OpenUI fixtures: InsightCard and Bars, English and Arabic.
+Smoke: English/Arabic, light/dark, desktop and 390px; axe and overflow passed.
+Consumer browser drive: exit 0; controlled keyboard state, OpenUI action payloads, host veto/rejection/pending/streaming guards, ranked owner rows, legend/target boundaries, legacy bars, and null locale inheritance passed.
+A first consumer attempt used programmatic focus following pointer input and did not open the tooltip; keyboard Tab navigation corrected the setup and the tooltip check passed.
