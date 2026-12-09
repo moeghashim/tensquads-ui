@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "controlled",
+    "dir": "ltr",
+    "result": "pass",
+    "observed": "Exclusive radio state; one Tab stop before and after selection; direction-aware arrows; grid density follows; exactly one callback per change and none for current selection; retained after reopening; panel fits viewport."
+  },
+  {
+    "mode": "controlled",
+    "dir": "rtl",
+    "result": "pass",
+    "observed": "Exclusive radio state; one Tab stop before and after selection; direction-aware arrows; grid density follows; exactly one callback per change and none for current selection; retained after reopening; panel fits viewport."
+  },
+  {
+    "mode": "uncontrolled",
+    "dir": "ltr",
+    "result": "pass",
+    "observed": "Exclusive radio state; one Tab stop before and after selection; direction-aware arrows; grid density follows; exactly one callback per change and none for current selection; retained after reopening; panel fits viewport."
+  },
+  {
+    "mode": "uncontrolled",
+    "dir": "rtl",
+    "result": "pass",
+    "observed": "Exclusive radio state; one Tab stop before and after selection; direction-aware arrows; grid density follows; exactly one callback per change and none for current selection; retained after reopening; panel fits viewport."
+  },
+  {
+    "mode": "context",
+    "dir": "ltr",
+    "result": "pass",
+    "observed": "Exclusive radio state; one Tab stop before and after selection; direction-aware arrows; grid density follows; exactly one callback per change and none for current selection; retained after reopening; panel fits viewport."
+  },
+  {
+    "mode": "context",
+    "dir": "rtl",
+    "result": "pass",
+    "observed": "Exclusive radio state; one Tab stop before and after selection; direction-aware arrows; grid density follows; exactly one callback per change and none for current selection; retained after reopening; panel fits viewport."
+  }
+]
