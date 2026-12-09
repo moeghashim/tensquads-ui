@@ -73,6 +73,14 @@ try {
 	};
 	assertNoAnthropic(sdkTree);
 	for (const [subpath, target] of Object.entries(packageJson.exports)) {
+		if (subpath === "./squadmates/portraits/*") {
+			run(process.execPath, [
+				"--input-type=module",
+				"-e",
+				'import { statSync } from "node:fs"; import { fileURLToPath } from "node:url"; const file = fileURLToPath(import.meta.resolve("@tensquads/ui/squadmates/portraits/petra-bust-64.webp")); const info = statSync(file); if (!info.isFile() || info.size === 0) throw new Error("Empty portrait file: " + file);',
+			]);
+			continue;
+		}
 		const moduleSpecifier = subpath === "." ? "@tensquads/ui" : `@tensquads/ui/${subpath.slice(2)}`;
 		const entry = typeof target === "string" ? target : (target.import ?? target.default);
 		const path = join(fixture, "node_modules/@tensquads/ui", entry);

@@ -29,6 +29,7 @@
 			"types": "./packages/ui/dist/squadmates/index.d.ts",
 			"import": "./packages/ui/dist/squadmates/index.js"
 		},
+		"./squadmates/portraits/*": "./packages/ui/dist/squadmates/portraits/*",
 		"./openui": {
 			"types": "./packages/ui/dist/openui/index.d.ts",
 			"import": "./packages/ui/dist/openui/index.js"

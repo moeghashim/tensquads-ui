@@ -241,6 +241,10 @@ The same `/squadmates` entry exports the roster. The legacy SVG helpers (`squadm
 
 See the [Squadmate contract](packages/ui/src/react/Squadmate/Squadmate.md) for crops, badges, `animated`, and motion accessibility. The bilingual [Mascot motion guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion) shows the states and timings.
 
+### Server rendering
+
+For server rendering, copy or serve the portrait crops at a public path, then wrap the app in `SquadmatePortraits` with that path as `baseUrl`. Follow the [Squadmate server-rendering setup](packages/ui/src/react/Squadmate/Squadmate.md#server-rendering) for the asset export and provider example.
+
 ## OpenUI client
 
 Render an OpenUI Lang text stream with `TensquadsRenderer` from `@tensquads/ui/openui`:

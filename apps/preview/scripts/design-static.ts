@@ -28,6 +28,10 @@ export function designStatic(): Plugin {
 		if (asset.startsWith(`pages/${archivedHomepage.pageId}/`)) continue;
 		assets.set(`/design/${asset}`, path);
 	}
+	for (const entry of readdirSync(new URL("mascots/portraits/avatar/", designRoot), { withFileTypes: true })) {
+		if (!entry.isFile()) continue;
+		assets.set(`/squadmates/portraits/${entry.name}`, `${entry.parentPath}/${entry.name}`);
+	}
 
 	return {
 		name: "design-static",

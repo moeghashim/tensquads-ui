@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { AGENT_ROLE_TO_SLUG, AGENT_SLUG_TO_ROLE, AgentRoleSchema, type AgentState } from "../../schemas/index.js";
 import {
 	AGENT_LOOP_STATES,
@@ -10,10 +11,12 @@ import {
 	SQUADMATE_PARTS,
 	SQUADMATES,
 	Squadmate,
+	SquadmatePortraits,
 	squadmateMarkup,
 	UnknownSquadmateError,
 	UnknownSquadmateStateError,
 } from "../../squadmates/index.js";
+import { Avatar } from "../Avatar/Avatar.js";
 import { squadmateAccessibleName } from "./Squadmate.js";
 
 const golden = JSON.parse(
@@ -171,6 +174,143 @@ describe("Squadmate portrait image", () => {
 		for (const [state, english, arabic] of states) {
 			expect(squadmateAccessibleName("machu", state, "en")).toBe(`Machu, ${english}`);
 			expect(squadmateAccessibleName("machu", state, "ar")).toBe(`ماتشو، ${arabic}`);
+		}
+	});
+});
+
+describe("SquadmatePortraits provider", () => {
+	it("builds src and srcSet with one slash for baseUrl without a trailing slash", () => {
+		const { container, unmount } = render(
+			<SquadmatePortraits baseUrl="/squadmates/portraits">
+				<Squadmate agent="petra" state="planning" size={48} />
+				<Squadmate agent="pisa" state="done" size={64} />
+			</SquadmatePortraits>,
+		);
+
+		const bust = within(container).getByRole("img", { name: "Petra, Planning" });
+		expect(bust).toHaveAttribute("src", "/squadmates/portraits/petra-bust-64.webp");
+		expect(bust).toHaveAttribute(
+			"srcset",
+			"/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+		);
+
+		const full = within(container).getByRole("img", { name: "Pisa, Done" });
+		expect(full).toHaveAttribute("src", "/squadmates/portraits/pisa-full-160.webp");
+		expect(full).toHaveAttribute(
+			"srcset",
+			"/squadmates/portraits/pisa-full-160.webp 1x, /squadmates/portraits/pisa-full-320.webp 2x",
+		);
+		unmount();
+	});
+
+	it("normalizes trailing slashes on baseUrl", () => {
+		const { container, unmount } = render(
+			<SquadmatePortraits baseUrl="https://cdn.example.com/portraits/">
+				<Squadmate agent="kyoto" state="running" size={32} />
+				<Squadmate agent="rio" state="idle" size={96} />
+			</SquadmatePortraits>,
+		);
+
+		const bust = within(container).getByRole("img", { name: "Kyoto, Running skill" });
+		expect(bust).toHaveAttribute("src", "https://cdn.example.com/portraits/kyoto-bust-64.webp");
+		expect(bust).toHaveAttribute(
+			"srcset",
+			"https://cdn.example.com/portraits/kyoto-bust-64.webp 1x, https://cdn.example.com/portraits/kyoto-bust-128.webp 2x",
+		);
+
+		const full = within(container).getByRole("img", { name: "Rio, Idle" });
+		expect(full).toHaveAttribute("src", "https://cdn.example.com/portraits/rio-full-160.webp");
+		expect(full).toHaveAttribute(
+			"srcset",
+			"https://cdn.example.com/portraits/rio-full-160.webp 1x, https://cdn.example.com/portraits/rio-full-320.webp 2x",
+		);
+		unmount();
+	});
+
+	it("applies baseUrl to a Squadmate rendered inside another component", () => {
+		const { container, unmount } = render(
+			<SquadmatePortraits baseUrl="/assets/portraits">
+				<Avatar squadmate="petra" state="planning" size="md" />
+			</SquadmatePortraits>,
+		);
+
+		const image = within(container).getByRole("img", { name: "Petra, Planning" });
+		expect(image).toHaveAttribute("src", "/assets/portraits/petra-bust-64.webp");
+		expect(image).toHaveAttribute(
+			"srcset",
+			"/assets/portraits/petra-bust-64.webp 1x, /assets/portraits/petra-bust-128.webp 2x",
+		);
+		unmount();
+	});
+
+	it("isolates sibling providers and keeps the default URL outside a provider", () => {
+		const { container, unmount } = render(
+			<>
+				<SquadmatePortraits baseUrl="/app-a/portraits">
+					<Squadmate agent="petra" state="idle" size={48} />
+				</SquadmatePortraits>
+				<SquadmatePortraits baseUrl="/app-b/portraits/">
+					<Squadmate agent="pisa" state="idle" size={48} />
+				</SquadmatePortraits>
+				<Squadmate agent="kyoto" state="idle" size={48} />
+			</>,
+		);
+
+		expect(within(container).getByRole("img", { name: "Petra, Idle" })).toHaveAttribute(
+			"src",
+			"/app-a/portraits/petra-bust-64.webp",
+		);
+		expect(within(container).getByRole("img", { name: "Pisa, Idle" })).toHaveAttribute(
+			"src",
+			"/app-b/portraits/pisa-bust-64.webp",
+		);
+		const outside = within(container).getByRole("img", { name: "Kyoto, Idle" });
+		expect(outside.getAttribute("src")).toMatch(/kyoto-bust-64\.webp$/);
+		expect(outside.getAttribute("src")).not.toMatch(/^\/app-/);
+		unmount();
+	});
+
+	it("renders identical server and browser markup and hydrates with no warning", () => {
+		const tree = (
+			<SquadmatePortraits baseUrl="/squadmates/portraits">
+				<Squadmate agent="petra" state="planning" size={48} />
+				<Squadmate agent="pisa" state="done" size={64} />
+			</SquadmatePortraits>
+		);
+		const html = renderToString(tree);
+		expect(html).toContain('src="/squadmates/portraits/petra-bust-64.webp"');
+		expect(html).toContain(
+			'srcSet="/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x"',
+		);
+		expect(html).toContain('src="/squadmates/portraits/pisa-full-160.webp"');
+
+		const container = document.createElement("div");
+		container.innerHTML = html;
+		document.body.appendChild(container);
+
+		const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+		const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+		const onRecoverableError = vi.fn();
+
+		let root: ReturnType<typeof hydrateRoot> | undefined;
+		try {
+			act(() => {
+				root = hydrateRoot(container, tree, { onRecoverableError });
+			});
+			expect(onRecoverableError).not.toHaveBeenCalled();
+			expect(errorSpy).not.toHaveBeenCalled();
+			expect(warnSpy).not.toHaveBeenCalled();
+			expect(within(container).getByRole("img", { name: "Petra, Planning" })).toHaveAttribute(
+				"src",
+				"/squadmates/portraits/petra-bust-64.webp",
+			);
+		} finally {
+			act(() => {
+				root?.unmount();
+			});
+			container.remove();
+			errorSpy.mockRestore();
+			warnSpy.mockRestore();
 		}
 	});
 });

@@ -1,4 +1,5 @@
 import { createRootRoute, HeadContent, Outlet, Scripts, useRouter, useRouterState } from "@tanstack/react-router";
+import { SquadmatePortraits } from "@tensquads/ui/squadmates";
 import { type ReactNode, useEffect, useState } from "react";
 import "../layers.css";
 import "@tensquads/ui/fonts.css";
@@ -91,7 +92,7 @@ function Document({ children }: { readonly children: ReactNode }) {
 				{markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
 			</head>
 			<body>
-				{children}
+				<SquadmatePortraits baseUrl="/squadmates/portraits">{children}</SquadmatePortraits>
 				<Scripts />
 			</body>
 		</html>

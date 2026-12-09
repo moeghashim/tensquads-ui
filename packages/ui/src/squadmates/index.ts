@@ -1,7 +1,8 @@
 import { Squadmate as SquadmateImage } from "../react/Squadmate/Squadmate.js";
 import type { Squadmate as SquadmateRecord } from "./roster.js";
 
-export type { SquadmateProps } from "../react/Squadmate/Squadmate.js";
+export type { SquadmatePortraitsProps, SquadmateProps } from "../react/Squadmate/Squadmate.js";
+export { SquadmatePortraits } from "../react/Squadmate/Squadmate.js";
 export type Squadmate = SquadmateRecord;
 export const Squadmate = SquadmateImage;
 
