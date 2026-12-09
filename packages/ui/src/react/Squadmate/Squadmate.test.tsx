@@ -3,9 +3,11 @@ import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { AGENT_ROLE_TO_SLUG, AGENT_SLUG_TO_ROLE, AgentRoleSchema } from "../../schemas/index.js";
+import { AGENT_ROLE_TO_SLUG, AGENT_SLUG_TO_ROLE, AgentRoleSchema, type AgentState } from "../../schemas/index.js";
 import {
 	AGENT_LOOP_STATES,
+	SQUADMATE_CSS,
+	SQUADMATE_PARTS,
 	SQUADMATES,
 	Squadmate,
 	squadmateMarkup,
@@ -27,7 +29,9 @@ describe("squadmate source behavior", () => {
 		expect(SQUADMATES.map((mate) => mate.name)).toContain("Petra");
 	});
 
-	it("matches the approved markup golden file for every agent and state", () => {
+	it("keeps deprecated SVG exports and matches the golden file for every agent and state", () => {
+		expect(SQUADMATE_PARTS).toHaveLength(9);
+		expect(SQUADMATE_CSS).toContain("sm-blink");
 		for (const mate of SQUADMATES) {
 			for (const state of ["idle", ...AGENT_LOOP_STATES.map(({ id }) => id)]) {
 				expect(squadmateMarkup(mate.id, state, 64), `${mate.id}:${state}`).toBe(golden[`${mate.id}:${state}`]);
@@ -35,65 +39,115 @@ describe("squadmate source behavior", () => {
 		}
 	});
 
-	it("preserves errors and sizing", () => {
+	it("preserves errors and sizing on deprecated squadmateMarkup", () => {
 		expect(() => squadmateMarkup("missing", "idle", 64)).toThrow(UnknownSquadmateError);
 		expect(() => squadmateMarkup("orders", "asleep", 64)).toThrow(UnknownSquadmateStateError);
 		expect(squadmateMarkup("support", "idle", 24)).toContain('width="24" height="24"');
 	});
 });
 
-describe("Squadmate image", () => {
-	it("uses a localized character and state name without adding keyboard focus", () => {
-		const { container } = render(<Squadmate agent="petra" state="planning" locale="en" />);
+describe("Squadmate portrait image", () => {
+	it("renders the full cut-out portrait at 64 px and up with 1x/2x srcSet and accessible name", () => {
+		const { container } = render(<Squadmate agent="petra" state="planning" locale="en" size={64} />);
 		const image = screen.getByRole("img", { name: "Petra, Planning" });
 		expect(image.tagName).toBe("IMG");
-		expect(image).toHaveAttribute(
-			"src",
-			`data:image/svg+xml;charset=utf-8,${encodeURIComponent(golden["master:planning"] ?? "")}`,
-		);
+		expect(image).toHaveAttribute("width", "64");
+		expect(image).toHaveAttribute("height", "64");
+		expect(image.getAttribute("src")).toMatch(/petra-full-160\.webp$/);
+		expect(image.getAttribute("srcset")).toMatch(/petra-full-160\.webp 1x, .*petra-full-320\.webp 2x$/);
 		expect(image).not.toHaveAttribute("tabindex");
 		expect(image).not.toHaveAttribute("role", "button");
 		expect(container.querySelector("button, a, input, [tabindex]")).toBeNull();
+
+		const root = container.querySelector(".ts-squadmate");
+		expect(root).toHaveAttribute("data-crop", "full");
+		expect(root).not.toHaveAttribute("data-bust");
+		expect(root).not.toHaveAttribute("data-small");
+		expect(root).not.toHaveAttribute("data-animated");
+		expect(root).toHaveAttribute("data-state", "planning");
+		expect(root).toHaveAttribute("data-size", "64");
 	});
 
-	it("serves distinct inline drawings with local gradient references and the same accessible name", () => {
+	it("renders the bust crop below 64 px and marks sizes 24 px and below as small", () => {
+		const { container, rerender } = render(<Squadmate agent="kyoto" state="running" size={63} />);
+		let root = container.querySelector(".ts-squadmate");
+		let image = screen.getByRole("img", { name: "Kyoto, Running skill" });
+		expect(root).toHaveAttribute("data-crop", "bust");
+		expect(root).toHaveAttribute("data-bust", "");
+		expect(root).not.toHaveAttribute("data-small");
+		expect(image).toHaveAttribute("width", "63");
+		expect(image).toHaveAttribute("height", "63");
+		expect(image.getAttribute("src")).toMatch(/kyoto-bust-64\.webp$/);
+		expect(image.getAttribute("srcset")).toMatch(/kyoto-bust-64\.webp 1x, .*kyoto-bust-128\.webp 2x$/);
+
+		rerender(<Squadmate agent="kyoto" state="running" size={24} />);
+		root = container.querySelector(".ts-squadmate");
+		image = screen.getByRole("img", { name: "Kyoto, Running skill" });
+		expect(root).toHaveAttribute("data-crop", "bust");
+		expect(root).toHaveAttribute("data-bust", "");
+		expect(root).toHaveAttribute("data-small", "");
+		expect(image).toHaveAttribute("width", "24");
+		expect(image).toHaveAttribute("height", "24");
+	});
+
+	it("renders the matching state badge for badge states and omits it otherwise", () => {
+		const badged: readonly AgentState[] = ["escalated", "blocked", "done", "planning", "dropped"];
+		const unbadged: readonly AgentState[] = ["idle", "waiting", "running", "checking", "sentback"];
+
+		for (const state of badged) {
+			const { container, unmount } = render(<Squadmate agent="petra" state={state} size={48} />);
+			const badge = container.querySelector(`[data-badge="${state}"]`);
+			expect(badge, `badge for ${state}`).not.toBeNull();
+			expect(badge).toHaveAttribute("aria-hidden", "true");
+			expect(badge?.querySelector("svg")).not.toBeNull();
+			if (state === "escalated") {
+				expect(badge?.querySelector(".ts-squadmate__ring")).toBeNull();
+			}
+			unmount();
+		}
+
+		for (const state of unbadged) {
+			const { container, unmount } = render(<Squadmate agent="petra" state={state} size={48} />);
+			expect(container.querySelector("[data-badge]"), `no badge for ${state}`).toBeNull();
+			unmount();
+		}
+	});
+
+	it("adds the escalated pulse ring only when animated", () => {
+		const { container } = render(<Squadmate agent="petra" state="escalated" size={64} animated />);
+		expect(container.querySelector('[data-badge="escalated"] .ts-squadmate__ring')).not.toBeNull();
+	});
+
+	it("restarts motion on state change and preserves the node when only locale changes", () => {
+		const { container, rerender } = render(<Squadmate agent="petra" state="planning" animated />);
+		const initialRoot = container.querySelector(".ts-squadmate");
+		expect(initialRoot).toHaveAttribute("data-animated", "");
+		expect(initialRoot).toHaveAttribute("data-state", "planning");
+
+		rerender(<Squadmate agent="petra" state="planning" locale="ar" animated />);
+		expect(container.querySelector(".ts-squadmate")).toBe(initialRoot);
+		expect(screen.getByRole("img", { name: "بترا، تخطيط" })).toBeInTheDocument();
+
+		rerender(<Squadmate agent="petra" state="done" locale="ar" animated />);
+		const nextRoot = container.querySelector(".ts-squadmate");
+		expect(nextRoot).not.toBe(initialRoot);
+		expect(nextRoot).toHaveAttribute("data-state", "done");
+		expect(nextRoot).toHaveAttribute("data-animated", "");
+		expect(screen.getByRole("img", { name: "بترا، تم" })).toBeInTheDocument();
+	});
+
+	it("renders distinct accessible names in SSR and in sibling instances", () => {
 		const pair = (
 			<>
 				<Squadmate agent="petra" state="planning" animated />
-				<Squadmate agent="petra" state="planning" animated />
+				<Squadmate agent="pisa" state="running" animated />
 			</>
 		);
 		const { container } = render(pair);
-		const images = within(container).getAllByRole("img", { name: "Petra, Planning" });
-		expect(images).toHaveLength(2);
-		expect(renderToString(pair)).toContain('aria-label="Petra, Planning"');
-		const gradients = new Set<string>();
-		for (const image of images) {
-			expect(image).toHaveAttribute("data-state", "planning");
-			expect(image).toHaveAttribute("data-size", "64");
-			expect(image.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
-			const localIds = new Set(Array.from(image.querySelectorAll("radialGradient[id]"), ({ id }) => id));
-			expect(localIds.size).toBeGreaterThan(0);
-			for (const id of localIds) {
-				expect(gradients.has(id)).toBe(false);
-				gradients.add(id);
-			}
-			for (const shape of image.querySelectorAll('[fill^="url(#"]')) {
-				const id = shape.getAttribute("fill")?.slice(5, -1);
-				expect(localIds.has(id ?? "")).toBe(true);
-			}
-		}
-		expect(container.querySelector("img")).toBeNull();
-	});
-
-	it("replaces the SVG on state changes and keeps it when the name changes", () => {
-		const { container, rerender } = render(<Squadmate agent="petra" state="planning" animated />);
-		const initialSvg = container.querySelector("svg");
-		rerender(<Squadmate agent="petra" state="planning" locale="ar" animated />);
-		expect(container.querySelector("svg")).toBe(initialSvg);
-		rerender(<Squadmate agent="petra" state="done" locale="ar" animated />);
-		expect(container.querySelector("svg")).not.toBe(initialSvg);
-		expect(screen.getByRole("img", { name: "بترا، تم" })).toHaveAttribute("data-state", "done");
+		expect(within(container).getByRole("img", { name: "Petra, Planning" })).toBeInTheDocument();
+		expect(within(container).getByRole("img", { name: "Pisa, Running skill" })).toBeInTheDocument();
+		expect(renderToString(pair)).toContain('alt="Petra, Planning"');
+		expect(renderToString(pair)).toContain('alt="Pisa, Running skill"');
 	});
 
 	it("uses the website's Arabic name and available state copy", () => {

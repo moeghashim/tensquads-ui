@@ -1,6 +1,6 @@
-import { useId, useMemo } from "react";
+import type { CSSProperties } from "react";
 import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
-import { squadmateMarkup } from "../../squadmates/draw.js";
+import { SQUADMATE_PORTRAITS } from "../../squadmates/portraits.js";
 import { AGENT_LOOP_STATES, SQUADMATES } from "../../squadmates/roster.js";
 
 const ARABIC_NAMES: Record<AgentSlug, string> = {
@@ -34,6 +34,38 @@ const ARABIC_STATES: Record<AgentState, string> = {
 
 const ENGLISH_STATES = Object.fromEntries([...AGENT_LOOP_STATES.map(({ id, label }) => [id, label]), ["idle", "Idle"]]);
 
+const BOTTOM_BADGE_SIZES: Record<number, number> = {
+	20: 10,
+	24: 11,
+	28: 12,
+	32: 13,
+	40: 14,
+	48: 16,
+	64: 18,
+	96: 24,
+	160: 36,
+};
+
+const TOP_BADGE_SIZES: Record<number, number> = {
+	20: 12,
+	24: 13,
+	28: 14,
+	32: 15,
+	40: 17,
+	48: 19,
+	64: 22,
+	96: 30,
+	160: 44,
+};
+
+function bottomBadgeSizeFor(size: number): number {
+	return BOTTOM_BADGE_SIZES[size] ?? Math.max(10, Math.min(36, Math.round(size * 0.28)));
+}
+
+function topBadgeSizeFor(size: number): number {
+	return TOP_BADGE_SIZES[size] ?? Math.max(12, Math.min(44, Math.round(size * 0.34)));
+}
+
 export function squadmateCharacterName(agent: AgentSlug, locale: Locale = "en"): string {
 	const mate = SQUADMATES.find((entry) => entry.name.toLowerCase() === agent);
 	return locale === "ar" ? ARABIC_NAMES[agent] : (mate?.name ?? agent);
@@ -60,53 +92,161 @@ export type SquadmateProps = {
 export function Squadmate({ agent, state, size = 64, locale = "en", animated = false }: SquadmateProps) {
 	const mate = SQUADMATES.find((entry) => entry.name.toLowerCase() === agent);
 	if (!mate) throw new Error(`Unknown squadmate agent: ${agent}`);
-	if (animated && typeof size !== "number") throw new TypeError("Squadmate size must be a number");
-	const markup = squadmateMarkup(mate.id, state, size);
-	const name = squadmateAccessibleName(agent, state, locale);
-	if (animated) {
-		return <AnimatedSquadmate agent={agent} state={state} size={size} markup={markup} name={name} />;
-	}
-	const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
-	return <img src={src} width={size} height={size} alt={name} />;
-}
+	if (typeof size !== "number") throw new TypeError("Squadmate size must be a number");
 
-function AnimatedSquadmate({
-	agent,
-	state,
-	size,
-	markup,
-	name,
-}: Pick<SquadmateProps, "agent" | "state"> & { size: number; markup: string; name: string }) {
-	const id = useId();
-	const drawing = useMemo(() => {
-		// Only the synced drawing supplies markup. Scope its paint servers to this instance.
-		const prefix = `sm-${agent}-`;
-		const scopedPrefix = `${id.replace(/[^a-z0-9-]/gi, (char) => `_${char.charCodeAt(0).toString(16)}_`)}-${prefix}`;
-		const svg = markup
-			.replaceAll(`id="${prefix}`, `id="${scopedPrefix}`)
-			.replaceAll(`url(#${prefix}`, `url(#${scopedPrefix}`)
-			.replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"');
-		const artwork =
-			state === "escalated"
-				? svg.replace(
-						'<g class="sm-badge">',
-						'<g class="sm-badge"><circle class="sm-ring" cx="53" cy="53" r="8" opacity="0"/>',
-					)
-				: svg;
-		return { __html: artwork };
-	}, [agent, id, markup, state]);
+	const portrait = SQUADMATE_PORTRAITS[agent];
+	const isBust = size < 64;
+	const isSmall = size <= 24;
+	const crop = isBust ? portrait.bust : portrait.full;
+	const name = squadmateAccessibleName(agent, state, locale);
+	const rootStyle = { "--ts-squadmate-size": `${size}px` } as CSSProperties;
+
 	return (
 		<span
-			key={state}
+			key={animated ? state : undefined}
 			className="ts-squadmate"
-			role="img"
-			aria-label={name}
-			data-animated=""
+			style={rootStyle}
 			data-state={state}
 			data-size={size}
-			data-bust={size < 64 ? "" : undefined}
-			data-small={size <= 24 ? "" : undefined}
-			dangerouslySetInnerHTML={drawing}
-		/>
+			data-crop={isBust ? "bust" : "full"}
+			data-bust={isBust ? "" : undefined}
+			data-small={isSmall ? "" : undefined}
+			data-animated={animated ? "" : undefined}
+		>
+			<span className="ts-squadmate__motion">
+				<span className="ts-squadmate__frame">
+					<img
+						className="ts-squadmate__img"
+						src={crop.x1}
+						srcSet={`${crop.x1} 1x, ${crop.x2} 2x`}
+						width={size}
+						height={size}
+						alt={name}
+					/>
+				</span>
+			</span>
+			<SquadmateBadge state={state} size={size} animated={animated} />
+		</span>
 	);
+}
+
+function SquadmateBadge({ state, size, animated }: { state: AgentState; size: number; animated: boolean }) {
+	if (state === "escalated") {
+		const badgeSize = bottomBadgeSizeFor(size);
+		const style = { "--ts-squadmate-badge-size": `${badgeSize}px` } as CSSProperties;
+		return (
+			<span
+				className="ts-squadmate__badge ts-squadmate__badge--bottom"
+				data-badge="escalated"
+				style={style}
+				aria-hidden="true"
+			>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					{animated ? (
+						<circle className="ts-squadmate__ring" cx="12" cy="12" r="9.5" fill="none" strokeWidth="2.2" />
+					) : null}
+					<circle className="ts-squadmate__badge-bg" cx="12" cy="12" r="9.5" strokeWidth="3" />
+					<rect className="ts-squadmate__badge-glyph" x="10.75" y="6.3" width="2.5" height="7.2" rx="1.25" />
+					<circle className="ts-squadmate__badge-glyph" cx="12" cy="16.8" r="1.4" />
+				</svg>
+			</span>
+		);
+	}
+	if (state === "blocked") {
+		const badgeSize = bottomBadgeSizeFor(size);
+		const style = { "--ts-squadmate-badge-size": `${badgeSize}px` } as CSSProperties;
+		return (
+			<span
+				className="ts-squadmate__badge ts-squadmate__badge--bottom"
+				data-badge="blocked"
+				style={style}
+				aria-hidden="true"
+			>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<circle className="ts-squadmate__badge-bg" cx="12" cy="12" r="9.5" strokeWidth="3" />
+					<rect className="ts-squadmate__badge-glyph" x="8.2" y="7.8" width="2.7" height="8.4" rx="1.2" />
+					<rect className="ts-squadmate__badge-glyph" x="13.1" y="7.8" width="2.7" height="8.4" rx="1.2" />
+				</svg>
+			</span>
+		);
+	}
+	if (state === "done") {
+		const badgeSize = bottomBadgeSizeFor(size);
+		const style = { "--ts-squadmate-badge-size": `${badgeSize}px` } as CSSProperties;
+		return (
+			<span
+				className="ts-squadmate__badge ts-squadmate__badge--bottom"
+				data-badge="done"
+				style={style}
+				aria-hidden="true"
+			>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<circle className="ts-squadmate__badge-bg" cx="12" cy="12" r="9.5" strokeWidth="3" />
+					<path
+						className="ts-squadmate__badge-check"
+						d="M7.6 12.2 l3 3 l5.8 -6"
+						fill="none"
+						strokeWidth="2.6"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+					/>
+				</svg>
+			</span>
+		);
+	}
+	if (state === "planning") {
+		const badgeSize = topBadgeSizeFor(size);
+		const style = { "--ts-squadmate-top-badge-size": `${badgeSize}px` } as CSSProperties;
+		return (
+			<span
+				className="ts-squadmate__badge ts-squadmate__badge--top"
+				data-badge="planning"
+				style={style}
+				aria-hidden="true"
+			>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<circle className="ts-squadmate__dot ts-squadmate__dot-1" cx="9" cy="15.5" r="3" strokeWidth="1.6" />
+					<circle className="ts-squadmate__dot ts-squadmate__dot-2" cx="16.5" cy="8.5" r="4.2" strokeWidth="1.6" />
+				</svg>
+			</span>
+		);
+	}
+	if (state === "dropped") {
+		const badgeSize = topBadgeSizeFor(size);
+		const style = { "--ts-squadmate-top-badge-size": `${badgeSize}px` } as CSSProperties;
+		return (
+			<span
+				className="ts-squadmate__badge ts-squadmate__badge--top"
+				data-badge="dropped"
+				style={style}
+				aria-hidden="true"
+			>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<text
+						className="ts-squadmate__z ts-squadmate__z-1"
+						x="5"
+						y="18"
+						fontSize="13"
+						fontWeight="700"
+						strokeWidth="2.2"
+						paintOrder="stroke"
+					>
+						z
+					</text>
+					<text
+						className="ts-squadmate__z ts-squadmate__z-2"
+						x="14"
+						y="10"
+						fontSize="9.5"
+						fontWeight="700"
+						strokeWidth="2"
+						paintOrder="stroke"
+					>
+						z
+					</text>
+				</svg>
+			</span>
+		);
+	}
+	return null;
 }

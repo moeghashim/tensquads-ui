@@ -114,7 +114,7 @@ The library ships these components today. Each row links to its reference and it
 
 ## Site
 
-The home page spans the full viewport width inside the site gutters (24 px at 1024 px and above, 16 px below) without a site sidebar. Text blocks keep a readable measure while the component wall, browse grid, and stream demo use the full width. The home page shows a wall of working components with squadmates. Its hero displays the package version, and its stats count the catalog components, supported locales, themes and OpenUI components from their source definitions. Use the group tabs under “Browse by what you're building” to see component previews, then select a card to open its reference. Browse `/foundations` for the Design guide, tokens, the Signal logo and the squadmates. The site header shows the Signal lockup, and `/foundations/logo` provides the Signal mark, the lockup, the one-colour versions and the app icon with its favicons. `/foundations/mascots` displays the v2 squadmate portraits, while the SVG drawings stay the source for motion, Agent loop states and small avatars. The [Design guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/guide) serves [DESIGN.md](DESIGN.md) in English in both locales. The token and artwork pages read their values and assets from the synced design source.
+The home page spans the full viewport width inside the site gutters (24 px at 1024 px and above, 16 px below) without a site sidebar. Text blocks keep a readable measure while the component wall, browse grid, and stream demo use the full width. The home page shows a wall of working components with squadmates. Its hero displays the package version, and its stats count the catalog components, supported locales, themes and OpenUI components from their source definitions. Use the group tabs under “Browse by what you're building” to see component previews, then select a card to open its reference. Browse `/foundations` for the Design guide, tokens, the Signal logo and the squadmates. The site header shows the Signal lockup, and `/foundations/logo` provides the Signal mark, the lockup, the one-colour versions and the app icon with its favicons. `/foundations/mascots` displays the v2 squadmate portraits, and `Squadmate` renders those v2 portraits across the library with state badges and whole-portrait motion (PLAN.md D56). The [Design guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/guide) serves [DESIGN.md](DESIGN.md) in English in both locales. The token and artwork pages read their values and assets from the synced design source.
 
 The [Motion page](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/motion) shows the motion recipes and their tokens in English and Arabic. Use Play on a recipe or Play all to run the examples. The Reduced motion switch previews the alternatives. When the system requests reduced motion, the switch stays on and is disabled. See [DESIGN.md](DESIGN.md#motion) for when to use each recipe.
 
@@ -227,7 +227,7 @@ Follow the [coding-agent reading order](#for-coding-agents). The tensquads-ui sk
 
 ## Squadmate
 
-Use `Squadmate` to render a localized agent image. Its `agent` prop uses a character slug and its `state` uses an `AgentState` from `@tensquads/ui/schemas`.
+Use `Squadmate` to render a localized v2 agent portrait with its state badge and optional whole-portrait motion (PLAN.md D56). Below 64 px it shows the bust crop inside a round `--ts-surface-secondary` tile; at 64 px and up it shows the full cut-out with no tile. Its `agent` prop uses a character slug and its `state` uses an `AgentState` from `@tensquads/ui/schemas`.
 
 ```tsx
 import { Squadmate } from "@tensquads/ui/squadmates";
@@ -237,9 +237,9 @@ export function AgentStatus() {
 }
 ```
 
-The same `/squadmates` entry exports the roster and SVG drawing helpers. Shared schemas also map between role IDs such as `master` and character slugs such as `petra`. See [Site](#site) for the portrait and SVG artwork used on the site.
+The same `/squadmates` entry exports the roster. The legacy SVG helpers (`squadmateMarkup`, `SQUADMATE_PARTS`, and `SQUADMATE_CSS`) stay exported as `@deprecated` and are no longer used by the library. Shared schemas also map between role IDs such as `master` and character slugs such as `petra`.
 
-See the [Squadmate contract](packages/ui/src/react/Squadmate/Squadmate.md) for `animated` and motion accessibility. The bilingual [Mascot motion guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion) shows the states and timings.
+See the [Squadmate contract](packages/ui/src/react/Squadmate/Squadmate.md) for crops, badges, `animated`, and motion accessibility. The bilingual [Mascot motion guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion) shows the states and timings.
 
 ## OpenUI client
 

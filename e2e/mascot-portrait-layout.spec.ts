@@ -48,7 +48,7 @@ for (const width of [1440, 390]) {
 		const imageGate = new Promise<void>((resolve) => {
 			releaseImages = resolve;
 		});
-		await page.route(/-\d+(?:-[^/]*)?\.webp$/, async (route) => {
+		await page.route(/\/[a-z]+-(?:320|640)(?:-[^/]*)?\.webp$/, async (route) => {
 			await imageGate;
 			await route.continue();
 		});
