@@ -20,6 +20,7 @@ The library ships these components today. Each row links to its reference and it
 | Component | What it is | Live |
 |---|---|---|
 | [Accordion](packages/ui/src/react/Accordion/Accordion.md) | Expandable rows with hairline borders and rotating chevrons for policies or answers. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Accordion) |
+| [ActivityFeed](packages/ui/src/react/ActivityFeed/ActivityFeed.md) | A host-driven live activity feed of queued, running, and done steps with rolling counts, state labels, and an optional squadmate. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ActivityFeed) |
 | [AgentRun](packages/ui/src/react/AgentRun/AgentRun.md) | A live run card showing a squadmate's steps, elapsed time, state, and optional action. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AgentRun) |
 | [AlertBanner](packages/ui/src/react/AlertBanner/AlertBanner.md) | An inline status or alert banner with tone, title, description, optional action, and optional dismiss. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AlertBanner) |
 | [AlertDialog](packages/ui/src/react/AlertDialog/AlertDialog.md) | A modal confirmation dialog that waits for an explicit answer before continuing. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AlertDialog) |

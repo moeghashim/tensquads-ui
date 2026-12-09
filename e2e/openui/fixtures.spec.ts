@@ -325,6 +325,14 @@ for (const locale of ["en", "ar"] as const) {
 						locale === "en" ? "Waiting on Moe to approve variance" : "بانتظار موافقة مو على فرق الرسوم",
 					),
 				).toBeVisible();
+			} else if (component.name === "ActivityFeed") {
+				await expect(fixtureRegion.locator("[data-slot='activity-feed']")).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("heading", {
+						name: locale === "en" ? "Live research feed" : "سجل البحث المباشر",
+					}),
+				).toBeVisible();
+				await expect(fixtureRegion.locator("[data-slot='activity-feed-step']")).toHaveCount(3);
 			} else if (component.name === "LiveRuns") {
 				await expect(fixtureRegion.locator("[data-slot='live-runs']")).toBeVisible();
 			} else if (component.name === "StageTrack") {

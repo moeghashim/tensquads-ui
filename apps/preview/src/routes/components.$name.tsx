@@ -98,6 +98,7 @@ import type { WorkflowGraph } from "../../../../packages/ui/src/schemas/workflow
 import { AGENT_LOOP_STATES, SQUADMATES } from "../../../../packages/ui/src/squadmates";
 import { type ComponentName, catalogGroups, openUIComponents } from "../catalog";
 import { componentDocumentName } from "../catalog-groups";
+import { ActivityFeedPreview } from "../components/activity-feed-preview";
 import { LiveRunsPreview, TaskQueuePreview } from "../components/agent-ops-preview";
 import { AgentRunPreview } from "../components/agent-run-preview";
 import { BulkGenerationPreview } from "../components/bulk-generation-preview";
@@ -1181,6 +1182,7 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "GoalCard") return <GoalCardExample key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "WebsiteBuildFrame")
 		return <WebsiteBuildFrameExample key={locale} locale={locale} stream={stream ?? null} />;
+	if (name === "ActivityFeed") return <ActivityFeedPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "StageTrack") return <StageTrackPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;

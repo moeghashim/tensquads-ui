@@ -45,6 +45,7 @@ for (const name of registryOrder) {
 		if (
 			[
 				"Accordion",
+				"ActivityFeed",
 				"AlertBanner",
 				"AlertDialog",
 				"Autocomplete",

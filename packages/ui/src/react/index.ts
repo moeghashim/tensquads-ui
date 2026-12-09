@@ -15,6 +15,12 @@ export {
 	createAccordionController,
 } from "./Accordion/Accordion.js";
 export type {
+	ActivityFeedProps,
+	ActivityFeedStep,
+	ActivityFeedStepState,
+} from "./ActivityFeed/ActivityFeed.js";
+export { ActivityFeed } from "./ActivityFeed/ActivityFeed.js";
+export type {
 	AgentRunAction,
 	AgentRunActionEvent,
 	AgentRunActionIcon,

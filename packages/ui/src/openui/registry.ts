@@ -1,4 +1,5 @@
 import "../react/Accordion/Accordion.openui.js";
+import "../react/ActivityFeed/ActivityFeed.openui.js";
 import "../react/AlertBanner/AlertBanner.openui.js";
 import "../react/AlertDialog/AlertDialog.openui.js";
 import "../react/ApprovalCard/ApprovalCard.openui.js";
