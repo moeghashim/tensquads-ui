@@ -237,6 +237,7 @@ const en = {
 			BarChart: "Compare values over time.",
 			Bars: "Rank values with horizontal bars.",
 			Distribution: "Show the parts of a whole.",
+			ScatterPlot: "Plot values across two numeric axes with an optional owner highlight.",
 			CompetitorMap: "Map numbered competitors around a planned spot on a stylised grid.",
 			DataTable: "Display labelled columns and records.",
 			HoursGrid: "Compare hourly coverage across rows and mark an uncovered gap.",

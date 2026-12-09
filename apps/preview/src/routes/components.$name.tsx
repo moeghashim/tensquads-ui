@@ -151,6 +151,7 @@ import {
 import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } from "../components/overlay-previews";
 import { RecordTablePreview } from "../components/record-table-preview";
 import { RunWaterfallPreview } from "../components/run-waterfall-preview";
+import { ScatterPlotPreview } from "../components/scatter-plot-preview";
 import { StageTrackPreview } from "../components/stage-track-preview";
 import { AlertBannerPreview, KbdPreview, MeterPreview, SkeletonPreview } from "../components/status-feedback-previews";
 import {
@@ -1201,6 +1202,9 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	}
 	if (name === "HoursGrid") {
 		return <HoursGridPreview key={locale} locale={locale} stream={stream ?? null} />;
+	}
+	if (name === "ScatterPlot") {
+		return <ScatterPlotPreview key={locale} locale={locale} stream={stream ?? null} />;
 	}
 	if (name === "ApprovalCard") return <ApprovalCardPreview locale={locale} stream={stream ?? null} />;
 	if (name === "BulkGeneration") return <BulkGenerationPreview locale={locale} stream={stream ?? null} />;

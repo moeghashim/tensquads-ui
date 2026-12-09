@@ -1,0 +1,296 @@
+@layer tensquads {
+	:root,
+	[data-theme="light"] {
+		--ts-chart-accent: var(--ts-purple-500);
+		--ts-chart-accent-hover: var(--ts-purple-600);
+		--ts-scatter-point-bg: var(--ts-purple-100);
+	}
+
+	[data-theme="dark"] {
+		--ts-chart-accent: var(--ts-purple-300);
+		--ts-chart-accent-hover: var(--ts-purple-200);
+		--ts-scatter-point-bg: var(--ts-purple-a100);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme="light"]) {
+			--ts-chart-accent: var(--ts-purple-300);
+			--ts-chart-accent-hover: var(--ts-purple-200);
+			--ts-scatter-point-bg: var(--ts-purple-a100);
+		}
+	}
+
+	[data-slot="scatter-plot"].ts-scatter-plot {
+		display: grid;
+		gap: var(--ts-space-3);
+		min-inline-size: 0;
+		font-family: var(--ts-font-sans);
+	}
+
+	.ts-scatter-plot__layout {
+		display: grid;
+		grid-template-columns: max-content minmax(0, 1fr);
+		column-gap: var(--ts-space-2);
+		row-gap: var(--ts-space-2);
+		min-inline-size: 0;
+	}
+
+	.ts-scatter-plot__y-title {
+		grid-column: 1 / -1;
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-weight: 500;
+		color: var(--ts-text-secondary);
+	}
+
+	.ts-scatter-plot__y-axis {
+		grid-column: 1;
+		grid-row: 2;
+		position: relative;
+		min-block-size: 13rem;
+		padding-block: var(--ts-space-3);
+		min-inline-size: 2.25rem;
+	}
+
+	.ts-scatter-plot__y-tick {
+		position: absolute;
+		inset-inline-end: 0;
+		inset-block-start: calc(var(--ts-space-3) + var(--ts-scatter-y, 0%) * (100% - var(--ts-space-6)) / 100%);
+		transform: translateY(-50%);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-variant-numeric: tabular-nums;
+		color: var(--ts-text-secondary);
+		white-space: nowrap;
+	}
+
+	[data-slot="scatter-plot-plot"].ts-scatter-plot__plot {
+		grid-column: 2;
+		grid-row: 2;
+		position: relative;
+		min-inline-size: 0;
+		min-block-size: 13rem;
+		padding-block: var(--ts-space-3);
+		padding-inline: var(--ts-space-4);
+		border-inline-start: 1px solid var(--ts-border);
+		border-block-end: 1px solid var(--ts-border);
+	}
+
+	.ts-scatter-plot__grid,
+	.ts-scatter-plot__layer {
+		position: absolute;
+		inset-block: var(--ts-space-3);
+		inset-inline: var(--ts-space-4);
+	}
+
+	.ts-scatter-plot__grid {
+		pointer-events: none;
+	}
+
+	.ts-scatter-plot__gridline {
+		position: absolute;
+	}
+
+	.ts-scatter-plot__gridline--y {
+		inset-inline: 0;
+		inset-block-start: var(--ts-scatter-y, 0%);
+		block-size: 0;
+		border-block-start: 1px solid var(--ts-border-subtle);
+	}
+
+	.ts-scatter-plot__gridline--x {
+		inset-block: 0;
+		inset-inline-start: var(--ts-scatter-x, 0%);
+		inline-size: 0;
+		border-inline-start: 1px solid var(--ts-border-subtle);
+	}
+
+	[data-slot="scatter-plot-highlight"].ts-scatter-plot__highlight {
+		position: absolute;
+		inset-inline-start: var(--ts-scatter-x, 50%);
+		inset-block-start: var(--ts-scatter-y, 50%);
+		transform: translate(-50%, -50%);
+		display: grid;
+		place-items: center;
+		pointer-events: none;
+		z-index: 2;
+	}
+
+	[dir="rtl"] [data-slot="scatter-plot-highlight"].ts-scatter-plot__highlight {
+		transform: translate(50%, -50%);
+	}
+
+	.ts-scatter-plot__highlight-ring {
+		grid-area: 1 / 1;
+		inline-size: 28px;
+		block-size: 28px;
+		border-radius: var(--ts-radius-full);
+		border: 1.5px dashed var(--ts-primary-solid);
+		opacity: 0.5;
+	}
+
+	.ts-scatter-plot__highlight-dot {
+		grid-area: 1 / 1;
+		inline-size: 16px;
+		block-size: 16px;
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-primary-solid);
+		border: 2px solid var(--ts-surface);
+		box-shadow: var(--ts-shadow-100);
+	}
+
+	.ts-scatter-plot__highlight-label {
+		position: absolute;
+		inset-block-end: calc(100% + var(--ts-space-1));
+		inset-inline-start: 50%;
+		transform: translateX(-50%);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-weight: 600;
+		color: var(--ts-text-emphasis);
+		white-space: nowrap;
+	}
+
+	[dir="rtl"] .ts-scatter-plot__highlight-label {
+		transform: translateX(50%);
+	}
+
+	[data-slot="scatter-plot-point"].ts-scatter-plot__point {
+		position: absolute;
+		inset-inline-start: var(--ts-scatter-x, 50%);
+		inset-block-start: var(--ts-scatter-y, 50%);
+		transform: translate(-50%, -50%);
+		inline-size: 24px;
+		block-size: 24px;
+		min-inline-size: 24px;
+		min-block-size: 24px;
+		padding: 0;
+		border: 0;
+		border-radius: var(--ts-radius-full);
+		background: transparent;
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+		z-index: 3;
+	}
+
+	[dir="rtl"] [data-slot="scatter-plot-point"].ts-scatter-plot__point {
+		transform: translate(50%, -50%);
+	}
+
+	.ts-scatter-plot__dot {
+		inline-size: 14px;
+		block-size: 14px;
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-scatter-point-bg);
+		border: 2px solid var(--ts-chart-accent);
+		box-shadow: var(--ts-shadow-100);
+		transition:
+			transform var(--ts-duration-basic) var(--ts-ease-pop),
+			background-color var(--ts-duration-basic) var(--ts-ease-basic),
+			border-color var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+
+	[data-slot="scatter-plot-point"].ts-scatter-plot__point:hover .ts-scatter-plot__dot {
+		background: var(--ts-chart-accent-hover);
+		border-color: var(--ts-chart-accent-hover);
+		transform: scale(1.15);
+	}
+
+	[data-slot="scatter-plot-point"].ts-scatter-plot__point:active .ts-scatter-plot__dot {
+		transform: scale(0.97);
+	}
+
+	[data-slot="scatter-plot-point"].ts-scatter-plot__point:focus-visible {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+		z-index: 5;
+	}
+
+	[data-slot="scatter-plot-point"].ts-scatter-plot__point[data-selected] {
+		z-index: 4;
+	}
+
+	[data-slot="scatter-plot-point"].ts-scatter-plot__point[data-selected] .ts-scatter-plot__dot {
+		inline-size: 16px;
+		block-size: 16px;
+		background: var(--ts-chart-accent);
+		border: 2px solid var(--ts-surface);
+		box-shadow: 0 0 0 2px var(--ts-chart-accent);
+	}
+
+	.ts-scatter-plot__x-axis {
+		grid-column: 2;
+		grid-row: 3;
+		position: relative;
+		block-size: var(--ts-text-xs-line-height);
+		margin-inline: var(--ts-space-4);
+	}
+
+	.ts-scatter-plot__x-tick {
+		position: absolute;
+		inset-inline-start: var(--ts-scatter-x, 0%);
+		inset-block-start: 0;
+		transform: translateX(-50%);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-variant-numeric: tabular-nums;
+		color: var(--ts-text-secondary);
+		white-space: nowrap;
+	}
+
+	[dir="rtl"] .ts-scatter-plot__x-tick {
+		transform: translateX(50%);
+	}
+
+	.ts-scatter-plot__x-title {
+		grid-column: 2;
+		grid-row: 4;
+		text-align: center;
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-weight: 500;
+		color: var(--ts-text-secondary);
+	}
+
+	[data-slot="scatter-plot-detail"].ts-scatter-plot__detail {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--ts-space-1) var(--ts-space-3);
+		padding-block: var(--ts-space-2-5);
+		padding-inline: var(--ts-space-3);
+		border-radius: var(--ts-radius-lg);
+		background: var(--ts-surface-secondary);
+		border: 1px solid var(--ts-border-subtle);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+	}
+
+	.ts-scatter-plot__detail-name {
+		font-weight: 600;
+		color: var(--ts-text-emphasis);
+	}
+
+	.ts-scatter-plot__detail-values {
+		color: var(--ts-text-secondary);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.ts-scatter-plot__detail-note {
+		color: var(--ts-text-secondary);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ts-scatter-plot__dot {
+			transition:
+				background-color var(--ts-duration-basic) var(--ts-ease-basic),
+				border-color var(--ts-duration-basic) var(--ts-ease-basic);
+		}
+
+		[data-slot="scatter-plot-point"].ts-scatter-plot__point:hover .ts-scatter-plot__dot,
+		[data-slot="scatter-plot-point"].ts-scatter-plot__point:active .ts-scatter-plot__dot {
+			transform: none;
+		}
+	}
+}

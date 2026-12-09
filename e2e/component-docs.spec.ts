@@ -89,6 +89,7 @@ for (const name of registryOrder) {
 				"RecordTable",
 				"RollingNumber",
 				"RunWaterfall",
+				"ScatterPlot",
 				"Select",
 				"Skeleton",
 				"Slider",

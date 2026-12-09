@@ -45,6 +45,7 @@ import "../react/Radio/Radio.openui.js";
 import "../react/Rating/Rating.openui.js";
 import "../react/RecordTable/RecordTable.openui.js";
 import "../react/RollingNumber/RollingNumber.openui.js";
+import "../react/ScatterPlot/ScatterPlot.openui.js";
 import "../react/SegmentedControl/SegmentedControl.openui.js";
 import "../react/Select/Select.openui.js";
 import "../react/Skeleton/Skeleton.openui.js";

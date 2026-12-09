@@ -1,0 +1,275 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { createAgent } from "@ui-sdk/react/agent";
+import { useState } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { TensquadsRenderer } from "../../openui/index.js";
+import {
+	computeScatterDomain,
+	computeScatterTicks,
+	ScatterPlot,
+	type ScatterPlotHighlight,
+	type ScatterPlotPoint,
+} from "./ScatterPlot.js";
+
+declare global {
+	var __UI_SDK_STRICT__: boolean | undefined;
+}
+globalThis.__UI_SDK_STRICT__ = true;
+
+afterEach(cleanup);
+
+const POINTS: ScatterPlotPoint[] = [
+	{ id: "copper-grill", label: "Copper Grill", x: 48, y: 4.7, detail: "Premium wagyu brioche" },
+	{ id: "stack-bun", label: "Stack & Bun", x: 32, y: 4.2, detail: "Budget single burger" },
+	{ id: "griddle", label: "Griddle & Co.", x: 46, y: 4.4, detail: "412 reviews · closes 01:00" },
+	{ id: "olaya-smash", label: "Olaya Smash House", x: 38, y: 4.5, detail: "Mid-tier double smash" },
+];
+
+const HIGHLIGHT: ScatterPlotHighlight = {
+	x: 34,
+	y: 4.65,
+	label: "Your spot",
+};
+
+describe("computeScatterDomain and computeScatterTicks", () => {
+	it("returns explicit domain when provided and valid", () => {
+		expect(computeScatterDomain([32, 48], [28, 52])).toEqual([28, 52]);
+		expect(computeScatterDomain([4.2, 4.7], [3.6, 5.0])).toEqual([3.6, 5.0]);
+	});
+
+	it("pads the data range when no explicit domain is given", () => {
+		const [min, max] = computeScatterDomain([32, 38, 46, 48]);
+		expect(min).toBeLessThan(32);
+		expect(max).toBeGreaterThan(48);
+		expect(min).toBeGreaterThanOrEqual(0);
+	});
+
+	it("handles single-value and empty arrays safely", () => {
+		expect(computeScatterDomain([])).toEqual([0, 10]);
+		const [min, max] = computeScatterDomain([42]);
+		expect(min).toBeLessThan(42);
+		expect(max).toBeGreaterThan(42);
+	});
+
+	it("produces clean ascending ticks within the domain", () => {
+		const ticks = computeScatterTicks(28, 52, 5);
+		expect(ticks.length).toBeGreaterThanOrEqual(3);
+		for (const tick of ticks) {
+			expect(tick).toBeGreaterThanOrEqual(28);
+			expect(tick).toBeLessThanOrEqual(52);
+		}
+		expect(ticks).toEqual([...ticks].sort((a, b) => a - b));
+	});
+});
+
+describe("ScatterPlot", () => {
+	it("renders HTML axis titles, HTML tick labels, points in ascending x order, and the highlight", () => {
+		const { container } = render(
+			<ScatterPlot
+				points={POINTS}
+				xLabel="Price (SAR)"
+				yLabel="Rating"
+				xDomain={[28, 52]}
+				yDomain={[3.6, 5.0]}
+				formatX={(value) => `SAR ${value}`}
+				formatY={(value) => value.toFixed(1)}
+				highlight={HIGHLIGHT}
+			/>,
+		);
+
+		expect(container.querySelector("svg")).toBeNull();
+		expect(screen.getByRole("region", { name: "Rating by Price (SAR)" })).toBeInTheDocument();
+		expect(screen.getByText("Price (SAR)")).toBeInTheDocument();
+		expect(screen.getByText("Rating")).toBeInTheDocument();
+		expect(screen.getByText("Your spot")).toBeInTheDocument();
+
+		const region = screen.getByRole("region", { name: "Rating by Price (SAR)" });
+		expect(region).toHaveAccessibleDescription("Your spot: Rating 4.7, Price (SAR) SAR 34");
+
+		const buttons = screen.getAllByRole("button");
+		expect(buttons.map((button) => button.getAttribute("aria-label"))).toEqual([
+			"Stack & Bun, Rating 4.2, Price (SAR) SAR 32",
+			"Olaya Smash House, Rating 4.5, Price (SAR) SAR 38",
+			"Griddle & Co., Rating 4.4, Price (SAR) SAR 46",
+			"Copper Grill, Rating 4.7, Price (SAR) SAR 48",
+		]);
+
+		// HTML tick labels exist inside the axis containers
+		expect(container.querySelectorAll(".ts-scatter-plot__x-tick").length).toBeGreaterThanOrEqual(3);
+		expect(container.querySelectorAll(".ts-scatter-plot__y-tick").length).toBeGreaterThanOrEqual(3);
+	});
+
+	it("formats values with Intl.NumberFormat by default in English and Arabic", () => {
+		const { container: enContainer } = render(
+			<ScatterPlot points={[{ id: "p1", label: "Griddle & Co.", x: 46, y: 4.4 }]} xLabel="Price" yLabel="Rating" />,
+		);
+		expect(screen.getByRole("button", { name: "Griddle & Co., Rating 4.4, Price 46" })).toBeInTheDocument();
+		expect(enContainer.querySelector(".ts-scatter-plot__x-tick")?.textContent).toMatch(/^\d/);
+
+		cleanup();
+
+		const { container: arContainer } = render(
+			<div dir="rtl" lang="ar">
+				<ScatterPlot
+					locale="ar"
+					points={[{ id: "p1", label: "غريدل آند كو", x: 46, y: 4.4 }]}
+					xLabel="السعر"
+					yLabel="التقييم"
+					highlight={{ x: 34, y: 4.65, label: "موقعك المقترح" }}
+				/>
+			</div>,
+		);
+		expect(screen.getByRole("region", { name: "التقييم مقابل السعر" })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "غريدل آند كو، التقييم ٤٫٤، السعر ٤٦" })).toBeInTheDocument();
+		const arTicks = Array.from(arContainer.querySelectorAll(".ts-scatter-plot__x-tick")).map(
+			(element) => element.textContent ?? "",
+		);
+		expect(arTicks.some((text) => /[٠-٩]/.test(text))).toBe(true);
+	});
+
+	it("supports uncontrolled selection and displays the selected point detail", () => {
+		const onSelectedChange = vi.fn();
+		render(
+			<ScatterPlot
+				points={POINTS}
+				xLabel="Price"
+				yLabel="Rating"
+				defaultSelectedId="stack-bun"
+				onSelectedChange={onSelectedChange}
+			/>,
+		);
+
+		const stackBun = screen.getByRole("button", { name: /Stack & Bun/ });
+		const griddle = screen.getByRole("button", { name: /Griddle & Co\./ });
+		expect(stackBun).toHaveAttribute("aria-pressed", "true");
+		expect(screen.getByText("Budget single burger")).toBeInTheDocument();
+
+		fireEvent.click(griddle);
+		expect(onSelectedChange).toHaveBeenCalledWith("griddle");
+		expect(griddle).toHaveAttribute("aria-pressed", "true");
+		expect(stackBun).toHaveAttribute("aria-pressed", "false");
+		expect(screen.getByText("412 reviews · closes 01:00")).toBeInTheDocument();
+	});
+
+	it("supports controlled selection synced with an external host control", () => {
+		function ControlledHost() {
+			const [selectedId, setSelectedId] = useState<string | null>("stack-bun");
+			return (
+				<div>
+					<ScatterPlot
+						points={POINTS}
+						xLabel="Price"
+						yLabel="Rating"
+						selectedId={selectedId}
+						onSelectedChange={setSelectedId}
+					/>
+					<button type="button" onClick={() => setSelectedId("copper-grill")}>
+						Select Copper Grill
+					</button>
+				</div>
+			);
+		}
+
+		render(<ControlledHost />);
+		expect(screen.getByRole("button", { name: /Stack & Bun/ })).toHaveAttribute("aria-pressed", "true");
+
+		fireEvent.click(screen.getByRole("button", { name: "Select Copper Grill" }));
+		expect(screen.getByRole("button", { name: /^Copper Grill,/ })).toHaveAttribute("aria-pressed", "true");
+		expect(screen.getByRole("button", { name: /^Stack & Bun,/ })).toHaveAttribute("aria-pressed", "false");
+	});
+
+	it("uses one roving tab stop in ascending x order and selects on activation", () => {
+		const onSelectedChange = vi.fn();
+		render(<ScatterPlot points={POINTS} xLabel="Price" yLabel="Rating" onSelectedChange={onSelectedChange} />);
+
+		const buttons = screen.getAllByRole("button");
+		expect(buttons.map((button) => button.tabIndex)).toEqual([0, -1, -1, -1]);
+
+		buttons[0]?.focus();
+		fireEvent.keyDown(buttons[0]!, { key: "ArrowRight" });
+		expect(document.activeElement).toBe(buttons[1]);
+		expect(onSelectedChange).not.toHaveBeenCalled();
+
+		// Enter / Space on native button triggers click in browsers
+		fireEvent.click(buttons[1]!);
+		expect(onSelectedChange).toHaveBeenCalledWith("olaya-smash");
+		expect(buttons[1]).toHaveAttribute("aria-pressed", "true");
+
+		fireEvent.keyDown(buttons[1]!, { key: "End" });
+		expect(document.activeElement).toBe(buttons[3]);
+
+		fireEvent.click(buttons[3]!);
+		expect(onSelectedChange).toHaveBeenCalledWith("copper-grill");
+		expect(buttons[3]).toHaveAttribute("aria-pressed", "true");
+
+		fireEvent.keyDown(buttons[3]!, { key: "Home" });
+		expect(document.activeElement).toBe(buttons[0]);
+	});
+
+	it("mirrors arrow navigation and inline-start positioning in RTL", () => {
+		render(
+			<div dir="rtl" lang="ar">
+				<ScatterPlot
+					locale="ar"
+					points={[
+						{ id: "low", label: "منخفض", x: 30, y: 4.0 },
+						{ id: "high", label: "مرتفع", x: 50, y: 5.0 },
+					]}
+					xLabel="السعر"
+					yLabel="التقييم"
+					xDomain={[30, 50]}
+					yDomain={[4.0, 5.0]}
+				/>
+			</div>,
+		);
+
+		const low = screen.getByRole("button", { name: /منخفض/ });
+		const high = screen.getByRole("button", { name: /مرتفع/ });
+		expect(low.style.getPropertyValue("--ts-scatter-x")).toBe("0.000%");
+		expect(low.style.getPropertyValue("--ts-scatter-y")).toBe("100.000%");
+		expect(high.style.getPropertyValue("--ts-scatter-x")).toBe("100.000%");
+		expect(high.style.getPropertyValue("--ts-scatter-y")).toBe("0.000%");
+
+		low.focus();
+		fireEvent.keyDown(low, { key: "ArrowLeft" });
+		expect(document.activeElement).toBe(high);
+
+		fireEvent.keyDown(high, { key: "ArrowRight" });
+		expect(document.activeElement).toBe(low);
+	});
+
+	it("is operable through UI SDK createAgent", async () => {
+		const onSelectedChange = vi.fn();
+		render(<ScatterPlot points={POINTS} xLabel="Price" yLabel="Rating" onSelectedChange={onSelectedChange} />);
+		const agent = createAgent();
+		await act(async () => {
+			const result = await agent.act({ steps: [{ ref: "Rating by Price", action: "select", args: ["griddle"] }] });
+			expect(result.ok).toBe(true);
+		});
+		expect(onSelectedChange).toHaveBeenCalledWith("griddle");
+		expect(screen.getByRole("button", { name: /^Griddle & Co\.,/ })).toHaveAttribute("aria-pressed", "true");
+	});
+
+	it("renders OpenUI fixtures in English and Arabic", () => {
+		const enFixture = readFileSync(
+			resolve(process.cwd(), "packages/ui/src/react/ScatterPlot/ScatterPlot.fixture.en.txt"),
+			"utf8",
+		);
+		const enView = render(<TensquadsRenderer stream={enFixture} locale="en" />);
+		expect(screen.getByRole("region", { name: "Price against rating" })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: /Griddle & Co\./ })).toHaveAttribute("aria-pressed", "true");
+		expect(screen.getByText("Your spot")).toBeInTheDocument();
+		enView.unmount();
+
+		const arFixture = readFileSync(
+			resolve(process.cwd(), "packages/ui/src/react/ScatterPlot/ScatterPlot.fixture.ar.txt"),
+			"utf8",
+		);
+		render(<TensquadsRenderer stream={arFixture} locale="ar" />);
+		expect(screen.getByRole("region", { name: "السعر مقابل التقييم" })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: /غريدل آند كو/ })).toHaveAttribute("aria-pressed", "true");
+		expect(screen.getByText("موقعك المقترح")).toBeInTheDocument();
+	});
+});
