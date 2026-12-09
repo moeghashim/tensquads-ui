@@ -23,7 +23,7 @@ export function InsightCardPreview({ locale, stream }: { locale: Locale; stream:
 					}}
 					squadmate="machu"
 					actionLabel={ar ? "استخدم هذا" : "Use this"}
-					appliedLabel={ar ? "مُستخدم" : "Used"}
+					appliedLabel={ar ? "مُعتمد" : "Used"}
 					defaultApplied={false}
 					locale={locale}
 				/>
@@ -44,7 +44,7 @@ export function InsightCardPreview({ locale, stream }: { locale: Locale; stream:
 					}}
 					squadmate="machu"
 					actionLabel={ar ? "استخدم هذا" : "Use this"}
-					appliedLabel={ar ? "مُستخدم" : "Used"}
+					appliedLabel={ar ? "مُعتمد" : "Used"}
 					applied={pricingApplied}
 					onAppliedChange={setPricingApplied}
 					locale={locale}

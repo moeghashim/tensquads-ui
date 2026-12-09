@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Icon } from "../../icons/index.js";
 import type { AgentSlug, Locale } from "../../schemas/index.js";
+import { Badge } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
 import { Squadmate, squadmateCharacterName } from "../Squadmate/Squadmate.js";
 
@@ -45,7 +46,7 @@ export function InsightCard({
 	const [pending, setPending] = useState(false);
 	const isControlled = applied !== undefined;
 	const isApplied = isControlled ? applied : localApplied;
-	const resolvedAppliedLabel = appliedLabel ?? (locale === "ar" ? "مُستخدم" : "Used");
+	const resolvedAppliedLabel = appliedLabel ?? (locale === "ar" ? "مُعتمد" : "Used");
 
 	function handleToggle() {
 		if (disabled || pending) return;
@@ -70,7 +71,7 @@ export function InsightCard({
 	}
 
 	const classes = ["ts-insight-card", className].filter(Boolean).join(" ");
-	const hasFooter = Boolean(actionLabel || squadmate);
+	const hasFooter = Boolean(actionLabel || squadmate || isApplied);
 
 	return (
 		<article className={classes} data-slot="insight-card" data-applied={isApplied ? "true" : "false"}>
@@ -88,25 +89,31 @@ export function InsightCard({
 			</p>
 			{hasFooter && (
 				<div className="ts-insight-card__foot" data-slot="insight-card-foot">
-					{actionLabel ? (
-						<Button
-							type="button"
-							size="sm"
-							variant={isApplied ? "soft" : "solid"}
-							aria-pressed={isApplied}
-							aria-label={actionLabel}
-							disabled={disabled || pending}
-							onClick={handleToggle}
-						>
-							{isApplied ? <Icon name="check" size={14} /> : null}
-							<span
-								className="ts-insight-card__action-label"
-								data-slot="insight-card-action-label"
-								data-visible-label={isApplied ? resolvedAppliedLabel : actionLabel}
-								aria-hidden="true"
-							/>
-						</Button>
-					) : null}
+					{(isApplied || actionLabel) && (
+						<div className="ts-insight-card__actions" data-slot="insight-card-actions">
+							{isApplied ? (
+								<span className="ts-insight-card__applied" data-slot="insight-card-applied">
+									<Badge tone="success" className="ts-insight-card__applied-badge">
+										<Icon name="check" size={14} />
+										{resolvedAppliedLabel}
+									</Badge>
+								</span>
+							) : null}
+							{actionLabel ? (
+								<Button
+									type="button"
+									size="sm"
+									variant={isApplied ? "soft" : "solid"}
+									aria-pressed={isApplied}
+									disabled={disabled || pending}
+									onClick={handleToggle}
+								>
+									{isApplied ? <Icon name="check" size={14} /> : null}
+									{actionLabel}
+								</Button>
+							) : null}
+						</div>
+					)}
 					{squadmate ? (
 						<div className="ts-insight-card__source" data-slot="insight-card-source">
 							<Squadmate agent={squadmate} state="done" size={24} locale={locale} />

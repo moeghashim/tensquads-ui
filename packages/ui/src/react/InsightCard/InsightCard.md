@@ -33,8 +33,8 @@ export function LateNightGap() {
 | `finding` | `string` | Supporting evidence sentence shown in neutral secondary text. |
 | `metric` | `InsightCardMetric` | Optional `{ value, label }` fact displayed in neutral text with tabular numerals. Green is never used for static facts. |
 | `squadmate` | `AgentSlug` | Optional squadmate who produced the finding, rendered with its portrait and localized name. |
-| `actionLabel` | `string` | Optional label for the toggle action button. Also sets the button's fixed accessible name (`aria-label`). |
-| `appliedLabel` | `string` | Optional visible label shown while pressed. Defaults to `"Used"` (`"مُستخدم"` in Arabic). |
+| `actionLabel` | `string` | Optional label for the toggle action button. Its visible text is always its accessible name. |
+| `appliedLabel` | `string` | Optional status badge label shown in the card foot when applied. Defaults to `"Used"` (`"مُعتمد"` in Arabic). |
 | `applied` | `boolean` | Controlled pressed state for the toggle action. |
 | `defaultApplied` | `boolean` | Initial pressed state when uncontrolled. Defaults to `false`. |
 | `onAppliedChange` | `(applied: boolean) => void \| boolean \| Promise<void \| boolean>` | Called with the next state when the toggle button is pressed. Returning `false` or rejecting prevents an uncontrolled toggle from committing. |
@@ -45,7 +45,7 @@ export function LateNightGap() {
 ## Keyboard and accessibility
 
 - Renders a semantic `<article>` (`data-slot="insight-card"`) with `data-applied="true"` or `"false"`.
-- The optional action is a toggle `<Button>` with `aria-pressed` and a fixed `aria-label={actionLabel}`. When pressed, only the visible label changes (`aria-hidden="true"`), so the accessible name stays constant and screen readers announce the state change once.
+- The optional action is a toggle `<Button>` whose visible text and accessible name are always `actionLabel`, with `aria-pressed` reporting its state. When applied, `appliedLabel` renders outside the button as a visible `Badge` (`tone="success"`, `data-slot="insight-card-applied"`) with no live region so screen readers announce the state change once.
 - Facts (`metric.value`, `metric.label`, `finding`) use neutral text tokens. Green is reserved for the applied card border state and directional deltas in `StatTile`.
 - Keyboard users reach the toggle button with `Tab` and toggle it with `Enter` or `Space`. Focus rings follow the 2 px `--ts-ring` rule.
 

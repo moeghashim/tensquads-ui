@@ -76,6 +76,25 @@
 		flex-wrap: wrap;
 		gap: var(--ts-space-3);
 		padding-block-start: var(--ts-space-2);
+		min-inline-size: 0;
+	}
+
+	.ts-insight-card__actions {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: var(--ts-space-2);
+		min-inline-size: 0;
+		max-inline-size: 100%;
+	}
+
+	.ts-insight-card__applied {
+		display: inline-flex;
+		max-inline-size: 100%;
+	}
+
+	.ts-insight-card__applied-badge {
+		gap: var(--ts-space-1);
 	}
 
 	.ts-insight-card__source {
@@ -92,9 +111,5 @@
 		font-weight: 500;
 		letter-spacing: var(--ts-text-xs-letter-spacing);
 		color: var(--ts-text-secondary);
-	}
-
-	.ts-insight-card__action-label::after {
-		content: attr(data-visible-label);
 	}
 }

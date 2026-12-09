@@ -472,7 +472,7 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 					}}
 					squadmate="machu"
 					actionLabel={locale === "ar" ? "استخدم هذا" : "Use this"}
-					appliedLabel={locale === "ar" ? "مُستخدم" : "Used"}
+					appliedLabel={locale === "ar" ? "مُعتمد" : "Used"}
 					locale={locale}
 				/>
 			);

@@ -80,15 +80,17 @@
 	.ts-bar-chart__swatch { inline-size: 0.625rem; block-size: 0.625rem; border-radius: var(--ts-radius-sm); flex: none; }
 	.ts-bars__list { display: grid; gap: var(--ts-space-4); margin: 0; padding: 0; list-style: none; }
 	.ts-bars__row { min-inline-size: 0; display: grid; gap: var(--ts-space-1-5); }
-	.ts-bars__labels { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ts-space-3); color: var(--ts-text); font-size: var(--ts-text-sm-font-size); }
-	.ts-bars__labels > :last-child { color: var(--ts-text-emphasis); font-weight: 500; text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.ts-bars__labels { display: flex; justify-content: space-between; gap: var(--ts-space-3); color: var(--ts-text); font-size: var(--ts-text-sm-font-size); }
+	.ts-bars__labels > :last-child { color: var(--ts-text-emphasis); font-weight: 500; text-align: end; font-variant-numeric: tabular-nums; }
+	.ts-bars__row[data-highlight="true"] .ts-bars__labels { align-items: baseline; }
 	.ts-bars__row[data-highlight="true"] .ts-bars__labels > :first-child { color: var(--ts-text-emphasis); font-weight: 600; }
+	.ts-bars__row[data-highlight="true"] .ts-bars__labels > :last-child { white-space: nowrap; }
 	.ts-bars__label-group { display: inline-flex; align-items: center; gap: var(--ts-space-2); min-inline-size: 0; flex-wrap: wrap; }
 	.ts-bars__highlight-tag { display: inline-flex; align-items: center; padding-block: 1px; padding-inline: var(--ts-space-1-5); border-radius: var(--ts-radius-full); background: var(--ts-primary-solid); color: var(--ts-text-inverse); font-size: var(--ts-text-xs-font-size); line-height: var(--ts-text-xs-line-height); font-weight: 500; white-space: nowrap; flex: none; }
 	.ts-bars__track { position: relative; display: block; inline-size: 100%; block-size: var(--ts-space-2); padding: 0; border: 0; overflow: hidden; border-radius: var(--ts-radius-full); background: var(--ts-alpha-08); cursor: pointer; }
 	.ts-bars__track[data-has-target="true"] { overflow: visible; }
 	.ts-bars__track:focus-visible { outline: 2px solid var(--ts-ring); outline-offset: 2px; }
-	.ts-bars__fill { display: block; block-size: 100%; border-radius: var(--ts-radius-full); background: var(--ts-chart-accent); transition: background-color var(--ts-duration-basic) var(--ts-ease-basic); }
+	.ts-bars__fill { display: block; block-size: 100%; border-radius: inherit; background: var(--ts-chart-accent); transition: background-color var(--ts-duration-basic) var(--ts-ease-basic); }
 	.ts-bars__track:is(:hover, :focus-visible) .ts-bars__fill { background: var(--ts-chart-accent-hover); }
 	.ts-bars__fill--highlight { background: var(--ts-primary-solid); }
 	.ts-bars__track:is(:hover, :focus-visible) .ts-bars__fill--highlight { background: var(--ts-primary-solid-hover); }

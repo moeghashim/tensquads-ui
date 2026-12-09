@@ -27,7 +27,7 @@ describe("InsightCard", () => {
 		expect(getByRole("img", { name: "Machu, Done" })).toBeInTheDocument();
 	});
 
-	it("toggles aria-pressed while keeping the accessible name constant and changing only the visible label", () => {
+	it("toggles aria-pressed while keeping the button name as actionLabel and showing the applied badge only when applied", () => {
 		const onAppliedChange = vi.fn();
 		const { getByRole, container } = render(
 			<InsightCard
@@ -40,9 +40,10 @@ describe("InsightCard", () => {
 		);
 
 		const button = getByRole("button", { name: "Use this" });
-		const visibleLabel = container.querySelector('[data-slot="insight-card-action-label"]');
+		expect(button).not.toHaveAttribute("aria-label");
 		expect(button).toHaveAttribute("aria-pressed", "false");
-		expect(visibleLabel).toHaveAttribute("data-visible-label", "Use this");
+		expect(button).toHaveTextContent("Use this");
+		expect(container.querySelector('[data-slot="insight-card-applied"]')).toBeNull();
 		expect(container.querySelector("[aria-live]")).toBeNull();
 
 		fireEvent.click(button);
@@ -50,18 +51,23 @@ describe("InsightCard", () => {
 		expect(onAppliedChange).toHaveBeenCalledWith(true);
 		const pressedButton = getByRole("button", { name: "Use this" });
 		expect(pressedButton).toHaveAttribute("aria-pressed", "true");
-		expect(visibleLabel).toHaveAttribute("data-visible-label", "Used");
+		expect(pressedButton).toHaveTextContent("Use this");
+		const appliedBadge = container.querySelector('[data-slot="insight-card-applied"]');
+		expect(appliedBadge).not.toBeNull();
+		expect(appliedBadge).toHaveTextContent("Used");
+		expect(appliedBadge?.querySelector('[data-slot="badge"]')).toHaveClass("ts-badge--success");
+		expect(container.querySelector("[aria-live]")).toBeNull();
 		expect(getByRole("article")).toHaveAttribute("data-applied", "true");
 
 		fireEvent.click(pressedButton);
 		expect(onAppliedChange).toHaveBeenCalledWith(false);
 		expect(getByRole("button", { name: "Use this" })).toHaveAttribute("aria-pressed", "false");
-		expect(visibleLabel).toHaveAttribute("data-visible-label", "Use this");
+		expect(container.querySelector('[data-slot="insight-card-applied"]')).toBeNull();
 	});
 
 	it("supports controlled applied state", () => {
 		const onAppliedChange = vi.fn();
-		const { getByRole, rerender } = render(
+		const { getByRole, container, rerender } = render(
 			<InsightCard
 				title="Pricing edge"
 				finding="SAR 34 undercuts the district average."
@@ -75,6 +81,7 @@ describe("InsightCard", () => {
 		fireEvent.click(button);
 		expect(onAppliedChange).toHaveBeenCalledWith(true);
 		expect(button).toHaveAttribute("aria-pressed", "false");
+		expect(container.querySelector('[data-slot="insight-card-applied"]')).toBeNull();
 
 		rerender(
 			<InsightCard
@@ -87,9 +94,23 @@ describe("InsightCard", () => {
 			/>,
 		);
 		expect(getByRole("button", { name: "Use this" })).toHaveAttribute("aria-pressed", "true");
-		expect(
-			getByRole("button", { name: "Use this" }).querySelector('[data-slot="insight-card-action-label"]'),
-		).toHaveAttribute("data-visible-label", "Used");
+		expect(container.querySelector('[data-slot="insight-card-applied"]')).toHaveTextContent("Used");
+	});
+
+	it("uses the localized Arabic default applied label when appliedLabel is omitted", () => {
+		const { getByRole, container } = render(
+			<InsightCard
+				title="فجوة منتصف الليل"
+				finding="لا منافس مفتوح بعد ٠١:٠٠."
+				actionLabel="استخدم هذا"
+				defaultApplied={true}
+				locale="ar"
+			/>,
+		);
+		const button = getByRole("button", { name: "استخدم هذا" });
+		expect(button).toHaveAttribute("aria-pressed", "true");
+		expect(button).toHaveTextContent("استخدم هذا");
+		expect(container.querySelector('[data-slot="insight-card-applied"]')).toHaveTextContent("مُعتمد");
 	});
 
 	it("round trips both locale fixtures and sends an action turn when pressed", async () => {
@@ -101,13 +122,14 @@ describe("InsightCard", () => {
 			);
 			const onError = vi.fn();
 			const onAction = vi.fn(() => true);
-			const { getByRole } = render(
+			const { getByRole, container } = render(
 				<TensquadsRenderer stream={fixture} locale={locale} onError={onError} onAction={onAction} />,
 			);
 			expect(onError).toHaveBeenCalledWith([]);
 			const actionName = locale === "en" ? "Use this" : "استخدم هذا";
 			const button = getByRole("button", { name: actionName });
 			expect(button).toHaveAttribute("aria-pressed", "false");
+			expect(container.querySelector('[data-slot="insight-card-applied"]')).toBeNull();
 			fireEvent.click(button);
 			await waitFor(() => {
 				expect(onAction).toHaveBeenCalledWith(
@@ -119,6 +141,9 @@ describe("InsightCard", () => {
 				);
 			});
 			expect(getByRole("button", { name: actionName })).toHaveAttribute("aria-pressed", "true");
+			expect(container.querySelector('[data-slot="insight-card-applied"]')).toHaveTextContent(
+				locale === "en" ? "Used" : "مُعتمد",
+			);
 			cleanup();
 		}
 	});
