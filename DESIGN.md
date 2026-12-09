@@ -186,7 +186,7 @@ DataTable rules (`design/agent-ui/components/DataTable/README.md`): newest first
 - No active-cell ring at rest; the 2 px `--ts-ring` box shows after clicking a cell or entering the grid by keyboard.
 - Totals are quiet (no band) and off by default unless the host or person enables an aggregate.
 - Sit the table in a raised `Card` with one rounded search-and-filter bar (`.ts-rt-head` / `.ts-rt-bar`) and a `--ts-space-3` gap above the header band. Place the page's primary action in the `PageHeader`, never flush against the table.
-- Responsive bar and inset: below 640 px (40rem), the search field takes its own row above the view picker, Filter and Columns, and the table runs to the card edges; at 640 px and up, the table keeps a `--ts-space-4` inline inset on both sides.
+- Responsive bar and inset: at 640 px (40rem) and below, the search field takes its own row above the view picker, Filter and Columns, and the table runs to the card edges; above 640 px, the table keeps a `--ts-space-4` inline inset on both sides.
 
 ### 4.3 Detail
 
