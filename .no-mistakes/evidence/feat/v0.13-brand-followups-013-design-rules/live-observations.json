@@ -1,0 +1,34 @@
+{
+  "guide": {
+    "url": "http://127.0.0.1:5197/foundations/guide?locale=en&theme=light",
+    "renderedRules": "Two densities: comfortable (default, 56 px --ts-space-14 rows, 40 px thumbnails, two-line first-column names) and compact (36 px rows, 24 px thumbnails, one-line names), switched in the Columns menu or controlled via density.\nRow hairlines in --ts-border-subtle only; no column lines. Soft --ts-surface-secondary header band with rounded inline ends, muted 14 px labels, and sort arrows on the sorted column and header hover.\nNo semibold text inside the table. Only a tag column marked status: true uses a Badge; other tag columns are plain text, with warning and danger values in coloured text.\nMove repeating currency units to the header with currencyInHeader: true (Price · SAR, السعر · ر.س.) so cells show numbers only.\nBoolean cells show a muted check for yes and nothing for no at rest; the checkbox appears on row hover and on the active cell.\nNo active-cell ring at rest; the 2 px --ts-ring box shows after clicking a cell or entering the grid by keyboard.\nTotals are quiet (no band) and off by default unless the host or person enables an aggregate.\nSit the table in a raised Card with one rounded search-and-filter bar (.ts-rt-head / .ts-rt-bar) and a --ts-space-3 gap above the header band. Place the page's primary action in the PageHeader, never flush against the table.\nResponsive bar and inset: below 640 px (40rem), the search field takes its own row above the view picker, Filter and Columns, and the table runs to the card edges; at 640 px and up, the table keeps a --ts-space-4 inline inset on both sides.",
+    "placement": "directly below component reference paragraph"
+  },
+  "markdown": {
+    "status": 200,
+    "contentType": "text/markdown; charset=utf-8"
+  },
+  "boundary": [
+    {
+      "viewportWidth": 639,
+      "startInset": 0,
+      "endInset": 0,
+      "searchBottom": 292,
+      "actionsTop": 300
+    },
+    {
+      "viewportWidth": 640,
+      "startInset": 0,
+      "endInset": 0,
+      "searchBottom": 292,
+      "actionsTop": 300
+    },
+    {
+      "viewportWidth": 641,
+      "startInset": 16,
+      "endInset": 16,
+      "searchBottom": 289,
+      "actionsTop": 259
+    }
+  ]
+}
