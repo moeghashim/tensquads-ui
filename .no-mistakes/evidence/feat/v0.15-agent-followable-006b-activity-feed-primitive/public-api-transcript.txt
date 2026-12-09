@@ -1,0 +1,182 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → ActivityFeed public API QA (http://127.0.0.1:5189/)
+- title: "ActivityFeed public API QA" [url=http://127.0.0.1:5189/]
+- main:
+  - heading "ActivityFeed public API QA" [level=1]
+  - button "Tick counts" [ref=e1]
+  - button "Complete survey" [ref=e2]
+  - button "Complete all" [ref=e3]
+  - button "Reset run" [ref=e4]
+  - button "Remove survey" [ref=e5]
+  - button "Add finished step" [ref=e6]
+  - button "Clear steps" [ref=e7]
+  - region "Synthetic research run" [ref=e8]:
+    - heading "Synthetic research run" [level=2]
+    - text: "Running"
+    - list:
+      - listitem: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen 1,200 shops Running"
+      - listitem: "Read reviews 840 reviews Running"
+      - listitem: "Compare opening hours Queued"
+    - status
+- button "Open OpenUI Inspect" [ref=e9]
+PASS: Initial running feed is silent
+@@ -3 +3 @@
+-  - button "Tick counts" [ref=e1]
++  - button "Tick counts" [ref=e1] [focused]
+@@ -14,3 +14,3 @@
+-      - listitem: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen 1,200 shops Running"
+-      - listitem: "Read reviews 840 reviews Running"
+-      - listitem: "Compare opening hours Queued"
++      - listitem: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen 1,201 shops Running"
++      - listitem: "Read reviews 841 reviews Running"
++      - listitem: "Compare opening hours 1 Queued"
+
+PASS: Count-only update is silent
+PASS: Count updates to locale-formatted 1,201
+@@ -3 +3 @@
+-  - button "Tick counts" [ref=e1] [focused]
++  - button "Tick counts" [ref=e1]
+@@ -8 +8 @@
+-  - button "Add finished step" [ref=e6]
++  - button "Add finished step" [ref=e6] [focused]
+@@ -17,0 +17 @@
++      - listitem: "Already finished import Done"
+
+PASS: Adding a done step is silent
+@@ -4 +4 @@
+-  - button "Complete survey" [ref=e2]
++  - button "Complete survey" [ref=e2] [focused]
+@@ -8 +8 @@
+-  - button "Add finished step" [ref=e6] [focused]
++  - button "Add finished step" [ref=e6]
+@@ -14 +14 @@
+-      - listitem: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen 1,201 shops Running"
++      - listitem: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen 1,201 shops Done"
+@@ -18 +18 @@
+-    - status
++    - status: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen: Done"
+
+PASS: Existing running step announces completion
+PASS: Another running step keeps overall feed running
+PASS: Completion status has no busy ancestor while another step runs
+@@ -3,2 +3,2 @@
+-  - button "Tick counts" [ref=e1]
+-  - button "Complete survey" [ref=e2] [focused]
++  - button "Tick counts" [ref=e1] [focused]
++  - button "Complete survey" [ref=e2]
+@@ -14,4 +14,4 @@
+-      - listitem: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen 1,201 shops Done"
+-      - listitem: "Read reviews 841 reviews Running"
+-      - listitem: "Compare opening hours 1 Queued"
+-      - listitem: "Already finished import Done"
++      - listitem: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen 1,202 shops Done"
++      - listitem: "Read reviews 842 reviews Running"
++      - listitem: "Compare opening hours 2 Queued"
++      - listitem: "Already finished import 1 Done"
+
+PASS: Count update does not replace completion announcement
+- title: "ActivityFeed public API QA" [url=http://127.0.0.1:5189/]
+- main:
+  - heading "ActivityFeed public API QA" [level=1]
+  - button "Tick counts" [ref=e1]
+  - button "Complete survey" [ref=e2]
+  - button "Complete all" [ref=e3]
+  - button "Reset run" [ref=e4] [focused]
+  - button "Remove survey" [ref=e5]
+  - button "Add finished step" [ref=e6]
+  - button "Clear steps" [ref=e7]
+  - region "Synthetic research run" [ref=e8]:
+    - heading "Synthetic research run" [level=2]
+    - text: "Running"
+    - list:
+      - listitem: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen 1,200 shops Running"
+      - listitem: "Read reviews 840 reviews Running"
+      - listitem: "Compare opening hours Queued"
+    - status
+- button "Open OpenUI Inspect" [ref=e9]
+PASS: Reset clears retained completion
+@@ -4 +4 @@
+-  - button "Complete survey" [ref=e2]
++  - button "Complete survey" [ref=e2] [focused]
+@@ -6 +6 @@
+-  - button "Reset run" [ref=e4] [focused]
++  - button "Reset run" [ref=e4]
+@@ -14 +14 @@
+-      - listitem: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen 1,200 shops Running"
++      - listitem: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen 1,200 shops Done"
+@@ -17 +17 @@
+-    - status
++    - status: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen: Done"
+
+PASS: Same step announces completion again after reset
+@@ -4 +4 @@
+-  - button "Complete survey" [ref=e2] [focused]
++  - button "Complete survey" [ref=e2]
+@@ -7 +7 @@
+-  - button "Remove survey" [ref=e5]
++  - button "Remove survey" [ref=e5] [focused]
+@@ -14 +14,0 @@
+-      - listitem: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen 1,200 shops Done"
+@@ -17 +16 @@
+-    - status: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen: Done"
++    - status
+
+PASS: Removing announced step clears completion
+@@ -5 +5 @@
+-  - button "Complete all" [ref=e3]
++  - button "Complete all" [ref=e3] [focused]
+@@ -7 +7 @@
+-  - button "Remove survey" [ref=e5] [focused]
++  - button "Remove survey" [ref=e5]
+@@ -12 +12 @@
+-    - text: "Running"
++    - text: "Done"
+@@ -14,3 +14,3 @@
+-      - listitem: "Read reviews 840 reviews Running"
+-      - listitem: "Compare opening hours Queued"
+-    - status
++      - listitem: "Read reviews 840 reviews Done"
++      - listitem: "Compare opening hours Done"
++    - status: "Read reviews: Done. Compare opening hours: Done"
+
+PASS: Simultaneous completions share one ordered announcement
+PASS: All-done feed has done state
+PASS: Exactly one polite live region
+@@ -5,2 +5,2 @@
+-  - button "Complete all" [ref=e3] [focused]
+-  - button "Reset run" [ref=e4]
++  - button "Complete all" [ref=e3]
++  - button "Reset run" [ref=e4] [focused]
+@@ -12 +12 @@
+-    - text: "Done"
++    - text: "Running"
+@@ -14,3 +14,4 @@
+-      - listitem: "Read reviews 840 reviews Done"
+-      - listitem: "Compare opening hours Done"
+-    - status: "Read reviews: Done. Compare opening hours: Done"
++      - listitem: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen 1,200 shops Running"
++      - listitem: "Read reviews 840 reviews Running"
++      - listitem: "Compare opening hours Queued"
++    - status
+
+PASS: Long-label feed fits 390px viewport
+Screenshot captured: synthetic-long-label-390.png
+@@ -6 +6 @@
+-  - button "Reset run" [ref=e4] [focused]
++  - button "Reset run" [ref=e4]
+@@ -9 +9 @@
+-  - button "Clear steps" [ref=e7]
++  - button "Clear steps" [ref=e7] [focused]
+@@ -12,5 +12,2 @@
+-    - text: "Running"
+-    - list:
+-      - listitem: "Survey nearby shops with a deliberately long label that wraps on a narrow phone screen 1,200 shops Running"
+-      - listitem: "Read reviews 840 reviews Running"
+-      - listitem: "Compare opening hours Queued"
++    - text: "Queued"
++    - list
+
+PASS: Empty feed returns queued state
+PASS: Empty feed is silent
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+[ok | 6157ms]

@@ -1,0 +1,142 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → tensquads design system (http://127.0.0.1:5187/components/ActivityFeed?locale=en&dir=ltr&theme=light)
+- title: "tensquads design system" [url=http://127.0.0.1:5187/components/ActivityFeed?locale=en&dir=ltr&theme=light]
+- region "Live examples" [ref=e1]:
+  - heading "Live examples" [level=2]
+  - radiogroup "Stage views":
+    - radio "Preview" [ref=e2] [checked]
+    - radio "Code" [ref=e3]
+    - radio "OpenUI" [ref=e4]
+  - radiogroup "Preview language":
+    - radio "English" [ref=e5] [checked]
+    - radio "العربية" [ref=e6]
+  - radiogroup "Preview theme":
+    - radio "Light" [ref=e7] [checked]
+    - radio "Dark" [ref=e8]
+  - radiogroup "Preview width":
+    - radio "Fit" [ref=e9] [checked]
+    - radio "390px" [ref=e10]
+  - button "Expand" [ref=e11]
+  - button "Advance next step" [ref=e12]
+  - button "Reset" [ref=e13]
+  - region "Interactive activity feed" [ref=e14]:
+    - image "Machu, Running skill"
+    - heading "Live research feed" [level=2]
+    - text: "Machu · Market researcher Running"
+    - list:
+      - listitem: "Mapping nearby competitors Olaya · 2 km radius 6 places Done"
+      - listitem: "Reading customer reviews Delivery apps & maps 840 reviews Running"
+      - listitem: "Checking opening hours Late-night gap check 96 windows Queued"
+    - status
+  - region "OpenUI fixture" [ref=e15]:
+    - region "Live research feed" [ref=e16]:
+      - image "Machu, Running skill"
+      - heading "Live research feed" [level=2]
+      - text: "Machu · Market researcher Running"
+      - list:
+        - listitem: "Mapping nearby competitors Olaya · 2 km radius 6 places Done"
+        - listitem: "Reading customer reviews Delivery apps & maps 840 reviews Running"
+        - listitem: "Checking opening hours Late-night gap check 96 windows Queued"
+      - status
+PASS: Mounted done step is silent in gallery
+@@ -17 +17 @@
+-  - button "Advance next step" [ref=e12]
++  - button "Advance next step" [ref=e12] [focused]
+@@ -25,3 +25,3 @@
+-      - listitem: "Reading customer reviews Delivery apps & maps 840 reviews Running"
+-      - listitem: "Checking opening hours Late-night gap check 96 windows Queued"
+-    - status
++      - listitem: "Reading customer reviews Delivery apps & maps 1,240 reviews Done"
++      - listitem: "Checking opening hours Late-night gap check 96 windows Running"
++    - status: "Reading customer reviews: Done"
+
+PASS: Gallery announces completed reviews
+PASS: Gallery remains running while hours start
+PASS: Gallery completion is not inside busy ancestor
+Screenshot captured: gallery-en-light-1440.png
+@@ -20 +20 @@
+-    - image "Machu, Running skill"
++    - image "Machu, Done"
+@@ -22 +22 @@
+-    - text: "Machu · Market researcher Running"
++    - text: "Machu · Market researcher Done"
+@@ -26,2 +26,2 @@
+-      - listitem: "Checking opening hours Late-night gap check 96 windows Running"
+-    - status: "Reading customer reviews: Done"
++      - listitem: "Checking opening hours Late-night gap check 96 windows Done"
++    - status: "Checking opening hours: Done"
+
+PASS: Gallery all-done state
+PASS: Gallery announces hours completion
+@@ -17,2 +17,2 @@
+-  - button "Advance next step" [ref=e12] [focused]
+-  - button "Reset" [ref=e13]
++  - button "Advance next step" [ref=e12]
++  - button "Reset" [ref=e13] [focused]
+@@ -20 +20 @@
+-    - image "Machu, Done"
++    - image "Machu, Running skill"
+@@ -22 +22 @@
+-    - text: "Machu · Market researcher Done"
++    - text: "Machu · Market researcher Running"
+@@ -25,3 +25,3 @@
+-      - listitem: "Reading customer reviews Delivery apps & maps 1,240 reviews Done"
+-      - listitem: "Checking opening hours Late-night gap check 96 windows Done"
+-    - status: "Checking opening hours: Done"
++      - listitem: "Reading customer reviews Delivery apps & maps 840 reviews Running"
++      - listitem: "Checking opening hours Late-night gap check 96 windows Queued"
++    - status
+
+PASS: Gallery reset clears announcement
+PASS: Real OpenUI renderer displays English fixture
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+✔︎ Opened a new tab and set it active: tabs[0], page → tensquads design system (http://127.0.0.1:5187/components/ActivityFeed?locale=ar&dir=rtl&theme=dark)
+- title: "tensquads design system" [url=http://127.0.0.1:5187/components/ActivityFeed?locale=ar&dir=rtl&theme=dark]
+- region "أمثلة تفاعلية" [ref=e1]:
+  - heading "أمثلة تفاعلية" [level=2]
+  - generic [ref=e2] [scrollable]:
+    - radiogroup "عروض المعاينة":
+      - radio "معاينة" [ref=e3] [checked]
+      - radio "الشيفرة" [ref=e4]
+      - radio "OpenUI" [ref=e5]
+    - radiogroup "لغة المعاينة":
+      - radio "English" [ref=e6]
+      - radio "العربية" [ref=e7] [checked]
+    - radiogroup "مظهر المعاينة":
+      - radio "فاتح" [ref=e8]
+      - radio "داكن" [ref=e9] [checked]
+    - radiogroup "عرض المعاينة":
+      - radio "ملاءمة" [ref=e10] [checked]
+      - radio "٣٩٠ بكسل" [ref=e11]
+    - button "توسيع" [ref=e12]
+  - button "تقدم الخطوة التالية" [ref=e13]
+  - button "إعادة الضبط" [ref=e14]
+  - region "معاينة تفاعلية لسجل النشاط" [ref=e15]:
+    - image "ماتشو، قيد العمل"
+    - heading "سجل البحث المباشر" [level=2]
+    - text: "ماتشو · باحث السوق قيد العمل"
+    - list:
+      - listitem: "رصد المنافسين في الحي العليا · نطاق ٢ كم ٦ مواقع تم"
+      - listitem: "قراءة تقييمات العملاء تطبيقات التوصيل والخرائط ٨٤٠ تقييمًا قيد العمل"
+      - listitem: "فحص ساعات العمل كشف فجوة الساعات المتأخرة ٩٦ فترة في الانتظار"
+    - status
+  - region "عينة OpenUI" [ref=e16]:
+    - region "سجل البحث المباشر" [ref=e17]:
+      - image "ماتشو، قيد العمل"
+      - heading "سجل البحث المباشر" [level=2]
+      - text: "ماتشو · باحث السوق قيد العمل"
+      - list:
+        - listitem: "رصد المنافسين في الحي العليا · نطاق ٢ كم ٦ مواقع تم"
+        - listitem: "قراءة تقييمات العملاء تطبيقات التوصيل والخرائط ٨٤٠ تقييمًا قيد العمل"
+        - listitem: "فحص ساعات العمل كشف فجوة الساعات المتأخرة ٩٦ فترة في الانتظار"
+      - status
+PASS: Arabic feed is visible at 390px in dark mode
+PASS: Arabic counts use Arabic-Indic digits
+PASS: Arabic feed has no internal overflow at 390px
+PASS: Arabic page has no horizontal overflow
+PASS: Arabic feed inherits RTL direction
+PASS: Real OpenUI renderer displays Arabic fixture
+Screenshot captured: gallery-ar-dark-390.png
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+[ok | 2998ms]

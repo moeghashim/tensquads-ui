@@ -1,0 +1,13 @@
+await openTab('http://127.0.0.1:5187/components/ActivityFeed?locale=ar&dir=rtl&theme=dark');
+await page.setViewportSize({width:390,height:1200});
+console.log((await snapshot(page,{selector:'.stage-box'})).tree);
+await page.getByRole('region',{name:'معاينة تفاعلية لسجل النشاط',exact:true}).scrollIntoViewIfNeeded();
+console.log('PNG_ARABIC:'+Buffer.from(await page.screenshot({fullPage:false})).toString('base64'));
+await closeTab(page);
+await openTab('http://127.0.0.1:5187/components/ActivityFeed?locale=en&dir=ltr&theme=light');
+await page.setViewportSize({width:1440,height:1000});
+console.log((await snapshot(page,{selector:'.stage-box'})).tree);
+await page.getByRole('button',{name:'Advance next step',exact:true}).click();
+console.log((await snapshot(page,{selector:'.stage-box'})).diff);
+console.log('PNG_GALLERY:'+Buffer.from(await page.screenshot({fullPage:false})).toString('base64'));
+await closeTab(page);
