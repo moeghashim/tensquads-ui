@@ -7,8 +7,13 @@ import {
 	type ColumnFilter,
 	EmptyState,
 	Input,
+	Menu,
+	MenuContent,
 	MenuItem,
+	MenuRadioGroup,
+	MenuRadioItem,
 	MenuSeparator,
+	MenuTrigger,
 	PageHeader,
 	type RecordColumn,
 	RecordTable,
@@ -23,6 +28,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppShell, type AppShellProps, appShellCopy } from "../app-shell/AppShell";
 
 export type ProductStatus = "live" | "draft" | "oos";
+export type ProductView = "all" | ProductStatus;
 export type ProductCategory = "perfume" | "clothing" | "dates" | "coffee";
 
 export type Product = {
@@ -653,8 +659,16 @@ const copy = {
 		demoBadge: "Demo data",
 		search: "Search products",
 		addProduct: "Add product",
+		viewPickerLabel: "Product view",
+		views: {
+			all: "All",
+			live: "Live",
+			draft: "Draft",
+			oos: "Out of stock",
+		},
 		cols: {
 			product: "Product",
+			sku: "SKU",
 			price: "Price",
 			stock: "Stock",
 			status: "Status",
@@ -710,8 +724,16 @@ const copy = {
 		demoBadge: "بيانات تجريبية",
 		search: "ابحث في المنتجات",
 		addProduct: "إضافة منتج",
+		viewPickerLabel: "عرض المنتجات",
+		views: {
+			all: "الكل",
+			live: "نشط",
+			draft: "مسودة",
+			oos: "نفد المخزون",
+		},
 		cols: {
 			product: "المنتج",
+			sku: "الرمز",
 			price: "السعر",
 			stock: "المخزون",
 			status: "الحالة",
@@ -793,10 +815,13 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 	if (nextProductNumberRef.current === null) {
 		nextProductNumberRef.current = nextProductNumber(products);
 	}
+	const [view, setView] = useState<ProductView>("all");
+	const [viewMenuOpen, setViewMenuOpen] = useState(false);
 	const [searchQuery, setSearchQuery] = useState("");
 	const [filters, setFilters] = useState<ColumnFilter[]>([]);
 	const [columnOrder, setColumnOrder] = useState<string[]>([
 		"product",
+		"sku",
 		"price",
 		"stock",
 		"status",
@@ -806,7 +831,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 		"arabicDesc",
 	]);
 	const [density, setDensity] = useState<RecordTableDensity>("comfortable");
-	const [hiddenColumns, setHiddenColumns] = useState<string[]>([]);
+	const [hiddenColumns, setHiddenColumns] = useState<string[]>(["sku"]);
 	const [selection, setSelection] = useState<string[]>([]);
 	const [cellStatus, setCellStatus] = useState<Record<string, CellSaveStatus>>({});
 	const [agentRunning, setAgentRunning] = useState(false);
@@ -927,6 +952,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 
 	const handleAddProduct = useCallback(() => {
 		const num = nextProductNumberRef.current!++;
+		setView("all");
 		setProducts((prev) => {
 			const newProduct: Product = {
 				id: `p-${num}`,
@@ -973,16 +999,30 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 		saveTimersRef.current.push(timer);
 	}, []);
 
-	const searchedProducts = useMemo(() => {
+	const viewCounts = useMemo(() => {
+		let live = 0;
+		let draft = 0;
+		let oos = 0;
+		for (const p of products) {
+			if (p.status === "live") live += 1;
+			else if (p.status === "draft") draft += 1;
+			else oos += 1;
+		}
+		return { all: products.length, live, draft, oos };
+	}, [products]);
+
+	const visibleProducts = useMemo(() => {
 		const q = searchQuery.trim().toLocaleLowerCase(locale);
-		if (!q) return products;
-		return products.filter(
-			(p) =>
+		return products.filter((p) => {
+			if (view !== "all" && p.status !== view) return false;
+			if (!q) return true;
+			return (
 				p.name[locale].toLocaleLowerCase(locale).includes(q) ||
 				p.sku.toLowerCase().includes(q) ||
-				p.description.toLocaleLowerCase(locale).includes(q),
-		);
-	}, [products, searchQuery, locale]);
+				p.description.toLocaleLowerCase(locale).includes(q)
+			);
+		});
+	}, [products, view, searchQuery, locale]);
 
 	const columns = useMemo<RecordColumn<Product>[]>(
 		() => [
@@ -990,49 +1030,60 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 				id: "product",
 				header: t.cols.product,
 				type: "text",
-				width: 212,
+				width: 180,
+				thumbnail: true,
 				accessor: (r) => r.name[locale],
-				detail: (r) => r.sku,
-				detailMono: true,
-				aggregate: "count",
+			},
+			{
+				id: "sku",
+				header: t.cols.sku,
+				type: "text",
+				width: 112,
+				accessor: (r) => r.sku,
 			},
 			{
 				id: "price",
 				header: t.cols.price,
 				type: "currency",
 				currency: "SAR",
-				width: 110,
+				currencyInHeader: true,
+				width: 111,
 				editable: true,
 				accessor: (r) => r.price,
-				aggregate: "avg",
 			},
 			{
 				id: "stock",
 				header: t.cols.stock,
 				type: "number",
-				width: 84,
+				width: 88,
 				editable: true,
 				inputType: "numeric",
 				accessor: (r) => r.stock,
-				aggregate: "sum",
 				cell: (r) => {
 					const formatted = numberFmt.format(r.stock);
-					if (r.stock > 0 && r.stock < 5) {
+					if (r.stock === 0) {
 						return (
-							<span className="template-products__stock-low">
-								<span className="template-products__stock-pill">{t.lowStock}</span>
-								<span>{formatted}</span>
+							<span className="ts-rt-num ts-rt-tag-text" data-tone="danger">
+								{formatted}
 							</span>
 						);
 					}
-					return <span className="ts-rt-trunc ts-rt-num">{formatted}</span>;
+					if (r.stock < 5) {
+						return (
+							<span className="ts-rt-num ts-rt-tag-text" data-tone="warning">
+								{`${formatted} · ${t.lowStock}`}
+							</span>
+						);
+					}
+					return <span className="ts-rt-num">{formatted}</span>;
 				},
 			},
 			{
 				id: "status",
 				header: t.cols.status,
 				type: "tag",
-				width: 104,
+				status: true,
+				width: 102,
 				editable: true,
 				accessor: (r) => r.status,
 				options: [
@@ -1045,7 +1096,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 				id: "category",
 				header: t.cols.category,
 				type: "tag",
-				width: 88,
+				width: 102,
 				editable: true,
 				accessor: (r) => r.category,
 				options: [
@@ -1067,7 +1118,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 				id: "featured",
 				header: t.cols.featured,
 				type: "boolean",
-				width: 76,
+				width: 100,
 				editable: true,
 				accessor: (r) => r.featured,
 			},
@@ -1075,14 +1126,13 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 				id: "arabicDesc",
 				header: t.cols.arabicDesc,
 				type: "agent",
-				width: 282,
+				width: 242,
 				squadmate: "alexandria",
 				accessor: (r) => r.description,
 				agentState: (r) => r.descState,
 				running: agentRunning,
 				onRun: () => startAgentRun(),
 				onPause: pauseAgentRun,
-				aggregate: "percentFilled",
 			},
 		],
 		[t, locale, numberFmt, agentRunning, startAgentRun, pauseAgentRun],
@@ -1237,52 +1287,126 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 	return (
 		<AppShell current="products" locale={locale} copy={shellCopy} links={links} squad={squad}>
 			<section className="template-products">
-				<PageHeader title={t.title} subtitle={t.subtitle} meta={<Badge tone="default">{t.demoBadge}</Badge>} />
-				<Card
-					flush
-					className="template-products__card"
+				<PageHeader
 					title={t.title}
-					count={numberFmt.format(searchedProducts.length)}
+					subtitle={t.subtitle}
+					meta={<Badge tone="default">{t.demoBadge}</Badge>}
 					actions={
-						<div className="template-products__toolbar">
-							<Input
-								type="search"
-								className="template-products__search"
-								aria-label={t.search}
-								placeholder={t.search}
-								value={searchQuery}
-								onValueChange={setSearchQuery}
-							/>
-							<RecordTable.FilterBar
-								columns={columns}
-								filters={filters}
-								onFiltersChange={setFilters}
-								locale={locale}
-							/>
-							<RecordTable.ColumnsButton
-								columns={columns}
-								columnOrder={columnOrder}
-								onColumnOrderChange={setColumnOrder}
-								hiddenColumns={hiddenColumns}
-								onHiddenColumnsChange={setHiddenColumns}
-								density={density}
-								onDensityChange={setDensity}
-								locale={locale}
-							/>
-							<Button variant="solid" size="sm" onClick={handleAddProduct}>
-								{t.addProduct}
-							</Button>
-						</div>
+						<Button variant="solid" className="template-products__add-btn" onClick={handleAddProduct}>
+							<svg
+								width={14}
+								height={14}
+								viewBox="0 0 16 16"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="1.75"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M8 3v10M3 8h10" />
+							</svg>
+							<span>{t.addProduct}</span>
+						</Button>
 					}
-				>
+				/>
+				<Card flush className="template-products__card">
+					<div className="ts-rt-head">
+						<search className="ts-rt-bar">
+							<Menu open={viewMenuOpen} onOpenChange={setViewMenuOpen}>
+								<MenuTrigger variant="ghost" className="template-products__view-btn" data-view={view}>
+									<span>{t.views[view]}</span>{" "}
+									<span className="template-products__view-count">{numberFmt.format(viewCounts[view])}</span>
+									<svg
+										width={13}
+										height={13}
+										viewBox="0 0 16 16"
+										fill="none"
+										stroke="currentColor"
+										strokeWidth="1.5"
+										strokeLinecap="round"
+										strokeLinejoin="round"
+										aria-hidden="true"
+									>
+										<path d="M5.5 6l2.5-2.5L10.5 6M5.5 10l2.5 2.5 2.5-2.5" />
+									</svg>
+								</MenuTrigger>
+								<MenuContent>
+									<MenuRadioGroup
+										aria-label={t.viewPickerLabel}
+										value={view}
+										onValueChange={(next) => {
+											if (next === "all" || next === "live" || next === "draft" || next === "oos") {
+												setView(next);
+												setViewMenuOpen(false);
+											}
+										}}
+									>
+										{(["all", "live", "draft", "oos"] as const).map((key) => (
+											<MenuRadioItem key={key} value={key} className="template-products__view-item">
+												<span>{t.views[key]}</span>
+												<span className="template-products__view-count">
+													{numberFmt.format(viewCounts[key])}
+												</span>
+											</MenuRadioItem>
+										))}
+									</MenuRadioGroup>
+								</MenuContent>
+							</Menu>
+							<span className="ts-rt-bar__sep" aria-hidden="true" />
+							<div className="ts-rt-bar__search">
+								<span className="ts-rt-bar__search-icon" aria-hidden="true">
+									<svg
+										width={15}
+										height={15}
+										viewBox="0 0 16 16"
+										fill="none"
+										stroke="currentColor"
+										strokeWidth="1.5"
+										strokeLinecap="round"
+										strokeLinejoin="round"
+										aria-hidden="true"
+									>
+										<path d="M7 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M10 10l3.5 3.5" />
+									</svg>
+								</span>
+								<Input
+									type="search"
+									className="ts-rt-bar__input"
+									aria-label={t.search}
+									placeholder={t.search}
+									value={searchQuery}
+									onValueChange={setSearchQuery}
+								/>
+							</div>
+							<span className="ts-rt-bar__sep" aria-hidden="true" />
+							<div className="ts-rt-bar__actions">
+								<RecordTable.FilterBar
+									columns={columns}
+									filters={filters}
+									onFiltersChange={setFilters}
+									locale={locale}
+								/>
+								<RecordTable.ColumnsButton
+									columns={columns}
+									columnOrder={columnOrder}
+									onColumnOrderChange={setColumnOrder}
+									hiddenColumns={hiddenColumns}
+									onHiddenColumnsChange={setHiddenColumns}
+									density={density}
+									onDensityChange={setDensity}
+									locale={locale}
+								/>
+							</div>
+						</search>
+					</div>
 					<RecordTable
 						aria-label={t.title}
-						data={searchedProducts}
+						data={visibleProducts}
 						getRowId={(r) => r.id}
 						columns={columns}
 						locale={locale}
 						defaultSort={{ columnId: "price", direction: "desc" }}
-						defaultActiveCell={{ rowId: "p-01", columnId: "price" }}
 						filters={filters}
 						onFiltersChange={setFilters}
 						columnOrder={columnOrder}
@@ -1298,7 +1422,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 						cellStatus={cellStatus}
 						selectionBar={renderSelectionBar}
 						rowMenu={renderRowMenu}
-						maxHeight={468}
+						maxHeight={560}
 						empty={
 							<EmptyState
 								title={t.emptyTitle}
@@ -1308,6 +1432,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 										variant="soft"
 										size="sm"
 										onClick={() => {
+											setView("all");
 											setSearchQuery("");
 											setFilters([]);
 										}}
@@ -1317,13 +1442,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 								}
 							/>
 						}
-					>
-						<RecordTable.Footer>
-							<Button variant="ghost" size="sm" onClick={handleAddProduct}>
-								{`+ ${t.addProduct}`}
-							</Button>
-						</RecordTable.Footer>
-					</RecordTable>
+					/>
 				</Card>
 			</section>
 		</AppShell>

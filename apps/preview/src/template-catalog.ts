@@ -805,15 +805,15 @@ export const templates = {
 			{
 				name: "PageHeader",
 				role: {
-					en: "Products heading, subtitle and Demo data badge.",
-					ar: "عنوان المنتجات والوصف وشارة البيانات التجريبية.",
+					en: "Products heading, subtitle, Demo data badge and Add product primary action.",
+					ar: "عنوان المنتجات والوصف وشارة البيانات التجريبية وزر إضافة منتج الرئيسي.",
 				},
 			},
 			{
 				name: "Card",
 				role: {
-					en: "Flush catalog card with search, Filter, Columns and Add product in its header.",
-					ar: "بطاقة الكتالوج بحواف ممتدة تضم البحث والتصفية والأعمدة وإضافة منتج في ترويستها.",
+					en: "Raised catalog card with one rounded search-and-filter bar holding the view picker, search input, Filter and Columns.",
+					ar: "بطاقة الكتالوج المرتفعة بشريط بحث وتصفية موحّد يضم منتقي العرض والبحث والتصفية والأعمدة.",
 				},
 			},
 			{
@@ -826,8 +826,8 @@ export const templates = {
 			{
 				name: "RecordTable",
 				role: {
-					en: "Editable 8-column grid with inline editing, filters, column controls, selection bar, totals and an agent column.",
-					ar: "جدول قابل للتعديل من ٨ أعمدة مع التعديل المضمن والتصفية والأعمدة وشريط التحديد والإجماليات وعمود الوكيل.",
+					en: "Calm-look editable grid with comfortable density, thumbnails, hidden SKU column, currency in header, status badges, opt-in totals and an agent column.",
+					ar: "جدول قابل للتعديل بمظهر هادئ وكثافة مريحة وصور مصغّرة وعمود رمز مخفي افتراضيًا والعملة في الترويسة وشارات الحالة وإجماليات اختيارية وعمود الوكيل.",
 				},
 			},
 			{
@@ -847,8 +847,8 @@ export const templates = {
 			{
 				name: "Badge",
 				role: {
-					en: "Demo data indicator and product status or category tags.",
-					ar: "مؤشر البيانات التجريبية وشارات الحالة والفئة.",
+					en: "Demo data indicator and Status column tags.",
+					ar: "مؤشر البيانات التجريبية وشارات عمود الحالة.",
 				},
 			},
 			{
@@ -880,11 +880,11 @@ export const templates = {
 				layoutRows: [
 					[
 						"Desktop (>= 960 px)",
-						"Card header keeps search, Filter, Columns and Add product inline; pinned Product column and totals row stay fixed while scrolling.",
+						"Add product sits in the PageHeader; the Card head holds one search-and-filter bar (view picker, search, Filter, Columns) above the pinned grid.",
 					],
 					[
 						"Phone (< 960 px)",
-						"Search spans its own row above Filter, Columns and Add product; the grid scrolls horizontally inside the card with zero page overflow.",
+						"The shell uses a top bar. The search-and-filter bar stays on one row between 640 and 960 px; below 640 px, search spans its own top row above the view picker, Filter and Columns. The grid scrolls horizontally inside the card with zero page overflow.",
 					],
 					[
 						"Right to left (ar)",
@@ -933,11 +933,11 @@ export const templates = {
 				layoutRows: [
 					[
 						"سطح المكتب (>= ٩٦٠ بكسل)",
-						"تبقى أدوات البحث والتصفية والأعمدة وإضافة منتج في سطر واحد مع تثبيت عمود المنتج وصف الإجماليات.",
+						"يستقر زر إضافة منتج في ترويسة الصفحة، ويضم رأس البطاقة شريط بحث وتصفية موحّد (منتقي العرض والبحث والتصفية والأعمدة) فوق الجدول المثبّت.",
 					],
 					[
 						"الهاتف (< ٩٦٠ بكسل)",
-						"يمتد حقل البحث على سطر مستقل ويتحرّك الجدول أفقيًا داخل البطاقة دون تمرير أفقي للصفحة.",
+						"يستخدم هيكل التطبيق شريطًا علويًا. يبقى شريط البحث والتصفية في صف واحد بين ٦٤٠ و٩٦٠ بكسل؛ وعند عرض أقل من ٦٤٠ بكسل، يمتد البحث في صف علوي مستقل فوق منتقي العرض والتصفية والأعمدة. يتحرّك الجدول أفقيًا داخل البطاقة دون تمرير أفقي للصفحة.",
 					],
 					[
 						"من اليمين إلى اليسار (ar)",

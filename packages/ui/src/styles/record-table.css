@@ -491,9 +491,8 @@
 	.ts-rt-scroll {
 		box-sizing: border-box;
 		position: relative;
-		inline-size: 100%;
-		max-inline-size: 100%;
-		padding-inline: var(--ts-space-4);
+		min-inline-size: 0;
+		margin-inline: var(--ts-space-4);
 		padding-block-end: var(--ts-space-2);
 		overflow: auto;
 		overscroll-behavior-inline: contain;
@@ -1609,7 +1608,7 @@
 		}
 
 		.ts-rt-scroll {
-			padding-inline: 0;
+			margin-inline: 0;
 			padding-block-end: var(--ts-space-1);
 		}
 
