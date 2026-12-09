@@ -1,0 +1,280 @@
+{
+  "surface": "Real ScatterPlot React component in disposable Vite host; synthetic values only",
+  "observations": [
+    {
+      "scenario": "Controlled selection follows external host updates and pointer callback",
+      "result": "pass",
+      "selected": "low",
+      "detail": "Low\n10 · 1\nLow detail"
+    },
+    {
+      "scenario": "Uncontrolled selection updates detail and padded default domains include distant owner",
+      "result": "pass",
+      "positions": [
+        {
+          "name": "Distant owner",
+          "x": 604.328125,
+          "y": 798.828125,
+          "inside": true
+        },
+        {
+          "name": "Low, Rating 1, Price 10",
+          "x": 129.734375,
+          "y": 923.625,
+          "inside": true
+        },
+        {
+          "name": "High, Rating 5, Price 50",
+          "x": 340.65625,
+          "y": 868.15625,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "scenario": "Single value and invalid explicit domains fall back to usable centered plot",
+      "result": "pass",
+      "centered": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "scenario": "390px labels remain HTML at least 12px and all points have 24px touch targets",
+      "result": "pass",
+      "metrics": [
+        {
+          "text": "Rating",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "0",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "2",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "4",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "6",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "0",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "20",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "40",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "60",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "Price",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "Rating",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "0",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "5",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "10",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "15",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "0",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "50",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "100",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "150",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "Price",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "Rating",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "3.5",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "4",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "4.5",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "5",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "38",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "40",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "42",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "44",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "46",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        },
+        {
+          "text": "Price",
+          "fontSize": 12,
+          "height": 18,
+          "html": true
+        }
+      ],
+      "targets": [
+        {
+          "width": 24,
+          "height": 24
+        },
+        {
+          "width": 24,
+          "height": 24
+        },
+        {
+          "width": 24,
+          "height": 24
+        },
+        {
+          "width": 24,
+          "height": 24
+        },
+        {
+          "width": 24,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "scenario": "Unset theme follows dark OS for point and owner colors; explicit light overrides",
+      "result": "pass",
+      "light": {
+        "point": "rgb(128, 70, 217)",
+        "accent": "rgb(255, 255, 255)",
+        "owner": "rgb(24, 24, 24)",
+        "canvas": "rgba(0, 0, 0, 0)"
+      },
+      "dark": {
+        "point": "rgb(173, 123, 249)",
+        "accent": "rgb(33, 33, 33)",
+        "owner": "rgb(243, 243, 243)",
+        "canvas": "rgba(0, 0, 0, 0)"
+      },
+      "systemDark": {
+        "point": "rgb(173, 123, 249)",
+        "accent": "rgb(33, 33, 33)",
+        "owner": "rgb(243, 243, 243)",
+        "canvas": "rgba(0, 0, 0, 0)"
+      }
+    }
+  ],
+  "browserErrors": []
+}

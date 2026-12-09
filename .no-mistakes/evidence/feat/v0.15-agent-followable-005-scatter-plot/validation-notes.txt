@@ -1,0 +1,12 @@
+Contract oracle: dev/milestones/v0.15-agent-followable/005-scatter-plot.md and ScatterPlot.md.
+Real product surfaces: prebuilt local preview on port 5196 and actual source React ScatterPlot in disposable Vite host on port 5197. All inputs are synthetic.
+Targeted preview run: CI=true PREVIEW_PORT=5196 PREVIEW_PREBUILT=1 SMOKE_ROUTES='["/components/ScatterPlot"]' OPENUI_COMPONENTS='["ScatterPlot"]' MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- pnpm exec playwright test e2e/scatter-plot.spec.ts e2e/locale-theme-smoke-1.spec.ts e2e/openui/fixtures.spec.ts --grep 'ScatterPlot|every component fixture' --workers=1
+Exit 0. Five focused tests executed against the local preview. Screenshots show en/ar in light/dark at 1440/390. The JSON report retains assertions and durations.
+Disposable host: MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- pnpm --filter @tensquads/preview exec vite --config "$PWD/.scatter-validation/vite.config.mjs"
+Driver: MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- pnpm exec node .scatter-validation/drive.mjs
+Final driver exit 0. live-host-observations.json records selection readouts, rendered point positions, axis label measurements, target dimensions, and rendered theme colors.
+Initial driver sampling failed because it read colors during a CSS transition. The driver now waits for finite browser animations to finish, then samples the rendered state; no product change was needed.
+Independent properties reject: wrong controlled/uncontrolled selection, arrows selecting prematurely, reversed RTL order, labels scaling below 12px, touch targets below 24px, overflow, owner excluded from auto domain, non-centered single values, and light palette under a dark system.
+Visually inspected: English light phone gallery, Arabic dark desktop gallery, and synthetic host phone under dark system.
+Baseline supplied by outer executor: CI=true MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- sh -c "pnpm install --frozen-lockfile && pnpm run check:all && pnpm run e2e:gate" succeeded. Not rerun by this test phase.
+No product source changes. Browser contexts closed; disposable servers stopped and worktree harness removed after evidence capture.

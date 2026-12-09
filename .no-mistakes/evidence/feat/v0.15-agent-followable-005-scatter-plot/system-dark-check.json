@@ -1,0 +1,22 @@
+{
+  "scenario": "Real isolated ScatterPlot, no data-theme, browser dark preference",
+  "light": {
+    "border": "rgb(128, 70, 217)",
+    "fill": "rgb(206, 176, 251)",
+    "accent": "#8046d9",
+    "expected": "#ad7bf9"
+  },
+  "implicit": {
+    "border": "rgb(173, 123, 249)",
+    "fill": "rgba(146, 79, 247, 0.45)",
+    "accent": "#ad7bf9",
+    "expected": "#ad7bf9"
+  },
+  "explicit": {
+    "border": "rgb(173, 123, 249)",
+    "fill": "rgba(146, 79, 247, 0.45)",
+    "accent": "#ad7bf9",
+    "expected": "#ad7bf9"
+  },
+  "passed": true
+}

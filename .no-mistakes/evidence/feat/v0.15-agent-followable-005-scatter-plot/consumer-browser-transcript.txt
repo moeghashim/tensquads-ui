@@ -1,0 +1,1091 @@
+- main:
+  - heading "ScatterPlot isolated consumer" [level=1]
+  - heading "Auto domain and uncontrolled" [level=2]
+  - region "Auto domain":
+    - paragraph: "Owner: Score 10, Cost 40"
+    - button "Low, Score 2, Cost 10"
+    - button "High, Score 8, Cost 20"
+  - status "Selection callback": none
+  - heading "Controlled selection held by owner" [level=2]
+  - region "Controlled held":
+    - button "Low, Score 2, Cost 10" [pressed]
+    - button "High, Score 8, Cost 20"
+    - text: Low 10 · 2 Lower point
+  - heading "Singleton and reversed domain fallback" [level=2]
+  - region "Singleton":
+    - button "Single, Score 5, Cost 5"
+  - heading "Empty data fallback" [level=2]
+  - region "Empty"
+- main:
+  - heading "ScatterPlot isolated consumer" [level=1]
+  - heading "Auto domain and uncontrolled" [level=2]
+  - region "Auto domain":
+    - paragraph: "Owner: Score 10, Cost 40"
+    - button "Low, Score 2, Cost 10"
+    - button "High, Score 8, Cost 20" [pressed]
+    - text: High 20 · 8 Upper point
+  - status "Selection callback": high
+  - heading "Controlled selection held by owner" [level=2]
+  - region "Controlled held":
+    - button "Low, Score 2, Cost 10" [pressed]
+    - button "High, Score 8, Cost 20"
+    - text: Low 10 · 2 Lower point
+  - heading "Singleton and reversed domain fallback" [level=2]
+  - region "Singleton":
+    - button "Single, Score 5, Cost 5"
+  - heading "Empty data fallback" [level=2]
+  - region "Empty"
+- main:
+  - heading "ScatterPlot isolated consumer" [level=1]
+  - heading "Auto domain and uncontrolled" [level=2]
+  - region "Auto domain":
+    - paragraph: "Owner: Score 10, Cost 40"
+    - button "Low, Score 2, Cost 10"
+    - button "High, Score 8, Cost 20" [pressed]
+    - text: High 20 · 8 Upper point
+  - status "Selection callback": high
+  - heading "Controlled selection held by owner" [level=2]
+  - region "Controlled held":
+    - button "Low, Score 2, Cost 10" [pressed]
+    - button "High, Score 8, Cost 20"
+    - text: Low 10 · 2 Lower point
+  - heading "Singleton and reversed domain fallback" [level=2]
+  - region "Singleton":
+    - button "Single, Score 5, Cost 5"
+  - heading "Empty data fallback" [level=2]
+  - region "Empty"
+- link "Skip to content":
+  - /url: "#main"
+- banner:
+  - link "Design system":
+    - /url: /?locale=en&dir=ltr&theme=light
+  - navigation "Primary navigation":
+    - link "Foundations":
+      - /url: /foundations?locale=en&dir=ltr&theme=light
+    - link "Components":
+      - /url: /components?locale=en&dir=ltr&theme=light
+    - link "Templates":
+      - /url: /templates?locale=en&dir=ltr&theme=light
+    - link "Nodes":
+      - /url: /nodes?locale=en&dir=ltr&theme=light
+    - link "Chat":
+      - /url: /chat?locale=en&dir=ltr&theme=light
+    - link "Get started":
+      - /url: /get-started?locale=en&dir=ltr&theme=light
+  - button "Search ⌘K"
+  - button "العربية"
+  - radiogroup "Theme":
+    - radio "Light" [checked]
+    - radio "Dark"
+    - radio "System"
+- complementary "Components":
+  - searchbox "Filter components"
+  - text: /
+  - link "All components 96":
+    - /url: /components?locale=en&dir=ltr&theme=light
+  - navigation "Categories":
+    - button "Actions 10"
+    - button "Forms 21"
+    - button "Feedback 13"
+    - button "Data and charts 13" [expanded]
+    - list:
+      - listitem:
+        - link "StatTile":
+          - /url: /components/StatTile?locale=en&dir=ltr&theme=light
+      - listitem:
+        - link "RollingNumber":
+          - /url: /components/RollingNumber?locale=en&dir=ltr&theme=light
+      - listitem:
+        - link "StatusIcon":
+          - /url: /components/StatusIcon?locale=en&dir=ltr&theme=light
+      - listitem:
+        - link "BarChart":
+          - /url: /components/BarChart?locale=en&dir=ltr&theme=light
+      - listitem:
+        - link "Bars":
+          - /url: /components/Bars?locale=en&dir=ltr&theme=light
+      - listitem:
+        - link "Distribution":
+          - /url: /components/Distribution?locale=en&dir=ltr&theme=light
+      - listitem:
+        - link "ScatterPlot":
+          - /url: /components/ScatterPlot?locale=en&dir=ltr&theme=light
+      - listitem:
+        - link "CompetitorMap":
+          - /url: /components/CompetitorMap?locale=en&dir=ltr&theme=light
+      - listitem:
+        - link "DataTable":
+          - /url: /components/DataTable?locale=en&dir=ltr&theme=light
+      - listitem:
+        - link "HoursGrid":
+          - /url: /components/HoursGrid?locale=en&dir=ltr&theme=light
+      - listitem:
+        - link "RecordTable":
+          - /url: /components/RecordTable?locale=en&dir=ltr&theme=light
+      - listitem:
+        - link "Card":
+          - /url: /components/Card?locale=en&dir=ltr&theme=light
+      - listitem:
+        - link "Timeline":
+          - /url: /components/Timeline?locale=en&dir=ltr&theme=light
+    - button "Chat and agents 23"
+    - button "App shell 10"
+    - button "Workflow 6"
+- main "ScatterPlot":
+  - navigation "Page breadcrumb":
+    - link "Components":
+      - /url: /components?locale=en&dir=ltr&theme=light
+    - link "Data and charts":
+      - /url: /components?locale=en&dir=ltr&theme=light&group=data
+    - text: ScatterPlot
+  - heading "ScatterPlot" [level=1]
+  - text: OpenUI
+  - paragraph: Plot values across two numeric axes with an optional owner highlight.
+  - button "Copy prompt"
+  - status
+  - button "Copy code"
+  - status
+  - button "Copy page"
+  - status
+  - group: On this page
+  - region "Live examples":
+    - heading "Live examples" [level=2]
+    - radiogroup "Stage views":
+      - radio "Preview" [checked]
+      - radio "Code"
+      - radio "OpenUI"
+    - radiogroup "Preview language":
+      - radio "English" [checked]
+      - radio "العربية"
+    - radiogroup "Preview theme":
+      - radio "Light" [checked]
+      - radio "Dark"
+    - radiogroup "Preview width":
+      - radio "Fit" [checked]
+      - radio "390px"
+    - button "Expand"
+    - paragraph: Demo data
+    - heading "Price against rating" [level=2]
+    - paragraph: Classic burger price (SAR) vs customer rating
+    - region "Rating by Price (SAR)":
+      - paragraph: "Your spot: Rating 4.7, Price (SAR) SAR 34"
+      - button "Stack & Bun, Rating 4.2, Price (SAR) SAR 32"
+      - button "Lane 9 Burgers, Rating 3.9, Price (SAR) SAR 33"
+      - button "Olaya Smash House, Rating 4.4, Price (SAR) SAR 38"
+      - button "Cedar Patty, Rating 4.5, Price (SAR) SAR 39"
+      - button "Griddle & Co., Rating 4.6, Price (SAR) SAR 41" [pressed]
+      - button "Copper Grill, Rating 4.7, Price (SAR) SAR 48"
+      - text: Griddle & Co. SAR 41 · 4.6 Classic Double Smash · 412 reviews
+    - region "OpenUI fixture":
+      - paragraph: Demo data
+      - region "Price against rating":
+        - paragraph: "Your spot: Rating 4.65, Price (SAR) 34"
+        - button "Stack & Bun, Rating 4.2, Price (SAR) 32"
+        - button "Olaya Smash House, Rating 4.4, Price (SAR) 38"
+        - button "Griddle & Co., Rating 4.6, Price (SAR) 41" [pressed]
+        - button "Copper Grill, Rating 4.7, Price (SAR) 48"
+        - text: Griddle & Co. 41 · 4.6 412 reviews · closes 01:00
+  - region "API reference":
+    - region "Description":
+      - heading "Description" [level=2]
+      - paragraph:
+        - text: A responsive scatter plot with HTML axis titles and tick labels, keyboard-selectable points in the chart data accent (
+        - code: "--ts-chart-accent"
+        - text: ), and an optional highlighted owner position.
+    - region "Props":
+      - heading "Props" [level=2]
+      - table:
+        - rowgroup:
+          - row "Prop Type Behaviour":
+            - columnheader "Prop"
+            - columnheader "Type"
+            - columnheader "Behaviour"
+        - rowgroup:
+          - row "points readonly ScatterPlotPoint[] Data points plotted on the x and y axes. Each point has id, label, x, y, and optional detail. Points are ordered by x for keyboard navigation.":
+            - cell "points":
+              - code: points
+            - cell "readonly ScatterPlotPoint[]":
+              - code: readonly ScatterPlotPoint[]
+            - cell "Data points plotted on the x and y axes. Each point has id, label, x, y, and optional detail. Points are ordered by x for keyboard navigation.":
+              - text: Data points plotted on the x and y axes. Each point has
+              - code: id
+              - text: ","
+              - code: label
+              - text: ","
+              - code: x
+              - text: ","
+              - code: "y"
+              - text: ", and optional"
+              - code: detail
+              - text: . Points are ordered by
+              - code: x
+              - text: for keyboard navigation.
+          - row "xLabel string Title for the horizontal axis, rendered as HTML text at --ts-text-xs-font-size (12 px).":
+            - cell "xLabel":
+              - code: xLabel
+            - cell "string":
+              - code: string
+            - cell "Title for the horizontal axis, rendered as HTML text at --ts-text-xs-font-size (12 px).":
+              - text: Title for the horizontal axis, rendered as HTML text at
+              - code: "--ts-text-xs-font-size"
+              - text: (12 px).
+          - row "yLabel string Title for the vertical axis, rendered as HTML text at --ts-text-xs-font-size (12 px).":
+            - cell "yLabel":
+              - code: yLabel
+            - cell "string":
+              - code: string
+            - cell "Title for the vertical axis, rendered as HTML text at --ts-text-xs-font-size (12 px).":
+              - text: Title for the vertical axis, rendered as HTML text at
+              - code: "--ts-text-xs-font-size"
+              - text: (12 px).
+          - row "xDomain readonly [number, number] Optional [min, max] range for the horizontal axis. Defaults to the data range (including highlight.x) with padding.":
+            - cell "xDomain":
+              - code: xDomain
+            - cell "readonly [number, number]":
+              - code: readonly [number, number]
+            - cell "Optional [min, max] range for the horizontal axis. Defaults to the data range (including highlight.x) with padding.":
+              - text: Optional
+              - code: "[min, max]"
+              - text: range for the horizontal axis. Defaults to the data range (including
+              - code: highlight.x
+              - text: ) with padding.
+          - row "yDomain readonly [number, number] Optional [min, max] range for the vertical axis. Defaults to the data range (including highlight.y) with padding.":
+            - cell "yDomain":
+              - code: yDomain
+            - cell "readonly [number, number]":
+              - code: readonly [number, number]
+            - cell "Optional [min, max] range for the vertical axis. Defaults to the data range (including highlight.y) with padding.":
+              - text: Optional
+              - code: "[min, max]"
+              - text: range for the vertical axis. Defaults to the data range (including
+              - code: highlight.y
+              - text: ) with padding.
+          - 'row "formatX (value: number) => string Formats horizontal tick labels, accessible point names, and selected point readouts. Defaults to Intl.NumberFormat in the active locale. React-only callback."':
+            - cell "formatX":
+              - code: formatX
+            - 'cell "(value: number) => string"':
+              - code: "(value: number) => string"
+            - cell "Formats horizontal tick labels, accessible point names, and selected point readouts. Defaults to Intl.NumberFormat in the active locale. React-only callback.":
+              - text: Formats horizontal tick labels, accessible point names, and selected point readouts. Defaults to
+              - code: Intl.NumberFormat
+              - text: in the active
+              - code: locale
+              - text: . React-only callback.
+          - 'row "formatY (value: number) => string Formats vertical tick labels, accessible point names, and selected point readouts. Defaults to Intl.NumberFormat in the active locale. React-only callback."':
+            - cell "formatY":
+              - code: formatY
+            - 'cell "(value: number) => string"':
+              - code: "(value: number) => string"
+            - cell "Formats vertical tick labels, accessible point names, and selected point readouts. Defaults to Intl.NumberFormat in the active locale. React-only callback.":
+              - text: Formats vertical tick labels, accessible point names, and selected point readouts. Defaults to
+              - code: Intl.NumberFormat
+              - text: in the active
+              - code: locale
+              - text: . React-only callback.
+          - row "highlight ScatterPlotHighlight | null Optional highlighted owner position with x, y, and label. Drawn as a --ts-primary-solid dot with a dashed ring and HTML label.":
+            - cell "highlight":
+              - code: highlight
+            - cell "ScatterPlotHighlight | null":
+              - code: ScatterPlotHighlight | null
+            - cell "Optional highlighted owner position with x, y, and label. Drawn as a --ts-primary-solid dot with a dashed ring and HTML label.":
+              - text: Optional highlighted owner position with
+              - code: x
+              - text: ","
+              - code: "y"
+              - text: ", and"
+              - code: label
+              - text: . Drawn as a
+              - code: "--ts-primary-solid"
+              - text: dot with a dashed ring and HTML label.
+          - row "selectedId string | null Controlled selected point id. Pass null for no selection.":
+            - cell "selectedId":
+              - code: selectedId
+            - cell "string | null":
+              - code: string | null
+            - cell "Controlled selected point id. Pass null for no selection.":
+              - text: Controlled selected point id. Pass
+              - code: "null"
+              - text: for no selection.
+          - row "defaultSelectedId string | null Initial selected point id when uncontrolled. Defaults to null.":
+            - cell "defaultSelectedId":
+              - code: defaultSelectedId
+            - cell "string | null":
+              - code: string | null
+            - cell "Initial selected point id when uncontrolled. Defaults to null.":
+              - text: Initial selected point id when uncontrolled. Defaults to
+              - code: "null"
+              - text: .
+          - 'row "onSelectedChange (id: string | null) => void Called when a point is selected by pointer or keyboard."':
+            - cell "onSelectedChange":
+              - code: onSelectedChange
+            - 'cell "(id: string | null) => void"':
+              - code: "(id: string | null) => void"
+            - cell "Called when a point is selected by pointer or keyboard."
+          - 'row "label string Accessible name for the scatter plot region. Defaults to \"{yLabel} by {xLabel}\" in English or \"{yLabel} مقابل {xLabel}\" in Arabic."':
+            - cell "label":
+              - code: label
+            - cell "string":
+              - code: string
+            - 'cell "Accessible name for the scatter plot region. Defaults to \"{yLabel} by {xLabel}\" in English or \"{yLabel} مقابل {xLabel}\" in Arabic."':
+              - text: Accessible name for the scatter plot
+              - code: region
+              - text: . Defaults to
+              - code: "\"{yLabel} by {xLabel}\""
+              - text: in English or
+              - code: "\"{yLabel} مقابل {xLabel}\""
+              - text: in Arabic.
+          - row "locale \"en\" | \"ar\" Locale for default Intl.NumberFormat tick and value formatting, accessible point names, and default region label. Defaults to \"en\".":
+            - cell "locale":
+              - code: locale
+            - cell "\"en\" | \"ar\"":
+              - code: "\"en\" | \"ar\""
+            - cell "Locale for default Intl.NumberFormat tick and value formatting, accessible point names, and default region label. Defaults to \"en\".":
+              - text: Locale for default
+              - code: Intl.NumberFormat
+              - text: tick and value formatting, accessible point names, and default region label. Defaults to
+              - code: "\"en\""
+              - text: .
+      - heading "Tokens" [level=3]
+      - list:
+        - listitem:
+          - text: Data points use
+          - code: "--ts-chart-accent"
+          - text: (
+          - code: "--ts-purple-500"
+          - text: in light,
+          - code: "--ts-purple-300"
+          - text: in dark, both with
+          - code: data-theme="dark"
+          - text: and under
+          - code: "prefers-color-scheme: dark"
+          - text: when
+          - code: data-theme
+          - text: is unset) and
+          - code: "--ts-scatter-point-bg"
+          - text: (
+          - code: "--ts-purple-100"
+          - text: in light,
+          - code: "--ts-purple-a100"
+          - text: in dark).
+        - listitem:
+          - text: The highlighted owner marker uses
+          - code: "--ts-primary-solid"
+          - text: with a
+          - code: "--ts-surface"
+          - text: inner border and dashed
+          - code: "--ts-primary-solid"
+          - text: ring.
+        - listitem:
+          - text: Axis titles and tick labels are HTML elements set at
+          - code: "--ts-text-xs-font-size"
+          - text: (12 px), so they never scale below 12 px at narrow widths.
+      - heading "Keyboard and accessibility" [level=3]
+      - list:
+        - listitem:
+          - text: The chart renders as a named
+          - code: region
+          - text: . When
+          - code: highlight
+          - text: is set, a visually hidden description announces its label and formatted coordinates via
+          - code: aria-describedby
+          - text: .
+        - listitem:
+          - text: Each point is a 24 px by 24 px
+          - code: button
+          - text: with an accessible name combining its label and formatted coordinates (for example
+          - code: "\"Griddle & Co., Rating 4.6, Price (SAR) SAR 41\""
+          - text: ) and
+          - code: aria-pressed
+          - text: .
+        - listitem:
+          - text: Points share one roving tab stop (
+          - code: createRovingFocus
+          - text: from
+          - code: "@ui-sdk/core"
+          - text: ).
+          - code: ArrowRight
+          - text: and
+          - code: ArrowDown
+          - text: move to the next point in ascending
+          - code: x
+          - text: order (
+          - code: ArrowLeft
+          - text: in RTL);
+          - code: ArrowLeft
+          - text: and
+          - code: ArrowUp
+          - text: move to the previous point (
+          - code: ArrowRight
+          - text: in RTL);
+          - code: Home
+          - text: and
+          - code: End
+          - text: jump to the first and last points.
+        - listitem:
+          - code: Enter
+          - text: or
+          - code: Space
+          - text: selects the focused point. Moving focus with arrow keys does not change selection.
+        - listitem:
+          - text: In RTL (
+          - code: dir="rtl"
+          - text: ), the horizontal axis runs from the inline start so points, ticks, and the highlight mirror automatically with logical CSS properties.
+      - heading "OpenUI" [level=3]
+      - paragraph:
+        - text: Use
+        - code: ScatterPlot(points, xLabel, yLabel, xDomain, yDomain, highlight, selectedId, label)
+        - text: . The
+        - code: points
+        - text: array must contain at least one point.
+        - code: formatX
+        - text: and
+        - code: formatY
+        - text: are React-only callbacks; OpenUI streams format values with
+        - code: Intl.NumberFormat
+        - text: in the active locale.
+      - heading "Motion" [level=3]
+      - paragraph:
+        - text: Points use a subtle hover scale (
+        - code: "--ts-duration-basic"
+        - text: ","
+        - code: "--ts-ease-pop"
+        - text: ) and press scale (
+        - code: "0.97"
+        - text: ). Under
+        - code: "prefers-reduced-motion: reduce"
+        - text: ", scale transitions are removed and only colour transitions remain."
+    - region "Usage":
+      - heading "Usage" [level=2]
+      - text: tsx
+      - button "Copy"
+      - status
+      - code: "import { ScatterPlot } from \"@tensquads/ui/react\"; <ScatterPlot xLabel=\"Price (SAR)\" yLabel=\"Rating\" xDomain={[28, 52]} yDomain={[3.6, 5.0]} formatX={(value) => `SAR ${value}`} formatY={(value) => value.toFixed(1)} highlight={{ x: 34, y: 4.65, label: \"Your spot\" }} points={[ { id: \"stack-bun\", label: \"Stack & Bun\", x: 32, y: 4.2, detail: \"Budget single burger\" }, { id: \"olaya-smash\", label: \"Olaya Smash House\", x: 38, y: 4.4, detail: \"Mid-tier double smash\" }, { id: \"griddle\", label: \"Griddle & Co.\", x: 41, y: 4.6, detail: \"412 reviews · closes 01:00\" }, { id: \"copper-grill\", label: \"Copper Grill\", x: 48, y: 4.7, detail: \"Premium wagyu brioche\" }, ]} />;"
+  - heading "OpenUI fixture" [level=2]
+  - group: Show fixture source
+  - navigation "Component pages":
+    - 'link "Previous: RollingNumber"':
+      - /url: /components/RollingNumber?locale=en&dir=ltr&theme=light
+    - 'link "Next: SegmentedControl"':
+      - /url: /components/SegmentedControl?locale=en&dir=ltr&theme=light
+- contentinfo:
+  - text: tensquads · Design system
+  - navigation "Project resources":
+    - link "GitHub":
+      - /url: https://github.com/moeghashim/tensquads-ui
+    - link "Get started":
+      - /url: /get-started?locale=en&dir=ltr&theme=light
+    - link "llms.txt":
+      - /url: /llms.txt
+    - link "Credits":
+      - /url: /?locale=en&dir=ltr&theme=light#credits
+    - link "View as Markdown":
+      - /url: /components/ScatterPlot.md
+- link "انتقل إلى المحتوى":
+  - /url: "#main"
+- banner:
+  - button "القائمة"
+  - link "نظام التصميم":
+    - /url: /?locale=ar&dir=rtl&theme=dark
+  - button "بحث ⌘K"
+  - button "English"
+  - radiogroup "السمة":
+    - radio "فاتحة"
+    - radio "داكنة" [checked]
+    - radio "النظام"
+- main "ScatterPlot":
+  - navigation "مسار الصفحة":
+    - link "المكوّنات":
+      - /url: /components?locale=ar&dir=rtl&theme=dark
+    - link "البيانات والرسوم البيانية":
+      - /url: /components?locale=ar&dir=rtl&theme=dark&group=data
+    - text: ScatterPlot
+  - heading "ScatterPlot" [level=1]
+  - text: OpenUI
+  - paragraph: تمثيل القيم على محورين رقميين مع إبراز موقعك المقترح.
+  - button "نسخ التوجيه"
+  - status
+  - button "نسخ الشيفرة"
+  - status
+  - button "نسخ الصفحة"
+  - status
+  - group: في هذه الصفحة
+  - region "أمثلة تفاعلية":
+    - heading "أمثلة تفاعلية" [level=2]
+    - radiogroup "عروض المعاينة":
+      - radio "معاينة" [checked]
+      - radio "الشيفرة"
+      - radio "OpenUI"
+    - radiogroup "لغة المعاينة":
+      - radio "English"
+      - radio "العربية" [checked]
+    - radiogroup "مظهر المعاينة":
+      - radio "فاتح"
+      - radio "داكن" [checked]
+    - radiogroup "عرض المعاينة":
+      - radio "ملاءمة" [checked]
+      - radio "٣٩٠ بكسل"
+    - button "توسيع"
+    - paragraph: بيانات تجريبية
+    - heading "السعر مقابل التقييم" [level=2]
+    - paragraph: سعر الصنف الكلاسيكي (ر.س.) مقابل تقييم العملاء
+    - region "التقييم مقابل السعر (ر.س.)":
+      - paragraph: "موقعك المقترح: التقييم ٤٫٧، السعر (ر.س.) ٣٤ ر.س."
+      - button "ستاك آند بن، التقييم ٤٫٢، السعر (ر.س.) ٣٢ ر.س."
+      - button "لين ٩ برجر، التقييم ٣٫٩، السعر (ر.س.) ٣٣ ر.س."
+      - button "بيت سماش العليا، التقييم ٤٫٤، السعر (ر.س.) ٣٨ ر.س."
+      - button "سيدار باتي، التقييم ٤٫٥، السعر (ر.س.) ٣٩ ر.س."
+      - button "غريدل آند كو، التقييم ٤٫٦، السعر (ر.س.) ٤١ ر.س." [pressed]
+      - button "كوبر غريل، التقييم ٤٫٧، السعر (ر.س.) ٤٨ ر.س."
+      - text: غريدل آند كو ٤١ ر.س. · ٤٫٦ كلاسيك دبل سماش · ٤١٢ مراجعة
+    - region "عينة OpenUI":
+      - paragraph: بيانات تجريبية
+      - region "السعر مقابل التقييم":
+        - paragraph: "موقعك المقترح: التقييم ٤٫٦٥، السعر (ر.س.) ٣٤"
+        - button "ستاك آند بن، التقييم ٤٫٢، السعر (ر.س.) ٣٢"
+        - button "بيت سماش العليا، التقييم ٤٫٤، السعر (ر.س.) ٣٨"
+        - button "غريدل آند كو، التقييم ٤٫٦، السعر (ر.س.) ٤١" [pressed]
+        - button "كوبر غريل، التقييم ٤٫٧، السعر (ر.س.) ٤٨"
+        - text: غريدل آند كو ٤١ · ٤٫٦ ٤١٢ مراجعة · يغلق ٠١:٠٠
+  - region "مرجع الواجهة البرمجية":
+    - region "الوصف":
+      - heading "الوصف" [level=2]
+      - paragraph:
+        - text: A responsive scatter plot with HTML axis titles and tick labels, keyboard-selectable points in the chart data accent (
+        - code: "--ts-chart-accent"
+        - text: ), and an optional highlighted owner position.
+    - region "الخصائص":
+      - heading "الخصائص" [level=2]
+      - table:
+        - rowgroup:
+          - row "Prop Type Behaviour":
+            - columnheader "Prop"
+            - columnheader "Type"
+            - columnheader "Behaviour"
+        - rowgroup:
+          - row "points readonly ScatterPlotPoint[] Data points plotted on the x and y axes. Each point has id, label, x, y, and optional detail. Points are ordered by x for keyboard navigation.":
+            - cell "points":
+              - code: points
+            - cell "readonly ScatterPlotPoint[]":
+              - code: readonly ScatterPlotPoint[]
+            - cell "Data points plotted on the x and y axes. Each point has id, label, x, y, and optional detail. Points are ordered by x for keyboard navigation.":
+              - text: Data points plotted on the x and y axes. Each point has
+              - code: id
+              - text: ","
+              - code: label
+              - text: ","
+              - code: x
+              - text: ","
+              - code: "y"
+              - text: ", and optional"
+              - code: detail
+              - text: . Points are ordered by
+              - code: x
+              - text: for keyboard navigation.
+          - row "xLabel string Title for the horizontal axis, rendered as HTML text at --ts-text-xs-font-size (12 px).":
+            - cell "xLabel":
+              - code: xLabel
+            - cell "string":
+              - code: string
+            - cell "Title for the horizontal axis, rendered as HTML text at --ts-text-xs-font-size (12 px).":
+              - text: Title for the horizontal axis, rendered as HTML text at
+              - code: "--ts-text-xs-font-size"
+              - text: (12 px).
+          - row "yLabel string Title for the vertical axis, rendered as HTML text at --ts-text-xs-font-size (12 px).":
+            - cell "yLabel":
+              - code: yLabel
+            - cell "string":
+              - code: string
+            - cell "Title for the vertical axis, rendered as HTML text at --ts-text-xs-font-size (12 px).":
+              - text: Title for the vertical axis, rendered as HTML text at
+              - code: "--ts-text-xs-font-size"
+              - text: (12 px).
+          - row "xDomain readonly [number, number] Optional [min, max] range for the horizontal axis. Defaults to the data range (including highlight.x) with padding.":
+            - cell "xDomain":
+              - code: xDomain
+            - cell "readonly [number, number]":
+              - code: readonly [number, number]
+            - cell "Optional [min, max] range for the horizontal axis. Defaults to the data range (including highlight.x) with padding.":
+              - text: Optional
+              - code: "[min, max]"
+              - text: range for the horizontal axis. Defaults to the data range (including
+              - code: highlight.x
+              - text: ) with padding.
+          - row "yDomain readonly [number, number] Optional [min, max] range for the vertical axis. Defaults to the data range (including highlight.y) with padding.":
+            - cell "yDomain":
+              - code: yDomain
+            - cell "readonly [number, number]":
+              - code: readonly [number, number]
+            - cell "Optional [min, max] range for the vertical axis. Defaults to the data range (including highlight.y) with padding.":
+              - text: Optional
+              - code: "[min, max]"
+              - text: range for the vertical axis. Defaults to the data range (including
+              - code: highlight.y
+              - text: ) with padding.
+          - 'row "formatX (value: number) => string Formats horizontal tick labels, accessible point names, and selected point readouts. Defaults to Intl.NumberFormat in the active locale. React-only callback."':
+            - cell "formatX":
+              - code: formatX
+            - 'cell "(value: number) => string"':
+              - code: "(value: number) => string"
+            - cell "Formats horizontal tick labels, accessible point names, and selected point readouts. Defaults to Intl.NumberFormat in the active locale. React-only callback.":
+              - text: Formats horizontal tick labels, accessible point names, and selected point readouts. Defaults to
+              - code: Intl.NumberFormat
+              - text: in the active
+              - code: locale
+              - text: . React-only callback.
+          - 'row "formatY (value: number) => string Formats vertical tick labels, accessible point names, and selected point readouts. Defaults to Intl.NumberFormat in the active locale. React-only callback."':
+            - cell "formatY":
+              - code: formatY
+            - 'cell "(value: number) => string"':
+              - code: "(value: number) => string"
+            - cell "Formats vertical tick labels, accessible point names, and selected point readouts. Defaults to Intl.NumberFormat in the active locale. React-only callback.":
+              - text: Formats vertical tick labels, accessible point names, and selected point readouts. Defaults to
+              - code: Intl.NumberFormat
+              - text: in the active
+              - code: locale
+              - text: . React-only callback.
+          - row "highlight ScatterPlotHighlight | null Optional highlighted owner position with x, y, and label. Drawn as a --ts-primary-solid dot with a dashed ring and HTML label.":
+            - cell "highlight":
+              - code: highlight
+            - cell "ScatterPlotHighlight | null":
+              - code: ScatterPlotHighlight | null
+            - cell "Optional highlighted owner position with x, y, and label. Drawn as a --ts-primary-solid dot with a dashed ring and HTML label.":
+              - text: Optional highlighted owner position with
+              - code: x
+              - text: ","
+              - code: "y"
+              - text: ", and"
+              - code: label
+              - text: . Drawn as a
+              - code: "--ts-primary-solid"
+              - text: dot with a dashed ring and HTML label.
+          - row "selectedId string | null Controlled selected point id. Pass null for no selection.":
+            - cell "selectedId":
+              - code: selectedId
+            - cell "string | null":
+              - code: string | null
+            - cell "Controlled selected point id. Pass null for no selection.":
+              - text: Controlled selected point id. Pass
+              - code: "null"
+              - text: for no selection.
+          - row "defaultSelectedId string | null Initial selected point id when uncontrolled. Defaults to null.":
+            - cell "defaultSelectedId":
+              - code: defaultSelectedId
+            - cell "string | null":
+              - code: string | null
+            - cell "Initial selected point id when uncontrolled. Defaults to null.":
+              - text: Initial selected point id when uncontrolled. Defaults to
+              - code: "null"
+              - text: .
+          - 'row "onSelectedChange (id: string | null) => void Called when a point is selected by pointer or keyboard."':
+            - cell "onSelectedChange":
+              - code: onSelectedChange
+            - 'cell "(id: string | null) => void"':
+              - code: "(id: string | null) => void"
+            - cell "Called when a point is selected by pointer or keyboard."
+          - 'row "label string Accessible name for the scatter plot region. Defaults to \"{yLabel} by {xLabel}\" in English or \"{yLabel} مقابل {xLabel}\" in Arabic."':
+            - cell "label":
+              - code: label
+            - cell "string":
+              - code: string
+            - 'cell "Accessible name for the scatter plot region. Defaults to \"{yLabel} by {xLabel}\" in English or \"{yLabel} مقابل {xLabel}\" in Arabic."':
+              - text: Accessible name for the scatter plot
+              - code: region
+              - text: . Defaults to
+              - code: "\"{yLabel} by {xLabel}\""
+              - text: in English or
+              - code: "\"{yLabel} مقابل {xLabel}\""
+              - text: in Arabic.
+          - row "locale \"en\" | \"ar\" Locale for default Intl.NumberFormat tick and value formatting, accessible point names, and default region label. Defaults to \"en\".":
+            - cell "locale":
+              - code: locale
+            - cell "\"en\" | \"ar\"":
+              - code: "\"en\" | \"ar\""
+            - cell "Locale for default Intl.NumberFormat tick and value formatting, accessible point names, and default region label. Defaults to \"en\".":
+              - text: Locale for default
+              - code: Intl.NumberFormat
+              - text: tick and value formatting, accessible point names, and default region label. Defaults to
+              - code: "\"en\""
+              - text: .
+      - heading "Tokens" [level=3]
+      - list:
+        - listitem:
+          - text: Data points use
+          - code: "--ts-chart-accent"
+          - text: (
+          - code: "--ts-purple-500"
+          - text: in light,
+          - code: "--ts-purple-300"
+          - text: in dark, both with
+          - code: data-theme="dark"
+          - text: and under
+          - code: "prefers-color-scheme: dark"
+          - text: when
+          - code: data-theme
+          - text: is unset) and
+          - code: "--ts-scatter-point-bg"
+          - text: (
+          - code: "--ts-purple-100"
+          - text: in light,
+          - code: "--ts-purple-a100"
+          - text: in dark).
+        - listitem:
+          - text: The highlighted owner marker uses
+          - code: "--ts-primary-solid"
+          - text: with a
+          - code: "--ts-surface"
+          - text: inner border and dashed
+          - code: "--ts-primary-solid"
+          - text: ring.
+        - listitem:
+          - text: Axis titles and tick labels are HTML elements set at
+          - code: "--ts-text-xs-font-size"
+          - text: (12 px), so they never scale below 12 px at narrow widths.
+      - heading "Keyboard and accessibility" [level=3]
+      - list:
+        - listitem:
+          - text: The chart renders as a named
+          - code: region
+          - text: . When
+          - code: highlight
+          - text: is set, a visually hidden description announces its label and formatted coordinates via
+          - code: aria-describedby
+          - text: .
+        - listitem:
+          - text: Each point is a 24 px by 24 px
+          - code: button
+          - text: with an accessible name combining its label and formatted coordinates (for example
+          - code: "\"Griddle & Co., Rating 4.6, Price (SAR) SAR 41\""
+          - text: ) and
+          - code: aria-pressed
+          - text: .
+        - listitem:
+          - text: Points share one roving tab stop (
+          - code: createRovingFocus
+          - text: from
+          - code: "@ui-sdk/core"
+          - text: ).
+          - code: ArrowRight
+          - text: and
+          - code: ArrowDown
+          - text: move to the next point in ascending
+          - code: x
+          - text: order (
+          - code: ArrowLeft
+          - text: in RTL);
+          - code: ArrowLeft
+          - text: and
+          - code: ArrowUp
+          - text: move to the previous point (
+          - code: ArrowRight
+          - text: in RTL);
+          - code: Home
+          - text: and
+          - code: End
+          - text: jump to the first and last points.
+        - listitem:
+          - code: Enter
+          - text: or
+          - code: Space
+          - text: selects the focused point. Moving focus with arrow keys does not change selection.
+        - listitem:
+          - text: In RTL (
+          - code: dir="rtl"
+          - text: ), the horizontal axis runs from the inline start so points, ticks, and the highlight mirror automatically with logical CSS properties.
+      - heading "OpenUI" [level=3]
+      - paragraph:
+        - text: Use
+        - code: ScatterPlot(points, xLabel, yLabel, xDomain, yDomain, highlight, selectedId, label)
+        - text: . The
+        - code: points
+        - text: array must contain at least one point.
+        - code: formatX
+        - text: and
+        - code: formatY
+        - text: are React-only callbacks; OpenUI streams format values with
+        - code: Intl.NumberFormat
+        - text: in the active locale.
+      - heading "Motion" [level=3]
+      - paragraph:
+        - text: Points use a subtle hover scale (
+        - code: "--ts-duration-basic"
+        - text: ","
+        - code: "--ts-ease-pop"
+        - text: ) and press scale (
+        - code: "0.97"
+        - text: ). Under
+        - code: "prefers-reduced-motion: reduce"
+        - text: ", scale transitions are removed and only colour transitions remain."
+    - region "الاستخدام":
+      - heading "الاستخدام" [level=2]
+      - text: tsx
+      - button "نسخ"
+      - status
+      - code: "import { ScatterPlot } from \"@tensquads/ui/react\"; <ScatterPlot xLabel=\"Price (SAR)\" yLabel=\"Rating\" xDomain={[28, 52]} yDomain={[3.6, 5.0]} formatX={(value) => `SAR ${value}`} formatY={(value) => value.toFixed(1)} highlight={{ x: 34, y: 4.65, label: \"Your spot\" }} points={[ { id: \"stack-bun\", label: \"Stack & Bun\", x: 32, y: 4.2, detail: \"Budget single burger\" }, { id: \"olaya-smash\", label: \"Olaya Smash House\", x: 38, y: 4.4, detail: \"Mid-tier double smash\" }, { id: \"griddle\", label: \"Griddle & Co.\", x: 41, y: 4.6, detail: \"412 reviews · closes 01:00\" }, { id: \"copper-grill\", label: \"Copper Grill\", x: 48, y: 4.7, detail: \"Premium wagyu brioche\" }, ]} />;"
+  - heading "عينة OpenUI" [level=2]
+  - group: عرض مصدر العينة
+  - navigation "صفحات المكوّنات":
+    - 'link "السابق: RollingNumber"':
+      - /url: /components/RollingNumber?locale=ar&dir=rtl&theme=dark
+    - 'link "التالي: SegmentedControl"':
+      - /url: /components/SegmentedControl?locale=ar&dir=rtl&theme=dark
+- contentinfo:
+  - text: tensquads · نظام التصميم
+  - navigation "موارد المشروع":
+    - link "GitHub":
+      - /url: https://github.com/moeghashim/tensquads-ui
+    - link "البدء":
+      - /url: /get-started?locale=ar&dir=rtl&theme=dark
+    - link "llms.txt":
+      - /url: /llms.txt
+    - link "شكر وتقدير":
+      - /url: /?locale=ar&dir=rtl&theme=dark#credits
+    - link "عرض بصيغة Markdown":
+      - /url: /components/ScatterPlot.md?locale=ar
+[
+  {
+    "label": "Uncontrolled selection persists",
+    "ok": true
+  },
+  {
+    "label": "Selection callback receives stable id",
+    "ok": true
+  },
+  {
+    "label": "Controlled prop remains authoritative",
+    "ok": true
+  },
+  {
+    "label": "Controlled selection emits requested id",
+    "ok": true
+  },
+  {
+    "label": "Auto domains pad synthetic data and include owner",
+    "ok": true,
+    "detail": {
+      "name": "Auto domain",
+      "x": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "y": [
+        0,
+        5,
+        10
+      ],
+      "positions": [
+        {
+          "x": "80.000%",
+          "y": "20.000%"
+        },
+        {
+          "x": "20.000%",
+          "y": "84.000%"
+        },
+        {
+          "x": "40.000%",
+          "y": "36.000%"
+        }
+      ]
+    }
+  },
+  {
+    "label": "Singleton and invalid domains fall back to finite centered plot",
+    "ok": true,
+    "detail": {
+      "name": "Singleton",
+      "x": [
+        4,
+        4.5,
+        5,
+        5.5,
+        6
+      ],
+      "y": [
+        4,
+        4.5,
+        5,
+        5.5,
+        6
+      ],
+      "positions": [
+        {
+          "x": "50.000%",
+          "y": "50.000%"
+        }
+      ]
+    }
+  },
+  {
+    "label": "Empty input renders finite fallback axes",
+    "ok": true,
+    "detail": {
+      "name": "Empty",
+      "x": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "y": [
+        0,
+        2.5,
+        5,
+        7.5,
+        10
+      ],
+      "positions": []
+    }
+  },
+  {
+    "label": "Phone axis labels stay HTML text at least 12px",
+    "ok": true,
+    "detail": {
+      "fonts": [
+        {
+          "text": "Rating",
+          "tag": "DIV",
+          "font": 12
+        },
+        {
+          "text": "4.0",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "4.5",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "5.0",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 30",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 35",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 40",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 45",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 50",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "Price (SAR)",
+          "tag": "DIV",
+          "font": 12
+        }
+      ],
+      "width": 288,
+      "viewport": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "label": "Phone chart has no document overflow",
+    "ok": true,
+    "detail": {
+      "fonts": [
+        {
+          "text": "Rating",
+          "tag": "DIV",
+          "font": 12
+        },
+        {
+          "text": "4.0",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "4.5",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "5.0",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 30",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 35",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 40",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 45",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 50",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "Price (SAR)",
+          "tag": "DIV",
+          "font": 12
+        }
+      ],
+      "width": 288,
+      "viewport": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "label": "Gallery six points visible",
+    "ok": true
+  },
+  {
+    "label": "One tab stop for points",
+    "ok": true
+  },
+  {
+    "label": "Dark system without theme matches explicit dark point palette",
+    "ok": true,
+    "detail": {
+      "implicit": {
+        "border": "rgb(128, 70, 217)",
+        "accent": "#8046d9",
+        "bg": "rgb(206, 176, 251)"
+      },
+      "explicit": {
+        "border": "rgb(128, 70, 217)",
+        "accent": "#8046d9",
+        "bg": "rgb(206, 176, 251)"
+      }
+    }
+  }
+]

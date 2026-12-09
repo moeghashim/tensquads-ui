@@ -1,0 +1,232 @@
+[
+  {
+    "label": "Uncontrolled selection persists",
+    "ok": true
+  },
+  {
+    "label": "Selection callback receives stable id",
+    "ok": true
+  },
+  {
+    "label": "Controlled prop remains authoritative",
+    "ok": true
+  },
+  {
+    "label": "Controlled selection emits requested id",
+    "ok": true
+  },
+  {
+    "label": "Auto domains pad synthetic data and include owner",
+    "ok": true,
+    "detail": {
+      "name": "Auto domain",
+      "x": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "y": [
+        0,
+        5,
+        10
+      ],
+      "positions": [
+        {
+          "x": "80.000%",
+          "y": "20.000%"
+        },
+        {
+          "x": "20.000%",
+          "y": "84.000%"
+        },
+        {
+          "x": "40.000%",
+          "y": "36.000%"
+        }
+      ]
+    }
+  },
+  {
+    "label": "Singleton and invalid domains fall back to finite centered plot",
+    "ok": true,
+    "detail": {
+      "name": "Singleton",
+      "x": [
+        4,
+        4.5,
+        5,
+        5.5,
+        6
+      ],
+      "y": [
+        4,
+        4.5,
+        5,
+        5.5,
+        6
+      ],
+      "positions": [
+        {
+          "x": "50.000%",
+          "y": "50.000%"
+        }
+      ]
+    }
+  },
+  {
+    "label": "Empty input renders finite fallback axes",
+    "ok": true,
+    "detail": {
+      "name": "Empty",
+      "x": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "y": [
+        0,
+        2.5,
+        5,
+        7.5,
+        10
+      ],
+      "positions": []
+    }
+  },
+  {
+    "label": "Phone axis labels stay HTML text at least 12px",
+    "ok": true,
+    "detail": {
+      "fonts": [
+        {
+          "text": "Rating",
+          "tag": "DIV",
+          "font": 12
+        },
+        {
+          "text": "4.0",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "4.5",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "5.0",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 30",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 35",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 40",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 45",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 50",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "Price (SAR)",
+          "tag": "DIV",
+          "font": 12
+        }
+      ],
+      "width": 288,
+      "viewport": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "label": "Phone chart has no document overflow",
+    "ok": true,
+    "detail": {
+      "fonts": [
+        {
+          "text": "Rating",
+          "tag": "DIV",
+          "font": 12
+        },
+        {
+          "text": "4.0",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "4.5",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "5.0",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 30",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 35",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 40",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 45",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "SAR 50",
+          "tag": "SPAN",
+          "font": 12
+        },
+        {
+          "text": "Price (SAR)",
+          "tag": "DIV",
+          "font": 12
+        }
+      ],
+      "width": 288,
+      "viewport": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "label": "Gallery six points visible",
+    "ok": true
+  },
+  {
+    "label": "One tab stop for points",
+    "ok": true
+  }
+]
