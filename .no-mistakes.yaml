@@ -23,6 +23,7 @@ document:
   instructions: |
     Do not edit PLAN.md, AGENTS.md, or any file under dev/.
     These files define approved scope and task boundaries. Report a gap instead of changing them.
+    DESIGN.md is the first file agents read for layouts and visual rules. Keep its rules even when a component doc repeats them. Never replace DESIGN.md rules with a link; add to them or correct them instead.
 
 # Default base branch; each run passes `--base-branch <milestone branch>` so
 # PRs open against the milestone branch rather than main.
