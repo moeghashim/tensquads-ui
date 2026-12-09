@@ -133,6 +133,7 @@ import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure, type DocsTocItem }
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { GenerationQueuePreview } from "../components/generation-queue-preview";
 import { GoalCardExample } from "../components/goal-card-example";
+import { HoursGridPreview } from "../components/hours-grid-preview";
 import {
 	AccordionPreview,
 	BreadcrumbsPreview,
@@ -149,6 +150,7 @@ import {
 import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } from "../components/overlay-previews";
 import { RecordTablePreview } from "../components/record-table-preview";
 import { RunWaterfallPreview } from "../components/run-waterfall-preview";
+import { StageTrackPreview } from "../components/stage-track-preview";
 import { AlertBannerPreview, KbdPreview, MeterPreview, SkeletonPreview } from "../components/status-feedback-previews";
 import {
 	AvatarPreview,
@@ -166,6 +168,7 @@ import {
 	TimeInputPreview,
 	TokenInputPreview,
 } from "../components/text-entry-previews";
+import { WebsiteBuildFrameExample } from "../components/website-build-frame-example";
 import { MiniMapExample, WorkflowCardExample } from "../components/workflow-examples";
 import { siteCopy } from "../copy";
 import { markdownPath } from "../markdown-path";
@@ -1176,6 +1179,9 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "MiniMap") return <MiniMapExample locale={locale} direction={direction} />;
 	if (name === "WorkflowCard") return <WorkflowCardExample locale={locale} stream={stream ?? null} />;
 	if (name === "GoalCard") return <GoalCardExample key={locale} locale={locale} stream={stream ?? null} />;
+	if (name === "WebsiteBuildFrame")
+		return <WebsiteBuildFrameExample key={locale} locale={locale} stream={stream ?? null} />;
+	if (name === "StageTrack") return <StageTrackPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;
 	if (name === "ThemeToggle")
@@ -1190,6 +1196,9 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	}
 	if (name === "RecordTable") {
 		return <RecordTablePreview key={locale} locale={locale} stream={stream ?? null} />;
+	}
+	if (name === "HoursGrid") {
+		return <HoursGridPreview key={locale} locale={locale} stream={stream ?? null} />;
 	}
 	if (name === "ApprovalCard") return <ApprovalCardPreview locale={locale} stream={stream ?? null} />;
 	if (name === "BulkGeneration") return <BulkGenerationPreview locale={locale} stream={stream ?? null} />;

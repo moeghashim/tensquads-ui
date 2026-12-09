@@ -397,6 +397,13 @@ export type {
 } from "./GoalCard/GoalCard.js";
 export { GoalCard } from "./GoalCard/GoalCard.js";
 export type {
+	HoursGridGap,
+	HoursGridProps,
+	HoursGridRow,
+	HoursSpan,
+} from "./HoursGrid/HoursGrid.js";
+export { HoursGrid } from "./HoursGrid/HoursGrid.js";
+export type {
 	HoverCardArrowProps,
 	HoverCardContentProps,
 	HoverCardProps,
@@ -716,6 +723,12 @@ export {
 	squadmateCharacterName,
 	squadmateStateLabel,
 } from "./Squadmate/Squadmate.js";
+export type {
+	StageTrackProps,
+	StageTrackStage,
+	StageTrackStatus,
+} from "./StageTrack/StageTrack.js";
+export { StageTrack, stageTrackAccessibleName, stageTrackStatusLabel } from "./StageTrack/StageTrack.js";
 export type { StarterCardIconName, StarterCardItem, StarterCardsProps } from "./StarterCards/StarterCards.js";
 export { StarterCards } from "./StarterCards/StarterCards.js";
 export type { StatTileDelta, StatTileProps } from "./StatTile/StatTile.js";
@@ -856,6 +869,16 @@ export {
 	treeFromPaths,
 	visibleTreeRows,
 } from "./Tree/Tree.js";
+export type {
+	WebsiteBuildDevice,
+	WebsiteBuildFrameLabels,
+	WebsiteBuildFrameProps,
+	WebsiteBuildSection,
+	WebsiteBuildSectionState,
+	WebsiteBuildStatus,
+	WebsiteBuildTagTone,
+} from "./WebsiteBuildFrame/WebsiteBuildFrame.js";
+export { WebsiteBuildFrame } from "./WebsiteBuildFrame/WebsiteBuildFrame.js";
 export type { WorkflowCardAction, WorkflowCardProps, WorkflowCardStat } from "./WorkflowCard/WorkflowCard.js";
 export { WorkflowCard } from "./WorkflowCard/WorkflowCard.js";
 export { edgePath, NODE_METRICS, portPosition } from "./workflow/geometry.js";

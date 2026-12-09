@@ -31,6 +31,7 @@ import {
 	FieldLabel,
 	Form,
 	GenerationQueue,
+	HoursGrid,
 	InlineEdit,
 	Input,
 	Inspector,
@@ -65,6 +66,7 @@ import {
 	TimelineTime,
 	TimelineTitle,
 	Toolbar,
+	WebsiteBuildFrame,
 } from "@tensquads/ui/react";
 import type { WorkflowGraph } from "@tensquads/ui/schemas";
 import { useEffect, useLayoutEffect, useRef } from "react";
@@ -125,7 +127,11 @@ export function CatalogPreview({
 				className="component-card__specimen"
 				ref={specimen}
 				style={
-					name === "LiveRuns" || name === "TaskQueue" || name === "GenerationQueue" || name === "BulkGeneration"
+					name === "LiveRuns" ||
+					name === "TaskQueue" ||
+					name === "GenerationQueue" ||
+					name === "BulkGeneration" ||
+					name === "WebsiteBuildFrame"
 						? { inlineSize: "26rem", maxInlineSize: "26rem" }
 						: undefined
 				}
@@ -402,6 +408,33 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 							position: { x: 27, y: 62 },
 						},
 					]}
+				/>
+			);
+		case "HoursGrid":
+			return (
+				<HoursGrid
+					caption={locale === "ar" ? "ساعات العمل" : "Opening hours"}
+					startHour={20}
+					endHour={3}
+					rows={[
+						{
+							id: "griddle",
+							label: locale === "ar" ? "غريدل آند كو" : "Griddle & Co.",
+							spans: [{ start: 20, end: 1 }],
+						},
+						{
+							id: "your-spot",
+							label: locale === "ar" ? "موقعك المقترح" : "Your spot",
+							spans: [{ start: 20, end: 3 }],
+						},
+					]}
+					highlightedRowId="your-spot"
+					gap={{
+						start: 1,
+						end: 3,
+						label: locale === "ar" ? "لا أحد مفتوح بعد ٠١:٠٠" : "0 open after 01:00",
+					}}
+					locale={locale}
 				/>
 			);
 		case "RecordTable":
@@ -727,6 +760,35 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 							prompt: locale === "ar" ? "تعليق صوتي عربي للمنتج" : "Product intro voiceover",
 							status: "done",
 							seconds: 14,
+						},
+					]}
+				/>
+			);
+		case "WebsiteBuildFrame":
+			return (
+				<WebsiteBuildFrame
+					address="nightgriddle.sa"
+					status="building"
+					locale={locale}
+					showSteps={false}
+					showControls={false}
+					sections={[
+						{
+							id: "hero",
+							tag: locale === "ar" ? "مفتوح حتى ٣ فجراً" : "Open till 3 am",
+							tagTone: "discovery",
+							title: locale === "ar" ? "برجر سماش مقرمش في العليا" : "Crisp smash burgers in Olaya",
+							body:
+								locale === "ar" ? "شريحتا لحم على خبز بريوش محمّص." : "Double-seared beef on toasted brioche.",
+							why: locale === "ar" ? "لا منافس بعد ١ فجراً." : "No competitor open after 01:00.",
+							state: "done",
+						},
+						{
+							id: "location",
+							tag: locale === "ar" ? "العليا · ١٨:٠٠ – ٠٣:٠٠" : "Olaya · 18:00 – 03:00",
+							title: locale === "ar" ? "الموقع وساعات العمل" : "Location & hours",
+							why: locale === "ar" ? "ساعات واضحة للاستلام." : "Clear late-night hours.",
+							state: "queued",
 						},
 					]}
 				/>

@@ -1,0 +1,1 @@
+root = StageTrack([{"id": "idea", "label": "الفكرة", "owner": "petra"}, {"id": "market", "label": "السوق", "owner": "machu"}, {"id": "website", "label": "الموقع", "owner": "angkor"}, {"id": "menu", "label": "القائمة", "owner": "alexandria"}, {"id": "launch", "label": "الإطلاق", "owner": "rio"}], "market", "دراسة السوق والمنافسين", "ماتشو · باحث السوق")
