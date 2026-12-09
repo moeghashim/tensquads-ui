@@ -39,13 +39,13 @@
 `RecordColumn<T>` supports `"text"`, `"number"`, `"currency"`, `"url"`, `"person"`, `"tag"`, `"date"`, `"boolean"`, and `"agent"`.
 
 - **Surface and typography**: rows use `--ts-border-subtle` hairlines with no column lines. The header is a `--ts-surface-secondary` band with rounded inline ends, muted 14 px labels, and no dividers; the sort arrow shows on the sorted column and on header hover. Nothing in the table uses semibold weight (`600`).
-- **Thumbnails**: set `thumbnail: true` or `thumbnail: (row) => imageUrl | null` on a column to render a 40 px thumbnail in `comfortable` density (24 px in `compact`). When no image URL is returned or the image fails to load, the slot shows a soft tile with the cell's one-letter uppercase fallback.
+- **Thumbnails**: set `thumbnail: true` or `thumbnail: (row) => imageUrl | null` on the first column, or another `text` or `url` column, to render a thumbnail sized for the [row density](#when-to-use). Custom `cell` renderers own their thumbnail presentation. When no image URL is returned or the image fails to load, the slot shows a soft tile with the cell's one-letter uppercase fallback.
 - **Numbers and currencies**: tabular numerals aligned to the inline end. Currency columns default to `"SAR"` and format with `Intl.NumberFormat` unless `format` is provided. Set `currencyInHeader: true` to display the currency unit in the header (`Price · SAR`, `السعر · ر.س.`) and plain formatted numbers in cells and numeric totals.
 - **Tags and status**: only a `tag` column marked `status: true` renders a [Badge](../Badge/Badge.md) (at weight 500). Other `tag` columns render plain text, with `"warning"`, `"danger"`, `"success"`, and `"info"` option tones shown as coloured text.
 - **Person**: renders an [Avatar](../Avatar/Avatar.md) with initials and name.
 - **Boolean**: at rest, shows a muted check for `true` and nothing for `false`. On row hover, on the active cell, or on focus, the [Checkbox](../Checkbox/Checkbox.md) appears and toggles by pointer or `Space`.
 - **Hover and active ring**: hovering tints the row, fills editable cells, and reveals a chevron on editable picker (`tag` and `person`) cells. No active-cell ring shows at rest; the 2 px `--ts-ring` box appears after clicking a cell or entering the grid by keyboard.
-- **Unified Card head**: place the search `Input`, `RecordTable.FilterBar`, and `RecordTable.ColumnsButton` inside `.ts-rt-head` / `.ts-rt-bar` above the table for one rounded search-and-filter bar with a `--ts-space-3` gap above the header band. For agent cell states and header controls, see [Agent column](#agent-column).
+- **Unified Card head**: place the table in a raised `Card` and the search `Input`, `RecordTable.FilterBar`, and `RecordTable.ColumnsButton` inside `.ts-rt-head` / `.ts-rt-bar` above the table for one rounded search-and-filter bar with a `--ts-space-3` gap above the header band. Place the page's primary action in the `PageHeader`. For agent cell states and header controls, see [Agent column](#agent-column).
 
 ## Agent column
 
@@ -87,7 +87,7 @@ In React tables, totals cells without a calculation stay visually blank until ho
 
 ## Filters and filter bar
 
-`RecordTable.FilterBar` provides the Filter button only. Use it in the `Card` head (`actions`) to render the Filter button with a localized active-filter count badge and add-filter popover. When one or more filters are active, `RecordTable` renders the filter bar above the table with one chip per filter, `+ Add filter`, and `Clear`. Press a chip to edit its operator or value, press its remove button to remove it, or press `Clear` to remove all filters. Values and counts format with locale digits (`ar-EG-u-nu-arab` in Arabic).
+`RecordTable.FilterBar` provides the Filter button only. Place it in the [unified Card head bar](#column-types-and-calm-look) to render the Filter button with a localized active-filter count badge and add-filter popover. When one or more filters are active, `RecordTable` renders the filter bar above the table with one chip per filter, `+ Add filter`, and `Clear`. Press a chip to edit its operator or value, press its remove button to remove it, or press `Clear` to remove all filters. Values and counts format with locale digits (`ar-EG-u-nu-arab` in Arabic).
 
 At narrow widths, chips wrap within the filter bar. Long values truncate first, then column names, while operators retain their width and the remove button stays visible in both directions. The edit button retains the full label as its accessible name and tooltip.
 
