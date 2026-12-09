@@ -9,6 +9,7 @@ import { ChatReply } from "../../ChatReply/ChatReply.js";
 import { Chip } from "../../Chip/Chip.js";
 import { DataTable } from "../../DataTable/DataTable.js";
 import { Distribution } from "../../Distribution/Distribution.js";
+import { RollingNumber } from "../../RollingNumber/RollingNumber.js";
 import {
 	SegmentedControl,
 	SegmentedControlIndicator,
@@ -301,6 +302,32 @@ function readLtrRuns(container: HTMLElement): string[] {
 }
 
 describe("RollingDigits locale and separator ordering", () => {
+	it.each([
+		["ltr", false],
+		["rtl", false],
+		["ltr", true],
+		["rtl", true],
+	] as const)("keeps Persian digits and Arabic separators in one run (%s, reduced=%s)", (dir, reduced) => {
+		const format = { numberingSystem: "arabext" };
+		const formatter = new Intl.NumberFormat("ar", format);
+		const number = (value: number) => (
+			<div dir={dir} data-ts-motion-reduced={reduced ? "" : undefined}>
+				<RollingNumber value={value} locale="ar" format={format} />
+			</div>
+		);
+		const { container, rerender } = render(number(14820.5));
+
+		expect(formatter.format(14820.5)).toBe("۱۴٬۸۲۰٫۵");
+		for (const value of [14820.5, 25946.75]) {
+			rerender(number(value));
+			const expected = formatter.format(value);
+			expect(readLtrRuns(container)).toEqual([expected]);
+			expect(readVisibleRollingText(container, reduced)).toBe(expected);
+			expect(container.querySelectorAll('[aria-live="polite"][aria-atomic="true"]')).toHaveLength(1);
+			expect(container.querySelector('[aria-live="polite"]')).toHaveTextContent(expected);
+		}
+	});
+
 	const cases = (locale: "en" | "ar") => {
 		const intlLocale = locale === "ar" ? "ar-EG-u-nu-arab" : "en-US";
 		const timeFmt = new Intl.DateTimeFormat(intlLocale, {
