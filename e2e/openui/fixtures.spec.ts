@@ -290,6 +290,17 @@ for (const locale of ["en", "ar"] as const) {
 				await expect(fixtureRegion.getByRole("table")).toBeVisible();
 			} else if (component.name === "RecordTable") {
 				await expect(fixtureRegion.getByRole("grid")).toBeVisible();
+			} else if (component.name === "CompetitorMap") {
+				await expect(
+					fixtureRegion.getByRole("region", {
+						name: locale === "en" ? "Olaya District · 2 km" : "حي العليا · ٢ كم",
+					}),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("button", {
+						name: locale === "en" ? "1, Griddle & Co." : "١، غريدل آند كو",
+					}),
+				).toHaveAttribute("aria-pressed", "true");
 			} else if (component.name === "EmptyState") {
 				await expect(fixtureRegion.locator("[data-slot='empty-state']")).toBeVisible();
 			} else if (component.name === "WorkflowCard") {
