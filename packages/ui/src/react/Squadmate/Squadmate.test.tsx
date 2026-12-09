@@ -234,7 +234,8 @@ describe("SquadmatePortraits provider", () => {
 			</SquadmatePortraits>,
 		);
 
-		const image = within(container).getByRole("img", { name: "Petra, Planning" });
+		expect(within(container).getByRole("img", { name: "Petra, Planning" })).toBeInTheDocument();
+		const image = container.querySelector("img.ts-squadmate__img");
 		expect(image).toHaveAttribute("src", "/assets/portraits/petra-bust-64.webp");
 		expect(image).toHaveAttribute(
 			"srcset",
