@@ -1,11 +1,16 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { FilterChipsBar } from "../packages/ui/src/react/RecordTable/filters.js";
 
+async function openRecordTable(page: Page, query = "locale=en&dir=ltr&theme=light") {
+	await page.goto(`/components/RecordTable?${query}`);
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+}
+
 test.describe("RecordTable", () => {
 	test("native date Enter commits and moves down after pointer interaction", async ({ page }) => {
-		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		await openRecordTable(page);
 		const grid = page.getByTestId("record-table-products-card").getByRole("grid", { name: "Products", exact: true });
 		const cell = grid.locator("tbody tr[data-row-id]").first().locator('[data-col="updated"]');
 		const nextCell = grid.locator("tbody tr[data-row-id]").nth(1).locator('[data-col="updated"]');
@@ -21,7 +26,7 @@ test.describe("RecordTable", () => {
 	});
 
 	test("typing on a native date cell opens its editor", async ({ page }) => {
-		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		await openRecordTable(page);
 		const grid = page.getByTestId("record-table-products-card").getByRole("grid", { name: "Products", exact: true });
 		const cell = grid.locator("tbody tr[data-row-id]").first().locator('[data-col="updated"]');
 		const oldDate = await cell.textContent();
@@ -37,7 +42,7 @@ test.describe("RecordTable", () => {
 	});
 
 	test("keyboard navigation, sorting, selection, row menu, and virtualization", async ({ page }) => {
-		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		await openRecordTable(page);
 		await expect(page.getByRole("heading", { name: "RecordTable", level: 1, exact: true })).toBeVisible();
 
 		const productsGrid = page.getByRole("grid", { name: "Products", exact: true }).first();
@@ -130,7 +135,7 @@ test.describe("RecordTable", () => {
 	});
 
 	test("added product IDs remain unique after deleting an original product", async ({ page }) => {
-		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		await openRecordTable(page);
 		const preview = page.getByTestId("record-table-preview");
 		const grid = page.getByRole("grid", { name: "Products", exact: true }).first();
 		const add = preview.getByRole("button", { name: "+ Add product", exact: true });
@@ -146,7 +151,7 @@ test.describe("RecordTable", () => {
 	});
 
 	test("RTL arrow keys follow screen direction in Arabic", async ({ page }) => {
-		await page.goto("/components/RecordTable?locale=ar&dir=rtl&theme=light");
+		await openRecordTable(page, "locale=ar&dir=rtl&theme=light");
 		await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
 
 		const productsGrid = page.getByRole("grid", { name: "المنتجات", exact: true }).first();
@@ -174,7 +179,7 @@ test.describe("RecordTable", () => {
 	test("inline editing by keyboard and pointer, Escape, tag picker, save marks, and selection bar", async ({
 		page,
 	}) => {
-		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		await openRecordTable(page);
 		const productsCard = page.getByTestId("record-table-products-card");
 		const grid = productsCard.getByRole("grid", { name: "Products", exact: true });
 		await expect(grid).toBeVisible();
@@ -234,7 +239,7 @@ test.describe("RecordTable", () => {
 
 	test("Tab after editing reveals a destination column that starts outside a narrow viewport", async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
-		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		await openRecordTable(page);
 		const grid = page.getByTestId("record-table-products-card").getByRole("grid", { name: "Products", exact: true });
 		await expect(grid).toBeVisible();
 
@@ -253,18 +258,20 @@ test.describe("RecordTable", () => {
 	});
 
 	test("column menu, typed filters, Clear, empty slot, hiding, and keyboard column reorder", async ({ page }) => {
-		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		await openRecordTable(page);
 		const card = page.getByTestId("record-table-products-card");
 		const grid = card.getByRole("grid", { name: "Products", exact: true });
 		await expect(grid).toBeVisible();
 
 		// 1. Column menu: first column cannot be hidden; Stock Totals submenu updates totals row.
 		await grid.getByRole("columnheader", { name: "Product" }).getByRole("button", { name: "Product" }).click();
-		await expect(page.getByRole("menuitem", { name: "Hide column" })).toHaveAttribute("aria-disabled", "true");
+		await expect(
+			page.getByRole("menu", { name: "Product" }).getByRole("menuitem", { name: "Hide column" }),
+		).toHaveAttribute("aria-disabled", "true");
 		await page.keyboard.press("Escape");
 
 		await grid.getByRole("columnheader", { name: "Stock" }).getByRole("button", { name: "Stock" }).click();
-		await page.getByRole("menuitem", { name: "Totals" }).hover();
+		await page.getByRole("menu", { name: "Stock" }).getByRole("menuitem", { name: "Totals" }).hover();
 		const maxOption = page.getByRole("menuitemradio", { name: "Max" });
 		await expect(maxOption).toBeVisible();
 		await maxOption.click();
@@ -285,7 +292,7 @@ test.describe("RecordTable", () => {
 
 		// Tag filter via Status column menu.
 		await grid.getByRole("columnheader", { name: "Status" }).getByRole("button", { name: "Status" }).click();
-		await page.getByRole("menuitem", { name: "Filter" }).click();
+		await page.getByRole("menu", { name: "Status" }).getByRole("menuitem", { name: "Filter" }).click();
 		await page.getByRole("combobox", { name: "Value for Status" }).click();
 		await page.getByRole("option", { name: "Live" }).click();
 		await page.getByRole("button", { name: "Apply filter" }).click();
@@ -293,7 +300,7 @@ test.describe("RecordTable", () => {
 
 		// Number filter via Stock column menu (less than 10).
 		await grid.getByRole("columnheader", { name: "Stock" }).getByRole("button", { name: "Stock" }).click();
-		await page.getByRole("menuitem", { name: "Filter" }).click();
+		await page.getByRole("menu", { name: "Stock" }).getByRole("menuitem", { name: "Filter" }).click();
 		await page.getByRole("combobox", { name: "Operator for Stock" }).click();
 		await page.getByRole("option", { name: "less than" }).click();
 		await page.getByLabel("Value for Stock").fill("10");
@@ -304,12 +311,12 @@ test.describe("RecordTable", () => {
 		// Clear and test boolean filter (Featured is true) + date filter (Updated after 2026-12-05).
 		await card.getByRole("button", { name: "Clear" }).click();
 		await grid.getByRole("columnheader", { name: "Featured" }).getByRole("button", { name: "Featured" }).click();
-		await page.getByRole("menuitem", { name: "Filter" }).click();
+		await page.getByRole("menu", { name: "Featured" }).getByRole("menuitem", { name: "Filter" }).click();
 		await page.getByRole("button", { name: "Apply filter" }).click();
 		await expect(grid.locator("tbody tr[data-row-id]")).toHaveCount(6);
 
 		await grid.getByRole("columnheader", { name: "Updated" }).getByRole("button", { name: "Updated" }).click();
-		await page.getByRole("menuitem", { name: "Filter" }).click();
+		await page.getByRole("menu", { name: "Updated" }).getByRole("menuitem", { name: "Filter" }).click();
 		await page.getByRole("combobox", { name: "Operator for Updated" }).click();
 		await page.getByRole("option", { name: "after" }).click();
 		await page.getByLabel("Value for Updated").fill("2026-12-05");
@@ -318,7 +325,7 @@ test.describe("RecordTable", () => {
 
 		// 3. Empty slot: impossible currency filter shows EmptyState while header and filter bar stay.
 		await grid.getByRole("columnheader", { name: "Price" }).getByRole("button", { name: "Price" }).click();
-		await page.getByRole("menuitem", { name: "Filter" }).click();
+		await page.getByRole("menu", { name: "Price" }).getByRole("menuitem", { name: "Filter" }).click();
 		await page.getByRole("combobox", { name: "Operator for Price" }).click();
 		await page.getByRole("option", { name: "greater than" }).click();
 		await page.getByLabel("Value for Price").fill("9999");
@@ -361,7 +368,7 @@ test.describe("RecordTable", () => {
 	});
 
 	test("RTL pointer drag on a movable column header mirrors toward the inline end", async ({ page }) => {
-		await page.goto("/components/RecordTable?locale=ar&dir=rtl&theme=light");
+		await openRecordTable(page, "locale=ar&dir=rtl&theme=light");
 		await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
 
 		const card = page.getByTestId("record-table-products-card");
@@ -446,7 +453,7 @@ test.describe("RecordTable", () => {
 
 	test("long filter chip stays inside the filter bar at mobile width with remove button visible", async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
-		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		await openRecordTable(page);
 		const card = page.getByTestId("record-table-products-card");
 		await expect(card.getByRole("grid", { name: "Products", exact: true })).toBeVisible();
 

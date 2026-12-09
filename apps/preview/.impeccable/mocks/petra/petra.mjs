@@ -9,7 +9,7 @@ const sidebarCss = readFileSync(`${R}/packages/ui/src/styles/sidebar.css`, "utf8
 const cardCss = readFileSync(`${R}/packages/ui/src/styles/card.css`, "utf8");
 const approvalCss = readFileSync(`${R}/packages/ui/src/styles/approval-card.css`, "utf8");
 const badgeCss = readFileSync(`${R}/packages/ui/src/styles/badge.css`, "utf8");
-const b64 = (f) => readFileSync(`${R}/packages/ui/src/fonts/inter/${f}`).toString("base64");
+const b64 = (f) => readFileSync(`${R}/packages/ui/src/fonts/ibm-plex-sans/${f}`).toString("base64");
 
 // Import the shared mascot drawing source the same way mascot-hero.mjs does.
 const SRC = `${R}/packages/ui/src/squadmates`;
@@ -428,9 +428,9 @@ const sec5 = ["p1", "p2", "p3"]
 
 // ---- Assemble full HTML ----
 const css = `
-@font-face{font-family:Inter;src:url(data:font/woff2;base64,${b64("Inter-Regular.woff2")}) format("woff2");font-weight:400}
-@font-face{font-family:Inter;src:url(data:font/woff2;base64,${b64("Inter-Medium.woff2")}) format("woff2");font-weight:500}
-@font-face{font-family:Inter;src:url(data:font/woff2;base64,${b64("Inter-SemiBold.woff2")}) format("woff2");font-weight:600}
+@font-face{font-family:"IBM Plex Sans";src:url(data:font/woff2;base64,${b64("IBMPlexSans-Regular.woff2")}) format("woff2");font-weight:400}
+@font-face{font-family:"IBM Plex Sans";src:url(data:font/woff2;base64,${b64("IBMPlexSans-Medium.woff2")}) format("woff2");font-weight:500}
+@font-face{font-family:"IBM Plex Sans";src:url(data:font/woff2;base64,${b64("IBMPlexSans-SemiBold.woff2")}) format("woff2");font-weight:600}
 ${tokens}
 ${sidebarCss}
 ${cardCss}
@@ -441,7 +441,7 @@ html,body{margin:0;padding:0}
 body{
 	background:var(--ts-canvas);
 	color:var(--ts-text);
-	font-family:Inter,system-ui,sans-serif;
+	font-family:"IBM Plex Sans",system-ui,sans-serif;
 	-webkit-font-smoothing:antialiased;
 }
 .page{

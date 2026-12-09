@@ -35,7 +35,7 @@ function badge(state: SquadmateDrawState): string {
 	if (state === "done")
 		return `<circle cx="53" cy="53" r="8" fill="#00a240" stroke="#fff" stroke-width="2.5"/><path d="M49.4 53.2 l2.5 2.5 l4.7 -5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
 	if (state === "dropped")
-		return `<text x="50" y="16" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="#8f8f8f">z</text><text x="56" y="9" font-family="Inter,system-ui,sans-serif" font-size="8" font-weight="700" fill="#b4b4b4">z</text>`;
+		return `<text x="50" y="16" font-family="'IBM Plex Sans',ui-sans-serif,system-ui,sans-serif" font-size="11" font-weight="700" fill="#8f8f8f">z</text><text x="56" y="9" font-family="'IBM Plex Sans',ui-sans-serif,system-ui,sans-serif" font-size="8" font-weight="700" fill="#b4b4b4">z</text>`;
 	if (state === "planning")
 		return `<circle cx="53" cy="13" r="2" fill="#a8a8a8"/><circle cx="57.5" cy="8" r="2.8" fill="#a8a8a8"/>`;
 	return "";

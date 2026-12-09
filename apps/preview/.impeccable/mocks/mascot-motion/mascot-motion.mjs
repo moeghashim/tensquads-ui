@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const R = new URL("../../../../../", import.meta.url).pathname.replace(/\/$/, "");
 const tokens = readFileSync(`${R}/packages/ui/src/tokens/tokens.css`, "utf8");
-const font = (f) => `${R}/packages/ui/src/fonts/inter/${f}`;
+const font = (f) => `${R}/packages/ui/src/fonts/ibm-plex-sans/${f}`;
 const b64 = (f) => readFileSync(font(f)).toString("base64");
 
 // The synced squadmate drawings carry the motion part hooks (SQUADMATE_PARTS, design-system b972fb4).
@@ -39,12 +39,12 @@ const STATES = [
 ];
 
 const css = `
-@font-face{font-family:Inter;src:url(data:font/woff2;base64,${b64("Inter-Regular.woff2")}) format("woff2");font-weight:400}
-@font-face{font-family:Inter;src:url(data:font/woff2;base64,${b64("Inter-Medium.woff2")}) format("woff2");font-weight:500}
-@font-face{font-family:Inter;src:url(data:font/woff2;base64,${b64("Inter-SemiBold.woff2")}) format("woff2");font-weight:600}
+@font-face{font-family:"IBM Plex Sans";src:url(data:font/woff2;base64,${b64("IBMPlexSans-Regular.woff2")}) format("woff2");font-weight:400}
+@font-face{font-family:"IBM Plex Sans";src:url(data:font/woff2;base64,${b64("IBMPlexSans-Medium.woff2")}) format("woff2");font-weight:500}
+@font-face{font-family:"IBM Plex Sans";src:url(data:font/woff2;base64,${b64("IBMPlexSans-SemiBold.woff2")}) format("woff2");font-weight:600}
 ${tokens}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--ts-canvas);color:var(--ts-text);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{background:var(--ts-canvas);color:var(--ts-text);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
 main{max-width:1180px;margin-inline:auto;padding:48px 32px 96px}
 h1{font-size:40px;line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;color:var(--ts-text-emphasis);font-weight:600}
 h2{font-size:22px;margin:56px 0 6px;color:var(--ts-text-emphasis);font-weight:600;letter-spacing:-.01em}

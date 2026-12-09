@@ -85,6 +85,7 @@
 @import "./generation-queue.css";
 @import "./squadmate-motion.css";
 @import "./motion.css";
+@import "./touch-text-fields.css";
 
 @layer tensquads {
 	.component-card__stage[data-component="GenerationQueue"] .component-card__specimen {

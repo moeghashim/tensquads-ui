@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 
 const R = new URL("../../../../../", import.meta.url).pathname.replace(/\/$/, "");
 const tokens = readFileSync(`${R}/packages/ui/src/tokens/tokens.css`, "utf8");
-const b64 = (f) => readFileSync(`${R}/packages/ui/src/fonts/inter/${f}`).toString("base64");
+const b64 = (f) => readFileSync(`${R}/packages/ui/src/fonts/ibm-plex-sans/${f}`).toString("base64");
 const SRC = `${R}/packages/ui/src/squadmates`;
 const tmp = mkdtempSync(`${tmpdir()}/hero-`);
 for (const f of ["mascots", "roster", "draw"]) writeFileSync(`${tmp}/${f}.ts`, readFileSync(`${SRC}/${f}.ts`, "utf8").replaceAll('.js"', '.ts"'));
@@ -69,11 +69,11 @@ const front = FRONT.map(([s, p, st]) => mate(s, p, st, s === "petra" ? 214 : 182
 const all = [...back, ...front];
 
 const css = `
-@font-face{font-family:Inter;src:url(data:font/woff2;base64,${b64("Inter-Regular.woff2")}) format("woff2");font-weight:400}
-@font-face{font-family:Inter;src:url(data:font/woff2;base64,${b64("Inter-SemiBold.woff2")}) format("woff2");font-weight:600}
+@font-face{font-family:"IBM Plex Sans";src:url(data:font/woff2;base64,${b64("IBMPlexSans-Regular.woff2")}) format("woff2");font-weight:400}
+@font-face{font-family:"IBM Plex Sans";src:url(data:font/woff2;base64,${b64("IBMPlexSans-SemiBold.woff2")}) format("woff2");font-weight:600}
 ${tokens}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--ts-canvas);color:var(--ts-text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--ts-canvas);color:var(--ts-text);font-family:"IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .site{height:56px;border-block-end:1px solid var(--ts-border-subtle);background:var(--ts-surface)}
 main{max-width:1180px;margin-inline:auto;padding:40px 32px 64px}
 .hero{position:relative;border-radius:28px;overflow:hidden;background:
