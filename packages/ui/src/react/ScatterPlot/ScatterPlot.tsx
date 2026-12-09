@@ -176,7 +176,8 @@ function clamp(value: number, min: number, max: number): number {
 }
 
 function cleanNumber(value: number): number {
-	const rounded = Number(value.toFixed(10));
+	if (!Number.isFinite(value)) return value;
+	const rounded = Number(value.toPrecision(12));
 	return Object.is(rounded, -0) ? 0 : rounded;
 }
 
@@ -184,8 +185,9 @@ function niceStep(roughStep: number): number {
 	if (!Number.isFinite(roughStep) || roughStep <= 0) return 1;
 	const magnitude = 10 ** Math.floor(Math.log10(roughStep));
 	const normalized = roughStep / magnitude;
+	const tolerance = normalized * 1e-9;
 	for (const factor of [1, 2, 2.5, 5, 10]) {
-		if (factor >= normalized - 1e-9) {
+		if (factor >= normalized - tolerance) {
 			return cleanNumber(factor * magnitude);
 		}
 	}
@@ -209,7 +211,7 @@ export function computeScatterDomain(
 	const dataMin = Math.min(...finite);
 	const dataMax = Math.max(...finite);
 	if (dataMin === dataMax) {
-		const pad = Math.max(1, Math.abs(dataMin) * 0.1);
+		const pad = dataMin === 0 ? 1 : Math.abs(dataMin) * 0.1;
 		return [cleanNumber(dataMin - pad), cleanNumber(dataMax + pad)];
 	}
 	const span = dataMax - dataMin;
@@ -228,12 +230,13 @@ export function computeScatterTicks(min: number, max: number, targetCount = 5): 
 	const span = max - min;
 	if (!Number.isFinite(span) || span <= 0) return [cleanNumber(min)];
 	const step = niceStep(span / targetCount);
-	const firstIndex = Math.ceil((min - 1e-9) / step);
+	const tolerance = step * 1e-9;
+	const firstIndex = Math.ceil((min - tolerance) / step);
 	const ticks: number[] = [];
 	for (let index = firstIndex; index <= firstIndex + 20; index++) {
 		const candidate = cleanNumber(index * step);
-		if (candidate > max + 1e-9) break;
-		if (candidate >= min - 1e-9) ticks.push(candidate);
+		if (candidate > max + tolerance) break;
+		if (candidate >= min - tolerance) ticks.push(candidate);
 	}
 	if (ticks.length < 2) {
 		return [cleanNumber(min), cleanNumber((min + max) / 2), cleanNumber(max)];

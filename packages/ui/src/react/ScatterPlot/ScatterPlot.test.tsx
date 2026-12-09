@@ -62,6 +62,36 @@ describe("computeScatterDomain and computeScatterTicks", () => {
 		}
 		expect(ticks).toEqual([...ticks].sort((a, b) => a - b));
 	});
+
+	it.each([
+		{ name: "very small positive values", values: [1e-12, 2e-12] },
+		{ name: "very large positive values", values: [1e12, 3e12] },
+		{ name: "small negative range", values: [-5e-7, -1e-7] },
+		{ name: "range across zero", values: [-2e-8, 3e-8] },
+		{ name: "all-equal small nonzero values", values: [2e-9, 2e-9] },
+		{ name: "all-equal zero values", values: [0, 0] },
+	])("keeps domain and ticks valid for $name", ({ values }) => {
+		const [min, max] = computeScatterDomain(values);
+		expect(Number.isFinite(min)).toBe(true);
+		expect(Number.isFinite(max)).toBe(true);
+		expect(max).toBeGreaterThan(min);
+		for (const value of values) {
+			expect(value).toBeGreaterThanOrEqual(min);
+			expect(value).toBeLessThanOrEqual(max);
+		}
+
+		const ticks = computeScatterTicks(min, max, 5);
+		expect(ticks.length).toBeGreaterThanOrEqual(2);
+		for (let i = 0; i < ticks.length; i++) {
+			const tick = ticks[i]!;
+			expect(Number.isFinite(tick)).toBe(true);
+			expect(tick).toBeGreaterThanOrEqual(min);
+			expect(tick).toBeLessThanOrEqual(max);
+			if (i > 0) {
+				expect(tick).toBeGreaterThan(ticks[i - 1]!);
+			}
+		}
+	});
 });
 
 describe("ScatterPlot", () => {
@@ -250,6 +280,35 @@ describe("ScatterPlot", () => {
 		});
 		expect(onSelectedChange).toHaveBeenCalledWith("griddle");
 		expect(screen.getByRole("button", { name: /^Griddle & Co\.,/ })).toHaveAttribute("aria-pressed", "true");
+	});
+
+	it("renders small-scale points and ticks without NaN in styles or attributes", () => {
+		const { container } = render(
+			<ScatterPlot
+				points={[
+					{ id: "small-a", label: "Sample A", x: 1e-12, y: 1e-12 },
+					{ id: "small-b", label: "Sample B", x: 2e-12, y: 2e-12 },
+				]}
+				xLabel="Concentration"
+				yLabel="Signal"
+			/>,
+		);
+
+		const points = screen.getAllByRole("button");
+		const xTicks = Array.from(container.querySelectorAll(".ts-scatter-plot__x-tick"));
+		const yTicks = Array.from(container.querySelectorAll(".ts-scatter-plot__y-tick"));
+		const gridlines = Array.from(container.querySelectorAll(".ts-scatter-plot__gridline"));
+
+		expect(points).toHaveLength(2);
+		expect(xTicks.length).toBeGreaterThanOrEqual(2);
+		expect(yTicks.length).toBeGreaterThanOrEqual(2);
+
+		for (const element of [...points, ...xTicks, ...yTicks, ...gridlines]) {
+			expect(element.getAttribute("style") ?? "").not.toContain("NaN");
+			for (const attr of Array.from(element.attributes)) {
+				expect(attr.value).not.toContain("NaN");
+			}
+		}
 	});
 
 	it("renders OpenUI fixtures in English and Arabic", () => {
