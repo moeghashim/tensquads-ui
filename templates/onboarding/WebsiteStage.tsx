@@ -9,6 +9,7 @@ import type { Locale } from "@tensquads/ui/schemas";
 import { useEffect, useMemo, useState } from "react";
 import { getMenu, type MenuKind } from "./data/menus.js";
 import { COMMON_COPY, getPathDataset } from "./data/onboarding-data.js";
+import { calculateUnitPrice } from "./menu/menu-logic.js";
 import { OnboardingIcon } from "./onboarding-icons.js";
 import { formatOnboardingSar, prefersReducedMotion, resolveWebsiteSections } from "./onboarding-logic.js";
 
@@ -160,7 +161,10 @@ export function WebsiteStage({
 											<div>
 												<div className="ob-mini-dish__name">{item.name}</div>
 												<div className="ob-mini-dish__price">
-													{formatOnboardingSar(item.price, frameLocale)}
+													{formatOnboardingSar(
+														calculateUnitPrice(previewMenu, item, item.defaults),
+														frameLocale,
+													)}
 												</div>
 											</div>
 										</div>
@@ -189,7 +193,7 @@ export function WebsiteStage({
 					),
 				};
 			}),
-		[resolvedSections, buildStep, previewMenu.items, frameLocale, onContinueToMenu],
+		[resolvedSections, buildStep, previewMenu, frameLocale, onContinueToMenu],
 	);
 
 	return (

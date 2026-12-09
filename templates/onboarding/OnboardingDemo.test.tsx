@@ -336,6 +336,22 @@ describe("OnboardingDemo", () => {
 		}
 	});
 
+	test.each(["en", "ar"] as const)("previews Matcha at the SAR 25 default ordering price in %s", (locale) => {
+		for (const step of [2, 4]) {
+			const view = render(
+				<OnboardingDemo locale={locale} initialStage="website" initialPath="cafe" initialWebsiteBuildStep={step} />,
+			);
+			const dish = screen.getByAltText(locale === "en" ? "Ceremonial Matcha" : "ماتشا احتفالية").parentElement!;
+			expect(
+				within(dish).getByText(formatOnboardingSar(25, locale), { normalizer: (text) => text }),
+			).toBeInTheDocument();
+			expect(
+				within(dish).queryByText(formatOnboardingSar(22, locale), { normalizer: (text) => text }),
+			).not.toBeInTheDocument();
+			view.unmount();
+		}
+	});
+
 	test("carries applied gap cards from Research into WebsiteBuildFrame", () => {
 		render(<OnboardingDemo locale="en" initialStage="market" initialPath="burgers" initialResearchPhase="result" />);
 
