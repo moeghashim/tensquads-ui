@@ -38,6 +38,12 @@ import { ScatterPlot } from "@tensquads/ui/react";
 />;
 ```
 
+## Axis ranges
+
+Automatic domains and tick spacing follow the data scale, including small values such as `1e-12` and narrow ranges such as `1e12` to `1e12 + 1`. When all values on an axis are equal and nonzero, the domain adds 10% of the absolute value on each side. All-zero values use `[-1, 1]`.
+
+Tick positions use numeric values before label formatting. For small values, pass React `formatX` or `formatY` callbacks such as `(value) => value.toExponential(2)` so the default two-fractional-digit formatting does not show distinct ticks as zero. OpenUI uses the default locale formatting.
+
 ## Tokens
 
 - Data points use `--ts-chart-accent`, following the [DESIGN.md chart colour rule](../../../../../DESIGN.md#colour), and `--ts-scatter-point-bg` (`--ts-purple-100` in light, `--ts-purple-a100` in dark). Both explicit themes and the system preference are supported.

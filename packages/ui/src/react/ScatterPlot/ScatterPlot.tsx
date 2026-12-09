@@ -175,8 +175,10 @@ function clamp(value: number, min: number, max: number): number {
 	return Math.min(max, Math.max(min, value));
 }
 
-function cleanNumber(value: number): number {
-	const rounded = Number(value.toFixed(10));
+function cleanToStep(value: number, step: number): number {
+	if (!Number.isFinite(value)) return value;
+	const decimals = Math.max(0, Math.ceil(-Math.log10(step)) + 3);
+	const rounded = decimals > 100 ? value : Number(value.toFixed(decimals));
 	return Object.is(rounded, -0) ? 0 : rounded;
 }
 
@@ -184,12 +186,13 @@ function niceStep(roughStep: number): number {
 	if (!Number.isFinite(roughStep) || roughStep <= 0) return 1;
 	const magnitude = 10 ** Math.floor(Math.log10(roughStep));
 	const normalized = roughStep / magnitude;
+	const tolerance = normalized * 1e-9;
 	for (const factor of [1, 2, 2.5, 5, 10]) {
-		if (factor >= normalized - 1e-9) {
-			return cleanNumber(factor * magnitude);
+		if (factor >= normalized - tolerance) {
+			return Number((factor * magnitude).toPrecision(12)) || roughStep;
 		}
 	}
-	return cleanNumber(10 * magnitude);
+	return Number((10 * magnitude).toPrecision(12)) || roughStep;
 }
 
 export function computeScatterDomain(
@@ -209,34 +212,43 @@ export function computeScatterDomain(
 	const dataMin = Math.min(...finite);
 	const dataMax = Math.max(...finite);
 	if (dataMin === dataMax) {
-		const pad = Math.max(1, Math.abs(dataMin) * 0.1);
-		return [cleanNumber(dataMin - pad), cleanNumber(dataMax + pad)];
+		const pad = dataMin === 0 ? 1 : Math.abs(dataMin) * 0.1;
+		return [cleanToStep(dataMin - pad, pad), cleanToStep(dataMax + pad, pad)];
 	}
 	const span = dataMax - dataMin;
 	const pad = span * 0.12;
 	const rawMin = dataMin >= 0 ? Math.max(0, dataMin - pad) : dataMin - pad;
 	const rawMax = dataMax + pad;
 	const step = niceStep((rawMax - rawMin) / 4);
-	let min = cleanNumber(Math.floor(rawMin / step) * step);
-	let max = cleanNumber(Math.ceil(rawMax / step) * step);
+	let min = cleanToStep(Math.floor(rawMin / step) * step, step);
+	let max = cleanToStep(Math.ceil(rawMax / step) * step, step);
 	if (dataMin >= 0 && min < 0) min = 0;
-	if (max <= min) max = cleanNumber(min + step);
+	if (max <= min) max = cleanToStep(min + step, step);
 	return [min, max];
 }
 
 export function computeScatterTicks(min: number, max: number, targetCount = 5): number[] {
 	const span = max - min;
-	if (!Number.isFinite(span) || span <= 0) return [cleanNumber(min)];
+	if (!Number.isFinite(span) || span <= 0) return Number.isFinite(min) ? [min] : [];
 	const step = niceStep(span / targetCount);
-	const firstIndex = Math.ceil((min - 1e-9) / step);
+	const tolerance = step * 1e-9;
+	const firstIndex = Math.ceil((min - tolerance) / step);
 	const ticks: number[] = [];
-	for (let index = firstIndex; index <= firstIndex + 20; index++) {
-		const candidate = cleanNumber(index * step);
-		if (candidate > max + 1e-9) break;
-		if (candidate >= min - 1e-9) ticks.push(candidate);
+	for (let offset = 0; offset <= 20; offset++) {
+		const candidate = cleanToStep((firstIndex + offset) * step, step);
+		if (candidate > max) break;
+		if (
+			Number.isFinite(candidate) &&
+			candidate >= min &&
+			(ticks.length === 0 || candidate > ticks[ticks.length - 1]!)
+		) {
+			ticks.push(candidate);
+		}
 	}
 	if (ticks.length < 2) {
-		return [cleanNumber(min), cleanNumber((min + max) / 2), cleanNumber(max)];
+		return [...new Set([min, cleanToStep(min + span / 2, step), max])].filter(
+			(tick) => Number.isFinite(tick) && tick >= min && tick <= max,
+		);
 	}
 	return ticks;
 }
@@ -321,8 +333,12 @@ export function ScatterPlot({
 	const resolvedFormatX = formatX ?? fallbackFormat;
 	const resolvedFormatY = formatY ?? fallbackFormat;
 
-	const xPct = (value: number) => clamp(((value - resolvedXMin) / (resolvedXMax - resolvedXMin)) * 100, 0, 100);
-	const yPct = (value: number) => clamp(((resolvedYMax - value) / (resolvedYMax - resolvedYMin)) * 100, 0, 100);
+	const xSpan = resolvedXMax - resolvedXMin;
+	const ySpan = resolvedYMax - resolvedYMin;
+	const xPct = (value: number) =>
+		clamp(((value - resolvedXMin) / (Number.isFinite(xSpan) && xSpan > 0 ? xSpan : 1)) * 100, 0, 100);
+	const yPct = (value: number) =>
+		clamp(((resolvedYMax - value) / (Number.isFinite(ySpan) && ySpan > 0 ? ySpan : 1)) * 100, 0, 100);
 
 	const regionLabel = label ?? (locale === "ar" ? `${yLabel} مقابل ${xLabel}` : `${yLabel} by ${xLabel}`);
 
