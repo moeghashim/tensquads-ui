@@ -61,6 +61,7 @@ export interface CommonCopy {
 	readonly composerIdle: string;
 	readonly composerWorking: string;
 	readonly composerLabel: string;
+	readonly researchPriceLevel: string;
 	readonly send: string;
 	readonly assignGoal: string;
 	readonly goalAssigned: string;
@@ -96,6 +97,7 @@ export const COMMON_COPY: Record<Locale, CommonCopy> = {
 		composerIdle: "Describe your idea in a sentence",
 		composerWorking: "Message Petra without interrupting…",
 		composerLabel: "Message Petra",
+		researchPriceLevel: "Mid-range",
 		send: "Send",
 		assignGoal: "Assign goal",
 		goalAssigned: "Goal queued for Petra",
@@ -130,6 +132,7 @@ export const COMMON_COPY: Record<Locale, CommonCopy> = {
 		composerIdle: "صف فكرة مشروعك في جملة واحدة",
 		composerWorking: "أرسل رسالة إلى بترا دون مقاطعة العمل…",
 		composerLabel: "راسل بترا",
+		researchPriceLevel: "متوسط",
 		send: "إرسال",
 		assignGoal: "تعيين هدف",
 		goalAssigned: "أُضيف الهدف إلى قائمة بترا",
@@ -231,6 +234,7 @@ export interface InterviewCopy {
 		readonly sub: string;
 	}[];
 	readonly noteAck: string;
+	readonly sampleNote: (district: string) => string;
 	readonly byPath: Record<MenuKind, InterviewPathCopy>;
 }
 
@@ -252,6 +256,7 @@ export const INTERVIEW_COPY: Record<Locale, InterviewCopy> = {
 			{ path: "cantina", label: "Cantina", sub: "Tacos, mole & dietary filters" },
 		],
 		noteAck: "Noted — I've shared that with the squad without interrupting their work.",
+		sampleNote: (district) => `This demo researches ${district} at mid-range prices; with your real store, Machu researches the district and price you choose.`,
 		byPath: {
 			burgers: {
 				q2: "Great choice. Where in the city will it be, and what makes it different?",
@@ -308,6 +313,7 @@ export const INTERVIEW_COPY: Record<Locale, InterviewCopy> = {
 			{ path: "cantina", label: "كانتينا", sub: "تاكو ومولي وفلاتر غذائية وحساسية" },
 		],
 		noteAck: "وصلت ملاحظتك — شاركتها مع الفريق دون إيقاف العمل الجاري.",
+		sampleNote: (district) => `يدرس هذا العرض التجريبي ${district} بأسعار متوسطة؛ أما لمتجرك الحقيقي، فيدرس ماتشو الحي والفئة السعرية اللذين تختارهما.`,
 		byPath: {
 			burgers: {
 				q2: "اختيار موفق. في أي حي سيكون الموقع، وما الذي يميّزه عن غيره؟",

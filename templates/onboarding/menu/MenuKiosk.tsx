@@ -81,6 +81,7 @@ export interface MenuKioskProps {
 	readonly initialItems?: readonly OrderLineItem[];
 	readonly onCheckout?: (order: ConfirmedOrder) => void;
 	readonly onPublish?: () => void;
+	readonly onStartNewOrder?: () => void;
 	readonly className?: string;
 }
 
@@ -88,7 +89,15 @@ function getItemById(items: readonly MenuItem[], itemId: string): MenuItem | und
 	return items.find((item) => item.id === itemId);
 }
 
-export function MenuKiosk({ menu, locale = "en", initialItems, onCheckout, onPublish, className }: MenuKioskProps) {
+export function MenuKiosk({
+	menu,
+	locale = "en",
+	initialItems,
+	onCheckout,
+	onPublish,
+	onStartNewOrder,
+	className,
+}: MenuKioskProps) {
 	const menuDef = getMenu(menu, locale);
 	const uid = useId();
 
@@ -177,6 +186,7 @@ export function MenuKiosk({ menu, locale = "en", initialItems, onCheckout, onPub
 	const handleStartNew = () => {
 		setConfirmedOrder(null);
 		setLines(initialItems ? [...initialItems] : buildInitialOrder(menuDef, getInitialOrderSeeds(menu)));
+		onStartNewOrder?.();
 	};
 
 	const rootClass = ["ob-kiosk", className].filter(Boolean).join(" ");

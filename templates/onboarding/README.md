@@ -5,8 +5,8 @@ Guided five-stage onboarding demo showing how Petra and the squad research a loc
 ## Flow
 
 1. **Idea (Petra)**: Calm interview with quick-reply chips and a composer. Burger words open **Burgers**, café or coffee words open **Café**, and Mexican or taco words open **Cantina**. Any other answer gets an honest reply listing the three sample menus and asking which is closest. While the squad works, the composer placeholder invites the owner to message Petra without interrupting.
-2. **Market (Machu)**: A live activity feed with deterministic ticking counts resolves into an explorable market report: headline `StatTile` metrics, price-level and open-now filters, a `CompetitorMap` synced with a `DataTable` and detail card, a `BarChart` of comparable SAR prices, a price-versus-rating scatter plot with the owner's spot, an `HoursGrid` highlighting the uncovered window, praise and complaint themes, and gap cards with **Use this**.
-3. **Website (Angkor)**: `WebsiteBuildFrame` assembles a one-page site section by section. Each section carries a research "why" note, applied gap cards appear directly in the framed site, and the owner can switch Desktop or Mobile and English or Arabic.
+2. **Market (Machu)**: A live activity feed with deterministic ticking counts resolves into an explorable market report: headline `StatTile` metrics, price-level and open-now filters, a `CompetitorMap` synced with a `DataTable` and detail card, a `BarChart` of comparable SAR prices, a price-versus-rating scatter plot with the owner's spot, an `HoursGrid` highlighting the uncovered window, praise and complaint themes, and gap cards with **Use this**. Each sample researches its fixed district at mid-range prices; Petra discloses this after the district and price answers.
+3. **Website (Angkor)**: `WebsiteBuildFrame` assembles a one-page site section by section. Each section carries a research "why" note, applied gap cards appear directly in the framed site, and the owner can switch Desktop or Mobile and English or Arabic. During Market and Website, the docked Petra composer records notes and replies without restarting the stage.
 4. **Menu (Alexandria)** and **Launch (Rio)**: Mounts the tap-only `MenuKiosk` for the chosen path (`burgers`, `cafe`, or `cantina`) with category tabs, item customisation drawer, 15% VAT order summary, checkout confirmation, and launch completion.
 
 The top bar keeps the brand mark at the inline start, Petra centred with a squad panel (`Popover`) for running and scheduled tasks, and the localized **Demo data** badge at the inline end on every screen. `StageTrack` stays visible below the top bar across all five stages.
@@ -31,7 +31,7 @@ Follow the [library setup](../../README.md#styles-locale-and-theme) for styles, 
 
 The tap-only menu kiosk (`templates/onboarding/menu/MenuKiosk.tsx`) renders Burgers (`Night Griddle`), Café (`Dunes Roastery`), and Cantina (`Sol & Comal Cantina`) in English and Arabic with SAR pricing.
 
-Mount `MenuKiosk` directly with `menu="burgers" | "cafe" | "cantina"`, `locale="en" | "ar"`, and optional `onCheckout` and `onPublish` callbacks. Cantina starts with the Halal filter active and marks excluded dishes while leaving them visible and orderable.
+Mount `MenuKiosk` directly with `menu="burgers" | "cafe" | "cantina"`, `locale="en" | "ar"`, and optional `onCheckout`, `onPublish`, and `onStartNewOrder` callbacks. `onStartNewOrder` notifies the host when the receipt returns to ordering. Cantina starts with the Halal filter active and marks excluded dishes while leaving them visible and orderable.
 
 ## Demo data and photo credits
 

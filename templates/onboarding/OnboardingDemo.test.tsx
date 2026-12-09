@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { getMenu } from "./data/menus.js";
-import { getPathDataset } from "./data/onboarding-data.js";
+import { COMMON_COPY, getPathDataset, INTERVIEW_COPY } from "./data/onboarding-data.js";
 import { OnboardingDemo } from "./OnboardingDemo.js";
 import { formatOnboardingSar } from "./onboarding-logic.js";
 
@@ -73,6 +73,108 @@ describe("OnboardingDemo", () => {
 
 		expect(composer.getAttribute("placeholder")).toBe("Message Petra without interrupting…");
 	});
+
+	test.each(["en", "ar"] as const)("keeps Petra messaging independent of working stages in %s", (locale) => {
+		stubBrowser(false);
+		const common = COMMON_COPY[locale];
+		const reply =
+			locale === "en"
+				? "Noted — I've shared that with the squad without interrupting their work."
+				: "وصلت ملاحظتك — شاركتها مع الفريق دون إيقاف العمل الجاري.";
+		for (const phase of ["live", "result"] as const) {
+			const view = render(
+				<OnboardingDemo
+					locale={locale}
+					initialStage="market"
+					initialResearchPhase={phase}
+					initialWebsiteBuildStep={phase === "result" ? 4 : undefined}
+				/>,
+			);
+			const title = screen.getByRole("heading", { level: 1 }).textContent;
+			const composer = screen.getByRole("textbox", { name: common.composerLabel });
+			expect(composer.getAttribute("placeholder")).toBe(common.composerWorking);
+			fireEvent.change(composer, { target: { value: "Please keep the menu simple" } });
+			fireEvent.submit(composer.closest("form")!);
+			const thread = screen.getByRole("log", { name: common.composerLabel });
+			expect(within(thread).getByText("Please keep the menu simple")).toBeTruthy();
+			expect(within(thread).getByText(reply)).toBeTruthy();
+			expect(view.container.querySelector("[data-onboarding-stage]")?.getAttribute("data-onboarding-stage")).toBe(
+				"market",
+			);
+			expect(view.container.querySelector("[data-research-phase]")?.getAttribute("data-research-phase")).toBe(phase);
+			expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(title);
+			if (phase === "live") fireEvent.click(screen.getByRole("button", { name: common.viewCompletedResearch }));
+			fireEvent.click(screen.getByRole("button", { name: common.buildWebsite }));
+			expect(within(screen.getByRole("log")).getByText("Please keep the menu simple")).toBeTruthy();
+			for (const text of ["Use large menu photos", "Keep the colours calm"]) {
+				const website = view.container.querySelector("[data-website-status]");
+				const status = website?.getAttribute("data-website-status");
+				const message = screen.getByRole("textbox", { name: common.composerLabel });
+				fireEvent.change(message, { target: { value: text } });
+				fireEvent.submit(message.closest("form")!);
+				expect(view.container.querySelector("[data-onboarding-stage]")?.getAttribute("data-onboarding-stage")).toBe(
+					"website",
+				);
+				expect(view.container.querySelector("[data-website-status]")).toBe(website);
+				expect(website?.getAttribute("data-website-status")).toBe(status);
+				expect(within(screen.getByRole("log")).getByText(text)).toBeTruthy();
+			}
+			fireEvent.click(screen.getByRole("button", { name: common.backToResearch }));
+			expect(within(screen.getByRole("log")).getByText("Keep the colours calm")).toBeTruthy();
+			view.unmount();
+		}
+	});
+
+	test.each(["burgers", "cafe", "cantina"] as const)("returns the %s stage track to Menu on a new order", (path) => {
+		for (const locale of ["en", "ar"] as const) {
+			const menu = getMenu(path, locale);
+			const view = render(<OnboardingDemo locale={locale} initialStage="menu" initialPath={path} />);
+			fireEvent.click(screen.getByRole("button", { name: menu.ui.checkout }));
+			expect(screen.getByRole("listitem", { current: "step" }).textContent).toContain(
+				locale === "en" ? "Launch" : "الإطلاق",
+			);
+			fireEvent.click(screen.getByRole("button", { name: menu.ui.startNew }));
+			expect(screen.getByRole("listitem", { current: "step" }).textContent).toContain(
+				locale === "en" ? "Menu" : "القائمة",
+			);
+			expect(screen.getByRole("button", { name: menu.ui.checkout })).toBeTruthy();
+			fireEvent.click(screen.getByRole("button", { name: menu.ui.checkout }));
+			expect(screen.getByText(menu.ui.orderConfirmed)).toBeTruthy();
+			view.unmount();
+		}
+	});
+
+	test.each([
+		["burgers", "Olaya District", "حي العليا"],
+		["cafe", "Cedar Quarter", "حي الأرز"],
+		["cantina", "Palm Promenade", "ممشى النخيل"],
+	] as const)(
+		"discloses the fixed %s sample after alternative district and price choices",
+		(path, districtEn, districtAr) => {
+			for (const locale of ["en", "ar"] as const) {
+				const copy = INTERVIEW_COPY[locale];
+				const pathCopy = copy.byPath[path];
+				const district = locale === "en" ? districtEn : districtAr;
+				const note =
+					locale === "en"
+						? `This demo researches ${district} at mid-range prices; with your real store, Machu researches the district and price you choose.`
+						: `يدرس هذا العرض التجريبي ${district} بأسعار متوسطة؛ أما لمتجرك الحقيقي، فيدرس ماتشو الحي والفئة السعرية اللذين تختارهما.`;
+				const view = render(<OnboardingDemo locale={locale} />);
+				fireEvent.click(
+					screen.getByRole("button", { name: copy.q1Chips.find((chip) => chip.path === path)!.label }),
+				);
+				fireEvent.click(screen.getByRole("button", { name: pathCopy.q2Chips[1] }));
+				expect(screen.getByText(note)).toBeTruthy();
+				fireEvent.click(screen.getByRole("button", { name: pathCopy.q3Chips[2] }));
+				expect(screen.getAllByText(note)).toHaveLength(2);
+				fireEvent.click(screen.getByRole("button", { name: COMMON_COPY[locale].startResearch }));
+				const title = screen.getByRole("heading", { level: 1 }).textContent;
+				expect(title).toContain(district);
+				expect(title).toContain(locale === "en" ? "Mid-range" : "متوسط");
+				view.unmount();
+			}
+		},
+	);
 
 	test("syncs competitor selection between map pins and table rows and applies filters", () => {
 		render(<OnboardingDemo locale="en" initialStage="market" initialPath="burgers" initialResearchPhase="result" />);

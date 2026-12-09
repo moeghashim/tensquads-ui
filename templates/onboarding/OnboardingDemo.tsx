@@ -159,6 +159,7 @@ export function OnboardingDemo({
 	}, [scrollTop]);
 
 	const isNarrow = stage === "idea";
+	const isWorking = stage === "market" || stage === "website";
 
 	return (
 		<div className="ob-shell" data-onboarding-stage={stage} data-onboarding-path={path}>
@@ -252,7 +253,10 @@ export function OnboardingDemo({
 				</div>
 			</div>
 
-			<main className={`ob-main${isNarrow ? " ob-main--narrow" : ""}`} aria-label={activeStageMeta[locale].title}>
+			<main
+				className={`ob-main${isNarrow ? " ob-main--narrow" : ""}${isWorking ? " ob-main--working" : ""}`}
+				aria-label={activeStageMeta[locale].title}
+			>
 				<StageTrack
 					className="ob-stage-track"
 					stages={trackStages}
@@ -275,42 +279,57 @@ export function OnboardingDemo({
 					</>
 				) : null}
 
-				{stage === "market" ? (
-					<ResearchStage
-						key={path}
-						path={path}
-						locale={locale}
-						phase={researchPhase}
-						onPhaseChange={setResearchPhase}
-						appliedGapIds={appliedGapIds}
-						onToggleGap={handleToggleGap}
-						onContinueToWebsite={() => {
-							setStage("website");
-							scrollTop();
-						}}
-					/>
-				) : null}
+				{isWorking ? (
+					<>
+						<div className="ob-work-content" key={stage}>
+							{stage === "market" ? (
+								<ResearchStage
+									key={path}
+									path={path}
+									locale={locale}
+									phase={researchPhase}
+									onPhaseChange={setResearchPhase}
+									appliedGapIds={appliedGapIds}
+									onToggleGap={handleToggleGap}
+									onContinueToWebsite={() => {
+										setStage("website");
+										scrollTop();
+									}}
+								/>
+							) : null}
 
-				{stage === "website" ? (
-					<WebsiteStage
-						key={path}
-						path={path}
-						locale={locale}
-						appliedGapIds={appliedGapIds}
-						onContinueToMenu={() => {
-							setPublished(false);
-							setStage("menu");
-							scrollTop();
-						}}
-						onBackToResearch={() => {
-							setResearchPhase("result");
-							setStage("market");
-							scrollTop();
-						}}
-						initialBuildStep={initialWebsiteBuildStep}
-						initialDevice={initialWebsiteDevice}
-						initialSelectedSectionId={initialWebsiteWhyId}
-					/>
+							{stage === "website" ? (
+								<WebsiteStage
+									key={path}
+									path={path}
+									locale={locale}
+									appliedGapIds={appliedGapIds}
+									onContinueToMenu={() => {
+										setPublished(false);
+										setStage("menu");
+										scrollTop();
+									}}
+									onBackToResearch={() => {
+										setResearchPhase("result");
+										setStage("market");
+										scrollTop();
+									}}
+									initialBuildStep={initialWebsiteBuildStep}
+									initialDevice={initialWebsiteDevice}
+									initialSelectedSectionId={initialWebsiteWhyId}
+								/>
+							) : null}
+						</div>
+						<div className="ob-petra-dock">
+							<InterviewStage
+								locale={locale}
+								state={interviewState}
+								onStateChange={setInterviewState}
+								onStartResearch={handleStartResearch}
+								working
+							/>
+						</div>
+					</>
 				) : null}
 
 				{stage === "menu" || stage === "launch" ? (
@@ -338,6 +357,7 @@ export function OnboardingDemo({
 								menu={path}
 								locale={locale}
 								onCheckout={() => setStage("launch")}
+								onStartNewOrder={() => setStage("menu")}
 								onPublish={() => {
 									setStage("launch");
 									setPublished(true);

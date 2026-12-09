@@ -233,11 +233,38 @@
 	flex: 1;
 }
 
+.ob-shell[data-onboarding-stage="market"],
+.ob-shell[data-onboarding-stage="website"] {
+	block-size: 100dvh;
+	min-block-size: 0;
+	overflow: hidden;
+}
+
+.ob-main--working {
+	display: flex;
+	flex-direction: column;
+	min-block-size: 0;
+	padding-block-end: var(--ts-space-4);
+}
+
+.ob-work-content {
+	flex: 1;
+	min-block-size: 0;
+	overflow: auto;
+	padding: var(--ts-space-1);
+}
+
+.ob-petra-dock {
+	flex: none;
+	margin-block-start: var(--ts-space-3);
+}
+
 .ob-main--narrow {
 	max-inline-size: 48rem;
 }
 
 .ob-stage-track {
+	flex: none;
 	margin-block-end: var(--ts-space-6);
 }
 
@@ -281,6 +308,17 @@
 	flex-direction: column;
 	gap: var(--ts-space-4);
 	margin-block-end: var(--ts-space-6);
+}
+
+.ob-interview--working .ob-chat-log {
+	max-block-size: 25dvh;
+	overflow: auto;
+	margin-block-end: var(--ts-space-3);
+	overflow-wrap: anywhere;
+}
+
+.ob-interview--working .ob-chat-log:empty {
+	display: none;
 }
 
 .ob-extra-pair {

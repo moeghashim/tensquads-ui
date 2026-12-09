@@ -36,6 +36,20 @@ test.describe("onboarding demo", () => {
 		).toBeVisible();
 		await expect(demoBadge).toBeVisible();
 
+		await page.setViewportSize({ width: 390, height: 844 });
+		await expect(composer).toBeVisible();
+		const researchContent = page.locator(".ob-work-content");
+		const composerBox = await composer.boundingBox();
+		const contentBox = await researchContent.boundingBox();
+		expect(composerBox).not.toBeNull();
+		expect(contentBox).not.toBeNull();
+		expect(contentBox!.y + contentBox!.height).toBeLessThanOrEqual(composerBox!.y);
+		await composer.fill("Keep the menu simple");
+		await page.getByRole("button", { name: "Send", exact: true }).click();
+		await expect(page.getByRole("log").getByText("Keep the menu simple")).toBeVisible();
+		await expect(page.getByRole("listitem", { name: "Market, current" })).toHaveAttribute("aria-current", "step");
+		await page.setViewportSize({ width: 1440, height: 900 });
+
 		// Select a competitor from CompetitorMap and confirm DataTable & card follow
 		const mapRegion = page.getByRole("region", { name: /Olaya District/ });
 		const table = page.getByRole("table", { name: "District burger competitors" });
@@ -67,6 +81,16 @@ test.describe("onboarding demo", () => {
 		await expect(page.getByRole("heading", { name: "Your website is ready", level: 1 })).toBeVisible();
 		await expect(demoBadge).toBeVisible();
 
+		await page.setViewportSize({ width: 390, height: 844 });
+		await expect(composer).toBeVisible();
+		const websiteBox = await page.locator(".ob-work-content").boundingBox();
+		const websiteComposerBox = await composer.boundingBox();
+		expect(websiteBox).not.toBeNull();
+		expect(websiteComposerBox).not.toBeNull();
+		expect(websiteBox!.y + websiteBox!.height).toBeLessThanOrEqual(websiteComposerBox!.y);
+		await expect(page.getByRole("log").getByText("Keep the menu simple")).toBeVisible();
+		await page.setViewportSize({ width: 1440, height: 900 });
+
 		// Applied gap card shows up in the website frame
 		await expect(page.locator('[data-applied-gap="gap-speed"]')).toBeVisible();
 
@@ -93,6 +117,9 @@ test.describe("onboarding demo", () => {
 		await expect(page.getByText("Order confirmed")).toBeVisible();
 		await expect(demoBadge).toBeVisible();
 		await expect(page.getByRole("listitem", { name: "Launch, current" })).toHaveAttribute("aria-current", "step");
+		await page.getByRole("button", { name: "Start new order" }).click();
+		await expect(page.getByRole("listitem", { name: "Menu, current" })).toHaveAttribute("aria-current", "step");
+		await expect(page.getByRole("button", { name: "Place order" })).toBeVisible();
 	});
 
 	test("walks the honest fallback path to Café", async ({ page }) => {

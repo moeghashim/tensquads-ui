@@ -1,8 +1,8 @@
 import { Button, Input, Squadmate } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import type { MenuKind } from "./data/menus.js";
-import { COMMON_COPY, INTERVIEW_COPY } from "./data/onboarding-data.js";
+import { COMMON_COPY, getPathDataset, INTERVIEW_COPY } from "./data/onboarding-data.js";
 import { OnboardingIcon } from "./onboarding-icons.js";
 import { classifyBusinessIdea } from "./onboarding-logic.js";
 
@@ -34,14 +34,29 @@ export interface InterviewStageProps {
 	readonly state: InterviewState;
 	readonly onStateChange: (next: InterviewState) => void;
 	readonly onStartResearch: (path: MenuKind) => void;
+	readonly working?: boolean;
 }
 
-export function InterviewStage({ locale, state, onStateChange, onStartResearch }: InterviewStageProps) {
+export function InterviewStage({
+	locale,
+	state,
+	onStateChange,
+	onStartResearch,
+	working = false,
+}: InterviewStageProps) {
 	const [draft, setDraft] = useState("");
+	const logRef = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		if (working && state.extraNotes.length > 0 && logRef.current)
+			logRef.current.scrollTop = logRef.current.scrollHeight;
+	}, [working, state.extraNotes.length]);
 	const common = COMMON_COPY[locale];
 	const copy = INTERVIEW_COPY[locale];
 	const pathCopy = state.selectedPath ? copy.byPath[state.selectedPath] : null;
-	const isWorking = Boolean(state.selectedPath && state.answer3);
+	const isWorking = working || Boolean(state.selectedPath && state.answer3);
+	const sampleNote = state.selectedPath
+		? copy.sampleNote(getPathDataset(state.selectedPath).districtLabel[locale])
+		: null;
 
 	const handleSelectPath = (path: MenuKind, answerText: string) => {
 		onStateChange({
@@ -75,6 +90,14 @@ export function InterviewStage({ locale, state, onStateChange, onStartResearch }
 		if (!text) return;
 		setDraft("");
 
+		if (isWorking) {
+			onStateChange({
+				...state,
+				extraNotes: [...state.extraNotes, { id: `note-${state.extraNotes.length + 1}`, text }],
+			});
+			return;
+		}
+
 		if (!state.selectedPath) {
 			const matched = classifyBusinessIdea(text);
 			if (matched) {
@@ -104,163 +127,161 @@ export function InterviewStage({ locale, state, onStateChange, onStartResearch }
 			return;
 		}
 
-		if (!state.answer3) {
-			handleSelectAnswer3(text);
-			return;
-		}
-
-		onStateChange({
-			...state,
-			extraNotes: [...state.extraNotes, { id: `note-${state.extraNotes.length + 1}`, text }],
-		});
+		handleSelectAnswer3(text);
 	};
 
 	return (
-		<div className="ob-interview">
-			<div className="ob-chat-log" role="log" aria-live="polite" aria-label={common.composerLabel}>
-				<div className="ob-turn">
-					<Squadmate agent="petra" state="idle" size={32} locale={locale} />
-					<div className="ob-bubble-agent">
-						<p>{copy.greeting}</p>
-						<p>{copy.q1}</p>
-						<div className="ob-chips-row">
-							{copy.q1Chips.map((chip) => {
-								const selected = state.selectedPath === chip.path && state.answer1 === chip.label;
-								return (
-									<Button
-										key={chip.path}
-										type="button"
-										size="sm"
-										pill
-										variant={selected ? "solid" : "outline"}
-										aria-pressed={selected}
-										onClick={() => handleSelectPath(chip.path, chip.label)}
-									>
-										{chip.label}
-									</Button>
-								);
-							})}
-						</div>
-					</div>
-				</div>
-
-				{state.fallbackQuery && !state.selectedPath ? (
+		<div className={`ob-interview${working ? " ob-interview--working" : ""}`}>
+			<div ref={logRef} className="ob-chat-log" role="log" aria-live="polite" aria-label={common.composerLabel}>
+				{!working ? (
 					<>
-						<div className="ob-turn ob-turn--user">
-							<div className="ob-bubble-user">{state.fallbackQuery}</div>
-						</div>
-						<div className="ob-turn">
-							<Squadmate agent="petra" state="waiting" size={32} locale={locale} />
-							<div className="ob-bubble-agent">
-								<p>{copy.fallbackReply(state.fallbackQuery)}</p>
-								<div className="ob-fallback-grid">
-									{copy.fallbackOptions.map((option) => (
-										<button
-											key={option.path}
-											type="button"
-											className="ob-fallback-card"
-											onClick={() => handleSelectPath(option.path, option.label)}
-										>
-											<strong>{option.label}</strong>
-											<span>{option.sub}</span>
-										</button>
-									))}
-								</div>
-							</div>
-						</div>
-					</>
-				) : null}
-
-				{state.answer1 && pathCopy ? (
-					<>
-						<div className="ob-turn ob-turn--user">
-							<div className="ob-bubble-user">{state.answer1}</div>
-						</div>
 						<div className="ob-turn">
 							<Squadmate agent="petra" state="idle" size={32} locale={locale} />
 							<div className="ob-bubble-agent">
-								<p>{pathCopy.q2}</p>
+								<p>{copy.greeting}</p>
+								<p>{copy.q1}</p>
 								<div className="ob-chips-row">
-									{pathCopy.q2Chips.map((chip) => {
-										const selected = state.answer2 === chip;
+									{copy.q1Chips.map((chip) => {
+										const selected = state.selectedPath === chip.path && state.answer1 === chip.label;
 										return (
 											<Button
-												key={chip}
+												key={chip.path}
 												type="button"
 												size="sm"
 												pill
 												variant={selected ? "solid" : "outline"}
 												aria-pressed={selected}
-												onClick={() => handleSelectAnswer2(chip)}
+												onClick={() => handleSelectPath(chip.path, chip.label)}
 											>
-												{chip}
+												{chip.label}
 											</Button>
 										);
 									})}
 								</div>
 							</div>
 						</div>
-					</>
-				) : null}
 
-				{state.answer2 && pathCopy ? (
-					<>
-						<div className="ob-turn ob-turn--user">
-							<div className="ob-bubble-user">{state.answer2}</div>
-						</div>
-						<div className="ob-turn">
-							<Squadmate agent="petra" state="idle" size={32} locale={locale} />
-							<div className="ob-bubble-agent">
-								<p>{pathCopy.q3}</p>
-								<div className="ob-chips-row">
-									{pathCopy.q3Chips.map((chip) => {
-										const selected = state.answer3 === chip;
-										return (
+						{state.fallbackQuery && !state.selectedPath ? (
+							<>
+								<div className="ob-turn ob-turn--user">
+									<div className="ob-bubble-user">{state.fallbackQuery}</div>
+								</div>
+								<div className="ob-turn">
+									<Squadmate agent="petra" state="waiting" size={32} locale={locale} />
+									<div className="ob-bubble-agent">
+										<p>{copy.fallbackReply(state.fallbackQuery)}</p>
+										<div className="ob-fallback-grid">
+											{copy.fallbackOptions.map((option) => (
+												<button
+													key={option.path}
+													type="button"
+													className="ob-fallback-card"
+													onClick={() => handleSelectPath(option.path, option.label)}
+												>
+													<strong>{option.label}</strong>
+													<span>{option.sub}</span>
+												</button>
+											))}
+										</div>
+									</div>
+								</div>
+							</>
+						) : null}
+
+						{state.answer1 && pathCopy ? (
+							<>
+								<div className="ob-turn ob-turn--user">
+									<div className="ob-bubble-user">{state.answer1}</div>
+								</div>
+								<div className="ob-turn">
+									<Squadmate agent="petra" state="idle" size={32} locale={locale} />
+									<div className="ob-bubble-agent">
+										<p>{pathCopy.q2}</p>
+										<div className="ob-chips-row">
+											{pathCopy.q2Chips.map((chip) => {
+												const selected = state.answer2 === chip;
+												return (
+													<Button
+														key={chip}
+														type="button"
+														size="sm"
+														pill
+														variant={selected ? "solid" : "outline"}
+														aria-pressed={selected}
+														onClick={() => handleSelectAnswer2(chip)}
+													>
+														{chip}
+													</Button>
+												);
+											})}
+										</div>
+									</div>
+								</div>
+							</>
+						) : null}
+
+						{state.answer2 && pathCopy ? (
+							<>
+								<div className="ob-turn ob-turn--user">
+									<div className="ob-bubble-user">{state.answer2}</div>
+								</div>
+								<div className="ob-turn">
+									<Squadmate agent="petra" state="idle" size={32} locale={locale} />
+									<div className="ob-bubble-agent">
+										<p>{sampleNote}</p>
+										<p>{pathCopy.q3}</p>
+										<div className="ob-chips-row">
+											{pathCopy.q3Chips.map((chip) => {
+												const selected = state.answer3 === chip;
+												return (
+													<Button
+														key={chip}
+														type="button"
+														size="sm"
+														pill
+														variant={selected ? "solid" : "outline"}
+														aria-pressed={selected}
+														onClick={() => handleSelectAnswer3(chip)}
+													>
+														{chip}
+													</Button>
+												);
+											})}
+										</div>
+									</div>
+								</div>
+							</>
+						) : null}
+
+						{state.answer3 && state.selectedPath && pathCopy ? (
+							<>
+								<div className="ob-turn ob-turn--user">
+									<div className="ob-bubble-user">{state.answer3}</div>
+								</div>
+								<div className="ob-turn">
+									<Squadmate agent="petra" state="running" size={32} locale={locale} />
+									<div className="ob-bubble-agent">
+										<p>{sampleNote}</p>
+										<p>{pathCopy.handoff}</p>
+										<div className="ob-chips-row">
 											<Button
-												key={chip}
 												type="button"
-												size="sm"
-												pill
-												variant={selected ? "solid" : "outline"}
-												aria-pressed={selected}
-												onClick={() => handleSelectAnswer3(chip)}
+												variant="solid"
+												size="md"
+												onClick={() => onStartResearch(state.selectedPath as MenuKind)}
 											>
-												{chip}
+												{common.startResearch}
+												<OnboardingIcon name="back" size={13} className="ob-icon--fwd" />
 											</Button>
-										);
-									})}
+										</div>
+									</div>
 								</div>
-							</div>
-						</div>
-					</>
-				) : null}
-
-				{state.answer3 && state.selectedPath && pathCopy ? (
-					<>
-						<div className="ob-turn ob-turn--user">
-							<div className="ob-bubble-user">{state.answer3}</div>
-						</div>
-						<div className="ob-turn">
-							<Squadmate agent="petra" state="running" size={32} locale={locale} />
-							<div className="ob-bubble-agent">
-								<p>{pathCopy.handoff}</p>
-								<div className="ob-chips-row">
-									<Button
-										type="button"
-										variant="solid"
-										size="md"
-										onClick={() => onStartResearch(state.selectedPath as MenuKind)}
-									>
-										{common.startResearch}
-										<OnboardingIcon name="back" size={13} className="ob-icon--fwd" />
-									</Button>
+								<div className="ob-working-row">
+									<span className="ob-working-dot" aria-hidden="true" />
+									<span>{common.working}</span>
 								</div>
-							</div>
-						</div>
-						<div className="ob-working-row">
-							<span className="ob-working-dot" aria-hidden="true" />
-							<span>{common.working}</span>
-						</div>
+							</>
+						) : null}
 					</>
 				) : null}
 

@@ -197,7 +197,9 @@ export function ResearchStage({
 			<div className="ob-research" data-research-phase="live">
 				<div className="ob-page-head">
 					<div>
-						<h1 className="ob-page-title">{copy.liveTitle}</h1>
+						<h1 className="ob-page-title">
+							{copy.liveTitle} · {common.researchPriceLevel}
+						</h1>
 						<p className="ob-page-sub">{copy.liveSubtitle}</p>
 					</div>
 					<div className="ob-page-actions">
@@ -389,7 +391,9 @@ export function ResearchStage({
 		<div className="ob-research" data-research-phase="result">
 			<div className="ob-page-head">
 				<div>
-					<h1 className="ob-page-title">{copy.pageTitle}</h1>
+					<h1 className="ob-page-title">
+						{copy.pageTitle} · {common.researchPriceLevel}
+					</h1>
 					<p className="ob-page-sub">{copy.pageSubtitle}</p>
 				</div>
 				<div className="ob-page-actions">
