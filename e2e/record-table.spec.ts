@@ -479,7 +479,7 @@ test.describe("RecordTable", () => {
 	test("shows no active-cell ring at rest, activates after a click, and switches density in Columns menu", async ({
 		page,
 	}) => {
-		await page.goto("/components/RecordTable?locale=en&dir=ltr&theme=light");
+		await openRecordTable(page);
 		const card = page.getByTestId("record-table-products-card");
 		const grid = card.getByRole("grid", { name: "Products", exact: true });
 		await expect(grid).toBeVisible();
