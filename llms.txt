@@ -1,6 +1,6 @@
 # tensquads UI component index
 
-@tensquads/ui is a React component library with 95 documented components. Live gallery: https://tensquads-ui-preview.mohanadgh.workers.dev/components. Install and setup: README.md. Agent skill: .agents/skills/tensquads-ui/SKILL.md.
+@tensquads/ui is a React component library with 96 documented components. Live gallery: https://tensquads-ui-preview.mohanadgh.workers.dev/components. Install and setup: README.md. Agent skill: .agents/skills/tensquads-ui/SKILL.md.
 
 ## Start here
 
