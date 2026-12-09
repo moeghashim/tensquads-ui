@@ -1,6 +1,8 @@
-import { createElement } from "react";
+import { useIsStreaming } from "@openuidev/react-lang";
+import { createElement, useContext } from "react";
 import { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
+import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { AgentSlugSchema } from "../../schemas/index.js";
 import { WebsiteBuildFrame } from "./WebsiteBuildFrame.js";
@@ -34,9 +36,18 @@ const websiteBuildFramePropsSchema = z.object({
 });
 
 function WebsiteBuildFrameOpenUIView({ props }: { props: z.infer<typeof websiteBuildFramePropsSchema> }) {
+	const pageLocale = useContext(OpenUILocaleContext);
+	const streaming = useIsStreaming();
+	const parsed = websiteBuildFramePropsSchema.safeParse(props);
+	if (!parsed.success) {
+		if (streaming) return null;
+		throw parsed.error;
+	}
+	const data = parsed.data;
 	return createElement(WebsiteBuildFrame, {
-		address: props.address,
-		sections: props.sections.map((section) => ({
+		key: `${data.device}:${data.locale}`,
+		address: data.address,
+		sections: data.sections.map((section) => ({
 			id: section.id,
 			tag: section.tag,
 			tagTone: section.tagTone,
@@ -47,12 +58,12 @@ function WebsiteBuildFrameOpenUIView({ props }: { props: z.infer<typeof websiteB
 			state: section.state,
 			variant: section.variant,
 		})),
-		defaultDevice: props.device,
-		defaultFrameLocale: props.locale,
-		locale: props.locale,
-		status: props.status,
-		agent: props.agent,
-		showSteps: props.showSteps,
+		defaultDevice: data.device,
+		defaultFrameLocale: data.locale,
+		locale: pageLocale,
+		status: data.status,
+		agent: data.agent,
+		showSteps: data.showSteps,
 	});
 }
 

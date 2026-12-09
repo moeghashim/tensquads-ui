@@ -497,4 +497,66 @@ describe("WebsiteBuildFrame", () => {
 		expect(errors).toEqual([]);
 		expect(screen.getByText("برجر سماش مقرمش في العليا، ساخن حتى ٣ فجراً")).toBeInTheDocument();
 	});
+
+	it("applies late streamed device and locale while keeping control labels in the page locale", () => {
+		const onError = vi.fn();
+		const prefix = `root = WebsiteBuildFrame("nightgriddle.sa", ${JSON.stringify(SAMPLE_SECTIONS)}`;
+		const { container, rerender } = render(
+			<TensquadsRenderer
+				stream='root = WebsiteBuildFrame("nightgriddle.sa", [{"id": "hero"'
+				locale="en"
+				isStreaming={true}
+				onError={onError}
+			/>,
+		);
+		expect(container.querySelector('[data-slot="website-build-frame"]')).toBeNull();
+
+		rerender(<TensquadsRenderer stream={prefix} locale="en" isStreaming={true} onError={onError} />);
+		const initialRoot = container.querySelector('[data-slot="website-build-frame"]');
+		expect(initialRoot).toHaveAttribute("data-device", "desktop");
+		expect(initialRoot).toHaveAttribute("data-frame-locale", "en");
+
+		rerender(
+			<TensquadsRenderer stream={`${prefix}, "mobile", "ar")`} locale="en" isStreaming={false} onError={onError} />,
+		);
+		const root = container.querySelector('[data-slot="website-build-frame"]');
+		const content = container.querySelector('[data-slot="website-build-frame-content"]');
+		expect(root).toHaveAttribute("data-device", "mobile");
+		expect(root).toHaveAttribute("data-frame-locale", "ar");
+		expect(content).toHaveAttribute("lang", "ar");
+		expect(content).toHaveAttribute("dir", "rtl");
+		// Outer control labels follow OpenUILocaleContext ("en"), not the streamed frame locale ("ar")
+		expect(screen.getByRole("radio", { name: "Mobile" })).toHaveAttribute("aria-checked", "true");
+		expect(screen.getByText("Build steps")).toBeInTheDocument();
+		expect(onError.mock.calls.flatMap((call) => call[0] ?? [])).toEqual([]);
+	});
+
+	it("preserves reader device switches across later stream chunks that keep device and locale unchanged", () => {
+		const onError = vi.fn();
+		const prefix = `root = WebsiteBuildFrame("nightgriddle.sa", ${JSON.stringify(SAMPLE_SECTIONS)}, "mobile", "ar"`;
+		const { container, rerender } = render(
+			<TensquadsRenderer stream={prefix} locale="en" isStreaming={true} onError={onError} />,
+		);
+
+		const root = container.querySelector('[data-slot="website-build-frame"]');
+		expect(root).toHaveAttribute("data-device", "mobile");
+		expect(root).toHaveAttribute("data-frame-locale", "ar");
+
+		fireEvent.click(screen.getByRole("radio", { name: "Desktop" }));
+		expect(container.querySelector('[data-slot="website-build-frame"]')).toHaveAttribute("data-device", "desktop");
+
+		rerender(
+			<TensquadsRenderer
+				stream={`${prefix}, "ready", "angkor", true)`}
+				locale="en"
+				isStreaming={false}
+				onError={onError}
+			/>,
+		);
+		const updatedRoot = container.querySelector('[data-slot="website-build-frame"]');
+		expect(updatedRoot).toHaveAttribute("data-device", "desktop");
+		expect(updatedRoot).toHaveAttribute("data-frame-locale", "ar");
+		expect(updatedRoot).toHaveAttribute("data-status", "ready");
+		expect(onError.mock.calls.flatMap((call) => call[0] ?? [])).toEqual([]);
+	});
 });
