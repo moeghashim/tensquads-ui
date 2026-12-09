@@ -45,7 +45,7 @@ Replace local state mutations in `handleCellCommit` (`onCellCommit`) with server
 ## Layout
 
 - Desktop (`>= 960px`): `AppShell` sidebar (`248px`) beside the catalog card; Add product sits in `PageHeader`, and the `Card` head holds one single-row search-and-filter bar above the pinned grid.
-- Tablet and phone (`< 960px`): `AppShell` collapses to a `56px` top bar. The search-and-filter bar stays on one row from `640px` to `960px`; below `640px`, search takes its own row above the view picker, Filter and Columns. The grid scrolls horizontally inside the card with zero page overflow.
+- Tablet and phone (`<= 959px`): `AppShell` collapses to a top bar with `min-block-size: 56px` (`packages/ui/src/styles/sidebar.css` and `templates/app-shell/app-shell.css`). The search-and-filter bar stays on one row above `40rem` (`640px` at a 16px root); at `<= 40rem`, search takes its own row above the view picker, Filter and Columns (`packages/ui/src/styles/record-table.css`). The grid scrolls horizontally inside the card with zero page overflow.
 
 ## Motion and reduced motion
 

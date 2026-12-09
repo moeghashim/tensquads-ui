@@ -48,8 +48,8 @@ When sample data is used, action notices appear in an isolated `ToastRegion`; wh
 
 ## Layout
 
-- Desktop (`>= 1024px`): two-column grid (`minmax(0, 1fr) minmax(20rem, 25rem)`) placing the thread beside the Live work pane; message prose caps at `66ch`.
-- Mobile (`< 1024px` and `<= 47.5rem` / `760px`): single-column grid (`minmax(0, 1fr)`) with a `SegmentedControl` switching between Thread and Live work; opening a run's Timeline shows a bottom-sheet `Dialog`.
+- Desktop (`>= 1024px`): two-column grid (`minmax(0, 1fr) minmax(20rem, 25rem)`) placing the thread beside the Live work pane; message prose caps at `66ch` (`templates/team-board/team-board.css`).
+- Below `1024px`, `templates/team-board/team-board.css` uses a single-column grid (`minmax(0, 1fr)`), and `templates/team-board/TeamBoard.tsx` switches between Thread and Live work with a `SegmentedControl`; opening a run's Timeline shows a bottom-sheet `Dialog`. The separate viewport query at `<= 47.5rem` (`760px`) only reduces log padding to `--ts-space-4` (`templates/team-board/team-board.css`).
 
 ## Motion and reduced motion
 

@@ -45,8 +45,20 @@ Every task renders with the completed status label ("Done" in English). To show 
 
 ## Layout
 
-- Desktop (`> 60rem` / `960px`): three-column `StatTile` grid above a `minmax(0, 3fr) minmax(0, 2fr)` chart and breakdown row, followed by a full-width recent activity card.
-- Mobile (`<= 60rem` / `960px`): stat tiles and chart cards stack into a single column (`minmax(0, 1fr)`) with zero horizontal page overflow.
+- Metrics use `.ts-stat-grid` from `packages/ui/src/styles/stat-tile.css`. The viewport sets the column limit: six by default, three at `<= 73.75rem` (`1180px` at a 16px root), two at `<= 47.5rem` (`760px`), and one at `<= 21.1875rem` (`339px`). These are viewport media queries, not container queries. The `auto-fit` grid can use fewer columns in a narrow container, with an `8rem` minimum tile width capped at `100%` of the available width and a `--ts-space-4` gap.
+
+The exact grid rules from `packages/ui/src/styles/stat-tile.css:46–50` are:
+
+```css
+	.ts-stat-grid { --ts-stat-grid-columns: 6; display: grid; align-items: stretch; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, (100% - var(--ts-stat-grid-columns) * var(--ts-space-4)) / var(--ts-stat-grid-columns))), 1fr)); gap: var(--ts-space-4); }
+	.ts-stat-grid > .ts-stat-tile { grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--ts-space-2); }
+	@media (max-width: 73.75rem) { .ts-stat-grid { --ts-stat-grid-columns: 3; } }
+	@media (max-width: 47.5rem) { .ts-stat-grid { --ts-stat-grid-columns: 2; } }
+	@media (max-width: 21.1875rem) { .ts-stat-grid { --ts-stat-grid-columns: 1; } }
+```
+
+- Above `60rem` (`960px`), `templates/dashboard/dashboard.css` places the chart and breakdown in `minmax(0, 3fr) minmax(0, 2fr)` columns with a `--ts-space-4` gap. The recent activity card spans the template width below them.
+- At viewport widths `<= 60rem` (`960px`), `templates/dashboard/dashboard.css` stacks only that chart-and-breakdown row into `minmax(0, 1fr)`. Metrics retain the separate `.ts-stat-grid` rules above; they do not become a single column at this breakpoint.
 
 ## Motion and reduced motion
 

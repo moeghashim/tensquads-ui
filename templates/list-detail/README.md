@@ -49,8 +49,8 @@ Search matches customer name or order number. Archived orders start hidden. Chan
 
 ## Layout
 
-- Desktop (`>= 1024px`): two-column grid (`minmax(0, 1fr) clamp(16rem, calc(50% - 8rem), 23rem)`) keeping the orders table and sticky detail panel side by side.
-- Tablet and phone (`< 1024px`): single-column table (`minmax(0, 1fr)`); selecting a row opens a bottom-sheet `Dialog`. Below `47.5rem` (`760px`), the `12rem` search field expands to `100%` width.
+- Desktop (`>= 1024px`): two-column grid (`minmax(0, 1fr) clamp(16rem, calc(50% - 8rem), 23rem)`) when the detail panel is present, keeping the orders table and sticky detail panel side by side (`templates/list-detail/list-detail.css`).
+- Tablet and phone (`< 1024px`): single-column table (`minmax(0, 1fr)`); selecting a row opens a bottom-sheet `Dialog`. At viewport widths `<= 47.5rem` (`760px`), the `12rem` search field expands to `100%` width (`templates/list-detail/list-detail.css`).
 
 ## Motion and reduced motion
 

@@ -114,9 +114,10 @@ All district names, competitors, reviews, prices and order figures are invented 
 
 ## Layout
 
-- Desktop (`> 60rem` / `960px`): sticky top bar (`auto 1fr auto`), `StageTrack`, narrow centred column during Idea, two-column research grids (`repeat(2, minmax(0, 1fr))`), full-width `WebsiteBuildFrame`, and menu kiosk grid (`minmax(0, 1fr) 21rem` with two-column item cards). Launch confirmation caps at `36rem`.
-- Tablet (`<= 60rem` / `960px`): two-column research and menu grids collapse to `1fr`.
-- Mobile (`<= 40rem` / `640px` and `<= 32.5rem` / `520px` in `menu-kiosk.css`): top bar tightens, item cards stack to `1fr`, and wide tables and `HoursGrid` scroll inside their own containers with zero horizontal page overflow at `390px`.
+- In `templates/onboarding/onboarding.css`, the sticky top bar uses `1fr auto 1fr` above `40rem` (`640px` at a 16px root) and stays at `inset-block-start: 0`. The main frame caps at `76rem`; Idea uses the narrow `48rem` maximum. Research's `.ob-grid-2` uses `minmax(0, 1.05fr) minmax(0, 1fr)` with a `--ts-space-4` gap; `.ob-grid-3` uses three equal columns. The website frame fills its column. The launch confirmation caps at `36rem`.
+- Above `60rem` (`960px`), `templates/onboarding/menu/menu-kiosk.css` uses `minmax(0, 1fr) 21rem` for the menu and order summary, with a `--ts-space-5` gap. Item cards use `repeat(2, minmax(0, 1fr))` with a `--ts-space-4` gap.
+- At viewport widths `<= 60rem` (`960px`), `templates/onboarding/onboarding.css` collapses `.ob-grid-2`, `.ob-grid-3`, `.ob-themes-cols` and `.ob-fallback-grid` to `1fr`. `templates/onboarding/menu/menu-kiosk.css` collapses the menu-and-summary layout to `minmax(0, 1fr)` and makes the order summary static; item cards still have two columns.
+- At viewport widths `<= 40rem` (`640px`), `templates/onboarding/onboarding.css` changes the top bar to `auto 1fr auto` and tightens its gap to `--ts-space-2` and inline padding to `--ts-space-4`. At `<= 32.5rem` (`520px`), `templates/onboarding/menu/menu-kiosk.css` stacks item cards and customization toggles into `minmax(0, 1fr)`. Wide tables and `HoursGrid` scroll inside their own containers.
 
 ## Motion and reduced motion
 

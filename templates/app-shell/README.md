@@ -43,9 +43,9 @@ For detail pages, follow the [detail layout](../../DESIGN.md#43-detail): place a
 
 ## Layout
 
-- Desktop (`>= 960px` / `> 60rem`): two-column grid with a `248px` (`--ts-side-nav-width`) `Sidebar` beside the fluid `--ts-canvas` content area, separated by a `1px` `--ts-border-subtle` inline-end divider, with `--ts-space-8` content padding.
-- Tablet (`<= 60rem` / `960px`): content padding tightens to `--ts-space-4`.
-- Mobile (`<= 959px` and `<= 47.5rem` / `760px`): `Sidebar` collapses into a `56px` top bar with a block-end `--ts-border-subtle` divider and a menu button that opens a sheet; content spans `100%` width with no horizontal overflow.
+- Desktop (`>= 960px`): a flex row in `templates/app-shell/app-shell.css` places the `Sidebar` beside the fluid `--ts-canvas` content area. `packages/ui/src/styles/sidebar.css` sets its width to `--ts-side-nav-width` (`248px` in `packages/ui/src/tokens/tokens.css`). The template adds a `1px` `--ts-border-subtle` inline-end divider and `--ts-space-8` content padding.
+- At viewport widths `<= 60rem` (`960px` at a 16px root), `templates/app-shell/app-shell.css` tightens content padding to `--ts-space-4`.
+- At viewport widths `<= 959px`, `packages/ui/src/styles/sidebar.css` hides the desktop sidebar and shows a top bar with `min-block-size: 56px` and a menu button that opens a sheet. `templates/app-shell/app-shell.css` switches the outer layout to block and moves the divider to the block end. At `<= 47.5rem` (`760px`), it removes the outer page gutter.
 
 ## Motion and reduced motion
 
