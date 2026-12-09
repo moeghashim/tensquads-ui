@@ -8,7 +8,9 @@
 }
 
 .ob-shell {
-	min-block-size: 100vh;
+	block-size: 100dvh;
+	min-block-size: 0;
+	overflow: hidden;
 	display: flex;
 	flex-direction: column;
 	background: var(--ts-canvas);
@@ -224,6 +226,9 @@
 
 /* Main frame */
 .ob-main {
+	display: flex;
+	flex-direction: column;
+	min-block-size: 0;
 	inline-size: 100%;
 	max-inline-size: 76rem;
 	margin-inline: auto;
@@ -233,21 +238,11 @@
 	flex: 1;
 }
 
-.ob-shell[data-onboarding-stage="market"],
-.ob-shell[data-onboarding-stage="website"] {
-	block-size: 100dvh;
-	min-block-size: 0;
-	overflow: hidden;
-}
-
 .ob-main--working {
-	display: flex;
-	flex-direction: column;
-	min-block-size: 0;
 	padding-block-end: var(--ts-space-4);
 }
 
-.ob-work-content {
+.ob-stage-content {
 	flex: 1;
 	min-block-size: 0;
 	overflow: auto;
@@ -264,6 +259,10 @@
 }
 
 .ob-stage-track {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 20;
+	background: var(--ts-canvas);
 	flex: none;
 	margin-block-end: var(--ts-space-6);
 }

@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { getMenu } from "./data/menus.js";
@@ -264,6 +265,28 @@ describe("OnboardingDemo", () => {
 		view.unmount();
 		render(<OnboardingDemo locale={locale} initialStage="menu" initialPath="cantina" />);
 		expect(screen.getByRole("button", { name: filter, exact: true }).getAttribute("aria-pressed")).toBe("true");
+	});
+
+	test.each(["en", "ar"] as const)("exposes the planned and competitor scatter coordinates in %s", (locale) => {
+		render(
+			<OnboardingDemo locale={locale} initialStage="market" initialPath="burgers" initialResearchPhase="result" />,
+		);
+		const scatter = screen.getByRole("region", { name: locale === "en" ? "Price vs rating" : "السعر مقابل التقييم" });
+		expect(scatter).toHaveAccessibleDescription(
+			locale === "en" ? /^Your plan: SAR\s34 at a 4\.65 rating$/ : /خطتك:.*٣٤.*بتقييم ٤٫٦٥/,
+		);
+		const competitor = within(scatter).getByRole("button", {
+			name: locale === "en" ? /^3, Stack & Bun, SAR\s32, rating 4\.2$/ : /٣، ستاك آند بن،.*٣٢.*، التقييم ٤٫٢/,
+		});
+		fireEvent.click(competitor);
+		expect(competitor).toHaveAttribute("aria-pressed", "true");
+		const table = screen.getByRole("table", {
+			name: locale === "en" ? "District burger competitors" : "منافسو البرجر في الحي",
+		});
+		expect(within(table).getByRole("row", { name: locale === "en" ? /Stack & Bun/ : /ستاك آند بن/ })).toHaveAttribute(
+			"aria-selected",
+			"true",
+		);
 	});
 
 	test("carries applied gap cards from Research into WebsiteBuildFrame", () => {

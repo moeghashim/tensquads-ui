@@ -15,7 +15,7 @@ import {
 	type WebsiteBuildDevice,
 } from "@tensquads/ui/react";
 import type { AgentState, Locale } from "@tensquads/ui/schemas";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import type { MenuKind } from "./data/menus.js";
 import {
 	AGENT_ROLES,
@@ -73,10 +73,9 @@ export function OnboardingDemo({
 	const [runningTasks, setRunningTasks] = useState<SquadRunningTask[]>(() => [...INITIAL_RUNNING_TASKS]);
 	const [scheduledTasks, setScheduledTasks] = useState<SquadScheduledTask[]>(() => [...INITIAL_SCHEDULED_TASKS]);
 
+	const contentRef = useRef<HTMLDivElement>(null);
 	const scrollTop = useCallback(() => {
-		if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
-			window.scrollTo(0, 0);
-		}
+		if (contentRef.current) contentRef.current.scrollTop = 0;
 	}, []);
 
 	const activeStageMeta = useMemo(
@@ -151,11 +150,11 @@ export function OnboardingDemo({
 
 	const handleRestart = useCallback(() => {
 		setStage("idea");
+		scrollTop();
 		setPath("burgers");
 		setInterviewState(INITIAL_INTERVIEW_STATE);
 		setAppliedGapIds(getDefaultAppliedGapIds("burgers"));
 		setPublished(false);
-		scrollTop();
 	}, [scrollTop]);
 
 	const isNarrow = stage === "idea";
@@ -267,104 +266,108 @@ export function OnboardingDemo({
 					locale={locale}
 				/>
 
-				{stage === "idea" ? (
-					<>
-						<h1 className="ob-sr-only">{activeStageMeta[locale].title}</h1>
-						<InterviewStage
-							locale={locale}
-							state={interviewState}
-							onStateChange={setInterviewState}
-							onStartResearch={handleStartResearch}
-						/>
-					</>
-				) : null}
-
-				{isWorking ? (
-					<>
-						<div className="ob-work-content" key={stage}>
-							{stage === "market" ? (
-								<ResearchStage
-									key={path}
-									path={path}
-									locale={locale}
-									phase={researchPhase}
-									onPhaseChange={setResearchPhase}
-									appliedGapIds={appliedGapIds}
-									onToggleGap={handleToggleGap}
-									onContinueToWebsite={() => {
-										setStage("website");
-										scrollTop();
-									}}
-								/>
-							) : null}
-
-							{stage === "website" ? (
-								<WebsiteStage
-									key={path}
-									path={path}
-									locale={locale}
-									appliedGapIds={appliedGapIds}
-									onContinueToMenu={() => {
-										setPublished(false);
-										setStage("menu");
-										scrollTop();
-									}}
-									onBackToResearch={() => {
-										setResearchPhase("result");
-										setStage("market");
-										scrollTop();
-									}}
-									initialBuildStep={initialWebsiteBuildStep}
-									initialDevice={initialWebsiteDevice}
-									initialSelectedSectionId={initialWebsiteWhyId}
-								/>
-							) : null}
-						</div>
-						<div className="ob-petra-dock">
+				<div ref={contentRef} className={`ob-stage-content${isWorking ? " ob-work-content" : ""}`}>
+					{stage === "idea" ? (
+						<>
+							<h1 className="ob-sr-only">{activeStageMeta[locale].title}</h1>
 							<InterviewStage
 								locale={locale}
 								state={interviewState}
 								onStateChange={setInterviewState}
 								onStartResearch={handleStartResearch}
-								working
-							/>
-						</div>
-					</>
-				) : null}
-
-				{stage === "menu" || stage === "launch" ? (
-					published ? (
-						<Card className="ob-launch-card">
-							<div className="ob-launch-card__head">
-								<Squadmate agent="rio" state="done" size={48} locale={locale} />
-								<div>
-									<Badge tone="success">
-										<OnboardingIcon name="check" size={12} />
-										{activeStageMeta[locale].label}
-									</Badge>
-									<h1 className="ob-page-title">{common.publishedTitle}</h1>
-								</div>
-							</div>
-							<p className="ob-launch-card__body">{common.publishedBody}</p>
-							<Button type="button" variant="solid" size="md" onClick={handleRestart}>
-								{common.restartDemo}
-							</Button>
-						</Card>
-					) : (
-						<>
-							<h1 className="ob-sr-only">{activeStageMeta[locale].title}</h1>
-							<MenuKiosk
-								menu={path}
-								locale={locale}
-								onCheckout={() => setStage("launch")}
-								onStartNewOrder={() => setStage("menu")}
-								onPublish={() => {
-									setStage("launch");
-									setPublished(true);
-								}}
 							/>
 						</>
-					)
+					) : null}
+
+					{stage === "market" ? (
+						<ResearchStage
+							key={path}
+							path={path}
+							locale={locale}
+							phase={researchPhase}
+							onPhaseChange={setResearchPhase}
+							appliedGapIds={appliedGapIds}
+							onToggleGap={handleToggleGap}
+							onContinueToWebsite={() => {
+								setStage("website");
+								scrollTop();
+							}}
+						/>
+					) : null}
+
+					{stage === "website" ? (
+						<WebsiteStage
+							key={path}
+							path={path}
+							locale={locale}
+							appliedGapIds={appliedGapIds}
+							onContinueToMenu={() => {
+								setPublished(false);
+								setStage("menu");
+								scrollTop();
+							}}
+							onBackToResearch={() => {
+								setResearchPhase("result");
+								setStage("market");
+								scrollTop();
+							}}
+							initialBuildStep={initialWebsiteBuildStep}
+							initialDevice={initialWebsiteDevice}
+							initialSelectedSectionId={initialWebsiteWhyId}
+						/>
+					) : null}
+					{stage === "menu" || stage === "launch" ? (
+						published ? (
+							<Card className="ob-launch-card">
+								<div className="ob-launch-card__head">
+									<Squadmate agent="rio" state="done" size={48} locale={locale} />
+									<div>
+										<Badge tone="success">
+											<OnboardingIcon name="check" size={12} />
+											{activeStageMeta[locale].label}
+										</Badge>
+										<h1 className="ob-page-title">{common.publishedTitle}</h1>
+									</div>
+								</div>
+								<p className="ob-launch-card__body">{common.publishedBody}</p>
+								<Button type="button" variant="solid" size="md" onClick={handleRestart}>
+									{common.restartDemo}
+								</Button>
+							</Card>
+						) : (
+							<>
+								<h1 className="ob-sr-only">{activeStageMeta[locale].title}</h1>
+								<MenuKiosk
+									menu={path}
+									locale={locale}
+									onCheckout={() => {
+										setStage("launch");
+										scrollTop();
+									}}
+									onStartNewOrder={() => {
+										setStage("menu");
+										scrollTop();
+									}}
+									onPublish={() => {
+										setStage("launch");
+										scrollTop();
+										setPublished(true);
+									}}
+								/>
+							</>
+						)
+					) : null}
+				</div>
+				{isWorking ? (
+					<div className="ob-petra-dock">
+						<InterviewStage
+							locale={locale}
+							state={interviewState}
+							onStateChange={setInterviewState}
+							onStartResearch={handleStartResearch}
+							working
+						/>
+					</div>
 				) : null}
 			</main>
 		</div>

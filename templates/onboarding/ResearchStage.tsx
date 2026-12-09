@@ -69,6 +69,11 @@ function PriceRatingScatter({
 	readonly locale: Locale;
 }) {
 	const copy = dataset.copy[locale];
+	const planDescriptionId = useId();
+	const planPrice = formatOnboardingSar(dataset.yourTargetPrice, locale);
+	const planRating = formatOnboardingDecimal(dataset.yourTargetRating, locale, 2);
+	const planDescription =
+		locale === "ar" ? `خطتك: ${planPrice} بتقييم ${planRating}` : `Your plan: ${planPrice} at a ${planRating} rating`;
 	const [minPrice, maxPrice] = dataset.priceDomain;
 	const xPos = (price: number) => 46 + ((price - minPrice) / (maxPrice - minPrice)) * 368;
 	const yPos = (rating: number) => 186 - ((rating - 3.6) / (5.0 - 3.6)) * 162;
@@ -77,7 +82,15 @@ function PriceRatingScatter({
 	const youY = yPos(dataset.yourTargetRating);
 
 	return (
-		<section className="ob-scatter-wrap" dir="ltr" aria-label={copy.scatterTitle}>
+		<section
+			className="ob-scatter-wrap"
+			dir="ltr"
+			aria-label={copy.scatterTitle}
+			aria-describedby={planDescriptionId}
+		>
+			<p id={planDescriptionId} className="ob-sr-only">
+				{planDescription}
+			</p>
 			<svg className="ob-scatter-svg" viewBox="0 0 440 226" aria-hidden="true">
 				{[3.8, 4.2, 4.6, 5.0].map((rating) => {
 					const y = yPos(rating);
@@ -113,7 +126,12 @@ function PriceRatingScatter({
 				const cxPct = (xPos(comp.price) / 440) * 100;
 				const cyPct = (yPos(comp.rating) / 226) * 100;
 				const selected = comp.id === selectedId;
-				const label = `${formatOnboardingNumber(comp.pin, locale)}, ${comp[locale].name}`;
+				const price = formatOnboardingSar(comp.price, locale);
+				const rating = formatOnboardingDecimal(comp.rating, locale, 1);
+				const label =
+					locale === "ar"
+						? `${formatOnboardingNumber(comp.pin, locale)}، ${comp[locale].name}، ${price}، التقييم ${rating}`
+						: `${formatOnboardingNumber(comp.pin, locale)}, ${comp[locale].name}, ${price}, rating ${rating}`;
 				return (
 					<button
 						key={comp.id}

@@ -21,6 +21,9 @@ test.describe("onboarding demo", () => {
 		await page.keyboard.press("Escape");
 		await expect(petraTrigger).toHaveAttribute("aria-expanded", "false");
 
+		const track = page.locator('[data-slot="stage-track"]');
+		await page.setViewportSize({ width: 390, height: 844 });
+
 		// Interview stage: pick Burgers path
 		await page.getByRole("button", { name: "Late-night smash burgers" }).click();
 		await page.getByRole("button", { name: "Olaya District · open till 3 am" }).click();
@@ -28,6 +31,11 @@ test.describe("onboarding demo", () => {
 
 		const composer = page.getByRole("textbox", { name: "Message Petra" });
 		await expect(composer).toHaveAttribute("placeholder", "Message Petra without interrupting…");
+
+		await page.getByRole("button", { name: "Start market research" }).scrollIntoViewIfNeeded();
+		await expect(track).toBeInViewport({ ratio: 1 });
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await expect(track).toBeInViewport({ ratio: 1 });
 
 		// Advance to Market Research (reduced motion skips ticking directly to result)
 		await page.getByRole("button", { name: "Start market research" }).click();
@@ -44,6 +52,9 @@ test.describe("onboarding demo", () => {
 		expect(composerBox).not.toBeNull();
 		expect(contentBox).not.toBeNull();
 		expect(contentBox!.y + contentBox!.height).toBeLessThanOrEqual(composerBox!.y);
+		await expect(track).toBeInViewport({ ratio: 1 });
+		const trackBox = await track.boundingBox();
+		expect(trackBox!.y + trackBox!.height).toBeLessThanOrEqual(contentBox!.y);
 		await composer.fill("Keep the menu simple");
 		await page.getByRole("button", { name: "Send", exact: true }).click();
 		await expect(page.getByRole("log").getByText("Keep the menu simple")).toBeVisible();
@@ -89,6 +100,7 @@ test.describe("onboarding demo", () => {
 		expect(websiteComposerBox).not.toBeNull();
 		expect(websiteBox!.y + websiteBox!.height).toBeLessThanOrEqual(websiteComposerBox!.y);
 		await expect(page.getByRole("log").getByText("Keep the menu simple")).toBeVisible();
+		await expect(track).toBeInViewport({ ratio: 1 });
 		await page.setViewportSize({ width: 1440, height: 900 });
 
 		// Applied gap card shows up in the website frame
@@ -113,7 +125,13 @@ test.describe("onboarding demo", () => {
 		await expect(page.getByRole("heading", { name: "Night Griddle", level: 2 })).toBeVisible();
 		await expect(demoBadge).toBeVisible();
 
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.getByRole("button", { name: "Place order" }).scrollIntoViewIfNeeded();
+		await expect(track).toBeInViewport({ ratio: 1 });
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await expect(track).toBeInViewport({ ratio: 1 });
 		await page.getByRole("button", { name: "Place order" }).click();
+		await expect(track).toBeInViewport({ ratio: 1 });
 		await expect(page.getByText("Order confirmed")).toBeVisible();
 		await expect(demoBadge).toBeVisible();
 		await expect(page.getByRole("listitem", { name: "Launch, current" })).toHaveAttribute("aria-current", "step");
