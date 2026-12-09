@@ -320,6 +320,54 @@ The SDK is an optional peer dependency. Apps that only render UI or use another 
 const system = buildSystemPrompt({ library: createTensquadsLibrary(locale), locale, mode: "chat" });
 ```
 
+## Agent-ready screens
+
+`@tensquads/ui` components work with UI SDK's agent bridge (`createAgent` and `registerTools` from `@ui-sdk/react/agent`). The library adds no separate agent subpath. Hosts import the bridge directly from `@ui-sdk/react` so they share one copy of `@ui-sdk/core` with `@tensquads/ui`.
+
+Install `@ui-sdk/react` as a direct dependency at the exact version `@tensquads/ui` pins (`0.1.0-beta.17`):
+
+```sh
+pnpm add -E @ui-sdk/react@0.1.0-beta.17
+```
+
+After upgrading `@tensquads/ui`, read `dependencies["@ui-sdk/react"]` in `node_modules/@tensquads/ui/package.json` (or the pinned commit's `package.json`) and match that exact version.
+
+Create the bridge once in a client-only module (start with `"use client"` in Next.js or import it only from client code), and register WebMCP tools with `allow: (step) => !step.confirm`:
+
+```ts
+"use client";
+
+import { createAgent, registerTools } from "@ui-sdk/react/agent";
+
+export const agent = createAgent({
+  allow: (step) => !step.confirm,
+});
+
+export const unregisterAgentTools = registerTools(agent, {
+  allow: (step) => !step.confirm,
+});
+```
+
+Unlike the `ui-sdk` skill's default example, which prompts the person inside `allow` (for example with `window.confirm`), `@tensquads/ui` refuses confirmed steps by default (`allow: (step) => !step.confirm`). The host shows its own confirmation dialog or approval UI when a person must decide.
+
+### Actions that need a person
+
+Every money, approval, delete, unpublish, or bulk-apply action carries `data-agent-confirm` with a sentence naming the target. Without `allow` (or with `allow: (step) => !step.confirm`), `agent.act` refuses these steps with UI SDK's `"Needs a person"` result:
+
+- `ApprovalCard`: approve, allow once, always allow, and decline/deny buttons (names the action, amount when present, and task ID in both locales).
+- `RecordTable`: edits to `currency` columns (names the column and row), plus host-rendered row menu and selection bar deletes.
+- `Inspector`: Delete button (names the inspected step).
+- `WorkflowCard`: Unpublish and Delete menu items (names the workflow).
+- `Canvas`: `remove` action (names the workflow or selected steps).
+- `BulkGeneration`: Apply button (names the change count and job title).
+- `SplitButton`, `AlertDialog`, OpenUI `Menu`, and OpenUI `Dialog`: destructive actions.
+
+Ordinary replies and answers (`ChatComposer` and `OwnerMessageView` question options) carry no `data-agent-confirm`.
+
+### Snapshot rule for host components
+
+Every interactive control a host renders must have a readable accessible name (`FieldLabel`, a label part, or `aria-label`) so `agent.snapshot()` never contains an empty label or a bare ID. Custom primitives built with `definePrimitive` must declare an `agent` key listing their actions and expose human-readable state.
+
 ## Dashboard demos
 
 Open the [store owner dashboard](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/home) or [platform admin dashboard](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/admin) in the preview site. Both pages use the full-width site gutters without a site sidebar: a compact intro row with title, one-line summary and actions sits above the full-width dashboard frame, which keeps its own sidebar. The pages use fictional demo data and include English and Arabic, light and dark views.

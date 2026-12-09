@@ -133,6 +133,31 @@ See [OpenUI server](../../../README.md#openui-server) for accepted turn formats,
 
 For Arabic output, use `locale: "ar"` for both prompt and renderer, and send Arabic user content. See [OpenUI server](../../../README.md#openui-server) for prompt mode selection and [ChatReply](../../../packages/ui/src/react/ChatReply/ChatReply.md) for rendering chat replies.
 
+## Agent-ready screens
+
+Hosts connect live agents through `@ui-sdk/react/agent` (`createAgent` and `registerTools`). `@tensquads/ui` exports no agent subpath.
+
+1. Add `@ui-sdk/react` as a direct dependency at the exact version `@tensquads/ui` pins (`0.1.0-beta.17`). After upgrading `@tensquads/ui`, check `dependencies["@ui-sdk/react"]` in `node_modules/@tensquads/ui/package.json` and update your direct dependency to match.
+2. Create the bridge once in a client-only module (`"use client"` in Next.js) and register WebMCP tools with `allow: (step) => !step.confirm`:
+
+```ts
+"use client";
+
+import { createAgent, registerTools } from "@ui-sdk/react/agent";
+
+export const agent = createAgent({
+  allow: (step) => !step.confirm,
+});
+
+export const unregisterAgentTools = registerTools(agent, {
+  allow: (step) => !step.confirm,
+});
+```
+
+3. **Difference from the `ui-sdk` skill default:** the `ui-sdk` skill prompts the person inside `allow` (such as `window.confirm` or `askThePerson`). In `@tensquads/ui`, the library refuses marked steps with `allow: (step) => !step.confirm`, and the host presents its own confirmation dialog or approval screen when a person must confirm.
+4. **Actions that need a person:** money, approvals, `currency` column edits in `RecordTable`, deletes (`Inspector`, `WorkflowCard`, `Canvas` `remove`, `RecordTable` row and bulk deletes), `WorkflowCard` Unpublish, `BulkGeneration` Apply, and destructive `AlertDialog`, `Dialog`, `Menu`, and `SplitButton` actions all carry `data-agent-confirm` naming the target. Chat replies (`ChatComposer`) and `OwnerMessageView` question answers carry no confirmation.
+5. **Snapshot rule for host components:** give every interactive control a readable accessible name (`FieldLabel`, a label part, or `aria-label`) so `agent.snapshot()` has a non-empty `label` on every entry and no bare IDs. Declare an `agent` key on every custom `definePrimitive` and expose readable state rather than coordinates or IDs alone.
+
 ## Add a component
 
 Follow PLAN.md §12 and the D20 screenshot policy:

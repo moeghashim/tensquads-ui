@@ -43,7 +43,9 @@ export function DialogDescription({ className, ...props }: DialogDescriptionProp
 	return <UiDialogDescription {...props} className={classes(className, "ts-dialog__description")} />;
 }
 
-export type DialogCloseProps = ComponentProps<typeof UiDialogClose>;
+export type DialogCloseProps = ComponentProps<typeof UiDialogClose> & {
+	"data-agent-confirm"?: string;
+};
 export function DialogClose({ className, ...props }: DialogCloseProps) {
 	return <UiDialogClose {...props} className={classes(className, "ts-dialog__close")} />;
 }

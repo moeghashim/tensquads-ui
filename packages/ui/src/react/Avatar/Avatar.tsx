@@ -5,7 +5,7 @@ import {
 } from "@ui-sdk/react/avatar";
 import type { ComponentProps } from "react";
 import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
-import { Squadmate } from "../Squadmate/Squadmate.js";
+import { Squadmate, squadmateCharacterName } from "../Squadmate/Squadmate.js";
 
 export type AvatarSize = "sm" | "md" | "lg";
 export type AvatarPresence = "online" | "away" | "offline";
@@ -69,6 +69,12 @@ export function Avatar({
 		</>
 	) : null;
 	const hasChildren = children !== undefined && children !== null;
+	const isHidden = props["aria-hidden"] === true || props["aria-hidden"] === "true";
+	const resolvedAriaLabel = !isHidden
+		? (props["aria-label"] ?? alt ?? (squadmate ? squadmateCharacterName(squadmate, locale) : undefined) ?? initials)
+		: undefined;
+	const resolvedRole =
+		props.role ?? (!isHidden && !hasChildren && !squadmate && !props.render && resolvedAriaLabel ? "img" : undefined);
 	const fallbackContent = squadmate ? (
 		<span className="ts-avatar__mate">
 			<Squadmate agent={squadmate} state={state} size={SIZE_PX[size]} locale={locale} />
@@ -91,6 +97,8 @@ export function Avatar({
 	return (
 		<UiAvatar
 			{...props}
+			role={resolvedRole}
+			aria-label={resolvedAriaLabel}
 			data-size={size}
 			data-presence={presence}
 			className={classes(className, `ts-avatar ts-avatar--${size}`)}

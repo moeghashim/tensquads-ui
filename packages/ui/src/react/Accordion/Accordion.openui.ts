@@ -1,8 +1,9 @@
 "use client";
 
-import { createElement } from "react";
+import { createElement, useContext } from "react";
 import { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
+import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "./Accordion.js";
 
@@ -17,12 +18,18 @@ const accordionPropsSchema = z.object({
 	items: z.array(accordionItemSchema).min(1).describe("Expandable sections with titles and body text"),
 	defaultValue: z.array(z.string().min(1)).optional().describe("Initially open item values"),
 	multiple: z.boolean().default(false).describe("Whether more than one section can stay open"),
+	label: z.string().min(1).optional().describe("Accessible name for the accordion"),
 });
 
 function StreamedAccordion({ props }: { props: z.infer<typeof accordionPropsSchema> }) {
+	const locale = useContext(OpenUILocaleContext);
 	return createElement(
 		Accordion,
-		{ defaultValue: props.defaultValue, multiple: props.multiple },
+		{
+			defaultValue: props.defaultValue,
+			multiple: props.multiple,
+			"aria-label": props.label ?? (locale === "ar" ? "الأقسام" : "Sections"),
+		},
 		...props.items.map((item) =>
 			createElement(
 				AccordionItem,

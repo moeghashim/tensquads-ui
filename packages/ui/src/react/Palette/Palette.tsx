@@ -1,5 +1,6 @@
-import { bindDrag, type ChangeSource, dragThreshold } from "@ui-sdk/core";
+import { bindDrag, type ChangeSource, definePrimitive, dragThreshold } from "@ui-sdk/core";
 import { Button as UiButton } from "@ui-sdk/react/button";
+import { createParts } from "@ui-sdk/react/primitive";
 import { ToolbarButton, ToolbarGroup, Toolbar as UiToolbar } from "@ui-sdk/react/toolbar";
 import { type ComponentProps, type RefObject, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -42,6 +43,83 @@ export const DEFAULT_PALETTE_SECTIONS: Record<"en" | "ar", readonly PaletteSecti
 	})),
 };
 
+type PalettePrimitiveOptions = {
+	sections?: readonly PaletteSection[];
+	onInsert?: PaletteProps["onInsert"];
+	disabled?: boolean;
+};
+
+function normalizePaletteWords(text: string): string[] {
+	return (
+		text
+			.normalize("NFKD")
+			.replace(/\p{Mn}/gu, "")
+			.toLowerCase()
+			.match(/\p{L}+|\p{N}+/gu) ?? []
+	);
+}
+
+const palettePrimitive = definePrimitive({
+	name: "workflow-palette",
+	options: {
+		sections: "value",
+		onInsert: "callback",
+		disabled: "boolean",
+	},
+	state: (_options: PalettePrimitiveOptions) => ({}),
+	api: (context) => {
+		const allItems = () =>
+			(context.options().sections ?? []).flatMap((section) =>
+				section.items.map((item) => ({ value: item.kind, label: item.label })),
+			);
+		return {
+			items: allItems,
+			insert: (kindOrLabel: string) => {
+				const options = context.options();
+				if (options.disabled || !options.onInsert || typeof kindOrLabel !== "string") return false;
+				const items = allItems();
+				const exact = items.find((item) => item.value === kindOrLabel);
+				if (exact) {
+					options.onInsert(exact.value, { source: "agent" });
+					return true;
+				}
+				const queryWords = normalizePaletteWords(kindOrLabel);
+				const matches =
+					queryWords.length === 0
+						? []
+						: items.filter((item) => {
+								const labelWords = normalizePaletteWords(item.label);
+								return queryWords.every((word) => labelWords.includes(word));
+							});
+				if (matches.length === 1 && matches[0]) {
+					options.onInsert(matches[0].value, { source: "agent" });
+					return true;
+				}
+				if (matches.length > 1) {
+					throw new Error(
+						`"${kindOrLabel}" matches ${matches.length} node kinds: ${matches.map((m) => `${m.label} (${m.value})`).join(", ")}.`,
+					);
+				}
+				throw new Error(
+					`No node kind "${kindOrLabel}". Available kinds: ${items.map((m) => `${m.label} (${m.value})`).join(", ")}.`,
+				);
+			},
+		};
+	},
+	slots: (slot) => ({
+		root: slot<{ label: string }>({
+			props: { label: "string" },
+			role: "region",
+			attrs: (_state, { props }) => ({
+				"aria-label": props.label,
+			}),
+		}),
+	}),
+	agent: { actions: ["insert"], items: (api) => api.items() },
+});
+
+const { Root: PaletteRoot } = createParts(palettePrimitive, { root: "div" });
+
 export function Palette({ label, sections, onInsert, className, canvas, ...props }: PaletteProps) {
 	const id = useId();
 	const [drag, setDrag] = useState<PaletteItem | null>(null);
@@ -80,9 +158,10 @@ export function Palette({ label, sections, onInsert, className, canvas, ...props
 		});
 	};
 	return (
-		<>
+		<PaletteRoot sections={sections} onInsert={onInsert} disabled={props.disabled} label={label}>
 			<UiToolbar
 				{...props}
+				data-agent-hidden=""
 				aria-label={label}
 				orientation="vertical"
 				loop={false}
@@ -128,7 +207,7 @@ export function Palette({ label, sections, onInsert, className, canvas, ...props
 					</div>,
 					document.body,
 				)}
-		</>
+		</PaletteRoot>
 	);
 }
 

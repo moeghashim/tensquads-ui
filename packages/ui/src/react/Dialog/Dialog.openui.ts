@@ -55,6 +55,7 @@ function DialogOpenUIView({ props }: { props: z.infer<typeof dialogPropsSchema> 
 				createElement(
 					DialogClose,
 					{
+						"data-agent-confirm": props.destructive ? props.title : undefined,
 						render: createElement(Button, { variant: props.destructive ? "danger" : "solid" }),
 					},
 					props.actionLabel,

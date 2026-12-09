@@ -1220,6 +1220,7 @@ function RecordTableRoot<T>({
 	return (
 		<RecordTableContext.Provider value={ctxValue}>
 			<GridRoot
+				aria-label={resolvedLabel}
 				rows={totalGridRows}
 				cols={colCount}
 				pageSize={pageSize}
