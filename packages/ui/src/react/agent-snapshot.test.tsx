@@ -231,7 +231,11 @@ describe("Agent snapshot readability across React-only components", () => {
 			observe(target: Element) {
 				this.callback(
 					[
-						{ target, contentRect: { width: 300, height: 180 }, borderBoxSize: [] } as unknown as ResizeObserverEntry,
+						{
+							target,
+							contentRect: { width: 300, height: 180 },
+							borderBoxSize: [],
+						} as unknown as ResizeObserverEntry,
 					],
 					this as unknown as ResizeObserver,
 				);
@@ -241,7 +245,13 @@ describe("Agent snapshot readability across React-only components", () => {
 		};
 		try {
 			render(
-				<Canvas graph={sampleGraph} label="Order workflow" onNodeMove={vi.fn()} onConnect={vi.fn()} onDelete={vi.fn()}>
+				<Canvas
+					graph={sampleGraph}
+					label="Order workflow"
+					onNodeMove={vi.fn()}
+					onConnect={vi.fn()}
+					onDelete={vi.fn()}
+				>
 					<MiniMap />
 				</Canvas>,
 			);
