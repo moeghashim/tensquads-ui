@@ -19,7 +19,7 @@ PLAN.md D61. Goal: an agent that is pointed at this repository, or at the galler
 
 ## Order
 
-1. In parallel: 002, 005, 006, 009, 010, 012.
+1. In parallel: 002, 005, 006, 009, 010, 012, 016.
 2. After 002: 003, 004, 007, 011.
 3. After 004 to 007: 008. After 011 and 012: 013. After 002, 003 and 012: 014.
 4. 015 (Opus) closes the milestone.
