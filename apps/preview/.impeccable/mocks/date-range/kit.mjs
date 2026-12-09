@@ -16,9 +16,9 @@ const font = (family, file, weight) =>
 
 export const baseCss = () =>
 	[
-		font("Inter", "packages/ui/src/fonts/inter/Inter-Regular.woff2", 400),
-		font("Inter", "packages/ui/src/fonts/inter/Inter-Medium.woff2", 500),
-		font("Inter", "packages/ui/src/fonts/inter/Inter-SemiBold.woff2", 600),
+		font("IBM Plex Sans", "packages/ui/src/fonts/ibm-plex-sans/IBMPlexSans-Regular.woff2", 400),
+		font("IBM Plex Sans", "packages/ui/src/fonts/ibm-plex-sans/IBMPlexSans-Medium.woff2", 500),
+		font("IBM Plex Sans", "packages/ui/src/fonts/ibm-plex-sans/IBMPlexSans-SemiBold.woff2", 600),
 		font("IBM Plex Sans Arabic", "packages/ui/src/fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-Regular.woff2", 400),
 		font("IBM Plex Sans Arabic", "packages/ui/src/fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-Medium.woff2", 500),
 		font("IBM Plex Sans Arabic", "packages/ui/src/fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-SemiBold.woff2", 600),

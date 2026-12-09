@@ -8,12 +8,17 @@ import { Button } from "../Button/Button.js";
 import { animateReorderedItems, measureOffsets } from "../internal/motion/layout.js";
 import { Kbd } from "../Kbd/Kbd.js";
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "../Popover/Popover.js";
+import {
+	SegmentedControl,
+	SegmentedControlIndicator,
+	SegmentedControlItem,
+} from "../SegmentedControl/SegmentedControl.js";
 import { Switch, SwitchThumb } from "../Switch/Switch.js";
 import { useRecordTableContext } from "./context.js";
 import { useControllableState } from "./hooks.js";
 import { resolveMovableOrder } from "./logic.js";
 import { useColumnReorder } from "./reorder.js";
-import type { RecordColumn, RecordTableColumnsButtonProps } from "./types.js";
+import type { RecordColumn, RecordTableColumnsButtonProps, RecordTableDensity } from "./types.js";
 
 function ColumnsIcon({ name, size = 14 }: { name: IconName; size?: number }) {
 	return (
@@ -42,6 +47,9 @@ export function RecordTableColumnsButton<T = unknown>({
 	hiddenColumns: hiddenProp,
 	defaultHiddenColumns = [],
 	onHiddenColumnsChange,
+	density: densityProp,
+	defaultDensity = "comfortable",
+	onDensityChange,
 	locale: localeProp,
 	className,
 }: RecordTableColumnsButtonProps<T>): ReactElement | null {
@@ -60,11 +68,18 @@ export function RecordTableColumnsButton<T = unknown>({
 		defaultValue: defaultHiddenColumns,
 		onChange: onHiddenColumnsChange,
 	});
+	const [localDensity, setLocalDensity] = useControllableState<RecordTableDensity>({
+		value: densityProp,
+		defaultValue: defaultDensity,
+		onChange: onDensityChange,
+	});
 
 	const order = orderProp !== undefined || !ctx ? localOrder : ctx.columnOrder;
 	const setOrder = orderProp !== undefined || !ctx ? setLocalOrder : ctx.setColumnOrder;
 	const hidden = hiddenProp !== undefined || !ctx ? localHidden : ctx.hiddenColumns;
 	const setHidden = hiddenProp !== undefined || !ctx ? setLocalHidden : ctx.setHiddenColumns;
+	const density = densityProp !== undefined || !ctx ? localDensity : ctx.density;
+	const setDensity = densityProp !== undefined || !ctx ? setLocalDensity : ctx.setDensity;
 
 	const pinned = columns[0];
 	const movableIds = useMemo(() => resolveMovableOrder(columns, order), [columns, order]);
@@ -152,17 +167,36 @@ export function RecordTableColumnsButton<T = unknown>({
 				render={(triggerProps) => (
 					<Button
 						{...triggerProps}
-						variant="soft"
+						variant="ghost"
 						size="sm"
-						className={["ts-rt-toolbar__btn", className].filter(Boolean).join(" ")}
+						aria-label={ar ? "الأعمدة" : "Columns"}
+						title={ar ? "الأعمدة" : "Columns"}
+						className={["ts-rt-toolbar__btn ts-rt-toolbar__btn--icon", className].filter(Boolean).join(" ")}
 						data-slot="record-table-columns-button"
 					>
-						<ColumnsIcon name="layout" size={14} />
-						<span>{ar ? "الأعمدة" : "Columns"}</span>
+						<ColumnsIcon name="layout" size={15} />
 					</Button>
 				)}
 			/>
 			<PopoverContent align="end" sideOffset={6} className="ts-rt-cols-pop" data-slot="record-table-columns-panel">
+				<div className="ts-rt-cols-section" data-slot="record-table-density-group">
+					<span className="ts-rt-cols-section__label">{ar ? "كثافة الصفوف" : "Row density"}</span>
+					<SegmentedControl
+						className="ts-rt-density-seg"
+						aria-label={ar ? "كثافة الصفوف" : "Row density"}
+						value={density}
+						onValueChange={(next) => {
+							if (next === "comfortable" || next === "compact") {
+								setDensity(next);
+							}
+						}}
+					>
+						<SegmentedControlIndicator />
+						<SegmentedControlItem value="comfortable">{ar ? "مريح" : "Comfortable"}</SegmentedControlItem>
+						<SegmentedControlItem value="compact">{ar ? "مضغوط" : "Compact"}</SegmentedControlItem>
+					</SegmentedControl>
+				</div>
+				<div className="ts-rt-cols-divider" aria-hidden="true" />
 				<div>
 					<PopoverTitle>{ar ? "الأعمدة" : "Columns"}</PopoverTitle>
 					<PopoverDescription>

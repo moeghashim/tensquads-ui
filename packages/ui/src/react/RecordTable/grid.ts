@@ -6,6 +6,7 @@ export type RecordGridOptions = {
 	pageSize: number;
 	activeRow: number;
 	activeCol: number;
+	showActive?: boolean;
 	onMove?: (cell: GridCell, details: { from: GridCell | null; reason: GridFocusReason; shift: boolean }) => void;
 	onReveal?: (cell: GridCell) => void;
 };
@@ -22,14 +23,17 @@ export const recordTableGrid = definePrimitive({
 		pageSize: "number",
 		activeRow: "number",
 		activeCol: "number",
+		showActive: "boolean",
 		onMove: "action",
 		onReveal: "action",
 	},
 	state: (options: RecordGridOptions) => ({
 		active: toGridCell(options.activeRow, options.activeCol),
+		showActive: options.showActive !== false,
 	}),
 	sync: (options: RecordGridOptions) => ({
 		active: toGridCell(options.activeRow, options.activeCol),
+		showActive: options.showActive !== false,
 	}),
 	api: (context) => ({
 		grid: createGridFocus(context, {
@@ -47,13 +51,13 @@ export const recordTableGrid = definePrimitive({
 		}),
 		cell: slot<{ id: string; row: number; col: number }>({
 			props: { id: "string", row: "number", col: "number" },
-			selects: selects({ active: byCell }),
+			selects: selects({ active: byCell, showActive: () => [true, false] }),
 			attrs: (state, { props, api }) => ({
 				role: "gridcell",
 				tabindex: api.grid.tabIndex(state, props),
 				"data-grid-row": String(props.row),
 				"data-grid-col": String(props.col),
-				"data-active": api.grid.isActive(state, props) ? "" : undefined,
+				"data-active": state.showActive && api.grid.isActive(state, props) ? "" : undefined,
 			}),
 			on: {
 				keydown: (event, { api, el }) => {

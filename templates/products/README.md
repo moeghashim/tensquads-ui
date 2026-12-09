@@ -23,6 +23,14 @@ Copy [Products.tsx](./Products.tsx) and [products.css](./products.css), along wi
 
 Set `lang` and `dir` on `<html>`. For Arabic, pass `locale="ar"` and set `lang="ar" dir="rtl"`. Set `data-theme="light"` or `data-theme="dark"` to choose a theme.
 
+## Catalog controls
+
+The template starts in the All view with comfortable density. Product cells show one-letter thumbnail fallbacks. SKU is a separate column, hidden by default, but search still matches it. Price shows the currency in its header. Only Status uses badges in the grid; Category is plain text. Totals start off. Use Columns to show SKU or change density, and a column header's Totals submenu to enable a calculation.
+
+The Card head holds one search-and-filter bar with the All, Live, Draft and Out of stock view picker, search, Filter and Columns. Views match product status. Their counts cover the whole catalog, before search and column filters. Search and column filters further narrow the selected view.
+
+Add product sits in the PageHeader. It creates a draft and switches to All while keeping search and column filters. The empty state's Clear filters action resets the view to All and clears both search and column filters.
+
 ## Replace the sample content
 
 The sample starts with 40 products and keeps edits in local state. Run fills unfinished Arabic descriptions; the selection action fills the selected rows. The fill is scripted, uses no model or API key, and starts only after a user action. Pause returns running cells to queued, and Retry completes a failed cell. With reduced motion, fills complete immediately.

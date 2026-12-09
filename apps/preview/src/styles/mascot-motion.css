@@ -66,7 +66,7 @@
 		line-height: var(--ts-text-sm-line-height);
 	}
 
-	.mascot-motion__card code {
+	.mascot-motion code {
 		padding-inline: var(--ts-space-1);
 		border-radius: var(--ts-radius-xs);
 		background: var(--ts-surface-tertiary);

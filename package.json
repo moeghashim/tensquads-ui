@@ -29,6 +29,7 @@
 			"types": "./packages/ui/dist/squadmates/index.d.ts",
 			"import": "./packages/ui/dist/squadmates/index.js"
 		},
+		"./squadmates/portraits/*": "./packages/ui/dist/squadmates/portraits/*",
 		"./openui": {
 			"types": "./packages/ui/dist/openui/index.d.ts",
 			"import": "./packages/ui/dist/openui/index.js"
@@ -54,6 +55,7 @@
 		"typecheck:preview": "pnpm --filter @tensquads/preview run typecheck",
 		"test:preview": "pnpm --filter @tensquads/preview run test",
 		"e2e": "playwright test",
+		"e2e:gate": "node scripts/gate-e2e.mjs",
 		"e2e:durations": "node scripts/e2e-durations.mjs",
 		"build": "node scripts/build.mjs",
 		"prepare": "node scripts/build.mjs",
@@ -109,6 +111,7 @@
 		"react": "19.2.3",
 		"react-dom": "19.2.3",
 		"typescript": "7.0.2",
-		"vitest": "5.1.0"
+		"vitest": "5.1.0",
+		"webpack": "5.113.0"
 	}
 }

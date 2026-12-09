@@ -191,7 +191,7 @@ export function AggregateRow<T>({
 					/>
 				)}
 				{columns.map((col, ci) => {
-					const kind: Aggregate = aggregates[col.id] ?? col.aggregate ?? (ci === 0 ? "count" : "none");
+					const kind: Aggregate = aggregates[col.id] ?? col.aggregate ?? "none";
 					return (
 						<AggregateCell
 							key={col.id}

@@ -1,21 +1,43 @@
 # Squadmate
 
-Import `Squadmate` and the `SquadmateProps` type from `@tensquads/ui/squadmates` or `@tensquads/ui/react`. The component renders an accessible agent image with optional state motion. It accepts an `agent` slug, an `AgentState`, a square pixel `size` (default `64`), and a `locale` for the accessible name (default `en`). The image is not interactive and is not in the tab order.
+Import `Squadmate` and the `SquadmateProps` type from `@tensquads/ui/squadmates` or `@tensquads/ui/react`. The component renders an accessible v2 portrait image of a tensquads agent in an Agent loop state with optional whole-portrait motion (PLAN.md D56). It accepts an `agent` slug, an `AgentState`, a square pixel `size` (default `64`), a `locale` for the accessible name (default `en`), and `animated` (default `false`). The image is not interactive and is not in the tab order.
 
-Set `animated` to render inline SVG and play the motion for the current state. It defaults to `false` and renders a still image. Import `@tensquads/ui/styles.css` for the motion styles. Changing `state` restarts the motion immediately. The host owns crossfades between states and pausing motion off-screen or in hidden tabs. Done plays once on entry. Sent back droops once, then loops a sigh.
+`Squadmate` renders an `<img>` with `width`, `height`, and a 1× and 2× `srcSet` from the synced WebP portrait crops shipped in `@tensquads/ui`:
 
-In a list, animate only the active or focused squadmate. At 24 px and below, motion is limited to the face and badge. With `prefers-reduced-motion: reduce`, the drawing and badge show the state and all motion stops. See the [Mascot motion guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion) for examples and timings.
+- Below 64 px: the bust crop (`64` and `128` px WebP), clipped to a round tile in `--ts-surface-secondary` with a subtle hairline ring.
+- At 64 px and up: the full mascot cut-out (`160` and `320` px WebP) with no tile.
 
-The component takes a character slug such as `petra`. The roster and drawing APIs in `@tensquads/ui/squadmates` use role IDs such as `master`. Use `AGENT_ROLE_TO_SLUG` and `AGENT_SLUG_TO_ROLE` from `@tensquads/ui/schemas` to convert between them. That entry also exports `AgentRoleSchema`, `AgentSlugSchema`, and `AgentStateSchema` with their inferred types.
+The state badge sits on the portrait for states that carry one (`planning`, `done`, `blocked`, `escalated`, and `dropped`), using the library's status tokens and the same shapes at every size.
 
-`SQUADMATES` contains the roster. `AGENT_LOOP_STATES` contains the loop states; `SquadmateDrawState` also includes `idle`. `squadmateMarkup(imageId, state, size)` returns SVG markup. It throws `UnknownSquadmateError` for an unknown role ID and `UnknownSquadmateStateError` for an unknown state. Sizes below 64 px show a crop focused on the head; sizes of 64 px or more show the whole mascot. `SQUADMATE_CSS` contains optional blink styles for inline markup and disables the animation for reduced motion. The React image does not include those styles.
+Set `animated` to play whole-portrait motion for the current state. Import `@tensquads/ui/styles.css` for the layout, badge, and motion styles. Changing `state` restarts the motion immediately. The host owns crossfades between states and pausing motion off-screen or in hidden tabs. `done` plays once on entry. `sentback` droops once, then loops a quiet sigh.
 
-`SQUADMATE_PARTS` is exported from `@tensquads/ui/squadmates`. It lists the motion hook class names and their joints in the SVG markup. See its declaration in `packages/ui/src/squadmates/draw.ts` for the hook reference. The joint wrappers use `transform-origin: 0 0`. Shadow and badge transforms use `transform-box: fill-box`. An arm hook can match separate groups for the arm and hand or prop, so apply the same motion to every matching group. `sm-raised` marks the raised left arm on Petra and Machu. Use a small shoulder wave so the arm clears the face.
+In a list, animate only the active or focused squadmate (PLAN.md D33). At 24 px and below, only the state badge moves while the portrait stays still. With `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]`, the portrait and badge show the state and all motion stops. See the [Mascot motion guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion) for examples and timings.
+
+The component takes a character slug such as `petra`. The roster APIs in `@tensquads/ui/squadmates` use role IDs such as `master`. Use `AGENT_ROLE_TO_SLUG` and `AGENT_SLUG_TO_ROLE` from `@tensquads/ui/schemas` to convert between them. That entry also exports `AgentRoleSchema`, `AgentSlugSchema`, and `AgentStateSchema` with their inferred types.
+
+`SQUADMATES` contains the roster. `AGENT_LOOP_STATES` contains the loop states; `SquadmateDrawState` also includes `idle`.
+
+**Deprecated exports:** `squadmateMarkup(imageId, state, size)`, `SQUADMATE_PARTS`, and `SQUADMATE_CSS` remain exported from `@tensquads/ui/squadmates` for compatibility and are marked `@deprecated`. The library no longer uses them. `squadmateMarkup` still throws `UnknownSquadmateError` for an unknown role ID and `UnknownSquadmateStateError` for an unknown state.
 
 The image name contains the localized character name and state. For example, English `Petra, Planning` and Arabic `بترا، تخطيط`.
 
 Arabic names follow the website copy in `tensquads-website/src/components/home/copy.ar.ts`. English names follow its `copy.en.ts` entries and match the roster. Arabic state labels follow PLAN.md D18.
 
-Mascot palettes and artwork colours are drawing source data in `packages/ui/src/squadmates/mascots.ts`. State badge colours are in `packages/ui/src/squadmates/draw.ts`. These colours are embedded in SVG markup. Roster colour fields remain source metadata in `packages/ui/src/squadmates/roster.ts`. They are not component CSS tokens.
-
 OpenUI is useful when an agent needs to include an identified squadmate image in a generated response. The definition exposes the same props and validates them with shared schemas.
+
+## Server rendering
+
+Client-only Vite and webpack 5 hosts need no setup. Server-rendered hosts should serve the portrait crops from a public path and wrap the application in `SquadmatePortraits` (PLAN.md D59):
+
+1. Copy or serve the WebP files from `@tensquads/ui/squadmates/portraits/*` at a public URL path such as `/squadmates/portraits/`.
+2. Wrap the app in `SquadmatePortraits` from `@tensquads/ui/squadmates` or `@tensquads/ui/react`:
+
+```tsx
+import { SquadmatePortraits } from "@tensquads/ui/squadmates";
+
+export function App({ children }: { children: React.ReactNode }) {
+  return <SquadmatePortraits baseUrl="/squadmates/portraits">{children}</SquadmatePortraits>;
+}
+```
+
+Use the same `baseUrl` on the server and during browser hydration. Inside `SquadmatePortraits`, every `Squadmate` (including ones rendered by `Avatar`, `Sidebar`, `TaskQueue`, and OpenUI streams) builds `<baseUrl>/<agent>-<crop>-<size>.webp`, so the server and browser render the same `src` and `srcSet` with no hydration mismatch. Trailing slashes on `baseUrl` are normalized.

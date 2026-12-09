@@ -192,6 +192,13 @@
 		color: var(--ts-text-tertiary);
 	}
 
+	@media (pointer: coarse) {
+		.sl-sidebar-search input {
+			font-size: var(--ts-text-md-font-size);
+			line-height: var(--ts-text-md-line-height);
+		}
+	}
+
 	.sl-sidebar-search__kbd {
 		display: inline-flex;
 		align-items: center;

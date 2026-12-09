@@ -172,7 +172,21 @@ DataTable rules (`design/agent-ui/components/DataTable/README.md`): newest first
 **Choosing between `DataTable` and `RecordTable`:**
 
 - Use `DataTable` for read-only lists and reports (up to six columns, single-row selection, no inline editing).
-- Use `RecordTable` for editable records, typed columns (`text`, `number`, `currency`, `url`, `person`, `tag`, `date`, `boolean`), multi-row selection, column filters, totals, and squadmate-driven `agent` columns. Template: [Products](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/products).
+- Use `RecordTable` for editable records, typed columns (`text`, `number`, `currency`, `url`, `person`, `tag`, `date`, `boolean`), multi-row selection, column filters, optional totals, and squadmate-driven `agent` columns. Template: [Products](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/products).
+
+`RecordTable` uses the Calm look (PLAN.md D54), with comfortable and compact densities. See the [component reference](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RecordTable#props) for its visual rules, thumbnail, status and currency props, and unified Card head composition.
+
+`RecordTable` rules (`PLAN.md` D54, Calm look):
+
+- Two densities: `comfortable` (default, 56 px `--ts-space-14` rows, 40 px thumbnails, two-line first-column names) and `compact` (36 px rows, 24 px thumbnails, one-line names), switched in the Columns menu or controlled via `density`.
+- Row hairlines in `--ts-border-subtle` only; no column lines. Soft `--ts-surface-secondary` header band with rounded inline ends, muted 14 px labels, and sort arrows on the sorted column and header hover.
+- No semibold text inside the table. Only a tag column marked `status: true` uses a `Badge`; other tag columns are plain text, with warning and danger values in coloured text.
+- Move repeating currency units to the header with `currencyInHeader: true` (`Price · SAR`, `السعر · ر.س.`) so cells show numbers only.
+- Boolean cells show a muted check for yes and nothing for no at rest; the checkbox appears on row hover and on the active cell.
+- No active-cell ring at rest; the 2 px `--ts-ring` box shows after clicking a cell or entering the grid by keyboard.
+- Totals are quiet (no band) and off by default unless the host or person enables an aggregate.
+- Sit the table in a raised `Card` with one rounded search-and-filter bar (`.ts-rt-head` / `.ts-rt-bar`) and a `--ts-space-3` gap above the header band. Place the page's primary action in the `PageHeader`, never flush against the table.
+- Responsive bar and inset: at 640 px (40rem) and below, the search field takes its own row above the view picker, Filter and Columns, and the table runs to the card edges; above 640 px, the table keeps a `--ts-space-4` inline inset on both sides.
 
 ### 4.3 Detail
 
@@ -318,6 +332,8 @@ One family: `--ts-font-sans` (IBM Plex Sans, then IBM Plex Sans Arabic for Arabi
 
 Rules: app screens and templates use the Compact scale (PLAN.md D52) — three text sizes (24, 14 and 12), apart from StatTile values, which are the largest text after the title. The site home hero and long-form docs text keep their larger sizes. Text in the app is never smaller than `--ts-text-xs-font-size` (12 px). Numbers that line up (stats, tables, counts) use `font-variant-numeric: tabular-nums`. Keep prose under 75ch (built: `design-system.css` `.reference-prose`); the chat demo lead caps at 62ch (`chat-demo.css` `.chat-hero__lead`).
 
+Touch screens (PLAN.md D57): inside `@media (pointer: coarse)`, every text-entry control uses `--ts-text-md-font-size` (16 px) and `--ts-text-md-line-height` (24 px) so iOS Safari does not zoom the page when a field receives focus. Desktop sizes stay unchanged; standard inputs keep `--ts-input-text-*` (14 px). Single-line fields may grow taller on touch so text is never clipped. Keep user zoom enabled in the viewport meta: do not set `maximum-scale` or `user-scalable=no`.
+
 ### Spacing
 
 The grid is 4 px (`--ts-space-1`).
@@ -439,7 +455,7 @@ Squadmates are the drawn agents. Petra (`petra`) is the lead. Each squad role ha
 | Agent detail header, before the title | 48 px (measured) | [AgentDetail.dc.html](/design/screens/AgentDetail.dc.html) |
 | Large showcase (foundations pages) | 64 px (default) and larger | `Squadmate.md` |
 
-Below 64 px the drawing crops to the head. At 64 px and above it shows the whole squadmate (`Squadmate.md`).
+Below 64 px the portrait shows the bust crop inside a round `--ts-surface-secondary` tile. At 64 px and above it shows the whole mascot as a cut-out with no tile (`PLAN.md` D56, `Squadmate.md`). State badges sit on the portrait at every size.
 
 ### States
 
@@ -460,14 +476,15 @@ A squadmate shows its agent loop state. Use the state that matches the agent. La
 
 The accessible name is the character name and the state, for example `Petra, Planning` and `بترا، تخطيط`. Pass `locale` so the name is right.
 
-### Motion (D33)
+### Motion (D33, D56)
 
 - Motion is off by default. Set `animated` to turn it on.
+- Whole-portrait motion moves the portrait per state (bob, sway, lean, droop, hop) and animates the state badge. Part motion and blinks are retired (D56).
 - **One performer at a time.** In a list, animate only the active or focused squadmate. All others stay still.
 - Energy follows the state. Calm states loop over 3–7 s. Busy states loop every 0.5–1.6 s. Only Escalated is loud. Done plays once on entry.
-- At 24 px and below, only the face and the badge move.
-- Under `prefers-reduced-motion`, nothing moves; the drawing and badge still show the state.
-- The approved comp `apps/preview/.impeccable/mocks/mascot-motion/` is the spec. Live: [/foundations/mascots/motion](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion).
+- At 24 px and below, only the badge moves; the portrait stays still.
+- Under `prefers-reduced-motion` or `[data-ts-motion-reduced]`, nothing moves; the portrait and badge still show the state.
+- The approved comp `apps/preview/.impeccable/mocks/portrait-avatars/` is the spec (`PLAN.md` D56). Live: [/foundations/mascots/motion](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion).
 
 ---
 

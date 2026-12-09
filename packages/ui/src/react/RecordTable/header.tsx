@@ -22,7 +22,7 @@ import {
 	MenuTrigger,
 } from "../Menu/Menu.js";
 import { Squadmate } from "../Squadmate/Squadmate.js";
-import { aggregateLabels, aggregateOptionsFor, columnAlign, formatNumber } from "./logic.js";
+import { aggregateLabels, aggregateOptionsFor, columnAlign, formatCurrencyUnit, formatNumber } from "./logic.js";
 import { GridCellPart } from "./parts.js";
 import type { Aggregate, RecordColumn, SortState } from "./types.js";
 
@@ -88,8 +88,44 @@ export function HeaderCell<T>({
 	const colSort = sort?.columnId === column.id ? sort.direction : null;
 	const ariaSort = colSort === "asc" ? "ascending" : colSort === "desc" ? "descending" : "none";
 	const ar = locale === "ar";
+	const coverageText = agentCoverage
+		? `${formatNumber(agentCoverage.filled, locale)}/${formatNumber(agentCoverage.total, locale)}`
+		: null;
+	const agentActionBase = column.running
+		? ar
+			? `إيقاف ${column.header}`
+			: `Pause ${column.header}`
+		: ar
+			? `تشغيل ${column.header}`
+			: `Run ${column.header}`;
+	const agentActionLabel = coverageText
+		? ar
+			? `${agentActionBase}، ${coverageText}`
+			: `${agentActionBase}, ${coverageText}`
+		: agentActionBase;
 	const aggLabels = aggregateLabels(locale);
 	const aggOpts = aggregateOptionsFor(column.type);
+	const currencyUnit =
+		column.type === "currency" && column.currencyInHeader
+			? formatCurrencyUnit(column.currency ?? "SAR", locale)
+			: null;
+
+	const headerLabel = (
+		<span className="ts-rt-trunc">
+			{column.header}
+			{currencyUnit && (
+				<span className="ts-rt-th__unit" data-slot="record-table-currency-unit">
+					{` · ${currencyUnit}`}
+				</span>
+			)}
+		</span>
+	);
+
+	const sortIndicator = colSort ? (
+		<HeaderIcon name={colSort === "asc" ? "arrowup" : "arrowdown"} size={12} className="ts-rt-th__sort" />
+	) : (
+		<HeaderIcon name="arrowdown" size={12} className="ts-rt-th__sort ts-rt-th__sort--hint" />
+	);
 
 	const thClass = [
 		"ts-rt-th",
@@ -149,45 +185,32 @@ export function HeaderCell<T>({
 							{column.header}
 						</span>
 					</span>
-					<span className="ts-rt-th__agent-meta">
-						{agentCoverage && (
+					<button
+						type="button"
+						tabIndex={-1}
+						className="ts-rt-th__run"
+						data-running={column.running ? "" : undefined}
+						aria-label={agentActionLabel}
+						onClick={(e) => {
+							e.stopPropagation();
+							if (column.running) column.onPause?.();
+							else column.onRun?.();
+						}}
+					>
+						<HeaderIcon name={column.running ? "end" : "play"} size={10} />
+						{coverageText ? (
 							<span className="ts-rt-th__coverage" data-slot="record-table-agent-coverage">
-								{ar
-									? `${formatNumber(agentCoverage.filled, locale)} من ${formatNumber(agentCoverage.total, locale)}`
-									: `${formatNumber(agentCoverage.filled, locale)} of ${formatNumber(agentCoverage.total, locale)}`}
+								{coverageText}
 							</span>
-						)}
-						<button
-							type="button"
-							tabIndex={-1}
-							className="ts-rt-th__run"
-							data-running={column.running ? "" : undefined}
-							aria-label={
-								column.running
-									? ar
-										? `إيقاف ${column.header}`
-										: `Pause ${column.header}`
-									: ar
-										? `تشغيل ${column.header}`
-										: `Run ${column.header}`
-							}
-							onClick={(e) => {
-								e.stopPropagation();
-								if (column.running) column.onPause?.();
-								else column.onRun?.();
-							}}
-						>
-							<HeaderIcon name={column.running ? "end" : "play"} size={11} />
+						) : (
 							<span>{column.running ? (ar ? "إيقاف" : "Pause") : ar ? "تشغيل" : "Run"}</span>
-						</button>
-					</span>
+						)}
+					</button>
 				</div>
 			) : !interactive ? (
 				<button type="button" className="ts-rt-th__btn" tabIndex={-1} onClick={onDirectSort}>
-					<span className="ts-rt-trunc">{column.header}</span>
-					{colSort && (
-						<HeaderIcon name={colSort === "asc" ? "arrowup" : "arrowdown"} size={12} className="ts-rt-th__sort" />
-					)}
+					{headerLabel}
+					{sortIndicator}
 				</button>
 			) : (
 				<Menu
@@ -216,14 +239,8 @@ export function HeaderCell<T>({
 									triggerProps.onClick?.(e);
 								}}
 							>
-								<span className="ts-rt-trunc">{column.header}</span>
-								{colSort && (
-									<HeaderIcon
-										name={colSort === "asc" ? "arrowup" : "arrowdown"}
-										size={12}
-										className="ts-rt-th__sort"
-									/>
-								)}
+								{headerLabel}
+								{sortIndicator}
 							</button>
 						)}
 					/>

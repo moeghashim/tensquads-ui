@@ -26,11 +26,11 @@ for (const [path, name, selector, count] of [
 			const front = hero.locator(".mascot-hero__row--front").getByRole("figure");
 			await expect(back).toHaveCount(6);
 			await expect(front).toHaveCount(7);
-			await expect(hero.locator(".ts-squadmate[data-animated] svg .sm-all")).toHaveCount(13);
+			await expect(hero.locator(".ts-squadmate[data-animated] img")).toHaveCount(13);
 			await expect(hero.locator(".mascot-hero__counts > span")).toHaveText([
 				"13 squadmates",
 				"10 states",
-				"130 drawings",
+				"130 portraits",
 			]);
 			const firstX = (await back.first().boundingBox())?.x ?? 0;
 			const lastX = (await back.last().boundingBox())?.x ?? 0;
@@ -40,7 +40,7 @@ for (const [path, name, selector, count] of [
 			const tag = giza.locator("figcaption");
 			const petra = front.nth(3);
 			await expect(petra).toHaveAccessibleName("Petra, Master");
-			await giza.locator(".sm-face").hover();
+			await giza.locator(".ts-squadmate").hover({ position: { x: 78, y: 36 } });
 			await expect.poll(() => tag.evaluate((element) => element.checkVisibility({ checkOpacity: true }))).toBe(true);
 			await hero.getByRole("heading").hover();
 			await expect

@@ -1,11 +1,164 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtemp, readFile, realpath, rm } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, realpath, rm, stat, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const fixture = await mkdtemp(join(tmpdir(), "tensquads-ui-pack-"));
+
+function collectImageUrls(html, urls) {
+	for (const [, attrs] of html.matchAll(/<img\b([^>]*)>/g)) {
+		const src = attrs.match(/\bsrc="([^"]+)"/)?.[1];
+		if (src) urls.add(src);
+		const srcSet = attrs.match(/\bsrcSet="([^"]+)"|\bsrcset="([^"]+)"/i);
+		const rawSet = srcSet?.[1] ?? srcSet?.[2];
+		if (rawSet) {
+			for (const candidate of rawSet.split(",")) {
+				const url = candidate.trim().split(/\s+/)[0];
+				if (url) urls.add(url);
+			}
+		}
+	}
+}
+
+async function listFiles(dir) {
+	const entries = await readdir(dir, { withFileTypes: true });
+	const out = [];
+	for (const entry of entries) {
+		const full = join(dir, entry.name);
+		if (entry.isDirectory()) out.push(...(await listFiles(full)));
+		else if (entry.isFile()) out.push(full);
+	}
+	return out;
+}
+
+async function verifyBundledUrls(label, bundlePath, outDir) {
+	const mod = await import(pathToFileURL(bundlePath).href);
+	const urls = new Set();
+	collectImageUrls(mod.renderAll(), urls);
+	if (urls.size !== 52) {
+		throw new Error(`${label} resolved ${urls.size} portrait URLs, expected 52.`);
+	}
+	const realOutDir = await realpath(outDir);
+	const resolvedFiles = new Set();
+	for (const url of urls) {
+		let filePath;
+		if (url.startsWith("file://")) {
+			filePath = fileURLToPath(url);
+		} else {
+			filePath = resolve(realOutDir, url.replace(/^\//, ""));
+		}
+		const realFile = await realpath(filePath);
+		const rel = relative(realOutDir, realFile);
+		if (rel.startsWith("..") || rel === "") {
+			throw new Error(`${label} portrait URL escapes output dir: ${url}`);
+		}
+		const info = await stat(realFile);
+		if (!info.isFile() || info.size === 0) {
+			throw new Error(`${label} emitted empty portrait file: ${realFile}`);
+		}
+		resolvedFiles.add(realFile);
+	}
+	const emittedWebp = (await listFiles(outDir)).filter((f) => f.endsWith(".webp"));
+	if (emittedWebp.length !== 52) {
+		throw new Error(`${label} emitted ${emittedWebp.length} .webp files, expected 52.`);
+	}
+	if (resolvedFiles.size !== 52) {
+		throw new Error(`${label} resolved ${resolvedFiles.size} unique files, expected 52.`);
+	}
+}
+
+async function proveBundlers(fixtureDir) {
+	const consumerEntry = join(fixtureDir, "consumer.mjs");
+	await writeFile(
+		consumerEntry,
+		`import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Squadmate, SQUADMATES } from "@tensquads/ui/squadmates";
+export function renderAll() {
+	return renderToStaticMarkup(
+		createElement(
+			"div",
+			null,
+			SQUADMATES.flatMap((mate) => {
+				const slug = mate.name.toLowerCase();
+				return [
+					createElement(Squadmate, { key: \`\${slug}-bust\`, agent: slug, state: "idle", size: 32 }),
+					createElement(Squadmate, { key: \`\${slug}-full\`, agent: slug, state: "done", size: 64 }),
+				];
+			}),
+		),
+	);
+}
+`,
+	);
+
+	// 1. Vite consumer build (resolved from apps/preview's own Vite)
+	const previewRequire = createRequire(join(root, "apps/preview/package.json"));
+	const viteEntry = previewRequire.resolve("vite");
+	const { build: viteBuild } = await import(pathToFileURL(viteEntry).href);
+	const viteOut = join(fixtureDir, "dist-vite");
+	await viteBuild({
+		root: fixtureDir,
+		base: "./",
+		logLevel: "silent",
+		build: {
+			outDir: viteOut,
+			emptyOutDir: true,
+			assetsInlineLimit: 0,
+			rollupOptions: {
+				input: consumerEntry,
+				preserveEntrySignatures: "exports-only",
+				external: ["react", "react/jsx-runtime", "react-dom/server"],
+				output: {
+					format: "es",
+					entryFileNames: "consumer.mjs",
+				},
+			},
+		},
+	});
+	await verifyBundledUrls("Vite", join(viteOut, "consumer.mjs"), viteOut);
+
+	// 2. webpack 5 consumer build (Node API from root devDependency)
+	const rootRequire = createRequire(join(root, "package.json"));
+	const webpack = rootRequire("webpack");
+	const webpackOut = join(fixtureDir, "dist-webpack");
+	await new Promise((resolvePromise, rejectPromise) => {
+		const compiler = webpack({
+			mode: "production",
+			context: fixtureDir,
+			entry: consumerEntry,
+			experiments: { outputModule: true },
+			output: {
+				path: webpackOut,
+				filename: "consumer.mjs",
+				module: true,
+				library: { type: "module" },
+				publicPath: "",
+				assetModuleFilename: "assets/[name]-[contenthash][ext]",
+				clean: true,
+			},
+			externalsType: "module",
+			externals: {
+				react: "react",
+				"react/jsx-runtime": "react/jsx-runtime",
+				"react-dom/server": "react-dom/server",
+			},
+		});
+		compiler.run((err, stats) => {
+			compiler.close((closeErr) => {
+				if (err || closeErr) return rejectPromise(err ?? closeErr);
+				if (stats?.hasErrors()) {
+					return rejectPromise(new Error(`webpack 5 build failed:\n${stats.toString("errors-only")}`));
+				}
+				resolvePromise();
+			});
+		});
+	});
+	await verifyBundledUrls("webpack 5", join(webpackOut, "consumer.mjs"), webpackOut);
+}
 
 try {
 	const output = execFileSync("npm", ["pack", "--json", "--pack-destination", fixture], {
@@ -70,6 +223,28 @@ try {
 			}
 			continue;
 		}
+		if (path === "./squadmates/portraits/*") {
+			const resolved = execFileSync(
+				"node",
+				[
+					"--input-type=module",
+					"-e",
+					'import { fileURLToPath } from "node:url"; console.log(fileURLToPath(import.meta.resolve("@tensquads/ui/squadmates/portraits/petra-bust-64.webp")));',
+				],
+				{ cwd: fixture, encoding: "utf8" },
+			).trim();
+			const realResolved = await realpath(resolved);
+			const realPackage = await realpath(installedPackage);
+			const rel = relative(realPackage, realResolved);
+			if (rel.startsWith("..") || rel === "") {
+				throw new Error(`Portrait export escaped installed package: ${realResolved}`);
+			}
+			const info = await stat(realResolved);
+			if (!info.isFile() || info.size === 0) {
+				throw new Error(`Portrait export resolved to an empty file: ${realResolved}`);
+			}
+			continue;
+		}
 		if (path === "./openui/server/anthropic") continue;
 		imports.push(`import(${JSON.stringify(`@tensquads/ui${path.slice(1)}`)})`);
 	}
@@ -85,6 +260,7 @@ try {
 		cwd: fixture,
 		stdio: "inherit",
 	});
+	await proveBundlers(fixture);
 } finally {
 	await rm(fixture, { recursive: true, force: true });
 }
