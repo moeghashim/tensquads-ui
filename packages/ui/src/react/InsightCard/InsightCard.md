@@ -35,9 +35,9 @@ export function LateNightGap() {
 | `squadmate` | `AgentSlug` | Optional squadmate who produced the finding, rendered with its portrait and localized name. |
 | `actionLabel` | `string` | Optional label for the toggle action button. Its visible text is always its accessible name. |
 | `appliedLabel` | `string` | Optional status badge label shown in the card foot when applied. Defaults to `"Used"` (`"مُعتمد"` in Arabic). |
-| `applied` | `boolean` | Controlled pressed state for the toggle action. |
+| `applied` | `boolean` | Controlled pressed state for the toggle action. The host must update this prop to commit a change. |
 | `defaultApplied` | `boolean` | Initial pressed state when uncontrolled. Defaults to `false`. |
-| `onAppliedChange` | `(applied: boolean) => void \| boolean \| Promise<void \| boolean>` | Called with the next state when the toggle button is pressed. Returning `false` or rejecting prevents an uncontrolled toggle from committing. |
+| `onAppliedChange` | `(applied: boolean) => void \| boolean \| Promise<void \| boolean>` | Called with the next state when the toggle button is pressed. Returning `false` or rejecting prevents an uncontrolled toggle from committing. The button is disabled while the returned promise is pending. |
 | `disabled` | `boolean` | Disables the toggle action button. |
 | `locale` | `"en" \| "ar"` | Sets the language for squadmate attribution and the default `appliedLabel`. Defaults to `"en"`. |
 | `className` | `string` | Optional class name appended to the root `<article>`. |
@@ -46,9 +46,9 @@ export function LateNightGap() {
 
 - Renders a semantic `<article>` (`data-slot="insight-card"`) with `data-applied="true"` or `"false"`.
 - The optional action is a toggle `<Button>` whose visible text and accessible name are always `actionLabel`, with `aria-pressed` reporting its state. When applied, `appliedLabel` renders outside the button as a visible `Badge` (`tone="success"`, `data-slot="insight-card-applied"`) with no live region so screen readers announce the state change once.
-- Facts (`metric.value`, `metric.label`, `finding`) use neutral text tokens. Green is reserved for the applied card border state and directional deltas in `StatTile`.
+- Facts (`metric.value`, `metric.label`, `finding`) use neutral text tokens. The applied border and status badge use success tokens.
 - Keyboard users reach the toggle button with `Tab` and toggle it with `Enter` or `Space`. Focus rings follow the 2 px `--ts-ring` rule.
 
 ## OpenUI
 
-Use `InsightCard(title, finding, metric, squadmate, actionLabel, appliedLabel, applied, defaultApplied, locale)`. Pass `null` for any omitted optional argument. When a reader presses the streamed toggle action, it emits an `InsightCardAction` action turn with `{ title, applied }` and respects host acceptance or veto.
+Use `InsightCard(title, finding, metric, squadmate, actionLabel, appliedLabel, applied, defaultApplied, locale)`. Pass `null` for any omitted optional argument. An omitted or `null` locale inherits the renderer locale. The action is disabled while the stream is in progress. When a reader presses the streamed toggle action, it emits an `InsightCardAction` action turn with `{ title, applied }` and respects host acceptance or veto. Omit `applied` or pass `null` to let the card commit accepted toggles locally; a supplied boolean keeps the state controlled by the stream.
