@@ -30,7 +30,7 @@ for (const [path, name, selector, count] of [
 			await expect(hero.locator(".mascot-hero__counts > span")).toHaveText([
 				"13 squadmates",
 				"10 states",
-				"130 drawings",
+				"130 portraits",
 			]);
 			const firstX = (await back.first().boundingBox())?.x ?? 0;
 			const lastX = (await back.last().boundingBox())?.x ?? 0;
