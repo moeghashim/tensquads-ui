@@ -1,0 +1,380 @@
+// @vitest-environment jsdom
+import "@testing-library/jest-dom/vitest";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { getMenu } from "./data/menus.js";
+import { COMMON_COPY, getPathDataset, INTERVIEW_COPY } from "./data/onboarding-data.js";
+import { OnboardingDemo } from "./OnboardingDemo.js";
+import { formatOnboardingSar } from "./onboarding-logic.js";
+
+function stubBrowser(reducedMotion = true) {
+	vi.stubGlobal("matchMedia", (query: string) => ({
+		matches: query.includes("prefers-reduced-motion") ? reducedMotion : false,
+		addEventListener() {},
+		removeEventListener() {},
+	}));
+	vi.stubGlobal(
+		"ResizeObserver",
+		class {
+			observe() {}
+			unobserve() {}
+			disconnect() {}
+		},
+	);
+	HTMLElement.prototype.showPopover = () => {};
+	HTMLElement.prototype.hidePopover = () => {};
+	Element.prototype.getAnimations = () => [];
+	Element.prototype.scrollIntoView = () => {};
+	Element.prototype.checkVisibility = () => true;
+	if (!document.querySelector("style[data-onboarding-test]")) {
+		const style = document.createElement("style");
+		style.textContent = "[popover] { display: block !important }";
+		style.setAttribute("data-onboarding-test", "");
+		document.head.append(style);
+	}
+}
+
+beforeEach(() => {
+	stubBrowser(true);
+});
+
+afterEach(() => {
+	cleanup();
+	vi.unstubAllGlobals();
+});
+
+describe("OnboardingDemo", () => {
+	test("opens Petra squad panel with running and scheduled tasks", () => {
+		render(<OnboardingDemo locale="en" />);
+		expect(screen.getByText("Demo data")).toBeTruthy();
+
+		const trigger = screen.getByRole("button", { name: /Petra, Open squad panel/ });
+		fireEvent.click(trigger);
+
+		expect(screen.getByText("Scanning district competitors")).toBeTruthy();
+		expect(screen.getByText("Competitor price watch")).toBeTruthy();
+
+		const assignButton = screen.getByRole("button", { name: /Assign goal/ });
+		fireEvent.click(assignButton);
+		expect(screen.getByText("Draft launch announcement")).toBeTruthy();
+	});
+
+	test.each(["en", "ar"] as const)("localizes an assigned goal after switching from %s", (locale) => {
+		const labels = {
+			en: { action: "Assign goal", title: "Draft launch announcement", detail: "Goal queued for Petra" },
+			ar: { action: "تعيين هدف", title: "إعداد إعلان الإطلاق", detail: "أُضيف الهدف إلى قائمة بترا" },
+		};
+		const { rerender } = render(<OnboardingDemo locale={locale} initialSquadOpen />);
+		fireEvent.click(screen.getByRole("button", { name: labels[locale].action }));
+		expect(
+			within(screen.getByText(labels[locale].title).parentElement!).getByText(labels[locale].detail),
+		).toBeInTheDocument();
+
+		const nextLocale = locale === "en" ? "ar" : "en";
+		rerender(<OnboardingDemo locale={nextLocale} initialSquadOpen />);
+		expect(
+			within(screen.getByText(labels[nextLocale].title).parentElement!).getByText(labels[nextLocale].detail),
+		).toBeInTheDocument();
+		fireEvent.click(screen.getByRole("button", { name: labels[nextLocale].action }));
+		expect(screen.getAllByText(labels[nextLocale].title)).toHaveLength(1);
+	});
+
+	test("handles honest fallback in English and Arabic and updates working composer placeholder", () => {
+		render(<OnboardingDemo locale="en" />);
+
+		const composer = screen.getByRole("textbox", { name: "Message Petra" });
+		fireEvent.change(composer, { target: { value: "Syrian restaurant" } });
+		fireEvent.submit(composer.closest("form") as HTMLFormElement);
+
+		expect(screen.getByText(/three complete sample menus/i)).toBeTruthy();
+
+		fireEvent.click(screen.getByRole("button", { name: /^Burgers/ }));
+		fireEvent.click(screen.getByRole("button", { name: /Olaya District · open till 3 am/i }));
+		fireEvent.click(screen.getByRole("button", { name: /Mid-range \(SAR 32–36\)/i }));
+
+		expect(composer.getAttribute("placeholder")).toBe("Message Petra without interrupting…");
+	});
+
+	test.each(["en", "ar"] as const)("keeps Petra messaging independent of working stages in %s", (locale) => {
+		stubBrowser(false);
+		const common = COMMON_COPY[locale];
+		const reply =
+			locale === "en"
+				? "Noted — I've shared that with the squad without interrupting their work."
+				: "وصلت ملاحظتك — شاركتها مع الفريق دون إيقاف العمل الجاري.";
+		for (const phase of ["live", "result"] as const) {
+			const view = render(
+				<OnboardingDemo
+					locale={locale}
+					initialStage="market"
+					initialResearchPhase={phase}
+					initialWebsiteBuildStep={phase === "result" ? 4 : undefined}
+				/>,
+			);
+			const title = screen.getByRole("heading", { level: 1 }).textContent;
+			const composer = screen.getByRole("textbox", { name: common.composerLabel });
+			expect(composer.getAttribute("placeholder")).toBe(common.composerWorking);
+			fireEvent.change(composer, { target: { value: "Please keep the menu simple" } });
+			fireEvent.submit(composer.closest("form")!);
+			const thread = screen.getByRole("log", { name: common.composerLabel });
+			expect(within(thread).getByText("Please keep the menu simple")).toBeTruthy();
+			expect(within(thread).getByText(reply)).toBeTruthy();
+			expect(view.container.querySelector("[data-onboarding-stage]")?.getAttribute("data-onboarding-stage")).toBe(
+				"market",
+			);
+			expect(view.container.querySelector("[data-research-phase]")?.getAttribute("data-research-phase")).toBe(phase);
+			expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(title);
+			if (phase === "live") fireEvent.click(screen.getByRole("button", { name: common.viewCompletedResearch }));
+			fireEvent.click(screen.getByRole("button", { name: common.buildWebsite }));
+			expect(within(screen.getByRole("log")).getByText("Please keep the menu simple")).toBeTruthy();
+			for (const text of ["Use large menu photos", "Keep the colours calm"]) {
+				const website = view.container.querySelector("[data-website-status]");
+				const status = website?.getAttribute("data-website-status");
+				const message = screen.getByRole("textbox", { name: common.composerLabel });
+				fireEvent.change(message, { target: { value: text } });
+				fireEvent.submit(message.closest("form")!);
+				expect(view.container.querySelector("[data-onboarding-stage]")?.getAttribute("data-onboarding-stage")).toBe(
+					"website",
+				);
+				expect(view.container.querySelector("[data-website-status]")).toBe(website);
+				expect(website?.getAttribute("data-website-status")).toBe(status);
+				expect(within(screen.getByRole("log")).getByText(text)).toBeTruthy();
+			}
+			fireEvent.click(screen.getByRole("button", { name: common.backToResearch }));
+			expect(within(screen.getByRole("log")).getByText("Keep the colours calm")).toBeTruthy();
+			view.unmount();
+		}
+	});
+
+	test.each(["burgers", "cafe", "cantina"] as const)("returns the %s stage track to Menu on a new order", (path) => {
+		for (const locale of ["en", "ar"] as const) {
+			const menu = getMenu(path, locale);
+			const view = render(<OnboardingDemo locale={locale} initialStage="menu" initialPath={path} />);
+			fireEvent.click(screen.getByRole("button", { name: menu.ui.checkout }));
+			expect(screen.getByRole("listitem", { current: "step" }).textContent).toContain(
+				locale === "en" ? "Launch" : "الإطلاق",
+			);
+			fireEvent.click(screen.getByRole("button", { name: menu.ui.startNew }));
+			expect(screen.getByRole("listitem", { current: "step" }).textContent).toContain(
+				locale === "en" ? "Menu" : "القائمة",
+			);
+			expect(screen.getByRole("button", { name: menu.ui.checkout })).toBeTruthy();
+			fireEvent.click(screen.getByRole("button", { name: menu.ui.checkout }));
+			expect(screen.getByText(menu.ui.orderConfirmed)).toBeTruthy();
+			view.unmount();
+		}
+	});
+
+	test.each([
+		["burgers", "Olaya District", "حي العليا"],
+		["cafe", "Cedar Quarter", "حي الأرز"],
+		["cantina", "Palm Promenade", "ممشى النخيل"],
+	] as const)("offers only the fixed %s district and price before research", (path, districtEn, districtAr) => {
+		for (const locale of ["en", "ar"] as const) {
+			const copy = INTERVIEW_COPY[locale];
+			const pathCopy = copy.byPath[path];
+			const district = locale === "en" ? districtEn : districtAr;
+			const note =
+				locale === "en"
+					? `This demo researches ${district} at mid-range prices; with your real store, Machu researches the district and price you choose.`
+					: `يدرس هذا العرض التجريبي ${district} بأسعار متوسطة؛ أما لمتجرك الحقيقي، فيدرس ماتشو الحي والفئة السعرية اللذين تختارهما.`;
+			const view = render(<OnboardingDemo locale={locale} />);
+			fireEvent.click(screen.getByRole("button", { name: copy.q1Chips.find((chip) => chip.path === path)!.label }));
+			const districts = within(screen.getByText(pathCopy.q2).parentElement!).getAllByRole("button");
+			expect(districts).toHaveLength(1);
+			expect(districts[0]).toHaveTextContent(district);
+			fireEvent.click(districts[0]!);
+			expect(screen.getByText(note)).toBeTruthy();
+			const prices = within(screen.getByText(pathCopy.q3).parentElement!).getAllByRole("button");
+			expect(prices).toHaveLength(1);
+			expect(prices[0]).toHaveTextContent(locale === "en" ? "Mid-range" : "متوسط");
+			fireEvent.click(prices[0]!);
+			expect(screen.getAllByText(note)).toHaveLength(2);
+			fireEvent.click(screen.getByRole("button", { name: COMMON_COPY[locale].startResearch }));
+			const title = screen.getByRole("heading", { level: 1 }).textContent;
+			expect(title).toContain(district);
+			expect(title).toContain(locale === "en" ? "Mid-range" : "متوسط");
+			view.unmount();
+		}
+	});
+
+	test("syncs competitor selection between map pins and table rows and applies filters", () => {
+		render(<OnboardingDemo locale="en" initialStage="market" initialPath="burgers" initialResearchPhase="result" />);
+
+		const mapRegion = screen.getByRole("region", { name: /Olaya District/ });
+		const pin2 = within(mapRegion).getByRole("button", { name: "2, Olaya Smash House" });
+		fireEvent.click(pin2);
+
+		expect(pin2.getAttribute("aria-pressed")).toBe("true");
+		const table = screen.getByRole("table", { name: "District burger competitors" });
+		const row2 = within(table).getByRole("row", { name: /Olaya Smash House/ });
+		expect(row2.getAttribute("aria-selected")).toBe("true");
+
+		const row3 = within(table).getByRole("row", { name: /Stack & Bun/ });
+		fireEvent.click(row3);
+		expect(row3.getAttribute("aria-selected")).toBe("true");
+		const pin3 = within(mapRegion).getByRole("button", { name: "3, Stack & Bun" });
+		expect(pin3.getAttribute("aria-pressed")).toBe("true");
+
+		// Apply filter: Premium + Open now => 0 matches => EmptyState with Clear filters
+		fireEvent.click(screen.getByRole("radio", { name: "Premium" }));
+		fireEvent.click(screen.getByRole("switch", { name: "Open now" }));
+		expect(screen.getByText("No competitors match the current filters.")).toBeTruthy();
+		fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+		expect(screen.getByRole("table", { name: "District burger competitors" })).toBeTruthy();
+	});
+
+	test.each(["burgers", "cafe", "cantina"] as const)(
+		"keeps filtered %s pins selectable and labels individual competitor prices",
+		(path) => {
+			for (const locale of ["en", "ar"] as const) {
+				const dataset = getPathDataset(path);
+				const copy = dataset.copy[locale];
+				const view = render(
+					<OnboardingDemo
+						locale={locale}
+						initialStage="market"
+						initialPath={path}
+						initialResearchPhase="result"
+					/>,
+				);
+				const map = screen.getByRole("region", { name: new RegExp(dataset.districtLabel[locale]) });
+				expect(within(map).getAllByRole("button")).toHaveLength(6);
+				fireEvent.click(screen.getByRole("radio", { name: copy.filterBudget }));
+				const pins = within(map).getAllByRole("button");
+				expect(pins.map((pin) => pin.textContent)).toEqual(locale === "en" ? ["3", "5"] : ["٣", "٥"]);
+				const table = screen.getByRole("table", { name: copy.tableCaption });
+				const prices = screen.getByRole("list", { name: copy.priceChartTitle });
+				expect(within(table).getAllByRole("row")).toHaveLength(3);
+				expect(within(prices).getAllByRole("listitem")).toHaveLength(3);
+				for (const pin of pins) {
+					fireEvent.click(pin);
+					expect(pin.getAttribute("aria-pressed")).toBe("true");
+					const name = pin.getAttribute("aria-label")!.split(/[,،] /)[1]!;
+					expect(
+						within(table)
+							.getByRole("row", { name: new RegExp(name) })
+							.getAttribute("aria-selected"),
+					).toBe("true");
+					expect(within(map).getByText(name)).toBeTruthy();
+				}
+				expect(screen.getAllByText(locale === "en" ? "Competitors" : "المنافسون").length).toBeGreaterThan(0);
+				expect(screen.queryByText(/^(Area avg|متوسط الحي) \(/)).toBeNull();
+				fireEvent.click(screen.getByRole("switch", { name: copy.filterOpenNow }));
+				expect(
+					within(map)
+						.queryAllByRole("button")
+						.map((pin) => pin.textContent),
+				).toEqual(path === "cantina" ? [] : locale === "en" ? ["3"] : ["٣"]);
+				fireEvent.click(screen.getByRole("radio", { name: copy.filterAll }));
+				fireEvent.click(screen.getByRole("switch", { name: copy.filterOpenNow }));
+				expect(within(map).getAllByRole("button")).toHaveLength(6);
+				view.unmount();
+			}
+		},
+	);
+
+	test.each([
+		["en", "Halal filter on by default", "Halal"],
+		["ar", "فلتر الحلال مفعّل افتراضيًا", "حلال"],
+	] as const)("describes Cantina's default dietary filter accurately in %s", (locale, claim, filter) => {
+		const view = render(<OnboardingDemo locale={locale} initialStage="website" initialPath="cantina" />);
+		expect(screen.getByText(new RegExp(claim))).toBeTruthy();
+		const birria = getMenu("cantina", locale).items.find((item) => item.id === "birria_tacos")!;
+		const preview = screen.getByAltText(birria.name).parentElement!;
+		expect(within(preview).getByText(formatOnboardingSar(46, locale), { normalizer: (text) => text })).toBeTruthy();
+		view.unmount();
+		render(<OnboardingDemo locale={locale} initialStage="menu" initialPath="cantina" />);
+		expect(screen.getByRole("button", { name: filter }).getAttribute("aria-pressed")).toBe("true");
+	});
+
+	test.each(["en", "ar"] as const)("exposes the planned and competitor scatter coordinates in %s", (locale) => {
+		render(
+			<OnboardingDemo locale={locale} initialStage="market" initialPath="burgers" initialResearchPhase="result" />,
+		);
+		const scatter = screen.getByRole("region", { name: locale === "en" ? "Price vs rating" : "السعر مقابل التقييم" });
+		expect(scatter).toHaveAccessibleDescription(
+			locale === "en" ? /^Your plan: SAR\s34 at a 4\.65 rating$/ : /خطتك:.*٣٤.*بتقييم ٤٫٦٥/,
+		);
+		const competitor = within(scatter).getByRole("button", {
+			name: locale === "en" ? /^3, Stack & Bun, SAR\s32, rating 4\.2$/ : /٣، ستاك آند بن،.*٣٢.*، التقييم ٤٫٢/,
+		});
+		fireEvent.click(competitor);
+		expect(competitor).toHaveAttribute("aria-pressed", "true");
+		const table = screen.getByRole("table", {
+			name: locale === "en" ? "District burger competitors" : "منافسو البرجر في الحي",
+		});
+		expect(within(table).getByRole("row", { name: locale === "en" ? /Stack & Bun/ : /ستاك آند بن/ })).toHaveAttribute(
+			"aria-selected",
+			"true",
+		);
+	});
+
+	test.each(["en", "ar"] as const)("renders Cantina midnight closing spans and the lunch gap in %s", (locale) => {
+		render(
+			<OnboardingDemo locale={locale} initialStage="market" initialPath="cantina" initialResearchPhase="result" />,
+		);
+		const grid = screen.getByRole("table", { name: getPathDataset("cantina").copy[locale].hoursCaption });
+		const labels =
+			locale === "en"
+				? ["Your spot", "Mesa Verde Grill", "Baja Ember", "Norte Kitchen"]
+				: ["موقعك المقترح", "ميسا فيردي غريل", "باها إمبر", "مطبخ نورتي"];
+		for (const label of labels) {
+			const row = within(grid).getByRole("rowheader", { name: label }).closest("tr")!;
+			expect(row.querySelector('[data-hour="22"]')).toHaveAccessibleName(locale === "en" ? "open" : "مفتوح");
+		}
+		expect(within(grid).getByRole("columnheader", { name: locale === "en" ? "23:00" : "٢٣:٠٠" })).toBeInTheDocument();
+		const owner = within(grid).getByRole("rowheader", { name: labels[0] }).closest("tr")!;
+		const competitorRows = within(grid).getAllByRole("row").slice(1, -1);
+		expect(competitorRows).toHaveLength(6);
+		for (const hour of [14, 15, 16]) {
+			for (const row of competitorRows) {
+				expect(row.querySelector(`[data-hour="${hour}"]`)).toHaveAccessibleName(
+					locale === "en" ? "closed, gap" : "مغلق، فجوة",
+				);
+			}
+			expect(owner.querySelector(`[data-hour="${hour}"]`)).toHaveAccessibleName(locale === "en" ? "open" : "مفتوح");
+		}
+	});
+
+	test.each(["en", "ar"] as const)("previews Matcha at the SAR 25 default ordering price in %s", (locale) => {
+		for (const step of [2, 4]) {
+			const view = render(
+				<OnboardingDemo locale={locale} initialStage="website" initialPath="cafe" initialWebsiteBuildStep={step} />,
+			);
+			const dish = screen.getByAltText(locale === "en" ? "Ceremonial Matcha" : "ماتشا احتفالية").parentElement!;
+			expect(
+				within(dish).getByText(formatOnboardingSar(25, locale), { normalizer: (text) => text }),
+			).toBeInTheDocument();
+			expect(
+				within(dish).queryByText(formatOnboardingSar(22, locale), { normalizer: (text) => text }),
+			).not.toBeInTheDocument();
+			view.unmount();
+		}
+	});
+
+	test("carries applied gap cards from Research into WebsiteBuildFrame", () => {
+		render(<OnboardingDemo locale="en" initialStage="market" initialPath="burgers" initialResearchPhase="result" />);
+
+		const useButtons = screen.getAllByRole("button", { name: "Use this" });
+		expect(useButtons).toHaveLength(1);
+		fireEvent.click(useButtons[0] as HTMLElement);
+
+		fireEvent.click(screen.getByRole("button", { name: "Build website with these insights" }));
+
+		expect(screen.getByText(/18-minute prep promise and steam-vented cartons/i)).toBeTruthy();
+		expect(screen.getByText("Demo data")).toBeTruthy();
+	});
+
+	test("switching page locale mid-order updates menu kiosk order lines to Arabic", () => {
+		const { rerender } = render(<OnboardingDemo locale="en" initialStage="menu" initialPath="burgers" />);
+		expect(screen.getByText("Demo data")).toBeTruthy();
+		const orderAsideEn = screen.getByRole("complementary", { name: "Your order" });
+		expect(within(orderAsideEn).getByText("Classic Smash")).toBeTruthy();
+
+		rerender(<OnboardingDemo locale="ar" initialStage="menu" initialPath="burgers" />);
+		expect(screen.getByText("بيانات تجريبية")).toBeTruthy();
+		const orderAsideAr = screen.getByRole("complementary", { name: "طلبك" });
+		expect(within(orderAsideAr).getByText("كلاسيك سماش")).toBeTruthy();
+	});
+});

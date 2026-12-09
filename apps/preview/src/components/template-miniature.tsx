@@ -309,6 +309,48 @@ export function TemplateMiniature({ id, locale }: { id: TemplateName; locale: Lo
 				</div>
 			);
 
+		case "onboarding":
+			return (
+				<div className="mini-ob" aria-hidden="true">
+					<div className="mini-ob__top">
+						<span className="mini-ob__brand" />
+						<span className="mini-ob__petra">
+							<Squadmate agent="petra" state="running" size={14} locale={locale} />
+							<span className="mini-line is-head" />
+						</span>
+						<span className="mini-pill" />
+					</div>
+					<div className="mini-ob__track">
+						<span className="is-done" />
+						<span className="is-active" />
+						<span />
+						<span />
+						<span />
+					</div>
+					<div className="mini-ob__cols">
+						<div className="mini-box mini-ob__map">
+							<span className="mini-ob__ring" />
+							<i className="mini-ob__pin is-a" />
+							<i className="mini-ob__pin is-b" />
+							<i className="mini-ob__pin is-you" />
+						</div>
+						<div className="mini-box mini-ob__chat">
+							<div className="mini-turn">
+								<Squadmate agent="machu" state="running" size={14} locale={locale} />
+								<div className="mini-turn__body">
+									<span className="mini-line is-head" />
+									<span className="mini-line is-sub" />
+								</div>
+							</div>
+							<div className="mini-ob__chips">
+								<span className="mini-btn is-solid" />
+								<span className="mini-pill" />
+							</div>
+						</div>
+					</div>
+				</div>
+			);
+
 		case "team-board":
 			return (
 				<div className="mini-tb" aria-hidden="true">

@@ -289,10 +289,21 @@ for (const locale of ["en", "ar"] as const) {
 			} else if (["BarChart", "Bars", "Distribution"].includes(component.name)) {
 				const slot = component.name === "BarChart" ? "bar-chart" : component.name.toLowerCase();
 				await expect(fixtureRegion.locator(`[data-slot="${slot}"]`)).toBeVisible();
-			} else if (component.name === "DataTable") {
+			} else if (component.name === "DataTable" || component.name === "HoursGrid") {
 				await expect(fixtureRegion.getByRole("table")).toBeVisible();
 			} else if (component.name === "RecordTable") {
 				await expect(fixtureRegion.getByRole("grid")).toBeVisible();
+			} else if (component.name === "CompetitorMap") {
+				await expect(
+					fixtureRegion.getByRole("region", {
+						name: locale === "en" ? "Olaya District · 2 km" : "حي العليا · ٢ كم",
+					}),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("button", {
+						name: locale === "en" ? "1, Griddle & Co." : "١، غريدل آند كو",
+					}),
+				).toHaveAttribute("aria-pressed", "true");
 			} else if (component.name === "EmptyState") {
 				await expect(fixtureRegion.locator("[data-slot='empty-state']")).toBeVisible();
 			} else if (component.name === "WorkflowCard") {
@@ -316,8 +327,18 @@ for (const locale of ["en", "ar"] as const) {
 				).toBeVisible();
 			} else if (component.name === "LiveRuns") {
 				await expect(fixtureRegion.locator("[data-slot='live-runs']")).toBeVisible();
+			} else if (component.name === "StageTrack") {
+				await expect(fixtureRegion.locator("[data-slot='stage-track']")).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("listitem", {
+						name: locale === "en" ? "Market, current" : "السوق، حاليًا",
+					}),
+				).toHaveAttribute("aria-current", "step");
 			} else if (component.name === "TaskQueue") {
 				await expect(fixtureRegion.locator("[data-slot='task-queue']")).toBeVisible();
+			} else if (component.name === "WebsiteBuildFrame") {
+				await expect(fixtureRegion.locator("[data-slot='website-build-frame']")).toBeVisible();
+				await expect(fixtureRegion.getByText("nightgriddle.sa")).toBeVisible();
 			} else if (component.name === "ChatLauncher") {
 				await expect(
 					fixtureRegion.getByRole("button", {

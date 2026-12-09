@@ -267,6 +267,16 @@ export type {
 	CommandPaletteProps,
 } from "./CommandPalette/CommandPalette.js";
 export { CommandPalette, useCommandPaletteShortcut } from "./CommandPalette/CommandPalette.js";
+export type {
+	CompetitorMapDetailFact,
+	CompetitorMapDetailNote,
+	CompetitorMapPlace,
+	CompetitorMapPlaceDetails,
+	CompetitorMapPosition,
+	CompetitorMapProps,
+	CompetitorMapSpot,
+} from "./CompetitorMap/CompetitorMap.js";
+export { CompetitorMap } from "./CompetitorMap/CompetitorMap.js";
 export type { CopyButtonLabels, CopyButtonProps } from "./CopyButton/CopyButton.js";
 export { CopyButton } from "./CopyButton/CopyButton.js";
 export type { CopyFieldProps } from "./CopyField/CopyField.js";
@@ -386,6 +396,13 @@ export type {
 	GoalCardSubGoal,
 } from "./GoalCard/GoalCard.js";
 export { GoalCard } from "./GoalCard/GoalCard.js";
+export type {
+	HoursGridGap,
+	HoursGridProps,
+	HoursGridRow,
+	HoursSpan,
+} from "./HoursGrid/HoursGrid.js";
+export { HoursGrid } from "./HoursGrid/HoursGrid.js";
 export type {
 	HoverCardArrowProps,
 	HoverCardContentProps,
@@ -708,6 +725,12 @@ export {
 	squadmateCharacterName,
 	squadmateStateLabel,
 } from "./Squadmate/Squadmate.js";
+export type {
+	StageTrackProps,
+	StageTrackStage,
+	StageTrackStatus,
+} from "./StageTrack/StageTrack.js";
+export { StageTrack, stageTrackAccessibleName, stageTrackStatusLabel } from "./StageTrack/StageTrack.js";
 export type { StarterCardIconName, StarterCardItem, StarterCardsProps } from "./StarterCards/StarterCards.js";
 export { StarterCards } from "./StarterCards/StarterCards.js";
 export type { StatTileDelta, StatTileProps } from "./StatTile/StatTile.js";
@@ -848,6 +871,16 @@ export {
 	treeFromPaths,
 	visibleTreeRows,
 } from "./Tree/Tree.js";
+export type {
+	WebsiteBuildDevice,
+	WebsiteBuildFrameLabels,
+	WebsiteBuildFrameProps,
+	WebsiteBuildSection,
+	WebsiteBuildSectionState,
+	WebsiteBuildStatus,
+	WebsiteBuildTagTone,
+} from "./WebsiteBuildFrame/WebsiteBuildFrame.js";
+export { WebsiteBuildFrame } from "./WebsiteBuildFrame/WebsiteBuildFrame.js";
 export type { WorkflowCardAction, WorkflowCardProps, WorkflowCardStat } from "./WorkflowCard/WorkflowCard.js";
 export { WorkflowCard } from "./WorkflowCard/WorkflowCard.js";
 export { edgePath, NODE_METRICS, portPosition } from "./workflow/geometry.js";

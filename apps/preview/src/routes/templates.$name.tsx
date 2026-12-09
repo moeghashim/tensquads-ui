@@ -19,6 +19,7 @@ import { ChatPage } from "../../../../templates/chat/ChatPage";
 import { Dashboard } from "../../../../templates/dashboard/Dashboard";
 import { List, type ListProps } from "../../../../templates/list/List";
 import { ListDetail, type ListDetailProps, type Order } from "../../../../templates/list-detail/ListDetail";
+import { OnboardingDemo } from "../../../../templates/onboarding/OnboardingDemo";
 import { Products } from "../../../../templates/products/Products";
 import { Settings, type SettingsProps, settingsCopy } from "../../../../templates/settings/Settings";
 import { TeamBoard } from "../../../../templates/team-board/TeamBoard";
@@ -47,6 +48,8 @@ import "../../../../templates/chat/chat.css";
 import "../../../../templates/dashboard/dashboard.css";
 import "../../../../templates/list/list.css";
 import "../../../../templates/list-detail/list-detail.css";
+import "../../../../templates/onboarding/menu/menu-kiosk.css";
+import "../../../../templates/onboarding/onboarding.css";
 import "../../../../templates/products/products.css";
 import "../../../../templates/settings/settings.css";
 import "../../../../templates/team-board/team-board.css";
@@ -410,7 +413,11 @@ function TemplatePage() {
 		chat: href("chat"),
 	};
 	const Page =
-		name === "app-shell" || name === "list-detail" || name === "products" || name === "team-board"
+		name === "app-shell" ||
+		name === "list-detail" ||
+		name === "products" ||
+		name === "team-board" ||
+		name === "onboarding"
 			? null
 			: pages[name];
 	const clipboard = siteCopy[locale].getStartedPage;
@@ -467,6 +474,9 @@ function TemplatePage() {
 		}
 		if (name === "team-board") {
 			return <TeamBoard locale={locale} links={{ ...links, board: href(name) }} />;
+		}
+		if (name === "onboarding") {
+			return <OnboardingDemo locale={locale} />;
 		}
 		return (
 			<AppShell current={destinations[name]} locale={locale} links={links}>
