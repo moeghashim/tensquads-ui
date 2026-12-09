@@ -232,6 +232,15 @@ export function ProfileForm() {
 
 Follow the [coding-agent reading order](#for-coding-agents). Import library icons (`Icon` and `ICON_NAMES`) from `@tensquads/ui/icons`; see the [Icon reference](packages/ui/src/icons/Icon.md). The tensquads-ui skill layers on the installed [UI SDK skill](.agents/skills/ui-sdk/SKILL.md).
 
+### Next.js App Router
+
+Every built library module that uses React state, effects, refs, context, browser APIs, or UI SDK client parts carries `"use client"`. Next.js Server Components can import and render components from `@tensquads/ui/react` and `@tensquads/ui/squadmates` directly. Non-React exports such as `themeInitScript`, `SQUADMATES`, and workflow geometry helpers stay server-safe and import cleanly in `app/layout.tsx` or server pages.
+
+1. In `app/globals.css`, declare `@layer ui-sdk, tensquads;` and import `@tensquads/ui/fonts.css`, `@tensquads/ui/tokens.css`, `@tensquads/ui/styles.css`, and `@tensquads/ui/base.css`.
+2. Copy portraits into `public/squadmates/portraits` with `npx tensquads-ui copy-portraits public/squadmates/portraits`, then wrap your layout body in `<SquadmatePortraits baseUrl="/squadmates/portraits">`.
+3. In route handlers (`app/api/*/route.ts`), import `buildSystemPrompt`, `readOpenUIRequest`, and `streamOpenUIResponse` from `@tensquads/ui/openui/server`. That entry imports no React components or React context and lists every registered OpenUI component in `buildSystemPrompt({ locale })`.
+4. Interactive template files under `templates/` carry `"use client"`, so a server page can render them directly.
+
 ## Squadmate
 
 Use `Squadmate` to render a localized v2 agent portrait with its state badge and optional whole-portrait motion (PLAN.md D56). Below 64 px it shows the bust crop inside a round `--ts-surface-secondary` tile; at 64 px and up it shows the full cut-out with no tile. Its `agent` prop uses a character slug and its `state` uses an `AgentState` from `@tensquads/ui/schemas`.
@@ -274,10 +283,9 @@ To hide Inspect in development, add `[data-openui-devtools-root] { display: none
 
 ## OpenUI server
 
-Use `@tensquads/ui/openui/server` in a Worker route for request validation and caps, locale-aware prompt construction, and streaming responses. This entry does not load the Anthropic SDK. Import `createAnthropicProvider` and `DEFAULT_ANTHROPIC_MODEL` from `@tensquads/ui/openui/server/anthropic`; they are no longer exported from the general server entry:
+Use `@tensquads/ui/openui/server` in a Worker route or a Next.js App Router route handler for request validation and caps, locale-aware prompt construction, and streaming responses. This entry loads no React components, React context, or Anthropic SDK. Import `createAnthropicProvider` and `DEFAULT_ANTHROPIC_MODEL` from `@tensquads/ui/openui/server/anthropic`; they are no longer exported from the general server entry:
 
 ```ts
-import { createTensquadsLibrary } from "@tensquads/ui/openui";
 import {
   buildSystemPrompt,
   OpenUIServerError,
@@ -293,7 +301,7 @@ export async function handleOpenUI(request: Request, apiKey: string): Promise<Re
       return new Response("A user turn is required.", { status: 400 });
     }
     const locale = "en" as const;
-    const system = buildSystemPrompt({ library: createTensquadsLibrary(locale), locale });
+    const system = buildSystemPrompt({ locale });
     const provider = createAnthropicProvider(apiKey);
     return await streamOpenUIResponse({ provider, system, turns, signal: request.signal });
   } catch (error) {
@@ -312,10 +320,10 @@ The SDK is an optional peer dependency. Apps that only render UI or use another 
 
 `streamOpenUIResponse` returns plain text and supports request cancellation. `createAnthropicProvider(apiKey, model?, options?)` defaults to `claude-haiku-5-5` and `options.maxTokens` of `1024`; pass a positive integer `maxTokens` for longer replies (invalid values throw `AnthropicProviderConfigError` before any request). Pass the API key from the server environment. The server entry also exports the `OpenUIStreamProvider` and request types. For Arabic, pass `locale: "ar"` to the library and prompt builder; the prompt includes Arabic rules and examples. Provide Arabic user content in the turns.
 
-`buildSystemPrompt` defaults to `mode: "ui"` for OpenUI-only output. Pass `mode: "chat"` for replies rendered by ChatReply. Chat mode teaches the [ChatReply format](packages/ui/src/react/ChatReply/ChatReply.md), with rules and examples in the selected locale:
+`buildSystemPrompt` defaults to `mode: "ui"` for OpenUI-only output and uses the server-safe component registry when `library` is omitted. Pass `mode: "chat"` for replies rendered by ChatReply. Chat mode teaches the [ChatReply format](packages/ui/src/react/ChatReply/ChatReply.md), with rules and examples in the selected locale:
 
 ```ts
-const system = buildSystemPrompt({ library: createTensquadsLibrary(locale), locale, mode: "chat" });
+const system = buildSystemPrompt({ locale, mode: "chat" });
 ```
 
 ## Dashboard demos
@@ -356,6 +364,8 @@ State and keyboard assertions live in [e2e/switch-segmented-control.spec.ts](e2e
 - `mise exec -- pnpm run check:static` runs all non-unit checks from `check` and `check:preview` in parallel. The parallel runner waits for every check to finish and exits non-zero if any check fails.
 - `mise exec -- pnpm run check:all` runs `check:static`, then root unit tests, then preview unit tests. Each stage requires the previous stage to pass. See the [CI workflow](.github/workflows/ci.yml) for job dependencies and test sharding.
 - `mise exec -- pnpm run check:git-install` checks git dependency installation with npm and pnpm 10. Set `GITHUB_WORKSPACE` to the repository root and `GIT_INSTALL_SHA` to the commit to test. The pnpm fixture places its store under `node_modules` and checks that installation builds the distribution. It runs pnpm 10.34.9 through `npx`, so the result does not depend on the local pnpm. Both fixtures also check that the final consumer `node_modules` contains no preview-only package.
+- `mise exec -- pnpm run check:use-client` checks every built module in `packages/ui/dist` and fails if any module uses React client hooks or context without `"use client"`.
+- `mise exec -- pnpm run check:next` builds and runs `fixtures/consumer-next/` against the packed `@tensquads/ui` tarball, verifying Arabic RTL dark SSR of `templates/dashboard/`, `SquadmatePortraits` with copied portraits, `themeInitScript`, and an OpenUI `/api/chat` route handler.
 - `mise exec -- pnpm run icons` regenerates the internal icon paths from the synced `design/agent-ui/components/bundle.js`. Do not edit `packages/ui/src/icons/icons.ts` by hand. `pnpm run icons:check` checks for drift and runs as part of `pnpm run check`.
 - `mise exec -- pnpm run verify` runs `check:all`, then browser tests if all checks pass.
 - `mise exec -- pnpm run e2e:gate` finds the nearest milestone or `main` base among local and `origin/*` refs, asks `scripts/e2e-select.mjs` for the change plan, and runs only the selected Playwright specs with the matching route and OpenUI filters (skipping Playwright in `none` mode and running the full suite in `full` mode or when no base or valid plan is available). Pass `--dry-run` to print the chosen base, mode, environment variables, and spec list without running Playwright.

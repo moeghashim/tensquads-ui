@@ -93,12 +93,20 @@ The entry also exports `defineComponent`, `getRegisteredComponents`, and `create
 
 In development, `@openuidev/react-lang` mounts an OpenUI "Inspect" button on its own. It is a dev tool, not part of your screen. To hide it, add `[data-openui-devtools-root] { display: none; }` to the app's global stylesheet. See [TensquadsRenderer](../../../packages/ui/src/openui/TensquadsRenderer.md#hide-the-openui-inspect-button).
 
+## Next.js App Router
+
+Built library modules that use React state, effects, refs, context, browser APIs, or UI SDK client parts carry `"use client"`. Server Components can render components from `@tensquads/ui/react` and `@tensquads/ui/squadmates` directly, and non-React exports such as `themeInitScript` import cleanly in `app/layout.tsx`.
+
+- Import `@tensquads/ui/fonts.css`, `@tensquads/ui/tokens.css`, `@tensquads/ui/styles.css`, and `@tensquads/ui/base.css` in `app/globals.css` after `@layer ui-sdk, tensquads;`.
+- Run `npx tensquads-ui copy-portraits public/squadmates/portraits` and wrap the layout body in `<SquadmatePortraits baseUrl="/squadmates/portraits">`.
+- Interactive template files in `templates/` carry `"use client"`, so a server page can render them directly.
+- In route handlers (`app/api/*/route.ts`), import from `@tensquads/ui/openui/server` and call `buildSystemPrompt({ locale })` without importing `@tensquads/ui/openui`.
+
 ## OpenUI on the server
 
-Import backend helpers from `@tensquads/ui/openui/server`. Validate the request, build a prompt for the same locale as the client, then stream the provider response:
+Import backend helpers from `@tensquads/ui/openui/server`. That entry does not import React components or create React context, so it runs in Workers and Next.js App Router route handlers. Validate the request, build a prompt for the same locale as the client, then stream the provider response:
 
 ```ts
-import { createTensquadsLibrary } from "@tensquads/ui/openui";
 import {
   buildSystemPrompt,
   OpenUIServerError,
@@ -114,8 +122,7 @@ export async function handleOpenUI(request: Request, apiKey: string): Promise<Re
       return new Response("A user turn is required.", { status: 400 });
     }
     const locale = "ar" as const;
-    const library = createTensquadsLibrary(locale);
-    const system = buildSystemPrompt({ library, locale });
+    const system = buildSystemPrompt({ locale });
     const provider = createAnthropicProvider(apiKey);
     return await streamOpenUIResponse({ provider, system, turns, signal: request.signal });
   } catch (error) {
