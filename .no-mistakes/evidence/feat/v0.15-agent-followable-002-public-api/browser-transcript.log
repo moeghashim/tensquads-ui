@@ -1,0 +1,413 @@
+- main:
+  - heading "Public package consumer" [level=1]
+  - button "Continue"
+  - paragraph:
+    - text: Decorative search
+    - img "Guardrails"
+    - text: Named shield Blank label
+  - region "All public icons":
+    - img "agent"
+    - text: agent
+    - img "approval"
+    - text: approval
+    - img "arrowdown"
+    - text: arrowdown
+    - img "arrowup"
+    - text: arrowup
+    - img "attach"
+    - text: attach
+    - img "back"
+    - text: back
+    - img "chart"
+    - text: chart
+    - img "check"
+    - text: check
+    - img "chevron"
+    - text: chevron
+    - img "classify"
+    - text: classify
+    - img "clock"
+    - text: clock
+    - img "close"
+    - text: close
+    - img "code"
+    - text: code
+    - img "copy"
+    - text: copy
+    - img "cursor"
+    - text: cursor
+    - img "end"
+    - text: end
+    - img "enter"
+    - text: enter
+    - img "external"
+    - text: external
+    - img "file"
+    - text: file
+    - img "hand"
+    - text: hand
+    - img "ifelse"
+    - text: ifelse
+    - img "layout"
+    - text: layout
+    - img "mcp"
+    - text: mcp
+    - img "moon"
+    - text: moon
+    - img "more"
+    - text: more
+    - img "note"
+    - text: note
+    - img "pencil"
+    - text: pencil
+    - img "play"
+    - text: play
+    - img "plus"
+    - text: plus
+    - img "redo"
+    - text: redo
+    - img "schema"
+    - text: schema
+    - img "search"
+    - text: search
+    - img "send"
+    - text: send
+    - img "shield"
+    - text: shield
+    - img "state"
+    - text: state
+    - img "sun"
+    - text: sun
+    - img "tokens"
+    - text: tokens
+    - img "transform"
+    - text: transform
+    - img "trash"
+    - text: trash
+    - img "tree"
+    - text: tree
+    - img "undo"
+    - text: undo
+    - img "updown"
+    - text: updown
+    - img "wand"
+    - text: wand
+    - img "while"
+    - text: while
+  - region "Copied portraits":
+    - img "Petra, Planning"
+    - img "Petra, Running skill"
+  - heading "Workflow using public helpers" [level=2]
+  - text: Start Research End Detached
+  - status: "Selected path: a → b → c; Agent"
+{"locale":"en","direction":"ltr","theme":"light","font":"\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif","fontSize":"16px","lineHeight":"24px","margin":"0px","background":"rgb(243, 243, 243)","color":"rgb(40, 40, 40)","buttonFont":"\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif","buttonSize":"16px","focus":true,"outline":"solid","outlineWidth":"2px","outlineOffset":"2px","icons":44,"decorative":[{"hidden":"true","role":null,"label":null},{"hidden":null,"role":"img","label":"Guardrails"},{"hidden":"true","role":null,"label":null}],"images":[{"src":"/squadmates/portraits/petra-bust-64.webp","loaded":true},{"src":"/squadmates/portraits/petra-full-160.webp","loaded":true}]}
+- main:
+  - heading "Public package consumer" [level=1]
+  - button "Continue"
+  - paragraph:
+    - text: Decorative search
+    - img "Guardrails"
+    - text: Named shield Blank label
+  - region "All public icons":
+    - img "agent"
+    - text: agent
+    - img "approval"
+    - text: approval
+    - img "arrowdown"
+    - text: arrowdown
+    - img "arrowup"
+    - text: arrowup
+    - img "attach"
+    - text: attach
+    - img "back"
+    - text: back
+    - img "chart"
+    - text: chart
+    - img "check"
+    - text: check
+    - img "chevron"
+    - text: chevron
+    - img "classify"
+    - text: classify
+    - img "clock"
+    - text: clock
+    - img "close"
+    - text: close
+    - img "code"
+    - text: code
+    - img "copy"
+    - text: copy
+    - img "cursor"
+    - text: cursor
+    - img "end"
+    - text: end
+    - img "enter"
+    - text: enter
+    - img "external"
+    - text: external
+    - img "file"
+    - text: file
+    - img "hand"
+    - text: hand
+    - img "ifelse"
+    - text: ifelse
+    - img "layout"
+    - text: layout
+    - img "mcp"
+    - text: mcp
+    - img "moon"
+    - text: moon
+    - img "more"
+    - text: more
+    - img "note"
+    - text: note
+    - img "pencil"
+    - text: pencil
+    - img "play"
+    - text: play
+    - img "plus"
+    - text: plus
+    - img "redo"
+    - text: redo
+    - img "schema"
+    - text: schema
+    - img "search"
+    - text: search
+    - img "send"
+    - text: send
+    - img "shield"
+    - text: shield
+    - img "state"
+    - text: state
+    - img "sun"
+    - text: sun
+    - img "tokens"
+    - text: tokens
+    - img "transform"
+    - text: transform
+    - img "trash"
+    - text: trash
+    - img "tree"
+    - text: tree
+    - img "undo"
+    - text: undo
+    - img "updown"
+    - text: updown
+    - img "wand"
+    - text: wand
+    - img "while"
+    - text: while
+  - region "Copied portraits":
+    - img "Petra, Planning"
+    - img "Petra, Running skill"
+  - heading "Workflow using public helpers" [level=2]
+  - text: Start Research End Detached
+  - status: "Selected path: a → b → c; Agent"
+{"locale":"en","direction":"ltr","theme":"dark","font":"\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif","fontSize":"16px","lineHeight":"24px","margin":"0px","background":"rgb(22, 22, 22)","color":"rgb(220, 220, 220)","buttonFont":"\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif","buttonSize":"16px","focus":true,"outline":"solid","outlineWidth":"2px","outlineOffset":"2px","icons":44,"decorative":[{"hidden":"true","role":null,"label":null},{"hidden":null,"role":"img","label":"Guardrails"},{"hidden":"true","role":null,"label":null}],"images":[{"src":"/squadmates/portraits/petra-bust-64.webp","loaded":true},{"src":"/squadmates/portraits/petra-full-160.webp","loaded":true}]}
+- main:
+  - heading "واجهات الحزمة العامة" [level=1]
+  - button "متابعة"
+  - paragraph:
+    - text: Decorative search
+    - img "Guardrails"
+    - text: Named shield Blank label
+  - region "All public icons":
+    - img "agent"
+    - text: agent
+    - img "approval"
+    - text: approval
+    - img "arrowdown"
+    - text: arrowdown
+    - img "arrowup"
+    - text: arrowup
+    - img "attach"
+    - text: attach
+    - img "back"
+    - text: back
+    - img "chart"
+    - text: chart
+    - img "check"
+    - text: check
+    - img "chevron"
+    - text: chevron
+    - img "classify"
+    - text: classify
+    - img "clock"
+    - text: clock
+    - img "close"
+    - text: close
+    - img "code"
+    - text: code
+    - img "copy"
+    - text: copy
+    - img "cursor"
+    - text: cursor
+    - img "end"
+    - text: end
+    - img "enter"
+    - text: enter
+    - img "external"
+    - text: external
+    - img "file"
+    - text: file
+    - img "hand"
+    - text: hand
+    - img "ifelse"
+    - text: ifelse
+    - img "layout"
+    - text: layout
+    - img "mcp"
+    - text: mcp
+    - img "moon"
+    - text: moon
+    - img "more"
+    - text: more
+    - img "note"
+    - text: note
+    - img "pencil"
+    - text: pencil
+    - img "play"
+    - text: play
+    - img "plus"
+    - text: plus
+    - img "redo"
+    - text: redo
+    - img "schema"
+    - text: schema
+    - img "search"
+    - text: search
+    - img "send"
+    - text: send
+    - img "shield"
+    - text: shield
+    - img "state"
+    - text: state
+    - img "sun"
+    - text: sun
+    - img "tokens"
+    - text: tokens
+    - img "transform"
+    - text: transform
+    - img "trash"
+    - text: trash
+    - img "tree"
+    - text: tree
+    - img "undo"
+    - text: undo
+    - img "updown"
+    - text: updown
+    - img "wand"
+    - text: wand
+    - img "while"
+    - text: while
+  - region "Copied portraits":
+    - img "بترا، تخطيط"
+    - img "بترا، قيد العمل"
+  - heading "Workflow using public helpers" [level=2]
+  - text: Start Research End Detached
+  - status: "Selected path: a → b → c; وكيل"
+{"locale":"ar","direction":"rtl","theme":"light","font":"\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif","fontSize":"16px","lineHeight":"24px","margin":"0px","background":"rgb(243, 243, 243)","color":"rgb(40, 40, 40)","buttonFont":"\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif","buttonSize":"16px","focus":true,"outline":"solid","outlineWidth":"2px","outlineOffset":"2px","icons":44,"decorative":[{"hidden":"true","role":null,"label":null},{"hidden":null,"role":"img","label":"Guardrails"},{"hidden":"true","role":null,"label":null}],"images":[{"src":"/squadmates/portraits/petra-bust-64.webp","loaded":true},{"src":"/squadmates/portraits/petra-full-160.webp","loaded":true}]}
+- main:
+  - heading "واجهات الحزمة العامة" [level=1]
+  - button "متابعة"
+  - paragraph:
+    - text: Decorative search
+    - img "Guardrails"
+    - text: Named shield Blank label
+  - region "All public icons":
+    - img "agent"
+    - text: agent
+    - img "approval"
+    - text: approval
+    - img "arrowdown"
+    - text: arrowdown
+    - img "arrowup"
+    - text: arrowup
+    - img "attach"
+    - text: attach
+    - img "back"
+    - text: back
+    - img "chart"
+    - text: chart
+    - img "check"
+    - text: check
+    - img "chevron"
+    - text: chevron
+    - img "classify"
+    - text: classify
+    - img "clock"
+    - text: clock
+    - img "close"
+    - text: close
+    - img "code"
+    - text: code
+    - img "copy"
+    - text: copy
+    - img "cursor"
+    - text: cursor
+    - img "end"
+    - text: end
+    - img "enter"
+    - text: enter
+    - img "external"
+    - text: external
+    - img "file"
+    - text: file
+    - img "hand"
+    - text: hand
+    - img "ifelse"
+    - text: ifelse
+    - img "layout"
+    - text: layout
+    - img "mcp"
+    - text: mcp
+    - img "moon"
+    - text: moon
+    - img "more"
+    - text: more
+    - img "note"
+    - text: note
+    - img "pencil"
+    - text: pencil
+    - img "play"
+    - text: play
+    - img "plus"
+    - text: plus
+    - img "redo"
+    - text: redo
+    - img "schema"
+    - text: schema
+    - img "search"
+    - text: search
+    - img "send"
+    - text: send
+    - img "shield"
+    - text: shield
+    - img "state"
+    - text: state
+    - img "sun"
+    - text: sun
+    - img "tokens"
+    - text: tokens
+    - img "transform"
+    - text: transform
+    - img "trash"
+    - text: trash
+    - img "tree"
+    - text: tree
+    - img "undo"
+    - text: undo
+    - img "updown"
+    - text: updown
+    - img "wand"
+    - text: wand
+    - img "while"
+    - text: while
+  - region "Copied portraits":
+    - img "بترا، تخطيط"
+    - img "بترا، قيد العمل"
+  - heading "Workflow using public helpers" [level=2]
+  - text: Start Research End Detached
+  - status: "Selected path: a → b → c; وكيل"
+{"locale":"ar","direction":"rtl","theme":"dark","font":"\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif","fontSize":"16px","lineHeight":"24px","margin":"0px","background":"rgb(22, 22, 22)","color":"rgb(220, 220, 220)","buttonFont":"\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif","buttonSize":"16px","focus":true,"outline":"solid","outlineWidth":"2px","outlineOffset":"2px","icons":44,"decorative":[{"hidden":"true","role":null,"label":null},{"hidden":null,"role":"img","label":"Guardrails"},{"hidden":"true","role":null,"label":null}],"images":[{"src":"/squadmates/portraits/petra-bust-64.webp","loaded":true},{"src":"/squadmates/portraits/petra-full-160.webp","loaded":true}]}
+All local consumer visual and accessibility contracts passed

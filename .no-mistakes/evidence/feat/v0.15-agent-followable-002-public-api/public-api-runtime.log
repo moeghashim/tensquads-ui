@@ -1,0 +1,13 @@
+Copied 52 portrait files to <disposable consumer>/public/squadmates/portraits. Pass baseUrl="/squadmates/portraits" to <SquadmatePortraits>.
+Copied 52 portrait files to <disposable consumer>/absolute/public/squadmates/portraits. Pass baseUrl="/squadmates/portraits" to <SquadmatePortraits>.
+Copied 52 portrait files to <disposable consumer>/static/portraits. Serve this folder and pass its URL to <SquadmatePortraits baseUrl=…>.
+Upgrade repeat: refreshed stale crop, retained unrelated host file. All 52 copied crops are byte-identical to shipped assets.
+CLI []: exit 1, Usage: tensquads-ui copy-portraits <dir>
+CLI ["copy-portraits"]: exit 1, Usage: tensquads-ui copy-portraits <dir>
+CLI ["copy-portraits","out","extra"]: exit 1, Usage: tensquads-ui copy-portraits <dir>
+CLI ["unknown"]: exit 1, Usage: tensquads-ui copy-portraits <dir>
+Missing packaged assets: exit 1, Portrait source folder is missing: <disposable consumer>/missing-package/squadmates/portraits/
+Real Anthropic SDK -> localhost /v1/messages: max_tokens=1024; received "Local streamed reply".
+Real Anthropic SDK -> localhost /v1/messages: max_tokens=4096; received "Local streamed reply".
+Invalid maxTokens (0, -1, fraction, NaN, Infinity, string): typed invalid_max_tokens error; zero additional HTTP requests.
+Public workflow helpers: width=180, agent labels Agent / وكيل, default height=53; negative-coordinate union=(-20,-10,270,80); selected b traces a,b,c and ab,bc; detached d excluded; disabled/unknown selection gives null.

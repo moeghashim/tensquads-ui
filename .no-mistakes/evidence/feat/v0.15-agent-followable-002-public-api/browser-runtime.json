@@ -1,0 +1,182 @@
+[
+  {
+    "locale": "en",
+    "direction": "ltr",
+    "theme": "light",
+    "font": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "margin": "0px",
+    "background": "rgb(243, 243, 243)",
+    "color": "rgb(40, 40, 40)",
+    "buttonFont": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif",
+    "buttonSize": "16px",
+    "focus": true,
+    "outline": "solid",
+    "outlineWidth": "2px",
+    "outlineOffset": "2px",
+    "icons": 44,
+    "decorative": [
+      {
+        "hidden": "true",
+        "role": null,
+        "label": null
+      },
+      {
+        "hidden": null,
+        "role": "img",
+        "label": "Guardrails"
+      },
+      {
+        "hidden": "true",
+        "role": null,
+        "label": null
+      }
+    ],
+    "images": [
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-full-160.webp",
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "direction": "ltr",
+    "theme": "dark",
+    "font": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "margin": "0px",
+    "background": "rgb(22, 22, 22)",
+    "color": "rgb(220, 220, 220)",
+    "buttonFont": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif",
+    "buttonSize": "16px",
+    "focus": true,
+    "outline": "solid",
+    "outlineWidth": "2px",
+    "outlineOffset": "2px",
+    "icons": 44,
+    "decorative": [
+      {
+        "hidden": "true",
+        "role": null,
+        "label": null
+      },
+      {
+        "hidden": null,
+        "role": "img",
+        "label": "Guardrails"
+      },
+      {
+        "hidden": "true",
+        "role": null,
+        "label": null
+      }
+    ],
+    "images": [
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-full-160.webp",
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "direction": "rtl",
+    "theme": "light",
+    "font": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "margin": "0px",
+    "background": "rgb(243, 243, 243)",
+    "color": "rgb(40, 40, 40)",
+    "buttonFont": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif",
+    "buttonSize": "16px",
+    "focus": true,
+    "outline": "solid",
+    "outlineWidth": "2px",
+    "outlineOffset": "2px",
+    "icons": 44,
+    "decorative": [
+      {
+        "hidden": "true",
+        "role": null,
+        "label": null
+      },
+      {
+        "hidden": null,
+        "role": "img",
+        "label": "Guardrails"
+      },
+      {
+        "hidden": "true",
+        "role": null,
+        "label": null
+      }
+    ],
+    "images": [
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-full-160.webp",
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "locale": "ar",
+    "direction": "rtl",
+    "theme": "dark",
+    "font": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "margin": "0px",
+    "background": "rgb(22, 22, 22)",
+    "color": "rgb(220, 220, 220)",
+    "buttonFont": "\"IBM Plex Sans\", \"IBM Plex Sans Arabic\", ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif",
+    "buttonSize": "16px",
+    "focus": true,
+    "outline": "solid",
+    "outlineWidth": "2px",
+    "outlineOffset": "2px",
+    "icons": 44,
+    "decorative": [
+      {
+        "hidden": "true",
+        "role": null,
+        "label": null
+      },
+      {
+        "hidden": null,
+        "role": "img",
+        "label": "Guardrails"
+      },
+      {
+        "hidden": "true",
+        "role": null,
+        "label": null
+      }
+    ],
+    "images": [
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-full-160.webp",
+        "loaded": true
+      }
+    ]
+  }
+]
