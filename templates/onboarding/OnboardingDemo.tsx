@@ -15,7 +15,7 @@ import {
 	type WebsiteBuildDevice,
 } from "@tensquads/ui/react";
 import type { AgentState, Locale } from "@tensquads/ui/schemas";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { MenuKind } from "./data/menus.js";
 import {
 	AGENT_ROLES,
@@ -72,6 +72,12 @@ export function OnboardingDemo({
 	const [squadOpen, setSquadOpen] = useState(initialSquadOpen);
 	const [runningTasks, setRunningTasks] = useState<SquadRunningTask[]>(() => [...INITIAL_RUNNING_TASKS]);
 	const [scheduledTasks, setScheduledTasks] = useState<SquadScheduledTask[]>(() => [...INITIAL_SCHEDULED_TASKS]);
+
+	useEffect(() => {
+		if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
+			window.scrollTo(0, 0);
+		}
+	}, [stage, published]);
 
 	const activeStageMeta = useMemo(
 		() =>
@@ -151,7 +157,7 @@ export function OnboardingDemo({
 
 	return (
 		<div className="ob-shell" data-onboarding-stage={stage} data-onboarding-path={path}>
-			<header className="ob-topbar">
+			<header className="ob-topbar" aria-label={common.brand}>
 				<div className="ob-topbar__start">
 					<span className="ob-brand">
 						<SignalBrandMark size={20} />
@@ -241,7 +247,7 @@ export function OnboardingDemo({
 				</div>
 			</header>
 
-			<main className={`ob-main${isNarrow ? " ob-main--narrow" : ""}`}>
+			<main className={`ob-main${isNarrow ? " ob-main--narrow" : ""}`} aria-label={activeStageMeta[locale].title}>
 				<StageTrack
 					className="ob-stage-track"
 					stages={trackStages}

@@ -80,7 +80,7 @@ function PriceRatingScatter({
 	const youY = yPos(dataset.yourTargetRating);
 
 	return (
-		<section className="ob-scatter-wrap" aria-label={copy.scatterTitle}>
+		<section className="ob-scatter-wrap" dir="ltr" aria-label={copy.scatterTitle}>
 			<svg className="ob-scatter-svg" viewBox="0 0 440 226" aria-hidden="true">
 				{[3.8, 4.2, 4.6, 5.0].map((rating) => {
 					const y = yPos(rating);
