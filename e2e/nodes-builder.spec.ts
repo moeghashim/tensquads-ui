@@ -53,9 +53,10 @@ test("Palette scrolls within the canvas at a short desktop viewport", async ({ p
 			const paletteBox = await palette.boundingBox();
 			const canvasBox = await canvas.boundingBox();
 			return (
-				paletteBox !== null && canvasBox !== null
-				&& paletteBox.y >= canvasBox.y
-				&& paletteBox.y + paletteBox.height <= canvasBox.y + canvasBox.height
+				paletteBox !== null &&
+				canvasBox !== null &&
+				paletteBox.y >= canvasBox.y &&
+				paletteBox.y + paletteBox.height <= canvasBox.y + canvasBox.height
 			);
 		})
 		.toBe(true);

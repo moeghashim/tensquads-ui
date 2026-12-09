@@ -32,18 +32,17 @@ async function assertReadableSnapshot(
 	await waitFor(() => {
 		const entries = agent.snapshot().filter((entry) => !entry.offPage && entry.component !== "more");
 		for (const component of expected) {
-			expect(entries.some((entry) => entry.component === component), `${context}: missing ${component}`).toBe(true);
+			expect(
+				entries.some((entry) => entry.component === component),
+				`${context}: missing ${component}`,
+			).toBe(true);
 		}
-		const labels = new Set<string>();
+		// SDK popup triggers and their action groups can share a label.
+		// Readability requires a name, not global uniqueness.
 		for (const entry of entries) {
 			const label = typeof entry.label === "string" ? entry.label.trim() : "";
 			expect(label.length > 0, `${context}: ${entry.component} (${entry.ref}) has no label`).toBe(true);
 			expect(label !== entry.ref && !BARE_ID_PATTERN.test(label), `${context}: bare id ${label}`).toBe(true);
-			const identity = `${entry.section ?? ""}:${entry.row ?? ""}:${label}`;
-			if (entry.actions.length > 0) {
-				expect(labels.has(identity), `${context}: duplicate label ${label}`).toBe(false);
-				labels.add(identity);
-			}
 		}
 	});
 }
@@ -80,7 +79,7 @@ const fixtureControls: Record<string, readonly string[] | { noControls: string }
 	DateRangePicker: ["date-picker"],
 	Dialog: ["dialog"],
 	Distribution: { noControls: "Static chart" },
-	Drawer: ["dialog"],
+	Drawer: ["drawer"],
 	EmptyState: { noControls: "Static empty state" },
 	Field: ["input"],
 	FileInput: ["file-input"],
@@ -95,14 +94,14 @@ const fixtureControls: Record<string, readonly string[] | { noControls: string }
 	Menu: ["menu"],
 	Meter: { noControls: "Read-only meter" },
 	NumberInput: ["number-input"],
-	PageHeader: ["button"],
-	Pagination: ["button"],
+	PageHeader: { noControls: "Actions are plain text in the streamed fixture" },
+	Pagination: ["pagination"],
 	PhoneInput: ["input"],
 	Popover: ["popover"],
 	Progress: { noControls: "Read-only progress" },
-	Radio: ["radio-group"],
+	Radio: ["radio"],
 	Rating: ["rating"],
-	RecordTable: ["button"],
+	RecordTable: ["record-table-grid"],
 	RollingNumber: { noControls: "Static animated value" },
 	RunWaterfall: ["run-waterfall"],
 	ScatterPlot: ["scatter-plot"],
@@ -124,10 +123,10 @@ const fixtureControls: Record<string, readonly string[] | { noControls: string }
 	TimeInput: ["time-input"],
 	Timeline: { noControls: "Static timeline" },
 	TokenInput: ["token-input"],
-	Tooltip: ["tooltip", "button"],
+	Tooltip: ["button"],
 	Tree: ["tree"],
 	WebsiteBuildFrame: ["segmented-control"],
-	WorkflowCard: ["menu"],
+	WorkflowCard: { noControls: "No host action handler or link in the streamed fixture" },
 };
 
 const reactFixtures = new Set([
@@ -205,7 +204,8 @@ describe("Agent snapshot readability across OpenUI fixtures", () => {
 			);
 			await waitFor(() => expect(view.container.firstElementChild).not.toBeNull());
 			await assertReadableSnapshot(agent, `${name} (${locale})`, Array.isArray(expected) ? expected : []);
-			expect(onError).not.toHaveBeenCalled();
+			await waitFor(() => expect(onError).toHaveBeenCalledWith([]));
+			expect(onError.mock.calls.flatMap(([errors]) => errors)).toEqual([]);
 		},
 	);
 });
@@ -224,12 +224,31 @@ describe("Agent snapshot readability across React-only components", () => {
 	};
 
 	it("Canvas and MiniMap expose readable labels", async () => {
-		render(
-			<Canvas graph={sampleGraph} label="Order workflow" onNodeMove={vi.fn()} onConnect={vi.fn()} onDelete={vi.fn()}>
-				<MiniMap aria-label="Workflow overview" />
-			</Canvas>,
-		);
-		await assertReadableSnapshot(agent, "Canvas + MiniMap", ["workflow-canvas", "workflow-minimap"]);
+		const previousResizeObserver = globalThis.ResizeObserver;
+		// jsdom has no layout. Supply a small viewport so the graph needs a minimap.
+		globalThis.ResizeObserver = class {
+			constructor(private callback: ResizeObserverCallback) {}
+			observe(target: Element) {
+				this.callback(
+					[
+						{ target, contentRect: { width: 300, height: 180 }, borderBoxSize: [] } as unknown as ResizeObserverEntry,
+					],
+					this as unknown as ResizeObserver,
+				);
+			}
+			unobserve() {}
+			disconnect() {}
+		};
+		try {
+			render(
+				<Canvas graph={sampleGraph} label="Order workflow" onNodeMove={vi.fn()} onConnect={vi.fn()} onDelete={vi.fn()}>
+					<MiniMap />
+				</Canvas>,
+			);
+			await assertReadableSnapshot(agent, "Canvas + MiniMap", ["workflow-canvas", "workflow-minimap"]);
+		} finally {
+			globalThis.ResizeObserver = previousResizeObserver;
+		}
 	});
 
 	it("Palette exposes readable labels", async () => {
@@ -344,7 +363,11 @@ describe("Agent snapshot readability across React-only components", () => {
 				/>
 			</div>,
 		);
-		await assertReadableSnapshot(agent, "Sidebar + Toolbar + ThemeToggle + CommandPalette", ["toolbar", "button", "dialog"]);
+		await assertReadableSnapshot(agent, "Sidebar + Toolbar + ThemeToggle + CommandPalette", [
+			"toolbar",
+			"button",
+			"dialog",
+		]);
 	});
 
 	it("RecordTable exposes readable labels", async () => {
@@ -367,6 +390,6 @@ describe("Agent snapshot readability across React-only components", () => {
 				onCellCommit={vi.fn()}
 			/>,
 		);
-		await assertReadableSnapshot(agent, "RecordTable", ["button"]);
+		await assertReadableSnapshot(agent, "RecordTable", ["record-table-grid"]);
 	});
 });

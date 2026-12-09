@@ -132,9 +132,11 @@ describe("With allow, step.confirm carries the confirmation sentence", () => {
 		const rowMenu = agent.snapshot().find((entry) => !entry.offPage && entry.component === "menu" && entry.open);
 		if (target === "row") expect(rowMenu).toBeDefined();
 		const result = await agent.act({
-			steps: [target === "row"
-				? { ref: rowMenu!.ref, action: "press", args: ["Delete product"] }
-				: { ref: "Delete selected", action: "press" }],
+			steps: [
+				target === "row"
+					? { ref: rowMenu!.ref, action: "press", args: ["Delete product"] }
+					: { ref: "Delete selected", action: "press" },
+			],
 		});
 		expect(result.ok, result.error?.message).toBe(true);
 		expect(seenSteps.at(-1)?.confirm).toBe(target === "row" ? "Delete 1 product" : "Delete 1 products");
@@ -361,28 +363,46 @@ describe("Canvas and Palette agent actions and readable snapshots", () => {
 		{ locale: "en", nodes: [], edges: ["e1"], sentence: "Delete 1 connection from Support flow", ids: [] },
 		{ locale: "ar", nodes: [], edges: ["e1"], sentence: "حذف اتصال واحد من Support flow", ids: [] },
 		{
-			locale: "en", nodes: ["Start", "Review order", "Finish"], edges: [],
-			sentence: "Delete Start, Review order and Finish from Support flow", ids: ["n1", "n2", "n4"],
+			locale: "en",
+			nodes: ["n1", "n2", "n4"],
+			edges: [],
+			sentence: "Delete Start, Review order and Finish from Support flow",
+			ids: ["n1", "n2", "n4"],
 		},
 		{
-			locale: "ar", nodes: ["Start", "Review order", "Finish"], edges: [],
-			sentence: "حذف Start وReview order وFinish من Support flow", ids: ["n1", "n2", "n4"],
+			locale: "ar",
+			nodes: ["n1", "n2", "n4"],
+			edges: [],
+			sentence: "حذف Start وReview order وFinish من Support flow",
+			ids: ["n1", "n2", "n4"],
 		},
 		{
-			locale: "en", nodes: ["Start", "Finish"], edges: [],
-			sentence: "Delete Start and Finish from Support flow", ids: ["n1", "n4"],
+			locale: "en",
+			nodes: ["Start", "Finish"],
+			edges: [],
+			sentence: "Delete Start and Finish from Support flow",
+			ids: ["n1", "n4"],
 		},
 		{
-			locale: "en", nodes: ["Start"], edges: ["e1"],
-			sentence: "Delete Start and 1 connection from Support flow", ids: ["n1"],
+			locale: "en",
+			nodes: ["Start"],
+			edges: ["e1"],
+			sentence: "Delete Start and 1 connection from Support flow",
+			ids: ["n1"],
 		},
 		{
-			locale: "ar", nodes: ["Start"], edges: ["e1"],
-			sentence: "حذف Start واتصال واحد من Support flow", ids: ["n1"],
+			locale: "ar",
+			nodes: ["Start"],
+			edges: ["e1"],
+			sentence: "حذف Start واتصال واحد من Support flow",
+			ids: ["n1"],
 		},
 		{
-			locale: "ar", nodes: ["Start", "Finish"], edges: [],
-			sentence: "حذف Start وFinish من Support flow", ids: ["n1", "n4"],
+			locale: "ar",
+			nodes: ["Start", "Finish"],
+			edges: [],
+			sentence: "حذف Start وFinish من Support flow",
+			ids: ["n1", "n4"],
 		},
 	] satisfies Array<{ locale: "en" | "ar"; nodes: string[]; edges: string[]; sentence: string; ids: string[] }>)(
 		"confirms the selected nodes and edges: $sentence",
@@ -415,11 +435,7 @@ describe("Canvas and Palette agent actions and readable snapshots", () => {
 			const onDelete = vi.fn();
 			const connectedGraph: WorkflowGraph = {
 				...graph,
-				edges: [
-					...graph.edges,
-					{ id: "e2", from: "n2", to: "n4" },
-					{ id: "e3", from: "n3", to: "n4" },
-				],
+				edges: [...graph.edges, { id: "e2", from: "n2", to: "n4" }, { id: "e3", from: "n3", to: "n4" }],
 			};
 			render(<Canvas graph={connectedGraph} label="Support flow" locale={locale} onDelete={onDelete} />);
 			const canvas = agent.snapshot().find((entry) => !entry.offPage && entry.component === "workflow-canvas");
@@ -471,7 +487,9 @@ describe("Canvas and Palette agent actions and readable snapshots", () => {
 		"refuses removal arguments $args without deleting another target",
 		async ({ args }) => {
 			const onDelete = vi.fn();
-			render(<Canvas graph={graph} label="Support flow" selection={{ nodes: ["n1"], edges: [] }} onDelete={onDelete} />);
+			render(
+				<Canvas graph={graph} label="Support flow" selection={{ nodes: ["n1"], edges: [] }} onDelete={onDelete} />,
+			);
 			allowDecision = true;
 			const removed = await agent.act({ steps: [{ ref: "Delete from Support flow", action: "remove", args }] });
 			expect(removed.ok).toBe(false);
@@ -509,7 +527,9 @@ describe("Canvas and Palette agent actions and readable snapshots", () => {
 		view.rerender(
 			<Canvas graph={graph} label="Support flow" selection={{ nodes: ["n4"], edges: [] }} onDelete={onDelete} />,
 		);
-		const replacement = agent.snapshot().find((entry) => !entry.offPage && entry.component === "workflow-canvas-remove");
+		const replacement = agent
+			.snapshot()
+			.find((entry) => !entry.offPage && entry.component === "workflow-canvas-remove");
 		expect(replacement?.confirm).toBe("Delete Finish from Support flow");
 		approve(true);
 		await removal;
