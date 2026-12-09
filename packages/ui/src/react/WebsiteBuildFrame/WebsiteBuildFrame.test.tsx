@@ -531,7 +531,7 @@ describe("WebsiteBuildFrame", () => {
 		expect(onError.mock.calls.flatMap((call) => call[0] ?? [])).toEqual([]);
 	});
 
-	it("preserves reader device switches across later stream chunks that keep device and locale unchanged", () => {
+	it("preserves reader switches across partial trailing arguments with unchanged device and locale", () => {
 		const onError = vi.fn();
 		const prefix = `root = WebsiteBuildFrame("nightgriddle.sa", ${JSON.stringify(SAMPLE_SECTIONS)}, "mobile", "ar"`;
 		const { container, rerender } = render(
@@ -543,20 +543,28 @@ describe("WebsiteBuildFrame", () => {
 		expect(root).toHaveAttribute("data-frame-locale", "ar");
 
 		fireEvent.click(screen.getByRole("radio", { name: "Desktop" }));
-		expect(container.querySelector('[data-slot="website-build-frame"]')).toHaveAttribute("data-device", "desktop");
+		fireEvent.click(screen.getByRole("radio", { name: "English" }));
+		expect(root).toHaveAttribute("data-device", "desktop");
+		expect(root).toHaveAttribute("data-frame-locale", "en");
 
-		rerender(
-			<TensquadsRenderer
-				stream={`${prefix}, "ready", "angkor", true)`}
-				locale="en"
-				isStreaming={false}
-				onError={onError}
-			/>,
-		);
-		const updatedRoot = container.querySelector('[data-slot="website-build-frame"]');
-		expect(updatedRoot).toHaveAttribute("data-device", "desktop");
-		expect(updatedRoot).toHaveAttribute("data-frame-locale", "ar");
-		expect(updatedRoot).toHaveAttribute("data-status", "ready");
+		for (const [suffix, isStreaming, status] of [
+			[', "rea', true, "building"],
+			[', "ready"', true, "ready"],
+			[', "ready", "ang', true, "ready"],
+			[', "ready", "angkor", true)', false, "ready"],
+		] as const) {
+			rerender(
+				<TensquadsRenderer stream={`${prefix}${suffix}`} locale="en" isStreaming={isStreaming} onError={onError} />,
+			);
+			const updatedRoot = container.querySelector('[data-slot="website-build-frame"]');
+			expect(updatedRoot).toBe(root);
+			expect(updatedRoot).toHaveAttribute("data-device", "desktop");
+			expect(updatedRoot).toHaveAttribute("data-frame-locale", "en");
+			expect(updatedRoot).toHaveAttribute("data-status", status);
+			expect(screen.getByRole("radio", { name: "Desktop" })).toHaveAttribute("aria-checked", "true");
+			expect(screen.getByRole("radio", { name: "English" })).toHaveAttribute("aria-checked", "true");
+			expect(container.querySelector('[data-slot="website-build-frame-content"]')).toHaveAttribute("dir", "ltr");
+		}
 		expect(onError.mock.calls.flatMap((call) => call[0] ?? [])).toEqual([]);
 	});
 });
