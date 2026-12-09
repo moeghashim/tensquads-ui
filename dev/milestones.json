@@ -247,13 +247,33 @@
     },
     {
       "id": "v0.12-record-table",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-record-table-comps",
         "002-record-table-core",
         "003-record-table-editing",
         "004-record-table-columns",
         "005-agent-column-and-products"
+      ]
+    },
+    {
+      "id": "v0.13-brand-followups",
+      "status": "active",
+      "tasks": [
+        "001-design-sync",
+        "002-inter-cleanup",
+        "003-mascots-page-portraits",
+        "004-touch-text-fields",
+        "005-portrait-comps",
+        "006-portrait-assets",
+        "007-squadmate-portraits",
+        "008-portrait-site-pages",
+        "009-record-table-calm",
+        "010-products-calm",
+        "011-portrait-base-url",
+        "012-gate-speed",
+        "013-design-rules",
+        "014-density-segmented"
       ]
     }
   ]

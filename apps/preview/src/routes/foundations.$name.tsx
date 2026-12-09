@@ -383,7 +383,7 @@ function Logo({ copy }: { copy: DesignCopy }) {
 function Mascots({ locale }: { locale: Locale }) {
 	const copy = siteCopy[locale].designSystem;
 	return (
-		<section id="squadmates" className="foundation-assets">
+		<section id="squadmates" className="foundation-assets foundation-mascots">
 			{mascots.map((mascot) => {
 				const agent = AGENT_ROLE_TO_SLUG[mascot.id as keyof typeof AGENT_ROLE_TO_SLUG];
 				const name = squadmateCharacterName(agent, locale);
@@ -395,32 +395,35 @@ function Mascots({ locale }: { locale: Locale }) {
 						<img
 							src={portrait640}
 							srcSet={`${portrait320} 320w, ${portrait640} 640w`}
-							sizes="64px"
+							sizes="160px"
 							width={width}
 							height={height}
+							style={{ aspectRatio: `${width} / ${height}` }}
 							alt=""
 							loading="lazy"
 							decoding="async"
 						/>
-						<div>
-							<h2>{name}</h2>
-							<p lang="en" dir="ltr">
-								{mascot.namedAfter}
-							</p>
+						<div className="foundation-mascot__details">
+							<div className="foundation-mascot__header">
+								<h2>{name}</h2>
+								<p lang="en" dir="ltr">
+									{mascot.namedAfter}
+								</p>
+							</div>
+							<dl className="foundation-mascot__palette" aria-label={copy.mascotPalette}>
+								{Object.entries(mascot.palette).map(([name, value]) => (
+									<div key={name}>
+										<dt>
+											<code>{name}</code>
+										</dt>
+										<dd>
+											<span aria-hidden="true" style={{ backgroundColor: value }} />
+											<code>{value}</code>
+										</dd>
+									</div>
+								))}
+							</dl>
 						</div>
-						<dl className="foundation-mascot__palette" aria-label={copy.mascotPalette}>
-							{Object.entries(mascot.palette).map(([name, value]) => (
-								<div key={name}>
-									<dt>
-										<code>{name}</code>
-									</dt>
-									<dd>
-										<span aria-hidden="true" style={{ backgroundColor: value }} />
-										<code>{value}</code>
-									</dd>
-								</div>
-							))}
-						</dl>
 						<details className="foundation-disclosure">
 							<summary>{copy.mascotStates}</summary>
 							<SquadmateStates agent={agent} locale={locale} size={48} />

@@ -25,7 +25,7 @@ async function listFiles(checkout, directory) {
 	return found.sort();
 }
 const repository = "https://github.com/moeghashim/tensquads-design-system.git";
-const defaultCommit = "4af36e323e838782146291f75712404a0e57db06";
+const defaultCommit = "f9af04b0bbb5b2ec895f17589848cc17a48aaee9";
 const root = resolve("design");
 const commit = (process.argv[2] === "--" ? process.argv[3] : process.argv[2]) ?? defaultCommit;
 if (!/^[0-9a-f]{40}$/i.test(commit)) throw new Error("Pass a full 40-character commit SHA.");
@@ -61,6 +61,9 @@ try {
 		["mascots/mascots.json", "mascots/mascots.json"],
 		...(await listFiles(checkout, "mascots/avatars")).map((path) => [path, path]),
 		...(await listFiles(checkout, "mascots/portraits/web")).map((path) => [path, path]),
+		...(await listFiles(checkout, "mascots/portraits/avatar"))
+			.filter((path) => path.endsWith(".webp"))
+			.map((path) => [path, path]),
 		...(await listFiles(checkout, "screens"))
 			.filter((path) => !path.startsWith("screens/inventory/"))
 			.map((path) => [path, path]),

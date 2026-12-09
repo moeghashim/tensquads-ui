@@ -139,25 +139,19 @@
 		filter: saturate(.92);
 	}
 
-	.mascot-hero__drawing .ts-squadmate,
-	.mascot-hero__drawing svg {
+	.mascot-hero__drawing .ts-squadmate {
 		display: block;
 		inline-size: 100%;
-	}
-
-	.mascot-hero__drawing svg {
 		block-size: auto;
-	}
-
-	.mascot-hero__drawing svg > g {
-		pointer-events: visiblePainted;
+		aspect-ratio: 1;
+		pointer-events: auto;
 	}
 
 	.mascot-hero__drawing .ts-squadmate[data-animated] * {
 		animation: none !important;
 	}
 
-	.mascot-hero__drawing .ts-squadmate:not([data-state="planning"]) .sm-badge {
+	.mascot-hero__drawing .ts-squadmate:not([data-state="planning"]) .ts-squadmate__badge {
 		display: none;
 	}
 
@@ -231,84 +225,13 @@
 		text-decoration: none;
 	}
 
-	.mascot-hero__mate .sm-arm-l:not(.sm-raised) {
-		transform: var(--pose-left-arm, none);
-	}
-	.mascot-hero__mate .sm-arm-r {
-		transform: var(--pose-right-arm, none);
-	}
-	.mascot-hero__mate .sm-all {
-		transform: var(--pose-all, none);
-	}
-	.mascot-hero__mate .sm-face {
-		transform: var(--pose-face, none);
-	}
-	.mascot-hero__mate .sm-foot-l {
-		transform: var(--pose-left-foot, none);
-	}
-	.mascot-hero__mate .sm-foot-r {
-		transform: var(--pose-right-foot, none);
-	}
-	.mascot-hero__mate .sm-shadow {
-		transform: var(--pose-shadow, none);
+	.mascot-hero__drawing {
+		transform-origin: 50% 86%;
+		transition: transform var(--ts-duration-enter) var(--ts-ease-pop);
 	}
 
-	.mascot-hero__mate[data-pose="cheer"] {
-		--pose-all: translateY(-8px);
-		--pose-left-arm: rotate(96deg);
-		--pose-right-arm: rotate(-60deg);
-		--pose-face: translateY(-4px) rotate(-3deg);
-	}
-	.mascot-hero__mate[data-pose="jump"] {
-		--pose-all: translateY(-46px) rotate(-3deg);
-		--pose-left-arm: rotate(92deg);
-		--pose-right-arm: rotate(-55deg);
-		--pose-left-foot: rotate(14deg) translateY(-6px);
-		--pose-right-foot: rotate(-10deg);
-		--pose-shadow: scale(.62);
-	}
-	.mascot-hero__mate[data-pose="wave"] {
-		--pose-left-arm: rotate(100deg);
-		--pose-all: rotate(2deg);
-		--pose-face: rotate(4deg);
-	}
-	.mascot-hero__mate[data-pose="hips"] {
-		--pose-left-arm: rotate(-28deg);
-		--pose-right-arm: rotate(30deg);
-		--pose-all: scale(1.02, .99);
-	}
-	.mascot-hero__mate[data-pose="lean-in"] {
-		--pose-all: rotate(7deg);
-		--pose-face: rotate(5deg) translateX(4px);
-		--pose-right-arm: rotate(-35deg);
-	}
-	.mascot-hero__mate[data-pose="lean-out"] {
-		--pose-all: rotate(-7deg);
-		--pose-face: rotate(-5deg) translateX(-4px);
-		--pose-left-arm: rotate(40deg);
-	}
-	.mascot-hero__mate[data-pose="think"] {
-		--pose-face: translateY(-6px) rotate(-8deg);
-		--pose-left-arm: rotate(30deg);
-		--pose-all: rotate(-2deg);
-	}
-	.mascot-hero__mate[data-pose="step"] {
-		--pose-right-foot: translateY(-16px) rotate(-12deg);
-		--pose-all: rotate(3deg);
-		--pose-left-arm: rotate(60deg);
-	}
-	.mascot-hero__mate[data-pose="peek"] {
-		--pose-all: rotate(-9deg) translateX(-6px);
-		--pose-face: translateX(-8px) rotate(-6deg);
-		--pose-right-arm: rotate(-45deg);
-	}
-	.mascot-hero__mate[data-pose="leader"] {
-		--pose-right-arm: rotate(-40deg);
-		--pose-right-foot: translateY(-6px) rotate(-6deg);
-		--pose-face: rotate(-3deg);
-	}
-	.mascot-hero__mate:is([data-agent="rio"], [data-agent="zurich"]) {
-		--pose-right-arm: rotate(-12deg);
+	.mascot-hero__mate:is(:hover, :focus-visible) .mascot-hero__drawing {
+		transform: translateY(-6%) scale(1.04);
 	}
 
 	@keyframes mascot-hero-hop {
@@ -323,8 +246,28 @@
 		}
 	}
 
+	[data-ts-motion-reduced] .mascot-hero__drawing,
+	[data-ts-motion-reduced] .mascot-hero__tag {
+		transition: none;
+	}
+
+	[data-ts-motion-reduced] .mascot-hero__mate:is(:hover, :focus-visible) .mascot-hero__drawing {
+		transform: none;
+	}
+
+	[data-ts-motion-reduced] .mascot-hero__drawing[data-hopping] {
+		animation: none;
+	}
+
 	@media (prefers-reduced-motion: reduce) {
-		.mascot-hero__tag { transition: none; }
+		.mascot-hero__drawing,
+		.mascot-hero__tag {
+			transition: none;
+		}
+
+		.mascot-hero__mate:is(:hover, :focus-visible) .mascot-hero__drawing {
+			transform: none;
+		}
 	}
 
 	@media (max-width: 48rem) {

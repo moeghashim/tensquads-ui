@@ -1,6 +1,7 @@
 node_modules/
 dist/
 packages/ui/dist/
+packages/ui/src/squadmates/portraits/
 .wrangler/
 playwright-report/
 test-results/

@@ -12,10 +12,11 @@ const contentTypes: Record<string, string> = {
 	".svg": "image/svg+xml",
 	".png": "image/png",
 	".jpg": "image/jpeg",
+	".webp": "image/webp",
 };
 
 export function designStatic(): Plugin {
-	const folders = ["screens", "pages", "mascots/avatars", "mascots/svg", "logo"];
+	const folders = ["screens", "pages", "mascots/avatars", "mascots/portraits/web", "mascots/svg", "logo"];
 	const paths = folders.flatMap((folder) =>
 		readdirSync(new URL(`${folder}/`, designRoot), { recursive: true, withFileTypes: true })
 			.filter((entry) => entry.isFile())
@@ -26,6 +27,10 @@ export function designStatic(): Plugin {
 		const asset = relative(fileURLToPath(designRoot), path).replaceAll("\\", "/");
 		if (asset.startsWith(`pages/${archivedHomepage.pageId}/`)) continue;
 		assets.set(`/design/${asset}`, path);
+	}
+	for (const entry of readdirSync(new URL("mascots/portraits/avatar/", designRoot), { withFileTypes: true })) {
+		if (!entry.isFile()) continue;
+		assets.set(`/squadmates/portraits/${entry.name}`, `${entry.parentPath}/${entry.name}`);
 	}
 
 	return {

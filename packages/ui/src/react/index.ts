@@ -590,6 +590,7 @@ export type {
 	InputKind,
 	RecordColumn,
 	RecordTableColumnsButtonProps,
+	RecordTableDensity,
 	RecordTableFilterBarProps,
 	RecordTableProps,
 	RowMenuTarget,
@@ -699,9 +700,10 @@ export {
 } from "./Slider/Slider.js";
 export type { SplitButtonItem, SplitButtonProps, SplitButtonVariant } from "./SplitButton/SplitButton.js";
 export { SplitButton } from "./SplitButton/SplitButton.js";
-export type { SquadmateProps } from "./Squadmate/Squadmate.js";
+export type { SquadmatePortraitsProps, SquadmateProps } from "./Squadmate/Squadmate.js";
 export {
 	Squadmate,
+	SquadmatePortraits,
 	squadmateAccessibleName,
 	squadmateCharacterName,
 	squadmateStateLabel,

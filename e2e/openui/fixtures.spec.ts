@@ -20,6 +20,7 @@ for (const locale of ["en", "ar"] as const) {
 			await page.goto(
 				`/components/${component.name}?locale=${locale}&dir=${locale === "ar" ? "rtl" : "ltr"}&theme=light`,
 			);
+			await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 			await expect(page.getByRole("heading", { name: component.name, level: 1, exact: true })).toBeVisible();
 			const fixtureRegion = page.getByRole("region", {
 				name: locale === "en" ? "OpenUI fixture" : "عينة OpenUI",
@@ -70,11 +71,13 @@ for (const locale of ["en", "ar"] as const) {
 				await expect(image).toBeVisible();
 				await expect(image).toHaveCSS("width", "64px");
 				await expect(image).toHaveCSS("height", "64px");
-				const animated = fixtureRegion.getByRole("img", {
-					name: locale === "en" ? "Petra, Running skill" : "بترا، قيد العمل",
-				});
-				await expect(animated.locator("svg")).toHaveCount(1);
-				await expect(animated).toHaveAttribute("data-state", "running");
+				const animated = fixtureRegion.locator('.ts-squadmate[data-animated][data-state="running"]');
+				await expect(animated).toHaveCount(1);
+				await expect(
+					animated.getByRole("img", {
+						name: locale === "en" ? "Petra, Running skill" : "بترا، قيد العمل",
+					}),
+				).toBeVisible();
 			} else if (component.name === "Dialog") {
 				const trigger = locale === "en" ? "Review" : "مراجعة";
 				await expect(fixtureRegion.getByRole("button", { name: trigger })).toBeVisible();

@@ -1,6 +1,6 @@
 commands:
   # The gate's checkout has no node_modules, so install them first (exit 127 "biome: command not found" otherwise).
-  test: 'CI=true MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- sh -c "pnpm install --frozen-lockfile && pnpm run verify"'
+  test: 'CI=true MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- sh -c "pnpm install --frozen-lockfile && pnpm run check:all && pnpm run e2e:gate"'
   lint: 'CI=true MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- sh -c "pnpm install --frozen-lockfile && pnpm run check"'
 
 
@@ -23,14 +23,19 @@ document:
   instructions: |
     Do not edit PLAN.md, AGENTS.md, or any file under dev/.
     These files define approved scope and task boundaries. Report a gap instead of changing them.
+    DESIGN.md is the first file agents read for layouts and visual rules. Keep its rules even when a component doc repeats them. Never replace DESIGN.md rules with a link; add to them or correct them instead.
 
-# Open every PR against the milestone branch, never main (a PR against main
-# makes the DCO app check the whole milestone history). Change at each milestone.
+# Default base branch; each run passes `--base-branch <milestone branch>` so
+# PRs open against the milestone branch rather than main.
 pr:
-  base_branch: v0.3-workflow
+  base_branch: main
 
 # Rewriting a commit strands the branch in gate custody (tasks 003 and 006).
 review:
   instructions: |
     Never amend, reword, squash, rebase or otherwise rewrite existing commits.
     Add every fix as a new commit. Do not edit PLAN.md, AGENTS.md, dev/** or design/**.
+    After you edit files, run `pnpm install --frozen-lockfile --prefer-offline`, then
+    `node_modules/.bin/biome check --write` on the changed files, and
+    `node scripts/build-llms.mjs` if a component `.md` file changed. Commit the result
+    with the fix. If the install fails, say so in the fix summary.

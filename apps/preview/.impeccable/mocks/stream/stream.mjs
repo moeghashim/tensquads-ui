@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 const R = new URL("../../../../../", import.meta.url).pathname.replace(/\/$/, "");
 const tokens = readFileSync(`${R}/packages/ui/src/tokens/tokens.css`, "utf8");
 const petra = readFileSync(`${R}/design/mascots/svg/petra.svg`, "utf8").replace(/<\?xml[^>]*>/, "").replace("<svg ", '<svg class="sm" ');
-const font = (f) => `${R}/packages/ui/src/fonts/inter/${f}`;
+const font = (f) => `${R}/packages/ui/src/fonts/ibm-plex-sans/${f}`;
 const lines = [
   ['Squadmate', '"petra", "running", 64, "en"'],
   ['Badge', '"Checking", "info"'],
@@ -17,12 +17,12 @@ const T = {
   ar: { dir: "rtl", eyebrow: "من البث إلى الشاشة", h2: "يبثّه الوكيل، وتعرضه المكتبة.", lead: "ترسل بترا سبعة أسطر من OpenUI، فيصبح كل سطر مكوّنًا حقيقيًا، بالعربية أو الإنجليزية، فاتحًا أو داكنًا.", en: "English", ar: "العربية", replay: "إعادة التشغيل", stream: "بث OpenUI", rendered: "النتيجة", live: "مباشر", title: "بترا تُعِدّ متجرك", sub: "تنفيذ المهارة", badge: "قيد التحقق", store: "اسم المتجر", storeV: "سوق بنّاء", email: "راسلني عند الانتهاء", cadence: "دورة الفوترة", weekly: "أسبوعيًا", monthly: "شهريًا", back: "إعادة", approve: "اعتماد الخطة", step: "السطر 7 من 7", fixture: "home-demo.fixture.ar.txt" },
 };
 const css = `
-@font-face{font-family:Inter;src:url(${font("Inter-Regular.woff2")});font-weight:400}
-@font-face{font-family:Inter;src:url(${font("Inter-Medium.woff2")});font-weight:500}
-@font-face{font-family:Inter;src:url(${font("Inter-SemiBold.woff2")});font-weight:600}
+@font-face{font-family:"IBM Plex Sans";src:url(${font("IBMPlexSans-Regular.woff2")});font-weight:400}
+@font-face{font-family:"IBM Plex Sans";src:url(${font("IBMPlexSans-Medium.woff2")});font-weight:500}
+@font-face{font-family:"IBM Plex Sans";src:url(${font("IBMPlexSans-SemiBold.woff2")});font-weight:600}
 @font-face{font-family:"IBM Plex Sans Arabic";src:url(${R}/packages/ui/src/fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-Regular.woff2)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ts-canvas);color:var(--ts-text);font-family:Inter,"IBM Plex Sans Arabic",var(--ts-font-sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--ts-canvas);color:var(--ts-text);font-family:"IBM Plex Sans","IBM Plex Sans Arabic",var(--ts-font-sans);-webkit-font-smoothing:antialiased}
 .wrap{max-inline-size:1216px;margin-inline:auto;padding:72px 32px}
 .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;margin-block-end:32px}
 .eyebrow{font-size:13px;font-weight:500;color:var(--ts-text-secondary);margin:0 0 10px}

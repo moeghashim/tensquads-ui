@@ -404,14 +404,16 @@ test("templates are discoverable from the site navigation and the agent index", 
 test("list search and status filters can be cleared from the empty state", async ({ page }) => {
 	test.skip(!isRouteSelected("/templates/list"), "Route /templates/list not in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/list");
-	const table = page.frameLocator(".stage-frame").getByRole("table", { name: "Companies" });
+	const preview = page.frameLocator(".stage-frame");
+	await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const table = preview.getByRole("table", { name: "Companies" });
 	await expect(table.getByText("Coast Supply")).toBeVisible();
-	await page.frameLocator(".stage-frame").getByRole("button", { name: "Active only" }).click();
+	await preview.getByRole("button", { name: "Active only" }).click();
 	await expect(table.getByText("Coast Supply")).toHaveCount(0);
-	const search = page.frameLocator(".stage-frame").getByRole("searchbox", { name: "Search companies" });
+	const search = preview.getByRole("searchbox", { name: "Search companies" });
 	await search.fill("no match");
-	await expect(page.frameLocator(".stage-frame").getByText("No matching companies")).toBeVisible();
-	await page.frameLocator(".stage-frame").getByRole("button", { name: "Clear filters" }).click();
+	await expect(preview.getByText("No matching companies")).toBeVisible();
+	await preview.getByRole("button", { name: "Clear filters" }).click();
 	await expect(search).toHaveValue("");
 	await expect(table.getByText("Coast Supply")).toBeVisible();
 });
@@ -420,27 +422,30 @@ test("orders clear combined filters with one pointer click", async ({ page }) =>
 	test.skip(!isRouteSelected("/templates/list-detail"), "Route /templates/list-detail not in E2E_ROUTES");
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/list-detail");
-	const search = page.frameLocator(".stage-frame").getByRole("searchbox", { name: "Search orders" });
+	const preview = page.frameLocator(".stage-frame");
+	await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const search = preview.getByRole("searchbox", { name: "Search orders" });
 	await search.fill("#1044");
-	await page.frameLocator(".stage-frame").getByRole("button", { name: "Status: All" }).click();
-	await page.frameLocator(".stage-frame").getByRole("menuitemradio", { name: "Processing", exact: true }).click();
+	await preview.getByRole("button", { name: "Status: All" }).click();
+	await preview.getByRole("menuitemradio", { name: "Processing", exact: true }).click();
 	await page.keyboard.press("Escape");
-	await expect(page.frameLocator(".stage-frame").getByText("No orders match", { exact: true })).toBeVisible();
-	await expect(page.frameLocator(".stage-frame").locator("[data-starting-style], [data-ending-style]")).toHaveCount(0);
-	await page.frameLocator(".stage-frame").getByRole("button", { name: "Clear filters", exact: true }).click();
+	await expect(preview.getByText("No orders match", { exact: true })).toBeVisible();
+	await expect(preview.locator("[data-starting-style], [data-ending-style]")).toHaveCount(0);
+	await preview.getByRole("button", { name: "Clear filters", exact: true }).click();
 	await expect(search).toHaveValue("");
-	await expect(page.frameLocator(".stage-frame").getByRole("button", { name: "Status: All" })).toBeVisible();
-	const orders = page.frameLocator(".stage-frame").getByRole("table", { name: "Orders" });
+	await expect(preview.getByRole("button", { name: "Status: All" })).toBeVisible();
+	const orders = preview.getByRole("table", { name: "Orders" });
 	await expect(orders.getByRole("row").filter({ hasText: "#1044" })).toBeVisible();
-	await expect(page.frameLocator(".stage-frame").getByText("Showing 6 of 128", { exact: true })).toBeVisible();
-	await expect(page.frameLocator(".stage-frame").getByRole("button", { name: "Previous page" })).toBeDisabled();
-	await expect(page.frameLocator(".stage-frame").locator(".template-order__panel")).toHaveCount(0);
+	await expect(preview.getByText("Showing 6 of 128", { exact: true })).toBeVisible();
+	await expect(preview.getByRole("button", { name: "Previous page" })).toBeDisabled();
+	await expect(preview.locator(".template-order__panel")).toHaveCount(0);
 });
 
 test("settings save the chosen approval mode and switch state", async ({ page }) => {
 	test.skip(!isRouteSelected("/templates/settings"), "Route /templates/settings not in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/settings");
 	const preview = page.frameLocator(".stage-frame");
+	await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
 	const form = preview.getByRole("form", { name: "New rule" });
 	await form.getByRole("textbox", { name: "Rule name" }).fill("Check incoming orders");
 	await form.getByText("Within limit").click();
@@ -456,6 +461,7 @@ test("chat submits an inline form and locks it until replay", async ({ page }) =
 	test.skip(!isRouteSelected("/templates/chat"), "Route /templates/chat not in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/chat");
 	const preview = page.frameLocator(".stage-frame");
+	await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
 	const instructions = preview.getByRole("textbox", { name: "Instructions for Kyoto" });
 	await instructions.fill("Ask for the order number");
 	await preview.getByRole("button", { name: "Send instructions" }).click();
@@ -470,24 +476,20 @@ test("chat submits an inline form and locks it until replay", async ({ page }) =
 test("the app shell supplies its text styles without the preview baseline", async ({ page }) => {
 	test.skip(!isRouteSelected("/templates/app-shell"), "Route /templates/app-shell not in E2E_ROUTES");
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/app-shell");
-	await page
-		.frameLocator(".stage-frame")
-		.locator("html")
-		.evaluate((element) => {
-			element.style.fontFamily = "serif";
-			element.style.color = "black";
-		});
+	const preview = page.frameLocator(".stage-frame");
+	await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await preview.locator("html").evaluate((element) => {
+		element.style.fontFamily = "serif";
+		element.style.color = "black";
+	});
 
-	const body = page.frameLocator(".stage-frame").getByText("Your squad handles orders, customer support and stock.");
+	const body = preview.getByText("Your squad handles orders, customer support and stock.");
 	await expect(body).toHaveCSS("font-family", /IBM Plex Sans.*IBM Plex Sans Arabic/);
 	await expect(body).not.toHaveCSS("color", "rgb(0, 0, 0)");
 
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.frameLocator(".stage-frame").getByRole("button", { name: "Open workspace navigation" }).click();
-	const sheet = page
-		.frameLocator(".stage-frame")
-		.getByRole("dialog")
-		.getByRole("navigation", { name: "Workspace navigation" });
+	await preview.getByRole("button", { name: "Open workspace navigation" }).click();
+	const sheet = preview.getByRole("dialog").getByRole("navigation", { name: "Workspace navigation" });
 	await expect(sheet.getByText("Accounts")).toHaveCSS("font-family", /IBM Plex Sans.*IBM Plex Sans Arabic/);
 });
 
@@ -531,12 +533,10 @@ test("orders open a bottom sheet on mobile", async ({ page }) => {
 	test.skip(!isRouteSelected("/templates/list-detail"), "Route /templates/list-detail not in E2E_ROUTES");
 	await page.setViewportSize({ width: 390, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/list-detail");
-	const row = page
-		.frameLocator(".stage-frame")
-		.getByRole("table", { name: "Orders" })
-		.getByRole("row")
-		.filter({ hasText: "#1044" });
-	const sheet = page.frameLocator(".stage-frame").getByRole("dialog", { name: "#1044" });
+	const preview = page.frameLocator(".stage-frame");
+	await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const row = preview.getByRole("table", { name: "Orders" }).getByRole("row").filter({ hasText: "#1044" });
+	const sheet = preview.getByRole("dialog", { name: "#1044" });
 	await expect(sheet).toHaveCount(0);
 	await row.press("Enter");
 	await expect(sheet).toBeVisible();
@@ -598,16 +598,13 @@ test("team board opens run timeline bottom sheet on phones", async ({ page }) =>
 	test.skip(!isRouteSelected("/templates/team-board"), "Route /templates/team-board not in E2E_ROUTES");
 	await page.setViewportSize({ width: 390, height: 844 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/team-board");
-	await page
-		.frameLocator(".stage-frame")
-		.getByRole("radio", { name: /Live work/ })
-		.click();
-	const trigger = page
-		.frameLocator(".stage-frame")
-		.getByRole("button", { name: /Timeline: Reconcile Mada settlement batch/ });
+	const preview = page.frameLocator(".stage-frame");
+	await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await preview.getByRole("radio", { name: /Live work/ }).click();
+	const trigger = preview.getByRole("button", { name: /Timeline: Reconcile Mada settlement batch/ });
 	await expect(trigger).toBeVisible();
 	await trigger.click();
-	const sheet = page.frameLocator(".stage-frame").getByRole("dialog");
+	const sheet = preview.getByRole("dialog");
 	await expect(sheet).toBeVisible();
 	await expect(sheet).toHaveCSS("inset-block-end", "0px");
 	await expectNoHorizontalScroll(page);
@@ -621,16 +618,16 @@ for (const entry of ["typed", "button"] as const) {
 	test(`team board continues typing after a en ${entry} mention`, async ({ page }) => {
 		test.skip(!isRouteSelected("/templates/team-board"), "Route /templates/team-board not in E2E_ROUTES");
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/team-board");
-		const composer = page
-			.frameLocator(".stage-frame")
-			.getByRole("textbox", { name: "Message the team or @mention a squadmate" });
+		const preview = page.frameLocator(".stage-frame");
+		await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+		const composer = preview.getByRole("textbox", { name: "Message the team or @mention a squadmate" });
 		if (entry === "typed") {
 			await composer.fill("Ask @");
 		} else {
 			await composer.fill("Ask ");
-			await page.frameLocator(".stage-frame").getByRole("button", { name: "Mention a member" }).click();
+			await preview.getByRole("button", { name: "Mention a member" }).click();
 		}
-		await page.frameLocator(".stage-frame").getByRole("menuitem", { name: "Pisa", exact: true }).press("Enter");
+		await preview.getByRole("menuitem", { name: "Pisa", exact: true }).press("Enter");
 		await expect(composer).toBeFocused();
 		await expect(composer).toHaveValue("Ask @Pisa ");
 		await page.keyboard.type("please");

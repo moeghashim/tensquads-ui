@@ -2,11 +2,13 @@
 
 import { createContext, useContext } from "react";
 import type { Locale } from "../../schemas/index.js";
-import type { ColumnFilter, RecordColumn } from "./types.js";
+import type { ColumnFilter, RecordColumn, RecordTableDensity } from "./types.js";
 
 export type RecordTableContextValue<T = unknown> = {
 	columns: RecordColumn<T>[];
 	locale: Locale;
+	density: RecordTableDensity;
+	setDensity: (next: RecordTableDensity | ((prev: RecordTableDensity) => RecordTableDensity)) => void;
 	filters: ColumnFilter[];
 	setFilters: (next: ColumnFilter[] | ((prev: ColumnFilter[]) => ColumnFilter[])) => void;
 	columnOrder: string[];

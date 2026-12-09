@@ -1,19 +1,20 @@
 # RecordTable
 
-`RecordTable` is a dense record grid with typed display cells, inline editing, searchable pickers, cell save marks, a selection bar, column menus, typed filters with a filter bar, column hiding and reordering, pinned header, first column and totals row, sorting, row selection, keyboard navigation, row virtualization, and a row context menu.
+`RecordTable` is an editable record grid in the Calm look (PLAN.md D54) with comfortable and compact densities, row hairlines without column lines, a soft rounded header band, typed display cells, inline editing, searchable pickers, cell save marks, a selection bar, column menus, typed filters with a filter bar, column hiding and reordering, pinned header and first column, quiet opt-in totals, sorting, row selection, keyboard navigation, row virtualization, and a row context menu.
 
 ## When to use
 
-- Use `RecordTable` for dense catalogs, inventory sheets, and multi-row workflows that need inline editing, typed columns, sorting, totals, multi-row selection, keyboard cell navigation, or hundreds of virtualized rows.
+- Use `RecordTable` for product catalogs, inventory grids, and multi-row workflows that need inline editing, typed columns, sorting, optional totals, multi-row selection, keyboard cell navigation, or hundreds of virtualized rows.
 - Use [DataTable](../DataTable/DataTable.md) for simple read-only lists with up to six columns and single-row selection.
 
 | Prop | Type | Behaviour |
 | --- | --- | --- |
 | `data` | `T[]` | Records to display. |
 | `getRowId` | `(row: T) => string` | Returns a stable string ID for each record. |
-| `columns` | `RecordColumn<T>[]` | Column definitions (`id`, `header`, `type`, `accessor`, `width`, `editable`, `inputType`, `aggregate`, `currency`, `options`, `cell`, `detail`, `detailMono`, `format`, `align`, `squadmate`, `agentState`, `running`, `onRun`, `onPause`, `onCellRetry`). |
+| `columns` | `RecordColumn<T>[]` | Column definitions (`id`, `header`, `type`, `accessor`, `width`, `editable`, `inputType`, `aggregate`, `currency`, `currencyInHeader`, `status`, `thumbnail`, `options`, `cell`, `detail`, `detailMono`, `format`, `align`, `squadmate`, `agentState`, `running`, `onRun`, `onPause`, `onCellRetry`). |
 | `aria-label` | `string` | Accessible name for the `<table role="grid">`. Defaults to `"Records"` or `"السجلات"`. |
 | `locale` | `"en" \| "ar"` | Formats numbers, currencies, dates, and totals (`en-US` or `ar-EG-u-nu-arab`). |
+| `density` / `defaultDensity` / `onDensityChange` | `"comfortable" \| "compact"` | Controlled or uncontrolled row density. Defaults to `"comfortable"` (56 px rows, 40 px thumbnail, two-line wrapping first-column names). `"compact"` uses 36 px rows, 24 px thumbnails, and one-line names. |
 | `sort` / `defaultSort` / `onSortChange` | `SortState` | Controlled or uncontrolled column sort (`{ columnId, direction } \| null`). |
 | `filters` / `defaultFilters` / `onFiltersChange` | `ColumnFilter[]` | Controlled or uncontrolled column filters (`{ id, columnId, operator, value }`). |
 | `onColumnFilter` | `(columnId: string) => boolean` | Return `true` when the host filters that column itself (for example on the server). `RecordTable` keeps the filter chip but skips client-side row filtering for that column. |
@@ -33,9 +34,18 @@
 | `maxHeight` | `number \| string` | Constrains the scroll container height for vertical scrolling and virtualization. |
 | `children` | `ReactNode` | Accepts `RecordTable.Footer` for an action row below the totals row. |
 
-## Column types
+## Column types and Calm look
 
-`RecordColumn<T>` supports `"text"`, `"number"`, `"currency"`, `"url"`, `"person"`, `"tag"`, `"date"`, `"boolean"`, and `"agent"`. Numbers and currencies use tabular numerals aligned to the inline end. Currency columns default to `"SAR"` and format with `Intl.NumberFormat` unless `format` is provided. Person columns render an [Avatar](../Avatar/Avatar.md) with initials and name. Tag columns render a [Badge](../Badge/Badge.md) using the matching option's tone. Boolean columns render a [Checkbox](../Checkbox/Checkbox.md) (empty values render blank). For agent cell states and header controls, see [Agent column](#agent-column).
+`RecordColumn<T>` supports `"text"`, `"number"`, `"currency"`, `"url"`, `"person"`, `"tag"`, `"date"`, `"boolean"`, and `"agent"`.
+
+- **Surface and typography**: rows use `--ts-border-subtle` hairlines with no column lines. The header is a `--ts-surface-secondary` band with rounded inline ends, muted 14 px labels, and no dividers; the sort arrow shows on the sorted column and on header hover. Nothing in the table uses semibold weight (`600`).
+- **Thumbnails**: set `thumbnail: true` or `thumbnail: (row) => imageUrl | null` on the first column, or another `text` or `url` column, to render a thumbnail sized for the [row density](#when-to-use). Custom `cell` renderers own their thumbnail presentation. When no image URL is returned or the image fails to load, the slot shows a soft tile with the cell's one-letter uppercase fallback.
+- **Numbers and currencies**: tabular numerals aligned to the inline end. Currency columns default to `"SAR"` and format with `Intl.NumberFormat` unless `format` is provided. Set `currencyInHeader: true` to display the currency unit in the header (`Price · SAR`, `السعر · ر.س.`) and plain formatted numbers in cells and numeric totals.
+- **Tags and status**: only a `tag` column marked `status: true` renders a [Badge](../Badge/Badge.md) (at weight 500). Other `tag` columns render plain text, with `"warning"`, `"danger"`, `"success"`, and `"info"` option tones shown as coloured text.
+- **Person**: renders an [Avatar](../Avatar/Avatar.md) with initials and name.
+- **Boolean**: at rest, shows a muted check for `true` and nothing for `false`. On row hover, on the active cell, or on focus, the [Checkbox](../Checkbox/Checkbox.md) appears and toggles by pointer or `Space`.
+- **Hover and active ring**: hovering tints the row, fills editable cells, and reveals a chevron on editable picker (`tag` and `person`) cells. No active-cell ring shows at rest; the 2 px `--ts-ring` box appears after clicking a cell or entering the grid by keyboard.
+- **Unified Card head**: place the table in a raised `Card` and the search `Input`, `RecordTable.FilterBar`, and `RecordTable.ColumnsButton` inside `.ts-rt-head` / `.ts-rt-bar` above the table for one rounded search-and-filter bar with a `--ts-space-3` gap above the header band. Place the page's primary action in the `PageHeader`. For agent cell states and header controls, see [Agent column](#agent-column).
 
 ## Agent column
 
@@ -43,12 +53,12 @@ Set `type: "agent"` on a column with `squadmate` (a squadmate slug), `agentState
 
 Retry also works when the agent column is first. A failed first-column agent cell shows Retry instead of the title chip that opens the record. Activating Retry calls `onCellRetry` without calling `onRowOpen`.
 
-- **Header**: renders the squadmate's small SVG avatar, the column name (with full text in `title` when narrowed), coverage (`"28 of 40"`, formatted with locale digits, counting non-empty accessor values among all matching rows, including those outside the virtualized viewport), and `Run`, or `Pause` while `running`. Agent columns default to a wider width (`310px`) so the full header name shows on desktop without clipping the coverage or button.
+- **Header**: renders [Squadmate](../Squadmate/Squadmate.md), the column name (with full text in `title` when narrowed), and one compact pill control holding the Run or Pause icon alongside localized coverage (`"28/40"` / `"٢٨/٤٠"`, counting non-empty accessor values among all matching rows, including those outside the virtualized viewport). Agent columns default to a wider width (`310px`) so the full header name shows on desktop without clipping the control.
 - **Cell states**: `done` shows the truncated text with its full text in `title`; `running` shows a [Skeleton](../Skeleton/Skeleton.md) line and `"Running"` in the running colour; `queued` shows the clock icon and `"Queued"`; `failed` shows `"Failed"` in the danger colour and a `Retry` button. Pending and failed states have word labels; completed cells show their result text. State transitions are announced politely through a single `aria-live="polite"` status region per table.
 - **Text direction**: completed text uses `dir="auto"` and aligns to its own start edge. Arabic results read right to left in an English grid, and English results read left to right in an Arabic grid. Controls and state labels follow the page direction.
 - **Keyboard**: `Run`/`Pause` and `Retry` are grid controls within the single grid Tab stop; pressing `Enter` or `Space` on the agent header activates `Run`/`Pause`, and pressing `Enter` or `Space` on a failed agent cell activates `Retry`. Inline editing does not apply to agent cells.
 
-The first column displays an initials tile alongside the title chip when its formatted value is nonempty and no custom `cell` renderer is provided. Title tiles and person avatars follow the [DataTable initials rule](../DataTable/DataTable.md). An optional second detail line is configured with `detail` (`(row: T) => string`) and `detailMono` (`boolean`, for monospaced values such as SKUs at `text-xs` in the secondary colour) while keeping the 36 px row height.
+An optional second detail line on the first column can still be configured with `detail` (`(row: T) => string`) and `detailMono` (`boolean`).
 
 ## Inline editing and save marks
 
@@ -71,13 +81,13 @@ Pass `selectionBar={({ rowIds }) => ...}` to display a bar above the table whene
 
 Activating a non-agent column header in a React table opens the column menu with Sort ascending, Sort descending, Filter, Hide column, and a Totals submenu. The first column is pinned and its Hide column action is disabled. Sorting uses accessor values rather than formatted text, and empty values stay last in both directions. Unsorted order follows `data`.
 
-Totals use `aggregates[columnId]`, then the column's `aggregate`. The default is `"count"` for the first column and `"none"` for the others. Both the column menu's Totals submenu and the totals row offer `"none"`, `"count"`, `"empty"`, `"filled"`, and `"percentFilled"`; number and currency columns also offer `"sum"`, `"avg"`, `"min"`, and `"max"`. Empty means `null`, `undefined`, or an empty string. Numeric calculations use number values and show an em dash when none are available. Totals include all matching rows, including rows outside the virtualized viewport.
+Totals use `aggregates[columnId]`, then the column's `aggregate`. Every column defaults to `"none"`, so the totals row is off by default until the host configures at least one aggregate or the person enables one from a column header's Totals submenu. When shown, the totals row is quiet: no shaded band, a subtle top hairline, muted labels, and weight-500 values. Both the column menu's Totals submenu and the totals row offer `"none"`, `"count"`, `"empty"`, `"filled"`, and `"percentFilled"`; number and currency columns also offer `"sum"`, `"avg"`, `"min"`, and `"max"`. Empty means `null`, `undefined`, or an empty string. Numeric calculations use number values and show an em dash when none are available. Totals include all matching rows, including rows outside the virtualized viewport.
 
 In React tables, totals cells without a calculation stay visually blank until hovered or focused, when they show Calculate. Each control keeps an accessible name while its prompt is hidden. Configured totals remain visible.
 
 ## Filters and filter bar
 
-`RecordTable.FilterBar` provides the Filter button only. Use it in the `Card` head (`actions`) to render the Filter button with a localized active-filter count badge and add-filter popover. When one or more filters are active, `RecordTable` renders the filter bar above the table with one chip per filter, `+ Add filter`, and `Clear`. Press a chip to edit its operator or value, press its remove button to remove it, or press `Clear` to remove all filters. Values and counts format with locale digits (`ar-EG-u-nu-arab` in Arabic).
+`RecordTable.FilterBar` provides the Filter button only. Place it in the [unified Card head bar](#column-types-and-calm-look) to render the Filter button with a localized active-filter count badge and add-filter popover. When one or more filters are active, `RecordTable` renders the filter bar above the table with one chip per filter, `+ Add filter`, and `Clear`. Press a chip to edit its operator or value, press its remove button to remove it, or press `Clear` to remove all filters. Values and counts format with locale digits (`ar-EG-u-nu-arab` in Arabic).
 
 At narrow widths, chips wrap within the filter bar. Long values truncate first, then column names, while operators retain their width and the remove button stays visible in both directions. The edit button retains the full label as its accessible name and tooltip.
 
@@ -96,11 +106,11 @@ Operators depend on the column type:
 
 When no rows match the active filters, the table body displays the `empty` slot while the column headers and filter bar stay visible.
 
-## Columns panel and reordering
+## Columns panel, density, and reordering
 
-Use `RecordTable.ColumnsButton` in the `Card` head (`actions`) to open the Columns popover. It lists every column with a visibility [Switch](../Switch/Switch.md) and a drag handle. The first column stays pinned and cannot move or hide. Reorder columns in the panel by pointer drag or by pressing `Alt+ArrowUp` and `Alt+ArrowDown` on a drag handle, which announces the new position through `@ui-sdk/core` `createReorder`.
+Use `RecordTable.ColumnsButton` in the `Card` head bar to open the Columns popover (rendered as an icon button with the accessible name `"Columns"` / `"الأعمدة"`). At the top of the popover, a Row density [SegmentedControl](../SegmentedControl/SegmentedControl.md) switches between `"comfortable"` and `"compact"` (`density`, `defaultDensity`, and `onDensityChange`). Below the divider, it lists every column with a visibility [Switch](../Switch/Switch.md) and a drag handle. The first column stays pinned and cannot move or hide. Reorder columns in the panel by pointer drag or by pressing `Alt+ArrowUp` and `Alt+ArrowDown` on a drag handle, which announces the new position through `@ui-sdk/core` `createReorder`.
 
-In the Card head, pass `columns`, `locale`, and the same controlled `columnOrder` / `onColumnOrderChange` and `hiddenColumns` / `onHiddenColumnsChange` to both `RecordTable.ColumnsButton` and `RecordTable`. The panel's `defaultColumnOrder` and `defaultHiddenColumns` initialize only its own state outside the table. Inside `RecordTable.Footer`, omitted props inherit the corresponding table state. Controlled order changes persist only when the host updates `columnOrder`.
+In the Card head, pass `columns`, `locale`, and the same controlled `density` / `onDensityChange`, `columnOrder` / `onColumnOrderChange`, and `hiddenColumns` / `onHiddenColumnsChange` to both `RecordTable.ColumnsButton` and `RecordTable`. The panel's `defaultDensity`, `defaultColumnOrder`, and `defaultHiddenColumns` initialize only its own state outside the table. Inside `RecordTable.Footer`, omitted props inherit the corresponding table state. Controlled order changes persist only when the host updates `columnOrder`.
 
 Movable column headers can also be dragged to a new position by pointer directly in the table header. In RTL, drags and arrow keys mirror along the inline axis.
 
@@ -144,7 +154,7 @@ When `Enter`, `Tab`, or `Shift+Tab` moves focus after editing, the table scrolls
 
 ## OpenUI
 
-`RecordTable` provides a read-only OpenUI definition: `RecordTable(label, columns, rows, sort, locale)`. Columns declare `id`, `header`, `type`, and optional `aggregate`, `currency`, `align`, and `options`. Rows pass `id` and `cells` with string, number, boolean, or null values. Streamed tables omit editing, selection checkboxes, selection bars, and menus, and display static totals using each column's `aggregate`. Header sorting remains interactive; a changed streamed `sort` replaces the local sort choice. The OpenUI schema supports the non-agent column types only; agent job controls require a React host.
+`RecordTable` provides a read-only OpenUI definition: `RecordTable(label, columns, rows, sort, locale, density)`. Columns declare `id`, `header`, `type`, and optional `aggregate`, `currency`, `currencyInHeader`, `status`, `align`, and `options`. Rows pass `id` and `cells` with string, number, boolean, or null values. The OpenUI definition includes `density` (`"comfortable"` or `"compact"`), `currencyInHeader`, and `status` because they are purely visual, serializable presentation choices that fit read-only streamed tables (for example, `comfortable` for a short product highlight and `compact` for a longer comparison). Streamed tables omit editing, selection checkboxes, selection bars, and menus, and display static totals only when at least one column sets `aggregate`. Header sorting remains interactive; a changed streamed `sort` replaces the local sort choice. The OpenUI schema supports the non-agent column types only; agent job controls require a React host.
 
 ```tsx
 import { Button, MenuItem, RecordTable, type CellSaveStatus, type RecordColumn } from "@tensquads/ui/react";

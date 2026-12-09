@@ -9,7 +9,13 @@ import { designStatic } from "./scripts/design-static";
 const uiSource = fileURLToPath(new URL("../../packages/ui/src/", import.meta.url));
 
 export default defineConfig({
-	plugins: [agentDocs(), designStatic(), cloudflare({ viteEnvironment: { name: "ssr" } }), tanstackStart(), viteReact()],
+	plugins: [
+		agentDocs(),
+		designStatic(),
+		cloudflare({ viteEnvironment: { name: "ssr" } }),
+		tanstackStart(),
+		viteReact(),
+	],
 	css: {
 		lightningcss: {
 			// Features.DirSelector: language-based lowering breaks explicit dir overrides.

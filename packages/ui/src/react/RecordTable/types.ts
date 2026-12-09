@@ -24,6 +24,8 @@ export type ColumnOption = {
 
 export type ColumnAlign = "start" | "end" | "center";
 
+export type RecordTableDensity = "comfortable" | "compact";
+
 export type RecordColumn<T> = {
 	id: string;
 	header: string;
@@ -34,6 +36,9 @@ export type RecordColumn<T> = {
 	inputType?: InputKind;
 	aggregate?: Aggregate;
 	currency?: string;
+	currencyInHeader?: boolean;
+	status?: boolean;
+	thumbnail?: boolean | ((row: T) => string | null | undefined);
 	options?: ColumnOption[];
 	cell?: (row: T) => ReactNode;
 	detail?: (row: T) => string;
@@ -107,6 +112,9 @@ export type RecordTableColumnsButtonProps<T = unknown> = {
 	hiddenColumns?: string[];
 	defaultHiddenColumns?: string[];
 	onHiddenColumnsChange?: (ids: string[]) => void;
+	density?: RecordTableDensity;
+	defaultDensity?: RecordTableDensity;
+	onDensityChange?: (density: RecordTableDensity) => void;
 	locale?: Locale;
 	className?: string;
 };
@@ -117,6 +125,9 @@ export type RecordTableProps<T> = {
 	columns: RecordColumn<T>[];
 	"aria-label"?: string;
 	locale?: Locale;
+	density?: RecordTableDensity;
+	defaultDensity?: RecordTableDensity;
+	onDensityChange?: (density: RecordTableDensity) => void;
 	className?: string;
 	children?: ReactNode;
 	sort?: SortState;

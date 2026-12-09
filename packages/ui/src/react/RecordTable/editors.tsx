@@ -155,6 +155,7 @@ export function OptionPicker({
 	initial,
 	value,
 	variant = "tag",
+	isStatus = false,
 	locale,
 	header,
 	onValueChange,
@@ -164,6 +165,7 @@ export function OptionPicker({
 	initial: string;
 	value?: string | null;
 	variant?: "tag" | "person";
+	isStatus?: boolean;
 	locale: Locale;
 	header: string;
 	onValueChange: (value: string, move?: EditMove) => void;
@@ -249,8 +251,15 @@ export function OptionPicker({
 											/>
 											<span className="ts-rt-trunc">{label}</span>
 										</span>
-									) : (
+									) : isStatus ? (
 										<Badge tone={opt.tone ?? "default"}>{label}</Badge>
+									) : (
+										<span
+											className="ts-rt-trunc ts-rt-tag-text"
+											data-tone={opt.tone && opt.tone !== "default" ? opt.tone : undefined}
+										>
+											{label}
+										</span>
 									)}
 									<ComboboxItemIndicator />
 								</ComboboxItem>

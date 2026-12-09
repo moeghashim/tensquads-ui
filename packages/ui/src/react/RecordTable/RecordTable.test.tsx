@@ -602,6 +602,7 @@ describe("RecordTable component", () => {
 				id: "name",
 				header: "Product",
 				type: "text",
+				thumbnail: true,
 				accessor: (r) => r.name,
 				detail: (r) => r.sku,
 				detailMono: true,
@@ -611,9 +612,9 @@ describe("RecordTable component", () => {
 			<RecordTable aria-label="Products" data={items} getRowId={(r) => r.id} columns={cols} onRowOpen={vi.fn()} />,
 		);
 		const grid = screen.getByRole("grid", { name: "Products" });
-		expect(grid.querySelectorAll(".ts-rt-tile")).toHaveLength(2);
-		expect(grid.querySelectorAll(".ts-rt-tile")[0]).toHaveTextContent("OR");
-		expect(grid.querySelectorAll(".ts-rt-tile")[0]).toHaveAttribute("aria-hidden", "true");
+		expect(grid.querySelectorAll('[data-slot="record-table-thumbnail"]')).toHaveLength(2);
+		expect(grid.querySelectorAll('[data-slot="record-table-thumbnail"]')[0]).toHaveTextContent("O");
+		expect(grid.querySelectorAll('[data-slot="record-table-thumbnail"]')[0]).toHaveAttribute("aria-hidden", "true");
 		expect(screen.getByRole("button", { name: "Oud Reserve" })).toBeInTheDocument();
 		const detail = screen.getByText("OUD-0104");
 		expect(detail).toHaveClass("ts-rt-detail", "ts-rt-detail--mono");
@@ -1390,7 +1391,8 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 		},
 	);
 
-	it.each(["ArrowDown", "ArrowUp"])("reveals and focuses virtualized selection using %s", async (key) => {
+	it.each(["ArrowDown", "ArrowUp"])("reveals and focuses virtualized selection using %s", (key) => {
+		vi.useFakeTimers();
 		const height = vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(180);
 		const scrollTo = vi.fn(function (this: HTMLElement, options: ScrollToOptions) {
 			this.scrollTop = options.top ?? 0;
@@ -1416,12 +1418,14 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 			const grid = screen.getByRole("grid");
 			const selectionCell = (index: number) =>
 				grid.querySelector<HTMLElement>(`tr[data-row-id="row-${index}"] [data-grid-col="0"]`);
-			await waitFor(() => expect(selectionCell(start)).not.toBeNull());
+			act(() => vi.advanceTimersToNextFrame());
+			expect(selectionCell(start)).not.toBeNull();
 			selectionCell(start)!.focus();
 			for (let step = 1; step <= 45; step++) {
 				fireEvent.keyDown(document.activeElement!, { key, shiftKey: true });
 				const index = start + (key === "ArrowDown" ? step : -step);
-				await waitFor(() => expect(selectionCell(index)).toHaveFocus());
+				act(() => vi.advanceTimersToNextFrame());
+				expect(selectionCell(index)).toHaveFocus();
 				expect(selectionCell(index)!.closest("tr")).toHaveAttribute("aria-selected", "true");
 			}
 			expect(scrollTo).toHaveBeenCalled();
@@ -1501,8 +1505,8 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 		const grid = screen.getByRole("grid", { name: "Wide products" });
 		const scroll = grid.parentElement!;
 		expect(scroll.style.getPropertyValue("--ts-rt-pinned-inline-start")).toBe("190px");
-		expect(scroll.style.getPropertyValue("--ts-rt-sticky-block-start")).toBe("36px");
-		expect(scroll.style.getPropertyValue("--ts-rt-sticky-block-end")).toBe("36px");
+		expect(scroll.style.getPropertyValue("--ts-rt-sticky-block-start")).toBe("40px");
+		expect(scroll.style.getPropertyValue("--ts-rt-sticky-block-end")).toBe("0px");
 
 		// Tab from price (col 1) to stock (col 2) calls scrollIntoView on the destination cell.
 		const priceCell = grid.querySelector<HTMLElement>('[data-cell="0:1"]')!;
@@ -1535,7 +1539,7 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 			/>,
 		);
 		expect(scroll.style.getPropertyValue("--ts-rt-pinned-inline-start")).toBe("220px");
-		expect(scroll.style.getPropertyValue("--ts-rt-sticky-block-start")).toBe("36px");
+		expect(scroll.style.getPropertyValue("--ts-rt-sticky-block-start")).toBe("40px");
 		expect(scroll.style.getPropertyValue("--ts-rt-sticky-block-end")).toBe("0px");
 	});
 });
@@ -2240,8 +2244,8 @@ describe("RecordTable agent column", () => {
 		);
 
 		const coverage = container.querySelector('[data-slot="record-table-agent-coverage"]');
-		expect(coverage?.textContent).toBe("١ من ٤");
-		expect(screen.getByRole("button", { name: "إيقاف الوصف العربي" })).toBeInTheDocument();
+		expect(coverage?.textContent).toBe("١/٤");
+		expect(screen.getByRole("button", { name: "إيقاف الوصف العربي، ١/٤" })).toBeInTheDocument();
 		expect(screen.getByText("قيد العمل")).toBeInTheDocument();
 		expect(screen.getByText("في الانتظار")).toBeInTheDocument();
 		expect(screen.getByText("فشل")).toBeInTheDocument();
@@ -2264,14 +2268,14 @@ describe("RecordTable agent column", () => {
 		);
 
 		const coverage = container.querySelector('[data-slot="record-table-agent-coverage"]');
-		expect(coverage?.textContent).toBe("1 of 4");
+		expect(coverage?.textContent).toBe("1/4");
 
-		const runBtn = screen.getByRole("button", { name: "Run Arabic description" });
+		const runBtn = screen.getByRole("button", { name: "Run Arabic description, 1/4" });
 		fireEvent.click(runBtn);
 		expect(onRun).toHaveBeenCalledTimes(1);
 		expect(onPause).not.toHaveBeenCalled();
 		// Still shows Run because the table never starts work by itself
-		expect(screen.getByRole("button", { name: "Run Arabic description" })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Run Arabic description, 1/4" })).toBeInTheDocument();
 
 		const retryBtn = screen.getByRole("button", { name: "Retry Arabic description for Khawlani Arabica" });
 		fireEvent.click(retryBtn);
@@ -2287,7 +2291,7 @@ describe("RecordTable agent column", () => {
 				onCellRetry={onCellRetry}
 			/>,
 		);
-		const pauseBtn = screen.getByRole("button", { name: "Pause Arabic description" });
+		const pauseBtn = screen.getByRole("button", { name: "Pause Arabic description, 1/4" });
 		expect(pauseBtn).toHaveAttribute("data-running", "");
 		fireEvent.click(pauseBtn);
 		expect(onPause).toHaveBeenCalledTimes(1);
@@ -2310,7 +2314,7 @@ describe("RecordTable agent column", () => {
 		);
 
 		// Buttons inside grid cells keep tabIndex=-1 so the grid stays one Tab stop
-		const runBtn = screen.getByRole("button", { name: "Run Arabic description" });
+		const runBtn = screen.getByRole("button", { name: "Run Arabic description, 1/4" });
 		const retryBtn = screen.getByRole("button", { name: "Retry Arabic description for Khawlani Arabica" });
 		expect(runBtn).toHaveAttribute("tabindex", "-1");
 		expect(retryBtn).toHaveAttribute("tabindex", "-1");
@@ -2371,8 +2375,8 @@ describe("RecordTable agent column", () => {
 		expect(narrowHeader).toBeInTheDocument();
 		const narrowName = container.querySelector(".ts-rt-th__agent-name");
 		expect(narrowName).toHaveAttribute("title", "Arabic description");
-		expect(screen.getByRole("button", { name: "Run Arabic description" })).toBeInTheDocument();
-		expect(container.querySelector('[data-slot="record-table-agent-coverage"]')?.textContent).toBe("1 of 4");
+		expect(screen.getByRole("button", { name: "Run Arabic description, 1/4" })).toBeInTheDocument();
+		expect(container.querySelector('[data-slot="record-table-agent-coverage"]')?.textContent).toBe("1/4");
 	});
 
 	it("calls column and table onCellRetry when clicking Retry in a first-column agent cell", () => {
@@ -2414,5 +2418,326 @@ describe("RecordTable agent column", () => {
 		expect(columnRetry).toHaveBeenCalledExactlyOnceWith("r4", "arabicDesc");
 		expect(tableRetry).not.toHaveBeenCalled();
 		expect(onRowOpen).not.toHaveBeenCalled();
+	});
+});
+
+describe("RecordTable Calm look (D54)", () => {
+	afterEach(cleanup);
+
+	type CalmRow = {
+		id: string;
+		name: string;
+		img?: string | null;
+		price: number;
+		status: string;
+		category: string;
+		featured: boolean;
+	};
+
+	const CALM_ROWS: CalmRow[] = [
+		{
+			id: "c1",
+			name: "Royal Cambodian Oud",
+			img: "https://example.com/oud.webp",
+			price: 890,
+			status: "live",
+			category: "perfume",
+			featured: true,
+		},
+		{
+			id: "c2",
+			name: "Taif Rose Attar",
+			img: null,
+			price: 640,
+			status: "oos",
+			category: "low",
+			featured: false,
+		},
+	];
+
+	const CALM_COLUMNS: RecordColumn<CalmRow>[] = [
+		{ id: "product", header: "Product", type: "text", thumbnail: (r) => r.img, accessor: (r) => r.name },
+		{
+			id: "price",
+			header: "Price",
+			type: "currency",
+			currency: "SAR",
+			currencyInHeader: true,
+			editable: true,
+			accessor: (r) => r.price,
+		},
+		{
+			id: "status",
+			header: "Status",
+			type: "tag",
+			status: true,
+			editable: true,
+			accessor: (r) => r.status,
+			options: [
+				{ value: "live", label: "Live", tone: "success" },
+				{ value: "oos", label: "Out of stock", tone: "danger" },
+			],
+		},
+		{
+			id: "category",
+			header: "Category",
+			type: "tag",
+			editable: true,
+			accessor: (r) => r.category,
+			options: [
+				{ value: "perfume", label: "Perfume", tone: "default" },
+				{ value: "low", label: "Low stock", tone: "warning" },
+			],
+		},
+		{ id: "featured", header: "Featured", type: "boolean", editable: true, accessor: (r) => r.featured },
+	];
+
+	it("supports uncontrolled and controlled density with comfortable as default", () => {
+		const { rerender } = render(
+			<RecordTable aria-label="Calm products" data={CALM_ROWS} getRowId={(r) => r.id} columns={CALM_COLUMNS} />,
+		);
+		expect(screen.getByRole("grid", { name: "Calm products" })).toHaveAttribute("data-density", "comfortable");
+
+		const onDensityChange = vi.fn();
+		function ControlledWrapper() {
+			const [density, setDensity] = useState<"comfortable" | "compact">("comfortable");
+			return (
+				<div>
+					<RecordTable.ColumnsButton
+						columns={CALM_COLUMNS}
+						density={density}
+						onDensityChange={(next) => {
+							setDensity(next);
+							onDensityChange(next);
+						}}
+					/>
+					<RecordTable
+						aria-label="Controlled density"
+						data={CALM_ROWS}
+						getRowId={(r) => r.id}
+						columns={CALM_COLUMNS}
+						density={density}
+						onDensityChange={setDensity}
+					/>
+				</div>
+			);
+		}
+		rerender(<ControlledWrapper />);
+		const grid = screen.getByRole("grid", { name: "Controlled density" });
+		expect(grid).toHaveAttribute("data-density", "comfortable");
+
+		fireEvent.click(screen.getByRole("button", { name: "Columns" }));
+		const group = screen.getByRole("radiogroup", { name: "Row density" });
+		expect(group).toHaveAttribute("data-slot", "segmented-control");
+		expect(group.closest('[data-slot="record-table-density-group"]')).not.toBeNull();
+		expect(group.querySelector('[data-slot="segmented-control-indicator"]')).toBeInTheDocument();
+		const comfortableRadio = within(group).getByRole("radio", { name: "Comfortable" });
+		const compactRadio = within(group).getByRole("radio", { name: "Compact" });
+		expect(comfortableRadio).toHaveAttribute("aria-checked", "true");
+		expect(comfortableRadio).toHaveAttribute("tabindex", "0");
+		expect(compactRadio).toHaveAttribute("aria-checked", "false");
+		expect(compactRadio).toHaveAttribute("tabindex", "-1");
+
+		fireEvent.click(compactRadio);
+		expect(onDensityChange).toHaveBeenCalledTimes(1);
+		expect(onDensityChange).toHaveBeenCalledWith("compact");
+		expect(grid).toHaveAttribute("data-density", "compact");
+		expect(compactRadio).toHaveAttribute("aria-checked", "true");
+		expect(compactRadio).toHaveAttribute("tabindex", "0");
+		expect(comfortableRadio).toHaveAttribute("aria-checked", "false");
+		expect(comfortableRadio).toHaveAttribute("tabindex", "-1");
+	});
+
+	it.each(["ltr", "rtl"] as const)(
+		"switches density with direction-aware arrow keys and context path in %s",
+		async (dir) => {
+			const locale = dir === "rtl" ? "ar" : "en";
+			const onDensityChange = vi.fn();
+			render(
+				<div dir={dir}>
+					<RecordTable
+						aria-label="Context density"
+						locale={locale}
+						data={CALM_ROWS}
+						getRowId={(r) => r.id}
+						columns={CALM_COLUMNS}
+						onDensityChange={onDensityChange}
+					>
+						<RecordTable.Footer>
+							<RecordTable.ColumnsButton />
+						</RecordTable.Footer>
+					</RecordTable>
+				</div>,
+			);
+
+			const grid = screen.getByRole("grid", { name: "Context density" });
+			expect(grid).toHaveAttribute("data-density", "comfortable");
+
+			fireEvent.click(screen.getByRole("button", { name: dir === "rtl" ? "الأعمدة" : "Columns" }));
+			const group = screen.getByRole("radiogroup", { name: dir === "rtl" ? "كثافة الصفوف" : "Row density" });
+			const comfortable = within(group).getByRole("radio", { name: dir === "rtl" ? "مريح" : "Comfortable" });
+			const compact = within(group).getByRole("radio", { name: dir === "rtl" ? "مضغوط" : "Compact" });
+
+			expect(comfortable).toHaveAttribute("aria-checked", "true");
+			expect(comfortable).toHaveAttribute("tabindex", "0");
+			expect(compact).toHaveAttribute("tabindex", "-1");
+
+			comfortable.focus();
+			fireEvent.keyDown(comfortable, { key: dir === "ltr" ? "ArrowRight" : "ArrowLeft" });
+			await waitFor(() => expect(compact).toHaveFocus());
+			expect(compact).toHaveAttribute("aria-checked", "true");
+			expect(comfortable).toHaveAttribute("aria-checked", "false");
+			expect(grid).toHaveAttribute("data-density", "compact");
+			expect(onDensityChange).toHaveBeenCalledTimes(1);
+			expect(onDensityChange).toHaveBeenLastCalledWith("compact");
+
+			fireEvent.keyDown(compact, { key: dir === "ltr" ? "ArrowLeft" : "ArrowRight" });
+			await waitFor(() => expect(comfortable).toHaveFocus());
+			expect(comfortable).toHaveAttribute("aria-checked", "true");
+			expect(compact).toHaveAttribute("aria-checked", "false");
+			expect(grid).toHaveAttribute("data-density", "comfortable");
+			expect(onDensityChange).toHaveBeenCalledTimes(2);
+			expect(onDensityChange).toHaveBeenLastCalledWith("comfortable");
+		},
+	);
+
+	it("renders image thumbnail when provided and falls back to one-letter tile when missing or broken", () => {
+		render(<RecordTable aria-label="Thumbs" data={CALM_ROWS} getRowId={(r) => r.id} columns={CALM_COLUMNS} />);
+		const grid = screen.getByRole("grid", { name: "Thumbs" });
+		const thumbs = grid.querySelectorAll<HTMLElement>('[data-slot="record-table-thumbnail"]');
+		expect(thumbs).toHaveLength(2);
+		const img = thumbs[0]!.querySelector("img");
+		expect(img).not.toBeNull();
+		expect(img).toHaveAttribute("src", "https://example.com/oud.webp");
+		expect(thumbs[1]).toHaveTextContent("T");
+
+		// Broken image falls back to one-letter tile
+		fireEvent.error(img!);
+		expect(thumbs[0]!.querySelector("img")).toBeNull();
+		expect(thumbs[0]).toHaveTextContent("R");
+	});
+
+	it("uses Badge only for status tag columns and plain coloured text for other tag columns", () => {
+		render(<RecordTable aria-label="Tags" data={CALM_ROWS} getRowId={(r) => r.id} columns={CALM_COLUMNS} />);
+		const grid = screen.getByRole("grid", { name: "Tags" });
+		const statusCell = grid.querySelector('[data-row-id="c1"] [data-col="status"]')!;
+		expect(statusCell.querySelector('[data-slot="badge"]')).toHaveTextContent("Live");
+
+		const catCell1 = grid.querySelector('[data-row-id="c1"] [data-col="category"]')!;
+		expect(catCell1.querySelector('[data-slot="badge"]')).toBeNull();
+		expect(catCell1).toHaveTextContent("Perfume");
+
+		const catCell2 = grid.querySelector('[data-row-id="c2"] [data-col="category"]')!;
+		expect(catCell2.querySelector('[data-slot="badge"]')).toBeNull();
+		expect(catCell2.querySelector(".ts-rt-tag-text")).toHaveAttribute("data-tone", "warning");
+	});
+
+	it("renders muted check for true boolean, blank for false, and toggles via pointer and keyboard", () => {
+		const onCommit = vi.fn();
+		render(
+			<RecordTable
+				aria-label="Booleans"
+				data={CALM_ROWS}
+				getRowId={(r) => r.id}
+				columns={CALM_COLUMNS}
+				onCellCommit={onCommit}
+			/>,
+		);
+		const grid = screen.getByRole("grid", { name: "Booleans" });
+		const trueCell = grid.querySelector<HTMLElement>('[data-row-id="c1"] [data-col="featured"]')!;
+		const falseCell = grid.querySelector<HTMLElement>('[data-row-id="c2"] [data-col="featured"]')!;
+
+		expect(trueCell.querySelector('[data-slot="record-table-bool-mark"]')).not.toBeNull();
+		expect(within(trueCell).getByRole("checkbox", { name: "Featured: True" })).toHaveAttribute(
+			"aria-checked",
+			"true",
+		);
+
+		expect(falseCell.querySelector('[data-slot="record-table-bool-mark"]')).toBeNull();
+		expect(within(falseCell).getByRole("checkbox", { name: "Featured: False" })).toHaveAttribute(
+			"aria-checked",
+			"false",
+		);
+
+		fireEvent.click(trueCell);
+		expect(onCommit).toHaveBeenCalledWith("c1", "featured", false);
+
+		fireEvent.keyDown(falseCell, { key: " " });
+		expect(onCommit).toHaveBeenCalledWith("c2", "featured", true);
+	});
+
+	it("shows no active-cell ring at rest and shows it after click or keyboard focus", () => {
+		render(<RecordTable aria-label="Ring" data={CALM_ROWS} getRowId={(r) => r.id} columns={CALM_COLUMNS} />);
+		const grid = screen.getByRole("grid", { name: "Ring" });
+		// No active-cell ring at rest, but one Tab stop still exists
+		expect(grid.querySelectorAll("[data-active]")).toHaveLength(0);
+		expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+
+		// Clicking a cell activates the ring
+		const cell = grid.querySelector<HTMLElement>('[data-cell="0:0"]')!;
+		fireEvent.click(cell);
+		expect(cell).toHaveAttribute("data-active", "");
+	});
+
+	it("shows a controlled active-cell ring only after interaction", () => {
+		render(
+			<RecordTable
+				aria-label="Controlled ring"
+				data={CALM_ROWS}
+				getRowId={(r) => r.id}
+				columns={CALM_COLUMNS}
+				activeCell={{ rowId: "c1", columnId: "product" }}
+			/>,
+		);
+		const grid = screen.getByRole("grid", { name: "Controlled ring" });
+		expect(grid.querySelectorAll("[data-active]")).toHaveLength(0);
+		expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+
+		const cell = grid.querySelector<HTMLElement>('[data-cell="0:0"]')!;
+		fireEvent.click(cell);
+		expect(cell).toHaveAttribute("data-active", "");
+	});
+
+	it("places currency unit in header with plain numbers in cells in English and Arabic", () => {
+		const { rerender } = render(
+			<RecordTable aria-label="Prices" data={CALM_ROWS} getRowId={(r) => r.id} columns={CALM_COLUMNS} locale="en" />,
+		);
+		const enGrid = screen.getByRole("grid", { name: "Prices" });
+		expect(enGrid.querySelector('th[data-th="price"]')).toHaveTextContent("Price · SAR");
+		expect(enGrid.querySelector('[data-row-id="c1"] [data-col="price"]')).toHaveTextContent("890.00");
+		expect(enGrid.querySelector('[data-row-id="c1"] [data-col="price"]')?.textContent).not.toContain("SAR");
+
+		rerender(
+			<RecordTable
+				aria-label="الأسعار"
+				data={CALM_ROWS}
+				getRowId={(r) => r.id}
+				columns={CALM_COLUMNS.map((c) => (c.id === "price" ? { ...c, header: "السعر" } : c))}
+				locale="ar"
+			/>,
+		);
+		const arGrid = screen.getByRole("grid", { name: "الأسعار" });
+		expect(arGrid.querySelector('th[data-th="price"]')).toHaveTextContent("السعر · ر.س.");
+		expect(arGrid.querySelector('[data-row-id="c1"] [data-col="price"]')).toHaveTextContent("٨٩٠٫٠٠");
+	});
+
+	it("keeps totals off by default until host or user enables an aggregate", () => {
+		const { rerender } = render(
+			<RecordTable aria-label="No totals" data={CALM_ROWS} getRowId={(r) => r.id} columns={CALM_COLUMNS} />,
+		);
+		const grid = screen.getByRole("grid", { name: "No totals" });
+		expect(grid.querySelector("tfoot")).toBeNull();
+
+		rerender(
+			<RecordTable
+				aria-label="No totals"
+				data={CALM_ROWS}
+				getRowId={(r) => r.id}
+				columns={CALM_COLUMNS}
+				aggregates={{ price: "avg" }}
+			/>,
+		);
+		expect(grid.querySelector("tfoot")).not.toBeNull();
+		expect(grid.querySelector("tfoot")).toHaveTextContent("Avg 765.00");
 	});
 });
