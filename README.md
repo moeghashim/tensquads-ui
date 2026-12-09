@@ -348,19 +348,18 @@ export const unregisterAgentTools = registerTools(agent, {
 });
 ```
 
-Unlike the `ui-sdk` skill's default example, which prompts the person inside `allow` (for example with `window.confirm`), `@tensquads/ui` refuses confirmed steps by default (`allow: (step) => !step.confirm`). The host shows its own confirmation dialog or approval UI when a person must decide.
+Unlike the `ui-sdk` skill's default example, which prompts the person inside `allow` (for example with `window.confirm`), this setup refuses steps marked for confirmation (`allow: (step) => !step.confirm`). The components supply the confirmation text; the host owns the approval policy and dialog. To approve a refused action, the host must explicitly authorize that step through `allow` after the person agrees. The refusal-only callbacks above do not display a dialog or grant approval.
 
 ### Actions that need a person
 
-Every money, approval, delete, unpublish, or bulk-apply action carries `data-agent-confirm` with a sentence naming the target. Without `allow` (or with `allow: (step) => !step.confirm`), `agent.act` refuses these steps with UI SDK's `"Needs a person"` result:
+Money, approval, delete, unpublish, and bulk-apply actions need a person. Components mark their built-in actions with `data-agent-confirm`; hosts must mark financial or destructive controls they compose themselves. Without `allow` (or with `allow: (step) => !step.confirm`), `agent.act` refuses marked steps with UI SDK's `"Needs a person"` result. The component references own the detailed rules:
 
-- `ApprovalCard`: approve, allow once, always allow, and decline/deny buttons (names the action, amount when present, and task ID in both locales).
-- `RecordTable`: edits to `currency` columns (names the column and row), plus host-rendered row menu and selection bar deletes.
-- `Inspector`: Delete button (names the inspected step).
-- `WorkflowCard`: Unpublish and Delete menu items (names the workflow).
-- `Canvas`: `remove` action (names the workflow or selected steps).
-- `BulkGeneration`: Apply button (names the change count and job title).
-- `SplitButton`, `AlertDialog`, OpenUI `Menu`, and OpenUI `Dialog`: destructive actions.
+- [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md#keyboard-agent-confirmation-and-motion): decision buttons.
+- [RecordTable](packages/ui/src/react/RecordTable/RecordTable.md#inline-editing-and-save-marks): currency edits and host-provided delete controls.
+- [Inspector](packages/ui/src/react/Inspector/Inspector.md) and [WorkflowCard](packages/ui/src/react/WorkflowCard/WorkflowCard.md): deletion and unpublishing.
+- [Canvas](packages/ui/src/react/Canvas/Canvas.md): selection and the separate `workflow-canvas-remove` action group.
+- [BulkGeneration](packages/ui/src/react/BulkGeneration/BulkGeneration.md): applying changes.
+- [SplitButton](packages/ui/src/react/SplitButton/SplitButton.md#keyboard-and-motion), [AlertDialog](packages/ui/src/react/AlertDialog/AlertDialog.md), [Menu](packages/ui/src/react/Menu/Menu.md), and [Dialog](packages/ui/src/react/Dialog/Dialog.md): built-in markers and host composition requirements.
 
 Ordinary replies and answers (`ChatComposer` and `OwnerMessageView` question options) carry no `data-agent-confirm`.
 
