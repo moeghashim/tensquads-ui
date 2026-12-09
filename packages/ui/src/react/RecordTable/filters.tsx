@@ -219,10 +219,19 @@ export function FilterEditor<T>({
 												/>
 												<span className="ts-rt-trunc">{selectedOpt.label ?? selectedOpt.value}</span>
 											</span>
-										) : (
+										) : col.status ? (
 											<Badge tone={selectedOpt.tone ?? "default"}>
 												{selectedOpt.label ?? selectedOpt.value}
 											</Badge>
+										) : (
+											<span
+												className="ts-rt-trunc ts-rt-tag-text"
+												data-tone={
+													selectedOpt.tone && selectedOpt.tone !== "default" ? selectedOpt.tone : undefined
+												}
+											>
+												{selectedOpt.label ?? selectedOpt.value}
+											</span>
 										)
 									) : (
 										<span className="ts-rt-filter-placeholder">{ar ? "اختر قيمة" : "Choose value"}</span>
@@ -245,8 +254,15 @@ export function FilterEditor<T>({
 													/>
 													<span className="ts-rt-trunc">{optLabel}</span>
 												</span>
-											) : (
+											) : col.status ? (
 												<Badge tone={opt.tone ?? "default"}>{optLabel}</Badge>
+											) : (
+												<span
+													className="ts-rt-trunc ts-rt-tag-text"
+													data-tone={opt.tone && opt.tone !== "default" ? opt.tone : undefined}
+												>
+													{optLabel}
+												</span>
 											)}
 											<SelectItemIndicator />
 										</SelectItem>
@@ -400,7 +416,7 @@ export function RecordTableFilterBar<T = unknown>({
 				render={(triggerProps) => (
 					<Button
 						{...triggerProps}
-						variant="soft"
+						variant="ghost"
 						size="sm"
 						className={["ts-rt-toolbar__btn", className].filter(Boolean).join(" ")}
 						data-slot="record-table-filter-button"

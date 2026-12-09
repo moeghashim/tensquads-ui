@@ -12,6 +12,7 @@ import {
 	PageHeader,
 	type RecordColumn,
 	RecordTable,
+	type RecordTableDensity,
 	type RowMenuTarget,
 	type SelectionBarTarget,
 	Squadmate,
@@ -804,6 +805,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 		"featured",
 		"arabicDesc",
 	]);
+	const [density, setDensity] = useState<RecordTableDensity>("comfortable");
 	const [hiddenColumns, setHiddenColumns] = useState<string[]>([]);
 	const [selection, setSelection] = useState<string[]>([]);
 	const [cellStatus, setCellStatus] = useState<Record<string, CellSaveStatus>>({});
@@ -1263,6 +1265,8 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 								onColumnOrderChange={setColumnOrder}
 								hiddenColumns={hiddenColumns}
 								onHiddenColumnsChange={setHiddenColumns}
+								density={density}
+								onDensityChange={setDensity}
 								locale={locale}
 							/>
 							<Button variant="solid" size="sm" onClick={handleAddProduct}>
@@ -1285,6 +1289,8 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 						onColumnOrderChange={setColumnOrder}
 						hiddenColumns={hiddenColumns}
 						onHiddenColumnsChange={setHiddenColumns}
+						density={density}
+						onDensityChange={setDensity}
 						selection={selection}
 						onSelectionChange={setSelection}
 						onCellCommit={handleCellCommit}

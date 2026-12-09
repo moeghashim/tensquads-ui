@@ -172,7 +172,9 @@ DataTable rules (`design/agent-ui/components/DataTable/README.md`): newest first
 **Choosing between `DataTable` and `RecordTable`:**
 
 - Use `DataTable` for read-only lists and reports (up to six columns, single-row selection, no inline editing).
-- Use `RecordTable` for editable records, typed columns (`text`, `number`, `currency`, `url`, `person`, `tag`, `date`, `boolean`), multi-row selection, column filters, totals, and squadmate-driven `agent` columns. Template: [Products](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/products).
+- Use `RecordTable` for editable records, typed columns (`text`, `number`, `currency`, `url`, `person`, `tag`, `date`, `boolean`), multi-row selection, column filters, optional totals, and squadmate-driven `agent` columns. Template: [Products](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/products).
+
+`RecordTable` uses the Calm look (PLAN.md D54), with comfortable and compact densities. See the [component reference](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RecordTable#props) for its visual rules, thumbnail, status and currency props, and unified Card head composition.
 
 ### 4.3 Detail
 

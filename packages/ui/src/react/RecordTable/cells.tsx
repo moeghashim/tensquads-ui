@@ -1,13 +1,21 @@
 // Adapted from Signalt's record table (github.com/Codehagen/Table, MIT).
 
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { ICON_PATHS, type IconName } from "../../icons/icons.js";
 import type { Locale } from "../../schemas/index.js";
 import { Avatar } from "../Avatar/Avatar.js";
 import { Badge } from "../Badge/Badge.js";
 import { Checkbox, CheckboxIndicator } from "../Checkbox/Checkbox.js";
 import { Skeleton } from "../Skeleton/Skeleton.js";
-import { formatCurrency, formatDate, formatNumber, initialsFor, isEmpty } from "./logic.js";
+import {
+	firstLetterFor,
+	formatCurrency,
+	formatCurrencyAmount,
+	formatDate,
+	formatNumber,
+	initialsFor,
+	isEmpty,
+} from "./logic.js";
 import type { AgentCellState, RecordColumn } from "./types.js";
 
 function CellIcon({ name, size = 12 }: { name: IconName; size?: number }) {
@@ -59,6 +67,27 @@ export function agentStateLabel(state: AgentCellState, locale: Locale): string {
 	}
 }
 
+export function CellThumbnail({ src, fallback }: { src?: string | null; fallback: string }): ReactNode {
+	const [brokenSrc, setBrokenSrc] = useState<string | null>(null);
+	const validSrc = src && src !== brokenSrc ? src : null;
+	return (
+		<span className="ts-rt-thumb" data-slot="record-table-thumbnail" aria-hidden="true">
+			{validSrc ? (
+				<img
+					src={validSrc}
+					alt=""
+					className="ts-rt-thumb__img"
+					onError={() => {
+						setBrokenSrc(validSrc);
+					}}
+				/>
+			) : (
+				<span className="ts-rt-thumb__letter">{fallback}</span>
+			)}
+		</span>
+	);
+}
+
 export function formatCellText<T>(row: T, col: RecordColumn<T>, locale: Locale): string {
 	const value = col.accessor(row);
 	if (isEmpty(value)) return "";
@@ -68,7 +97,11 @@ export function formatCellText<T>(row: T, col: RecordColumn<T>, locale: Locale):
 	}
 	if (typeof value === "number") {
 		if (col.format) return col.format(value);
-		if (col.type === "currency") return formatCurrency(value, locale, col.currency);
+		if (col.type === "currency") {
+			return col.currencyInHeader
+				? formatCurrencyAmount(value, locale)
+				: formatCurrency(value, locale, col.currency);
+		}
 		if (col.type === "date") return formatDate(value, locale);
 		return formatNumber(value, locale);
 	}
@@ -88,12 +121,14 @@ export function DefaultCell<T>({
 	col,
 	locale,
 	rowLabel,
+	hideThumbnail = false,
 	onRetry,
 }: {
 	row: T;
 	col: RecordColumn<T>;
 	locale: Locale;
 	rowLabel?: string;
+	hideThumbnail?: boolean;
 	onRetry?: () => void;
 }): ReactNode {
 	if (col.cell) return <>{col.cell(row)}</>;
@@ -166,7 +201,12 @@ export function DefaultCell<T>({
 		const checked = value === true;
 		const stateLabel = locale === "ar" ? (checked ? "نعم" : "لا") : checked ? "True" : "False";
 		return (
-			<span className="ts-rt-bool">
+			<span className="ts-rt-bool" data-checked={checked ? "" : undefined}>
+				{checked && (
+					<span className="ts-rt-bool__mark" data-slot="record-table-bool-mark" aria-hidden="true">
+						<CellIcon name="check" size={14} />
+					</span>
+				)}
 				<Checkbox
 					className="ts-rt-bool__check"
 					checked={checked}
@@ -182,12 +222,24 @@ export function DefaultCell<T>({
 
 	const raw = String(value);
 
+	const wrapThumb = (content: ReactNode) => {
+		if (!col.thumbnail || hideThumbnail) return content;
+		const src = typeof col.thumbnail === "function" ? col.thumbnail(row) : null;
+		const fallback = firstLetterFor(formatCellText(row, col, locale) || raw);
+		return (
+			<span className="ts-rt-with-thumb">
+				<CellThumbnail src={src} fallback={fallback} />
+				{content}
+			</span>
+		);
+	};
+
 	switch (col.type) {
 		case "url":
-			return (
+			return wrapThumb(
 				<span className="ts-rt-url" title={raw}>
 					<span className="ts-rt-trunc">{raw}</span>
-				</span>
+				</span>,
 			);
 		case "person": {
 			const opt = col.options?.find((o) => o.value === raw);
@@ -201,7 +253,16 @@ export function DefaultCell<T>({
 		}
 		case "tag": {
 			const opt = col.options?.find((o) => o.value === raw);
-			return <Badge tone={opt?.tone ?? "default"}>{opt?.label ?? raw}</Badge>;
+			const label = opt?.label ?? raw;
+			const tone = opt?.tone ?? "default";
+			if (col.status) {
+				return <Badge tone={tone}>{label}</Badge>;
+			}
+			return (
+				<span className="ts-rt-trunc ts-rt-tag-text" data-tone={tone !== "default" ? tone : undefined}>
+					{label}
+				</span>
+			);
 		}
 		case "number": {
 			const text = typeof value === "number" ? (col.format ? col.format(value) : formatNumber(value, locale)) : raw;
@@ -212,15 +273,17 @@ export function DefaultCell<T>({
 				typeof value === "number"
 					? col.format
 						? col.format(value)
-						: formatCurrency(value, locale, col.currency)
+						: col.currencyInHeader
+							? formatCurrencyAmount(value, locale)
+							: formatCurrency(value, locale, col.currency)
 					: raw;
 			return <span className="ts-rt-trunc ts-rt-num">{text}</span>;
 		}
 		case "date": {
 			const text = typeof value === "string" || typeof value === "number" ? formatDate(value, locale) : raw;
-			return <span className="ts-rt-trunc">{text}</span>;
+			return <span className="ts-rt-trunc ts-rt-muted">{text}</span>;
 		}
 		default:
-			return <span className="ts-rt-trunc">{raw}</span>;
+			return wrapThumb(<span className="ts-rt-trunc">{raw}</span>);
 	}
 }
