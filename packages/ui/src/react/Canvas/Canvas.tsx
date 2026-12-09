@@ -919,23 +919,27 @@ export function Canvas({
 	const connectionCount = selectedIds.edges.length;
 	const removeTargets = [...selectedNodeTitles];
 	if (connectionCount > 0) {
+		const count = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US").format(connectionCount);
 		removeTargets.push(
 			locale === "ar"
-				? selectedNodeTitles.length === 0
-					? `${connectionCount} اتصالات`
-					: connectionCount === 1
-						? "اتصال واحد"
-						: connectionCount === 2
-							? "اتصالين"
-							: `${connectionCount} اتصالات`
-				: `${connectionCount} ${connectionCount === 1 ? "connection" : "connections"}`,
+				? connectionCount === 1
+					? "اتصال واحد"
+					: connectionCount === 2
+						? "اتصالين"
+						: connectionCount <= 10
+							? `${count} اتصالات`
+							: `${count} اتصالًا`
+				: `${count} ${connectionCount === 1 ? "connection" : "connections"}`,
 		);
 	}
+	const removeTargetList = new Intl.ListFormat(locale === "ar" ? "ar" : "en-GB", { type: "conjunction" }).format(
+		removeTargets,
+	);
 	const removeConfirm =
 		removeTargets.length > 0
 			? locale === "ar"
-				? `حذف ${removeTargets.join(" و")} من ${label}`
-				: `Delete ${removeTargets.join(" and ")} from ${label}`
+				? `حذف ${removeTargetList} من ${label}`
+				: `Delete ${removeTargetList} from ${label}`
 			: locale === "ar"
 				? `حدّد خطوات لحذفها من ${label}`
 				: `Select steps to delete from ${label}`;

@@ -131,7 +131,13 @@ export function Palette({ label, sections, onInsert, className, canvas, ...props
 		});
 	};
 	return (
-		<PaletteRoot sections={sections} onInsert={onInsert} disabled={props.disabled} label={label}>
+		<PaletteRoot
+			sections={sections}
+			onInsert={onInsert}
+			disabled={props.disabled}
+			label={label}
+			className="ts-palette-root"
+		>
 			<UiToolbar
 				{...props}
 				data-agent-hidden=""

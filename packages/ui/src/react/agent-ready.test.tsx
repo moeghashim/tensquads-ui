@@ -359,6 +359,15 @@ describe("Canvas and Palette agent actions and readable snapshots", () => {
 	it.each([
 		{ locale: "en", nodes: ["Start"], edges: [], sentence: "Delete Start from Support flow", ids: ["n1"] },
 		{ locale: "en", nodes: [], edges: ["e1"], sentence: "Delete 1 connection from Support flow", ids: [] },
+		{ locale: "ar", nodes: [], edges: ["e1"], sentence: "حذف اتصال واحد من Support flow", ids: [] },
+		{
+			locale: "en", nodes: ["Start", "Review order", "Finish"], edges: [],
+			sentence: "Delete Start, Review order and Finish from Support flow", ids: ["n1", "n2", "n4"],
+		},
+		{
+			locale: "ar", nodes: ["Start", "Review order", "Finish"], edges: [],
+			sentence: "حذف Start وReview order وFinish من Support flow", ids: ["n1", "n2", "n4"],
+		},
 		{
 			locale: "en", nodes: ["Start", "Finish"], edges: [],
 			sentence: "Delete Start and Finish from Support flow", ids: ["n1", "n4"],
@@ -396,9 +405,10 @@ describe("Canvas and Palette agent actions and readable snapshots", () => {
 
 	it.each([
 		{ locale: "en", nodes: [], edges: ["e1", "e2"], sentence: "Delete 2 connections from Support flow" },
-		{ locale: "ar", nodes: [], edges: ["e1", "e2"], sentence: "حذف 2 اتصالات من Support flow" },
+		{ locale: "ar", nodes: [], edges: ["e1", "e2"], sentence: "حذف اتصالين من Support flow" },
 		{ locale: "ar", nodes: ["n1"], edges: ["e1", "e2"], sentence: "حذف Start واتصالين من Support flow" },
-		{ locale: "ar", nodes: ["n1"], edges: ["e1", "e2", "e3"], sentence: "حذف Start و3 اتصالات من Support flow" },
+		{ locale: "ar", nodes: ["n1"], edges: ["e1", "e2", "e3"], sentence: "حذف Start و٣ اتصالات من Support flow" },
+		{ locale: "ar", nodes: [], edges: ["e1", "e2", "e3"], sentence: "حذف ٣ اتصالات من Support flow" },
 	] satisfies Array<{ locale: "en" | "ar"; nodes: string[]; edges: string[]; sentence: string }>)(
 		"counts multiple selected connections: $sentence",
 		async ({ locale, nodes, edges, sentence }) => {
@@ -427,6 +437,35 @@ describe("Canvas and Palette agent actions and readable snapshots", () => {
 			expect(onDelete).toHaveBeenCalledExactlyOnceWith({ nodes, edges }, expect.anything());
 		},
 	);
+
+	it.each([
+		{ count: 10, sentence: "حذف ١٠ اتصالات من Support flow" },
+		{ count: 11, sentence: "حذف ١١ اتصالًا من Support flow" },
+	])("uses Arabic connection count grammar: $sentence", async ({ count, sentence }) => {
+		const onDelete = vi.fn();
+		const nodes: WorkflowGraph["nodes"] = Array.from({ length: count }, (_, index) => ({
+			id: `target-${index}`,
+			kind: "agent",
+			title: `Target ${index}`,
+			position: { x: 240, y: index * 120 },
+		}));
+		const edges = nodes.map((node, index) => ({ id: `edge-${index}`, from: "n1", to: node.id }));
+		const edgeIds = edges.map((edge) => edge.id);
+		render(
+			<Canvas
+				graph={{ nodes: [graph.nodes[0]!, ...nodes], edges }}
+				label="Support flow"
+				locale="ar"
+				selection={{ nodes: [], edges: edgeIds }}
+				onDelete={onDelete}
+			/>,
+		);
+		allowDecision = true;
+		const removed = await agent.act({ steps: [{ ref: "حذف من Support flow", action: "remove" }] });
+		expect(removed.ok, removed.error?.message).toBe(true);
+		expect(seenSteps.at(-1)?.confirm).toBe(sentence);
+		expect(onDelete).toHaveBeenCalledExactlyOnceWith({ nodes: [], edges: edgeIds }, expect.anything());
+	});
 
 	it.each([{ args: ["Finish"] }, { args: [undefined] }, { args: [[], ["e1"]] }])(
 		"refuses removal arguments $args without deleting another target",
