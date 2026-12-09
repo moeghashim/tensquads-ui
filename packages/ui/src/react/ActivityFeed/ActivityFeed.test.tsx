@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
-import { ActivityFeed, type ActivityFeedStep, activityFeedStateLabel } from "./ActivityFeed.js";
+import { ActivityFeed, type ActivityFeedStep } from "./ActivityFeed.js";
 
 afterEach(() => {
 	cleanup();
@@ -171,6 +171,39 @@ describe("ActivityFeed", () => {
 		expect(liveRegion).toHaveTextContent("Reading customer reviews: Done");
 	});
 
+	it.each(["en", "ar"] as const)("announces repeated completions after resets or removal in %s", (locale) => {
+		const step: ActivityFeedStep = {
+			id: "reviews",
+			label: locale === "ar" ? "قراءة تقييمات العملاء" : "Reading customer reviews",
+			state: "queued",
+		};
+		const expected = locale === "ar" ? "قراءة تقييمات العملاء: تم" : "Reading customer reviews: Done";
+		const { rerender } = render(<ActivityFeed heading="Feed" locale={locale} steps={[step]} />);
+		const liveRegion = screen.getByRole("status");
+		expect(liveRegion).toBeEmptyDOMElement();
+
+		for (const resetState of ["queued", "running", "removed"] as const) {
+			rerender(<ActivityFeed heading="Feed" locale={locale} steps={[{ ...step, state: "done" }]} />);
+			expect(liveRegion).toHaveTextContent(expected);
+			rerender(
+				<ActivityFeed heading="Feed" locale={locale} steps={[{ ...step, state: "done", count: 1240 }]} />,
+			);
+			expect(liveRegion).toHaveTextContent(expected);
+			rerender(
+				<ActivityFeed
+					heading="Feed"
+					locale={locale}
+					steps={resetState === "removed" ? [] : [{ ...step, state: resetState }]}
+				/>,
+			);
+			expect(liveRegion).toBeEmptyDOMElement();
+			rerender(<ActivityFeed heading="Feed" locale={locale} steps={[step]} />);
+			expect(liveRegion).toBeEmptyDOMElement();
+			rerender(<ActivityFeed heading="Feed" locale={locale} steps={[{ ...step, state: "done" }]} />);
+			expect(liveRegion).toHaveTextContent(expected);
+		}
+	});
+
 	it("renders Arabic RTL copy, Arabic-Indic Intl counts, and Arabic done announcements", () => {
 		const { container, rerender } = render(
 			<div dir="rtl">
@@ -183,10 +216,6 @@ describe("ActivityFeed", () => {
 				/>
 			</div>,
 		);
-
-		expect(activityFeedStateLabel("queued", "ar")).toBe("في الانتظار");
-		expect(activityFeedStateLabel("running", "ar")).toBe("قيد العمل");
-		expect(activityFeedStateLabel("done", "ar")).toBe("تم");
 
 		const items = container.querySelectorAll('[data-slot="activity-feed-step"]');
 		expect(items[0]?.querySelector('[data-slot="activity-feed-state"]')).toHaveTextContent("تم");

@@ -4,6 +4,7 @@ import { type ComponentPropsWithoutRef, useEffect, useRef, useState } from "reac
 import { ICON_PATHS } from "../../icons/icons.js";
 import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
 import { Badge, type BadgeTone } from "../Badge/Badge.js";
+import { formatRollingValue } from "../internal/motion/format.js";
 import { RollingDigits } from "../internal/motion/RollingDigits.js";
 import { Squadmate } from "../Squadmate/Squadmate.js";
 
@@ -57,14 +58,8 @@ const STEP_ICON = {
 	done: ICON_PATHS.check,
 } as const;
 
-export function activityFeedStateLabel(state: ActivityFeedStepState, locale: Locale = "en"): string {
+function activityFeedStateLabel(state: ActivityFeedStepState, locale: Locale): string {
 	return STATE_LABELS[locale][state];
-}
-
-function formatActivityCount(value: number, locale: Locale): string {
-	if (!Number.isFinite(value)) return String(value);
-	const intlLocale = locale === "ar" ? "ar-EG-u-nu-arab" : "en-US";
-	return new Intl.NumberFormat(intlLocale).format(value);
 }
 
 function resolveFeedState(steps: readonly ActivityFeedStep[]): ActivityFeedStepState {
@@ -95,21 +90,31 @@ export function ActivityFeed({
 	const animateSquadmate = overallState === "running" || overallState === "done";
 
 	const prevStatesRef = useRef<Map<string, ActivityFeedStepState> | null>(null);
+	const announcedIdsRef = useRef<string[]>([]);
 	const [announcement, setAnnouncement] = useState("");
 
 	useEffect(() => {
 		const previous = prevStatesRef.current;
 		const nextMap = new Map(steps.map((step) => [step.id, step.state]));
 		if (previous !== null) {
-			const newlyDone: string[] = [];
+			const newlyDone: ActivityFeedStep[] = [];
 			for (const step of steps) {
 				const prevState = previous.get(step.id);
 				if (prevState !== undefined && prevState !== "done" && step.state === "done") {
-					newlyDone.push(step.label);
+					newlyDone.push(step);
 				}
 			}
 			if (newlyDone.length > 0) {
-				setAnnouncement(formatDoneAnnouncement(newlyDone, locale));
+				announcedIdsRef.current = newlyDone.map((step) => step.id);
+				setAnnouncement(
+					formatDoneAnnouncement(
+						newlyDone.map((step) => step.label),
+						locale,
+					),
+				);
+			} else if (announcedIdsRef.current.some((id) => nextMap.get(id) !== "done")) {
+				announcedIdsRef.current = [];
+				setAnnouncement("");
 			}
 		}
 		prevStatesRef.current = nextMap;
@@ -196,7 +201,7 @@ export function ActivityFeed({
 							<div className="ts-activity-feed__meta">
 								{hasCount ? (
 									<span className="ts-activity-feed__count" data-slot="activity-feed-count">
-										<RollingDigits value={formatActivityCount(step.count as number, locale)} live="off" />
+										<RollingDigits value={formatRollingValue(step.count as number, locale)} live="off" />
 										{step.countLabel ? (
 											<span className="ts-activity-feed__count-label">{step.countLabel}</span>
 										) : null}

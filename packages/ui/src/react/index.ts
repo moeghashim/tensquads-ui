@@ -19,7 +19,7 @@ export type {
 	ActivityFeedStep,
 	ActivityFeedStepState,
 } from "./ActivityFeed/ActivityFeed.js";
-export { ActivityFeed, activityFeedStateLabel } from "./ActivityFeed/ActivityFeed.js";
+export { ActivityFeed } from "./ActivityFeed/ActivityFeed.js";
 export type {
 	AgentRunAction,
 	AgentRunActionEvent,

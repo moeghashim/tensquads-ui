@@ -56,7 +56,7 @@ import { ActivityFeed } from "@tensquads/ui/react";
 
 - Every step renders both an icon marker and visible state text (`Queued` / `Running` / `Done` in English, gender-neutral `في الانتظار` / `قيد العمل` / `تم` in Arabic). State never relies on colour alone.
 - `ActivityFeed` contains one polite live region (`role="status"`, `aria-live="polite"`, `aria-atomic="true"`). It announces a step only when that step transitions to `"done"`.
-- Count changes do not trigger live-region announcements. Counts roll visually using the rolling-digits primitive with `live="off"` and `Intl.NumberFormat`.
+- Counts use the same rolling digits and number formatting as `RollingNumber`, without announcing changes.
 - Headline tiles (`StatTile`) placed beside a live `ActivityFeed` must not each be live regions. Keep live announcements in the single `ActivityFeed` status region so ticking headline numbers do not interrupt screen readers.
 
 ## Right to left and narrow viewports
