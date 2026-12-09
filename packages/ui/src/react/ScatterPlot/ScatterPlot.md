@@ -16,7 +16,7 @@ A responsive scatter plot with HTML axis titles and tick labels, keyboard-select
 | `defaultSelectedId` | `string \| null` | Initial selected point id when uncontrolled. Defaults to `null`. |
 | `onSelectedChange` | `(id: string \| null) => void` | Called when a point is selected by pointer or keyboard. |
 | `label` | `string` | Accessible name for the scatter plot `region`. Defaults to `"{yLabel} by {xLabel}"` in English or `"{yLabel} مقابل {xLabel}"` in Arabic. |
-| `locale` | `"en" \| "ar"` | Locale for default `Intl.NumberFormat` tick and value formatting, accessible point names, and default region label. Defaults to `"en"`. |
+| `locale` | `"en" \| "ar"` | Locale for default `Intl.NumberFormat` tick and value formatting, accessible point names, and default region label. Uses `en-US` or `ar-EG-u-nu-arab`, with at most two fractional digits. Defaults to `"en"`; pass `"ar"` explicitly on Arabic React pages. |
 
 ```tsx
 import { ScatterPlot } from "@tensquads/ui/react";
@@ -40,7 +40,7 @@ import { ScatterPlot } from "@tensquads/ui/react";
 
 ## Tokens
 
-- Data points use `--ts-chart-accent` (`--ts-purple-500` in light, `--ts-purple-300` in dark, both with `data-theme="dark"` and under `prefers-color-scheme: dark` when `data-theme` is unset) and `--ts-scatter-point-bg` (`--ts-purple-100` in light, `--ts-purple-a100` in dark).
+- Data points use `--ts-chart-accent`, following the [DESIGN.md chart colour rule](../../../../../DESIGN.md#colour), and `--ts-scatter-point-bg` (`--ts-purple-100` in light, `--ts-purple-a100` in dark). Both explicit themes and the system preference are supported.
 - The highlighted owner marker uses `--ts-primary-solid` with a `--ts-surface` inner border and dashed `--ts-primary-solid` ring.
 - Axis titles and tick labels are HTML elements set at `--ts-text-xs-font-size` (12 px), so they never scale below 12 px at narrow widths.
 
@@ -55,6 +55,8 @@ import { ScatterPlot } from "@tensquads/ui/react";
 ## OpenUI
 
 Use `ScatterPlot(points, xLabel, yLabel, xDomain, yDomain, highlight, selectedId, label)`. The `points` array must contain at least one point. `formatX` and `formatY` are React-only callbacks; OpenUI streams format values with `Intl.NumberFormat` in the active locale.
+
+OpenUI `selectedId` sets the initial selection. People can select another point locally. Changing the streamed `selectedId` remounts the chart with that selection. Use the React `selectedId` and `onSelectedChange` props when the host must control selection.
 
 ## Motion
 
