@@ -169,39 +169,34 @@ describe("OnboardingDemo", () => {
 		["burgers", "Olaya District", "حي العليا"],
 		["cafe", "Cedar Quarter", "حي الأرز"],
 		["cantina", "Palm Promenade", "ممشى النخيل"],
-	] as const)(
-		"offers only the fixed %s district and price before research",
-		(path, districtEn, districtAr) => {
-			for (const locale of ["en", "ar"] as const) {
-				const copy = INTERVIEW_COPY[locale];
-				const pathCopy = copy.byPath[path];
-				const district = locale === "en" ? districtEn : districtAr;
-				const note =
-					locale === "en"
-						? `This demo researches ${district} at mid-range prices; with your real store, Machu researches the district and price you choose.`
-						: `يدرس هذا العرض التجريبي ${district} بأسعار متوسطة؛ أما لمتجرك الحقيقي، فيدرس ماتشو الحي والفئة السعرية اللذين تختارهما.`;
-				const view = render(<OnboardingDemo locale={locale} />);
-				fireEvent.click(
-					screen.getByRole("button", { name: copy.q1Chips.find((chip) => chip.path === path)!.label }),
-				);
-				const districts = within(screen.getByText(pathCopy.q2).parentElement!).getAllByRole("button");
-				expect(districts).toHaveLength(1);
-				expect(districts[0]).toHaveTextContent(district);
-				fireEvent.click(districts[0]!);
-				expect(screen.getByText(note)).toBeTruthy();
-				const prices = within(screen.getByText(pathCopy.q3).parentElement!).getAllByRole("button");
-				expect(prices).toHaveLength(1);
-				expect(prices[0]).toHaveTextContent(locale === "en" ? "Mid-range" : "متوسط");
-				fireEvent.click(prices[0]!);
-				expect(screen.getAllByText(note)).toHaveLength(2);
-				fireEvent.click(screen.getByRole("button", { name: COMMON_COPY[locale].startResearch }));
-				const title = screen.getByRole("heading", { level: 1 }).textContent;
-				expect(title).toContain(district);
-				expect(title).toContain(locale === "en" ? "Mid-range" : "متوسط");
-				view.unmount();
-			}
-		},
-	);
+	] as const)("offers only the fixed %s district and price before research", (path, districtEn, districtAr) => {
+		for (const locale of ["en", "ar"] as const) {
+			const copy = INTERVIEW_COPY[locale];
+			const pathCopy = copy.byPath[path];
+			const district = locale === "en" ? districtEn : districtAr;
+			const note =
+				locale === "en"
+					? `This demo researches ${district} at mid-range prices; with your real store, Machu researches the district and price you choose.`
+					: `يدرس هذا العرض التجريبي ${district} بأسعار متوسطة؛ أما لمتجرك الحقيقي، فيدرس ماتشو الحي والفئة السعرية اللذين تختارهما.`;
+			const view = render(<OnboardingDemo locale={locale} />);
+			fireEvent.click(screen.getByRole("button", { name: copy.q1Chips.find((chip) => chip.path === path)!.label }));
+			const districts = within(screen.getByText(pathCopy.q2).parentElement!).getAllByRole("button");
+			expect(districts).toHaveLength(1);
+			expect(districts[0]).toHaveTextContent(district);
+			fireEvent.click(districts[0]!);
+			expect(screen.getByText(note)).toBeTruthy();
+			const prices = within(screen.getByText(pathCopy.q3).parentElement!).getAllByRole("button");
+			expect(prices).toHaveLength(1);
+			expect(prices[0]).toHaveTextContent(locale === "en" ? "Mid-range" : "متوسط");
+			fireEvent.click(prices[0]!);
+			expect(screen.getAllByText(note)).toHaveLength(2);
+			fireEvent.click(screen.getByRole("button", { name: COMMON_COPY[locale].startResearch }));
+			const title = screen.getByRole("heading", { level: 1 }).textContent;
+			expect(title).toContain(district);
+			expect(title).toContain(locale === "en" ? "Mid-range" : "متوسط");
+			view.unmount();
+		}
+	});
 
 	test("syncs competitor selection between map pins and table rows and applies filters", () => {
 		render(<OnboardingDemo locale="en" initialStage="market" initialPath="burgers" initialResearchPhase="result" />);
