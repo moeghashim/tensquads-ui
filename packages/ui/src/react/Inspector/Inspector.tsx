@@ -76,6 +76,7 @@ const labels = {
 	en: {
 		duplicate: "Duplicate",
 		delete: "Delete",
+		confirmDelete: (title: string) => `Delete "${title}"`,
 		more: "More",
 		evaluate: "Evaluate",
 		none: "None",
@@ -85,6 +86,7 @@ const labels = {
 	ar: {
 		duplicate: "تكرار",
 		delete: "حذف",
+		confirmDelete: (title: string) => `حذف «${title}»`,
 		more: "المزيد",
 		evaluate: "تقييم",
 		none: "لا شيء",
@@ -140,7 +142,9 @@ export function Inspector({
 				</div>
 				<div className="ts-inspector__head-actions">
 					{onDuplicate && <IconAction label={copy.duplicate} icon="copy" onPress={onDuplicate} />}
-					{onDelete && <IconAction label={copy.delete} icon="trash" onPress={onDelete} />}
+					{onDelete && (
+						<IconAction label={copy.delete} icon="trash" onPress={onDelete} confirm={copy.confirmDelete(title)} />
+					)}
 				</div>
 			</header>
 			<div className="ts-inspector__fields">
@@ -205,7 +209,12 @@ export function Inspector({
 	);
 }
 
-function IconAction({ label, icon, onPress }: Pick<InspectorAction, "label" | "icon" | "onPress">) {
+function IconAction({
+	label,
+	icon,
+	onPress,
+	confirm,
+}: Pick<InspectorAction, "label" | "icon" | "onPress"> & { confirm?: string }) {
 	return (
 		<Tooltip type="label">
 			<TooltipTrigger
@@ -216,6 +225,7 @@ function IconAction({ label, icon, onPress }: Pick<InspectorAction, "label" | "i
 						size="sm"
 						iconOnly
 						aria-label={label}
+						data-agent-confirm={confirm}
 						onClick={onPress}
 					/>
 				}

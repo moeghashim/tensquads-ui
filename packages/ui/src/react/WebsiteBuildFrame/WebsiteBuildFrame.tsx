@@ -412,6 +412,7 @@ export function WebsiteBuildFrame({
 						>
 							<Accordion
 								className="ts-wbf__body"
+								aria-label={activeFrameLocale === "ar" ? "أقسام الموقع" : "Website sections"}
 								controller={accordion}
 								value={accordionValue}
 								defaultValue={accordionDefaultValue}

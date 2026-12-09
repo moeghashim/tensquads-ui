@@ -41,6 +41,7 @@ export const MenuOpenUI: OpenUIComponentDefinition = defineComponent({
 								value: dangerItem.value,
 								disabled: dangerItem.disabled,
 								destructive: true,
+								"data-agent-confirm": dangerItem.label,
 							},
 							dangerItem.label,
 						),

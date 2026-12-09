@@ -320,6 +320,53 @@ The SDK is an optional peer dependency. Apps that only render UI or use another 
 const system = buildSystemPrompt({ library: createTensquadsLibrary(locale), locale, mode: "chat" });
 ```
 
+## Agent-ready screens
+
+`@tensquads/ui` components work with UI SDK's agent bridge (`createAgent` and `registerTools` from `@ui-sdk/react/agent`). The library adds no separate agent subpath. Hosts import the bridge directly from `@ui-sdk/react` so they share one copy of `@ui-sdk/core` with `@tensquads/ui`.
+
+Install `@ui-sdk/react` as a direct dependency at the exact version `@tensquads/ui` pins (`0.1.0-beta.17`):
+
+```sh
+pnpm add -E @ui-sdk/react@0.1.0-beta.17
+```
+
+After upgrading `@tensquads/ui`, read `dependencies["@ui-sdk/react"]` in `node_modules/@tensquads/ui/package.json` (or the pinned commit's `package.json`) and match that exact version.
+
+Create the bridge once in a client-only module (start with `"use client"` in Next.js or import it only from client code), and register WebMCP tools with `allow: (step) => !step.confirm`:
+
+```ts
+"use client";
+
+import { createAgent, registerTools } from "@ui-sdk/react/agent";
+
+export const agent = createAgent({
+  allow: (step) => !step.confirm,
+});
+
+export const unregisterAgentTools = registerTools(agent, {
+  allow: (step) => !step.confirm,
+});
+```
+
+Unlike the `ui-sdk` skill's default example, which prompts the person inside `allow` (for example with `window.confirm`), this setup refuses steps marked for confirmation (`allow: (step) => !step.confirm`). The components supply the confirmation text; the host owns the approval policy and dialog. To approve a refused action, the host must explicitly authorize that step through `allow` after the person agrees. The refusal-only callbacks above do not display a dialog or grant approval.
+
+### Actions that need a person
+
+Money, approval, delete, unpublish, and bulk-apply actions need a person. Components mark their built-in actions with `data-agent-confirm`; hosts must mark financial or destructive controls they compose themselves. Without `allow` (or with `allow: (step) => !step.confirm`), `agent.act` refuses marked steps with UI SDK's `"Needs a person"` result. The component references own the detailed rules:
+
+- [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md#keyboard-agent-confirmation-and-motion): decision buttons.
+- [RecordTable](packages/ui/src/react/RecordTable/RecordTable.md#inline-editing-and-save-marks): currency edits and host-provided delete controls.
+- [Inspector](packages/ui/src/react/Inspector/Inspector.md) and [WorkflowCard](packages/ui/src/react/WorkflowCard/WorkflowCard.md): deletion and unpublishing.
+- [Canvas](packages/ui/src/react/Canvas/Canvas.md): selection and the separate `workflow-canvas-remove` action group.
+- [BulkGeneration](packages/ui/src/react/BulkGeneration/BulkGeneration.md): applying changes.
+- [SplitButton](packages/ui/src/react/SplitButton/SplitButton.md#keyboard-and-motion), [AlertDialog](packages/ui/src/react/AlertDialog/AlertDialog.md), [Menu](packages/ui/src/react/Menu/Menu.md), and [Dialog](packages/ui/src/react/Dialog/Dialog.md): built-in markers and host composition requirements.
+
+Ordinary replies and answers (`ChatComposer` and `OwnerMessageView` question options) carry no `data-agent-confirm`.
+
+### Snapshot rule for host components
+
+Every interactive control a host renders must have a readable accessible name (`FieldLabel`, a label part, or `aria-label`) so `agent.snapshot()` never contains an empty label or a bare ID. Custom primitives built with `definePrimitive` must declare an `agent` key listing their actions and expose human-readable state.
+
 ## Dashboard demos
 
 Open the [store owner dashboard](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/home) or [platform admin dashboard](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/admin) in the preview site. Both pages use the full-width site gutters without a site sidebar: a compact intro row with title, one-line summary and actions sits above the full-width dashboard frame, which keeps its own sidebar. The pages use fictional demo data and include English and Arabic, light and dark views.

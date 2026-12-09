@@ -8,6 +8,8 @@ Import `Palette`, `PaletteProps`, `PaletteSection`, `PaletteItem`, `PaletteInser
 
 A row press inserts the same kind without a pointer drag, so keyboard and assistive technology need no drag. The host chooses the place of a pressed row.
 
+The Palette agent bridge registers `workflow-palette` with `insert(kind)` and exposes its available node kinds as snapshot items (queryable with `agent.query({ within })`). `insert` accepts an exact node kind ID and calls `onInsert(kind, { source: "agent" })`. Unknown kinds are refused with an error listing the available kinds.
+
 ## Keyboard
 
 The vertical Toolbar has one Tab stop. Up and Down move between rows; Home and End move to the first and last row. Enter and Space insert the focused kind. Focus does not wrap past the ends.

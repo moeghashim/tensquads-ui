@@ -41,6 +41,30 @@ async function drag(page: Page, source: Locator, destination: { x: number; y: nu
 	await page.mouse.up();
 }
 
+test("Palette scrolls within the canvas at a short desktop viewport", async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 560 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
+	const palette = page.locator("#builder-palette .ts-palette");
+	const canvas = page.locator('[data-slot="workflow-canvas"]');
+	await expect(palette).toBeVisible();
+	await expect.poll(() => palette.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+	await expect
+		.poll(async () => {
+			const paletteBox = await palette.boundingBox();
+			const canvasBox = await canvas.boundingBox();
+			return (
+				paletteBox !== null &&
+				canvasBox !== null &&
+				paletteBox.y >= canvasBox.y &&
+				paletteBox.y + paletteBox.height <= canvasBox.y + canvasBox.height
+			);
+		})
+		.toBe(true);
+	const lastKind = palette.getByRole("button").last();
+	await lastKind.scrollIntoViewIfNeeded();
+	await expect(lastKind).toBeInViewport();
+});
+
 test("Header System follows OS changes on /nodes", async ({ page }) => {
 	test.setTimeout(60_000);
 	const systemTheme = "light";

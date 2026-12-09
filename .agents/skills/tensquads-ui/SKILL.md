@@ -133,6 +133,12 @@ See [OpenUI server](../../../README.md#openui-server) for accepted turn formats,
 
 For Arabic output, use `locale: "ar"` for both prompt and renderer, and send Arabic user content. See [OpenUI server](../../../README.md#openui-server) for prompt mode selection and [ChatReply](../../../packages/ui/src/react/ChatReply/ChatReply.md) for rendering chat replies.
 
+## Agent-ready screens
+
+Follow [Agent-ready screens in README.md](../../../README.md#agent-ready-screens) for the exact direct dependency version, how to find it after an upgrade, the client-only bridge, and WebMCP registration.
+
+That section owns the host approval policy, the actions that need a person, and the snapshot naming rule for custom primitives. Use its refusal-only setup and a host-owned approval dialog; the upstream `ui-sdk` skill's default prompts inside `allow`. Follow the linked component references for each action's confirmation contract.
+
 ## Add a component
 
 Follow PLAN.md §12 and the D20 screenshot policy:
