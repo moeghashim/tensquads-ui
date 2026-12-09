@@ -1,0 +1,1422 @@
+[
+  {
+    "route": "/components/Squadmate",
+    "images": [
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-full-160.webp",
+        "srcset": "/squadmates/portraits/petra-full-160.webp 1x, /squadmates/portraits/petra-full-320.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-full-160.webp",
+        "srcset": "/squadmates/portraits/petra-full-160.webp 1x, /squadmates/portraits/petra-full-320.webp 2x",
+        "loaded": true
+      }
+    ],
+    "consoleErrors": [],
+    "status": 200
+  },
+  {
+    "route": "/components/Avatar",
+    "images": [
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      }
+    ],
+    "consoleErrors": [],
+    "status": 200
+  },
+  {
+    "route": "/components/Sidebar",
+    "images": [
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      }
+    ],
+    "consoleErrors": [],
+    "status": 200
+  },
+  {
+    "route": "/components/TaskQueue",
+    "images": [
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      }
+    ],
+    "consoleErrors": [],
+    "status": 200
+  },
+  {
+    "route": "/foundations/mascots",
+    "images": [
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/pisa-bust-64.webp",
+        "srcset": "/squadmates/portraits/pisa-bust-64.webp 1x, /squadmates/portraits/pisa-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/kyoto-bust-64.webp",
+        "srcset": "/squadmates/portraits/kyoto-bust-64.webp 1x, /squadmates/portraits/kyoto-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/zurich-bust-64.webp",
+        "srcset": "/squadmates/portraits/zurich-bust-64.webp 1x, /squadmates/portraits/zurich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/giza-bust-64.webp",
+        "srcset": "/squadmates/portraits/giza-bust-64.webp 1x, /squadmates/portraits/giza-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/delphi-bust-64.webp",
+        "srcset": "/squadmates/portraits/delphi-bust-64.webp 1x, /squadmates/portraits/delphi-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/sydney-bust-64.webp",
+        "srcset": "/squadmates/portraits/sydney-bust-64.webp 1x, /squadmates/portraits/sydney-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/greenwich-bust-64.webp",
+        "srcset": "/squadmates/portraits/greenwich-bust-64.webp 1x, /squadmates/portraits/greenwich-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "src": "/squadmates/portraits/venice-bust-64.webp",
+        "srcset": "/squadmates/portraits/venice-bust-64.webp 1x, /squadmates/portraits/venice-bust-128.webp 2x",
+        "loaded": true
+      }
+    ],
+    "consoleErrors": [],
+    "status": 200
+  }
+]

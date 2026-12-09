@@ -1,0 +1,9 @@
+Executor-supplied install + verify baseline: exit 0; not repeated.
+Targeted Playwright: Squadmate docs, gallery and four mascot-motion tests: exit 0.
+Disposable packed-package Vite and webpack browser builds: exit 0.
+Packed export, SSR/browser hydration, provider boundary and preview decoding driver: exit 0.
+Initial disposable host CSS routing corrected before successful complete re-run. No product repair.
+Aside incognito profile unavailable; isolated installed Playwright Chromium used.
+Visual inspection: packed-ssr-provider.png and preview-avatar.png.
+Servers intentionally stopped with SIGINT (exit 130); browser closed in awaited finally. localhost:5197 stopped, localhost:5198 stopped.
+Disposable fixture removed. Existing baseline outputs and dependencies retained.

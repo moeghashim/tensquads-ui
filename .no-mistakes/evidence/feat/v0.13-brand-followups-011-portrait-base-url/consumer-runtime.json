@@ -1,0 +1,148 @@
+[
+  {
+    "base": "/crops",
+    "serverAndBrowserAgree": true,
+    "loadedImages": 30,
+    "nestedAvatar": true,
+    "openUI": true,
+    "nestedAndSiblingIsolation": true,
+    "errors": []
+  },
+  {
+    "base": "/crops/",
+    "serverAndBrowserAgree": true,
+    "loadedImages": 30,
+    "nestedAvatar": true,
+    "openUI": true,
+    "nestedAndSiblingIsolation": true,
+    "errors": []
+  },
+  {
+    "base": "/crops///",
+    "serverAndBrowserAgree": true,
+    "loadedImages": 30,
+    "nestedAvatar": true,
+    "openUI": true,
+    "nestedAndSiblingIsolation": true,
+    "errors": []
+  },
+  {
+    "base": "http://127.0.0.1:5198/crops/",
+    "serverAndBrowserAgree": true,
+    "loadedImages": 30,
+    "nestedAvatar": true,
+    "openUI": true,
+    "nestedAndSiblingIsolation": true,
+    "errors": []
+  },
+  {
+    "clientOnly": true,
+    "images": [
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/petra-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/petra-full-160.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/pisa-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/pisa-full-160.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/kyoto-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/kyoto-full-160.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/rio-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/rio-full-160.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/zurich-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/zurich-full-160.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/giza-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/giza-full-160.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/machu-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/machu-full-160.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/angkor-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/angkor-full-160.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/delphi-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/delphi-full-160.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/sydney-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/sydney-full-160.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/greenwich-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/greenwich-full-160.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/alexandria-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/alexandria-full-160.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/venice-bust-64.webp",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5198/packages/ui/dist/squadmates/portraits/venice-full-160.webp",
+        "loaded": true
+      }
+    ],
+    "errors": []
+  }
+]

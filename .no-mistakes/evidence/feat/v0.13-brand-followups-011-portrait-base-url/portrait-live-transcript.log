@@ -1,0 +1,387 @@
+{
+  "oracle": "PLAN.md D59 and task 011: 13 named agents, bust below 64px (64/128), full at 64px and above (160/320); one slash; SSR and browser URLs identical; defaults without provider.",
+  "exports": [
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/petra-bust-64.webp",
+      "bytes": 1784,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/petra-bust-128.webp",
+      "bytes": 4398,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/petra-full-160.webp",
+      "bytes": 8016,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/petra-full-320.webp",
+      "bytes": 20164,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/pisa-bust-64.webp",
+      "bytes": 2000,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/pisa-bust-128.webp",
+      "bytes": 4888,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/pisa-full-160.webp",
+      "bytes": 7874,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/pisa-full-320.webp",
+      "bytes": 19908,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/kyoto-bust-64.webp",
+      "bytes": 2198,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/kyoto-bust-128.webp",
+      "bytes": 5266,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/kyoto-full-160.webp",
+      "bytes": 8238,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/kyoto-full-320.webp",
+      "bytes": 20774,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/rio-bust-64.webp",
+      "bytes": 1916,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/rio-bust-128.webp",
+      "bytes": 4478,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/rio-full-160.webp",
+      "bytes": 7574,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/rio-full-320.webp",
+      "bytes": 18534,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/zurich-bust-64.webp",
+      "bytes": 2004,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/zurich-bust-128.webp",
+      "bytes": 5108,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/zurich-full-160.webp",
+      "bytes": 7778,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/zurich-full-320.webp",
+      "bytes": 18728,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/giza-bust-64.webp",
+      "bytes": 1644,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/giza-bust-128.webp",
+      "bytes": 4030,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/giza-full-160.webp",
+      "bytes": 7110,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/giza-full-320.webp",
+      "bytes": 17452,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/machu-bust-64.webp",
+      "bytes": 1742,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/machu-bust-128.webp",
+      "bytes": 4232,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/machu-full-160.webp",
+      "bytes": 7532,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/machu-full-320.webp",
+      "bytes": 18828,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/angkor-bust-64.webp",
+      "bytes": 1736,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/angkor-bust-128.webp",
+      "bytes": 4064,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/angkor-full-160.webp",
+      "bytes": 6876,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/angkor-full-320.webp",
+      "bytes": 17220,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/delphi-bust-64.webp",
+      "bytes": 2076,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/delphi-bust-128.webp",
+      "bytes": 5140,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/delphi-full-160.webp",
+      "bytes": 7978,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/delphi-full-320.webp",
+      "bytes": 19878,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/sydney-bust-64.webp",
+      "bytes": 2014,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/sydney-bust-128.webp",
+      "bytes": 5052,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/sydney-full-160.webp",
+      "bytes": 7526,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/sydney-full-320.webp",
+      "bytes": 19116,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/greenwich-bust-64.webp",
+      "bytes": 1780,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/greenwich-bust-128.webp",
+      "bytes": 4188,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/greenwich-full-160.webp",
+      "bytes": 7042,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/greenwich-full-320.webp",
+      "bytes": 17528,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/alexandria-bust-64.webp",
+      "bytes": 2004,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/alexandria-bust-128.webp",
+      "bytes": 4742,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/alexandria-full-160.webp",
+      "bytes": 7720,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/alexandria-full-320.webp",
+      "bytes": 19026,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/venice-bust-64.webp",
+      "bytes": 2074,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/venice-bust-128.webp",
+      "bytes": 4936,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/venice-full-160.webp",
+      "bytes": 8100,
+      "http": 200
+    },
+    {
+      "spec": "@tensquads/ui/squadmates/portraits/venice-full-320.webp",
+      "bytes": 20430,
+      "http": 200
+    }
+  ],
+  "ssr": [
+    {
+      "base": "/crops",
+      "serverImages": 56,
+      "browserImages": 56,
+      "identical": true,
+      "hydrationErrors": [],
+      "allRosterUrlsAnd2x": true,
+      "nestedAvatarAndOpenUI": true,
+      "providerIsolationAndUpdate": true
+    },
+    {
+      "base": "/crops/",
+      "serverImages": 56,
+      "browserImages": 56,
+      "identical": true,
+      "hydrationErrors": [],
+      "allRosterUrlsAnd2x": true,
+      "nestedAvatarAndOpenUI": true,
+      "providerIsolationAndUpdate": true
+    },
+    {
+      "base": "/crops///",
+      "serverImages": 56,
+      "browserImages": 56,
+      "identical": true,
+      "hydrationErrors": [],
+      "allRosterUrlsAnd2x": true,
+      "nestedAvatarAndOpenUI": true,
+      "providerIsolationAndUpdate": true
+    },
+    {
+      "base": "http://127.0.0.1:5198/crops/",
+      "serverImages": 56,
+      "browserImages": 56,
+      "identical": true,
+      "hydrationErrors": [],
+      "allRosterUrlsAnd2x": true,
+      "nestedAvatarAndOpenUI": true,
+      "providerIsolationAndUpdate": true
+    },
+    {
+      "base": "",
+      "serverImages": 56,
+      "browserImages": 56,
+      "identical": true,
+      "hydrationErrors": [],
+      "allRosterUrlsAnd2x": true,
+      "nestedAvatarAndOpenUI": true,
+      "providerIsolationAndUpdate": true
+    }
+  ],
+  "defaults": [
+    {
+      "bundler": "vite",
+      "decodedImages": 26,
+      "errors": [],
+      "sample": {
+        "alt": "Petra, Idle",
+        "src": "http://127.0.0.1:5198/assets/petra-bust-64-BgfUzRyV.webp",
+        "srcset": "http://127.0.0.1:5198/assets/petra-bust-64-BgfUzRyV.webp 1x, http://127.0.0.1:5198/assets/petra-bust-128-CDf2FUNl.webp 2x",
+        "width": 32
+      }
+    },
+    {
+      "bundler": "webpack",
+      "decodedImages": 26,
+      "errors": [],
+      "sample": {
+        "alt": "Petra, Idle",
+        "src": "http://127.0.0.1:5198/webpack/d2ed0e88759707fc8f58.webp",
+        "srcset": "http://127.0.0.1:5198/webpack/d2ed0e88759707fc8f58.webp 1x, http://127.0.0.1:5198/webpack/139e30e74d1957b9a515.webp 2x",
+        "width": 32
+      }
+    }
+  ],
+  "preview": [
+    {
+      "route": "/components/Squadmate",
+      "decodedImages": 132,
+      "errors": [],
+      "sample": {
+        "alt": "Petra, Idle",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "width": 48
+      }
+    },
+    {
+      "route": "/components/Avatar",
+      "decodedImages": 3,
+      "errors": [],
+      "sample": {
+        "alt": "Petra, Idle",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "width": 40
+      }
+    },
+    {
+      "route": "/components/Sidebar",
+      "decodedImages": 3,
+      "errors": [],
+      "sample": {
+        "alt": "Petra, Planning",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "width": 40
+      }
+    },
+    {
+      "route": "/foundations/mascots",
+      "decodedImages": 130,
+      "errors": [],
+      "sample": {
+        "alt": "Petra, Idle",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "width": 48
+      }
+    }
+  ]
+}
