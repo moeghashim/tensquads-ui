@@ -326,6 +326,17 @@ The SDK is an optional peer dependency. Apps that only render UI or use another 
 const system = buildSystemPrompt({ locale, mode: "chat" });
 ```
 
+### Add an OpenUI component
+
+Each OpenUI component needs:
+
+1. `packages/ui/src/react/<Name>/<Name>.openui.schema.ts` — server-safe spec exporting `<Name>OpenUISpec` (`name`, `description`, `props`) using `zod` only (no React, no `"use client"`).
+2. `packages/ui/src/react/<Name>/<Name>.openui.ts` — starts with `"use client";`, spreads `<Name>OpenUISpec`, adds `component`, and calls `registerComponent`.
+3. An import and entry in `packages/ui/src/openui/server/registry.ts`.
+4. A side-effect import in `packages/ui/src/openui/registry.ts`.
+
+The parity test in `packages/ui/src/openui/server/server.test.ts` fails if any step is missing.
+
 ## Dashboard demos
 
 Open the [store owner dashboard](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/home) or [platform admin dashboard](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/admin) in the preview site. Both pages use the full-width site gutters without a site sidebar: a compact intro row with title, one-line summary and actions sits above the full-width dashboard frame, which keeps its own sidebar. The pages use fictional demo data and include English and Arabic, light and dark views.

@@ -1,8 +1,8 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkUseClient, hasUseClientDirective } from "./check-use-client.mjs";
+import { checkUseClient, formatUseClientFailure, hasUseClientDirective } from "./check-use-client.mjs";
 
 describe("check-use-client", () => {
 	it("detects missing use client directives on modules using React client APIs", () => {
@@ -21,6 +21,30 @@ describe("check-use-client", () => {
 			]);
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
+	it("fails with a clear message when dist has no built .js modules", () => {
+		const dir = mkdtempSync(join(tmpdir(), "ts-use-client-empty-"));
+		try {
+			expect(() => checkUseClient(dir)).toThrow(/No built \.js modules found.*pnpm run build/);
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
+	it("maps violations to their source file with an actionable fix message", () => {
+		const srcDir = mkdtempSync(join(tmpdir(), "ts-use-client-src-"));
+		try {
+			mkdirSync(join(srcDir, "react/Button"), { recursive: true });
+			writeFileSync(join(srcDir, "react/Button/Button.tsx"), "export function Button() { return null; }\n");
+
+			const message = formatUseClientFailure([{ file: "react/Button/Button.js", apis: ["useState"] }], srcDir);
+			expect(message).toContain("packages/ui/dist/react/Button/Button.js (useState)");
+			expect(message).toContain("packages/ui/src/react/Button/Button.tsx");
+			expect(message).toContain('add "use client"; as the first line of packages/ui/src/react/Button/Button.tsx');
+		} finally {
+			rmSync(srcDir, { recursive: true, force: true });
 		}
 	});
 

@@ -176,6 +176,24 @@ describe("OpenUI server helpers", () => {
 		(locale) => {
 			const clientNames = getRegisteredComponents().map((component) => component.name);
 			const serverNames = getServerComponentSpecs().map((component) => component.name);
+			const clientSet = new Set(clientNames);
+			const serverSet = new Set(serverNames);
+			const missingOnServer = clientNames.filter((name) => !serverSet.has(name));
+			const missingOnClient = serverNames.filter((name) => !clientSet.has(name));
+			if (missingOnServer.length > 0 || missingOnClient.length > 0) {
+				const lines = ["OpenUI server and client component registries are out of sync."];
+				for (const name of missingOnServer) {
+					lines.push(
+						`- Missing on server: ${name}. Add packages/ui/src/react/${name}/${name}.openui.schema.ts exporting ${name}OpenUISpec (name, description, props), spread it in packages/ui/src/react/${name}/${name}.openui.ts, and add the import and entry to packages/ui/src/openui/server/registry.ts.`,
+					);
+				}
+				for (const name of missingOnClient) {
+					lines.push(
+						`- Missing on client: ${name}. Add packages/ui/src/react/${name}/${name}.openui.ts (starting with "use client";, spreading ${name}OpenUISpec, adding component, and calling registerComponent) and import it in packages/ui/src/openui/registry.ts.`,
+					);
+				}
+				expect.fail(lines.join("\n"));
+			}
 			expect(serverNames).toEqual(clientNames);
 
 			const serverPrompt = buildSystemPrompt({ locale });

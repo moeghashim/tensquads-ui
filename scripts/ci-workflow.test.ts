@@ -179,6 +179,11 @@ function resolveCommand(
 	previewScripts: Record<string, string>,
 ): LeafCommand[] {
 	const trimmed = command.trim();
+	if (trimmed.includes("&&")) {
+		return trimmed
+			.split(/\s+&&\s+/)
+			.flatMap((part) => resolveCommand(part, cwd, rootScripts, previewScripts));
+	}
 
 	const parallelMatch = trimmed.match(/^node (?:\.\.\/\.\.\/)?scripts\/run-parallel\.mjs\s+(.+)$/);
 	if (parallelMatch) {
