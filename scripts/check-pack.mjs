@@ -8,22 +8,19 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const fixture = await mkdtemp(join(tmpdir(), "tensquads-ui-pack-"));
 
-function collectImageUrls(node, urls) {
-	if (!node || typeof node !== "object") return;
-	if (Array.isArray(node)) {
-		for (const item of node) collectImageUrls(item, urls);
-		return;
-	}
-	if (node.type === "img" && node.props) {
-		if (typeof node.props.src === "string") urls.add(node.props.src);
-		if (typeof node.props.srcSet === "string") {
-			for (const candidate of node.props.srcSet.split(",")) {
+function collectImageUrls(html, urls) {
+	for (const [, attrs] of html.matchAll(/<img\b([^>]*)>/g)) {
+		const src = attrs.match(/\bsrc="([^"]+)"/)?.[1];
+		if (src) urls.add(src);
+		const srcSet = attrs.match(/\bsrcSet="([^"]+)"|\bsrcset="([^"]+)"/i);
+		const rawSet = srcSet?.[1] ?? srcSet?.[2];
+		if (rawSet) {
+			for (const candidate of rawSet.split(",")) {
 				const url = candidate.trim().split(/\s+/)[0];
 				if (url) urls.add(url);
 			}
 		}
 	}
-	if (node.props?.children) collectImageUrls(node.props.children, urls);
 }
 
 async function listFiles(dir) {
@@ -77,15 +74,23 @@ async function proveBundlers(fixtureDir) {
 	const consumerEntry = join(fixtureDir, "consumer.mjs");
 	await writeFile(
 		consumerEntry,
-		`import { Squadmate, SQUADMATES } from "@tensquads/ui/squadmates";
+		`import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Squadmate, SQUADMATES } from "@tensquads/ui/squadmates";
 export function renderAll() {
-	return SQUADMATES.flatMap((mate) => {
-		const slug = mate.name.toLowerCase();
-		return [
-			Squadmate({ agent: slug, state: "idle", size: 32 }),
-			Squadmate({ agent: slug, state: "done", size: 64 }),
-		];
-	});
+	return renderToStaticMarkup(
+		createElement(
+			"div",
+			null,
+			SQUADMATES.flatMap((mate) => {
+				const slug = mate.name.toLowerCase();
+				return [
+					createElement(Squadmate, { key: \`\${slug}-bust\`, agent: slug, state: "idle", size: 32 }),
+					createElement(Squadmate, { key: \`\${slug}-full\`, agent: slug, state: "done", size: 64 }),
+				];
+			}),
+		),
+	);
 }
 `,
 	);
@@ -106,7 +111,7 @@ export function renderAll() {
 			rollupOptions: {
 				input: consumerEntry,
 				preserveEntrySignatures: "exports-only",
-				external: ["react", "react/jsx-runtime"],
+				external: ["react", "react/jsx-runtime", "react-dom/server"],
 				output: {
 					format: "es",
 					entryFileNames: "consumer.mjs",
@@ -139,6 +144,7 @@ export function renderAll() {
 			externals: {
 				react: "react",
 				"react/jsx-runtime": "react/jsx-runtime",
+				"react-dom/server": "react-dom/server",
 			},
 		});
 		compiler.run((err, stats) => {
@@ -214,6 +220,28 @@ try {
 					throw new Error(`CSS URL escapes the installed package: ${url}`);
 				}
 				await readFile(fontPath);
+			}
+			continue;
+		}
+		if (path === "./squadmates/portraits/*") {
+			const resolved = execFileSync(
+				"node",
+				[
+					"--input-type=module",
+					"-e",
+					'import { fileURLToPath } from "node:url"; console.log(fileURLToPath(import.meta.resolve("@tensquads/ui/squadmates/portraits/petra-bust-64.webp")));',
+				],
+				{ cwd: fixture, encoding: "utf8" },
+			).trim();
+			const realResolved = await realpath(resolved);
+			const realPackage = await realpath(installedPackage);
+			const rel = relative(realPackage, realResolved);
+			if (rel.startsWith("..") || rel === "") {
+				throw new Error(`Portrait export escaped installed package: ${realResolved}`);
+			}
+			const info = await stat(realResolved);
+			if (!info.isFile() || info.size === 0) {
+				throw new Error(`Portrait export resolved to an empty file: ${realResolved}`);
 			}
 			continue;
 		}

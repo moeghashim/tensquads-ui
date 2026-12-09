@@ -1,7 +1,18 @@
-import type { CSSProperties } from "react";
+import { type CSSProperties, createContext, type ReactNode, useContext } from "react";
 import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
-import { SQUADMATE_PORTRAITS } from "../../squadmates/portraits.js";
+import { squadmatePortraitCrop } from "../../squadmates/portraits.js";
 import { AGENT_LOOP_STATES, SQUADMATES } from "../../squadmates/roster.js";
+
+const SquadmatePortraitsContext = createContext<string | null>(null);
+
+export type SquadmatePortraitsProps = {
+	baseUrl: string;
+	children: ReactNode;
+};
+
+export function SquadmatePortraits({ baseUrl, children }: SquadmatePortraitsProps) {
+	return <SquadmatePortraitsContext.Provider value={baseUrl}>{children}</SquadmatePortraitsContext.Provider>;
+}
 
 const ARABIC_NAMES: Record<AgentSlug, string> = {
 	petra: "بترا",
@@ -94,10 +105,10 @@ export function Squadmate({ agent, state, size = 64, locale = "en", animated = f
 	if (!mate) throw new Error(`Unknown squadmate agent: ${agent}`);
 	if (typeof size !== "number") throw new TypeError("Squadmate size must be a number");
 
-	const portrait = SQUADMATE_PORTRAITS[agent];
+	const baseUrl = useContext(SquadmatePortraitsContext);
 	const isBust = size < 64;
 	const isSmall = size <= 24;
-	const crop = isBust ? portrait.bust : portrait.full;
+	const crop = squadmatePortraitCrop(agent, isBust ? "bust" : "full", baseUrl);
 	const name = squadmateAccessibleName(agent, state, locale);
 	const rootStyle = { "--ts-squadmate-size": `${size}px` } as CSSProperties;
 
