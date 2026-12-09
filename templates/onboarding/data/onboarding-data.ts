@@ -260,37 +260,25 @@ export const INTERVIEW_COPY: Record<Locale, InterviewCopy> = {
 		byPath: {
 			burgers: {
 				q2: "Great choice. Where in the city will it be, and what makes it different?",
-				q2Chips: [
-					"Olaya District · open till 3 am",
-					"North Quarter · drive-thru & pickup",
-					"South Promenade · weekend late hours",
-				],
+				q2Chips: ["Olaya District · open till 3 am"],
 				q3: "Last question before Machu scans the district: what price level fits your classic burger?",
-				q3Chips: ["Budget (under SAR 30)", "Mid-range (SAR 32–36)", "Premium (SAR 42+)"],
+				q3Chips: ["Mid-range (SAR 32–36)"],
 				handoff:
 					"Got it. I've briefed Machu to scan burger spots within 2 km of Olaya District, compare menu prices, and map opening hours. You can watch the findings stream in or keep messaging me here.",
 			},
 			cafe: {
 				q2: "Great choice. Where will your café sit, and what is its daily rhythm?",
-				q2Chips: [
-					"Cedar Quarter · open from 6 am",
-					"Gallery Walk · quiet study bar",
-					"Station Plaza · quick commuter counter",
-				],
+				q2Chips: ["Cedar Quarter · open from 6 am"],
 				q3: "Last question before Machu scans the district: what price level fits your signature latte or matcha?",
-				q3Chips: ["Value (SAR 16–18)", "Mid-range (SAR 20–24)", "Reserve (SAR 28+)"],
+				q3Chips: ["Mid-range (SAR 20–24)"],
 				handoff:
 					"Got it. I've briefed Machu to scan cafés within 2 km of Cedar Quarter, compare specialty drink prices, and check early-morning opening hours.",
 			},
 			cantina: {
 				q2: "Great choice. Where will your cantina open, and who are you cooking for?",
-				q2Chips: [
-					"Palm Promenade · clear Halal & allergen labels",
-					"Harbor Yard · family dinner tables",
-					"Courtyard Row · fast lunch tacos",
-				],
+				q2Chips: ["Palm Promenade · clear Halal & allergen labels"],
 				q3: "Last question before Machu scans the district: what price level fits your signature main?",
-				q3Chips: ["Casual (SAR 34–40)", "Mid-range (SAR 44–50)", "Chef-led (SAR 58+)"],
+				q3Chips: ["Mid-range (SAR 44–50)"],
 				handoff:
 					"Got it. I've briefed Machu to scan cantina and grill spots within 2 km of Palm Promenade, compare dish prices, and review dietary clarity.",
 			},
@@ -317,37 +305,25 @@ export const INTERVIEW_COPY: Record<Locale, InterviewCopy> = {
 		byPath: {
 			burgers: {
 				q2: "اختيار موفق. في أي حي سيكون الموقع، وما الذي يميّزه عن غيره؟",
-				q2Chips: [
-					"حي العليا · مفتوح حتى ٣ فجراً",
-					"الحي الشمالي · استلام سريع من السيارة",
-					"الممشى الجنوبي · ساعات متأخرة في عطلة الأسبوع",
-				],
+				q2Chips: ["حي العليا · مفتوح حتى ٣ فجراً"],
 				q3: "سؤال أخير قبل أن يبدأ ماتشو مسح الحي: ما الفئة السعرية المناسبة للبرجر الكلاسيكي؟",
-				q3Chips: ["اقتصادي (أقل من ٣٠ ر.س)", "متوسط (٣٢–٣٦ ر.س)", "فاخر (٤٢+ ر.س)"],
+				q3Chips: ["متوسط (٣٢–٣٦ ر.س)"],
 				handoff:
 					"تم. أبلغت ماتشو بمسح مطاعم البرجر ضمن نطاق ٢ كم في حي العليا، ومقارنة أسعار القوائم وساعات العمل. يمكنك متابعة النتائج مباشرة أو مراسلتي هنا في أي وقت.",
 			},
 			cafe: {
 				q2: "اختيار موفق. أين سيكون المقهى، وما إيقاع العمل اليومي الذي تستهدفه؟",
-				q2Chips: [
-					"حي الأرز · يفتح من ٦ صباحاً",
-					"ممر المعرض · جلسة هادئة للعمل",
-					"ساحة المحطة · خدمة سريعة للصباح",
-				],
+				q2Chips: ["حي الأرز · يفتح من ٦ صباحاً"],
 				q3: "سؤال أخير قبل أن يبدأ ماتشو مسح الحي: ما الفئة السعرية المناسبة للاتيه أو الماتشا؟",
-				q3Chips: ["اقتصادي (١٦–١٨ ر.س)", "متوسط (٢٠–٢٤ ر.س)", "مختص فاخر (٢٨+ ر.س)"],
+				q3Chips: ["متوسط (٢٠–٢٤ ر.س)"],
 				handoff:
 					"تم. أبلغت ماتشو بمسح المقاهي ضمن نطاق ٢ كم في حي الأرز، ومقارنة أسعار المشروبات المختصة وساعات الفتح الصباحية.",
 			},
 			cantina: {
 				q2: "اختيار موفق. أين سيقع المطعم، وما الذي يهم ضيوفك أكثر؟",
-				q2Chips: [
-					"ممشى النخيل · بطاقات حلال ومسببات حساسية واضحة",
-					"ساحة الميناء · طاولات عائلية للعشاء",
-					"صف الفناء · تاكو سريع للغداء",
-				],
+				q2Chips: ["ممشى النخيل · بطاقات حلال ومسببات حساسية واضحة"],
 				q3: "سؤال أخير قبل أن يبدأ ماتشو مسح الحي: ما الفئة السعرية المناسبة للطبق الرئيسي؟",
-				q3Chips: ["يومي (٣٤–٤٠ ر.س)", "متوسط (٤٤–٥٠ ر.س)", "توقيع الشيف (٥٨+ ر.س)"],
+				q3Chips: ["متوسط (٤٤–٥٠ ر.س)"],
 				handoff:
 					"تم. أبلغت ماتشو بمسح المطاعم المكسيكية والمشاوي ضمن نطاق ٢ كم في ممشى النخيل، ومقارنة الأسعار ووضوح البطاقات الغذائية.",
 			},

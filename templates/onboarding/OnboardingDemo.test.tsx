@@ -170,7 +170,7 @@ describe("OnboardingDemo", () => {
 		["cafe", "Cedar Quarter", "حي الأرز"],
 		["cantina", "Palm Promenade", "ممشى النخيل"],
 	] as const)(
-		"discloses the fixed %s sample after alternative district and price choices",
+		"offers only the fixed %s district and price before research",
 		(path, districtEn, districtAr) => {
 			for (const locale of ["en", "ar"] as const) {
 				const copy = INTERVIEW_COPY[locale];
@@ -184,9 +184,15 @@ describe("OnboardingDemo", () => {
 				fireEvent.click(
 					screen.getByRole("button", { name: copy.q1Chips.find((chip) => chip.path === path)!.label }),
 				);
-				fireEvent.click(screen.getByRole("button", { name: pathCopy.q2Chips[1] }));
+				const districts = within(screen.getByText(pathCopy.q2).parentElement!).getAllByRole("button");
+				expect(districts).toHaveLength(1);
+				expect(districts[0]).toHaveTextContent(district);
+				fireEvent.click(districts[0]!);
 				expect(screen.getByText(note)).toBeTruthy();
-				fireEvent.click(screen.getByRole("button", { name: pathCopy.q3Chips[2] }));
+				const prices = within(screen.getByText(pathCopy.q3).parentElement!).getAllByRole("button");
+				expect(prices).toHaveLength(1);
+				expect(prices[0]).toHaveTextContent(locale === "en" ? "Mid-range" : "متوسط");
+				fireEvent.click(prices[0]!);
 				expect(screen.getAllByText(note)).toHaveLength(2);
 				fireEvent.click(screen.getByRole("button", { name: COMMON_COPY[locale].startResearch }));
 				const title = screen.getByRole("heading", { level: 1 }).textContent;
@@ -284,7 +290,7 @@ describe("OnboardingDemo", () => {
 		expect(within(preview).getByText(formatOnboardingSar(46, locale), { normalizer: (text) => text })).toBeTruthy();
 		view.unmount();
 		render(<OnboardingDemo locale={locale} initialStage="menu" initialPath="cantina" />);
-		expect(screen.getByRole("button", { name: filter, exact: true }).getAttribute("aria-pressed")).toBe("true");
+		expect(screen.getByRole("button", { name: filter }).getAttribute("aria-pressed")).toBe("true");
 	});
 
 	test.each(["en", "ar"] as const)("exposes the planned and competitor scatter coordinates in %s", (locale) => {
