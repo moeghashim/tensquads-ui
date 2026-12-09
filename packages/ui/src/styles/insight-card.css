@@ -1,0 +1,100 @@
+@layer tensquads {
+	.ts-insight-card {
+		background: var(--ts-surface);
+		border: 1px solid var(--ts-border-subtle);
+		border-radius: var(--ts-radius-2xl);
+		box-shadow: var(--ts-shadow-100);
+		padding: var(--ts-space-5);
+		display: flex;
+		flex-direction: column;
+		gap: var(--ts-space-3);
+		min-inline-size: 0;
+		transition: border-color var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+
+	.ts-insight-card[data-applied="true"] {
+		border-color: var(--ts-success-solid);
+	}
+
+	.ts-insight-card__metric {
+		display: flex;
+		align-items: baseline;
+		flex-wrap: wrap;
+		gap: var(--ts-space-2);
+		padding-block: var(--ts-space-1-5);
+		padding-inline: var(--ts-space-2-5);
+		border-radius: var(--ts-radius-lg);
+		background: var(--ts-surface-secondary);
+		align-self: flex-start;
+		max-inline-size: 100%;
+	}
+
+	.ts-insight-card__metric-value {
+		font-family: var(--ts-text-sm-font-family);
+		font-size: var(--ts-text-sm-font-size);
+		line-height: var(--ts-text-sm-line-height);
+		font-weight: 600;
+		letter-spacing: var(--ts-text-sm-letter-spacing);
+		color: var(--ts-text-emphasis);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.ts-insight-card__metric-label {
+		font-family: var(--ts-text-xs-font-family);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-weight: var(--ts-text-xs-font-weight);
+		letter-spacing: var(--ts-text-xs-letter-spacing);
+		color: var(--ts-text-secondary);
+	}
+
+	.ts-insight-card__title {
+		margin: 0;
+		font-family: var(--ts-text-sm-font-family);
+		font-size: var(--ts-text-sm-font-size);
+		line-height: var(--ts-text-sm-line-height);
+		font-weight: 600;
+		letter-spacing: var(--ts-text-sm-letter-spacing);
+		color: var(--ts-text-emphasis);
+	}
+
+	.ts-insight-card__finding {
+		margin: 0;
+		font-family: var(--ts-text-sm-font-family);
+		font-size: var(--ts-text-sm-font-size);
+		line-height: var(--ts-text-sm-line-height);
+		font-weight: var(--ts-text-sm-font-weight);
+		letter-spacing: var(--ts-text-sm-letter-spacing);
+		color: var(--ts-text-secondary);
+		flex: 1;
+	}
+
+	.ts-insight-card__foot {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: var(--ts-space-3);
+		padding-block-start: var(--ts-space-2);
+	}
+
+	.ts-insight-card__source {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--ts-space-2);
+		min-inline-size: 0;
+	}
+
+	.ts-insight-card__agent {
+		font-family: var(--ts-text-xs-font-family);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-weight: 500;
+		letter-spacing: var(--ts-text-xs-letter-spacing);
+		color: var(--ts-text-secondary);
+	}
+
+	.ts-insight-card__action-label::after {
+		content: attr(data-visible-label);
+	}
+}

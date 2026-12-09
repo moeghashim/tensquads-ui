@@ -33,6 +33,7 @@ import "../react/Form/Form.openui.js";
 import "../react/HoverCard/HoverCard.openui.js";
 import "../react/HoursGrid/HoursGrid.openui.js";
 import "../react/Input/Input.openui.js";
+import "../react/InsightCard/InsightCard.openui.js";
 import "../react/Kbd/Kbd.openui.js";
 import "../react/Menu/Menu.openui.js";
 import "../react/Meter/Meter.openui.js";

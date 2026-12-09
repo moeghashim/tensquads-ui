@@ -1,0 +1,54 @@
+# InsightCard
+
+A research finding card with title, evidence sentence, optional neutral metric, optional squadmate attribution, and an optional toggle action.
+
+## When to use
+
+- Use `InsightCard` to present an actionable market or operational finding with supporting evidence and an optional toggle button such as "Use this".
+- Use [StatTile](../StatTile/StatTile.md) for a headline KPI with a directional delta and trend sparkline.
+- Use [ApprovalCard](../ApprovalCard/ApprovalCard.md) when an agent needs an explicit approve or deny decision before acting.
+
+```tsx
+import { InsightCard } from "@tensquads/ui/react";
+
+export function LateNightGap() {
+	return (
+		<InsightCard
+			title="No late-night smash burgers within 2 km"
+			finding="Every competitor in Olaya closes by 01:00. Opening till 03:00 captures the post-midnight pickup and delivery window."
+			metric={{ value: "01:00 – 03:00", label: "0 competitors open" }}
+			squadmate="machu"
+			actionLabel="Use this"
+			appliedLabel="Used"
+			defaultApplied={false}
+			onAppliedChange={(applied) => console.log("Applied:", applied)}
+		/>
+	);
+}
+```
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| `title` | `string` | Short heading for the insight. |
+| `finding` | `string` | Supporting evidence sentence shown in neutral secondary text. |
+| `metric` | `InsightCardMetric` | Optional `{ value, label }` fact displayed in neutral text with tabular numerals. Green is never used for static facts. |
+| `squadmate` | `AgentSlug` | Optional squadmate who produced the finding, rendered with its portrait and localized name. |
+| `actionLabel` | `string` | Optional label for the toggle action button. Also sets the button's fixed accessible name (`aria-label`). |
+| `appliedLabel` | `string` | Optional visible label shown while pressed. Defaults to `"Used"` (`"مُستخدم"` in Arabic). |
+| `applied` | `boolean` | Controlled pressed state for the toggle action. |
+| `defaultApplied` | `boolean` | Initial pressed state when uncontrolled. Defaults to `false`. |
+| `onAppliedChange` | `(applied: boolean) => void \| boolean \| Promise<void \| boolean>` | Called with the next state when the toggle button is pressed. Returning `false` or rejecting prevents an uncontrolled toggle from committing. |
+| `disabled` | `boolean` | Disables the toggle action button. |
+| `locale` | `"en" \| "ar"` | Sets the language for squadmate attribution and the default `appliedLabel`. Defaults to `"en"`. |
+| `className` | `string` | Optional class name appended to the root `<article>`. |
+
+## Keyboard and accessibility
+
+- Renders a semantic `<article>` (`data-slot="insight-card"`) with `data-applied="true"` or `"false"`.
+- The optional action is a toggle `<Button>` with `aria-pressed` and a fixed `aria-label={actionLabel}`. When pressed, only the visible label changes (`aria-hidden="true"`), so the accessible name stays constant and screen readers announce the state change once.
+- Facts (`metric.value`, `metric.label`, `finding`) use neutral text tokens. Green is reserved for the applied card border state and directional deltas in `StatTile`.
+- Keyboard users reach the toggle button with `Tab` and toggle it with `Enter` or `Space`. Focus rings follow the 2 px `--ts-ring` rule.
+
+## OpenUI
+
+Use `InsightCard(title, finding, metric, squadmate, actionLabel, appliedLabel, applied, defaultApplied, locale)`. Pass `null` for any omitted optional argument. When a reader presses the streamed toggle action, it emits an `InsightCardAction` action turn with `{ title, applied }` and respects host acceptance or veto.

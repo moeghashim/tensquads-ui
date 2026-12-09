@@ -60,6 +60,7 @@ export const catalogGroups = {
 		"CompetitorMap",
 		"DataTable",
 		"HoursGrid",
+		"InsightCard",
 		"RecordTable",
 		"Card",
 		"Timeline",

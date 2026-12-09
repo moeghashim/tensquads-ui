@@ -80,14 +80,26 @@
 	.ts-bar-chart__swatch { inline-size: 0.625rem; block-size: 0.625rem; border-radius: var(--ts-radius-sm); flex: none; }
 	.ts-bars__list { display: grid; gap: var(--ts-space-4); margin: 0; padding: 0; list-style: none; }
 	.ts-bars__row { min-inline-size: 0; display: grid; gap: var(--ts-space-1-5); }
-	.ts-bars__labels { display: flex; justify-content: space-between; gap: var(--ts-space-3); color: var(--ts-text); font-size: var(--ts-text-sm-font-size); }
-	.ts-bars__labels > :last-child { color: var(--ts-text-emphasis); font-weight: 500; text-align: end; font-variant-numeric: tabular-nums; }
-	.ts-bars__track { display: block; inline-size: 100%; block-size: var(--ts-space-2); padding: 0; border: 0; overflow: hidden; border-radius: var(--ts-radius-full); background: var(--ts-alpha-08); cursor: pointer; }
+	.ts-bars__labels { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ts-space-3); color: var(--ts-text); font-size: var(--ts-text-sm-font-size); }
+	.ts-bars__labels > :last-child { color: var(--ts-text-emphasis); font-weight: 500; text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.ts-bars__row[data-highlight="true"] .ts-bars__labels > :first-child { color: var(--ts-text-emphasis); font-weight: 600; }
+	.ts-bars__label-group { display: inline-flex; align-items: center; gap: var(--ts-space-2); min-inline-size: 0; flex-wrap: wrap; }
+	.ts-bars__highlight-tag { display: inline-flex; align-items: center; padding-block: 1px; padding-inline: var(--ts-space-1-5); border-radius: var(--ts-radius-full); background: var(--ts-primary-solid); color: var(--ts-text-inverse); font-size: var(--ts-text-xs-font-size); line-height: var(--ts-text-xs-line-height); font-weight: 500; white-space: nowrap; flex: none; }
+	.ts-bars__track { position: relative; display: block; inline-size: 100%; block-size: var(--ts-space-2); padding: 0; border: 0; overflow: hidden; border-radius: var(--ts-radius-full); background: var(--ts-alpha-08); cursor: pointer; }
+	.ts-bars__track[data-has-target="true"] { overflow: visible; }
 	.ts-bars__track:focus-visible { outline: 2px solid var(--ts-ring); outline-offset: 2px; }
-	.ts-bars__fill { display: block; block-size: 100%; border-radius: inherit; background: var(--ts-chart-accent); transition: background-color var(--ts-duration-basic) var(--ts-ease-basic); }
+	.ts-bars__fill { display: block; block-size: 100%; border-radius: var(--ts-radius-full); background: var(--ts-chart-accent); transition: background-color var(--ts-duration-basic) var(--ts-ease-basic); }
 	.ts-bars__track:is(:hover, :focus-visible) .ts-bars__fill { background: var(--ts-chart-accent-hover); }
+	.ts-bars__fill--highlight { background: var(--ts-primary-solid); }
+	.ts-bars__track:is(:hover, :focus-visible) .ts-bars__fill--highlight { background: var(--ts-primary-solid-hover); }
 	.ts-bars__fill--info { background: var(--ts-info-solid); }
 	.ts-bars__track:is(:hover, :focus-visible) .ts-bars__fill--info { background: var(--ts-info-solid); }
+	.ts-bars__target { position: absolute; inset-block: -3px; inset-inline-start: clamp(0px, calc(var(--ts-bars-target, 0%) - 1px), calc(100% - 2px)); inline-size: 2px; border-radius: var(--ts-radius-full); background: var(--ts-success-solid); pointer-events: none; }
+	.ts-bars__legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ts-space-4); margin: var(--ts-space-3) 0 0; padding: var(--ts-space-3) 0 0; border-block-start: 1px solid var(--ts-border-subtle); list-style: none; color: var(--ts-text-secondary); font-size: var(--ts-text-xs-font-size); line-height: var(--ts-text-xs-line-height); }
+	.ts-bars__legend li { display: inline-flex; align-items: center; gap: var(--ts-space-2); }
+	.ts-bars__swatch { inline-size: var(--ts-space-2); block-size: var(--ts-space-2); border-radius: var(--ts-radius-full); flex: none; }
+	.ts-bars__swatch--highlight { background: var(--ts-primary-solid); }
+	.ts-bars__swatch--target { inline-size: 2px; block-size: 0.75rem; border-radius: var(--ts-radius-full); background: var(--ts-success-solid); }
 	.ts-bars__caption { margin: var(--ts-space-4) 0 0; color: var(--ts-text-secondary); font-size: var(--ts-text-sm-font-size); }
 	.ts-distribution__bar { display: flex; block-size: 10px; gap: 2px; overflow: hidden; border-radius: var(--ts-radius-full); background: var(--ts-alpha-08); }
 	.ts-distribution__segment { min-inline-size: 0; }

@@ -35,6 +35,7 @@ import {
 	HoursGrid,
 	InlineEdit,
 	Input,
+	InsightCard,
 	Inspector,
 	LiveRuns,
 	Node,
@@ -457,6 +458,21 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 						end: 3,
 						label: locale === "ar" ? "لا أحد مفتوح بعد ٠١:٠٠" : "0 open after 01:00",
 					}}
+					locale={locale}
+				/>
+			);
+		case "InsightCard":
+			return (
+				<InsightCard
+					title={locale === "ar" ? "لا برجر متأخر ضمن ٢ كم" : "No late-night burgers within 2 km"}
+					finding={locale === "ar" ? "يغلق المنافسون بحلول ٠١:٠٠." : "Every competitor closes by 01:00."}
+					metric={{
+						value: locale === "ar" ? "٠١:٠٠ – ٠٣:٠٠" : "01:00 – 03:00",
+						label: locale === "ar" ? "لا منافس مفتوح" : "0 open",
+					}}
+					squadmate="machu"
+					actionLabel={locale === "ar" ? "استخدم هذا" : "Use this"}
+					appliedLabel={locale === "ar" ? "مُستخدم" : "Used"}
 					locale={locale}
 				/>
 			);

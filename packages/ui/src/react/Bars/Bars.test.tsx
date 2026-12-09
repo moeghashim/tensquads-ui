@@ -2,13 +2,13 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getRegisteredComponents, TensquadsRenderer } from "../../openui";
+import { getRegisteredComponents, TensquadsRenderer } from "../../openui/index.js";
 import { Bars } from "./Bars.js";
 
 afterEach(cleanup);
 
 describe("Bars", () => {
-	it("scales progress rows and shows the caption", () => {
+	it("scales progress rows and shows the caption without a legend by default", () => {
 		const { getByText, container } = render(
 			<Bars
 				style="progress"
@@ -22,6 +22,8 @@ describe("Bars", () => {
 		expect(getByText("Average of 7.3 squads per company")).toBeInTheDocument();
 		expect(container.querySelector(".ts-bars__fill")).toHaveStyle({ inlineSize: "100%" });
 		expect(container.querySelector(".ts-bars__fill--info")).toBeInTheDocument();
+		expect(container.querySelector('[data-slot="bars-legend"]')).toBeNull();
+		expect(container.querySelector('[data-slot="bars-target"]')).toBeNull();
 	});
 
 	it.each(["ranked", "progress"] as const)("scales fractional values to the maximum in %s style", (style) => {
@@ -49,7 +51,61 @@ describe("Bars", () => {
 		expect(getByText("Orders: 58 tasks")).toBeInTheDocument();
 	});
 
-	it("round trips both locale fixtures", () => {
+	it("keeps a highlighted row in its ranked sorted place with a text label and legend", () => {
+		const { container, getByRole } = render(
+			<Bars
+				rows={[
+					{ label: "Stack & Bun", value: 31, display: "SAR 31" },
+					{ label: "Your plan", value: 34, display: "SAR 34", highlight: true },
+					{ label: "Copper Grill", value: 44, display: "SAR 44" },
+				]}
+			/>,
+		);
+		const items = Array.from(container.querySelectorAll(".ts-bars__row"));
+		expect(items).toHaveLength(3);
+		expect(items[0]).not.toHaveAttribute("data-highlight");
+		expect(items[1]).toHaveAttribute("data-highlight", "true");
+		expect(items[2]).not.toHaveAttribute("data-highlight");
+		expect(container.querySelector('[data-slot="bars-highlight-label"]')).toHaveTextContent("You");
+		expect(getByRole("button", { name: "Your plan (You): SAR 34" })).toBeInTheDocument();
+		expect(container.querySelector(".ts-bars__fill--highlight")).toBeInTheDocument();
+		expect(container.querySelector('[data-slot="bars-legend"]')).toHaveTextContent("You");
+	});
+
+	it("reads Arabic page locale for the default highlight label and supports highlightLabel override", () => {
+		const { container, rerender } = render(
+			<div lang="ar" dir="rtl">
+				<Bars rows={[{ label: "خطتك", value: 34, display: "٣٤ ر.س.", highlight: true }]} />
+			</div>,
+		);
+		expect(container.querySelector('[data-slot="bars-highlight-label"]')).toHaveTextContent("أنت");
+		expect(container.querySelector('[data-slot="bars-legend"]')).toHaveTextContent("أنت");
+
+		rerender(
+			<div lang="ar" dir="rtl">
+				<Bars highlightLabel="علامتك" rows={[{ label: "خطتك", value: 34, display: "٣٤ ر.س.", highlight: true }]} />
+			</div>,
+		);
+		expect(container.querySelector('[data-slot="bars-highlight-label"]')).toHaveTextContent("علامتك");
+	});
+
+	it("draws target markers across tracks and lists target in the legend", () => {
+		const { container } = render(
+			<Bars
+				rows={[
+					{ label: "Copper Grill", value: 40, display: "SAR 40" },
+					{ label: "Stack & Bun", value: 20, display: "SAR 20" },
+				]}
+				target={{ value: 30, label: "Target spot" }}
+			/>,
+		);
+		const markers = container.querySelectorAll('[data-slot="bars-target"]');
+		expect(markers).toHaveLength(2);
+		expect((markers[0] as HTMLElement).style.getPropertyValue("--ts-bars-target")).toBe("75%");
+		expect(container.querySelector('[data-slot="bars-legend"]')).toHaveTextContent("Target spot");
+	});
+
+	it("round trips both locale fixtures and supports highlight and target in OpenUI", () => {
 		expect(getRegisteredComponents().map(({ name }) => name)).toContain("Bars");
 		for (const locale of ["en", "ar"] as const) {
 			const fixture = readFileSync(
@@ -62,5 +118,13 @@ describe("Bars", () => {
 			expect(onError).toHaveBeenCalledWith([]);
 			cleanup();
 		}
+
+		const onError = vi.fn();
+		const stream =
+			'root = Bars([{label: "Copper Grill", value: 44, display: "SAR 44"}, {label: "Your plan", value: 34, display: "SAR 34", highlight: true}], "ranked", null, {value: 34, label: "Target price"}, "You", "en")';
+		const { container } = render(<TensquadsRenderer stream={stream} locale="en" onError={onError} />);
+		expect(onError).toHaveBeenCalledWith([]);
+		expect(container.querySelector('[data-slot="bars-target"]')).toBeInTheDocument();
+		expect(container.querySelector('[data-slot="bars-legend"]')).toHaveTextContent("Target price");
 	});
 });
