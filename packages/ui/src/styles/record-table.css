@@ -309,38 +309,11 @@
 		padding-inline: var(--ts-space-1);
 	}
 
-	.ts-rt-density-seg {
+	[data-slot="segmented-control"].ts-segmented-control.ts-rt-density-seg {
+		box-sizing: border-box;
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: var(--ts-space-1);
-		margin: 0;
-		border: 0;
-		padding: var(--ts-space-0-5);
-		border-radius: var(--ts-radius-md);
-		background: var(--ts-segmented-track);
-	}
-
-	.ts-rt-density-seg__btn {
-		block-size: var(--ts-control-sm);
-		border: 0;
-		border-radius: var(--ts-radius-sm);
-		background: transparent;
-		color: var(--ts-text-secondary);
-		font-family: var(--ts-font-sans);
-		font-size: var(--ts-text-xs-font-size);
-		font-weight: 500;
-		cursor: pointer;
-	}
-
-	.ts-rt-density-seg__btn[aria-pressed="true"] {
-		background: var(--ts-segmented-thumb);
-		color: var(--ts-text-emphasis);
-		box-shadow: var(--ts-shadow-100);
-	}
-
-	.ts-rt-density-seg__btn:focus-visible {
-		outline: 2px solid var(--ts-ring);
-		outline-offset: 2px;
+		inline-size: 100%;
 	}
 
 	.ts-rt-cols-divider {

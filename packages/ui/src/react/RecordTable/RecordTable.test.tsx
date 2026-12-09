@@ -2422,6 +2422,8 @@ describe("RecordTable agent column", () => {
 });
 
 describe("RecordTable Calm look (D54)", () => {
+	afterEach(cleanup);
+
 	type CalmRow = {
 		id: string;
 		name: string;
@@ -2525,16 +2527,79 @@ describe("RecordTable Calm look (D54)", () => {
 		expect(grid).toHaveAttribute("data-density", "comfortable");
 
 		fireEvent.click(screen.getByRole("button", { name: "Columns" }));
-		const comfortableBtn = screen.getByRole("button", { name: "Comfortable" });
-		const compactBtn = screen.getByRole("button", { name: "Compact" });
-		expect(comfortableBtn).toHaveAttribute("aria-pressed", "true");
-		expect(compactBtn).toHaveAttribute("aria-pressed", "false");
+		const group = screen.getByRole("radiogroup", { name: "Row density" });
+		expect(group).toHaveAttribute("data-slot", "segmented-control");
+		expect(group.closest('[data-slot="record-table-density-group"]')).not.toBeNull();
+		expect(group.querySelector('[data-slot="segmented-control-indicator"]')).toBeInTheDocument();
+		const comfortableRadio = within(group).getByRole("radio", { name: "Comfortable" });
+		const compactRadio = within(group).getByRole("radio", { name: "Compact" });
+		expect(comfortableRadio).toHaveAttribute("aria-checked", "true");
+		expect(comfortableRadio).toHaveAttribute("tabindex", "0");
+		expect(compactRadio).toHaveAttribute("aria-checked", "false");
+		expect(compactRadio).toHaveAttribute("tabindex", "-1");
 
-		fireEvent.click(compactBtn);
+		fireEvent.click(compactRadio);
+		expect(onDensityChange).toHaveBeenCalledTimes(1);
 		expect(onDensityChange).toHaveBeenCalledWith("compact");
 		expect(grid).toHaveAttribute("data-density", "compact");
-		expect(compactBtn).toHaveAttribute("aria-pressed", "true");
+		expect(compactRadio).toHaveAttribute("aria-checked", "true");
+		expect(compactRadio).toHaveAttribute("tabindex", "0");
+		expect(comfortableRadio).toHaveAttribute("aria-checked", "false");
+		expect(comfortableRadio).toHaveAttribute("tabindex", "-1");
 	});
+
+	it.each(["ltr", "rtl"] as const)(
+		"switches density with direction-aware arrow keys and context path in %s",
+		async (dir) => {
+			const locale = dir === "rtl" ? "ar" : "en";
+			const onDensityChange = vi.fn();
+			render(
+				<div dir={dir}>
+					<RecordTable
+						aria-label="Context density"
+						locale={locale}
+						data={CALM_ROWS}
+						getRowId={(r) => r.id}
+						columns={CALM_COLUMNS}
+						onDensityChange={onDensityChange}
+					>
+						<RecordTable.Footer>
+							<RecordTable.ColumnsButton />
+						</RecordTable.Footer>
+					</RecordTable>
+				</div>,
+			);
+
+			const grid = screen.getByRole("grid", { name: "Context density" });
+			expect(grid).toHaveAttribute("data-density", "comfortable");
+
+			fireEvent.click(screen.getByRole("button", { name: dir === "rtl" ? "الأعمدة" : "Columns" }));
+			const group = screen.getByRole("radiogroup", { name: dir === "rtl" ? "كثافة الصفوف" : "Row density" });
+			const comfortable = within(group).getByRole("radio", { name: dir === "rtl" ? "مريح" : "Comfortable" });
+			const compact = within(group).getByRole("radio", { name: dir === "rtl" ? "مضغوط" : "Compact" });
+
+			expect(comfortable).toHaveAttribute("aria-checked", "true");
+			expect(comfortable).toHaveAttribute("tabindex", "0");
+			expect(compact).toHaveAttribute("tabindex", "-1");
+
+			comfortable.focus();
+			fireEvent.keyDown(comfortable, { key: dir === "ltr" ? "ArrowRight" : "ArrowLeft" });
+			await waitFor(() => expect(compact).toHaveFocus());
+			expect(compact).toHaveAttribute("aria-checked", "true");
+			expect(comfortable).toHaveAttribute("aria-checked", "false");
+			expect(grid).toHaveAttribute("data-density", "compact");
+			expect(onDensityChange).toHaveBeenCalledTimes(1);
+			expect(onDensityChange).toHaveBeenLastCalledWith("compact");
+
+			fireEvent.keyDown(compact, { key: dir === "ltr" ? "ArrowLeft" : "ArrowRight" });
+			await waitFor(() => expect(comfortable).toHaveFocus());
+			expect(comfortable).toHaveAttribute("aria-checked", "true");
+			expect(compact).toHaveAttribute("aria-checked", "false");
+			expect(grid).toHaveAttribute("data-density", "comfortable");
+			expect(onDensityChange).toHaveBeenCalledTimes(2);
+			expect(onDensityChange).toHaveBeenLastCalledWith("comfortable");
+		},
+	);
 
 	it("renders image thumbnail when provided and falls back to one-letter tile when missing or broken", () => {
 		render(<RecordTable aria-label="Thumbs" data={CALM_ROWS} getRowId={(r) => r.id} columns={CALM_COLUMNS} />);

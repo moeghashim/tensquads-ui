@@ -501,17 +501,26 @@ test.describe("RecordTable", () => {
 		await expect(panel.getByRole("switch", { name: "SKU" })).toHaveAttribute("aria-checked", "false");
 		await expect(panel.getByRole("switch", { name: "Price" })).toHaveAttribute("aria-checked", "true");
 
-		const comfortableBtn = panel.getByRole("button", { name: "Comfortable" });
-		const compactBtn = panel.getByRole("button", { name: "Compact" });
-		await expect(comfortableBtn).toHaveAttribute("aria-pressed", "true");
-		await expect(compactBtn).toHaveAttribute("aria-pressed", "false");
+		const densityGroup = panel.getByRole("radiogroup", { name: "Row density" });
+		await expect(densityGroup).toBeVisible();
+		const comfortableRadio = densityGroup.getByRole("radio", { name: "Comfortable" });
+		const compactRadio = densityGroup.getByRole("radio", { name: "Compact" });
+		await expect(comfortableRadio).toHaveAttribute("aria-checked", "true");
+		await expect(comfortableRadio).toHaveAttribute("tabindex", "0");
+		await expect(compactRadio).toHaveAttribute("aria-checked", "false");
+		await expect(compactRadio).toHaveAttribute("tabindex", "-1");
 
-		await compactBtn.click();
-		await expect(compactBtn).toHaveAttribute("aria-pressed", "true");
+		// Keyboard arrow navigation switches density and updates the table state.
+		await comfortableRadio.focus();
+		await page.keyboard.press("ArrowRight");
+		await expect(compactRadio).toBeFocused();
+		await expect(compactRadio).toHaveAttribute("aria-checked", "true");
+		await expect(comfortableRadio).toHaveAttribute("aria-checked", "false");
 		await expect(grid).toHaveAttribute("data-density", "compact");
 
-		await comfortableBtn.click();
-		await expect(comfortableBtn).toHaveAttribute("aria-pressed", "true");
+		await comfortableRadio.click();
+		await expect(comfortableRadio).toHaveAttribute("aria-checked", "true");
+		await expect(compactRadio).toHaveAttribute("aria-checked", "false");
 		await expect(grid).toHaveAttribute("data-density", "comfortable");
 		await page.keyboard.press("Escape");
 	});
