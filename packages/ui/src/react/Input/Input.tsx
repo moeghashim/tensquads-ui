@@ -1,3 +1,5 @@
+"use client";
+
 import { Input as UiInput, InputClear as UiInputClear, InputGroup as UiInputGroup } from "@ui-sdk/react/input";
 import type { ComponentProps } from "react";
 

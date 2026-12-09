@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	createPopoverController,
 	Popover as UiPopover,

@@ -1,3 +1,5 @@
+"use client";
+
 import { definePrimitive } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/react/primitive";
 import type { ComponentProps, ReactNode } from "react";

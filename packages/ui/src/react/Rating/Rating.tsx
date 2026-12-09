@@ -1,3 +1,5 @@
+"use client";
+
 import { createRatingController, Rating as UiRating, RatingItem as UiRatingItem } from "@ui-sdk/react/rating";
 import type { ComponentProps } from "react";
 

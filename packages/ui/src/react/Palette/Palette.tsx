@@ -1,3 +1,5 @@
+"use client";
+
 import { bindDrag, type ChangeSource, dragThreshold } from "@ui-sdk/core";
 import { Button as UiButton } from "@ui-sdk/react/button";
 import { ToolbarButton, ToolbarGroup, Toolbar as UiToolbar } from "@ui-sdk/react/toolbar";

@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	type Select as UiSelect,
 	type SelectArrow as UiSelectArrow,

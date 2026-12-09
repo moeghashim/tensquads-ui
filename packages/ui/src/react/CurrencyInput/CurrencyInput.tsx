@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	NumberInput as UiNumberInput,
 	NumberInputControl as UiNumberInputControl,

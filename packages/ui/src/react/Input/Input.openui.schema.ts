@@ -1,0 +1,15 @@
+import { z } from "zod/v4";
+
+export const InputOpenUISpec = {
+	name: "Input",
+	description: "A named single-line text input.",
+	props: z.object({
+		label: z.string().min(1).describe("Accessible name for the input"),
+		placeholder: z.string().optional(),
+		value: z.string().optional(),
+		variant: z.enum(["soft", "outline"]).default("soft"),
+		disabled: z.boolean().default(false),
+		readOnly: z.boolean().default(false),
+		name: z.string().min(1).optional().describe("Form field name; defaults to the accessible label"),
+	}),
+};

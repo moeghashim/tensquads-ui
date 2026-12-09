@@ -1,28 +1,12 @@
 "use client";
 
 import { createElement, useId } from "react";
-import { z } from "zod/v4";
+import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
 import { Radio, RadioGroup, RadioIndicator } from "./Radio.js";
-
-const radioProps = z
-	.object({
-		label: z.string().min(1),
-		options: z
-			.array(z.string().min(1))
-			.min(2)
-			.max(6)
-			.refine((options) => new Set(options).size === options.length, "Options must be distinct."),
-		value: z.string().optional(),
-		disabled: z.boolean().default(false),
-		name: z.string().min(1).optional(),
-	})
-	.refine(
-		({ options, value }) => value === undefined || options.includes(value),
-		"Initial value must be one of the options.",
-	);
+import { RadioOpenUISpec, radioProps } from "./Radio.openui.schema.js";
 
 function StreamedRadio({ props }: { props: z.infer<typeof radioProps> }) {
 	const labelId = useId();
@@ -59,9 +43,7 @@ function StreamedRadio({ props }: { props: z.infer<typeof radioProps> }) {
 }
 
 export const RadioOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Radio",
-	description: "An accessible single-choice radio group. Inside a Form it submits the selected option by name.",
-	props: radioProps,
+	...RadioOpenUISpec,
 	component: ({ props }) => {
 		const parsed = radioProps.safeParse(props);
 		return parsed.success ? createElement(StreamedRadio, { props: parsed.data }) : null;

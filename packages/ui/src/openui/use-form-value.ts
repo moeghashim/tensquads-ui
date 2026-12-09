@@ -1,3 +1,5 @@
+"use client";
+
 import { useFormName, useIsStreaming, useSetFieldValue } from "@openuidev/react-lang";
 import { useCallback, useEffect, useRef, useState } from "react";
 

@@ -1,0 +1,1 @@
+export const themeInitScript = `(()=>{try{const t=localStorage.getItem("tensquads.theme");document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch{document.documentElement.setAttribute("data-theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}})()`;

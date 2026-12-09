@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	createHoverCardController,
 	HoverCard as UiHoverCard,

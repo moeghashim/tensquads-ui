@@ -20,7 +20,7 @@ const TEMPLATES_ROUTE_FILE = "apps/preview/src/routes/templates.$name.tsx";
 const CATALOG_PREVIEW_FILE = "apps/preview/src/components/catalog-preview.tsx";
 const REACT_BARREL_FILE = "packages/ui/src/react/index.ts";
 const COMPONENT_FIXTURE_RE = /^packages\/ui\/src\/react\/([^/]+)\/[^/]+\.fixture\.[^/]+\.txt$/;
-const COMPONENT_OPENUI_RE = /^packages\/ui\/src\/react\/([^/]+)\/[^/]+\.openui\.ts$/;
+const COMPONENT_OPENUI_RE = /^packages\/ui\/src\/react\/([^/]+)\/[^/]+\.openui(?:\.schema)?\.ts$/;
 const MAX_SHARDS = 4;
 const TARGET_SHARD_SECONDS = 45;
 

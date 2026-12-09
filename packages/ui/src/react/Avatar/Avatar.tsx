@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	Avatar as UiAvatar,
 	AvatarFallback as UiAvatarFallback,

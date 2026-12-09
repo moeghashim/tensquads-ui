@@ -1,15 +1,11 @@
+"use client";
+
 import { createElement, useEffect, useState } from "react";
-import { z } from "zod/v4";
+import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Button } from "../Button/Button.js";
-
-const popoverPropsSchema = z.object({
-	triggerLabel: z.string().min(1).describe("Visible label that opens the popover"),
-	title: z.string().min(1).describe("Popover title"),
-	description: z.string().min(1).describe("Short explanation shown in the popover"),
-	closeLabel: z.string().min(1).describe("Label for the close button"),
-});
+import { PopoverOpenUISpec, type popoverPropsSchema } from "./Popover.openui.schema.js";
 
 type PopoverParts = typeof import("./Popover.js");
 const loadPopoverParts = (import.meta as ImportMeta & { env?: { SSR?: boolean } }).env?.SSR
@@ -57,9 +53,7 @@ function PopoverOpenUIView({ props }: { props: z.infer<typeof popoverPropsSchema
 }
 
 export const PopoverOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Popover",
-	description: "An anchored floating panel for inline controls and quick edits.",
-	props: popoverPropsSchema,
+	...PopoverOpenUISpec,
 	component: PopoverOpenUIView,
 });
 

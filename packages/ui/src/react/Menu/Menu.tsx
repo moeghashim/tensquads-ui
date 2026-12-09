@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	Menu as UiMenu,
 	MenuCheckboxItem as UiMenuCheckboxItem,

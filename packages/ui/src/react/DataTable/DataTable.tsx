@@ -1,3 +1,5 @@
+"use client";
+
 import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
 import { Badge, type BadgeTone } from "../Badge/Badge.js";
 import { initialsFor } from "../internal/initials.js";

@@ -1,22 +1,14 @@
 "use client";
 
 import { createElement } from "react";
-import { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
 import { Switch, SwitchThumb } from "./Switch.js";
+import { SwitchOpenUISpec } from "./Switch.openui.schema.js";
 
 export const SwitchOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Switch",
-	description:
-		"An accessible switch for turning a setting on or off. Inside a Form it submits its named boolean value.",
-	props: z.object({
-		label: z.string().min(1),
-		checked: z.boolean().default(false),
-		disabled: z.boolean().default(false),
-		name: z.string().min(1).optional(),
-	}),
+	...SwitchOpenUISpec,
 	component: function StreamedSwitch({ props }) {
 		const name = props.name ?? props.label;
 		const field = useFormValue(name, props.checked ?? false, "Switch", true);

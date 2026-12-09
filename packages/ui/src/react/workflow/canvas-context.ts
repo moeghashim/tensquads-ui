@@ -1,3 +1,5 @@
+"use client";
+
 import { createContext } from "react";
 import type { WorkflowGraph } from "../../schemas/workflow.js";
 import type { NodeSize } from "./geometry.js";

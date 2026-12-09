@@ -1,18 +1,11 @@
+"use client";
+
 import { createElement, useEffect, useState } from "react";
-import { z } from "zod/v4";
+import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Button } from "../Button/Button.js";
-
-const dialogPropsSchema = z.object({
-	triggerLabel: z.string().min(1).describe("Visible label that opens the dialog"),
-	title: z.string().min(1).describe("Dialog title"),
-	description: z.string().min(1).describe("Short explanation of the task"),
-	body: z.string().min(1).describe("Dialog body text"),
-	cancelLabel: z.string().min(1).describe("Label for the cancel action"),
-	actionLabel: z.string().min(1).describe("Label for the primary action"),
-	destructive: z.boolean().default(false).describe("Use a destructive style for the primary action"),
-});
+import { DialogOpenUISpec, type dialogPropsSchema } from "./Dialog.openui.schema.js";
 
 type DialogParts = typeof import("./Dialog.js");
 const loadDialogParts = (import.meta as ImportMeta & { env?: { SSR?: boolean } }).env?.SSR
@@ -65,9 +58,7 @@ function DialogOpenUIView({ props }: { props: z.infer<typeof dialogPropsSchema> 
 }
 
 export const DialogOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Dialog",
-	description: "A focused modal window that explains a task and offers a clear action.",
-	props: dialogPropsSchema,
+	...DialogOpenUISpec,
 	component: DialogOpenUIView,
 });
 

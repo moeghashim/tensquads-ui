@@ -1,18 +1,11 @@
+"use client";
+
 import { createElement, useEffect, useState } from "react";
-import { z } from "zod/v4";
+import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Button } from "../Button/Button.js";
-
-const alertDialogPropsSchema = z.object({
-	triggerLabel: z.string().min(1).describe("Visible label that opens the alert dialog"),
-	title: z.string().min(1).describe("Alert dialog question"),
-	description: z.string().min(1).describe("Explanation of what confirming will do"),
-	cancelLabel: z.string().min(1).describe("Label for the safe cancel action"),
-	confirmLabel: z.string().min(1).describe("Label for the confirm action"),
-	destructive: z.boolean().default(true).describe("Use a destructive style and require person confirmation"),
-	agentConfirm: z.string().optional().describe("Sentence naming the effect for person confirmation"),
-});
+import { AlertDialogOpenUISpec, type alertDialogPropsSchema } from "./AlertDialog.openui.schema.js";
 
 type AlertDialogParts = typeof import("./AlertDialog.js");
 const loadAlertDialogParts = (import.meta as ImportMeta & { env?: { SSR?: boolean } }).env?.SSR
@@ -78,9 +71,7 @@ function AlertDialogOpenUIView({ props }: { props: z.infer<typeof alertDialogPro
 }
 
 export const AlertDialogOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "AlertDialog",
-	description: "A modal confirmation dialog that waits for an explicit answer before continuing.",
-	props: alertDialogPropsSchema,
+	...AlertDialogOpenUISpec,
 	component: AlertDialogOpenUIView,
 });
 

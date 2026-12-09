@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	createTokenInputController,
 	defaultCodec,

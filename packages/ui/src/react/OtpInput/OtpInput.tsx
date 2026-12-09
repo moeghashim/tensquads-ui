@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	createOTPInputController,
 	OTPInput as UiOTPInput,

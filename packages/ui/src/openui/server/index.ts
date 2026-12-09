@@ -1,6 +1,6 @@
 import { z } from "zod/v4";
 import type { Locale } from "../../schemas/index.js";
-import { getRegisteredComponents } from "../registry.js";
+import { createServerLibrary, getServerComponentSpecs } from "./registry.js";
 import type { OpenUIStreamInput } from "./types.js";
 
 export type { ChatActionTurn, ChatTurn } from "../../schemas/index.js";
@@ -50,7 +50,7 @@ const CHAT_PROMPT_TEXT = {
 	},
 } satisfies Record<Locale, { rules: string[]; examples: string[] }>;
 
-/** Build locale-specific model instructions from the live OpenUI registry. */
+/** Build locale-specific model instructions from the server-safe OpenUI registry. */
 export function buildSystemPrompt({
 	library,
 	locale,
@@ -58,13 +58,14 @@ export function buildSystemPrompt({
 	extra,
 	mode = "ui",
 }: {
-	library: { prompt: (options: { preamble?: string; additionalRules?: string[]; examples?: string[] }) => string };
+	library?: { prompt: (options: { preamble?: string; additionalRules?: string[]; examples?: string[] }) => string };
 	locale: Locale;
 	persona?: string;
 	extra?: string;
 	mode?: "ui" | "chat";
 }): string {
-	const components = getRegisteredComponents();
+	const components = getServerComponentSpecs();
+	const activeLibrary = library ?? createServerLibrary(locale);
 	const catalogue = components
 		.map((component) => {
 			const schema = z.toJSONSchema(component.props);
@@ -72,7 +73,7 @@ export function buildSystemPrompt({
 		})
 		.join("\n\n");
 	const copy = mode === "chat" ? CHAT_PROMPT_TEXT[locale] : PROMPT_TEXT[locale];
-	const generated = library.prompt({
+	const generated = activeLibrary.prompt({
 		preamble: persona,
 		additionalRules: copy.rules,
 		examples: copy.examples,

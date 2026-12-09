@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	createNumberInputController,
 	NumberInput as UiNumberInput,

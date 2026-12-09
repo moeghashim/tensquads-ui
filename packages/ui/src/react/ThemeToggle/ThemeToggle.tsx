@@ -1,3 +1,5 @@
+"use client";
+
 import { createLocalStorage, createPreference } from "@ui-sdk/core";
 import { Preferences } from "@ui-sdk/react/preferences";
 import { useEffect, useState, useSyncExternalStore } from "react";
@@ -17,7 +19,7 @@ export const themePreference = createPreference({
 	},
 });
 
-export const themeInitScript = `(()=>{try{const t=localStorage.getItem("tensquads.theme");document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch{document.documentElement.setAttribute("data-theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}})()`;
+export { themeInitScript } from "./theme-init.js";
 
 export type ThemeToggleLabels = { toLight: string; toDark: string };
 export type ThemeToggleProps = Omit<

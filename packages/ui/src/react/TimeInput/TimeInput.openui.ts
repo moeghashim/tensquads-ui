@@ -1,27 +1,14 @@
 "use client";
 
 import { createElement, useContext } from "react";
-import { z } from "zod/v4";
+import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
 import { Field, FieldLabel } from "../Field/Field.js";
 import { TimeInput } from "./TimeInput.js";
-
-const timeString = z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/, "Use HH:MM or HH:MM:SS.");
-
-const timeInputProps = z.object({
-	label: z.string().min(1),
-	value: timeString.nullable().optional(),
-	hourCycle: z.union([z.literal(12), z.literal(24)]).optional(),
-	granularity: z.enum(["hour", "minute", "second"]).default("minute"),
-	min: timeString.optional(),
-	max: timeString.optional(),
-	disabled: z.boolean().default(false),
-	readOnly: z.boolean().default(false),
-	name: z.string().min(1).optional(),
-});
+import { TimeInputOpenUISpec, timeInputProps } from "./TimeInput.openui.schema.js";
 
 function StreamedTimeInput({ props }: { props: z.infer<typeof timeInputProps> }) {
 	const locale = useContext(OpenUILocaleContext);
@@ -49,9 +36,7 @@ function StreamedTimeInput({ props }: { props: z.infer<typeof timeInputProps> })
 }
 
 export const TimeInputOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "TimeInput",
-	description: "A segmented time input for hours, minutes, and optional seconds or day period.",
-	props: timeInputProps,
+	...TimeInputOpenUISpec,
 	component: ({ props }) => {
 		const parsed = timeInputProps.safeParse(props);
 		return parsed.success ? createElement(StreamedTimeInput, { props: parsed.data }) : null;

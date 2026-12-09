@@ -1,23 +1,13 @@
 "use client";
 
 import { createElement } from "react";
-import { z } from "zod/v4";
+import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
 import { Field, FieldLabel } from "../Field/Field.js";
 import { Textarea } from "./Textarea.js";
-
-const textareaProps = z.object({
-	label: z.string().min(1),
-	placeholder: z.string().optional(),
-	value: z.string().optional(),
-	maxLength: z.number().int().positive().optional(),
-	rows: z.number().int().min(1).max(20).optional(),
-	disabled: z.boolean().default(false),
-	readOnly: z.boolean().default(false),
-	name: z.string().min(1).optional(),
-});
+import { TextareaOpenUISpec, textareaProps } from "./Textarea.openui.schema.js";
 
 function StreamedTextarea({ props }: { props: z.infer<typeof textareaProps> }) {
 	const name = props.name ?? props.label;
@@ -41,9 +31,7 @@ function StreamedTextarea({ props }: { props: z.infer<typeof textareaProps> }) {
 }
 
 export const TextareaOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Textarea",
-	description: "A multi-line text input for notes, instructions, and descriptions.",
-	props: textareaProps,
+	...TextareaOpenUISpec,
 	component: ({ props }) => {
 		const parsed = textareaProps.safeParse(props);
 		return parsed.success ? createElement(StreamedTextarea, { props: parsed.data }) : null;
