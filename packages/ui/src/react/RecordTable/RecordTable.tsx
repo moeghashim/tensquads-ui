@@ -1225,7 +1225,7 @@ function RecordTableRoot<T>({
 				pageSize={pageSize}
 				activeRow={gridRow}
 				activeCol={gridCol}
-				showActive={engaged || activeProp != null}
+				showActive={engaged}
 				onFocusCapture={(event) => {
 					const target = event.target as HTMLElement;
 					if (!scrollRef.current?.contains(target)) return;

@@ -2614,6 +2614,25 @@ describe("RecordTable Calm look (D54)", () => {
 		expect(cell).toHaveAttribute("data-active", "");
 	});
 
+	it("shows a controlled active-cell ring only after interaction", () => {
+		render(
+			<RecordTable
+				aria-label="Controlled ring"
+				data={CALM_ROWS}
+				getRowId={(r) => r.id}
+				columns={CALM_COLUMNS}
+				activeCell={{ rowId: "c1", columnId: "product" }}
+			/>,
+		);
+		const grid = screen.getByRole("grid", { name: "Controlled ring" });
+		expect(grid.querySelectorAll("[data-active]")).toHaveLength(0);
+		expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+
+		const cell = grid.querySelector<HTMLElement>('[data-cell="0:0"]')!;
+		fireEvent.click(cell);
+		expect(cell).toHaveAttribute("data-active", "");
+	});
+
 	it("places currency unit in header with plain numbers in cells in English and Arabic", () => {
 		const { rerender } = render(
 			<RecordTable aria-label="Prices" data={CALM_ROWS} getRowId={(r) => r.id} columns={CALM_COLUMNS} locale="en" />,
