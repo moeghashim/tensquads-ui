@@ -12,11 +12,9 @@ npm install github:moeghashim/tensquads-ui#<commit-sha>
 
 Copy [AppShell.tsx](./AppShell.tsx) and [app-shell.css](./app-shell.css). Import the CSS after the library styles in your global stylesheet.
 
+Follow the [consumer stylesheet setup](../../README.md#styles-locale-and-theme), then add the template styles:
+
 ```css
-@layer ui-sdk, tensquads;
-@import "@tensquads/ui/fonts.css";
-@import "@tensquads/ui/tokens.css";
-@import "@tensquads/ui/styles.css";
 @import "./app-shell.css";
 ```
 

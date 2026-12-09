@@ -26,9 +26,10 @@ Do these five steps in order.
    @import "@tensquads/ui/fonts.css";
    @import "@tensquads/ui/tokens.css";
    @import "@tensquads/ui/styles.css";
+   @import "@tensquads/ui/base.css";
    ```
 
-   Source: `.agents/skills/tensquads-ui/SKILL.md`. Arabic pages use `lang="ar" dir="rtl"`. Without `data-theme`, the page follows the system theme.
+   See [consumer setup](README.md#styles-locale-and-theme) for the stylesheet contract. Arabic pages use `lang="ar" dir="rtl"`. Without `data-theme`, the page follows the system theme.
 
 2. **Pick the closest page layout and its reference screen.** Use the table in section 4. Open the reference screen file and the live page side by side. Copy the page layout and its styles from `templates/` or the [Templates preview](https://tensquads-ui-preview.mohanadgh.workers.dev/templates).
 

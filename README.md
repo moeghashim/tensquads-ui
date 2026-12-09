@@ -250,7 +250,7 @@ See the [Squadmate contract](packages/ui/src/react/Squadmate/Squadmate.md) for c
 
 ### Server rendering
 
-For server rendering, copy the portrait crops into your public folder with `npx tensquads-ui copy-portraits public/squadmates/portraits`, then wrap the app in `SquadmatePortraits` with `baseUrl="/squadmates/portraits"`. Run the command again after every `@tensquads/ui` upgrade (for example in `postinstall` or `predev`). Follow the [Squadmate server-rendering setup](packages/ui/src/react/Squadmate/Squadmate.md#server-rendering) for the package path and provider example.
+For server rendering, follow the [Squadmate server-rendering setup](packages/ui/src/react/Squadmate/Squadmate.md#server-rendering) for the portrait copy command, upgrade guidance, and provider example.
 
 ## OpenUI client
 

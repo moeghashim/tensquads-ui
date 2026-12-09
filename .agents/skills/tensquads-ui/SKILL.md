@@ -25,14 +25,7 @@ npm install github:moeghashim/tensquads-ui#<commit-sha>
 
 The package builds its distribution during installation. React and React DOM 19 are peer dependencies.
 
-In the global stylesheet, declare the layer order and import fonts, tokens, and component styles in this order:
-
-```css
-@layer ui-sdk, tensquads;
-@import "@tensquads/ui/fonts.css";
-@import "@tensquads/ui/tokens.css";
-@import "@tensquads/ui/styles.css";
-```
+Follow the [consumer stylesheet setup](../../../README.md#styles-locale-and-theme), including document defaults from `@tensquads/ui/base.css`.
 
 Set `lang` and `dir` on `<html>`. Use `data-theme="light"` or `data-theme="dark"`, or leave it unset to follow the system preference. Arabic pages should normally use `lang="ar" dir="rtl"`. Components use logical CSS properties and need no direction provider.
 
