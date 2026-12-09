@@ -110,7 +110,9 @@ describe("Bars", () => {
 		const stream =
 			'root = Bars([{label: "Orders", value: 1, display: "1", highlight: true}], null, null, null, null, null)';
 		const { getByRole, container } = render(<TensquadsRenderer stream={stream} locale={locale} onError={onError} />);
-		expect(getByRole("button", { name: locale === "en" ? "Orders (You): 1" : "Orders (أنت): 1" })).toBeInTheDocument();
+		expect(
+			getByRole("button", { name: locale === "en" ? "Orders (You): 1" : "Orders (أنت): 1" }),
+		).toBeInTheDocument();
 		expect(container.querySelector('[data-slot="bars-target"]')).toBeNull();
 		expect(onError).toHaveBeenCalledWith([]);
 	});

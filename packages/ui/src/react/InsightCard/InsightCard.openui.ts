@@ -34,7 +34,11 @@ const InsightCardPropsSchema = z.object({
 		.describe("Optional visible label shown while the action is applied"),
 	applied: z.boolean().nullable().optional().describe("Optional controlled applied state"),
 	defaultApplied: z.boolean().nullable().optional().describe("Optional initial applied state"),
-	locale: z.enum(["en", "ar"]).nullable().optional().describe("Locale for squadmate attribution and default applied text"),
+	locale: z
+		.enum(["en", "ar"])
+		.nullable()
+		.optional()
+		.describe("Locale for squadmate attribution and default applied text"),
 });
 
 function InsightCardOpenUIView({ props }: { props: z.infer<typeof InsightCardPropsSchema> }) {
