@@ -82,10 +82,6 @@ function componentMarkdown(name: string) {
 function templateReadmeBlocks(path: string, locale: Locale, { inlineSource }: { inlineSource: boolean }) {
 	const templateListing = templateCopy[locale];
 	const rawReadme = source(`${path}/README.md`);
-	const rewriteRelativeLinks = (text: string) =>
-		text.replace(/\]\((?!https?:|#)([^)]+)\)/g, (_, target: string) =>
-			`](${new URL(target, `${sourceUrl}/${path}/`).href})`,
-		);
 	const codeFiles = parseTemplateReadmeFiles(rawReadme);
 	const languageFor = (relPath: string) => {
 		if (relPath.endsWith(".css")) return "css";
@@ -99,7 +95,7 @@ function templateReadmeBlocks(path: string, locale: Locale, { inlineSource }: { 
 			path === "templates/app-shell" && sectionName === "Layout"
 				? blocks(heading(3, templateListing.detail), templateListing.detailBody)
 				: "";
-		return blocks(heading(2, sectionName), rewriteRelativeLinks(body), extra);
+		return blocks(heading(2, sectionName), rewriteMarkdownRepoLinks(body, path, { mode: "markdown", locale }), extra);
 	};
 	return blocks(
 		heading(2, templateListing.codeTitle),

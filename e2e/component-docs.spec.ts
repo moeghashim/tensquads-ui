@@ -518,3 +518,19 @@ test("design guide repository links resolve in both representations", async ({ p
 		);
 	}
 });
+
+test("workflow Markdown shell link resolves to the rendered guide section", async ({ page, request }) => {
+	const response = await request.get("/workflows.md?locale=ar");
+	expect(response.ok()).toBe(true);
+	const markdown = await response.text();
+	const href = /\[Gallery site shell\]\(([^)]+)\)/.exec(markdown)?.[1];
+	expect(href).toBe("/foundations/guide.md?locale=ar#48-gallery-site-shell");
+	const guide = await request.get(href ?? "");
+	expect(guide.ok()).toBe(true);
+	await page.goto(href?.replace("/guide.md", "/guide") ?? "");
+	await expect(page.getByRole("heading", { name: "4.8 Gallery site shell", exact: true })).toHaveAttribute(
+		"id",
+		"48-gallery-site-shell",
+	);
+	await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+});

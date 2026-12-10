@@ -10,6 +10,7 @@ import { WorkflowBuilder } from "../../../templates/workflow-builder/WorkflowBui
 import { buildMarkdown } from "../scripts/site-markdown";
 import { catalogGroups } from "./catalog-groups";
 import { siteCopy } from "./copy";
+import { rewriteMarkdownRepoLinks } from "./markdown-links";
 import { markdownPath } from "./markdown-path";
 import { templateCopy, templateNames, templatePath, templates } from "./template-catalog";
 import {
@@ -90,10 +91,10 @@ describe("template Markdown twins", () => {
 				);
 				expect(fileHeadings.map(({ text }) => text).sort()).toEqual(diskFiles);
 				for (const section of REQUIRED_TEMPLATE_README_SECTIONS) {
-					let expected = extractReadmeSection(readme, section).replace(
-						/\]\((?!https?:|#)([^)]+)\)/g,
-						(_, target: string) =>
-							`](${new URL(target, `https://github.com/moeghashim/tensquads-ui/blob/main/${templatePath(name)}/`).href})`,
+					let expected = rewriteMarkdownRepoLinks(
+						extractReadmeSection(readme, section),
+						templatePath(name),
+						{ mode: "markdown", locale },
 					);
 					if (name === "app-shell" && section === "Layout") {
 						expected = `${expected}\n\n### ${copy.detail}\n\n${copy.detailBody}`;
@@ -183,14 +184,20 @@ describe("workflow Markdown copy contract", () => {
 		for (const route of ["/nodes", ...workflowIds.map((id) => `/nodes/${id}`), "/workflows"]) {
 			test(`${route} (${locale}) publishes its README instructions and complete file list`, () => {
 				const folder = route === "/workflows" ? "templates/workflows" : "templates/workflow-builder";
-				// Published Markdown links to the repository README, not a site-relative README.
-				const readme = readFileSync(`${repoRoot}${folder}/README.md`, "utf8").replaceAll(
-					"](../../README.md#agent-ready-screens)",
-					"](https://github.com/moeghashim/tensquads-ui/blob/main/README.md#agent-ready-screens)",
+				const readme = rewriteMarkdownRepoLinks(
+					readFileSync(`${repoRoot}${folder}/README.md`, "utf8"),
+					folder,
+					{ mode: "markdown", locale },
 				);
 				const twin = files[markdownPath(route, locale)] ?? "";
 				expect(extractReadmeSection(twin, "Copy it")).toBe(extractReadmeSection(readme, "Copy it"));
 				expect(extractReadmeSection(twin, "Files")).toBe(extractReadmeSection(readme, "Files"));
+				if (route === "/workflows") {
+					// D61: the published copy instructions link to the gallery shell specification.
+					expect(twin).toContain(
+						`[Gallery site shell](/foundations/guide.md${locale === "ar" ? "?locale=ar" : ""}#48-gallery-site-shell)`,
+					);
+				}
 				for (const file of parseTemplateReadmeFiles(readme)) {
 					expect(extractMarkdownHeadings(twin)).toContainEqual({ level: 3, text: file });
 					if (route.startsWith("/nodes/")) {
