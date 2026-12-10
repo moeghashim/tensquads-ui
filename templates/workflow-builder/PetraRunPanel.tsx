@@ -18,7 +18,6 @@ export interface PetraRunPanelProps {
 	locale: WorkflowLocale;
 	phase: PetraRunPhase;
 	steps: readonly AgentRunStep[];
-	note?: string;
 	reducedMotion: boolean;
 	onStop: () => void;
 	onClose: () => void;
@@ -28,7 +27,6 @@ export function PetraRunPanel({
 	locale,
 	phase,
 	steps,
-	note,
 	reducedMotion,
 	onStop,
 	onClose,
@@ -80,7 +78,6 @@ export function PetraRunPanel({
 				state={runState}
 				statusLabel={phaseLabel}
 				steps={steps}
-				note={note}
 				compact
 				locale={locale}
 				action={active ? { label: copy.petraStop, icon: "pause", onClick: onStop } : undefined}

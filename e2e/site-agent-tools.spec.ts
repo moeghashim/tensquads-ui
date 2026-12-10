@@ -67,6 +67,62 @@ test("Watch Petra build runs agent.act steps, confirms delete, updates the graph
 	await expectNoHorizontalScroll(page);
 });
 
+for (const width of [1000, 390]) {
+	test(`Watch Petra build completes with closed sheets at ${width}px`, async ({ page }) => {
+		await page.setViewportSize({ width, height: 900 });
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
+		const palette = page.getByRole("button", { name: "Add a step", exact: true });
+		const inspector = page.getByRole("button", { name: "Inspector", exact: true });
+		await expect(palette).toHaveAttribute("aria-expanded", "false");
+		await expect(inspector).toHaveAttribute("aria-expanded", "false");
+		await page.getByRole("button", { name: "Workflow actions" }).click();
+		await page.getByRole("menuitem", { name: "Watch Petra build" }).click();
+
+		const panel = page.getByRole("complementary", { name: "Petra build log" });
+		const dialog = page.getByRole("alertdialog", { name: "Confirm step deletion" });
+		await expect(dialog).toBeVisible();
+		await expect(step(page, "step-1")).toContainText("Order follow-up");
+		await expect(edge(page, "step-1", "end")).toHaveCount(1);
+		await expect(step(page, "faq")).toHaveCount(1);
+		await dialog.getByRole("button", { name: "Confirm delete" }).click();
+		await expect(dialog).toBeHidden();
+		await expect(panel).toHaveAttribute("data-phase", "done");
+		await expect(step(page, "step-1")).toContainText("Order follow-up");
+		await expect(step(page, "faq")).toHaveCount(0);
+		await expect(panel).toContainText("Confirmed — deleted “Answer from FAQ”");
+		await expect(palette).toHaveAttribute("aria-expanded", "false");
+		await expect(inspector).toHaveAttribute("aria-expanded", "false");
+
+		if (width === 390) {
+			await panel.getByRole("button", { name: "Close Petra run" }).click();
+			await page.getByRole("button", { name: "Order follow-up Agent", exact: true }).click();
+			await inspector.click();
+			await expect(page.getByRole("region", { name: "Connections", exact: true })).toContainText("To End");
+			await inspector.click();
+		} else {
+			await expect(edge(page, "step-1", "end")).toHaveCount(1);
+		}
+		await expectAccessible(page);
+		await expectNoHorizontalScroll(page);
+	});
+}
+
+test("Watch Petra build restores an already open Inspector sheet", async ({ page }) => {
+	await page.setViewportSize({ width: 1000, height: 900 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
+	const inspector = page.getByRole("button", { name: "Inspector", exact: true });
+	await inspector.click();
+	await page.getByRole("button", { name: "Workflow actions" }).click();
+	await page.getByRole("menuitem", { name: "Watch Petra build" }).click();
+	const dialog = page.getByRole("alertdialog", { name: "Confirm step deletion" });
+	await expect(dialog).toBeVisible();
+	await dialog.getByRole("button", { name: "Cancel" }).click();
+	await expect(page.getByRole("complementary", { name: "Petra build log" })).toHaveAttribute("data-phase", "done");
+	await expect(inspector).toHaveAttribute("aria-expanded", "true");
+	await expect(page.getByRole("button", { name: "Add a step", exact: true })).toHaveAttribute("aria-expanded", "false");
+	await expect(step(page, "faq")).toHaveCount(1);
+});
+
 test("Watch Petra build delete waits for confirmation, Cancel keeps the node, and reduced motion runs immediately", async ({
 	page,
 }) => {
@@ -170,7 +226,12 @@ test("390 px builder Petra log and store dashboard pass axe with no horizontal o
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
 	await page.getByRole("button", { name: "Workflow actions" }).click();
 	await page.getByRole("menuitem", { name: "Watch Petra build" }).click();
-	await expect(page.getByRole("complementary", { name: "Petra build log" })).toBeVisible();
+	const panel = page.getByRole("complementary", { name: "Petra build log" });
+	await expect(panel).toBeVisible();
+	const dialog = page.getByRole("alertdialog", { name: "Confirm step deletion" });
+	await expect(dialog).toBeVisible();
+	await dialog.getByRole("button", { name: "Cancel" }).click();
+	await expect(panel).toHaveAttribute("data-phase", "done");
 	await expectAccessible(page);
 	await expectNoHorizontalScroll(page);
 });
