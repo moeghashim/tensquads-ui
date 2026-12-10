@@ -97,6 +97,9 @@ export const builderCopy = {
 		petraClose: "Close Petra run",
 		petraPhoneNote: "Switch to a wider screen to watch Petra edit the canvas.",
 		petraNewNodeTitle: "Order follow-up",
+		petraNodeMissing: "The step no longer exists.",
+		petraSelectionFailed: "Could not select the step.",
+		petraChangeFailed: "The graph did not show the expected change.",
 		petraSteps: {
 			insert: "Insert an agent step",
 			rename: (title: string) => `Rename step to “${title}”`,
@@ -206,6 +209,9 @@ export const builderCopy = {
 		petraClose: "إغلاق تشغيل بترا",
 		petraPhoneNote: "انتقل إلى شاشة أوسع لمشاهدة بترا تعدّل مساحة العمل.",
 		petraNewNodeTitle: "متابعة الطلب",
+		petraNodeMissing: "لم تعد الخطوة موجودة.",
+		petraSelectionFailed: "تعذّر تحديد الخطوة.",
+		petraChangeFailed: "لم يظهر التغيير المتوقع في المخطط.",
 		petraSteps: {
 			insert: "إدراج خطوة وكيل",
 			rename: (title: string) => `إعادة تسمية الخطوة إلى «${title}»`,

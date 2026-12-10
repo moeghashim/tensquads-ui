@@ -152,6 +152,8 @@ export function WorkflowBuilder({
 	const petraButton = useRef<HTMLButtonElement>(null);
 	const graphRef = useRef(graph);
 	graphRef.current = graph;
+	const selectionRef = useRef(selection);
+	selectionRef.current = selection;
 	useEffect(() => registerBuilderAgentTools(), []);
 	useEffect(
 		() => () => {
@@ -514,6 +516,38 @@ export function WorkflowBuilder({
 			setPetraSteps((current) => current.map((step) => (step.id === id ? { ...step, ...patch } : step)));
 		};
 
+		const failStep = (id: string, reason: string) => {
+			setPetraSteps((current) =>
+				current.map((step) =>
+					step.id === id ? { ...step, status: "failed", label: `${step.label} — ${reason}` } : step,
+				),
+			);
+			setPetraPhase("stopped");
+		};
+		const selectStep = async (id: string, step: string) => {
+			if (!graphRef.current.nodes.some((node) => node.id === id)) {
+				failStep(step, copy.petraNodeMissing);
+				return false;
+			}
+			const result = await agent.act(
+				{ steps: [{ ref: copy.canvas, action: "select", args: [[id], []] }] },
+				{ signal },
+			);
+			if (signal.aborted || !(await pauseFor(0, signal))) return false;
+			const selected = selectionRef.current;
+			if (
+				!result.ok ||
+				!graphRef.current.nodes.some((node) => node.id === id) ||
+				selected.nodes.length !== 1 ||
+				selected.nodes[0] !== id ||
+				selected.edges.length !== 0
+			) {
+				failStep(step, copy.petraSelectionFailed);
+				return false;
+			}
+			return true;
+		};
+
 		setPetraPhase("planning");
 		setPetraSteps([
 			{ id: "insert", label: copy.petraSteps.insert, status: "pending" },
@@ -537,8 +571,7 @@ export function WorkflowBuilder({
 		if (!(await pauseFor(0, signal))) return;
 		const inserted = graphRef.current.nodes.find((node) => !beforeIds.has(node.id));
 		if (!insertResult.ok || !inserted) {
-			updateStep("insert", { status: "failed" });
-			setPetraPhase("stopped");
+			failStep("insert", copy.petraChangeFailed);
 			return;
 		}
 		updateStep("insert", { status: "done" });
@@ -551,6 +584,7 @@ export function WorkflowBuilder({
 			setSheet("inspector");
 			if (!(await pauseFor(0, signal))) return;
 		}
+		if (!(await selectStep(inserted.id, "rename"))) return;
 		fieldGroup.current = undefined;
 		const renameResult = await agent.act(
 			{ steps: [{ ref: copy.title, action: "setValue", args: [newTitle] }] },
@@ -560,9 +594,8 @@ export function WorkflowBuilder({
 		if (compact) setSheet(null);
 		if (signal.aborted) return;
 		if (!(await pauseFor(0, signal))) return;
-		if (!renameResult.ok) {
-			updateStep("rename", { status: "failed" });
-			setPetraPhase("stopped");
+		if (!renameResult.ok || graphRef.current.nodes.find((node) => node.id === inserted.id)?.title !== newTitle) {
+			failStep("rename", copy.petraChangeFailed);
 			return;
 		}
 		updateStep("rename", { status: "done" });
@@ -570,33 +603,39 @@ export function WorkflowBuilder({
 		if (!(await pauseFor(pace, signal))) return;
 
 		updateStep("connect", { status: "active" });
-		if (targetNode) {
-			const connectResult = await agent.act(
-				{ steps: [{ ref: copy.canvas, action: "connect", args: [inserted.id, targetNode.id] }] },
-				{ signal },
-			);
-			if (signal.aborted) return;
-			if (!(await pauseFor(0, signal))) return;
-			if (!connectResult.ok) {
-				updateStep("connect", { status: "failed" });
-				setPetraPhase("stopped");
-				return;
-			}
+		if (!(await selectStep(inserted.id, "connect"))) return;
+		if (!targetNode || !graphRef.current.nodes.some((node) => node.id === targetNode.id)) {
+			failStep("connect", copy.petraNodeMissing);
+			return;
+		}
+		const connectResult = await agent.act(
+			{ steps: [{ ref: copy.canvas, action: "connect", args: [inserted.id, targetNode.id] }] },
+			{ signal },
+		);
+		if (signal.aborted) return;
+		if (!(await pauseFor(0, signal))) return;
+		if (
+			!connectResult.ok ||
+			!graphRef.current.edges.some((edge) => edge.from === inserted.id && edge.to === targetNode.id)
+		) {
+			failStep("connect", copy.petraChangeFailed);
+			return;
 		}
 		updateStep("connect", { status: "done" });
 
 		if (!(await pauseFor(pace, signal))) return;
 
 		updateStep("move", { status: "active" });
+		if (!(await selectStep(inserted.id, "move"))) return;
 		const moveResult = await agent.act(
 			{ steps: [{ ref: copy.canvas, action: "move", args: [inserted.id, 700, 120] }] },
 			{ signal },
 		);
 		if (signal.aborted) return;
 		if (!(await pauseFor(0, signal))) return;
-		if (!moveResult.ok) {
-			updateStep("move", { status: "failed" });
-			setPetraPhase("stopped");
+		const moved = graphRef.current.nodes.find((node) => node.id === inserted.id);
+		if (!moveResult.ok || moved?.position.x !== 700 || moved.position.y !== 120) {
+			failStep("move", copy.petraChangeFailed);
 			return;
 		}
 		updateStep("move", { status: "done" });
@@ -605,18 +644,12 @@ export function WorkflowBuilder({
 
 		updateStep("delete", { status: "active" });
 		const deleteId = deleteNode?.id ?? inserted.id;
-		const selectResult = await agent.act(
-			{ steps: [{ ref: copy.canvas, action: "select", args: [[deleteId], []] }] },
-			{ signal },
-		);
-		if (signal.aborted) return;
-		if (!(await pauseFor(0, signal))) return;
+		if (!(await selectStep(deleteId, "delete"))) return;
 		const removeEntry = agent
 			.snapshot()
 			.find((entry) => !entry.offPage && entry.component === "workflow-canvas-remove");
-		if (!selectResult.ok || !removeEntry) {
-			updateStep("delete", { status: "failed" });
-			setPetraPhase("stopped");
+		if (!removeEntry) {
+			failStep("delete", copy.petraSelectionFailed);
 			return;
 		}
 
@@ -649,13 +682,12 @@ export function WorkflowBuilder({
 			const removeResult = await agent.act({ steps: [{ ref: removeEntry.ref, action: "remove" }] }, { signal });
 			if (signal.aborted) return;
 			if (!(await pauseFor(0, signal))) return;
-			if (removeResult.ok) {
+			if (removeResult.ok && !graphRef.current.nodes.some((node) => node.id === deleteId)) {
 				updateStep("delete", { status: "done", label: copy.petraDeleteApproved(deleteName) });
-			} else if (decision === false) {
+			} else if (decision === false && graphRef.current.nodes.some((node) => node.id === deleteId)) {
 				updateStep("delete", { status: "paused", label: copy.petraDeleteCancelled(deleteName) });
 			} else {
-				updateStep("delete", { status: "failed" });
-				setPetraPhase("stopped");
+				failStep("delete", copy.petraChangeFailed);
 				return;
 			}
 		} finally {
@@ -673,6 +705,7 @@ export function WorkflowBuilder({
 
 	useEffect(() => {
 		const onKey = (event: KeyboardEvent) => {
+			if (pendingConfirm) return;
 			if (
 				event.defaultPrevented ||
 				event.isComposing ||
@@ -711,7 +744,10 @@ export function WorkflowBuilder({
 			}
 		};
 		window.addEventListener("keydown", onKey);
-		const onSiteSearch = () => openCommands();
+		const onSiteSearch = () => {
+			if (pendingConfirm) return;
+			openCommands();
+		};
 		if (searchEventName) window.addEventListener(searchEventName, onSiteSearch);
 		return () => {
 			window.removeEventListener("keydown", onKey);

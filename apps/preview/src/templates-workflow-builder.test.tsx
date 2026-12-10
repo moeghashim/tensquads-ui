@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
 import { afterEach, expect, test, vi } from "vitest";
 import { registerDashboardAgentTools } from "../../../templates/dashboard/agent";
@@ -299,3 +299,83 @@ for (const locale of ["en", "ar"] as const) {
 		expect(container.querySelector('.builder-petra-log__status [data-state="running"]')).toBeTruthy();
 	});
 }
+
+
+test("Petra reselects the inserted node after the person selects another step", async () => {
+	stubBrowser(false);
+	const { container } = render(<WorkflowBuilder workflow={demoWorkflow("support", "en")} />);
+	fireEvent.click(screen.getByRole("button", { name: "Watch Petra build" }));
+	const panel = screen.getByRole("complementary", { name: "Petra build log" });
+	const rows = within(panel).getAllByRole("listitem");
+	await waitFor(() => expect(rows[0].getAttribute("data-status")).toBe("done"));
+	await act(async () => {
+		const result = await agent.act({
+			steps: [{ ref: builderCopy.en.canvas, action: "select", args: [["refund"], []] }],
+		});
+		expect(result.ok).toBe(true);
+	});
+	expect(screen.getByRole("textbox", { name: "Title" }).getAttribute("value")).toBe("Refund agent");
+	await waitFor(() => expect(rows[1].getAttribute("data-status")).toBe("done"));
+	expect(container.querySelector('[data-node-id="refund"]')?.textContent).toContain("Refund agent");
+	expect(container.querySelector('[data-node-id="step-1"]')?.textContent).toContain("Order follow-up");
+	await waitFor(() => expect(rows[2].getAttribute("data-status")).toBe("done"));
+	expect(container.querySelector('[data-edge-from="step-1"][data-edge-to="end"]')).toBeTruthy();
+	await waitFor(() => expect(rows[3].getAttribute("data-status")).toBe("done"));
+	const dialog = await screen.findByRole("alertdialog", { name: "Confirm step deletion" });
+	fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+	await waitFor(() => expect(panel.getAttribute("data-phase")).toBe("done"));
+});
+
+test("Petra stops with a failed step if the inserted node disappears before rename", async () => {
+	stubBrowser(false);
+	const { container } = render(<WorkflowBuilder workflow={demoWorkflow("support", "en")} />);
+	fireEvent.click(screen.getByRole("button", { name: "Watch Petra build" }));
+	const panel = screen.getByRole("complementary", { name: "Petra build log" });
+	const rows = within(panel).getAllByRole("listitem");
+	await waitFor(() => expect(rows[0].getAttribute("data-status")).toBe("done"));
+	fireEvent.keyDown(window, { key: "Delete" });
+	expect(container.querySelector('[data-node-id="step-1"]')).toBeNull();
+	await waitFor(() => expect(panel.getAttribute("data-phase")).toBe("stopped"));
+	expect(rows[1].getAttribute("data-status")).toBe("failed");
+	expect(rows[1].textContent).toContain("The step no longer exists.");
+	expect(rows[2].getAttribute("data-status")).toBe("pending");
+	expect(container.querySelector('[data-node-id="refund"]')?.textContent).toContain("Refund agent");
+});
+
+test("Petra confirmation suspends background shortcuts and search, and Cancel preserves the graph and history", async () => {
+	stubBrowser(false);
+	vi.stubGlobal("matchMedia", (query: string) => ({
+		matches: query === "(prefers-reduced-motion: reduce)",
+		media: query,
+		addEventListener() {},
+		removeEventListener() {},
+	}));
+	const onTheme = vi.fn();
+	const { container } = render(
+		<WorkflowBuilder workflow={demoWorkflow("support", "en")} searchEventName="test-search" onTheme={onTheme} />,
+	);
+	fireEvent.click(screen.getByRole("button", { name: "Watch Petra build" }));
+	const panel = screen.getByRole("complementary", { name: "Petra build log" });
+	const dialog = await screen.findByRole("alertdialog", { name: "Confirm step deletion" });
+	const cancel = within(dialog).getByRole("button", { name: "Cancel" });
+	cancel.focus();
+	for (const key of ["Delete", "Backspace", "a", "v", "s"]) fireEvent.keyDown(cancel, { key });
+	for (const ctrlKey of [true, false]) {
+		const modifier = { ctrlKey, metaKey: !ctrlKey };
+		for (const key of ["z", "d", "k"]) fireEvent.keyDown(cancel, { key, ...modifier });
+		for (const key of ["z", "l", "t"]) fireEvent.keyDown(cancel, { key, shiftKey: true, ...modifier });
+	}
+	fireEvent(window, new Event("test-search"));
+	expect(screen.queryByRole("dialog", { name: builderCopy.en.find.title, hidden: true })).toBeNull();
+	expect(onTheme).not.toHaveBeenCalled();
+	expect(container.querySelectorAll("[data-node-id]")).toHaveLength(7);
+	expect(container.querySelector('[data-node-id="faq"]')).toBeTruthy();
+	fireEvent.click(cancel);
+	await waitFor(() => expect(panel.getAttribute("data-phase")).toBe("done"));
+	expect(panel.textContent).toContain("Cancelled — kept “Answer from FAQ”");
+	expect(container.querySelector('[data-node-id="faq"]')).toBeTruthy();
+	for (let index = 0; index < 3; index++) fireEvent.keyDown(window, { key: "z", ctrlKey: true });
+	expect(container.querySelector('[data-node-id="step-1"]')?.textContent).toContain("Agent");
+	fireEvent.keyDown(window, { key: "z", ctrlKey: true });
+	expect(container.querySelector('[data-node-id="step-1"]')).toBeNull();
+});

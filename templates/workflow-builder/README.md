@@ -59,7 +59,7 @@ export function BuilderPage() {
 }
 ```
 
-`WorkflowBuilder` mounts `registerBuilderAgentTools()` from `./agent` in an effect, registering WebMCP tools (`allow: (step) => !step.confirm`) when `document.modelContext` is available and removing them when the person leaves the page. Browsers without `document.modelContext` see no change. Selecting "Watch Petra build" runs a local scripted sequence of `agent.act` steps (insert an agent node, rename it, connect it, move it, and delete a step through Canvas's confirmed `remove()` action) with no model, network call, or API key. Every step enters undo history, and the delete waits for the person's answer in `AlertDialog`.
+`WorkflowBuilder` mounts `registerBuilderAgentTools()` from `./agent` in an effect, registering WebMCP tools (`allow: (step) => !step.confirm`) when `document.modelContext` is available and removing them when the person leaves the page. Browsers without `document.modelContext` see no change. Selecting "Watch Petra build" runs a local scripted sequence of `agent.act` steps (insert an agent node, rename it, connect it, move it, and delete a step through Canvas's confirmed `remove()` action) with no model, network call, or API key. The script captures the inserted node ID from the graph change. Rename, connect, and move reselect that ID through the Canvas agent bridge and verify the selection before acting. Each step checks the resulting graph before logging success. A missing node or failed check stops the run and logs a short reason. Every step enters undo history, and the delete waits for the person's answer in `AlertDialog`.
 
 ## Data
 
@@ -115,6 +115,7 @@ Demo graphs and positions:
 - **New step placement**: when inserted without a drop coordinate while a step is selected, the new step is placed at `{ x: Math.ceil(active.position.x + activeWidth + 40), y: active.position.y }`. Otherwise it is centered at the drop point or stage center. New branching kinds receive default branches: `classify` (`Match` / `Other`, `مطابق` / `أخرى`), `if-else` (`If` / `Else`, `نعم` / `وإلا`), `guardrails` (`Pass` / `Block`, `اجتياز` / `إيقاف`).
 - **Duplicate placement**: offset by `+40` on x and `+80` on y, named `"<title> copy"` (`"نسخة من <title>"`), copying step settings.
 - **Inspector footer pattern**: `StepInspector` overlays a kind-icon tile (`.builder-inspector-icon`) at the head's inline start (`padding-inline-start: var(--ts-space-10)`) and passes a custom `footer` containing a `Connections` section (incoming `From` and outgoing `To` rows, plus one multi-select `+ Connect to a step` control per output port) and an actions bar (`Duplicate step ⌘D` and `Delete step ⌫` using `Button` `variant="danger"`).
+- Builder keyboard shortcuts and the external search event pause while the confirmation dialog is open.
 - **Keyboard shortcuts** (ignored while focus is inside `input`, `textarea`, `select`, `[contenteditable]`, `[role=combobox]`, or `[data-slot=select-content]`):
   - `A`: focus the Palette (or open the Palette sheet on compact screens)
   - `V`: Pan mode
