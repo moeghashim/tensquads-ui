@@ -1,0 +1,977 @@
+{
+  "config": {
+    "argv": [
+      "~/.local/share/mise/installs/node/26.13.1/bin/node",
+      "{run-worktree}/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      ".phase-playwright.config.ts",
+      "e2e/nodes-builder.spec.ts",
+      "e2e/locale-theme-smoke-*.spec.ts"
+    ],
+    "configFile": "{run-worktree}/.phase-playwright.config.ts",
+    "rootDir": "{run-worktree}/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "",
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "snapshotDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5191",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "locale": "en-US",
+          "colorScheme": "light",
+          "launchOptions": {
+            "args": [
+              "--disable-lcd-text",
+              "--font-render-hinting=none"
+            ]
+          },
+          "screenshot": "on",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/targeted-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 3,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "nodes-builder.spec.ts",
+      "file": "nodes-builder.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Palette scrolls within the canvas at a short desktop viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1046,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:01.690Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-Palette-scro-5e4bd-at-a-short-desktop-viewport/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-636ac6e03b056bb5b3a2",
+          "file": "nodes-builder.spec.ts",
+          "line": 44,
+          "column": 1
+        },
+        {
+          "title": "Header System follows OS changes on /nodes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2943,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:01.689Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-Header-System-follows-OS-changes-on-nodes/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-2e22e14ef4a38db25eb2",
+          "file": "nodes-builder.spec.ts",
+          "line": 68,
+          "column": 1
+        },
+        {
+          "title": "Distant command destinations retain focus and visibility",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 2000,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:01.691Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-Distant-comm-ae282-retain-focus-and-visibility/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-756739b81567f53064af",
+          "file": "nodes-builder.spec.ts",
+          "line": 118,
+          "column": 1
+        },
+        {
+          "title": "Inspector deletion preserves focus at 1440px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1081,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:02.971Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-Inspector-deletion-preserves-focus-at-1440px/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-c0a53b1b9e53b7df616b",
+          "file": "nodes-builder.spec.ts",
+          "line": 155,
+          "column": 2
+        },
+        {
+          "title": "Inspector deletion preserves focus at 390px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1152,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:03.922Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-Inspector-deletion-preserves-focus-at-390px/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-26184dcb376851c95d2c",
+          "file": "nodes-builder.spec.ts",
+          "line": 155,
+          "column": 2
+        },
+        {
+          "title": "Builder minimap opens at the inline start in en",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 533,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:04.062Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-Builder-mini-edf23-s-at-the-inline-start-in-en/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-7b085107838d83219f65",
+          "file": "nodes-builder.spec.ts",
+          "line": 188,
+          "column": 1
+        },
+        {
+          "title": "edited repeated titles stay distinct when switching from phone to desktop",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1551,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:04.599Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-edited-repea-791cf-ching-from-phone-to-desktop/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-48a072af27a8d65d5dfb",
+          "file": "nodes-builder.spec.ts",
+          "line": 204,
+          "column": 1
+        },
+        {
+          "title": "Arabic phone step names include their visible metadata and status",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1190,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:04.865Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-Arabic-phone-db893-visible-metadata-and-status/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-cbdfc4d546d13cd275bb",
+          "file": "nodes-builder.spec.ts",
+          "line": 222,
+          "column": 1
+        },
+        {
+          "title": "Nodes builder layout and panels in en",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1259,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:05.078Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-Nodes-builder-layout-and-panels-in-en/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-eb2ac05a8dce6e59c15b",
+          "file": "nodes-builder.spec.ts",
+          "line": 229,
+          "column": 1
+        },
+        {
+          "title": "build a flow with keys, then undo the move and connection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 885,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:06.059Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-build-a-flow-617ca-ndo-the-move-and-connection/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-8c0f525ec2b7ffc5997a",
+          "file": "nodes-builder.spec.ts",
+          "line": 256,
+          "column": 1
+        },
+        {
+          "title": "drag to add a step, connect it, move it, and undo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2577,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:06.156Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-drag-to-add-a-step-connect-it-move-it-and-undo/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-c95aeb7a5144d7f2e710",
+          "file": "nodes-builder.spec.ts",
+          "line": 287,
+          "column": 1
+        },
+        {
+          "title": "jump and tidy from commands and shortcut, with one undo per layout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1042,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:06.344Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-jump-and-tid-e8241-ut-with-one-undo-per-layout/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-5585baf7a826ed265823",
+          "file": "nodes-builder.spec.ts",
+          "line": 306,
+          "column": 1
+        },
+        {
+          "title": "workflow cards open the localized demos and edits end when leaving the page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3141,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:06.949Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-workflow-car-aeee7-s-end-when-leaving-the-page/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-1ec1af5312463c6e5cf9",
+          "file": "nodes-builder.spec.ts",
+          "line": 349,
+          "column": 1
+        },
+        {
+          "title": "shared site header and builder toolbar row on /nodes/support in en",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1333,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:07.392Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-shared-site--7ff50--row-on-nodes-support-in-en/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-8ec4af8cad8e31e0d740",
+          "file": "nodes-builder.spec.ts",
+          "line": 397,
+          "column": 1
+        },
+        {
+          "title": "header Search button stays a usable icon button at 390px on / and /nodes/support",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 725,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:08.729Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-header-Searc-d74cb--390px-on-and-nodes-support/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-dc181a9ab778c4686c4d",
+          "file": "nodes-builder.spec.ts",
+          "line": 477,
+          "column": 1
+        },
+        {
+          "title": "⌘K opens the builder palette on /nodes and the site palette elsewhere",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1331,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:08.740Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-⌘K-opens-the-6cf30--the-site-palette-elsewhere/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-23a36e53097865aa33a8",
+          "file": "nodes-builder.spec.ts",
+          "line": 494,
+          "column": 2
+        },
+        {
+          "title": "⌘K opens the builder palette on /nodes/support and the site palette elsewhere",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1143,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:09.457Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-⌘K-opens-the-e38ce--the-site-palette-elsewhere/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-adee0a445422fe2e5df7",
+          "file": "nodes-builder.spec.ts",
+          "line": 494,
+          "column": 2
+        },
+        {
+          "title": "A opens Add a step and is ignored while typing in inputs, textareas, and comboboxes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 772,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:10.078Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-A-opens-Add--4d998-ts-textareas-and-comboboxes/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-227970554fa7685c0df4",
+          "file": "nodes-builder.spec.ts",
+          "line": 528,
+          "column": 1
+        },
+        {
+          "title": "site nav item shows soft active fill with no outline after mouse click and focus ring on keyboard focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1265,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:10.095Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-site-nav-ite-bee70-ocus-ring-on-keyboard-focus/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-a56d2cb9a37292a204e6",
+          "file": "nodes-builder.spec.ts",
+          "line": 567,
+          "column": 1
+        },
+        {
+          "title": "Builder minimap and panels align to inline edges in RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 375,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:10.605Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-Builder-mini-ca561-lign-to-inline-edges-in-RTL/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-9749620c592248373864",
+          "file": "nodes-builder.spec.ts",
+          "line": 601,
+          "column": 1
+        },
+        {
+          "title": "Workflows Arabic page formats metrics with Arabic digits and Markdown twins include Undo, edges, and stats",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 283,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T02:21:10.858Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9ESX7210A0A4CKH685TATAB/playwright/nodes-builder-Workflows-Ar-c12bd-nclude-Undo-edges-and-stats/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d412cf5e1c9790c5d43-4d3a940d18b0f0114f3c",
+          "file": "nodes-builder.spec.ts",
+          "line": 618,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T02:21:01.453Z",
+    "duration": 9940.257000000001,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,75 @@
+Live localhost Support graph: inserted two End steps, reserved literal title End (1), retained visible original title, checked distinct phone, Canvas, targets, Add and Go to commands.
+
+Targets:
+- listbox "+ Connect to a step":
+  - option "Classify request" [selected]
+  - option "Refund agent"
+  - option "Answer from FAQ"
+  - option "Ask a person"
+  - option "End (2)"
+  - option "End (3)"
+  - option "End (1)"
+
+Commands:
+- dialog "Search workflow":
+  - heading "Search workflow" [level=2]
+  - combobox "Search steps, actions, and pages…" [expanded]
+  - text: esc
+  - listbox "Search steps, actions, and pages…":
+    - group "Add node":
+      - text: Add node
+      - option "Add Agent" [selected]
+      - option "Add Classify"
+      - option "Add If/else"
+      - option "Add While loop"
+      - option "Add User approval"
+      - option "Add File search"
+      - option "Add Guardrails"
+      - option "Add MCP"
+      - option "Add Transform"
+      - option "Add Set state"
+      - option "Add Note"
+      - option "Add End step"
+    - group "Jump to":
+      - text: Jump to
+      - option "Go to Start"
+      - option "Go to Classify request"
+      - option "Go to Refund agent"
+      - option "Go to Answer from FAQ"
+      - option "Go to Ask a person"
+      - option "Go to End (2)"
+      - option "Go to End (3)"
+      - option "Go to End (1)"
+      - option "Go to Transform"
+    - group "Actions":
+      - text: Actions
+      - option "Add a step A"
+      - option "Pause live flow"
+      - option "Undo ⌘Z"
+      - option "Redo ⌘⇧Z"
+      - option "Tidy layout ⌘⇧L"
+      - option "Toggle theme ⌘⇧T"
+    - group "Pages":
+      - text: Pages
+      - option "Home"
+      - option "Get started"
+      - option "Foundations"
+      - option "Components"
+      - option "Templates"
+      - option "Nodes"
+      - option "Chat demo"
+      - option "Admin dashboard"
+      - option "Store owner dashboard"
+  - text: ↑↓ navigate ↵ select esc close
+
+Canvas:
+- listbox "Workflow canvas":
+  - option "Start"
+  - 'option "Classify: Classify request Logic · classify Refund Question Other"'
+  - 'option "Agent: Refund agent Agent · Pisa"'
+  - 'option "Agent: Answer from FAQ Agent · Delphi"'
+  - 'option "Needs you User approval: Ask a person Logic · user approval"'
+  - option "End (2)"
+  - option "End (3)"
+  - 'option "End: End (1)"'
+  - option "Transform Transform" [selected]

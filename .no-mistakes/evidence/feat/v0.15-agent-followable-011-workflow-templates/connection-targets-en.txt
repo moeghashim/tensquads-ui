@@ -1,0 +1,8 @@
+- listbox "+ Connect to a step":
+  - option "Classify request" [selected]
+  - option "Refund agent"
+  - option "Answer from FAQ"
+  - option "Ask a person"
+  - option "End (2)"
+  - option "End (3)"
+  - option "End (1)"

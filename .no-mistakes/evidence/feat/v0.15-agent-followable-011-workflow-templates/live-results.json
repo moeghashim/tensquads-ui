@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Phone en: unique node, connection and command names after two End inserts, reserved-name rename, Transform and duplication",
+    "result": "pass",
+    "detail": {
+      "labels": [
+        "Start",
+        "Classify request",
+        "Refund agent",
+        "Answer from FAQ",
+        "Ask a person",
+        "End (2)",
+        "End (3)",
+        "End (1)",
+        "Transform",
+        "End (1) copy"
+      ],
+      "targets": [
+        "Classify request",
+        "Refund agent",
+        "Answer from FAQ",
+        "Ask a person",
+        "End (2)",
+        "End (3)",
+        "End (1)",
+        "Transform"
+      ],
+      "commands": [
+        "Add Transform",
+        "Go to Transform"
+      ]
+    }
+  },
+  {
+    "name": "Desktop en: edited End controls retain distinct accessible names after switching from phone to Canvas",
+    "result": "fail",
+    "error": "Error: Canvas exposes duplicate names: [\"- option \\\"Start\\\"\",\"- 'option \\\"Classify: Classify request Logic · classify Refund Question Other\\\"'\",\"- 'option \\\"Agent: Refund agent Agent · Pisa\\\"'\",\"- 'option \\\"Agent: Answer from FAQ Agent · Delphi\\\"'\",\"- 'option \\\"Needs you User approval: Ask a person Logic · user approval\\\"'\",\"- option \\\"End\\\"\",\"- option \\\"End\\\"\",\"- 'option \\\"End: End (1)\\\"'\",\"- option \\\"Transform Transform\\\"\",\"- 'option \\\"End: End (1) copy\\\" [selected]'\"]"
+  },
+  {
+    "name": "Phone en: opening Inspector preserves label-in-name accessibility",
+    "result": "fail",
+    "error": "Error: label-content-name-mismatch: button[aria-label=\"Classify request\"], button[aria-label=\"Refund agent\"], button[aria-label=\"Answer from FAQ\"], button[aria-label=\"Ask a person\"]"
+  },
+  {
+    "name": "Phone ar: unique node, connection and command names after two End inserts, reserved-name rename, Transform and duplication",
+    "result": "pass",
+    "detail": {
+      "labels": [
+        "البداية",
+        "تصنيف الطلب",
+        "وكيل الاسترداد",
+        "إجابة من الأسئلة الشائعة",
+        "طلب قرار بشري",
+        "النهاية (٢)",
+        "النهاية (٣)",
+        "النهاية (١)",
+        "تحويل",
+        "نسخة من النهاية (١)"
+      ],
+      "targets": [
+        "تصنيف الطلب",
+        "وكيل الاسترداد",
+        "إجابة من الأسئلة الشائعة",
+        "طلب قرار بشري",
+        "النهاية (٢)",
+        "النهاية (٣)",
+        "النهاية (١)",
+        "تحويل"
+      ],
+      "commands": [
+        "أضف تحويل",
+        "انتقل إلى تحويل"
+      ]
+    }
+  },
+  {
+    "name": "Desktop ar: edited End controls retain distinct accessible names after switching from phone to Canvas",
+    "result": "fail",
+    "error": "Error: Canvas exposes duplicate names: [\"- option \\\"البداية\\\"\",\"- 'option \\\"تصنيف: تصنيف الطلب منطق · تصنيف استرداد سؤال أخرى\\\"'\",\"- 'option \\\"وكيل: وكيل الاسترداد وكيل · بيزا\\\"'\",\"- 'option \\\"وكيل: إجابة من الأسئلة الشائعة وكيل · دلفي\\\"'\",\"- 'option \\\"بانتظارك موافقة المستخدم: طلب قرار بشري منطق · موافقة المستخدم\\\"'\",\"- option \\\"النهاية\\\"\",\"- option \\\"النهاية\\\"\",\"- 'option \\\"النهاية: النهاية (١)\\\"'\",\"- option \\\"تحويل تحويل\\\"\",\"- 'option \\\"النهاية: نسخة من النهاية (١)\\\" [selected]'\"]"
+  },
+  {
+    "name": "Phone ar: opening Inspector preserves label-in-name accessibility",
+    "result": "fail",
+    "error": "Error: label-content-name-mismatch: button[aria-label=\"طلب قرار بشري\"]"
+  },
+  {
+    "name": "Local Markdown HTTP endpoints publish README copy instructions and source contracts for both locales and every builder ID",
+    "result": "pass",
+    "detail": [
+      {
+        "route": "/nodes",
+        "locale": "en",
+        "status": 200,
+        "files": 9
+      },
+      {
+        "route": "/nodes/support",
+        "locale": "en",
+        "status": 200,
+        "files": 9
+      },
+      {
+        "route": "/nodes/orders",
+        "locale": "en",
+        "status": 200,
+        "files": 9
+      },
+      {
+        "route": "/nodes/onboarding",
+        "locale": "en",
+        "status": 200,
+        "files": 9
+      },
+      {
+        "route": "/workflows",
+        "locale": "en",
+        "status": 200,
+        "files": 2
+      },
+      {
+        "route": "/nodes",
+        "locale": "ar",
+        "status": 200,
+        "files": 9
+      },
+      {
+        "route": "/nodes/support",
+        "locale": "ar",
+        "status": 200,
+        "files": 9
+      },
+      {
+        "route": "/nodes/orders",
+        "locale": "ar",
+        "status": 200,
+        "files": 9
+      },
+      {
+        "route": "/nodes/onboarding",
+        "locale": "ar",
+        "status": 200,
+        "files": 9
+      },
+      {
+        "route": "/workflows",
+        "locale": "ar",
+        "status": 200,
+        "files": 2
+      }
+    ]
+  },
+  {
+    "name": "Selector CLI maps README-only template edits to actual Nodes and Workflows crawl and smoke routes",
+    "result": "pass",
+    "detail": [
+      {
+        "folder": "workflow-builder",
+        "crawlRoutes": [
+          "/nodes",
+          "/nodes/onboarding",
+          "/nodes/orders",
+          "/nodes/support"
+        ],
+        "smokeRoutes": [
+          "/nodes",
+          "/nodes/onboarding",
+          "/nodes/orders",
+          "/nodes/support"
+        ]
+      },
+      {
+        "folder": "workflows",
+        "crawlRoutes": [
+          "/workflows"
+        ],
+        "smokeRoutes": [
+          "/workflows"
+        ]
+      }
+    ]
+  }
+]

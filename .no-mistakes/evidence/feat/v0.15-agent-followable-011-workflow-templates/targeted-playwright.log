@@ -1,0 +1,37 @@
+[WebServer] (node:35784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:35805) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:35829) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+[WebServer] (node:35843) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 7 tests using 2 workers
+
+(node:35875) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:35874) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/7] e2e/nodes-builder.spec.ts:204:1 › edited repeated titles stay distinct when switching from phone to desktop
+[2/7] e2e/nodes-builder.spec.ts:222:1 › Arabic phone step names include their visible metadata and status
+[3/7] e2e/nodes-builder.spec.ts:229:1 › Nodes builder layout and panels in en
+[4/7] e2e/nodes-builder.spec.ts:256:1 › build a flow with keys, then undo the move and connection
+[5/7] e2e/nodes-builder.spec.ts:349:1 › workflow cards open the localized demos and edits end when leaving the page
+[6/7] e2e/nodes-builder.spec.ts:601:1 › Builder minimap and panels align to inline edges in RTL
+[7/7] e2e/nodes-builder.spec.ts:618:1 › Workflows Arabic page formats metrics with Arabic digits and Markdown twins include Undo, edges, and stats
+  7 passed (10.6s)

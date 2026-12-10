@@ -1,0 +1,14 @@
+
+Running 3 tests using 3 workers
+
+(node:19832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19831) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19830) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 e2e/phase-workflow-evidence.spec.ts:52:1 › live agent index exposes complete template README contracts for every builder and locale (118ms)
+  ✓  3 e2e/phase-workflow-evidence.spec.ts:6:2 › live edited control names and action commands in en (4.0s)
+  ✓  1 e2e/phase-workflow-evidence.spec.ts:6:2 › live edited control names and action commands in ar (4.0s)
+
+  3 passed (4.4s)

@@ -1,0 +1,67 @@
+[
+  {
+    "folder": "workflow-builder",
+    "mode": "selected",
+    "specs": [
+      "e2e/agent-docs.spec.ts",
+      "e2e/canvas-flow.spec.ts",
+      "e2e/focus-regressions.spec.ts",
+      "e2e/locale-theme-smoke-1.spec.ts",
+      "e2e/nodes-builder.spec.ts",
+      "e2e/page-width.spec.ts"
+    ],
+    "smokeRoutes": [
+      "/nodes",
+      "/nodes/onboarding",
+      "/nodes/orders",
+      "/nodes/support"
+    ],
+    "crawlRoutes": [
+      "/nodes",
+      "/nodes/onboarding",
+      "/nodes/orders",
+      "/nodes/support"
+    ],
+    "openuiComponents": [],
+    "shards": [
+      1,
+      2,
+      3
+    ],
+    "shardCount": 3,
+    "reasons": [
+      "Template docs changed: templates/workflow-builder/README.md -> /nodes, /nodes/support, /nodes/orders, /nodes/onboarding"
+    ],
+    "predictedSeconds": 133.27,
+    "totalSeconds": 1323.45
+  },
+  {
+    "folder": "workflows",
+    "mode": "selected",
+    "specs": [
+      "e2e/agent-docs.spec.ts",
+      "e2e/design-reference.spec.ts",
+      "e2e/locale-theme-smoke-1.spec.ts",
+      "e2e/nodes-builder.spec.ts",
+      "e2e/page-width.spec.ts"
+    ],
+    "smokeRoutes": [
+      "/workflows"
+    ],
+    "crawlRoutes": [
+      "/workflows"
+    ],
+    "openuiComponents": [],
+    "shards": [
+      1,
+      2,
+      3
+    ],
+    "shardCount": 3,
+    "reasons": [
+      "Template docs changed: templates/workflows/README.md -> /workflows"
+    ],
+    "predictedSeconds": 109.97,
+    "totalSeconds": 1323.45
+  }
+]

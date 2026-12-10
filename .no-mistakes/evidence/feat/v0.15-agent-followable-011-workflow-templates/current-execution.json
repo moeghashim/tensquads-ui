@@ -1,0 +1,22 @@
+{
+  "surface": "Production build served by Wrangler on 127.0.0.1:5191; isolated Chromium contexts with built-in synthetic demos.",
+  "build_exit": 0,
+  "builder_e2e_exit": 0,
+  "smoke_and_first_driver_exit": 1,
+  "driver_correction": "Closed the phone Inspector with its public toggle before clicking the covered Start step; no product changes. All five smoke routes and HTTP documentation checks passed in this invocation.",
+  "corrected_driver_exit": 0,
+  "server_stop_exit": 130,
+  "server_stop": "Intentional Ctrl-C after completed checks.",
+  "baseline": "Supplied configured command exited 1 before this phase. Broad checks were not rerun because this phase prohibits static analysis and full-suite validation.",
+  "aside": "Incognito profile disconnected; used isolated Playwright Chromium.",
+  "reports": [
+    "targeted-results.json",
+    "supplemental-results.json",
+    "final-evidence-results.json"
+  ],
+  "visual_review": [
+    "collision-phone-en.png",
+    "collision-desktop-ar.png"
+  ],
+  "product_changes": []
+}

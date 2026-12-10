@@ -1,0 +1,32 @@
+{
+  "product": "production-built preview on http://127.0.0.1:5197",
+  "builder": {
+    "command": "CI=true PREVIEW_PORT=5197 MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" mise exec -- pnpm exec playwright test e2e/nodes-builder.spec.ts --workers=2 --reporter=line",
+    "exit": 0
+  },
+  "supplementalInitial": {
+    "exit": 1,
+    "cause": "Driver assumed Search had no keyboard hint; expected Arabic percentage omitted U+061C. Driver corrected; no product changes."
+  },
+  "smoke": {
+    "routes": [
+      "/nodes",
+      "/nodes/support",
+      "/nodes/orders",
+      "/nodes/onboarding",
+      "/workflows"
+    ],
+    "result": "All selected route smoke tests passed in en/ar and light/dark at 1440/390px; combined initial command exited 1 due only to supplemental driver errors."
+  },
+  "supplementalFinal": {
+    "command": "CI=true PREVIEW_PORT=5197 PREVIEW_PREBUILT=1 MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" mise exec -- pnpm exec playwright test e2e/gate-workflow-evidence.spec.ts --workers=2 --reporter=line",
+    "exit": 0
+  },
+  "configuredBaseline": {
+    "exit": 1,
+    "source": "outer executor reports configured install/check:all/e2e:gate command failed",
+    "rerun": false,
+    "reason": "Static checks and complete suite prohibited in this assigned phase"
+  },
+  "cleanup": "Playwright/server processes exited; temporary driver and generated preview/test outputs removed"
+}

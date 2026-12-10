@@ -1,0 +1,162 @@
+
+Running 9 tests using 3 workers
+
+(node:19695) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19694) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19693) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/helpers/locale-theme-smoke.ts:85:2 › every parameterized file route has matching smoke URLs (19ms)
+  ✓  3 e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /workflows renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots (3.4s)
+  ✓  4 e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /nodes/support renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots (4.6s)
+  ✓  2 e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /nodes renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots (4.7s)
+  ✓  5 e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /nodes/orders renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots (4.3s)
+  ✓  6 e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /nodes/onboarding renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots (4.0s)
+  ✓  9 e2e/phase-workflow-evidence.spec.ts:50:1 › live agent index exposes complete template README contracts for every builder and locale (56ms)
+  ✘  7 e2e/phase-workflow-evidence.spec.ts:6:2 › live edited control names and action commands in en (30.3s)
+  ✘  8 e2e/phase-workflow-evidence.spec.ts:6:2 › live edited control names and action commands in ar (30.2s)
+
+
+  1) e2e/phase-workflow-evidence.spec.ts:6:2 › live edited control names and action commands in en ─
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('.builder-phone-flow [data-node-id="start"]')
+        - locator resolved to <button type="button" data-state="done" aria-label="Start" data-slot="button" data-node-id="start" aria-pressed="false" class="ts-button ts-motion-press ts-button--ghost ts-button--md builder-phone-step">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <header class="ts-inspector__head">…</header> from <div id="builder-inspector" data-sheet-open="true" class="builder-inspector">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <header class="ts-inspector__head">…</header> from <div id="builder-inspector" data-sheet-open="true" class="builder-inspector">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        46 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <header class="ts-inspector__head">…</header> from <div id="builder-inspector" data-sheet-open="true" class="builder-inspector">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      20 |   await expectAccessible(page);
+      21 |   await page.screenshot({path:`${evidence}/collision-phone-${locale}.png`,fullPage:true,animations:'disabled'});
+    > 22 |   await page.locator('.builder-phone-flow [data-node-id="start"]').click();
+         |                                                                    ^
+      23 |   await page.getByRole('combobox',{name:ar?'+ ربط بخطوة':'+ Connect to a step',exact:true}).click();
+      24 |   for(const name of names) await expect(page.getByRole('option',{name,exact:true})).toHaveCount(1);
+      25 |   await writeFile(`${evidence}/connection-targets-${locale}.txt`,await page.getByRole('listbox').ariaSnapshot());
+        at {run-worktree}/e2e/phase-workflow-evidence.spec.ts:22:68
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../evidence/01M9ESX7210A0A4CKH685TATAB/supplemental-playwright/phase-workflow-evidence-li-6e7c5-s-and-action-commands-in-en/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../evidence/01M9ESX7210A0A4CKH685TATAB/supplemental-playwright/phase-workflow-evidence-li-6e7c5-s-and-action-commands-in-en/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../evidence/01M9ESX7210A0A4CKH685TATAB/supplemental-playwright/phase-workflow-evidence-li-6e7c5-s-and-action-commands-in-en/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../evidence/01M9ESX7210A0A4CKH685TATAB/supplemental-playwright/phase-workflow-evidence-li-6e7c5-s-and-action-commands-in-en/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) e2e/phase-workflow-evidence.spec.ts:6:2 › live edited control names and action commands in ar ─
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> ~/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-lcd-text --font-render-hinting=none --user-data-dir=/var/folders/28/jpf5lgdn0635bdx2yw0kljnc0000gn/T/playwright_chromiumdev_profile-WPFFMR --remote-debugging-pipe --no-startup-window
+    <launched> pid=19697
+    [pid=19697][err] [1209/202212.078520:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202212.125512:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202212.639150:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202213.231309:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202213.464678:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202213.928476:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202214.142979:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202214.781378:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202214.991346:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202215.485503:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202215.526727:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202216.144526:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202216.722702:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202217.160568:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202217.705349:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202218.192025:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202218.671650:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202219.127210:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202219.742274:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202219.788238:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697][err] [1209/202221.202768:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=19697] <gracefully close start>
+    Call log:
+      - waiting for locator('.builder-phone-flow [data-node-id="start"]')
+        - locator resolved to <button type="button" data-state="done" data-slot="button" aria-label="البداية" data-node-id="start" aria-pressed="false" class="ts-button ts-motion-press ts-button--ghost ts-button--md builder-phone-step">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <header class="ts-inspector__head">…</header> from <div id="builder-inspector" data-sheet-open="true" class="builder-inspector">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <header class="ts-inspector__head">…</header> from <div id="builder-inspector" data-sheet-open="true" class="builder-inspector">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        46 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <header class="ts-inspector__head">…</header> from <div id="builder-inspector" data-sheet-open="true" class="builder-inspector">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      20 |   await expectAccessible(page);
+      21 |   await page.screenshot({path:`${evidence}/collision-phone-${locale}.png`,fullPage:true,animations:'disabled'});
+    > 22 |   await page.locator('.builder-phone-flow [data-node-id="start"]').click();
+         |                                                                    ^
+      23 |   await page.getByRole('combobox',{name:ar?'+ ربط بخطوة':'+ Connect to a step',exact:true}).click();
+      24 |   for(const name of names) await expect(page.getByRole('option',{name,exact:true})).toHaveCount(1);
+      25 |   await writeFile(`${evidence}/connection-targets-${locale}.txt`,await page.getByRole('listbox').ariaSnapshot());
+        at {run-worktree}/e2e/phase-workflow-evidence.spec.ts:22:68
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../evidence/01M9ESX7210A0A4CKH685TATAB/supplemental-playwright/phase-workflow-evidence-li-4d9ae-s-and-action-commands-in-ar/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../evidence/01M9ESX7210A0A4CKH685TATAB/supplemental-playwright/phase-workflow-evidence-li-4d9ae-s-and-action-commands-in-ar/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../evidence/01M9ESX7210A0A4CKH685TATAB/supplemental-playwright/phase-workflow-evidence-li-4d9ae-s-and-action-commands-in-ar/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../evidence/01M9ESX7210A0A4CKH685TATAB/supplemental-playwright/phase-workflow-evidence-li-4d9ae-s-and-action-commands-in-ar/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    e2e/phase-workflow-evidence.spec.ts:6:2 › live edited control names and action commands in en ──
+    e2e/phase-workflow-evidence.spec.ts:6:2 › live edited control names and action commands in ar ──
+  7 passed (38.4s)

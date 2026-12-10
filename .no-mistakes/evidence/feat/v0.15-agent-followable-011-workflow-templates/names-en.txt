@@ -1,0 +1,10 @@
+- listbox "Workflow canvas":
+  - option "Start" [selected]
+  - 'option "Classify: Classify request Logic · classify Refund Question Other"'
+  - 'option "Agent: Refund agent Agent · Pisa"'
+  - 'option "Agent: Answer from FAQ Agent · Delphi"'
+  - 'option "Needs you User approval: Ask a person Logic · user approval"'
+  - option "End (2)"
+  - option "End (3)"
+  - 'option "End: End (1)"'
+  - option "Transform Transform"

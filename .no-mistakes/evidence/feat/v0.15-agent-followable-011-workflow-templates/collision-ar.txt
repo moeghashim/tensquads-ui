@@ -1,0 +1,75 @@
+Live localhost Support graph: inserted two End steps, reserved literal title النهاية (١), retained visible original title, checked distinct phone, Canvas, targets, Add and Go to commands.
+
+Targets:
+- listbox "+ ربط بخطوة":
+  - option "تصنيف الطلب" [selected]
+  - option "وكيل الاسترداد"
+  - option "إجابة من الأسئلة الشائعة"
+  - option "طلب قرار بشري"
+  - option "النهاية (٢)"
+  - option "النهاية (٣)"
+  - option "النهاية (١)"
+
+Commands:
+- dialog "البحث في مسار العمل":
+  - heading "البحث في مسار العمل" [level=2]
+  - combobox "ابحث في الخطوات والإجراءات والصفحات…" [expanded]
+  - text: esc
+  - listbox "ابحث في الخطوات والإجراءات والصفحات…":
+    - group "إضافة عقدة":
+      - text: إضافة عقدة
+      - option "أضف وكيل" [selected]
+      - option "أضف تصنيف"
+      - option "أضف شرط"
+      - option "أضف حلقة تكرار"
+      - option "أضف موافقة المستخدم"
+      - option "أضف بحث في الملفات"
+      - option "أضف ضوابط"
+      - option "أضف MCP"
+      - option "أضف تحويل"
+      - option "أضف تعيين الحالة"
+      - option "أضف ملاحظة"
+      - option "أضف خطوة النهاية"
+    - group "الانتقال إلى":
+      - text: الانتقال إلى
+      - option "انتقل إلى البداية"
+      - option "انتقل إلى تصنيف الطلب"
+      - option "انتقل إلى وكيل الاسترداد"
+      - option "انتقل إلى إجابة من الأسئلة الشائعة"
+      - option "انتقل إلى طلب قرار بشري"
+      - option "انتقل إلى النهاية (٢)"
+      - option "انتقل إلى النهاية (٣)"
+      - option "انتقل إلى النهاية (١)"
+      - option "انتقل إلى تحويل"
+    - group "الإجراءات":
+      - text: الإجراءات
+      - option "إضافة خطوة A"
+      - option "إيقاف التدفق مؤقتًا"
+      - option "تراجع ⌘Z"
+      - option "إعادة ⌘⇧Z"
+      - option "ترتيب الخطوات ⌘⇧L"
+      - option "تبديل المظهر ⌘⇧T"
+    - group "الصفحات":
+      - text: الصفحات
+      - option "الرئيسية"
+      - option "البدء"
+      - option "الأسس"
+      - option "المكوّنات"
+      - option "القوالب"
+      - option "العُقَد"
+      - option "عرض المحادثة"
+      - option "لوحة الإدارة"
+      - option "لوحة صاحب المتجر"
+  - text: ↑↓ تنقّل ↵ اختيار esc إغلاق
+
+Canvas:
+- listbox "مساحة بناء المسار":
+  - option "البداية"
+  - 'option "تصنيف: تصنيف الطلب منطق · تصنيف استرداد سؤال أخرى"'
+  - 'option "وكيل: وكيل الاسترداد وكيل · بيزا"'
+  - 'option "وكيل: إجابة من الأسئلة الشائعة وكيل · دلفي"'
+  - 'option "بانتظارك موافقة المستخدم: طلب قرار بشري منطق · موافقة المستخدم"'
+  - option "النهاية (٢)"
+  - option "النهاية (٣)"
+  - 'option "النهاية: النهاية (١)"'
+  - option "تحويل تحويل" [selected]

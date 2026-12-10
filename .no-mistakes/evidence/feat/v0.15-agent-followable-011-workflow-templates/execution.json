@@ -1,0 +1,48 @@
+{
+  "product": "Production preview served by Wrangler at http://127.0.0.1:5197 with isolated Playwright contexts and built-in synthetic demo data.",
+  "build": {
+    "command": "PREVIEW_PORT=5197 MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" mise exec -- pnpm run build:preview",
+    "exit": 0
+  },
+  "existing_e2e": {
+    "command": "PREVIEW_PREBUILT=1 PREVIEW_PORT=5197 SMOKE_ROUTES='[\"/nodes\",\"/nodes/support\",\"/nodes/orders\",\"/nodes/onboarding\",\"/workflows\"]' E2E_ROUTES='[\"/nodes\",\"/nodes/support\",\"/nodes/orders\",\"/nodes/onboarding\",\"/workflows\"]' MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" mise exec -- pnpm exec playwright test e2e/nodes-builder.spec.ts e2e/agent-docs.spec.ts e2e/locale-theme-smoke-*.spec.ts --workers=2 --reporter=line",
+    "exit": 1,
+    "passed": 27,
+    "failed": [
+      {
+        "selector": "e2e/nodes-builder.spec.ts:204",
+        "reason": "Phone Inspector open: label-content-name-mismatch"
+      },
+      {
+        "selector": "e2e/nodes-builder.spec.ts:372",
+        "reason": "Phone Inspector open: label-content-name-mismatch"
+      }
+    ],
+    "passed_behaviors": [
+      "keyboard insertion and connections with undo",
+      "drag insertion, connection and movement with undo",
+      "jump and tidy commands and undo",
+      "Inspector deletion focus recovery at desktop and phone widths",
+      "all three demo cards and reset-on-navigation",
+      "theme shortcuts, command palette and input guards",
+      "RTL minimap and panel alignment",
+      "Arabic metrics",
+      "Markdown index and endpoints",
+      "five changed routes at en/ar × light/dark and 1440/390 widths"
+    ]
+  },
+  "live_driver": {
+    "command": "MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" mise exec -- pnpm exec node .phase-test/live.mjs",
+    "exit": 1,
+    "source": "live-driver.mjs",
+    "results": "live-results.json",
+    "note": "Initial driver setup attempted a click behind the still-open Inspector; corrected by closing it through its public toggle, then reran all scenarios. Final retained results are from the completed rerun."
+  },
+  "baseline": {
+    "source": "Supplied execution context",
+    "command": "CI=true MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" mise exec -- sh -c \"pnpm install --frozen-lockfile && pnpm run check:all && pnpm run e2e:gate\"",
+    "exit": 1,
+    "note": "Not rerun: this phase forbids static analysis and the full suite. No original baseline log was supplied."
+  },
+  "browser_fallback": "Aside incognito profile was disconnected; repository Playwright Chromium ran instead."
+}

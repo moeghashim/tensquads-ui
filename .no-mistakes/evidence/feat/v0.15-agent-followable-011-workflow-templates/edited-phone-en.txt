@@ -1,0 +1,23 @@
+- region "Workflow steps":
+  - button "Start":
+    - strong: Start
+  - button "Classify request":
+    - strong: Classify request
+  - button "Refund agent":
+    - img "Pisa, Running skill"
+    - strong: Refund agent
+  - button "Answer from FAQ":
+    - img "Delphi, Running skill"
+    - strong: Answer from FAQ
+  - button "Ask a person":
+    - strong: Ask a person
+  - button "End (2)":
+    - strong: End
+  - button "End (3)":
+    - strong: End
+  - button "End (1)":
+    - strong: End (1)
+  - button "Transform":
+    - strong: Transform
+  - button "End (1) copy" [pressed]:
+    - strong: End (1) copy

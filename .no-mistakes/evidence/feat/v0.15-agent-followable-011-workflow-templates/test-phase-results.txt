@@ -1,0 +1,6 @@
+Configured baseline: user/executor reports CI=true MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- sh -c "pnpm install --frozen-lockfile && pnpm run check:all && pnpm run e2e:gate" completed successfully before this phase.
+Focused nodes-builder Playwright: exit 0 (7 selected tests).
+Five route locale/theme smoke: exit 0, screenshots captured at 1440 and 390.
+Additional live collision and served Markdown contract: exit 0 (3 tests).
+Initial extra collision driver: exit 1 because it attempted to click a step behind the open Inspector. Fixed driver closes Inspector before selection; rerun passed. No product change.
+All Playwright children and owned preview servers completed. Temporary e2e driver removed from worktree; copy retained as evidence.

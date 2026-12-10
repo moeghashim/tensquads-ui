@@ -1,0 +1,39 @@
+[WebServer] (node:36057) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 3 tests using 1 worker
+
+(node:36088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/3] e2e/phase-workflow-validation.spec.ts:6:2 › live reserved-name editing, targets and commands in en
+  1) e2e/phase-workflow-validation.spec.ts:6:2 › live reserved-name editing, targets and commands in en 
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: ../../../evidence/01M9ESX7210A0A4CKH685TATAB/adversarial-results/phase-workflow-validation--d8a50--targets-and-commands-in-en/error-context.md
+
+
+(node:36120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[2/3] e2e/phase-workflow-validation.spec.ts:6:2 › live reserved-name editing, targets and commands in ar
+  2) e2e/phase-workflow-validation.spec.ts:6:2 › live reserved-name editing, targets and commands in ar 
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: ../../../evidence/01M9ESX7210A0A4CKH685TATAB/adversarial-results/phase-workflow-validation--6959b--targets-and-commands-in-ar/error-context.md
+
+
+(node:36151) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[3/3] e2e/phase-workflow-validation.spec.ts:45:1 › served workflow Markdown publishes README contract for all IDs and locales
+  2 failed
+    e2e/phase-workflow-validation.spec.ts:6:2 › live reserved-name editing, targets and commands in en 
+    e2e/phase-workflow-validation.spec.ts:6:2 › live reserved-name editing, targets and commands in ar 
+  1 passed (1.0m)

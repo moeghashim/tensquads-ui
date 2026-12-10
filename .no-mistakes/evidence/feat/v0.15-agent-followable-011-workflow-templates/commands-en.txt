@@ -1,0 +1,50 @@
+- dialog "Search workflow":
+  - heading "Search workflow" [level=2]
+  - combobox "Search steps, actions, and pages…" [expanded]
+  - text: esc
+  - listbox "Search steps, actions, and pages…":
+    - group "Add node":
+      - text: Add node
+      - option "Add Agent" [selected]
+      - option "Add Classify"
+      - option "Add If/else"
+      - option "Add While loop"
+      - option "Add User approval"
+      - option "Add File search"
+      - option "Add Guardrails"
+      - option "Add MCP"
+      - option "Add Transform"
+      - option "Add Set state"
+      - option "Add Note"
+      - option "Add End step"
+    - group "Jump to":
+      - text: Jump to
+      - option "Go to Start"
+      - option "Go to Classify request"
+      - option "Go to Refund agent"
+      - option "Go to Answer from FAQ"
+      - option "Go to Ask a person"
+      - option "Go to End (2)"
+      - option "Go to End (3)"
+      - option "Go to End (1)"
+      - option "Go to Transform"
+    - group "Actions":
+      - text: Actions
+      - option "Add a step A"
+      - option "Pause live flow"
+      - option "Undo ⌘Z"
+      - option "Redo ⌘⇧Z"
+      - option "Tidy layout ⌘⇧L"
+      - option "Toggle theme ⌘⇧T"
+    - group "Pages":
+      - text: Pages
+      - option "Home"
+      - option "Get started"
+      - option "Foundations"
+      - option "Components"
+      - option "Templates"
+      - option "Nodes"
+      - option "Chat demo"
+      - option "Admin dashboard"
+      - option "Store owner dashboard"
+  - text: ↑↓ navigate ↵ select esc close

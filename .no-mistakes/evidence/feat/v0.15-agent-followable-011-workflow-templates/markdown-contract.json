@@ -1,0 +1,82 @@
+[
+  {
+    "route": "/nodes",
+    "locale": "en",
+    "status": 200,
+    "contentType": "text/markdown; charset=utf-8",
+    "readmeSections": "Copy it, Files, Accessibility, Right to left",
+    "files": "complete listed template file headings"
+  },
+  {
+    "route": "/nodes/support",
+    "locale": "en",
+    "status": 200,
+    "contentType": "text/markdown; charset=utf-8",
+    "readmeSections": "Copy it, Files, Accessibility, Right to left",
+    "files": "complete listed template file headings"
+  },
+  {
+    "route": "/nodes/orders",
+    "locale": "en",
+    "status": 200,
+    "contentType": "text/markdown; charset=utf-8",
+    "readmeSections": "Copy it, Files, Accessibility, Right to left",
+    "files": "complete listed template file headings"
+  },
+  {
+    "route": "/nodes/onboarding",
+    "locale": "en",
+    "status": 200,
+    "contentType": "text/markdown; charset=utf-8",
+    "readmeSections": "Copy it, Files, Accessibility, Right to left",
+    "files": "complete listed template file headings"
+  },
+  {
+    "route": "/workflows",
+    "locale": "en",
+    "status": 200,
+    "contentType": "text/markdown; charset=utf-8",
+    "readmeSections": "Copy it, Files, Accessibility, Right to left",
+    "files": "complete listed template file headings"
+  },
+  {
+    "route": "/nodes",
+    "locale": "ar",
+    "status": 200,
+    "contentType": "text/markdown; charset=utf-8",
+    "readmeSections": "Copy it, Files, Accessibility, Right to left",
+    "files": "complete listed template file headings"
+  },
+  {
+    "route": "/nodes/support",
+    "locale": "ar",
+    "status": 200,
+    "contentType": "text/markdown; charset=utf-8",
+    "readmeSections": "Copy it, Files, Accessibility, Right to left",
+    "files": "complete listed template file headings"
+  },
+  {
+    "route": "/nodes/orders",
+    "locale": "ar",
+    "status": 200,
+    "contentType": "text/markdown; charset=utf-8",
+    "readmeSections": "Copy it, Files, Accessibility, Right to left",
+    "files": "complete listed template file headings"
+  },
+  {
+    "route": "/nodes/onboarding",
+    "locale": "ar",
+    "status": 200,
+    "contentType": "text/markdown; charset=utf-8",
+    "readmeSections": "Copy it, Files, Accessibility, Right to left",
+    "files": "complete listed template file headings"
+  },
+  {
+    "route": "/workflows",
+    "locale": "ar",
+    "status": 200,
+    "contentType": "text/markdown; charset=utf-8",
+    "readmeSections": "Copy it, Files, Accessibility, Right to left",
+    "files": "complete listed template file headings"
+  }
+]

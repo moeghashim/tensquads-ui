@@ -1,0 +1,32 @@
+
+Running 21 tests using 3 workers
+
+(node:19579) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19581) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 e2e/nodes-builder.spec.ts:44:1 › Palette scrolls within the canvas at a short desktop viewport (1.0s)
+  ✓   3 e2e/nodes-builder.spec.ts:118:1 › Distant command destinations retain focus and visibility (2.0s)
+  ✓   4 e2e/nodes-builder.spec.ts:155:2 › Inspector deletion preserves focus at 1440px (1.1s)
+  ✓   6 e2e/nodes-builder.spec.ts:188:1 › Builder minimap opens at the inline start in en (533ms)
+  ✓   1 e2e/nodes-builder.spec.ts:68:1 › Header System follows OS changes on /nodes (2.9s)
+  ✓   5 e2e/nodes-builder.spec.ts:155:2 › Inspector deletion preserves focus at 390px (1.2s)
+  ✓   8 e2e/nodes-builder.spec.ts:222:1 › Arabic phone step names include their visible metadata and status (1.2s)
+  ✓   7 e2e/nodes-builder.spec.ts:204:1 › edited repeated titles stay distinct when switching from phone to desktop (1.6s)
+  ✓   9 e2e/nodes-builder.spec.ts:229:1 › Nodes builder layout and panels in en (1.3s)
+  ✓  10 e2e/nodes-builder.spec.ts:256:1 › build a flow with keys, then undo the move and connection (885ms)
+  ✓  12 e2e/nodes-builder.spec.ts:306:1 › jump and tidy from commands and shortcut, with one undo per layout (1.0s)
+  ✓  14 e2e/nodes-builder.spec.ts:397:1 › shared site header and builder toolbar row on /nodes/support in en (1.3s)
+  ✓  11 e2e/nodes-builder.spec.ts:287:1 › drag to add a step, connect it, move it, and undo (2.6s)
+  ✓  15 e2e/nodes-builder.spec.ts:477:1 › header Search button stays a usable icon button at 390px on / and /nodes/support (725ms)
+  ✓  16 e2e/nodes-builder.spec.ts:494:2 › ⌘K opens the builder palette on /nodes and the site palette elsewhere (1.3s)
+  ✓  13 e2e/nodes-builder.spec.ts:349:1 › workflow cards open the localized demos and edits end when leaving the page (3.1s)
+  ✓  17 e2e/nodes-builder.spec.ts:494:2 › ⌘K opens the builder palette on /nodes/support and the site palette elsewhere (1.1s)
+  ✓  18 e2e/nodes-builder.spec.ts:528:1 › A opens Add a step and is ignored while typing in inputs, textareas, and comboboxes (772ms)
+  ✓  20 e2e/nodes-builder.spec.ts:601:1 › Builder minimap and panels align to inline edges in RTL (375ms)
+  ✓  21 e2e/nodes-builder.spec.ts:618:1 › Workflows Arabic page formats metrics with Arabic digits and Markdown twins include Undo, edges, and stats (283ms)
+  ✓  19 e2e/nodes-builder.spec.ts:567:1 › site nav item shows soft active fill with no outline after mouse click and focus ring on keyboard focus (1.3s)
+
+  21 passed (9.9s)

@@ -1,0 +1,13 @@
+{
+  "head": "51ab7ddc671216395e5364fde3a5dd8583a55554",
+  "build_preview_exit": 0,
+  "nodes_builder_spec_exit": 0,
+  "nodes_builder_tests": 21,
+  "smoke_exit": 0,
+  "focused_exit": 0,
+  "canvas_unit_exit": 0,
+  "configured_command_exit_supplied_by_executor": 1,
+  "configured_command_rerun": false,
+  "configured_command_note": "Phase instructions prohibit linters, static analysis, and the complete suite.",
+  "driver_correction": "Initial supplemental run used an unscoped option locator matching both Canvas and Inspector. Scoped it to the connection listbox and reran successfully; no product change."
+}
