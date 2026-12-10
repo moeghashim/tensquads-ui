@@ -378,6 +378,8 @@ export function GeneratedPanel({ stream }: { stream: string | null }) {
 
 The entry also exports `defineComponent`, `getRegisteredComponents`, and `createTensquadsLibrary(locale)`. Components register typed, serializable props. The renderer creates its library lazily and reports parse and render errors through `onError` (calling it with `[]` when a render has no errors or errors clear).
 
+Pass the chat's active locale to the renderer. See the [renderer locale contract](packages/ui/src/openui/TensquadsRenderer.md) for built-in copy and component overrides.
+
 OpenUI Lang calls take positional arguments in the exact order of each component's signature in its `X.md` doc (matching its `X.openui.schema.ts` declaration order). Trailing optional arguments (marked with `?`) may be omitted. Pass `null` to skip a non-nullable optional argument before a later argument; if it has a default, `null` applies that default. For a nullable argument, `null` is a value with the meaning given in the component doc. For example, CompetitorMap uses `null` to hide its radius or clear its selection. Check the component doc before passing `null`. Passing `null` for a non-nullable required parameter without a default fails validation.
 
 A multi-component program puts each statement on its own line and passes named statements in a container's `children` array. The parser supports hoisting, so names may be defined before or after use. Write `root` first so the outer shell renders while later statements stream in (`root` may be any registered component):
