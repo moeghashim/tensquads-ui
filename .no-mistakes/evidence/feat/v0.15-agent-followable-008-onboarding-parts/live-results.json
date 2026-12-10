@@ -1,0 +1,43 @@
+[
+  {
+    "feedInitial": "Live research activity\n\nMachu · Market researcher\n\nRunning\nMapped 6 burger spots within 2 km of Olaya District\nMaps\n6\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nplaces\nDone\nReading 1,240 customer reviews and grouping themes\nReviews & delivery apps\n738\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nreviews\nRunning\nComparing 54 comparable menu items and add-on prices\nDelivery apps\n19\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nitems\nQueued\nChecking daily opening hours and late-night coverage\nMaps & social posts\n6\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nhours/day\nQueued",
+    "feedLater": "Live research activity\n\nMachu · Market researcher\n\nRunning\nMapped 6 burger spots within 2 km of Olaya District\nMaps\n6\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nplaces\nDone\nReading 1,240 customer reviews and grouping themes\nReviews & delivery apps\n1,073\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n,\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nreviews\nRunning\nComparing 54 comparable menu items and add-on prices\nDelivery apps\n47\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nitems\nRunning\nChecking daily opening hours and late-night coverage\nMaps & social posts\n14\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nhours/day\nRunning",
+    "feedFinished": "Live research activity\n\nMachu · Market researcher\n\nDone\nMapped 6 burger spots within 2 km of Olaya District\nMaps\n6\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nplaces\nDone\nReading 1,240 customer reviews and grouping themes\nReviews & delivery apps\n1,240\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n,\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nreviews\nDone\nComparing 54 comparable menu items and add-on prices\nDelivery apps\n54\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nitems\nDone\nChecking daily opening hours and late-night coverage\nMaps & social posts\n16\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nhours/day\nDone\nReading 1,240 customer reviews and grouping themes: Done. Comparing 54 comparable menu items and add-on prices: Done. Checking daily opening hours and late-night coverage: Done"
+  },
+  {
+    "name": "normal-motion live feed advances counts, finishes, and alone announces research progress",
+    "result": "pass"
+  },
+  {
+    "name": "research scatter selection synchronizes table/map; filters exclude selection and recover from zero results",
+    "result": "pass"
+  },
+  {
+    "name": "all three samples carry default and toggled InsightCards to website highlights, tags and why notes; removal persists",
+    "result": "pass"
+  },
+  {
+    "locale": "en",
+    "theme": "light",
+    "stats": "Competitors mapped\n6\nWithin 2 km\nReviews analysed\n1,240\nMaps & delivery apps\nAvg classic burger\nSAR 38\nYour target SAR 34\nLate-night gap\nAfter 01:00\n0 of 6 open"
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "stats": "Competitors mapped\n6\nWithin 2 km\nReviews analysed\n1,240\nMaps & delivery apps\nAvg classic burger\nSAR 38\nYour target SAR 34\nLate-night gap\nAfter 01:00\n0 of 6 open"
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "stats": "المنافسون المرصودون\n٦\nضمن ٢ كم\nالمراجعات المحلّلة\n١٬٢٤٠\nخرائط وتوصيل\nمتوسط البرجر الكلاسيكي\n‏٣٨ ر.س.‏\nسعرك المقترح ‏٣٤ ر.س.‏\nفجوة آخر الليل\nبعد ٠١:٠٠\n٠ من ٦ مفتوح"
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "stats": "المنافسون المرصودون\n٦\nضمن ٢ كم\nالمراجعات المحلّلة\n١٬٢٤٠\nخرائط وتوصيل\nمتوسط البرجر الكلاسيكي\n‏٣٨ ر.س.‏\nسعرك المقترح ‏٣٤ ر.س.‏\nفجوة آخر الليل\nبعد ٠١:٠٠\n٠ من ٦ مفتوح"
+  },
+  {
+    "name": "390px research renders English/Arabic and both themes without document overflow, with localized neutral facts and mirrored plot",
+    "result": "pass"
+  }
+]

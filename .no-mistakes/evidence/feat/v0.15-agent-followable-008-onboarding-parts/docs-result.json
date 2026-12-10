@@ -1,0 +1,6 @@
+{
+  "url": "http://127.0.0.1:5198/templates/onboarding.md",
+  "status": 200,
+  "result": "pass",
+  "checked": "Rendered component links and public Markdown: README sections, all sample gap defaults, applied-gap effects, visual-reference link, RTL and reduced-motion guidance."
+}

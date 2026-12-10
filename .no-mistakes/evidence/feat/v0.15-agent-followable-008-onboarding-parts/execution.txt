@@ -1,0 +1,8 @@
+Supplied baseline: CI=true MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- sh -c "pnpm install --frozen-lockfile && pnpm run check:all && pnpm run e2e:gate" — reported successful before this phase.
+Executed targeted product tests: MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" PREVIEW_PORT=5198 SMOKE_ROUTES='["/templates/onboarding"]' E2E_ROUTES='["/templates/onboarding"]' mise exec -- pnpm exec playwright test e2e/onboarding.spec.ts e2e/scatter-plot.spec.ts e2e/locale-theme-smoke-1.spec.ts --output=~/.no-mistakes/evidence/01M9EYJFS74NPKP3JYSEMX54GV/playwright --reporter=list — exit 0.
+Built production preview and ran local Wrangler on 127.0.0.1:5198.
+Focused ScatterPlot and StatTile vitest: exit 0. OnboardingDemo vitest through preview config: exit 0.
+Disposable live driver: pnpm exec node .onboarding-live-qa.mjs — final exit 0; browser contexts closed. Initial run selector ambiguities and wrong Arabic driver label corrected before rerun.
+Disposable docs driver: pnpm exec node .onboarding-docs-qa.mjs — exit 0; browser context closed.
+Aside incognito profile unavailable; used isolated Playwright contexts against localhost.
+See live-results.json, docs-result.json and PNGs for product-level evidence.
