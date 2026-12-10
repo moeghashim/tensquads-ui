@@ -125,7 +125,7 @@ export async function capturePreviewScreenshots(
 		const screenshot = await page.screenshot({ animations: "disabled", caret: "hide", fullPage: true });
 		const filename = `${name}-${width}.png`;
 		await writeFile(join(screenshotDirectory, filename), screenshot);
-		await testInfo.attach(filename, { body: screenshot, contentType: "image/png" });
+		await testInfo.attach(filename, { path: join(screenshotDirectory, filename), contentType: "image/png" });
 	}
 	if (original) await page.setViewportSize(original);
 }
