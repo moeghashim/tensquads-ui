@@ -261,6 +261,105 @@ describe("CompetitorMap", () => {
 		expect(onError.mock.calls.flatMap((call) => call[0] ?? [])).toEqual([]);
 	});
 
+	it("streams chunks that cut through the places array without error and keeps rendering the last valid map", () => {
+		const onError = vi.fn();
+		const fullStream = `root = CompetitorMap(${JSON.stringify(PLACES)}, ${JSON.stringify(SPOT)}, "2 km", "griddle", "Olaya District")`;
+		const placesJson = JSON.stringify(PLACES);
+		const firstPlaceEnd = placesJson.indexOf("},{") + 1;
+		const secondPlaceMid = placesJson.indexOf('"olaya-smash"') + 6;
+		const spotsStart = fullStream.indexOf(JSON.stringify(SPOT));
+
+		const { container, rerender } = render(
+			<TensquadsRenderer
+				stream={`root = CompetitorMap(${placesJson.slice(0, 20)}`}
+				locale="en"
+				isStreaming={true}
+				onError={onError}
+			/>,
+		);
+		expect(screen.queryByRole("region")).toBeNull();
+
+		for (const chunk of [
+			`root = CompetitorMap(${placesJson.slice(0, firstPlaceEnd)}`,
+			`root = CompetitorMap(${placesJson.slice(0, secondPlaceMid)}`,
+			fullStream.slice(0, spotsStart + 12),
+		]) {
+			rerender(<TensquadsRenderer stream={chunk} locale="en" isStreaming={true} onError={onError} />);
+			expect(screen.queryByRole("region")).toBeNull();
+		}
+
+		const firstValidStream = `root = CompetitorMap(${JSON.stringify([PLACES[1]])}, ${JSON.stringify(SPOT)}, "2 km", "griddle")`;
+		rerender(<TensquadsRenderer stream={firstValidStream} locale="en" isStreaming={true} onError={onError} />);
+		const region = screen.getByRole("region");
+		expect(screen.getAllByRole("button")).toHaveLength(1);
+
+		const brokenPlacesChunk = `root = CompetitorMap([{"id": "griddle", "number": 1, "name": "Griddle & Co."}], ${JSON.stringify(SPOT)})`;
+		rerender(<TensquadsRenderer stream={brokenPlacesChunk} locale="en" isStreaming={true} onError={onError} />);
+		expect(screen.getByRole("region")).toBe(region);
+		expect(screen.getByRole("button", { name: "1, Griddle & Co." })).toBeInTheDocument();
+
+		rerender(<TensquadsRenderer stream={fullStream} locale="en" isStreaming={false} onError={onError} />);
+		expect(screen.getByRole("region")).toBe(region);
+		expect(screen.getAllByRole("button").map((btn) => btn.getAttribute("aria-label"))).toEqual([
+			"1, Griddle & Co.",
+			"2, Olaya Smash House",
+			"3, Stack & Bun",
+		]);
+		expect(container.querySelectorAll("svg circle")).toHaveLength(1);
+		expect(onError.mock.calls.flatMap((call) => call[0] ?? [])).toEqual([]);
+	});
+
+	it("preserves reader selection across an invalid streaming chunk when selectedId is unchanged", () => {
+		const onError = vi.fn();
+		const validStream = `root = CompetitorMap(${JSON.stringify(PLACES)}, ${JSON.stringify(SPOT)}, "2 km", "griddle"`;
+		const { rerender } = render(
+			<TensquadsRenderer stream={validStream} locale="en" isStreaming={true} onError={onError} />,
+		);
+
+		const region = screen.getByRole("region");
+		fireEvent.click(screen.getByRole("button", { name: "2, Olaya Smash House" }));
+		expect(screen.getByRole("button", { name: "2, Olaya Smash House" })).toHaveAttribute("aria-pressed", "true");
+
+		rerender(
+			<TensquadsRenderer
+				stream={`root = CompetitorMap([], ${JSON.stringify(SPOT)}, "2 km", "griddle")`}
+				locale="en"
+				isStreaming={true}
+				onError={onError}
+			/>,
+		);
+		expect(screen.getByRole("region")).toBe(region);
+		expect(screen.getByRole("button", { name: "2, Olaya Smash House" })).toHaveAttribute("aria-pressed", "true");
+
+		rerender(
+			<TensquadsRenderer
+				stream={`${validStream}, "Olaya District")`}
+				locale="en"
+				isStreaming={false}
+				onError={onError}
+			/>,
+		);
+		expect(screen.getByRole("region")).toBe(region);
+		expect(screen.getByRole("button", { name: "2, Olaya Smash House" })).toHaveAttribute("aria-pressed", "true");
+		expect(screen.getByText("4.4 (288)")).toBeInTheDocument();
+		expect(onError.mock.calls.flatMap((call) => call[0] ?? [])).toEqual([]);
+	});
+
+	it("throws on invalid props after the stream ends", () => {
+		const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+		const invalidStream = `root = CompetitorMap([], ${JSON.stringify(SPOT)})`;
+		try {
+			const { rerender } = render(<TensquadsRenderer stream={invalidStream} locale="en" isStreaming={true} />);
+			expect(screen.queryByRole("region")).toBeNull();
+
+			expect(() => {
+				rerender(<TensquadsRenderer stream={invalidStream} locale="en" isStreaming={false} />);
+			}).toThrow();
+		} finally {
+			consoleError.mockRestore();
+		}
+	});
+
 	it("renders English and Arabic OpenUI fixtures", () => {
 		const enFixture = readFileSync(
 			resolve(process.cwd(), "packages/ui/src/react/CompetitorMap/CompetitorMap.fixture.en.txt"),

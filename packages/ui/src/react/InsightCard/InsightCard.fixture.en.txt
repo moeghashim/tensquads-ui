@@ -1,0 +1,1 @@
+root = InsightCard("No late-night smash burgers within 2 km", "Every competitor in Olaya closes by 01:00. Opening till 03:00 captures the post-midnight pickup and delivery window.", {value: "01:00 – 03:00", label: "0 competitors open"}, "machu", "Use this", "Used", null, false, "en")

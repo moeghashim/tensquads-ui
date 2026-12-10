@@ -45,6 +45,6 @@ Drag-over highlight and file row entry animate with `--ts-duration-basic` and `-
 
 ## OpenUI
 
-The OpenUI definition accepts `FileInput(label, description, buttonLabel, accept, multiple, disabled, name)`. Pass up to 20 MIME types or extensions in `accept`. Invalid props render no control and register no form default. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
+The OpenUI definition accepts `FileInput(label, description?, buttonLabel?, accept?, multiple?, disabled?, name?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). Pass up to 20 MIME types or extensions in `accept`. Invalid props render no control and register no form default. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
 
 Credits: Motion and composition ideas inspired by UI Stacks (MIT), rebuilt with UI SDK and Agent-UI tokens.

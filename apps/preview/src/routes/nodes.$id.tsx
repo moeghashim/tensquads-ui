@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { isWorkflowId } from "../../../../templates/workflow-builder/demo-workflows";
 import { BuilderRoute } from "../components/nodes/builder";
-import { isWorkflowId } from "../components/nodes/demo-workflows";
 
 export const Route = createFileRoute("/nodes/$id")({
 	loader: ({ params: { id } }) => {

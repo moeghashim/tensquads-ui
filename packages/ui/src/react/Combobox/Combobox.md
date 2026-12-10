@@ -45,6 +45,6 @@ The popup uses the enter and exit overlay recipe through `data-starting-style` a
 
 ## OpenUI
 
-The OpenUI definition accepts `Combobox(label, options, value, placeholder, emptyText, disabled, name)`. Supply 1–30 distinct, non-empty option strings. If supplied, `value` must match an option. Omit it to start without a selection. Invalid props render no control and register no form default. Result announcements follow the renderer locale. When `emptyText` is omitted, the empty message also follows that locale. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
+The OpenUI definition accepts `Combobox(label, options, value?, placeholder?, emptyText?, disabled?, name?)`. Supply 1–30 distinct, non-empty option strings. If supplied, `value` must match an option. Omit it to start without a selection. Invalid props render no control and register no form default. Result announcements read `OpenUILocaleContext` (defaulting to `"en"`). When `emptyText` is omitted, the empty message also uses that locale. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
 
 Credits: Motion and composition ideas inspired by UI Stacks (MIT), rebuilt with UI SDK and Agent-UI tokens.

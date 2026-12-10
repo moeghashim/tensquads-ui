@@ -18,6 +18,6 @@ Pressing a star scales it to `0.97` with `--ts-duration-press` and `--ts-ease-po
 
 ## OpenUI
 
-The OpenUI definition accepts `Rating(label, value, max, readOnly, disabled, name)`. `max` is an integer from 1–10 and defaults to 5. Omitted or null `value` leaves the score unset. A supplied score must be between 0 and `max`; interactive scores must be whole numbers. Set `readOnly=true` for fractional scores. Invalid props render no control and register no form default. Accessible score labels follow the renderer locale. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
+The OpenUI definition accepts `Rating(label, value?, max?, readOnly?, disabled?, name?)`. `max` is an integer from 1–10 and defaults to 5. Omitted or null `value` leaves the score unset. A supplied score must be between 0 and `max`; interactive scores must be whole numbers. Set `readOnly=true` for fractional scores. Invalid props render no control and register no form default. Accessible score labels read `OpenUILocaleContext` (defaulting to `"en"`). See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
 
 Credits: Motion and composition ideas inspired by UI Stacks (MIT), rebuilt with UI SDK and Agent-UI tokens.

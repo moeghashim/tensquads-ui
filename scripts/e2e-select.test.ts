@@ -75,6 +75,28 @@ afterEach(async () => {
 });
 
 describe("e2e-select script", () => {
+	it.each([
+		{ folder: "workflow-builder", routes: ["/nodes", "/nodes/onboarding", "/nodes/orders", "/nodes/support"] },
+		{ folder: "workflows", routes: ["/workflows"] },
+	])("selects the published routes for $folder README changes", ({ folder, routes }) => {
+		const plan = selectForFiles([`templates/${folder}/README.md`]);
+		expect(plan.mode).toBe("selected");
+		expect(plan.crawlRoutes).toEqual(routes);
+		expect(plan.smokeRoutes).toEqual(routes);
+		expect(plan.specs).toContain("e2e/agent-docs.spec.ts");
+		expect(plan.specs).toContain("e2e/locale-theme-smoke-1.spec.ts");
+	});
+
+	it.each([
+		{ file: "templates/workflow-builder/WorkflowBuilder.tsx", route: "/nodes" },
+		{ file: "templates/workflows/Workflows.tsx", route: "/workflows" },
+	])("keeps real template routes while tracing importers for $file", ({ file, route }) => {
+		const plan = selectForFiles([file]);
+		expect(plan.mode).toBe("selected");
+		expect(plan.crawlRoutes).toContain(route);
+		expect(plan.crawlRoutes.some((path) => path.startsWith("/templates/workflow"))).toBe(false);
+	});
+
 	it("selects GoalCard documentation consumers from the published route contract", () => {
 		const plan = selectForFiles(["packages/ui/src/react/GoalCard/GoalCard.md"]);
 
@@ -88,6 +110,20 @@ describe("e2e-select script", () => {
 		]);
 		expect(plan.smokeRoutes).toEqual(["/components/GoalCard"]);
 		expect(plan.openuiComponents).toEqual([]);
+	});
+
+	// Task 014 requires heading parity for setup, foundations, and guides.
+	// These plans must keep that coverage without adding it to unrelated component changes.
+	it.each([
+		{ file: "apps/preview/src/routes/get-started.tsx", route: "/get-started" },
+		{ file: "apps/preview/src/routes/foundations.index.tsx", route: "/foundations" },
+		{ file: "DESIGN.md", route: "/foundations/guide" },
+	])("selects Markdown heading parity for $route changes", ({ file, route }) => {
+		const plan = selectForFiles([file]);
+
+		expect(plan.mode).toBe("selected");
+		expect(plan.specs).toContain("e2e/markdown-headings.spec.ts");
+		expect(plan.crawlRoutes).toContain(route);
 	});
 
 	it("selects Timeline.tsx consumers (component page, catalog/home, team-board template, OpenUI fixture)", () => {
@@ -576,6 +612,7 @@ describe("crawlRoutes planning and E2E_ROUTES filtering", () => {
 
 	it.each([
 		"e2e/agent-docs.spec.ts",
+		"e2e/markdown-headings.spec.ts",
 		"e2e/component-docs.spec.ts",
 		"e2e/page-width.spec.ts",
 		"e2e/preview.spec.ts",

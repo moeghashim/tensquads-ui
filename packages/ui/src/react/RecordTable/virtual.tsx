@@ -1,3 +1,5 @@
+"use client";
+
 // Adapted from Signalt's record table (github.com/Codehagen/Table, MIT).
 
 import { createVirtualizer, type VirtualItem, type Virtualizer } from "@ui-sdk/core";

@@ -1,9 +1,10 @@
 import { readFileSync } from "node:fs";
+import { documentationIndex, indexLink } from "../../../scripts/documentation-index.mjs";
 import tokens from "../../../design/tokens.json";
 import { squadmateCharacterName } from "../../../packages/ui/src/react/Squadmate/Squadmate";
 import { AgentSlugSchema } from "../../../packages/ui/src/schemas";
-import { builderCopy } from "../src/components/nodes/copy";
-import { demoWorkflow, workflowIds } from "../src/components/nodes/demo-workflows";
+import { builderCopy } from "../../../templates/workflow-builder/copy";
+import { demoWorkflow, workflowIds } from "../../../templates/workflow-builder/demo-workflows";
 import { catalogGroups, componentDocumentName } from "../src/catalog-groups";
 import { openUIComponents } from "../src/catalog";
 import { partPages } from "../src/chat-parts";
@@ -14,12 +15,20 @@ import { demoCopy, storeHeader } from "../src/dashboard-copy";
 import arDashboard from "../src/fixtures/dashboard-data.fixture.ar.json";
 import enDashboard from "../src/fixtures/dashboard-data.fixture.en.json";
 import {
+	agentBridgeExample,
+	agentInstallExample,
 	installExample,
+	nextLayoutExample,
+	nextRouteExample,
+	openuiClientExample,
+	openuiProgramExample,
 	reactExample,
 	skillInstallExample,
 	styleExample,
+	uiSdkVersion,
 	workerExample,
 } from "../src/get-started-examples";
+import { rewriteMarkdownRepoLinks } from "../src/markdown-links";
 import { markdownPath } from "../src/markdown-path";
 import { getMascotHeroCopy } from "../src/mascot-hero-copy";
 import { mascotMotionCopy, mascotMotionPath } from "../src/mascot-motion-copy";
@@ -35,6 +44,12 @@ import {
 import type { FileRoutesByFullPath } from "../src/routeTree.gen";
 import type { Locale } from "../src/state";
 import { templateCopy, templateNames, templatePath, templates } from "../src/template-catalog";
+import {
+	extractReadmeH2Headings,
+	extractReadmeSection,
+	isTemplateSourceFile,
+	parseTemplateReadmeFiles,
+} from "../src/template-readme";
 import { foundationMarkdown, mascotMotionMarkdown, mascotStates } from "./foundation-markdown";
 import { blocks, code, fence, heading, item, link } from "./markdown-format";
 
@@ -64,15 +79,46 @@ function page(path: string, title: string, description: string, content = ""): P
 function componentMarkdown(name: string) {
 	const sourceName = componentDocumentName(name);
 	const directory = `packages/ui/src/react/${sourceName}`;
-	return source(`${directory}/${sourceName}.md`).replace(/\]\((\.\.\/[^\s)]+)\)/g, (match, path: string) => {
-		const crossReference = /^\.\.\/([^/]+)\/\1\.md(#[\w-]+)?$/.exec(path);
-		if (crossReference) {
-			const component = crossReference[1] === "OwnerMessage" ? "OwnerMessageView" : crossReference[1];
-			return `](${markdownPath(`/components/${component}`)}${crossReference[2] ?? ""})`;
-		}
-		const url = new URL(path, `${sourceUrl}/${directory}/`);
-		return url.href.startsWith(`${sourceUrl}/`) ? `](${url.href})` : match;
+	return rewriteMarkdownRepoLinks(source(`${directory}/${sourceName}.md`), directory, {
+		mode: "markdown",
 	});
+}
+
+function templateReadmeBlocks(path: string, locale: Locale, { inlineSource }: { inlineSource: boolean }) {
+	const templateListing = templateCopy[locale];
+	const rawReadme = source(`${path}/README.md`);
+	const codeFiles = parseTemplateReadmeFiles(rawReadme);
+	const languageFor = (relPath: string) => {
+		if (relPath.endsWith(".css")) return "css";
+		if (relPath.endsWith(".tsx")) return "tsx";
+		return "ts";
+	};
+	const readmeSection = (sectionName: string) => {
+		const body = extractReadmeSection(rawReadme, sectionName);
+		if (!body) return "";
+		const extra =
+			path === "templates/app-shell" && sectionName === "Layout"
+				? blocks(heading(3, templateListing.detail), templateListing.detailBody)
+				: "";
+		return blocks(heading(2, sectionName), rewriteMarkdownRepoLinks(body, path, { mode: "markdown", locale }), extra);
+	};
+	return blocks(
+		heading(2, templateListing.codeTitle),
+		item(templateListing.github, `https://github.com/moeghashim/tensquads-ui/tree/main/${path}`),
+		...codeFiles.map((relPath) =>
+			blocks(
+				heading(3, relPath),
+				inlineSource && isTemplateSourceFile(relPath)
+					? fence(languageFor(relPath), source(`${path}/${relPath}`))
+					: item(
+							isTemplateSourceFile(relPath) || relPath.endsWith(".md") ? relPath : "Image",
+							`${sourceUrl}/${path}/${relPath}`,
+						),
+			),
+		),
+		templateListing.readmeLanguageNote,
+		...extractReadmeH2Headings(rawReadme).map(readmeSection),
+	);
 }
 
 function routePages(locale: Locale): RoutePages {
@@ -116,20 +162,51 @@ function routePages(locale: Locale): RoutePages {
 	const chat = copy.chat;
 	const builder = builderCopy[locale];
 	const workflows = workflowIds.map((id) => demoWorkflow(id, locale));
-	const builderPage = (path: string, workflow: (typeof workflows)[number]) => page(
-		path,
-		workflow.name,
-		builder.builderLead,
-		blocks(
-			link(builder.workflows, markdownPath("/workflows", locale)),
-			heading(2, builder.guideTitle),
-			builder.steps.map(([step, description, key]) => `- **${step}** · ${description} (${code(key)})`).join("\n"),
-			heading(2, copy.nav.nodes),
-			workflow.document.graph.nodes.map(({ title, meta }) => `- ${title}${meta ? ` · ${meta}` : ""}`).join("\n"),
-			heading(2, builder.actions),
-			[`- ${builder.search} ${code("⌘K")}`, `- ${builder.tidy} ${code("⌘⇧L")}`, `- ${builder.redo} ${code("⌘⇧Z")}`].join("\n"),
-		),
-	);
+	const builderPage = (path: string, workflow: (typeof workflows)[number]) => {
+		const nodesById = new Map(workflow.document.graph.nodes.map((node) => [node.id, node]));
+		const hasFlow = Object.keys(workflow.edgeActivity).length > 0 || Object.keys(workflow.nodeStates).length > 0;
+		const edges = workflow.document.graph.edges.map((edge) => {
+			const from = nodesById.get(edge.from);
+			const to = nodesById.get(edge.to);
+			const branch = edge.fromPort !== undefined ? from?.branches?.[edge.fromPort] : undefined;
+			const activity = workflow.edgeActivity[edge.id];
+			const fromLabel = branch ? `${from?.title ?? edge.from} (${branch})` : (from?.title ?? edge.from);
+			const toLabel = to?.title ?? edge.to;
+			return `- ${fromLabel} → ${toLabel}${activity ? ` · ${countNumbers.format(activity)}${design.activityPerMinute}` : ""}`;
+		});
+		const actions = [
+			`- ${builder.palette} ${code("A")}`,
+			`- ${builder.search} ${code("⌘K")}`,
+			...(hasFlow ? [`- ${builder.pauseFlow} / ${builder.resumeFlow}`] : []),
+			`- ${builder.watchPetra}`,
+			`- ${builder.guide}`,
+			`- ${builder.tidy} ${code("⌘⇧L")}`,
+			`- ${builder.pan} ${code("V")}`,
+			`- ${builder.select} ${code("S")}`,
+			`- ${builder.undo} ${code("⌘Z")}`,
+			`- ${builder.redo} ${code("⌘⇧Z")}`,
+			`- ${builder.duplicate} ${code("⌘D")}`,
+			`- ${builder.deleteStep} ${code("⌫")}`,
+			`- ${builder.toggleTheme} ${code("⌘⇧T")}`,
+		];
+		return page(
+			path,
+			workflow.name,
+			builder.builderLead,
+			blocks(
+				link(builder.workflows, markdownPath("/workflows", locale)),
+				heading(2, builder.guideTitle),
+				builder.steps.map(([step, description, key]) => `- **${step}** · ${description} (${code(key)})`).join("\n"),
+				heading(2, copy.nav.nodes),
+				workflow.document.graph.nodes.map(({ title, meta }) => `- ${title}${meta ? ` · ${meta}` : ""}`).join("\n"),
+				heading(2, builder.connections),
+				edges.join("\n"),
+				heading(2, builder.actions),
+				actions.join("\n"),
+				templateReadmeBlocks("templates/workflow-builder", locale, { inlineSource: path === "/nodes" }),
+			),
+		);
+	};
 	const chatFixture = JSON.parse(source(`apps/preview/src/fixtures/chat-demo.fixture.${locale}.txt`)) as {
 		request: string;
 		reply: string;
@@ -202,13 +279,22 @@ function routePages(locale: Locale): RoutePages {
 				"/foundations",
 				design.foundations,
 				design.foundationLead,
-				blocks(foundationLinks(true), heading(2, design.reference), referenceLinks),
+				blocks(foundationLinks(true), `**${design.reference}**`, referenceLinks),
 			),
 		],
 		"/foundations/$name": foundations.map(({ name, title, lead }) =>
 			page(`/foundations/${name}`, title, lead, foundationMarkdown(name, locale)),
 		),
-		[designGuidePath]: [{ path: designGuidePath, title: guide.title, description: guide.lead, body: source("DESIGN.md") }],
+		[designGuidePath]: [
+			{
+				path: designGuidePath,
+				title: guide.title,
+				description: guide.lead,
+				body: rewriteMarkdownRepoLinks(source("DESIGN.md"), "", { mode: "markdown", locale }).replace(/^# .+$/m, () =>
+					heading(1, guide.title),
+				),
+			},
+		],
 		[mascotMotionPath]: [
 			page(mascotMotionPath, mascotMotionCopy[locale].title, mascotMotionCopy[locale].lead, mascotMotionMarkdown(locale)),
 		],
@@ -250,25 +336,21 @@ function routePages(locale: Locale): RoutePages {
 		],
 		"/templates/$name": templateNames.map((name) => {
 			const path = templatePath(name);
-			const file = `${path}/${templates[name].file}`;
-			const styles = `${path}/${name}.css`;
-			const { title, description } = templates[name][locale];
-			const readme = source(`${path}/README.md`)
-				.replace(/^# [^\n]+\n+/, "")
-				.replace(/\]\((?!https?:|#)([^)]+)\)/g, (_, target: string) =>
-					`](${new URL(target, `${sourceUrl}/${path}/`).href})`,
-				);
+			const entry = templates[name];
+			const localized = entry[locale];
+
 			return page(
 				`/${path}`,
-				title,
-				description,
+				localized.title,
+				localized.description,
 				blocks(
-					readme,
-					item(templateListing.github, `${sourceUrl}/${file}`),
-					heading(2, templates[name].file),
-					fence("tsx", source(file)),
-					heading(2, `${name}.css`),
-					fence("css", source(styles)),
+					heading(2, templateListing.whenTitle),
+					templateListing.whenLead(localized.title),
+					heading(3, templateListing.useTitle),
+					localized.docs.whenToUse.map((line) => `- ${line}`).join("\n"),
+					heading(3, templateListing.notTitle),
+					localized.docs.whenNotToUse.map(({ text }) => `- ${text}`).join("\n"),
+					templateReadmeBlocks(path, locale, { inlineSource: true }),
 				),
 			);
 		}),
@@ -295,11 +377,33 @@ function routePages(locale: Locale): RoutePages {
 					heading(2, gettingStarted.reactTitle),
 					gettingStarted.reactLead,
 					fence("tsx", reactExample),
+					heading(2, gettingStarted.openuiClientTitle),
+					gettingStarted.openuiClientLead,
+					fence("tsx", openuiClientExample),
+					gettingStarted.openuiClientNote,
+					fence("openui", openuiProgramExample),
+					gettingStarted.openuiProgramNote,
 					heading(2, gettingStarted.serverTitle),
 					gettingStarted.serverLead,
 					fence("ts", workerExample),
 					gettingStarted.sdkNote,
 					gettingStarted.serverNote,
+					heading(2, gettingStarted.nextjsTitle),
+					gettingStarted.nextjsLead,
+					fence("tsx", nextLayoutExample),
+					fence("ts", nextRouteExample),
+					gettingStarted.nextjsBoundariesNote,
+					gettingStarted.nextjsTemplatesNote,
+					heading(2, gettingStarted.agentTitle),
+					gettingStarted.agentLead(uiSdkVersion),
+					fence("sh", agentInstallExample),
+					fence("ts", agentBridgeExample),
+					gettingStarted.agentConfirmNote,
+					[
+						item(gettingStarted.agentReadmeLink, `${sourceUrl}/README.md#agent-ready-screens`),
+						item(gettingStarted.agentDashboardExampleLink, `${sourceUrl}/templates/dashboard/agent.ts`),
+						item(gettingStarted.agentBuilderExampleLink, `${sourceUrl}/templates/workflow-builder/agent.ts`),
+					].join("\n"),
 				),
 			),
 		],
@@ -333,7 +437,9 @@ function routePages(locale: Locale): RoutePages {
 					[item(reference.homepageEnglish, liveHomepages.en), item(reference.homepageArabic, liveHomepages.ar)].join(
 						"\n",
 					),
-					...designs.map((design) => item(design.title, markdownPath(design.path, locale))),
+					...designs.map((design) =>
+						blocks(heading(2, design.title), item(reference.openViewer, markdownPath(design.path, locale))),
+					),
 				),
 			),
 		],
@@ -355,19 +461,32 @@ function routePages(locale: Locale): RoutePages {
 				mascotHero.lead,
 				blocks(
 					mascotHero.counts.map(({ value, label }) => `- ${value} ${label}`).join("\n"),
-					heading(2, design.states),
+					`**${design.states}**`,
 					reference.states,
 					mascotStates(locale),
 					item(design.foundationsIndex.mascots.title, markdownPath("/foundations/mascots", locale)),
-					AgentSlugSchema.options.map((agent) => `- ${squadmateCharacterName(agent, locale)}`).join("\n"),
+					...AgentSlugSchema.options.map((agent) => heading(2, squadmateCharacterName(agent, locale))),
 				),
 			),
 		],
 		"/nodes/": [builderPage("/nodes", demoWorkflow("support", locale))],
 		"/nodes/$id": workflows.map((workflow) => builderPage(`/nodes/${workflow.id}`, workflow)),
 		"/workflows": [
-			page("/workflows", builder.workflows, builder.listLead,
-				workflows.map(({ id, name, meta }) => item(name, markdownPath(`/nodes/${id}`, locale), meta)).join("\n"),
+			page(
+				"/workflows",
+				builder.workflows,
+				builder.listLead,
+				blocks(
+					workflows
+						.map(({ id, name, meta, status, stats }) =>
+							[
+								item(name, markdownPath(`/nodes/${id}`, locale), `${meta} (${builder[status]})`),
+								...stats.map(({ label, value }) => `  - **${label}**: ${value}`),
+							].join("\n"),
+						)
+						.join("\n"),
+					templateReadmeBlocks("templates/workflows", locale, { inlineSource: true }),
+				),
 			),
 		],
 		"/chat": [
@@ -393,6 +512,7 @@ function routePages(locale: Locale): RoutePages {
 				store.lead,
 				blocks(
 					store.demo,
+					admin.storeAgentNote,
 					stats("home"),
 					heading(2, admin.revenueChartTitle),
 					admin.lastFourteenDays,
@@ -421,13 +541,12 @@ function routePages(locale: Locale): RoutePages {
 }
 
 const groups: PageGroup[] = [
-	{ title: "Start here", routes: [designGuidePath, "/"] },
-	{ title: "Foundations", routes: ["/foundations/", "/foundations/$name", mascotMotionPath] },
+	{ title: "Start here", routes: [designGuidePath, "/get-started", "/"] },
 	{ title: "Components", routes: ["/components/", "/components/$name"] },
 	{ title: "Templates", routes: ["/templates/", "/templates/$name"] },
-	{ title: "Get started", routes: ["/get-started"] },
+	{ title: "Foundations", routes: ["/foundations/", "/foundations/$name", mascotMotionPath] },
 	{
-		title: "Design reference",
+		title: "Guides",
 		routes: [
 			"/foundations/principles",
 			"/reference/screens/",
@@ -444,6 +563,7 @@ const groups: PageGroup[] = [
 ];
 
 export function buildMarkdown() {
+	const index = documentationIndex();
 	const routes = { en: routePages("en"), ar: routePages("ar") };
 	const routePatterns = groups.flatMap(({ routes }) => routes);
 	for (const [pattern, pages] of Object.entries(routes.en)) {
@@ -465,23 +585,15 @@ export function buildMarkdown() {
 	files["/llms.txt"] = `${blocks(
 		heading(1, "tensquads design system"),
 		`> ${siteCopy.en.designSystem.lead}`,
-		...groups.map(({ title, routes: patterns }) =>
+		...index.sections.map(({ title, entries }) =>
 			blocks(
 				heading(2, title),
-				patterns
-					.flatMap((pattern) =>
-						routes.en[pattern].map(({ path, title, description }) =>
-							item(
-								path === "/get-started" ? siteCopy.en.getStarted : path === "/chat" ? siteCopy.en.nav.chat : title,
-								origin + markdownPath(path),
-								description,
-							),
-						),
-					)
-					.join("\n"),
+				entries.map((entry) => item(entry.title, indexLink(entry, origin, true), entry.description)).join("\n"),
 			),
 		),
 	)}\n`;
+	const order = index.sections.flatMap(({ entries }) => entries.map(({ route }) => route));
+	pages.sort((left, right) => order.indexOf(left.path) - order.indexOf(right.path));
 	files["/llms-full.txt"] = `${pages.map(({ body }) => body).join("\n\n---\n\n")}\n`;
 	return { files, routePatterns };
 }

@@ -1,3 +1,5 @@
+"use client";
+
 import { Button as UiButton } from "@ui-sdk/react/button";
 import {
 	Popover,

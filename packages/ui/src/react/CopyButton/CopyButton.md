@@ -26,6 +26,10 @@ import { CopyButton } from "@tensquads/ui/react";
 <CopyButton value="https://api.tensquads.com/v1/webhooks/orders" />
 ```
 
+## OpenUI
+
+Use `CopyButton(value, label?, copiedLabel?, iconOnly?, variant?, size?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`).
+
 ## Credits
 
 Takes the fixed-width copy confirmation idea from UI Stacks (MIT), rebuilt on UI SDK `Button` and Agent-UI tokens.

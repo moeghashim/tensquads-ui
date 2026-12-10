@@ -2,7 +2,7 @@
 
 Import `Select` and its parts (`SelectLabel`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectList`, `SelectItem`, `SelectItemIndicator`, `SelectGroup`, `SelectGroupLabel`, `SelectSeparator`, `SelectEmpty`, `SelectInput`, `SelectClear`, `SelectSelectAll`) from `@tensquads/ui/react`. They wrap `@ui-sdk/react/select` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, and forwarded props.
 
-The trigger matches `Input` height and soft fill, and the popup matches `Menu`. Arrow keys, Home, and End navigate the list. Enter or Space chooses the highlighted item; Escape closes the popup and returns focus to the trigger.
+The trigger matches `Input` height and soft fill, and the popup matches `Menu`. Render the library `SelectTrigger` directly without `render={<Button />}` — wrapping a `Button` via `render` registers a duplicate agent control. Arrow keys, Home, and End navigate the list. Enter or Space chooses the highlighted item; Escape closes the popup and returns focus to the trigger.
 
 ```tsx
 import {
@@ -42,6 +42,6 @@ The popup enters and exits with UI SDK `data-starting-style` and `data-ending-st
 
 ## OpenUI
 
-The OpenUI definition accepts `Select(label, options, value, placeholder, disabled, name)`. Supply 1–20 distinct, non-empty option strings. If supplied, `value` must match an option. Omit it to start without a selection. Invalid props render no control and register no form default. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
+The OpenUI definition accepts `Select(label, options, value?, placeholder?, disabled?, name?)`. Supply 1–20 distinct, non-empty option strings. If supplied, `value` must match an option. Omit it to start without a selection. Invalid props render no control and register no form default. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
 
 Credits: Motion and composition ideas inspired by UI Stacks (MIT), rebuilt with UI SDK and Agent-UI tokens.

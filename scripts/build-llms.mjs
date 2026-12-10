@@ -1,14 +1,44 @@
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { documentationIndex, indexLink, site } from "./documentation-index.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const componentsRoot = join(root, "packages/ui/src/react");
+const iconSourcePath = join(root, "packages/ui/src/icons/icons.ts");
+const iconDocPath = join(root, "packages/ui/src/icons/Icon.md");
 const outputPath = join(root, "llms.txt");
 const checkOnly = process.argv.includes("--check");
 
+const iconSource = await readFile(iconSourcePath, "utf8");
+const iconBlock = iconSource.match(/export const ICON_PATHS = \{([\s\S]*?)\} as const;/);
+if (!iconBlock) throw new Error("packages/ui/src/icons/icons.ts has no ICON_PATHS block.");
+const iconNames = Array.from(
+	iconBlock[1].matchAll(/^\s*(?:"([^"]+)"|'([^']+)'|([A-Za-z_$][\w$]*))\s*:/gm),
+	(match) => match[1] ?? match[2] ?? match[3],
+).sort((left, right) => left.localeCompare(right));
+if (iconNames.length === 0) throw new Error("packages/ui/src/icons/icons.ts has no icon names.");
+
+const iconDoc = await readFile(iconDocPath, "utf8");
+const iconsStartMarker = "<!-- icons:start -->";
+const iconsEndMarker = "<!-- icons:end -->";
+const iconsStart = iconDoc.indexOf(iconsStartMarker);
+const iconsEnd = iconDoc.indexOf(iconsEndMarker);
+if (iconsStart < 0 || iconsEnd < iconsStart) {
+	throw new Error("packages/ui/src/icons/Icon.md has no icons markers.");
+}
+const iconListSection = [
+	iconsStartMarker,
+	"",
+	iconNames.map((name) => `\`${name}\``).join(", "),
+	"",
+	iconsEndMarker,
+].join("\n");
+const nextIconDoc = iconDoc.slice(0, iconsStart) + iconListSection + iconDoc.slice(iconsEnd + iconsEndMarker.length);
 const guide = await readFile(join(root, "DESIGN.md"), "utf8");
-const css = await readFile(join(root, "packages/ui/src/tokens/tokens.css"), "utf8");
+const css = [
+	await readFile(join(root, "packages/ui/src/tokens/tokens.css"), "utf8"),
+	await readFile(join(root, "packages/ui/src/styles/data-charts.css"), "utf8"),
+].join("\n");
 const tokens = new Set(Array.from(css.matchAll(/^\s*(--ts-[\w-]+):/gm), ([, name]) => name));
 const references = new Set(guide.match(/--ts-(?:[\w-]+\*?|\*)/g));
 const unknown = [...references].filter((name) =>
@@ -16,63 +46,18 @@ const unknown = [...references].filter((name) =>
 );
 if (unknown.length) throw new Error(`DESIGN.md refers to unknown tokens: ${unknown.join(", ")}`);
 
-const entries = [];
-for (const directory of (await readdir(componentsRoot, { withFileTypes: true })).filter((entry) =>
-	entry.isDirectory(),
-)) {
-	const name = directory.name;
-	const componentDirectory = join(componentsRoot, name);
-	const files = await readdir(componentDirectory);
-	if (files.includes(`${name}.openui.ts`) && !files.includes(`${name}.md`)) {
-		throw new Error(`Registered component ${name} has no ${name}.md`);
-	}
-	if (files.includes(`${name}.md`)) {
-		const markdown = await readFile(join(componentDirectory, `${name}.md`), "utf8");
-		const summary = markdown
-			.split(/\r?\n/)
-			.find((line) => line.trim() && !line.startsWith("#"))
-			?.trim();
-		// The OpenUI description is the shortest plain statement of what the component is.
-		const openui = files.includes(`${name}.openui.ts`)
-			? await readFile(join(componentDirectory, `${name}.openui.ts`), "utf8")
-			: "";
-		const tagline = openui.match(/\n\tdescription:\s*"((?:[^"\\]|\\.)+)"/)?.[1];
-		entries.push({
-			name: markdown.match(/^# (\w+)\s*$/m)?.[1] ?? name,
-			tagline,
-			summary: summary || "Component documentation.",
-			path: `packages/ui/src/react/${name}/${name}.md`,
-		});
-	}
-}
-
-entries.sort((left, right) => left.name.localeCompare(right.name));
-const templateEntries = [];
-for (const directory of await readdir(join(root, "templates"), { withFileTypes: true })) {
-	if (!directory.isDirectory()) continue;
-	const path = `templates/${directory.name}/README.md`;
-	const [heading, , summary] = (await readFile(join(root, path), "utf8")).split(/\r?\n/);
-	templateEntries.push(`- [${heading.slice(2)}](${path}): ${summary}`);
-}
-templateEntries.sort();
-const site = "https://tensquads-ui-preview.mohanadgh.workers.dev";
+const { components: entries, sections } = documentationIndex();
 const generated = [
 	"# tensquads UI component index",
 	"",
-	`@tensquads/ui is a React component library with ${entries.length} documented components. Live gallery: ${site}/components. Install and setup: README.md. Agent skill: .agents/skills/tensquads-ui/SKILL.md.`,
+	`@tensquads/ui is a React component library with ${entries.length} documented components. Live gallery: ${site}/components. Live index: ${site}/llms.txt.`,
 	"",
-	"## Start here",
-	"",
-	"- [Design guide](DESIGN.md): Read this before you build a screen",
-	"",
-	"## Components",
-	"",
-	...entries.map(({ name, summary, path }) => `- [${name}](${path}): ${summary}`),
-	"",
-	"## Templates",
-	"",
-	...templateEntries,
-	"",
+	...sections.flatMap(({ title, entries }) => [
+		`## ${title}`,
+		"",
+		...entries.map((entry) => `- [${entry.title}](${indexLink(entry, site)}): ${entry.description}`),
+		"",
+	]),
 ].join("\n");
 
 // The README carries the same list as a table, so a reader finds the components on the first screen.
@@ -114,9 +99,13 @@ if (checkOnly) {
 	}
 	if (current !== generated) throw new Error("llms.txt is stale. Run pnpm run docs.");
 	if (readme !== nextReadme) throw new Error("README.md component table is stale. Run pnpm run docs.");
-	console.log(`llms.txt and README.md are current (${entries.length} component docs).`);
+	if (iconDoc !== nextIconDoc) throw new Error("packages/ui/src/icons/Icon.md is stale. Run pnpm run docs.");
+	console.log(
+		`llms.txt, README.md, and Icon.md are current (${entries.length} component docs, ${iconNames.length} icons).`,
+	);
 } else {
 	await writeFile(outputPath, generated);
 	await writeFile(readmePath, nextReadme);
-	console.log(`Wrote llms.txt and the README.md component table (${entries.length} component docs).`);
+	await writeFile(iconDocPath, nextIconDoc);
+	console.log(`Wrote llms.txt, README.md, and Icon.md (${entries.length} component docs, ${iconNames.length} icons).`);
 }

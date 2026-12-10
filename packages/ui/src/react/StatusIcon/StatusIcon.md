@@ -24,7 +24,7 @@ import { StatusIcon } from "@tensquads/ui/react";
 
 ## OpenUI
 
-The OpenUI definition accepts `status`, optional `size` (12–32, default 16), optional `label`, and `showLabel` (default `false`). It reads the active locale from the renderer context.
+Use `StatusIcon(status, size?, label?, showLabel?)`. The OpenUI definition accepts `status`, optional `size` (12–32, default 16), optional `label`, and `showLabel` (default `false`). The adapter reads `OpenUILocaleContext` (defaulting to `"en"`).
 
 ## Credits
 

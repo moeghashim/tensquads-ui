@@ -1,7 +1,7 @@
 "use client";
 
 import { createElement, useMemo } from "react";
-import { z } from "zod/v4";
+import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
@@ -15,15 +15,7 @@ import {
 	type TokenInputValue,
 	toText,
 } from "./TokenInput.js";
-
-const tokenInputProps = z.object({
-	label: z.string().min(1),
-	tokens: z.array(z.string().min(1)).max(20).default([]),
-	placeholder: z.string().optional(),
-	disabled: z.boolean().default(false),
-	readOnly: z.boolean().default(false),
-	name: z.string().min(1).optional(),
-});
+import { TokenInputOpenUISpec, tokenInputProps } from "./TokenInput.openui.schema.js";
 
 function StreamedTokenInput({ props }: { props: z.infer<typeof tokenInputProps> }) {
 	const name = props.name ?? props.label;
@@ -55,9 +47,7 @@ function StreamedTokenInput({ props }: { props: z.infer<typeof tokenInputProps> 
 }
 
 export const TokenInputOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "TokenInput",
-	description: "A text input that mixes editable text with removable tag tokens.",
-	props: tokenInputProps,
+	...TokenInputOpenUISpec,
 	component: ({ props }) => {
 		const parsed = tokenInputProps.safeParse(props);
 		return parsed.success ? createElement(StreamedTokenInput, { props: parsed.data }) : null;

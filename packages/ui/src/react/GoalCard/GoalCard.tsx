@@ -1,3 +1,5 @@
+"use client";
+
 import { Meter } from "@ui-sdk/react/meter";
 import { Progress, ProgressIndicator, ProgressTrack } from "@ui-sdk/react/progress";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";

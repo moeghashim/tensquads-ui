@@ -1,42 +1,16 @@
+"use client";
+
 import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext, useRef, useState } from "react";
-import { z } from "zod/v4";
 import { type ActionHandler, ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { GoalCard } from "./GoalCard.js";
-
-const subGoalSchema = z.object({
-	id: z.string().min(1),
-	label: z.string().min(1),
-	progress: z.number().min(0).max(1),
-});
-
-const blockerSchema = z.object({
-	id: z.string().min(1),
-	title: z.string().min(1),
-	detail: z.string().min(1).optional(),
-	actionLabel: z.string().min(1).optional(),
-});
-
-const propsSchema = z.object({
-	agent: z.string().min(1),
-	goal: z.string().min(1),
-	subGoals: z.array(subGoalSchema).min(1),
-	due: z.string().min(1).optional(),
-	nextStep: z.string().min(1).optional(),
-	blockers: z.array(blockerSchema).optional(),
-	completedText: z.string().min(1).optional(),
-	allowRun: z.boolean().optional(),
-	allowSkip: z.boolean().optional(),
-});
+import { GoalCardOpenUISpec, propsSchema } from "./GoalCard.openui.schema.js";
 
 export const GoalCardOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "GoalCard",
-	description:
-		"A squadmate goal card with a progress ring, sub-goals, optional blockers, and a next step with Run now and Skip actions.",
-	props: propsSchema,
+	...GoalCardOpenUISpec,
 	component: function OpenUIGoalCard({ props }) {
 		const locale = useContext(OpenUILocaleContext);
 		const onAction = useContext(ActionHandlerContext);

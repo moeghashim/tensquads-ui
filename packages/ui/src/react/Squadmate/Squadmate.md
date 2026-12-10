@@ -17,19 +17,42 @@ The component takes a character slug such as `petra`. The roster APIs in `@tensq
 
 `SQUADMATES` contains the roster. `AGENT_LOOP_STATES` contains the loop states; `SquadmateDrawState` also includes `idle`.
 
+Use `characterName(imageId)` and `shownRoleTag(imageId)` from `@tensquads/ui/squadmates` when working with role IDs (such as `"market"` or `"master"`):
+
+- `characterName(imageId)` returns the English character name (for example `"Machu"`) or `null` for an unknown role ID.
+- `shownRoleTag(imageId)` returns the public English role tag to show next to the character name (for example `"Market researcher"`), or `null` for `"master"` (Petra's internal `"Master"` tag is never shown on screens) and unknown IDs. Pair `shownRoleTag` with `characterName` (or `squadmateCharacterName`) whenever a screen displays a squadmate's role; supply your own lead label when `shownRoleTag` returns `null` for Petra, and provide localized role strings for Arabic screens.
+
 **Deprecated exports:** `squadmateMarkup(imageId, state, size)`, `SQUADMATE_PARTS`, and `SQUADMATE_CSS` remain exported from `@tensquads/ui/squadmates` for compatibility and are marked `@deprecated`. The library no longer uses them. `squadmateMarkup` still throws `UnknownSquadmateError` for an unknown role ID and `UnknownSquadmateStateError` for an unknown state.
 
 The image name contains the localized character name and state. For example, English `Petra, Planning` and Arabic `بترا، تخطيط`.
+
+Use `squadmateCharacterName(agent, locale?)` from `@tensquads/ui/react` to get the localized character name for an `AgentSlug` (`locale` defaults to `"en"`):
+
+```tsx
+import { squadmateCharacterName } from "@tensquads/ui/react";
+
+const labelEn = squadmateCharacterName("machu", "en"); // "Machu"
+const labelAr = squadmateCharacterName("machu", "ar"); // "ماتشو"
+```
 
 Arabic names follow the website copy in `tensquads-website/src/components/home/copy.ar.ts`. English names follow its `copy.en.ts` entries and match the roster. Arabic state labels follow PLAN.md D18.
 
 OpenUI is useful when an agent needs to include an identified squadmate image in a generated response. The definition exposes the same props and validates them with shared schemas.
 
+Use `Squadmate(agent, state, size?, locale?, animated?)`. When `locale` is omitted, the adapter uses `OpenUILocaleContext`, then `"en"`.
+
 ## Server rendering
 
 Client-only Vite and webpack 5 hosts need no setup. Server-rendered hosts should serve the portrait crops from a public path and wrap the application in `SquadmatePortraits` (PLAN.md D59):
 
-1. Copy or serve the WebP files from `@tensquads/ui/squadmates/portraits/*` at a public URL path such as `/squadmates/portraits/`.
+1. Run the `tensquads-ui` CLI to copy all shipped WebP portrait crops into your public folder:
+
+```sh
+npx tensquads-ui copy-portraits public/squadmates/portraits
+```
+
+The crops live in `node_modules/@tensquads/ui/packages/ui/dist/squadmates/portraits/` (also exported as `@tensquads/ui/squadmates/portraits/*`). Run `tensquads-ui copy-portraits public/squadmates/portraits` again after every `@tensquads/ui` upgrade, for example from a `postinstall` or `predev` script in `package.json`.
+
 2. Wrap the app in `SquadmatePortraits` from `@tensquads/ui/squadmates` or `@tensquads/ui/react`:
 
 ```tsx

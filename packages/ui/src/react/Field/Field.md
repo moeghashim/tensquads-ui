@@ -44,7 +44,7 @@ To stack the label above its control, pass an app class such as `className="prof
 }
 ```
 
-The OpenUI definition produces a complete text field from `label`, `name`, optional `placeholder`, `value`, `description`, `error`, `disabled`, and `readOnly`. Inside [Form](../Form/Form.md), defaults and edits update OpenUI form state under `name`. Streaming and locked renderers disable edits. This definition does not accept event handlers or arbitrary React nodes.
+Use `Field(label, name, placeholder?, value?, description?, error?, disabled?, readOnly?)`. The OpenUI definition produces a complete text field from `label`, `name`, optional `placeholder`, `value`, `description`, `error`, `disabled`, and `readOnly`. Inside [Form](../Form/Form.md), defaults and edits update OpenUI form state under `name`. Streaming and locked renderers disable edits. This definition does not accept event handlers or arbitrary React nodes.
 
 `FieldSet`, `FieldLegend`, and `FieldGroup`, with their prop types, wrap the remaining public field parts. Keep the legend first so it names the set. A description directly inside the set describes the group. Disabling the set disables its controls. Each part preserves SDK slots, `render`, class callbacks, and native props.
 

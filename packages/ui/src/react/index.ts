@@ -15,6 +15,12 @@ export {
 	createAccordionController,
 } from "./Accordion/Accordion.js";
 export type {
+	ActivityFeedProps,
+	ActivityFeedStep,
+	ActivityFeedStepState,
+} from "./ActivityFeed/ActivityFeed.js";
+export { ActivityFeed } from "./ActivityFeed/ActivityFeed.js";
+export type {
 	AgentRunAction,
 	AgentRunActionEvent,
 	AgentRunActionIcon,
@@ -110,7 +116,7 @@ export type { BadgeProps, BadgeTone } from "./Badge/Badge.js";
 export { Badge } from "./Badge/Badge.js";
 export type { BarChartKey, BarChartPoint, BarChartProps, BarChartSegment } from "./BarChart/BarChart.js";
 export { BarChart } from "./BarChart/BarChart.js";
-export type { BarsProps, BarsRow } from "./Bars/Bars.js";
+export type { BarsProps, BarsRow, BarsTarget } from "./Bars/Bars.js";
 export { Bars } from "./Bars/Bars.js";
 export type {
 	BranchChangeDetails,
@@ -420,6 +426,8 @@ export type { InlineEditLabels, InlineEditProps } from "./InlineEdit/InlineEdit.
 export { InlineEdit } from "./InlineEdit/InlineEdit.js";
 export type { InputClearProps, InputGroupProps, InputProps, InputVariant } from "./Input/Input.js";
 export { Input, InputClear, InputGroup } from "./Input/Input.js";
+export type { InsightCardMetric, InsightCardProps } from "./InsightCard/InsightCard.js";
+export { InsightCard } from "./InsightCard/InsightCard.js";
 export type { InspectorAction, InspectorField, InspectorProps } from "./Inspector/Inspector.js";
 export { Inspector } from "./Inspector/Inspector.js";
 export type { KbdGroupProps, KbdProps } from "./Kbd/Kbd.js";
@@ -630,6 +638,8 @@ export type {
 	RunWaterfallTimeUnit,
 } from "./RunWaterfall/RunWaterfall.js";
 export { RunWaterfall } from "./RunWaterfall/RunWaterfall.js";
+export type { ScatterPlotHighlight, ScatterPlotPoint, ScatterPlotProps } from "./ScatterPlot/ScatterPlot.js";
+export { ScatterPlot } from "./ScatterPlot/ScatterPlot.js";
 export type {
 	SegmentedControlIndicatorProps,
 	SegmentedControlItemProps,
@@ -717,14 +727,9 @@ export {
 } from "./Slider/Slider.js";
 export type { SplitButtonItem, SplitButtonProps, SplitButtonVariant } from "./SplitButton/SplitButton.js";
 export { SplitButton } from "./SplitButton/SplitButton.js";
+export { squadmateAccessibleName, squadmateCharacterName, squadmateStateLabel } from "./Squadmate/labels.js";
 export type { SquadmatePortraitsProps, SquadmateProps } from "./Squadmate/Squadmate.js";
-export {
-	Squadmate,
-	SquadmatePortraits,
-	squadmateAccessibleName,
-	squadmateCharacterName,
-	squadmateStateLabel,
-} from "./Squadmate/Squadmate.js";
+export { Squadmate, SquadmatePortraits } from "./Squadmate/Squadmate.js";
 export type {
 	StageTrackProps,
 	StageTrackStage,
@@ -736,7 +741,8 @@ export { StarterCards } from "./StarterCards/StarterCards.js";
 export type { StatTileDelta, StatTileProps } from "./StatTile/StatTile.js";
 export { StatTile } from "./StatTile/StatTile.js";
 export type { StatusIconProps, WorkflowStatus } from "./StatusIcon/StatusIcon.js";
-export { StatusIcon, statusIconLabel, WORKFLOW_STATUSES } from "./StatusIcon/StatusIcon.js";
+export { StatusIcon } from "./StatusIcon/StatusIcon.js";
+export { statusIconLabel, WORKFLOW_STATUSES } from "./StatusIcon/status.js";
 export type { SuggestionItem, SuggestionsProps } from "./Suggestions/Suggestions.js";
 export { Suggestions } from "./Suggestions/Suggestions.js";
 export type { SwitchProps, SwitchThumbProps } from "./Switch/Switch.js";
@@ -768,7 +774,8 @@ export { TaskQueue } from "./TaskQueue/TaskQueue.js";
 export type { TextareaProps } from "./Textarea/Textarea.js";
 export { createInputController, Textarea } from "./Textarea/Textarea.js";
 export type { ThemeToggleLabels, ThemeToggleProps } from "./ThemeToggle/ThemeToggle.js";
-export { ThemeToggle, themeInitScript, themePreference } from "./ThemeToggle/ThemeToggle.js";
+export { ThemeToggle, themePreference } from "./ThemeToggle/ThemeToggle.js";
+export { themeInitScript } from "./ThemeToggle/theme-init.js";
 export type { TimeInputProps, TimeInputSegmentProps } from "./TimeInput/TimeInput.js";
 export { createTimeInputController, TimeInput, TimeInputSegment } from "./TimeInput/TimeInput.js";
 export type {
@@ -883,6 +890,16 @@ export type {
 export { WebsiteBuildFrame } from "./WebsiteBuildFrame/WebsiteBuildFrame.js";
 export type { WorkflowCardAction, WorkflowCardProps, WorkflowCardStat } from "./WorkflowCard/WorkflowCard.js";
 export { WorkflowCard } from "./WorkflowCard/WorkflowCard.js";
-export { edgePath, NODE_METRICS, portPosition } from "./workflow/geometry.js";
-export type { NodeSize } from "./workflow/tidy.js";
+export type { FlowPath } from "./workflow/flow.js";
+export { resolveFlowPath } from "./workflow/flow.js";
+export type { GraphBounds, NodeSize } from "./workflow/geometry.js";
+export {
+	DEFAULT_NODE_WIDTH,
+	edgePath,
+	graphBounds,
+	NODE_METRICS,
+	nodeHeight,
+	portPosition,
+} from "./workflow/geometry.js";
+export { kindLabel } from "./workflow/labels.js";
 export { tidyLayout } from "./workflow/tidy.js";

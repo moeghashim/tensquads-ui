@@ -23,7 +23,7 @@ export function DispatchPopover() {
 }
 ```
 
-The OpenUI definition accepts serializable `triggerLabel`, `title`, `description`, and `closeLabel` props. The OpenUI view loads its Popover parts after mounting in the browser and renders no server content.
+Use `Popover(triggerLabel, title, description, closeLabel)`. The OpenUI definition accepts serializable `triggerLabel`, `title`, `description`, and `closeLabel` props. The OpenUI view loads its Popover parts after mounting in the browser and renders no server content.
 
 The panel uses `surface-elevated`, `border-subtle`, `radius-xl`, `shadow-overlay`, and `shadow-hairline`. Enter motion scales from `0.96` to `1` and fades in via `data-starting-style` over `--ts-duration-enter` and `--ts-ease-enter`. Exit motion uses `data-ending-style` over `--ts-duration-exit` and `--ts-ease-exit`. Reduced motion replaces scaling with a fade. Layout uses logical properties and stays within the viewport.
 

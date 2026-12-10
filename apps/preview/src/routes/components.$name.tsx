@@ -98,8 +98,10 @@ import type { WorkflowGraph } from "../../../../packages/ui/src/schemas/workflow
 import { AGENT_LOOP_STATES, SQUADMATES } from "../../../../packages/ui/src/squadmates";
 import { type ComponentName, catalogGroups, openUIComponents } from "../catalog";
 import { componentDocumentName } from "../catalog-groups";
+import { ActivityFeedPreview } from "../components/activity-feed-preview";
 import { LiveRunsPreview, TaskQueuePreview } from "../components/agent-ops-preview";
 import { AgentRunPreview } from "../components/agent-run-preview";
+import { BarsPreview } from "../components/bars-preview";
 import { BulkGenerationPreview } from "../components/bulk-generation-preview";
 import {
 	BranchSwitcherPreview,
@@ -134,6 +136,7 @@ import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { GenerationQueuePreview } from "../components/generation-queue-preview";
 import { GoalCardExample } from "../components/goal-card-example";
 import { HoursGridPreview } from "../components/hours-grid-preview";
+import { InsightCardPreview } from "../components/insight-card-preview";
 import {
 	AccordionPreview,
 	BreadcrumbsPreview,
@@ -150,6 +153,7 @@ import {
 import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } from "../components/overlay-previews";
 import { RecordTablePreview } from "../components/record-table-preview";
 import { RunWaterfallPreview } from "../components/run-waterfall-preview";
+import { ScatterPlotPreview } from "../components/scatter-plot-preview";
 import { StageTrackPreview } from "../components/stage-track-preview";
 import { AlertBannerPreview, KbdPreview, MeterPreview, SkeletonPreview } from "../components/status-feedback-previews";
 import {
@@ -171,6 +175,7 @@ import {
 import { WebsiteBuildFrameExample } from "../components/website-build-frame-example";
 import { MiniMapExample, WorkflowCardExample } from "../components/workflow-examples";
 import { siteCopy } from "../copy";
+import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath } from "../markdown-path";
 import { getPreviewState, type Locale } from "../state";
 import "../styles/components-index.css";
@@ -767,6 +772,12 @@ function ComponentPage() {
 			<section className="doc-sec" aria-label={copy.apiReference}>
 				<MarkdownDocument
 					markdown={markdown}
+					resolveHref={(href) =>
+						rewriteRepoLink(href, `packages/ui/src/react/${componentDocumentName(name)}`, {
+							mode: "html",
+							siteHref: (sitePath, hash) => formatSiteHref(sitePath, hash, search),
+						})
+					}
 					labels={{
 						copy: copy.copy,
 						copied: copy.copied,
@@ -1181,6 +1192,7 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "GoalCard") return <GoalCardExample key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "WebsiteBuildFrame")
 		return <WebsiteBuildFrameExample key={locale} locale={locale} stream={stream ?? null} />;
+	if (name === "ActivityFeed") return <ActivityFeedPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "StageTrack") return <StageTrackPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;
@@ -1197,8 +1209,17 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "RecordTable") {
 		return <RecordTablePreview key={locale} locale={locale} stream={stream ?? null} />;
 	}
+	if (name === "Bars") {
+		return <BarsPreview key={locale} locale={locale} stream={stream ?? null} />;
+	}
 	if (name === "HoursGrid") {
 		return <HoursGridPreview key={locale} locale={locale} stream={stream ?? null} />;
+	}
+	if (name === "ScatterPlot") {
+		return <ScatterPlotPreview key={locale} locale={locale} stream={stream ?? null} />;
+	}
+	if (name === "InsightCard") {
+		return <InsightCardPreview key={locale} locale={locale} stream={stream ?? null} />;
 	}
 	if (name === "ApprovalCard") return <ApprovalCardPreview locale={locale} stream={stream ?? null} />;
 	if (name === "BulkGeneration") return <BulkGenerationPreview locale={locale} stream={stream ?? null} />;

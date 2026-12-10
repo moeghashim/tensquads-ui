@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 import { Button, type ButtonProps } from "../Button/Button.js";

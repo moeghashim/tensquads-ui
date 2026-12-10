@@ -17,14 +17,19 @@ import {
 import { useCallback, useMemo, useState } from "react";
 import { openUIComponents, reactOnlyComponents } from "../catalog";
 import { siteCopy } from "../copy";
-import { creditsTitles } from "../credits";
 import { wordmark } from "../design-assets";
 import { designGuidePath, pageDesigns, productScreens, productScreenTitle, referenceSections } from "../reference";
 import { getPreviewState } from "../state";
-import { templateCopy } from "../template-catalog";
-import { foundationNames, llmsUrl } from "./design-reference";
+import { foundationNames } from "./design-reference";
 import { DocsDrawerContext } from "./docs-drawer-context";
 import { SitePageCommands, siteSearchEvent } from "./site-page-commands";
+import {
+	getSiteFooterCopy,
+	getSiteNavLinks,
+	getSiteSearchGroupLabels,
+	getSiteSearchLabels,
+	getSiteSearchPages,
+} from "./site-shell-data";
 import { BuilderTheme, SiteControlsContext, useSiteTheme } from "./site-theme";
 import { useMarkdownHref } from "./use-markdown-href";
 
@@ -62,43 +67,15 @@ export function SiteShell() {
 		if (key === "locale") nextSearch.dir = value === "ar" ? "rtl" : "ltr";
 		void navigate({ to: ".", search: nextSearch as never });
 	};
-	const paletteLabels =
-		locale === "ar"
-			? {
-					placeholder: "ابحث في الصفحات والمكوّنات…",
-					empty: "لا توجد نتائج",
-					navigate: "تنقّل",
-					select: "اختيار",
-					close: "إغلاق",
-					title: "البحث",
-				}
-			: {
-					placeholder: "Search pages and components…",
-					empty: "No matches",
-					navigate: "navigate",
-					select: "select",
-					close: "close",
-					title: "Search",
-				};
+	const paletteLabels = getSiteSearchLabels(locale);
+	const navLinks = getSiteNavLinks(locale);
+	const searchGroupLabels = getSiteSearchGroupLabels(locale);
+	const footerCopy = getSiteFooterCopy(locale);
 	const groups: CommandPaletteGroup[] = [
 		{
 			id: "pages",
-			label: locale === "ar" ? "الصفحات" : "Pages",
-			items: [
-				{ id: "home", label: locale === "ar" ? "الرئيسية" : "Home", path: "/" },
-				{ id: "get-started", label: locale === "ar" ? "البدء" : "Get started", path: "/get-started" },
-				{ id: "foundations", label: design.foundations, path: "/foundations" },
-				{ id: "components", label: copy.nav.components, path: "/components" },
-				{ id: "templates", label: templateCopy[locale].title, path: "/templates" },
-				{ id: "nodes", label: copy.nav.nodes, path: "/nodes" },
-				{ id: "chat", label: copy.nav.chat, path: "/chat" },
-				{ id: "admin", label: locale === "ar" ? "لوحة الإدارة" : "Admin dashboard", path: "/dashboards/admin" },
-				{
-					id: "store",
-					label: locale === "ar" ? "لوحة صاحب المتجر" : "Store owner dashboard",
-					path: "/dashboards/home",
-				},
-			].map(({ id, label, path }) => ({
+			label: searchGroupLabels.pages,
+			items: getSiteSearchPages(locale).map(({ id, label, path }) => ({
 				id,
 				label,
 				onSelect: () => void navigate({ to: path as never, search: search as never }),
@@ -106,7 +83,7 @@ export function SiteShell() {
 		},
 		{
 			id: "foundations",
-			label: design.foundations,
+			label: searchGroupLabels.foundations,
 			items: [
 				{
 					id: "foundation-guide",
@@ -124,7 +101,7 @@ export function SiteShell() {
 		},
 		{
 			id: "reference",
-			label: design.reference,
+			label: searchGroupLabels.reference,
 			items: [
 				...referenceSections.map(({ id, path }) => ({
 					id: `reference-${id}`,
@@ -145,7 +122,7 @@ export function SiteShell() {
 		},
 		{
 			id: "components",
-			label: locale === "ar" ? "المكوّنات" : "Components",
+			label: searchGroupLabels.components,
 			items: [...openUIComponents.keys(), ...reactOnlyComponents].map((name) => ({
 				id: `component-${name}`,
 				label: name,
@@ -155,7 +132,7 @@ export function SiteShell() {
 		},
 		{
 			id: "settings",
-			label: locale === "ar" ? "الإعدادات" : "Settings",
+			label: searchGroupLabels.settings,
 			items: [
 				{
 					id: "locale-ar",
@@ -210,29 +187,17 @@ export function SiteShell() {
 										}
 										aria-label={design.primaryNav}
 									>
-										<Link to="/foundations" search={search} onClick={closeDrawer}>
-											{design.foundations}
-										</Link>
-										<Link to="/components" search={search} onClick={closeDrawer}>
-											{copy.nav.components}
-										</Link>
-										<Link to="/templates" search={search} onClick={closeDrawer}>
-											{templateCopy[locale].title}
-										</Link>
-										<Link
-											to="/nodes"
-											search={search}
-											aria-current={builder ? "page" : undefined}
-											onClick={closeDrawer}
-										>
-											{copy.nav.nodes}
-										</Link>
-										<Link to="/chat" search={search} onClick={closeDrawer}>
-											{copy.nav.chatNav}
-										</Link>
-										<Link to="/get-started" search={search} onClick={closeDrawer}>
-											{copy.nav.getStarted}
-										</Link>
+										{navLinks.map((item) => (
+											<Link
+												key={item.to}
+												to={item.to}
+												search={search}
+												aria-current={item.builderCurrent && builder ? "page" : undefined}
+												onClick={closeDrawer}
+											>
+												{item.label}
+											</Link>
+										))}
 									</nav>
 									<div className="sl-drawer-portal" ref={setDrawerPortalNode} />
 								</div>
@@ -246,24 +211,16 @@ export function SiteShell() {
 						</Link>
 					</div>
 					<nav className="site-nav sl-header__nav" aria-label={design.primaryNav}>
-						<Link to="/foundations" search={search}>
-							{design.foundations}
-						</Link>
-						<Link to="/components" search={search}>
-							{copy.nav.components}
-						</Link>
-						<Link to="/templates" search={search}>
-							{templateCopy[locale].title}
-						</Link>
-						<Link to="/nodes" search={search} aria-current={builder ? "page" : undefined}>
-							{copy.nav.nodes}
-						</Link>
-						<Link to="/chat" search={search}>
-							{copy.nav.chatNav}
-						</Link>
-						<Link to="/get-started" search={search}>
-							{copy.nav.getStarted}
-						</Link>
+						{navLinks.map((item) => (
+							<Link
+								key={item.to}
+								to={item.to}
+								search={search}
+								aria-current={item.builderCurrent && builder ? "page" : undefined}
+							>
+								{item.label}
+							</Link>
+						))}
 					</nav>
 					<div className="site-controls sl-header__end">
 						<Button
@@ -336,20 +293,37 @@ export function SiteShell() {
 				<footer className="site-footer">
 					<div className="site-footer__inner">
 						<span>
-							<bdi>tensquads</bdi> · {design.brand}
+							<bdi>tensquads</bdi> · {footerCopy.brandText}
 						</span>
-						<nav aria-label={design.resources}>
-							<a href="https://github.com/moeghashim/tensquads-ui">{copy.footerGithub}</a>
-							<Link to="/get-started" search={search}>
-								{copy.nav.getStarted}
-							</Link>
-							<a href={llmsUrl}>llms.txt</a>
-							<Link to="/" search={search} hash="credits">
-								{creditsTitles[locale]}
-							</Link>
-							{markdownHref && (
-								<a href={markdownHref}>{locale === "ar" ? "عرض بصيغة Markdown" : "View as Markdown"}</a>
-							)}
+						<nav aria-label={footerCopy.navLabel}>
+							{footerCopy.links.map((item) => {
+								if (item.kind === "external") {
+									return (
+										<a key={item.href} href={item.href}>
+											{item.label}
+										</a>
+									);
+								}
+								if (item.kind === "route") {
+									return (
+										<Link key={item.to} to={item.to} search={search}>
+											{item.label}
+										</Link>
+									);
+								}
+								if (item.kind === "hash") {
+									return (
+										<Link key={`${item.to}#${item.hash}`} to={item.to} search={search} hash={item.hash}>
+											{item.label}
+										</Link>
+									);
+								}
+								return markdownHref ? (
+									<a key="markdown" href={markdownHref}>
+										{item.label}
+									</a>
+								) : null;
+							})}
 						</nav>
 					</div>
 				</footer>

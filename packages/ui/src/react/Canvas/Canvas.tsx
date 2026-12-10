@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	type ChangeDetails,
 	type ConnectDraft,
@@ -72,11 +74,15 @@ export type CanvasProps = Omit<
 	ref?: Ref<CanvasHandle>;
 };
 
+type CanvasSnapshotNode = { id: string; title: string; kind: string; x: number; y: number };
+type CanvasSnapshotConnection = { id: string; from: string; to: string; fromPort?: number };
 type CanvasState = {
 	viewport: CanvasViewport;
 	selected: string[];
 	focused: string | null;
 	positions: Record<string, MovePoint>;
+	nodes: CanvasSnapshotNode[];
+	connections: CanvasSnapshotConnection[];
 	moving: MoveDraft | null;
 	connecting: ConnectDraft | null;
 };
@@ -93,6 +99,8 @@ type CanvasOptions = {
 	onSelectedChange?: (selection: string[], details: ChangeDetails) => void;
 	positions?: Record<string, MovePoint>;
 	onPositionsChange?: (positions: Record<string, MovePoint>, details: ChangeDetails) => void;
+	nodes?: CanvasSnapshotNode[];
+	connections?: CanvasSnapshotConnection[];
 	titles?: Record<string, string>;
 	movable?: boolean;
 	mode?: string;
@@ -114,6 +122,8 @@ const canvas = definePrimitive({
 		onSelectedChange: "callback",
 		positions: "value",
 		onPositionsChange: "callback",
+		nodes: "value",
+		connections: "value",
 		titles: "value",
 		movable: "boolean",
 		mode: "string",
@@ -123,12 +133,14 @@ const canvas = definePrimitive({
 		onDelete: "callback",
 		graph: "value",
 	},
-	controlled: ["viewport", "selected", "positions"],
+	controlled: ["viewport", "selected", "positions", "nodes", "connections"],
 	live: ["viewport", "moving", "connecting", "positions"],
 	state: (options: CanvasOptions): CanvasState => ({
 		viewport: options.viewport ?? options.defaultViewport ?? { x: 0, y: 0, zoom: 1 },
 		selected: options.selected ?? [],
 		positions: options.positions ?? {},
+		nodes: options.nodes ?? [],
+		connections: options.connections ?? [],
 		moving: null,
 		connecting: null,
 		focused: null,
@@ -137,6 +149,8 @@ const canvas = definePrimitive({
 		...(options.viewport === undefined ? {} : { viewport: options.viewport }),
 		...(options.selected === undefined ? {} : { selected: options.selected }),
 		...(options.positions === undefined ? {} : { positions: options.positions }),
+		...(options.nodes === undefined ? {} : { nodes: options.nodes }),
+		...(options.connections === undefined ? {} : { connections: options.connections }),
 	}),
 	api: (context) => {
 		const change = createChange(context);
@@ -303,18 +317,37 @@ const canvas = definePrimitive({
 		};
 		// What an agent can call. Its arguments come from a model, so each one is checked. Every change goes through the
 		// same callback as a person's, which can cancel it.
+		const resolveNodeId = (ref: string) => {
+			const graph = context.options().graph;
+			if (!graph) return null;
+			const resolved = resolveCanvasNode(ref, graph, context.options().titles);
+			if (resolved.status === "ambiguous") throw new Error(ambiguousNodeError(ref, resolved.matches));
+			return resolved.status === "ok" ? resolved.id : null;
+		};
 		const select = (nodes: string[], edges: string[] = []) => {
 			const graph = context.options().graph;
 			if (!graph || !Array.isArray(nodes) || !Array.isArray(edges)) return false;
-			return change("selected", fromCanvasSelection(inGraph({ nodes, edges }, graph)), { reason: "imperative" });
+			const resolvedNodes: string[] = [];
+			for (const ref of nodes) {
+				const id = resolveNodeId(ref);
+				if (id) resolvedNodes.push(id);
+			}
+			return change("selected", fromCanvasSelection(inGraph({ nodes: resolvedNodes, edges }, graph)), {
+				reason: "imperative",
+			});
 		};
-		const move = (id: string, x: number, y: number) => {
-			if (!context.options().movable || !nodeOf(id) || !Number.isFinite(x) || !Number.isFinite(y)) return false;
+		const move = (ref: string, x: number, y: number) => {
+			const id = resolveNodeId(ref);
+			if (!context.options().movable || !id || !nodeOf(id) || !Number.isFinite(x) || !Number.isFinite(y))
+				return false;
 			const position = { x: Math.round(x) + 0, y: Math.round(y) + 0 };
 			return change("positions", { ...context.store.get().positions, [id]: position }, { reason: "imperative" });
 		};
-		const connect = (from: string, to: string, port?: number) => {
+		const connect = (fromRef: string, toRef: string, port?: number) => {
 			const graph = context.options().graph;
+			const from = resolveNodeId(fromRef);
+			const to = resolveNodeId(toRef);
+			if (!from || !to) return false;
 			const branches = nodeOf(from)?.branches;
 			const portFits = branches
 				? port !== undefined && Number.isInteger(port) && port >= 0 && port < branches.length
@@ -655,6 +688,100 @@ const {
 	Connection,
 } = createParts(canvas, { root: "div", overlay: "div", world: "div", node: "div", path: "path", connection: "path" });
 
+function canvasSelectionKey({ nodes, edges }: CanvasSelection): string {
+	return JSON.stringify([[...nodes].sort(), [...edges].sort()]);
+}
+
+type CanvasRemoveOptions = {
+	graph?: WorkflowGraph;
+	selected?: CanvasSelection;
+	selectionKey?: string;
+	onDelete?: CanvasProps["onDelete"];
+};
+
+const canvasRemove = definePrimitive({
+	name: "workflow-canvas-remove",
+	options: {
+		graph: "value",
+		selected: "value",
+		selectionKey: "string",
+		onDelete: "callback",
+	},
+	state: (_options: CanvasRemoveOptions) => ({}),
+	api: (context) => {
+		const createdSelectionKey = context.options().selectionKey;
+		return {
+			remove: (...args: unknown[]) => {
+				if (args.length > 0) {
+					throw new Error(
+						"remove() deletes the current selection. Select the steps or connections first with select(nodes, edges), then call remove().",
+					);
+				}
+				const { graph, selected, onDelete } = context.options();
+				if (!graph || !selected || !onDelete) return false;
+				const target = inGraph(selected, graph);
+				if (canvasSelectionKey(target) !== createdSelectionKey) return false;
+				if (target.nodes.length === 0 && target.edges.length === 0) return false;
+				return !dispatch(context, "onDelete", target, { reason: "imperative" });
+			},
+		};
+	},
+	slots: (slot) => ({
+		root: slot<{ label: string; confirm: string }>({
+			props: { label: "string", confirm: "string" },
+			role: "group",
+			attrs: (_state, { props }) => ({
+				"aria-label": props.label,
+				"data-agent-confirm": props.confirm,
+			}),
+		}),
+	}),
+	agent: { actions: ["remove"] },
+});
+
+const { Root: RemoveRoot } = createParts(canvasRemove, { root: "div" });
+
+function normalizeLabelWords(text: string): string[] {
+	return (
+		text
+			.normalize("NFKD")
+			.replace(/\p{Mn}/gu, "")
+			.toLowerCase()
+			.match(/\p{L}+|\p{N}+/gu) ?? []
+	);
+}
+
+function matchesLabel(title: string, query: string): boolean {
+	const queryWords = normalizeLabelWords(query);
+	if (queryWords.length === 0) return false;
+	const titleWords = normalizeLabelWords(title);
+	if (titleWords.length === 0) return false;
+	return queryWords.every((word) => titleWords.includes(word));
+}
+
+function resolveCanvasNode(
+	ref: string,
+	graph: WorkflowGraph,
+	titles: Record<string, string> | undefined,
+):
+	| { status: "ok"; id: string }
+	| { status: "missing" }
+	| { status: "ambiguous"; matches: { id: string; title: string }[] } {
+	if (typeof ref !== "string" || !ref.trim()) return { status: "missing" };
+	const exactId = graph.nodes.find((node) => node.id === ref);
+	if (exactId) return { status: "ok", id: exactId.id };
+	const matches = graph.nodes
+		.map((node) => ({ id: node.id, title: titles?.[node.id] ?? node.title }))
+		.filter((node) => matchesLabel(node.title, ref));
+	if (matches.length === 1 && matches[0]) return { status: "ok", id: matches[0].id };
+	if (matches.length > 1) return { status: "ambiguous", matches };
+	return { status: "missing" };
+}
+
+function ambiguousNodeError(ref: string, matches: { id: string; title: string }[]): string {
+	return `"${ref}" matches ${matches.length} nodes: ${matches.map((m) => `${m.title} (${m.id})`).join(", ")}. Use a node id.`;
+}
+
 function isIgnored(target: EventTarget | null, root: HTMLElement) {
 	if (!(target instanceof Element)) return false;
 	if (
@@ -763,10 +890,77 @@ export function Canvas({
 			Object.fromEntries(graph.nodes.map((node) => [node.id, { x: node.position.x + 0, y: node.position.y + 0 }])),
 		[graph.nodes],
 	);
-	const titles = useMemo(
-		() => Object.fromEntries(graph.nodes.map((node) => [node.id, node.title.trim() || kindLabel(node.kind, locale)])),
-		[graph.nodes, locale],
+	const titles = useMemo(() => {
+		const titled = graph.nodes.map((node) => ({
+			id: node.id,
+			title: node.title.trim() || kindLabel(node.kind, locale),
+		}));
+		const totals = new Map<string, number>();
+		for (const { title } of titled) totals.set(title, (totals.get(title) ?? 0) + 1);
+		const reserved = new Set(titled.filter(({ title }) => totals.get(title) === 1).map(({ title }) => title));
+		const numbers = new Intl.NumberFormat(locale, { numberingSystem: locale === "ar" ? "arab" : "latn" });
+		return Object.fromEntries(
+			titled.map(({ id, title }) => {
+				if (totals.get(title) === 1) return [id, title];
+				let order = 1;
+				let name = `${title} (${numbers.format(order)})`;
+				while (reserved.has(name)) name = `${title} (${numbers.format(++order)})`;
+				reserved.add(name);
+				return [id, name];
+			}),
+		);
+	}, [graph.nodes, locale]);
+	const snapshotNodes = useMemo<CanvasSnapshotNode[]>(
+		() =>
+			graph.nodes.map((node) => ({
+				id: node.id,
+				title: titles[node.id] ?? node.id,
+				kind: node.kind,
+				x: node.position.x + 0,
+				y: node.position.y + 0,
+			})),
+		[graph.nodes, titles],
 	);
+	const snapshotConnections = useMemo<CanvasSnapshotConnection[]>(
+		() =>
+			graph.edges.map((edge) => ({
+				id: edge.id,
+				from: titles[edge.from] ?? edge.from,
+				to: titles[edge.to] ?? edge.to,
+				...(edge.fromPort === undefined ? {} : { fromPort: edge.fromPort }),
+			})),
+		[graph.edges, titles],
+	);
+	const removeLabel = locale === "ar" ? `حذف من ${label}` : `Delete from ${label}`;
+	const selectionKey = canvasSelectionKey(selectedIds);
+	const selectedNodeTitles = selectedIds.nodes.map((id) => titles[id] ?? id);
+	const connectionCount = selectedIds.edges.length;
+	const removeTargets = [...selectedNodeTitles];
+	if (connectionCount > 0) {
+		const count = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US").format(connectionCount);
+		removeTargets.push(
+			locale === "ar"
+				? connectionCount === 1
+					? "اتصال واحد"
+					: connectionCount === 2
+						? "اتصالين"
+						: connectionCount <= 10
+							? `${count} اتصالات`
+							: `${count} اتصالًا`
+				: `${count} ${connectionCount === 1 ? "connection" : "connections"}`,
+		);
+	}
+	const removeTargetList = new Intl.ListFormat(locale === "ar" ? "ar" : "en-GB", { type: "conjunction" }).format(
+		removeTargets,
+	);
+	const removeConfirm =
+		removeTargets.length > 0
+			? locale === "ar"
+				? `حذف ${removeTargetList} من ${label}`
+				: `Delete ${removeTargetList} from ${label}`
+			: locale === "ar"
+				? `حدّد خطوات لحذفها من ${label}`
+				: `Select steps to delete from ${label}`;
 	const [, setSizeVersion] = useState(0);
 	useImperativeHandle(
 		ref,
@@ -816,6 +1010,8 @@ export function Canvas({
 			onViewportChange={onViewportChange}
 			selected={selectedKeys}
 			positions={positions}
+			nodes={snapshotNodes}
+			connections={snapshotConnections}
 			titles={titles}
 			graph={graph}
 			onConnect={onConnect}
@@ -966,10 +1162,27 @@ export function Canvas({
 								data-path={!isPaused && onPath ? "true" : undefined}
 								data-paused={isPaused ? "true" : undefined}
 							/>
+							{titles[node.id] !== (node.title.trim() || kindLabel(node.kind, locale)) && (
+								<span className="ts-visually-hidden">
+									{titles[node.id]?.slice((node.title.trim() || kindLabel(node.kind, locale)).length)}
+								</span>
+							)}
 						</NodePart>
 					);
 				})}
 			</World>
+			{onDelete && (
+				<RemoveRoot
+					key={selectionKey}
+					graph={graph}
+					selected={selectedIds}
+					selectionKey={selectionKey}
+					onDelete={onDelete}
+					label={removeLabel}
+					confirm={removeConfirm}
+					className="ts-visually-hidden"
+				/>
+			)}
 			{children && (
 				<CanvasOverlay graph={graph} locale={locale} nodeSizes={sizes.current} pan={pan}>
 					{children}

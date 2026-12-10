@@ -1,5 +1,6 @@
-import type { AgentSlug, Locale } from "@tensquads/ui/schemas";
-import type { MenuKind } from "./menus.js";
+import { AGENT_SLUG_TO_ROLE, type AgentSlug, type Locale } from "@tensquads/ui/schemas";
+import { shownRoleTag } from "@tensquads/ui/squadmates";
+import type { MenuKind } from "./menus";
 
 export type OnboardingStageId = "idea" | "market" | "website" | "menu" | "launch";
 export type PriceLevel = "budget" | "mid" | "premium";
@@ -45,13 +46,17 @@ export const ONBOARDING_STAGES: readonly OnboardingStageMeta[] = [
 	},
 ];
 
+function rosterRole(slug: AgentSlug, fallback: string): string {
+	return shownRoleTag(AGENT_SLUG_TO_ROLE[slug]) ?? fallback;
+}
+
 export const AGENT_ROLES: Partial<Record<AgentSlug, Record<Locale, string>>> = {
 	petra: { en: "Lead", ar: "القائدة" },
-	machu: { en: "Market researcher", ar: "باحث السوق" },
-	angkor: { en: "Website builder", ar: "باني الموقع" },
-	alexandria: { en: "Catalog", ar: "القائمة والمنتجات" },
-	rio: { en: "Marketing", ar: "التسويق" },
-	pisa: { en: "Orders", ar: "الطلبات" },
+	machu: { en: rosterRole("machu", "Market researcher"), ar: "باحث السوق" },
+	angkor: { en: rosterRole("angkor", "Website builder"), ar: "باني الموقع" },
+	alexandria: { en: rosterRole("alexandria", "Catalog"), ar: "القائمة والمنتجات" },
+	rio: { en: rosterRole("rio", "Marketing"), ar: "التسويق" },
+	pisa: { en: rosterRole("pisa", "Orders"), ar: "الطلبات" },
 };
 
 export interface CommonCopy {
@@ -75,18 +80,15 @@ export interface CommonCopy {
 	readonly viewCompletedResearch: string;
 	readonly restartDemo: string;
 	readonly backToResearch: string;
-	readonly backToWebsite: string;
 	readonly publishedTitle: string;
 	readonly publishedBody: string;
 	readonly statusRunning: string;
 	readonly statusPlanning: string;
-	readonly statusReady: string;
 	readonly statusLoading: string;
 	readonly mapResolving: string;
 	readonly filterPriceLabel: string;
 	readonly noMatchingCompetitors: string;
 	readonly clearFilters: string;
-	readonly appliedInsightLabel: string;
 }
 
 export const COMMON_COPY: Record<Locale, CommonCopy> = {
@@ -111,19 +113,16 @@ export const COMMON_COPY: Record<Locale, CommonCopy> = {
 		viewCompletedResearch: "View completed research",
 		restartDemo: "Start over",
 		backToResearch: "Back to research",
-		backToWebsite: "Back to website",
 		publishedTitle: "Your store is ready to launch",
 		publishedBody:
 			"Petra, Machu, Angkor, Alexandria, and Rio finished your demo launch kit. Start over to try another path.",
 		statusRunning: "Running",
 		statusPlanning: "Planning",
-		statusReady: "Ready",
 		statusLoading: "Loading",
 		mapResolving: "District map and competitor profiles",
 		filterPriceLabel: "Price level filter",
 		noMatchingCompetitors: "No competitors match the current filters.",
 		clearFilters: "Clear filters",
-		appliedInsightLabel: "Applied from research",
 	},
 	ar: {
 		demoData: "بيانات تجريبية",
@@ -146,19 +145,16 @@ export const COMMON_COPY: Record<Locale, CommonCopy> = {
 		viewCompletedResearch: "عرض نتائج البحث المكتملة",
 		restartDemo: "ابدأ من جديد",
 		backToResearch: "العودة إلى البحث",
-		backToWebsite: "العودة إلى الموقع",
 		publishedTitle: "متجرك جاهز للإطلاق",
 		publishedBody:
 			"أكملت بترا وماتشو وأنغكور والإسكندرية وريو حزمة الإطلاق التجريبية. ابدأ من جديد لتجربة مسار آخر.",
 		statusRunning: "قيد العمل",
 		statusPlanning: "تخطيط",
-		statusReady: "جاهز",
 		statusLoading: "جاري التحميل",
 		mapResolving: "خريطة الحي وملفات المنافسين",
 		filterPriceLabel: "تصفية مستوى السعر",
 		noMatchingCompetitors: "لا يوجد منافسون يطابقون عوامل التصفية الحالية.",
 		clearFilters: "مسح التصفية",
-		appliedInsightLabel: "معتمد من البحث",
 	},
 };
 
@@ -435,8 +431,8 @@ export interface PathDataset {
 	readonly yourTargetPrice: number;
 	readonly yourTargetRating: number;
 	readonly areaAvgPrice: number;
+	readonly reviewCount: number;
 	readonly priceDomain: readonly [number, number];
-	readonly priceTicks: readonly number[];
 	readonly hoursStart: number;
 	readonly hoursEnd: number;
 	readonly yourOpenSpan: { readonly start: number; readonly end: number };
@@ -454,23 +450,24 @@ export interface PathDataset {
 	readonly copy: Record<
 		Locale,
 		{
-			readonly brandName: string;
 			readonly pageTitle: string;
 			readonly pageSubtitle: string;
 			readonly liveTitle: string;
 			readonly liveSubtitle: string;
 			readonly liveFeedTitle: string;
-			readonly stats: readonly {
-				readonly label: string;
-				readonly value: string;
-				readonly delta: string;
-				readonly tone: "neutral" | "success";
-			}[];
+			readonly statLabels: {
+				readonly competitors: string;
+				readonly competitorsFoot: string;
+				readonly reviews: string;
+				readonly reviewsFoot: string;
+				readonly avgPrice: string;
+				readonly gap: string;
+				readonly gapValue: string;
+			};
 			readonly liveStats: readonly {
 				readonly label: string;
 				readonly target: number;
-				readonly delta: string;
-				readonly tone: "neutral" | "success";
+				readonly foot: string;
 			}[];
 			readonly filterAll: string;
 			readonly filterBudget: string;
@@ -496,7 +493,6 @@ export interface PathDataset {
 			readonly detailComplaint: string;
 			readonly priceChartTitle: string;
 			readonly priceChartSubtitle: string;
-			readonly priceChartLabel: string;
 			readonly scatterTitle: string;
 			readonly scatterSubtitle: string;
 			readonly scatterXLabel: string;
@@ -528,8 +524,8 @@ const BURGERS_DATASET: PathDataset = {
 	yourTargetPrice: 34,
 	yourTargetRating: 4.65,
 	areaAvgPrice: 38,
+	reviewCount: 1240,
 	priceDomain: [28, 52],
-	priceTicks: [30, 35, 40, 45, 50],
 	hoursStart: 11,
 	hoursEnd: 3,
 	yourOpenSpan: { start: 18, end: 3 },
@@ -932,23 +928,25 @@ const BURGERS_DATASET: PathDataset = {
 	],
 	copy: {
 		en: {
-			brandName: "Night Griddle",
 			pageTitle: "Olaya District burger market research",
 			pageSubtitle: "Conducted by Machu · 2 km radius around Olaya District",
 			liveTitle: "Researching Olaya District burger market",
 			liveSubtitle: "Machu is scanning maps, delivery apps, social posts and public reviews",
 			liveFeedTitle: "Live research activity",
-			stats: [
-				{ label: "Competitors mapped", value: "6", delta: "Within 2 km", tone: "neutral" },
-				{ label: "Reviews analysed", value: "1,240", delta: "Maps & delivery apps", tone: "neutral" },
-				{ label: "Avg classic burger", value: "SAR 38", delta: "Your target SAR 34", tone: "success" },
-				{ label: "Late-night gap", value: "After 01:00", delta: "0 of 6 open", tone: "success" },
-			],
+			statLabels: {
+				competitors: "Competitors mapped",
+				competitorsFoot: "Within 2 km",
+				reviews: "Reviews analysed",
+				reviewsFoot: "Maps & delivery apps",
+				avgPrice: "Avg classic burger",
+				gap: "Late-night gap",
+				gapValue: "After 01:00",
+			},
 			liveStats: [
-				{ label: "Competitors found", target: 6, delta: "Maps · Olaya District 2 km", tone: "neutral" },
-				{ label: "Reviews read", target: 1240, delta: "Streaming live", tone: "success" },
-				{ label: "Menu items compared", target: 54, delta: "Delivery apps", tone: "neutral" },
-				{ label: "Hours windows checked", target: 96, delta: "Detecting gaps…", tone: "neutral" },
+				{ label: "Competitors found", target: 6, foot: "Maps · Olaya District 2 km" },
+				{ label: "Reviews read", target: 1240, foot: "Streaming live" },
+				{ label: "Menu items compared", target: 54, foot: "Delivery apps" },
+				{ label: "Hours windows checked", target: 96, foot: "Detecting gaps…" },
 			],
 			filterAll: "All prices",
 			filterBudget: "Budget",
@@ -968,7 +966,6 @@ const BURGERS_DATASET: PathDataset = {
 			detailComplaint: "Common complaint",
 			priceChartTitle: "Comparable classic burger price",
 			priceChartSubtitle: "SAR per house burger · your SAR 34 plan compared with nearby competitors",
-			priceChartLabel: "Comparable classic burger prices in SAR",
 			scatterTitle: "Price vs rating",
 			scatterSubtitle: "Positioning across nearby competitors · solid dot marks your planned spot",
 			scatterXLabel: "Classic burger price (SAR)",
@@ -990,23 +987,25 @@ const BURGERS_DATASET: PathDataset = {
 			websiteDoneSubtitle: "Click any section to inspect why Angkor built it that way",
 		},
 		ar: {
-			brandName: "نايت غريدل",
 			pageTitle: "دراسة سوق البرجر في حي العليا",
 			pageSubtitle: "أعدّها ماتشو · نطاق ٢ كم حول حي العليا",
 			liveTitle: "جاري دراسة سوق البرجر في حي العليا",
 			liveSubtitle: "يفحص ماتشو الخرائط وتطبيقات التوصيل ومنشورات الشبكات والمراجعات",
 			liveFeedTitle: "نشاط البحث المباشر",
-			stats: [
-				{ label: "المنافسون المرصودون", value: "٦", delta: "ضمن ٢ كم", tone: "neutral" },
-				{ label: "المراجعات المحلّلة", value: "١٬٢٤٠", delta: "خرائط وتوصيل", tone: "neutral" },
-				{ label: "متوسط البرجر الكلاسيكي", value: "٣٨ ر.س", delta: "سعرك المقترح ٣٤ ر.س", tone: "success" },
-				{ label: "فجوة آخر الليل", value: "بعد ٠١:٠٠", delta: "٠ من ٦ مفتوح", tone: "success" },
-			],
+			statLabels: {
+				competitors: "المنافسون المرصودون",
+				competitorsFoot: "ضمن ٢ كم",
+				reviews: "المراجعات المحلّلة",
+				reviewsFoot: "خرائط وتوصيل",
+				avgPrice: "متوسط البرجر الكلاسيكي",
+				gap: "فجوة آخر الليل",
+				gapValue: "بعد ٠١:٠٠",
+			},
 			liveStats: [
-				{ label: "المنافسون المرصودون", target: 6, delta: "الخرائط · حي العليا ٢ كم", tone: "neutral" },
-				{ label: "المراجعات المقروءة", target: 1240, delta: "تحديث مباشر", tone: "success" },
-				{ label: "الأصناف المقارنة", target: 54, delta: "تطبيقات التوصيل", tone: "neutral" },
-				{ label: "فترات الساعات المفحوصة", target: 96, delta: "رصد الفجوات…", tone: "neutral" },
+				{ label: "المنافسون المرصودون", target: 6, foot: "الخرائط · حي العليا ٢ كم" },
+				{ label: "المراجعات المقروءة", target: 1240, foot: "تحديث مباشر" },
+				{ label: "الأصناف المقارنة", target: 54, foot: "تطبيقات التوصيل" },
+				{ label: "فترات الساعات المفحوصة", target: 96, foot: "رصد الفجوات…" },
 			],
 			filterAll: "كل الأسعار",
 			filterBudget: "اقتصادي",
@@ -1026,7 +1025,6 @@ const BURGERS_DATASET: PathDataset = {
 			detailComplaint: "أبرز شكوى",
 			priceChartTitle: "مقارنة سعر البرجر الكلاسيكي",
 			priceChartSubtitle: "بالريال السعودي · خطتك عند ٣٤ ر.س مقارنة بالمنافسين القريبين",
-			priceChartLabel: "مقارنة أسعار البرجر الكلاسيكي بالريال السعودي",
 			scatterTitle: "السعر مقابل التقييم",
 			scatterSubtitle: "توزيع المنافسين القريبين · النقطة الداكنة تمثل موقعك المستهدف",
 			scatterXLabel: "سعر البرجر الكلاسيكي (ر.س)",
@@ -1058,8 +1056,8 @@ const CAFE_DATASET: PathDataset = {
 	yourTargetPrice: 22,
 	yourTargetRating: 4.7,
 	areaAvgPrice: 26,
+	reviewCount: 980,
 	priceDomain: [16, 34],
-	priceTicks: [18, 22, 26, 30, 34],
 	hoursStart: 6,
 	hoursEnd: 22,
 	yourOpenSpan: { start: 6, end: 22 },
@@ -1437,23 +1435,25 @@ const CAFE_DATASET: PathDataset = {
 	],
 	copy: {
 		en: {
-			brandName: "Dunes Roastery",
 			pageTitle: "Cedar Quarter café market research",
 			pageSubtitle: "Conducted by Machu · 2 km radius around Cedar Quarter",
 			liveTitle: "Researching Cedar Quarter café market",
 			liveSubtitle: "Machu is scanning maps, delivery apps, social posts and public reviews",
 			liveFeedTitle: "Live research activity",
-			stats: [
-				{ label: "Competitors mapped", value: "6", delta: "Within 2 km", tone: "neutral" },
-				{ label: "Reviews analysed", value: "980", delta: "Maps & delivery apps", tone: "neutral" },
-				{ label: "Avg signature drink", value: "SAR 26", delta: "Your target SAR 22", tone: "success" },
-				{ label: "Morning gap", value: "06:00 – 08:00", delta: "0 of 6 open", tone: "success" },
-			],
+			statLabels: {
+				competitors: "Competitors mapped",
+				competitorsFoot: "Within 2 km",
+				reviews: "Reviews analysed",
+				reviewsFoot: "Maps & delivery apps",
+				avgPrice: "Avg signature drink",
+				gap: "Morning gap",
+				gapValue: "06:00 – 08:00",
+			},
 			liveStats: [
-				{ label: "Competitors found", target: 6, delta: "Maps · Cedar Quarter 2 km", tone: "neutral" },
-				{ label: "Reviews read", target: 980, delta: "Streaming live", tone: "success" },
-				{ label: "Drinks compared", target: 42, delta: "Delivery apps", tone: "neutral" },
-				{ label: "Hours windows checked", target: 96, delta: "Detecting gaps…", tone: "neutral" },
+				{ label: "Competitors found", target: 6, foot: "Maps · Cedar Quarter 2 km" },
+				{ label: "Reviews read", target: 980, foot: "Streaming live" },
+				{ label: "Drinks compared", target: 42, foot: "Delivery apps" },
+				{ label: "Hours windows checked", target: 96, foot: "Detecting gaps…" },
 			],
 			filterAll: "All prices",
 			filterBudget: "Budget",
@@ -1473,7 +1473,6 @@ const CAFE_DATASET: PathDataset = {
 			detailComplaint: "Common complaint",
 			priceChartTitle: "Comparable signature drink price",
 			priceChartSubtitle: "SAR per house latte or matcha · your SAR 22 plan compared with nearby cafés",
-			priceChartLabel: "Comparable signature drink prices in SAR",
 			scatterTitle: "Price vs rating",
 			scatterSubtitle: "Positioning across nearby cafés · solid dot marks your planned spot",
 			scatterXLabel: "Signature drink price (SAR)",
@@ -1495,23 +1494,25 @@ const CAFE_DATASET: PathDataset = {
 			websiteDoneSubtitle: "Click any section to inspect why Angkor built it that way",
 		},
 		ar: {
-			brandName: "محمصة الكثبان",
 			pageTitle: "دراسة سوق المقاهي في حي الأرز",
 			pageSubtitle: "أعدّها ماتشو · نطاق ٢ كم حول حي الأرز",
 			liveTitle: "جاري دراسة سوق المقاهي في حي الأرز",
 			liveSubtitle: "يفحص ماتشو الخرائط وتطبيقات التوصيل ومنشورات الشبكات والمراجعات",
 			liveFeedTitle: "نشاط البحث المباشر",
-			stats: [
-				{ label: "المنافسون المرصودون", value: "٦", delta: "ضمن ٢ كم", tone: "neutral" },
-				{ label: "المراجعات المحلّلة", value: "٩٨٠", delta: "خرائط وتوصيل", tone: "neutral" },
-				{ label: "متوسط المشروب المميز", value: "٢٦ ر.س", delta: "سعرك المقترح ٢٢ ر.س", tone: "success" },
-				{ label: "فجوة الصباح", value: "٠٦:٠٠ – ٠٨:٠٠", delta: "٠ من ٦ مفتوح", tone: "success" },
-			],
+			statLabels: {
+				competitors: "المنافسون المرصودون",
+				competitorsFoot: "ضمن ٢ كم",
+				reviews: "المراجعات المحلّلة",
+				reviewsFoot: "خرائط وتوصيل",
+				avgPrice: "متوسط المشروب المميز",
+				gap: "فجوة الصباح",
+				gapValue: "٠٦:٠٠ – ٠٨:٠٠",
+			},
 			liveStats: [
-				{ label: "المنافسون المرصودون", target: 6, delta: "الخرائط · حي الأرز ٢ كم", tone: "neutral" },
-				{ label: "المراجعات المقروءة", target: 980, delta: "تحديث مباشر", tone: "success" },
-				{ label: "المشروبات المقارنة", target: 42, delta: "تطبيقات التوصيل", tone: "neutral" },
-				{ label: "فترات الساعات المفحوصة", target: 96, delta: "رصد الفجوات…", tone: "neutral" },
+				{ label: "المنافسون المرصودون", target: 6, foot: "الخرائط · حي الأرز ٢ كم" },
+				{ label: "المراجعات المقروءة", target: 980, foot: "تحديث مباشر" },
+				{ label: "المشروبات المقارنة", target: 42, foot: "تطبيقات التوصيل" },
+				{ label: "فترات الساعات المفحوصة", target: 96, foot: "رصد الفجوات…" },
 			],
 			filterAll: "كل الأسعار",
 			filterBudget: "اقتصادي",
@@ -1531,7 +1532,6 @@ const CAFE_DATASET: PathDataset = {
 			detailComplaint: "أبرز شكوى",
 			priceChartTitle: "مقارنة سعر المشروب المميز",
 			priceChartSubtitle: "بالريال السعودي · خطتك عند ٢٢ ر.س مقارنة بالمقاهي القريبة",
-			priceChartLabel: "مقارنة أسعار المشروبات المميزة بالريال السعودي",
 			scatterTitle: "السعر مقابل التقييم",
 			scatterSubtitle: "توزيع المقاهي القريبة · النقطة الداكنة تمثل موقعك المستهدف",
 			scatterXLabel: "سعر المشروب المميز (ر.س)",
@@ -1563,8 +1563,8 @@ const CANTINA_DATASET: PathDataset = {
 	yourTargetPrice: 46,
 	yourTargetRating: 4.65,
 	areaAvgPrice: 52,
+	reviewCount: 860,
 	priceDomain: [34, 68],
-	priceTicks: [36, 44, 52, 60, 68],
 	hoursStart: 12,
 	hoursEnd: 24,
 	yourOpenSpan: { start: 12, end: 0 },
@@ -1942,23 +1942,25 @@ const CANTINA_DATASET: PathDataset = {
 	],
 	copy: {
 		en: {
-			brandName: "Sol & Comal Cantina",
 			pageTitle: "Palm Promenade cantina market research",
 			pageSubtitle: "Conducted by Machu · 2 km radius around Palm Promenade",
 			liveTitle: "Researching Palm Promenade cantina market",
 			liveSubtitle: "Machu is scanning maps, delivery apps, social posts and public reviews",
 			liveFeedTitle: "Live research activity",
-			stats: [
-				{ label: "Competitors mapped", value: "6", delta: "Within 2 km", tone: "neutral" },
-				{ label: "Reviews analysed", value: "860", delta: "Maps & delivery apps", tone: "neutral" },
-				{ label: "Avg signature main", value: "SAR 52", delta: "Your target SAR 46", tone: "success" },
-				{ label: "Midday gap", value: "14:00 – 17:00", delta: "0 of 6 open", tone: "success" },
-			],
+			statLabels: {
+				competitors: "Competitors mapped",
+				competitorsFoot: "Within 2 km",
+				reviews: "Reviews analysed",
+				reviewsFoot: "Maps & delivery apps",
+				avgPrice: "Avg signature main",
+				gap: "Midday gap",
+				gapValue: "14:00 – 17:00",
+			},
 			liveStats: [
-				{ label: "Competitors found", target: 6, delta: "Maps · Palm Promenade 2 km", tone: "neutral" },
-				{ label: "Reviews read", target: 860, delta: "Streaming live", tone: "success" },
-				{ label: "Dishes compared", target: 48, delta: "Delivery apps", tone: "neutral" },
-				{ label: "Hours windows checked", target: 72, delta: "Detecting gaps…", tone: "neutral" },
+				{ label: "Competitors found", target: 6, foot: "Maps · Palm Promenade 2 km" },
+				{ label: "Reviews read", target: 860, foot: "Streaming live" },
+				{ label: "Dishes compared", target: 48, foot: "Delivery apps" },
+				{ label: "Hours windows checked", target: 72, foot: "Detecting gaps…" },
 			],
 			filterAll: "All prices",
 			filterBudget: "Budget",
@@ -1978,7 +1980,6 @@ const CANTINA_DATASET: PathDataset = {
 			detailComplaint: "Common complaint",
 			priceChartTitle: "Comparable signature main price",
 			priceChartSubtitle: "SAR per main plate · your SAR 46 plan compared with nearby cantinas",
-			priceChartLabel: "Comparable signature main prices in SAR",
 			scatterTitle: "Price vs rating",
 			scatterSubtitle: "Positioning across nearby cantinas · solid dot marks your planned spot",
 			scatterXLabel: "Signature main price (SAR)",
@@ -2000,23 +2001,25 @@ const CANTINA_DATASET: PathDataset = {
 			websiteDoneSubtitle: "Click any section to inspect why Angkor built it that way",
 		},
 		ar: {
-			brandName: "سول آند كومال كانتينا",
 			pageTitle: "دراسة سوق المطاعم المكسيكية في ممشى النخيل",
 			pageSubtitle: "أعدّها ماتشو · نطاق ٢ كم حول ممشى النخيل",
 			liveTitle: "جاري دراسة سوق المطاعم المكسيكية في ممشى النخيل",
 			liveSubtitle: "يفحص ماتشو الخرائط وتطبيقات التوصيل ومنشورات الشبكات والمراجعات",
 			liveFeedTitle: "نشاط البحث المباشر",
-			stats: [
-				{ label: "المنافسون المرصودون", value: "٦", delta: "ضمن ٢ كم", tone: "neutral" },
-				{ label: "المراجعات المحلّلة", value: "٨٦٠", delta: "خرائط وتوصيل", tone: "neutral" },
-				{ label: "متوسط الطبق الرئيسي", value: "٥٢ ر.س", delta: "سعرك المقترح ٤٦ ر.س", tone: "success" },
-				{ label: "فجوة الغداء المتأخر", value: "١٤:٠٠ – ١٧:٠٠", delta: "٠ من ٦ مفتوح", tone: "success" },
-			],
+			statLabels: {
+				competitors: "المنافسون المرصودون",
+				competitorsFoot: "ضمن ٢ كم",
+				reviews: "المراجعات المحلّلة",
+				reviewsFoot: "خرائط وتوصيل",
+				avgPrice: "متوسط الطبق الرئيسي",
+				gap: "فجوة الغداء المتأخر",
+				gapValue: "١٤:٠٠ – ١٧:٠٠",
+			},
 			liveStats: [
-				{ label: "المنافسون المرصودون", target: 6, delta: "الخرائط · ممشى النخيل ٢ كم", tone: "neutral" },
-				{ label: "المراجعات المقروءة", target: 860, delta: "تحديث مباشر", tone: "success" },
-				{ label: "الأطباق المقارنة", target: 48, delta: "تطبيقات التوصيل", tone: "neutral" },
-				{ label: "فترات الساعات المفحوصة", target: 72, delta: "رصد الفجوات…", tone: "neutral" },
+				{ label: "المنافسون المرصودون", target: 6, foot: "الخرائط · ممشى النخيل ٢ كم" },
+				{ label: "المراجعات المقروءة", target: 860, foot: "تحديث مباشر" },
+				{ label: "الأطباق المقارنة", target: 48, foot: "تطبيقات التوصيل" },
+				{ label: "فترات الساعات المفحوصة", target: 72, foot: "رصد الفجوات…" },
 			],
 			filterAll: "كل الأسعار",
 			filterBudget: "اقتصادي",
@@ -2036,7 +2039,6 @@ const CANTINA_DATASET: PathDataset = {
 			detailComplaint: "أبرز شكوى",
 			priceChartTitle: "مقارنة سعر الطبق الرئيسي",
 			priceChartSubtitle: "بالريال السعودي · خطتك عند ٤٦ ر.س مقارنة بالمطاعم القريبة",
-			priceChartLabel: "مقارنة أسعار الأطباق الرئيسية بالريال السعودي",
 			scatterTitle: "السعر مقابل التقييم",
 			scatterSubtitle: "توزيع المطاعم القريبة · النقطة الداكنة تمثل موقعك المستهدف",
 			scatterXLabel: "سعر الطبق الرئيسي (ر.س)",

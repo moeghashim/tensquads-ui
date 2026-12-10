@@ -1,26 +1,13 @@
+"use client";
+
 import { createElement } from "react";
-import { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "./Menu.js";
-
-const menuItemSchema = z.object({
-	label: z.string().min(1).describe("Visible action label"),
-	value: z.string().min(1).describe("Selected action value returned to the client"),
-	danger: z.boolean().default(false).describe("Whether this is a destructive action"),
-	disabled: z.boolean().default(false).describe("Whether this action is unavailable"),
-});
-
-const menuPropsSchema = z.object({
-	label: z.string().min(1).describe("Accessible trigger label"),
-	items: z.array(menuItemSchema).min(1).max(6).describe("Actions shown in the menu"),
-});
+import { MenuOpenUISpec, menuPropsSchema } from "./Menu.openui.schema.js";
 
 export const MenuOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Menu",
-	description:
-		"A button menu with up to six serializable actions. Each action has a label and value, with optional danger and disabled states. A destructive action is placed last after a separator.",
-	props: menuPropsSchema,
+	...MenuOpenUISpec,
 	component: ({ props }) => {
 		const { label, items: actions } = menuPropsSchema.parse(props);
 		const dangerItems = actions.filter((item) => item.danger);
@@ -41,6 +28,7 @@ export const MenuOpenUI: OpenUIComponentDefinition = defineComponent({
 								value: dangerItem.value,
 								disabled: dangerItem.disabled,
 								destructive: true,
+								"data-agent-confirm": dangerItem.label,
 							},
 							dangerItem.label,
 						),

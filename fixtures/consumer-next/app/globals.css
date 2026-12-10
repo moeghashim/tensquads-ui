@@ -1,0 +1,8 @@
+@layer ui-sdk, tensquads;
+@import "@tensquads/ui/fonts.css";
+@import "@tensquads/ui/tokens.css";
+@import "@tensquads/ui/styles.css";
+@import "@tensquads/ui/base.css";
+@import "./dashboard/dashboard.css";
+@import "./onboarding/onboarding.css";
+@import "./onboarding/menu/menu-kiosk.css";

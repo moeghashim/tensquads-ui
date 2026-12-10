@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { filterRoutes, isAnyRouteSelected, isRoutePrefixSelected, isRouteSelected } from "./helpers/e2e-filters";
 import { expectSharedInlineEdges, openPreview } from "./helpers/preview";
@@ -6,35 +7,23 @@ const widths = [1440, 1024, 390] as const;
 
 const state = { locale: "en", direction: "ltr", theme: "light" } as const;
 
-for (const [group, matches] of [
-	["component docs", (path: string) => path.startsWith("/components/")],
-	["foundations and references", (path: string) => /^\/(foundations|reference)\//.test(path)],
-	["top-level pages and demos", (path: string) => !/^\/(components|foundations|reference)\//.test(path)],
-] as const) {
-	test(`${group} use the shared inline edges in ltr`, async ({ page, request }) => {
-		test.setTimeout(120_000);
-		const index = await (await request.get("/llms.txt")).text();
-		const paths = Array.from(index.matchAll(/^- \[[^\]]+\]\((https:\/\/[^)]+\.md)\): .+$/gm), ([, url]) => {
-			const path = new URL(url).pathname;
-			return path === "/index.md" ? "/" : path.slice(0, -3);
-		}).filter(matches);
-		expect(paths.length).toBeGreaterThan(0);
-		const selectedPaths = filterRoutes(paths, (path) => path);
-		test.skip(selectedPaths.length === 0, `No ${group} routes in E2E_ROUTES`);
+// Use the published index as the route inventory; each page gets its own timeout.
+const index = readFileSync(new URL("../llms.txt", import.meta.url), "utf8");
+const paths = Array.from(index.matchAll(/^- \[[^\]]+\]\((https:\/\/[^)]+\.md)\): .+$/gm), ([, url]) => new URL(url))
+	.filter((url) => url.origin === "https://tensquads-ui-preview.mohanadgh.workers.dev")
+	.map(({ pathname }) => (pathname === "/index.md" ? "/" : pathname.slice(0, -3)));
 
-		const height = 900;
-
-		for (const path of selectedPaths) {
-			await openPreview(page, state, path);
-			for (const width of widths) {
-				await page.setViewportSize({ width, height });
-				await expectSharedInlineEdges(page, path, width, state.direction);
-				if (width === 390) {
-					expect(
-						await page.evaluate(() => document.documentElement.scrollWidth),
-						`Horizontal overflow on ${path}, ${width}px, ltr`,
-					).toBeLessThanOrEqual(width);
-				}
+for (const path of filterRoutes([...new Set(paths)], (path) => path)) {
+	test(`${path} uses the shared inline edges in ltr`, async ({ page }) => {
+		await openPreview(page, state, path);
+		for (const width of widths) {
+			await page.setViewportSize({ width, height: 900 });
+			await expectSharedInlineEdges(page, path, width, state.direction);
+			if (width === 390) {
+				expect(
+					await page.evaluate(() => document.documentElement.scrollWidth),
+					`Horizontal overflow on ${path}, ${width}px, ltr`,
+				).toBeLessThanOrEqual(width);
 			}
 		}
 	});

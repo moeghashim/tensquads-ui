@@ -29,6 +29,10 @@ import { CopyField } from "@tensquads/ui/react";
 />
 ```
 
+## OpenUI
+
+Use `CopyField(label, value, description?, copyLabel?, copiedLabel?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`).
+
 ## Credits
 
 Takes the read-only copyable endpoint field idea from UI Stacks (MIT), rebuilt on UI SDK `Input`, `Button`, and Agent-UI tokens.

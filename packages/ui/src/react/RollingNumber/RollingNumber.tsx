@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import type { Locale } from "../../schemas/index.js";
+import { formatRollingValue } from "../internal/motion/format.js";
 import { RollingDigits } from "../internal/motion/RollingDigits.js";
 
 export type RollingNumberProps = Omit<ComponentProps<"span">, "children"> & {
@@ -8,12 +9,6 @@ export type RollingNumberProps = Omit<ComponentProps<"span">, "children"> & {
 	format?: Intl.NumberFormatOptions;
 	label?: string;
 };
-
-function formatRollingValue(value: number, locale: Locale, format?: Intl.NumberFormatOptions): string {
-	if (!Number.isFinite(value)) return String(value);
-	const intlLocale = locale === "ar" ? "ar-EG-u-nu-arab" : "en-US";
-	return new Intl.NumberFormat(intlLocale, format).format(value);
-}
 
 export function RollingNumber({ value, locale = "en", format, label, className, ...props }: RollingNumberProps) {
 	const formatted = formatRollingValue(value, locale, format);

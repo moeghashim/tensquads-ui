@@ -23,11 +23,13 @@ import { OnboardingDemo } from "../../../../templates/onboarding/OnboardingDemo"
 import { Products } from "../../../../templates/products/Products";
 import { Settings, type SettingsProps, settingsCopy } from "../../../../templates/settings/Settings";
 import { TeamBoard } from "../../../../templates/team-board/TeamBoard";
+import { MarkdownProse, slugifyHeading } from "../components/docs/markdown-document";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure } from "../components/docs-rail";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { computeStageScale } from "../components/stage-scale";
 import { siteCopy } from "../copy";
+import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath } from "../markdown-path";
 import { getPreviewState, type Locale } from "../state";
 import {
@@ -43,6 +45,12 @@ import {
 	templates,
 	templatesByGroup,
 } from "../template-catalog";
+import {
+	extractReadmeH2Headings,
+	extractReadmeSection,
+	isTemplateSourceFile,
+	parseTemplateReadmeFiles,
+} from "../template-readme";
 import "../../../../templates/app-shell/app-shell.css";
 import "../../../../templates/chat/chat.css";
 import "../../../../templates/dashboard/dashboard.css";
@@ -56,7 +64,16 @@ import "../../../../templates/team-board/team-board.css";
 import "../styles/components-index.css";
 import "../styles/templates.css";
 
-const sources = import.meta.glob<string>("../../../../templates/*/*.{tsx,css}", {
+const sources = import.meta.glob<string>(
+	["../../../../templates/**/*.{ts,tsx,css}", "!../../../../templates/**/*.test.{ts,tsx}"],
+	{
+		query: "?raw",
+		import: "default",
+		eager: true,
+	},
+);
+
+const readmes = import.meta.glob<string>("../../../../templates/*/README.md", {
 	query: "?raw",
 	import: "default",
 	eager: true,
@@ -284,60 +301,57 @@ function ScaledStageFrame({ src, title, mode }: { src: string; title: string; mo
 }
 
 function TemplateCodeCard({
-	tsxFile,
-	cssFile,
-	source,
-	styles,
+	files,
 	activeFile,
 	onFileChange,
 	copyLabel,
 	copiedLabel,
 	failedLabel,
 }: {
-	tsxFile: string;
-	cssFile: string;
-	source: string;
-	styles: string;
-	activeFile: "tsx" | "css";
-	onFileChange: (file: "tsx" | "css") => void;
+	files: readonly { path: string; code?: string; href: string }[];
+	activeFile: string;
+	onFileChange: (file: string) => void;
 	copyLabel: string;
 	copiedLabel: string;
 	failedLabel: string;
 }) {
-	const activeCode = activeFile === "tsx" ? source : styles;
+	const current = files.find((item) => item.path === activeFile) ?? files[0];
+	const activeCode = current?.code ?? "";
+	const activePath = current?.path ?? "";
 	return (
 		<div className="code-card">
 			<div className="code-card__bar">
 				<div className="code-card__files" dir="ltr">
-					<button
-						type="button"
-						className={activeFile === "tsx" ? "code-file is-active" : "code-file"}
-						aria-pressed={activeFile === "tsx"}
-						onClick={() => onFileChange("tsx")}
-					>
-						{tsxFile}
-					</button>
-					<button
-						type="button"
-						className={activeFile === "css" ? "code-file is-active" : "code-file"}
-						aria-pressed={activeFile === "css"}
-						onClick={() => onFileChange("css")}
-					>
-						{cssFile}
-					</button>
+					{files.map((item) => (
+						<button
+							key={item.path}
+							type="button"
+							className={activePath === item.path ? "code-file is-active" : "code-file"}
+							aria-pressed={activePath === item.path}
+							onClick={() => onFileChange(item.path)}
+						>
+							{item.path}
+						</button>
+					))}
 				</div>
-				<CopyButton
-					value={activeCode}
-					variant="ghost"
-					size="sm"
-					labels={{ copy: copyLabel, copied: copiedLabel, failed: failedLabel }}
-				/>
+				{current?.code !== undefined && (
+					<CopyButton
+						value={activeCode}
+						variant="ghost"
+						size="sm"
+						labels={{ copy: copyLabel, copied: copiedLabel, failed: failedLabel }}
+					/>
+				)}
 			</div>
 			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable code regions must be keyboard focusable */}
 			<div className="code-card__body" dir="ltr" tabIndex={0}>
-				<pre>
-					<code>{activeCode}</code>
-				</pre>
+				{current?.code !== undefined ? (
+					<pre>
+						<code>{activeCode}</code>
+					</pre>
+				) : (
+					<a href={current?.href}>Image: {activePath}</a>
+				)}
 			</div>
 		</div>
 	);
@@ -358,7 +372,29 @@ function TemplatePage() {
 	const styleFile = `${path}/${cssFilename}`;
 	const source = sources[`../../../../${file}`];
 	const styles = sources[`../../../../${styleFile}`];
-	if (source === undefined || styles === undefined) throw new Error(`Missing source for template ${name}`);
+	const readme = readmes[`../../../../${path}/README.md`];
+	if (source === undefined || styles === undefined || readme === undefined) {
+		throw new Error(`Missing source for template ${name}`);
+	}
+	const readmeSections = extractReadmeH2Headings(readme)
+		.map((heading) => ({
+			heading,
+			id: slugifyHeading(heading) || "section",
+			body: extractReadmeSection(readme, heading),
+		}))
+		.filter((section) => section.body.length > 0);
+	const resolveReadmeHref = (target: string) =>
+		rewriteRepoLink(target, path, {
+			mode: "html",
+			siteHref: (sitePath, hash) => formatSiteHref(sitePath, hash, search),
+		});
+	const codeFiles = parseTemplateReadmeFiles(readme).map((relPath) => {
+		const code = sources[`../../../../${path}/${relPath}`];
+		if (isTemplateSourceFile(relPath) && code === undefined) {
+			throw new Error(`Missing source file ${path}/${relPath} listed in README.md`);
+		}
+		return { path: relPath, code, href: `https://github.com/moeghashim/tensquads-ui/blob/main/${path}/${relPath}` };
+	});
 
 	const [stageTab, setStageTab] = useState<"preview" | "code" | "components">("preview");
 	const [stageLocale, setStageLocale] = useState<Locale | null>(null);
@@ -366,7 +402,7 @@ function TemplatePage() {
 	const [stageWidthChoice, setStageWidthChoice] = useState<"fit" | "phone" | null>(null);
 	const [compactViewport, setCompactViewport] = useState(false);
 	const [expanded, setExpanded] = useState(false);
-	const [codeFile, setCodeFile] = useState<"tsx" | "css">("tsx");
+	const [codeFile, setCodeFile] = useState<string>(codeFiles[0]?.path ?? entry.file);
 	const prevNameRef = useRef(name);
 
 	useIsomorphicLayoutEffect(() => {
@@ -383,9 +419,9 @@ function TemplatePage() {
 		if (prevNameRef.current === name) return;
 		prevNameRef.current = name;
 		setStageTab("preview");
-		setCodeFile("tsx");
+		setCodeFile(codeFiles[0]?.path ?? entry.file);
 		setExpanded(false);
-	}, [name]);
+	}, [name, codeFiles, entry.file]);
 
 	const previewLocale = stageLocale ?? locale;
 	const explicitDir = search.dir === "rtl" || search.dir === "ltr" ? search.dir : undefined;
@@ -459,10 +495,8 @@ function TemplatePage() {
 	const tocItems = [
 		{ id: "overview", label: copy.toc.overview, active: true },
 		{ id: "when-to-use", label: copy.toc.whenToUse },
-		{ id: "components-used", label: copy.toc.componentsUsed },
 		{ id: "code", label: copy.toc.code },
-		{ id: "layout", label: copy.toc.layout },
-		{ id: "motion", label: copy.toc.motion },
+		...readmeSections.map(({ id, heading }) => ({ id, label: heading })),
 	];
 
 	if (search.frame === true) {
@@ -560,7 +594,7 @@ function TemplatePage() {
 							variant="ghost"
 							size="sm"
 							pill
-							render={<a href={`https://github.com/moeghashim/tensquads-ui/blob/main/${file}`} />}
+							render={<a href={`https://github.com/moeghashim/tensquads-ui/tree/main/${path}`} />}
 						>
 							{copy.github}
 						</Button>
@@ -687,10 +721,7 @@ function TemplatePage() {
 				{stageTab === "code" && (
 					<div className="stage-panel--inset">
 						<TemplateCodeCard
-							tsxFile={entry.file}
-							cssFile={cssFilename}
-							source={source}
-							styles={styles}
+							files={codeFiles}
 							activeFile={codeFile}
 							onFileChange={setCodeFile}
 							copyLabel={copy.copyCode}
@@ -765,51 +796,12 @@ function TemplatePage() {
 				</div>
 			</section>
 
-			<section className="doc-sec" id="components-used" aria-labelledby="components-used-heading">
-				<div className="sl-prose">
-					<h2 id="components-used-heading">{copy.compTitle}</h2>
-					<p className="doc-sec__lead">{copy.compLead(entry.file)}</p>
-				</div>
-				<div className="doc-table-wrap">
-					<table className="doc-table">
-						<thead>
-							<tr>
-								<th scope="col">{copy.compCols[0]}</th>
-								<th scope="col">{copy.compCols[1]}</th>
-							</tr>
-						</thead>
-						<tbody>
-							{entry.components.map((component) => (
-								<tr key={component.name}>
-									<td>
-										<Link
-											className="doc-comp-link"
-											to="/components/$name"
-											params={{ name: component.name }}
-											search={search as never}
-											dir="ltr"
-										>
-											{component.name}
-										</Link>
-									</td>
-									<td>{component.role[locale]}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-			</section>
-
 			<section className="doc-sec" id="code" aria-labelledby="code-heading">
 				<div className="sl-prose">
 					<h2 id="code-heading">{copy.codeTitle}</h2>
-					<p className="doc-sec__lead">{copy.codeLead(entry.file, cssFilename)}</p>
 				</div>
 				<TemplateCodeCard
-					tsxFile={entry.file}
-					cssFile={cssFilename}
-					source={source}
-					styles={styles}
+					files={codeFiles}
 					activeFile={codeFile}
 					onFileChange={setCodeFile}
 					copyLabel={copy.copyCode}
@@ -818,72 +810,36 @@ function TemplatePage() {
 				/>
 			</section>
 
-			<section className="doc-sec" id="layout" aria-labelledby="layout-heading">
-				<div className="sl-prose">
-					<h2 id="layout-heading">{copy.layoutTitle}</h2>
-					<p className="doc-sec__lead">{copy.layoutLead}</p>
-				</div>
-				<div className="doc-table-wrap">
-					<table className="doc-table">
-						<thead>
-							<tr>
-								<th scope="col">{copy.layoutCols[0]}</th>
-								<th scope="col">{copy.layoutCols[1]}</th>
-							</tr>
-						</thead>
-						<tbody>
-							{localized.docs.layoutRows.map(([breakpoint, behavior]) => (
-								<tr key={breakpoint}>
-									<td>
-										<strong>{breakpoint}</strong>
-									</td>
-									<td>{behavior}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-				{name === "app-shell" && (
-					<div id="detail-pages" className="template-preview__detail">
-						<h3>{copy.detail}</h3>
-						<p>{copy.detailBody}</p>
-					</div>
-				)}
-			</section>
+			{copy.readmeLanguageNote && <p className="doc-sec__lead sl-prose">{copy.readmeLanguageNote}</p>}
 
-			<section className="doc-sec" id="motion" aria-labelledby="motion-heading">
-				<div className="sl-prose">
-					<h2 id="motion-heading">{copy.motionTitle}</h2>
-					<p className="doc-sec__lead">{copy.motionLead}</p>
-				</div>
-				<div className="doc-table-wrap">
-					<table className="doc-table">
-						<thead>
-							<tr>
-								<th scope="col">{copy.motionCols[0]}</th>
-								<th scope="col">{copy.motionCols[1]}</th>
-								<th scope="col">{copy.motionCols[2]}</th>
-							</tr>
-						</thead>
-						<tbody>
-							{localized.docs.motionRows.map(([recipe, token, behavior]) => (
-								<tr key={recipe}>
-									<td>
-										<strong>{recipe}</strong>
-									</td>
-									<td>
-										<code className="doc-type" dir="ltr">
-											{token}
-										</code>
-									</td>
-									<td>{behavior}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-				<p className="doc-motion-note sl-prose">{localized.docs.motionNote}</p>
-			</section>
+			<div lang="en" dir="ltr" className="template-readme">
+				{readmeSections.map((section) => (
+					<section
+						key={section.heading}
+						className="doc-sec"
+						id={section.id}
+						aria-labelledby={`${section.id}-heading`}
+					>
+						<div className="sl-prose">
+							<h2 id={`${section.id}-heading`}>{section.heading}</h2>
+							<div className="doc-sec__lead">
+								<MarkdownProse markdown={section.body} showCode headingIds resolveHref={resolveReadmeHref} />
+							</div>
+						</div>
+						{name === "app-shell" && section.heading === "Layout" && (
+							<div
+								id="detail-pages"
+								className="template-preview__detail"
+								lang={locale}
+								dir={locale === "ar" ? "rtl" : "ltr"}
+							>
+								<h3>{copy.detail}</h3>
+								<p>{copy.detailBody}</p>
+							</div>
+						)}
+					</section>
+				))}
+			</div>
 		</DocsLayout>
 	);
 }

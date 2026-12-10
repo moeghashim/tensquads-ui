@@ -5,7 +5,7 @@ Read this before you build a screen. It tells you how a tensquads screen is put 
 This guide is written from what is built. The sources are:
 
 - Tokens: `design/tokens.json`, compiled to `packages/ui/src/tokens/tokens.css`. Every token name starts with `--ts-`.
-- Reference screens: `design/screens/*.dc.html`. Screens other than Main, Home, Onboarding and SignIn load [Main.dc.html](/design/screens/Main.dc.html) with a start view.
+- Reference screens: `design/screens/*.dc.html`. Screens other than Main, Home and SignIn load [Main.dc.html](/design/screens/Main.dc.html) with a start view.
 - The built site: `apps/preview/src/routes/*.tsx`, `apps/preview/src/styles.css` and `apps/preview/src/styles/*.css`. Live at https://tensquads-ui-preview.mohanadgh.workers.dev.
 - Library styles: `packages/ui/src/styles/*.css`.
 
@@ -26,9 +26,10 @@ Do these five steps in order.
    @import "@tensquads/ui/fonts.css";
    @import "@tensquads/ui/tokens.css";
    @import "@tensquads/ui/styles.css";
+   @import "@tensquads/ui/base.css";
    ```
 
-   Source: `.agents/skills/tensquads-ui/SKILL.md`. Arabic pages use `lang="ar" dir="rtl"`. Without `data-theme`, the page follows the system theme.
+   See [consumer setup](https://github.com/moeghashim/tensquads-ui/blob/main/README.md#styles-locale-and-theme) for the stylesheet contract. Arabic pages use `lang="ar" dir="rtl"`. Without `data-theme`, the page follows the system theme.
 
 2. **Pick the closest page layout and its reference screen.** Use the table in section 4. Open the reference screen file and the live page side by side. Copy the page layout and its styles from `templates/` or the [Templates preview](https://tensquads-ui-preview.mohanadgh.workers.dev/templates).
 
@@ -97,7 +98,7 @@ From top to bottom:
 
 - **Inside the app** there is no header bar. The PageHeader is the first thing in the content area.
 - **Workflow builder**: see section 4.6 for the shared site header and builder toolbar row.
-- **Public pages** (sign in, onboarding): a top row with the logo, 68 px tall (measured, [SignIn.dc.html](/design/screens/SignIn.dc.html), [Onboarding.dc.html](/design/screens/Onboarding.dc.html)), padding 20 px / 32 px (measured; `--ts-space-5` / `--ts-space-8`).
+- **Public pages** (sign in): a top row with the logo, 68 px tall (measured, [SignIn.dc.html](/design/screens/SignIn.dc.html)), padding 20 px / 32 px (measured; `--ts-space-5` / `--ts-space-8`). For multi-stage business onboarding flows, use the [Onboarding template](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/onboarding).
 
 ### Gutters
 
@@ -165,7 +166,7 @@ Template: [List and table](https://tensquads-ui-preview.mohanadgh.workers.dev/te
 | Title row | `PageHeader` | `--ts-space-6` after |
 | Table | One `Card` with a `title` and `count`. Its head holds the tools: a search `Input` (12rem, measured, `styles.css` `.dashboard-table-tools`) and at most one `Button`. Body: `DataTable`. | tools gap `--ts-space-1` |
 | Empty | `EmptyState` inside the same Card | — |
-| Card grid | `WorkflowCard` or squad cards in an auto-fit grid, gap `--ts-space-4` (built) | — |
+| Card grid | `WorkflowCard` or squad cards in an `auto-fill` grid with a `20rem` minimum (`repeat(auto-fill, minmax(min(100%, 20rem), 1fr))`), gap `--ts-space-4` (`templates/workflows/workflows.css`) | — |
 
 DataTable rules (`design/agent-ui/components/DataTable/README.md`): newest first; at most six columns; numbers right-aligned in tabular numerals; status as a `Badge` with a word; no zebra stripes; no vertical rules.
 
@@ -215,7 +216,7 @@ Use List and detail when selecting a table row should keep the list in view. At 
 
 ### 4.4 Settings and forms
 
-Reference: [Rules.dc.html](/design/screens/Rules.dc.html) (in-app settings), [SignIn.dc.html](/design/screens/SignIn.dc.html) and [Onboarding.dc.html](/design/screens/Onboarding.dc.html) (public forms). See the live settings template below and the components at [/components/Form](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Form), [/components/Field](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Field), [/components/Switch](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Switch).
+Reference: [Rules.dc.html](/design/screens/Rules.dc.html) (in-app settings) and [SignIn.dc.html](/design/screens/SignIn.dc.html) (public sign-in form). See the live settings template below and the components at [/components/Form](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Form), [/components/Field](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Field), [/components/Switch](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Switch).
 Template: [Settings](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/settings)
 
 ```
@@ -231,7 +232,7 @@ Template: [Settings](https://tensquads-ui-preview.mohanadgh.workers.dev/template
 | Edit form | A Card holding `Form` with `Field` rows: `Input`, `Switch`, `SegmentedControl` | `--ts-space-4` between cards |
 | Save | One solid `Button` at the end of the form. Destructive actions use the `danger` variant and sit last. | — |
 
-Public forms (sign in, sign up) are not in the app shell. They use a single Card, 420 px wide (measured, [SignIn.dc.html](/design/screens/SignIn.dc.html)), centred under the logo row, padding 28 px / 32 px (measured). The Onboarding screen puts copy on the inline-start side and the form Card on the inline-end side ([Onboarding.dc.html](/design/screens/Onboarding.dc.html)).
+Public sign-in forms are not in the app shell. They use a single Card, 420 px wide (measured, [SignIn.dc.html](/design/screens/SignIn.dc.html)), centred under the logo row, padding 28 px / 32 px (measured). For multi-stage business onboarding flows, follow the [Onboarding template](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/onboarding) (`templates/onboarding/`).
 
 Form rules (`design/agent-ui/components/Input/README.md`, `Inspector/README.md`): inputs are soft (`--ts-input-bg` fill, no border at rest); focus adds `--ts-input-border-focus`; invalid adds `--ts-input-border-invalid`. Do not put a visible border and a fill together.
 
@@ -258,33 +259,35 @@ Template: [Chat](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/ch
 | Composer | Suggestion `Button`s (soft, pill, gap `--ts-space-2`), then `ChatComposer` | padding `--ts-space-3` / `--ts-space-6` / `--ts-space-5` |
 | Side panel | Hand-offs (4fr) | — |
 
-The library log and composer cap at 48rem (measured, `chat.css`). At 56.25rem and below the template side panel moves under the chat (measured, `templates/chat/chat.css`). The demo overrides the library width caps; use `apps/preview/src/styles/chat-demo.css` for its compact layout measurements.
+The library log and composer cap at 48rem (measured, `chat.css`). At 56.25rem and below the template side panel moves under the chat (measured, `templates/chat/chat.css`). The site's annotated `/chat` demo uses a compact fixed-height window with a scrolling thread and pinned composer.
 
 ### 4.6 Builder
 
 Reference: the builder spec in `design/agent-ui/README.md` ("Layout of the builder") and `design/agent-ui/components/{Canvas,Palette,Inspector,Toolbar,MiniMap}/README.md`. There is no `.dc.html` builder screen. Live: [/nodes](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes).
-Template: [Workflow builder demo](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes)
+Templates: `templates/workflow-builder/` ([Workflow builder demo](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes)) and `templates/workflows/` ([Workflows](https://tensquads-ui-preview.mohanadgh.workers.dev/workflows))
 
 ```
-| site header: logo · nav (Nodes active) · Search · locale · theme |
-| builder bar: Nodes / workflow · status ·  Pause · Guide · Tidy   |
-| Palette |              Canvas (dot grid)             | Inspector |
-|         |                                            |           |
-|         |              Toolbar (bottom centre)       |           |
+| site header: logo · nav (Nodes active) · Search · locale · theme                |
+| builder bar: Nodes / workflow · status · Pause · Watch Petra build · Guide · Tidy |
+| Palette |              Canvas (dot grid)       | PetraRunPanel | Inspector      |
+|         |                                      |               |                |
+|         |              Toolbar (bottom centre)                 |                |
 ```
 
 | Region | Component | Value |
 |---|---|---|
-| Site header | Shared full-width header: Menu (below 1024 px), logo, navigation (`Nodes` current), Search, locale, theme | height `--ts-space-16` (64 px), inline padding `--ts-space-6` (24 px at 1024 px and up, `--ts-space-4` below); site footer hidden (`site-layout.css`) |
-| Toolbar row | Builder row under the header: breadcrumb (`Nodes / workflow`, title `--ts-panel-title-font-weight`), status `Badge`, Pause/Resume, Guide and Tidy layout | height `--ts-space-12` (48 px), inline padding `--ts-space-6` (`--ts-space-4` below 1024 px), `--ts-border-subtle` rule under it (`nodes-builder.css`) |
-| Canvas | `Canvas` with `Node` and `BranchNode` | fills the rest of the viewport; ground `--ts-canvas`, grid `--ts-dot-grid` |
-| Palette | `Palette` in a floating panel | width `--ts-palette-width` + `--ts-space-4`; inline-start `--builder-panel-gutter` aligned to the header gutters, top offset `--builder-panel-gap`; `--ts-panel`, `--ts-radius-2xl`, `--ts-shadow-overlay` |
-| Inspector | `Inspector` | width `--ts-inspector-width`; inline-end `--builder-panel-gutter` aligned to the header gutters, top and bottom `--builder-panel-gap` |
+| Site header | Shared full-width header: Menu (below 1024 px), logo, navigation (`Nodes` current), Search, locale, theme. See [section 4.8](#48-gallery-site-shell) for the full shell specification. | height `--ts-space-16` (64 px), inline padding `--ts-space-6` (24 px at 1024 px and up, `--ts-space-4` below); site footer hidden (`site-layout.css`) |
+| Toolbar row | Builder row under the header: breadcrumb (`Nodes / workflow`, title `--ts-text-sm-font-size` with `--ts-panel-title-font-weight`), status `Badge`, Pause/Resume, Watch Petra build (`Button` `size="sm"` `pill`, `variant="soft"` or `"solid"` when active, `<Icon name="play" size={14} />`), Guide and Tidy layout (`⌘⇧L`). Below 1024 px, the actions move into the Workflow actions overflow `Menu` (Watch Petra build first, then Pause/Resume, Guide checkbox, Tidy layout). | height `--ts-space-12` (48 px), inline padding `--ts-space-6` (`--ts-space-4` below 1024 px), `--ts-border-subtle` rule under it (`templates/workflow-builder/workflow-builder.css`) |
+| Canvas | `Canvas` with `Node` (nodes with `branches` render branch ports inside `Node`) | fills the rest of the viewport; ground `--ts-canvas`, grid `--ts-dot-grid` |
+| Palette | `Palette` in a floating panel | width `--ts-palette-width` + `--ts-space-4`; inline-start `--builder-panel-gutter` (24 px at 1024 px and up, 16 px below) aligned to the header gutters, top offset `--builder-panel-gap`; `--ts-panel`, `--ts-radius-2xl`, `--ts-shadow-overlay` |
+| Inspector | `Inspector` | width `--ts-inspector-width`; inline-end `--builder-panel-gutter` (24 px at 1024 px and up, 16 px below) aligned to the header gutters, top and bottom `--builder-panel-gap` |
+| Petra run log | `PetraRunPanel` (`aside.builder-petra-log`) showing Petra's `Squadmate`, `AgentRun` steps, Stop and Close; opens when Watch Petra build runs (closing the guide) | floats beside Inspector at `inset-block-start: var(--builder-panel-gap)`, `inset-inline-end: calc(var(--builder-inspector-width) + var(--builder-panel-gutter) + var(--ts-space-3))`, `inline-size: min(19rem, calc(100% - var(--builder-palette-width) - var(--builder-inspector-width) - 2 * var(--builder-panel-gutter) - var(--ts-space-6)))`, `max-block-size: calc(100% - 2 * var(--builder-panel-gap) - var(--ts-space-14))`, `padding: var(--ts-space-3)`, `--ts-panel`, `--ts-radius-2xl`, `--ts-shadow-overlay`; at `<= 71rem` `inset-block-start: calc(var(--builder-panel-gap) * 2 + var(--ts-control-md))`, `inset-inline-end: var(--builder-panel-gutter)` and `inline-size: min(20rem, calc(100% - 2 * var(--builder-panel-gutter)))`; at `<= 40rem` with `data-phone="true"` on `.builder-stage`, static at `order: 1`, `inline-size: auto`, `max-block-size: none`, `margin: var(--ts-space-3) var(--ts-space-4) 0` |
+| Delete confirmation | `AlertDialog` with `AlertDialogBackdrop`, `AlertDialogContent`, `AlertDialogTitle`, `AlertDialogDescription` and `alert-dialog-actions` (`soft` Cancel `Button`, `danger` Confirm delete `Button` with `data-agent-confirm`) | opens when a scripted agent delete requests confirmation; Cancel or Escape cancels; backdrop clicks leave the confirmation open |
 | Toolbar | `Toolbar` | bottom centre, 56 px minimum height (measured, `toolbar.css`), `--ts-toolbar-bg`, `--ts-shadow-toolbar` |
-| MiniMap | `MiniMap` | bottom inline-end by default; the demo uses inline-start (`nodes/builder.tsx`) aligned to `--builder-panel-gutter`. The map appears only when the graph is larger than the view. |
+| MiniMap | `MiniMap` | bottom inline-end by default; the template uses inline-start (`templates/workflow-builder/WorkflowBuilder.tsx`) aligned to `--builder-panel-gutter`. The map appears only when the graph is larger than the view. |
 | Commands | `CommandPalette` | On builder pages, `⌘K` / `Ctrl+K` and the header Search button open the builder palette, which lists Add node, Jump to, Actions (including Add a step) and site pages. `A` focuses the Palette when not typing. |
 
-When the canvas is shown, panels float over it without pushing it. Their inline gutter (`--builder-panel-gutter`) matches the header (`--ts-space-6` at 1024 px and up, `--ts-space-4` below), and their block offset (`--builder-panel-gap`) is `--ts-space-5`, reduced to `--ts-space-3` at 71rem and below, where the palette and inspector become sheets (measured, `nodes-builder.css`). Below 1024 px, the header Menu button opens the site-navigation drawer and the builder actions collapse into a Workflow actions `Menu`. On phones, a vertical step summary replaces the canvas.
+When the canvas is shown, panels float over it without pushing it. Their inline gutter (`--builder-panel-gutter`) matches the header (`--ts-space-6` at 1024 px and up, `--ts-space-4` below), and their block offset (`--builder-panel-gap`) is `--ts-space-5`, reduced to `--ts-space-3` at 71rem and below, where the palette and inspector become sheets (measured, `templates/workflow-builder/workflow-builder.css`). Below 1024 px, the header Menu button opens the site-navigation drawer and the builder actions collapse into a Workflow actions `Menu`. On phones (`<= 40rem`), a vertical step summary replaces the canvas. See the [Workflow builder README](templates/workflow-builder/README.md) for the scripted Petra run, confirmation policy, shortcuts and responsive behaviour.
 
 ### 4.7 Team board
 
@@ -301,9 +304,131 @@ Template: [Team board](https://tensquads-ui-preview.mohanadgh.workers.dev/templa
 | Header | `PageHeader` with `AvatarStack` (presence dot on every avatar) and a `soft` `Button` | `--ts-space-6` after |
 | Thread | `Chat` with `ChatLog`, `Avatar`, `ChatAssistantMessage` (`invokedBy` attribution and inline `AgentRun`), and `ChatComposer` with an `@mention` `Menu` | grid gap `--ts-space-4` to the live work pane |
 | Live work pane | `Card` holding `RunWaterfall` for long background jobs and compact `AgentRun` cards for runs needing attention, plus a `Card` holding `Timeline` | `--ts-space-4` between cards |
-| Notices | Isolated `ToastRegion`; see "Connect your data and actions" in `templates/team-board/README.md` | — |
+| Notices | Isolated `ToastRegion`; see "Data" in `templates/team-board/README.md` | — |
 
 At 1024 px and above, the thread and the live work pane sit side by side (`minmax(0, 1fr) minmax(20rem, 25rem)`). Below 1024 px, a `SegmentedControl` switches between `Thread` and `Live work`, and tapping a run's timeline action opens its `Timeline` in a bottom-sheet `Dialog`. Only one squadmate animates at a time (section 6).
+
+### 4.8 Gallery site shell
+
+The gallery shell (`apps/preview/src/components/site-shell.tsx`, `docs-layout.tsx`, `docs-nav.tsx`) is not a copyable template. Use this specification when rebuilding a gallery page's header, footer, site search, docs layout or route wiring.
+
+#### Site header
+
+Sticky full-width bar at `inset-block-start: 0` (`z-index: 30`), `block-size: var(--ts-space-16)` (64 px), `--ts-canvas` background and `1px solid var(--ts-border-subtle)` bottom border (`site-layout.css`). Inner grid is `1fr auto 1fr` (`auto 1fr` below 1024 px / `<= 63.9375rem`), `gap: var(--ts-space-4)` (`--ts-space-2` at `<= 79.9375rem`), inline padding `--ts-space-6` (24 px at 1024 px and up, `--ts-space-4` / 16 px below). Inside the header, `.sl-header__start` uses flex with `gap: var(--ts-space-2)` (`site-layout.css`), and `.site-nav` and `.site-controls` use flex with `gap: var(--ts-space-1)` (`design-system.css`).
+
+| Part | Details |
+|---|---|
+| Skip link | `<a className="site-skip" href="#main">` — English `Skip to content`, Arabic `انتقل إلى المحتوى`. Positioned `absolute` (`z-index: 31`, `inset-block-start: var(--ts-space-2)`, `inset-inline-start: var(--site-gutter)`), hidden with `transform: translateY(-140%)`, revealed on `:focus` (`transform: none`); `padding: var(--ts-space-2)`, `--ts-surface` fill, `--ts-text-emphasis` text. |
+| Brand link | `<Link to="/">` preserving URL search parameters; `aria-label` `Design system` (en) / `نظام التصميم` (ar). Renders `wordmark.light` (`design/logo/wordmark.svg`) and `wordmark.dark` (`design/logo/wordmark-dark.svg`, with class `theme-mark-dark`) (`alt=""`) inside `<bdi dir="ltr">` at `block-size: var(--ts-space-6)` (`--ts-space-5` at `<= 45rem`). Swap rule (`design-system.css`): `.theme-mark-dark` is hidden by default so `wordmark.light` shows; under `[data-theme="dark"]` or under `html:not([data-theme])` with `@media (prefers-color-scheme: dark)`, the first image (`wordmark.light`) is hidden (`display: none`) and `.theme-mark-dark` (`wordmark.dark`) shows (`display: block`). |
+| Primary nav | `<nav aria-label="Primary navigation">` (`التنقل الرئيسي` in Arabic), `gap: var(--ts-space-1)`. Links in `--ts-text-sm-font-size`, `--ts-text-secondary`, padding `--ts-space-2` / `--ts-space-3` (`--ts-space-2` inline at `<= 79.9375rem`), `--ts-radius-md`; hover and `aria-current="page"` use `--ts-primary-soft` and `--ts-text-emphasis`; the current link has weight 500. Hidden below 1024 px. |
+| Search button | `Button` `variant="ghost"` with its own inline search SVG (a rebuild may use the library `search` icon instead; `viewBox="0 0 24 24"`, `<circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" />`, `--ts-space-4`, `stroke-width: 1.6`), label `Search` / `بحث`, and `<kbd>⌘K</kbd>` (`padding-inline: var(--ts-space-1)`, `1px solid var(--ts-border-subtle)`, `--ts-radius-sm`, `--ts-text-secondary`, `--ts-text-xs-font-size`). At `<= 60rem` (960 px), the label and `<kbd>` are visually hidden and the button is square (`aspect-ratio: 1; padding-inline: 0`), showing only the icon. |
+| Language button | `Button` `variant="ghost"` `size="sm"` with `lang={nextLocale}`. Shows the opposite language name (`العربية` on English pages, `English` on Arabic pages). Switches `locale` and sets `dir` (`rtl` for `ar`, `ltr` for `en`). |
+| Theme control | `SegmentedControl` (`aria-label` `Theme` / `السمة`) with three icon items (`padding-inline: var(--ts-space-2)`, tightened to `--ts-space-1` at `<= 22.1875rem`): `light` (`Light` / `فاتحة`), `dark` (`Dark` / `داكنة`), `system` (`System` / `النظام`). Icons are inline SVGs (`viewBox="0 0 24 24"`, `--ts-space-4`, `fill: none`, `stroke: currentColor`, `stroke-width: 1.6`, round caps and joins) drawn by the gallery header. The library set has `sun`, `moon` and `search`, which a rebuild may use instead. The System glyph has no library equivalent. Keep these inline paths: Light `<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19m11-7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />`, Dark `<path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z" />`, System `<path d="M3 4h18v13H3zM8 21h8m-4-4v4" />`. |
+| Menu button and drawer (`<= 63.9375rem`) | `Drawer` `side="start"`, `inline-size: min(100%, 20rem)`. Trigger is a `Button` `variant="ghost"` `size="sm"` (`aria-label` `Menu` / `القائمة`) with inline hamburger SVG (no library equivalent; `viewBox="0 0 24 24"`, `<path d="M4 7h16M4 12h16M4 17h16" />`, `--ts-icon-sm`, `stroke-width: 1.75`). Drawer head shows `DrawerTitle` (the active docs sidebar label on docs pages, or `Primary navigation` / `التنقل الرئيسي` on site pages) and a `soft` `sm` `DrawerClose` button (`Close` / `إغلاق`). Drawer body lists the primary nav links with padding `--ts-space-1-5` / `--ts-space-2-5`. Hover uses `--ts-ghost-hover` and `--ts-text-emphasis`; the current link uses `--ts-primary-soft`, `--ts-text-emphasis` and weight 600. On docs pages it adds a `--ts-border-subtle` bottom divider and portals the docs page's `sidebar` below it. Escape closes the drawer and returns focus to Menu. |
+
+Primary navigation links in order:
+
+| Path | English | Arabic | `aria-current="page"` |
+|---|---|---|---|
+| `/foundations` | Foundations | الأسس | Active route match |
+| `/components` | Components | المكوّنات | Active route match |
+| `/templates` | Templates | القوالب | Active route match |
+| `/nodes` | Nodes | العُقَد | Set explicitly when `path === "/nodes"` or `path.startsWith("/nodes/")` |
+| `/chat` | Chat | المحادثة | Active route match |
+| `/get-started` | Get started | البدء | Active route match |
+
+#### Site search
+
+Outside builder pages, `SiteShell` mounts `CommandPalette` with `useCommandPaletteShortcut` (`⌘K` / `Ctrl+K`) and five groups in order:
+
+| Group (en / ar) | Items |
+|---|---|
+| `Pages` / `الصفحات` | Home / الرئيسية (`/`), Get started / البدء (`/get-started`), Foundations / الأسس (`/foundations`), Components / المكوّنات (`/components`), Templates / القوالب (`/templates`), Nodes / العُقَد (`/nodes`), Chat demo / عرض المحادثة (`/chat`), Admin dashboard / لوحة الإدارة (`/dashboards/admin`), Store owner dashboard / لوحة صاحب المتجر (`/dashboards/home`) |
+| `Foundations` / `الأسس` | Design guide (`/foundations/guide`), then one item per foundation page in `foundationNames` (`/foundations/$name`) |
+| `Design reference` / `مرجع التصميم` | One item per section in `referenceSections`, one per screen in `productScreens` (`/reference/screens/$id`), and one per design in `pageDesigns` (`/reference/pages/$id`) |
+| `Components` / `المكوّنات` | One item per component in `openUIComponents` followed by `reactOnlyComponents` (`/components/$name`) |
+| `Settings` / `الإعدادات` | Switch to Arabic / التبديل إلى العربية, Switch to English / التبديل إلى الإنجليزية, Theme: Light / السمة: فاتحة, Theme: Dark / السمة: داكنة, Theme: System / السمة: النظام |
+
+`CommandPalette` `labels` passed by `SiteShell` (`getSiteSearchLabels` in `apps/preview/src/components/site-shell-data.ts`):
+
+| Key | English | Arabic |
+|---|---|---|
+| `title` | Search | البحث |
+| `placeholder` | Search pages and components… | ابحث في الصفحات والمكوّنات… |
+| `empty` | No matches | لا توجد نتائج |
+| `navigate` | navigate | تنقّل |
+| `select` | select | اختيار |
+| `close` | close | إغلاق |
+
+On builder pages (`/nodes` and `/nodes/*`), `SiteShell` omits `SiteCommandPalette`. Clicking the header Search button dispatches `window.dispatchEvent(new CustomEvent("tensquads:site-search"))` (`siteSearchEvent` in `apps/preview/src/components/site-page-commands.ts`). `WorkflowBuilder` listens for `searchEventName="tensquads:site-search"` and opens its own `CommandPalette`. `SiteShell` provides the `Pages` group through `SitePageCommands` context, and `BuilderRoute` passes it to `WorkflowBuilder` as `extraCommands`.
+
+#### Site footer
+
+Full-width on `--ts-canvas` with a `1px solid var(--ts-border-subtle)` top border, block padding `--ts-space-6`, inline padding `--ts-space-6` (`--ts-space-4` below 1024 px), `--ts-text-sm-font-size`, `--ts-text-secondary`. `.site-footer__inner` and `.site-footer nav` use flex wrap (`align-items: center`, `gap: var(--ts-space-3) var(--ts-space-6)`); `.site-footer__inner` sets `justify-content: space-between`, and footer links inherit colour with no underline at rest, underlining on `:hover` with `text-underline-offset: var(--ts-space-1)` (`design-system.css`). Hidden on builder pages (`/nodes` and `/nodes/*`) so the canvas fills the viewport (`site-shell--builder`, `block-size: 100dvh; min-block-size: 38rem`).
+
+- Left copy: `tensquads · Design system` (en) / `tensquads · نظام التصميم` (ar).
+- Navigation (`aria-label` `Project resources` / `موارد المشروع`), links in order:
+
+| Target | English | Arabic |
+|---|---|---|
+| `https://github.com/moeghashim/tensquads-ui` | GitHub | GitHub |
+| `/get-started` (with search) | Get started | البدء |
+| `/llms.txt` | llms.txt | llms.txt |
+| `/#credits` (with search) | Credits | شكر وتقدير |
+| Current page's Markdown twin (`markdownHref`, when present) | View as Markdown | عرض بصيغة Markdown |
+
+#### Docs layout
+
+`DocsLayout` (`apps/preview/src/components/docs-layout.tsx`) uses two grid variants:
+
+- **Article** (with right rail): `var(--ts-side-nav-width) minmax(0, 1fr) 15rem` (248 px sidebar, fluid main, 240 px right rail).
+- **Index** (no right rail): `var(--ts-side-nav-width) minmax(0, 1fr)`.
+
+Left sidebar (`.sl-sidebar`): sticky at `inset-block-start: var(--ts-space-16)`, `block-size: calc(100vh - var(--ts-space-16))`, `overflow-y: auto`, padding `--ts-space-5` / `--ts-space-4`, `gap: var(--ts-space-3)`, `border-inline-end: 1px solid var(--ts-border-subtle)`, `--ts-canvas` background. Hidden below 1024 px (portaled into the header drawer).
+
+Main column (`.sl-main`, `id="main"`): inline padding `--ts-space-10` (40 px) at 1280 px and up, `--ts-space-8` (32 px) at 1024–1279 px (`<= 79.9375rem`), and `--ts-space-4` (16 px) below 1024 px (`<= 63.9375rem`); block padding `--ts-space-6` top / `--ts-space-12` bottom (`--ts-space-5` / `--ts-space-10` below 1024 px); gap `--ts-space-8` (`--ts-space-6` below 1024 px). Text blocks (`.sl-prose`) cap at `--ts-content-width` (760 px).
+
+Right rail (`.sl-rail`, 15 rem / 240 px on article pages at 1280 px and up): holds `DocsOnThisPage` (`On this page` / `في هذه الصفحة`) and `DocsAskAgentCard` (`Ask your agent` / `اطلب من وكيلك`). Hidden at `<= 79.9375rem` (1279 px), where `DocsTocDisclosure` appears inline under the page header.
+
+`DocsPageHeader` (`docs-nav.tsx`, `docs-pages.css`): `h1` uses `--ts-page-title-*` in `--ts-text-emphasis`; lead uses `--ts-text-lg-font-size` / `--ts-text-lg-line-height` in `--ts-text-secondary` with `margin-block: var(--ts-space-3) 0`; bottom padding `--ts-space-6` with a `1px solid var(--ts-border-subtle)` bottom rule (`.docs-page-head`). On `/workflows` and index pages that pass only `title` and `lead`, it renders no breadcrumb and no actions.
+
+`SiblingAreasSidebar` (`aria-label` `Documentation areas` / `أقسام التوثيق`) renders flat links in order; the active area receives `aria-current="page"` (`--ts-primary-soft` fill, `--ts-text-emphasis` text, weight 600):
+
+| Path | English | Arabic | Active when |
+|---|---|---|---|
+| `/get-started` | Get started | البدء | `active === "get-started"` |
+| `/foundations` | Foundations | الأسس | — |
+| `/components` | Components | المكوّنات | — |
+| `/templates` | Templates | القوالب | — |
+| `/workflows` | Workflows | مسارات العمل | `active === "workflows"` |
+| `/reference/screens` | Design reference | مرجع التصميم | — |
+
+#### What the gallery passes to the templates
+
+- **`/workflows`** (`apps/preview/src/routes/workflows.tsx`): wraps `Workflows` in `DocsLayout` (`mainClassName="docs-main docs-main--index workflow-list"`, `SiblingAreasSidebar` with `active="workflows"`) and `DocsPageHeader` (`title`, `lead`, no breadcrumb or actions). Passes `locale` and `getHref` pointing to `/nodes/$id` while keeping the current URL search parameters. Does not pass `onAction`, so only Open is enabled in each `WorkflowCard` menu; Duplicate, Publish or Unpublish, and Delete render disabled. In `apps/preview/src/routes/__root.tsx`, `workflows.css` must be imported after `site-layout.css` (and the other shell stylesheets) so its `@layer tensquads` rules for `.workflow-list` (`padding-block: var(--ts-space-8)`) and `.workflow-list p` (`margin-block: var(--ts-space-1) var(--ts-space-6)`) override `.sl-main` block padding and `.docs-page-head__lead` margin:
+
+  ```ts
+  import "../styles/site-layout.css";
+  import "../../../../templates/workflows/workflows.css";
+  ```
+- **`/nodes` and `/nodes/<id>`** (`apps/preview/src/components/nodes/builder.tsx`): `BuilderRoute` passes `key={`${id}-${locale}-${direction}`}`, `workflow`, `locale`, `dir`, `theme`, `onTheme`, `breadcrumbLabel` (`Nodes` / `العُقَد`), `renderBreadcrumbLink` (a `<Link to="/workflows" search={search}>` preserving search parameters), `extraCommands` (the `Pages` group from `SitePageCommands`), and `searchEventName="tensquads:site-search"`.
+
+#### Builder theme storage
+
+`site-theme.ts` and `builder.tsx` persist the builder theme under `localStorage` key `tensquads.theme`.
+
+- **Precedence on `/nodes` and `/nodes/<id>`**: (1) explicit URL `theme` parameter, (2) saved `light` or `dark` value in `localStorage` (`tensquads.theme`), (3) OS `prefers-color-scheme: dark`. Selecting `System` in the header or opening `?theme=system` removes `tensquads.theme` from `localStorage` and follows OS changes.
+- **Other pages**: use the URL theme, or follow the OS when it is absent.
+- **Saving from the builder**: `onTheme(next)` calls `themePreference.set(next)` first; if it returns `false` (for example when `next` equals the stored default while a URL override differs), it falls back to `createLocalStorage("tensquads.theme").set(next)`, then updates the URL `theme` parameter with `replace: true`.
+
+#### Where the gallery pages live
+
+The copyable source lives in `templates/workflow-builder/` and `templates/workflows/`. The gallery route files only wire those templates into the router and shell:
+
+- `/nodes`: `apps/preview/src/routes/nodes.index.tsx` (renders `<BuilderRoute id="support" />`)
+- `/nodes/<id>`: `apps/preview/src/routes/nodes.$id.tsx` (validates `isWorkflowId(id)` and renders `<BuilderRoute id={id} />`)
+- `/workflows`: `apps/preview/src/routes/workflows.tsx`
+- Builder route wrapper: `apps/preview/src/components/nodes/builder.tsx`
 
 ---
 
@@ -316,7 +441,7 @@ One family: `--ts-font-sans` (IBM Plex Sans, then IBM Plex Sans Arabic for Arabi
 | Use | Token style | Size / weight |
 |---|---|---|
 | Page title (PageHeader) | `--ts-heading-lg-*` (`page-header.css`, PLAN.md D52) | 24/28, 600 |
-| Nodes builder header and site page titles | `--ts-page-title-*` | 36/40, 590 |
+| Site page titles | `--ts-page-title-*` | 36/40, 590 |
 | Marketing or site hero only | `--ts-heading-2xl-*` to `--ts-heading-5xl-*` | 36–72, 600 |
 | Section heading in a docs page | `--ts-heading-xs-*` or `--ts-panel-title-*` | 16/24, 600 |
 | Card title | `--ts-text-sm-font-size`, weight 600 (`card.css`) | 14/20 |
@@ -359,7 +484,7 @@ The grid is 4 px (`--ts-space-1`).
 |---|---|
 | Page ground, side navigation, content area | `--ts-canvas` |
 | Cards, StatTiles, in-page surfaces (GoalCard, LiveRuns, TaskQueue, BulkGeneration, WorkflowCard, RunWaterfall, chat surface), raised controls | `--ts-surface` with 1 px `--ts-border-subtle` and `--ts-shadow-100` |
-| Floating panels (Dialog, Drawer, AlertDialog, Palette, Inspector, MiniMap) | `--ts-panel` with `--ts-panel-border` |
+| Floating panels (Dialog, Drawer, AlertDialog, Palette, Inspector, MiniMap) | `--ts-panel` with `--ts-panel-border` (exception: Team board phone timeline bottom-sheet `Dialog` uses `--ts-surface-elevated` per its approved comp) |
 | Inset areas (Card `inset` variant, ApprovalCard, avatars, code, count pills) | `--ts-surface-secondary` |
 | Menus, command palette | `--ts-surface-elevated` |
 | Body text | `--ts-text` |
@@ -379,7 +504,7 @@ The grid is 4 px (`--ts-space-1`).
 | Status dot or icon | `--ts-success-solid`, `--ts-danger-solid`, `--ts-warning-solid`, `--ts-info-solid` |
 | Destructive button | `--ts-danger-solid` |
 | Workflow node families only | `--ts-tint-agent`, `--ts-tint-logic`, `--ts-tint-end`, `--ts-tint-note`, `--ts-tint-tool`, `--ts-tint-data` |
-| Chart series, sparklines and chart progress bars | Purple data accent under `PLAN.md` D43. See the component docs for [BarChart](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart), [Bars](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars), [Distribution](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Distribution) and [StatTile](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile). |
+| Chart series, sparklines and chart progress bars | `--ts-chart-accent` (hover `--ts-chart-accent-hover`) for the primary data series, `--ts-chart-comparison-fill` with `--ts-chart-comparison-edge` for comparison series, and `--ts-chart-dist-*` for stepped distribution parts (`PLAN.md` D43). See the component docs for [BarChart](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart), [Bars](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars), [Distribution](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Distribution), [ScatterPlot](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ScatterPlot) and [StatTile](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile). |
 | Modal backdrop | `--ts-backdrop` |
 
 Do not use the raw scales (`--ts-blue-*`, `--ts-gray-*`, `--ts-pink-*` and so on) for UI. The library uses them inside components. `--ts-pink-*` is unused; keep it unused.
@@ -465,7 +590,7 @@ A squadmate shows its agent loop state. Use the state that matches the agent. La
 |---|---|---|
 | `waiting` | Waiting | بانتظارك |
 | `planning` | Planning | تخطيط |
-| `running` | Running | قيد العمل |
+| `running` | Running skill | قيد العمل |
 | `checking` | Checking | قيد التحقق |
 | `done` | Done | تم |
 | `sentback` | Sent back | إعادة للتعديل |
@@ -566,11 +691,11 @@ What does not mirror:
 |---|---|
 | Squadmate drawings | They are characters, not arrows |
 | Node text, numbers, code | Text stays upright and reads in its own direction |
-| Keyboard hints (`⌘K`) | Kept LTR and isolated (`nodes-builder.css` `kbd`) |
+| Keyboard hints (`⌘K`) | Kept LTR and isolated (`templates/workflow-builder/workflow-builder.css` `kbd`) |
 | Logos | Brand artwork |
 | Play, check and other non-directional icons | No direction |
 
-Arabic `kbd` hints use `--ts-font-sans`, because monospace fallbacks break Arabic letter joining (`nodes-builder.css`).
+Arabic `kbd` hints use `--ts-font-sans`, because monospace fallbacks break Arabic letter joining (`templates/workflow-builder/workflow-builder.css`).
 
 ---
 
@@ -586,7 +711,7 @@ These mistakes make a screen look generic, not like tensquads.
 | Extra accent colours, gradients, coloured card headers | Grey surfaces. Follow the [colour roles](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/colour). |
 | A centred hero layout on an app screen | Start-aligned PageHeader, then the stat row and card grid |
 | A top bar with a logo inside the app | Sidebar plus content area on `--ts-canvas` |
-| Emoji or decorative illustrations | Library icons and squadmates |
+| Emoji or decorative illustrations | Import icons from `@tensquads/ui/icons`. Do not draw new icons. New glyphs come from a design-system change (PLAN.md D54). Where an approved comp uses a glyph the set does not have, the template keeps that glyph as a local `aria-hidden` SVG with `currentColor` and lists it in its README. |
 | Small uppercase labels above titles | The title and one subtitle line |
 | Wide paragraphs across the full panel | Keep prose under 75ch |
 | Custom buttons, inputs, cards or tables | `Button`, `Input`, `Card`, `DataTable` from the library |

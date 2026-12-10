@@ -1,17 +1,20 @@
-import { createElement } from "react";
-import { z } from "zod/v4";
+"use client";
+
+import { createElement, useContext } from "react";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
+import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Distribution } from "./Distribution.js";
+import { DistributionOpenUISpec } from "./Distribution.openui.schema.js";
 
 export const DistributionOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Distribution",
-	description: "A whole split into ranked purple-accented parts.",
-	props: z.object({
-		parts: z.array(z.object({ label: z.string(), value: z.number().nonnegative() })),
-		label: z.string().optional(),
-		locale: z.enum(["en", "ar"]).optional(),
-	}),
-	component: ({ props }) => createElement(Distribution, props),
+	...DistributionOpenUISpec,
+	component: function OpenUIDistribution({ props }) {
+		const contextLocale = useContext(OpenUILocaleContext);
+		return createElement(Distribution, {
+			...props,
+			locale: props.locale ?? contextLocale ?? "en",
+		});
+	},
 });
 registerComponent(DistributionOpenUI);

@@ -5,6 +5,7 @@ import "../layers.css";
 import "@tensquads/ui/fonts.css";
 import "@tensquads/ui/tokens.css";
 import "@tensquads/ui/styles.css";
+import "@tensquads/ui/base.css";
 import { SiteShell } from "../components/site-shell";
 import { useMarkdownHref } from "../components/use-markdown-href";
 import { getPreviewAttributes } from "../state";
@@ -14,7 +15,8 @@ import "../styles/design-system.css";
 import "../styles/site-layout.css";
 import "../styles/stream-demo.css";
 import "../styles/chat-demo.css";
-import "../styles/nodes-builder.css";
+import "../../../../templates/workflow-builder/workflow-builder.css";
+import "../../../../templates/workflows/workflows.css";
 
 export const Route = createRootRoute({
 	head: () => ({

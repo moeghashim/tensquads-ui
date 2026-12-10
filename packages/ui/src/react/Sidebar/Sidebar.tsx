@@ -1,3 +1,5 @@
+"use client";
+
 import { Button as UiButton } from "@ui-sdk/react/button";
 import { type ComponentProps, createContext, type ReactNode, useContext, useState } from "react";
 import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";

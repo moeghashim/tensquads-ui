@@ -1,0 +1,32 @@
+@layer tensquads {
+	:root {
+		font-family: var(--ts-text-md-font-family);
+		font-size: var(--ts-text-md-font-size);
+		line-height: var(--ts-text-md-line-height);
+		font-weight: var(--ts-text-md-font-weight);
+		letter-spacing: var(--ts-text-md-letter-spacing);
+		color: var(--ts-text);
+		background: var(--ts-canvas);
+		font-synthesis: none;
+		text-rendering: optimizeLegibility;
+	}
+
+	body {
+		margin-block: 0;
+		margin-inline: 0;
+	}
+
+	button {
+		font: inherit;
+		letter-spacing: inherit;
+	}
+
+	:focus:not(:focus-visible) {
+		outline: none;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+}

@@ -13,6 +13,9 @@
 		"pnpm": "10.x"
 	},
 	"packageManager": "pnpm@10.34.9",
+	"bin": {
+		"tensquads-ui": "./packages/ui/dist/cli/tensquads-ui.mjs"
+	},
 	"exports": {
 		"./tokens": {
 			"types": "./packages/ui/dist/tokens/index.d.ts",
@@ -20,7 +23,12 @@
 		},
 		"./tokens.css": "./packages/ui/dist/tokens/tokens.css",
 		"./styles.css": "./packages/ui/dist/styles/styles.css",
+		"./base.css": "./packages/ui/dist/styles/base.css",
 		"./fonts.css": "./packages/ui/dist/fonts.css",
+		"./icons": {
+			"types": "./packages/ui/dist/icons/index.d.ts",
+			"import": "./packages/ui/dist/icons/index.js"
+		},
 		"./react": {
 			"types": "./packages/ui/dist/react/index.d.ts",
 			"import": "./packages/ui/dist/react/index.js"
@@ -62,6 +70,8 @@
 		"typecheck": "tsc --noEmit -p tsconfig.json",
 		"test": "vitest run",
 		"check:pack": "node scripts/check-pack.mjs",
+		"check:use-client": "node scripts/check-use-client.mjs",
+		"check:next": "node scripts/check-next.mjs",
 		"ui-sdk:update": "node scripts/ui-sdk-update.mjs",
 		"check:ui-sdk-usage": "node scripts/check-ui-sdk-usage.mjs",
 		"check:git-install": "node scripts/check-git-install.mjs",
@@ -70,8 +80,8 @@
 		"icons": "node scripts/build-icons.mjs",
 		"icons:check": "node scripts/build-icons.mjs --check",
 		"check:biome": "biome check .",
-		"check": "node scripts/run-parallel.mjs check:biome typecheck design:check tokens:check icons:check docs:check check:css-tokens check:ui-sdk-usage test check:pack",
-		"check:static": "node scripts/run-parallel.mjs check:biome typecheck typecheck:preview design:check tokens:check icons:check docs:check check:css-tokens check:ui-sdk-usage check:pack",
+		"check": "node scripts/run-parallel.mjs check:biome typecheck design:check tokens:check icons:check docs:check check:css-tokens check:ui-sdk-usage test check:pack && node scripts/check-use-client.mjs && node scripts/check-next.mjs",
+		"check:static": "node scripts/run-parallel.mjs check:biome typecheck typecheck:preview design:check tokens:check icons:check docs:check check:css-tokens check:ui-sdk-usage check:pack && node scripts/check-use-client.mjs",
 		"check:all": "pnpm run check:static && pnpm run test && pnpm run test:preview",
 		"check:css-tokens": "node scripts/check-css-tokens.mjs",
 		"verify": "pnpm run check:all && pnpm run e2e",

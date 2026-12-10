@@ -36,7 +36,7 @@ import { StarterCards } from "@tensquads/ui/react";
 
 ## OpenUI
 
-Use `StarterCards(items, label)`. Selecting a card sends the prompt as a chat action turn (D23). Cards disable while streaming or locked.
+Use `StarterCards(items, label?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). Selecting a card sends the prompt as a chat action turn (D23). Cards disable while streaming or locked.
 
 ## Credits
 

@@ -10,10 +10,17 @@ import {
 } from "../components/docs-nav";
 import { siteCopy } from "../copy";
 import {
+	agentBridgeExample,
+	agentInstallExample,
 	installExample,
+	nextLayoutExample,
+	nextRouteExample,
+	openuiClientExample,
+	openuiProgramExample,
 	reactExample,
 	skillInstallExample,
 	styleExample,
+	uiSdkVersion,
 	workerExample,
 } from "../get-started-examples";
 import { getPreviewState } from "../state";
@@ -29,14 +36,17 @@ function GetStartedPage() {
 		{ id: "styles-heading", label: copy.stylesTitle },
 		{ id: "skills-heading", label: copy.skillsTitle },
 		{ id: "react-heading", label: copy.reactTitle },
+		{ id: "openui-client-heading", label: copy.openuiClientTitle },
 		{ id: "server-heading", label: copy.serverTitle },
+		{ id: "nextjs-heading", label: copy.nextjsTitle },
+		{ id: "agent-heading", label: copy.agentTitle },
 	];
 	const askLead =
 		locale === "ar"
 			? "انسخ هذا الأمر لوكيل البرمجة لتثبيت @tensquads/ui واستيراد الأنماط والمهارات."
 			: "Paste this prompt into your coding agent to install @tensquads/ui, styles and agent skills.";
 	const prompt =
-		"Set up @tensquads/ui following /get-started: install from the pinned commit, import fonts.css, tokens.css and styles.css after @layer ui-sdk, tensquads;, and read DESIGN.md and llms.txt.";
+		"Set up @tensquads/ui following /get-started: install from the pinned commit, import fonts.css, tokens.css, styles.css and base.css after @layer ui-sdk, tensquads;, and read DESIGN.md and llms.txt.";
 
 	return (
 		<DocsLayout
@@ -118,10 +128,31 @@ function GetStartedPage() {
 				<CopyableCode code={reactExample} label={copy.reactCodeLabel} copy={copy} language="tsx" />
 			</section>
 
-			<section className="get-started-section" aria-labelledby="server-heading">
+			<section className="get-started-section" aria-labelledby="openui-client-heading">
 				<div className="get-started-section__heading">
 					<span className="get-started-step" aria-hidden="true">
 						05
+					</span>
+					<div>
+						<h2 id="openui-client-heading">{copy.openuiClientTitle}</h2>
+						<p>{copy.openuiClientLead}</p>
+					</div>
+				</div>
+				<CopyableCode code={openuiClientExample} label={copy.openuiClientCodeLabel} copy={copy} language="tsx" />
+				<p className="get-started-note">{copy.openuiClientNote}</p>
+				<CopyableCode
+					code={openuiProgramExample}
+					label={copy.openuiProgramCodeLabel}
+					copy={copy}
+					language="openui"
+				/>
+				<p className="get-started-note">{copy.openuiProgramNote}</p>
+			</section>
+
+			<section className="get-started-section" aria-labelledby="server-heading">
+				<div className="get-started-section__heading">
+					<span className="get-started-step" aria-hidden="true">
+						06
 					</span>
 					<div>
 						<h2 id="server-heading">{copy.serverTitle}</h2>
@@ -132,11 +163,71 @@ function GetStartedPage() {
 				<p className="get-started-note">{copy.sdkNote}</p>
 				<p className="get-started-note">{copy.serverNote}</p>
 			</section>
+
+			<section className="get-started-section" aria-labelledby="nextjs-heading">
+				<div className="get-started-section__heading">
+					<span className="get-started-step" aria-hidden="true">
+						07
+					</span>
+					<div>
+						<h2 id="nextjs-heading">{copy.nextjsTitle}</h2>
+						<p>{copy.nextjsLead}</p>
+					</div>
+				</div>
+				<CopyableCode code={nextLayoutExample} label={copy.nextLayoutLabel} copy={copy} language="tsx" />
+				<CopyableCode code={nextRouteExample} label={copy.nextRouteLabel} copy={copy} language="ts" />
+				<p className="get-started-note">{copy.nextjsBoundariesNote}</p>
+				<p className="get-started-note">{copy.nextjsTemplatesNote}</p>
+			</section>
+
+			<section className="get-started-section" aria-labelledby="agent-heading">
+				<div className="get-started-section__heading">
+					<span className="get-started-step" aria-hidden="true">
+						08
+					</span>
+					<div>
+						<h2 id="agent-heading">{copy.agentTitle}</h2>
+						<p>{copy.agentLead(uiSdkVersion)}</p>
+					</div>
+				</div>
+				<CopyableCode code={agentInstallExample} label={copy.agentInstallLabel} copy={copy} language="sh" />
+				<CopyableCode code={agentBridgeExample} label={copy.agentBridgeLabel} copy={copy} language="ts" />
+				<p className="get-started-note">{copy.agentConfirmNote}</p>
+				<ul className="get-started-list">
+					<li className="get-started-doc-link">
+						<a
+							href="https://github.com/moeghashim/tensquads-ui/blob/main/README.md#agent-ready-screens"
+							target="_blank"
+							rel="noreferrer"
+						>
+							{copy.agentReadmeLink}
+						</a>
+					</li>
+					<li className="get-started-doc-link">
+						<a
+							href="https://github.com/moeghashim/tensquads-ui/blob/main/templates/dashboard/agent.ts"
+							target="_blank"
+							rel="noreferrer"
+						>
+							{copy.agentDashboardExampleLink}
+						</a>
+					</li>
+					<li className="get-started-doc-link">
+						<a
+							href="https://github.com/moeghashim/tensquads-ui/blob/main/templates/workflow-builder/agent.ts"
+							target="_blank"
+							rel="noreferrer"
+						>
+							{copy.agentBuilderExampleLink}
+						</a>
+					</li>
+				</ul>
+			</section>
 		</DocsLayout>
 	);
 }
 
-type PageCopy = { [Key in keyof (typeof siteCopy)["en"]["getStartedPage"]]: string };
+type CopyLabels = { copy: string; copied: string; copyFailed: string };
 
 function CopyableCode({
 	code,
@@ -146,7 +237,7 @@ function CopyableCode({
 }: {
 	code: string;
 	label: string;
-	copy: PageCopy;
+	copy: CopyLabels;
 	language?: string;
 }) {
 	return (

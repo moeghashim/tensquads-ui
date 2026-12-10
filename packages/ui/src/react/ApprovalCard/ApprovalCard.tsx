@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { ICON_PATHS } from "../../icons/icons.js";
 import { type AgentSlug, AgentSlugSchema, type Locale } from "../../schemas/index.js";

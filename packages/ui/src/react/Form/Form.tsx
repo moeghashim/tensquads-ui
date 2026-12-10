@@ -1,3 +1,5 @@
+"use client";
+
 import type { ComponentProps } from "react";
 import { FieldSet } from "../Field/Field.js";
 

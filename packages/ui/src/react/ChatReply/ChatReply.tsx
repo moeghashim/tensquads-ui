@@ -1,3 +1,5 @@
+"use client";
+
 import type { ActionEvent } from "@openuidev/react-lang";
 import { type ElementType, type ReactNode, useState } from "react";
 import { TensquadsRenderer, type TensquadsRendererProps } from "../../openui/TensquadsRenderer.js";

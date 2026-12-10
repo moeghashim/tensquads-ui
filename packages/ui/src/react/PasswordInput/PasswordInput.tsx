@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	createPasswordInputController,
 	PasswordInput as UiPasswordInput,

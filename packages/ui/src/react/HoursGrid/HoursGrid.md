@@ -41,12 +41,13 @@ export function OpeningHoursCard() {
 | `caption` | `string` | Visually hidden `<caption>` naming the table for assistive technology. |
 | `startHour` | `number` | First hour column on the 24-hour clock (integer `0`–`23`). |
 | `endHour` | `number` | Exclusive end hour (integer `0`–`24`). Values less than or equal to `startHour` cross midnight; equal endpoints show 24 columns. |
-| `rows` | `readonly HoursGridRow[]` | Rows with `id`, `label`, and `spans` (`readonly HoursSpan[]`). Span endpoints are clock hours from `0` up to but excluding `24`, including fractional hours. Spans where `end <= start` cross midnight; equal endpoints cover 24 hours. |
+| `rows` | `readonly HoursGridRow[]` | Rows with `id`, `label`, and `spans` (`readonly HoursSpan[]`). `start` is a clock hour from `0` up to but excluding `24`; `end` accepts `0`–`24` (including fractional hours). Both `end: 0` and `end: 24` mean midnight at the end of the day (`{ start: 18, end: 24 }` is the same as `{ start: 18, end: 0 }`). Spans where `end <= start` cross midnight; equal endpoints (or `0` to `24`) cover 24 hours. |
 | `highlightedRowId` | `string` | Optional row ID highlighted as the owner's plan using the strong tone (`--ts-primary-solid`). |
-| `gap` | `HoursGridGap` | Optional host-supplied window (`{ start, end, label }`) with the same endpoint rules as row spans, including 24-hour coverage for equal endpoints. Marks hour headers, outlines closed cells in the window, and renders a visible success `Badge` with `label`. |
+| `gap` | `HoursGridGap` | Optional host-supplied window (`{ start, end, label }`) with the same endpoint rules as row spans (`end` accepts `0` or `24` for midnight, and equal endpoints or `0` to `24` cover 24 hours). Marks hour headers, outlines closed cells in the window, and renders a visible success `Badge` with `label`. |
+| `scrollToGap` | `boolean` | When `true` and the grid scrolls horizontally with a `gap`, scrolls the first gap column into view once on mount using the logical scroll direction without moving page scroll or stealing focus. Defaults to `true`. |
 | `locale` | `"en" \| "ar"` | Formats hour headers with `Intl` (`en-US` or `ar-EG-u-nu-arab`) and localizes screen-reader cell states. Defaults to `"en"`. |
 
-Each column samples coverage at its labelled hour. A span includes its start and excludes its end: `{ start: 11.5, end: 13 }` marks `11:00` closed and `12:00` open. The grid does not draw partial-hour bars. The host chooses the gap and its label; the grid does not calculate uncovered hours. Open cells in the gap keep their open or highlighted fill.
+Each column samples coverage at its labelled hour. A span includes its start and excludes its end: `{ start: 11.5, end: 13 }` marks `11:00` closed and `12:00` open. Write midnight at the end of the day as either `end: 0` or `end: 24` (`{ start: 18, end: 24 }` and `{ start: 18, end: 0 }` produce the same coverage); `start: 24` is invalid. The grid does not draw partial-hour bars. The host chooses the gap and its label; the grid does not calculate uncovered hours. Open cells in the gap keep their open or highlighted fill.
 
 ## Keyboard and accessibility
 
@@ -57,6 +58,6 @@ Each column samples coverage at its labelled hour. A span includes its start and
 
 ## OpenUI
 
-Use `HoursGrid(caption, startHour, endHour, rows, highlightedRowId, gap, locale)` where each row has `{ id, label, spans: [{ start, end }] }` and `gap` has `{ start, end, label }`.
+Use `HoursGrid(caption, startHour, endHour, rows, highlightedRowId?, gap?, locale?)` where each row has `{ id, label, spans: [{ start, end }] }` and `gap` has `{ start, end, label }`.
 
-Pass `null` for an omitted `highlightedRowId` or `gap`. OpenUI requires at least one row. When `locale` is omitted, it follows the renderer's locale.
+Pass `null` for an omitted `highlightedRowId` or `gap`. OpenUI requires at least one row. When `locale` is omitted, the adapter uses `OpenUILocaleContext`, then `"en"`. OpenUI uses the default scroll-to-gap behavior; `scrollToGap` is available only in React.

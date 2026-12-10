@@ -1,7 +1,12 @@
+"use client";
+
 import { type CSSProperties, createContext, type ReactNode, useContext } from "react";
 import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
 import { squadmatePortraitCrop } from "../../squadmates/portraits.js";
-import { AGENT_LOOP_STATES, SQUADMATES } from "../../squadmates/roster.js";
+import { SQUADMATES } from "../../squadmates/roster.js";
+import { squadmateAccessibleName, squadmateCharacterName, squadmateStateLabel } from "./labels.js";
+
+export { squadmateAccessibleName, squadmateCharacterName, squadmateStateLabel };
 
 const SquadmatePortraitsContext = createContext<string | null>(null);
 
@@ -13,37 +18,6 @@ export type SquadmatePortraitsProps = {
 export function SquadmatePortraits({ baseUrl, children }: SquadmatePortraitsProps) {
 	return <SquadmatePortraitsContext.Provider value={baseUrl}>{children}</SquadmatePortraitsContext.Provider>;
 }
-
-const ARABIC_NAMES: Record<AgentSlug, string> = {
-	petra: "بترا",
-	pisa: "بيزا",
-	kyoto: "كيوتو",
-	rio: "ريو",
-	zurich: "زيورخ",
-	giza: "الجيزة",
-	machu: "ماتشو",
-	angkor: "أنغكور",
-	delphi: "دلفي",
-	sydney: "سيدني",
-	greenwich: "غرينتش",
-	alexandria: "الإسكندرية",
-	venice: "البندقية",
-};
-
-const ARABIC_STATES: Record<AgentState, string> = {
-	waiting: "بانتظارك",
-	planning: "تخطيط",
-	running: "قيد العمل",
-	checking: "قيد التحقق",
-	done: "تم",
-	sentback: "إعادة للتعديل",
-	blocked: "معلّق",
-	escalated: "بانتظار قرارك",
-	dropped: "أُلغي",
-	idle: "في استراحة",
-};
-
-const ENGLISH_STATES = Object.fromEntries([...AGENT_LOOP_STATES.map(({ id, label }) => [id, label]), ["idle", "Idle"]]);
 
 const BOTTOM_BADGE_SIZES: Record<number, number> = {
 	20: 10,
@@ -75,21 +49,6 @@ function bottomBadgeSizeFor(size: number): number {
 
 function topBadgeSizeFor(size: number): number {
 	return TOP_BADGE_SIZES[size] ?? Math.max(12, Math.min(44, Math.round(size * 0.34)));
-}
-
-export function squadmateCharacterName(agent: AgentSlug, locale: Locale = "en"): string {
-	const mate = SQUADMATES.find((entry) => entry.name.toLowerCase() === agent);
-	return locale === "ar" ? ARABIC_NAMES[agent] : (mate?.name ?? agent);
-}
-
-export function squadmateStateLabel(state: AgentState, locale: Locale = "en"): string {
-	return locale === "ar" ? ARABIC_STATES[state] : ENGLISH_STATES[state];
-}
-
-export function squadmateAccessibleName(agent: AgentSlug, state: AgentState, locale: Locale = "en"): string {
-	const name = squadmateCharacterName(agent, locale);
-	const stateLabel = squadmateStateLabel(state, locale);
-	return `${name}${locale === "ar" ? "،" : ","} ${stateLabel}`;
 }
 
 export type SquadmateProps = {

@@ -82,6 +82,7 @@ const en = {
 		menu: "Menu",
 		close: "Close",
 		search: "Search",
+		activityPerMinute: "/min",
 		foundationsNav: "Foundations navigation",
 		foundationPages: "Foundation pages",
 		referenceNav: "Reference navigation",
@@ -237,9 +238,11 @@ const en = {
 			BarChart: "Compare values over time.",
 			Bars: "Rank values with horizontal bars.",
 			Distribution: "Show the parts of a whole.",
+			ScatterPlot: "Plot values across two numeric axes with an optional owner highlight.",
 			CompetitorMap: "Map numbered competitors around a planned spot on a stylised grid.",
 			DataTable: "Display labelled columns and records.",
 			HoursGrid: "Compare hourly coverage across rows and mark an uncovered gap.",
+			InsightCard: "Present a research finding with neutral evidence, squadmate attribution, and a toggle action.",
 			RecordTable: "Dense record grid with typed cells, sorting, totals, selection, and virtualization.",
 			Card: "Group related dashboard content.",
 			Timeline: "List dated events with status tones.",
@@ -247,6 +250,7 @@ const en = {
 			ChatReply: "Render Markdown and inline OpenUI.",
 			ChatLauncher: "Open the assistant conversation.",
 			AgentRun: "Show an agent's steps, elapsed time, state, and action.",
+			ActivityFeed: "Display host-driven live work steps with rolling counts and a matching squadmate.",
 			ApprovalCard: "Ask for approval or rejection.",
 			BranchSwitcher: "Switch between reply versions.",
 			Citation: "Link an inline number to a source popover.",
@@ -397,12 +401,13 @@ const en = {
 			"Pin the dependency to a commit on main so installs resolve to the same library version. Replace <commit-sha> with that commit.",
 		installCodeLabel: "Install command",
 		installNote:
-			"React and React DOM 19 are peer dependencies. The package builds its distribution during installation.",
+			"Consumer apps run on Node 20.20 or newer (working on this repository uses Node 26) with React and React DOM 19 as peer dependencies. Git installation builds the package and requires Node 20.20 or newer.",
 		stylesTitle: "Load the styles",
-		stylesLead: "Add this to the consumer app's global stylesheet. Import fonts before tokens and component styles.",
+		stylesLead:
+			"Add this to the consumer app's global stylesheet. Import fonts before tokens, component styles, and base.css document defaults.",
 		stylesCodeLabel: "Global stylesheet",
 		stylesNote:
-			"Set lang and dir on the html element. Set data-theme to light or dark, or omit it to follow the system preference.",
+			"fonts.css self-hosts IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains Mono. Set lang and dir on the html element. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme to light or dark on html and omit themeInitScript and ThemeToggle.",
 		skillsTitle: "Install the agent skills",
 		skillsLead:
 			"The repository keeps both skills under .agents/skills. The tensquads-ui skill builds on the UI SDK skill.",
@@ -415,14 +420,42 @@ const en = {
 		reactTitle: "Use components in React",
 		reactLead: "Import components from the public React entry and compose them in your screen.",
 		reactCodeLabel: "ProfileForm.tsx",
+		openuiClientTitle: "Render streamed UI",
+		openuiClientLead:
+			"Render a standalone OpenUI Lang stream with TensquadsRenderer from @tensquads/ui/openui, or render mixed Markdown and fenced openui chat replies with ChatReply and useChat from @tensquads/ui/react.",
+		openuiClientCodeLabel: "GeneratedPanel.tsx",
+		openuiProgramCodeLabel: "Multi-component OpenUI program",
+		openuiClientNote:
+			"Pass the active locale prop (en or ar) to TensquadsRenderer or ChatReply. Guard onError with errors.length > 0 because the renderer also calls it with an empty array on a clean render or when errors clear. In chat screens, useChat posts { locale, turns } to your endpoint and ChatReply forwards block actions via onAction.",
+		openuiProgramNote:
+			"Put each OpenUI Lang statement on its own line and pass named statements in a container's children array. Write root first so the outer shell renders while later statements stream in.",
 		serverTitle: "Stream UI from a Worker",
 		serverLead:
-			"A server agent can validate turns, build the locale-specific prompt, and stream OpenUI Lang as plain text.",
+			"A server agent validates turns with readOpenUIRequest (which returns locale posted by useChat), builds the prompt with buildSystemPrompt, and streams OpenUI Lang as plain text.",
 		workerCodeLabel: "Worker entry",
 		sdkNote:
-			"Apps that use the Anthropic provider install @anthropic-ai/sdk themselves. This example uses version 1.10.0.",
+			"Apps that use the Anthropic provider install @anthropic-ai/sdk themselves. This example uses version 1.10.0. Pass model and { maxTokens } to createAnthropicProvider when you need longer replies.",
 		serverNote:
-			"Store ANTHROPIC_API_KEY as a Worker secret and pass it from the server environment. Keep credentials out of browser code. The example does not expose a live endpoint.",
+			"buildSystemPrompt accepts locale, mode (ui or chat), library, persona, and extra (use extra to steer the model toward named components). Store ANTHROPIC_API_KEY as a Worker secret and keep credentials out of browser code.",
+		nextjsTitle: "Next.js App Router",
+		nextjsLead:
+			"Install the pinned commit, import the four stylesheets in app/globals.css, run npx tensquads-ui copy-portraits public/squadmates/portraits, and wire themeInitScript and SquadmatePortraits in app/layout.tsx. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme on html and omit themeInitScript and ThemeToggle.",
+		nextLayoutLabel: "app/layout.tsx",
+		nextRouteLabel: "app/api/chat/route.ts",
+		nextjsBoundariesNote:
+			'Built interactive modules carry "use client", so Server Components can render them with serializable props; keep event handlers, render props, and client helpers in "use client" wrappers. themeInitScript, SQUADMATES, tokens, schemas, icons, workflow geometry helpers, and @tensquads/ui/openui/server stay server-safe.',
+		nextjsTemplatesNote:
+			"When copying a template, copy any sibling template folder it imports (such as templates/app-shell). Onboarding images use makePhoto, which accepts both Vite URL strings and Next.js static image objects, so templates/onboarding works in both without edits.",
+		agentTitle: "Agent-ready screens",
+		agentLead: (version: string) =>
+			`Components work with UI SDK's agent bridge (createAgent and registerTools from @ui-sdk/react/agent). Install @ui-sdk/react at the exact version @tensquads/ui pins (${version}) so both share one copy of @ui-sdk/core.`,
+		agentInstallLabel: "Pin @ui-sdk/react",
+		agentBridgeLabel: "agent.ts",
+		agentConfirmNote:
+			"Create the bridge once in a client-only module and keep WebMCP tools refusal-only with allow: (step) => !step.confirm. Money, approval, delete, unpublish, and bulk-apply actions carry data-agent-confirm so the bridge refuses them until a person approves in a host-owned dialog; mark any financial or destructive controls you compose yourself with data-agent-confirm.",
+		agentReadmeLink: "Read Agent-ready screens in README.md",
+		agentDashboardExampleLink: "templates/dashboard/agent.ts (refusal-only WebMCP hook)",
+		agentBuilderExampleLink: "templates/workflow-builder/agent.ts (scripted host confirm handler)",
 		copy: "Copy",
 		copied: "Copied",
 		copyFailed: "Copy failed. Select the code and copy it manually.",

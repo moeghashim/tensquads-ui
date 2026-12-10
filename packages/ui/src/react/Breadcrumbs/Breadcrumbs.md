@@ -35,7 +35,7 @@ export function OrderBreadcrumbs() {
 }
 ```
 
-The OpenUI definition accepts serializable `label` and `items` (`label`, optional `href`, optional `current`) props.
+Use `Breadcrumbs(label?, items)`. The OpenUI definition accepts serializable `label` and `items` (`label`, optional `href`, optional `current`) props.
 
 Links transition colour on hover over `--ts-duration-basic` and `--ts-ease-basic`, and show the 2px `--ts-ring` focus outline on keyboard focus. Layout uses logical properties and mirrors separators in RTL.
 

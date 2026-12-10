@@ -1,3 +1,5 @@
+"use client";
+
 import { Button as UiButton } from "@ui-sdk/react/button";
 import type { ComponentProps, ReactNode } from "react";
 import type { Locale } from "../../schemas/index.js";

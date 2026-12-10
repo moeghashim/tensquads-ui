@@ -1,6 +1,9 @@
-import { realpathSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { isBuiltin } from "node:module";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { createParser } from "@openuidev/lang-core";
 import { render } from "@testing-library/react";
 import { createElement } from "react";
 import { build } from "vite";
@@ -13,9 +16,11 @@ import {
 	MAX_BODY_BYTES,
 	MAX_TURNS,
 	type OpenUIServerError,
+	type OpenUIStreamProvider,
 	readOpenUIRequest,
 	streamOpenUIResponse,
 } from "./index.js";
+import { createServerLibrary, getServerComponentSpecs } from "./registry.js";
 
 describe("OpenUI server helpers", () => {
 	it.each(["en", "ar"] as const)("keeps the default %s prompt identical to explicit UI mode", (locale) => {
@@ -46,6 +51,63 @@ describe("OpenUI server helpers", () => {
 			expect(prompt).toContain("Return only an OpenUI Lang program.");
 		}
 		expect(prompt).toContain("Persona");
+	});
+
+	it.each([
+		["en", "ui"],
+		["en", "chat"],
+		["ar", "ui"],
+		["ar", "chat"],
+	] as const)("never tells the model to emit Root(...) in %s %s mode", (locale, mode) => {
+		const prompt = buildSystemPrompt({ locale, mode });
+		expect(prompt).not.toContain("Root(");
+		expect(prompt).toContain(
+			"2. `root` is the entry point — every program must define `root = <Component>(...)` where `<Component>` is any registered component in the library",
+		);
+		expect(prompt).toContain(
+			"1. `root = <Component>(...)` (any registered component) — UI shell appears immediately",
+		);
+		expect(prompt).toContain(
+			"Always write the `root = <Component>(...)` statement first (using any registered component)",
+		);
+		expect(prompt).toContain(
+			"1. `root = <Component>(...)` (any registered component) is the FIRST line (for optimal streaming).",
+		);
+	});
+
+	it("parses and renders programs whose root is any registered component", () => {
+		const parser = createParser(createTensquadsLibrary("en").toJSONSchema());
+		const badgeStream = 'root = Badge("Ready", "success")';
+		const badgeParsed = parser.parse(badgeStream);
+		expect(badgeParsed.meta.errors).toEqual([]);
+		expect(badgeParsed.root?.typeName).toBe("Badge");
+
+		const badgeErrors = vi.fn();
+		const badgeView = render(
+			createElement(TensquadsRenderer, { stream: badgeStream, locale: "en", onError: badgeErrors }),
+		);
+		expect(badgeView.getByText("Ready")).toBeInTheDocument();
+		expect(badgeErrors).toHaveBeenLastCalledWith([]);
+		badgeView.unmount();
+
+		const cardStream = [
+			'root = Card("Store summary", "Today", null, [status, orders])',
+			'status = Badge("Ready", "success")',
+			'orders = StatTile("Orders", "142")',
+		].join("\n");
+		const cardParsed = parser.parse(cardStream);
+		expect(cardParsed.meta.errors).toEqual([]);
+		expect(cardParsed.root?.typeName).toBe("Card");
+
+		const cardErrors = vi.fn();
+		const cardView = render(
+			createElement(TensquadsRenderer, { stream: cardStream, locale: "en", onError: cardErrors }),
+		);
+		expect(cardView.getByText("Store summary")).toBeInTheDocument();
+		expect(cardView.getByText("Ready")).toBeInTheDocument();
+		expect(cardView.getByText("142")).toBeInTheDocument();
+		expect(cardErrors).toHaveBeenLastCalledWith([]);
+		cardView.unmount();
 	});
 
 	it.each([
@@ -132,6 +194,54 @@ describe("OpenUI server helpers", () => {
 		expect(receivedSystem).toBe("prompt");
 	});
 
+	it("calls only the provider abort hook when the signal aborts", async () => {
+		const signal = new AbortController();
+		const pending = waitPoint();
+		const abort = vi.fn();
+		const close = vi.fn().mockResolvedValue({ done: true });
+		const next = vi
+			.fn()
+			.mockResolvedValueOnce({ done: false, value: "first" })
+			.mockImplementation(async () => {
+				await pending.promise;
+				return { done: true };
+			});
+		const provider = { stream: () => ({ [Symbol.asyncIterator]: () => ({ next, return: close }), abort }) };
+		const response = await streamOpenUIResponse({ provider, system: "prompt", turns: [], signal: signal.signal });
+		signal.abort();
+		expect(abort).toHaveBeenCalledOnce();
+		expect(close).not.toHaveBeenCalled();
+		pending.resolve();
+		expect(await response.text()).toBe("first");
+		expect(close).not.toHaveBeenCalled();
+	});
+
+	it("calls abort and iterator return when the client cancels the response", async () => {
+		const pending = waitPoint();
+		const abort = vi.fn();
+		const close = vi.fn<NonNullable<AsyncIterator<string>["return"]>>(async () => {
+			pending.resolve();
+			return { done: true, value: undefined };
+		});
+		const next = vi
+			.fn<AsyncIterator<string>["next"]>()
+			.mockResolvedValueOnce({ done: false, value: "first" })
+			.mockImplementation(async () => {
+				await pending.promise;
+				return { done: true, value: undefined };
+			});
+		const stream: AsyncIterable<string> = {
+			[Symbol.asyncIterator]: (): AsyncIterator<string> => ({ next, return: close }),
+		};
+		const provider: OpenUIStreamProvider = { stream: () => Object.assign(stream, { abort }) };
+		const response = await streamOpenUIResponse({ provider, system: "prompt", turns: [] });
+		const reader = response.body!.getReader();
+		expect(new TextDecoder().decode((await reader.read()).value)).toBe("first");
+		await reader.cancel();
+		expect(abort).toHaveBeenCalledOnce();
+		expect(close).toHaveBeenCalledOnce();
+	});
+
 	it("closes a generator cancelled during a pending read without an abort hook", async () => {
 		const pending = waitPoint();
 		const waiting = waitPoint();
@@ -164,14 +274,50 @@ describe("OpenUI server helpers", () => {
 		if (!first) next.mockResolvedValueOnce({ done: false, value: "first" });
 		next.mockRejectedValue(failure);
 		const close = vi.fn().mockResolvedValue({ done: true });
-		const provider = { stream: () => ({ [Symbol.asyncIterator]: () => ({ next, return: close }) }) };
+		const abort = vi.fn();
+		const provider = { stream: () => ({ [Symbol.asyncIterator]: () => ({ next, return: close }), abort }) };
 		const response = streamOpenUIResponse({ provider, system: "prompt", turns: [] });
 		if (first) await expect(response).rejects.toBe(failure);
 		else await expect((await response).text()).rejects.toBe(failure);
+		expect(abort).toHaveBeenCalledOnce();
 		expect(close).toHaveBeenCalledOnce();
 	});
 
-	it("keeps the provider-neutral server bundle free of the Anthropic SDK and limits React DOM imports", async () => {
+	it.each(["en", "ar"] as const)(
+		"matches the client registry and builds identical prompts without a client library (%s)",
+		(locale) => {
+			const clientNames = getRegisteredComponents().map((component) => component.name);
+			const serverNames = getServerComponentSpecs().map((component) => component.name);
+			const clientSet = new Set(clientNames);
+			const serverSet = new Set(serverNames);
+			const missingOnServer = clientNames.filter((name) => !serverSet.has(name));
+			const missingOnClient = serverNames.filter((name) => !clientSet.has(name));
+			if (missingOnServer.length > 0 || missingOnClient.length > 0) {
+				const lines = ["OpenUI server and client component registries are out of sync."];
+				for (const name of missingOnServer) {
+					lines.push(
+						`- Missing on server: ${name}. Add packages/ui/src/react/${name}/${name}.openui.schema.ts exporting ${name}OpenUISpec (name, description, props), spread it in packages/ui/src/react/${name}/${name}.openui.ts, and add the import and entry to packages/ui/src/openui/server/registry.ts.`,
+					);
+				}
+				for (const name of missingOnClient) {
+					lines.push(
+						`- Missing on client: ${name}. Add packages/ui/src/react/${name}/${name}.openui.ts (starting with "use client";, spreading ${name}OpenUISpec, adding component, and calling registerComponent) and import it in packages/ui/src/openui/registry.ts.`,
+					);
+				}
+				expect.fail(lines.join("\n"));
+			}
+			expect(serverNames).toEqual(clientNames);
+
+			const serverPrompt = buildSystemPrompt({ locale });
+			const clientLibraryPrompt = buildSystemPrompt({ library: createTensquadsLibrary(locale), locale });
+			expect(serverPrompt).toBe(clientLibraryPrompt);
+
+			const headingNames = [...serverPrompt.matchAll(/^### (\w+)$/gm)].map((match) => match[1]);
+			expect(headingNames).toEqual(clientNames);
+		},
+	);
+
+	it("keeps the provider-neutral server bundle free of React, React DOM, and the Anthropic SDK", async () => {
 		const sdkImporters = new Set<string>();
 		const result = await build({
 			configFile: false,
@@ -208,12 +354,125 @@ describe("OpenUI server helpers", () => {
 				: [],
 		);
 		expect(modules.length).toBeGreaterThan(0);
-		expect(modules.filter((id) => /node_modules\/react-dom\//.test(id)).sort()).toEqual(
-			[
-				realpathSync(join(process.cwd(), "node_modules/react-dom/cjs/react-dom.production.js")),
-				realpathSync(join(process.cwd(), "node_modules/react-dom/index.js")),
-			].sort(),
+		expect(modules.filter((id) => /node_modules\/react(?:-dom)?\//.test(id))).toEqual([]);
+		expect(modules.filter((id) => /node_modules\/@openuidev\/react-lang\//.test(id))).toEqual([]);
+		expect(modules.filter((id) => /packages\/ui\/src\/react\/[^/]+\/[^/]+\.tsx$/.test(id))).toEqual([]);
+	});
+
+	it("compiles documented providers and executes their already-aborted signal contract", () => {
+		const root = process.cwd();
+		const readme = readFileSync(join(root, "README.md"), "utf8");
+		const skill = readFileSync(join(root, ".agents/skills/tensquads-ui/SKILL.md"), "utf8");
+		const readmeMatch = readme.match(/Example provider wrapping `fetch`:\s*\n\s*```ts\n([\s\S]*?)\n```/);
+		const skillMatch = skill.match(
+			/```ts\n(import type \{ OpenUIRequestTurn, OpenUIStreamProvider \} from "@tensquads\/ui\/openui\/server";[\s\S]*?)\n```/,
 		);
+		expect(readmeMatch?.[1]).toBeTruthy();
+		expect(skillMatch?.[1]).toBeTruthy();
+
+		const distEntry = join(root, "packages/ui/dist/openui/server/index.d.ts");
+		const serverTypes = existsSync(distEntry) ? distEntry : join(root, "packages/ui/src/openui/server/index.ts");
+		const tempDir = mkdtempSync(join(tmpdir(), "openui-provider-doc-"));
+		try {
+			writeFileSync(join(tempDir, "readme-provider.ts"), `${readmeMatch?.[1]}\n`);
+			writeFileSync(join(tempDir, "skill-provider.ts"), `${skillMatch?.[1]}\n`);
+			writeFileSync(
+				join(tempDir, "tsconfig.json"),
+				JSON.stringify({
+					compilerOptions: {
+						target: "ES2022",
+						module: "ESNext",
+						moduleResolution: "Bundler",
+						lib: ["ES2022", "DOM", "DOM.Iterable"],
+						strict: true,
+						noEmit: true,
+						skipLibCheck: true,
+						paths: {
+							"@tensquads/ui/openui/server": [serverTypes],
+						},
+					},
+					include: ["readme-provider.ts", "skill-provider.ts"],
+				}),
+			);
+			execFileSync(join(root, "node_modules/.bin/tsc"), ["--noEmit", "-p", join(tempDir, "tsconfig.json")], {
+				encoding: "utf8",
+				stdio: "pipe",
+			});
+			writeFileSync(
+				join(tempDir, "verify-providers.mjs"),
+				`
+import assert from "node:assert/strict";
+import { createFetchProvider } from "./readme-provider.ts";
+import { createScriptedProvider } from "./skill-provider.ts";
+
+async function collect(stream) {
+  const chunks = [];
+  for await (const chunk of stream) chunks.push(chunk);
+  return chunks;
+}
+
+let requests = 0;
+globalThis.fetch = async () => {
+  requests++;
+  return new Response("reply");
+};
+const controller = new AbortController();
+controller.abort();
+const input = { system: "prompt", turns: [], signal: controller.signal };
+const fetched = createFetchProvider("https://provider.test", "test-key");
+const scripted = createScriptedProvider(["first", "second"]);
+assert.deepEqual(await collect(fetched.stream(input)), []);
+assert.equal(requests, 0);
+assert.deepEqual(await collect(scripted.stream(input)), []);
+assert.deepEqual(await collect(fetched.stream({ system: "prompt", turns: [] })), ["reply"]);
+assert.equal(requests, 1);
+assert.deepEqual(await collect(scripted.stream({ system: "prompt", turns: [] })), ["first", "second"]);
+const later = new AbortController();
+const iterator = scripted.stream({ system: "prompt", turns: [], signal: later.signal })[Symbol.asyncIterator]();
+assert.deepEqual(await iterator.next(), { value: "first", done: false });
+later.abort();
+assert.equal((await iterator.next()).done, true);
+`,
+			);
+			execFileSync(process.execPath, [join(tempDir, "verify-providers.mjs")], { encoding: "utf8", stdio: "pipe" });
+		} finally {
+			rmSync(tempDir, { recursive: true, force: true });
+		}
+	});
+
+	it("matches documented positional signatures to the parser contract", () => {
+		const schema = createServerLibrary("en").toJSONSchema();
+		const parser = createParser(schema);
+		for (const { name } of getServerComponentSpecs()) {
+			const content = readFileSync(join(process.cwd(), "packages/ui/src/react", name, `${name}.md`), "utf8");
+			const signature = content.match(new RegExp("`" + name + "\\(([^)]*)\\)`"));
+			const documented = signature?.[1]?.split(",").map((arg) => arg.trim());
+			const omitted = parser.parse(`root = ${name}()`);
+			const required = new Set(
+				omitted.meta.errors
+					.filter((error) => error.component === name && error.code === "missing-required")
+					.map((error) => error.path),
+			);
+			const parameters = Object.keys(schema.$defs?.[name]?.properties ?? {}).map((key) =>
+				required.has(`/${key}`) ? key : `${key}?`,
+			);
+			expect(parameters.length, name).toBeGreaterThan(0);
+			expect(
+				documented,
+				`${name}: documented ${JSON.stringify(documented)}; parser ${JSON.stringify(parameters)}`,
+			).toEqual(parameters);
+		}
+	});
+
+	it("includes ApprovalCard money unit descriptions in the system prompt schema", () => {
+		const prompt = buildSystemPrompt({ locale: "en" });
+		const match = prompt.match(/### ApprovalCard\n[^\n]+\nProps schema: (\{[^\n]+\})/);
+		expect(match?.[1]).toBeDefined();
+		const parsed = JSON.parse(match?.[1] ?? "{}") as {
+			properties?: Record<string, { description?: string }>;
+		};
+		expect(parsed.properties?.amount?.description).toContain("millionths");
+		expect(parsed.properties?.limit?.description).toContain("millionths");
 	});
 });
 

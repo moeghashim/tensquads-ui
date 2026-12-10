@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { getMenu } from "./data/menus.js";
 import { COMMON_COPY, getPathDataset, INTERVIEW_COPY } from "./data/onboarding-data.js";
@@ -44,6 +46,34 @@ afterEach(() => {
 });
 
 describe("OnboardingDemo", () => {
+	test.each(["market", "website"] as const)("hydrates %s before applying reduced motion", async (stage) => {
+		stubBrowser(false);
+		const ui = <OnboardingDemo initialStage={stage} />;
+		const container = document.createElement("div");
+		container.innerHTML = renderToString(ui);
+		document.body.append(container);
+		stubBrowser(true);
+		const onRecoverableError = vi.fn();
+		const consoleError = vi.spyOn(console, "error");
+		let root: ReturnType<typeof hydrateRoot> | undefined;
+		try {
+			await act(async () => {
+				root = hydrateRoot(container, ui, { onRecoverableError });
+			});
+			expect(onRecoverableError).not.toHaveBeenCalled();
+			expect(consoleError).not.toHaveBeenCalled();
+			if (stage === "market") {
+				expect(container.querySelector('[data-research-phase="result"]')).toBeInTheDocument();
+			} else {
+				expect(container.querySelector('[data-website-status="ready"]')).toBeInTheDocument();
+			}
+		} finally {
+			await act(async () => root?.unmount());
+			consoleError.mockRestore();
+			container.remove();
+		}
+	});
+
 	test("opens Petra squad panel with running and scheduled tasks", () => {
 		render(<OnboardingDemo locale="en" />);
 		expect(screen.getByText("Demo data")).toBeTruthy();
@@ -244,9 +274,9 @@ describe("OnboardingDemo", () => {
 				const pins = within(map).getAllByRole("button");
 				expect(pins.map((pin) => pin.textContent)).toEqual(locale === "en" ? ["3", "5"] : ["٣", "٥"]);
 				const table = screen.getByRole("table", { name: copy.tableCaption });
-				const prices = screen.getByRole("list", { name: copy.priceChartTitle });
+				const priceCard = screen.getByRole("heading", { name: copy.priceChartTitle }).closest("section")!;
 				expect(within(table).getAllByRole("row")).toHaveLength(3);
-				expect(within(prices).getAllByRole("listitem")).toHaveLength(3);
+				expect(within(priceCard).getAllByRole("button")).toHaveLength(3);
 				for (const pin of pins) {
 					fireEvent.click(pin);
 					expect(pin.getAttribute("aria-pressed")).toBe("true");
@@ -258,7 +288,16 @@ describe("OnboardingDemo", () => {
 					).toBe("true");
 					expect(within(map).getByText(name)).toBeTruthy();
 				}
-				expect(screen.getAllByText(locale === "en" ? "Competitors" : "المنافسون").length).toBeGreaterThan(0);
+				const priceLegend = priceCard.querySelector('[data-slot="bars-legend"]') as HTMLElement;
+				expect(within(priceLegend).getByText(locale === "en" ? "You" : "أنت")).toBeTruthy();
+				expect(
+					within(priceLegend).getByText(
+						locale === "en"
+							? `Target price (${formatOnboardingSar(dataset.yourTargetPrice, locale)})`
+							: `السعر المستهدف (${formatOnboardingSar(dataset.yourTargetPrice, locale)})`,
+						{ normalizer: (text) => text },
+					),
+				).toBeTruthy();
 				expect(screen.queryByText(/^(Area avg|متوسط الحي) \(/)).toBeNull();
 				fireEvent.click(screen.getByRole("switch", { name: copy.filterOpenNow }));
 				expect(
@@ -289,15 +328,24 @@ describe("OnboardingDemo", () => {
 	});
 
 	test.each(["en", "ar"] as const)("exposes the planned and competitor scatter coordinates in %s", (locale) => {
+		const dataset = getPathDataset("burgers");
+		const copy = dataset.copy[locale];
 		render(
 			<OnboardingDemo locale={locale} initialStage="market" initialPath="burgers" initialResearchPhase="result" />,
 		);
-		const scatter = screen.getByRole("region", { name: locale === "en" ? "Price vs rating" : "السعر مقابل التقييم" });
+		const scatter = screen.getByRole("region", { name: copy.scatterTitle });
+		expect(within(scatter).getByText(copy.scatterXLabel)).toBeInTheDocument();
+		expect(within(scatter).getByText(copy.scatterYLabel)).toBeInTheDocument();
 		expect(scatter).toHaveAccessibleDescription(
-			locale === "en" ? /^Your plan: SAR\s34 at a 4\.65 rating$/ : /خطتك:.*٣٤.*بتقييم ٤٫٦٥/,
+			locale === "en"
+				? /^Your spot: Rating 4\.7, Classic burger price \(SAR\) SAR\s34$/
+				: /موقعك المقترح: التقييم ٤٫٧، سعر البرجر الكلاسيكي \(ر\.س\).*٣٤/,
 		);
 		const competitor = within(scatter).getByRole("button", {
-			name: locale === "en" ? /^3, Stack & Bun, SAR\s32, rating 4\.2$/ : /٣، ستاك آند بن،.*٣٢.*، التقييم ٤٫٢/,
+			name:
+				locale === "en"
+					? /^Stack & Bun, Rating 4\.2, Classic burger price \(SAR\) SAR\s32$/
+					: /ستاك آند بن، التقييم ٤٫٢، سعر البرجر الكلاسيكي \(ر\.س\).*٣٢/,
 		});
 		fireEvent.click(competitor);
 		expect(competitor).toHaveAttribute("aria-pressed", "true");
@@ -308,6 +356,34 @@ describe("OnboardingDemo", () => {
 			"aria-selected",
 			"true",
 		);
+	});
+
+	test("keeps only ActivityFeed as a live region in the live research phase and renders static stat facts neutrally", () => {
+		stubBrowser(false);
+		const liveView = render(
+			<OnboardingDemo locale="en" initialStage="market" initialPath="burgers" initialResearchPhase="live" />,
+		);
+		const research = liveView.container.querySelector("[data-research-phase='live']") as HTMLElement;
+		const statsGrid = research.querySelector(".ob-research-stats") as HTMLElement;
+		expect(statsGrid.querySelectorAll("[aria-live], [role='status']")).toHaveLength(0);
+		expect(statsGrid.querySelectorAll(".ts-stat-tile__delta--positive")).toHaveLength(0);
+
+		const feed = within(research).getByRole("region", { name: "Live research activity" });
+		expect(feed.querySelectorAll("[aria-live='polite']")).toHaveLength(1);
+		expect(research.querySelectorAll("[aria-live], [role='status']")).toHaveLength(1);
+		liveView.unmount();
+
+		const resultView = render(
+			<OnboardingDemo locale="ar" initialStage="market" initialPath="burgers" initialResearchPhase="result" />,
+		);
+		const result = resultView.container.querySelector("[data-research-phase='result']") as HTMLElement;
+		const resultStats = result.querySelector(".ob-research-stats") as HTMLElement;
+		expect(resultStats.querySelectorAll("[aria-live], [role='status']")).toHaveLength(0);
+		expect(resultStats.querySelectorAll(".ts-stat-tile__delta--positive")).toHaveLength(0);
+		expect(within(resultStats).getByText(formatOnboardingSar(38, "ar"), { normalizer: (text) => text })).toBeTruthy();
+		expect(
+			within(resultStats).getByText(`سعرك المقترح ${formatOnboardingSar(34, "ar")}`, { normalizer: (text) => text }),
+		).toBeTruthy();
 	});
 
 	test.each(["en", "ar"] as const)("renders Cantina midnight closing spans and the lunch gap in %s", (locale) => {
@@ -356,9 +432,10 @@ describe("OnboardingDemo", () => {
 	test("carries applied gap cards from Research into WebsiteBuildFrame", () => {
 		render(<OnboardingDemo locale="en" initialStage="market" initialPath="burgers" initialResearchPhase="result" />);
 
-		const useButtons = screen.getAllByRole("button", { name: "Use this" });
-		expect(useButtons).toHaveLength(1);
-		fireEvent.click(useButtons[0] as HTMLElement);
+		const unappliedButtons = screen.getAllByRole("button", { name: "Use this", pressed: false });
+		expect(unappliedButtons).toHaveLength(1);
+		fireEvent.click(unappliedButtons[0] as HTMLElement);
+		expect(screen.getAllByRole("button", { name: "Use this", pressed: true })).toHaveLength(3);
 
 		fireEvent.click(screen.getByRole("button", { name: "Build website with these insights" }));
 

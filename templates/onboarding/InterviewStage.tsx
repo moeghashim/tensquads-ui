@@ -1,10 +1,12 @@
+"use client";
+
+import { Icon } from "@tensquads/ui/icons";
 import { Button, Input, Squadmate } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import type { MenuKind } from "./data/menus.js";
-import { COMMON_COPY, getPathDataset, INTERVIEW_COPY } from "./data/onboarding-data.js";
-import { OnboardingIcon } from "./onboarding-icons.js";
-import { classifyBusinessIdea } from "./onboarding-logic.js";
+import type { MenuKind } from "./data/menus";
+import { COMMON_COPY, getPathDataset, INTERVIEW_COPY } from "./data/onboarding-data";
+import { classifyBusinessIdea } from "./onboarding-logic";
 
 export interface ExtraInterviewNote {
 	readonly id: string;
@@ -271,7 +273,9 @@ export function InterviewStage({
 												onClick={() => onStartResearch(state.selectedPath as MenuKind)}
 											>
 												{common.startResearch}
-												<OnboardingIcon name="back" size={13} className="ob-icon--fwd" />
+												<span className="ob-icon ob-icon--fwd" aria-hidden="true">
+													<Icon name="back" size={14} />
+												</span>
 											</Button>
 										</div>
 									</div>
@@ -309,7 +313,7 @@ export function InterviewStage({
 					className="ob-composer__input"
 				/>
 				<Button type="submit" variant="solid" size="sm" pill aria-label={common.send} className="ob-composer__send">
-					<OnboardingIcon name="send" size={15} />
+					<Icon name="send" size={16} />
 				</Button>
 			</form>
 		</div>

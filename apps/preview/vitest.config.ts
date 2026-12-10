@@ -1,11 +1,16 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
+const uiSource = fileURLToPath(new URL("../../packages/ui/src/", import.meta.url));
+
 export default defineConfig({
 	resolve: {
-		alias: {
-			"@tensquads/ui/react": fileURLToPath(new URL("../../packages/ui/src/react/index.ts", import.meta.url)),
-		},
+		alias: [
+			{ find: "@tensquads/ui/react", replacement: `${uiSource}react/index.ts` },
+			{ find: "@tensquads/ui/icons", replacement: `${uiSource}icons/index.ts` },
+			{ find: "@tensquads/ui/schemas", replacement: `${uiSource}schemas/index.ts` },
+			{ find: "@tensquads/ui/squadmates", replacement: `${uiSource}squadmates/index.ts` },
+		],
 	},
 	test: {
 		include: ["src/**/*.test.{ts,tsx}", "../../templates/onboarding/**/*.test.{ts,tsx}"],

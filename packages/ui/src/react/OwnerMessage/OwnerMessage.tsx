@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { type AgentSlug, AgentSlugSchema, type Locale } from "../../schemas/index.js";
 import type { PlatformOwnerCommandBody, PlatformOwnerMessage } from "../../schemas/platform.js";

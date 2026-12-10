@@ -1,7 +1,6 @@
 "use client";
 
 import { createElement, useContext } from "react";
-import { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { arabicListAnnouncement } from "../../openui/list-announcement.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
@@ -15,18 +14,10 @@ import {
 	AutocompleteLabel,
 	AutocompleteList,
 } from "./Autocomplete.js";
+import { AutocompleteOpenUISpec } from "./Autocomplete.openui.schema.js";
 
 export const AutocompleteOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Autocomplete",
-	description: "A free-text input with inline typeahead suggestions.",
-	props: z.object({
-		label: z.string().min(1),
-		suggestions: z.array(z.string().min(1)).min(1).max(30),
-		value: z.string().default(""),
-		placeholder: z.string().optional(),
-		disabled: z.boolean().default(false),
-		name: z.string().min(1).optional(),
-	}),
+	...AutocompleteOpenUISpec,
 	component: function StreamedAutocomplete({ props }) {
 		const locale = useContext(OpenUILocaleContext);
 		const name = props.name ?? props.label;

@@ -1,3 +1,5 @@
+"use client";
+
 import { Toggle, ToggleIcon } from "@ui-sdk/react/toggle";
 import { ToolbarButton, ToolbarSeparator, Toolbar as UiToolbar } from "@ui-sdk/react/toolbar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/react/tooltip";

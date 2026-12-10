@@ -1247,10 +1247,31 @@ export const templates = {
 				},
 			},
 			{
-				name: "BarChart",
+				name: "ActivityFeed",
 				role: {
-					en: "Compares comparable dish or drink prices against the owner's planned SAR target.",
-					ar: "يقارن أسعار الأصناف المشابهة مع السعر المستهدف للمشروع بالريال.",
+					en: "Host-driven live research feed with Machu, step states, rolling counts and a single polite status region.",
+					ar: "سجل نشاط بحث مباشر يقوده القالب مع ماتشو وحالات الخطوات والعدادات ومنطقة إعلان واحدة.",
+				},
+			},
+			{
+				name: "Bars",
+				role: {
+					en: "Comparable SAR prices (with highlighted owner row and target price marker) and praise/complaint review themes.",
+					ar: "مقارنة أسعار الأصناف بالريال (مع صف المالك المميز وعلامة السعر المستهدف) ومواضيع الإشادات والشكاوى.",
+				},
+			},
+			{
+				name: "ScatterPlot",
+				role: {
+					en: "Price-against-rating scatter plot with HTML axis titles, selectable competitor points and the owner's highlight spot.",
+					ar: "مخطط السعر مقابل التقييم بعناوين محاور HTML ونقاط منافسين قابلة للتحديد وموقعك المستهدف.",
+				},
+			},
+			{
+				name: "InsightCard",
+				role: {
+					en: "Research gap cards attributed to Machu with Use this toggles that carry into WebsiteBuildFrame.",
+					ar: "بطاقات الفجوات البحثية المنسوبة لماتشو مع أزرار الاعتماد التي تنتقل إلى إطار بناء الموقع.",
 				},
 			},
 			{
@@ -1375,7 +1396,7 @@ export const templates = {
 					],
 					[
 						"Right to left (ar)",
-						"Top bar, StageTrack, map pins, charts, website frame and menu kiosk mirror automatically via logical CSS.",
+						"Top bar, StageTrack, ActivityFeed, CompetitorMap, DataTable, Bars, ScatterPlot, HoursGrid, InsightCard, WebsiteBuildFrame and MenuKiosk mirror automatically via logical CSS and Intl.",
 					],
 				],
 				motionRows: [
@@ -1387,7 +1408,7 @@ export const templates = {
 					[
 						"Content resolve",
 						"--ts-duration-enter (240ms)",
-						"Live research counts tick deterministically and WebsiteBuildFrame assembles section by section.",
+						"ActivityFeed steps and counts tick deterministically and WebsiteBuildFrame assembles section by section.",
 					],
 					[
 						"Enter and exit",
@@ -1396,7 +1417,7 @@ export const templates = {
 					],
 				],
 				motionNote:
-					"Under prefers-reduced-motion: reduce or [data-ts-motion-reduced], ticking counts and website streaming resolve to their final state immediately while keeping every step reachable.",
+					"Under prefers-reduced-motion: reduce or [data-ts-motion-reduced], ActivityFeed shows its finished state at once (resolving straight to the completed report) and WebsiteBuildFrame renders all sections done immediately.",
 			},
 		},
 		ar: {
@@ -1429,7 +1450,7 @@ export const templates = {
 					],
 					[
 						"من اليمين إلى اليسار (ar)",
-						"ينعكس الشريط العلوي ومسار المراحل والخريطة والمخططات وإطار الموقع والقائمة تلقائيًا.",
+						"ينعكس الشريط العلوي وStageTrack وActivityFeed وCompetitorMap وDataTable وBars وScatterPlot وHoursGrid وInsightCard وWebsiteBuildFrame وMenuKiosk تلقائيًا باستخدام CSS المنطقي وIntl.",
 					],
 				],
 				motionRows: [
@@ -1441,7 +1462,7 @@ export const templates = {
 					[
 						"اكتمال المحتوى",
 						"--ts-duration-enter (٢٤٠ مللي ثانية)",
-						"تتحدث أرقام البحث المباشر ويبني إطار الموقع أقسامه بالتتابع.",
+						"تتحدث خطوات وعدّادات ActivityFeed ويبني WebsiteBuildFrame أقسامه بالتتابع.",
 					],
 					[
 						"الدخول والخروج",
@@ -1450,7 +1471,7 @@ export const templates = {
 					],
 				],
 				motionNote:
-					"عند تفعيل prefers-reduced-motion: reduce أو [data-ts-motion-reduced] تُعرض الحالة النهائية مباشرة دون عدّ متدرج مع بقاء كل خطوة قابلة للوصول.",
+					"عند تفعيل prefers-reduced-motion: reduce أو [data-ts-motion-reduced] يعرض ActivityFeed حالته النهائية فورًا (ينتقل مباشرة إلى تقرير البحث المكتمل) وتظهر أقسام WebsiteBuildFrame مكتملة دون حركة.",
 			},
 		},
 	},
@@ -1547,7 +1568,6 @@ export const templateCopy = {
 			`Every piece of ${file} comes from @tensquads/ui/react with no external UI libraries.`,
 		compCols: ["Component", "Role in template"] as const,
 		codeTitle: "Code",
-		codeLead: (file: string, css: string) => `Copy ${file} and ${css} into your app, then pass your live data.`,
 		layoutTitle: "Layout and responsive behavior",
 		layoutLead: "Responsive breakpoints and automatic logical mirroring in RTL.",
 		layoutCols: ["Breakpoint", "Behavior"] as const,
@@ -1556,6 +1576,7 @@ export const templateCopy = {
 		motionCols: ["Recipe (D36)", "Token", "Behavior"] as const,
 		detail: "Build a detail page",
 		detailBody: "Use the app shell for navigation, then add a page header, summary, key numbers and history.",
+		readmeLanguageNote: "",
 	},
 	ar: {
 		title: "القوالب",
@@ -1611,7 +1632,6 @@ export const templateCopy = {
 		compLead: (file: string) => `كل جزء في ${file} مبني من @tensquads/ui/react دون مكتبات واجهة خارجية.`,
 		compCols: ["المكوّن", "الدور في القالب"] as const,
 		codeTitle: "الشيفرة",
-		codeLead: (file: string, css: string) => `انسخ ${file} و${css} إلى تطبيقك ثم مرّر بياناتك الحية.`,
 		layoutTitle: "التخطيط والاستجابة",
 		layoutLead: "نقاط التوقف المستجيبة والانعكاس المنطقي التلقائي في RTL.",
 		layoutCols: ["نقطة التوقف", "السلوك"] as const,
@@ -1620,5 +1640,6 @@ export const templateCopy = {
 		motionCols: ["الوصفة (D36)", "الرمز", "السلوك"] as const,
 		detail: "بناء صفحة تفاصيل",
 		detailBody: "استخدم هيكل التطبيق للتنقّل، ثم أضف عنوان الصفحة والملخّص والمؤشرات الرئيسية والسجل.",
+		readmeLanguageNote: "يتوفر دليل هذا القالب باللغة الإنجليزية.",
 	},
 };

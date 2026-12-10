@@ -93,6 +93,7 @@ const ar = {
 		menu: "القائمة",
 		close: "إغلاق",
 		search: "بحث",
+		activityPerMinute: "/دقيقة",
 		foundationsNav: "تنقل الأسس",
 		foundationPages: "صفحات الأسس",
 		referenceNav: "تنقل المرجع",
@@ -248,15 +249,18 @@ const ar = {
 			BarChart: "مقارنة القيم على مدى زمني.",
 			Bars: "ترتيب القيم بأشرطة أفقية.",
 			Distribution: "عرض الأجزاء التي تكوّن الكل.",
+			ScatterPlot: "تمثيل القيم على محورين رقميين مع إبراز موقعك المقترح.",
 			CompetitorMap: "عرض المنافسين المرقّمين حول موقعك المقترح على خريطة تخطيطية.",
 			DataTable: "عرض السجلات في أعمدة معنونة.",
 			HoursGrid: "مقارنة ساعات التغطية عبر الصفوف مع إبراز الفجوة الزمنية.",
+			InsightCard: "عرض نتيجة بحثية بدليل محايد وإسناد لعضو الفريق مع زر تبديل للاستخدام.",
 			RecordTable: "جدول سجلات كثيف بخلايا مصنّفة وفرز وإجماليات وتحديد وعرض افتراضي.",
 			Card: "جمع محتوى مترابط في لوحة المعلومات.",
 			Timeline: "عرض الأحداث المرتبة زمنيًا مع حالات واضحة.",
 			Chat: "بناء واجهة محادثة مع وكيل.",
 			ChatReply: "عرض Markdown ومكوّنات OpenUI ضمن الرد.",
 			ChatLauncher: "فتح محادثة المساعد.",
+			ActivityFeed: "عرض خطوات العمل المباشرة مع الأعداد المتغيرة وعضو الفريق المطابق.",
 			AgentRun: "عرض خطوات الوكيل والوقت المنقضي وحالته وإجراءاته.",
 			ApprovalCard: "طلب اعتماد إجراء أو رفضه.",
 			BranchSwitcher: "التبديل بين نسخ الرد.",
@@ -408,11 +412,14 @@ const ar = {
 		installLead:
 			"يضمن تثبيت الاعتماد على إيداع من الفرع main استخدام إصدار المكتبة نفسه في كل عملية تثبيت. ويُستبدل <commit-sha> بمعرّف ذلك الإيداع.",
 		installCodeLabel: "أمر التثبيت",
-		installNote: "React وReact DOM 19 من الاعتمادات النظيرة. تُبنى ملفات الحزمة أثناء التثبيت.",
+		installNote:
+			"تعمل التطبيقات المستهلكة على Node 20.20 أو أحدث (تطوير هذا المستودع يستخدم Node 26) مع React وReact DOM 19 كاعتمادات نظيرة. تُبنى ملفات الحزمة أثناء التثبيت من git، ويتطلب ذلك Node 20.20 أو أحدث.",
 		stylesTitle: "تحميل الأنماط",
-		stylesLead: "تُضاف الشيفرة إلى ملف الأنماط العام في التطبيق، مع تحميل الخطوط قبل الرموز وأنماط المكوّنات.",
+		stylesLead:
+			"تُضاف الشيفرة إلى ملف الأنماط العام في التطبيق، مع تحميل الخطوط قبل الرموز وأنماط المكوّنات وملف base.css للإعدادات الافتراضية للمستند.",
 		stylesCodeLabel: "ملف الأنماط العام",
-		stylesNote: "يُحدّد lang وdir على عنصر html. وتُضبط data-theme إلى light أو dark، أو تُترك لمتابعة سمة النظام.",
+		stylesNote:
+			"يستضيف fonts.css خطوط IBM Plex Sans وIBM Plex Sans Arabic وJetBrains Mono محلياً. يُحدّد lang وdir على عنصر html، وتضبط themeInitScript قيمة data-theme من الاختيار المحفوظ أو سمة النظام. لسمة ثابتة، اضبط data-theme إلى light أو dark على html واحذف themeInitScript وThemeToggle.",
 		skillsTitle: "تثبيت مهارات الوكيل",
 		skillsLead: "توجد المهارتان في المستودع ضمن .agents/skills. وتبني مهارة tensquads-ui على مهارة UI SDK.",
 		tensquadsSkill: "إرشادات استخدام المكتبة واختيار المكوّنات وOpenUI.",
@@ -424,13 +431,42 @@ const ar = {
 		reactTitle: "استخدام المكوّنات في React",
 		reactLead: "استورد المكوّنات من مدخل React العام وركّبها في الشاشة.",
 		reactCodeLabel: "ProfileForm.tsx",
+		openuiClientTitle: "عرض الواجهة المتدفقة",
+		openuiClientLead:
+			"اعرض تدفق OpenUI Lang مستقل عبر TensquadsRenderer من @tensquads/ui/openui، أو اعرض ردود المحادثة التي تجمع Markdown وكتل openui عبر ChatReply وuseChat من @tensquads/ui/react.",
+		openuiClientCodeLabel: "GeneratedPanel.tsx",
+		openuiProgramCodeLabel: "برنامج OpenUI متعدد المكوّنات",
+		openuiClientNote:
+			"مرّر خاصية locale النشطة (en أو ar) إلى TensquadsRenderer أو ChatReply. تحقّق من errors.length > 0 داخل onError لأن العارض يستدعيها أيضاً بمصفوفة فارغة عند العرض السليم أو عند زوال الأخطاء. وفي شاشات المحادثة يرسل useChat القيم { locale, turns } إلى نقطة النهاية ويمرّر ChatReply إجراءات الكتل عبر onAction.",
+		openuiProgramNote:
+			"ضع كل عبارة OpenUI Lang في سطر مستقل ومرّر العبارات المسمّاة داخل مصفوفة children للحاوية. اكتب root أولاً ليظهر الهيكل الخارجي أثناء تدفق العبارات اللاحقة.",
 		serverTitle: "إرسال الواجهة من Worker",
-		serverLead: "يمكن لوكيل الخادم التحقق من الرسائل، وبناء تعليمات اللغة المطلوبة، وإرسال OpenUI Lang كنص عادي.",
+		serverLead:
+			"يتحقق وكيل الخادم من الرسائل عبر readOpenUIRequest (التي تعيد قيمة locale التي يرسلها useChat)، ويبني التعليمات عبر buildSystemPrompt، ويرسل OpenUI Lang كنص عادي.",
 		workerCodeLabel: "مدخل Worker",
 		sdkNote:
-			"تثبّت التطبيقات التي تستخدم مزوّد Anthropic الحزمة @anthropic-ai/sdk بنفسها. يستخدم هذا المثال الإصدار 1.10.0.",
+			"تثبّت التطبيقات التي تستخدم مزوّد Anthropic الحزمة @anthropic-ai/sdk بنفسها. يستخدم هذا المثال الإصدار 1.10.0. مرّر model و{ maxTokens } إلى createAnthropicProvider عند الحاجة إلى ردود أطول.",
 		serverNote:
-			"يُخزّن ANTHROPIC_API_KEY كسرّ في Worker ويُمرّر من بيئة الخادم. تبقى بيانات الاعتماد خارج شيفرة المتصفح. المثال لا يوفّر نقطة اتصال مباشرة.",
+			"تقبل buildSystemPrompt الخيارات locale وmode (ui أو chat) وlibrary وpersona وextra (استخدم extra لتوجيه النموذج نحو مكوّنات مسمّاة). يُخزّن ANTHROPIC_API_KEY كسرّ في Worker وتبقى بيانات الاعتماد خارج شيفرة المتصفح.",
+		nextjsTitle: "Next.js App Router",
+		nextjsLead:
+			"ثبّت الإصدار المحدد، واستورد ملفات الأنماط الأربعة في app/globals.css، وشغّل npx tensquads-ui copy-portraits public/squadmates/portraits، ثم أضف themeInitScript وSquadmatePortraits في app/layout.tsx. تضبط themeInitScript قيمة data-theme من الاختيار المحفوظ أو سمة النظام. لسمة ثابتة، اضبط data-theme على html واحذف themeInitScript وThemeToggle.",
+		nextLayoutLabel: "app/layout.tsx",
+		nextRouteLabel: "app/api/chat/route.ts",
+		nextjsBoundariesNote:
+			'تحمل الوحدات التفاعلية المبنية التوجيه "use client"، لذلك تستطيع Server Components عرضها مباشرة بخصائص قابلة للتسلسل، مع إبقاء معالجات الأحداث وخاصية render والوظائف المساعدة للعميل داخل غلاف "use client". وتبقى themeInitScript وSQUADMATES والرموز والمخططات والأيقونات ومساعدات هندسة سير العمل و@tensquads/ui/openui/server آمنة على الخادم.',
+		nextjsTemplatesNote:
+			"عند نسخ قالب، انسخ أي مجلد قالب مجاور يستورده (مثل templates/app-shell). تستخدم صور قالب الإعداد الدالة makePhoto التي تقبل نص رابط Vite أو كائن الصورة الثابتة في Next.js، لذلك يعمل templates/onboarding في البيئتين دون تعديل.",
+		agentTitle: "شاشات جاهزة للوكلاء",
+		agentLead: (version: string) =>
+			`تعمل المكوّنات مع جسر الوكلاء في UI SDK‏ (createAgent وregisterTools من @ui-sdk/react/agent). ثبّت @ui-sdk/react بالإصدار المطابق تماماً لما يثبّته @tensquads/ui‏ (${version}) لتشارك الحزمتان نسخة واحدة من @ui-sdk/core.`,
+		agentInstallLabel: "تثبيت إصدار @ui-sdk/react",
+		agentBridgeLabel: "agent.ts",
+		agentConfirmNote:
+			"أنشئ الجسر مرة واحدة في وحدة تعمل على العميل فقط وأبقِ أدوات WebMCP رافضة تلقائياً عبر allow: (step) => !step.confirm. تحمل إجراءات المال والموافقة والحذف وإلغاء النشر والتطبيق الجماعي السمة data-agent-confirm ليرفضها الجسر حتى يوافق شخص عبر نافذة تأكيد يملكها التطبيق؛ وأضف data-agent-confirm لأي عناصر مالية أو حذف تبنيها بنفسك.",
+		agentReadmeLink: "قراءة قسم Agent-ready screens في README.md",
+		agentDashboardExampleLink: "templates/dashboard/agent.ts (ربط WebMCP رافض للتأكيد تلقائياً)",
+		agentBuilderExampleLink: "templates/workflow-builder/agent.ts (معالج تأكيد محلي للتشغيل النصي)",
 		copy: "نسخ",
 		copied: "تم النسخ",
 		copyFailed: "تعذّر النسخ. حدّد الشيفرة وانسخها يدوياً.",

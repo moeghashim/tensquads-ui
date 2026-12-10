@@ -1,0 +1,224 @@
+[
+	{
+		"title": "Start here",
+		"entries": [
+			{
+				"title": "Design guide",
+				"description": "Read this before you build a screen",
+				"repoPath": "DESIGN.md",
+				"route": "/foundations/guide"
+			},
+			{
+				"title": "Setup and API",
+				"description": "Install, styles, agent skills, React, OpenUI client and server, Next.js App Router, and agent-ready screens",
+				"repoPath": "README.md",
+				"route": "/get-started"
+			},
+			{
+				"title": "Agent skill",
+				"description": "Coding-agent rules for composing @tensquads/ui and OpenUI",
+				"repoPath": ".agents/skills/tensquads-ui/SKILL.md",
+				"route": null
+			},
+			{
+				"title": "Home",
+				"description": "Library overview, component previews, and credits",
+				"repoPath": null,
+				"route": "/"
+			}
+		]
+	},
+	{
+		"title": "Components",
+		"entries": [
+			{
+				"title": "Components index",
+				"description": "Browse every component by purpose",
+				"repoPath": null,
+				"route": "/components"
+			}
+		]
+	},
+	{
+		"title": "Templates",
+		"entries": [
+			{
+				"title": "Templates index",
+				"description": "Page layouts and complete copy instructions",
+				"repoPath": null,
+				"route": "/templates"
+			}
+		]
+	},
+	{
+		"title": "Foundations",
+		"entries": [
+			{
+				"title": "Foundations index",
+				"description": "Token tables, typography, motion, logo, and squadmates",
+				"repoPath": null,
+				"route": "/foundations"
+			},
+			{
+				"title": "Colour",
+				"description": "Semantic surface, text, border, status, and chart tokens (source: design/tokens.json)",
+				"repoPath": null,
+				"route": "/foundations/colour"
+			},
+			{
+				"title": "Typography",
+				"description": "IBM Plex Sans, IBM Plex Sans Arabic, JetBrains Mono, and Compact type scale (source: design/tokens.json)",
+				"repoPath": null,
+				"route": "/foundations/typography"
+			},
+			{
+				"title": "Spacing",
+				"description": "4 px spacing grid and layout measures (source: design/tokens.json)",
+				"repoPath": null,
+				"route": "/foundations/spacing"
+			},
+			{
+				"title": "Radius",
+				"description": "Corner radius tokens (source: design/tokens.json)",
+				"repoPath": null,
+				"route": "/foundations/radius"
+			},
+			{
+				"title": "Shadow",
+				"description": "Card lift and overlay elevation tokens (source: design/tokens.json)",
+				"repoPath": null,
+				"route": "/foundations/shadow"
+			},
+			{
+				"title": "Motion",
+				"description": "Motion tokens, recipes, and reduced-motion rules",
+				"repoPath": null,
+				"route": "/foundations/motion"
+			},
+			{
+				"title": "Logo",
+				"description": "Signal mark, lockup, and app icon files (source: design/logo/)",
+				"repoPath": null,
+				"route": "/foundations/logo"
+			},
+			{
+				"title": "Squadmates",
+				"description": "Roster, portraits, palettes, and states (source: design/mascots/mascots.json)",
+				"repoPath": null,
+				"route": "/foundations/mascots"
+			},
+			{
+				"title": "Mascot motion",
+				"description": "Whole-portrait state motion timings and reduced-motion rules",
+				"repoPath": null,
+				"route": "/foundations/mascots/motion"
+			}
+		]
+	},
+	{
+		"title": "Guides",
+		"entries": [
+			{
+				"title": "Principles",
+				"description": "Agent-UI visual principles and neutral surface rules",
+				"repoPath": "design/agent-ui/README.md",
+				"route": "/foundations/principles"
+			},
+			{
+				"title": "Data display",
+				"description": "Dashboard, table, and chart guidance",
+				"repoPath": "design/agent-ui/data-display.md",
+				"route": null
+			},
+			{
+				"title": "TensquadsRenderer",
+				"description": "OpenUI client renderer, error handling, and hiding the Inspect button",
+				"repoPath": "packages/ui/src/openui/TensquadsRenderer.md",
+				"route": null
+			},
+			{
+				"title": "Fonts",
+				"description": "Self-hosted font files and licences",
+				"repoPath": "packages/ui/src/fonts/README.md",
+				"route": null
+			},
+			{
+				"title": "Product screens",
+				"description": "Synced Agent-UI product screen references",
+				"repoPath": null,
+				"route": "/reference/screens"
+			},
+			{
+				"title": "Page designs",
+				"description": "Live homepage and archived page design references",
+				"repoPath": null,
+				"route": "/reference/pages"
+			},
+			{
+				"title": "Mascot states",
+				"description": "Every squadmate in all ten Agent loop states",
+				"repoPath": null,
+				"route": "/reference/mascot-states"
+			},
+			{
+				"title": "Squadmates in the sidebar",
+				"description": "Sidebar page design reference",
+				"repoPath": null,
+				"route": "/reference/pages/squadmates-sidebar"
+			}
+		]
+	},
+	{
+		"title": "Demos",
+		"entries": [
+			{
+				"title": "Workflow builder",
+				"description": "Interactive workflow canvas demo",
+				"repoPath": null,
+				"route": "/nodes"
+			},
+			{
+				"title": "Workflows",
+				"description": "Demo workflow cards and metrics",
+				"repoPath": null,
+				"route": "/workflows"
+			},
+			{
+				"title": "Chat",
+				"description": "Annotated Petra conversation demo",
+				"repoPath": null,
+				"route": "/chat"
+			},
+			{
+				"title": "Store owner dashboard",
+				"description": "Store owner dashboard demo with agent tools",
+				"repoPath": null,
+				"route": "/dashboards/home"
+			},
+			{
+				"title": "Platform admin dashboard",
+				"description": "Super admin dashboard demo",
+				"repoPath": null,
+				"route": "/dashboards/admin"
+			},
+			{
+				"title": "Support triage",
+				"description": "Interactive workflow canvas demo",
+				"repoPath": null,
+				"route": "/nodes/support"
+			},
+			{
+				"title": "Order review",
+				"description": "Interactive workflow canvas demo",
+				"repoPath": null,
+				"route": "/nodes/orders"
+			},
+			{
+				"title": "Store onboarding",
+				"description": "Interactive workflow canvas demo",
+				"repoPath": null,
+				"route": "/nodes/onboarding"
+			}
+		]
+	}
+]

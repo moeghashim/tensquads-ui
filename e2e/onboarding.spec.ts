@@ -77,16 +77,21 @@ test.describe("onboarding demo", () => {
 		await expect(mapRegion.getByRole("button", { name: "3, Stack & Bun" })).toHaveAttribute("aria-pressed", "true");
 		await expect(mapRegion.getByText("House Single Burger · SAR 32")).toBeVisible();
 
-		// Price comparison list shows Your spot plus all 6 competitors
-		const priceList = page.getByRole("list", { name: "Comparable classic burger price" });
-		await expect(priceList.getByRole("listitem")).toHaveCount(7);
-		await expect(priceList.getByRole("listitem", { name: "Griddle & Co., SAR 41" })).toBeVisible();
+		// Price comparison bars show Your spot plus all 6 competitors
+		const priceCard = page.locator("section").filter({
+			has: page.getByRole("heading", { name: "Comparable classic burger price" }),
+		});
+		await expect(priceCard.locator("ol > li")).toHaveCount(7);
+		await expect(priceCard.getByRole("button", { name: "Griddle & Co.: SAR 41" })).toBeVisible();
 
 		// Apply the third gap card ("Use this") and continue to Website
-		const thirdGap = page.locator('[data-gap-id="gap-speed"]');
-		await expect(thirdGap).toHaveAttribute("data-applied", "false");
-		await thirdGap.getByRole("button", { name: "Use this" }).click();
-		await expect(thirdGap).toHaveAttribute("data-applied", "true");
+		const thirdGap = page.getByRole("article").filter({
+			has: page.getByRole("heading", { name: /Complaints about slow delivery/ }),
+		});
+		const thirdGapToggle = thirdGap.getByRole("button", { name: "Use this" });
+		await expect(thirdGapToggle).toHaveAttribute("aria-pressed", "false");
+		await thirdGapToggle.click();
+		await expect(thirdGapToggle).toHaveAttribute("aria-pressed", "true");
 
 		await page.getByRole("button", { name: "Build website with these insights" }).click();
 		await expect(page.getByRole("heading", { name: "Your website is ready", level: 1 })).toBeVisible();

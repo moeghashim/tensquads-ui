@@ -1,3 +1,5 @@
+"use client";
+
 import { Renderer, type RendererProps } from "@openuidev/react-lang";
 import type { JSX } from "react";
 import type { Locale } from "../schemas/index.js";

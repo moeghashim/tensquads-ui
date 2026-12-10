@@ -1,7 +1,7 @@
 "use client";
 
 import { createElement, useContext } from "react";
-import { z } from "zod/v4";
+import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
@@ -14,26 +14,7 @@ import {
 	NumberInputGroup,
 	NumberInputIncrement,
 } from "./NumberInput.js";
-
-const numberInputProps = z
-	.object({
-		label: z.string().min(1),
-		value: z.number().nullable().optional(),
-		min: z.number().optional(),
-		max: z.number().optional(),
-		step: z.number().positive().default(1),
-		disabled: z.boolean().default(false),
-		readOnly: z.boolean().default(false),
-		name: z.string().min(1).optional(),
-	})
-	.refine(({ min, max }) => min === undefined || max === undefined || min <= max, "Minimum must not exceed maximum.")
-	.refine(
-		({ value, min, max }) =>
-			value === undefined ||
-			value === null ||
-			((min === undefined || value >= min) && (max === undefined || value <= max)),
-		"Initial value must be within bounds.",
-	);
+import { NumberInputOpenUISpec, numberInputProps } from "./NumberInput.openui.schema.js";
 
 function StreamedNumberInput({ props }: { props: z.infer<typeof numberInputProps> }) {
 	const locale = useContext(OpenUILocaleContext);
@@ -73,9 +54,7 @@ function StreamedNumberInput({ props }: { props: z.infer<typeof numberInputProps
 }
 
 export const NumberInputOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "NumberInput",
-	description: "A numeric input with tabular digits and decrement and increment stepper buttons.",
-	props: numberInputProps,
+	...NumberInputOpenUISpec,
 	component: ({ props }) => {
 		const parsed = numberInputProps.safeParse(props);
 		return parsed.success ? createElement(StreamedNumberInput, { props: parsed.data }) : null;

@@ -25,7 +25,7 @@ import { Suggestions } from "@tensquads/ui/react";
 
 ## OpenUI
 
-Use `Suggestions(items, label)`. Selecting a pill sends the prompt as a chat action turn (D23). Pills disable while streaming or locked.
+Use `Suggestions(items, label?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). Selecting a pill sends the prompt as a chat action turn (D23). Pills disable while streaming or locked.
 
 ## Credits
 

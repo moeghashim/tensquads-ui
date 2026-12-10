@@ -1,3 +1,5 @@
+"use client";
+
 import type { ActionEvent } from "@openuidev/react-lang";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ChatActionTurn, ChatTurn, Locale } from "../../schemas/index.js";

@@ -27,7 +27,7 @@ export function ShippingPolicies() {
 }
 ```
 
-The OpenUI definition accepts serializable `items` (`value`, `title`, `content`, and optional `disabled`), optional `defaultValue`, and `multiple`.
+Use `Accordion(items, defaultValue?, multiple?, label?)`. The OpenUI definition accepts serializable `items` (`value`, `title`, `content`, and optional `disabled`), optional `defaultValue`, `multiple`, and an optional non-empty `label` for its accessible name. Without `label`, the name is "Sections" in English or "الأقسام" in Arabic; the adapter reads `OpenUILocaleContext` (defaulting to `"en"`).
 
 Rows use `surface`, `border-subtle`, and `radius-xl`. Panels animate `block-size` and `opacity` through `--accordion-panel-height` over `--ts-duration-enter` and `--ts-ease-enter` on entry and `--ts-duration-exit` and `--ts-ease-exit` on exit, while the chevron rotates 180 degrees. Reduced motion replaces height and rotation motion with a fade.
 

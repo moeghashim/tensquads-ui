@@ -1,5 +1,6 @@
 import { TensquadsRenderer } from "@tensquads/ui/openui";
 import {
+	ActivityFeed,
 	AgentRun,
 	Avatar,
 	AvatarStack,
@@ -34,6 +35,7 @@ import {
 	HoursGrid,
 	InlineEdit,
 	Input,
+	InsightCard,
 	Inspector,
 	LiveRuns,
 	Node,
@@ -50,6 +52,7 @@ import {
 	Progress,
 	RecordTable,
 	RunWaterfall,
+	ScatterPlot,
 	Sidebar,
 	SidebarItem,
 	Skeleton,
@@ -410,6 +413,27 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 					]}
 				/>
 			);
+		case "ScatterPlot":
+			return (
+				<ScatterPlot
+					locale={locale}
+					xLabel={locale === "ar" ? "السعر (ر.س.)" : "Price (SAR)"}
+					yLabel={locale === "ar" ? "التقييم" : "Rating"}
+					xDomain={[28, 52]}
+					yDomain={[3.6, 5.0]}
+					highlight={{ x: 34, y: 4.65, label: locale === "ar" ? "موقعك" : "Your spot" }}
+					points={[
+						{ id: "stack-bun", label: locale === "ar" ? "ستاك آند بن" : "Stack & Bun", x: 32, y: 4.2 },
+						{
+							id: "olaya-smash",
+							label: locale === "ar" ? "بيت سماش العليا" : "Olaya Smash House",
+							x: 38,
+							y: 4.4,
+						},
+						{ id: "griddle", label: locale === "ar" ? "غريدل آند كو" : "Griddle & Co.", x: 41, y: 4.6 },
+					]}
+				/>
+			);
 		case "HoursGrid":
 			return (
 				<HoursGrid
@@ -434,6 +458,21 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 						end: 3,
 						label: locale === "ar" ? "لا أحد مفتوح بعد ٠١:٠٠" : "0 open after 01:00",
 					}}
+					locale={locale}
+				/>
+			);
+		case "InsightCard":
+			return (
+				<InsightCard
+					title={locale === "ar" ? "لا برجر متأخر ضمن ٢ كم" : "No late-night burgers within 2 km"}
+					finding={locale === "ar" ? "يغلق المنافسون بحلول ٠١:٠٠." : "Every competitor closes by 01:00."}
+					metric={{
+						value: locale === "ar" ? "٠١:٠٠ – ٠٣:٠٠" : "01:00 – 03:00",
+						label: locale === "ar" ? "لا منافس مفتوح" : "0 open",
+					}}
+					squadmate="machu"
+					actionLabel={locale === "ar" ? "استخدم هذا" : "Use this"}
+					appliedLabel={locale === "ar" ? "مُعتمد" : "Used"}
 					locale={locale}
 				/>
 			);
@@ -760,6 +799,31 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 							prompt: locale === "ar" ? "تعليق صوتي عربي للمنتج" : "Product intro voiceover",
 							status: "done",
 							seconds: 14,
+						},
+					]}
+				/>
+			);
+		case "ActivityFeed":
+			return (
+				<ActivityFeed
+					heading={locale === "ar" ? "سجل البحث المباشر" : "Live research feed"}
+					subtitle={locale === "ar" ? "ماتشو · باحث السوق" : "Machu · Market researcher"}
+					squadmate="machu"
+					locale={locale}
+					steps={[
+						{
+							id: "map",
+							label: locale === "ar" ? "رصد المنافسين في الحي" : "Mapping nearby competitors",
+							state: "done",
+							count: 6,
+							countLabel: locale === "ar" ? "مواقع" : "places",
+						},
+						{
+							id: "reviews",
+							label: locale === "ar" ? "قراءة تقييمات العملاء" : "Reading customer reviews",
+							state: "running",
+							count: 840,
+							countLabel: locale === "ar" ? "تقييمًا" : "reviews",
 						},
 					]}
 				/>

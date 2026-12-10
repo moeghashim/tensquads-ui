@@ -1,3 +1,5 @@
+"use client";
+
 import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import type { ComponentProps, FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";

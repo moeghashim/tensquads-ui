@@ -20,7 +20,7 @@ export function SquadmatePreview() {
 }
 ```
 
-The OpenUI definition accepts serializable `triggerLabel`, `href`, `title`, and `description` props. The OpenUI view loads its HoverCard parts after mounting in the browser and renders no server content.
+Use `HoverCard(triggerLabel, href, title, description)`. The OpenUI definition accepts serializable `triggerLabel`, `href`, `title`, and `description` props. The OpenUI view loads its HoverCard parts after mounting in the browser and renders no server content.
 
 The trigger uses `primary-soft`, `primary-soft-hover`, and `radius-full`. The card uses `surface-elevated`, `border-subtle`, `radius-xl`, `shadow-overlay`, and `shadow-hairline`. Enter motion scales from `0.96` to `1` and fades in via `data-starting-style` over `--ts-duration-enter` and `--ts-ease-enter`. Exit motion uses `data-ending-style` over `--ts-duration-exit` and `--ts-ease-exit`. Reduced motion replaces scaling with a fade. Layout uses logical properties.
 

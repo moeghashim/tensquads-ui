@@ -137,14 +137,15 @@ From the UI SDK skill, applied to every component:
 tensquads additions:
 
 - Only Agent-UI tokens. No other colour, font, radius or shadow. A missing token is a question, not a guess.
-- Every component folder holds four files: `X.tsx`, `X.openui.ts`, `X.test.tsx`, `X.md`. A component without an OpenUI definition says why in `X.md`.
+- Every component folder holds `X.tsx`, `X.test.tsx` and `X.md`. A component with an OpenUI definition also holds `X.openui.schema.ts` and `X.openui.ts` (§8, D61). A component without an OpenUI definition says why in `X.md`.
 - No module-scope randomness or timers (Workers forbid them at startup). The OpenUI library is created lazily.
 - No emoji, no exclamation marks; sentence case (Agent-UI content rules).
 - Docs, comments, commits and PRs use Simplified Technical English.
 
 ## 8. OpenUI bridge (backend)
 
-- `X.openui.ts` exports `defineComponent({ name, description, props: zodSchema, component: X })`.
+- `X.openui.schema.ts` exports `XOpenUISpec` (`name`, `description`, `props`). It is server-safe: it imports `zod` only, with no React and no `"use client"`. `@tensquads/ui/openui/server` registers every spec in `packages/ui/src/openui/server/registry.ts`, so a Next.js route handler can build the prompt (D61).
+- `X.openui.ts` starts with `"use client"`, spreads `XOpenUISpec`, adds the `component`, and calls `registerComponent`. `packages/ui/src/openui/registry.ts` imports it. A parity test (`packages/ui/src/openui/server/server.test.ts`) fails when the server and client registries differ, and it names the missing file.
 - `createTensquadsLibrary(locale)` assembles every definition. It is lazy and memoized.
 - `buildSystemPrompt({ library, locale, persona?, extra? })` returns the prompt text: the component catalogue, the rules, and examples in the requested locale. Arabic prompts have Arabic examples (fixes the website's English-only gap).
 - `providers/anthropic.ts` is the only file that imports `@anthropic-ai/sdk`. Default model `claude-haiku-5-5`. It is exported from `@tensquads/ui/openui/server/anthropic`, not from `./openui/server`, and the SDK is an optional peer dependency (D29). Other providers get their own file and subpath.
@@ -197,7 +198,7 @@ All eleven locked by Moe on 2026-11-17.
 
 ## 12. Done checklist (per component)
 
-- [ ] `X.tsx`, `X.openui.ts`, `X.test.tsx`, `X.md` exist.
+- [ ] `X.tsx`, `X.test.tsx` and `X.md` exist. With an OpenUI definition, `X.openui.schema.ts` and `X.openui.ts` exist too, with a line in each registry (§8).
 - [ ] Behavior tests cover keyboard, focus and every documented state. All pass.
 - [ ] Preview page shows it in en/ltr and ar/rtl, light and dark.
 - [ ] Playwright screenshots at 1440 and 390 px in both directions, attached to CI for review (D20); no horizontal scroll at 390 px.

@@ -25,7 +25,7 @@ A primary action button paired with an attached dropdown menu trigger for relate
 
 Built on `Button` (`@ui-sdk/react/button`) and `Menu` (`@ui-sdk/react/menu`). Tab moves between the primary button and the menu trigger. Press Enter or Space on the primary button to run the default action, or on the chevron trigger to open the menu. Use Arrow keys inside the menu, Enter to select, and Escape to close and return focus to the trigger. Both halves use the D36 press recipe (`scale(0.97)` independently), and the menu uses the D36 enter/exit popup recipe with reduced motion fading.
 
-Set `confirm` on any destructive or financial option to a sentence that names the effect. `SplitButton` forwards `confirm` as `data-agent-confirm` on the rendered menu item so UI SDK's agent bridge requires a person's confirmation before running it.
+Set `confirm` on any destructive or financial option to a sentence that names the effect. `SplitButton` forwards `confirm` as `data-agent-confirm` on the rendered menu item so UI SDK's agent bridge requires a person's confirmation before running it. When `destructive` is `true` and `confirm` is omitted, `data-agent-confirm` defaults to the item label.
 
 ```tsx
 import { SplitButton } from "@tensquads/ui/react";
@@ -52,7 +52,7 @@ import { SplitButton } from "@tensquads/ui/react";
 
 ## OpenUI
 
-The OpenUI definition accepts one to six secondary options. Both halves are disabled while streaming. The primary action emits `{ type: "SplitButtonPrimary", params: { label } }`; a secondary option emits `{ type: "SplitButtonOption", params: { value } }`. The action text is the selected button or option label. The action uses the enclosing form name, or `"SplitButton"` outside a form. See [TensquadsRenderer](../../openui/TensquadsRenderer.md) for action handling.
+Use `SplitButton(label, items, variant?, menuLabel?, disabled?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). The OpenUI definition accepts one to six secondary options. Both halves are disabled while streaming. The primary action emits `{ type: "SplitButtonPrimary", params: { label } }`; a secondary option emits `{ type: "SplitButtonOption", params: { value } }`. The action text is the selected button or option label. The action uses the enclosing form name, or `"SplitButton"` outside a form. See [TensquadsRenderer](../../openui/TensquadsRenderer.md) for action handling.
 
 ## Credits
 

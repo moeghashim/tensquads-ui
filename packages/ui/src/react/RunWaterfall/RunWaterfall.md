@@ -21,7 +21,7 @@ Import `RunWaterfall` from `@tensquads/ui/react`. `RunWaterfall` displays long b
 | `expandedStepIds` | `readonly string[]` | Controlled list of unfolded parent step IDs. |
 | `defaultExpandedStepIds` | `readonly string[]` | Initial unfolded parent step IDs when uncontrolled. When omitted, unfolds parents at every depth unless their `defaultFolded` is `true`. |
 | `onExpandedStepIdsChange` | `(ids, details) => void` | Fires before a parent step folds or unfolds. Call `details.cancel()` to veto the change. |
-| `onAction` | `(action, payload?) => void` | Handles `pause`, `resume`, `retry`, and `retry-step` actions. |
+| `onAction` | `(action: RunWaterfallAction, payload?: { stepId?: string }) => void` | Handles `"pause"`, `"resume"`, `"retry"`, and `"retry-step"` actions. `payload` carries `{ stepId }` for `"retry-step"`. |
 | `disabled` | `boolean` | Disables action buttons. |
 
 ```tsx
@@ -43,13 +43,28 @@ export function MarketResearchRun() {
 }
 ```
 
+## Data shapes
+
+- **`RunWaterfallStep`**: `{ id: string; agent: AgentSlug; title: string; kind?: string; start: number; duration: number; durationLabel?: string; status: "running" | "paused" | "done" | "failed"; defaultFolded?: boolean; detail?: RunWaterfallStepDetail; children?: readonly RunWaterfallStep[] }`
+- **`RunWaterfallStepDetail`**: `{ input?: string; error?: string; outputs?: readonly RunWaterfallOutput[]; retryable?: boolean }`
+- **`RunWaterfallOutput`**: `{ kind: "source" | "draft" | "link" | "file"; label: string; url?: string; meta?: string }`
+- **`RunWaterfallStat`**: `{ label: string; value: string }`
+
 ## Layout and responsive behaviour
 
 Container queries (`@container ts-waterfall`) adapt the component to its container width rather than the viewport:
 
-- Wide containers (`>= 44rem`): two-column waterfall grid with the step detail inline inside the card.
-- Narrow panes (`25rem` to `44rem`): compact grid with the step detail in a side sheet from the inline end.
-- Phone widths (`< 25rem`): stacked list of steps with proportional inline bars and the step detail in a bottom sheet.
+- Wide containers (`> 44rem`): two-column waterfall grid.
+- Narrow panes (`> 25rem` and `<= 44rem`): compact grid.
+- Phone widths (`<= 25rem`): stacked list of steps with proportional inline bars.
+
+The step detail presentation uses the measured container width in pixels:
+
+- Below 400 px: bottom sheet.
+- From 400 px to below 704 px: side sheet from the inline end.
+- At 704 px and above: inline inside the card.
+
+The layout queries include their upper boundaries; the detail-mode comparisons exclude them. With a 16 px root font size, exactly 400 px therefore uses the stacked layout with a side sheet, and exactly 704 px uses the compact grid with inline details.
 
 An active selection opens its detail automatically, including an initial selection. Resizing preserves the selection and changes the detail presentation to match the container.
 
@@ -71,7 +86,7 @@ Running bars animate growth along the inline axis and the live playhead pulses g
 
 ## OpenUI
 
-Use `RunWaterfall(title, state, scale, steps, unit, now, subtitle, stats, ticks, pauseNote, defaultSelectedStepId, locale)` to stream a background job's progress. Omitted `locale` inherits the renderer's locale; the React component's default is listed in the props table.
+Use `RunWaterfall(title, state, scale, steps, unit?, now?, subtitle?, stats?, ticks?, pauseNote?, defaultSelectedStepId?, locale?)` to stream a background job's progress. When `locale` is omitted, the adapter uses `OpenUILocaleContext`, then `"en"`.
 
 The OpenUI schema limits `steps` to two levels (top-level steps and direct children) and rejects deeper nesting rather than stripping it. Direct children may omit `children` or set it to `[]`, and may include the optional boolean `defaultFolded`. Use the React `RunWaterfall` component directly when a job needs three or more levels.
 

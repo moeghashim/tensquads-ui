@@ -1,42 +1,19 @@
+"use client";
+
 import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext, useRef, useState } from "react";
-import { z } from "zod/v4";
 import { type ActionHandler, ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
+import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
-import { AgentSlugSchema } from "../../schemas/index.js";
 import { BulkGeneration } from "./BulkGeneration.js";
-
-const rowSchema = z.object({
-	id: z.string().min(1),
-	name: z.string().min(1),
-	meta: z.string().optional(),
-	before: z.string().optional(),
-	output: z.string().optional(),
-	status: z.enum(["queued", "running", "done", "failed"]),
-	error: z.string().optional(),
-});
-
-const propsSchema = z.object({
-	title: z.string().min(1),
-	instruction: z.string().min(1),
-	rows: z.array(rowSchema),
-	status: z.enum(["running", "paused", "review", "applying", "applied"]).default("review"),
-	costPerRow: z.number().nonnegative().optional(),
-	agent: AgentSlugSchema.optional(),
-	locale: z.enum(["en", "ar"]).default("en"),
-	excludedIds: z.array(z.string()).optional(),
-	applyProgress: z.number().min(0).max(100).optional(),
-	appliedSummary: z.string().optional(),
-});
+import { BulkGenerationOpenUISpec, propsSchema } from "./BulkGeneration.openui.schema.js";
 
 export const BulkGenerationOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "BulkGeneration",
-	description:
-		"A bulk generation job showing row status map, counts, SAR cost, review selection, retry, apply and undo.",
-	props: propsSchema,
+	...BulkGenerationOpenUISpec,
 	component: function OpenUIBulkGeneration({ props }) {
 		const onAction = useContext(ActionHandlerContext);
+		const contextLocale = useContext(OpenUILocaleContext);
 		const streaming = useIsStreaming();
 		const parsed = propsSchema.safeParse(props);
 		const incomingStatus = parsed.success ? parsed.data.status : "review";
@@ -54,7 +31,8 @@ export const BulkGenerationOpenUI: OpenUIComponentDefinition = defineComponent({
 		}
 
 		const data = parsed.data;
-		const ar = data.locale === "ar";
+		const locale = data.locale ?? contextLocale ?? "en";
+		const ar = locale === "ar";
 		currentStatus.current = incomingStatus;
 		if (localStatus.incoming !== incomingStatus) {
 			setLocalStatus({ incoming: incomingStatus, value: incomingStatus });
@@ -84,7 +62,7 @@ export const BulkGenerationOpenUI: OpenUIComponentDefinition = defineComponent({
 			},
 			costPerRow: data.costPerRow,
 			agent: data.agent,
-			locale: data.locale,
+			locale,
 			excludedIds: localExcluded.signature === excludedSignature ? localExcluded.value : incomingExcluded,
 			onExcludedIdsChange: (value) => setLocalExcluded({ signature: excludedSignature, value }),
 			applyProgress: data.applyProgress,

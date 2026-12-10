@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	createRadioGroupController,
 	Radio as UiRadio,

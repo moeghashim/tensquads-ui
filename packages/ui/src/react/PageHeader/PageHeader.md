@@ -6,4 +6,4 @@ PageHeader follows the Compact type scale (PLAN.md D52): the title uses `--ts-he
 
 Actions wrap below the copy when the container cannot fit both side by side. At viewport widths of 48rem or less, actions always sit below the copy and align to the inline start.
 
-The OpenUI definition accepts serializable text for `title`, `subtitle`, `meta`, and `actions`. Use React composition when actions need controls or metadata needs badges.
+Use `PageHeader(title, subtitle?, meta?, actions?, headingLevel?)`. The OpenUI definition accepts serializable text for `title`, `subtitle`, `meta`, and `actions`, plus an optional `headingLevel`. Use React composition when actions need controls or metadata needs badges.

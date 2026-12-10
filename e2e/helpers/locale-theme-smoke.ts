@@ -3,10 +3,10 @@ import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { catalogGroups } from "../../apps/preview/src/catalog-groups";
-import { workflowIds } from "../../apps/preview/src/components/nodes/demo-workflows";
 import { siteCopy } from "../../apps/preview/src/copy";
 import { foundationNames, pageDesigns, productScreens } from "../../apps/preview/src/reference";
 import { templates } from "../../apps/preview/src/template-catalog";
+import { workflowIds } from "../../templates/workflow-builder/demo-workflows";
 import { filterSmokeSlice, parseSmokeRoutesEnv as parseSmokeRoutesValue } from "./e2e-filters";
 import {
 	capturePreviewScreenshots,

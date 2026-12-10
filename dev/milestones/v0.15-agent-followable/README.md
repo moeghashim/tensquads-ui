@@ -13,7 +13,7 @@ PLAN.md D61. Goal: an agent that is pointed at this repository, or at the galler
 - A doc never points a consumer at `apps/preview/src` or `packages/ui/src` as the place to learn an API. Put the example in the doc.
 - No new runtime dependency unless the task names it. A task that names a new dev dependency may add only that one.
 - Arabic copy is natural MSA and gender-neutral (D18). Numbers, dates and currency use `Intl` in both locales.
-- Tokens only. Logical properties only. Icons only from `@tensquads/ui/icons` once task 002 merges.
+- Tokens only. Logical properties only. Icons only from `@tensquads/ui/icons` once task 002 merges. A glyph the set does not have follows D54: where an approved comp uses it, the template keeps it as a local `aria-hidden` SVG and lists it in its README. New library glyphs come only from a design-system change.
 - Run the matching Playwright specs and smoke routes for what you change (AGENTS.md "Commands"). Report each command and its exit code.
 - No `toHaveScreenshot`, no retries, no raised timeouts, no fixed sleeps (D20, D49).
 

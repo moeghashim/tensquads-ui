@@ -1,3 +1,5 @@
+"use client";
+
 import { type CSSProperties, type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 import { useRevealOnce } from "../internal/motion/useRevealOnce.js";

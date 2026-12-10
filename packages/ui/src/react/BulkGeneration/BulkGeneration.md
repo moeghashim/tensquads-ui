@@ -9,7 +9,7 @@ Import `BulkGeneration`, `BulkGenerationProps`, `BulkGenerationRow`, `BulkGenera
 | `rows` | `readonly BulkGenerationRow[]` | Rows require `id`, `name`, and `status` (`"queued" \| "running" \| "done" \| "failed"`). `meta`, `before`, `output`, and `error` are optional. The host updates row data. |
 | `status`, `defaultStatus` | `BulkGenerationStatus` | Controlled or uncontrolled lifecycle status: `"running"`, `"paused"`, `"review"`, `"applying"`, or `"applied"`. Defaults to `"running"`. |
 | `onStatusChange` | `(status) => void` | Called when an action requests a status transition. |
-| `costPerRow` | `number` | Cost per done row in SAR. Formats `costPerRow * doneCount` with `Intl.NumberFormat` (`en-US` in English, `ar-EG-u-nu-arab` with Arabic-Indic digits in Arabic). |
+| `costPerRow` | `number` | Cost per done row in SAR major units (for example `0.22` is `SAR 0.22`). Formats `costPerRow * doneCount` with `Intl.NumberFormat` (`en-US` in English, `ar-EG-u-nu-arab` with Arabic-Indic digits in Arabic). |
 | `agent` | `AgentSlug` | Optional squadmate shown beside the counts and cost. |
 | `excludedIds`, `defaultExcludedIds` | `readonly string[]` | Controlled or uncontrolled IDs of `done` rows excluded during review. `onExcludedIdsChange` receives the updated list. |
 | `applyProgress` | `number` | Optional percentage (`0`–`100`) shown with UI SDK `Progress` while `status` is `"applying"`. Omit for an indeterminate bar. |
@@ -72,7 +72,7 @@ export function CatalogBulkEdit() {
 
 The bridge validates incoming props against its schema before rendering. While streaming, incomplete or invalid props render nothing until they pass validation. Valid props render with controls disabled while streaming continues. If props remain invalid after streaming ends, the bridge throws the validation error.
 
-The OpenUI definition renders the same component with serializable props (`title`, `instruction`, `rows`, `status`, `costPerRow`, `agent`, `locale`, `excludedIds`, `applyProgress`, `appliedSummary`). Interactive controls emit D23 actions (`BulkGenerationPause`, `BulkGenerationResume`, `BulkGenerationCancel`, `BulkGenerationRetryRow`, `BulkGenerationRetryFailed`, `BulkGenerationApply`, `BulkGenerationUndo`) and stay disabled while streaming. OpenUI defaults `status` to `"review"`. Incoming changes to `status` or `excludedIds` replace the corresponding local state. Unchanged incoming values preserve local interactions.
+Use `BulkGeneration(title, instruction, rows, status?, costPerRow?, agent?, locale?, excludedIds?, applyProgress?, appliedSummary?)`. The OpenUI definition renders the same component with serializable props (`title`, `instruction`, `rows`, `status`, `costPerRow`, `agent`, `locale`, `excludedIds`, `applyProgress`, `appliedSummary`). When `locale` is omitted, the adapter uses `OpenUILocaleContext`, then `"en"`. Interactive controls emit D23 actions (`BulkGenerationPause`, `BulkGenerationResume`, `BulkGenerationCancel`, `BulkGenerationRetryRow`, `BulkGenerationRetryFailed`, `BulkGenerationApply`, `BulkGenerationUndo`) and stay disabled while streaming. OpenUI defaults `status` to `"review"`. Incoming changes to `status` or `excludedIds` replace the corresponding local state. Unchanged incoming values preserve local interactions.
 
 The card locks before dispatch. An accepted action keeps every control locked for that mounted card, including after later stream updates. Returning `false`, throwing, or rejecting from `onAction` unlocks it for another attempt. Render a new card for the next action, such as Undo after Apply.
 

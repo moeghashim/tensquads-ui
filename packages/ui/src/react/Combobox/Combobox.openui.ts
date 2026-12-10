@@ -1,7 +1,7 @@
 "use client";
 
 import { createElement, useContext } from "react";
-import { z } from "zod/v4";
+import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { arabicListAnnouncement } from "../../openui/list-announcement.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
@@ -18,6 +18,7 @@ import {
 	ComboboxList,
 	ComboboxTrigger,
 } from "./Combobox.js";
+import { ComboboxOpenUISpec, comboboxProps } from "./Combobox.openui.schema.js";
 
 function ChevronIcon() {
 	return createElement(
@@ -34,25 +35,6 @@ function ChevronIcon() {
 		createElement("path", { d: "M4.5 6.5L8 10l3.5-3.5" }),
 	);
 }
-
-const comboboxProps = z
-	.object({
-		label: z.string().min(1),
-		options: z
-			.array(z.string().min(1))
-			.min(1)
-			.max(30)
-			.refine((options) => new Set(options).size === options.length, "Options must be distinct."),
-		value: z.string().optional(),
-		placeholder: z.string().optional(),
-		emptyText: z.string().optional(),
-		disabled: z.boolean().default(false),
-		name: z.string().min(1).optional(),
-	})
-	.refine(
-		({ options, value }) => value === undefined || options.includes(value),
-		"Initial value must be one of the options.",
-	);
 
 function StreamedCombobox({ props }: { props: z.infer<typeof comboboxProps> }) {
 	const locale = useContext(OpenUILocaleContext);
@@ -105,9 +87,7 @@ function StreamedCombobox({ props }: { props: z.infer<typeof comboboxProps> }) {
 }
 
 export const ComboboxOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Combobox",
-	description: "A filterable combobox for searching and selecting an option from a list.",
-	props: comboboxProps,
+	...ComboboxOpenUISpec,
 	component: ({ props }) => {
 		const parsed = comboboxProps.safeParse(props);
 		return parsed.success ? createElement(StreamedCombobox, { props: parsed.data }) : null;

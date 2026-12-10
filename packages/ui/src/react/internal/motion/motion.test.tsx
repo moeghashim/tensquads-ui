@@ -9,6 +9,7 @@ import { ChatReply } from "../../ChatReply/ChatReply.js";
 import { Chip } from "../../Chip/Chip.js";
 import { DataTable } from "../../DataTable/DataTable.js";
 import { Distribution } from "../../Distribution/Distribution.js";
+import { RollingNumber } from "../../RollingNumber/RollingNumber.js";
 import {
 	SegmentedControl,
 	SegmentedControlIndicator,
@@ -18,6 +19,7 @@ import { Sidebar, SidebarItem } from "../../Sidebar/Sidebar.js";
 import { StatTile } from "../../StatTile/StatTile.js";
 import { ThemeToggle } from "../../ThemeToggle/ThemeToggle.js";
 import { Toolbar } from "../../Toolbar/Toolbar.js";
+import { RollingDigits } from "./RollingDigits.js";
 
 afterEach(() => {
 	cleanup();
@@ -272,4 +274,170 @@ describe("component motion recipes", () => {
 		expect(streaming.container.querySelector(".ts-motion-resolve[data-ts-resolved]")).toBeInTheDocument();
 		expect(streaming.container.querySelector("[data-ts-content]")).toBeInTheDocument();
 	});
+});
+
+function readVisibleNodeText(node: Node): string {
+	if (node.nodeType === Node.TEXT_NODE) return node.textContent ?? "";
+	if (!(node instanceof HTMLElement)) return "";
+	if (node.classList.contains("ts-motion-wheel")) {
+		const reel = node.firstElementChild as HTMLElement | null;
+		const index = Number(reel?.style.getPropertyValue("--motion-digit"));
+		return reel?.children[index]?.textContent ?? "";
+	}
+	let result = "";
+	for (const child of node.childNodes) result += readVisibleNodeText(child);
+	return result;
+}
+
+function readVisibleRollingText(container: HTMLElement, reduced: boolean): string {
+	if (reduced) return container.querySelector(".ts-motion-rolling-text")?.textContent ?? "";
+	const wheels = container.querySelector(".ts-motion-wheels");
+	return wheels ? readVisibleNodeText(wheels) : "";
+}
+
+function readLtrRuns(container: HTMLElement): string[] {
+	return Array.from(container.querySelectorAll<HTMLElement>('.ts-motion-wheels bdi.ts-motion-number[dir="ltr"]')).map(
+		(run) => readVisibleNodeText(run),
+	);
+}
+
+describe("RollingDigits locale and separator ordering", () => {
+	it.each([
+		["ltr", false],
+		["rtl", false],
+		["ltr", true],
+		["rtl", true],
+	] as const)("keeps Persian digits and Arabic separators in one run (%s, reduced=%s)", (dir, reduced) => {
+		const format = { numberingSystem: "arabext" };
+		const formatter = new Intl.NumberFormat("ar", format);
+		const number = (value: number) => (
+			<div dir={dir} data-ts-motion-reduced={reduced ? "" : undefined}>
+				<RollingNumber value={value} locale="ar" format={format} />
+			</div>
+		);
+		const { container, rerender } = render(number(14820.5));
+
+		expect(formatter.format(14820.5)).toBe("۱۴٬۸۲۰٫۵");
+		for (const value of [14820.5, 25946.75]) {
+			rerender(number(value));
+			const expected = formatter.format(value);
+			expect(readLtrRuns(container)).toEqual([expected]);
+			expect(readVisibleRollingText(container, reduced)).toBe(expected);
+			expect(container.querySelectorAll('[aria-live="polite"][aria-atomic="true"]')).toHaveLength(1);
+			expect(container.querySelector('[aria-live="polite"]')).toHaveTextContent(expected);
+		}
+	});
+
+	const cases = (locale: "en" | "ar") => {
+		const intlLocale = locale === "ar" ? "ar-EG-u-nu-arab" : "en-US";
+		const timeFmt = new Intl.DateTimeFormat(intlLocale, {
+			hour: "2-digit",
+			minute: "2-digit",
+			hour12: false,
+			timeZone: "UTC",
+		});
+		const numberFmt = new Intl.NumberFormat(intlLocale) as Intl.NumberFormat & {
+			formatRange(start: number, end: number): string;
+		};
+		const currencyFmt = new Intl.NumberFormat(intlLocale, { style: "currency", currency: "SAR" });
+		const percentFmt = new Intl.NumberFormat(intlLocale, { style: "percent" });
+		const t1 = timeFmt.format(new Date("2026-01-01T01:00:00Z"));
+		const t2 = timeFmt.format(new Date("2026-01-01T02:30:00Z"));
+		const prefix = locale === "ar" ? "بعد " : "After ";
+		return [
+			{
+				kind: "time",
+				initial: t1,
+				next: t2,
+				initialRuns: [t1],
+				nextRuns: [t2],
+			},
+			{
+				kind: "prefixed time",
+				initial: `${prefix}${t1}`,
+				next: `${prefix}${t2}`,
+				initialRuns: [t1],
+				nextRuns: [t2],
+			},
+			{
+				kind: "time range",
+				initial: timeFmt.formatRange(new Date("2026-01-01T06:00:00Z"), new Date("2026-01-01T08:00:00Z")),
+				next: timeFmt.formatRange(new Date("2026-01-01T14:00:00Z"), new Date("2026-01-01T17:00:00Z")),
+				initialRuns: [
+					timeFmt.format(new Date("2026-01-01T06:00:00Z")),
+					timeFmt.format(new Date("2026-01-01T08:00:00Z")),
+				],
+				nextRuns: [
+					timeFmt.format(new Date("2026-01-01T14:00:00Z")),
+					timeFmt.format(new Date("2026-01-01T17:00:00Z")),
+				],
+			},
+			{
+				kind: "number range",
+				initial: numberFmt.formatRange(100, 250),
+				next: numberFmt.formatRange(120, 300),
+				initialRuns: [numberFmt.format(100), numberFmt.format(250)],
+				nextRuns: [numberFmt.format(120), numberFmt.format(300)],
+			},
+			{
+				kind: "currency",
+				initial: currencyFmt.format(14820.5),
+				next: currencyFmt.format(14946),
+				initialRuns: [locale === "ar" ? "١٤٬٨٢٠٫٥٠" : "14,820.50"],
+				nextRuns: [locale === "ar" ? "١٤٬٩٤٦٫٠٠" : "14,946.00"],
+			},
+			{
+				kind: "percent",
+				initial: percentFmt.format(0.43),
+				next: percentFmt.format(0.58),
+				initialRuns: [locale === "ar" ? "٤٣" : "43%"],
+				nextRuns: [locale === "ar" ? "٥٨" : "58%"],
+			},
+			{
+				kind: "grouped number",
+				initial: numberFmt.format(14820.5),
+				next: numberFmt.format(25946.75),
+				initialRuns: [numberFmt.format(14820.5)],
+				nextRuns: [numberFmt.format(25946.75)],
+			},
+		];
+	};
+
+	it.each([
+		["en", "ltr", false],
+		["en", "ltr", true],
+		["ar", "rtl", false],
+		["ar", "rtl", true],
+	] as const)(
+		"matches static Intl output and keeps separator groups intact in %s (%s, reduced=%s)",
+		(locale, dir, reduced) => {
+			for (const entry of cases(locale)) {
+				const { container, rerender } = render(
+					<div dir={dir} data-ts-motion-reduced={reduced ? "" : undefined}>
+						<RollingDigits value={entry.initial} />
+					</div>,
+				);
+
+				expect(readVisibleRollingText(container, reduced), `${entry.kind} initial`).toBe(entry.initial);
+				expect(readLtrRuns(container), `${entry.kind} initial runs`).toEqual(entry.initialRuns);
+
+				const liveRegions = container.querySelectorAll('[aria-live="polite"][aria-atomic="true"]');
+				expect(liveRegions).toHaveLength(1);
+				expect(liveRegions[0]?.textContent).toBe(entry.initial);
+				expect(container.querySelector(".ts-motion-wheels")).toHaveAttribute("aria-hidden", "true");
+
+				rerender(
+					<div dir={dir} data-ts-motion-reduced={reduced ? "" : undefined}>
+						<RollingDigits value={entry.next} />
+					</div>,
+				);
+
+				expect(readVisibleRollingText(container, reduced), `${entry.kind} updated`).toBe(entry.next);
+				expect(readLtrRuns(container), `${entry.kind} updated runs`).toEqual(entry.nextRuns);
+				expect(liveRegions[0]?.textContent).toBe(entry.next);
+				expect(container.querySelector(".ts-motion-rolling-text [data-ts-play]")).not.toBeNull();
+				cleanup();
+			}
+		},
+	);
 });

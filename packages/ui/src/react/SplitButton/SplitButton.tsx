@@ -1,3 +1,5 @@
+"use client";
+
 import type { ComponentProps, ReactNode } from "react";
 import { Fragment } from "react";
 import type { Locale } from "../../schemas/index.js";
@@ -136,7 +138,7 @@ export function SplitButton({
 								value={item.value}
 								disabled={item.disabled}
 								destructive={item.destructive}
-								data-agent-confirm={item.confirm || undefined}
+								data-agent-confirm={item.confirm || (item.destructive ? item.label : undefined)}
 							>
 								{item.label}
 							</MenuItem>

@@ -39,7 +39,7 @@ export function CatalogTree() {
 
 ## OpenUI
 
-The OpenUI definition accepts serializable `label`, nested `items` (`value`, `label`, optional `disabled`, optional `children`), optional `defaultExpanded`, and optional `defaultValue` props. Items support at most three levels, counting the root as level one. Validation rejects children beyond level three instead of dropping them.
+Use `Tree(label, items, defaultExpanded?, defaultValue?)`. The OpenUI definition accepts serializable `label`, nested `items` (`value`, `label`, optional `disabled`, optional `children`), optional `defaultExpanded`, and optional `defaultValue` props. Items support at most three levels, counting the root as level one. Validation rejects children beyond level three instead of dropping them.
 
 Rows indent on the inline-start edge using `--tree-level` so Arabic RTL mirrors automatically. Branch groups fade over `--ts-duration-basic` and `--ts-ease-enter`, and branch chevrons rotate 90 degrees along the inline direction. Reduced motion removes chevron rotation transitions and keeps fades.
 

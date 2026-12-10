@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	Menu as UiMenu,
 	MenuCheckboxItem as UiMenuCheckboxItem,
@@ -35,7 +37,9 @@ export type MenuTriggerProps = ComponentProps<typeof UiMenuTrigger> & {
 	variant?: Extract<ButtonVariant, "solid" | "soft" | "ghost">;
 };
 export type MenuContentProps = ComponentProps<typeof UiMenuContent>;
-export type MenuItemProps = ComponentProps<typeof UiMenuItem>;
+export type MenuItemProps = ComponentProps<typeof UiMenuItem> & {
+	"data-agent-confirm"?: string;
+};
 export type MenuGroupProps = ComponentProps<typeof UiMenuGroup>;
 export type MenuGroupLabelProps = ComponentProps<typeof UiMenuGroupLabel>;
 export type MenuSeparatorProps = ComponentProps<typeof UiMenuSeparator>;
@@ -53,7 +57,7 @@ export const MenuSubContent = UiMenuSubContent;
 export const MenuSubTrigger = UiMenuSubTrigger;
 export const Menu = UiMenu;
 export const MenuContent = UiMenuContent;
-export const MenuItem = UiMenuItem;
+export const MenuItem: ComponentType<MenuItemProps> = UiMenuItem;
 export const MenuGroup = UiMenuGroup;
 export const MenuGroupLabel = UiMenuGroupLabel;
 export const MenuSeparator: ComponentType<MenuSeparatorProps> = UiMenuSeparator;

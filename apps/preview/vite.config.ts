@@ -27,6 +27,7 @@ export default defineConfig({
 			{ find: "@tensquads/ui/fonts.css", replacement: `${uiSource}fonts.css` },
 			{ find: "@tensquads/ui/tokens.css", replacement: `${uiSource}tokens/tokens.css` },
 			{ find: "@tensquads/ui/styles.css", replacement: `${uiSource}styles/styles.css` },
+			{ find: "@tensquads/ui/base.css", replacement: `${uiSource}styles/base.css` },
 			{ find: /^@tensquads\/ui\/(.+)$/, replacement: `${uiSource}$1` },
 		],
 	},

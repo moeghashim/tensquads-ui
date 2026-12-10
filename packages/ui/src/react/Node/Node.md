@@ -20,7 +20,7 @@ import { Node } from "@tensquads/ui/react";
 
 ## Workflow data
 
-Map host data to the display contract before rendering or laying it out. Import `WorkflowGraphSchema` and the inferred `WorkflowGraph`, `WorkflowNode`, and `WorkflowEdge` types from `@tensquads/ui/schemas`. Validate external data with `WorkflowGraphSchema.parse(input)` or `safeParse(input)`. The [schema source](../../schemas/workflow.ts) owns the accepted fields, kinds, branch restrictions, and edge validation. The same entry exports `WorkflowNodeKindSchema`, `WorkflowNodeKind`, `WorkflowNodeFamily`, `WORKFLOW_KIND_FAMILY`, and `WORKFLOW_KIND_ICON` for kind validation and presentation mappings.
+Map host data to the display contract before rendering or laying it out. Import `WorkflowGraphSchema` and the inferred `WorkflowGraph`, `WorkflowNode`, and `WorkflowEdge` types from `@tensquads/ui/schemas`. Validate external data with `WorkflowGraphSchema.parse(input)` or `safeParse(input)`. Each `WorkflowNode` requires `id` (non-empty string), `kind` (one of the 13 kinds), `title` (string), and `position: { x, y }` (finite numbers), with optional `meta` (string) and `branches` (at least two strings, allowed only on `classify`, `if-else`, and `guardrails`). Each `WorkflowEdge` requires `id`, `from`, and `to` (non-empty strings) with optional non-negative integer `fromPort`, referencing existing nodes without duplicate IDs. The same entry exports `WorkflowNodeKindSchema`, `WorkflowNodeKind`, `WorkflowNodeFamily`, `WORKFLOW_KIND_FAMILY`, and `WORKFLOW_KIND_ICON` for kind validation and presentation mappings.
 
 ## Layout and connectors
 
@@ -39,6 +39,14 @@ function arrange(graph: WorkflowGraph): WorkflowGraph {
 }
 ```
 
-The layout orders columns by predecessors, ignores loop-closing edges for column assignment, and orders each column by its parents and branch ports. It centres columns on a shared horizontal axis, snaps positions to the grid, and puts unconnected nodes in a row below the flow. Missing sizes use estimates; pass measured widths and heights for content-sized cards. See the [layout implementation](../workflow/tidy.ts) for spacing and fallback dimensions.
+The layout orders columns by predecessors, ignores loop-closing edges for column assignment, and orders each column by its parents and branch ports. It centres columns on a shared horizontal axis, snaps positions to a 20-unit grid with an 80-unit column gap and 40-unit node gap, and puts unconnected nodes in a row below the flow. Missing sizes use `DEFAULT_NODE_WIDTH` (`180`) and `nodeHeight(node)`; pass measured widths and heights for content-sized cards.
 
-Coordinates are logical: `x` increases toward inline end. The host mirrors placement and connectors in RTL; `tidyLayout` takes no direction argument. `portPosition(node, "in", measuredWidth)` and `portPosition(node, { out: branchIndex }, measuredWidth)` return port centres in these graph coordinates. Request only ports the node renders. `edgePath(x1, y1, x2, y2)` returns an SVG cubic path between endpoints with horizontal tangents. These helpers and the token-derived `NODE_METRICS` are exported from `@tensquads/ui/react`; see [geometry](../workflow/geometry.ts) for their definitions.
+Coordinates are logical: `x` increases toward inline end. The host mirrors placement and connectors in RTL; `tidyLayout` takes no direction argument. `portPosition(node, "in", measuredWidth)` and `portPosition(node, { out: branchIndex }, measuredWidth)` return port centres in these graph coordinates. Request only ports the node renders. `edgePath(x1, y1, x2, y2)` returns an SVG cubic path between endpoints with horizontal tangents.
+
+`@tensquads/ui/react` also exports these workflow helpers, the `GraphBounds` and `FlowPath` types, and the `NODE_METRICS` constants:
+
+- `kindLabel(kind: WorkflowNodeKind, locale: "en" | "ar"): string` — returns the localized label for a workflow node kind.
+- `DEFAULT_NODE_WIDTH: number` (`180`) — default node width estimate in graph units before a node is measured.
+- `nodeHeight(node: WorkflowNode): number` — returns the estimated node height in graph units from its branches and `NODE_METRICS`.
+- `graphBounds(nodes: readonly GraphBounds[]): GraphBounds | null` — returns the bounding box `{ x, y, width, height }` covering all node rectangles, or `null` when `nodes` is empty.
+- `resolveFlowPath(graph: WorkflowGraph, highlightPath: boolean | undefined, selectedNodeIds: readonly string[]): FlowPath | null` — returns `{ nodes: Set<string>, edges: Set<string> }` containing the selected node IDs and their upstream and downstream node and edge IDs. Returns `null` when highlighting is disabled or no selected ID exists in the graph.

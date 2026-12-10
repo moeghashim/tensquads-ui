@@ -1,21 +1,21 @@
-import { createElement } from "react";
-import { z } from "zod/v4";
+"use client";
+
+import { createElement, useContext } from "react";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
+import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
-import { AgentSlugSchema, AgentStateSchema, LocaleSchema } from "../../schemas/index.js";
 import { Squadmate } from "./Squadmate.js";
+import { SquadmateOpenUISpec } from "./Squadmate.openui.schema.js";
 
 export const SquadmateOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Squadmate",
-	description: "An accessible image of a tensquads agent in a loop state.",
-	props: z.object({
-		agent: AgentSlugSchema.describe("Character slug"),
-		state: AgentStateSchema.describe("Agent loop state"),
-		size: z.number().positive().default(64).describe("Image width and height in pixels"),
-		locale: LocaleSchema.default("en").describe("Locale for the accessible image name"),
-		animated: z.boolean().default(false).describe("Animate a single active squadmate"),
-	}),
-	component: ({ props }) => createElement(Squadmate, props),
+	...SquadmateOpenUISpec,
+	component: function OpenUISquadmate({ props }) {
+		const contextLocale = useContext(OpenUILocaleContext);
+		return createElement(Squadmate, {
+			...props,
+			locale: props.locale ?? contextLocale ?? "en",
+		});
+	},
 });
 
 registerComponent(SquadmateOpenUI);

@@ -1,3 +1,6 @@
+"use client";
+
+import { Icon } from "@tensquads/ui/icons";
 import {
 	AgentRun,
 	type AgentRunAction,
@@ -169,7 +172,6 @@ function formatSar(value: number, locale: Locale) {
 const icons = {
 	sliders: "M2.5 4h11M2.5 8h11M2.5 12h11",
 	at: "M10.6 8v.8a1.9 1.9 0 0 0 3.8 0V8a6.4 6.4 0 1 0-2.4 5",
-	close: "M4 4l8 8M12 4l-8 8",
 	reply: "M6 7 3 10l3 3M3 10h7a3 3 0 0 1 3 3v1",
 	timeline: "M4 4v8M8 4h5M8 8h4M8 12h5",
 };
@@ -1502,7 +1504,7 @@ export function TeamBoard({
 										onClick={() => setReplyTarget(null)}
 									>
 										<span className="template-board__ico" aria-hidden="true">
-											<BoardIcon name="close" />
+											<Icon name="close" size={14} />
 										</span>
 									</Button>
 								</div>
@@ -1678,7 +1680,7 @@ export function TeamBoard({
 									render={
 										<Button variant="ghost" size="sm" iconOnly aria-label={t.closeTimeline}>
 											<span className="template-board__ico" aria-hidden="true">
-												<BoardIcon name="close" />
+												<Icon name="close" size={14} />
 											</span>
 										</Button>
 									}

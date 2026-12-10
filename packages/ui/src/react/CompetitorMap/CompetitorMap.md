@@ -48,6 +48,7 @@ import { CompetitorMap } from "@tensquads/ui/react";
 ## Keyboard and accessibility
 
 - The map renders as a named `region`.
+- When `places` is empty (`[]`), the React component still renders the map `region` (with its accessible name from `label`, the resolved `areaLabel`/`radius`, or the locale default `"Competitor map"` / `"خريطة المنافسين"`), the stylised SVG grid, the optional radius ring, the optional area caption, and the owner's `spot` marker, with no pin buttons and no details card. OpenUI rejects an empty `places` array (`min(1)`).
 - Each pin is a `button` with an accessible name combining its number and place name (for example `"1, Griddle & Co."` in English or `"١، غريدل آند كو"` in Arabic) and `aria-pressed`.
 - Pins form one roving tab stop (`createRovingFocus` from `@ui-sdk/core`). `ArrowRight` and `ArrowDown` move to the next pin in number order (`ArrowLeft` in RTL); `ArrowLeft` and `ArrowUp` move to the previous pin (`ArrowRight` in RTL); `Home` and `End` jump to the first and last pins.
 - `Enter` or `Space` selects the focused pin. Moving focus with arrow keys does not change selection.
@@ -55,7 +56,9 @@ import { CompetitorMap } from "@tensquads/ui/react";
 
 ## OpenUI
 
-Use `CompetitorMap(places, spot, radius, selectedId, areaLabel, label)`. The places array must contain at least one place. The radius and selection follow the prop rules above: omitting them draws the default ring and selects the first place in number order; explicit `null` hides the ring or clears selection, respectively.
+Use `CompetitorMap(places, spot, radius?, selectedId?, areaLabel?, label?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). The places array must contain at least one place. The radius and selection follow the prop rules above: omitting them draws the default ring and selects the first place in number order; explicit `null` hides the ring or clears selection, respectively.
+
+While streaming, the adapter renders nothing until the props first pass validation. If a later chunk is incomplete or invalid, it keeps the last valid map visible, including the reader's selection. Each valid chunk updates the map. If the props are still invalid when streaming ends, the adapter throws the validation error.
 
 The adapter applies `selectedId` even when it arrives after the map first renders during streaming. Changing the streamed id resets selection to that id. Pins remain interactive, and updates to other arguments preserve the reader's selection while the streamed id stays unchanged.
 

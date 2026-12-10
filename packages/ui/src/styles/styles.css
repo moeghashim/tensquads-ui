@@ -54,8 +54,10 @@
 @import "./page-header.css";
 @import "./stat-tile.css";
 @import "./data-charts.css";
+@import "./scatter-plot.css";
 @import "./competitor-map.css";
 @import "./hours-grid.css";
+@import "./insight-card.css";
 @import "./data-table.css";
 @import "./record-table.css";
 @import "./approval-card.css";
@@ -80,6 +82,7 @@
 @import "./alert-banner.css";
 @import "./timeline.css";
 @import "./toast.css";
+@import "./activity-feed.css";
 @import "./agent-run.css";
 @import "./run-waterfall.css";
 @import "./goal-card.css";

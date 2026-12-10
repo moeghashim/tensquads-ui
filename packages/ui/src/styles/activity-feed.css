@@ -1,0 +1,262 @@
+@layer tensquads {
+	[data-slot="activity-feed"].ts-activity-feed {
+		box-sizing: border-box;
+		inline-size: 100%;
+		min-inline-size: 0;
+		background: var(--ts-surface);
+		border: 1px solid var(--ts-border-subtle);
+		border-radius: var(--ts-radius-2xl);
+		box-shadow: var(--ts-shadow-100);
+		padding: var(--ts-space-5);
+		font-family: var(--ts-font-sans);
+	}
+
+	.ts-activity-feed__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--ts-space-3);
+		flex-wrap: wrap;
+		margin-block-end: var(--ts-space-4);
+		min-inline-size: 0;
+	}
+
+	.ts-activity-feed__identity {
+		display: flex;
+		align-items: center;
+		gap: var(--ts-space-3);
+		flex: 1 1 12rem;
+		min-inline-size: 0;
+	}
+
+	.ts-activity-feed__mate {
+		display: inline-grid;
+		place-items: center;
+		flex: none;
+	}
+
+	.ts-activity-feed__titles {
+		min-inline-size: 0;
+		flex: 1 1 auto;
+	}
+
+	.ts-activity-feed__heading {
+		margin: 0;
+		font-family: var(--ts-text-sm-font-family);
+		font-size: var(--ts-text-sm-font-size);
+		line-height: var(--ts-text-sm-line-height);
+		letter-spacing: var(--ts-text-sm-letter-spacing);
+		font-weight: 600;
+		color: var(--ts-text-emphasis);
+		overflow-wrap: anywhere;
+	}
+
+	.ts-activity-feed__subtitle {
+		margin-block-start: var(--ts-space-0-5);
+		margin-block-end: 0;
+		font-family: var(--ts-text-xs-font-family);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		letter-spacing: var(--ts-text-xs-letter-spacing);
+		color: var(--ts-text-secondary);
+		overflow-wrap: anywhere;
+	}
+
+	.ts-activity-feed__badge {
+		flex: none;
+	}
+
+	.ts-activity-feed__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: var(--ts-space-3);
+		min-inline-size: 0;
+	}
+
+	.ts-activity-feed__step {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--ts-space-3);
+		flex-wrap: wrap;
+		padding-block: var(--ts-space-3);
+		padding-inline: var(--ts-space-4);
+		border-radius: var(--ts-radius-xl);
+		background: var(--ts-surface-secondary);
+		min-inline-size: 0;
+	}
+
+	.ts-activity-feed__marker {
+		position: relative;
+		inline-size: var(--ts-control-3xs);
+		block-size: var(--ts-control-3xs);
+		border-radius: var(--ts-radius-full);
+		display: grid;
+		place-items: center;
+		flex: none;
+		margin-block-start: var(--ts-space-0-5);
+	}
+
+	.ts-activity-feed__marker[data-state="done"] {
+		background: var(--ts-success-surface);
+		color: var(--ts-success-surface-text);
+	}
+
+	.ts-activity-feed__marker[data-state="running"] {
+		background: var(--ts-info-surface);
+		color: var(--ts-info-surface-text);
+		animation: ts-activity-feed-busy 1.2s var(--ts-ease-move) infinite;
+	}
+
+	.ts-activity-feed__marker[data-state="running"]::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: var(--ts-radius-full);
+		border: 1.5px solid var(--ts-info-solid);
+		pointer-events: none;
+		animation: ts-activity-feed-ring 1.2s var(--ts-ease-move) infinite;
+	}
+
+	.ts-activity-feed__marker[data-state="queued"] {
+		background: var(--ts-surface);
+		color: var(--ts-text-tertiary);
+		border: 1px solid var(--ts-border-subtle);
+	}
+
+	@keyframes ts-activity-feed-busy {
+		0%,
+		100% {
+			transform: scale(1);
+		}
+		50% {
+			transform: scale(1.06);
+		}
+	}
+
+	@keyframes ts-activity-feed-ring {
+		0% {
+			opacity: 0.7;
+			transform: scale(1);
+		}
+		100% {
+			opacity: 0;
+			transform: scale(1.45);
+		}
+	}
+
+	.ts-activity-feed__body {
+		flex: 1 1 11rem;
+		min-inline-size: 0;
+	}
+
+	.ts-activity-feed__label {
+		font-family: var(--ts-text-sm-font-family);
+		font-size: var(--ts-text-sm-font-size);
+		line-height: var(--ts-text-sm-line-height);
+		letter-spacing: var(--ts-text-sm-letter-spacing);
+		font-weight: 500;
+		color: var(--ts-text-emphasis);
+		overflow-wrap: anywhere;
+	}
+
+	.ts-activity-feed__detail {
+		font-family: var(--ts-text-xs-font-family);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		letter-spacing: var(--ts-text-xs-letter-spacing);
+		color: var(--ts-text-secondary);
+		margin-block-start: var(--ts-space-1);
+		overflow-wrap: anywhere;
+	}
+
+	.ts-activity-feed__meta {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: var(--ts-space-0-5);
+		flex: 0 1 auto;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		margin-inline-start: auto;
+	}
+
+	.ts-activity-feed__count {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: flex-end;
+		gap: var(--ts-space-1);
+		font-family: var(--ts-text-sm-font-family);
+		font-size: var(--ts-text-sm-font-size);
+		line-height: var(--ts-text-sm-line-height);
+		font-weight: 600;
+		color: var(--ts-text-emphasis);
+		font-variant-numeric: tabular-nums;
+		max-inline-size: 100%;
+	}
+
+	.ts-activity-feed__count-label {
+		overflow-wrap: anywhere;
+	}
+
+	.ts-activity-feed__state {
+		font-family: var(--ts-text-xs-font-family);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		letter-spacing: var(--ts-text-xs-letter-spacing);
+		font-weight: 500;
+		color: var(--ts-text-secondary);
+		white-space: nowrap;
+	}
+
+	.ts-activity-feed__state[data-state="done"] {
+		color: var(--ts-success-text);
+	}
+
+	.ts-activity-feed__state[data-state="running"] {
+		color: var(--ts-info-text);
+	}
+
+	.ts-activity-feed__live {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	@media (max-width: 30rem) {
+		[data-slot="activity-feed"].ts-activity-feed {
+			padding: var(--ts-space-4);
+		}
+
+		.ts-activity-feed__step {
+			padding-inline: var(--ts-space-3);
+		}
+
+		.ts-activity-feed__meta {
+			align-items: flex-start;
+			margin-inline-start: calc(var(--ts-control-3xs) + var(--ts-space-3));
+		}
+
+		.ts-activity-feed__count {
+			justify-content: flex-start;
+		}
+	}
+
+	[data-ts-motion-reduced] .ts-activity-feed__marker[data-state="running"],
+	[data-ts-motion-reduced] .ts-activity-feed__marker[data-state="running"]::after {
+		animation: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ts-activity-feed__marker[data-state="running"],
+		.ts-activity-feed__marker[data-state="running"]::after {
+			animation: none;
+		}
+	}
+}

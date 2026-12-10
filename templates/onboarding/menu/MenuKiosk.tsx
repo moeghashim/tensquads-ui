@@ -1,3 +1,6 @@
+"use client";
+
+import { Icon } from "@tensquads/ui/icons";
 import {
 	Badge,
 	Button,
@@ -26,7 +29,7 @@ import {
 	type MenuCustomisation,
 	type MenuItem,
 	type MenuKind,
-} from "../data/menus.js";
+} from "../data/menus";
 import {
 	addOrderItem,
 	buildInitialOrder,
@@ -41,33 +44,7 @@ import {
 	type OrderTotals,
 	summarizeCustomisation,
 	updateOrderQuantity,
-} from "./menu-logic.js";
-
-// Exact paths from packages/ui/src/icons/icons.ts
-const KIOSK_ICONS = {
-	plus: "M8 3v10M3 8h10",
-	check: "M3.5 8.5l3 3 6-7",
-	close: "M4 4l8 8M12 4l-8 8",
-} as const;
-
-function KioskIcon({ name, size = 14 }: { name: keyof typeof KIOSK_ICONS; size?: number }) {
-	return (
-		<svg
-			className="ob-kiosk__icon"
-			width={size}
-			height={size}
-			viewBox="0 0 16 16"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth="1.5"
-			strokeLinecap="round"
-			strokeLinejoin="round"
-			aria-hidden="true"
-		>
-			<path d={KIOSK_ICONS[name]} />
-		</svg>
-	);
-}
+} from "./menu-logic";
 
 export interface ConfirmedOrder {
 	readonly menu: MenuKind;
@@ -199,7 +176,9 @@ export function MenuKiosk({
 						<Squadmate agent="pisa" state="done" size={48} locale={locale} />
 						<div className="ob-kiosk__receipt-meta">
 							<Badge tone="success" className="ob-kiosk__confirm-badge">
-								<KioskIcon name="check" size={12} />
+								<span className="ob-kiosk__icon" aria-hidden="true">
+									<Icon name="check" size={14} />
+								</span>
 								{menuDef.ui.orderConfirmed}
 							</Badge>
 							<h2 className="ob-kiosk__title">{menuDef.ui.orderNumber}</h2>
@@ -419,7 +398,9 @@ export function MenuKiosk({
 											aria-label={`${menuDef.ui.add} ${item.name}`}
 											onClick={() => handleQuickAdd(item)}
 										>
-											<KioskIcon name="plus" size={13} />
+											<span className="ob-kiosk__icon" aria-hidden="true">
+												<Icon name="plus" size={14} />
+											</span>
 											{menuDef.ui.add}
 										</Button>
 									</div>
@@ -467,7 +448,9 @@ export function MenuKiosk({
 													aria-label={menuDef.ui.increaseQty(item.name)}
 													onClick={() => handleUpdateQuantity(line.key, 1)}
 												>
-													<KioskIcon name="plus" size={12} />
+													<span className="ob-kiosk__icon" aria-hidden="true">
+														<Icon name="plus" size={14} />
+													</span>
 												</button>
 											</div>
 										</li>

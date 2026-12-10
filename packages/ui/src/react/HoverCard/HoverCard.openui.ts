@@ -1,14 +1,10 @@
+"use client";
+
 import { createElement, useEffect, useState } from "react";
-import { z } from "zod/v4";
+import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
-
-const hoverCardPropsSchema = z.object({
-	triggerLabel: z.string().min(1).describe("Visible link label that opens the preview"),
-	href: z.string().min(1).describe("Target URL for the link"),
-	title: z.string().min(1).describe("Preview heading"),
-	description: z.string().min(1).describe("Short read-only preview summary"),
-});
+import { HoverCardOpenUISpec, type hoverCardPropsSchema } from "./HoverCard.openui.schema.js";
 
 type HoverCardParts = typeof import("./HoverCard.js");
 const loadHoverCardParts = (import.meta as ImportMeta & { env?: { SSR?: boolean } }).env?.SSR
@@ -47,9 +43,7 @@ function HoverCardOpenUIView({ props }: { props: z.infer<typeof hoverCardPropsSc
 }
 
 export const HoverCardOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "HoverCard",
-	description: "A read-only preview shown when hovering or focusing a link.",
-	props: hoverCardPropsSchema,
+	...HoverCardOpenUISpec,
 	component: HoverCardOpenUIView,
 });
 
