@@ -25,7 +25,7 @@ export function OrderDrawer() {
 }
 ```
 
-The OpenUI definition requires serializable `triggerLabel`, `title`, `description`, `body`, and `closeLabel` props. Its optional `side` accepts `"inline-end"` (the default), `"inline-start"`, or `"bottom"`. The OpenUI view loads its Drawer parts after mounting in the browser and renders no server content.
+Use `Drawer(triggerLabel, title, description, body, closeLabel, side?)`. The OpenUI definition requires serializable `triggerLabel`, `title`, `description`, `body`, and `closeLabel` props. Its optional `side` accepts `"inline-end"` (the default), `"inline-start"`, or `"bottom"`. The OpenUI view loads its Drawer parts after mounting in the browser and renders no server content.
 
 The sheet uses `panel`, `panel-border`, `shadow-overlay`, and panel title and description typography tokens. Bottom sheets round the top corners with `radius-2xl`. UI SDK drives the slide transform from the resolved side (mirroring in RTL) and fades instead of sliding under reduced motion.
 

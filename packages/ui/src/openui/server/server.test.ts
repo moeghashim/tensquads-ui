@@ -1,4 +1,7 @@
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { isBuiltin } from "node:module";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { render } from "@testing-library/react";
 import { createElement } from "react";
@@ -245,6 +248,69 @@ describe("OpenUI server helpers", () => {
 		expect(modules.filter((id) => /node_modules\/react(?:-dom)?\//.test(id))).toEqual([]);
 		expect(modules.filter((id) => /node_modules\/@openuidev\/react-lang\//.test(id))).toEqual([]);
 		expect(modules.filter((id) => /packages\/ui\/src\/react\/[^/]+\/[^/]+\.tsx$/.test(id))).toEqual([]);
+	});
+
+	it("compiles the documented OpenUIStreamProvider examples against public @tensquads/ui/openui/server types", () => {
+		const root = process.cwd();
+		const readme = readFileSync(join(root, "README.md"), "utf8");
+		const skill = readFileSync(join(root, ".agents/skills/tensquads-ui/SKILL.md"), "utf8");
+		const readmeMatch = readme.match(/Example provider wrapping `fetch`:\s*\n\s*```ts\n([\s\S]*?)\n```/);
+		const skillMatch = skill.match(
+			/```ts\n(import type \{ OpenUIRequestTurn, OpenUIStreamProvider \} from "@tensquads\/ui\/openui\/server";[\s\S]*?)\n```/,
+		);
+		expect(readmeMatch?.[1]).toBeTruthy();
+		expect(skillMatch?.[1]).toBeTruthy();
+
+		const distEntry = join(root, "packages/ui/dist/openui/server/index.d.ts");
+		const serverTypes = existsSync(distEntry) ? distEntry : join(root, "packages/ui/src/openui/server/index.ts");
+		const tempDir = mkdtempSync(join(tmpdir(), "openui-provider-doc-"));
+		try {
+			writeFileSync(join(tempDir, "readme-provider.ts"), `${readmeMatch?.[1]}\n`);
+			writeFileSync(join(tempDir, "skill-provider.ts"), `${skillMatch?.[1]}\n`);
+			writeFileSync(
+				join(tempDir, "tsconfig.json"),
+				JSON.stringify({
+					compilerOptions: {
+						target: "ES2022",
+						module: "ESNext",
+						moduleResolution: "Bundler",
+						lib: ["ES2022", "DOM", "DOM.Iterable"],
+						strict: true,
+						noEmit: true,
+						skipLibCheck: true,
+						paths: {
+							"@tensquads/ui/openui/server": [serverTypes],
+						},
+					},
+					include: ["readme-provider.ts", "skill-provider.ts"],
+				}),
+			);
+			execFileSync(join(root, "node_modules/.bin/tsc"), ["--noEmit", "-p", join(tempDir, "tsconfig.json")], {
+				encoding: "utf8",
+				stdio: "pipe",
+			});
+		} finally {
+			rmSync(tempDir, { recursive: true, force: true });
+		}
+	});
+
+	it("documents every registered OpenUI component with its exact positional signature in X.md", () => {
+		const root = process.cwd();
+		const mismatches: string[] = [];
+		for (const spec of getServerComponentSpecs()) {
+			const args = Object.entries(spec.props.shape).map(([key, schema]) => {
+				const zodType = (schema as { _zod?: { def?: { type?: string } } })._zod?.def?.type;
+				const optional = zodType === "optional" || zodType === "default" || zodType === "nullable";
+				return optional ? `${key}?` : key;
+			});
+			const expected = `\`${spec.name}(${args.join(", ")})\``;
+			const mdPath = join(root, "packages/ui/src/react", spec.name, `${spec.name}.md`);
+			const content = readFileSync(mdPath, "utf8");
+			if (!content.includes(expected)) {
+				mismatches.push(`${spec.name}: expected ${expected} in packages/ui/src/react/${spec.name}/${spec.name}.md`);
+			}
+		}
+		expect(mismatches).toEqual([]);
 	});
 });
 

@@ -42,6 +42,6 @@ The popup enters and exits with UI SDK `data-starting-style` and `data-ending-st
 
 ## OpenUI
 
-The OpenUI definition accepts `Select(label, options, value, placeholder, disabled, name)`. Supply 1–20 distinct, non-empty option strings. If supplied, `value` must match an option. Omit it to start without a selection. Invalid props render no control and register no form default. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
+The OpenUI definition accepts `Select(label, options, value?, placeholder?, disabled?, name?)`. Supply 1–20 distinct, non-empty option strings. If supplied, `value` must match an option. Omit it to start without a selection. Invalid props render no control and register no form default. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
 
 Credits: Motion and composition ideas inspired by UI Stacks (MIT), rebuilt with UI SDK and Agent-UI tokens.

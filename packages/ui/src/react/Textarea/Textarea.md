@@ -19,6 +19,6 @@ Border and background transitions use `--ts-duration-basic` and `--ts-ease-basic
 
 ## OpenUI
 
-The OpenUI definition accepts `Textarea(label, placeholder, value, maxLength, rows, disabled, readOnly, name)`. Invalid props render no control and register no form default. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
+The OpenUI definition accepts `Textarea(label, placeholder?, value?, maxLength?, rows?, disabled?, readOnly?, name?)`. Invalid props render no control and register no form default. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
 
 Credits: Motion and composition ideas inspired by UI Stacks (MIT), rebuilt with UI SDK and Agent-UI tokens.

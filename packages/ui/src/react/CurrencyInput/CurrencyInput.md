@@ -36,7 +36,7 @@ import { CurrencyInput, Field, FieldLabel } from "@tensquads/ui/react";
 
 ## OpenUI
 
-The OpenUI definition accepts a required accessible `label`, optional `currency` (defaults to `"SAR"`), `value`, `placeholder`, `min`, `max`, `disabled`, `readOnly`, and optional `name`. See [Form](../Form/Form.md) for submission values and streaming or locked states.
+Use `CurrencyInput(label, currency?, value?, placeholder?, min?, max?, disabled?, readOnly?, name?)`. The OpenUI definition accepts a required accessible `label`, optional `currency` (defaults to `"SAR"`), `value`, `placeholder`, `min`, `max`, `disabled`, `readOnly`, and optional `name`. See [Form](../Form/Form.md) for submission values and streaming or locked states.
 
 ## Credits
 

@@ -19,6 +19,6 @@ Active segment highlight and border transitions use `--ts-duration-basic` and `-
 
 ## OpenUI
 
-The OpenUI definition accepts `TimeInput(label, value, hourCycle, granularity, min, max, disabled, readOnly, name)`. `value`, `min`, and `max` use 24-hour `HH:MM` or `HH:MM:SS` strings: hours must be `00`–`23`, and minutes and seconds must be `00`–`59`. `value` may also be `null` or omitted for an empty input. `hourCycle` accepts `12` or `24`, and `granularity` defaults to `"minute"`. Invalid props render no control and register no form default. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
+The OpenUI definition accepts `TimeInput(label, value?, hourCycle?, granularity?, min?, max?, disabled?, readOnly?, name?)`. `value`, `min`, and `max` use 24-hour `HH:MM` or `HH:MM:SS` strings: hours must be `00`–`23`, and minutes and seconds must be `00`–`59`. `value` may also be `null` or omitted for an empty input. `hourCycle` accepts `12` or `24`, and `granularity` defaults to `"minute"`. Invalid props render no control and register no form default. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
 
 Credits: Motion and composition ideas inspired by UI Stacks (MIT), rebuilt with UI SDK and Agent-UI tokens.

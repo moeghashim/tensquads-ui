@@ -39,6 +39,8 @@ Arabic names follow the website copy in `tensquads-website/src/components/home/c
 
 OpenUI is useful when an agent needs to include an identified squadmate image in a generated response. The definition exposes the same props and validates them with shared schemas.
 
+Use `Squadmate(agent, state, size?, locale?, animated?)`.
+
 ## Server rendering
 
 Client-only Vite and webpack 5 hosts need no setup. Server-rendered hosts should serve the portrait crops from a public path and wrap the application in `SquadmatePortraits` (PLAN.md D59):

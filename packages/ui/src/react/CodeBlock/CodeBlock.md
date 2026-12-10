@@ -33,6 +33,10 @@ import { CodeBlock } from "@tensquads/ui/react";
 />
 ```
 
+## OpenUI
+
+Use `CodeBlock(code, language?, filename?, showLineNumbers?)`.
+
 ## Credits
 
 Takes the code block header and copy pattern from UI Stacks (MIT), rebuilt with Agent-UI tokens and no bundled highlighter.

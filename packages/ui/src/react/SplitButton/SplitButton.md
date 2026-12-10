@@ -52,7 +52,7 @@ import { SplitButton } from "@tensquads/ui/react";
 
 ## OpenUI
 
-The OpenUI definition accepts one to six secondary options. Both halves are disabled while streaming. The primary action emits `{ type: "SplitButtonPrimary", params: { label } }`; a secondary option emits `{ type: "SplitButtonOption", params: { value } }`. The action text is the selected button or option label. The action uses the enclosing form name, or `"SplitButton"` outside a form. See [TensquadsRenderer](../../openui/TensquadsRenderer.md) for action handling.
+Use `SplitButton(label, items, variant?, menuLabel?, disabled?)`. The OpenUI definition accepts one to six secondary options. Both halves are disabled while streaming. The primary action emits `{ type: "SplitButtonPrimary", params: { label } }`; a secondary option emits `{ type: "SplitButtonOption", params: { value } }`. The action text is the selected button or option label. The action uses the enclosing form name, or `"SplitButton"` outside a form. See [TensquadsRenderer](../../openui/TensquadsRenderer.md) for action handling.
 
 ## Credits
 

@@ -48,6 +48,6 @@ export function StudioQueue() {
 
 ## OpenUI
 
-`GenerationQueue` accepts `title`, `jobs`, and optional `defaultFilter`. Cancel, Retry, and Open emit chat actions (`"cancel"`, `"retry"`, `"open"`) with `{ id, type, status, prompt }` and lock that tile immediately while pending and after acceptance; a veto or failure unlocks it.
+Use `GenerationQueue(title?, jobs, defaultFilter?)`. Cancel, Retry, and Open emit chat actions (`"cancel"`, `"retry"`, `"open"`) with `{ id, type, status, prompt }` and lock that tile immediately while pending and after acceptance; a veto or failure unlocks it.
 
 Credits: UI Stacks (MIT; idea only, no code copied).

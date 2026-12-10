@@ -27,7 +27,7 @@ export function CatalogTabs() {
 }
 ```
 
-The OpenUI definition accepts serializable `label`, `items` (`value`, `label`, `content`, and optional `disabled`), and optional `defaultValue` props.
+Use `Tabs(label, items, defaultValue?)`. The OpenUI definition accepts serializable `label`, `items` (`value`, `label`, `content`, and optional `disabled`), and optional `defaultValue` props.
 
 Horizontal tabs wrap onto additional rows when needed. The active underline stays beneath the selected tab, including on wrapped rows. It slides between tab positions over `--ts-duration-basic` and `--ts-ease-move`, using `TabsIndicator` variables or the shared internal layout helper when `TabsIndicator` is omitted. Vertical tabs place the indicator at the inline end and move it along the block axis. Panels fade with `--ts-duration-basic` and `--ts-ease-basic`. Reduced motion replaces indicator travel with a fade or instant switch. Layout uses logical CSS properties and mirrors cleanly in RTL.
 

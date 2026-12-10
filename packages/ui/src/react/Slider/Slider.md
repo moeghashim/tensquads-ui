@@ -34,6 +34,6 @@ Pressing or dragging a thumb scales it to `0.97` with `--ts-duration-press` and 
 
 ## OpenUI
 
-The OpenUI definition accepts `Slider(label, value, min, max, step, disabled, name)` for a single thumb. Defaults are `value=50`, `min=0`, `max=100`, and `step=1`. Minimum must be less than maximum, and step must be positive. The initial value must be within the bounds and align with a whole number of steps from minimum. These rules also apply to defaults when arguments are omitted. Invalid props render no control and register no form default. Displayed numbers follow the renderer locale. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
+The OpenUI definition accepts `Slider(label, value?, min?, max?, step?, disabled?, name?)` for a single thumb. Defaults are `value=50`, `min=0`, `max=100`, and `step=1`. Minimum must be less than maximum, and step must be positive. The initial value must be within the bounds and align with a whole number of steps from minimum. These rules also apply to defaults when arguments are omitted. Invalid props render no control and register no form default. Displayed numbers follow the renderer locale. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
 
 Credits: Motion and composition ideas inspired by UI Stacks (MIT), rebuilt with UI SDK and Agent-UI tokens.
