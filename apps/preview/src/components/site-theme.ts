@@ -1,5 +1,6 @@
 import { createContext, useEffect, useState } from "react";
 import { getPreviewState, type PreviewSearch, type Theme } from "../state";
+import { SITE_THEME_STORAGE_KEY } from "./site-shell-data";
 
 type ResolvedTheme = "light" | "dark";
 
@@ -23,8 +24,8 @@ export function useSiteTheme(search: PreviewSearch, builder: boolean) {
 	useEffect(() => {
 		let stored: ResolvedTheme | null = null;
 		try {
-			if (override !== undefined && urlTheme === "system") localStorage.removeItem("tensquads.theme");
-			const value = localStorage.getItem("tensquads.theme");
+			if (override !== undefined && urlTheme === "system") localStorage.removeItem(SITE_THEME_STORAGE_KEY);
+			const value = localStorage.getItem(SITE_THEME_STORAGE_KEY);
 			if (value === "light" || value === "dark") stored = value;
 		} catch {}
 		setSaved(stored);

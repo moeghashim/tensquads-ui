@@ -267,25 +267,27 @@ Reference: the builder spec in `design/agent-ui/README.md` ("Layout of the build
 Templates: `templates/workflow-builder/` ([Workflow builder demo](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes)) and `templates/workflows/` ([Workflows](https://tensquads-ui-preview.mohanadgh.workers.dev/workflows))
 
 ```
-| site header: logo · nav (Nodes active) · Search · locale · theme |
-| builder bar: Nodes / workflow · status ·  Pause · Guide · Tidy   |
-| Palette |              Canvas (dot grid)             | Inspector |
-|         |                                            |           |
-|         |              Toolbar (bottom centre)       |           |
+| site header: logo · nav (Nodes active) · Search · locale · theme                |
+| builder bar: Nodes / workflow · status · Pause · Watch Petra build · Guide · Tidy |
+| Palette |              Canvas (dot grid)       | PetraRunPanel | Inspector      |
+|         |                                      |               |                |
+|         |              Toolbar (bottom centre)                 |                |
 ```
 
 | Region | Component | Value |
 |---|---|---|
-| Site header | Shared full-width header: Menu (below 1024 px), logo, navigation (`Nodes` current), Search, locale, theme | height `--ts-space-16` (64 px), inline padding `--ts-space-6` (24 px at 1024 px and up, `--ts-space-4` below); site footer hidden (`site-layout.css`) |
-| Toolbar row | Builder row under the header: breadcrumb (`Nodes / workflow`, title `--ts-text-sm-font-size` with `--ts-panel-title-font-weight`), status `Badge`, Pause/Resume, Guide and Tidy layout | height `--ts-space-12` (48 px), inline padding `--ts-space-6` (`--ts-space-4` below 1024 px), `--ts-border-subtle` rule under it (`templates/workflow-builder/workflow-builder.css`) |
+| Site header | Shared full-width header: Menu (below 1024 px), logo, navigation (`Nodes` current), Search, locale, theme. See [section 4.8](#48-gallery-site-shell) for the full shell specification. | height `--ts-space-16` (64 px), inline padding `--ts-space-6` (24 px at 1024 px and up, `--ts-space-4` below); site footer hidden (`site-layout.css`) |
+| Toolbar row | Builder row under the header: breadcrumb (`Nodes / workflow`, title `--ts-text-sm-font-size` with `--ts-panel-title-font-weight`), status `Badge`, Pause/Resume, Watch Petra build (`Button` `size="sm"` `pill`, `variant="soft"` or `"solid"` when active, `<Icon name="play" size={14} />`), Guide and Tidy layout (`⌘⇧L`). Below 1024 px, the actions move into the Workflow actions overflow `Menu` (Watch Petra build first, then Pause/Resume, Guide checkbox, Tidy layout). | height `--ts-space-12` (48 px), inline padding `--ts-space-6` (`--ts-space-4` below 1024 px), `--ts-border-subtle` rule under it (`templates/workflow-builder/workflow-builder.css`) |
 | Canvas | `Canvas` with `Node` (nodes with `branches` render branch ports inside `Node`) | fills the rest of the viewport; ground `--ts-canvas`, grid `--ts-dot-grid` |
 | Palette | `Palette` in a floating panel | width `--ts-palette-width` + `--ts-space-4`; inline-start `--builder-panel-gutter` (24 px at 1024 px and up, 16 px below) aligned to the header gutters, top offset `--builder-panel-gap`; `--ts-panel`, `--ts-radius-2xl`, `--ts-shadow-overlay` |
 | Inspector | `Inspector` | width `--ts-inspector-width`; inline-end `--builder-panel-gutter` (24 px at 1024 px and up, 16 px below) aligned to the header gutters, top and bottom `--builder-panel-gap` |
+| Petra run log | `PetraRunPanel` (`aside.builder-petra-log`) showing Petra's `Squadmate`, `AgentRun` steps, Stop and Close; opens when Watch Petra build runs (closing the guide) | floats beside Inspector at `inset-block-start: var(--builder-panel-gap)`, `inset-inline-end: calc(var(--builder-inspector-width) + var(--builder-panel-gutter) + var(--ts-space-3))`, `max-inline-size: 19rem`, `max-block-size: calc(100% - 2 * var(--builder-panel-gap) - var(--ts-space-14))`, `padding: var(--ts-space-3)`, `--ts-panel`, `--ts-radius-2xl`, `--ts-shadow-overlay`; at `<= 71rem` `inset-inline-end: var(--builder-panel-gutter)` and `inline-size: min(20rem, calc(100% - 2 * var(--builder-panel-gutter)))`; on phones (`<= 40rem`) static at `order: 1` |
+| Delete confirmation | `AlertDialog` with `AlertDialogBackdrop`, `AlertDialogContent`, `AlertDialogTitle`, `AlertDialogDescription` and `alert-dialog-actions` (`soft` Cancel `Button`, `danger` Confirm delete `Button` with `data-agent-confirm`) | opens when a scripted agent delete requests confirmation; cancels on backdrop click or Escape |
 | Toolbar | `Toolbar` | bottom centre, 56 px minimum height (measured, `toolbar.css`), `--ts-toolbar-bg`, `--ts-shadow-toolbar` |
 | MiniMap | `MiniMap` | bottom inline-end by default; the template uses inline-start (`templates/workflow-builder/WorkflowBuilder.tsx`) aligned to `--builder-panel-gutter`. The map appears only when the graph is larger than the view. |
 | Commands | `CommandPalette` | On builder pages, `⌘K` / `Ctrl+K` and the header Search button open the builder palette, which lists Add node, Jump to, Actions (including Add a step) and site pages. `A` focuses the Palette when not typing. |
 
-When the canvas is shown, panels float over it without pushing it. Their inline gutter (`--builder-panel-gutter`) matches the header (`--ts-space-6` at 1024 px and up, `--ts-space-4` below), and their block offset (`--builder-panel-gap`) is `--ts-space-5`, reduced to `--ts-space-3` at 71rem and below, where the palette and inspector become sheets (measured, `templates/workflow-builder/workflow-builder.css`). Below 1024 px, the header Menu button opens the site-navigation drawer and the builder actions collapse into a Workflow actions `Menu`. On phones (`<= 40rem`), a vertical step summary replaces the canvas.
+When the canvas is shown, panels float over it without pushing it. Their inline gutter (`--builder-panel-gutter`) matches the header (`--ts-space-6` at 1024 px and up, `--ts-space-4` below), and their block offset (`--builder-panel-gap`) is `--ts-space-5`, reduced to `--ts-space-3` at 71rem and below, where the palette and inspector become sheets (measured, `templates/workflow-builder/workflow-builder.css`). Below 1024 px, the header Menu button opens the site-navigation drawer and the builder actions collapse into a Workflow actions `Menu`. On phones (`<= 40rem`), a vertical step summary replaces the canvas. See the [Workflow builder README](templates/workflow-builder/README.md) for the scripted Petra run, confirmation policy, shortcuts and responsive behaviour.
 
 ### 4.7 Team board
 
@@ -305,6 +307,111 @@ Template: [Team board](https://tensquads-ui-preview.mohanadgh.workers.dev/templa
 | Notices | Isolated `ToastRegion`; see "Data" in `templates/team-board/README.md` | — |
 
 At 1024 px and above, the thread and the live work pane sit side by side (`minmax(0, 1fr) minmax(20rem, 25rem)`). Below 1024 px, a `SegmentedControl` switches between `Thread` and `Live work`, and tapping a run's timeline action opens its `Timeline` in a bottom-sheet `Dialog`. Only one squadmate animates at a time (section 6).
+
+### 4.8 Gallery site shell
+
+The gallery shell (`apps/preview/src/components/site-shell.tsx`, `docs-layout.tsx`, `docs-nav.tsx`) is not a copyable template. Use this specification when rebuilding a gallery page's header, footer, site search, docs layout or route wiring.
+
+#### Site header
+
+Sticky full-width bar at `inset-block-start: 0` (`z-index: 30`), `block-size: var(--ts-space-16)` (64 px), `--ts-canvas` background and `1px solid var(--ts-border-subtle)` bottom border (`site-layout.css`). Inner grid is `1fr auto 1fr` (`auto 1fr` below 1024 px / `<= 63.9375rem`), `gap: var(--ts-space-4)` (`--ts-space-2` at `<= 79.9375rem`), inline padding `--ts-space-6` (24 px at 1024 px and up, `--ts-space-4` / 16 px below).
+
+| Part | Details |
+|---|---|
+| Skip link | `<a className="site-skip" href="#main">` — English `Skip to content`, Arabic `انتقل إلى المحتوى`. Positioned `absolute` (`z-index: 31`, `inset-block-start: var(--ts-space-2)`, `inset-inline-start: var(--site-gutter)`), hidden with `transform: translateY(-140%)`, revealed on `:focus` (`transform: none`); `padding: var(--ts-space-2)`, `--ts-surface` fill, `--ts-text-emphasis` text. |
+| Brand link | `<Link to="/">` preserving URL search parameters; `aria-label` `Design system` (en) / `نظام التصميم` (ar). Renders `wordmark.light` and `wordmark.dark` (`alt=""`) inside `<bdi dir="ltr">` at `block-size: var(--ts-space-6)` (`--ts-space-5` at `<= 45rem`). |
+| Primary nav | `<nav aria-label="Primary navigation">` (`التنقل الرئيسي` in Arabic). Links in `--ts-text-sm-font-size`, `--ts-text-secondary`, padding `--ts-space-2` / `--ts-space-3` (`--ts-space-2` inline at `<= 79.9375rem`), `--ts-radius-md`; hover and `aria-current="page"` use `--ts-primary-soft` and `--ts-text-emphasis` (weight 500 in header, 600 in drawer). Hidden below 1024 px. |
+| Search button | `Button` `variant="ghost"` with inline search SVG (`viewBox="0 0 24 24"`, `<circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" />`, `--ts-space-4`, `stroke-width: 1.6`), label `Search` / `بحث`, and `<kbd>⌘K</kbd>` (`padding-inline: var(--ts-space-1)`, `1px solid var(--ts-border-subtle)`, `--ts-radius-sm`, `--ts-text-secondary`, `--ts-text-xs-font-size`). At `<= 60rem` (960 px), the label and `<kbd>` are visually hidden and the button is square (`aspect-ratio: 1; padding-inline: 0`), showing only the icon. |
+| Language button | `Button` `variant="ghost"` `size="sm"` with `lang={nextLocale}`. Shows the opposite language name (`العربية` on English pages, `English` on Arabic pages). Switches `locale` and sets `dir` (`rtl` for `ar`, `ltr` for `en`). |
+| Theme control | `SegmentedControl` (`aria-label` `Theme` / `السمة`) with three icon items (`padding-inline: var(--ts-space-2)`): `light` (`Light` / `فاتحة`), `dark` (`Dark` / `داكنة`), `system` (`System` / `النظام`). Icons are inline SVGs (`viewBox="0 0 24 24"`, `--ts-space-4`, `fill: none`, `stroke: currentColor`, `stroke-width: 1.6`, round caps and joins) because they are not in `@tensquads/ui/icons`: Light `<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19m11-7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />`, Dark `<path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z" />`, System `<path d="M3 4h18v13H3zM8 21h8m-4-4v4" />`. |
+| Menu button and drawer (`<= 63.9375rem`) | `Drawer` `side="start"`, `inline-size: min(100%, 20rem)`. Trigger is a `Button` `variant="ghost"` `size="sm"` (`aria-label` `Menu` / `القائمة`) with inline hamburger SVG (`viewBox="0 0 24 24"`, `<path d="M4 7h16M4 12h16M4 17h16" />`, `--ts-icon-sm`, `stroke-width: 1.75`). Drawer head shows `DrawerTitle` (the active docs sidebar label on docs pages, or `Primary navigation` / `التنقل الرئيسي` on site pages) and a `soft` `sm` `DrawerClose` button (`Close` / `إغلاق`). Drawer body lists the primary nav links; on docs pages it adds a `--ts-border-subtle` bottom divider and portals the docs page's `sidebar` below it. |
+
+Primary navigation links in order:
+
+| Path | English | Arabic | `aria-current="page"` |
+|---|---|---|---|
+| `/foundations` | Foundations | الأسس | Active route match |
+| `/components` | Components | المكوّنات | Active route match |
+| `/templates` | Templates | القوالب | Active route match |
+| `/nodes` | Nodes | العُقَد | Set explicitly when `path === "/nodes"` or `path.startsWith("/nodes/")` |
+| `/chat` | Chat | المحادثة | Active route match |
+| `/get-started` | Get started | البدء | Active route match |
+
+#### Site search
+
+Outside builder pages, `SiteShell` mounts `CommandPalette` with `useCommandPaletteShortcut` (`⌘K` / `Ctrl+K`) and five groups in order:
+
+| Group (en / ar) | Items |
+|---|---|
+| `Pages` / `الصفحات` | Home / الرئيسية (`/`), Get started / البدء (`/get-started`), Foundations / الأسس (`/foundations`), Components / المكوّنات (`/components`), Templates / القوالب (`/templates`), Nodes / العُقَد (`/nodes`), Chat demo / عرض المحادثة (`/chat`), Admin dashboard / لوحة الإدارة (`/dashboards/admin`), Store owner dashboard / لوحة صاحب المتجر (`/dashboards/home`) |
+| `Foundations` / `الأسس` | Design guide (`/foundations/guide`), then one item per foundation page in `foundationNames` (`/foundations/$name`) |
+| `Design reference` / `المرجع التصميمي` | One item per section in `referenceSections`, one per screen in `productScreens` (`/reference/screens/$id`), and one per design in `pageDesigns` (`/reference/pages/$id`) |
+| `Components` / `المكوّنات` | One item per component in `openUIComponents` followed by `reactOnlyComponents` (`/components/$name`) |
+| `Settings` / `الإعدادات` | Switch to Arabic / التبديل إلى العربية, Switch to English / التبديل إلى الإنجليزية, Theme: Light / السمة: فاتحة, Theme: Dark / السمة: داكنة, Theme: System / السمة: النظام |
+
+On builder pages (`/nodes` and `/nodes/*`), `SiteShell` omits `SiteCommandPalette`. Clicking the header Search button dispatches `window.dispatchEvent(new CustomEvent("tensquads:site-search"))` (`siteSearchEvent` in `apps/preview/src/components/site-page-commands.ts`). `WorkflowBuilder` listens for `searchEventName="tensquads:site-search"` and opens its own `CommandPalette`. `SiteShell` provides the `Pages` group through `SitePageCommands` context, and `BuilderRoute` passes it to `WorkflowBuilder` as `extraCommands`.
+
+#### Site footer
+
+Full-width on `--ts-canvas` with a `1px solid var(--ts-border-subtle)` top border, block padding `--ts-space-6`, inline padding `--ts-space-6` (`--ts-space-4` below 1024 px), `--ts-text-sm-font-size`, `--ts-text-secondary`. Hidden on builder pages (`/nodes` and `/nodes/*`) so the canvas fills the viewport (`site-shell--builder`, `block-size: 100dvh; min-block-size: 38rem`).
+
+- Left copy: `tensquads · Design system` (en) / `tensquads · نظام التصميم` (ar).
+- Navigation (`aria-label` `Project resources` / `موارد المشروع`), links in order:
+
+| Target | English | Arabic |
+|---|---|---|
+| `https://github.com/moeghashim/tensquads-ui` | GitHub | GitHub |
+| `/get-started` (with search) | Get started | البدء |
+| `/llms.txt` | llms.txt | llms.txt |
+| `/#credits` (with search) | Credits | شكر وتقدير |
+| Current page's Markdown twin (`markdownHref`, when present) | View as Markdown | عرض بصيغة Markdown |
+
+#### Docs layout
+
+`DocsLayout` (`apps/preview/src/components/docs-layout.tsx`) uses two grid variants:
+
+- **Article** (with right rail): `var(--ts-side-nav-width) minmax(0, 1fr) 15rem` (248 px sidebar, fluid main, 240 px right rail).
+- **Index** (no right rail): `var(--ts-side-nav-width) minmax(0, 1fr)`.
+
+Left sidebar (`.sl-sidebar`): sticky at `inset-block-start: var(--ts-space-16)`, `block-size: calc(100vh - var(--ts-space-16))`, `overflow-y: auto`, padding `--ts-space-5` / `--ts-space-4`, `gap: var(--ts-space-3)`, `border-inline-end: 1px solid var(--ts-border-subtle)`, `--ts-canvas` background. Hidden below 1024 px (portaled into the header drawer).
+
+Main column (`.sl-main`, `id="main"`): inline padding `--ts-space-10` (40 px) at 1280 px and up, `--ts-space-8` (32 px) at 1024–1279 px (`<= 79.9375rem`), and `--ts-space-4` (16 px) below 1024 px (`<= 63.9375rem`); block padding `--ts-space-6` top / `--ts-space-12` bottom (`--ts-space-5` / `--ts-space-10` below 1024 px); gap `--ts-space-8` (`--ts-space-6` below 1024 px). Text blocks (`.sl-prose`) cap at `--ts-content-width` (760 px).
+
+Right rail (`.sl-rail`, 15 rem / 240 px on article pages at 1280 px and up): holds `DocsOnThisPage` (`On this page` / `في هذه الصفحة`) and `DocsAskAgentCard` (`Ask your agent` / `اسأل وكيلك`). Hidden at `<= 79.9375rem` (1279 px), where `DocsTocDisclosure` appears inline under the page header.
+
+`DocsPageHeader` (`docs-nav.tsx`, `docs-pages.css`): `h1` uses `--ts-page-title-*` in `--ts-text-emphasis`; lead uses `--ts-text-lg-font-size` / `--ts-text-lg-line-height` in `--ts-text-secondary` with `margin-block: var(--ts-space-3) 0`; bottom padding `--ts-space-6` with a `1px solid var(--ts-border-subtle)` bottom rule (`.docs-page-head`). On `/workflows` and index pages that pass only `title` and `lead`, it renders no breadcrumb and no actions.
+
+`SiblingAreasSidebar` (`aria-label` `Documentation areas` / `أقسام التوثيق`) renders flat links in order; the active area receives `aria-current="page"` (`--ts-primary-soft` fill, `--ts-text-emphasis` text, weight 600):
+
+| Path | English | Arabic | Active when |
+|---|---|---|---|
+| `/get-started` | Get started | البدء | `active === "get-started"` |
+| `/foundations` | Foundations | الأسس | — |
+| `/components` | Components | المكوّنات | — |
+| `/templates` | Templates | القوالب | — |
+| `/workflows` | Workflows | مسارات العمل | `active === "workflows"` |
+| `/reference/screens` | Design reference | المرجع التصميمي | — |
+
+#### What the gallery passes to the templates
+
+- **`/workflows`** (`apps/preview/src/routes/workflows.tsx`): wraps `Workflows` in `DocsLayout` (`mainClassName="docs-main docs-main--index workflow-list"`, `SiblingAreasSidebar` with `active="workflows"`) and `DocsPageHeader` (`title`, `lead`, no breadcrumb or actions). Passes `locale` and `getHref` pointing to `/nodes/$id` while keeping the current URL search parameters. Does not pass `onAction`, so only Open is enabled in each `WorkflowCard` menu; Duplicate, Publish or Unpublish, and Delete render disabled.
+- **`/nodes` and `/nodes/<id>`** (`apps/preview/src/components/nodes/builder.tsx`): `BuilderRoute` passes `key={`${id}-${locale}-${direction}`}`, `workflow`, `locale`, `dir`, `theme`, `onTheme`, `breadcrumbLabel` (`Nodes` / `العُقَد`), `renderBreadcrumbLink` (a `<Link to="/workflows" search={search}>` preserving search parameters), `extraCommands` (the `Pages` group from `SitePageCommands`), and `searchEventName="tensquads:site-search"`.
+
+#### Builder theme storage
+
+`site-theme.ts` and `builder.tsx` persist the builder theme under `localStorage` key `tensquads.theme`.
+
+- **Precedence on `/nodes` and `/nodes/<id>`**: (1) explicit URL `theme` parameter, (2) saved `light` or `dark` value in `localStorage` (`tensquads.theme`), (3) OS `prefers-color-scheme: dark`. Selecting `System` in the header or opening `?theme=system` removes `tensquads.theme` from `localStorage` and follows OS changes.
+- **Saving from the builder**: `onTheme(next)` calls `themePreference.set(next)` first; if it returns `false` (for example when `next` equals the stored default while a URL override differs), it falls back to `createLocalStorage("tensquads.theme").set(next)`, then updates the URL `theme` parameter with `replace: true`.
+
+#### Where the gallery pages live
+
+The copyable source lives in `templates/workflow-builder/` and `templates/workflows/`. The gallery route files only wire those templates into the router and shell:
+
+- `/nodes`: `apps/preview/src/routes/nodes.index.tsx` (renders `<BuilderRoute id="support" />`)
+- `/nodes/<id>`: `apps/preview/src/routes/nodes.$id.tsx` (validates `isWorkflowId(id)` and renders `<BuilderRoute id={id} />`)
+- `/workflows`: `apps/preview/src/routes/workflows.tsx`
+- Builder route wrapper: `apps/preview/src/components/nodes/builder.tsx`
 
 ---
 

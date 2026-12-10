@@ -7,9 +7,10 @@ import { WorkflowBuilder } from "../../../../../templates/workflow-builder/Workf
 import { siteCopy } from "../../copy";
 import { getPreviewState } from "../../state";
 import { SitePageCommands, siteSearchEvent } from "../site-page-commands";
+import { SITE_THEME_STORAGE_KEY } from "../site-shell-data";
 import { BuilderTheme } from "../site-theme";
 
-const themeStorage = createLocalStorage("tensquads.theme");
+const themeStorage = createLocalStorage(SITE_THEME_STORAGE_KEY);
 
 export function BuilderRoute({ id }: { id: WorkflowId }) {
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });

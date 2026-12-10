@@ -116,6 +116,14 @@ for (const name of registryOrder) {
 		else await expect(usage).toHaveCount(0);
 		// English doc text stays left-to-right on component pages.
 		await expect(docs.locator("p[lang='en'][dir='ltr']").first()).toBeVisible();
+		const relativeHrefs = await docs
+			.locator("a[href]")
+			.evaluateAll((links) =>
+				links
+					.map((link) => link.getAttribute("href") ?? "")
+					.filter((href) => href.startsWith(".") || href.includes("../")),
+			);
+		expect(relativeHrefs, `${route} has repository-relative links`).toEqual([]);
 		await expect(page.locator(".stage-box")).toBeVisible();
 		if (name === "Palette") await expect(page.locator(".palette-preview")).toBeVisible();
 		else if (name === "Node") await expect(page.locator(".node-preview")).toBeVisible();

@@ -140,8 +140,8 @@ test("dashboard copy instructions support keyboard scrolling", async ({ page }) 
 	test.skip(!isRouteSelected("/templates/dashboard"), "Route /templates/dashboard not in E2E_ROUTES");
 	await page.setViewportSize({ width: 320, height: 844 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/dashboard");
-	const instructions = page.locator("#code");
-	const code = instructions.locator(".doc-copy-it__code");
+	const instructions = page.locator("#copy-it");
+	const code = instructions.locator("pre").first();
 	// Establish overflow independently of platform font metrics and page gutters.
 	await code.evaluate((element) => {
 		element.style.maxInlineSize = "20ch";
@@ -336,6 +336,14 @@ for (const [name, file, english] of templates) {
 		for (const heading of htmlHeadings) {
 			expect(twinHeadings, `${name}.md missing heading h${heading.level} "${heading.text}"`).toContainEqual(heading);
 		}
+		const htmlH2 = htmlHeadings.filter(({ level }) => level === 2).map(({ text }) => text);
+		expect(new Set(htmlH2).size, `/templates/${name} has duplicate h2 headings: ${htmlH2.join(", ")}`).toBe(
+			htmlH2.length,
+		);
+		const twinH2 = twinHeadings.filter(({ level }) => level === 2).map(({ text }) => text);
+		expect(new Set(twinH2).size, `/templates/${name}.md has duplicate h2 headings: ${twinH2.join(", ")}`).toBe(
+			twinH2.length,
+		);
 	});
 }
 

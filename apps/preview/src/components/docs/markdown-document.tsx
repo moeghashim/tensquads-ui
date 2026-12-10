@@ -122,7 +122,7 @@ function parseMarkdown(markdown: string): MarkdownBlock[] {
 	return blocks;
 }
 
-function InlineMarkdown({ text }: { text: string }) {
+function InlineMarkdown({ text, resolveHref }: { text: string; resolveHref?: (href: string) => string }) {
 	const segments = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).filter(Boolean);
 	return (
 		<>
@@ -136,19 +136,21 @@ function InlineMarkdown({ text }: { text: string }) {
 					return <strong key={key}>{segment.slice(2, -2)}</strong>;
 				}
 				const link = segment.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-				if (link)
+				if (link?.[2]) {
+					const href = resolveHref ? resolveHref(link[2]) : link[2];
 					return (
-						<a key={key} href={link[2]}>
+						<a key={key} href={href}>
 							{link[1]}
 						</a>
 					);
+				}
 				return segment;
 			})}
 		</>
 	);
 }
 
-function slugifyHeading(text: string): string {
+export function slugifyHeading(text: string): string {
 	return text
 		.toLowerCase()
 		.replace(/[`*_~[\]()]/g, "")
@@ -178,11 +180,13 @@ function ProseBlocks({
 	headingOffset = 0,
 	showCode = false,
 	headingIds = false,
+	resolveHref,
 }: {
 	blocks: MarkdownBlock[];
 	headingOffset?: number;
 	showCode?: boolean;
 	headingIds?: boolean;
+	resolveHref?: (href: string) => string;
 }) {
 	const counts = new Map<string, number>();
 	return (
@@ -200,14 +204,14 @@ function ProseBlocks({
 					}
 					return (
 						<Heading key={key} id={id}>
-							<InlineMarkdown text={block.text} />
+							<InlineMarkdown text={block.text} resolveHref={resolveHref} />
 						</Heading>
 					);
 				}
 				if (block.type === "paragraph")
 					return (
 						<p key={key}>
-							<InlineMarkdown text={block.text} />
+							<InlineMarkdown text={block.text} resolveHref={resolveHref} />
 						</p>
 					);
 				if (block.type === "list") {
@@ -220,9 +224,10 @@ function ProseBlocks({
 										<ProseBlocks
 											blocks={parseMarkdown([first, ...continuation].join("\n"))}
 											showCode={showCode}
+											resolveHref={resolveHref}
 										/>
 									) : (
-										<InlineMarkdown text={first ?? ""} />
+										<InlineMarkdown text={first ?? ""} resolveHref={resolveHref} />
 									)}
 								</li>
 							))}
@@ -237,7 +242,7 @@ function ProseBlocks({
 									<tr>
 										{block.headers.map((cell) => (
 											<th key={cell} scope="col">
-												<InlineMarkdown text={cell} />
+												<InlineMarkdown text={cell} resolveHref={resolveHref} />
 											</th>
 										))}
 									</tr>
@@ -247,7 +252,7 @@ function ProseBlocks({
 										<tr key={row.join("|")}>
 											{row.map((cell, columnIndex) => (
 												<td key={block.headers[columnIndex]}>
-													<InlineMarkdown text={cell} />
+													<InlineMarkdown text={cell} resolveHref={resolveHref} />
 												</td>
 											))}
 										</tr>
@@ -260,7 +265,8 @@ function ProseBlocks({
 				if (block.type === "rule") return <hr key={key} />;
 				if (block.type === "code" && showCode)
 					return (
-						<pre key={key}>
+						// biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable code regions must be keyboard focusable
+						<pre key={key} tabIndex={0}>
 							<code>{block.text}</code>
 						</pre>
 					);
@@ -275,15 +281,17 @@ export function MarkdownProse({
 	showCode = false,
 	omitTitle = false,
 	headingIds = false,
+	resolveHref,
 }: {
 	markdown: string;
 	showCode?: boolean;
 	omitTitle?: boolean;
 	headingIds?: boolean;
+	resolveHref?: (href: string) => string;
 }) {
 	const blocks = parseMarkdown(markdown);
 	if (omitTitle && blocks[0]?.type === "heading" && blocks[0].level === 1) blocks.shift();
-	return <ProseBlocks blocks={blocks} showCode={showCode} headingIds={headingIds} />;
+	return <ProseBlocks blocks={blocks} showCode={showCode} headingIds={headingIds} resolveHref={resolveHref} />;
 }
 
 export function extractMarkdownCode(markdown: string): { hasUsage: boolean; firstCode: string | null } {
@@ -297,7 +305,15 @@ export function extractMarkdownCode(markdown: string): { hasUsage: boolean; firs
 	};
 }
 
-export function MarkdownDocument({ markdown, labels }: { markdown: string; labels: MarkdownLabels }) {
+export function MarkdownDocument({
+	markdown,
+	labels,
+	resolveHref,
+}: {
+	markdown: string;
+	labels: MarkdownLabels;
+	resolveHref?: (href: string) => string;
+}) {
 	const blocks = parseMarkdown(markdown).filter((block) => !(block.type === "heading" && block.level === 1));
 	const descriptionIndex = blocks.findIndex((block) => block.type === "paragraph");
 	const description = descriptionIndex >= 0 ? blocks[descriptionIndex] : undefined;
@@ -310,7 +326,7 @@ export function MarkdownDocument({ markdown, labels }: { markdown: string; label
 				<h2>{labels.description}</h2>
 				{description?.type === "paragraph" ? (
 					<p lang="en" dir="ltr">
-						<InlineMarkdown text={description.text} />
+						<InlineMarkdown text={description.text} resolveHref={resolveHref} />
 					</p>
 				) : null}
 			</section>
@@ -318,7 +334,7 @@ export function MarkdownDocument({ markdown, labels }: { markdown: string; label
 				<h2>{labels.props}</h2>
 				{/* Component docs are written in English; keep them left-to-right on Arabic pages. */}
 				<div lang="en" dir="ltr" className="markdown-document__body">
-					<ProseBlocks blocks={props} headingOffset={1} />
+					<ProseBlocks blocks={props} headingOffset={1} resolveHref={resolveHref} />
 				</div>
 			</section>
 			{usage.length > 0 && (

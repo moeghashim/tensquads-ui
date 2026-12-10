@@ -1,12 +1,23 @@
 // @vitest-environment node
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
-import { workflowIds } from "../../../templates/workflow-builder/demo-workflows";
+import { builderCopy } from "../../../templates/workflow-builder/copy";
+import { demoWorkflow, workflowIds } from "../../../templates/workflow-builder/demo-workflows";
+import { WorkflowBuilder } from "../../../templates/workflow-builder/WorkflowBuilder";
 import { buildMarkdown } from "../scripts/site-markdown";
+import { catalogGroups } from "./catalog-groups";
+import { siteCopy } from "./copy";
 import { markdownPath } from "./markdown-path";
 import { templateCopy, templateNames, templatePath, templates } from "./template-catalog";
-import { extractReadmeSection, parseTemplateReadmeFiles, REQUIRED_TEMPLATE_README_SECTIONS } from "./template-readme";
+import {
+	extractReadmeH2Headings,
+	extractReadmeSection,
+	parseTemplateReadmeFiles,
+	REQUIRED_TEMPLATE_README_SECTIONS,
+} from "./template-readme";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 
@@ -45,11 +56,8 @@ describe("template Markdown twins", () => {
 					{ level: 2, text: copy.whenTitle },
 					{ level: 3, text: copy.useTitle },
 					{ level: 3, text: copy.notTitle },
-					{ level: 2, text: copy.compTitle },
 					{ level: 2, text: copy.codeTitle },
-					{ level: 2, text: copy.layoutTitle },
 					...(name === "app-shell" ? [{ level: 3, text: copy.detail }] : []),
-					{ level: 2, text: copy.motionTitle },
 				];
 
 				for (const expected of expectedPageHeadings) {
@@ -59,7 +67,19 @@ describe("template Markdown twins", () => {
 					).toContainEqual(expected);
 				}
 
+				const h2Texts = headings.filter(({ level }) => level === 2).map(({ text }) => text);
+				expect(new Set(h2Texts).size, `${twinPath} has duplicate h2 headings: ${h2Texts.join(", ")}`).toBe(
+					h2Texts.length,
+				);
+
 				const readme = readFileSync(`${repoRoot}${templatePath(name)}/README.md`, "utf8");
+				const readmeH2s = extractReadmeH2Headings(readme);
+				const h2AfterCode = h2Texts.slice(h2Texts.indexOf(copy.codeTitle) + 1);
+				expect(h2AfterCode).toEqual(readmeH2s);
+				if (locale === "ar") {
+					expect(twin).toContain(copy.readmeLanguageNote);
+				}
+
 				const directory = `${repoRoot}${templatePath(name)}`;
 				const diskFiles = readdirSync(directory, { recursive: true, withFileTypes: true })
 					.filter((entry) => entry.isFile() && entry.name !== "README.md" && !/\.test\.tsx?$/.test(entry.name))
@@ -70,11 +90,14 @@ describe("template Markdown twins", () => {
 				);
 				expect(fileHeadings.map(({ text }) => text).sort()).toEqual(diskFiles);
 				for (const section of REQUIRED_TEMPLATE_README_SECTIONS) {
-					const expected = extractReadmeSection(readme, section).replace(
+					let expected = extractReadmeSection(readme, section).replace(
 						/\]\((?!https?:|#)([^)]+)\)/g,
 						(_, target: string) =>
 							`](${new URL(target, `https://github.com/moeghashim/tensquads-ui/blob/main/${templatePath(name)}/`).href})`,
 					);
+					if (name === "app-shell" && section === "Layout") {
+						expected = `${expected}\n\n### ${copy.detail}\n\n${copy.detailBody}`;
+					}
 					expect(extractReadmeSection(twin ?? "", section)).toBe(expected);
 				}
 				for (const asset of diskFiles.filter((file) => file.endsWith(".webp"))) {
@@ -179,5 +202,61 @@ describe("workflow Markdown copy contract", () => {
 				}
 			});
 		}
+
+		test(`/nodes.md (${locale}) lists every builder bar action in order and localizes the edge activity rate`, () => {
+			const html = renderToStaticMarkup(
+				createElement(WorkflowBuilder, {
+					workflow: demoWorkflow("support", locale),
+					locale,
+					dir: locale === "ar" ? "rtl" : "ltr",
+					theme: "light",
+				}),
+			);
+			const barMatch = /<div class="builder-bar__actions">([\s\S]*?)<\/div>/.exec(html);
+			expect(barMatch?.[1], "Missing .builder-bar__actions in rendered WorkflowBuilder").toBeTruthy();
+			const barActions = [...(barMatch?.[1] ?? "").matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)].map((match) =>
+				(match[1] ?? "")
+					.replace(/<kbd>[\s\S]*?<\/kbd>/g, "")
+					.replace(/<[^>]+>/g, " ")
+					.replace(/\s+/g, " ")
+					.trim(),
+			);
+			expect(barActions.length).toBeGreaterThanOrEqual(4);
+
+			const twin = files[markdownPath("/nodes", locale)] ?? "";
+			const copy = builderCopy[locale];
+			const actionsSection = extractReadmeSection(twin, copy.actions);
+			const actionLines = actionsSection.split(/\r?\n/).filter((line) => line.startsWith("- "));
+
+			let lastIndex = -1;
+			for (const label of barActions) {
+				const target = label === copy.pause ? copy.pauseFlow : label;
+				const matchIndex = actionLines.findIndex((line) => line.includes(target));
+				expect(
+					matchIndex,
+					`Builder bar action "${label}" missing from /nodes.md (${locale}) Actions`,
+				).toBeGreaterThan(lastIndex);
+				lastIndex = matchIndex;
+			}
+
+			const connectionsSection = extractReadmeSection(twin, copy.connections);
+			const unit = siteCopy[locale].designSystem.activityPerMinute;
+			expect(connectionsSection).toContain(unit);
+			if (locale === "ar") {
+				expect(connectionsSection).not.toContain("/min");
+			}
+		});
 	}
+});
+
+describe("component Markdown twins", () => {
+	const { files } = buildMarkdown();
+
+	test("every component twin rewrites all repository-relative links", () => {
+		for (const name of Object.values(catalogGroups).flat()) {
+			const twin = files[markdownPath(`/components/${name}`)] ?? "";
+			expect(twin, `Missing twin for ${name}`).toBeTruthy();
+			expect(twin, `Twin for ${name} still has relative links`).not.toMatch(/\]\(\.\.?\//);
+		}
+	});
 });
