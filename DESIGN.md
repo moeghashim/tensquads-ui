@@ -567,11 +567,11 @@ What does not mirror:
 |---|---|
 | Squadmate drawings | They are characters, not arrows |
 | Node text, numbers, code | Text stays upright and reads in its own direction |
-| Keyboard hints (`⌘K`) | Kept LTR and isolated (`nodes-builder.css` `kbd`) |
+| Keyboard hints (`⌘K`) | Kept LTR and isolated (`templates/workflow-builder/workflow-builder.css` `kbd`) |
 | Logos | Brand artwork |
 | Play, check and other non-directional icons | No direction |
 
-Arabic `kbd` hints use `--ts-font-sans`, because monospace fallbacks break Arabic letter joining (`nodes-builder.css`).
+Arabic `kbd` hints use `--ts-font-sans`, because monospace fallbacks break Arabic letter joining (`templates/workflow-builder/workflow-builder.css`).
 
 ---
 

@@ -1,6 +1,8 @@
 # Inspector
 
-`Inspector` is a panel for editing the selected workflow node. The host floats it from the inline end of the canvas, aligned at the top with the Palette (using `--builder-panel-gutter`, 24 px at 1024 px and up and 16 px below, in `templates/workflow-builder/workflow-builder.css`, or `--ts-page-gutter` in standalone canvases). It does not position itself.
+`Inspector` is a panel for editing the selected workflow node. It does not position itself. The host floats it at the inline end of the canvas, aligned at the top with the Palette.
+
+Follow the [builder layout rules](../../../../../DESIGN.md#46-builder) for panel gutters and offsets.
 
 Import `Inspector`, `InspectorProps`, `InspectorField`, and `InspectorAction` from `@tensquads/ui/react`. Set `title`, `description`, and `fields`. Fields support text, select, switch, longtext, chips, and connections. Each field has a stable `id` and a host-provided `label`. Select, text, longtext, switch, and connections are controlled by the host. Select callbacks receive the next string; connections callbacks receive the selected target ids. Text and longtext accept an optional placeholder. Longtext fields can include labeled icon actions with `id`, `icon`, and `onPress`. Chips may provide `onAdd` and `onRemove`. With `onRemove`, each chip has its own remove button; the chip itself is not a button. Item ids must be unique.
 
@@ -16,7 +18,7 @@ Inspector is used without an OpenUI definition because it is interactive applica
 
 ## Pattern: connections and footer actions
 
-To show incoming and outgoing edges (`From` and `To` rows), a multi-select connect control per output port, and Duplicate/Delete actions in the panel footer without changing the `Inspector` API, wrap `Inspector` and pass a custom `footer` (see `templates/workflow-builder/StepInspector.tsx`):
+To show incoming and outgoing edges (`From` and `To` rows), a multi-select connect control per output port, and Duplicate/Delete actions in the panel footer without changing the `Inspector` API, wrap `Inspector` and pass a custom `footer`. The example takes a host-provided `nameOf` function so connection options remain distinct after title edits. For the localized implementation and naming helper, see the [workflow builder template](../../../../../templates/workflow-builder/README.md#accessibility) and its `StepInspector.tsx` file:
 
 ```tsx
 import { Icon } from "@tensquads/ui/icons";
@@ -27,6 +29,7 @@ import { Select, SelectContent, SelectItem, SelectItemIndicator, SelectTrigger }
 export function NodeInspector({
 	node,
 	graph,
+	nameOf,
 	fields,
 	onConnections,
 	onDuplicate,
@@ -34,6 +37,7 @@ export function NodeInspector({
 }: {
 	node: WorkflowNode;
 	graph: WorkflowGraph;
+	nameOf: (node: WorkflowNode) => string;
 	fields: InspectorField[];
 	onConnections: (port: number | undefined, targets: string[]) => void;
 	onDuplicate: () => void;
@@ -47,11 +51,11 @@ export function NodeInspector({
 		const direction = from.id === node.id ? "To" : "From";
 		const peer = from.id === node.id ? to : from;
 		const label = from.branches?.[edge.fromPort ?? 0] ?? "output";
-		return [{ id: edge.id, text: `${direction} ${peer.title}`, label }];
+		return [{ id: edge.id, text: `${direction} ${nameOf(peer)}`, label }];
 	});
 	const targets = graph.nodes
 		.filter((step) => step.id !== node.id && step.kind !== "start")
-		.map((step) => ({ value: step.id, label: step.title }));
+		.map((step) => ({ value: step.id, label: nameOf(step) }));
 	const ports =
 		node.kind === "end"
 			? []
@@ -63,7 +67,7 @@ export function NodeInspector({
 				<Icon name={WORKFLOW_KIND_ICON[node.kind]} />
 			</span>
 			<Inspector
-				title={node.title}
+				title={nameOf(node)}
 				description={`${kindLabel(node.kind, "en")} · selected`}
 				fields={fields}
 				footer={
@@ -123,7 +127,7 @@ export function NodeInspector({
 								size="sm"
 								variant="danger"
 								onClick={onDelete}
-								data-agent-confirm={`Delete the step “${node.title}” and its connections?`}
+								data-agent-confirm={`Delete the step “${nameOf(node)}” and its connections?`}
 							>
 								Delete step <kbd>⌫</kbd>
 							</Button>

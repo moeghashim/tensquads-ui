@@ -37,7 +37,7 @@ The gallery renders `WorkflowBuilder` inside its shared site header (`64px` tall
 
 - A flex-column viewport container (`block-size: 100dvh; min-block-size: 38rem; display: flex; flex-direction: column`) so `.builder` and `.builder-stage` stretch to fill the screen.
 - The active `workflow` document, `locale` (`"en"` or `"ar"`), `dir` (`"ltr"` or `"rtl"`), `theme` (`"light"` or `"dark"`), and an optional `onTheme` callback to persist or apply theme changes.
-- Optional `renderBreadcrumbLink` (or `workflowsHref`) to link the breadcrumb back to the workflows list.
+- Optional `breadcrumbLabel` (defaults to Nodes / العقد) and `renderBreadcrumbLink` (or `workflowsHref`, default `"/workflows"`) to link the breadcrumb back to the workflows list.
 - Optional `extraCommands` (such as site page navigation) and `searchEventName` if an external header Search button should open the builder's `CommandPalette`.
 
 ```tsx
@@ -63,7 +63,7 @@ Demo data lives in `templates/workflow-builder/demo-workflows.ts` (`workflowIds`
 
 - `id`: `"support" | "orders" | "onboarding"`
 - `name`, `meta`: localized title and one-line description
-- `status`: `"live"` for `orders`, `"draft"` for `support` and `onboarding` (Draft uses `Badge` `tone="default"`, matching `WorkflowCard`)
+- `status`: `"live"` for `orders`, `"draft"` for `support` and `onboarding`. With execution activity, the builder badge shows Running or Paused; otherwise it shows Live or Draft. Draft uses `Badge` `tone="default"`, matching `WorkflowCard`
 - `document`: `{ graph: WorkflowGraph, settings: Record<string, { instructions: string; squadmate?: AgentSlug }> }`
 - `edgeActivity`: calls per minute per edge ID (`support`: `start-classify: 24`, `classify-refund: 18`, `classify-approval: 6`, `refund-end: 18`; `orders`: `start-middle: 14`, `middle-end: 14`; `onboarding`: `{}`)
 - `nodeStates`: live node states (`support`: `start: "done"`, `classify: "done"`, `refund: "running"`, `approval: "needs-you"`; `orders`: `start: "done"`, `review: "running"`; `onboarding`: `{}`)

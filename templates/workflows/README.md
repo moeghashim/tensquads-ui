@@ -47,7 +47,7 @@ Default demo data comes from `../workflow-builder/demo-workflows.ts` (`workflowI
 - `document.graph`: `WorkflowGraph` rendered in the card thumbnail
 - `stats`: three `WorkflowCardStat` entries in order — Runs in 7 days (`0`, `24`, `0` / `٠`, `٢٤`, `٠`), Grader pass rate (`—`, `96%`, `—` / `—`, `٩٦٪`, `—`), and Last run (`—`, `Yesterday`, `—` / `—`, `أمس`, `—`), formatted with `Intl.NumberFormat` using `"en-US"` in English and `"ar-EG-u-nu-arab"` in Arabic
 
-Pass a custom `workflows` prop to replace the demo list with live data from your backend.
+Pass a custom `workflows` prop (`readonly DemoWorkflow[]`) to replace the demo list. The current template types restrict workflow IDs to `"support" | "orders" | "onboarding"`; adapt the copied template types before using other backend IDs.
 
 ## Components used
 
@@ -55,7 +55,7 @@ Pass a custom `workflows` prop to replace the demo list with live data from your
 
 ## Layout
 
-- `.workflow-list`: `padding-block: var(--ts-space-8)` (`32px`).
+- The host shell uses `.workflow-list` for `padding-block: var(--ts-space-8)` (`32px`). `Workflows` renders only the grid; it does not add this wrapper.
 - `.workflow-list__grid`: CSS grid with `grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr))` and `gap: var(--ts-space-4)` (`16px`).
 - On narrow viewports (`390px`), `min(100%, 20rem)` collapses the grid to a single column with zero horizontal overflow.
 
