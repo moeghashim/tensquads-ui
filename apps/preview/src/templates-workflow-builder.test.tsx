@@ -381,6 +381,9 @@ test("Petra confirmation suspends background shortcuts and search, and Cancel pr
 	);
 	fireEvent.click(screen.getByRole("button", { name: "Watch Petra build" }));
 	const panel = screen.getByRole("complementary", { name: "Petra build log" });
+	for (const step of within(panel).getAllByRole("listitem").slice(0, 4)) {
+		await waitFor(() => expect(step.getAttribute("data-status")).toBe("done"));
+	}
 	const dialog = await screen.findByRole("alertdialog", { name: "Confirm step deletion" });
 	const cancel = within(dialog).getByRole("button", { name: "Cancel" });
 	cancel.focus();
