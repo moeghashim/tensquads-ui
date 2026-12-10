@@ -100,6 +100,8 @@ The Petra script names its inserted node `Order follow-up` / `متابعة ال�
 
 ## Layout
 
+Below 1024px, the builder actions move into the "Workflow actions" menu, whose library `MenuTrigger` uses the compact icon-only rule `.builder-bar__overflow [data-slot="menu-trigger"].ts-menu-trigger` in `workflow-builder.css`, with `--ts-control-sm` for height, zero inline padding, a square aspect ratio, and the `--ts-button-sm-font-size`, `--ts-button-sm-line-height`, and `--ts-button-sm-letter-spacing` tokens.
+
 ### Regions and sizes
 
 - **Builder bar (`.builder-bar`)**: `block-size: var(--ts-space-12)` (`48px`), `padding-inline: var(--ts-space-6)` (`24px`), `--ts-surface` background with a `1px solid var(--ts-border-subtle)` bottom border. The breadcrumb `h1` uses `--ts-text-sm-font-size` with `--ts-panel-title-font-weight`.

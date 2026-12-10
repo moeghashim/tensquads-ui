@@ -121,10 +121,7 @@ export function StepInspector({
 										disabled={targets.length === 0}
 										onValueChange={(ids) => onConnections(port, ids)}
 									>
-										<SelectTrigger
-											aria-label={prompt}
-											className="builder-connect-trigger"
-										>
+										<SelectTrigger aria-label={prompt} className="builder-connect-trigger">
 											<span>{prompt}</span>
 											<Icon name="chevron" size={14} />
 										</SelectTrigger>
