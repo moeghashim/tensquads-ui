@@ -9,10 +9,7 @@ const state = { locale: "en", direction: "ltr", theme: "light" } as const;
 
 // Use the published index as the route inventory; each page gets its own timeout.
 const index = readFileSync(new URL("../llms.txt", import.meta.url), "utf8");
-const paths = Array.from(
-	index.matchAll(/^- \[[^\]]+\]\((https:\/\/[^)]+\.md)\): .+$/gm),
-	([, url]) => new URL(url),
-)
+const paths = Array.from(index.matchAll(/^- \[[^\]]+\]\((https:\/\/[^)]+\.md)\): .+$/gm), ([, url]) => new URL(url))
 	.filter((url) => url.origin === "https://tensquads-ui-preview.mohanadgh.workers.dev")
 	.map(({ pathname }) => (pathname === "/index.md" ? "/" : pathname.slice(0, -3)));
 
