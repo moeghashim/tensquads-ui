@@ -96,7 +96,13 @@ The Petra script names its inserted node `Order follow-up` / `متابعة ال�
 - `AgentRun`, `AlertDialog`, `AlertDialogBackdrop`, `AlertDialogClose`, `AlertDialogContent`, `AlertDialogDescription`, `AlertDialogTitle`, `Badge`, `Button`, `Menu`, `MenuTrigger`, `MenuContent`, `MenuItem`, `MenuCheckboxItem`, `MenuItemIndicator`, `MenuShortcut`, `Squadmate` from `@tensquads/ui/react`
 - `Select`, `SelectTrigger`, `SelectContent`, `SelectItem`, `SelectItemIndicator` from `@tensquads/ui/react` (used for the multi-select connect control in `StepInspector`)
 - `createAgent`, `registerTools` from `@ui-sdk/react/agent` (used in `agent.ts`)
-- `Icon` from `@tensquads/ui/icons`
+- `Icon` from `@tensquads/ui/icons` (including `more` at `16px` for the overflow menu trigger)
+
+### Hand-built local glyphs
+
+`WorkflowBuilder.tsx` draws one `aria-hidden="true"` inline SVG because `@tensquads/ui/icons` does not ship a `pause` glyph:
+
+- `pause` — two vertical rounded pause bars (`width="14"`, `height="14"`, `viewBox="0 0 16 16"`, `fill="none"` on the root with filled `currentColor` `<rect>` bars and no stroke), used in the builder bar's Pause button and the command palette's Pause flow action.
 
 ## Layout
 

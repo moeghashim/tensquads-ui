@@ -26,7 +26,19 @@ Sample catalog records (40 products) live in `templates/products/Products.tsx` (
 
 - `locale`: `"en" | "ar"` (defaults to `"en"`).
 - `links`: `AppShellProps["links"]` for workspace navigation routes.
-- `initialProducts`: `readonly Product[]` with `id`, `name`, `sku`, `category`, `price`, `stock`, `status`, `featured`, `updatedAt` and `arabicDescription`.
+- `initialProducts`: `Product[]` (mutable array). Each `Product` has:
+  - `id`: `string`
+  - `sku`: `string`
+  - `name`: `Record<Locale, string>` (`{ en: string; ar: string }`)
+  - `price`: `number` (SAR)
+  - `stock`: `number`
+  - `status`: `ProductStatus` (`"live" | "draft" | "oos"`)
+  - `category`: `ProductCategory` (`"perfume" | "clothing" | "dates" | "coffee"`)
+  - `updated`: `string` (ISO date string such as `"2026-12-04"`)
+  - `featured`: `boolean`
+  - `description`: `string`
+  - `draftDescription`: `string`
+  - `descState`: `AgentCellState` (`"queued" | "running" | "done" | "failed"`)
 
 Replace local state mutations in `handleCellCommit` (`onCellCommit`) with server mutations, and replace `startAgentRun`, `pauseAgentRun` and `handleCellRetry` with your catalog agent API following the [agent column contract](../../packages/ui/src/react/RecordTable/RecordTable.md#agent-column). Add product and Duplicate allocate `p-<number>` IDs above the highest initial ID; use backend IDs when persisting.
 
@@ -58,5 +70,9 @@ Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. The pinned first c
 ## Accessibility
 
 - The grid, search field, view picker, filter controls, row menu and selection bar each have localized accessible names.
-- Delete actions in the row menu and selection bar carry `data-agent-confirm` with the row count so agent bridges require human confirmation (PLAN.md D31).
+- Money, bulk-publish, and delete actions carry `data-agent-confirm` with the affected row count so agent bridges require human confirmation (PLAN.md D31):
+  - **Set status** in the selection bar: bulk-publishes selected products to `"live"`.
+  - **Change price** in the selection bar: bulk-adds SAR 10 to the price of selected products.
+  - **Delete** in the selection bar and row menu: deletes selected products from the catalog.
+  - Inline edits in the `price` currency column also carry `RecordTable`'s built-in `data-agent-confirm`.
 - Keyboard: arrow keys move between cells; Enter, F2 or typing edits inline; Enter commits and moves down; Tab commits and moves inline-end; Escape cancels; Shift+F10 opens the row menu.

@@ -26,6 +26,9 @@ Sample English and Arabic board data lives in `templates/team-board/TeamBoard.ts
 
 - `locale`: `"en" | "ar"` (defaults to `"en"`).
 - `links`: `AppShellProps["links"]` for workspace navigation routes.
+- `title`: `string` (optional; defaults to `"Team board"` in English and `"لوحة الفريق"` in Arabic).
+- `subtitle`: `string` (optional; defaults to `"Order fulfillment and background jobs in one thread."` in English and `"تنفيذ الطلبات ومهام الخلفية في محادثة واحدة."` in Arabic).
+- `threadTitle`: `string` (optional; defaults to `"Order fulfillment"` in English and `"تنفيذ الطلبات"` in Arabic).
 - `members`: `readonly TeamBoardMember[]` (people and squadmates with presence status).
 - `messages`: `readonly TeamBoardMessage[]` (messages with optional `invokedBy`, reactions and inline `AgentRun`).
 - `runs`: `readonly TeamBoardRun[]` (attention runs with timeline events).
@@ -45,11 +48,21 @@ When sample data is used, action notices appear in an isolated `ToastRegion`; wh
 - `Timeline` — chronological event log for the selected run.
 - `SegmentedControl`, `Dialog` — phone switcher between Thread and Live work, and bottom-sheet `Dialog` for run timelines.
 - `Card`, `Badge`, `Button`, `Menu`, `Toast` — structured panels, state badges, actions, `@mention` picker and sample notices.
+- `Icon` (`@tensquads/ui/icons`) — `close` glyph (`14px`) for dismissing the reply bar and phone timeline sheet.
+
+### Hand-built local glyphs
+
+`BoardIcon` in `TeamBoard.tsx` draws four `aria-hidden="true"` inline SVGs on a `viewBox="0 0 16 16"` grid with `fill="none"`, `stroke="currentColor"`, `strokeWidth="1.6"`, and `strokeLinecap="round"` (plus `strokeLinejoin="round"` on `at`, `reply`, and `timeline`), because `@tensquads/ui/icons` does not ship these glyphs:
+
+- `sliders` — three horizontal slider rails with filled `currentColor` knobs (Board rules button).
+- `at` — `@` symbol (composer mention button).
+- `reply` — curved reply arrow (message Reply button).
+- `timeline` — vertical rail with three horizontal event bars (Timeline trigger on messages and runs).
 
 ## Layout
 
 - Desktop (`>= 1024px`): two-column grid (`minmax(0, 1fr) minmax(20rem, 25rem)`) placing the thread beside the Live work pane; message prose caps at `66ch` (`templates/team-board/team-board.css`).
-- Below `1024px`, `templates/team-board/team-board.css` uses a single-column grid (`minmax(0, 1fr)`), and `templates/team-board/TeamBoard.tsx` switches between Thread and Live work with a `SegmentedControl`; opening a run's Timeline shows a bottom-sheet `Dialog`. The separate viewport query at `<= 47.5rem` (`760px`) only reduces log padding to `--ts-space-4` (`templates/team-board/team-board.css`).
+- Below `1024px`, `templates/team-board/team-board.css` uses a single-column grid (`minmax(0, 1fr)`), and `templates/team-board/TeamBoard.tsx` switches between Thread and Live work with a `SegmentedControl`; opening a run's Timeline shows a bottom-sheet `Dialog`. The phone timeline sheet (`.template-board__sheet`) intentionally sets `background: var(--ts-surface-elevated)` instead of `Dialog`'s default `--ts-panel`, matching the approved Team board comp so the sheet lifts above the page surface. The separate viewport query at `<= 47.5rem` (`760px`) only reduces log padding to `--ts-space-4` (`templates/team-board/team-board.css`).
 
 ## Motion and reduced motion
 

@@ -15,8 +15,8 @@ Import `AgentRun` from `@tensquads/ui/react`. `AgentRun` shows a squadmate's run
 | `progressLabel` | `string` | Optional summary next to the `Progress` bar. Defaults to localized step counts while `working`. |
 | `note` | `ReactNode` | Optional note banner shown whenever supplied, such as a pause reason. |
 | `error` | `ReactNode` | Optional error alert shown whenever supplied. |
-| `action` | `AgentRunAction` | Primary action (`label`, optional `name`, `onClick`, `disabled`, `icon`). Uses the `solid` variant when `done` and `soft` in other states. |
-| `secondaryAction` | `AgentRunAction` | Optional `ghost` secondary action such as `View draft`. |
+| `action` | `AgentRunAction` | Primary action (`label: string`, optional `name?: string`, `onClick?: () => void`, `disabled?: boolean`, `icon?: "pause" \| "play" \| "ship" \| "retry" \| "none"`). Uses the `solid` variant when `done` and `soft` in other states. |
+| `secondaryAction` | `AgentRunAction` | Optional `ghost` secondary action (same `AgentRunAction` shape) such as `View draft`. |
 | `onAction` | `(event: AgentRunActionEvent) => void` | Called after the action's `onClick` with `{ name, label, state, title }`. `name` defaults to the action label. The host applies any state changes. |
 | `disabled` | `boolean` | Disables all action buttons, such as after an action turn locks. |
 | `compact` | `boolean` | Marks the card for narrower containers such as a side pane or mobile tab. |

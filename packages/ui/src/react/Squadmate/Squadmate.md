@@ -17,6 +17,11 @@ The component takes a character slug such as `petra`. The roster APIs in `@tensq
 
 `SQUADMATES` contains the roster. `AGENT_LOOP_STATES` contains the loop states; `SquadmateDrawState` also includes `idle`.
 
+Use `characterName(imageId)` and `shownRoleTag(imageId)` from `@tensquads/ui/squadmates` when working with role IDs (such as `"market"` or `"master"`):
+
+- `characterName(imageId)` returns the English character name (for example `"Machu"`) or `null` for an unknown role ID.
+- `shownRoleTag(imageId)` returns the public English role tag to show next to the character name (for example `"Market researcher"`), or `null` for `"master"` (Petra's internal `"Master"` tag is never shown on screens) and unknown IDs. Pair `shownRoleTag` with `characterName` (or `squadmateCharacterName`) whenever a screen displays a squadmate's role; supply your own lead label when `shownRoleTag` returns `null` for Petra, and provide localized role strings for Arabic screens.
+
 **Deprecated exports:** `squadmateMarkup(imageId, state, size)`, `SQUADMATE_PARTS`, and `SQUADMATE_CSS` remain exported from `@tensquads/ui/squadmates` for compatibility and are marked `@deprecated`. The library no longer uses them. `squadmateMarkup` still throws `UnknownSquadmateError` for an unknown role ID and `UnknownSquadmateStateError` for an unknown state.
 
 The image name contains the localized character name and state. For example, English `Petra, Planning` and Arabic `بترا، تخطيط`.

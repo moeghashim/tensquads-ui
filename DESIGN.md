@@ -360,7 +360,7 @@ The grid is 4 px (`--ts-space-1`).
 |---|---|
 | Page ground, side navigation, content area | `--ts-canvas` |
 | Cards, StatTiles, in-page surfaces (GoalCard, LiveRuns, TaskQueue, BulkGeneration, WorkflowCard, RunWaterfall, chat surface), raised controls | `--ts-surface` with 1 px `--ts-border-subtle` and `--ts-shadow-100` |
-| Floating panels (Dialog, Drawer, AlertDialog, Palette, Inspector, MiniMap) | `--ts-panel` with `--ts-panel-border` |
+| Floating panels (Dialog, Drawer, AlertDialog, Palette, Inspector, MiniMap) | `--ts-panel` with `--ts-panel-border` (exception: Team board phone timeline bottom-sheet `Dialog` uses `--ts-surface-elevated` per its approved comp) |
 | Inset areas (Card `inset` variant, ApprovalCard, avatars, code, count pills) | `--ts-surface-secondary` |
 | Menus, command palette | `--ts-surface-elevated` |
 | Body text | `--ts-text` |
@@ -587,7 +587,7 @@ These mistakes make a screen look generic, not like tensquads.
 | Extra accent colours, gradients, coloured card headers | Grey surfaces. Follow the [colour roles](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/colour). |
 | A centred hero layout on an app screen | Start-aligned PageHeader, then the stat row and card grid |
 | A top bar with a logo inside the app | Sidebar plus content area on `--ts-canvas` |
-| Emoji or decorative illustrations | Library icons (`import { Icon } from "@tensquads/ui/icons"`) and squadmates |
+| Emoji or decorative illustrations | Import icons from `@tensquads/ui/icons` and squadmates; when the set has no glyph, draw a local `aria-hidden` SVG on the same 16 px grid with `currentColor`, and list it in the template README |
 | Small uppercase labels above titles | The title and one subtitle line |
 | Wide paragraphs across the full panel | Keep prose under 75ch |
 | Custom buttons, inputs, cards or tables | `Button`, `Input`, `Card`, `DataTable` from the library |

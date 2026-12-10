@@ -34,10 +34,10 @@ Replace the scripted transport in `useChat` inside `ChatPage.tsx` with your live
 
 ## Components used
 
-- `Chat`, `ChatHeader`, `ChatLog`, `ChatMessage`, `ChatReply`, `ChatComposer` — conversation surface, inline OpenUI forms and message input.
-- `Squadmate` — Petra in the chat header and assigned squadmates in the hand-offs card.
+- `Chat`, `ChatLog`, `ChatUserMessage`, `ChatAssistantMessage`, `ChatReply`, `ChatStep`, `ChatWorking`, `ChatError`, `ChatComposer`, `useChat` — conversation surface, step progress, inline OpenUI forms, working/error states and message input.
+- `Squadmate`, `squadmateCharacterName` — Petra in the chat header and assigned squadmates in the hand-offs card.
 - `Card` — side panel listing squad hand-offs and follow-up suggestions.
-- `Button` — replay control, suggestion pills and inline form submission.
+- `Button` — replay control, suggestion pills, retry action and inline form submission.
 
 ## Layout
 
