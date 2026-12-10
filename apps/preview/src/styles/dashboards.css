@@ -44,6 +44,11 @@
 		line-height: var(--ts-text-sm-line-height);
 	}
 
+	.sl-demo-intro__copy .dashboard-agent-note {
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+	}
+
 	.sl-demo-intro__actions {
 		display: flex;
 		flex-wrap: wrap;

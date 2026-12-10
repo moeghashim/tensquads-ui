@@ -16,6 +16,7 @@ import {
 } from "@tensquads/ui/react";
 import type { PlatformApprovalRequest } from "@tensquads/ui/schemas";
 import { useState } from "react";
+import { useDashboardAgentTools } from "../../../../templates/dashboard/agent";
 import { siteCopy } from "../copy";
 import { storeHeader } from "../dashboard-copy";
 import { getPreviewState } from "../state";
@@ -36,6 +37,7 @@ const requestsByLocale = {
 	) as PlatformApprovalRequest[],
 };
 function StoreDashboard() {
+	useDashboardAgentTools();
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
 	const { locale, direction } = getPreviewState(search);
 	const ar = locale === "ar";
@@ -121,6 +123,7 @@ function StoreDashboard() {
 				<div className="sl-demo-intro__copy">
 					<h1>{c.storeTitle}</h1>
 					<p>{c.storeLede}</p>
+					<p className="dashboard-agent-note">{c.storeAgentNote}</p>
 				</div>
 				<div className="sl-demo-intro__actions">
 					<Button variant="soft" size="sm" pill render={<Link to="/dashboards/admin" search={search} />}>
