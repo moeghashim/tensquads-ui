@@ -10,11 +10,10 @@ The Workflows index page body: an auto-fill grid of `WorkflowCard` items for eac
 
 - `Workflows.tsx` — client file (`"use client"`). Renders `.workflow-list__grid` of `WorkflowCard` components from the supplied `workflows` array or the default demo workflows.
 - `workflows.css` — stylesheet. Page spacing (`.workflow-list`) and the `auto-fill` card grid (`.workflow-list__grid`) inside `@layer tensquads`.
-- `README.md` — this documentation file.
 
 ## Copy it
 
-Copy both `templates/workflows/` and its sibling data folder `templates/workflow-builder/` (for `demo-workflows.ts` and `copy.ts`) into your app, keeping them as sibling folders.
+Copy both `templates/workflows/` and its sibling folder `templates/workflow-builder/` (for `demo-workflows.ts` and `copy.ts`) into your app, keeping them as sibling folders.
 
 Import the library stylesheets in order, then import `workflows.css`:
 

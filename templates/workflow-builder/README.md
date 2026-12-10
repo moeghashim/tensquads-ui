@@ -17,7 +17,6 @@ A full-viewport workflow editor for building and inspecting multi-step agent gra
 - `history.ts` — shared module (not client-only). Pure undo/redo reducer (`initialHistory`, `updateHistory`) with edit coalescing by group object, plus `addConnection`.
 - `viewport.ts` — shared module (not client-only). Pure `fitSteps` helper computing a clamped `CanvasViewport` (`0.5` to `maxZoom`) from node positions and measured sizes.
 - `workflow-builder.css` — stylesheet. Builder bar, floating panels, Inspector footer pattern, guide card, phone step list, motion recipes, and responsive breakpoints inside `@layer tensquads`.
-- `README.md` — this documentation file.
 
 ## Copy it
 
