@@ -50,6 +50,38 @@ const CHAT_PROMPT_TEXT = {
 	},
 } satisfies Record<Locale, { rules: string[]; examples: string[] }>;
 
+// Rewrites @openuidev/lang-core's default `spec.root ?? "Root"` wording in:
+// - syntaxRules:    2. `root` is the entry point — every program must define `root = Root(...)`
+// - streamingRules: 1. `root = Root(...)` — UI shell appears immediately
+// - streamingRules: Always write the root = Root(...) statement first
+// - importantRules: 1. root = Root(...) is the FIRST line (for optimal streaming).
+const ROOT_PROMPT_REPLACEMENTS: readonly [string, string][] = [
+	[
+		"2. `root` is the entry point — every program must define `root = Root(...)`",
+		"2. `root` is the entry point — every program must define `root = <Component>(...)` where `<Component>` is any registered component in the library",
+	],
+	[
+		"1. `root = Root(...)` — UI shell appears immediately",
+		"1. `root = <Component>(...)` (any registered component) — UI shell appears immediately",
+	],
+	[
+		"Always write the root = Root(...) statement first",
+		"Always write the `root = <Component>(...)` statement first (using any registered component)",
+	],
+	[
+		"1. root = Root(...) is the FIRST line (for optimal streaming).",
+		"1. `root = <Component>(...)` (any registered component) is the FIRST line (for optimal streaming).",
+	],
+];
+
+function rewriteRootPromptRule(prompt: string): string {
+	let rewritten = prompt;
+	for (const [from, to] of ROOT_PROMPT_REPLACEMENTS) {
+		rewritten = rewritten.replaceAll(from, to);
+	}
+	return rewritten;
+}
+
 /** Build locale-specific model instructions from the server-safe OpenUI registry. */
 export function buildSystemPrompt({
 	library,
@@ -73,11 +105,13 @@ export function buildSystemPrompt({
 		})
 		.join("\n\n");
 	const copy = mode === "chat" ? CHAT_PROMPT_TEXT[locale] : PROMPT_TEXT[locale];
-	const generated = activeLibrary.prompt({
-		preamble: persona,
-		additionalRules: copy.rules,
-		examples: copy.examples,
-	});
+	const generated = rewriteRootPromptRule(
+		activeLibrary.prompt({
+			preamble: persona,
+			additionalRules: copy.rules,
+			examples: copy.examples,
+		}),
+	);
 	const modeInstructions =
 		mode === "chat"
 			? locale === "en"
