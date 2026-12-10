@@ -921,7 +921,10 @@ function TemplatePage() {
 			<section className="doc-sec" id="motion" aria-labelledby="motion-heading">
 				<div className="sl-prose">
 					<h2 id="motion-heading">{copy.motionTitle}</h2>
-					<TemplateCopyIt markdown={extractReadmeSection(readme, "Motion and reduced motion")} templateDir={path} />
+					<TemplateCopyIt
+						markdown={extractReadmeSection(readme, "Motion and reduced motion")}
+						templateDir={path}
+					/>
 				</div>
 			</section>
 		</DocsLayout>

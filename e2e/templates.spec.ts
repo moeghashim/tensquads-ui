@@ -271,14 +271,14 @@ for (const [name, file, english] of templates) {
 			.map((entry) => relative(directory, `${entry.parentPath}/${entry.name}`))
 			.sort();
 		await stage.getByRole("radio", { name: "Code", exact: true }).click();
-		await expect.poll(async () => (await page.locator(".stage-box .code-file").allTextContents()).sort())
+		await expect
+			.poll(async () => (await page.locator(".stage-box .code-file").allTextContents()).sort())
 			.toEqual(expectedCodeFiles);
 		for (const asset of expectedCodeFiles.filter((file) => file.endsWith(".webp"))) {
 			await page.locator(".stage-box").getByRole("button", { name: asset, exact: true }).click();
-			await expect(page.locator(".stage-box").getByRole("link", { name: `Image: ${asset}`, exact: true })).toHaveAttribute(
-				"href",
-				`https://github.com/moeghashim/tensquads-ui/blob/main/templates/${name}/${asset}`,
-			);
+			await expect(
+				page.locator(".stage-box").getByRole("link", { name: `Image: ${asset}`, exact: true }),
+			).toHaveAttribute("href", `https://github.com/moeghashim/tensquads-ui/blob/main/templates/${name}/${asset}`);
 		}
 	});
 
