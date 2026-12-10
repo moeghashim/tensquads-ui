@@ -1,0 +1,47 @@
+Rendered StageTrack with omitted title, null title before ownerTag; ApprovalCard amount $42.00 in argument 11; map defaults select cafe and show ring, explicit null removes both. Badge null initially rendered Ready.
+PASS Documented positional calls, optional defaults and nullable map arguments
+Wrong-slot callback: [
+  {
+    "source": "parser",
+    "code": "type-mismatch",
+    "message": "field \"/actionLabels\" expects object but got number",
+    "component": "ApprovalCard",
+    "path": "/actionLabels",
+    "statementId": "root"
+  },
+  {
+    "source": "runtime",
+    "code": "render-error",
+    "component": "ApprovalCard",
+    "message": "Component ApprovalCard render failed: Millionths must be a safe integer"
+  }
+]
+Required-null callback: [
+  {
+    "source": "parser",
+    "code": "null-required",
+    "message": "required field \"/stages\" cannot be null — signature: StageTrack(stages*: array, activeStageId*: string, title: string, ownerTag: string, activeState: \"blocked\"|\"checking\"|\"done\"|\"dropped\"|\"escalated\"|\"idle\"|\"planning\"|\"running\"|\"sentback\"|\"waiting\")",
+    "component": "StageTrack",
+    "path": "/stages",
+    "statementId": "root",
+    "hint": "Signature: StageTrack(stages*, activeStageId*, title, ownerTag, activeState) — * marks required"
+  },
+  {
+    "source": "runtime",
+    "code": "render-error",
+    "component": "ApprovalCard",
+    "message": "Component ApprovalCard render failed: Millionths must be a safe integer"
+  }
+]
+PASS Invalid positional slot and required null report validation errors
+onError callback history: [[],[{"source":"parser","code":"type-mismatch","message":"field \"/actionLabels\" expects object but got number","component":"ApprovalCard","path":"/actionLabels","statementId":"root"},{"source":"runtime","code":"render-error","component":"ApprovalCard","message":"Component ApprovalCard render failed: Millionths must be a safe integer"}],[{"source":"parser","code":"null-required","message":"required field \"/stages\" cannot be null — signature: StageTrack(stages*: array, activeStageId*: string, title: string, ownerTag: string, activeState: \"blocked\"|\"checking\"|\"done\"|\"dropped\"|\"escalated\"|\"idle\"|\"planning\"|\"running\"|\"sentback\"|\"waiting\")","component":"StageTrack","path":"/stages","statementId":"root","hint":"Signature: StageTrack(stages*, activeStageId*, title, ownerTag, activeState) — * marks required"},{"source":"runtime","code":"render-error","component":"ApprovalCard","message":"Component ApprovalCard render failed: Millionths must be a safe integer"}],[],[{"source":"parser","code":"null-required","message":"required field \"/stages\" cannot be null — signature: StageTrack(stages*: array, activeStageId*: string, title: string, ownerTag: string, activeState: \"blocked\"|\"checking\"|\"done\"|\"dropped\"|\"escalated\"|\"idle\"|\"planning\"|\"running\"|\"sentback\"|\"waiting\")","component":"StageTrack","path":"/stages","statementId":"root","hint":"Signature: StageTrack(stages*, activeStageId*, title, ownerTag, activeState) — * marks required"}],[]]
+PASS TensquadsRenderer and ChatReply onError report errors and clear with []
+HTTP fetch provider: chat and UI replies rendered; UTF-8 Arabic codepoint split across HTTP writes preserved. Forwarded turns: [[{"role":"user","content":"chat"}],[{"role":"user","content":"ui"}]]
+Documented providers: pre-aborted fetch issued zero HTTP requests; pre-aborted scripted yielded nothing; scripted signal abort after first chunk stopped second chunk.
+Signal-abort lifecycle: abort=1, iterator.return=0; response contained first chunk.
+Response-cancel lifecycle: abort=1, iterator.return=1 after first chunk.
+PASS Documented providers stream UTF-8 UI/chat and honor pre-abort, signal abort and response cancellation
+stream failure: helper promise rejects; abort=0, iterator.return=0
+first failure: helper promise rejects; abort=1, iterator.return=1
+later failure: Response body rejects; abort=1, iterator.return=1
+PASS Provider creation and first-read failures reject; later read errors fail body and close provider

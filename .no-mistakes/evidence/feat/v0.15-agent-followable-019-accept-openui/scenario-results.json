@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Documented positional calls, optional defaults and nullable map arguments",
+    "result": "pass"
+  },
+  {
+    "name": "Invalid positional slot and required null report validation errors",
+    "result": "pass"
+  },
+  {
+    "name": "TensquadsRenderer and ChatReply onError report errors and clear with []",
+    "result": "pass"
+  },
+  {
+    "name": "Documented providers stream UTF-8 UI/chat and honor pre-abort, signal abort and response cancellation",
+    "result": "pass"
+  },
+  {
+    "name": "Provider creation and first-read failures reject; later read errors fail body and close provider",
+    "result": "pass"
+  }
+]

@@ -1,0 +1,72 @@
+import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+import {writeFile} from 'node:fs/promises';
+import {chromium, expect} from '@playwright/test';
+const req=createRequire(new URL('../apps/preview/package.json',import.meta.url));
+const {createServer}=await import(pathToFileURL(req.resolve('vite')).href);
+const evidence='~/.no-mistakes/evidence/01M9FK59AM1MN7HF8GZVMPQN6Y';
+let server,browser; const logs=[];
+try {
+ server=await createServer({configFile:false,root:resolve('.local-openui-test'),cacheDir:resolve('.local-openui-test/cache'),server:{host:'127.0.0.1',port:0,fs:{allow:[process.cwd()]}}});
+ await server.listen();
+ browser=await chromium.launch({headless:true});
+ const page=await browser.newPage({viewport:{width:1100,height:900}});
+ page.on('pageerror',e=>logs.push('browser error: '+e.message));
+ await page.goto(server.resolvedUrls.local[0]);
+ const program=page.getByRole('textbox',{name:'OpenUI program'});
+ const result=page.getByRole('region',{name:'Rendered result'});
+ const errors=page.getByRole('status',{name:'Renderer errors'});
+ async function render(code){await program.fill(code);}
+ for (const locale of ['en','ar']) {
+  await page.getByRole('combobox',{name:'Locale'}).selectOption(locale);
+  await render(`root = ApprovalCard("approval_42", "refund", "Refund order 1042", "sha256:42", null, null, {refund: "Refund"}, "${locale}", null, null, 42000000)`);
+  await expect(result.getByText(locale==='en'?'$42.00':/٤٢٫٠٠/)).toBeVisible();
+  await expect(errors).toHaveText('[]');
+  await page.screenshot({path:`${evidence}/approval-${locale}.png`,fullPage:true});
+  logs.push(`ApprovalCard ${locale}: displayed ${await result.innerText()}`);
+ }
+ await page.getByRole('combobox',{name:'Locale'}).selectOption('en');
+ await render('root = StageTrack([{id: "idea", label: "Idea"}], "idea")');
+ await expect(result.getByRole('listitem',{name:'Idea, current'})).toHaveAttribute('aria-current','step');
+ await render('root = StageTrack([{id: "idea", label: "Idea"}], "idea", null, "Petra · Planning")');
+ await expect(result.getByText('Petra · Planning')).toBeVisible();
+ await expect(result.getByRole('heading')).toHaveCount(0);
+ await page.screenshot({path:`${evidence}/stage-optional.png`,fullPage:true});
+ logs.push('StageTrack: omitted optional tail renders current stage; null title preserves later ownerTag and creates no heading.');
+ await render('root = Badge("Ready", null)');
+ await expect(result.getByText('Ready')).toHaveClass(/ts-badge--default/);
+ await expect(errors).toHaveText('[]');
+ logs.push('Badge("Ready", null): displayed Ready with documented default tone.');
+ const places='[{id: "cafe", number: 1, name: "Corner Cafe", position: {x: 30, y: 40}, details: {badge: "Nearby"}}]';
+ const spot='{position: {x: 50, y: 50}, label: "Your spot"}';
+ await render(`root = CompetitorMap(${places}, ${spot})`);
+ await expect(result.locator('circle.ts-competitor-map__radius')).toHaveCount(1);
+ await expect(result.getByRole('button',{name:'1, Corner Cafe'})).toHaveAttribute('aria-pressed','true');
+ await expect(result.getByText('Nearby')).toBeVisible();
+ await page.screenshot({path:`${evidence}/map-omitted.png`,fullPage:true});
+ await render(`root = CompetitorMap(${places}, ${spot}, null, null, "District")`);
+ await expect(result.getByRole('region',{name:'District'})).toBeVisible();
+ await expect(result.locator('circle.ts-competitor-map__radius')).toHaveCount(0);
+ await expect(result.getByRole('button',{name:'1, Corner Cafe'})).toHaveAttribute('aria-pressed','false');
+ await expect(result.getByText('Nearby')).toHaveCount(0);
+ await page.screenshot({path:`${evidence}/map-null.png`,fullPage:true});
+ logs.push('CompetitorMap: omitted radius/selection shows ring, selected cafe and Nearby detail; explicit nullable null removes ring, clears aria-pressed selection and hides detail.');
+ await render('root = ApprovalCard("approval_42", "refund", "Refund order 1042", "sha256:42", null, null, 42000000)');
+ await expect(errors).not.toHaveText('[]');
+ await expect(errors).toContainText('actionLabels');
+ logs.push('Wrong ApprovalCard positional argument reports: '+await errors.innerText());
+ await page.screenshot({path:`${evidence}/positional-error.png`,fullPage:true});
+ await render('root = Badge(null)');
+ await expect(errors).toContainText('label');
+ logs.push('Required Badge label null reports: '+await errors.innerText());
+ await render('root = Badge("Recovered", "success")');
+ await expect(result.getByText('Recovered')).toBeVisible();
+ await expect(errors).toHaveText('[]');
+ logs.push('Corrected stream: Recovered visible, onError [] cleared previous errors.');
+ await page.screenshot({path:`${evidence}/error-recovered.png`,fullPage:true});
+ console.log(logs.join('\n'));
+} finally {
+ await writeFile(`${evidence}/browser-transcript.txt`,logs.join('\n'));
+ await browser?.close();await server?.close();
+}

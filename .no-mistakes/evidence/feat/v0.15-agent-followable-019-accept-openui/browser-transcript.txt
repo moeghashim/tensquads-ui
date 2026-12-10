@@ -1,0 +1,22 @@
+ApprovalCard en: displayed Refund
+
+Refund order 1042
+
+Amount $42.00
+
+Approve
+Decline
+ApprovalCard ar: displayed Refund
+
+Refund order 1042
+
+المبلغ ‏٤٢٫٠٠ US$
+
+موافقة
+رفض
+StageTrack: omitted optional tail renders current stage; null title preserves later ownerTag and creates no heading.
+Badge("Ready", null): displayed Ready with documented default tone.
+CompetitorMap: omitted radius/selection shows ring, selected cafe and Nearby detail; explicit nullable null removes ring, clears aria-pressed selection and hides detail.
+Wrong ApprovalCard positional argument reports: [{"source":"parser","code":"type-mismatch","message":"field \"/actionLabels\" expects object but got number","component":"ApprovalCard","path":"/actionLabels","statementId":"root"}]
+Required Badge label null reports: [{"source":"parser","code":"null-required","message":"required field \"/label\" cannot be null — signature: Badge(label*: string, tone*: \"default\"|\"success\"|\"warning\"|\"danger\"|\"info\")","component":"Badge","path":"/label","statementId":"root","hint":"Signature: Badge(label*, tone*) — * marks required"}]
+Corrected stream: Recovered visible, onError [] cleared previous errors.

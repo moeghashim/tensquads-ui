@@ -1,0 +1,14 @@
+Copied README fetch provider -> localhost HTTP model endpoint -> real streamOpenUIResponse: root = Badge("جاهز", "success")
+UTF-8 sent one byte at a time preserved Arabic; request forwarded generated Arabic prompt, user turns, and disposable auth; response content-type=text/plain; charset=utf-8
+Copied skill scripted provider preserved Markdown and fenced OpenUI: Status
+
+```openui
+root = Badge("Ready", "success")
+```
+Already-aborted signal: both copied providers produced empty response; fetch provider made zero HTTP requests.
+Scripted provider signal aborted after first chunk: second chunk suppressed.
+Client read first localhost HTTP chunk then cancelled response: reader.cancel() completed and fetch provider aborted upstream.
+Local endpoint HTTP 503: copied fetch provider rejected before Response returned, allowing route to select HTTP status.
+Synchronous provider failure rejected streamOpenUIResponse before Response.
+First iterator failure: helper promise rejected; abort hook called once and generator finally ran.
+Later iterator failure: Response body rejected; abort hook called once and generator finally ran.
