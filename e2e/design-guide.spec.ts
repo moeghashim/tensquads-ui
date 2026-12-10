@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+import { rewriteMarkdownRepoLinks } from "../apps/preview/src/markdown-links";
 import { openPreview } from "./helpers/preview";
 
 const route = "/foundations/guide";
@@ -32,14 +33,18 @@ test("the Markdown twin serves the guide and every internal link returns HTTP 20
 		expect(twin.status()).toBe(200);
 		expect(twin.headers()["content-type"]).toBe("text/markdown; charset=utf-8");
 		const text = await twin.text();
+		const expected = rewriteMarkdownRepoLinks(source, "", {
+			mode: "markdown",
+			locale: query ? "ar" : "en",
+		});
 		expect(text.split("\n")[0]).toBe(`# ${title}`);
-		expect(text).toBe(`# ${title}${source.slice(source.indexOf("\n"))}`);
+		expect(text).toBe(`# ${title}${expected.slice(expected.indexOf("\n"))}`);
 		if (!query) twinBody = text;
 	}
 
 	const internalTargets = new Set<string>();
 	for (const [, href] of twinBody.matchAll(/\]\(([^)]+)\)/g)) {
-		const url = new URL(href, site);
+		const url = new URL(href, `${site}${route}`);
 		if (url.origin === site) {
 			internalTargets.add(url.pathname + url.search + url.hash);
 		}
@@ -55,16 +60,26 @@ test("the Markdown twin serves the guide and every internal link returns HTTP 20
 	const internalPageLinks = new Set<string>();
 	for (const href of rawLinks) {
 		expect(href).toBeTruthy();
-		const url = new URL(href ?? "", site);
+		const url = new URL(href ?? "", `${site}${route}`);
 		if (url.origin === site) {
 			internalPageLinks.add(url.pathname + url.search + url.hash);
 		}
 	}
-	expect(internalPageLinks).toEqual(internalTargets);
+	// The Markdown twin hosts the README; the HTML guide links to it on GitHub.
+	expect(internalTargets.has("/nodes.md")).toBe(true);
+	expect(internalPageLinks).toEqual(new Set([...internalTargets].filter((target) => target !== "/nodes.md")));
 
 	for (const target of internalTargets) {
 		const response = await request.get(target);
 		expect(response.status(), target).toBe(200);
-		expect(response.headers()["content-type"], target).toContain("text/html");
+		const url = new URL(target, site);
+		const isMarkdown = url.pathname.endsWith(".md");
+		expect(response.headers()["content-type"], target).toContain(isMarkdown ? "text/markdown" : "text/html");
+		if (url.hash) {
+			if (isMarkdown) url.pathname = url.pathname.slice(0, -3);
+			await page.goto(url.pathname + url.search + url.hash);
+			const id = decodeURIComponent(url.hash.slice(1));
+			await expect(page.locator(`[id=${JSON.stringify(id)}]`).first(), target).toBeAttached();
+		}
 	}
 });
