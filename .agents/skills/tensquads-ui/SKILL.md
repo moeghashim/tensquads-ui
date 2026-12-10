@@ -129,6 +129,14 @@ The entry also exports `defineComponent`, `getRegisteredComponents`, and `create
 
 OpenUI Lang calls take positional arguments in the exact order of the component's signature in its `X.md` doc. Optional trailing arguments (marked with `?`) may be omitted. Pass `null` to skip a non-nullable optional argument before a later argument; if it has a default, `null` applies that default. For a nullable argument, `null` is a value with the meaning given in the component doc. For example, CompetitorMap uses `null` to hide its radius or clear its selection. Check the component doc before passing `null`.
 
+A multi-component program puts each statement on its own line and passes named statements in a container's `children` array. The parser supports hoisting, so names may be defined before or after use. Write `root` first so the outer shell renders while later statements stream in (`root` may be any registered component):
+
+```openui
+root = Card("Store summary", "Today", null, [status, orders])
+status = Badge("Ready", "success")
+orders = StatTile("Orders", "142")
+```
+
 In development, `@openuidev/react-lang` mounts an OpenUI "Inspect" button on its own. It is a dev tool, not part of your screen. To hide it, add `[data-openui-devtools-root] { display: none; }` to the app's global stylesheet. See [TensquadsRenderer](../../../packages/ui/src/openui/TensquadsRenderer.md#hide-the-openui-inspect-button).
 
 ## Templates

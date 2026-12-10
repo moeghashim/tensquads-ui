@@ -4,6 +4,7 @@ import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext, useRef, useState } from "react";
 import { type ActionHandler, ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
+import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { BulkGeneration } from "./BulkGeneration.js";
 import { BulkGenerationOpenUISpec, propsSchema } from "./BulkGeneration.openui.schema.js";
@@ -12,6 +13,7 @@ export const BulkGenerationOpenUI: OpenUIComponentDefinition = defineComponent({
 	...BulkGenerationOpenUISpec,
 	component: function OpenUIBulkGeneration({ props }) {
 		const onAction = useContext(ActionHandlerContext);
+		const contextLocale = useContext(OpenUILocaleContext);
 		const streaming = useIsStreaming();
 		const parsed = propsSchema.safeParse(props);
 		const incomingStatus = parsed.success ? parsed.data.status : "review";
@@ -29,7 +31,8 @@ export const BulkGenerationOpenUI: OpenUIComponentDefinition = defineComponent({
 		}
 
 		const data = parsed.data;
-		const ar = data.locale === "ar";
+		const locale = data.locale ?? contextLocale ?? "en";
+		const ar = locale === "ar";
 		currentStatus.current = incomingStatus;
 		if (localStatus.incoming !== incomingStatus) {
 			setLocalStatus({ incoming: incomingStatus, value: incomingStatus });
@@ -59,7 +62,7 @@ export const BulkGenerationOpenUI: OpenUIComponentDefinition = defineComponent({
 			},
 			costPerRow: data.costPerRow,
 			agent: data.agent,
-			locale: data.locale,
+			locale,
 			excludedIds: localExcluded.signature === excludedSignature ? localExcluded.value : incomingExcluded,
 			onExcludedIdsChange: (value) => setLocalExcluded({ signature: excludedSignature, value }),
 			applyProgress: data.applyProgress,

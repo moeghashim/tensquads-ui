@@ -17,7 +17,7 @@ export const propsSchema = z.object({
 	status: z.enum(["running", "paused", "review", "applying", "applied"]).default("review"),
 	costPerRow: z.number().nonnegative().optional(),
 	agent: AgentSlugSchema.optional(),
-	locale: z.enum(["en", "ar"]).default("en"),
+	locale: z.enum(["en", "ar"]).optional(),
 	excludedIds: z.array(z.string()).optional(),
 	applyProgress: z.number().min(0).max(100).optional(),
 	appliedSummary: z.string().optional(),

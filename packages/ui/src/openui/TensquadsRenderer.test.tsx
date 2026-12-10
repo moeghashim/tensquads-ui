@@ -1,6 +1,9 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { createParser } from "@openuidev/lang-core";
 import { cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { createTensquadsLibrary } from "./library.js";
 import { createServerLibrary } from "./server/registry.js";
 import { TensquadsRenderer } from "./TensquadsRenderer.js";
 
@@ -84,5 +87,97 @@ describe("TensquadsRenderer", () => {
 		expect(parsed.root).toMatchObject({ props: { label: "Ready", tone: "default" } });
 		const view = render(<TensquadsRenderer stream={stream} />);
 		expect(view.getByText("Ready")).toHaveClass("ts-badge--default");
+	});
+
+	it("parses and renders the exact multi-component OpenUI example from README.md", async () => {
+		const readme = readFileSync(join(process.cwd(), "README.md"), "utf8");
+		const clientSection = readme.split("## OpenUI client")[1]?.split("## OpenUI server")[0] ?? "";
+		const match = clientSection.match(/```openui\n([\s\S]*?)\n```/);
+		const stream = match?.[1]?.trim();
+		expect(stream).toBeTruthy();
+
+		const parsed = createParser(createTensquadsLibrary("en").toJSONSchema()).parse(stream!);
+		expect(parsed.meta.errors).toEqual([]);
+		expect(parsed.root?.typeName).toBe("Card");
+
+		const onError = vi.fn();
+		const view = render(<TensquadsRenderer stream={stream!} locale="en" onError={onError} />);
+		expect(view.getByText("Store summary")).toBeInTheDocument();
+		expect(view.getByText("Today")).toBeInTheDocument();
+		expect(view.getByText("Ready")).toBeInTheDocument();
+		expect(view.getByText("142")).toBeInTheDocument();
+		await waitFor(() => {
+			expect(onError).toHaveBeenLastCalledWith([]);
+		});
+	});
+});
+
+describe("OpenUI locale context fallback", () => {
+	it("ApprovalCard falls back to OpenUILocaleContext and honors explicit locale", () => {
+		const omitted = 'root = ApprovalCard("a1", "refund", "Refund order 1042", "sha256:1")';
+		const explicit = 'root = ApprovalCard("a1", "refund", "Refund order 1042", "sha256:1", null, null, null, "en")';
+		const view = render(<TensquadsRenderer stream={omitted} locale="ar" />);
+		expect(view.getByRole("button", { name: "موافقة" })).toBeInTheDocument();
+		view.rerender(<TensquadsRenderer stream={explicit} locale="ar" />);
+		expect(view.getByRole("button", { name: "Approve" })).toBeInTheDocument();
+	});
+
+	it("BarChart falls back to OpenUILocaleContext and honors explicit locale", () => {
+		const omitted = 'root = BarChart([{label: "Mon", value: 12}])';
+		const explicit = 'root = BarChart([{label: "Mon", value: 12}], null, null, null, "en")';
+		const view = render(<TensquadsRenderer stream={omitted} locale="ar" />);
+		expect(view.getByText(/رسم بياني/)).toBeInTheDocument();
+		view.rerender(<TensquadsRenderer stream={explicit} locale="ar" />);
+		expect(view.getByText(/Chart/)).toBeInTheDocument();
+	});
+
+	it("BulkGeneration falls back to OpenUILocaleContext and honors explicit locale", () => {
+		const rows = '[{id: "r1", name: "Kettle", status: "done", output: "Updated"}]';
+		const omitted = `root = BulkGeneration("Catalog", "Rewrite copy", ${rows})`;
+		const explicit = `root = BulkGeneration("Catalog", "Rewrite copy", ${rows}, "review", null, null, "en")`;
+		const view = render(<TensquadsRenderer stream={omitted} locale="ar" />);
+		expect(view.getByText("مراجعة")).toBeInTheDocument();
+		view.rerender(<TensquadsRenderer stream={explicit} locale="ar" />);
+		expect(view.getByText("Review")).toBeInTheDocument();
+	});
+
+	it("ChatLauncher falls back to OpenUILocaleContext and honors explicit locale", () => {
+		const omitted = "root = ChatLauncher()";
+		const explicit = 'root = ChatLauncher(null, null, "en")';
+		const view = render(<TensquadsRenderer stream={omitted} locale="ar" />);
+		expect(view.getByRole("button", { name: "اسأل بيترا" })).toBeInTheDocument();
+		view.rerender(<TensquadsRenderer stream={explicit} locale="ar" />);
+		expect(view.getByRole("button", { name: "Ask Petra" })).toBeInTheDocument();
+	});
+
+	it("Distribution falls back to OpenUILocaleContext and honors explicit locale", () => {
+		const omitted = 'root = Distribution([{label: "Direct", value: 40}])';
+		const explicit = 'root = Distribution([{label: "Direct", value: 40}], null, "en")';
+		const view = render(<TensquadsRenderer stream={omitted} locale="ar" />);
+		expect(view.getByText(/التوزيع/)).toBeInTheDocument();
+		view.rerender(<TensquadsRenderer stream={explicit} locale="ar" />);
+		expect(view.getByText(/Distribution/)).toBeInTheDocument();
+	});
+
+	it("RecordTable falls back to OpenUILocaleContext and honors explicit locale", () => {
+		const cols = '[{id: "price", header: "Price", type: "currency", currency: "SAR", currencyInHeader: true}]';
+		const rows = '[{id: "p1", cells: {price: 120}}]';
+		const omitted = `root = RecordTable("Catalog", ${cols}, ${rows})`;
+		const explicit = `root = RecordTable("Catalog", ${cols}, ${rows}, null, "en")`;
+		const view = render(<TensquadsRenderer stream={omitted} locale="ar" />);
+		expect(view.getByText(/ر\.س\./)).toBeInTheDocument();
+		expect(view.getByText(/١٢٠/)).toBeInTheDocument();
+		view.rerender(<TensquadsRenderer stream={explicit} locale="ar" />);
+		expect(view.getByText(/SAR/)).toBeInTheDocument();
+		expect(view.getByText(/120/)).toBeInTheDocument();
+	});
+
+	it("Squadmate falls back to OpenUILocaleContext and honors explicit locale", () => {
+		const omitted = 'root = Squadmate("petra", "planning")';
+		const explicit = 'root = Squadmate("petra", "planning", 64, "en")';
+		const view = render(<TensquadsRenderer stream={omitted} locale="ar" />);
+		expect(view.getByRole("img", { name: "بترا، تخطيط" })).toBeInTheDocument();
+		view.rerender(<TensquadsRenderer stream={explicit} locale="ar" />);
+		expect(view.getByRole("img", { name: "Petra, Planning" })).toBeInTheDocument();
 	});
 });
