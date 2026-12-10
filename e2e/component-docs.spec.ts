@@ -75,6 +75,7 @@ for (const name of registryOrder) {
 				"InlineEdit",
 				"Input",
 				"InsightCard",
+				"Inspector",
 				"Kbd",
 				"LiveRuns",
 				"Menu",
