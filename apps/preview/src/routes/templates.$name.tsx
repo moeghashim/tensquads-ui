@@ -823,7 +823,7 @@ function TemplatePage() {
 						<div className="sl-prose">
 							<h2 id={`${section.id}-heading`}>{section.heading}</h2>
 							<div className="doc-sec__lead">
-								<MarkdownProse markdown={section.body} showCode resolveHref={resolveReadmeHref} />
+								<MarkdownProse markdown={section.body} showCode headingIds resolveHref={resolveReadmeHref} />
 							</div>
 						</div>
 						{name === "app-shell" && section.heading === "Layout" && (

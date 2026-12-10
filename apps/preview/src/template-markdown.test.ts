@@ -260,3 +260,17 @@ describe("component Markdown twins", () => {
 		}
 	});
 });
+
+describe("design guide Markdown link contract", () => {
+	const { files } = buildMarkdown();
+	for (const locale of ["en", "ar"] as const) {
+		test(`guide twin resolves repository links (${locale})`, () => {
+			const twin = files[markdownPath("/foundations/guide", locale)] ?? "";
+			expect(twin).toContain(locale === "ar" ? "](/nodes.md?locale=ar)" : "](/nodes.md)");
+			for (const [, href] of twin.matchAll(/\]\(([^)]+)\)/g)) {
+				const target = new URL(href ?? "", "https://preview.invalid/foundations/guide.md");
+				expect(target.pathname, href).not.toMatch(/^\/foundations\/(?:templates|packages|design)\//);
+			}
+		});
+	}
+});

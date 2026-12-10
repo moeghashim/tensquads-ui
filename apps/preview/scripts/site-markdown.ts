@@ -289,7 +289,9 @@ function routePages(locale: Locale): RoutePages {
 				path: designGuidePath,
 				title: guide.title,
 				description: guide.lead,
-				body: source("DESIGN.md").replace(/^# .+$/m, () => heading(1, guide.title)),
+				body: rewriteMarkdownRepoLinks(source("DESIGN.md"), "", { mode: "markdown", locale }).replace(/^# .+$/m, () =>
+					heading(1, guide.title),
+				),
 			},
 		],
 		[mascotMotionPath]: [

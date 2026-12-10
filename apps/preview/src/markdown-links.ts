@@ -24,7 +24,7 @@ export type RewriteRepoLinkOptions =
 			locale?: Locale;
 	  };
 
-function sitePathForRepoFile(repoPath: string): string | null {
+function sitePathForRepoFile(repoPath: string, mode: RewriteRepoLinkOptions["mode"]): string | null {
 	const componentMatch = /^packages\/ui\/src\/react\/([^/]+)\/\1\.md$/.exec(repoPath);
 	if (componentMatch?.[1]) {
 		const component = componentMatch[1] === "OwnerMessage" ? "OwnerMessageView" : componentMatch[1];
@@ -32,8 +32,8 @@ function sitePathForRepoFile(repoPath: string): string | null {
 	}
 	if (repoPath === "DESIGN.md") return "/foundations/guide";
 	if (repoPath === "design/agent-ui/README.md") return "/foundations/principles";
-	if (repoPath === "templates/workflow-builder/README.md") return "/nodes";
-	if (repoPath === "templates/workflows/README.md") return "/workflows";
+	if (repoPath === "templates/workflow-builder/README.md") return mode === "markdown" ? "/nodes" : null;
+	if (repoPath === "templates/workflows/README.md") return mode === "markdown" ? "/workflows" : null;
 	const templateMatch = /^templates\/([^/]+)\/README\.md$/.exec(repoPath);
 	if (templateMatch?.[1] && isTemplate(templateMatch[1])) {
 		return `/templates/${templateMatch[1]}`;
@@ -55,7 +55,7 @@ export function rewriteRepoLink(href: string, sourceDir: string, options: Rewrit
 
 	const repoPath = resolved.pathname.replace(/^\/+/, "");
 	const hash = resolved.hash;
-	const sitePath = sitePathForRepoFile(repoPath);
+	const sitePath = sitePathForRepoFile(repoPath, options.mode);
 
 	if (sitePath) {
 		if (sitePath === "/llms.txt") return `${sitePath}${hash}`;

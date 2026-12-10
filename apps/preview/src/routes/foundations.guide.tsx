@@ -11,6 +11,7 @@ import {
 	foundationsSidebarLabel,
 } from "../components/docs-nav";
 import { siteCopy } from "../copy";
+import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { getPreviewState } from "../state";
 
 export const Route = createFileRoute("/foundations/guide")({ component: DesignGuidePage });
@@ -50,7 +51,18 @@ function DesignGuidePage() {
 			/>
 			{sourceLanguage && <p className="sl-prose">{sourceLanguage}</p>}
 			<article className="markdown-document reference-prose docs-prose-article design-guide" lang="en" dir="ltr">
-				<MarkdownProse markdown={markdown} showCode omitTitle headingIds />
+				<MarkdownProse
+					markdown={markdown}
+					showCode
+					omitTitle
+					headingIds
+					resolveHref={(href) =>
+						rewriteRepoLink(href, "", {
+							mode: "html",
+							siteHref: (path, hash) => formatSiteHref(path, hash, search),
+						})
+					}
+				/>
 			</article>
 		</DocsLayout>
 	);

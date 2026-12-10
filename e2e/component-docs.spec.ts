@@ -124,6 +124,28 @@ for (const name of registryOrder) {
 					.filter((href) => href.startsWith(".") || href.includes("../")),
 			);
 		expect(relativeHrefs, `${route} has repository-relative links`).toEqual([]);
+		const targets = await docs.locator("a[href]").evaluateAll((links) => [
+			...new Set(
+				links
+					.map((link) => (link as HTMLAnchorElement).href)
+					.filter((href) => {
+						const target = new URL(href);
+						return target.origin === location.origin && target.hash.length > 1;
+					}),
+			),
+		]);
+		if (targets.length) {
+			const destination = await page.context().newPage();
+			try {
+				for (const href of targets) {
+					await destination.goto(href);
+					const id = decodeURIComponent(new URL(href).hash.slice(1));
+					await expect(destination.locator(`[id=${JSON.stringify(id)}]`).first(), href).toBeAttached();
+				}
+			} finally {
+				await destination.close();
+			}
+		}
 		await expect(page.locator(".stage-box")).toBeVisible();
 		if (name === "Palette") await expect(page.locator(".palette-preview")).toBeVisible();
 		else if (name === "Node") await expect(page.locator(".node-preview")).toBeVisible();
@@ -472,3 +494,22 @@ for (const name of ["Sidebar", "Breadcrumbs", "HoverCard"]) {
 		}
 	});
 }
+
+test("design guide repository links resolve in both representations", async ({ page, request }) => {
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/foundations/guide");
+	const guide = page.locator(".design-guide");
+	await expect(guide.getByRole("link", { name: "Workflow builder README", exact: true })).toHaveAttribute(
+		"href",
+		"https://github.com/moeghashim/tensquads-ui/blob/main/templates/workflow-builder/README.md",
+	);
+	const hrefs = await guide
+		.locator("a[href]")
+		.evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
+	const twin = await request.get("/foundations/guide.md");
+	expect(twin.ok()).toBe(true);
+	const markdown = await twin.text();
+	expect(markdown).toContain("](/nodes.md)");
+	for (const href of [...hrefs, ...Array.from(markdown.matchAll(/\]\(([^)]+)\)/g), (match) => match[1] ?? "")]) {
+		expect(new URL(href, page.url()).pathname, href).not.toMatch(/^\/foundations\/(?:templates|packages|design)\//);
+	}
+});

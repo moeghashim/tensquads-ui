@@ -1,7 +1,7 @@
 import { CopyCodeButton } from "../copy-code-button";
 
 type MarkdownBlock = { lineNumber: number } & (
-	| { type: "heading"; level: number; text: string }
+	| { type: "heading"; level: number; text: string; id: string }
 	| { type: "paragraph"; text: string }
 	| { type: "code"; language: string; text: string }
 	| { type: "list"; ordered: boolean; items: string[][] }
@@ -34,6 +34,7 @@ function tableCells(line: string) {
 function parseMarkdown(markdown: string): MarkdownBlock[] {
 	const lines = markdown.replaceAll("\r\n", "\n").split("\n");
 	const blocks: MarkdownBlock[] = [];
+	const headingIds = new Set<string>();
 	let index = 0;
 
 	while (index < lines.length) {
@@ -57,7 +58,13 @@ function parseMarkdown(markdown: string): MarkdownBlock[] {
 		}
 		const heading = line.match(/^(#{1,6})\s+(.+)$/);
 		if (heading) {
-			blocks.push({ lineNumber, type: "heading", level: heading[1]?.length ?? 1, text: heading[2] ?? "" });
+			const text = heading[2] ?? "";
+			const base = slugifyHeading(text);
+			let id = base;
+			let suffix = 0;
+			while (headingIds.has(id)) id = `${base}-${++suffix}`;
+			headingIds.add(id);
+			blocks.push({ lineNumber, type: "heading", level: heading[1]?.length ?? 1, text, id });
 			index += 1;
 			continue;
 		}
@@ -153,26 +160,17 @@ function InlineMarkdown({ text, resolveHref }: { text: string; resolveHref?: (hr
 export function slugifyHeading(text: string): string {
 	return text
 		.toLowerCase()
-		.replace(/[`*_~[\]()]/g, "")
-		.replace(/[^a-z0-9\u0600-\u06ff]+/g, "-")
-		.replace(/^-+|-+$/g, "");
+		.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+		.replace(/[^\p{L}\p{M}\p{N}_\- ]/gu, "")
+		.replaceAll(" ", "-");
 }
 
 export function extractMarkdownToc(markdown: string, level = 2): { id: string; label: string }[] {
-	const blocks = parseMarkdown(markdown);
-	const counts = new Map<string, number>();
-	const items: { id: string; label: string }[] = [];
-	for (const block of blocks) {
-		if (block.type !== "heading") continue;
-		const base = slugifyHeading(block.text) || "section";
-		const seen = counts.get(base) ?? 0;
-		counts.set(base, seen + 1);
-		const id = seen === 0 ? base : `${base}-${seen + 1}`;
-		if (block.level === level) {
-			items.push({ id, label: block.text.replace(/[`*]/g, "") });
-		}
-	}
-	return items;
+	return parseMarkdown(markdown)
+		.filter(
+			(block): block is Extract<MarkdownBlock, { type: "heading" }> => block.type === "heading" && block.level === level,
+		)
+		.map((block) => ({ id: block.id, label: block.text.replace(/[`*]/g, "") }));
 }
 
 function ProseBlocks({
@@ -188,22 +186,14 @@ function ProseBlocks({
 	headingIds?: boolean;
 	resolveHref?: (href: string) => string;
 }) {
-	const counts = new Map<string, number>();
 	return (
 		<>
 			{blocks.map((block) => {
 				const key = block.lineNumber;
 				if (block.type === "heading") {
 					const Heading = `h${Math.min(block.level + headingOffset, 6)}` as "h2" | "h3" | "h4" | "h5" | "h6";
-					let id: string | undefined;
-					if (headingIds) {
-						const base = slugifyHeading(block.text) || "section";
-						const seen = counts.get(base) ?? 0;
-						counts.set(base, seen + 1);
-						id = seen === 0 ? base : `${base}-${seen + 1}`;
-					}
 					return (
-						<Heading key={key} id={id}>
+						<Heading key={key} id={headingIds ? block.id : undefined}>
 							<InlineMarkdown text={block.text} resolveHref={resolveHref} />
 						</Heading>
 					);
@@ -334,7 +324,7 @@ export function MarkdownDocument({
 				<h2>{labels.props}</h2>
 				{/* Component docs are written in English; keep them left-to-right on Arabic pages. */}
 				<div lang="en" dir="ltr" className="markdown-document__body">
-					<ProseBlocks blocks={props} headingOffset={1} resolveHref={resolveHref} />
+					<ProseBlocks blocks={props} headingOffset={1} headingIds resolveHref={resolveHref} />
 				</div>
 			</section>
 			{usage.length > 0 && (
