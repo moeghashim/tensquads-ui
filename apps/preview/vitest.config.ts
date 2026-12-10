@@ -4,6 +4,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
 	resolve: {
 		alias: {
+			"@tensquads/ui/icons": fileURLToPath(new URL("../../packages/ui/src/icons/index.ts", import.meta.url)),
 			"@tensquads/ui/react": fileURLToPath(new URL("../../packages/ui/src/react/index.ts", import.meta.url)),
 		},
 	},

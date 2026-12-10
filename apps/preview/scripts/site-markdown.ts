@@ -35,6 +35,12 @@ import {
 import type { FileRoutesByFullPath } from "../src/routeTree.gen";
 import type { Locale } from "../src/state";
 import { templateCopy, templateNames, templatePath, templates } from "../src/template-catalog";
+import {
+	extractReadmeSection,
+	isTemplateSourceFile,
+	parseTemplateCopyIt,
+	parseTemplateReadmeFiles,
+} from "../src/template-readme";
 import { foundationMarkdown, mascotMotionMarkdown, mascotStates } from "./foundation-markdown";
 import { blocks, code, fence, heading, item, link } from "./markdown-format";
 
@@ -250,25 +256,63 @@ function routePages(locale: Locale): RoutePages {
 		],
 		"/templates/$name": templateNames.map((name) => {
 			const path = templatePath(name);
-			const file = `${path}/${templates[name].file}`;
-			const styles = `${path}/${name}.css`;
-			const { title, description } = templates[name][locale];
-			const readme = source(`${path}/README.md`)
-				.replace(/^# [^\n]+\n+/, "")
-				.replace(/\]\((?!https?:|#)([^)]+)\)/g, (_, target: string) =>
+			const entry = templates[name];
+			const localized = entry[locale];
+			const rawReadme = source(`${path}/README.md`);
+			const rewriteRelativeLinks = (text: string) =>
+				text.replace(/\]\((?!https?:|#)([^)]+)\)/g, (_, target: string) =>
 					`](${new URL(target, `${sourceUrl}/${path}/`).href})`,
 				);
+			const copyIt = rewriteRelativeLinks(parseTemplateCopyIt(rawReadme));
+			const codeFiles = parseTemplateReadmeFiles(rawReadme);
+			const languageFor = (relPath: string) => {
+				if (relPath.endsWith(".css")) return "css";
+				if (relPath.endsWith(".tsx")) return "tsx";
+				return "ts";
+			};
+			const readmeSection = (sectionName: string) => {
+				const body = extractReadmeSection(rawReadme, sectionName);
+				return body ? blocks(heading(2, sectionName), rewriteRelativeLinks(body)) : "";
+			};
+
 			return page(
 				`/${path}`,
-				title,
-				description,
+				localized.title,
+				localized.description,
 				blocks(
-					readme,
-					item(templateListing.github, `${sourceUrl}/${file}`),
-					heading(2, templates[name].file),
-					fence("tsx", source(file)),
-					heading(2, `${name}.css`),
-					fence("css", source(styles)),
+					heading(2, templateListing.whenTitle),
+					templateListing.whenLead(localized.title),
+					heading(3, templateListing.useTitle),
+					localized.docs.whenToUse.map((line) => `- ${line}`).join("\n"),
+					heading(3, templateListing.notTitle),
+					localized.docs.whenNotToUse.map(({ text }) => `- ${text}`).join("\n"),
+					heading(2, templateListing.compTitle),
+					rewriteRelativeLinks(extractReadmeSection(rawReadme, "Components used")),
+					heading(2, templateListing.codeTitle),
+					copyIt,
+					item(templateListing.github, `https://github.com/moeghashim/tensquads-ui/tree/main/${path}`),
+					...codeFiles.map((relPath) =>
+						blocks(
+							heading(3, relPath),
+							isTemplateSourceFile(relPath)
+								? fence(languageFor(relPath), source(`${path}/${relPath}`))
+								: item("Image", `${sourceUrl}/${path}/${relPath}`),
+						),
+					),
+					heading(2, templateListing.layoutTitle),
+					rewriteRelativeLinks(extractReadmeSection(rawReadme, "Layout")),
+					name === "app-shell" ? blocks(heading(3, templateListing.detail), templateListing.detailBody) : "",
+					heading(2, templateListing.motionTitle),
+					rewriteRelativeLinks(extractReadmeSection(rawReadme, "Motion and reduced motion")),
+					readmeSection("What it shows"),
+					readmeSection("Files"),
+					readmeSection("Copy it"),
+					readmeSection("Data"),
+					templateListing.compTitle === "Components used" ? "" : readmeSection("Components used"),
+					readmeSection("Layout"),
+					readmeSection("Motion and reduced motion"),
+					readmeSection("Right to left"),
+					readmeSection("Accessibility"),
 				),
 			);
 		}),

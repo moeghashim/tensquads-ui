@@ -115,9 +115,9 @@
 - [App shell](templates/app-shell/README.md): Lay out a signed-in workspace with side navigation, a page heading and a content area on the `--ts-canvas` ground.
 - [Chat](templates/chat/README.md): Show a conversation with Petra, an inline form action and squad hand-offs.
 - [Dashboard](templates/dashboard/README.md): Show store metrics, a revenue trend, work by squad and recent activity.
-- [List and detail](templates/list-detail/README.md): Filter an orders table and show the selected order. At 1024 px and above, the detail stays beside the list. At smaller widths, selecting an order opens a bottom sheet.
+- [List and detail](templates/list-detail/README.md): Filter an orders table and show the selected order beside the list on desktop or in a bottom sheet on phones.
 - [List and table](templates/list/README.md): Show a company table with search, a status filter and an empty state.
-- [Onboarding demo](templates/onboarding/README.md): Guided five-stage onboarding demo showing how Petra and the squad research a local market, assemble a website, and launch a tap-only menu in English and Arabic.
+- [Onboarding demo](templates/onboarding/README.md): Guided five-stage onboarding demo showing how Petra and the squad research a local market, assemble a website and launch a tap-only menu in English and Arabic.
 - [Products](templates/products/README.md): Edit a product catalog in one grid with typed columns, inline editing, filters, selection actions and a squadmate-driven description column.
 - [Settings](templates/settings/README.md): Show existing workspace rules, an edit form and operating limits.
-- [Team board](templates/team-board/README.md): People and squadmates in one live thread, with presence in the header, inline `AgentRun` cards, an `@mention` composer, and a live work pane showing `RunWaterfall` jobs and run timelines.
+- [Team board](templates/team-board/README.md): People and squadmates in one live thread, with presence in the header, inline `AgentRun` cards, an `@mention` composer and a live work pane showing `RunWaterfall` jobs and run timelines.

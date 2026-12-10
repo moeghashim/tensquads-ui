@@ -2,30 +2,63 @@
 
 Lay out a signed-in workspace with side navigation, a page heading and a content area on the `--ts-canvas` ground.
 
-Follows [Main workspace screen](../../design/screens/Main.dc.html) and the [app shell](../../DESIGN.md#3-app-shell).
+## What it shows
 
-## Install and style
+A two-column signed-in workspace frame with a persistent `Sidebar` (brand, workspace navigation, squad list and signed-in user footer), a main content region on `--ts-canvas` and a floating `ChatLauncher`. Follows [Main workspace screen](../../design/screens/Main.dc.html) and the [app shell](../../DESIGN.md#3-app-shell).
 
-```sh
-npm install github:moeghashim/tensquads-ui#<commit-sha>
-```
+## Files
 
-Copy [AppShell.tsx](./AppShell.tsx) and [app-shell.css](./app-shell.css). Import the CSS after the library styles in your global stylesheet.
+- `AppShell.tsx` — Renders the `AppShell` workspace layout, `appShellCopy` defaults and `AppShellProps` types; client file.
+- `app-shell.css` — Layout grid, responsive sidebar breakpoints and floating launcher positioning; stylesheet, not a client file.
 
-Follow the [consumer stylesheet setup](../../README.md#styles-locale-and-theme), then add the template styles:
+## Copy it
+
+Copy `templates/app-shell/` into your app. Import `app-shell.css` after the library styles in your global stylesheet following the [consumer stylesheet setup](../../README.md#styles-locale-and-theme):
 
 ```css
 @import "./app-shell.css";
 ```
 
-Set `lang` and `dir` on `<html>`. For Arabic, pass `locale="ar"` and set `lang="ar" dir="rtl"`. Set `data-theme="light"` or `data-theme="dark"` to choose a theme. Pass `copy` to override the localized defaults.
+## Data
 
-## Replace the sample content
+Sample copy and squad defaults live in `templates/app-shell/AppShell.tsx` (`appShellCopy` and the default squad list). Pass `AppShellProps` to replace them:
 
-Set `links` to your app routes and `current` to the active destination. The Orders destination appears when `links.orders` is set or `current="orders"`. The Team board destination appears when `links.board` is set or `current="board"`. The Products destination has its own box icon and appears when `links.products` is set or `current="products"`. Replace the brand, sidebar labels, account and sample content through `copy` and `children`. Import `appShellCopy` from `AppShell.tsx` to extend the localized defaults.
+- `locale`: `"en" | "ar"` (defaults to `"en"`).
+- `copy`: workspace labels, brand, owner and navigation labels (import `appShellCopy` from `AppShell.tsx` to extend defaults).
+- `links`: `Partial<Record<Destination, string>>` mapping `overview`, `board`, `products`, `orders`, `accounts`, `rules` and `chat` to app routes. The `orders`, `board` and `products` destinations appear when their link is set or when they are `current`.
+- `current`: active destination key.
+- `squad`: `readonly Omit<SidebarAgentProps, "locale">[]` replacing the sample squad list.
+- `showLauncher`: boolean (defaults to `true`; hides `ChatLauncher` when `false` or when `current === "chat"`).
+- `children`: page content rendered inside `<main id="main">`.
 
-Pass `squad` to replace the sample squad. Each entry takes SidebarAgent props except `locale`, which comes from the shell. A chat destination adds the launcher outside the chat page. Set `showLauncher={false}` to hide it.
+For detail pages, follow the [detail layout](../../DESIGN.md#43-detail): place a ghost back link and `PageHeader` at the top of `children`, then a summary `Card`, four `StatTile` cards, a 3:2 row of `Card` panels and a full-width history `Card`.
 
-## Detail pages
+## Components used
 
-Use the shell around the [detail layout](../../DESIGN.md#43-detail). Place a ghost back link and a PageHeader at the top of the content area. Follow with a summary Card, four StatTiles, a 3:2 row of Cards and a full-width history Card.
+- `Sidebar`, `SidebarBrand`, `SidebarSection`, `SidebarItem`, `SidebarAgent`, `SidebarUser` — workspace navigation, squad list and signed-in account footer.
+- `Icon` (`@tensquads/ui/icons`) — 16 px navigation icons for each destination.
+- `PageHeader` — default workspace heading and subtitle when `children` is omitted.
+- `Card` — default raised content surface when `children` is omitted.
+- `ChatLauncher` — floating Ask Petra trigger anchored at the inline end of the content area.
+
+## Layout
+
+- Desktop (`>= 960px`): a flex row in `templates/app-shell/app-shell.css` places the `Sidebar` beside the fluid `--ts-canvas` content area. `packages/ui/src/styles/sidebar.css` sets its width to `--ts-side-nav-width` (`248px` in `packages/ui/src/tokens/tokens.css`). The template adds a `1px` `--ts-border-subtle` inline-end divider and `--ts-space-8` content padding.
+- At viewport widths `<= 60rem` (`960px` at a 16px root), `templates/app-shell/app-shell.css` tightens content padding to `--ts-space-4`.
+- At viewport widths `<= 959px`, `packages/ui/src/styles/sidebar.css` hides the desktop sidebar and shows a top bar with `min-block-size: 56px` and a menu button that opens a sheet. `templates/app-shell/app-shell.css` switches the outer layout to block and moves the divider to the block end. At `<= 47.5rem` (`760px`), it removes the outer page gutter.
+
+## Motion and reduced motion
+
+Navigation items and `ChatLauncher` use the press recipe (`--ts-duration-press`, 100 ms). The mobile navigation sheet enters with `--ts-duration-enter` (240 ms) from the inline-start edge. Under `prefers-reduced-motion: reduce`, press scaling stops and the mobile sheet fades in without sliding.
+
+## Right to left
+
+Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. The `Sidebar`, divider edge, padding and `ChatLauncher` placement mirror automatically through logical CSS properties.
+
+## Accessibility
+
+- `<aside>` is labelled by `copy.workspace`; `<Sidebar>` uses `copy.nav` for the navigation landmark and `copy.open` for the mobile drawer trigger.
+- `<main id="main">` provides the skip-link target.
+- The active `SidebarItem` sets `aria-current="page"`; destinations without a link are `disabled`.
+- Navigation icons are decorative (`aria-hidden="true"`).
+- Keyboard users navigate sidebar links with Tab and close the mobile sheet with Escape, returning focus to the menu button.
