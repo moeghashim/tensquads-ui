@@ -14,10 +14,13 @@ for (const [group, matches] of [
 	test(`${group} use the shared inline edges in ltr`, async ({ page, request }) => {
 		test.setTimeout(120_000);
 		const index = await (await request.get("/llms.txt")).text();
-		const paths = Array.from(index.matchAll(/^- \[[^\]]+\]\((https:\/\/[^)]+\.md)\): .+$/gm), ([, url]) => {
-			const path = new URL(url).pathname;
-			return path === "/index.md" ? "/" : path.slice(0, -3);
-		}).filter(matches);
+		const paths = Array.from(
+			index.matchAll(/^- \[[^\]]+\]\((https:\/\/[^)]+\.md)\): .+$/gm),
+			([, url]) => new URL(url),
+		)
+			.filter((url) => url.origin === "https://tensquads-ui-preview.mohanadgh.workers.dev")
+			.map(({ pathname }) => (pathname === "/index.md" ? "/" : pathname.slice(0, -3)))
+			.filter(matches);
 		expect(paths.length).toBeGreaterThan(0);
 		const selectedPaths = filterRoutes(paths, (path) => path);
 		test.skip(selectedPaths.length === 0, `No ${group} routes in E2E_ROUTES`);

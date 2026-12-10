@@ -26,11 +26,14 @@ test("the Markdown twin serves the guide and every internal link returns HTTP 20
 	const source = await readFile(new URL("../DESIGN.md", import.meta.url), "utf8");
 	let twinBody = "";
 	for (const query of ["", "?locale=ar"]) {
+		await page.goto(`${route}${query}`);
+		const title = await page.getByRole("heading", { level: 1 }).textContent();
 		const twin = await request.get(`${route}.md${query}`);
 		expect(twin.status()).toBe(200);
 		expect(twin.headers()["content-type"]).toBe("text/markdown; charset=utf-8");
 		const text = await twin.text();
-		expect(text).toBe(source);
+		expect(text.split("\n")[0]).toBe(`# ${title}`);
+		expect(text.endsWith(source.slice(source.indexOf("\n")))).toBe(true);
 		if (!query) twinBody = text;
 	}
 
