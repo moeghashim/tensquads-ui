@@ -1,8 +1,10 @@
 "use client";
 
-import { Icon } from "@tensquads/ui/icons";
 import {
+	ActivityFeed,
+	type ActivityFeedStep,
 	Badge,
+	Bars,
 	Button,
 	Card,
 	CompetitorMap,
@@ -13,6 +15,9 @@ import {
 	EmptyState,
 	HoursGrid,
 	type HoursGridRow,
+	InsightCard,
+	ScatterPlot,
+	type ScatterPlotPoint,
 	SegmentedControl,
 	SegmentedControlIndicator,
 	SegmentedControlItem,
@@ -25,14 +30,7 @@ import {
 import type { Locale } from "@tensquads/ui/schemas";
 import { useEffect, useId, useMemo, useState } from "react";
 import type { MenuKind } from "./data/menus.js";
-import {
-	AGENT_ROLES,
-	COMMON_COPY,
-	type CompetitorRecord,
-	getPathDataset,
-	type PathDataset,
-	type PriceFilter,
-} from "./data/onboarding-data.js";
+import { AGENT_ROLES, COMMON_COPY, getPathDataset, type PriceFilter } from "./data/onboarding-data.js";
 import {
 	filterCompetitors,
 	formatOnboardingDecimal,
@@ -56,105 +54,6 @@ export interface ResearchStageProps {
 }
 
 const LIVE_TICK_TOTAL = 10;
-
-function PriceRatingScatter({
-	dataset,
-	competitors,
-	selectedId,
-	onSelect,
-	locale,
-}: {
-	readonly dataset: PathDataset;
-	readonly competitors: readonly CompetitorRecord[];
-	readonly selectedId: string | null;
-	readonly onSelect: (id: string) => void;
-	readonly locale: Locale;
-}) {
-	const copy = dataset.copy[locale];
-	const planDescriptionId = useId();
-	const planPrice = formatOnboardingSar(dataset.yourTargetPrice, locale);
-	const planRating = formatOnboardingDecimal(dataset.yourTargetRating, locale, 2);
-	const planDescription =
-		locale === "ar" ? `خطتك: ${planPrice} بتقييم ${planRating}` : `Your plan: ${planPrice} at a ${planRating} rating`;
-	const [minPrice, maxPrice] = dataset.priceDomain;
-	const xPos = (price: number) => 46 + ((price - minPrice) / (maxPrice - minPrice)) * 368;
-	const yPos = (rating: number) => 186 - ((rating - 3.6) / (5.0 - 3.6)) * 162;
-
-	const youX = xPos(dataset.yourTargetPrice);
-	const youY = yPos(dataset.yourTargetRating);
-
-	return (
-		<section
-			className="ob-scatter-wrap"
-			dir="ltr"
-			aria-label={copy.scatterTitle}
-			aria-describedby={planDescriptionId}
-		>
-			<p id={planDescriptionId} className="ob-sr-only">
-				{planDescription}
-			</p>
-			<svg className="ob-scatter-svg" viewBox="0 0 440 226" aria-hidden="true">
-				{[3.8, 4.2, 4.6, 5.0].map((rating) => {
-					const y = yPos(rating);
-					return (
-						<g key={rating}>
-							<line x1="46" y1={y} x2="414" y2={y} className="ob-scatter-grid" />
-							<text x="38" y={y + 4} textAnchor="end" className="ob-scatter-axis">
-								{formatOnboardingDecimal(rating, locale, 1)}
-							</text>
-						</g>
-					);
-				})}
-				{dataset.priceTicks.map((price) => {
-					const x = xPos(price);
-					return (
-						<g key={price}>
-							<line x1={x} y1="24" x2={x} y2="186" className="ob-scatter-grid" />
-							<text x={x} y="206" textAnchor="middle" className="ob-scatter-axis">
-								{formatOnboardingNumber(price, locale)}
-							</text>
-						</g>
-					);
-				})}
-
-				<circle cx={youX} cy={youY} r="11" className="ob-scatter-you" />
-				<circle cx={youX} cy={youY} r="16" className="ob-scatter-you-ring" />
-				<text x={youX} y={youY - 21} textAnchor="middle" className="ob-scatter-label">
-					{copy.yourSpot}
-				</text>
-			</svg>
-
-			{competitors.map((comp) => {
-				const cxPct = (xPos(comp.price) / 440) * 100;
-				const cyPct = (yPos(comp.rating) / 226) * 100;
-				const selected = comp.id === selectedId;
-				const price = formatOnboardingSar(comp.price, locale);
-				const rating = formatOnboardingDecimal(comp.rating, locale, 1);
-				const label =
-					locale === "ar"
-						? `${formatOnboardingNumber(comp.pin, locale)}، ${comp[locale].name}، ${price}، التقييم ${rating}`
-						: `${formatOnboardingNumber(comp.pin, locale)}, ${comp[locale].name}, ${price}, rating ${rating}`;
-				return (
-					<button
-						key={comp.id}
-						type="button"
-						className="ob-scatter-pin"
-						data-selected={selected ? "true" : "false"}
-						aria-pressed={selected}
-						aria-label={label}
-						style={{
-							insetInlineStart: `${cxPct.toFixed(2)}%`,
-							insetBlockStart: `${cyPct.toFixed(2)}%`,
-						}}
-						onClick={() => onSelect(comp.id)}
-					>
-						{formatOnboardingNumber(comp.pin, locale)}
-					</button>
-				);
-			})}
-		</section>
-	);
-}
 
 export function ResearchStage({
 	path,
@@ -212,6 +111,29 @@ export function ResearchStage({
 	if (phase === "live") {
 		const ratio = 0.55 + (tickStep / LIVE_TICK_TOTAL) * 0.45;
 		const machuLabel = `${squadmateCharacterName("machu", locale)} · ${AGENT_ROLES.machu?.[locale] ?? ""}`;
+		const feedSteps: ActivityFeedStep[] = dataset.liveSteps.map((step, index) => {
+			const state =
+				index === 0 || tickStep >= LIVE_TICK_TOTAL
+					? "done"
+					: index <= Math.ceil((tickStep / LIVE_TICK_TOTAL) * 3)
+						? "running"
+						: "queued";
+			const count =
+				state === "done"
+					? step.count
+					: state === "running"
+						? Math.max(1, Math.round(step.count * ratio))
+						: Math.max(1, Math.round(step.count * 0.35));
+			const localized = step[locale];
+			return {
+				id: step.id,
+				label: localized.text,
+				state,
+				count,
+				countLabel: localized.unit,
+				detail: localized.source,
+			};
+		});
 
 		return (
 			<div className="ob-research" data-research-phase="live">
@@ -235,54 +157,24 @@ export function ResearchStage({
 						return (
 							<StatTile
 								key={stat.label}
+								aria-live="off"
 								label={stat.label}
 								value={formatOnboardingNumber(liveVal, locale)}
-								delta={stat.tone === "success" ? { text: stat.delta, tone: "positive" } : null}
-								foot={stat.tone === "neutral" ? stat.delta : undefined}
+								delta={null}
+								foot={stat.foot}
 							/>
 						);
 					})}
 				</div>
 
 				<div className="ob-grid-2">
-					<Card
-						title={copy.liveFeedTitle}
+					<ActivityFeed
+						heading={copy.liveFeedTitle}
 						subtitle={machuLabel}
-						actions={<Badge tone="info">{common.statusRunning}</Badge>}
-					>
-						<div className="ob-feed-list">
-							{dataset.liveSteps.map((step, index) => {
-								const status =
-									index === 0 || tickStep >= LIVE_TICK_TOTAL
-										? "done"
-										: index <= Math.ceil((tickStep / LIVE_TICK_TOTAL) * 3)
-											? "running"
-											: "queued";
-								const stepCount =
-									status === "done"
-										? step.count
-										: status === "running"
-											? Math.max(1, Math.round(step.count * ratio))
-											: Math.max(1, Math.round(step.count * 0.35));
-								const iconName = status === "done" ? "check" : status === "running" ? "clock" : "more";
-								const localized = step[locale];
-								return (
-									<div key={step.id} className="ob-feed-row" data-step-status={status}>
-										<span className={`ob-feed-status ob-feed-status--${status}`}>
-											<Icon name={iconName} size={14} />
-										</span>
-										<div className="ob-feed-body">
-											<div className="ob-feed-text">{localized.text}</div>
-											<div className="ob-feed-meta">{localized.source}</div>
-										</div>
-										<div className="ob-feed-count">
-											{formatOnboardingNumber(stepCount, locale)} {localized.unit}
-										</div>
-									</div>
-								);
-							})}
-						</div>
-					</Card>
+						squadmate="machu"
+						steps={feedSteps}
+						locale={locale}
+					/>
 
 					<Card
 						title={common.mapResolving}
@@ -312,6 +204,33 @@ export function ResearchStage({
 			</div>
 		);
 	}
+
+	const formattedTargetPrice = formatOnboardingSar(dataset.yourTargetPrice, locale);
+	const resultStats = [
+		{
+			label: copy.statLabels.competitors,
+			value: formatOnboardingNumber(dataset.competitors.length, locale),
+			foot: copy.statLabels.competitorsFoot,
+		},
+		{
+			label: copy.statLabels.reviews,
+			value: formatOnboardingNumber(dataset.reviewCount, locale),
+			foot: copy.statLabels.reviewsFoot,
+		},
+		{
+			label: copy.statLabels.avgPrice,
+			value: formatOnboardingSar(dataset.areaAvgPrice, locale),
+			foot: locale === "ar" ? `سعرك المقترح ${formattedTargetPrice}` : `Your target ${formattedTargetPrice}`,
+		},
+		{
+			label: copy.statLabels.gap,
+			value: copy.statLabels.gapValue,
+			foot:
+				locale === "ar"
+					? `${formatOnboardingNumber(0, locale)} من ${formatOnboardingNumber(dataset.competitors.length, locale)} مفتوح`
+					: `${formatOnboardingNumber(0, locale)} of ${formatOnboardingNumber(dataset.competitors.length, locale)} open`,
+		},
+	];
 
 	const mapPlaces: CompetitorMapPlace[] = filteredCompetitors.map((comp) => ({
 		id: comp.id,
@@ -365,23 +284,30 @@ export function ResearchStage({
 		},
 	}));
 
-	const priceRows = [
-		{ id: "your-spot", name: copy.yourSpot, price: dataset.yourTargetPrice, isYou: true },
+	const priceBarsRows = [
+		{
+			label: copy.yourSpot,
+			value: dataset.yourTargetPrice,
+			display: formattedTargetPrice,
+			highlight: true,
+		},
 		...filteredCompetitors.map((comp) => ({
-			id: comp.id,
-			name: comp[locale].name,
-			price: comp.price,
-			isYou: false,
+			label: comp[locale].name,
+			value: comp.price,
+			display: formatOnboardingSar(comp.price, locale),
 		})),
 	];
 
-	const maxPrice = Math.max(dataset.yourTargetPrice, ...dataset.competitors.map((comp) => comp.price), 1);
-	const targetPct = (dataset.yourTargetPrice / maxPrice) * 100;
-	const yourPlanLegend =
-		locale === "ar"
-			? `خطتك (${formatOnboardingSar(dataset.yourTargetPrice, locale)})`
-			: `Your plan (${formatOnboardingSar(dataset.yourTargetPrice, locale)})`;
-	const competitorsLegend = locale === "ar" ? "المنافسون" : "Competitors";
+	const targetPriceLegend =
+		locale === "ar" ? `السعر المستهدف (${formattedTargetPrice})` : `Target price (${formattedTargetPrice})`;
+
+	const scatterPoints: ScatterPlotPoint[] = filteredCompetitors.map((comp) => ({
+		id: comp.id,
+		label: comp[locale].name,
+		x: comp.price,
+		y: comp.rating,
+		detail: `${comp[locale].signature} · ${comp[locale].hours}`,
+	}));
 
 	const hoursRows: readonly HoursGridRow[] = [
 		...filteredCompetitors.map((comp) => ({
@@ -396,11 +322,17 @@ export function ResearchStage({
 		},
 	];
 
-	const maxThemeCount = Math.max(
-		...dataset.praiseThemes.map((t) => t.count),
-		...dataset.complaintThemes.map((t) => t.count),
-		1,
-	);
+	const praiseRows = dataset.praiseThemes.map((theme) => ({
+		label: theme[locale],
+		value: theme.count,
+		display: formatOnboardingNumber(theme.count, locale),
+	}));
+
+	const complaintRows = dataset.complaintThemes.map((theme) => ({
+		label: theme[locale],
+		value: theme.count,
+		display: formatOnboardingNumber(theme.count, locale),
+	}));
 
 	const clearFilters = () => {
 		setPriceFilter("all");
@@ -424,13 +356,14 @@ export function ResearchStage({
 			</div>
 
 			<div className="ts-stat-grid ob-research-stats">
-				{copy.stats.map((stat) => (
+				{resultStats.map((stat) => (
 					<StatTile
 						key={stat.label}
+						aria-live="off"
 						label={stat.label}
 						value={stat.value}
-						delta={stat.tone === "success" ? { text: stat.delta, tone: "positive" } : null}
-						foot={stat.tone === "neutral" ? stat.delta : undefined}
+						delta={null}
+						foot={stat.foot}
 					/>
 				))}
 			</div>
@@ -511,53 +444,32 @@ export function ResearchStage({
 
 			<div className="ob-grid-2">
 				<Card title={copy.priceChartTitle} subtitle={copy.priceChartSubtitle}>
-					<ul className="ob-price-list" aria-label={copy.priceChartTitle}>
-						{priceRows.map((row) => {
-							const widthPct = (row.price / maxPrice) * 100;
-							const priceText = formatOnboardingSar(row.price, locale);
-							const itemLabel = locale === "ar" ? `${row.name}، ${priceText}` : `${row.name}, ${priceText}`;
-							return (
-								<li key={row.id} className="ob-price-row" aria-label={itemLabel}>
-									<span className="ob-price-row__label">{row.name}</span>
-									<div className="ob-price-row__track" aria-hidden="true">
-										<div
-											className={
-												row.isYou ? "ob-price-row__fill ob-price-row__fill--you" : "ob-price-row__fill"
-											}
-											style={{ inlineSize: `${widthPct.toFixed(1)}%` }}
-										/>
-										<span
-											className="ob-price-row__target"
-											style={{ insetInlineStart: `${targetPct.toFixed(1)}%` }}
-										/>
-									</div>
-									<span className="ob-price-row__val">{priceText}</span>
-								</li>
-							);
-						})}
-					</ul>
-					<div className="ob-price-legend">
-						<span className="ob-price-legend__item">
-							<span className="ob-price-legend__swatch ob-price-legend__swatch--you" aria-hidden="true" />
-							{yourPlanLegend}
-						</span>
-						<span className="ob-price-legend__item">
-							<span className="ob-price-legend__swatch" aria-hidden="true" />
-							{competitorsLegend}
-						</span>
-						<span className="ob-price-legend__item">
-							<span className="ob-price-legend__swatch ob-price-legend__swatch--target" aria-hidden="true" />
-							{copy.yourSpot}
-						</span>
-					</div>
+					<Bars
+						rows={priceBarsRows}
+						target={{ value: dataset.yourTargetPrice, label: targetPriceLegend }}
+						locale={locale}
+					/>
 				</Card>
 
 				<Card title={copy.scatterTitle} subtitle={copy.scatterSubtitle}>
-					<PriceRatingScatter
-						dataset={dataset}
-						competitors={filteredCompetitors}
+					<ScatterPlot
+						points={scatterPoints}
+						xLabel={copy.scatterXLabel}
+						yLabel={copy.scatterYLabel}
+						xDomain={dataset.priceDomain}
+						yDomain={[3.6, 5.0]}
+						formatX={(value) => formatOnboardingSar(value, locale)}
+						formatY={(value) => formatOnboardingDecimal(value, locale, 1)}
+						highlight={{
+							x: dataset.yourTargetPrice,
+							y: dataset.yourTargetRating,
+							label: copy.yourSpot,
+						}}
 						selectedId={resolvedSelectedId}
-						onSelect={(id) => setSelectedId(id)}
+						onSelectedChange={(id) => {
+							if (id) setSelectedId(id);
+						}}
+						label={copy.scatterTitle}
 						locale={locale}
 					/>
 				</Card>
@@ -583,41 +495,11 @@ export function ResearchStage({
 				<div className="ob-themes-cols">
 					<div>
 						<h3 className="ob-theme-group-title">{copy.praiseHeading}</h3>
-						<div className="ob-theme-list">
-							{dataset.praiseThemes.map((theme) => (
-								<div key={theme.id} className="ob-theme-row">
-									<div className="ob-theme-row__top">
-										<span className="ob-theme-quote">{theme[locale]}</span>
-										<span className="ob-theme-count">{formatOnboardingNumber(theme.count, locale)}</span>
-									</div>
-									<div className="ob-theme-bar" aria-hidden="true">
-										<div
-											className="ob-theme-bar__fill"
-											style={{ inlineSize: `${Math.round((theme.count / maxThemeCount) * 100)}%` }}
-										/>
-									</div>
-								</div>
-							))}
-						</div>
+						<Bars rows={praiseRows} locale={locale} />
 					</div>
 					<div>
 						<h3 className="ob-theme-group-title">{copy.complaintHeading}</h3>
-						<div className="ob-theme-list">
-							{dataset.complaintThemes.map((theme) => (
-								<div key={theme.id} className="ob-theme-row">
-									<div className="ob-theme-row__top">
-										<span className="ob-theme-quote">{theme[locale]}</span>
-										<span className="ob-theme-count">{formatOnboardingNumber(theme.count, locale)}</span>
-									</div>
-									<div className="ob-theme-bar" aria-hidden="true">
-										<div
-											className="ob-theme-bar__fill ob-theme-bar__fill--complaint"
-											style={{ inlineSize: `${Math.round((theme.count / maxThemeCount) * 100)}%` }}
-										/>
-									</div>
-								</div>
-							))}
-						</div>
+						<Bars rows={complaintRows} locale={locale} />
 					</div>
 				</div>
 			</Card>
@@ -632,36 +514,17 @@ export function ResearchStage({
 					const applied = appliedGapIds.includes(gap.id);
 					const localized = gap[locale];
 					return (
-						<article
+						<InsightCard
 							key={gap.id}
-							className="ob-gap-card"
-							data-gap-id={gap.id}
-							data-applied={applied ? "true" : "false"}
-						>
-							<div className="ob-gap-card__badges">
-								<Badge tone="info">{localized.badge}</Badge>
-								{applied ? (
-									<Badge tone="success">
-										<Icon name="check" size={14} />
-										{copy.usedLabel}
-									</Badge>
-								) : null}
-							</div>
-							<h3 className="ob-gap-card__title">{localized.title}</h3>
-							<p className="ob-gap-card__body">{localized.body}</p>
-							<div className="ob-gap-card__foot">
-								<Button
-									type="button"
-									size="sm"
-									variant={applied ? "soft" : "solid"}
-									aria-pressed={applied}
-									onClick={() => onToggleGap(gap.id)}
-								>
-									{applied ? <Icon name="check" size={14} /> : null}
-									{applied ? copy.usedLabel : copy.useThis}
-								</Button>
-							</div>
-						</article>
+							title={localized.title}
+							finding={localized.body}
+							squadmate="machu"
+							actionLabel={copy.useThis}
+							appliedLabel={copy.usedLabel}
+							applied={applied}
+							onAppliedChange={() => onToggleGap(gap.id)}
+							locale={locale}
+						/>
 					);
 				})}
 			</div>

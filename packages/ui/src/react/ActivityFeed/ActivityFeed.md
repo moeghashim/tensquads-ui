@@ -60,7 +60,7 @@ import { ActivityFeed } from "@tensquads/ui/react";
 - `ActivityFeed` contains one polite live region (`role="status"`, `aria-live="polite"`, `aria-atomic="true"`). It announces an existing step when it changes from `"queued"` or `"running"` to `"done"`. Steps already done on mount or first added as done are silent. Multiple completions in one update share one announcement.
 - Resetting or removing an announced step clears the retained announcement when there are no new completions in that update. A later completion can then announce again. Count-only updates are silent. See the repeated-completion regression in `ActivityFeed.test.tsx`.
 - Counts use the same rolling digits and number formatting as `RollingNumber`, without announcing changes.
-- Headline tiles (`StatTile`) placed beside a live `ActivityFeed` must not each be live regions. Keep live announcements in the single `ActivityFeed` status region so ticking headline numbers do not interrupt screen readers.
+- Headline tiles placed beside a live `ActivityFeed` must not each be live regions. Use the [StatTile announcement opt-out](../StatTile/StatTile.md) so ticking headline numbers do not interrupt screen readers.
 
 ## Right to left and narrow viewports
 

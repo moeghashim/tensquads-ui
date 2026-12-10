@@ -4,13 +4,15 @@ Interactive workflow canvas with floating palette, step inspector, how-to guide,
 
 ## What it shows
 
-A full-viewport workflow editor for building and inspecting multi-step agent graphs in English and Arabic. It combines a builder bar (breadcrumb, status badge, Pause or Resume, Guide, Tidy layout, and overflow menu), a `Canvas` stage with live flow motion (`edgeActivity`, `nodeStates`, path highlight), a floating `Palette` and `StepInspector`, a bottom `Toolbar`, a `MiniMap`, a `CommandPalette`, and a phone step list below `40rem`.
+A full-viewport workflow editor for building and inspecting multi-step agent graphs in English and Arabic. It combines a builder bar (breadcrumb, status badge, Pause or Resume, Watch Petra build, Guide, Tidy layout, and overflow menu), a `Canvas` stage with live flow motion (`edgeActivity`, `nodeStates`, path highlight), a floating `Palette`, `StepInspector`, and `PetraRunPanel` side log, a bottom `Toolbar`, a `MiniMap`, a `CommandPalette`, an `AlertDialog` for agent delete confirmation, and a phone step list below `40rem`.
 
 ## Files
 
-- `WorkflowBuilder.tsx` — client file (`"use client"`). Main builder component, state and undo history, keyboard shortcuts, custom palette ordering (`paletteSections`), command palette groups, and phone step list.
+- `WorkflowBuilder.tsx` — client file (`"use client"`). Main builder component, state and undo history, keyboard shortcuts, custom palette ordering (`paletteSections`), command palette groups, scripted "Watch Petra build" `agent.act` runner with `AlertDialog` delete confirmation, and phone step list.
 - `StepInspector.tsx` — client file (`"use client"`). Selected step editor wrapping `Inspector` with a kind-icon tile, Title, Squadmate (for `agent` nodes), Instructions, From/To connection rows, multi-select `+ Connect to a step` triggers per output port, Duplicate step, and Delete step.
 - `BuilderGuide.tsx` — client file (`"use client"`). Floating how-to guide card (`aside.builder-guide`) showing desktop or phone instructions and keyboard hints.
+- `PetraRunPanel.tsx` — client file (`"use client"`). Side log (`aside.builder-petra-log`) showing Petra's `Squadmate` in `planning`, `running`, `waiting`, `done`, and `idle` states alongside an `AgentRun` step list with Stop and Close controls.
+- `agent.ts` — client file (`"use client"`). Creates one browser UI SDK agent bridge (`getBuilderAgent`), registers WebMCP tools with `registerTools(agent, { allow: (step) => !step.confirm })` via `registerBuilderAgentTools`, and wires the confirmation handler for scripted deletes (`setBuilderAgentConfirmHandler`).
 - `copy.ts` — shared module (not client-only). Localized English and Arabic labels, guide steps, command palette labels, and palette item overrides.
 - `demo-workflows.ts` — shared module (not client-only). Three localized demo workflows (`support`, `orders`, `onboarding`) with graphs, node positions, edges, step settings, `edgeActivity`, `nodeStates`, `initialSelection`, card status, and `Intl`-formatted card stats.
 - `node-accessible-names.ts` — shared module (not client-only). Pure localized node control names in graph order.
@@ -21,6 +23,8 @@ A full-viewport workflow editor for building and inspecting multi-step agent gra
 ## Copy it
 
 Copy the `templates/workflow-builder/` folder into your app. Keep all files in the folder together.
+
+Follow the [agent bridge dependency setup](../../README.md#agent-ready-screens) for the direct UI SDK dependency.
 
 Import the library stylesheets in order, then import `workflow-builder.css`:
 
@@ -57,6 +61,10 @@ export function BuilderPage() {
 }
 ```
 
+`WorkflowBuilder` mounts `registerBuilderAgentTools()` from `./agent` in an effect, registering WebMCP tools (`allow: (step) => !step.confirm`) when `document.modelContext` is available and removing them when the person leaves the page. Browsers without `document.modelContext` see no change. Selecting "Watch Petra build" runs a local scripted sequence of `agent.act` steps (insert an agent node, rename it, connect it, move it, and delete a step through Canvas's confirmed `remove()` action) with no model, network call, or API key. The script captures the inserted node ID from the graph change. Rename, connect, and move reselect that ID through the Canvas agent bridge and verify the selection before acting. Each step checks the resulting graph before logging success. A missing node or failed check stops the run and logs a short reason. Every step enters undo history, and the delete waits for the person's answer in `AlertDialog`. The run opens the sheet a step needs and restores its previous state afterward. Start a new run after completion, stop, or failure with the builder-bar "Watch Petra build" button or its responsive overflow menu item.
+
+WebMCP calls refuse confirmation-marked steps without opening a dialog. Only the local script installs the confirmation handler for its delete. Cancel keeps the target node and completes the run with a cancelled delete row. Stop or Close ends the active run and keeps edits already made; use Undo to reverse them.
+
 ## Data
 
 Demo data lives in `templates/workflow-builder/demo-workflows.ts` (`workflowIds`, `isWorkflowId`, `demoWorkflow`). Each `DemoWorkflow` has:
@@ -78,11 +86,16 @@ Demo graphs and positions:
 
 `StepInspector` offers three squadmate options for `agent` steps: `pisa` (Orders / الطلبات), `delphi` (Analytics / التحليلات), and `petra` (`AGENT_ROLE_TO_SLUG.master`, Coordinator / التنسيق).
 
+The Petra script names its inserted node `Order follow-up` / `متابعة الطلب`, connects it to the first `end` node (or the first non-`start` node), and moves it to `{ x: 700, y: 120 }`. It requests deletion of `faq` when present, otherwise the first node whose kind is neither `start` nor `end`, or the inserted node if neither exists. Targets come from the graph at run start.
+
+`PetraRunPanel` accepts `locale`, `phase` (`planning`, `running`, `waiting`, `done`, or `stopped`), `steps` (`readonly AgentRunStep[]`), `reducedMotion`, `onStop`, and `onClose`. Stop appears during planning, running, and waiting; Close is always available.
+
 ## Components used
 
 - `Canvas`, `Node`, `MiniMap`, `Palette`, `Inspector`, `Toolbar`, `CommandPalette` from `@tensquads/ui/react`
-- `Badge`, `Button`, `Menu`, `MenuTrigger`, `MenuContent`, `MenuItem`, `MenuCheckboxItem`, `MenuItemIndicator`, `MenuShortcut`, `Squadmate` from `@tensquads/ui/react`
+- `AgentRun`, `AlertDialog`, `AlertDialogBackdrop`, `AlertDialogClose`, `AlertDialogContent`, `AlertDialogDescription`, `AlertDialogTitle`, `Badge`, `Button`, `Menu`, `MenuTrigger`, `MenuContent`, `MenuItem`, `MenuCheckboxItem`, `MenuItemIndicator`, `MenuShortcut`, `Squadmate` from `@tensquads/ui/react`
 - `Select`, `SelectTrigger`, `SelectContent`, `SelectItem`, `SelectItemIndicator` from `@ui-sdk/react/select` (used for the multi-select connect control in `StepInspector`)
+- `createAgent`, `registerTools` from `@ui-sdk/react/agent` (used in `agent.ts`)
 - `Icon` from `@tensquads/ui/icons`
 
 ## Layout
@@ -94,13 +107,14 @@ Demo graphs and positions:
 - **Nodes**: capped at `max-inline-size: 16rem` (`256px`), with title and meta ellipsized.
 - **MiniMap**: `placement="start"`, `inline-size: min(180px, 36vw)`, aligned to `--builder-panel-gutter` and `--builder-panel-gap`. When `.ts-minimap` is present, `.builder-palette` shortens by `110px` (`max-block-size: calc(100% - 2 * var(--builder-panel-gap) - 110px)`).
 - **Guide card (`.builder-guide`)**: open by default (`guideOpen = true`). Centered between the palette and inspector, `max-inline-size: 38.75rem`, `background: var(--ts-surface-elevated)`, `border-radius: var(--ts-radius-2xl)`, `box-shadow: var(--ts-shadow-overlay)`, 3-column step grid (`repeat(3, minmax(0, 1fr))`).
+- **Petra side log (`.builder-petra-log`)**: opens when "Watch Petra build" runs (closing the guide). Floats beside the Inspector at `inset-block-start: var(--builder-panel-gap)`, `inset-inline-end: calc(var(--builder-inspector-width) + var(--builder-panel-gutter) + var(--ts-space-3))`, `inline-size` capped at `19rem`, `max-block-size: calc(100% - 2 * var(--builder-panel-gap) - var(--ts-space-14))`, `padding: var(--ts-space-3)`, `--ts-panel` background, `--ts-radius-2xl`, and `--ts-shadow-overlay`.
 - **Initial viewport**: stays at `{ x: 0, y: 0, zoom: 1 }` only when the stage is at least `1380 × 620` px; otherwise `fitSteps` fits all nodes within the unobstructed stage area at zoom `0.5` to `1`.
 
 ### Breakpoints
 
-- **`<= 71rem` (`1136px`)**: `--builder-panel-gap` drops to `--ts-space-3` (`12px`); `--builder-inspector-width` becomes `min(21rem, calc(100% - 2 * var(--builder-panel-gutter)))`; `.builder-mobile-switches` (`Add a step` and `Inspector` buttons) appears; Palette and Inspector become toggleable overlay sheets (`data-sheet-open="true"`).
+- **`<= 71rem` (`1136px`)**: `--builder-panel-gap` drops to `--ts-space-3` (`12px`); `--builder-inspector-width` becomes `min(21rem, calc(100% - 2 * var(--builder-panel-gutter)))`; `.builder-mobile-switches` (`Add a step` and `Inspector` buttons) appears; Palette and Inspector become toggleable overlay sheets (`data-sheet-open="true"`); `.builder-petra-log` sits at `inset-inline-end: var(--builder-panel-gutter)` with `inline-size: min(20rem, calc(100% - 2 * var(--builder-panel-gutter)))`.
 - **`<= 63.9375rem` (`1023px`)**: `.builder-bar` inline padding drops to `--ts-space-4` (`16px`); `--builder-panel-gutter` drops to `--ts-space-4` (`16px`); `.builder-bar__actions` hides and `.builder-bar__overflow` (`Workflow actions` menu) appears.
-- **`<= 40rem` (`640px`, phone)**: `window.matchMedia("(max-width: 40rem)")` switches the stage from `Canvas` to the vertical `.builder-phone-flow` step list (`data-phone="true"`), with switches (`order: 1`), step list (`order: 2`), and guide (`order: 3`).
+- **`<= 40rem` (`640px`, phone)**: `window.matchMedia("(max-width: 40rem)")` switches the idle stage from `Canvas` to the vertical `.builder-phone-flow` step list (`data-phone="true"`), with switches and `.builder-petra-log` (`position: static`, `order: 1`), step list (`order: 2`), and guide (`order: 3`).
 - **`<= 34rem` (`544px`)**: `.builder-guide ol` switches to 2 columns (`repeat(2, minmax(0, 1fr))`) and `.builder-guide` padding reduces to `--ts-space-2`.
 
 ### Palette order, placement rules, and shortcuts
@@ -109,6 +123,7 @@ Demo graphs and positions:
 - **New step placement**: when inserted without a drop coordinate while a step is selected, the new step is placed at `{ x: Math.ceil(active.position.x + activeWidth + 40), y: active.position.y }`. Otherwise it is centered at the drop point or stage center. New branching kinds receive default branches: `classify` (`Match` / `Other`, `مطابق` / `أخرى`), `if-else` (`If` / `Else`, `نعم` / `وإلا`), `guardrails` (`Pass` / `Block`, `اجتياز` / `إيقاف`).
 - **Duplicate placement**: offset by `+40` on x and `+80` on y, named `"<title> copy"` (`"نسخة من <title>"`), copying step settings.
 - **Inspector footer pattern**: `StepInspector` overlays a kind-icon tile (`.builder-inspector-icon`) at the head's inline start (`padding-inline-start: var(--ts-space-10)`) and passes a custom `footer` containing a `Connections` section (incoming `From` and outgoing `To` rows, plus one multi-select `+ Connect to a step` control per output port) and an actions bar (`Duplicate step ⌘D` and `Delete step ⌫` using `Button` `variant="danger"`).
+- Builder keyboard shortcuts and the external search event pause while the confirmation dialog is open.
 - **Keyboard shortcuts** (ignored while focus is inside `input`, `textarea`, `select`, `[contenteditable]`, `[role=combobox]`, or `[data-slot=select-content]`):
   - `A`: focus the Palette (or open the Palette sheet on compact screens)
   - `V`: Pan mode
@@ -125,9 +140,10 @@ Demo graphs and positions:
 ## Motion and reduced motion
 
 - **Pause / Resume icon pop**: `.builder-icon-swap` runs `builder-icon-pop` (opacity `0 → 1`, scale `0.5 → 1`) over `--ts-duration-basic` with `--ts-ease-move`.
-- **Guide entrance**: `.builder-guide` runs `builder-guide-enter` (`translateY(-var(--ts-space-2)) → none`, opacity `0 → 1`) over `--ts-duration-enter` with `--ts-ease-enter`.
+- **Guide entrance**: `.builder-guide` and `.builder-petra-log` run `builder-guide-enter` (`translateY(-var(--ts-space-2)) → none`, opacity `0 → 1`) over `--ts-duration-enter` with `--ts-ease-enter`.
+- **Petra scripted run**: desktop (above `1136px`) uses the visible panels; tablet (`641–1136px`) and phone (`640px` and below) open and restore sheets for each step. On phones, the active run uses `Canvas`, then returns to the step list when it completes, stops, or fails. The run proceeds at a `450ms` step pace with Petra's `Squadmate` animated in `planning` and `running` states.
 - **Tidy layout transition**: `data-tidying` is set on `.builder-stage` for `200ms`, transitioning `.ts-canvas__node` (`inset-inline-start`, `inset-block-start`) and `.ts-canvas__world` (`transform`) over `--ts-duration-basic` with `--ts-ease-move`.
-- **Reduced motion**: under `@media (prefers-reduced-motion: reduce)`, icon pop and tidy transitions do not run, and `.builder-guide` fades in (`builder-fade`) without vertical movement.
+- **Reduced motion**: under `@media (prefers-reduced-motion: reduce)`, icon pop, `.builder-petra-log` entrance, `Squadmate` motion, and tidy transitions do not run; `.builder-guide` fades in (`builder-fade`) without vertical movement; and the Petra scripted run steps execute immediately without waiting delays.
 
 ## Right to left
 
@@ -143,5 +159,6 @@ Node control names use the visible title (or the localized kind when the title i
   - Palette toolbar: `"Step palette"` / `"لوحة الخطوات"`
   - Palette items: `"While loop"` / `"حلقة تكرار"`, `"End step"` / `"خطوة النهاية"`, and all other unique step kinds
   - Inspector actions: `"Duplicate step ⌘D"` / `"نسخ الخطوة ⌘D"`, `"Delete step ⌫"` / `"حذف الخطوة ⌫"` (with `data-agent-confirm` naming the step)
+  - Petra scripted run: `"Watch Petra build"` / `"شاهد بترا تبني"`, `"Petra build log"` / `"سجل بناء بترا"`, `"Stop run"` / `"إيقاف التشغيل"`, `"Close Petra run"` / `"إغلاق تشغيل بترا"`, and confirmation dialog actions `"Cancel"` / `"إلغاء"` and `"Confirm delete"` / `"تأكيد الحذف"`
 - On phones (`<= 40rem`), each step in `.builder-phone-flow` is a library `Button` with its full visible label and `aria-pressed`, so `createAgent().snapshot()` lists and can activate every step while matching WCAG 2.5.3 label-in-name.
 - Deleting the active step from the Inspector returns focus to the canvas (or the Inspector toggle button on compact screens). Closing a sheet or hiding the guide returns focus to its trigger button.

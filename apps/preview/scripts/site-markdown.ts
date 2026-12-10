@@ -494,6 +494,7 @@ function routePages(locale: Locale): RoutePages {
 				store.lead,
 				blocks(
 					store.demo,
+					admin.storeAgentNote,
 					stats("home"),
 					heading(2, admin.revenueChartTitle),
 					admin.lastFourteenDays,
