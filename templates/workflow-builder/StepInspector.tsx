@@ -1,9 +1,19 @@
 "use client";
 
 import { Icon } from "@tensquads/ui/icons";
-import { Button, Inspector, type InspectorField, kindLabel, squadmateCharacterName } from "@tensquads/ui/react";
+import {
+	Button,
+	Inspector,
+	type InspectorField,
+	kindLabel,
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectItemIndicator,
+	SelectTrigger,
+	squadmateCharacterName,
+} from "@tensquads/ui/react";
 import { AGENT_ROLE_TO_SLUG, WORKFLOW_KIND_ICON, type WorkflowGraph, type WorkflowNode } from "@tensquads/ui/schemas";
-import { Select, SelectContent, SelectItem, SelectItemIndicator, SelectTrigger } from "@ui-sdk/react/select";
 import { builderCopy, type WorkflowLocale } from "./copy";
 import type { StepSettings } from "./demo-workflows";
 
