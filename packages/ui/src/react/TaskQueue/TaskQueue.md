@@ -41,7 +41,7 @@ Paused tasks stay in the running group and occupy a concurrency slot. Cancel and
 
 ## OpenUI
 
-Use `TaskQueue(tasks, concurrency?, finishedLimit?, title?, emptyTitle?, emptyDescription?)`. Actions emit a `TaskQueueChange` chat action with `action`, `id`, `count`, the resulting `order` of task IDs, and the resulting `tasks`, including promotions. Local state changes after host acceptance. Incoming task updates replace the local result; unchanged input preserves accepted interactions.
+Use `TaskQueue(tasks, concurrency?, finishedLimit?, title?, emptyTitle?, emptyDescription?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). Actions emit a `TaskQueueChange` chat action with `action`, `id`, `count`, the resulting `order` of task IDs, and the resulting `tasks`, including promotions. Local state changes after host acceptance. Incoming task updates replace the local result; unchanged input preserves accepted interactions.
 
 While streaming or when the containing [ChatReply block is locked](../ChatReply/ChatReply.md), the renderer sets `disabled` as described above and blocks action dispatch.
 

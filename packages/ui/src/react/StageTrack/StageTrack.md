@@ -34,7 +34,7 @@ import { StageTrack } from "@tensquads/ui/react";
 
 ## OpenUI
 
-Use `StageTrack(stages, activeStageId, title?, ownerTag?, activeState?)` where each stage has `id`, `label`, and optional `owner`.
+Use `StageTrack(stages, activeStageId, title?, ownerTag?, activeState?)` where each stage has `id`, `label`, and optional `owner`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`).
 
 ## Motion
 

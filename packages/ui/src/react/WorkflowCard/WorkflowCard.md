@@ -10,4 +10,4 @@ Pass a `name`, `status` (`"draft"` or `"live"`), `meta`, and a `WorkflowGraph` a
 
 Give the card an `href` to make its surface a link. Its separate actions button opens a keyboard-accessible menu. Pass `onAction` to handle `"open"`, `"duplicate"`, `"publish"` or `"unpublish"`, and `"delete"`. Without a handler, Open follows the link and the other actions are disabled. Unpublish (when `status="live"`) and Delete carry `data-agent-confirm` naming the workflow `name` in both locales so the UI SDK agent bridge requires a person's confirmation. Set `locale="ar"` for Arabic status and menu labels. Localize the workflow name, meta and stats in the host.
 
-Use `WorkflowCard(name, status, meta, stats, graph)`. OpenUI accepts `name`, `status`, `meta`, `stats`, and `graph`. Streamed cards display the summary without a link or menu. Status follows the renderer's locale.
+Use `WorkflowCard(name, status, meta, stats, graph)`. OpenUI accepts `name`, `status`, `meta`, `stats`, and `graph`. Streamed cards display the summary without a link or menu. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`).

@@ -8,7 +8,13 @@ const taskSchema = z.object({
 	step: z.string().optional(),
 	meta: z.string().optional(),
 	state: z.enum(["running", "paused", "queued", "done", "failed", "canceled"]),
-	progress: z.number().min(0).max(100).nullable().optional(),
+	progress: z
+		.number()
+		.min(0)
+		.max(100)
+		.nullable()
+		.optional()
+		.describe("Optional task progress percentage (0 to 100), or null for indeterminate"),
 });
 export const propsSchema = z.object({
 	tasks: z.array(taskSchema),

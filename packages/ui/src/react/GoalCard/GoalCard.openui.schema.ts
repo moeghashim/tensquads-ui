@@ -3,7 +3,7 @@ import { z } from "zod/v4";
 const subGoalSchema = z.object({
 	id: z.string().min(1),
 	label: z.string().min(1),
-	progress: z.number().min(0).max(1),
+	progress: z.number().min(0).max(1).describe("Sub-goal completion fraction from 0 to 1; 0.45 is 45% and 1 is done"),
 });
 const blockerSchema = z.object({
 	id: z.string().min(1),

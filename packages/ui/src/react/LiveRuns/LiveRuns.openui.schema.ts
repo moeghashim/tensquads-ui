@@ -8,14 +8,23 @@ const runSchema = z.object({
 	meta: z.string().optional(),
 	reference: z.string().optional(),
 	state: z.enum(["running", "needs", "done", "failed"]),
-	startedAt: z.union([z.string(), z.number()]).optional(),
-	endedAt: z.union([z.string(), z.number()]).optional(),
-	durationSeconds: z.number().nonnegative().optional(),
+	startedAt: z
+		.union([z.string(), z.number()])
+		.optional()
+		.describe("Run start timestamp as Unix epoch milliseconds or an ISO date string"),
+	endedAt: z
+		.union([z.string(), z.number()])
+		.optional()
+		.describe("Run end timestamp as Unix epoch milliseconds or an ISO date string"),
+	durationSeconds: z.number().nonnegative().optional().describe("Elapsed duration in seconds"),
 	mine: z.boolean().optional(),
 });
 export const propsSchema = z.object({
 	runs: z.array(runSchema),
-	now: z.union([z.string(), z.number()]).optional(),
+	now: z
+		.union([z.string(), z.number()])
+		.optional()
+		.describe("Current host timestamp as Unix epoch milliseconds or an ISO date string"),
 	defaultFilter: z.enum(["all", "mine", "needs"]).optional(),
 	title: z.string().min(1).optional(),
 	emptyTitle: z.string().min(1).optional(),

@@ -35,7 +35,7 @@ import { CodeBlock } from "@tensquads/ui/react";
 
 ## OpenUI
 
-Use `CodeBlock(code, language?, filename?, showLineNumbers?)`.
+Use `CodeBlock(code, language?, filename?, showLineNumbers?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`).
 
 ## Credits
 

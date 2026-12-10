@@ -18,6 +18,6 @@ Determinate fills transition along the inline axis with `--ts-duration-enter` an
 
 ## OpenUI
 
-Use `Progress(label, value?, min?, max?, tone?)`. Pass `null` for `value` to render an indeterminate progress bar. The renderer supplies the locale.
+Use `Progress(label, value?, min?, max?, tone?)`. Pass `null` for `value` to render an indeterminate progress bar. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`).
 
 Credits: Determinate and indeterminate progress bar motion inspired by UI Stacks (MIT).

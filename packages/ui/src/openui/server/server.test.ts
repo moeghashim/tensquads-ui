@@ -463,6 +463,17 @@ assert.equal((await iterator.next()).done, true);
 			).toEqual(parameters);
 		}
 	});
+
+	it("includes ApprovalCard money unit descriptions in the system prompt schema", () => {
+		const prompt = buildSystemPrompt({ locale: "en" });
+		const match = prompt.match(/### ApprovalCard\n[^\n]+\nProps schema: (\{[^\n]+\})/);
+		expect(match?.[1]).toBeDefined();
+		const parsed = JSON.parse(match?.[1] ?? "{}") as {
+			properties?: Record<string, { description?: string }>;
+		};
+		expect(parsed.properties?.amount?.description).toContain("millionths");
+		expect(parsed.properties?.limit?.description).toContain("millionths");
+	});
 });
 
 function waitPoint() {

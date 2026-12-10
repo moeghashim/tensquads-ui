@@ -56,7 +56,7 @@ import { CompetitorMap } from "@tensquads/ui/react";
 
 ## OpenUI
 
-Use `CompetitorMap(places, spot, radius?, selectedId?, areaLabel?, label?)`. The places array must contain at least one place. The radius and selection follow the prop rules above: omitting them draws the default ring and selects the first place in number order; explicit `null` hides the ring or clears selection, respectively.
+Use `CompetitorMap(places, spot, radius?, selectedId?, areaLabel?, label?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). The places array must contain at least one place. The radius and selection follow the prop rules above: omitting them draws the default ring and selects the first place in number order; explicit `null` hides the ring or clears selection, respectively.
 
 While streaming, the adapter renders nothing until the props first pass validation. If a later chunk is incomplete or invalid, it keeps the last valid map visible, including the reader's selection. Each valid chunk updates the map. If the props are still invalid when streaming ends, the adapter throws the validation error.
 

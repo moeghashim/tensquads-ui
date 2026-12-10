@@ -72,6 +72,6 @@ The running step marker pulses on a 1.2 s busy cycle (`--ts-ease-move`, D33 busy
 
 ## OpenUI
 
-Use `ActivityFeed(heading, steps, squadmate?, subtitle?)` where each step has `{ id, label, state, count?, countLabel?, detail? }`. OpenUI requires a nonempty heading and at least one step with nonempty `id` and `label`. Optional fields accept `null` as absent, and counts must be finite. The renderer supplies the locale.
+Use `ActivityFeed(heading, steps, squadmate?, subtitle?)` where each step has `{ id, label, state, count?, countLabel?, detail? }`. OpenUI requires a nonempty heading and at least one step with nonempty `id` and `label`. Optional fields accept `null` as absent, and counts must be finite. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`).
 
 During streaming, invalid partial props retain the last valid snapshot. Before the first valid snapshot, the component renders nothing. Invalid props after streaming ends raise a validation error.

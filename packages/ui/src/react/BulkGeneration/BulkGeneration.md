@@ -9,7 +9,7 @@ Import `BulkGeneration`, `BulkGenerationProps`, `BulkGenerationRow`, `BulkGenera
 | `rows` | `readonly BulkGenerationRow[]` | Rows require `id`, `name`, and `status` (`"queued" \| "running" \| "done" \| "failed"`). `meta`, `before`, `output`, and `error` are optional. The host updates row data. |
 | `status`, `defaultStatus` | `BulkGenerationStatus` | Controlled or uncontrolled lifecycle status: `"running"`, `"paused"`, `"review"`, `"applying"`, or `"applied"`. Defaults to `"running"`. |
 | `onStatusChange` | `(status) => void` | Called when an action requests a status transition. |
-| `costPerRow` | `number` | Cost per done row in SAR. Formats `costPerRow * doneCount` with `Intl.NumberFormat` (`en-US` in English, `ar-EG-u-nu-arab` with Arabic-Indic digits in Arabic). |
+| `costPerRow` | `number` | Cost per done row in SAR major units (for example `0.22` is `SAR 0.22`). Formats `costPerRow * doneCount` with `Intl.NumberFormat` (`en-US` in English, `ar-EG-u-nu-arab` with Arabic-Indic digits in Arabic). |
 | `agent` | `AgentSlug` | Optional squadmate shown beside the counts and cost. |
 | `excludedIds`, `defaultExcludedIds` | `readonly string[]` | Controlled or uncontrolled IDs of `done` rows excluded during review. `onExcludedIdsChange` receives the updated list. |
 | `applyProgress` | `number` | Optional percentage (`0`–`100`) shown with UI SDK `Progress` while `status` is `"applying"`. Omit for an indeterminate bar. |

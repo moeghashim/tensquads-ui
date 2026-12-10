@@ -52,7 +52,7 @@ The progress ring wraps UI SDK `Meter` (`role="meter"`) with localized value tex
 
 ## OpenUI
 
-Use `GoalCard(agent, goal, subGoals, due?, nextStep?, blockers?, completedText?, allowRun?, allowSkip?)`. The OpenUI definition accepts `agent`, `goal`, `subGoals`, and optional `due`, `nextStep`, `blockers`, `completedText`, `allowRun`, and `allowSkip`. It requires at least one sub-goal and accepts only a nonempty string for `nextStep`.
+Use `GoalCard(agent, goal, subGoals, due?, nextStep?, blockers?, completedText?, allowRun?, allowSkip?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). The OpenUI definition accepts `agent`, `goal`, `subGoals`, and optional `due`, `nextStep`, `blockers`, `completedText`, `allowRun`, and `allowSkip`. It requires at least one sub-goal and accepts only a nonempty string for `nextStep`.
 
 Actions follow PLAN.md D23 and emit `GoalCardRunNow`, `GoalCardSkip`, and `GoalCardResolveBlocker` through `ActionHandlerContext`. Supply `TensquadsRenderer.onAction`, or `ChatReply.onAction` when rendering a mixed reply, to show action controls. Without a host handler, Run now, Skip, and blocker resolve controls are absent. With a handler, `allowRun` and `allowSkip` default to `true`; set either to `false` to hide its next-step action.
 

@@ -15,7 +15,7 @@ The Workflows index page body: an auto-fill grid of `WorkflowCard` items for eac
 
 Copy both `templates/workflows/` and its sibling folder `templates/workflow-builder/` (for `demo-workflows.ts` and `copy.ts`) into your app, keeping them as sibling folders.
 
-Import the library stylesheets in order, then import `workflows.css`:
+Import the library stylesheets in order, then your host shell stylesheet (such as `site-layout.css` or `app-shell.css`), and finally `workflows.css`. `workflows.css` must come after the shell stylesheet because its `@layer tensquads` rules for `.workflow-list` (`padding-block: var(--ts-space-8)`) and `.workflow-list p` (`margin-block: var(--ts-space-1) var(--ts-space-6)`) override `.sl-main` block padding and `.docs-page-head__lead` margin:
 
 ```css
 @layer ui-sdk, tensquads;
@@ -23,6 +23,7 @@ Import the library stylesheets in order, then import `workflows.css`:
 @import "@tensquads/ui/tokens.css";
 @import "@tensquads/ui/styles.css";
 @import "@tensquads/ui/base.css";
+@import "./site-layout.css"; /* or your host shell stylesheet */
 @import "./workflows.css";
 ```
 
