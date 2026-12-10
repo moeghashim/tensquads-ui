@@ -33,6 +33,8 @@ const publicUiSdkReactEntries = new Set(
 
 const ALLOWED_TEST_IMPORTS = new Set([
 	"vitest",
+	"react-dom/client",
+	"react-dom/server",
 	"@testing-library/react",
 	"@testing-library/jest-dom",
 	"@testing-library/jest-dom/vitest",
@@ -254,6 +256,16 @@ describe("template import guard", () => {
 		expect(
 			await validateTemplateSource(source, join(templatesRoot, "dashboard/fixture.tsx"), "dashboard", new Set()),
 		).toEqual([expected]);
+	});
+
+	test.each(["react-dom/client", "react-dom/server"])("allows %s only in test files", async (specifier) => {
+		const source = `import ${JSON.stringify(specifier)};`;
+		expect(
+			await validateTemplateSource(source, join(templatesRoot, "dashboard/fixture.tsx"), "dashboard", new Set()),
+		).toEqual([`disallowed import "${specifier}"`]);
+		expect(
+			await validateTemplateSource(source, join(templatesRoot, "dashboard/fixture.test.tsx"), "dashboard", new Set()),
+		).toEqual([]);
 	});
 
 	test("accepts public imports, re-exports, dynamic imports and documented siblings", async () => {
