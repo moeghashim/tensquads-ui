@@ -133,18 +133,16 @@ const templateDocs = {
 	},
 } as const;
 
-test("dashboard layout instructions support keyboard scrolling", async ({ page }) => {
+test("dashboard copy instructions support keyboard scrolling", async ({ page }) => {
 	test.skip(!isRouteSelected("/templates/dashboard"), "Route /templates/dashboard not in E2E_ROUTES");
-	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.setViewportSize({ width: 320, height: 844 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/dashboard");
-	const layout = page.locator("section", {
-		has: page.getByRole("heading", { name: "Layout and responsive behavior", exact: true }),
-	});
-	const code = layout.locator("pre");
+	const instructions = page.locator("#code");
+	const code = instructions.locator(".doc-copy-it__code");
 	await code.scrollIntoViewIfNeeded();
 	expect(await code.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
 	await expectAccessible(page);
-	const previous = page.locator("#code .code-card__body");
+	const previous = instructions.getByRole("link", { name: "consumer stylesheet setup" });
 	await previous.focus();
 	await page.keyboard.press("Tab");
 	await expect(code).toBeFocused();
