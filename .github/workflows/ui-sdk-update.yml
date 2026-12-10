@@ -62,7 +62,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           base_sha=$(git rev-parse HEAD)
-          paths="package.json pnpm-lock.yaml .agents/skills/ui-sdk"
+          paths="package.json pnpm-lock.yaml README.md .agents/skills/ui-sdk"
           # Keep the reviewed head when the base and the update are unchanged.
           remote_sha=""
           if git fetch --quiet origin bot/ui-sdk-update 2>/dev/null; then remote_sha=$(git rev-parse FETCH_HEAD); fi
