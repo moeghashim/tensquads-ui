@@ -33,6 +33,11 @@ describe("StatTile", () => {
 		expect(document.querySelector("svg")).toBeNull();
 	});
 
+	it("suppresses the internal live region when aria-live is off", () => {
+		const { container } = render(<StatTile label="Reviews read" value="1,240" aria-live="off" />);
+		expect(container.querySelector("[aria-live]")).toBeNull();
+	});
+
 	it("round trips English and Arabic OpenUI fixtures", () => {
 		expect(getRegisteredComponents().map(({ name }) => name)).toContain("StatTile");
 		for (const [locale, label, value, unit, foot, delta] of [

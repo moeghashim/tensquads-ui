@@ -61,12 +61,15 @@ export function StatTile({
 	series,
 	className,
 	style,
+	"aria-live": ariaLive,
 	...props
 }: StatTileProps) {
 	const valueChars = Math.max(1, Array.from(value.replace(/\p{Cf}/gu, "").trim()).length);
+	const rollingLive = ariaLive === "off" ? "off" : "polite";
 	return (
 		<article
 			{...props}
+			aria-live={ariaLive === "off" ? undefined : ariaLive}
 			data-slot="stat-tile"
 			className={["ts-stat-tile", className].filter(Boolean).join(" ")}
 			style={{ "--ts-stat-tile-chars": valueChars, ...style } as CSSProperties}
@@ -82,7 +85,7 @@ export function StatTile({
 			<div className="ts-stat-tile__main">
 				<div className="ts-stat-tile__measure">
 					<span className="ts-stat-tile__value">
-						<RollingDigits value={value} />
+						<RollingDigits value={value} live={rollingLive} />
 					</span>
 					{unit && <span className="ts-stat-tile__unit">{unit}</span>}
 				</div>

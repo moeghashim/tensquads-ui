@@ -21,6 +21,15 @@ The component takes a character slug such as `petra`. The roster APIs in `@tensq
 
 The image name contains the localized character name and state. For example, English `Petra, Planning` and Arabic `بترا، تخطيط`.
 
+Use `squadmateCharacterName(agent, locale?)` from `@tensquads/ui/react` to get the localized character name for an `AgentSlug` (`locale` defaults to `"en"`):
+
+```tsx
+import { squadmateCharacterName } from "@tensquads/ui/react";
+
+const labelEn = squadmateCharacterName("machu", "en"); // "Machu"
+const labelAr = squadmateCharacterName("machu", "ar"); // "ماتشو"
+```
+
 Arabic names follow the website copy in `tensquads-website/src/components/home/copy.ar.ts`. English names follow its `copy.en.ts` entries and match the roster. Arabic state labels follow PLAN.md D18.
 
 OpenUI is useful when an agent needs to include an identified squadmate image in a generated response. The definition exposes the same props and validates them with shared schemas.
