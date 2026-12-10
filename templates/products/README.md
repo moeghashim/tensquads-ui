@@ -70,9 +70,9 @@ Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. The pinned first c
 ## Accessibility
 
 - The grid, search field, view picker, filter controls, row menu and selection bar each have localized accessible names.
-- Money, bulk-publish, and delete actions carry `data-agent-confirm` with the affected row count so agent bridges require human confirmation (PLAN.md D31):
+- Bulk status, bulk price, and delete actions carry localized `data-agent-confirm` text with the affected row count. Agent bridges require human confirmation under the [host approval policy](../../README.md#actions-that-need-a-person):
   - **Set status** in the selection bar: bulk-publishes selected products to `"live"`.
   - **Change price** in the selection bar: bulk-adds SAR 10 to the price of selected products.
   - **Delete** in the selection bar and row menu: deletes selected products from the catalog.
-  - Inline edits in the `price` currency column also carry `RecordTable`'s built-in `data-agent-confirm`.
+- Inline price edits follow [RecordTable’s currency-edit confirmation contract](../../packages/ui/src/react/RecordTable/RecordTable.md#inline-editing-and-save-marks).
 - Keyboard: arrow keys move between cells; Enter, F2 or typing edits inline; Enter commits and moves down; Tab commits and moves inline-end; Escape cancels; Shift+F10 opens the row menu.
