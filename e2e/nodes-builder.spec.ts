@@ -435,6 +435,9 @@ test("shared site header and builder toolbar row on /nodes/support in en", async
 	await expect(guide.locator("kbd", { hasText: /^A$/ })).toHaveCount(1);
 	await expect(guide.locator("kbd", { hasText: "⌘K" })).toHaveCount(1);
 
+	await page.setViewportSize({ width: 1000, height: 900 });
+	await expect(bar.getByRole("button", { name: "Workflow actions", exact: true }).locator("svg")).toBeVisible();
+
 	// At 390px builder actions collapse into the overflow menu, header Menu opens the site drawer,
 	// and the icon-only Search button stays usable with zero horizontal overflow.
 	await page.setViewportSize({ width: 390, height: 844 });
@@ -444,6 +447,7 @@ test("shared site header and builder toolbar row on /nodes/support in en", async
 		exact: true,
 	});
 	await expect(overflow).toBeVisible();
+	await expect(overflow).toHaveClass(/\bts-menu-trigger\b/);
 	expect((await bar.boundingBox())!.height).toBe(48);
 	await expectNoHorizontalScroll(page);
 
@@ -460,6 +464,11 @@ test("shared site header and builder toolbar row on /nodes/support in en", async
 	await expect(page.getByRole("menuitem", { name: "Pause", exact: true })).toBeVisible();
 	await expect(page.getByRole("menuitemcheckbox", { name: "Guide", exact: true })).toBeVisible();
 	await expect(page.getByRole("menuitem", { name: /Tidy layout/ })).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(page.getByRole("menuitem", { name: "Pause", exact: true })).toBeHidden();
+	await expect(overflow).toBeFocused();
+
+	await overflow.click();
 	await page.getByRole("menuitem", { name: "Pause", exact: true }).click();
 	await expect(bar.locator(".builder-status")).toHaveText("Paused");
 

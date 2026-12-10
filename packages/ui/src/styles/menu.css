@@ -137,7 +137,7 @@
 		font-size: var(--ts-text-xs-font-size);
 	}
 
-	[data-slot="menu-trigger"].ts-menu-trigger {
+	[data-slot="menu-trigger"]:where(.ts-menu-trigger) {
 		box-sizing: border-box;
 		display: inline-flex;
 		min-inline-size: 0;
