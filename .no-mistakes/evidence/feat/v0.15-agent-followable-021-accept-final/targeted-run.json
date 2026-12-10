@@ -1,0 +1,13 @@
+{
+  "command": "PREVIEW_PORT=5197 CI=true MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" mise exec -- pnpm exec playwright test e2e/gallery-shell-docs.spec.ts e2e/get-started.spec.ts e2e/component-docs.spec.ts --grep 'gallery shell|documented search destination|builder theme action|getting started|DataTable docs' --workers=2 --reporter=line",
+  "exit": 0,
+  "surface": "Built production preview served by Wrangler on localhost:5197",
+  "exercised": [
+    "English and Arabic search labels, help text and no-match state",
+    "All documented Pages search destinations",
+    "Shell primary/sidebar/footer navigation",
+    "Builder theme action and persisted localStorage state",
+    "Get started sections, dynamic UI SDK pin and copy controls",
+    "DataTable documentation usage and fixtures"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "openui": {
+    "title": "Store summary",
+    "badge": "Ready",
+    "orders": "142",
+    "errors": []
+  },
+  "table": {
+    "columns": [
+      "Order",
+      "Customer",
+      "Status",
+      "Total"
+    ],
+    "rows": [
+      "OrderCustomerStatusTotal",
+      "#1042Nora Al-HarbiPaidSAR 245.00",
+      "#1043Missing status and total",
+      "#1044Open customer"
+    ],
+    "missingCells": "empty",
+    "keyboardSelection": "Enter and Space",
+    "nestedControl": "native activation retained"
+  },
+  "agent": {
+    "snapshot": [
+      {
+        "ref": "c1",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Save draft"
+      },
+      {
+        "ref": "c2",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Delete record",
+        "confirm": "Deletes this synthetic record"
+      }
+    ],
+    "save": {
+      "ok": true,
+      "steps": [
+        {
+          "step": 0,
+          "ref": "c1",
+          "result": "Pressed \"Save draft\"."
+        }
+      ],
+      "appeared": [],
+      "values": {}
+    },
+    "remove": {
+      "ok": false,
+      "error": {
+        "step": 0,
+        "message": "The person said no to \"Deletes this synthetic record\"."
+      },
+      "steps": [],
+      "appeared": [],
+      "values": {}
+    }
+  },
+  "result": "pass"
+}

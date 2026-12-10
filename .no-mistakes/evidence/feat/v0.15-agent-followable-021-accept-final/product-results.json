@@ -1,0 +1,41 @@
+[
+  {
+    "scenario": "localized search and adversarial empty result",
+    "locale": "en",
+    "result": "pass"
+  },
+  {
+    "scenario": "localized search and adversarial empty result",
+    "locale": "ar",
+    "result": "pass"
+  },
+  {
+    "scenario": "Get started localized code, package pin, Markdown twin and mobile",
+    "locale": "en",
+    "version": "0.1.0-beta.17",
+    "result": "pass"
+  },
+  {
+    "scenario": "Get started localized code, package pin, Markdown twin and mobile",
+    "locale": "ar",
+    "version": "0.1.0-beta.17",
+    "result": "pass"
+  },
+  {
+    "scenario": "research timing",
+    "motion": "no-preference",
+    "liveThroughMs": 1979,
+    "resultAtMs": 1980,
+    "completedFeed": [
+      "Mapped 6 burger spots within 2 km of Olaya DistrictMaps60123456789placesDone",
+      "Reading 1,240 customer reviews and grouping themesReviews & delivery apps1,2400123456789,012345678901234567890123456789reviewsDone",
+      "Comparing 54 comparable menu items and add-on pricesDelivery apps5401234567890123456789itemsDone",
+      "Checking daily opening hours and late-night coverageMaps & social posts1601234567890123456789hours/dayDone"
+    ],
+    "result": "pass"
+  },
+  {
+    "scenario": "research reduced motion skips timer",
+    "result": "pass"
+  }
+]

@@ -1,0 +1,36 @@
+import {chromium,expect} from '@playwright/test';
+import {writeFile} from 'node:fs/promises';
+const dir='~/.no-mistakes/evidence/01M9FX92S0EJRG4ZVYCVMNP5J2';
+const browser=await chromium.launch();const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+const results={};
+try{
+ await page.goto('http://127.0.0.1:5198');
+ await expect(page.getByText('Store summary',{exact:true})).toBeVisible();
+ await expect(page.getByText('Ready',{exact:true})).toBeVisible();
+ await expect(page.getByText('142',{exact:true})).toBeVisible();
+ results.openui={title:'Store summary',badge:'Ready',orders:'142',errors};
+ const table=page.getByRole('table',{name:'Recent orders'});
+ await expect(table.getByRole('columnheader')).toHaveText(['Order','Customer','Status','Total']);
+ await expect(table.getByRole('row',{name:'#1042 Nora Al-Harbi Paid SAR 245.00'})).toBeVisible();
+ const missing=table.getByRole('row',{name:'#1043 Missing status and total'});
+ await expect(missing.getByRole('cell')).toHaveText(['#1043','Missing status and total','','']);
+ await missing.click();await expect(missing).toHaveAttribute('aria-selected','true');
+ const first=table.getByRole('row',{name:'#1042 Nora Al-Harbi Paid SAR 245.00'});
+ await first.focus();await page.keyboard.press('Enter');await expect(first).toHaveAttribute('aria-selected','true');
+ await missing.focus();await page.keyboard.press('Space');await expect(missing).toHaveAttribute('aria-selected','true');
+ await page.getByRole('button',{name:'Open customer',exact:true}).focus();await page.keyboard.press('Enter');
+ expect(await page.evaluate(()=>window.nested)).toBe(1);
+ results.table={columns:await table.getByRole('columnheader').allTextContents(),rows:await table.getByRole('row').allTextContents(),missingCells:'empty',keyboardSelection:'Enter and Space',nestedControl:'native activation retained'};
+ const snapshot=await page.evaluate(()=>window.agent.snapshot());
+ const save=await page.evaluate(()=>window.agent.act({steps:[{ref:'Save draft',action:'press'}]}));expect(save.ok).toBe(true);
+ await expect(page.getByRole('status',{name:'Saved count'})).toHaveText('1');
+ const remove=await page.evaluate(()=>window.agent.act({steps:[{ref:'Delete record',action:'press'}]}));expect(remove.ok).toBe(false);
+ await expect(page.getByRole('status',{name:'Deleted count'})).toHaveText('0');
+ results.agent={snapshot,save,remove};
+ if(errors.length)throw Error(JSON.stringify(errors));
+ await page.screenshot({path:`dir/consumer.png`.replace('dir',dir),fullPage:true,animations:'disabled'});
+ await page.setViewportSize({width:390,height:844});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
+ await page.screenshot({path:`${dir}/consumer-mobile.png`,fullPage:true,animations:'disabled'});
+ results.result='pass';
+}finally{await writeFile(`${dir}/consumer-results.json`,JSON.stringify(results,null,2));await browser.close();}
