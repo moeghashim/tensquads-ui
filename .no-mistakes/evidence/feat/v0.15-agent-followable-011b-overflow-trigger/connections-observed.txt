@@ -1,0 +1,1 @@
+Local /nodes/support synthetic demo: Refund agent selector excluded itself and Start. Adding Answer from FAQ kept the existing End edge; deselecting End removed only that edge; Escape restored trigger focus; Undo restored the End edge. Adding End to the Refund branch retained Question→Answer from FAQ and Other→Ask a person. End step offered no outgoing connection selector.

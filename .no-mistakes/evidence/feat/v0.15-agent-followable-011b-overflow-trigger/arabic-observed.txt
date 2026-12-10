@@ -1,0 +1,1 @@
+Local /nodes/support synthetic demo at 390px, Arabic RTL dark: localized overflow menu opened; localized connection selector opened in the Inspector sheet; no document horizontal overflow; axe found no accessibility violations with the selector open.

@@ -1,0 +1,1 @@
+Local /nodes/support synthetic demo: 1000px overflow icon visible; Enter opened Pause menu; Escape closed menu and returned focus to Workflow actions. At 390px Pause changed status to Paused, Resume restored Running, and the document had no horizontal overflow.
