@@ -123,7 +123,8 @@ export function StepInspector({
 									>
 										<SelectTrigger
 											aria-label={prompt}
-											className="ts-button ts-button--ghost ts-button--sm builder-connect-trigger"
+											className="builder-connect-trigger"
+											render={<Button variant="ghost" size="sm" />}
 										>
 											<span>{prompt}</span>
 											<Icon name="chevron" size={14} />
