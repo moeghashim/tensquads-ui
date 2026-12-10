@@ -47,6 +47,14 @@ test.describe("Products template", () => {
 		await expect(bar).toBeVisible();
 		await expect(bar).toContainText("2 selected");
 		await expect(bar.getByRole("button", { name: "Ask Alexandria to write descriptions" })).toBeVisible();
+		await expect(bar.getByRole("button", { name: "Set status" })).toHaveAttribute(
+			"data-agent-confirm",
+			"Set status of 2 selected products to Live",
+		);
+		await expect(bar.getByRole("button", { name: "Change price" })).toHaveAttribute(
+			"data-agent-confirm",
+			"Add SAR 10 to the price of 2 selected products",
+		);
 		await expect(bar.getByRole("button", { name: "Delete" })).toHaveAttribute(
 			"data-agent-confirm",
 			"Delete 2 selected products from the catalog",

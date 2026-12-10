@@ -693,7 +693,13 @@ const copy = {
 		},
 		lowStock: "Low",
 		setStatus: "Set status",
+		setStatusConfirm: (n: number) =>
+			n === 1 ? "Set status of 1 selected product to Live" : `Set status of ${n} selected products to Live`,
 		changePrice: "Change price",
+		changePriceConfirm: (n: number) =>
+			n === 1
+				? "Add SAR 10 to the price of 1 selected product"
+				: `Add SAR 10 to the price of ${n} selected products`,
 		askAlexandria: "Ask Alexandria to write descriptions",
 		delete: "Delete",
 		deleteConfirm: (n: number) =>
@@ -758,7 +764,15 @@ const copy = {
 		},
 		lowStock: "منخفض",
 		setStatus: "تعيين الحالة",
+		setStatusConfirm: (n: number) =>
+			n === 1
+				? "تعيين حالة منتج واحد إلى نشط"
+				: `تعيين حالة ${new Intl.NumberFormat("ar-EG-u-nu-arab").format(n)} منتجات إلى نشط`,
 		changePrice: "تغيير السعر",
+		changePriceConfirm: (n: number) =>
+			n === 1
+				? `إضافة ${new Intl.NumberFormat("ar-EG-u-nu-arab").format(10)} ر.س. إلى سعر منتج واحد`
+				: `إضافة ${new Intl.NumberFormat("ar-EG-u-nu-arab").format(10)} ر.س. إلى سعر ${new Intl.NumberFormat("ar-EG-u-nu-arab").format(n)} منتجات`,
 		askAlexandria: "اطلب من الإسكندرية كتابة الأوصاف",
 		delete: "حذف",
 		deleteConfirm: (n: number) =>
@@ -1146,6 +1160,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 			<Button
 				variant="soft"
 				size="sm"
+				data-agent-confirm={t.setStatusConfirm(rowIds.length)}
 				onClick={() => {
 					const set = new Set(rowIds);
 					setProducts((prev) => prev.map((p) => (set.has(p.id) ? { ...p, status: "live" } : p)));
@@ -1156,6 +1171,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 			<Button
 				variant="soft"
 				size="sm"
+				data-agent-confirm={t.changePriceConfirm(rowIds.length)}
 				onClick={() => {
 					const set = new Set(rowIds);
 					setProducts((prev) => prev.map((p) => (set.has(p.id) ? { ...p, price: p.price + 10 } : p)));

@@ -126,7 +126,7 @@ In development, `@openuidev/react-lang` mounts an OpenUI "Inspect" button on its
 Copyable page templates live under `templates/`. They are examples, not package exports.
 
 - Import library parts from `@tensquads/ui/react`, even where the library only re-exports a UI SDK part (for example `Select` and its parts).
-- Import icons from `@tensquads/ui/icons`.
+- Import icons from `@tensquads/ui/icons`. Do not draw new icons. New glyphs come from a design-system change (PLAN.md D54). Where an approved comp uses a glyph the set does not have, the template keeps that glyph as a local `aria-hidden` SVG with `currentColor` and lists it in its README.
 - The one direct UI SDK import in template code is `@ui-sdk/react/agent` (`createAgent`, `registerTools`) for agent tools.
 - When copying a template, also copy any sibling template folder it imports (for example, `templates/products/` imports `../app-shell/AppShell`, so copy `templates/app-shell/` next to it and import both `products.css` and `app-shell.css`). `templates/list-detail/` and `templates/team-board/` also need `templates/app-shell/`, and `templates/workflows/` needs `templates/workflow-builder/`.
 - Images in `templates/onboarding/data/menus.ts` use `makePhoto`, which accepts either a Vite URL string or a Next.js static image object (`{ src: string }`), so the onboarding template works in both Vite and Next.js without edits.
@@ -137,7 +137,7 @@ Follow [Next.js App Router in README.md](../../../README.md#nextjs-app-router) f
 
 - Install from a pinned commit (Node 20.20+ works for consumer apps) and import `fonts.css`, `tokens.css`, `styles.css`, and `base.css` after `@layer ui-sdk, tensquads;` in `app/globals.css`.
 - Copy portraits with `npx tensquads-ui copy-portraits public/squadmates/portraits` and wrap the body in `<SquadmatePortraits baseUrl="/squadmates/portraits">` in a server `app/layout.tsx` with `lang` and `dir` on `<html>`. `themeInitScript` sets `data-theme` from the stored choice or the system preference. For a fixed theme, set `data-theme="light"` or `data-theme="dark"` on `<html>` and omit `themeInitScript` and `ThemeToggle`.
-- Built client modules carry `"use client"`, so Server Components can render them directly with serializable props; put event handlers, `render` props, and client helper calls in `"use client"` wrappers. `themeInitScript`, `SQUADMATES`, `@tensquads/ui/tokens`, `@tensquads/ui/schemas`, `@tensquads/ui/icons`, workflow geometry helpers, and `@tensquads/ui/openui/server` stay server-safe.
+- Follow [Client vs. server-safe imports](../../../README.md#nextjs-app-router) for client boundaries and the server-safe export inventory.
 - In `app/api/chat/route.ts`, import from `@tensquads/ui/openui/server` and `@tensquads/ui/openui/server/anthropic`.
 
 ## OpenUI on the server

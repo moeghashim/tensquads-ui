@@ -53,6 +53,7 @@ Tick positions use numeric values before label formatting. For small values, pas
 ## Keyboard and accessibility
 
 - The chart renders as a named `region`. When `highlight` is set, a visually hidden description announces its label and formatted coordinates via `aria-describedby`.
+- When `points` is empty (`[]`), the React component still renders the chart `region` (with its accessible name from `label` or `"{yLabel} by {xLabel}"` / `"{yLabel} مقابل {xLabel}"`), axis titles, gridlines, and ticks, with no point buttons and no detail readout. If `highlight` is set, the highlight marker and its `aria-describedby` summary still render and determine the automatic domain; if both `points` is empty and `highlight` is omitted without explicit domains, both axes default to `[0, 10]`. OpenUI rejects an empty `points` array (`min(1)`).
 - Each point is a 24 px by 24 px `button` with an accessible name combining its label and formatted coordinates (for example `"Griddle & Co., Rating 4.6, Price (SAR) SAR 41"`) and `aria-pressed`.
 - Points share one roving tab stop (`createRovingFocus` from `@ui-sdk/core`). `ArrowRight` and `ArrowDown` move to the next point in ascending `x` order (`ArrowLeft` in RTL); `ArrowLeft` and `ArrowUp` move to the previous point (`ArrowRight` in RTL); `Home` and `End` jump to the first and last points.
 - `Enter` or `Space` selects the focused point. Moving focus with arrow keys does not change selection.

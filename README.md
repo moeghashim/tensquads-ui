@@ -288,7 +288,7 @@ Follow the [coding-agent reading order](#for-coding-agents). Import library icon
 
 5. **Client vs. server-safe imports:**
    - Every built module in `@tensquads/ui/react`, `@tensquads/ui/squadmates`, and `@tensquads/ui/openui` that uses React state, effects, refs, context, browser APIs, or UI SDK client parts starts with `"use client"`. Server Components can import and render those components directly, as long as every prop passed from the server is serializable. Define event handlers and function-valued props such as `render` in a `"use client"` wrapper.
-   - Server-safe exports (no `"use client"`): `themeInitScript`, `SQUADMATES`, `characterName`, `shownRoleTag`, `@tensquads/ui/tokens`, `@tensquads/ui/schemas`, `@tensquads/ui/icons`, workflow geometry helpers (`tidyLayout`, `nodeHeight`, `graphBounds`, `edgePath`, `portPosition`), `@tensquads/ui/openui/server`, and `@tensquads/ui/openui/server/anthropic`.
+   - Server-safe exports (no `"use client"`): `themeInitScript`, `squadmateCharacterName`, `squadmateStateLabel`, `squadmateAccessibleName`, and workflow geometry helpers (`tidyLayout`, `nodeHeight`, `graphBounds`, `edgePath`, `portPosition`, `DEFAULT_NODE_WIDTH`, `NODE_METRICS`) from `@tensquads/ui/react`; `SQUADMATES`, `AGENT_LOOP_STATES`, `characterName`, and `shownRoleTag` from `@tensquads/ui/squadmates`; `@tensquads/ui/tokens`, `@tensquads/ui/schemas`, `@tensquads/ui/icons`, `@tensquads/ui/openui/server`, and `@tensquads/ui/openui/server/anthropic`.
    - Call helpers exported from client modules (such as `createInitialProducts` and `createTeamBoardSampleData`) inside client code.
 
 6. **Copy templates and their sibling folders:**

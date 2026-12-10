@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { createAgent } from "@ui-sdk/react/agent";
 import { afterEach, expect, test, vi } from "vitest";
 import { type Product, Products } from "../../../templates/products/Products";
 
@@ -122,3 +123,94 @@ test.each(["Add product", "Duplicate"])("%s never reuses a deleted product ID wi
 	act(() => vi.advanceTimersByTime(500));
 	expect(newState()).toBe(expectedState);
 });
+
+test.each(["en", "ar"] as const)(
+	"marks bulk Set status, Change price, and Delete with data-agent-confirm and refuses them without allow (%s)",
+	async (locale) => {
+		stubBrowser();
+		const initialProducts: Product[] = [
+			{
+				id: "p-01",
+				sku: "OUD-0104",
+				name: { en: "Royal Cambodian Oud", ar: "عود كمبودي ملكي" },
+				price: 890,
+				stock: 14,
+				status: "draft",
+				category: "perfume",
+				updated: "2026-12-04",
+				featured: true,
+				description: "عود فاخر",
+				draftDescription: "عود فاخر",
+				descState: "done",
+			},
+			{
+				id: "p-02",
+				sku: "OUD-0118",
+				name: { en: "Taif Rose Attar", ar: "دهن ورد طائفي" },
+				price: 640,
+				stock: 4,
+				status: "draft",
+				category: "perfume",
+				updated: "2026-12-03",
+				featured: false,
+				description: "دهن ورد",
+				draftDescription: "دهن ورد",
+				descState: "done",
+			},
+		];
+
+		render(<Products locale={locale} initialProducts={initialProducts} />);
+
+		const grid = screen.getByRole("grid", { name: locale === "ar" ? "المنتجات" : "Products" });
+		const row1Check = grid.querySelector<HTMLElement>('tbody tr[data-row-id="p-01"] [role="checkbox"]')!;
+		const row2Check = grid.querySelector<HTMLElement>('tbody tr[data-row-id="p-02"] [role="checkbox"]')!;
+
+		// 1 selected row
+		fireEvent.click(row1Check);
+
+		const setStatusLabel = locale === "ar" ? "تعيين الحالة" : "Set status";
+		const changePriceLabel = locale === "ar" ? "تغيير السعر" : "Change price";
+		const deleteLabel = locale === "ar" ? "حذف" : "Delete";
+
+		const setStatusBtn = screen.getByRole("button", { name: setStatusLabel });
+		const changePriceBtn = screen.getByRole("button", { name: changePriceLabel });
+		const deleteBtn = screen.getByRole("button", { name: deleteLabel });
+
+		expect(setStatusBtn.getAttribute("data-agent-confirm")).toBe(
+			locale === "ar" ? "تعيين حالة منتج واحد إلى نشط" : "Set status of 1 selected product to Live",
+		);
+		expect(changePriceBtn.getAttribute("data-agent-confirm")).toBe(
+			locale === "ar" ? "إضافة ١٠ ر.س. إلى سعر منتج واحد" : "Add SAR 10 to the price of 1 selected product",
+		);
+		expect(deleteBtn.getAttribute("data-agent-confirm")).toBe(
+			locale === "ar" ? "حذف منتج واحد من الكتالوج" : "Delete 1 selected product from the catalog",
+		);
+
+		// 2 selected rows
+		fireEvent.click(row2Check);
+
+		expect(setStatusBtn.getAttribute("data-agent-confirm")).toBe(
+			locale === "ar" ? "تعيين حالة ٢ منتجات إلى نشط" : "Set status of 2 selected products to Live",
+		);
+		expect(changePriceBtn.getAttribute("data-agent-confirm")).toBe(
+			locale === "ar" ? "إضافة ١٠ ر.س. إلى سعر ٢ منتجات" : "Add SAR 10 to the price of 2 selected products",
+		);
+		expect(deleteBtn.getAttribute("data-agent-confirm")).toBe(
+			locale === "ar" ? "حذف ٢ منتجات من الكتالوج" : "Delete 2 selected products from the catalog",
+		);
+
+		// Agent cannot run these actions without allow
+		const agent = createAgent();
+		for (const label of [setStatusLabel, changePriceLabel, deleteLabel]) {
+			const result = await agent.act({ steps: [{ ref: label, action: "press" }] });
+			expect(result.ok).toBe(false);
+			expect(result.error?.message).toMatch(/needs a person/i);
+		}
+
+		// Rows remain unchanged
+		expect(grid.querySelectorAll("tbody tr[data-row-id]")).toHaveLength(2);
+		expect(grid.querySelector('tbody tr[data-row-id="p-01"] td[data-col="price"]')?.textContent).toContain(
+			locale === "ar" ? "٨٩٠" : "890",
+		);
+	},
+);
