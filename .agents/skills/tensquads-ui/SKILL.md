@@ -128,7 +128,7 @@ Copyable page templates live under `templates/`. They are examples, not package 
 - Import library parts from `@tensquads/ui/react`, even where the library only re-exports a UI SDK part (for example `Select` and its parts).
 - Import icons from `@tensquads/ui/icons`.
 - The one direct UI SDK import in template code is `@ui-sdk/react/agent` (`createAgent`, `registerTools`) for agent tools.
-- When copying a template, also copy any sibling template folder it imports (for example `templates/dashboard/` imports `../app-shell/AppShell`, so copy `templates/app-shell/` alongside it) and import both stylesheets.
+- When copying a template, also copy any sibling template folder it imports (for example, `templates/products/` imports `../app-shell/AppShell`, so copy `templates/app-shell/` next to it and import both `products.css` and `app-shell.css`). `templates/list-detail/` and `templates/team-board/` also need `templates/app-shell/`, and `templates/workflows/` needs `templates/workflow-builder/`.
 - Images in `templates/onboarding/data/menus.ts` use `makePhoto`, which accepts either a Vite URL string or a Next.js static image object (`{ src: string }`), so the onboarding template works in both Vite and Next.js without edits.
 
 ## Next.js App Router

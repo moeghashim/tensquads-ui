@@ -292,7 +292,7 @@ Follow the [coding-agent reading order](#for-coding-agents). Import library icon
    - Call helpers exported from client modules (such as `createInitialProducts` and `createTeamBoardSampleData`) inside client code.
 
 6. **Copy templates and their sibling folders:**
-   - Copy the template folder into your app together with any sibling folder it imports (for example, `templates/dashboard/` imports `../app-shell/AppShell`, so copy `templates/app-shell/` alongside it and import both stylesheets in `app/globals.css`).
+   - Copy the template folder into your app together with any sibling folder it imports (for example, `templates/products/` imports `../app-shell/AppShell`, so copy `templates/app-shell/` next to it and import both `products.css` and `app-shell.css` in `app/globals.css`). `templates/list-detail/` and `templates/team-board/` also need `templates/app-shell/`, and `templates/workflows/` needs `templates/workflow-builder/`.
    - Interactive template files under `templates/` already carry `"use client"`, so a server page can render them directly. Each template README lists which files are client files.
    - **Images in copied templates:** `makePhoto` in `templates/onboarding/data/menus.ts` accepts both a Vite URL string and a Next.js static image import object (`{ src: string }`), so the onboarding template works in Vite and Next.js without edits.
 
