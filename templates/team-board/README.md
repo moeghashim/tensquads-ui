@@ -8,7 +8,7 @@ A transport-agnostic collaborative workspace wrapped in `AppShell` where people 
 
 ## Files
 
-- `TeamBoard.tsx` — Renders `TeamBoard`, `TeamBoardProps`, plain-data types and `createTeamBoardSampleData`; client file.
+- `TeamBoard.tsx` — Renders `TeamBoard`, `TeamBoardProps`, plain-data types and `createTeamBoardSampleData`; client file (`"use client"`, can be rendered directly from a Next.js App Router server page).
 - `team-board.css` — Split thread and live-work grid, message layout, `66ch` message measure, phone switcher and timeline bottom-sheet styles; stylesheet, not a client file.
 
 ## Copy it

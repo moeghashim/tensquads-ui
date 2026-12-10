@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	Tooltip as UiTooltip,
 	TooltipArrow as UiTooltipArrow,

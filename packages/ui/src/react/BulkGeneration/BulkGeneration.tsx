@@ -1,3 +1,5 @@
+"use client";
+
 import { Checkbox, CheckboxGroup, CheckboxIndicator } from "@ui-sdk/react/checkbox";
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "@ui-sdk/react/progress";
 import { type ComponentProps, useEffect, useRef, useState } from "react";

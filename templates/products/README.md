@@ -8,7 +8,7 @@ A Calm-styled editable product catalog wrapped in `AppShell` using `RecordTable`
 
 ## Files
 
-- `Products.tsx` — Renders `Products`, `Product`, `ProductsProps`, `createInitialProducts` (40 sample products) and scripted agent-column handlers; client file.
+- `Products.tsx` — Renders `Products`, `Product`, `ProductsProps`, `createInitialProducts` (40 sample products) and scripted agent-column handlers; client file (`"use client"`, can be rendered directly from a Next.js App Router server page).
 - `products.css` — Catalog card header, view picker count alignment and responsive bar spacing; stylesheet, not a client file.
 
 ## Copy it

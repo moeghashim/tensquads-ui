@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	createTimeInputController,
 	TimeInput as UiTimeInput,

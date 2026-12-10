@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	type Combobox as UiCombobox,
 	type ComboboxArrow as UiComboboxArrow,

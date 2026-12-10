@@ -1,29 +1,13 @@
 "use client";
 
 import { createElement, useContext } from "react";
-import { z } from "zod/v4";
+import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useFormValue } from "../../openui/use-form-value.js";
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack, SliderValue } from "./Slider.js";
-
-const sliderProps = z
-	.object({
-		label: z.string().min(1),
-		value: z.number().default(50),
-		min: z.number().default(0),
-		max: z.number().default(100),
-		step: z.number().positive().default(1),
-		disabled: z.boolean().default(false),
-		name: z.string().min(1).optional(),
-	})
-	.refine(({ min, max }) => min < max, "Minimum must be less than maximum.")
-	.refine(({ value, min, max }) => value >= min && value <= max, "Initial value must be within bounds.")
-	.refine(({ value, min, step }) => {
-		const steps = (value - min) / step;
-		return Number.isFinite(steps) && Math.abs(steps - Math.round(steps)) <= 1e-8;
-	}, "Initial value must align with the step from minimum.");
+import { SliderOpenUISpec, sliderProps } from "./Slider.openui.schema.js";
 
 function StreamedSlider({ props }: { props: z.infer<typeof sliderProps> }) {
 	const locale = useContext(OpenUILocaleContext);
@@ -68,9 +52,7 @@ function StreamedSlider({ props }: { props: z.infer<typeof sliderProps> }) {
 }
 
 export const SliderOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Slider",
-	description: "An accessible range slider for choosing a numeric value within bounds.",
-	props: sliderProps,
+	...SliderOpenUISpec,
 	component: ({ props }) => {
 		const parsed = sliderProps.safeParse(props);
 		return parsed.success ? createElement(StreamedSlider, { props: parsed.data }) : null;

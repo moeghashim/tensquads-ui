@@ -1,17 +1,11 @@
+"use client";
+
 import { createElement, useEffect, useState } from "react";
-import { z } from "zod/v4";
+import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Button } from "../Button/Button.js";
-
-const drawerPropsSchema = z.object({
-	triggerLabel: z.string().min(1).describe("Visible label that opens the drawer"),
-	title: z.string().min(1).describe("Drawer title"),
-	description: z.string().min(1).describe("Short explanation shown under the title"),
-	body: z.string().min(1).describe("Drawer body text"),
-	closeLabel: z.string().min(1).describe("Label for the close button"),
-	side: z.enum(["inline-end", "inline-start", "bottom"]).default("inline-end").describe("Edge the drawer opens from"),
-});
+import { DrawerOpenUISpec, type drawerPropsSchema } from "./Drawer.openui.schema.js";
 
 type DrawerParts = typeof import("./Drawer.js");
 const loadDrawerParts = (import.meta as ImportMeta & { env?: { SSR?: boolean } }).env?.SSR
@@ -57,9 +51,7 @@ function DrawerOpenUIView({ props }: { props: z.infer<typeof drawerPropsSchema> 
 }
 
 export const DrawerOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Drawer",
-	description: "A sliding side panel on desktop that becomes a bottom sheet on phones.",
-	props: drawerPropsSchema,
+	...DrawerOpenUISpec,
 	component: DrawerOpenUIView,
 });
 

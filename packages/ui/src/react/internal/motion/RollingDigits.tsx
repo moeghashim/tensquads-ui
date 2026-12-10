@@ -1,3 +1,5 @@
+"use client";
+
 import { type CSSProperties, useState } from "react";
 
 const alphabets = ["0123456789", "٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹"];

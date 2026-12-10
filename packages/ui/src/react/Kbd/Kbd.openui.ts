@@ -1,20 +1,13 @@
 "use client";
 
 import { createElement } from "react";
-import { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Kbd, KbdGroup } from "./Kbd.js";
-
-const kbdPropsSchema = z.object({
-	keys: z.array(z.string().min(1)).min(1).describe('Ordered keycap labels, such as ["⌘", "K"] or ["Esc"]'),
-	label: z.string().min(1).nullable().optional().describe("Optional accessible label describing the shortcut"),
-});
+import { KbdOpenUISpec, kbdPropsSchema } from "./Kbd.openui.schema.js";
 
 export const KbdOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Kbd",
-	description: "A left-to-right isolated keyboard shortcut keycap or key combination.",
-	props: kbdPropsSchema,
+	...KbdOpenUISpec,
 	component: ({ props }) => {
 		const parsed = kbdPropsSchema.safeParse(props);
 		if (!parsed.success) return null;

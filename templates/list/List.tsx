@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, Card, DataTable, EmptyState, EntityCell, Input, PageHeader, StatusCell } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
 

@@ -93,12 +93,15 @@ The entry also exports `defineComponent`, `getRegisteredComponents`, and `create
 
 In development, `@openuidev/react-lang` mounts an OpenUI "Inspect" button on its own. It is a dev tool, not part of your screen. To hide it, add `[data-openui-devtools-root] { display: none; }` to the app's global stylesheet. See [TensquadsRenderer](../../../packages/ui/src/openui/TensquadsRenderer.md#hide-the-openui-inspect-button).
 
+## Next.js App Router
+
+Follow [Next.js App Router in README.md](../../../README.md#nextjs-app-router) for styles, portraits, server rendering, client prop and helper constraints, and route-handler imports. Template READMEs identify client files.
+
 ## OpenUI on the server
 
-Import backend helpers from `@tensquads/ui/openui/server`. Validate the request, build a prompt for the same locale as the client, then stream the provider response:
+Import backend helpers from `@tensquads/ui/openui/server`. That entry does not import React components or create React context, so it runs in Workers and Next.js App Router route handlers. Validate the request, build a prompt for the same locale as the client, then stream the provider response:
 
 ```ts
-import { createTensquadsLibrary } from "@tensquads/ui/openui";
 import {
   buildSystemPrompt,
   OpenUIServerError,
@@ -114,8 +117,7 @@ export async function handleOpenUI(request: Request, apiKey: string): Promise<Re
       return new Response("A user turn is required.", { status: 400 });
     }
     const locale = "ar" as const;
-    const library = createTensquadsLibrary(locale);
-    const system = buildSystemPrompt({ library, locale });
+    const system = buildSystemPrompt({ locale });
     const provider = createAnthropicProvider(apiKey);
     return await streamOpenUIResponse({ provider, system, turns, signal: request.signal });
   } catch (error) {
@@ -144,7 +146,7 @@ That section owns the host approval policy, the actions that need a person, and 
 Follow PLAN.md §12 and the D20 screenshot policy:
 
 1. Add `X.tsx`, `X.openui.ts`, `X.test.tsx`, and `X.md`. Explain in `X.md` if it has no OpenUI definition.
-2. Add English and Arabic fixture files and register the definition.
+2. Add English and Arabic fixture files. For OpenUI definitions, follow [Add an OpenUI component](../../../README.md#add-an-openui-component) for the shared server-safe schema and both registry entries.
 3. Test keyboard and focus behavior, all documented states, and the OpenUI round trip in both locales.
 4. Add preview coverage for English/LTR and Arabic/RTL in light and dark themes. Check mobile overflow and accessibility.
 5. Use Agent-UI tokens only. Keep screenshots as CI artifacts for review; do not add pixel comparisons or committed baselines.

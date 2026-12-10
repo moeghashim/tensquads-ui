@@ -1,3 +1,5 @@
+"use client";
+
 import { Icon } from "@tensquads/ui/icons";
 import {
 	Badge,
@@ -27,7 +29,7 @@ import {
 	type MenuCustomisation,
 	type MenuItem,
 	type MenuKind,
-} from "../data/menus.js";
+} from "../data/menus";
 import {
 	addOrderItem,
 	buildInitialOrder,
@@ -42,7 +44,7 @@ import {
 	type OrderTotals,
 	summarizeCustomisation,
 	updateOrderQuantity,
-} from "./menu-logic.js";
+} from "./menu-logic";
 
 export interface ConfirmedOrder {
 	readonly menu: MenuKind;

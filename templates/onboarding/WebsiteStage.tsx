@@ -1,3 +1,5 @@
+"use client";
+
 import { Icon } from "@tensquads/ui/icons";
 import {
 	Button,
@@ -8,10 +10,10 @@ import {
 } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
 import { useEffect, useMemo, useState } from "react";
-import { getMenu, type MenuKind } from "./data/menus.js";
-import { COMMON_COPY, getPathDataset } from "./data/onboarding-data.js";
-import { calculateUnitPrice } from "./menu/menu-logic.js";
-import { formatOnboardingSar, prefersReducedMotion, resolveWebsiteSections } from "./onboarding-logic.js";
+import { getMenu, type MenuKind } from "./data/menus";
+import { COMMON_COPY, getPathDataset } from "./data/onboarding-data";
+import { calculateUnitPrice } from "./menu/menu-logic";
+import { formatOnboardingSar, prefersReducedMotion, resolveWebsiteSections } from "./onboarding-logic";
 
 export interface WebsiteStageProps {
 	readonly path: MenuKind;
@@ -46,10 +48,7 @@ export function WebsiteStage({
 	const copy = dataset.copy[locale];
 	const common = COMMON_COPY[locale];
 
-	const [buildStep, setBuildStep] = useState<number>(() => {
-		if (typeof initialBuildStep === "number") return initialBuildStep;
-		return prefersReducedMotion() ? TOTAL_SECTIONS : 2;
-	});
+	const [buildStep, setBuildStep] = useState<number>(initialBuildStep ?? 2);
 	const [device, setDevice] = useState<WebsiteBuildDevice>(initialDevice);
 	const [frameLocale, setFrameLocale] = useState<Locale>(locale);
 	const [selectedSectionId, setSelectedSectionId] = useState<string | null>(initialSelectedSectionId);

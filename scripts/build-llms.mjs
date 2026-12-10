@@ -69,9 +69,11 @@ for (const directory of (await readdir(componentsRoot, { withFileTypes: true }))
 			.find((line) => line.trim() && !line.startsWith("#"))
 			?.trim();
 		// The OpenUI description is the shortest plain statement of what the component is.
-		const openui = files.includes(`${name}.openui.ts`)
-			? await readFile(join(componentDirectory, `${name}.openui.ts`), "utf8")
-			: "";
+		const openui = files.includes(`${name}.openui.schema.ts`)
+			? await readFile(join(componentDirectory, `${name}.openui.schema.ts`), "utf8")
+			: files.includes(`${name}.openui.ts`)
+				? await readFile(join(componentDirectory, `${name}.openui.ts`), "utf8")
+				: "";
 		const tagline = openui.match(/\n\tdescription:\s*"((?:[^"\\]|\\.)+)"/)?.[1];
 		entries.push({
 			name: markdown.match(/^# (\w+)\s*$/m)?.[1] ?? name,

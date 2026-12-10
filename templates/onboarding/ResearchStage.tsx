@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	ActivityFeed,
 	type ActivityFeedStep,
@@ -27,8 +29,8 @@ import {
 } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
 import { useEffect, useId, useMemo, useState } from "react";
-import type { MenuKind } from "./data/menus.js";
-import { AGENT_ROLES, COMMON_COPY, getPathDataset, type PriceFilter } from "./data/onboarding-data.js";
+import type { MenuKind } from "./data/menus";
+import { AGENT_ROLES, COMMON_COPY, getPathDataset, type PriceFilter } from "./data/onboarding-data";
 import {
 	filterCompetitors,
 	formatOnboardingDecimal,
@@ -36,7 +38,7 @@ import {
 	formatOnboardingSar,
 	prefersReducedMotion,
 	resolveSelectedCompetitorId,
-} from "./onboarding-logic.js";
+} from "./onboarding-logic";
 
 export type ResearchPhase = "live" | "result";
 
@@ -68,7 +70,7 @@ export function ResearchStage({
 	const common = COMMON_COPY[locale];
 	const openNowId = useId();
 
-	const [tickStep, setTickStep] = useState<number>(() => (prefersReducedMotion() ? LIVE_TICK_TOTAL : 1));
+	const [tickStep, setTickStep] = useState<number>(1);
 	const [priceFilter, setPriceFilter] = useState<PriceFilter>("all");
 	const [openNowOnly, setOpenNowOnly] = useState(false);
 	const [selectedId, setSelectedId] = useState<string | null>(

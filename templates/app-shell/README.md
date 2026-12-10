@@ -8,7 +8,7 @@ A two-column signed-in workspace frame with a persistent `Sidebar` (brand, works
 
 ## Files
 
-- `AppShell.tsx` — Renders the `AppShell` workspace layout, `appShellCopy` defaults and `AppShellProps` types; client file.
+- `AppShell.tsx` — Renders the `AppShell` workspace layout, `appShellCopy` defaults and `AppShellProps` types; not a client file (no hooks or event handlers, needs no `"use client"` directive, and can be rendered directly from a Next.js App Router server page).
 - `app-shell.css` — Layout grid, responsive sidebar breakpoints and floating launcher positioning; stylesheet, not a client file.
 
 ## Copy it

@@ -1,7 +1,7 @@
 "use client";
 
 import { createElement, Fragment } from "react";
-import { z } from "zod/v4";
+import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import {
@@ -13,17 +13,7 @@ import {
 	BreadcrumbsPage,
 	BreadcrumbsSeparator,
 } from "./Breadcrumbs.js";
-
-const breadcrumbItemSchema = z.object({
-	label: z.string().min(1),
-	href: z.string().min(1).optional(),
-	current: z.boolean().optional(),
-});
-
-const breadcrumbsPropsSchema = z.object({
-	label: z.string().min(1).default("Breadcrumb").describe("Accessible name for the breadcrumb navigation"),
-	items: z.array(breadcrumbItemSchema).min(1).describe("Ordered trail items from root to current page"),
-});
+import { BreadcrumbsOpenUISpec, breadcrumbsPropsSchema } from "./Breadcrumbs.openui.schema.js";
 
 function StreamedBreadcrumbs({ props }: { props: z.infer<typeof breadcrumbsPropsSchema> }) {
 	return createElement(
@@ -52,9 +42,7 @@ function StreamedBreadcrumbs({ props }: { props: z.infer<typeof breadcrumbsProps
 }
 
 export const BreadcrumbsOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Breadcrumbs",
-	description: "Hierarchical page trail with aria-current on the active page and RTL-mirrored separators.",
-	props: breadcrumbsPropsSchema,
+	...BreadcrumbsOpenUISpec,
 	component: ({ props }) => {
 		const parsed = breadcrumbsPropsSchema.safeParse(props);
 		return parsed.success ? createElement(StreamedBreadcrumbs, { props: parsed.data }) : null;

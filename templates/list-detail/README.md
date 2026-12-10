@@ -8,7 +8,7 @@ An operational orders workspace wrapped in `AppShell` with search, a status `Men
 
 ## Files
 
-- `ListDetail.tsx` — Renders `ListDetail`, `Order`, `ListDetailProps`, sample orders and filter/pagination logic; client file.
+- `ListDetail.tsx` — Renders `ListDetail`, `Order`, `ListDetailProps`, sample orders and filter/pagination logic; client file (`"use client"`, can be rendered directly from a Next.js App Router server page).
 - `list-detail.css` — Split master-detail grid, `12rem` search input, detail summary rows and mobile bottom-sheet styles; stylesheet, not a client file.
 
 ## Copy it

@@ -1,3 +1,5 @@
+"use client";
+
 import { Textarea as UiTextarea } from "@ui-sdk/react/textarea";
 import type { ComponentProps, FormEvent, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";

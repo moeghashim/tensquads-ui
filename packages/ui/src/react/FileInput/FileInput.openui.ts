@@ -1,7 +1,7 @@
 "use client";
 
 import { createElement, useContext } from "react";
-import { z } from "zod/v4";
+import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
@@ -16,6 +16,7 @@ import {
 	FileInputTrigger,
 	formatFileSize,
 } from "./FileInput.js";
+import { FileInputOpenUISpec, fileInputProps } from "./FileInput.openui.schema.js";
 
 function UploadIcon() {
 	return createElement(
@@ -50,16 +51,6 @@ function FileIcon() {
 		createElement("path", { d: "M9 2.5v3h3" }),
 	);
 }
-
-const fileInputProps = z.object({
-	label: z.string().min(1),
-	description: z.string().optional(),
-	buttonLabel: z.string().min(1).optional(),
-	accept: z.array(z.string().min(1)).max(20).optional(),
-	multiple: z.boolean().default(false),
-	disabled: z.boolean().default(false),
-	name: z.string().min(1).optional(),
-});
 
 function StreamedFileInput({ props }: { props: z.infer<typeof fileInputProps> }) {
 	const locale = useContext(OpenUILocaleContext);
@@ -119,9 +110,7 @@ function StreamedFileInput({ props }: { props: z.infer<typeof fileInputProps> })
 }
 
 export const FileInputOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "FileInput",
-	description: "A file dropzone with a keyboard trigger and removable file list.",
-	props: fileInputProps,
+	...FileInputOpenUISpec,
 	component: ({ props }) => {
 		const parsed = fileInputProps.safeParse(props);
 		return parsed.success ? createElement(StreamedFileInput, { props: parsed.data }) : null;

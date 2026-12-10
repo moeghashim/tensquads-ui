@@ -1,3 +1,5 @@
+"use client";
+
 import { Icon } from "@tensquads/ui/icons";
 import {
 	type AgentCellState,

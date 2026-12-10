@@ -727,14 +727,9 @@ export {
 } from "./Slider/Slider.js";
 export type { SplitButtonItem, SplitButtonProps, SplitButtonVariant } from "./SplitButton/SplitButton.js";
 export { SplitButton } from "./SplitButton/SplitButton.js";
+export { squadmateAccessibleName, squadmateCharacterName, squadmateStateLabel } from "./Squadmate/labels.js";
 export type { SquadmatePortraitsProps, SquadmateProps } from "./Squadmate/Squadmate.js";
-export {
-	Squadmate,
-	SquadmatePortraits,
-	squadmateAccessibleName,
-	squadmateCharacterName,
-	squadmateStateLabel,
-} from "./Squadmate/Squadmate.js";
+export { Squadmate, SquadmatePortraits } from "./Squadmate/Squadmate.js";
 export type {
 	StageTrackProps,
 	StageTrackStage,
@@ -746,7 +741,8 @@ export { StarterCards } from "./StarterCards/StarterCards.js";
 export type { StatTileDelta, StatTileProps } from "./StatTile/StatTile.js";
 export { StatTile } from "./StatTile/StatTile.js";
 export type { StatusIconProps, WorkflowStatus } from "./StatusIcon/StatusIcon.js";
-export { StatusIcon, statusIconLabel, WORKFLOW_STATUSES } from "./StatusIcon/StatusIcon.js";
+export { StatusIcon } from "./StatusIcon/StatusIcon.js";
+export { statusIconLabel, WORKFLOW_STATUSES } from "./StatusIcon/status.js";
 export type { SuggestionItem, SuggestionsProps } from "./Suggestions/Suggestions.js";
 export { Suggestions } from "./Suggestions/Suggestions.js";
 export type { SwitchProps, SwitchThumbProps } from "./Switch/Switch.js";
@@ -778,7 +774,8 @@ export { TaskQueue } from "./TaskQueue/TaskQueue.js";
 export type { TextareaProps } from "./Textarea/Textarea.js";
 export { createInputController, Textarea } from "./Textarea/Textarea.js";
 export type { ThemeToggleLabels, ThemeToggleProps } from "./ThemeToggle/ThemeToggle.js";
-export { ThemeToggle, themeInitScript, themePreference } from "./ThemeToggle/ThemeToggle.js";
+export { ThemeToggle, themePreference } from "./ThemeToggle/ThemeToggle.js";
+export { themeInitScript } from "./ThemeToggle/theme-init.js";
 export type { TimeInputProps, TimeInputSegmentProps } from "./TimeInput/TimeInput.js";
 export { createTimeInputController, TimeInput, TimeInputSegment } from "./TimeInput/TimeInput.js";
 export type {

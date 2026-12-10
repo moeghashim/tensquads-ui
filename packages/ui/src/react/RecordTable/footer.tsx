@@ -1,3 +1,5 @@
+"use client";
+
 // Adapted from Signalt's record table (github.com/Codehagen/Table, MIT).
 
 import { type ReactElement, useState } from "react";

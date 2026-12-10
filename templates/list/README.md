@@ -8,7 +8,7 @@ A searchable, filterable `DataTable` of company accounts inside a raised `Card` 
 
 ## Files
 
-- `List.tsx` — Renders `List`, sample accounts and `ListProps`; client file.
+- `List.tsx` — Renders `List`, sample accounts and `ListProps`; client file (`"use client"`, can be rendered directly from a Next.js App Router server page).
 - `list.css` — Card header toolbar layout, `12rem` search input width and mobile wrapping; stylesheet, not a client file.
 
 ## Copy it

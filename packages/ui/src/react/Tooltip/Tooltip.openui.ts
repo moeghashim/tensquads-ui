@@ -1,18 +1,14 @@
+"use client";
+
 import { createElement } from "react";
-import { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { Button } from "../Button/Button.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./Tooltip.js";
+import { TooltipOpenUISpec } from "./Tooltip.openui.schema.js";
 
 export const TooltipOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Tooltip",
-	description: "A short hint shown when a control receives focus or hover.",
-	props: z.object({
-		label: z.string().min(1).describe("Accessible name of the trigger"),
-		hint: z.string().min(1).describe("Short tooltip text"),
-		side: z.enum(["top", "right", "bottom", "left"]).default("top"),
-	}),
+	...TooltipOpenUISpec,
 	component: ({ props }) =>
 		createElement(
 			Tooltip,

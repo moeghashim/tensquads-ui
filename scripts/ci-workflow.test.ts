@@ -179,6 +179,11 @@ function resolveCommand(
 	previewScripts: Record<string, string>,
 ): LeafCommand[] {
 	const trimmed = command.trim();
+	if (trimmed.includes("&&")) {
+		return trimmed
+			.split(/\s+&&\s+/)
+			.flatMap((part) => resolveCommand(part, cwd, rootScripts, previewScripts));
+	}
 
 	const parallelMatch = trimmed.match(/^node (?:\.\.\/\.\.\/)?scripts\/run-parallel\.mjs\s+(.+)$/);
 	if (parallelMatch) {
@@ -493,7 +498,7 @@ describe("CI workflow coverage", () => {
 
 		const verifyJob = jobs.verify;
 		expect(verifyJob).toBeDefined();
-		const requiredJobs = ["check", "unit", "git-install", "e2e"];
+		const requiredJobs = ["check", "unit", "git-install", "next-consumer", "e2e"];
 		expect(verifyJob?.needs.toSorted()).toEqual(requiredJobs.toSorted());
 
 		const verifyGuard = verifyJob?.steps.find((step) => step.run === "exit 1")?.if ?? "";

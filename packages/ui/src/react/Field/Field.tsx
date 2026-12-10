@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	Field as UiField,
 	FieldControl as UiFieldControl,

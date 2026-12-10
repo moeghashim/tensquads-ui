@@ -13,19 +13,21 @@ A five-stage multi-agent onboarding journey with a sticky top bar (brand mark at
 
 ## Files
 
-- `OnboardingDemo.tsx` — Root component coordinating the top bar, Petra squad panel, `StageTrack` and stage transitions; client file.
-- `InterviewStage.tsx` — Idea interview conversation, quick-reply chips and composer; client file.
-- `ResearchStage.tsx` — Host-driven `ActivityFeed`, filters, `CompetitorMap`, `DataTable`, `Bars` price and theme charts, `ScatterPlot`, `HoursGrid` and `InsightCard` gap cards; client file.
-- `WebsiteStage.tsx` — `WebsiteBuildFrame` section assembly, research "why" notes and applied gap callouts; client file.
+- `OnboardingDemo.tsx` — Root component coordinating the top bar, Petra squad panel, `StageTrack` and stage transitions; client file (`"use client"`, can be rendered directly from a Next.js App Router server page).
+- `InterviewStage.tsx` — Idea interview conversation, quick-reply chips and composer; client file (`"use client"`).
+- `ResearchStage.tsx` — Host-driven `ActivityFeed`, filters, `CompetitorMap`, `DataTable`, `Bars` price and theme charts, `ScatterPlot`, `HoursGrid` and `InsightCard` gap cards; client file (`"use client"`).
+- `WebsiteStage.tsx` — `WebsiteBuildFrame` section assembly, research "why" notes and applied gap callouts; client file (`"use client"`).
 - `onboarding-logic.ts` — Pure idea classification, competitor filtering, website section resolution and number/SAR formatting helpers; shared module, not a client file.
 - `onboarding.css` — Top bar, stage layouts, responsive breakpoints and reduced-motion rules; stylesheet, not a client file.
 - `data/onboarding-data.ts` — Invented English and Arabic demo datasets for Burgers, Café and Cantina; data module, not a client file.
 - `data/menus.ts` — Menu items, dietary/allergen metadata, pricing and WebP photo imports for Burgers (`Night Griddle`), Café (`Dunes Roastery`) and Cantina (`Sol & Comal Cantina`); data module, not a client file.
-- `menu/MenuKiosk.tsx` — Tap-only interactive menu kiosk with category tabs, customisation `Drawer`, cart summary and checkout receipt; client file.
+- `menu/MenuKiosk.tsx` — Tap-only interactive menu kiosk with category tabs, customisation `Drawer`, cart summary and checkout receipt; client file (`"use client"`, can be rendered directly from a Next.js App Router server page).
 - `menu/menu-logic.ts` — Pure cart pricing, 15% VAT totals, dietary exclusion and formatting helpers; shared module, not a client file.
 - `menu/menu-kiosk.css` — Menu grid, sticky order summary, customisation drawer and responsive breakpoints; stylesheet, not a client file.
 
 ### Assets
+
+Menu photos work with Vite URL strings and Next.js static image objects. `data/menus.ts` normalizes both sizes to URL strings.
 
 All 52 food photos in `assets/` are 320 px and 640 px WebP image assets adapted from [`github.com/moeghashim/interactive-menu`](https://github.com/moeghashim/interactive-menu) (not client files):
 
@@ -132,7 +134,7 @@ All district names, competitors, reviews, prices and order figures are invented 
 
 ## Motion and reduced motion
 
-Completed `StageTrack` rails fill and only the active stage's `Squadmate` animates. During live research, the template's timer drives `ActivityFeed` step states and rolling counts, and `WebsiteBuildFrame` assembles section by section (`--ts-duration-enter`, 240 ms). Under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]`, the `ActivityFeed` shows its finished state at once (resolving immediately to the completed research report) and `WebsiteBuildFrame` renders every section done immediately without animations.
+Completed `StageTrack` rails fill and only the active stage's `Squadmate` animates. During live research, the template's timer drives `ActivityFeed` step states and rolling counts, and `WebsiteBuildFrame` assembles section by section (`--ts-duration-enter`, 240 ms). Server rendering and the first client render use the same initial state. After hydration, `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]` resolves live research to the completed report and finishes website assembly without animations. An explicit `initialWebsiteBuildStep` keeps the requested build state.
 
 ## Right to left
 

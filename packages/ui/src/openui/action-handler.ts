@@ -1,3 +1,5 @@
+"use client";
+
 import type { ActionEvent } from "@openuidev/react-lang";
 import { createContext } from "react";
 

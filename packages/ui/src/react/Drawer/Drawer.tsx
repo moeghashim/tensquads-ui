@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	createDrawerController,
 	Drawer as UiDrawer,

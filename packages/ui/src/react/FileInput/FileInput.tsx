@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	createFileInputController,
 	type FileRejection,

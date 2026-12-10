@@ -1,3 +1,5 @@
+"use client";
+
 import { Switch as UiSwitch, SwitchThumb as UiSwitchThumb } from "@ui-sdk/react/switch";
 import type { ComponentProps } from "react";
 

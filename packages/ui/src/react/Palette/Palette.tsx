@@ -1,3 +1,5 @@
+"use client";
+
 import { bindDrag, type ChangeSource, definePrimitive, dragThreshold } from "@ui-sdk/core";
 import { Button as UiButton } from "@ui-sdk/react/button";
 import { createParts } from "@ui-sdk/react/primitive";

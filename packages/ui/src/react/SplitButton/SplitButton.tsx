@@ -1,3 +1,5 @@
+"use client";
+
 import type { ComponentProps, ReactNode } from "react";
 import { Fragment } from "react";
 import type { Locale } from "../../schemas/index.js";

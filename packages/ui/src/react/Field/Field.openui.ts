@@ -1,24 +1,15 @@
+"use client";
+
 import { createElement } from "react";
-import { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useTextField } from "../../openui/use-text-field.js";
 import { Input } from "../Input/Input.js";
 import { Field, FieldDescription, FieldError, FieldLabel } from "./Field.js";
+import { FieldOpenUISpec } from "./Field.openui.schema.js";
 
 export const FieldOpenUI: OpenUIComponentDefinition = defineComponent({
-	name: "Field",
-	description: "A labeled text input with optional description and validation message.",
-	props: z.object({
-		label: z.string().min(1).describe("Visible field label"),
-		name: z.string().min(1),
-		placeholder: z.string().optional(),
-		value: z.string().optional(),
-		description: z.string().optional(),
-		error: z.string().optional(),
-		disabled: z.boolean().default(false),
-		readOnly: z.boolean().default(false),
-	}),
+	...FieldOpenUISpec,
 	component: ({ props }) => {
 		const field = useTextField(props.name, props.value ?? "", "Field");
 		const disabled = props.disabled || field.isStreaming;

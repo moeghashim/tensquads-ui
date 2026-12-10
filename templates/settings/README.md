@@ -8,7 +8,7 @@ A workspace policy screen with a rulebook `Card` of toggleable `Switch` rows, an
 
 ## Files
 
-- `Settings.tsx` — Renders `Settings`, `settingsCopy` defaults and `SettingsProps`; client file.
+- `Settings.tsx` — Renders `Settings`, `settingsCopy` defaults and `SettingsProps`; client file (`"use client"`, can be rendered directly from a Next.js App Router server page).
 - `settings.css` — Two-column form and limits grid (`3fr` / `2fr`), rule row spacing and responsive stacking; stylesheet, not a client file.
 
 ## Copy it

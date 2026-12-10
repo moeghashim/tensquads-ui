@@ -8,7 +8,7 @@ A one-on-one assistant workspace with Petra, a scrolling `Chat` log, mixed Markd
 
 ## Files
 
-- `ChatPage.tsx` — Renders `ChatPage`, the scripted demo transport and `ChatPageProps`; client file.
+- `ChatPage.tsx` — Renders `ChatPage`, the scripted demo transport and `ChatPageProps`; client file (`"use client"`, can be rendered directly from a Next.js App Router server page).
 - `chat.css` — Two-column chat and hand-offs grid, message column widths and responsive stacking; stylesheet, not a client file.
 
 ## Copy it

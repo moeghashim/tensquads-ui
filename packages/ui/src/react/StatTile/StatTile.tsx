@@ -1,3 +1,5 @@
+"use client";
+
 import type { ComponentProps, CSSProperties } from "react";
 import { RollingDigits } from "../internal/motion/RollingDigits.js";
 import { useRevealOnce } from "../internal/motion/useRevealOnce.js";
