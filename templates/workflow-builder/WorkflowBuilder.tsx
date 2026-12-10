@@ -470,7 +470,7 @@ export function WorkflowBuilder({
 			items: sections.flatMap(({ items }) =>
 				items.map(({ kind, label }) => ({
 					id: `add-${kind}`,
-					label,
+					label: copy.addCommand(label),
 					icon: nodeIcon(kind),
 					onSelect: () => revealCommand(insert(kind)),
 				})),
@@ -481,7 +481,7 @@ export function WorkflowBuilder({
 			label: copy.jump,
 			items: graph.nodes.map((node) => ({
 				id: `jump-${node.id}`,
-				label: nameOf(node),
+				label: copy.jumpCommand(nameOf(node)),
 				icon: nodeIcon(node.kind),
 				onSelect: () => {
 					setSelection({ nodes: [node.id], edges: [] });
@@ -717,7 +717,10 @@ export function WorkflowBuilder({
 									<Button
 										variant="ghost"
 										className="builder-phone-step"
-										aria-label={`${nameOf(node)}${node.meta ? ` ${node.meta}` : ""}${needsYou ? ` ${copy.needsYou}` : ""}`}
+										aria-label={nameOf(node)}
+										aria-description={
+											[node.meta, needsYou ? copy.needsYou : undefined].filter(Boolean).join(" · ") || undefined
+										}
 										data-node-id={node.id}
 										data-path={!paused && onPath ? "true" : undefined}
 										data-state={nodeState}
@@ -743,7 +746,7 @@ export function WorkflowBuilder({
 												{node.meta && (
 													<>
 														{" "}
-														<span>{node.meta}</span>
+														<span aria-hidden="true">{node.meta}</span>
 													</>
 												)}
 											</span>
@@ -751,7 +754,9 @@ export function WorkflowBuilder({
 										{needsYou && (
 											<>
 												{" "}
-												<Badge tone="warning">{copy.needsYou}</Badge>
+												<Badge tone="warning" aria-hidden="true">
+													{copy.needsYou}
+												</Badge>
 											</>
 										)}
 									</Button>

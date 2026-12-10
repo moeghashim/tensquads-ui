@@ -832,6 +832,12 @@ function templateSlugFromFile(file) {
 	return match ? match[1] : null;
 }
 
+function templateRoutes(slug, dynamicRoutes) {
+	if (slug === "workflow-builder") return ["/nodes", ...(dynamicRoutes.get("nodes.$id.tsx") ?? [])];
+	if (slug === "workflows") return ["/workflows"];
+	return [`/templates/${slug}`];
+}
+
 function routesFromPreviewRouteFile(file, dynamicRoutes) {
 	const match = /^apps\/preview\/src\/routes\/([^/]+)\.tsx$/.exec(file);
 	if (!match) return null;
@@ -1087,7 +1093,7 @@ export function selectE2E({
 
 			const slug = templateSlugFromFile(current);
 			if (slug) {
-				affectedRoutes.add(`/templates/${slug}`);
+				for (const route of templateRoutes(slug, dynamicRoutes)) affectedRoutes.add(route);
 			}
 
 			if (current.startsWith("e2e/") && current.endsWith(".spec.ts") && !SMOKE_SLICE_RE.test(current)) {
@@ -1212,10 +1218,10 @@ export function selectE2E({
 		// Case 4: Template files under templates/<slug>/**
 		const slug = templateSlugFromFile(file);
 		if (slug) {
-			affectedRoutes.add(`/templates/${slug}`);
+			for (const route of templateRoutes(slug, dynamicRoutes)) affectedRoutes.add(route);
 			if (file.endsWith("README.md")) {
 				docsChanged = true;
-				reasons.push(`Template docs changed: ${file} -> /templates/${slug}`);
+				reasons.push(`Template docs changed: ${file} -> ${templateRoutes(slug, dynamicRoutes).join(", ")}`);
 				continue;
 			}
 			if (/\.(ts|tsx|css)$/.test(file)) {
@@ -1228,7 +1234,7 @@ export function selectE2E({
 						round2,
 					);
 				}
-				reasons.push(`Template changed: ${file} -> /templates/${slug}`);
+				reasons.push(`Template changed: ${file} -> ${templateRoutes(slug, dynamicRoutes).join(", ")}`);
 				continue;
 			}
 			return fullResult(allSpecs, [`Unmapped template file: ${file}`], totalSeconds, round2);

@@ -1,14 +1,19 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
 import { afterEach, expect, test, vi } from "vitest";
 import { builderCopy } from "../../../templates/workflow-builder/copy";
-import { nodeAccessibleNames } from "../../../templates/workflow-builder/node-accessible-names";
 import { demoWorkflow } from "../../../templates/workflow-builder/demo-workflows";
+import { nodeAccessibleNames } from "../../../templates/workflow-builder/node-accessible-names";
 import { WorkflowBuilder } from "../../../templates/workflow-builder/WorkflowBuilder";
 import { Workflows } from "../../../templates/workflows/Workflows";
 
 const agent = createAgent();
+
+Object.defineProperty(Element.prototype, "getAnimations", { configurable: true, value: () => [] });
+Object.defineProperty(Element.prototype, "checkVisibility", { configurable: true, value: () => true });
+Object.defineProperty(HTMLElement.prototype, "showPopover", { configurable: true, value: () => {} });
+Object.defineProperty(HTMLElement.prototype, "hidePopover", { configurable: true, value: () => {} });
 
 class ResizeObserverStub {
 	observe() {}
@@ -66,7 +71,7 @@ for (const locale of ["en", "ar"] as const) {
 				);
 				if (mode === "phone") {
 					expect(labels).toEqual(expect.arrayContaining(["Start", "End"]));
-					expect(labels.some((label) => label.includes("Refund agent Agent · Pisa"))).toBe(true);
+					expect(labels).toContain("Refund agent");
 				}
 			} else {
 				expect(labels).toEqual(
@@ -74,7 +79,7 @@ for (const locale of ["en", "ar"] as const) {
 				);
 				if (mode === "phone") {
 					expect(labels).toEqual(expect.arrayContaining(["البداية", "النهاية"]));
-					expect(labels.some((label) => label.includes("وكيل الاسترداد وكيل · بيزا"))).toBe(true);
+					expect(labels).toContain("وكيل الاسترداد");
 				}
 			}
 		});
@@ -124,12 +129,84 @@ for (const locale of ["en", "ar"] as const) {
 		fireEvent.click(steps().getByRole("button", { name: second }));
 		fireEvent.click(screen.getByRole("button", { name: `${copy.duplicate} ⌘D` }));
 		assertUnique();
-		fireEvent.change(screen.getByRole("textbox", { name: copy.title }), { target: { value: end } });
+		fireEvent.input(screen.getByRole("textbox", { name: copy.title }), { target: { value: end } });
 		expect(steps().getByRole("button", { name: locale === "en" ? "End (3)" : "النهاية (٣)" }).textContent).toBe(end);
 		assertUnique();
 		fireEvent.keyDown(window, { key: "z", ctrlKey: true });
 		assertUnique();
 		fireEvent.keyDown(window, { key: "z", ctrlKey: true, shiftKey: true });
 		assertUnique();
+	});
+}
+
+for (const locale of ["en", "ar"] as const) {
+	test(`reserved titles, duplicate steps and command actions stay distinct in ${locale}`, async () => {
+		stubBrowser(true);
+		const copy = builderCopy[locale];
+		const end = locale === "en" ? "End" : "النهاية";
+		const start = locale === "en" ? "Start" : "البداية";
+		const reserved = locale === "en" ? "End (1)" : "النهاية (١)";
+		const expectedEnds =
+			locale === "en" ? ["End (2)", "End (3)", "End (1)"] : ["النهاية (٢)", "النهاية (٣)", "النهاية (١)"];
+		render(
+			<>
+				<style>{"[popover] { display: block !important }"}</style>
+				<WorkflowBuilder workflow={demoWorkflow("support", locale)} locale={locale} />
+			</>,
+		);
+		const steps = () => within(screen.getByRole("region", { name: copy.stepsLabel }));
+		const assertDistinct = (names: string[]) => {
+			expect(names.length).toBeGreaterThan(0);
+			expect(names.every((name) => name.trim().length > 0)).toBe(true);
+			expect(new Set(names).size).toBe(names.length);
+		};
+		const assertSurfaces = async () => {
+			const controls = agent.snapshot().filter((entry) => !entry.offPage && entry.component !== "more");
+			assertDistinct(controls.map((entry) => entry.label ?? ""));
+			for (const name of expectedEnds) {
+				expect(steps().getByRole("button", { name }).textContent).toBe(name === reserved ? reserved : end);
+			}
+			fireEvent.click(steps().getByRole("button", { name: start }));
+			const trigger = screen.getByRole("combobox", { name: `+ ${copy.connect}` });
+			fireEvent.keyDown(trigger, { key: "ArrowDown" });
+			const options = await screen.findAllByRole("option", { hidden: true });
+			assertDistinct(options.map((option) => option.textContent?.trim() ?? ""));
+			for (const name of expectedEnds) {
+				expect(options.some((option) => option.textContent?.trim() === name)).toBe(true);
+			}
+			fireEvent.keyDown(trigger, { key: "Escape" });
+			await waitFor(() => expect(trigger.getAttribute("aria-expanded")).toBe("false"));
+			fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+			const dialog = await screen.findByRole("dialog", { name: copy.find.title });
+			const commands = await within(dialog).findAllByRole("option");
+			assertDistinct(commands.map((command) => command.textContent?.trim() ?? ""));
+			for (const name of expectedEnds) {
+				expect(within(dialog).getByRole("option", {
+					name: locale === "en" ? `Go to ${name}` : `انتقل إلى ${name}`,
+				})).toBeTruthy();
+			}
+			fireEvent.keyDown(within(dialog).getByRole("combobox"), { key: "Escape" });
+			await waitFor(() => expect(screen.queryByRole("dialog", { name: copy.find.title })).toBeNull());
+		};
+		fireEvent.click(screen.getByRole("button", { name: copy.paletteLabels.end }));
+		fireEvent.click(screen.getByRole("button", { name: copy.paletteLabels.end }));
+		fireEvent.input(screen.getByRole("textbox", { name: copy.title }), { target: { value: reserved } });
+		await assertSurfaces();
+		const transformName = locale === "en" ? "Transform" : "تحويل";
+		fireEvent.click(screen.getByRole("button", { name: transformName }));
+		await assertSurfaces();
+		fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+		const dialog = await screen.findByRole("dialog", { name: copy.find.title });
+		expect(within(dialog).getByRole("option", {
+			name: locale === "en" ? `Add ${transformName}` : `أضف ${transformName}`,
+		})).toBeTruthy();
+		expect(within(dialog).getByRole("option", {
+			name: locale === "en" ? `Go to ${transformName}` : `انتقل إلى ${transformName}`,
+		})).toBeTruthy();
+		fireEvent.keyDown(within(dialog).getByRole("combobox"), { key: "Escape" });
+		await waitFor(() => expect(screen.queryByRole("dialog", { name: copy.find.title })).toBeNull());
+		fireEvent.click(steps().getByRole("button", { name: reserved }));
+		fireEvent.click(screen.getByRole("button", { name: `${copy.duplicate} ⌘D` }));
+		await assertSurfaces();
 	});
 }
