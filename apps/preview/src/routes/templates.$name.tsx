@@ -356,7 +356,8 @@ function TemplateCopyIt({ markdown, templateDir }: { markdown: string; templateD
 		<div className="doc-sec__lead" lang="en" dir="ltr">
 			{blocks.map((block) =>
 				block.type === "code" ? (
-					<pre key={`code:${block.text}`} className="doc-copy-it__code">
+					// biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable code regions must be keyboard focusable
+					<pre key={`code:${block.text}`} className="doc-copy-it__code" tabIndex={0}>
 						<code>{block.text}</code>
 					</pre>
 				) : (

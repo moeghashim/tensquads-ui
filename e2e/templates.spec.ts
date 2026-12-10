@@ -133,6 +133,25 @@ const templateDocs = {
 	},
 } as const;
 
+test("dashboard layout instructions support keyboard scrolling", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/dashboard"), "Route /templates/dashboard not in E2E_ROUTES");
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/dashboard");
+	const layout = page.locator("section", {
+		has: page.getByRole("heading", { name: "Layout and responsive behavior", exact: true }),
+	});
+	const code = layout.locator("pre");
+	await code.scrollIntoViewIfNeeded();
+	expect(await code.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
+	await expectAccessible(page);
+	const previous = page.locator("#code .code-card__body");
+	await previous.focus();
+	await page.keyboard.press("Tab");
+	await expect(code).toBeFocused();
+	await page.keyboard.press("ArrowRight");
+	await expect.poll(() => code.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+});
+
 test("templates index renders featured card and 3x2 grid", async ({ page }) => {
 	test.skip(!isRoutePrefixSelected("/templates"), "No /templates route in E2E_ROUTES");
 	await page.setViewportSize({ width: 1440, height: 900 });
