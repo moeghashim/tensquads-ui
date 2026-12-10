@@ -298,7 +298,7 @@ describe("OpenUI server helpers", () => {
 		expect(modules.filter((id) => /packages\/ui\/src\/react\/[^/]+\/[^/]+\.tsx$/.test(id))).toEqual([]);
 	});
 
-	it("compiles the documented OpenUIStreamProvider examples against public @tensquads/ui/openui/server types", () => {
+	it("compiles documented providers and executes their already-aborted signal contract", () => {
 		const root = process.cwd();
 		const readme = readFileSync(join(root, "README.md"), "utf8");
 		const skill = readFileSync(join(root, ".agents/skills/tensquads-ui/SKILL.md"), "utf8");
@@ -337,6 +337,43 @@ describe("OpenUI server helpers", () => {
 				encoding: "utf8",
 				stdio: "pipe",
 			});
+			writeFileSync(
+				join(tempDir, "verify-providers.mjs"),
+				`
+import assert from "node:assert/strict";
+import { createFetchProvider } from "./readme-provider.ts";
+import { createScriptedProvider } from "./skill-provider.ts";
+
+async function collect(stream) {
+  const chunks = [];
+  for await (const chunk of stream) chunks.push(chunk);
+  return chunks;
+}
+
+let requests = 0;
+globalThis.fetch = async () => {
+  requests++;
+  return new Response("reply");
+};
+const controller = new AbortController();
+controller.abort();
+const input = { system: "prompt", turns: [], signal: controller.signal };
+const fetched = createFetchProvider("https://provider.test", "test-key");
+const scripted = createScriptedProvider(["first", "second"]);
+assert.deepEqual(await collect(fetched.stream(input)), []);
+assert.equal(requests, 0);
+assert.deepEqual(await collect(scripted.stream(input)), []);
+assert.deepEqual(await collect(fetched.stream({ system: "prompt", turns: [] })), ["reply"]);
+assert.equal(requests, 1);
+assert.deepEqual(await collect(scripted.stream({ system: "prompt", turns: [] })), ["first", "second"]);
+const later = new AbortController();
+const iterator = scripted.stream({ system: "prompt", turns: [], signal: later.signal })[Symbol.asyncIterator]();
+assert.deepEqual(await iterator.next(), { value: "first", done: false });
+later.abort();
+assert.equal((await iterator.next()).done, true);
+`,
+			);
+			execFileSync(process.execPath, [join(tempDir, "verify-providers.mjs")], { encoding: "utf8", stdio: "pipe" });
 		} finally {
 			rmSync(tempDir, { recursive: true, force: true });
 		}

@@ -378,7 +378,7 @@ export function GeneratedPanel({ stream }: { stream: string | null }) {
 
 The entry also exports `defineComponent`, `getRegisteredComponents`, and `createTensquadsLibrary(locale)`. Components register typed, serializable props. The renderer creates its library lazily and reports parse and render errors through `onError` (calling it with `[]` when a render has no errors or errors clear).
 
-OpenUI Lang calls take positional arguments in the exact order of each component's signature in its `X.md` doc (matching its `X.openui.schema.ts` declaration order). Trailing optional arguments (marked with `?`) may be omitted. To skip an optional argument before a later argument, pass `null`; passing `null` for an optional parameter with a default applies that default, while passing `null` for a required parameter without a default fails validation.
+OpenUI Lang calls take positional arguments in the exact order of each component's signature in its `X.md` doc (matching its `X.openui.schema.ts` declaration order). Trailing optional arguments (marked with `?`) may be omitted. Pass `null` to skip a non-nullable optional argument before a later argument; if it has a default, `null` applies that default. For a nullable argument, `null` is a value with the meaning given in the component doc. For example, CompetitorMap uses `null` to hide its radius or clear its selection. Check the component doc before passing `null`. Passing `null` for a non-nullable required parameter without a default fails validation.
 
 For chat replies, use `ChatReply` from `@tensquads/ui/react`. See the [ChatReply contract](packages/ui/src/react/ChatReply/ChatReply.md) for usage and the supported reply format.
 
@@ -479,10 +479,12 @@ export function createFetchProvider(endpoint: string, apiKey: string): OpenUIStr
     stream({ system, turns, signal }: { system: string; turns: OpenUIRequestTurn[]; signal?: AbortSignal }) {
       const controller = new AbortController();
       const abort = () => controller.abort();
+      if (signal?.aborted) abort();
       signal?.addEventListener("abort", abort, { once: true });
 
       async function* chunks(): AsyncGenerator<string> {
         try {
+          if (controller.signal.aborted) return;
           const response = await fetch(endpoint, {
             method: "POST",
             headers: {

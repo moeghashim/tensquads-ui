@@ -55,6 +55,28 @@ describe("TensquadsRenderer", () => {
 		expect(view.queryByRole("heading")).not.toBeInTheDocument();
 	});
 
+	it("preserves CompetitorMap null radius and selection semantics from its component contract", () => {
+		const places =
+			'[{id: "cafe", number: 1, name: "Corner Cafe", position: {x: 30, y: 40}, details: {badge: "Nearby"}}]';
+		const spot = '{position: {x: 50, y: 50}, label: "Your spot"}';
+		const omitted = `root = CompetitorMap(${places}, ${spot})`;
+		const explicitNull = `root = CompetitorMap(${places}, ${spot}, null, null, "District")`;
+		const parser = createParser(createServerLibrary("en").toJSONSchema());
+		expect(parser.parse(omitted).meta.errors).toEqual([]);
+		const parsed = parser.parse(explicitNull);
+		expect(parsed.meta.errors).toEqual([]);
+		expect(parsed.root).toMatchObject({ props: { radius: null, selectedId: null, areaLabel: "District" } });
+		const view = render(<TensquadsRenderer stream={omitted} />);
+		expect(view.container.querySelector("circle.ts-competitor-map__radius")).toBeInTheDocument();
+		expect(view.getByRole("button", { name: "1, Corner Cafe" })).toHaveAttribute("aria-pressed", "true");
+		expect(view.getByText("Nearby")).toBeInTheDocument();
+		view.rerender(<TensquadsRenderer stream={explicitNull} />);
+		expect(view.getByRole("region", { name: "District" })).toBeInTheDocument();
+		expect(view.container.querySelector("circle.ts-competitor-map__radius")).not.toBeInTheDocument();
+		expect(view.getByRole("button", { name: "1, Corner Cafe" })).toHaveAttribute("aria-pressed", "false");
+		expect(view.queryByText("Nearby")).not.toBeInTheDocument();
+	});
+
 	it("applies the documented default Badge tone for a null argument", () => {
 		const stream = 'root = Badge("Ready", null)';
 		const parsed = createParser(createServerLibrary("en").toJSONSchema()).parse(stream);
