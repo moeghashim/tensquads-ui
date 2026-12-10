@@ -314,6 +314,35 @@ for (const [name, file, english] of templates) {
 			`/templates/${name}.md`,
 		);
 
+		const internalTargets = new Set<string>();
+		let fence = "";
+		for (const line of markdown.split(/\r?\n/)) {
+			const marker = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+			if (marker) {
+				if (!fence) fence = marker;
+				else if (marker[0] === fence[0] && marker.length >= fence.length) fence = "";
+				continue;
+			}
+			if (fence) continue;
+			for (const [, href] of line.matchAll(/\]\(([^)]+)\)/g)) {
+				expect(href, `${name}.md has a repository-relative link`).toMatch(/^(?:\/|#|[a-zA-Z][a-zA-Z0-9+.-]*:)/);
+				const target = new URL(href, page.url());
+				if (target.origin === new URL(page.url()).origin) internalTargets.add(target.href);
+			}
+		}
+		for (const target of internalTargets) {
+			const response = await request.get(target);
+			expect(response.status(), target).toBe(200);
+			const url = new URL(target);
+			if (url.hash) {
+				url.pathname = url.pathname.replace(/\.md$/, "");
+				await page.goto(url.href);
+				const id = decodeURIComponent(url.hash.slice(1));
+				await expect(page.locator(`[id=${JSON.stringify(id)}]`).first(), target).toBeAttached();
+			}
+		}
+		await page.goto(route);
+
 		const htmlHeadings = await page.locator("main h1, main h2, main h3").evaluateAll((nodes) =>
 			nodes.map((node) => ({
 				level: Number(node.tagName.slice(1)),

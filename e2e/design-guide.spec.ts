@@ -1,10 +1,13 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
-import { rewriteMarkdownRepoLinks } from "../apps/preview/src/markdown-links";
 import { openPreview } from "./helpers/preview";
 
 const route = "/foundations/guide";
 const site = "https://tensquads-ui-preview.mohanadgh.workers.dev";
+
+function withoutLinkTargets(markdown: string): string {
+	return markdown.replace(/\]\([^)]*\)/g, "](LINK)");
+}
 
 test("the design guide renders from Foundations with Markdown alternate link", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/foundations");
@@ -33,17 +36,15 @@ test("the Markdown twin serves the guide and every internal link returns HTTP 20
 		expect(twin.status()).toBe(200);
 		expect(twin.headers()["content-type"]).toBe("text/markdown; charset=utf-8");
 		const text = await twin.text();
-		const expected = rewriteMarkdownRepoLinks(source, "", {
-			mode: "markdown",
-			locale: query ? "ar" : "en",
-		});
+		const expected = `# ${title}${source.slice(source.indexOf("\n"))}`;
 		expect(text.split("\n")[0]).toBe(`# ${title}`);
-		expect(text).toBe(`# ${title}${expected.slice(expected.indexOf("\n"))}`);
+		expect(withoutLinkTargets(text)).toBe(withoutLinkTargets(expected));
 		if (!query) twinBody = text;
 	}
 
 	const internalTargets = new Set<string>();
 	for (const [, href] of twinBody.matchAll(/\]\(([^)]+)\)/g)) {
+		expect(href).toMatch(/^(?:\/|#|[a-zA-Z][a-zA-Z0-9+.-]*:)/);
 		const url = new URL(href, `${site}${route}`);
 		if (url.origin === site) {
 			internalTargets.add(url.pathname + url.search + url.hash);

@@ -10,7 +10,7 @@ import { WorkflowBuilder } from "../../../templates/workflow-builder/WorkflowBui
 import { buildMarkdown } from "../scripts/site-markdown";
 import { catalogGroups } from "./catalog-groups";
 import { siteCopy } from "./copy";
-import { rewriteMarkdownRepoLinks } from "./markdown-links";
+import { rewriteRepoLink } from "./markdown-links";
 import { markdownPath } from "./markdown-path";
 import { templateCopy, templateNames, templatePath, templates } from "./template-catalog";
 import {
@@ -21,6 +21,10 @@ import {
 } from "./template-readme";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
+
+function withoutLinkTargets(markdown: string): string {
+	return markdown.replace(/\]\([^)]*\)/g, "](LINK)");
+}
 
 function extractMarkdownHeadings(markdown: string): Array<{ level: number; text: string }> {
 	const headings: Array<{ level: number; text: string }> = [];
@@ -91,14 +95,11 @@ describe("template Markdown twins", () => {
 				);
 				expect(fileHeadings.map(({ text }) => text).sort()).toEqual(diskFiles);
 				for (const section of REQUIRED_TEMPLATE_README_SECTIONS) {
-					let expected = rewriteMarkdownRepoLinks(extractReadmeSection(readme, section), templatePath(name), {
-						mode: "markdown",
-						locale,
-					});
+					let expected = extractReadmeSection(readme, section);
 					if (name === "app-shell" && section === "Layout") {
 						expected = `${expected}\n\n### ${copy.detail}\n\n${copy.detailBody}`;
 					}
-					expect(extractReadmeSection(twin ?? "", section)).toBe(expected);
+					expect(withoutLinkTargets(extractReadmeSection(twin ?? "", section))).toBe(withoutLinkTargets(expected));
 				}
 				for (const asset of diskFiles.filter((file) => file.endsWith(".webp"))) {
 					expect(twin).toContain(
@@ -183,13 +184,13 @@ describe("workflow Markdown copy contract", () => {
 		for (const route of ["/nodes", ...workflowIds.map((id) => `/nodes/${id}`), "/workflows"]) {
 			test(`${route} (${locale}) publishes its README instructions and complete file list`, () => {
 				const folder = route === "/workflows" ? "templates/workflows" : "templates/workflow-builder";
-				const readme = rewriteMarkdownRepoLinks(readFileSync(`${repoRoot}${folder}/README.md`, "utf8"), folder, {
-					mode: "markdown",
-					locale,
-				});
+				const readme = readFileSync(`${repoRoot}${folder}/README.md`, "utf8");
 				const twin = files[markdownPath(route, locale)] ?? "";
-				expect(extractReadmeSection(twin, "Copy it")).toBe(extractReadmeSection(readme, "Copy it"));
-				expect(extractReadmeSection(twin, "Files")).toBe(extractReadmeSection(readme, "Files"));
+				for (const section of ["Copy it", "Files"]) {
+					expect(withoutLinkTargets(extractReadmeSection(twin, section))).toBe(
+						withoutLinkTargets(extractReadmeSection(readme, section)),
+					);
+				}
 				if (route === "/workflows") {
 					// D61: the published copy instructions link to the gallery shell specification.
 					expect(twin).toContain(
@@ -283,6 +284,45 @@ describe("design guide Markdown link contract", () => {
 					/^(?:\/|#|[a-zA-Z][a-zA-Z0-9+.-]*:)/,
 				);
 			}
+		});
+	}
+});
+
+describe("repository documentation link destinations", () => {
+	for (const [href, sourceDir, html, markdownEn, markdownAr] of [
+		[
+			"../../DESIGN.md#48-gallery-site-shell",
+			"templates/workflows",
+			"/foundations/guide#48-gallery-site-shell",
+			"/foundations/guide.md#48-gallery-site-shell",
+			"/foundations/guide.md?locale=ar#48-gallery-site-shell",
+		],
+		[
+			"../Card/Card.md#usage",
+			"packages/ui/src/react/Button",
+			"/components/Card#usage",
+			"/components/Card.md#usage",
+			"/components/Card.md#usage",
+		],
+		[
+			"templates/workflow-builder/README.md",
+			"",
+			"https://github.com/moeghashim/tensquads-ui/blob/main/templates/workflow-builder/README.md",
+			"/nodes.md",
+			"/nodes.md?locale=ar",
+		],
+		[
+			"../../README.md#agent-ready-screens",
+			"templates/workflows",
+			"https://github.com/moeghashim/tensquads-ui/blob/main/README.md#agent-ready-screens",
+			"https://github.com/moeghashim/tensquads-ui/blob/main/README.md#agent-ready-screens",
+			"https://github.com/moeghashim/tensquads-ui/blob/main/README.md#agent-ready-screens",
+		],
+	] as const) {
+		test(`${sourceDir}/${href} follows the published documentation routes`, () => {
+			expect(rewriteRepoLink(href, sourceDir, { mode: "html" })).toBe(html);
+			expect(rewriteRepoLink(href, sourceDir, { mode: "markdown", locale: "en" })).toBe(markdownEn);
+			expect(rewriteRepoLink(href, sourceDir, { mode: "markdown", locale: "ar" })).toBe(markdownAr);
 		});
 	}
 });
