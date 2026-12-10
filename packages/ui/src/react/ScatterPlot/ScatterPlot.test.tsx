@@ -146,6 +146,27 @@ describe("ScatterPlot", () => {
 		expect(container.querySelectorAll(".ts-scatter-plot__y-tick").length).toBeGreaterThanOrEqual(3);
 	});
 
+	it("keeps all chart text in HTML at least 12 px (--ts-text-xs-font-size) so narrow viewports never scale it down", () => {
+		const { container } = render(
+			<ScatterPlot
+				points={POINTS}
+				xLabel="Price (SAR)"
+				yLabel="Rating"
+				xDomain={[28, 52]}
+				yDomain={[3.6, 5.0]}
+				highlight={HIGHLIGHT}
+				defaultSelectedId="griddle"
+			/>,
+		);
+		expect(container.querySelector("svg")).toBeNull();
+		const css = readFileSync(resolve(process.cwd(), "packages/ui/src/styles/scatter-plot.css"), "utf8");
+		const fontSizes = [...css.matchAll(/font-size:\s*([^;]+);/g)].map((match) => match[1]?.trim());
+		expect(fontSizes.length).toBeGreaterThan(0);
+		for (const size of fontSizes) {
+			expect(size).toBe("var(--ts-text-xs-font-size)");
+		}
+	});
+
 	it("formats values with Intl.NumberFormat by default in English and Arabic", () => {
 		const { container: enContainer } = render(
 			<ScatterPlot points={[{ id: "p1", label: "Griddle & Co.", x: 46, y: 4.4 }]} xLabel="Price" yLabel="Rating" />,

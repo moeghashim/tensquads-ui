@@ -4,21 +4,21 @@ Guided five-stage onboarding demo showing how Petra and the squad research a loc
 
 ## What it shows
 
-A five-stage multi-agent onboarding journey with a sticky top bar (brand mark at inline start, Petra squad panel `Popover` centred, **Demo data** badge at inline end) and a persistent `StageTrack`:
+A five-stage multi-agent onboarding journey with a sticky top bar (brand mark at inline start, Petra squad panel `Popover` centred, **Demo data** badge at inline end) and a persistent `StageTrack`. Visual reference: the approved comp folder [onboarding-demo](../../apps/preview/.impeccable/mocks/onboarding-demo/).
 
 1. **Idea (Petra)**: Calm interview with quick-reply chips and a composer. Burger words open **Burgers**, café or coffee words open **Café**, and Mexican or taco words open **Cantina**. Any other answer replies honestly with the three sample menus and asks which is closest.
-2. **Market (Machu)**: Live activity feed with deterministic ticking counts that resolves into an explorable market report (`StatTile` metrics, price-level and open-now filters, `CompetitorMap` synced with a `DataTable` and detail card, comparable SAR prices, price-against-rating scatter plot, `HoursGrid` gap window, review themes and gap cards with **Use this**).
-3. **Website (Angkor)**: `WebsiteBuildFrame` assembles a one-page site section by section with research "why" notes, applied gap cards, Desktop/Mobile and English/Arabic switches, and a docked Petra composer.
+2. **Market (Machu)**: Host-driven `ActivityFeed` with deterministic ticking counts that resolves into an explorable market report (`StatTile` metrics, price-level and open-now filters, `CompetitorMap` synced with a `DataTable` and detail card, comparable SAR prices in `Bars` with a highlighted owner row and target price marker, price-against-rating `ScatterPlot`, `HoursGrid` gap window, review themes in `Bars` and `InsightCard` gap cards with **Use this**).
+3. **Website (Angkor)**: `WebsiteBuildFrame` assembles a one-page site section by section with research "why" notes, applied gap callouts, Desktop/Mobile and English/Arabic switches, and a docked Petra composer.
 4. **Menu (Alexandria)** and **Launch (Rio)**: Mounts the tap-only `MenuKiosk` (`burgers`, `cafe` or `cantina`) with category tabs, item customisation `Drawer`, 15% VAT order summary, checkout confirmation and launch completion.
 
 ## Files
 
 - `OnboardingDemo.tsx` — Root component coordinating the top bar, Petra squad panel, `StageTrack` and stage transitions; client file.
 - `InterviewStage.tsx` — Idea interview conversation, quick-reply chips and composer; client file.
-- `ResearchStage.tsx` — Live activity feed, filters, `CompetitorMap`, price/rating scatter plot, `HoursGrid`, themes and gap cards; client file.
+- `ResearchStage.tsx` — Host-driven `ActivityFeed`, filters, `CompetitorMap`, `DataTable`, `Bars` price and theme charts, `ScatterPlot`, `HoursGrid` and `InsightCard` gap cards; client file.
 - `WebsiteStage.tsx` — `WebsiteBuildFrame` section assembly, research "why" notes and applied gap callouts; client file.
 - `onboarding-logic.ts` — Pure idea classification, competitor filtering, website section resolution and number/SAR formatting helpers; shared module, not a client file.
-- `onboarding.css` — Top bar, stage layouts, scatter plot, gap cards, responsive breakpoints and reduced-motion rules; stylesheet, not a client file.
+- `onboarding.css` — Top bar, stage layouts, responsive breakpoints and reduced-motion rules; stylesheet, not a client file.
 - `data/onboarding-data.ts` — Invented English and Arabic demo datasets for Burgers, Café and Cantina; data module, not a client file.
 - `data/menus.ts` — Menu items, dietary/allergen metadata, pricing and WebP photo imports for Burgers (`Night Griddle`), Café (`Dunes Roastery`) and Cantina (`Sol & Comal Cantina`); data module, not a client file.
 - `menu/MenuKiosk.tsx` — Tap-only interactive menu kiosk with category tabs, customisation `Drawer`, cart summary and checkout receipt; client file.
@@ -95,41 +95,60 @@ Then mount `<OnboardingDemo locale="en" />` from `./OnboardingDemo`.
 
 ## Data
 
-All district names, competitors, reviews, prices and order figures are invented demo data with no network requests or API keys. Demo datasets live in `templates/onboarding/data/onboarding-data.ts` (`PathDataset`, `CompetitorRecord`, `LiveFeedStep`, `ReviewTheme`, `GapInsight`) and `templates/onboarding/data/menus.ts` (`MenuDefinition`, `MenuItem`, `MenuKind`).
+All district names, competitors, reviews, prices and order figures are invented demo data with no network requests or API keys. Demo datasets live in `templates/onboarding/data/onboarding-data.ts` (`PathDataset`, `CompetitorRecord`, `LiveFeedStep`, `ReviewTheme`, `GapInsight`) and `templates/onboarding/data/menus.ts` (`MenuDefinition`, `MenuItem`, `MenuKind`). All numbers and SAR currency values in stats, tables, charts and menus format through `Intl.NumberFormat` (`en-US` and `ar-EG-u-nu-arab`) via helpers in `onboarding-logic.ts` and `menu/menu-logic.ts`.
 
-- `OnboardingDemoProps` takes optional `locale` (`"en" | "ar"`), `initialStage`, `initialPath`, `initialResearchPhase`, `initialWebsiteBuildStep`, `initialWebsiteDevice`, `initialWebsiteWhyId` and `initialPublished` for starting at any stage; it does not take external data props.
+- `OnboardingDemoProps` takes optional `locale` (`"en" | "ar"`), `initialStage`, `initialPath`, `initialResearchPhase`, `initialWebsiteBuildStep`, `initialWebsiteDevice`, `initialWebsiteWhyId`, `initialSquadOpen` and `initialInterviewState` for starting at any stage; it does not take external data props.
 - `MenuKiosk` (`templates/onboarding/menu/MenuKiosk.tsx`) can also be mounted standalone with `menu="burgers" | "cafe" | "cantina"`, `locale="en" | "ar"`, and optional `onCheckout`, `onPublish` and `onStartNewOrder` callbacks.
+- **Agent roles**: English role labels for Machu (`Market researcher`), Angkor (`Website builder`), Alexandria (`Catalog`), Rio (`Marketing`) and Pisa (`Orders`) come from `shownRoleTag` in `@tensquads/ui/squadmates` via `AGENT_SLUG_TO_ROLE` in `@tensquads/ui/schemas`. Petra's `"Lead"` label (because `shownRoleTag("master")` returns `null`) and all Arabic role translations live in `AGENT_ROLES` in `templates/onboarding/data/onboarding-data.ts`.
+- **How "Use this" carries into the Website stage**: Each sample defines three `GapInsight` items in `templates/onboarding/data/onboarding-data.ts`, with two applied by default (`getDefaultAppliedGapIds`):
+  - **Burgers** (`Night Griddle`): `gap-late` (`hero`) and `gap-price` (`menu`) start applied; `gap-speed` (`story`) starts off.
+  - **Café** (`Dunes Roastery`): `gap-early` (`hero`) and `gap-price` (`menu`) start applied; `gap-custom` (`story`) starts off.
+  - **Cantina** (`Sol & Comal Cantina`): `gap-midday` (`hero`) and `gap-price` (`menu`) start applied; `gap-dietary` (`story`) starts off.
+  - Toggling **Use this** on an `InsightCard` updates `appliedGapIds`. In `WebsiteStage.tsx`, `resolveWebsiteSections` (`onboarding-logic.ts`) applies every active gap targeting a section: the first applied gap for that section replaces the section's `tag` with `gap[locale].websiteTag` and replaces its expandable "why" note with `gap[locale].websiteWhy`, and every applied gap renders an inline `.ob-site-applied` highlight callout with `gap[locale].websiteHighlight`.
 
 ## Components used
 
 - `StageTrack` — five-stage progress track with squadmate owners.
-- `CompetitorMap` — interactive SVG district map with numbered pins synced to the table and detail card.
+- `ActivityFeed` — host-driven live research feed with Machu, step states and rolling counts.
+- `CompetitorMap` — interactive SVG district map with numbered pins synced to the table, scatter plot and detail card.
 - `HoursGrid` — hourly opening coverage with highlighted uncovered gap window.
 - `WebsiteBuildFrame` — browser frame assembling website sections with research "why" notes.
-- `StatTile`, `DataTable`, `BarChart` — headline metrics, competitor table and price comparisons.
+- `StatTile` — neutral headline metrics formatted with `Intl` (`aria-live="off"` so only `ActivityFeed` announces live progress).
+- `DataTable` — selectable competitor table synced with `CompetitorMap` and `ScatterPlot`.
+- `Bars` — comparable SAR prices (with `highlight` for the owner's spot and `target` for the target price) and praise/complaint review themes.
+- `ScatterPlot` — price-against-rating scatter plot with HTML axis titles (`scatterXLabel`, `scatterYLabel`), selectable competitor points and the owner's `highlight` spot.
+- `InsightCard` — research gap cards attributed to Machu with **Use this** toggles that carry into `WebsiteStage`.
 - `Squadmate` — portraits for Petra, Machu, Angkor, Alexandria, Pisa and Rio.
 - `Popover`, `Drawer` — Petra's squad task panel and the menu item customisation sheet.
 - `SegmentedControl`, `Switch`, `Card`, `Badge`, `Button`, `Input`, `Skeleton`, `EmptyState` — filters, toggles, surfaces, composer and fallbacks.
-- `Icon` (`@tensquads/ui/icons`) — UI glyphs (`back`, `check`, `chevron`, `clock`, `more`, `plus`, `send`).
+- `Icon` (`@tensquads/ui/icons`) — UI glyphs (`back`, `check`, `chevron`, `clock`, `plus`, `send`).
 
 ## Layout
 
-- In `templates/onboarding/onboarding.css`, the sticky top bar uses `1fr auto 1fr` above `40rem` (`640px` at a 16px root) and stays at `inset-block-start: 0`. The main frame caps at `76rem`; Idea uses the narrow `48rem` maximum. Research's `.ob-grid-2` uses `minmax(0, 1.05fr) minmax(0, 1fr)` with a `--ts-space-4` gap; `.ob-grid-3` uses three equal columns. The website frame fills its column. The launch confirmation caps at `36rem`.
+- In `templates/onboarding/onboarding.css`, the sticky top bar uses `1fr auto 1fr` above `40rem` (`640px` at a 16px root) and stays at `inset-block-start: 0`. The main frame caps at `76rem`; Idea uses the narrow `48rem` maximum. Research's `.ob-grid-2` uses `minmax(0, 1.05fr) minmax(0, 1fr)` with a `--ts-space-4` gap; `.ob-grid-3` uses three equal columns (`repeat(3, minmax(0, 1fr))`). Review themes `.ob-themes-cols` uses `repeat(2, minmax(0, 1fr))` with a `--ts-space-5` gap. The website frame fills its column. The launch confirmation caps at `36rem`.
 - Above `60rem` (`960px`), `templates/onboarding/menu/menu-kiosk.css` uses `minmax(0, 1fr) 21rem` for the menu and order summary, with a `--ts-space-5` gap. Item cards use `repeat(2, minmax(0, 1fr))` with a `--ts-space-4` gap.
 - At viewport widths `<= 60rem` (`960px`), `templates/onboarding/onboarding.css` collapses `.ob-grid-2`, `.ob-grid-3`, `.ob-themes-cols` and `.ob-fallback-grid` to `1fr`. `templates/onboarding/menu/menu-kiosk.css` collapses the menu-and-summary layout to `minmax(0, 1fr)` and makes the order summary static; item cards still have two columns.
 - At viewport widths `<= 40rem` (`640px`), `templates/onboarding/onboarding.css` changes the top bar to `auto 1fr auto` and tightens its gap to `--ts-space-2` and inline padding to `--ts-space-4`. At `<= 32.5rem` (`520px`), `templates/onboarding/menu/menu-kiosk.css` stacks item cards and customization toggles into `minmax(0, 1fr)`. Wide tables and `HoursGrid` scroll inside their own containers.
 
 ## Motion and reduced motion
 
-Completed `StageTrack` rails fill and only the active stage's `Squadmate` animates. Live research counts tick deterministically and `WebsiteBuildFrame` assembles section by section (`--ts-duration-enter`, 240 ms). Under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]`, ticking counts and website streaming resolve immediately to their final state while keeping every step reachable.
+Completed `StageTrack` rails fill and only the active stage's `Squadmate` animates. During live research, the template's timer drives `ActivityFeed` step states and rolling counts, and `WebsiteBuildFrame` assembles section by section (`--ts-duration-enter`, 240 ms). Under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]`, the `ActivityFeed` shows its finished state at once (resolving immediately to the completed research report) and `WebsiteBuildFrame` renders every section done immediately without animations.
 
 ## Right to left
 
-Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. The top bar, `StageTrack`, map pins, charts, website frame, forward chevrons (`.ob-icon--fwd`), `MenuKiosk` and SAR currency formatting mirror automatically via logical CSS properties and `Intl`.
+Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. Every part mirrors automatically using logical CSS properties and `Intl`:
+
+- **Top bar and `StageTrack`**: brand and Demo data badge swap inline edges, and stages advance right to left.
+- **`ActivityFeed`**: header, step markers, body and count column mirror, with Arabic-Indic digits (`ar-EG-u-nu-arab`) and gender-neutral state labels.
+- **`CompetitorMap` and `DataTable`**: the stylised SVG map, pin positions, area caption, details card and table columns mirror; arrow keys follow the inline direction.
+- **`Bars` and `ScatterPlot`**: horizontal bar fills and the target marker (`inset-inline-start`) mirror; `ScatterPlot` mirrors the horizontal axis, ticks, points, owner highlight and left/right arrow navigation while keeping all HTML axis and tick text at 12 px (`--ts-text-xs-font-size`).
+- **`HoursGrid` and `InsightCard`**: hour columns and row headers mirror with inline scrolling; `InsightCard` aligns its title, finding, squadmate attribution and toggle action to the logical start and end edges.
+- **`WebsiteBuildFrame`, `MenuKiosk` and icons**: browser chrome and framed site content apply `lang` and `dir`, forward chevrons (`.ob-icon--fwd`) un-flip in RTL, and prices format as Arabic-Indic SAR via `Intl.NumberFormat`.
 
 ## Accessibility
 
-- Every interactive control (quick replies, composer, send button, map pins, filters, gap toggles, customisation controls and checkout buttons) has a localized accessible name.
-- Live research status and interview replies announce updates cleanly; every screen shows a visible **Demo data** (`بيانات تجريبية`) badge.
+- Every interactive control (quick replies, composer, send button, map pins, scatter points, bar tooltips, filters, `InsightCard` toggles, customisation controls and checkout buttons) has a localized accessible name.
+- Only `ActivityFeed` is a polite live region during live research; the four headline `StatTile`s set `aria-live="off"` so ticking counts do not interrupt screen readers. Static facts use neutral text, never green.
+- Every screen shows a visible **Demo data** (`بيانات تجريبية`) badge.
 - Touch screens (`@media (pointer: coarse)`) size composer inputs to 16 px (`--ts-text-md-font-size`) to prevent iOS Safari zoom (PLAN.md D57).
-- Keyboard users navigate stages, map pins, table rows, `Popover` and `Drawer` with Tab, arrow keys, Enter/Space and Escape.
+- Keyboard users navigate stages, map pins, scatter points, table rows, `Popover` and `Drawer` with Tab, arrow keys, Enter/Space and Escape.
