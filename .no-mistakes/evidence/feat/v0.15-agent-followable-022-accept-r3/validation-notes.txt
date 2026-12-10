@@ -1,0 +1,9 @@
+Target: 49f12c0a700f3952b934b512c2ea8754e00fd593
+Baseline supplied by outer executor: CI=true MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- sh -c "pnpm install --frozen-lockfile && pnpm run check:all && pnpm run e2e:gate" — successful; not repeated.
+Local public SDK: pnpm exec node .local-acceptance/prompt.mjs — exit 0.
+Browser scenarios: pnpm exec node .local-acceptance/browser.mjs — exit 0 after correcting the driver URL from /templates/workflows.md to the published /workflows.md route.
+Targeted fixtures: OPENUI_COMPONENTS=ApprovalCard,AgentRun,BarChart,BulkGeneration,CompetitorMap,CurrencyInput,GenerationQueue,GoalCard,LiveRuns,RunWaterfall,TaskQueue (JSON array); pnpm exec playwright test --config .local-acceptance/playwright.config.ts --grep "every component fixture" — exit 0.
+Real product surfaces: existing built preview served with Wrangler on localhost:5197; installed built public OpenUI package served through disposable Vite consumer on localhost:5198. Synthetic approvals, amount/limit 20000000; currency 1250.5; goal completion .45. No model was called; emitted prompt checks validate its generated interface, not LLM interpretation.
+Screenshots visually inspected: Arabic money, Arabic documentation rail, English desktop Workflows, Arabic dark mobile Workflows. Workflows observed padding 32px and lead margins 4px/24px, matching documented stylesheet order.
+No product or persistent test source changes.
+Cleanup: both disposable servers stopped intentionally with SIGINT, observed exit 130; all Playwright browser children awaited and closed; disposable worktree test host removed.

@@ -1,0 +1,151 @@
+# Workflows
+
+Open a demo workflow to explore the builder. The activity shown is sample data.
+
+- [Support triage](/nodes/support.md): Route support requests by topic (Draft)
+  - **Runs in 7 days**: 0
+  - **Grader pass rate**: —
+  - **Last run**: —
+- [Order review](/nodes/orders.md): Review incoming orders (Live)
+  - **Runs in 7 days**: 24
+  - **Grader pass rate**: 96%
+  - **Last run**: Yesterday
+- [Store onboarding](/nodes/onboarding.md): Prepare a new store (Draft)
+  - **Runs in 7 days**: 0
+  - **Grader pass rate**: —
+  - **Last run**: —
+
+## Code
+
+- [View on GitHub](https://github.com/moeghashim/tensquads-ui/tree/main/templates/workflows)
+
+### Workflows.tsx
+
+```tsx
+"use client";
+
+import { WorkflowCard, type WorkflowCardAction } from "@tensquads/ui/react";
+import type { WorkflowLocale } from "../workflow-builder/copy";
+import { type DemoWorkflow, demoWorkflow, type WorkflowId, workflowIds } from "../workflow-builder/demo-workflows";
+
+export interface WorkflowsProps {
+	locale?: WorkflowLocale;
+	workflows?: readonly DemoWorkflow[];
+	getHref?: (id: WorkflowId) => string;
+	onAction?: (id: WorkflowId, action: WorkflowCardAction) => void;
+}
+
+export function Workflows({ locale = "en", workflows, getHref = (id) => `/nodes/${id}`, onAction }: WorkflowsProps) {
+	const list = workflows ?? workflowIds.map((id) => demoWorkflow(id, locale));
+	return (
+		<div className="workflow-list__grid">
+			{list.map(({ id, name, meta, status, stats, document }) => (
+				<WorkflowCard
+					key={id}
+					name={name}
+					meta={meta}
+					status={status}
+					stats={stats}
+					graph={document.graph}
+					href={getHref(id)}
+					onAction={onAction ? (action) => onAction(id, action) : undefined}
+					locale={locale}
+				/>
+			))}
+		</div>
+	);
+}
+```
+
+### workflows.css
+
+```css
+@layer tensquads {
+	.workflow-list {
+		padding-block: var(--ts-space-8);
+	}
+	.workflow-list h1 {
+		margin: 0;
+		color: var(--ts-text-emphasis);
+	}
+	.workflow-list p {
+		margin-block: var(--ts-space-1) var(--ts-space-6);
+		color: var(--ts-text-secondary);
+	}
+	.workflow-list__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+		gap: var(--ts-space-4);
+	}
+}
+```
+
+## What it shows
+
+The Workflows index page body: an auto-fill grid of `WorkflowCard` items for each workflow, linking each card to its builder route (`/nodes/<id>` by default) and displaying its graph thumbnail, `Live` or `Draft` status badge, one-line description, and three metrics (`Runs in 7 days`, `Grader pass rate`, `Last run`).
+
+## Files
+
+- `Workflows.tsx` — client file (`"use client"`). Renders `.workflow-list__grid` of `WorkflowCard` components from the supplied `workflows` array or the default demo workflows.
+- `workflows.css` — stylesheet. Page spacing (`.workflow-list`) and the `auto-fill` card grid (`.workflow-list__grid`) inside `@layer tensquads`.
+
+## Copy it
+
+Copy both `templates/workflows/` and its sibling folder `templates/workflow-builder/` (for `demo-workflows.ts` and `copy.ts`) into your app, keeping them as sibling folders.
+
+Import the library stylesheets in order, then your host shell stylesheet (such as `site-layout.css` or `app-shell.css`), and finally `workflows.css`. `workflows.css` must come after the shell stylesheet because its `@layer tensquads` rules for `.workflow-list` (`padding-block: var(--ts-space-8)`) and `.workflow-list p` (`margin-block: var(--ts-space-1) var(--ts-space-6)`) override `.sl-main` block padding and `.docs-page-head__lead` margin:
+
+```css
+@layer ui-sdk, tensquads;
+@import "@tensquads/ui/fonts.css";
+@import "@tensquads/ui/tokens.css";
+@import "@tensquads/ui/styles.css";
+@import "@tensquads/ui/base.css";
+@import "./site-layout.css"; /* or your host shell stylesheet */
+@import "./workflows.css";
+```
+
+The gallery wraps `Workflows` in `DocsLayout` with `DocsPageHeader` and `SiblingAreasSidebar`. See [Gallery site shell](/foundations/guide.md#48-gallery-site-shell) for the shell specification. A host app must supply its own page shell (such as `AppShell` or a docs layout), heading (`h1` and lead text), and optional `getHref` or `onAction` handlers:
+
+```tsx
+import { Workflows } from "./Workflows";
+
+export function WorkflowsPage() {
+	return <Workflows locale="en" getHref={(id) => `/nodes/${id}`} />;
+}
+```
+
+## Data
+
+Default demo data comes from `../workflow-builder/demo-workflows.ts` (`workflowIds` and `demoWorkflow(id, locale)`). Each workflow entry provides:
+
+- `id`: `"support" | "orders" | "onboarding"`
+- `name`: localized workflow title (`Support triage`, `Order review`, `Store onboarding`)
+- `meta`: localized one-line description
+- `status`: `"live"` (`Order review`, `Badge` `tone="success"`) or `"draft"` (`Support triage`, `Store onboarding`, `Badge` `tone="default"`)
+- `document.graph`: `WorkflowGraph` rendered in the card thumbnail
+- `stats`: three `WorkflowCardStat` entries in order — Runs in 7 days (`0`, `24`, `0` / `٠`, `٢٤`, `٠`), Grader pass rate (`—`, `96%`, `—` / `—`, `٩٦٪`, `—`), and Last run (`—`, `Yesterday`, `—` / `—`, `أمس`, `—`), formatted with `Intl.NumberFormat` using `"en-US"` in English and `"ar-EG-u-nu-arab"` in Arabic
+
+Pass a custom `workflows` prop (`readonly DemoWorkflow[]`) to replace the demo list. The current template types restrict workflow IDs to `"support" | "orders" | "onboarding"`; adapt the copied template types before using other backend IDs.
+
+## Components used
+
+- `WorkflowCard` from `@tensquads/ui/react`
+
+## Layout
+
+- The host shell uses `.workflow-list` for `padding-block: var(--ts-space-8)` (`32px`). `Workflows` renders only the grid; it does not add this wrapper.
+- `.workflow-list__grid`: CSS grid with `grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr))` and `gap: var(--ts-space-4)` (`16px`).
+- On narrow viewports (`390px`), `min(100%, 20rem)` collapses the grid to a single column with zero horizontal overflow.
+
+## Motion and reduced motion
+
+`WorkflowCard` transitions its hover elevation (`--ts-shadow-100` to `--ts-shadow-300`) over `--ts-duration-basic` with `--ts-ease-basic`. Under `@media (prefers-reduced-motion: reduce)`, `WorkflowCard` disables the shadow transition.
+
+## Right to left
+
+All spacing uses logical CSS properties (`padding-block`, `margin-block`). In Arabic (`dir="rtl"`), the card grid flows from inline start (right) to inline end (left), `WorkflowCard` mirrors its graph thumbnail horizontally (`scaleX(-1)`), and all numeric metrics use Arabic-Indic digits via `ar-EG-u-nu-arab`.
+
+## Accessibility
+
+Each `WorkflowCard` renders an `<article>` with a primary link covering the card surface and a separate keyboard-accessible actions `Menu` button labeled `"Actions for <name>"` (`"إجراءات «<name>»"`). Graph thumbnails are marked `aria-hidden="true"`. Unpublish and Delete menu actions carry `data-agent-confirm` when enabled via `onAction`.

@@ -1,0 +1,582 @@
+{
+  "oracle": "Task 022: money in integer USD millionths; input cost in major currency units; fractions 0..1 versus percentage 0..100; duration and timestamp units. Actual public buildSystemPrompt outputs, plus public registered schema validation.",
+  "units": [
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "ApprovalCard.limit",
+      "description": "Optional limit in integer millionths of a US dollar; 20000000 is $20.00"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "ApprovalCard.amount",
+      "description": "Optional amount in integer millionths of a US dollar; 20000000 is $20.00"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "AgentRun.progress",
+      "description": "Optional explicit progress percentage (0 to 100)"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "BarChart.highlight",
+      "description": "Inclusive 0-based [startIndex, endIndex] bar range to highlight"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "BulkGeneration.costPerRow",
+      "description": "Cost per completed row in SAR major units; 0.22 is SAR 0.22"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "BulkGeneration.applyProgress",
+      "description": "Optional apply progress percentage (0 to 100)"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "CompetitorMap.radius",
+      "description": "Dashed radius as a percentage of map height (12 to 48), a label such as '2 km', or null/0 to hide"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "CurrencyInput.value",
+      "description": "Initial numeric amount in major currency units; 1250.5 is 1,250.50 SAR"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "CurrencyInput.min",
+      "description": "Minimum amount in major currency units"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "CurrencyInput.max",
+      "description": "Maximum amount in major currency units"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "GenerationQueue.jobs.items.position",
+      "description": "1-based position in the queue for queued jobs"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "GenerationQueue.jobs.items.progress",
+      "description": "Completion percentage (0 to 100) for running jobs"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "GenerationQueue.jobs.items.eta",
+      "description": "Estimated time remaining in seconds (for example 12) or display text"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "GenerationQueue.jobs.items.seconds",
+      "description": "Duration in seconds for video or audio jobs"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "GoalCard.subGoals.items.progress",
+      "description": "Sub-goal completion fraction from 0 to 1; 0.45 is 45% and 1 is done"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "LiveRuns.runs.items.startedAt",
+      "description": "Run start timestamp as Unix epoch milliseconds or an ISO date string"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "LiveRuns.runs.items.endedAt",
+      "description": "Run end timestamp as Unix epoch milliseconds or an ISO date string"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "LiveRuns.runs.items.durationSeconds",
+      "description": "Elapsed duration in seconds"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "LiveRuns.now",
+      "description": "Current host timestamp as Unix epoch milliseconds or an ISO date string"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "RunWaterfall.steps.items.start",
+      "description": "Step start offset in the selected time unit"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "RunWaterfall.steps.items.duration",
+      "description": "Step duration in the selected time unit"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "RunWaterfall.now",
+      "description": "Current elapsed position in the selected time unit for the live playhead"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "RunWaterfall.ticks",
+      "description": "Axis tick positions in the selected time unit"
+    },
+    {
+      "locale": "en",
+      "mode": "ui",
+      "field": "TaskQueue.tasks.items.progress",
+      "description": "Optional task progress percentage (0 to 100), or null for indeterminate"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "ApprovalCard.limit",
+      "description": "Optional limit in integer millionths of a US dollar; 20000000 is $20.00"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "ApprovalCard.amount",
+      "description": "Optional amount in integer millionths of a US dollar; 20000000 is $20.00"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "AgentRun.progress",
+      "description": "Optional explicit progress percentage (0 to 100)"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "BarChart.highlight",
+      "description": "Inclusive 0-based [startIndex, endIndex] bar range to highlight"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "BulkGeneration.costPerRow",
+      "description": "Cost per completed row in SAR major units; 0.22 is SAR 0.22"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "BulkGeneration.applyProgress",
+      "description": "Optional apply progress percentage (0 to 100)"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "CompetitorMap.radius",
+      "description": "Dashed radius as a percentage of map height (12 to 48), a label such as '2 km', or null/0 to hide"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "CurrencyInput.value",
+      "description": "Initial numeric amount in major currency units; 1250.5 is 1,250.50 SAR"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "CurrencyInput.min",
+      "description": "Minimum amount in major currency units"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "CurrencyInput.max",
+      "description": "Maximum amount in major currency units"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "GenerationQueue.jobs.items.position",
+      "description": "1-based position in the queue for queued jobs"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "GenerationQueue.jobs.items.progress",
+      "description": "Completion percentage (0 to 100) for running jobs"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "GenerationQueue.jobs.items.eta",
+      "description": "Estimated time remaining in seconds (for example 12) or display text"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "GenerationQueue.jobs.items.seconds",
+      "description": "Duration in seconds for video or audio jobs"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "GoalCard.subGoals.items.progress",
+      "description": "Sub-goal completion fraction from 0 to 1; 0.45 is 45% and 1 is done"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "LiveRuns.runs.items.startedAt",
+      "description": "Run start timestamp as Unix epoch milliseconds or an ISO date string"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "LiveRuns.runs.items.endedAt",
+      "description": "Run end timestamp as Unix epoch milliseconds or an ISO date string"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "LiveRuns.runs.items.durationSeconds",
+      "description": "Elapsed duration in seconds"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "LiveRuns.now",
+      "description": "Current host timestamp as Unix epoch milliseconds or an ISO date string"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "RunWaterfall.steps.items.start",
+      "description": "Step start offset in the selected time unit"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "RunWaterfall.steps.items.duration",
+      "description": "Step duration in the selected time unit"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "RunWaterfall.now",
+      "description": "Current elapsed position in the selected time unit for the live playhead"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "RunWaterfall.ticks",
+      "description": "Axis tick positions in the selected time unit"
+    },
+    {
+      "locale": "en",
+      "mode": "chat",
+      "field": "TaskQueue.tasks.items.progress",
+      "description": "Optional task progress percentage (0 to 100), or null for indeterminate"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "ApprovalCard.limit",
+      "description": "Optional limit in integer millionths of a US dollar; 20000000 is $20.00"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "ApprovalCard.amount",
+      "description": "Optional amount in integer millionths of a US dollar; 20000000 is $20.00"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "AgentRun.progress",
+      "description": "Optional explicit progress percentage (0 to 100)"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "BarChart.highlight",
+      "description": "Inclusive 0-based [startIndex, endIndex] bar range to highlight"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "BulkGeneration.costPerRow",
+      "description": "Cost per completed row in SAR major units; 0.22 is SAR 0.22"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "BulkGeneration.applyProgress",
+      "description": "Optional apply progress percentage (0 to 100)"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "CompetitorMap.radius",
+      "description": "Dashed radius as a percentage of map height (12 to 48), a label such as '2 km', or null/0 to hide"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "CurrencyInput.value",
+      "description": "Initial numeric amount in major currency units; 1250.5 is 1,250.50 SAR"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "CurrencyInput.min",
+      "description": "Minimum amount in major currency units"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "CurrencyInput.max",
+      "description": "Maximum amount in major currency units"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "GenerationQueue.jobs.items.position",
+      "description": "1-based position in the queue for queued jobs"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "GenerationQueue.jobs.items.progress",
+      "description": "Completion percentage (0 to 100) for running jobs"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "GenerationQueue.jobs.items.eta",
+      "description": "Estimated time remaining in seconds (for example 12) or display text"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "GenerationQueue.jobs.items.seconds",
+      "description": "Duration in seconds for video or audio jobs"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "GoalCard.subGoals.items.progress",
+      "description": "Sub-goal completion fraction from 0 to 1; 0.45 is 45% and 1 is done"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "LiveRuns.runs.items.startedAt",
+      "description": "Run start timestamp as Unix epoch milliseconds or an ISO date string"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "LiveRuns.runs.items.endedAt",
+      "description": "Run end timestamp as Unix epoch milliseconds or an ISO date string"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "LiveRuns.runs.items.durationSeconds",
+      "description": "Elapsed duration in seconds"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "LiveRuns.now",
+      "description": "Current host timestamp as Unix epoch milliseconds or an ISO date string"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "RunWaterfall.steps.items.start",
+      "description": "Step start offset in the selected time unit"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "RunWaterfall.steps.items.duration",
+      "description": "Step duration in the selected time unit"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "RunWaterfall.now",
+      "description": "Current elapsed position in the selected time unit for the live playhead"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "RunWaterfall.ticks",
+      "description": "Axis tick positions in the selected time unit"
+    },
+    {
+      "locale": "ar",
+      "mode": "ui",
+      "field": "TaskQueue.tasks.items.progress",
+      "description": "Optional task progress percentage (0 to 100), or null for indeterminate"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "ApprovalCard.limit",
+      "description": "Optional limit in integer millionths of a US dollar; 20000000 is $20.00"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "ApprovalCard.amount",
+      "description": "Optional amount in integer millionths of a US dollar; 20000000 is $20.00"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "AgentRun.progress",
+      "description": "Optional explicit progress percentage (0 to 100)"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "BarChart.highlight",
+      "description": "Inclusive 0-based [startIndex, endIndex] bar range to highlight"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "BulkGeneration.costPerRow",
+      "description": "Cost per completed row in SAR major units; 0.22 is SAR 0.22"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "BulkGeneration.applyProgress",
+      "description": "Optional apply progress percentage (0 to 100)"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "CompetitorMap.radius",
+      "description": "Dashed radius as a percentage of map height (12 to 48), a label such as '2 km', or null/0 to hide"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "CurrencyInput.value",
+      "description": "Initial numeric amount in major currency units; 1250.5 is 1,250.50 SAR"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "CurrencyInput.min",
+      "description": "Minimum amount in major currency units"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "CurrencyInput.max",
+      "description": "Maximum amount in major currency units"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "GenerationQueue.jobs.items.position",
+      "description": "1-based position in the queue for queued jobs"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "GenerationQueue.jobs.items.progress",
+      "description": "Completion percentage (0 to 100) for running jobs"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "GenerationQueue.jobs.items.eta",
+      "description": "Estimated time remaining in seconds (for example 12) or display text"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "GenerationQueue.jobs.items.seconds",
+      "description": "Duration in seconds for video or audio jobs"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "GoalCard.subGoals.items.progress",
+      "description": "Sub-goal completion fraction from 0 to 1; 0.45 is 45% and 1 is done"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "LiveRuns.runs.items.startedAt",
+      "description": "Run start timestamp as Unix epoch milliseconds or an ISO date string"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "LiveRuns.runs.items.endedAt",
+      "description": "Run end timestamp as Unix epoch milliseconds or an ISO date string"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "LiveRuns.runs.items.durationSeconds",
+      "description": "Elapsed duration in seconds"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "LiveRuns.now",
+      "description": "Current host timestamp as Unix epoch milliseconds or an ISO date string"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "RunWaterfall.steps.items.start",
+      "description": "Step start offset in the selected time unit"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "RunWaterfall.steps.items.duration",
+      "description": "Step duration in the selected time unit"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "RunWaterfall.now",
+      "description": "Current elapsed position in the selected time unit for the live playhead"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "RunWaterfall.ticks",
+      "description": "Axis tick positions in the selected time unit"
+    },
+    {
+      "locale": "ar",
+      "mode": "chat",
+      "field": "TaskQueue.tasks.items.progress",
+      "description": "Optional task progress percentage (0 to 100), or null for indeterminate"
+    }
+  ],
+  "boundaries": "20,000,000 accepted; negative and fractional millionths rejected; fraction .45 accepted and 45 rejected."
+}

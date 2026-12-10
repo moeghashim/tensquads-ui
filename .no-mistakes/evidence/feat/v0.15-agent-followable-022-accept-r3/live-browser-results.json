@@ -1,0 +1,99 @@
+[
+  {
+    "case": "20,000,000 USD millionths, default English",
+    "text": "Public OpenUI acceptance host\n\nSynthetic inputs · default English · money\n\nRefund\n\nSynthetic refund for unit verification\n\nAmount $20.00\nLimit $20.00\n\nApprove\nDecline"
+  },
+  {
+    "case": "Arabic context, locale omitted on ApprovalCard",
+    "text": "Public OpenUI acceptance host\n\nSynthetic inputs · ar · money\n\nRefund\n\nSynthetic refund for unit verification\n\nالمبلغ ‏٢٠٫٠٠ US$\nالحد ‏٢٠٫٠٠ US$\n\nموافقة\nرفض"
+  },
+  {
+    "case": "Explicit English overrides Arabic context",
+    "text": "Public OpenUI acceptance host\n\nSynthetic inputs · ar · money\n\nRefund\n\nSynthetic refund for unit verification\n\nAmount $20.00\nLimit $20.00\n\nApprove\nDecline"
+  },
+  {
+    "case": "CurrencyInput uses major units and inherits Arabic",
+    "value": "١٬٢٥٠٫٥٠"
+  },
+  {
+    "case": "GoalCard fraction .45 renders localized 45 percent",
+    "text": "Public OpenUI acceptance host\n\nSynthetic inputs · ar · goal\n\nزيورخ\nعلى المسار\n٤٥٪\nSynthetic goal\n\nاكتمل ٠ من ١ أهداف فرعية\n\nSub-goal\n٤٥٪",
+    "meter": "45"
+  },
+  {
+    "case": "Served documentation contract",
+    "path": "/components/ApprovalCard.md",
+    "status": 200,
+    "terms": [
+      "integer millionths of a US dollar",
+      "20000000",
+      "OpenUILocaleContext"
+    ]
+  },
+  {
+    "case": "Served documentation contract",
+    "path": "/components/CurrencyInput.md",
+    "status": 200,
+    "terms": [
+      "major currency units",
+      "OpenUILocaleContext"
+    ]
+  },
+  {
+    "case": "Served documentation contract",
+    "path": "/components/GoalCard.md",
+    "status": 200,
+    "terms": [
+      "OpenUILocaleContext"
+    ]
+  },
+  {
+    "case": "Served documentation contract",
+    "path": "/workflows.md",
+    "status": 200,
+    "terms": [
+      "must come after the shell stylesheet",
+      "@import \"./site-layout.css\"",
+      "@import \"./workflows.css\""
+    ]
+  },
+  {
+    "case": "Served documentation contract",
+    "path": "/foundations/guide.md",
+    "status": 200,
+    "terms": [
+      "اطلب من وكيلك",
+      "workflows.css"
+    ]
+  },
+  {
+    "case": "Arabic documentation rail matches DESIGN label",
+    "visibleLabel": "اطلب من وكيلك"
+  },
+  {
+    "case": "Workflows responsive rendered layout",
+    "locale": "en",
+    "width": 1440,
+    "theme": "light",
+    "layout": {
+      "viewport": 1440,
+      "scroll": 1440,
+      "direction": "ltr",
+      "paddingBlock": "32px",
+      "leadMarginBlock": "4px 24px"
+    }
+  },
+  {
+    "case": "Workflows responsive rendered layout",
+    "locale": "ar",
+    "width": 390,
+    "theme": "dark",
+    "layout": {
+      "viewport": 390,
+      "scroll": 390,
+      "direction": "rtl",
+      "paddingBlock": "32px",
+      "leadMarginBlock": "4px 24px"
+    }
+  }
+]
