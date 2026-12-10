@@ -41,7 +41,10 @@ const iconSummary =
 		?.trim() || "Icon reference.";
 
 const guide = await readFile(join(root, "DESIGN.md"), "utf8");
-const css = await readFile(join(root, "packages/ui/src/tokens/tokens.css"), "utf8");
+const css = [
+	await readFile(join(root, "packages/ui/src/tokens/tokens.css"), "utf8"),
+	await readFile(join(root, "packages/ui/src/styles/data-charts.css"), "utf8"),
+].join("\n");
 const tokens = new Set(Array.from(css.matchAll(/^\s*(--ts-[\w-]+):/gm), ([, name]) => name));
 const references = new Set(guide.match(/--ts-(?:[\w-]+\*?|\*)/g));
 const unknown = [...references].filter((name) =>

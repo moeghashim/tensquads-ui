@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@tensquads/ui/icons";
 import {
 	Badge,
 	Button,
@@ -32,10 +33,29 @@ import {
 } from "./data/onboarding-data.js";
 import { INITIAL_INTERVIEW_STATE, InterviewStage, type InterviewState } from "./InterviewStage.js";
 import { MenuKiosk } from "./menu/MenuKiosk.js";
-import { OnboardingIcon, SignalBrandMark } from "./onboarding-icons.js";
 import { formatOnboardingNumber, prefersReducedMotion } from "./onboarding-logic.js";
 import { type ResearchPhase, ResearchStage } from "./ResearchStage.js";
 import { WebsiteStage } from "./WebsiteStage.js";
+
+// Signal brand mark from design/logo/logo.svg; ring adapts via currentColor
+function SignalBrandMark({ size = 20 }: { readonly size?: number }) {
+	return (
+		<svg className="ob-brand-mark" width={size} height={size} viewBox="0 0 128 128" fill="none" aria-hidden="true">
+			<g transform="matrix(1 0 -0.176327 1 11 0)">
+				<circle cx="36.5" cy="23.5" r="9.5" className="ob-brand-mark__accent" />
+				<path
+					d="M18 56 Q18 48 25 45 L39 39 Q47 36 47 44 V89 C47 98 41 104 32.5 104 C24 104 18 98 18 89 Z"
+					className="ob-brand-mark__accent"
+				/>
+				<path
+					d="M90 32 C106 32 115 43 115 59 V74 C115 93 103 104 85 104 C67 104 56 93 56 77 V64 C56 49 65 41 77 37 L87 33 Q89 32 90 32 Z M85 49 C78 49 74 54 74 61 V74 C74 82 78 87 85 87 C92 87 97 82 97 74 V61 C97 54 92 49 85 49 Z"
+					fill="currentColor"
+					fillRule="evenodd"
+				/>
+			</g>
+		</svg>
+	);
+}
 
 export interface OnboardingDemoProps {
 	readonly locale?: Locale;
@@ -186,7 +206,7 @@ export function OnboardingDemo({
 							<Squadmate agent="petra" state="running" size={28} locale={locale} />
 							<span>{petraName}</span>
 							<span className="ob-agent-pill__chev">
-								<OnboardingIcon name="chevron" size={13} />
+								<Icon name="chevron" size={14} />
 							</span>
 						</PopoverTrigger>
 						<PopoverContent className="ob-squad-popover">
@@ -198,7 +218,7 @@ export function OnboardingDemo({
 										{common.running} · {formatOnboardingNumber(runningTasks.length, locale)}
 									</h3>
 									<Button type="button" variant="outline" size="sm" onClick={handleAssignGoal}>
-										<OnboardingIcon name="plus" size={12} />
+										<Icon name="plus" size={14} />
 										{common.assignGoal}
 									</Button>
 								</div>
@@ -228,7 +248,7 @@ export function OnboardingDemo({
 									{scheduledTasks.map((task) => (
 										<div key={task.id} className="ob-squad-row">
 											<span className="ob-squad-icon-tile" aria-hidden="true">
-												<OnboardingIcon name="clock" size={15} />
+												<Icon name="clock" size={16} />
 											</span>
 											<div className="ob-squad-row__body">
 												<div className="ob-squad-row__title">{task[locale].title}</div>
@@ -325,7 +345,7 @@ export function OnboardingDemo({
 									<Squadmate agent="rio" state="done" size={48} locale={locale} />
 									<div>
 										<Badge tone="success">
-											<OnboardingIcon name="check" size={12} />
+											<Icon name="check" size={14} />
 											{activeStageMeta[locale].label}
 										</Badge>
 										<h1 className="ob-page-title">{common.publishedTitle}</h1>

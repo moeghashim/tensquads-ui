@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@tensquads/ui/icons";
 import {
 	Button,
 	type WebsiteBuildDevice,
@@ -12,7 +13,6 @@ import { useEffect, useMemo, useState } from "react";
 import { getMenu, type MenuKind } from "./data/menus.js";
 import { COMMON_COPY, getPathDataset } from "./data/onboarding-data.js";
 import { calculateUnitPrice } from "./menu/menu-logic.js";
-import { OnboardingIcon } from "./onboarding-icons.js";
 import { formatOnboardingSar, prefersReducedMotion, resolveWebsiteSections } from "./onboarding-logic.js";
 
 export interface WebsiteStageProps {
@@ -96,7 +96,7 @@ export function WebsiteStage({
 						<div key={`${section.id}-applied`} className="ob-site-applied-list">
 							{section.appliedInsights.map((insight) => (
 								<div key={insight.id} className="ob-site-applied" data-applied-gap={insight.id}>
-									<OnboardingIcon name="check" size={12} />
+									<Icon name="check" size={14} />
 									<span>{insight.highlight}</span>
 								</div>
 							))}

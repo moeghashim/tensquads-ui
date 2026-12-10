@@ -228,7 +228,7 @@ test("Phone commands reveal added and offscreen steps at 390px", async ({ page }
 	};
 	const addAgent = async () => {
 		await openSearch();
-		await dialog.getByRole("option", { name: "Agent", exact: true }).first().click();
+		await dialog.getByRole("option", { name: "Add Agent", exact: true }).click();
 		await expect(dialog).toBeHidden();
 	};
 	for (let index = 0; index < 12; index++) await addAgent();
@@ -238,12 +238,12 @@ test("Phone commands reveal added and offscreen steps at 390px", async ({ page }
 	const first = page.locator('.builder-phone-step[data-node-id="start"]');
 	await expect(first).not.toBeInViewport();
 	await openSearch();
-	await dialog.getByRole("option", { name: (await first.locator("strong").textContent())!, exact: true }).click();
+	await dialog.getByRole("option", { name: "Go to Start", exact: true }).click();
 	await expect(dialog).toBeHidden();
 	await expect(first).toHaveAttribute("aria-pressed", "true");
 	await expect(first).toBeInViewport({ ratio: 1 });
 	await openSearch();
-	await dialog.getByRole("option", { name: "Agent", exact: true }).last().click();
+	await dialog.getByRole("option", { name: "Go to Agent (12)", exact: true }).click();
 	await expect(dialog).toBeHidden();
 	await expect(last).toHaveAttribute("aria-pressed", "true");
 	await expect(last).toBeInViewport({ ratio: 1 });

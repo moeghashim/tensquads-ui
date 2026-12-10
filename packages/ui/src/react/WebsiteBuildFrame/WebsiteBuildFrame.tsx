@@ -357,6 +357,8 @@ export function WebsiteBuildFrame({
 												: uiLabels.sectionStateQueued;
 									const iconName: IconName =
 										section.state === "done" ? "check" : section.state === "building" ? "clock" : "more";
+									const stepTitle = section.stepLabel ?? section.title;
+									const showStepTag = section.tag.trim() !== "" && stepTitle.trim() !== section.tag.trim();
 
 									return (
 										<li key={section.id} className="ts-wbf__step-item">
@@ -377,8 +379,8 @@ export function WebsiteBuildFrame({
 													<StepIcon name={iconName} />
 												</span>
 												<span className="ts-wbf__step-body">
-													<span className="ts-wbf__step-title">{section.stepLabel ?? section.title}</span>
-													<span className="ts-wbf__step-tag">{section.tag}</span>
+													<span className="ts-wbf__step-title">{stepTitle}</span>
+													{showStepTag ? <span className="ts-wbf__step-tag">{section.tag}</span> : null}
 												</span>
 												<span className="ts-motion-sr-text">{stepStateLabel}</span>
 											</button>
@@ -412,6 +414,7 @@ export function WebsiteBuildFrame({
 						>
 							<Accordion
 								className="ts-wbf__body"
+								aria-label={activeFrameLocale === "ar" ? "أقسام الموقع" : "Website sections"}
 								controller={accordion}
 								value={accordionValue}
 								defaultValue={accordionDefaultValue}

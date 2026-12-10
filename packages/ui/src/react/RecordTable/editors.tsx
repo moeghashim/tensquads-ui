@@ -89,6 +89,7 @@ export function TextEditor({
 	};
 
 	const invalidMessage = locale === "ar" ? "أدخل رقمًا صحيحًا" : "Enter a valid number";
+	const confirmText = columnType === "currency" ? (locale === "ar" ? `تعديل ${label}` : `Edit ${label}`) : undefined;
 
 	return (
 		<form
@@ -112,6 +113,7 @@ export function TextEditor({
 					aria-label={label}
 					aria-invalid={invalid || undefined}
 					data-invalid={invalid ? "" : undefined}
+					data-agent-confirm={confirmText}
 					className={[
 						"ts-rt-editor__input",
 						numeric && "ts-rt-num",
@@ -122,6 +124,10 @@ export function TextEditor({
 						.join(" ")}
 					onChange={(e) => {
 						setValue(e.target.value);
+						if (invalid) setInvalid(false);
+					}}
+					onValueChange={(next) => {
+						setValue(next);
 						if (invalid) setInvalid(false);
 					}}
 					onKeyDown={(e) => {

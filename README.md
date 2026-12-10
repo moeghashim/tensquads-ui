@@ -20,6 +20,7 @@ The library ships these components today. Each row links to its reference and it
 | Component | What it is | Live |
 |---|---|---|
 | [Accordion](packages/ui/src/react/Accordion/Accordion.md) | Expandable rows with hairline borders and rotating chevrons for policies or answers. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Accordion) |
+| [ActivityFeed](packages/ui/src/react/ActivityFeed/ActivityFeed.md) | A host-driven live activity feed of queued, running, and done steps with rolling counts, state labels, and an optional squadmate. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ActivityFeed) |
 | [AgentRun](packages/ui/src/react/AgentRun/AgentRun.md) | A live run card showing a squadmate's steps, elapsed time, state, and optional action. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AgentRun) |
 | [AlertBanner](packages/ui/src/react/AlertBanner/AlertBanner.md) | An inline status or alert banner with tone, title, description, optional action, and optional dismiss. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AlertBanner) |
 | [AlertDialog](packages/ui/src/react/AlertDialog/AlertDialog.md) | A modal confirmation dialog that waits for an explicit answer before continuing. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AlertDialog) |
@@ -29,7 +30,7 @@ The library ships these components today. Each row links to its reference and it
 | [AvatarStack](packages/ui/src/react/AvatarStack/AvatarStack.md) | An overlapping row of avatars with presence dots and an overflow count. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/AvatarStack) |
 | [Badge](packages/ui/src/react/Badge/Badge.md) | A non-interactive label that names a state. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Badge) |
 | [BarChart](packages/ui/src/react/BarChart/BarChart.md) | A vertical chart of values over time, with optional stacked series. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart) |
-| [Bars](packages/ui/src/react/Bars/Bars.md) | Ranked horizontal bars or compact progress rows. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars) |
+| [Bars](packages/ui/src/react/Bars/Bars.md) | Ranked horizontal bars or compact progress rows, with optional highlighted row and target marker. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars) |
 | [BranchSwitcher](packages/ui/src/react/BranchSwitcher/BranchSwitcher.md) | Previous and next version controls with a localized counter (`2 of 3` / `٢ من ٣`) for switching between reply branches. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BranchSwitcher) |
 | [Breadcrumbs](packages/ui/src/react/Breadcrumbs/Breadcrumbs.md) | Hierarchical page trail with aria-current on the active page and RTL-mirrored separators. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Breadcrumbs) |
 | [BulkGeneration](packages/ui/src/react/BulkGeneration/BulkGeneration.md) | A bulk generation job showing row status map, counts, SAR cost, review selection, retry, apply and undo. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BulkGeneration) |
@@ -65,6 +66,7 @@ The library ships these components today. Each row links to its reference and it
 | [HoverCard](packages/ui/src/react/HoverCard/HoverCard.md) | A read-only preview shown when hovering or focusing a link. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/HoverCard) |
 | [InlineEdit](packages/ui/src/react/InlineEdit/InlineEdit.md) | Turns plain text into a single-line text input in place with Save and Cancel controls, validation, and keyboard commit or cancel. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/InlineEdit) |
 | [Input](packages/ui/src/react/Input/Input.md) | A named single-line text input. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Input) |
+| [InsightCard](packages/ui/src/react/InsightCard/InsightCard.md) | A research finding card with title, evidence sentence, optional neutral metric, optional squadmate attribution, and an optional toggle action. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/InsightCard) |
 | [Inspector](packages/ui/src/react/Inspector/Inspector.md) | `Inspector` is a panel for editing the selected workflow node. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Inspector) |
 | [Kbd](packages/ui/src/react/Kbd/Kbd.md) | A left-to-right isolated keyboard shortcut keycap or key combination. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Kbd) |
 | [LiveRuns](packages/ui/src/react/LiveRuns/LiveRuns.md) | A live ticker of squadmate runs happening now, newest first, with All, Mine and Needs you filters, rolling timers and an Open action for runs awaiting approval. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/LiveRuns) |
@@ -87,6 +89,7 @@ The library ships these components today. Each row links to its reference and it
 | [RecordTable](packages/ui/src/react/RecordTable/RecordTable.md) | A Calm-styled read-only record grid with comfortable or compact density, typed columns, status badges, currency headers, sorting, and optional totals. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RecordTable) |
 | [RollingNumber](packages/ui/src/react/RollingNumber/RollingNumber.md) | A tabular number that rolls changed digits vertically when its value updates, formatted for the locale. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RollingNumber) |
 | [RunWaterfall](packages/ui/src/react/RunWaterfall/RunWaterfall.md) | A time-axis waterfall showing a background job's lanes, nested steps, live playhead, and step details. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RunWaterfall) |
+| [ScatterPlot](packages/ui/src/react/ScatterPlot/ScatterPlot.md) | A responsive scatter plot with HTML axis titles and tick labels, keyboard-selectable points in the chart data accent, and an optional highlighted owner position. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ScatterPlot) |
 | [SegmentedControl](packages/ui/src/react/SegmentedControl/SegmentedControl.md) | An accessible exclusive selection control for two or more modes. Inside a Form it submits its selected value by name. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/SegmentedControl) |
 | [Select](packages/ui/src/react/Select/Select.md) | An accessible dropdown select for choosing one option from a list. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Select) |
 | [Sidebar](packages/ui/src/react/Sidebar/Sidebar.md) | `Sidebar` is app navigation and has no OpenUI definition because navigation belongs to application chrome, not streamed content. | [open](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Sidebar) |
@@ -144,15 +147,15 @@ Each `/templates/<name>` page has grouped template navigation and Preview, Code 
 
 The preview has its own language, theme and width controls on a single toolbar row. It initially follows the site's language and theme and preserves an explicit `dir=ltr|rtl` URL override. Selecting a preview language sets the preview direction to match that language. Fit renders the template at 1280 px wide and scales it by `min(1, stage width / 1280)`, aligned to the start edge on stages wider than 1280 px. Below 1024 px the preview starts in 390px mode by default, while Fit remains available to view the scaled desktop layout. Select 390px to test phone layout and behavior in an isolated viewport. Expand opens a viewport-sized dialog with a separate preview using the selected language, direction and theme. Close it with Close or Escape; a popup inside the preview handles Escape before the dialog closes.
 
-Copy source and Copy styles copy the template files; Copy page copies the localized Markdown twin. View on GitHub opens the source, and Ask your agent offers a copyable setup prompt in the desktop rail. These are copyable examples, not package exports. Follow the template's README, also included in its Markdown twin, for setup and replacement guidance.
+Copy source and Copy styles copy the template's main component and stylesheet; Copy page copies the localized Markdown twin. The Code tab lists every file in the README's Files section. Select a source file to read or copy it, or select an image asset to open its GitHub link. View on GitHub opens the template folder, and Ask your agent offers a copyable setup prompt in the desktop rail. These are copyable examples, not package exports. The template's README supplies the copy instructions, file list, component descriptions, layout and motion details for the gallery and its Markdown twin. Follow that README for setup and replacement guidance.
 
-Open Nodes at `/nodes` or `/nodes/support` to edit Support triage. The Nodes breadcrumb link opens `/workflows`, with cards for Support triage, Order review and Store onboarding. Each card opens `/nodes/<id>`. Activity figures are sample data. The builder supports English and Arabic and mirrors the graph in RTL. Edits and history reset when you leave the builder or change its workflow, language or direction.
+Open Nodes at `/nodes` or `/nodes/support` to edit Support triage. The Nodes breadcrumb link opens `/workflows`, with cards for Support triage, Order review and Store onboarding. Each card opens `/nodes/<id>`. The gallery renders the copyable [Workflow builder](templates/workflow-builder/README.md) and [Workflows](templates/workflows/README.md) templates. Their READMEs own setup, data, layout and behavior details. Activity figures are sample data. The builder supports English and Arabic and mirrors the graph in RTL. Edits and history reset when you leave the builder or change its workflow, language or direction.
 
 Support triage and Order review show sample execution activity with Pause and Resume controls. See [Canvas flow motion](packages/ui/src/react/Canvas/Canvas.md#flow-motion) for path highlighting, activity dots and Needs you states. On phones, the builder replaces the canvas with a scrollable vertical step summary. Select a step to edit it in the Inspector.
 
 On `/nodes` and `/nodes/<id>`, a URL theme overrides the saved builder preference. Without a URL theme, the builder uses its saved Light or Dark choice, or follows the OS if none is saved. The shared site header holds the theme controls. The builder's toggle theme action and `⌘⇧T` or `Ctrl+Shift+T` shortcut save a Light or Dark preference and update the URL. Selecting System in that header or opening `?theme=system` clears the saved preference and follows OS changes. Other pages use the URL theme or follow the OS when it is absent.
 
-Builder pages use the shared site header with Nodes marked current, and hide the site footer so the canvas fills the viewport. A builder toolbar row under the header holds the breadcrumb (`Nodes / <workflow>`), the Running or Paused badge, Pause or Resume, Guide and Tidy layout. Below 1024 px, the header Menu button opens the site-navigation drawer, and the Workflow actions menu holds Pause or Resume, Guide and Tidy layout. Use Guide for editing instructions. Press `A` or choose Add a step in search to focus the Palette. Add steps from the Palette and edit the selection in the Inspector, including its connections. On mobile, Add a step and Inspector open those panels as sheets. The canvas toolbar provides Pan, Select, Undo and Redo when the canvas is shown. Tidy layout in the toolbar row or search palette arranges the graph as one undo step. Only the builder owns search on these pages. Open it with the header Search button, `⌘K` or `Ctrl+K`. It groups Add node, Jump to, Actions and the site's page links. Jump to selects a step and brings it into view. Actions contains Add a step, undo, redo, tidy layout and toggle theme, plus Pause or Resume for workflows with sample execution activity. Builder shortcuts do not run while typing in a field. See the [Canvas contract](packages/ui/src/react/Canvas/Canvas.md#keyboard) for canvas keyboard controls.
+Builder pages use the shared site header with Nodes marked current, and hide the site footer so the canvas fills the viewport. The header Search button opens the builder's command palette, which includes the site's page links. See the [builder controls and shortcuts](templates/workflow-builder/README.md#palette-order-placement-rules-and-shortcuts) and [Canvas keyboard contract](packages/ui/src/react/Canvas/Canvas.md#keyboard).
 
 Copy the install command from the home page. If clipboard access fails, the page asks you to select and copy it manually. The Stream to screen section pairs seven OpenUI statements with the components they render. Replay and the demo language control reset the rendered controls to the selected fixture defaults. The demo runs in the browser and shows its final state immediately when reduced motion is enabled.
 
@@ -336,6 +339,53 @@ Each OpenUI component needs:
 4. A side-effect import in `packages/ui/src/openui/registry.ts`.
 
 The parity test in `packages/ui/src/openui/server/server.test.ts` fails if any step is missing.
+
+## Agent-ready screens
+
+`@tensquads/ui` components work with UI SDK's agent bridge (`createAgent` and `registerTools` from `@ui-sdk/react/agent`). The library adds no separate agent subpath. Hosts import the bridge directly from `@ui-sdk/react` so they share one copy of `@ui-sdk/core` with `@tensquads/ui`.
+
+Install `@ui-sdk/react` as a direct dependency at the exact version `@tensquads/ui` pins (`0.1.0-beta.17`):
+
+```sh
+pnpm add -E @ui-sdk/react@0.1.0-beta.17
+```
+
+After upgrading `@tensquads/ui`, read `dependencies["@ui-sdk/react"]` in `node_modules/@tensquads/ui/package.json` (or the pinned commit's `package.json`) and match that exact version.
+
+Create the bridge once in a client-only module (start with `"use client"` in Next.js or import it only from client code), and register WebMCP tools with `allow: (step) => !step.confirm`:
+
+```ts
+"use client";
+
+import { createAgent, registerTools } from "@ui-sdk/react/agent";
+
+export const agent = createAgent({
+  allow: (step) => !step.confirm,
+});
+
+export const unregisterAgentTools = registerTools(agent, {
+  allow: (step) => !step.confirm,
+});
+```
+
+Unlike the `ui-sdk` skill's default example, which prompts the person inside `allow` (for example with `window.confirm`), this setup refuses steps marked for confirmation (`allow: (step) => !step.confirm`). The components supply the confirmation text; the host owns the approval policy and dialog. To approve a refused action, the host must explicitly authorize that step through `allow` after the person agrees. The refusal-only callbacks above do not display a dialog or grant approval.
+
+### Actions that need a person
+
+Money, approval, delete, unpublish, and bulk-apply actions need a person. Components mark their built-in actions with `data-agent-confirm`; hosts must mark financial or destructive controls they compose themselves. Without `allow` (or with `allow: (step) => !step.confirm`), `agent.act` refuses marked steps with UI SDK's `"Needs a person"` result. The component references own the detailed rules:
+
+- [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md#keyboard-agent-confirmation-and-motion): decision buttons.
+- [RecordTable](packages/ui/src/react/RecordTable/RecordTable.md#inline-editing-and-save-marks): currency edits and host-provided delete controls.
+- [Inspector](packages/ui/src/react/Inspector/Inspector.md) and [WorkflowCard](packages/ui/src/react/WorkflowCard/WorkflowCard.md): deletion and unpublishing.
+- [Canvas](packages/ui/src/react/Canvas/Canvas.md): selection and the separate `workflow-canvas-remove` action group.
+- [BulkGeneration](packages/ui/src/react/BulkGeneration/BulkGeneration.md): applying changes.
+- [SplitButton](packages/ui/src/react/SplitButton/SplitButton.md#keyboard-and-motion), [AlertDialog](packages/ui/src/react/AlertDialog/AlertDialog.md), [Menu](packages/ui/src/react/Menu/Menu.md), and [Dialog](packages/ui/src/react/Dialog/Dialog.md): built-in markers and host composition requirements.
+
+Ordinary replies and answers (`ChatComposer` and `OwnerMessageView` question options) carry no `data-agent-confirm`.
+
+### Snapshot rule for host components
+
+Every interactive control a host renders must have a readable accessible name (`FieldLabel`, a label part, or `aria-label`) so `agent.snapshot()` never contains an empty label or a bare ID. Custom primitives built with `definePrimitive` must declare an `agent` key listing their actions and expose human-readable state.
 
 ## Dashboard demos
 

@@ -1,4 +1,14 @@
 @layer tensquads {
+	.site-shell--builder {
+		display: flex;
+		flex-direction: column;
+		block-size: 100dvh;
+		min-block-size: 38rem;
+	}
+	.site-shell--builder .site-header {
+		flex: none;
+	}
+
 	/* Full-width site header (64px tall, 24px inline pad >=1024px, 16px <1024px) */
 	.site-header {
 		box-sizing: border-box;

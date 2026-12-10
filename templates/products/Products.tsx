@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@tensquads/ui/icons";
 import {
 	type AgentCellState,
 	Badge,
@@ -1295,19 +1296,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 					meta={<Badge tone="default">{t.demoBadge}</Badge>}
 					actions={
 						<Button variant="solid" className="template-products__add-btn" onClick={handleAddProduct}>
-							<svg
-								width={14}
-								height={14}
-								viewBox="0 0 16 16"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="1.75"
-								strokeLinecap="round"
-								strokeLinejoin="round"
-								aria-hidden="true"
-							>
-								<path d="M8 3v10M3 8h10" />
-							</svg>
+							<Icon name="plus" size={14} />
 							<span>{t.addProduct}</span>
 						</Button>
 					}
@@ -1319,19 +1308,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 								<MenuTrigger variant="ghost" className="template-products__view-btn" data-view={view}>
 									<span>{t.views[view]}</span>{" "}
 									<span className="template-products__view-count">{numberFmt.format(viewCounts[view])}</span>
-									<svg
-										width={13}
-										height={13}
-										viewBox="0 0 16 16"
-										fill="none"
-										stroke="currentColor"
-										strokeWidth="1.5"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-										aria-hidden="true"
-									>
-										<path d="M5.5 6l2.5-2.5L10.5 6M5.5 10l2.5 2.5 2.5-2.5" />
-									</svg>
+									<Icon name="updown" size={14} />
 								</MenuTrigger>
 								<MenuContent>
 									<MenuRadioGroup
@@ -1358,19 +1335,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 							<span className="ts-rt-bar__sep" aria-hidden="true" />
 							<div className="ts-rt-bar__search">
 								<span className="ts-rt-bar__search-icon" aria-hidden="true">
-									<svg
-										width={15}
-										height={15}
-										viewBox="0 0 16 16"
-										fill="none"
-										stroke="currentColor"
-										strokeWidth="1.5"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-										aria-hidden="true"
-									>
-										<path d="M7 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M10 10l3.5 3.5" />
-									</svg>
+									<Icon name="search" size={16} />
 								</span>
 								<Input
 									type="search"

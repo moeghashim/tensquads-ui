@@ -1,6 +1,6 @@
 import type { CanvasNodeState } from "@tensquads/ui/react";
 import type { AgentSlug, WorkflowGraph, WorkflowNode, WorkflowNodeKind } from "@tensquads/ui/schemas";
-import type { Locale } from "../../state";
+import type { WorkflowLocale } from "./copy";
 
 export const workflowIds = ["support", "orders", "onboarding"] as const;
 export type WorkflowId = (typeof workflowIds)[number];
@@ -23,8 +23,9 @@ const descriptions = {
 	onboarding: { en: "Prepare a new store", ar: "إعداد متجر جديد" },
 };
 
-export function demoWorkflow(id: WorkflowId, locale: Locale) {
+export function demoWorkflow(id: WorkflowId, locale: WorkflowLocale) {
 	const ar = locale === "ar";
+	const numberLocale = ar ? "ar-EG-u-nu-arab" : "en-US";
 	const node = (
 		id: string,
 		kind: WorkflowNodeKind,
@@ -141,7 +142,8 @@ export function demoWorkflow(id: WorkflowId, locale: Locale) {
 			: orders
 				? { start: "done", review: "running" }
 				: {};
-	const number = new Intl.NumberFormat(locale);
+	const number = new Intl.NumberFormat(numberLocale);
+	const percent = new Intl.NumberFormat(numberLocale, { style: "percent" });
 	return {
 		id,
 		name: names[id][locale],
@@ -155,7 +157,7 @@ export function demoWorkflow(id: WorkflowId, locale: Locale) {
 			{ label: ar ? "التشغيل خلال ٧ أيام" : "Runs in 7 days", value: number.format(orders ? 24 : 0) },
 			{
 				label: ar ? "نسبة اجتياز التقييم" : "Grader pass rate",
-				value: orders ? new Intl.NumberFormat(locale, { style: "percent" }).format(0.96) : "—",
+				value: orders ? percent.format(0.96) : "—",
 			},
 			{ label: ar ? "آخر تشغيل" : "Last run", value: orders ? (ar ? "أمس" : "Yesterday") : "—" },
 		] as const,

@@ -15,6 +15,12 @@ export {
 	createAccordionController,
 } from "./Accordion/Accordion.js";
 export type {
+	ActivityFeedProps,
+	ActivityFeedStep,
+	ActivityFeedStepState,
+} from "./ActivityFeed/ActivityFeed.js";
+export { ActivityFeed } from "./ActivityFeed/ActivityFeed.js";
+export type {
 	AgentRunAction,
 	AgentRunActionEvent,
 	AgentRunActionIcon,
@@ -110,7 +116,7 @@ export type { BadgeProps, BadgeTone } from "./Badge/Badge.js";
 export { Badge } from "./Badge/Badge.js";
 export type { BarChartKey, BarChartPoint, BarChartProps, BarChartSegment } from "./BarChart/BarChart.js";
 export { BarChart } from "./BarChart/BarChart.js";
-export type { BarsProps, BarsRow } from "./Bars/Bars.js";
+export type { BarsProps, BarsRow, BarsTarget } from "./Bars/Bars.js";
 export { Bars } from "./Bars/Bars.js";
 export type {
 	BranchChangeDetails,
@@ -420,6 +426,8 @@ export type { InlineEditLabels, InlineEditProps } from "./InlineEdit/InlineEdit.
 export { InlineEdit } from "./InlineEdit/InlineEdit.js";
 export type { InputClearProps, InputGroupProps, InputProps, InputVariant } from "./Input/Input.js";
 export { Input, InputClear, InputGroup } from "./Input/Input.js";
+export type { InsightCardMetric, InsightCardProps } from "./InsightCard/InsightCard.js";
+export { InsightCard } from "./InsightCard/InsightCard.js";
 export type { InspectorAction, InspectorField, InspectorProps } from "./Inspector/Inspector.js";
 export { Inspector } from "./Inspector/Inspector.js";
 export type { KbdGroupProps, KbdProps } from "./Kbd/Kbd.js";
@@ -630,6 +638,8 @@ export type {
 	RunWaterfallTimeUnit,
 } from "./RunWaterfall/RunWaterfall.js";
 export { RunWaterfall } from "./RunWaterfall/RunWaterfall.js";
+export type { ScatterPlotHighlight, ScatterPlotPoint, ScatterPlotProps } from "./ScatterPlot/ScatterPlot.js";
+export { ScatterPlot } from "./ScatterPlot/ScatterPlot.js";
 export type {
 	SegmentedControlIndicatorProps,
 	SegmentedControlItemProps,

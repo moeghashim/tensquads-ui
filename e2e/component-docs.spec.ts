@@ -45,9 +45,11 @@ for (const name of registryOrder) {
 		if (
 			[
 				"Accordion",
+				"ActivityFeed",
 				"AlertBanner",
 				"AlertDialog",
 				"Autocomplete",
+				"Bars",
 				"BranchSwitcher",
 				"Breadcrumbs",
 				"BulkGeneration",
@@ -72,6 +74,8 @@ for (const name of registryOrder) {
 				"HoursGrid",
 				"InlineEdit",
 				"Input",
+				"InsightCard",
+				"Inspector",
 				"Kbd",
 				"LiveRuns",
 				"Menu",
@@ -88,6 +92,7 @@ for (const name of registryOrder) {
 				"RecordTable",
 				"RollingNumber",
 				"RunWaterfall",
+				"ScatterPlot",
 				"Select",
 				"Skeleton",
 				"Slider",

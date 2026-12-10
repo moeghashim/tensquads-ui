@@ -3,7 +3,9 @@
 import { type CSSProperties, useState } from "react";
 
 const alphabets = ["0123456789", "٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹"];
-const numericRun = /[0-9٠-٩۰-۹][0-9٠-٩۰-۹.,٬٫]*/g;
+// Keep intra-number separators (UBA W4/W5) inside one LTR run so RTL does not reverse digit groups like ٠١:٠٠.
+const numericRun =
+	/[٠-٩]+(?:[.,:/٬٫\u00A0\u060C\u202F\u2044][٠-٩]+)*|(?:[$¢£¥€#])?[0-9۰-۹]+(?:[.,:/+\-٬٫\u00A0\u060C\u202F\u2044][0-9۰-۹]+)*(?:[%°‰‱]|[A-Za-z]+)?/g;
 
 function places(value: string) {
 	let place = 0;

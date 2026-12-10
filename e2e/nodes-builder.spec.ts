@@ -41,6 +41,30 @@ async function drag(page: Page, source: Locator, destination: { x: number; y: nu
 	await page.mouse.up();
 }
 
+test("Palette scrolls within the canvas at a short desktop viewport", async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 560 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
+	const palette = page.locator("#builder-palette .ts-palette");
+	const canvas = page.locator('[data-slot="workflow-canvas"]');
+	await expect(palette).toBeVisible();
+	await expect.poll(() => palette.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+	await expect
+		.poll(async () => {
+			const paletteBox = await palette.boundingBox();
+			const canvasBox = await canvas.boundingBox();
+			return (
+				paletteBox !== null &&
+				canvasBox !== null &&
+				paletteBox.y >= canvasBox.y &&
+				paletteBox.y + paletteBox.height <= canvasBox.y + canvasBox.height
+			);
+		})
+		.toBe(true);
+	const lastKind = palette.getByRole("button").last();
+	await lastKind.scrollIntoViewIfNeeded();
+	await expect(lastKind).toBeInViewport();
+});
+
 test("Header System follows OS changes on /nodes", async ({ page }) => {
 	test.setTimeout(60_000);
 	const systemTheme = "light";
@@ -137,7 +161,7 @@ for (const width of [1440, 390]) {
 		const canvas = page.locator('[data-slot="workflow-canvas"]');
 		const panel = page.locator("#builder-inspector");
 		const remove = panel.getByRole("button", { name: "Delete step" });
-		const duplicate = panel.getByRole("button", { name: "Duplicate" });
+		const duplicate = panel.getByRole("button", { name: "Duplicate step" });
 		for (const key of ["Enter", "Delete", "Backspace"]) {
 			const count = await steps(page).count();
 			await (key === "Enter" ? remove : duplicate).focus();
@@ -175,6 +199,31 @@ test("Builder minimap opens at the inline start in en", async ({ page }) => {
 	const map = (await minimap.boundingBox())!;
 	const inset = map.x - surface.x;
 	expect(Math.abs(inset - 24)).toBeLessThanOrEqual(2);
+});
+
+test("edited repeated titles stay distinct when switching from phone to desktop", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes/support");
+	await page.getByRole("button", { name: "Add a step", exact: true }).click();
+	for (let count = 0; count < 2; count++) {
+		await page.locator("#builder-palette").getByRole("button", { name: "End step", exact: true }).click();
+		if (count === 0) await page.getByRole("button", { name: "Add a step", exact: true }).click();
+	}
+	await page.getByRole("button", { name: "Inspector", exact: true }).click();
+	await page.getByRole("textbox", { name: "Title", exact: true }).fill("End (1)");
+	await page.setViewportSize({ width: 1440, height: 900 });
+	const canvas = page.locator('[data-slot="workflow-canvas-world"]');
+	for (const name of ["End (2)", "End (3)", "End: End (1)"]) {
+		await expect(canvas.getByRole("option", { name, exact: true })).toHaveCount(1);
+	}
+	await expect(step(page, "end").locator(".ts-node__title")).toHaveText("End");
+});
+
+test("Arabic phone step names include their visible metadata and status", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/nodes/support");
+	await page.getByRole("button", { name: "لوحة الخصائص", exact: true }).click();
+	await expectAccessible(page);
 });
 
 test("Nodes builder layout and panels in en", async ({ page }) => {
@@ -239,7 +288,7 @@ test("drag to add a step, connect it, move it, and undo", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto("/nodes");
 	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-	const palette = page.getByRole("toolbar", { name: "Add a step" });
+	const palette = page.getByRole("toolbar", { name: "Step palette" });
 	await drag(page, palette.getByRole("button", { name: "Transform" }), { x: 433, y: 635 });
 	const inserted = step(page, "step-1");
 	await expect(inserted).toHaveAttribute("aria-selected", "true");
@@ -325,7 +374,7 @@ test("workflow cards open the localized demos and edits end when leaving the pag
 	}
 	await page.waitForLoadState("networkidle");
 	await expect(title).toHaveValue("Refund agent");
-	await page.getByRole("button", { name: "Duplicate" }).click();
+	await page.getByRole("button", { name: "Duplicate step" }).click();
 	await expect(step(page, "step-1")).toHaveAttribute("aria-selected", "true");
 	await expect(title).toHaveValue("Refund agent copy");
 	const remove = page.getByRole("button", { name: "Delete step" });
@@ -564,4 +613,29 @@ test("Builder minimap and panels align to inline edges in RTL", async ({ page })
 	const surface = (await canvas.boundingBox())!;
 	const map = (await minimap.boundingBox())!;
 	expect(Math.abs(surface.x + surface.width - map.x - map.width - 24)).toBeLessThanOrEqual(2);
+});
+
+test("Workflows Arabic page formats metrics with Arabic digits and Markdown twins include Undo, edges, and stats", async ({
+	page,
+	request,
+}) => {
+	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/workflows");
+	const grid = page.locator(".workflow-list__grid");
+	await expect(grid).toContainText("٢٤");
+	await expect(grid).toContainText("٩٦٪");
+	await expect(grid).toContainText("٠");
+
+	const nodesMd = await request.get("/nodes.md");
+	expect(nodesMd.ok()).toBe(true);
+	const nodesText = await nodesMd.text();
+	expect(nodesText).toContain("Undo `⌘Z`");
+	expect(nodesText).toContain("Classify request (Refund) → Refund agent");
+	expect(nodesText).toContain("Duplicate step `⌘D`");
+
+	const workflowsMd = await request.get("/workflows.md");
+	expect(workflowsMd.ok()).toBe(true);
+	const workflowsText = await workflowsMd.text();
+	expect(workflowsText).toContain("**Runs in 7 days**: 24");
+	expect(workflowsText).toContain("**Grader pass rate**: 96%");
+	expect(workflowsText).toContain("**Last run**: Yesterday");
 });

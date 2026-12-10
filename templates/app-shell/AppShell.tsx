@@ -1,3 +1,4 @@
+import { Icon, type IconName } from "@tensquads/ui/icons";
 import {
 	Card,
 	type CardProps,
@@ -14,14 +15,14 @@ import {
 } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
 
-const icons = {
-	overview: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
-	board: "M4 6h16M4 12h10M4 18h13M17 11l3 3-3 3",
-	products: "M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5",
-	orders: "M5 7h14l-1.5 11h-11zM9 7a3 3 0 0 1 6 0",
-	accounts: "M4 20V5l8-2v17M4 8h8m-5 3h1m-1 3h1m-1 3h1m5-7v10h5V10z",
-	rules: "M5 6h14M5 12h14M5 18h14M8 4v4m8 2v4m-5 2v4",
-	chat: "M4 5h16v11H9l-5 4z",
+const icons: Record<"overview" | "board" | "products" | "orders" | "accounts" | "rules" | "chat", IconName> = {
+	overview: "mcp",
+	board: "classify",
+	products: "tokens",
+	orders: "file",
+	accounts: "schema",
+	rules: "shield",
+	chat: "send",
 };
 
 type Destination = keyof typeof icons;
@@ -121,19 +122,7 @@ export function AppShell({
 							.map((id) => (
 								<SidebarItem
 									key={id}
-									icon={
-										<svg
-											aria-hidden="true"
-											viewBox="0 0 24 24"
-											fill="none"
-											stroke="currentColor"
-											strokeWidth="1.6"
-											strokeLinecap="round"
-											strokeLinejoin="round"
-										>
-											<path d={icons[id]} />
-										</svg>
-									}
+									icon={<Icon name={icons[id]} size={16} />}
 									active={id === current}
 									disabled={!links[id]}
 									render={<a href={links[id]} />}

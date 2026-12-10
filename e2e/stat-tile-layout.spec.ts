@@ -208,3 +208,90 @@ test("Arabic StatTile values fit inside their tiles at desktop widths", async ({
 		expect(overflows, `Arabic StatTile values overflow at ${width}px`).toEqual([]);
 	}
 });
+
+test("Arabic StatTile rolled values match static Intl visual digit order in RTL", async ({ page }) => {
+	const ar = "ar-EG-u-nu-arab";
+	const timeFmt = new Intl.DateTimeFormat(ar, {
+		hour: "2-digit",
+		minute: "2-digit",
+		hour12: false,
+		timeZone: "UTC",
+	});
+	const numberFmt = new Intl.NumberFormat(ar) as Intl.NumberFormat & {
+		formatRange(start: number, end: number): string;
+	};
+	const samples = [
+		{ kind: "time", value: `بعد ${timeFmt.format(new Date("2026-01-01T01:00:00Z"))}` },
+		{
+			kind: "time-range",
+			value: `${timeFmt.format(new Date("2026-01-01T06:00:00Z"))} – ${timeFmt.format(new Date("2026-01-01T08:00:00Z"))}`,
+		},
+		{ kind: "number-range", value: numberFmt.formatRange(100, 250) },
+		{ kind: "currency", value: new Intl.NumberFormat(ar, { style: "currency", currency: "SAR" }).format(14820.5) },
+		{ kind: "percent", value: new Intl.NumberFormat(ar, { style: "percent" }).format(0.43) },
+		{ kind: "grouped", value: numberFmt.format(14820.5) },
+	];
+
+	const markup = samples
+		.map(
+			({ kind, value }) =>
+				`<section data-sample="${kind}"><span class="static-ref">${value}</span>${renderToStaticMarkup(createElement(StatTile, { label: kind, value }))}</section>`,
+		)
+		.join("");
+
+	await page.setContent(
+		`<html lang="ar" dir="rtl" data-theme="light"><body style="margin:0"><main style="padding:24px">${markup}</main></body></html>`,
+	);
+	await page.addStyleTag({ content: readFileSync("packages/ui/src/tokens/tokens.css", "utf8") });
+	await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/stat-tile.css", "utf8") });
+	await page.addStyleTag({ content: readFileSync("packages/ui/src/styles/motion.css", "utf8") });
+
+	const results = await page.locator("section[data-sample]").evaluateAll((sections) => {
+		function visualOrder(root: Element): string {
+			const range = document.createRange();
+			const items: Array<{ ch: string; x: number }> = [];
+			function walk(node: Node) {
+				if (node.nodeType === Node.TEXT_NODE) {
+					const text = node.nodeValue ?? "";
+					for (let i = 0; i < text.length; i++) {
+						const ch = text[i] ?? "";
+						if (/[\u200E\u200F\u061C]/.test(ch)) continue;
+						range.setStart(node, i);
+						range.setEnd(node, i + 1);
+						const rect = range.getBoundingClientRect();
+						items.push({ ch, x: Math.round(rect.left * 10) / 10 });
+					}
+					return;
+				}
+				if (!(node instanceof HTMLElement)) return;
+				if (node.classList.contains("ts-motion-wheel")) {
+					const reel = node.firstElementChild as HTMLElement | null;
+					const index = Number(reel?.style.getPropertyValue("--motion-digit"));
+					const glyph = reel?.children[index]?.textContent ?? "";
+					const rect = node.getBoundingClientRect();
+					items.push({ ch: glyph, x: Math.round(rect.left * 10) / 10 });
+					return;
+				}
+				for (const child of node.childNodes) walk(child);
+			}
+			walk(root);
+			items.sort((a, b) => a.x - b.x);
+			return items.map((item) => item.ch).join("");
+		}
+
+		return sections.map((section) => {
+			const kind = section.getAttribute("data-sample") ?? "";
+			const staticRef = section.querySelector(".static-ref")!;
+			const wheels = section.querySelector(".ts-motion-wheels")!;
+			return {
+				kind,
+				expected: visualOrder(staticRef),
+				actual: visualOrder(wheels),
+			};
+		});
+	});
+
+	for (const { kind, expected, actual } of results) {
+		expect(actual, `RTL visual order for ${kind}`).toBe(expected);
+	}
+});

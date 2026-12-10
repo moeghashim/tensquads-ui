@@ -7,7 +7,7 @@ import {
 } from "@ui-sdk/react/avatar";
 import type { ComponentProps } from "react";
 import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
-import { Squadmate } from "../Squadmate/Squadmate.js";
+import { Squadmate, squadmateAccessibleName } from "../Squadmate/Squadmate.js";
 
 export type AvatarSize = "sm" | "md" | "lg";
 export type AvatarPresence = "online" | "away" | "offline";
@@ -35,6 +35,10 @@ function classes<State>(className: string | ((state: State) => string | undefine
 	return typeof className === "function"
 		? (state: State) => [own, className(state)].filter(Boolean).join(" ")
 		: [own, className].filter(Boolean).join(" ");
+}
+
+function nonEmpty(value: string | undefined): string | undefined {
+	return value && value.trim().length > 0 ? value : undefined;
 }
 
 export type AvatarProps = ComponentProps<typeof UiAvatar> & {
@@ -71,28 +75,51 @@ export function Avatar({
 		</>
 	) : null;
 	const hasChildren = children !== undefined && children !== null;
+	const isHidden = props["aria-hidden"] === true || props["aria-hidden"] === "true";
+	const hasRender = props.render !== undefined;
+	const rootLabel =
+		!isHidden && !hasChildren && !hasRender
+			? squadmate
+				? (nonEmpty(props["aria-label"]) ?? squadmateAccessibleName(squadmate, state, locale))
+				: (nonEmpty(props["aria-label"]) ?? nonEmpty(alt) ?? nonEmpty(initials))
+			: undefined;
+	const isNamedImgRoot = Boolean(rootLabel);
+	const resolvedRole = props.role ?? (isNamedImgRoot ? "img" : undefined);
+	const baseAriaLabel = !isHidden
+		? isNamedImgRoot
+			? rootLabel
+			: resolvedRole || hasRender
+				? props["aria-label"]
+				: undefined
+		: undefined;
+	const resolvedAriaLabel =
+		resolvedRole === "img" && baseAriaLabel && resolvedPresence
+			? `${baseAriaLabel}${locale === "ar" ? "، " : ", "}${resolvedPresence}`
+			: baseAriaLabel;
 	const fallbackContent = squadmate ? (
-		<span className="ts-avatar__mate">
+		<span className="ts-avatar__mate" aria-hidden={isNamedImgRoot || undefined}>
 			<Squadmate agent={squadmate} state={state} size={SIZE_PX[size]} locale={locale} />
 		</span>
 	) : src ? (
 		<>
-			<AvatarImage src={src} alt={alt ?? ""} />
-			<AvatarFallback>
+			<AvatarImage src={src} alt={isNamedImgRoot ? "" : (alt ?? "")} />
+			<AvatarFallback aria-hidden={isNamedImgRoot || undefined}>
 				{initials ? <span aria-hidden="true">{initials}</span> : null}
-				{alt ? <span className="ts-avatar__sr">{alt}</span> : null}
+				{!isNamedImgRoot && alt ? <span className="ts-avatar__sr">{alt}</span> : null}
 			</AvatarFallback>
 		</>
 	) : (
-		<AvatarFallback>
-			{initials ? <span aria-hidden={Boolean(alt) || undefined}>{initials}</span> : null}
-			{alt ? <span className="ts-avatar__sr">{alt}</span> : null}
+		<AvatarFallback aria-hidden={isNamedImgRoot || undefined}>
+			{initials ? <span aria-hidden={isNamedImgRoot || Boolean(alt) || undefined}>{initials}</span> : null}
+			{!isNamedImgRoot && alt ? <span className="ts-avatar__sr">{alt}</span> : null}
 		</AvatarFallback>
 	);
 
 	return (
 		<UiAvatar
 			{...props}
+			role={resolvedRole}
+			aria-label={resolvedAriaLabel}
 			data-size={size}
 			data-presence={presence}
 			className={classes(className, `ts-avatar ts-avatar--${size}`)}

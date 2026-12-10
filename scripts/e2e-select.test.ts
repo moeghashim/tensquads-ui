@@ -75,6 +75,28 @@ afterEach(async () => {
 });
 
 describe("e2e-select script", () => {
+	it.each([
+		{ folder: "workflow-builder", routes: ["/nodes", "/nodes/onboarding", "/nodes/orders", "/nodes/support"] },
+		{ folder: "workflows", routes: ["/workflows"] },
+	])("selects the published routes for $folder README changes", ({ folder, routes }) => {
+		const plan = selectForFiles([`templates/${folder}/README.md`]);
+		expect(plan.mode).toBe("selected");
+		expect(plan.crawlRoutes).toEqual(routes);
+		expect(plan.smokeRoutes).toEqual(routes);
+		expect(plan.specs).toContain("e2e/agent-docs.spec.ts");
+		expect(plan.specs).toContain("e2e/locale-theme-smoke-1.spec.ts");
+	});
+
+	it.each([
+		{ file: "templates/workflow-builder/WorkflowBuilder.tsx", route: "/nodes" },
+		{ file: "templates/workflows/Workflows.tsx", route: "/workflows" },
+	])("keeps real template routes while tracing importers for $file", ({ file, route }) => {
+		const plan = selectForFiles([file]);
+		expect(plan.mode).toBe("selected");
+		expect(plan.crawlRoutes).toContain(route);
+		expect(plan.crawlRoutes.some((path) => path.startsWith("/templates/workflow"))).toBe(false);
+	});
+
 	it("selects GoalCard documentation consumers from the published route contract", () => {
 		const plan = selectForFiles(["packages/ui/src/react/GoalCard/GoalCard.md"]);
 

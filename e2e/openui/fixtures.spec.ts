@@ -291,6 +291,11 @@ for (const locale of ["en", "ar"] as const) {
 				await expect(fixtureRegion.locator(`[data-slot="${slot}"]`)).toBeVisible();
 			} else if (component.name === "DataTable" || component.name === "HoursGrid") {
 				await expect(fixtureRegion.getByRole("table")).toBeVisible();
+			} else if (component.name === "InsightCard") {
+				await expect(fixtureRegion.locator('[data-slot="insight-card"]')).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("button", { name: locale === "en" ? "Use this" : "استخدم هذا" }),
+				).toHaveAttribute("aria-pressed", "false");
 			} else if (component.name === "RecordTable") {
 				await expect(fixtureRegion.getByRole("grid")).toBeVisible();
 			} else if (component.name === "CompetitorMap") {
@@ -302,6 +307,17 @@ for (const locale of ["en", "ar"] as const) {
 				await expect(
 					fixtureRegion.getByRole("button", {
 						name: locale === "en" ? "1, Griddle & Co." : "١، غريدل آند كو",
+					}),
+				).toHaveAttribute("aria-pressed", "true");
+			} else if (component.name === "ScatterPlot") {
+				await expect(
+					fixtureRegion.getByRole("region", {
+						name: locale === "en" ? "Price against rating" : "السعر مقابل التقييم",
+					}),
+				).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("button", {
+						name: locale === "en" ? /Griddle & Co\./ : /غريدل آند كو/,
 					}),
 				).toHaveAttribute("aria-pressed", "true");
 			} else if (component.name === "EmptyState") {
@@ -325,6 +341,14 @@ for (const locale of ["en", "ar"] as const) {
 						locale === "en" ? "Waiting on Moe to approve variance" : "بانتظار موافقة مو على فرق الرسوم",
 					),
 				).toBeVisible();
+			} else if (component.name === "ActivityFeed") {
+				await expect(fixtureRegion.locator("[data-slot='activity-feed']")).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("heading", {
+						name: locale === "en" ? "Live research feed" : "سجل البحث المباشر",
+					}),
+				).toBeVisible();
+				await expect(fixtureRegion.locator("[data-slot='activity-feed-step']")).toHaveCount(3);
 			} else if (component.name === "LiveRuns") {
 				await expect(fixtureRegion.locator("[data-slot='live-runs']")).toBeVisible();
 			} else if (component.name === "StageTrack") {

@@ -13,7 +13,7 @@ import {
 	SegmentedControlIndicator,
 	SegmentedControlItem,
 } from "@tensquads/ui/react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppShell } from "../../../../templates/app-shell/AppShell";
 import { ChatPage } from "../../../../templates/chat/ChatPage";
 import { Dashboard } from "../../../../templates/dashboard/Dashboard";
@@ -43,6 +43,12 @@ import {
 	templates,
 	templatesByGroup,
 } from "../template-catalog";
+import {
+	extractReadmeSection,
+	isTemplateSourceFile,
+	parseTemplateCopyIt,
+	parseTemplateReadmeFiles,
+} from "../template-readme";
 import "../../../../templates/app-shell/app-shell.css";
 import "../../../../templates/chat/chat.css";
 import "../../../../templates/dashboard/dashboard.css";
@@ -56,7 +62,16 @@ import "../../../../templates/team-board/team-board.css";
 import "../styles/components-index.css";
 import "../styles/templates.css";
 
-const sources = import.meta.glob<string>("../../../../templates/*/*.{tsx,css}", {
+const sources = import.meta.glob<string>(
+	["../../../../templates/**/*.{ts,tsx,css}", "!../../../../templates/**/*.test.{ts,tsx}"],
+	{
+		query: "?raw",
+		import: "default",
+		eager: true,
+	},
+);
+
+const readmes = import.meta.glob<string>("../../../../templates/*/README.md", {
 	query: "?raw",
 	import: "default",
 	eager: true,
@@ -283,61 +298,128 @@ function ScaledStageFrame({ src, title, mode }: { src: string; title: string; mo
 	);
 }
 
+function renderInlineCopyIt(text: string, templateDir: string) {
+	const parts: ReactNode[] = [];
+	const tokenPattern = /\[([^\]]+)\]\(([^)]+)\)|`([^`]+)`/g;
+	let lastIndex = 0;
+	for (const match of text.matchAll(tokenPattern)) {
+		const index = match.index ?? 0;
+		if (index > lastIndex) parts.push(text.slice(lastIndex, index));
+		if (match[1] && match[2]) {
+			const href = match[2].startsWith("http")
+				? match[2]
+				: new URL(match[2], `https://github.com/moeghashim/tensquads-ui/blob/main/${templateDir}/`).href;
+			parts.push(
+				<a key={`link-${index}`} href={href}>
+					{match[1]}
+				</a>,
+			);
+		} else if (match[3]) {
+			parts.push(<code key={`code-${index}`}>{match[3]}</code>);
+		}
+		lastIndex = index + match[0].length;
+	}
+	if (lastIndex < text.length) parts.push(text.slice(lastIndex));
+	return parts;
+}
+
+function TemplateCopyIt({ markdown, templateDir }: { markdown: string; templateDir: string }) {
+	const blocks: Array<{ type: "paragraph"; text: string } | { type: "code"; text: string }> = [];
+	const lines = markdown.split(/\r?\n/);
+	let index = 0;
+	while (index < lines.length) {
+		const line = lines[index] ?? "";
+		if (!line.trim()) {
+			index += 1;
+			continue;
+		}
+		if (line.trim().startsWith("```")) {
+			const codeLines: string[] = [];
+			index += 1;
+			while (index < lines.length && !(lines[index] ?? "").trim().startsWith("```")) {
+				codeLines.push(lines[index] ?? "");
+				index += 1;
+			}
+			index += 1;
+			blocks.push({ type: "code", text: codeLines.join("\n").trimEnd() });
+			continue;
+		}
+		const paragraphLines: string[] = [];
+		while (index < lines.length && (lines[index] ?? "").trim() && !(lines[index] ?? "").trim().startsWith("```")) {
+			paragraphLines.push((lines[index] ?? "").trim());
+			index += 1;
+		}
+		blocks.push({ type: "paragraph", text: paragraphLines.join(" ") });
+	}
+
+	return (
+		<div className="doc-sec__lead" lang="en" dir="ltr">
+			{blocks.map((block) =>
+				block.type === "code" ? (
+					// biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable code regions must be keyboard focusable
+					<pre key={`code:${block.text}`} className="doc-copy-it__code" tabIndex={0}>
+						<code>{block.text}</code>
+					</pre>
+				) : (
+					<p key={`p:${block.text}`}>{renderInlineCopyIt(block.text, templateDir)}</p>
+				),
+			)}
+		</div>
+	);
+}
+
 function TemplateCodeCard({
-	tsxFile,
-	cssFile,
-	source,
-	styles,
+	files,
 	activeFile,
 	onFileChange,
 	copyLabel,
 	copiedLabel,
 	failedLabel,
 }: {
-	tsxFile: string;
-	cssFile: string;
-	source: string;
-	styles: string;
-	activeFile: "tsx" | "css";
-	onFileChange: (file: "tsx" | "css") => void;
+	files: readonly { path: string; code?: string; href: string }[];
+	activeFile: string;
+	onFileChange: (file: string) => void;
 	copyLabel: string;
 	copiedLabel: string;
 	failedLabel: string;
 }) {
-	const activeCode = activeFile === "tsx" ? source : styles;
+	const current = files.find((item) => item.path === activeFile) ?? files[0];
+	const activeCode = current?.code ?? "";
+	const activePath = current?.path ?? "";
 	return (
 		<div className="code-card">
 			<div className="code-card__bar">
 				<div className="code-card__files" dir="ltr">
-					<button
-						type="button"
-						className={activeFile === "tsx" ? "code-file is-active" : "code-file"}
-						aria-pressed={activeFile === "tsx"}
-						onClick={() => onFileChange("tsx")}
-					>
-						{tsxFile}
-					</button>
-					<button
-						type="button"
-						className={activeFile === "css" ? "code-file is-active" : "code-file"}
-						aria-pressed={activeFile === "css"}
-						onClick={() => onFileChange("css")}
-					>
-						{cssFile}
-					</button>
+					{files.map((item) => (
+						<button
+							key={item.path}
+							type="button"
+							className={activePath === item.path ? "code-file is-active" : "code-file"}
+							aria-pressed={activePath === item.path}
+							onClick={() => onFileChange(item.path)}
+						>
+							{item.path}
+						</button>
+					))}
 				</div>
-				<CopyButton
-					value={activeCode}
-					variant="ghost"
-					size="sm"
-					labels={{ copy: copyLabel, copied: copiedLabel, failed: failedLabel }}
-				/>
+				{current?.code !== undefined && (
+					<CopyButton
+						value={activeCode}
+						variant="ghost"
+						size="sm"
+						labels={{ copy: copyLabel, copied: copiedLabel, failed: failedLabel }}
+					/>
+				)}
 			</div>
 			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable code regions must be keyboard focusable */}
 			<div className="code-card__body" dir="ltr" tabIndex={0}>
-				<pre>
-					<code>{activeCode}</code>
-				</pre>
+				{current?.code !== undefined ? (
+					<pre>
+						<code>{activeCode}</code>
+					</pre>
+				) : (
+					<a href={current?.href}>Image: {activePath}</a>
+				)}
 			</div>
 		</div>
 	);
@@ -358,7 +440,18 @@ function TemplatePage() {
 	const styleFile = `${path}/${cssFilename}`;
 	const source = sources[`../../../../${file}`];
 	const styles = sources[`../../../../${styleFile}`];
-	if (source === undefined || styles === undefined) throw new Error(`Missing source for template ${name}`);
+	const readme = readmes[`../../../../${path}/README.md`];
+	if (source === undefined || styles === undefined || readme === undefined) {
+		throw new Error(`Missing source for template ${name}`);
+	}
+	const copyIt = parseTemplateCopyIt(readme);
+	const codeFiles = parseTemplateReadmeFiles(readme).map((relPath) => {
+		const code = sources[`../../../../${path}/${relPath}`];
+		if (isTemplateSourceFile(relPath) && code === undefined) {
+			throw new Error(`Missing source file ${path}/${relPath} listed in README.md`);
+		}
+		return { path: relPath, code, href: `https://github.com/moeghashim/tensquads-ui/blob/main/${path}/${relPath}` };
+	});
 
 	const [stageTab, setStageTab] = useState<"preview" | "code" | "components">("preview");
 	const [stageLocale, setStageLocale] = useState<Locale | null>(null);
@@ -366,7 +459,7 @@ function TemplatePage() {
 	const [stageWidthChoice, setStageWidthChoice] = useState<"fit" | "phone" | null>(null);
 	const [compactViewport, setCompactViewport] = useState(false);
 	const [expanded, setExpanded] = useState(false);
-	const [codeFile, setCodeFile] = useState<"tsx" | "css">("tsx");
+	const [codeFile, setCodeFile] = useState<string>(codeFiles[0]?.path ?? entry.file);
 	const prevNameRef = useRef(name);
 
 	useIsomorphicLayoutEffect(() => {
@@ -383,9 +476,9 @@ function TemplatePage() {
 		if (prevNameRef.current === name) return;
 		prevNameRef.current = name;
 		setStageTab("preview");
-		setCodeFile("tsx");
+		setCodeFile(codeFiles[0]?.path ?? entry.file);
 		setExpanded(false);
-	}, [name]);
+	}, [name, codeFiles, entry.file]);
 
 	const previewLocale = stageLocale ?? locale;
 	const explicitDir = search.dir === "rtl" || search.dir === "ltr" ? search.dir : undefined;
@@ -560,7 +653,7 @@ function TemplatePage() {
 							variant="ghost"
 							size="sm"
 							pill
-							render={<a href={`https://github.com/moeghashim/tensquads-ui/blob/main/${file}`} />}
+							render={<a href={`https://github.com/moeghashim/tensquads-ui/tree/main/${path}`} />}
 						>
 							{copy.github}
 						</Button>
@@ -687,10 +780,7 @@ function TemplatePage() {
 				{stageTab === "code" && (
 					<div className="stage-panel--inset">
 						<TemplateCodeCard
-							tsxFile={entry.file}
-							cssFile={cssFilename}
-							source={source}
-							styles={styles}
+							files={codeFiles}
 							activeFile={codeFile}
 							onFileChange={setCodeFile}
 							copyLabel={copy.copyCode}
@@ -803,13 +893,10 @@ function TemplatePage() {
 			<section className="doc-sec" id="code" aria-labelledby="code-heading">
 				<div className="sl-prose">
 					<h2 id="code-heading">{copy.codeTitle}</h2>
-					<p className="doc-sec__lead">{copy.codeLead(entry.file, cssFilename)}</p>
+					<TemplateCopyIt markdown={copyIt} templateDir={path} />
 				</div>
 				<TemplateCodeCard
-					tsxFile={entry.file}
-					cssFile={cssFilename}
-					source={source}
-					styles={styles}
+					files={codeFiles}
 					activeFile={codeFile}
 					onFileChange={setCodeFile}
 					copyLabel={copy.copyCode}
@@ -821,27 +908,7 @@ function TemplatePage() {
 			<section className="doc-sec" id="layout" aria-labelledby="layout-heading">
 				<div className="sl-prose">
 					<h2 id="layout-heading">{copy.layoutTitle}</h2>
-					<p className="doc-sec__lead">{copy.layoutLead}</p>
-				</div>
-				<div className="doc-table-wrap">
-					<table className="doc-table">
-						<thead>
-							<tr>
-								<th scope="col">{copy.layoutCols[0]}</th>
-								<th scope="col">{copy.layoutCols[1]}</th>
-							</tr>
-						</thead>
-						<tbody>
-							{localized.docs.layoutRows.map(([breakpoint, behavior]) => (
-								<tr key={breakpoint}>
-									<td>
-										<strong>{breakpoint}</strong>
-									</td>
-									<td>{behavior}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
+					<TemplateCopyIt markdown={extractReadmeSection(readme, "Layout")} templateDir={path} />
 				</div>
 				{name === "app-shell" && (
 					<div id="detail-pages" className="template-preview__detail">
@@ -854,35 +921,11 @@ function TemplatePage() {
 			<section className="doc-sec" id="motion" aria-labelledby="motion-heading">
 				<div className="sl-prose">
 					<h2 id="motion-heading">{copy.motionTitle}</h2>
-					<p className="doc-sec__lead">{copy.motionLead}</p>
+					<TemplateCopyIt
+						markdown={extractReadmeSection(readme, "Motion and reduced motion")}
+						templateDir={path}
+					/>
 				</div>
-				<div className="doc-table-wrap">
-					<table className="doc-table">
-						<thead>
-							<tr>
-								<th scope="col">{copy.motionCols[0]}</th>
-								<th scope="col">{copy.motionCols[1]}</th>
-								<th scope="col">{copy.motionCols[2]}</th>
-							</tr>
-						</thead>
-						<tbody>
-							{localized.docs.motionRows.map(([recipe, token, behavior]) => (
-								<tr key={recipe}>
-									<td>
-										<strong>{recipe}</strong>
-									</td>
-									<td>
-										<code className="doc-type" dir="ltr">
-											{token}
-										</code>
-									</td>
-									<td>{behavior}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-				<p className="doc-motion-note sl-prose">{localized.docs.motionNote}</p>
 			</section>
 		</DocsLayout>
 	);

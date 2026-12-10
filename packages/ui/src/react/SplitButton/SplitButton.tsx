@@ -138,7 +138,7 @@ export function SplitButton({
 								value={item.value}
 								disabled={item.disabled}
 								destructive={item.destructive}
-								data-agent-confirm={item.confirm || undefined}
+								data-agent-confirm={item.confirm || (item.destructive ? item.label : undefined)}
 							>
 								{item.label}
 							</MenuItem>
