@@ -39,7 +39,7 @@ function stubBrowser(phone: boolean) {
 
 for (const locale of ["en", "ar"] as const) {
 	for (const mode of ["desktop", "phone"] as const) {
-		test(`WorkflowBuilder has unique non-empty agent labels in ${locale} (${mode})`, () => {
+		test(`WorkflowBuilder has unique non-empty agent labels in ${locale} (${mode})`, async () => {
 			stubBrowser(mode === "phone");
 			render(
 				<WorkflowBuilder
@@ -64,22 +64,28 @@ for (const locale of ["en", "ar"] as const) {
 				seen.set(label, `${entry.component} ${entry.ref}`);
 			}
 
+			const palette = controls.find((entry) => entry.label === (locale === "en" ? "Step palette" : "لوحة الخطوات"));
+			const choices = await agent.query({ within: palette!.ref });
+			expect(choices).toEqual([
+				expect.objectContaining({
+					items: expect.arrayContaining([
+						expect.objectContaining({ label: locale === "en" ? "While loop" : "حلقة تكرار" }),
+						expect.objectContaining({ label: locale === "en" ? "End step" : "خطوة النهاية" }),
+					]),
+				}),
+			]);
 			const labels = [...seen.keys()];
 			if (locale === "en") {
-				expect(labels).toEqual(
-					expect.arrayContaining(["Duplicate step ⌘D", "While loop", "End step", "Step palette", "Add a step A"]),
-				);
+				expect(labels).toEqual(expect.arrayContaining(["Duplicate step ⌘D", "Step palette", "Add a step A"]));
 				if (mode === "phone") {
 					expect(labels).toEqual(expect.arrayContaining(["Start", "End"]));
-					expect(labels).toContain("Refund agent");
+					expect(labels).toContain("Refund agent Agent · Pisa");
 				}
 			} else {
-				expect(labels).toEqual(
-					expect.arrayContaining(["نسخ الخطوة ⌘D", "حلقة تكرار", "خطوة النهاية", "لوحة الخطوات", "إضافة خطوة A"]),
-				);
+				expect(labels).toEqual(expect.arrayContaining(["نسخ الخطوة ⌘D", "لوحة الخطوات", "إضافة خطوة A"]));
 				if (mode === "phone") {
 					expect(labels).toEqual(expect.arrayContaining(["البداية", "النهاية"]));
-					expect(labels).toContain("وكيل الاسترداد");
+					expect(labels).toContain("وكيل الاسترداد وكيل · بيزا");
 				}
 			}
 		});
@@ -181,9 +187,11 @@ for (const locale of ["en", "ar"] as const) {
 			const commands = await within(dialog).findAllByRole("option");
 			assertDistinct(commands.map((command) => command.textContent?.trim() ?? ""));
 			for (const name of expectedEnds) {
-				expect(within(dialog).getByRole("option", {
-					name: locale === "en" ? `Go to ${name}` : `انتقل إلى ${name}`,
-				})).toBeTruthy();
+				expect(
+					within(dialog).getByRole("option", {
+						name: locale === "en" ? `Go to ${name}` : `انتقل إلى ${name}`,
+					}),
+				).toBeTruthy();
 			}
 			fireEvent.keyDown(within(dialog).getByRole("combobox"), { key: "Escape" });
 			await waitFor(() => expect(screen.queryByRole("dialog", { name: copy.find.title })).toBeNull());
@@ -197,12 +205,16 @@ for (const locale of ["en", "ar"] as const) {
 		await assertSurfaces();
 		fireEvent.keyDown(window, { key: "k", ctrlKey: true });
 		const dialog = await screen.findByRole("dialog", { name: copy.find.title });
-		expect(within(dialog).getByRole("option", {
-			name: locale === "en" ? `Add ${transformName}` : `أضف ${transformName}`,
-		})).toBeTruthy();
-		expect(within(dialog).getByRole("option", {
-			name: locale === "en" ? `Go to ${transformName}` : `انتقل إلى ${transformName}`,
-		})).toBeTruthy();
+		expect(
+			within(dialog).getByRole("option", {
+				name: locale === "en" ? `Add ${transformName}` : `أضف ${transformName}`,
+			}),
+		).toBeTruthy();
+		expect(
+			within(dialog).getByRole("option", {
+				name: locale === "en" ? `Go to ${transformName}` : `انتقل إلى ${transformName}`,
+			}),
+		).toBeTruthy();
 		fireEvent.keyDown(within(dialog).getByRole("combobox"), { key: "Escape" });
 		await waitFor(() => expect(screen.queryByRole("dialog", { name: copy.find.title })).toBeNull());
 		fireEvent.click(steps().getByRole("button", { name: reserved }));

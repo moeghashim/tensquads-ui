@@ -154,6 +154,19 @@ export function WorkflowBuilder({
 	const active = graph.nodes.find((node) => node.id === selection.nodes[0]);
 	const names = nodeAccessibleNames(graph.nodes, locale);
 	const nameOf = (node: WorkflowNode) => names.get(node.id)!;
+	const phoneNames = nodeAccessibleNames(
+		graph.nodes.map((node) => ({
+			...node,
+			title: [
+				node.title.trim() || kindLabel(node.kind, locale),
+				node.meta,
+				workflow.nodeStates[node.id] === "needs-you" ? copy.needsYou : undefined,
+			]
+				.filter(Boolean)
+				.join(" "),
+		})),
+		locale,
+	);
 	const edit = (update: (document: WorkflowDocument) => WorkflowDocument, group?: object) => {
 		viewEdited.current = true;
 		dispatch({ type: "edit", update, group });
@@ -717,10 +730,7 @@ export function WorkflowBuilder({
 									<Button
 										variant="ghost"
 										className="builder-phone-step"
-										aria-label={nameOf(node)}
-										aria-description={
-											[node.meta, needsYou ? copy.needsYou : undefined].filter(Boolean).join(" · ") || undefined
-										}
+										aria-label={phoneNames.get(node.id)}
 										data-node-id={node.id}
 										data-path={!paused && onPath ? "true" : undefined}
 										data-state={nodeState}

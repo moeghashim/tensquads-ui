@@ -201,6 +201,31 @@ test("Builder minimap opens at the inline start in en", async ({ page }) => {
 	expect(Math.abs(inset - 24)).toBeLessThanOrEqual(2);
 });
 
+test("edited repeated titles stay distinct when switching from phone to desktop", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes/support");
+	await page.getByRole("button", { name: "Add a step", exact: true }).click();
+	for (let count = 0; count < 2; count++) {
+		await page.locator("#builder-palette").getByRole("button", { name: "End step", exact: true }).click();
+		if (count === 0) await page.getByRole("button", { name: "Add a step", exact: true }).click();
+	}
+	await page.getByRole("button", { name: "Inspector", exact: true }).click();
+	await page.getByRole("textbox", { name: "Title", exact: true }).fill("End (1)");
+	await page.setViewportSize({ width: 1440, height: 900 });
+	const canvas = page.locator('[data-slot="workflow-canvas-world"]');
+	for (const name of ["End (2)", "End (3)", "End: End (1)"]) {
+		await expect(canvas.getByRole("option", { name, exact: true })).toHaveCount(1);
+	}
+	await expect(step(page, "end").locator(".ts-node__title")).toHaveText("End");
+});
+
+test("Arabic phone step names include their visible metadata and status", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/nodes/support");
+	await page.getByRole("button", { name: "لوحة الخصائص", exact: true }).click();
+	await expectAccessible(page);
+});
+
 test("Nodes builder layout and panels in en", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");

@@ -40,6 +40,36 @@ beforeEach(() => {
 });
 
 describe("Canvas", () => {
+	for (const locale of ["en", "ar"] as const) {
+		it(`keeps repeated and reserved node titles uniquely named in ${locale}`, () => {
+			const end = locale === "en" ? "End" : "النهاية";
+			const reserved = locale === "en" ? "End (1)" : "النهاية (١)";
+			const { getAllByRole, getByRole } = render(
+				<Canvas
+					label="Workflow"
+					locale={locale}
+					graph={{
+						nodes: [end, end, reserved].map((title, index) => ({
+							id: `end-${index}`,
+							kind: "end",
+							title,
+							position: { x: index * 240, y: 0 },
+						})),
+						edges: [],
+					}}
+				/>,
+			);
+			const expected =
+				locale === "en"
+					? ["End (2)", "End (3)", `End: ${reserved}`]
+					: ["النهاية (٢)", "النهاية (٣)", `النهاية: ${reserved}`];
+			for (const name of expected) expect(getByRole("option", { name, exact: true })).toBeTruthy();
+			expect(
+				getAllByRole("option").map((option) => option.querySelector("[data-slot=workflow-node]")?.textContent),
+			).toEqual([end, end, reserved]);
+		});
+	}
+
 	it("maps points through the live viewport and rejects outside and overlay points", () => {
 		const handle = { current: null as CanvasHandle | null };
 		const { container, rerender } = render(<Canvas ref={handle} graph={graph} label="Workflow" />);

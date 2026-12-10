@@ -136,9 +136,7 @@ All layout rules use logical CSS properties (`inset-inline-start`, `inset-inline
 
 ## Accessibility
 
-Node control names use the visible title (or the localized kind when the title is blank). Unique base titles are reserved first. Repeated titles receive the first available numbered suffix in graph order, skipping reserved or assigned names: `End (1)`, `End (2)` in English and `النهاية (١)`, `النهاية (٢)` in Arabic. Visible titles stay unchanged. Names are recalculated after edits and undo/redo for phone steps, jump commands, and Inspector connection targets. For example, `End`, `End`, and `End (1)` become `End (2)`, `End (3)`, and `End (1)`. Add-step commands use `Add <kind label>` / `أضف <kind label>`; jump commands use `Go to <node name>` / `انتقل إلى <node name>`.
-
-On desktop, two steps with the same title have the same Canvas option name. Agents address them by node ID: the Canvas bridge refuses ambiguous titles and lists the matching IDs. Desktop naming is tracked in follow-up task 011b.
+Node control names use the visible title (or the localized kind when the title is blank). Unique base titles are reserved first. Repeated titles receive the first available numbered suffix in graph order, skipping reserved or assigned names: `End (1)`, `End (2)` in English and `النهاية (١)`, `النهاية (٢)` in Arabic. Visible titles stay unchanged. Names are recalculated after edits and undo/redo for jump commands and Inspector connection targets. Canvas uses the same reservation rule for desktop titles and adds an assistive-only suffix, preserving the visible card title. Phone names include the visible title, metadata, and status, then disambiguate repeated complete labels. For example, `End`, `End`, and `End (1)` become `End (2)`, `End (3)`, and `End (1)`. Add-step commands use `Add <kind label>` / `أضف <kind label>`; jump commands use `Go to <node name>` / `انتقل إلى <node name>`.
 
 - Every agent-visible control has a unique, descriptive accessible name in both English and Arabic:
   - Mobile switch button: `"Add a step"` / `"إضافة خطوة"`
@@ -146,5 +144,5 @@ On desktop, two steps with the same title have the same Canvas option name. Agen
   - Palette toolbar: `"Step palette"` / `"لوحة الخطوات"`
   - Palette items: `"While loop"` / `"حلقة تكرار"`, `"End step"` / `"خطوة النهاية"`, and all other unique step kinds
   - Inspector actions: `"Duplicate step ⌘D"` / `"نسخ الخطوة ⌘D"`, `"Delete step ⌫"` / `"حذف الخطوة ⌫"` (with `data-agent-confirm` naming the step)
-- On phones (`<= 40rem`), each step in `.builder-phone-flow` is a library `Button` with its node name, metadata in `aria-description`, and `aria-pressed`, so `createAgent().snapshot()` lists and can activate every step while matching WCAG 2.5.3 label-in-name.
+- On phones (`<= 40rem`), each step in `.builder-phone-flow` is a library `Button` with its full visible label and `aria-pressed`, so `createAgent().snapshot()` lists and can activate every step while matching WCAG 2.5.3 label-in-name.
 - Deleting the active step from the Inspector returns focus to the canvas (or the Inspector toggle button on compact screens). Closing a sheet or hiding the guide returns focus to its trigger button.
