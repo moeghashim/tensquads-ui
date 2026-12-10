@@ -39,7 +39,7 @@ Arabic names follow the website copy in `tensquads-website/src/components/home/c
 
 OpenUI is useful when an agent needs to include an identified squadmate image in a generated response. The definition exposes the same props and validates them with shared schemas.
 
-Use `Squadmate(agent, state, size?, locale?, animated?)`.
+Use `Squadmate(agent, state, size?, locale?, animated?)`. When `locale` is omitted, the adapter uses `OpenUILocaleContext`, then `"en"`.
 
 ## Server rendering
 

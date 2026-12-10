@@ -8,7 +8,7 @@ const propsSchema = z.object({
 	rule: z.string().nullable().optional(),
 	limit: z.number().int().nonnegative().nullable().optional(),
 	actionLabels: z.record(z.string(), z.string()).optional(),
-	locale: z.enum(["en", "ar"]).default("en"),
+	locale: z.enum(["en", "ar"]).optional(),
 	labels: z
 		.object({
 			approve: z.string().min(1).optional(),

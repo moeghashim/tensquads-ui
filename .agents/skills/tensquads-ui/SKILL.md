@@ -125,9 +125,11 @@ export function GeneratedPanel({ stream }: { stream: string | null }) {
 }
 ```
 
-The entry also exports `defineComponent`, `getRegisteredComponents`, and `createTensquadsLibrary(locale)`. Definitions use Zod props schemas and React components. The renderer's locale selects the cached library; localize the stream text yourself. OpenUI props must be serializable. Use React when a composition needs callbacks, arbitrary nodes, or client-side actions. `onError` also receives `[]` on a clean render or when errors clear, so check `errors.length > 0` before logging.
+The entry also exports `defineComponent`, `getRegisteredComponents`, and `createTensquadsLibrary(locale)`. Definitions use Zod props schemas and React components. Pass the chat's active locale to the renderer; see the [renderer locale contract](../../../packages/ui/src/openui/TensquadsRenderer.md) for built-in copy and component overrides. OpenUI props must be serializable. Use React when a composition needs callbacks, arbitrary nodes, or client-side actions. `onError` also receives `[]` on a clean render or when errors clear, so check `errors.length > 0` before logging.
 
 OpenUI Lang calls take positional arguments in the exact order of the component's signature in its `X.md` doc. Optional trailing arguments (marked with `?`) may be omitted. Pass `null` to skip a non-nullable optional argument before a later argument; if it has a default, `null` applies that default. For a nullable argument, `null` is a value with the meaning given in the component doc. For example, CompetitorMap uses `null` to hide its radius or clear its selection. Check the component doc before passing `null`.
+
+See the [OpenUI client guide](../../../README.md#openui-client) for root selection, statement order, and a multi-component program.
 
 In development, `@openuidev/react-lang` mounts an OpenUI "Inspect" button on its own. It is a dev tool, not part of your screen. To hide it, add `[data-openui-devtools-root] { display: none; }` to the app's global stylesheet. See [TensquadsRenderer](../../../packages/ui/src/openui/TensquadsRenderer.md#hide-the-openui-inspect-button).
 

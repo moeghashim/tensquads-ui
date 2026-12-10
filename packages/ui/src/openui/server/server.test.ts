@@ -54,6 +54,63 @@ describe("OpenUI server helpers", () => {
 	});
 
 	it.each([
+		["en", "ui"],
+		["en", "chat"],
+		["ar", "ui"],
+		["ar", "chat"],
+	] as const)("never tells the model to emit Root(...) in %s %s mode", (locale, mode) => {
+		const prompt = buildSystemPrompt({ locale, mode });
+		expect(prompt).not.toContain("Root(");
+		expect(prompt).toContain(
+			"2. `root` is the entry point — every program must define `root = <Component>(...)` where `<Component>` is any registered component in the library",
+		);
+		expect(prompt).toContain(
+			"1. `root = <Component>(...)` (any registered component) — UI shell appears immediately",
+		);
+		expect(prompt).toContain(
+			"Always write the `root = <Component>(...)` statement first (using any registered component)",
+		);
+		expect(prompt).toContain(
+			"1. `root = <Component>(...)` (any registered component) is the FIRST line (for optimal streaming).",
+		);
+	});
+
+	it("parses and renders programs whose root is any registered component", () => {
+		const parser = createParser(createTensquadsLibrary("en").toJSONSchema());
+		const badgeStream = 'root = Badge("Ready", "success")';
+		const badgeParsed = parser.parse(badgeStream);
+		expect(badgeParsed.meta.errors).toEqual([]);
+		expect(badgeParsed.root?.typeName).toBe("Badge");
+
+		const badgeErrors = vi.fn();
+		const badgeView = render(
+			createElement(TensquadsRenderer, { stream: badgeStream, locale: "en", onError: badgeErrors }),
+		);
+		expect(badgeView.getByText("Ready")).toBeInTheDocument();
+		expect(badgeErrors).toHaveBeenLastCalledWith([]);
+		badgeView.unmount();
+
+		const cardStream = [
+			'root = Card("Store summary", "Today", null, [status, orders])',
+			'status = Badge("Ready", "success")',
+			'orders = StatTile("Orders", "142")',
+		].join("\n");
+		const cardParsed = parser.parse(cardStream);
+		expect(cardParsed.meta.errors).toEqual([]);
+		expect(cardParsed.root?.typeName).toBe("Card");
+
+		const cardErrors = vi.fn();
+		const cardView = render(
+			createElement(TensquadsRenderer, { stream: cardStream, locale: "en", onError: cardErrors }),
+		);
+		expect(cardView.getByText("Store summary")).toBeInTheDocument();
+		expect(cardView.getByText("Ready")).toBeInTheDocument();
+		expect(cardView.getByText("142")).toBeInTheDocument();
+		expect(cardErrors).toHaveBeenLastCalledWith([]);
+		cardView.unmount();
+	});
+
+	it.each([
 		["en", "Petra, Planning"],
 		["ar", "بترا، تخطيط"],
 	] as const)("renders the emitted %s Squadmate example with its localized accessible name", (locale, name) => {

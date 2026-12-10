@@ -6,6 +6,6 @@ export const ChatLauncherOpenUISpec = {
 	props: z.object({
 		label: z.string().optional(),
 		waiting: z.number().int().nonnegative().optional(),
-		locale: z.enum(["en", "ar"]).default("en"),
+		locale: z.enum(["en", "ar"]).optional(),
 	}),
 };
