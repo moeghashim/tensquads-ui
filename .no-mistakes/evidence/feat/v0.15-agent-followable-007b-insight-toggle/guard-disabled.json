@@ -1,0 +1,14 @@
+{
+  "snapshot": [
+    {
+      "ref": "c1",
+      "component": "toggle",
+      "actions": [],
+      "label": "Use this",
+      "pressed": false,
+      "disabled": true
+    }
+  ],
+  "calls": [],
+  "policy": []
+}

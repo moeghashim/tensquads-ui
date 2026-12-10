@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "name": "Gallery pointer and keyboard toggle, stable accessible name and controlled state",
+      "result": "pass"
+    },
+    {
+      "name": "Real SDK agent discovers local consumer Toggle and applies/unapplies without confirmation",
+      "result": "pass"
+    },
+    {
+      "name": "Local consumer rejects disabled/vetoed changes, waits for async host, and preserves controlled authority",
+      "result": "pass"
+    },
+    {
+      "name": "OpenUI local action turns and streaming guard; mobile English/Arabic light/dark rendering",
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "execution": {
+    "driver": "mise exec -- pnpm exec node .phase-insight/drive.mjs",
+    "exit_code": 0,
+    "browser": "isolated Playwright Chromium",
+    "oracle": "Task 007, InsightCard public documentation, UI SDK Toggle and agent public contracts",
+    "preview": "prebuilt preview on 127.0.0.1:5197",
+    "consumer": "public package consumer on 127.0.0.1:5198 with synthetic market data and host callbacks",
+    "cleanup": "browser closed; both servers stopped with SIGINT (exit 130); temporary consumer removed"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "snapshot": [
+    {
+      "ref": "c1",
+      "component": "toggle",
+      "actions": [
+        "setPressed"
+      ],
+      "label": "Use this",
+      "pressed": false
+    }
+  ],
+  "calls": [
+    {
+      "type": "InsightCardAction",
+      "params": {
+        "title": "Local synthetic market gap",
+        "applied": true
+      },
+      "humanFriendlyMessage": "Use this",
+      "formName": "InsightCard",
+      "formState": {}
+    },
+    {
+      "type": "InsightCardAction",
+      "params": {
+        "title": "Local synthetic market gap",
+        "applied": false
+      },
+      "humanFriendlyMessage": "Used",
+      "formName": "InsightCard",
+      "formState": {}
+    }
+  ],
+  "policy": []
+}
