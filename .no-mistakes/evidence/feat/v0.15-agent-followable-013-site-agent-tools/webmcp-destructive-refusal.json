@@ -1,0 +1,29 @@
+{
+  "removal": {
+    "ref": "c11",
+    "component": "workflow-canvas-remove",
+    "actions": [
+      "remove"
+    ],
+    "label": "Delete from Workflow canvas",
+    "confirm": "Delete Refund agent from Workflow canvas"
+  },
+  "refused": {
+    "ok": false,
+    "error": {
+      "step": 0,
+      "message": "The person said no to \"Delete Refund agent from Workflow canvas\"."
+    },
+    "steps": [],
+    "appeared": [],
+    "values": {
+      "c5 Theme": "light",
+      "c38 Title": "Refund agent",
+      "c40 Squadmate": "pisa",
+      "c42 Instructions": "Check the order, refund up to $20 on your own, and ask a person above that.",
+      "c44 + Connect to a step": [
+        "end"
+      ]
+    }
+  }
+}

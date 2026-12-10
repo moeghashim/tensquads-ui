@@ -1,0 +1,711 @@
+{
+  "interleave": {
+    "ok": true,
+    "steps": [
+      {
+        "step": 0,
+        "ref": "c19",
+        "changes": [
+          {
+            "component": "workflow-canvas",
+            "label": "Workflow canvas",
+            "key": "selected",
+            "value": [
+              "node:refund"
+            ]
+          },
+          {
+            "component": "input",
+            "label": "Title",
+            "key": "value",
+            "value": "Refund agent"
+          },
+          {
+            "component": "select",
+            "label": "Squadmate",
+            "key": "value",
+            "value": "pisa"
+          },
+          {
+            "component": "textarea",
+            "label": "Instructions",
+            "key": "value",
+            "value": "Check the order, refund up to $20 on your own, and ask a person above that."
+          },
+          {
+            "component": "select",
+            "label": "+ Connect to a step",
+            "key": "value",
+            "value": [
+              "end"
+            ]
+          }
+        ]
+      }
+    ],
+    "appeared": [],
+    "values": {
+      "c5 Theme": "light",
+      "c38 Title": "Refund agent",
+      "c40 Squadmate": "pisa",
+      "c42 Instructions": "Check the order, refund up to $20 on your own, and ask a person above that.",
+      "c44 + Connect to a step": [
+        "end"
+      ]
+    }
+  },
+  "before": {
+    "ref": "c19",
+    "component": "workflow-canvas",
+    "actions": [],
+    "label": "Workflow canvas",
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    },
+    "selected": [
+      "node:faq"
+    ],
+    "positions": {
+      "start": {
+        "x": 292,
+        "y": 346
+      },
+      "classify": {
+        "x": 448,
+        "y": 304
+      },
+      "refund": {
+        "x": 700,
+        "y": 240
+      },
+      "faq": {
+        "x": 700,
+        "y": 346
+      },
+      "approval": {
+        "x": 700,
+        "y": 458
+      },
+      "end": {
+        "x": 948,
+        "y": 346
+      },
+      "step-1": {
+        "x": 700,
+        "y": 120
+      }
+    },
+    "nodes": [
+      {
+        "id": "start",
+        "title": "Start",
+        "kind": "start",
+        "x": 292,
+        "y": 346
+      },
+      {
+        "id": "classify",
+        "title": "Classify request",
+        "kind": "classify",
+        "x": 448,
+        "y": 304
+      },
+      {
+        "id": "refund",
+        "title": "Refund agent",
+        "kind": "agent",
+        "x": 700,
+        "y": 240
+      },
+      {
+        "id": "faq",
+        "title": "Answer from FAQ",
+        "kind": "agent",
+        "x": 700,
+        "y": 346
+      },
+      {
+        "id": "approval",
+        "title": "Ask a person",
+        "kind": "user-approval",
+        "x": 700,
+        "y": 458
+      },
+      {
+        "id": "end",
+        "title": "End",
+        "kind": "end",
+        "x": 948,
+        "y": 346
+      },
+      {
+        "id": "step-1",
+        "title": "Order follow-up",
+        "kind": "agent",
+        "x": 700,
+        "y": 120
+      }
+    ],
+    "connections": [
+      {
+        "id": "start-classify",
+        "from": "Start",
+        "to": "Classify request"
+      },
+      {
+        "id": "classify-refund",
+        "from": "Classify request",
+        "to": "Refund agent",
+        "fromPort": 0
+      },
+      {
+        "id": "classify-faq",
+        "from": "Classify request",
+        "to": "Answer from FAQ",
+        "fromPort": 1
+      },
+      {
+        "id": "classify-approval",
+        "from": "Classify request",
+        "to": "Ask a person",
+        "fromPort": 2
+      },
+      {
+        "id": "refund-end",
+        "from": "Refund agent",
+        "to": "End"
+      },
+      {
+        "id": "faq-end",
+        "from": "Answer from FAQ",
+        "to": "End"
+      },
+      {
+        "id": "approval-end",
+        "from": "Ask a person",
+        "to": "End"
+      },
+      {
+        "id": "[\"step-1\",null,\"end\"]",
+        "from": "Order follow-up",
+        "to": "End"
+      }
+    ],
+    "disabled": true
+  },
+  "after": {
+    "ref": "c19",
+    "component": "workflow-canvas",
+    "actions": [],
+    "label": "Workflow canvas",
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    },
+    "selected": [
+      "node:faq"
+    ],
+    "positions": {
+      "start": {
+        "x": 292,
+        "y": 346
+      },
+      "classify": {
+        "x": 448,
+        "y": 304
+      },
+      "refund": {
+        "x": 700,
+        "y": 240
+      },
+      "faq": {
+        "x": 700,
+        "y": 346
+      },
+      "approval": {
+        "x": 700,
+        "y": 458
+      },
+      "end": {
+        "x": 948,
+        "y": 346
+      },
+      "step-1": {
+        "x": 700,
+        "y": 120
+      }
+    },
+    "nodes": [
+      {
+        "id": "start",
+        "title": "Start",
+        "kind": "start",
+        "x": 292,
+        "y": 346
+      },
+      {
+        "id": "classify",
+        "title": "Classify request",
+        "kind": "classify",
+        "x": 448,
+        "y": 304
+      },
+      {
+        "id": "refund",
+        "title": "Refund agent",
+        "kind": "agent",
+        "x": 700,
+        "y": 240
+      },
+      {
+        "id": "faq",
+        "title": "Answer from FAQ",
+        "kind": "agent",
+        "x": 700,
+        "y": 346
+      },
+      {
+        "id": "approval",
+        "title": "Ask a person",
+        "kind": "user-approval",
+        "x": 700,
+        "y": 458
+      },
+      {
+        "id": "end",
+        "title": "End",
+        "kind": "end",
+        "x": 948,
+        "y": 346
+      },
+      {
+        "id": "step-1",
+        "title": "Order follow-up",
+        "kind": "agent",
+        "x": 700,
+        "y": 120
+      }
+    ],
+    "connections": [
+      {
+        "id": "start-classify",
+        "from": "Start",
+        "to": "Classify request"
+      },
+      {
+        "id": "classify-refund",
+        "from": "Classify request",
+        "to": "Refund agent",
+        "fromPort": 0
+      },
+      {
+        "id": "classify-faq",
+        "from": "Classify request",
+        "to": "Answer from FAQ",
+        "fromPort": 1
+      },
+      {
+        "id": "classify-approval",
+        "from": "Classify request",
+        "to": "Ask a person",
+        "fromPort": 2
+      },
+      {
+        "id": "refund-end",
+        "from": "Refund agent",
+        "to": "End"
+      },
+      {
+        "id": "faq-end",
+        "from": "Answer from FAQ",
+        "to": "End"
+      },
+      {
+        "id": "approval-end",
+        "from": "Ask a person",
+        "to": "End"
+      },
+      {
+        "id": "[\"step-1\",null,\"end\"]",
+        "from": "Order follow-up",
+        "to": "End"
+      }
+    ],
+    "disabled": true
+  },
+  "history": [
+    {
+      "nodes": [
+        {
+          "id": "start",
+          "title": "Start",
+          "kind": "start",
+          "x": 292,
+          "y": 346
+        },
+        {
+          "id": "classify",
+          "title": "Classify request",
+          "kind": "classify",
+          "x": 448,
+          "y": 304
+        },
+        {
+          "id": "refund",
+          "title": "Refund agent",
+          "kind": "agent",
+          "x": 700,
+          "y": 240
+        },
+        {
+          "id": "faq",
+          "title": "Answer from FAQ",
+          "kind": "agent",
+          "x": 700,
+          "y": 346
+        },
+        {
+          "id": "approval",
+          "title": "Ask a person",
+          "kind": "user-approval",
+          "x": 700,
+          "y": 458
+        },
+        {
+          "id": "end",
+          "title": "End",
+          "kind": "end",
+          "x": 948,
+          "y": 346
+        },
+        {
+          "id": "step-1",
+          "title": "Order follow-up",
+          "kind": "agent",
+          "x": 874,
+          "y": 240
+        }
+      ],
+      "connections": [
+        {
+          "id": "start-classify",
+          "from": "Start",
+          "to": "Classify request"
+        },
+        {
+          "id": "classify-refund",
+          "from": "Classify request",
+          "to": "Refund agent",
+          "fromPort": 0
+        },
+        {
+          "id": "classify-faq",
+          "from": "Classify request",
+          "to": "Answer from FAQ",
+          "fromPort": 1
+        },
+        {
+          "id": "classify-approval",
+          "from": "Classify request",
+          "to": "Ask a person",
+          "fromPort": 2
+        },
+        {
+          "id": "refund-end",
+          "from": "Refund agent",
+          "to": "End"
+        },
+        {
+          "id": "faq-end",
+          "from": "Answer from FAQ",
+          "to": "End"
+        },
+        {
+          "id": "approval-end",
+          "from": "Ask a person",
+          "to": "End"
+        },
+        {
+          "id": "[\"step-1\",null,\"end\"]",
+          "from": "Order follow-up",
+          "to": "End"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "id": "start",
+          "title": "Start",
+          "kind": "start",
+          "x": 292,
+          "y": 346
+        },
+        {
+          "id": "classify",
+          "title": "Classify request",
+          "kind": "classify",
+          "x": 448,
+          "y": 304
+        },
+        {
+          "id": "refund",
+          "title": "Refund agent",
+          "kind": "agent",
+          "x": 700,
+          "y": 240
+        },
+        {
+          "id": "faq",
+          "title": "Answer from FAQ",
+          "kind": "agent",
+          "x": 700,
+          "y": 346
+        },
+        {
+          "id": "approval",
+          "title": "Ask a person",
+          "kind": "user-approval",
+          "x": 700,
+          "y": 458
+        },
+        {
+          "id": "end",
+          "title": "End",
+          "kind": "end",
+          "x": 948,
+          "y": 346
+        },
+        {
+          "id": "step-1",
+          "title": "Order follow-up",
+          "kind": "agent",
+          "x": 874,
+          "y": 240
+        }
+      ],
+      "connections": [
+        {
+          "id": "start-classify",
+          "from": "Start",
+          "to": "Classify request"
+        },
+        {
+          "id": "classify-refund",
+          "from": "Classify request",
+          "to": "Refund agent",
+          "fromPort": 0
+        },
+        {
+          "id": "classify-faq",
+          "from": "Classify request",
+          "to": "Answer from FAQ",
+          "fromPort": 1
+        },
+        {
+          "id": "classify-approval",
+          "from": "Classify request",
+          "to": "Ask a person",
+          "fromPort": 2
+        },
+        {
+          "id": "refund-end",
+          "from": "Refund agent",
+          "to": "End"
+        },
+        {
+          "id": "faq-end",
+          "from": "Answer from FAQ",
+          "to": "End"
+        },
+        {
+          "id": "approval-end",
+          "from": "Ask a person",
+          "to": "End"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "id": "start",
+          "title": "Start",
+          "kind": "start",
+          "x": 292,
+          "y": 346
+        },
+        {
+          "id": "classify",
+          "title": "Classify request",
+          "kind": "classify",
+          "x": 448,
+          "y": 304
+        },
+        {
+          "id": "refund",
+          "title": "Refund agent",
+          "kind": "agent",
+          "x": 700,
+          "y": 240
+        },
+        {
+          "id": "faq",
+          "title": "Answer from FAQ",
+          "kind": "agent",
+          "x": 700,
+          "y": 346
+        },
+        {
+          "id": "approval",
+          "title": "Ask a person",
+          "kind": "user-approval",
+          "x": 700,
+          "y": 458
+        },
+        {
+          "id": "end",
+          "title": "End",
+          "kind": "end",
+          "x": 948,
+          "y": 346
+        },
+        {
+          "id": "step-1",
+          "title": "Agent",
+          "kind": "agent",
+          "x": 874,
+          "y": 240
+        }
+      ],
+      "connections": [
+        {
+          "id": "start-classify",
+          "from": "Start",
+          "to": "Classify request"
+        },
+        {
+          "id": "classify-refund",
+          "from": "Classify request",
+          "to": "Refund agent",
+          "fromPort": 0
+        },
+        {
+          "id": "classify-faq",
+          "from": "Classify request",
+          "to": "Answer from FAQ",
+          "fromPort": 1
+        },
+        {
+          "id": "classify-approval",
+          "from": "Classify request",
+          "to": "Ask a person",
+          "fromPort": 2
+        },
+        {
+          "id": "refund-end",
+          "from": "Refund agent",
+          "to": "End"
+        },
+        {
+          "id": "faq-end",
+          "from": "Answer from FAQ",
+          "to": "End"
+        },
+        {
+          "id": "approval-end",
+          "from": "Ask a person",
+          "to": "End"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "id": "start",
+          "title": "Start",
+          "kind": "start",
+          "x": 292,
+          "y": 346
+        },
+        {
+          "id": "classify",
+          "title": "Classify request",
+          "kind": "classify",
+          "x": 448,
+          "y": 304
+        },
+        {
+          "id": "refund",
+          "title": "Refund agent",
+          "kind": "agent",
+          "x": 700,
+          "y": 240
+        },
+        {
+          "id": "faq",
+          "title": "Answer from FAQ",
+          "kind": "agent",
+          "x": 700,
+          "y": 346
+        },
+        {
+          "id": "approval",
+          "title": "Ask a person",
+          "kind": "user-approval",
+          "x": 700,
+          "y": 458
+        },
+        {
+          "id": "end",
+          "title": "End",
+          "kind": "end",
+          "x": 948,
+          "y": 346
+        }
+      ],
+      "connections": [
+        {
+          "id": "start-classify",
+          "from": "Start",
+          "to": "Classify request"
+        },
+        {
+          "id": "classify-refund",
+          "from": "Classify request",
+          "to": "Refund agent",
+          "fromPort": 0
+        },
+        {
+          "id": "classify-faq",
+          "from": "Classify request",
+          "to": "Answer from FAQ",
+          "fromPort": 1
+        },
+        {
+          "id": "classify-approval",
+          "from": "Classify request",
+          "to": "Ask a person",
+          "fromPort": 2
+        },
+        {
+          "id": "refund-end",
+          "from": "Refund agent",
+          "to": "End"
+        },
+        {
+          "id": "faq-end",
+          "from": "Answer from FAQ",
+          "to": "End"
+        },
+        {
+          "id": "approval-end",
+          "from": "Ask a person",
+          "to": "End"
+        }
+      ]
+    }
+  ]
+}

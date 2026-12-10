@@ -1,0 +1,20 @@
+{
+  "target": "5303ca9f4c940326f838d3e72a859499cf2208a6",
+  "baseline": "Provided configured install/check:all/e2e:gate command succeeded; not repeated",
+  "targetedSpec": {
+    "command": "PREVIEW_PORT=5193 pnpm exec playwright test e2e/site-agent-tools.spec.ts --workers=2 --reporter=line",
+    "exit": 0
+  },
+  "additionalDriver": {
+    "command": "PREVIEW_PREBUILT=1 PREVIEW_PORT=5193 pnpm exec playwright test e2e/local-agent-evidence.spec.ts --workers=1 --reporter=line",
+    "exit": 1,
+    "result": "WebMCP guards and locale/theme checks passed; history assertion assumed maximum node width rather than measured width"
+  },
+  "correctedHistoryDriver": {
+    "command": "PREVIEW_PREBUILT=1 PREVIEW_PORT=5193 pnpm exec playwright test e2e/local-agent-evidence.spec.ts --grep \"selection interference\" --workers=1 --reporter=line",
+    "exit": 0,
+    "result": "Selection race, modal shortcuts/search, final graph, and four independent undo steps passed; restoration compared to captured pre-move position"
+  },
+  "isolation": "Local built preview on 127.0.0.1:5193; disposable Chromium contexts; synthetic document.modelContext invokes real registered UI SDK handlers.",
+  "sourceChanges": "None"
+}

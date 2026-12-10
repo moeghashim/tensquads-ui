@@ -1,0 +1,612 @@
+{
+  "snapshot": [
+    {
+      "ref": "c1",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "القائمة"
+    },
+    {
+      "ref": "c2",
+      "component": "drawer",
+      "actions": [
+        "setOpen",
+        "setSnapPoint",
+        "press"
+      ],
+      "label": "القائمة",
+      "open": false,
+      "snapPoint": null
+    },
+    {
+      "ref": "c3",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "بحث ⌘K"
+    },
+    {
+      "ref": "c4",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "English"
+    },
+    {
+      "ref": "c5",
+      "component": "segmented-control",
+      "actions": [
+        "setValue"
+      ],
+      "label": "السمة",
+      "value": "dark",
+      "items": [
+        {
+          "value": "light",
+          "label": "فاتحة"
+        },
+        {
+          "value": "dark",
+          "label": "داكنة"
+        },
+        {
+          "value": "system",
+          "label": "النظام"
+        }
+      ]
+    },
+    {
+      "ref": "c7",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "لوحة الإدارة"
+    },
+    {
+      "ref": "c8",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "قالب لوحة المؤشرات"
+    },
+    {
+      "ref": "c9",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "افتح المحادثة"
+    },
+    {
+      "ref": "c11",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "١: ‏٧٠٠ US$",
+      "open": false
+    },
+    {
+      "ref": "c12",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٢: ‏٧٣٨ US$",
+      "open": false
+    },
+    {
+      "ref": "c13",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٣: ‏٧٧٦ US$",
+      "open": false
+    },
+    {
+      "ref": "c14",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٤: ‏٨١٤ US$",
+      "open": false
+    },
+    {
+      "ref": "c15",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٥: ‏٨٥٢ US$",
+      "open": false
+    },
+    {
+      "ref": "c16",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٦: ‏٨٩٠ US$",
+      "open": false
+    },
+    {
+      "ref": "c17",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٧: ‏٩٢٨ US$",
+      "open": false
+    },
+    {
+      "ref": "c18",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٨: ‏٨٥٠ US$",
+      "open": false
+    },
+    {
+      "ref": "c19",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٩: ‏٨٨٤ US$",
+      "open": false
+    },
+    {
+      "ref": "c20",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "١٠: ‏٩١٨ US$",
+      "open": false
+    },
+    {
+      "ref": "c21",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "١١: ‏٩٥٢ US$",
+      "open": false
+    },
+    {
+      "ref": "c22",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "١٢: ‏٩٨٦ US$",
+      "open": false
+    },
+    {
+      "ref": "c23",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "١٣: ‏١٬٠٢٠ US$",
+      "open": false
+    },
+    {
+      "ref": "c24",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "١٤: ‏١٬٠٥٤ US$",
+      "open": false
+    },
+    {
+      "ref": "c25",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "موافقة",
+      "confirm": "الموافقة على استرداد (‏١٢٫٥٠ US$), المهمة task-1042"
+    },
+    {
+      "ref": "c26",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "رفض",
+      "confirm": "رفض استرداد (‏١٢٫٥٠ US$), المهمة task-1042"
+    },
+    {
+      "ref": "c27",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "موافقة",
+      "confirm": "الموافقة على إرسال رد, المهمة task-1043"
+    },
+    {
+      "ref": "c28",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "رفض",
+      "confirm": "رفض إرسال رد, المهمة task-1043"
+    },
+    {
+      "ref": "c29",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "موافقة",
+      "confirm": "الموافقة على خصم (‏١٥٫٠٠ US$), المهمة task-1044"
+    },
+    {
+      "ref": "c30",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "رفض",
+      "confirm": "رفض خصم (‏١٥٫٠٠ US$), المهمة task-1044"
+    },
+    {
+      "ref": "c31",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "موافقة",
+      "confirm": "الموافقة على استرداد (‏٤٢٫٠٠ US$), المهمة task-1088"
+    },
+    {
+      "ref": "c32",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "رفض",
+      "confirm": "رفض استرداد (‏٤٢٫٠٠ US$), المهمة task-1088"
+    },
+    {
+      "ref": "c33",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "اسأل بيترا ، ٤ بانتظارك"
+    }
+  ],
+  "query": [
+    {
+      "ref": "c1",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "القائمة"
+    },
+    {
+      "ref": "c2",
+      "component": "drawer",
+      "actions": [
+        "setOpen",
+        "setSnapPoint",
+        "press"
+      ],
+      "label": "القائمة",
+      "open": false,
+      "snapPoint": null
+    },
+    {
+      "ref": "c3",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "بحث ⌘K"
+    },
+    {
+      "ref": "c4",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "English"
+    },
+    {
+      "ref": "c5",
+      "component": "segmented-control",
+      "actions": [
+        "setValue"
+      ],
+      "label": "السمة",
+      "value": "dark",
+      "items": [
+        {
+          "value": "light",
+          "label": "فاتحة"
+        },
+        {
+          "value": "dark",
+          "label": "داكنة"
+        },
+        {
+          "value": "system",
+          "label": "النظام"
+        }
+      ]
+    },
+    {
+      "ref": "c7",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "لوحة الإدارة"
+    },
+    {
+      "ref": "c8",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "قالب لوحة المؤشرات"
+    },
+    {
+      "ref": "c9",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "افتح المحادثة"
+    },
+    {
+      "ref": "c11",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "١: ‏٧٠٠ US$",
+      "open": false
+    },
+    {
+      "ref": "c12",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٢: ‏٧٣٨ US$",
+      "open": false
+    },
+    {
+      "ref": "c13",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٣: ‏٧٧٦ US$",
+      "open": false
+    },
+    {
+      "ref": "c14",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٤: ‏٨١٤ US$",
+      "open": false
+    },
+    {
+      "ref": "c15",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٥: ‏٨٥٢ US$",
+      "open": false
+    },
+    {
+      "ref": "c16",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٦: ‏٨٩٠ US$",
+      "open": false
+    },
+    {
+      "ref": "c17",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٧: ‏٩٢٨ US$",
+      "open": false
+    },
+    {
+      "ref": "c18",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٨: ‏٨٥٠ US$",
+      "open": false
+    },
+    {
+      "ref": "c19",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "٩: ‏٨٨٤ US$",
+      "open": false
+    },
+    {
+      "ref": "c20",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "١٠: ‏٩١٨ US$",
+      "open": false
+    },
+    {
+      "ref": "c21",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "١١: ‏٩٥٢ US$",
+      "open": false
+    },
+    {
+      "ref": "c22",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "١٢: ‏٩٨٦ US$",
+      "open": false
+    },
+    {
+      "ref": "c23",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "١٣: ‏١٬٠٢٠ US$",
+      "open": false
+    },
+    {
+      "ref": "c24",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "١٤: ‏١٬٠٥٤ US$",
+      "open": false
+    },
+    {
+      "ref": "c25",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "موافقة",
+      "confirm": "الموافقة على استرداد (‏١٢٫٥٠ US$), المهمة task-1042"
+    },
+    {
+      "ref": "c26",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "رفض",
+      "confirm": "رفض استرداد (‏١٢٫٥٠ US$), المهمة task-1042"
+    },
+    {
+      "ref": "c27",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "موافقة",
+      "confirm": "الموافقة على إرسال رد, المهمة task-1043"
+    },
+    {
+      "ref": "c28",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "رفض",
+      "confirm": "رفض إرسال رد, المهمة task-1043"
+    },
+    {
+      "ref": "c29",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "موافقة",
+      "confirm": "الموافقة على خصم (‏١٥٫٠٠ US$), المهمة task-1044"
+    },
+    {
+      "ref": "c30",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "رفض",
+      "confirm": "رفض خصم (‏١٥٫٠٠ US$), المهمة task-1044"
+    },
+    {
+      "ref": "c31",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "موافقة",
+      "confirm": "الموافقة على استرداد (‏٤٢٫٠٠ US$), المهمة task-1088"
+    },
+    {
+      "ref": "c32",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "رفض",
+      "confirm": "رفض استرداد (‏٤٢٫٠٠ US$), المهمة task-1088"
+    },
+    {
+      "ref": "c33",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "اسأل بيترا ، ٤ بانتظارك"
+    }
+  ]
+}

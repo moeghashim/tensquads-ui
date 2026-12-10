@@ -1,0 +1,299 @@
+[
+  {
+    "ref": "c3",
+    "component": "button",
+    "actions": [
+      "press"
+    ],
+    "label": "Search ⌘K"
+  },
+  {
+    "ref": "c4",
+    "component": "button",
+    "actions": [
+      "press"
+    ],
+    "label": "العربية"
+  },
+  {
+    "ref": "c5",
+    "component": "segmented-control",
+    "actions": [
+      "setValue"
+    ],
+    "label": "Theme",
+    "value": "light",
+    "items": [
+      {
+        "value": "light",
+        "label": "Light"
+      },
+      {
+        "value": "dark",
+        "label": "Dark"
+      },
+      {
+        "value": "system",
+        "label": "System"
+      }
+    ]
+  },
+  {
+    "ref": "c6",
+    "component": "button",
+    "actions": [
+      "press"
+    ],
+    "label": "Pause"
+  },
+  {
+    "ref": "c7",
+    "component": "button",
+    "actions": [
+      "press"
+    ],
+    "label": "Watch Petra build"
+  },
+  {
+    "ref": "c8",
+    "component": "button",
+    "actions": [
+      "press"
+    ],
+    "label": "Guide"
+  },
+  {
+    "ref": "c9",
+    "component": "button",
+    "actions": [
+      "press"
+    ],
+    "label": "Tidy layout ⌘⇧L"
+  },
+  {
+    "ref": "c12",
+    "component": "toggle",
+    "actions": [
+      "setPressed"
+    ],
+    "label": "Pan (V)",
+    "pressed": false
+  },
+  {
+    "ref": "c14",
+    "component": "toggle",
+    "actions": [
+      "setPressed"
+    ],
+    "label": "Select (S)",
+    "pressed": true
+  },
+  {
+    "ref": "c18",
+    "component": "toolbar",
+    "actions": [
+      "press"
+    ],
+    "label": "Canvas tools",
+    "buttons": [
+      "Pan (V)",
+      "Select (S)",
+      "Undo (⌘Z)",
+      "Redo (⌘⇧Z)"
+    ]
+  },
+  {
+    "ref": "c19",
+    "component": "workflow-canvas",
+    "actions": [
+      "select",
+      "move",
+      "connect"
+    ],
+    "label": "Workflow canvas",
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    },
+    "selected": [],
+    "positions": {
+      "start": {
+        "x": 292,
+        "y": 346
+      },
+      "classify": {
+        "x": 448,
+        "y": 304
+      },
+      "refund": {
+        "x": 700,
+        "y": 240
+      },
+      "approval": {
+        "x": 700,
+        "y": 458
+      },
+      "end": {
+        "x": 948,
+        "y": 346
+      },
+      "step-1": {
+        "x": 700,
+        "y": 120
+      }
+    },
+    "nodes": [
+      {
+        "id": "start",
+        "title": "Start",
+        "kind": "start",
+        "x": 292,
+        "y": 346
+      },
+      {
+        "id": "classify",
+        "title": "Classify request",
+        "kind": "classify",
+        "x": 448,
+        "y": 304
+      },
+      {
+        "id": "refund",
+        "title": "Refund agent",
+        "kind": "agent",
+        "x": 700,
+        "y": 240
+      },
+      {
+        "id": "approval",
+        "title": "Ask a person",
+        "kind": "user-approval",
+        "x": 700,
+        "y": 458
+      },
+      {
+        "id": "end",
+        "title": "End",
+        "kind": "end",
+        "x": 948,
+        "y": 346
+      },
+      {
+        "id": "step-1",
+        "title": "Order follow-up",
+        "kind": "agent",
+        "x": 700,
+        "y": 120
+      }
+    ],
+    "connections": [
+      {
+        "id": "start-classify",
+        "from": "Start",
+        "to": "Classify request"
+      },
+      {
+        "id": "classify-refund",
+        "from": "Classify request",
+        "to": "Refund agent",
+        "fromPort": 0
+      },
+      {
+        "id": "classify-approval",
+        "from": "Classify request",
+        "to": "Ask a person",
+        "fromPort": 2
+      },
+      {
+        "id": "refund-end",
+        "from": "Refund agent",
+        "to": "End"
+      },
+      {
+        "id": "approval-end",
+        "from": "Ask a person",
+        "to": "End"
+      },
+      {
+        "id": "[\"step-1\",null,\"end\"]",
+        "from": "Order follow-up",
+        "to": "End"
+      }
+    ]
+  },
+  {
+    "ref": "c22",
+    "component": "button",
+    "actions": [
+      "press"
+    ],
+    "label": "Add a step A"
+  },
+  {
+    "ref": "c36",
+    "component": "workflow-palette",
+    "actions": [
+      "insert"
+    ],
+    "label": "Step palette",
+    "more": 12
+  },
+  {
+    "ref": "c50",
+    "component": "button",
+    "actions": [
+      "press"
+    ],
+    "label": "Close Petra run"
+  },
+  {
+    "ref": "c51",
+    "component": "agent-run",
+    "actions": [],
+    "label": "Petra finished — Petra, Done"
+  },
+  {
+    "ref": "c11",
+    "component": "workflow-canvas-remove",
+    "actions": [
+      "remove"
+    ],
+    "label": "Delete from Workflow canvas",
+    "confirm": "Select steps to delete from Workflow canvas"
+  },
+  {
+    "ref": "c38",
+    "component": "input",
+    "offPage": true,
+    "actions": [],
+    "label": "Title",
+    "value": "Answer from FAQ"
+  },
+  {
+    "ref": "c40",
+    "component": "select",
+    "offPage": true,
+    "actions": [],
+    "label": "Squadmate",
+    "value": "delphi"
+  },
+  {
+    "ref": "c42",
+    "component": "textarea",
+    "offPage": true,
+    "actions": [],
+    "label": "Instructions",
+    "value": "Answer from the FAQ."
+  },
+  {
+    "ref": "c44",
+    "component": "select",
+    "offPage": true,
+    "actions": [],
+    "label": "+ Connect to a step",
+    "value": [
+      "end"
+    ]
+  }
+]

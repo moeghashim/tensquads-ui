@@ -1,0 +1,24 @@
+{
+  "approval": {
+    "ref": "c25",
+    "component": "button",
+    "actions": [
+      "press"
+    ],
+    "label": "Approve",
+    "confirm": "Approve Refund ($12.50), Task task-1042"
+  },
+  "refused": {
+    "ok": false,
+    "error": {
+      "step": 0,
+      "message": "The person said no to \"Approve Refund ($12.50), Task task-1042\"."
+    },
+    "steps": [],
+    "appeared": [],
+    "values": {
+      "c5 Theme": "light"
+    }
+  },
+  "read": []
+}

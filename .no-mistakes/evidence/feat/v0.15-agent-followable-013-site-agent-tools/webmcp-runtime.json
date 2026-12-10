@@ -1,0 +1,760 @@
+{
+  "surface": "Real built preview and UI SDK; synthetic document.modelContext browser API only",
+  "builder": [
+    {
+      "ref": "c3",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Search ⌘K"
+    },
+    {
+      "ref": "c4",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "العربية"
+    },
+    {
+      "ref": "c5",
+      "component": "segmented-control",
+      "actions": [
+        "setValue"
+      ],
+      "label": "Theme",
+      "value": "light",
+      "items": [
+        {
+          "value": "light",
+          "label": "Light"
+        },
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "system",
+          "label": "System"
+        }
+      ]
+    },
+    {
+      "ref": "c6",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Pause"
+    },
+    {
+      "ref": "c7",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Watch Petra build"
+    },
+    {
+      "ref": "c8",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Guide"
+    },
+    {
+      "ref": "c9",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Tidy layout ⌘⇧L"
+    },
+    {
+      "ref": "c11",
+      "component": "workflow-canvas-remove",
+      "actions": [
+        "remove"
+      ],
+      "label": "Delete from Workflow canvas",
+      "confirm": "Delete Refund agent from Workflow canvas"
+    },
+    {
+      "ref": "c12",
+      "component": "toggle",
+      "actions": [
+        "setPressed"
+      ],
+      "label": "Pan (V)",
+      "pressed": false
+    },
+    {
+      "ref": "c14",
+      "component": "toggle",
+      "actions": [
+        "setPressed"
+      ],
+      "label": "Select (S)",
+      "pressed": true
+    },
+    {
+      "ref": "c18",
+      "component": "toolbar",
+      "actions": [
+        "press"
+      ],
+      "label": "Canvas tools",
+      "buttons": [
+        "Pan (V)",
+        "Select (S)",
+        "Undo (⌘Z)",
+        "Redo (⌘⇧Z)"
+      ]
+    },
+    {
+      "ref": "c19",
+      "component": "workflow-canvas",
+      "actions": [
+        "select",
+        "move",
+        "connect"
+      ],
+      "label": "Workflow canvas",
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "selected": [
+        "node:refund"
+      ],
+      "positions": {
+        "start": {
+          "x": 292,
+          "y": 346
+        },
+        "classify": {
+          "x": 448,
+          "y": 304
+        },
+        "refund": {
+          "x": 700,
+          "y": 240
+        },
+        "faq": {
+          "x": 700,
+          "y": 346
+        },
+        "approval": {
+          "x": 700,
+          "y": 458
+        },
+        "end": {
+          "x": 948,
+          "y": 346
+        }
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "title": "Start",
+          "kind": "start",
+          "x": 292,
+          "y": 346
+        },
+        {
+          "id": "classify",
+          "title": "Classify request",
+          "kind": "classify",
+          "x": 448,
+          "y": 304
+        },
+        {
+          "id": "refund",
+          "title": "Refund agent",
+          "kind": "agent",
+          "x": 700,
+          "y": 240
+        },
+        {
+          "id": "faq",
+          "title": "Answer from FAQ",
+          "kind": "agent",
+          "x": 700,
+          "y": 346
+        },
+        {
+          "id": "approval",
+          "title": "Ask a person",
+          "kind": "user-approval",
+          "x": 700,
+          "y": 458
+        },
+        {
+          "id": "end",
+          "title": "End",
+          "kind": "end",
+          "x": 948,
+          "y": 346
+        }
+      ],
+      "connections": [
+        {
+          "id": "start-classify",
+          "from": "Start",
+          "to": "Classify request"
+        },
+        {
+          "id": "classify-refund",
+          "from": "Classify request",
+          "to": "Refund agent",
+          "fromPort": 0
+        },
+        {
+          "id": "classify-faq",
+          "from": "Classify request",
+          "to": "Answer from FAQ",
+          "fromPort": 1
+        },
+        {
+          "id": "classify-approval",
+          "from": "Classify request",
+          "to": "Ask a person",
+          "fromPort": 2
+        },
+        {
+          "id": "refund-end",
+          "from": "Refund agent",
+          "to": "End"
+        },
+        {
+          "id": "faq-end",
+          "from": "Answer from FAQ",
+          "to": "End"
+        },
+        {
+          "id": "approval-end",
+          "from": "Ask a person",
+          "to": "End"
+        }
+      ]
+    },
+    {
+      "ref": "c22",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Add a step A"
+    },
+    {
+      "ref": "c36",
+      "component": "workflow-palette",
+      "actions": [
+        "insert"
+      ],
+      "label": "Step palette",
+      "more": 12
+    },
+    {
+      "ref": "c37",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Hide guide"
+    },
+    {
+      "ref": "c38",
+      "component": "input",
+      "actions": [
+        "setValue",
+        "clear"
+      ],
+      "label": "Title",
+      "value": "Refund agent"
+    },
+    {
+      "ref": "c40",
+      "component": "select",
+      "actions": [
+        "setOpen",
+        "setValue",
+        "clear",
+        "setQuery"
+      ],
+      "label": "Squadmate",
+      "open": false,
+      "value": "pisa",
+      "query": "",
+      "placeholder": "None",
+      "items": [
+        {
+          "value": "pisa",
+          "label": "Pisa · Orders"
+        },
+        {
+          "value": "delphi",
+          "label": "Delphi · Analytics"
+        },
+        {
+          "value": "petra",
+          "label": "Petra · Coordinator"
+        }
+      ]
+    },
+    {
+      "ref": "c42",
+      "component": "textarea",
+      "actions": [
+        "setValue",
+        "clear"
+      ],
+      "label": "Instructions",
+      "value": "Check the order, refund up to $20 on your own, and ask a person above that."
+    },
+    {
+      "ref": "c44",
+      "component": "select",
+      "actions": [
+        "setOpen",
+        "setValue",
+        "clear",
+        "setQuery"
+      ],
+      "label": "+ Connect to a step",
+      "open": false,
+      "value": [
+        "end"
+      ],
+      "query": "",
+      "multiple": true,
+      "items": [
+        {
+          "value": "classify",
+          "label": "Classify request"
+        },
+        {
+          "value": "faq",
+          "label": "Answer from FAQ"
+        },
+        {
+          "value": "approval",
+          "label": "Ask a person"
+        },
+        {
+          "value": "end",
+          "label": "End"
+        }
+      ]
+    },
+    {
+      "ref": "c45",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Duplicate step ⌘D"
+    },
+    {
+      "ref": "c46",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Delete step ⌫",
+      "confirm": "Delete the step “Refund agent” and its connections?"
+    }
+  ],
+  "selected": {
+    "ok": true,
+    "steps": [
+      {
+        "step": 0,
+        "ref": "c19",
+        "changes": [
+          {
+            "component": "workflow-canvas",
+            "label": "Workflow canvas",
+            "key": "selected",
+            "value": [
+              "node:faq"
+            ]
+          },
+          {
+            "component": "input",
+            "label": "Title",
+            "key": "value",
+            "value": "Answer from FAQ"
+          },
+          {
+            "component": "select",
+            "label": "Squadmate",
+            "key": "value",
+            "value": "delphi"
+          },
+          {
+            "component": "textarea",
+            "label": "Instructions",
+            "key": "value",
+            "value": "Answer from the FAQ."
+          }
+        ]
+      }
+    ],
+    "appeared": [],
+    "values": {
+      "c5 Theme": "light",
+      "c38 Title": "Answer from FAQ",
+      "c40 Squadmate": "delphi",
+      "c42 Instructions": "Answer from the FAQ.",
+      "c44 + Connect to a step": [
+        "end"
+      ]
+    }
+  },
+  "denied": {
+    "ok": false,
+    "error": {
+      "step": 0,
+      "message": "The person said no to \"Delete Answer from FAQ from Workflow canvas\"."
+    },
+    "steps": [],
+    "appeared": [],
+    "values": {
+      "c5 Theme": "light",
+      "c38 Title": "Answer from FAQ",
+      "c40 Squadmate": "delphi",
+      "c42 Instructions": "Answer from the FAQ.",
+      "c44 + Connect to a step": [
+        "end"
+      ]
+    }
+  },
+  "cleanup": [
+    [
+      "register",
+      "act"
+    ],
+    [
+      "register",
+      "query"
+    ],
+    [
+      "register",
+      "snapshot"
+    ],
+    [
+      "abort",
+      "act"
+    ],
+    [
+      "abort",
+      "query"
+    ],
+    [
+      "abort",
+      "snapshot"
+    ]
+  ],
+  "dashboard": [
+    {
+      "ref": "c3",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Search ⌘K"
+    },
+    {
+      "ref": "c4",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "العربية"
+    },
+    {
+      "ref": "c5",
+      "component": "segmented-control",
+      "actions": [
+        "setValue"
+      ],
+      "label": "Theme",
+      "value": "light",
+      "items": [
+        {
+          "value": "light",
+          "label": "Light"
+        },
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "system",
+          "label": "System"
+        }
+      ]
+    },
+    {
+      "ref": "c7",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Admin dashboard"
+    },
+    {
+      "ref": "c8",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Dashboard template"
+    },
+    {
+      "ref": "c9",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Open Chat"
+    },
+    {
+      "ref": "c11",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "1: $700",
+      "open": false
+    },
+    {
+      "ref": "c12",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "2: $738",
+      "open": false
+    },
+    {
+      "ref": "c13",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "3: $776",
+      "open": false
+    },
+    {
+      "ref": "c14",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "4: $814",
+      "open": false
+    },
+    {
+      "ref": "c15",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "5: $852",
+      "open": false
+    },
+    {
+      "ref": "c16",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "6: $890",
+      "open": false
+    },
+    {
+      "ref": "c17",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "7: $928",
+      "open": false
+    },
+    {
+      "ref": "c18",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "8: $850",
+      "open": false
+    },
+    {
+      "ref": "c19",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "9: $884",
+      "open": false
+    },
+    {
+      "ref": "c20",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "10: $918",
+      "open": false
+    },
+    {
+      "ref": "c21",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "11: $952",
+      "open": false
+    },
+    {
+      "ref": "c22",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "12: $986",
+      "open": false
+    },
+    {
+      "ref": "c23",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "13: $1,020",
+      "open": false
+    },
+    {
+      "ref": "c24",
+      "component": "tooltip",
+      "actions": [
+        "setOpen",
+        "press"
+      ],
+      "label": "14: $1,054",
+      "open": false
+    },
+    {
+      "ref": "c25",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Approve",
+      "confirm": "Approve Refund ($12.50), Task task-1042"
+    },
+    {
+      "ref": "c26",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Decline",
+      "confirm": "Decline Refund ($12.50), Task task-1042"
+    },
+    {
+      "ref": "c27",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Approve",
+      "confirm": "Approve Send a reply, Task task-1043"
+    },
+    {
+      "ref": "c28",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Decline",
+      "confirm": "Decline Send a reply, Task task-1043"
+    },
+    {
+      "ref": "c29",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Approve",
+      "confirm": "Approve Discount ($15.00), Task task-1044"
+    },
+    {
+      "ref": "c30",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Decline",
+      "confirm": "Decline Discount ($15.00), Task task-1044"
+    },
+    {
+      "ref": "c31",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Approve",
+      "confirm": "Approve Refund ($42.00), Task task-1088"
+    },
+    {
+      "ref": "c32",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Decline",
+      "confirm": "Decline Refund ($42.00), Task task-1088"
+    },
+    {
+      "ref": "c33",
+      "component": "button",
+      "actions": [
+        "press"
+      ],
+      "label": "Ask Petra , 4 waiting"
+    }
+  ],
+  "moneyDenied": {
+    "ok": false,
+    "error": {
+      "step": 0,
+      "message": "The person said no to \"Approve Refund ($12.50), Task task-1042\"."
+    },
+    "steps": [],
+    "appeared": [],
+    "values": {
+      "c5 Theme": "light"
+    }
+  },
+  "approvalCount": 4
+}

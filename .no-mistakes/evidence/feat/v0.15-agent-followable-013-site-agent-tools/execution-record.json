@@ -1,0 +1,16 @@
+{
+  "oracle": "Task 013 acceptance criteria, documented scripted graph, and recorded R1/R2/R3 decisions.",
+  "surface": "Production Vite build served locally by Wrangler on 127.0.0.1:5193; isolated Playwright Chromium contexts; demo workflow and dashboard data. WebMCP tested with a synthetic modelContext host calling real registered SDK callbacks.",
+  "existing_spec": {
+    "command": "PREVIEW_PORT=5193 MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" mise exec -- pnpm exec playwright test e2e/site-agent-tools.spec.ts --workers=2 --reporter=line",
+    "exit": 0
+  },
+  "additional_driver": {
+    "command": "PREVIEW_PORT=5193 PREVIEW_PREBUILT=1 MISE_TRUSTED_CONFIG_PATHS=\"$PWD/mise.toml\" mise exec -- pnpm exec playwright test e2e/local-agent-tools-evidence.spec.ts --workers=1 --reporter=line",
+    "exit": 0
+  },
+  "harness_correction": "First additional run exited 1 because driver read canvas.state.positions; SDK snapshot exposes canvas.positions. Corrected driver, reran affected case (exit 0), then all four additional scenarios (exit 0).",
+  "provided_baseline": "Configured install/check:all/e2e:gate command had exited 1 before this phase. Its cause was not supplied; prohibited broad/static checks were not repeated.",
+  "visual_review": "Viewed desktop completed run, Arabic dark mobile completed run, and English light dashboard screenshots.",
+  "cleanup": "Temporary driver and local build/test outputs removed; browser/server children exited. No source edits retained."
+}
