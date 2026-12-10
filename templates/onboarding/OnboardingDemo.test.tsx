@@ -1,6 +1,9 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { getMenu } from "./data/menus.js";
 import { COMMON_COPY, getPathDataset, INTERVIEW_COPY } from "./data/onboarding-data.js";
@@ -44,6 +47,34 @@ afterEach(() => {
 });
 
 describe("OnboardingDemo", () => {
+	test.each(["market", "website"] as const)("hydrates %s before applying reduced motion", async (stage) => {
+		stubBrowser(false);
+		const ui = <OnboardingDemo initialStage={stage} />;
+		const container = document.createElement("div");
+		container.innerHTML = renderToString(ui);
+		document.body.append(container);
+		stubBrowser(true);
+		const onRecoverableError = vi.fn();
+		const consoleError = vi.spyOn(console, "error");
+		let root: ReturnType<typeof hydrateRoot> | undefined;
+		try {
+			await act(async () => {
+				root = hydrateRoot(container, ui, { onRecoverableError });
+			});
+			expect(onRecoverableError).not.toHaveBeenCalled();
+			expect(consoleError).not.toHaveBeenCalled();
+			if (stage === "market") {
+				expect(container.querySelector('[data-research-phase="result"]')).toBeInTheDocument();
+			} else {
+				expect(container.querySelector('[data-website-status="ready"]')).toBeInTheDocument();
+			}
+		} finally {
+			await act(async () => root?.unmount());
+			consoleError.mockRestore();
+			container.remove();
+		}
+	});
+
 	test("opens Petra squad panel with running and scheduled tasks", () => {
 		render(<OnboardingDemo locale="en" />);
 		expect(screen.getByText("Demo data")).toBeTruthy();

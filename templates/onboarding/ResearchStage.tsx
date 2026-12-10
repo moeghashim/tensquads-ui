@@ -70,7 +70,7 @@ export function ResearchStage({
 	const common = COMMON_COPY[locale];
 	const openNowId = useId();
 
-	const [tickStep, setTickStep] = useState<number>(() => (prefersReducedMotion() ? LIVE_TICK_TOTAL : 1));
+	const [tickStep, setTickStep] = useState<number>(1);
 	const [priceFilter, setPriceFilter] = useState<PriceFilter>("all");
 	const [openNowOnly, setOpenNowOnly] = useState(false);
 	const [selectedId, setSelectedId] = useState<string | null>(

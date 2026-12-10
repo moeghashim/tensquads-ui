@@ -48,10 +48,7 @@ export function WebsiteStage({
 	const copy = dataset.copy[locale];
 	const common = COMMON_COPY[locale];
 
-	const [buildStep, setBuildStep] = useState<number>(() => {
-		if (typeof initialBuildStep === "number") return initialBuildStep;
-		return prefersReducedMotion() ? TOTAL_SECTIONS : 2;
-	});
+	const [buildStep, setBuildStep] = useState<number>(initialBuildStep ?? 2);
 	const [device, setDevice] = useState<WebsiteBuildDevice>(initialDevice);
 	const [frameLocale, setFrameLocale] = useState<Locale>(locale);
 	const [selectedSectionId, setSelectedSectionId] = useState<string | null>(initialSelectedSectionId);

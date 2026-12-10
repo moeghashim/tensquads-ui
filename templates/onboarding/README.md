@@ -27,6 +27,8 @@ A five-stage multi-agent onboarding journey with a sticky top bar (brand mark at
 
 ### Assets
 
+Menu photos work with Vite URL strings and Next.js static image objects. `data/menus.ts` normalizes both sizes to URL strings.
+
 All 52 food photos in `assets/` are 320 px and 640 px WebP image assets adapted from [`github.com/moeghashim/interactive-menu`](https://github.com/moeghashim/interactive-menu) (not client files):
 
 - `assets/burgers-classic-smash-320.webp` — Classic Smash burger thumbnail (320 px WebP).

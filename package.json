@@ -80,7 +80,7 @@
 		"icons": "node scripts/build-icons.mjs",
 		"icons:check": "node scripts/build-icons.mjs --check",
 		"check:biome": "biome check .",
-		"check": "node scripts/run-parallel.mjs check:biome typecheck design:check tokens:check icons:check docs:check check:css-tokens check:ui-sdk-usage test check:pack && node scripts/check-use-client.mjs",
+		"check": "node scripts/run-parallel.mjs check:biome typecheck design:check tokens:check icons:check docs:check check:css-tokens check:ui-sdk-usage test check:pack && node scripts/check-use-client.mjs && node scripts/check-next.mjs",
 		"check:static": "node scripts/run-parallel.mjs check:biome typecheck typecheck:preview design:check tokens:check icons:check docs:check check:css-tokens check:ui-sdk-usage check:pack && node scripts/check-use-client.mjs",
 		"check:all": "pnpm run check:static && pnpm run test && pnpm run test:preview",
 		"check:css-tokens": "node scripts/check-css-tokens.mjs",

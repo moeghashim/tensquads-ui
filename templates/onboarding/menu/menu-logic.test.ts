@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getDynamicItemPhoto, getInitialOrderSeeds, getMenu, MENU_PHOTOS } from "../data/menus.js";
+import { getDynamicItemPhoto, getInitialOrderSeeds, getMenu, makePhoto, MENU_PHOTOS } from "../data/menus.js";
 import {
 	addOrderItem,
 	buildInitialOrder,
@@ -15,6 +15,20 @@ import {
 } from "./menu-logic.js";
 
 describe("menu-logic", () => {
+	it.each([
+		["/small.webp", "/large.webp"],
+		[{ src: "/small.webp" }, { src: "/large.webp" }],
+		["/small.webp", { src: "/large.webp" }],
+		[{ src: "/small.webp" }, "/large.webp"],
+	])("normalizes menu photo imports to native image URLs (%j, %j)", (small, large) => {
+		expect(makePhoto(small, large)).toEqual({
+			src320: "/small.webp",
+			src640: "/large.webp",
+			width: 640,
+			height: 640,
+		});
+	});
+
 	it("computes Burgers initial order totals with 15% VAT", () => {
 		const menu = getMenu("burgers", "en");
 		const order = buildInitialOrder(menu, getInitialOrderSeeds("burgers"));

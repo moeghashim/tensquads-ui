@@ -85,9 +85,7 @@ export function OnboardingDemo({
 	const [stage, setStage] = useState<OnboardingStageId>(initialStage);
 	const [path, setPath] = useState<MenuKind>(initialPath);
 	const [interviewState, setInterviewState] = useState<InterviewState>(initialInterviewState);
-	const [researchPhase, setResearchPhase] = useState<ResearchPhase>(
-		() => initialResearchPhase ?? (prefersReducedMotion() ? "result" : "live"),
-	);
+	const [researchPhase, setResearchPhase] = useState<ResearchPhase>(initialResearchPhase ?? "live");
 	const [appliedGapIds, setAppliedGapIds] = useState<string[]>(() => getDefaultAppliedGapIds(initialPath));
 	const [published, setPublished] = useState(false);
 

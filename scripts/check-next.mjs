@@ -1,5 +1,5 @@
 import { execFileSync, spawn } from "node:child_process";
-import { cp, mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -8,7 +8,6 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const fixtureSrc = join(root, "fixtures/consumer-next");
 const dashboardSrc = join(root, "templates/dashboard");
-const registryPath = join(root, "packages/ui/src/openui/registry.ts");
 
 function getFreePort() {
 	return new Promise((resolve, reject) => {
@@ -48,10 +47,29 @@ async function waitForServer(url, child, getStderr, timeoutMs = 30000) {
 	);
 }
 
-const registrySource = await readFile(registryPath, "utf8");
-const expectedComponentCount = [...registrySource.matchAll(/import\s+"[^"]+\.openui\.js";/g)].length;
-if (expectedComponentCount === 0) {
-	throw new Error("Could not determine registered OpenUI component count.");
+async function getExpectedComponentNames(workdir) {
+	try {
+		return JSON.parse(
+			execFileSync(
+				process.execPath,
+				[
+					"--input-type=module",
+					"--eval",
+					'const { getRegisteredComponents } = await import("@tensquads/ui/openui"); console.log(JSON.stringify(getRegisteredComponents().map(({ name }) => name).sort()));',
+				],
+				{ cwd: workdir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+			),
+		);
+	} catch {
+		const componentsDir = join(root, "packages/ui/src/react");
+		const names = [];
+		for (const entry of await readdir(componentsDir, { withFileTypes: true })) {
+			if (!entry.isDirectory()) continue;
+			const files = await readdir(join(componentsDir, entry.name));
+			if (files.includes(`${entry.name}.openui.ts`)) names.push(entry.name);
+		}
+		return names.sort();
+	}
 }
 
 const workdir = await mkdtemp(join(tmpdir(), "tensquads-ui-next-"));
@@ -82,6 +100,9 @@ try {
 		env: installEnv,
 		stdio: "inherit",
 	});
+
+	const expectedComponentNames = await getExpectedComponentNames(workdir);
+	if (expectedComponentNames.length === 0) throw new Error("No expected OpenUI components found.");
 
 	const cliBin = join(workdir, "node_modules/.bin/tensquads-ui");
 	execFileSync(cliBin, ["copy-portraits", "public/squadmates/portraits"], {
@@ -153,10 +174,16 @@ try {
 		const errorBody = await chatResponse.text();
 		throw new Error(`/api/chat returned status ${chatResponse.status}: ${errorBody}`);
 	}
-	const reportedCount = Number(chatResponse.headers.get("x-openui-components"));
-	if (reportedCount !== expectedComponentCount) {
+	const reportedNames = JSON.parse(chatResponse.headers.get("x-openui-components") ?? "null");
+	if (!Array.isArray(reportedNames) || reportedNames.some((name) => typeof name !== "string")) {
+		throw new Error("Route handler did not report OpenUI component names.");
+	}
+	reportedNames.sort();
+	if (JSON.stringify(reportedNames) !== JSON.stringify(expectedComponentNames)) {
+		const missing = expectedComponentNames.filter((name) => !reportedNames.includes(name));
+		const extra = reportedNames.filter((name) => !expectedComponentNames.includes(name));
 		throw new Error(
-			`Route handler buildSystemPrompt listed ${reportedCount} components, expected ${expectedComponentCount}.`,
+			`Route handler component names differ. Missing: ${missing.join(", ") || "none"}. Extra: ${extra.join(", ") || "none"}. Expected ${expectedComponentNames.length}, received ${reportedNames.length}.`,
 		);
 	}
 	const streamText = await chatResponse.text();
@@ -165,7 +192,7 @@ try {
 	}
 
 	console.log(
-		`Next.js App Router proof passed (RTL/dark SSR Dashboard, ${portraits.length} portraits, ${reportedCount} OpenUI components in route handler).`,
+		`Next.js App Router proof passed (RTL/dark SSR Dashboard, ${portraits.length} portraits, ${reportedNames.length} OpenUI components in route handler).`,
 	);
 } finally {
 	if (serverProcess && serverProcess.exitCode === null) {

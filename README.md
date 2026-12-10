@@ -418,11 +418,11 @@ State and keyboard assertions live in [e2e/switch-segmented-control.spec.ts](e2e
 ## Commands
 
 - `mise exec -- pnpm install --frozen-lockfile` installs all root workspace dependencies, including the preview app, and builds the package.
-- `mise exec -- pnpm run check` runs lint, types, design and generated-file checks, unit tests, and package checks in parallel.
+- `mise exec -- pnpm run check` runs lint, types, design and generated-file checks, unit tests, and package checks in parallel, then checks client boundaries and builds the Next.js consumer in sequence.
 - `mise exec -- pnpm run check:preview` runs preview type checking and unit tests in parallel.
 - `mise exec -- pnpm run typecheck:preview` runs preview type checking only.
 - `mise exec -- pnpm run test:preview` runs preview unit tests only.
-- `mise exec -- pnpm run check:static` runs all non-unit checks from `check` and `check:preview` in parallel. The parallel runner waits for every check to finish and exits non-zero if any check fails.
+- `mise exec -- pnpm run check:static` runs the static and package checks in parallel, then checks client boundaries. The Next.js consumer proof runs separately in `check:next`. The parallel runner waits for every check to finish and exits non-zero if any check fails.
 - `mise exec -- pnpm run check:all` runs `check:static`, then root unit tests, then preview unit tests. Each stage requires the previous stage to pass. See the [CI workflow](.github/workflows/ci.yml) for job dependencies and test sharding.
 - `mise exec -- pnpm run check:git-install` checks git dependency installation with npm and pnpm 10. Set `GITHUB_WORKSPACE` to the repository root and `GIT_INSTALL_SHA` to the commit to test. The pnpm fixture places its store under `node_modules` and checks that installation builds the distribution. It runs pnpm 10.34.9 through `npx`, so the result does not depend on the local pnpm. Both fixtures also check that the final consumer `node_modules` contains no preview-only package.
 - `mise exec -- pnpm run check:use-client` checks every built module in `packages/ui/dist` and fails if any module uses React client hooks or context without `"use client"`.

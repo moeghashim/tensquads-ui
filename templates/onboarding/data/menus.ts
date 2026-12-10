@@ -178,8 +178,13 @@ export interface OrderSeed {
 	readonly quantity: number;
 }
 
-function makePhoto(src320: string, src640: string): MenuPhoto {
-	return { src320, src640, width: 640, height: 640 };
+export function makePhoto(src320: string | { src: string }, src640: string | { src: string }): MenuPhoto {
+	return {
+		src320: typeof src320 === "string" ? src320 : src320.src,
+		src640: typeof src640 === "string" ? src640 : src640.src,
+		width: 640,
+		height: 640,
+	};
 }
 
 export const MENU_PHOTOS = {
