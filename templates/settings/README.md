@@ -24,14 +24,16 @@ Omit `../app-shell/app-shell.css` if you mount `Settings` inside your own shell.
 
 ## Data
 
-Sample rules, localized labels and operating limits live in `templates/settings/Settings.tsx` (`settingsCopy`). Pass `SettingsProps` to wire persistence:
+Sample rules and localized labels live in `templates/settings/Settings.tsx` (`settingsCopy`). Operating limit amounts are defined in `Settings` in the same file. Pass `SettingsProps` to wire persistence:
 
 - `locale`: `"en" | "ar"` (defaults to `"en"`).
-- `copy`: localized headings, form labels and operating limit items.
+- `copy`: localized headings, form labels, default rules and operating limit labels.
 - `rules`: list of `{ id, name, detail, enabled }` rules; pass `[]` to show the `EmptyState`.
 - `saved`: boolean showing the saved confirmation `Badge`.
 - `onToggleRule(id, enabled)`: callback when a rule `Switch` changes.
 - `onSave({ name, approval, enabled })`: callback when the New rule form submits.
+
+Operating limit amounts are hardcoded in `Settings.tsx`: USD 50 per refund, USD 200 for daily ad spend and USD 500 for stock reorders. To use your workspace limits or currency, change the copied component's limit values and number formatter. Passing `copy` changes their labels only.
 
 ## Components used
 
