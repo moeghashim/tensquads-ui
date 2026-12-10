@@ -1576,6 +1576,7 @@ export const templateCopy = {
 		motionCols: ["Recipe (D36)", "Token", "Behavior"] as const,
 		detail: "Build a detail page",
 		detailBody: "Use the app shell for navigation, then add a page header, summary, key numbers and history.",
+		readmeLanguageNote: "",
 	},
 	ar: {
 		title: "القوالب",
@@ -1639,5 +1640,6 @@ export const templateCopy = {
 		motionCols: ["الوصفة (D36)", "الرمز", "السلوك"] as const,
 		detail: "بناء صفحة تفاصيل",
 		detailBody: "استخدم هيكل التطبيق للتنقّل، ثم أضف عنوان الصفحة والملخّص والمؤشرات الرئيسية والسجل.",
+		readmeLanguageNote: "يتوفر دليل هذا القالب باللغة الإنجليزية.",
 	},
 };

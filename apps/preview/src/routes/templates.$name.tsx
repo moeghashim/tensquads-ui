@@ -13,7 +13,7 @@ import {
 	SegmentedControlIndicator,
 	SegmentedControlItem,
 } from "@tensquads/ui/react";
-import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppShell } from "../../../../templates/app-shell/AppShell";
 import { ChatPage } from "../../../../templates/chat/ChatPage";
 import { Dashboard } from "../../../../templates/dashboard/Dashboard";
@@ -23,11 +23,13 @@ import { OnboardingDemo } from "../../../../templates/onboarding/OnboardingDemo"
 import { Products } from "../../../../templates/products/Products";
 import { Settings, type SettingsProps, settingsCopy } from "../../../../templates/settings/Settings";
 import { TeamBoard } from "../../../../templates/team-board/TeamBoard";
+import { MarkdownProse, slugifyHeading } from "../components/docs/markdown-document";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure } from "../components/docs-rail";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { computeStageScale } from "../components/stage-scale";
 import { siteCopy } from "../copy";
+import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath } from "../markdown-path";
 import { getPreviewState, type Locale } from "../state";
 import {
@@ -44,9 +46,9 @@ import {
 	templatesByGroup,
 } from "../template-catalog";
 import {
+	extractReadmeH2Headings,
 	extractReadmeSection,
 	isTemplateSourceFile,
-	parseTemplateCopyIt,
 	parseTemplateReadmeFiles,
 } from "../template-readme";
 import "../../../../templates/app-shell/app-shell.css";
@@ -298,76 +300,6 @@ function ScaledStageFrame({ src, title, mode }: { src: string; title: string; mo
 	);
 }
 
-function renderInlineCopyIt(text: string, templateDir: string) {
-	const parts: ReactNode[] = [];
-	const tokenPattern = /\[([^\]]+)\]\(([^)]+)\)|`([^`]+)`/g;
-	let lastIndex = 0;
-	for (const match of text.matchAll(tokenPattern)) {
-		const index = match.index ?? 0;
-		if (index > lastIndex) parts.push(text.slice(lastIndex, index));
-		if (match[1] && match[2]) {
-			const href = match[2].startsWith("http")
-				? match[2]
-				: new URL(match[2], `https://github.com/moeghashim/tensquads-ui/blob/main/${templateDir}/`).href;
-			parts.push(
-				<a key={`link-${index}`} href={href}>
-					{match[1]}
-				</a>,
-			);
-		} else if (match[3]) {
-			parts.push(<code key={`code-${index}`}>{match[3]}</code>);
-		}
-		lastIndex = index + match[0].length;
-	}
-	if (lastIndex < text.length) parts.push(text.slice(lastIndex));
-	return parts;
-}
-
-function TemplateCopyIt({ markdown, templateDir }: { markdown: string; templateDir: string }) {
-	const blocks: Array<{ type: "paragraph"; text: string } | { type: "code"; text: string }> = [];
-	const lines = markdown.split(/\r?\n/);
-	let index = 0;
-	while (index < lines.length) {
-		const line = lines[index] ?? "";
-		if (!line.trim()) {
-			index += 1;
-			continue;
-		}
-		if (line.trim().startsWith("```")) {
-			const codeLines: string[] = [];
-			index += 1;
-			while (index < lines.length && !(lines[index] ?? "").trim().startsWith("```")) {
-				codeLines.push(lines[index] ?? "");
-				index += 1;
-			}
-			index += 1;
-			blocks.push({ type: "code", text: codeLines.join("\n").trimEnd() });
-			continue;
-		}
-		const paragraphLines: string[] = [];
-		while (index < lines.length && (lines[index] ?? "").trim() && !(lines[index] ?? "").trim().startsWith("```")) {
-			paragraphLines.push((lines[index] ?? "").trim());
-			index += 1;
-		}
-		blocks.push({ type: "paragraph", text: paragraphLines.join(" ") });
-	}
-
-	return (
-		<div className="doc-sec__lead" lang="en" dir="ltr">
-			{blocks.map((block) =>
-				block.type === "code" ? (
-					// biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable code regions must be keyboard focusable
-					<pre key={`code:${block.text}`} className="doc-copy-it__code" tabIndex={0}>
-						<code>{block.text}</code>
-					</pre>
-				) : (
-					<p key={`p:${block.text}`}>{renderInlineCopyIt(block.text, templateDir)}</p>
-				),
-			)}
-		</div>
-	);
-}
-
 function TemplateCodeCard({
 	files,
 	activeFile,
@@ -444,7 +376,18 @@ function TemplatePage() {
 	if (source === undefined || styles === undefined || readme === undefined) {
 		throw new Error(`Missing source for template ${name}`);
 	}
-	const copyIt = parseTemplateCopyIt(readme);
+	const readmeSections = extractReadmeH2Headings(readme)
+		.map((heading) => ({
+			heading,
+			id: slugifyHeading(heading) || "section",
+			body: extractReadmeSection(readme, heading),
+		}))
+		.filter((section) => section.body.length > 0);
+	const resolveReadmeHref = (target: string) =>
+		rewriteRepoLink(target, path, {
+			mode: "html",
+			siteHref: (sitePath, hash) => formatSiteHref(sitePath, hash, search),
+		});
 	const codeFiles = parseTemplateReadmeFiles(readme).map((relPath) => {
 		const code = sources[`../../../../${path}/${relPath}`];
 		if (isTemplateSourceFile(relPath) && code === undefined) {
@@ -552,10 +495,8 @@ function TemplatePage() {
 	const tocItems = [
 		{ id: "overview", label: copy.toc.overview, active: true },
 		{ id: "when-to-use", label: copy.toc.whenToUse },
-		{ id: "components-used", label: copy.toc.componentsUsed },
 		{ id: "code", label: copy.toc.code },
-		{ id: "layout", label: copy.toc.layout },
-		{ id: "motion", label: copy.toc.motion },
+		...readmeSections.map(({ id, heading }) => ({ id, label: heading })),
 	];
 
 	if (search.frame === true) {
@@ -855,45 +796,9 @@ function TemplatePage() {
 				</div>
 			</section>
 
-			<section className="doc-sec" id="components-used" aria-labelledby="components-used-heading">
-				<div className="sl-prose">
-					<h2 id="components-used-heading">{copy.compTitle}</h2>
-					<p className="doc-sec__lead">{copy.compLead(entry.file)}</p>
-				</div>
-				<div className="doc-table-wrap">
-					<table className="doc-table">
-						<thead>
-							<tr>
-								<th scope="col">{copy.compCols[0]}</th>
-								<th scope="col">{copy.compCols[1]}</th>
-							</tr>
-						</thead>
-						<tbody>
-							{entry.components.map((component) => (
-								<tr key={component.name}>
-									<td>
-										<Link
-											className="doc-comp-link"
-											to="/components/$name"
-											params={{ name: component.name }}
-											search={search as never}
-											dir="ltr"
-										>
-											{component.name}
-										</Link>
-									</td>
-									<td>{component.role[locale]}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-			</section>
-
 			<section className="doc-sec" id="code" aria-labelledby="code-heading">
 				<div className="sl-prose">
 					<h2 id="code-heading">{copy.codeTitle}</h2>
-					<TemplateCopyIt markdown={copyIt} templateDir={path} />
 				</div>
 				<TemplateCodeCard
 					files={codeFiles}
@@ -905,28 +810,36 @@ function TemplatePage() {
 				/>
 			</section>
 
-			<section className="doc-sec" id="layout" aria-labelledby="layout-heading">
-				<div className="sl-prose">
-					<h2 id="layout-heading">{copy.layoutTitle}</h2>
-					<TemplateCopyIt markdown={extractReadmeSection(readme, "Layout")} templateDir={path} />
-				</div>
-				{name === "app-shell" && (
-					<div id="detail-pages" className="template-preview__detail">
-						<h3>{copy.detail}</h3>
-						<p>{copy.detailBody}</p>
-					</div>
-				)}
-			</section>
+			{copy.readmeLanguageNote && <p className="doc-sec__lead sl-prose">{copy.readmeLanguageNote}</p>}
 
-			<section className="doc-sec" id="motion" aria-labelledby="motion-heading">
-				<div className="sl-prose">
-					<h2 id="motion-heading">{copy.motionTitle}</h2>
-					<TemplateCopyIt
-						markdown={extractReadmeSection(readme, "Motion and reduced motion")}
-						templateDir={path}
-					/>
-				</div>
-			</section>
+			<div lang="en" dir="ltr" className="template-readme">
+				{readmeSections.map((section) => (
+					<section
+						key={section.heading}
+						className="doc-sec"
+						id={section.id}
+						aria-labelledby={`${section.id}-heading`}
+					>
+						<div className="sl-prose">
+							<h2 id={`${section.id}-heading`}>{section.heading}</h2>
+							<div className="doc-sec__lead">
+								<MarkdownProse markdown={section.body} showCode headingIds resolveHref={resolveReadmeHref} />
+							</div>
+						</div>
+						{name === "app-shell" && section.heading === "Layout" && (
+							<div
+								id="detail-pages"
+								className="template-preview__detail"
+								lang={locale}
+								dir={locale === "ar" ? "rtl" : "ltr"}
+							>
+								<h3>{copy.detail}</h3>
+								<p>{copy.detailBody}</p>
+							</div>
+						)}
+					</section>
+				))}
+			</div>
 		</DocsLayout>
 	);
 }

@@ -26,7 +26,7 @@ Import the library stylesheets in order, then import `workflows.css`:
 @import "./workflows.css";
 ```
 
-The gallery wraps `Workflows` in `DocsLayout` with `DocsPageHeader` and `SiblingAreasSidebar`. A host app must supply its own page shell (such as `AppShell` or a docs layout), heading (`h1` and lead text), and optional `getHref` or `onAction` handlers:
+The gallery wraps `Workflows` in `DocsLayout` with `DocsPageHeader` and `SiblingAreasSidebar`. See [Gallery site shell](../../DESIGN.md#48-gallery-site-shell) for the shell specification. A host app must supply its own page shell (such as `AppShell` or a docs layout), heading (`h1` and lead text), and optional `getHref` or `onAction` handlers:
 
 ```tsx
 import { Workflows } from "./Workflows";

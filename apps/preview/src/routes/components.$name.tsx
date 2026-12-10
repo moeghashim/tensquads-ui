@@ -175,6 +175,7 @@ import {
 import { WebsiteBuildFrameExample } from "../components/website-build-frame-example";
 import { MiniMapExample, WorkflowCardExample } from "../components/workflow-examples";
 import { siteCopy } from "../copy";
+import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath } from "../markdown-path";
 import { getPreviewState, type Locale } from "../state";
 import "../styles/components-index.css";
@@ -771,6 +772,12 @@ function ComponentPage() {
 			<section className="doc-sec" aria-label={copy.apiReference}>
 				<MarkdownDocument
 					markdown={markdown}
+					resolveHref={(href) =>
+						rewriteRepoLink(href, `packages/ui/src/react/${componentDocumentName(name)}`, {
+							mode: "html",
+							siteHref: (sitePath, hash) => formatSiteHref(sitePath, hash, search),
+						})
+					}
 					labels={{
 						copy: copy.copy,
 						copied: copy.copied,

@@ -82,6 +82,7 @@ const en = {
 		menu: "Menu",
 		close: "Close",
 		search: "Search",
+		activityPerMinute: "/min",
 		foundationsNav: "Foundations navigation",
 		foundationPages: "Foundation pages",
 		referenceNav: "Reference navigation",

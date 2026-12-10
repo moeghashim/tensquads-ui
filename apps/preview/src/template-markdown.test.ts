@@ -1,14 +1,30 @@
 // @vitest-environment node
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
-import { workflowIds } from "../../../templates/workflow-builder/demo-workflows";
+import { builderCopy } from "../../../templates/workflow-builder/copy";
+import { demoWorkflow, workflowIds } from "../../../templates/workflow-builder/demo-workflows";
+import { WorkflowBuilder } from "../../../templates/workflow-builder/WorkflowBuilder";
 import { buildMarkdown } from "../scripts/site-markdown";
+import { catalogGroups } from "./catalog-groups";
+import { siteCopy } from "./copy";
+import { rewriteRepoLink } from "./markdown-links";
 import { markdownPath } from "./markdown-path";
 import { templateCopy, templateNames, templatePath, templates } from "./template-catalog";
-import { extractReadmeSection, parseTemplateReadmeFiles, REQUIRED_TEMPLATE_README_SECTIONS } from "./template-readme";
+import {
+	extractReadmeH2Headings,
+	extractReadmeSection,
+	parseTemplateReadmeFiles,
+	REQUIRED_TEMPLATE_README_SECTIONS,
+} from "./template-readme";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
+
+function withoutLinkTargets(markdown: string): string {
+	return markdown.replace(/\]\([^)]*\)/g, "](LINK)");
+}
 
 function extractMarkdownHeadings(markdown: string): Array<{ level: number; text: string }> {
 	const headings: Array<{ level: number; text: string }> = [];
@@ -45,11 +61,8 @@ describe("template Markdown twins", () => {
 					{ level: 2, text: copy.whenTitle },
 					{ level: 3, text: copy.useTitle },
 					{ level: 3, text: copy.notTitle },
-					{ level: 2, text: copy.compTitle },
 					{ level: 2, text: copy.codeTitle },
-					{ level: 2, text: copy.layoutTitle },
 					...(name === "app-shell" ? [{ level: 3, text: copy.detail }] : []),
-					{ level: 2, text: copy.motionTitle },
 				];
 
 				for (const expected of expectedPageHeadings) {
@@ -59,7 +72,19 @@ describe("template Markdown twins", () => {
 					).toContainEqual(expected);
 				}
 
+				const h2Texts = headings.filter(({ level }) => level === 2).map(({ text }) => text);
+				expect(new Set(h2Texts).size, `${twinPath} has duplicate h2 headings: ${h2Texts.join(", ")}`).toBe(
+					h2Texts.length,
+				);
+
 				const readme = readFileSync(`${repoRoot}${templatePath(name)}/README.md`, "utf8");
+				const readmeH2s = extractReadmeH2Headings(readme);
+				const h2AfterCode = h2Texts.slice(h2Texts.indexOf(copy.codeTitle) + 1);
+				expect(h2AfterCode).toEqual(readmeH2s);
+				if (locale === "ar") {
+					expect(twin).toContain(copy.readmeLanguageNote);
+				}
+
 				const directory = `${repoRoot}${templatePath(name)}`;
 				const diskFiles = readdirSync(directory, { recursive: true, withFileTypes: true })
 					.filter((entry) => entry.isFile() && entry.name !== "README.md" && !/\.test\.tsx?$/.test(entry.name))
@@ -70,12 +95,11 @@ describe("template Markdown twins", () => {
 				);
 				expect(fileHeadings.map(({ text }) => text).sort()).toEqual(diskFiles);
 				for (const section of REQUIRED_TEMPLATE_README_SECTIONS) {
-					const expected = extractReadmeSection(readme, section).replace(
-						/\]\((?!https?:|#)([^)]+)\)/g,
-						(_, target: string) =>
-							`](${new URL(target, `https://github.com/moeghashim/tensquads-ui/blob/main/${templatePath(name)}/`).href})`,
-					);
-					expect(extractReadmeSection(twin ?? "", section)).toBe(expected);
+					let expected = extractReadmeSection(readme, section);
+					if (name === "app-shell" && section === "Layout") {
+						expected = `${expected}\n\n### ${copy.detail}\n\n${copy.detailBody}`;
+					}
+					expect(withoutLinkTargets(extractReadmeSection(twin ?? "", section))).toBe(withoutLinkTargets(expected));
 				}
 				for (const asset of diskFiles.filter((file) => file.endsWith(".webp"))) {
 					expect(twin).toContain(
@@ -160,14 +184,19 @@ describe("workflow Markdown copy contract", () => {
 		for (const route of ["/nodes", ...workflowIds.map((id) => `/nodes/${id}`), "/workflows"]) {
 			test(`${route} (${locale}) publishes its README instructions and complete file list`, () => {
 				const folder = route === "/workflows" ? "templates/workflows" : "templates/workflow-builder";
-				// Published Markdown links to the repository README, not a site-relative README.
-				const readme = readFileSync(`${repoRoot}${folder}/README.md`, "utf8").replaceAll(
-					"](../../README.md#agent-ready-screens)",
-					"](https://github.com/moeghashim/tensquads-ui/blob/main/README.md#agent-ready-screens)",
-				);
+				const readme = readFileSync(`${repoRoot}${folder}/README.md`, "utf8");
 				const twin = files[markdownPath(route, locale)] ?? "";
-				expect(extractReadmeSection(twin, "Copy it")).toBe(extractReadmeSection(readme, "Copy it"));
-				expect(extractReadmeSection(twin, "Files")).toBe(extractReadmeSection(readme, "Files"));
+				for (const section of ["Copy it", "Files"]) {
+					expect(withoutLinkTargets(extractReadmeSection(twin, section))).toBe(
+						withoutLinkTargets(extractReadmeSection(readme, section)),
+					);
+				}
+				if (route === "/workflows") {
+					// D61: the published copy instructions link to the gallery shell specification.
+					expect(twin).toContain(
+						`[Gallery site shell](/foundations/guide.md${locale === "ar" ? "?locale=ar" : ""}#48-gallery-site-shell)`,
+					);
+				}
 				for (const file of parseTemplateReadmeFiles(readme)) {
 					expect(extractMarkdownHeadings(twin)).toContainEqual({ level: 3, text: file });
 					if (route.startsWith("/nodes/")) {
@@ -179,5 +208,121 @@ describe("workflow Markdown copy contract", () => {
 				}
 			});
 		}
+
+		test(`/nodes.md (${locale}) lists every builder bar action in order and localizes the edge activity rate`, () => {
+			const html = renderToStaticMarkup(
+				createElement(WorkflowBuilder, {
+					workflow: demoWorkflow("support", locale),
+					locale,
+					dir: locale === "ar" ? "rtl" : "ltr",
+					theme: "light",
+				}),
+			);
+			const barMatch = /<div class="builder-bar__actions">([\s\S]*?)<\/div>/.exec(html);
+			expect(barMatch?.[1], "Missing .builder-bar__actions in rendered WorkflowBuilder").toBeTruthy();
+			const barActions = [...(barMatch?.[1] ?? "").matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)].map((match) =>
+				(match[1] ?? "")
+					.replace(/<kbd>[\s\S]*?<\/kbd>/g, "")
+					.replace(/<[^>]+>/g, " ")
+					.replace(/\s+/g, " ")
+					.trim(),
+			);
+			expect(barActions.length).toBeGreaterThanOrEqual(4);
+
+			const twin = files[markdownPath("/nodes", locale)] ?? "";
+			const copy = builderCopy[locale];
+			const actionsSection = extractReadmeSection(twin, copy.actions);
+			const actionLines = actionsSection.split(/\r?\n/).filter((line) => line.startsWith("- "));
+
+			let lastIndex = -1;
+			for (const label of barActions) {
+				const target = label === copy.pause ? copy.pauseFlow : label;
+				const matchIndex = actionLines.findIndex((line) => line.includes(target));
+				expect(
+					matchIndex,
+					`Builder bar action "${label}" missing from /nodes.md (${locale}) Actions`,
+				).toBeGreaterThan(lastIndex);
+				lastIndex = matchIndex;
+			}
+
+			const connectionsSection = extractReadmeSection(twin, copy.connections);
+			const unit = siteCopy[locale].designSystem.activityPerMinute;
+			expect(connectionsSection).toContain(unit);
+			if (locale === "ar") {
+				expect(connectionsSection).not.toContain("/min");
+			}
+		});
+	}
+});
+
+describe("component Markdown twins", () => {
+	const { files } = buildMarkdown();
+
+	test("every component twin rewrites all repository-relative links", () => {
+		for (const name of Object.values(catalogGroups).flat()) {
+			const twin = files[markdownPath(`/components/${name}`)] ?? "";
+			expect(twin, `Missing twin for ${name}`).toBeTruthy();
+			expect(twin, `Twin for ${name} still has relative links`).not.toMatch(/\]\(\.\.?\//);
+		}
+	});
+});
+
+describe("design guide Markdown link contract", () => {
+	const { files } = buildMarkdown();
+	for (const locale of ["en", "ar"] as const) {
+		test(`guide twin resolves repository links (${locale})`, () => {
+			const twin = files[markdownPath("/foundations/guide", locale)] ?? "";
+			const links = Array.from(twin.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g), (match) => ({
+				label: match[1],
+				href: match[2] ?? "",
+			}));
+			const builderHref = links.find(({ label }) => label === "Workflow builder README")?.href;
+			expect(builderHref).toBe(locale === "ar" ? "/nodes.md?locale=ar" : "/nodes.md");
+			expect(files[builderHref ?? ""]).toBeTruthy();
+			for (const { href } of links) {
+				expect(href, "Published guide links must resolve independently of the guide directory").toMatch(
+					/^(?:\/|#|[a-zA-Z][a-zA-Z0-9+.-]*:)/,
+				);
+			}
+		});
+	}
+});
+
+describe("repository documentation link destinations", () => {
+	for (const [href, sourceDir, html, markdownEn, markdownAr] of [
+		[
+			"../../DESIGN.md#48-gallery-site-shell",
+			"templates/workflows",
+			"/foundations/guide#48-gallery-site-shell",
+			"/foundations/guide.md#48-gallery-site-shell",
+			"/foundations/guide.md?locale=ar#48-gallery-site-shell",
+		],
+		[
+			"../Card/Card.md#usage",
+			"packages/ui/src/react/Button",
+			"/components/Card#usage",
+			"/components/Card.md#usage",
+			"/components/Card.md#usage",
+		],
+		[
+			"templates/workflow-builder/README.md",
+			"",
+			"https://github.com/moeghashim/tensquads-ui/blob/main/templates/workflow-builder/README.md",
+			"/nodes.md",
+			"/nodes.md?locale=ar",
+		],
+		[
+			"../../README.md#agent-ready-screens",
+			"templates/workflows",
+			"https://github.com/moeghashim/tensquads-ui/blob/main/README.md#agent-ready-screens",
+			"https://github.com/moeghashim/tensquads-ui/blob/main/README.md#agent-ready-screens",
+			"https://github.com/moeghashim/tensquads-ui/blob/main/README.md#agent-ready-screens",
+		],
+	] as const) {
+		test(`${sourceDir}/${href} follows the published documentation routes`, () => {
+			expect(rewriteRepoLink(href, sourceDir, { mode: "html" })).toBe(html);
+			expect(rewriteRepoLink(href, sourceDir, { mode: "markdown", locale: "en" })).toBe(markdownEn);
+			expect(rewriteRepoLink(href, sourceDir, { mode: "markdown", locale: "ar" })).toBe(markdownAr);
+		});
 	}
 });

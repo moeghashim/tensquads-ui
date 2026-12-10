@@ -93,6 +93,7 @@ const ar = {
 		menu: "القائمة",
 		close: "إغلاق",
 		search: "بحث",
+		activityPerMinute: "/دقيقة",
 		foundationsNav: "تنقل الأسس",
 		foundationPages: "صفحات الأسس",
 		referenceNav: "تنقل المرجع",

@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { builderCopy } from "../../../../templates/workflow-builder/copy";
 import { siteCopy } from "../copy";
 import { mascotMotionCopy, mascotMotionPath } from "../mascot-motion-copy";
 import {
@@ -12,9 +11,9 @@ import {
 	productScreenTitle,
 } from "../reference";
 import type { Locale, PreviewSearch } from "../state";
-import { templateCopy } from "../template-catalog";
 import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure, type DocsTocItem } from "./docs-rail";
 import { DocsSidebar, type DocsSidebarGroup, type DocsSidebarItem } from "./docs-sidebar";
+import { getSiblingAreaLinks } from "./site-shell-data";
 import "../styles/docs-pages.css";
 
 export type FoundationActiveId = "index" | "guide" | "principles" | FoundationName | "mascot-motion";
@@ -180,47 +179,13 @@ export function SiblingAreasSidebar({
 	search: PreviewSearch;
 	active: SiblingAreaId;
 }) {
-	const copy = siteCopy[locale];
-	const items: DocsSidebarItem[] = [
-		{
-			id: "get-started",
-			label: copy.nav.getStarted,
-			to: "/get-started",
-			search,
-			active: active === "get-started",
-		},
-		{
-			id: "foundations",
-			label: copy.designSystem.foundations,
-			to: "/foundations",
-			search,
-		},
-		{
-			id: "components",
-			label: copy.nav.components,
-			to: "/components",
-			search,
-		},
-		{
-			id: "templates",
-			label: templateCopy[locale].title,
-			to: "/templates",
-			search,
-		},
-		{
-			id: "workflows",
-			label: builderCopy[locale].workflows,
-			to: "/workflows",
-			search,
-			active: active === "workflows",
-		},
-		{
-			id: "reference",
-			label: copy.designSystem.reference,
-			to: "/reference/screens",
-			search,
-		},
-	];
+	const items: DocsSidebarItem[] = getSiblingAreaLinks(locale).map((item) => ({
+		id: item.id,
+		label: item.label,
+		to: item.to,
+		search,
+		...(item.activeId ? { active: active === item.activeId } : {}),
+	}));
 
 	return <DocsSidebar flatItems={items} navLabel={siblingAreasSidebarLabel(locale)} />;
 }
