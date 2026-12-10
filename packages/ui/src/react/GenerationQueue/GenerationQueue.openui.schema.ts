@@ -5,11 +5,14 @@ const jobSchema = z.object({
 	type: z.enum(["image", "video", "audio"]),
 	prompt: z.string().min(1),
 	status: z.enum(["queued", "running", "done", "failed"]),
-	position: z.number().int().positive().optional(),
-	progress: z.number().min(0).max(100).optional(),
-	eta: z.union([z.number().nonnegative(), z.string().min(1)]).optional(),
+	position: z.number().int().positive().optional().describe("1-based position in the queue for queued jobs"),
+	progress: z.number().min(0).max(100).optional().describe("Completion percentage (0 to 100) for running jobs"),
+	eta: z
+		.union([z.number().nonnegative(), z.string().min(1)])
+		.optional()
+		.describe("Estimated time remaining in seconds (for example 12) or display text"),
 	src: z.string().min(1).optional(),
-	seconds: z.number().nonnegative().optional(),
+	seconds: z.number().nonnegative().optional().describe("Duration in seconds for video or audio jobs"),
 	error: z.string().min(1).optional(),
 	meta: z.string().min(1).optional(),
 });

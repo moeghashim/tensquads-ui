@@ -21,7 +21,13 @@ export const agentRunPropsSchema = z.object({
 	secondaryAction: actionSchema.nullable().optional().describe("Optional secondary action button"),
 	note: z.string().nullable().optional().describe("Reason shown when a run is paused"),
 	error: z.string().nullable().optional().describe("Error detail shown when a run fails"),
-	progress: z.number().min(0).max(100).nullable().optional().describe("Optional explicit progress percentage"),
+	progress: z
+		.number()
+		.min(0)
+		.max(100)
+		.nullable()
+		.optional()
+		.describe("Optional explicit progress percentage (0 to 100)"),
 	progressLabel: z.string().nullable().optional().describe("Optional progress summary text"),
 	statusLabel: z.string().nullable().optional().describe("Optional custom state badge label"),
 	compact: z.boolean().nullable().optional().describe("Compact layout for narrow containers"),

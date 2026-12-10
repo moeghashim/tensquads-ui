@@ -37,7 +37,7 @@ export const competitorMapPropsSchema = z.object({
 		.union([z.number(), z.string()])
 		.nullable()
 		.optional()
-		.describe("Radius size (grid %) or label such as '2 km'"),
+		.describe("Dashed radius as a percentage of map height (12 to 48), a label such as '2 km', or null/0 to hide"),
 	selectedId: z.string().nullable().optional().describe("Initially selected place id"),
 	areaLabel: z.string().nullable().optional().describe("Area caption shown on the map"),
 	label: z.string().nullable().optional().describe("Accessible name for the map region"),

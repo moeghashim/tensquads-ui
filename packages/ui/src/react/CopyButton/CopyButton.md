@@ -28,7 +28,7 @@ import { CopyButton } from "@tensquads/ui/react";
 
 ## OpenUI
 
-Use `CopyButton(value, label?, copiedLabel?, iconOnly?, variant?, size?)`.
+Use `CopyButton(value, label?, copiedLabel?, iconOnly?, variant?, size?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`).
 
 ## Credits
 

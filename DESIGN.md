@@ -388,7 +388,7 @@ Left sidebar (`.sl-sidebar`): sticky at `inset-block-start: var(--ts-space-16)`,
 
 Main column (`.sl-main`, `id="main"`): inline padding `--ts-space-10` (40 px) at 1280 px and up, `--ts-space-8` (32 px) at 1024–1279 px (`<= 79.9375rem`), and `--ts-space-4` (16 px) below 1024 px (`<= 63.9375rem`); block padding `--ts-space-6` top / `--ts-space-12` bottom (`--ts-space-5` / `--ts-space-10` below 1024 px); gap `--ts-space-8` (`--ts-space-6` below 1024 px). Text blocks (`.sl-prose`) cap at `--ts-content-width` (760 px).
 
-Right rail (`.sl-rail`, 15 rem / 240 px on article pages at 1280 px and up): holds `DocsOnThisPage` (`On this page` / `في هذه الصفحة`) and `DocsAskAgentCard` (`Ask your agent` / `اسأل وكيلك`). Hidden at `<= 79.9375rem` (1279 px), where `DocsTocDisclosure` appears inline under the page header.
+Right rail (`.sl-rail`, 15 rem / 240 px on article pages at 1280 px and up): holds `DocsOnThisPage` (`On this page` / `في هذه الصفحة`) and `DocsAskAgentCard` (`Ask your agent` / `اطلب من وكيلك`). Hidden at `<= 79.9375rem` (1279 px), where `DocsTocDisclosure` appears inline under the page header.
 
 `DocsPageHeader` (`docs-nav.tsx`, `docs-pages.css`): `h1` uses `--ts-page-title-*` in `--ts-text-emphasis`; lead uses `--ts-text-lg-font-size` / `--ts-text-lg-line-height` in `--ts-text-secondary` with `margin-block: var(--ts-space-3) 0`; bottom padding `--ts-space-6` with a `1px solid var(--ts-border-subtle)` bottom rule (`.docs-page-head`). On `/workflows` and index pages that pass only `title` and `lead`, it renders no breadcrumb and no actions.
 
@@ -405,7 +405,12 @@ Right rail (`.sl-rail`, 15 rem / 240 px on article pages at 1280 px and up): hol
 
 #### What the gallery passes to the templates
 
-- **`/workflows`** (`apps/preview/src/routes/workflows.tsx`): wraps `Workflows` in `DocsLayout` (`mainClassName="docs-main docs-main--index workflow-list"`, `SiblingAreasSidebar` with `active="workflows"`) and `DocsPageHeader` (`title`, `lead`, no breadcrumb or actions). Passes `locale` and `getHref` pointing to `/nodes/$id` while keeping the current URL search parameters. Does not pass `onAction`, so only Open is enabled in each `WorkflowCard` menu; Duplicate, Publish or Unpublish, and Delete render disabled.
+- **`/workflows`** (`apps/preview/src/routes/workflows.tsx`): wraps `Workflows` in `DocsLayout` (`mainClassName="docs-main docs-main--index workflow-list"`, `SiblingAreasSidebar` with `active="workflows"`) and `DocsPageHeader` (`title`, `lead`, no breadcrumb or actions). Passes `locale` and `getHref` pointing to `/nodes/$id` while keeping the current URL search parameters. Does not pass `onAction`, so only Open is enabled in each `WorkflowCard` menu; Duplicate, Publish or Unpublish, and Delete render disabled. In `apps/preview/src/routes/__root.tsx`, `workflows.css` must be imported after `site-layout.css` (and the other shell stylesheets) so its `@layer tensquads` rules for `.workflow-list` (`padding-block: var(--ts-space-8)`) and `.workflow-list p` (`margin-block: var(--ts-space-1) var(--ts-space-6)`) override `.sl-main` block padding and `.docs-page-head__lead` margin:
+
+  ```ts
+  import "../styles/site-layout.css";
+  import "../../../../templates/workflows/workflows.css";
+  ```
 - **`/nodes` and `/nodes/<id>`** (`apps/preview/src/components/nodes/builder.tsx`): `BuilderRoute` passes `key={`${id}-${locale}-${direction}`}`, `workflow`, `locale`, `dir`, `theme`, `onTheme`, `breadcrumbLabel` (`Nodes` / `العُقَد`), `renderBreadcrumbLink` (a `<Link to="/workflows" search={search}>` preserving search parameters), `extraCommands` (the `Pages` group from `SitePageCommands`), and `searchEventName="tensquads:site-search"`.
 
 #### Builder theme storage

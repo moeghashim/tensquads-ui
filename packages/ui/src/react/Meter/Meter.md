@@ -37,4 +37,4 @@ The indicator fills from `inline-start` and transitions with `--ts-duration-ente
 
 ## OpenUI
 
-Use `Meter(label, value, min?, max?, low?, high?, optimum?, tone?, note?)`. The renderer supplies the locale.
+Use `Meter(label, value, min?, max?, low?, high?, optimum?, tone?, note?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`).

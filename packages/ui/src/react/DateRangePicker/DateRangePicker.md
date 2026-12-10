@@ -35,6 +35,6 @@ import { DateRangePicker } from "@tensquads/ui/react";
 
 ## OpenUI
 
-Use `DateRangePicker(label, defaultValue?, min?, max?, presets?, disabled?, invalid?)`. Dates are Gregorian ISO strings. The renderer supplies its locale. Use the React component when the host needs to handle changes.
+Use `DateRangePicker(label, defaultValue?, min?, max?, presets?, disabled?, invalid?)`. Dates are Gregorian ISO strings. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). Use the React component when the host needs to handle changes.
 
 Motion recipe: Enter and exit on the calendar popup (`--ts-duration-enter`, `--ts-ease-enter` on entry; `--ts-duration-exit`, `--ts-ease-exit` on exit). Reduced motion replaces movement with a fade. Motion recipes adapt ideas from UI Stacks.

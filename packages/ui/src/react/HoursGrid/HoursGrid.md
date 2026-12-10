@@ -60,4 +60,4 @@ Each column samples coverage at its labelled hour. A span includes its start and
 
 Use `HoursGrid(caption, startHour, endHour, rows, highlightedRowId?, gap?, locale?)` where each row has `{ id, label, spans: [{ start, end }] }` and `gap` has `{ start, end, label }`.
 
-Pass `null` for an omitted `highlightedRowId` or `gap`. OpenUI requires at least one row. When `locale` is omitted, it follows the renderer's locale. OpenUI uses the default scroll-to-gap behavior; `scrollToGap` is available only in React.
+Pass `null` for an omitted `highlightedRowId` or `gap`. OpenUI requires at least one row. When `locale` is omitted, the adapter uses `OpenUILocaleContext`, then `"en"`. OpenUI uses the default scroll-to-gap behavior; `scrollToGap` is available only in React.

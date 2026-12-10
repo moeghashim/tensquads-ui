@@ -6,7 +6,13 @@ const propsSchema = z.object({
 	content: z.string().min(1),
 	contentHash: z.string().min(1),
 	rule: z.string().nullable().optional(),
-	limit: z.number().int().nonnegative().nullable().optional(),
+	limit: z
+		.number()
+		.int()
+		.nonnegative()
+		.nullable()
+		.optional()
+		.describe("Optional limit in integer millionths of a US dollar; 20000000 is $20.00"),
 	actionLabels: z.record(z.string(), z.string()).optional(),
 	locale: z.enum(["en", "ar"]).optional(),
 	labels: z
@@ -33,7 +39,13 @@ const propsSchema = z.object({
 		})
 		.optional(),
 	ruleLabels: z.record(z.string(), z.string()).optional(),
-	amount: z.number().int().nonnegative().nullable().optional(),
+	amount: z
+		.number()
+		.int()
+		.nonnegative()
+		.nullable()
+		.optional()
+		.describe("Optional amount in integer millionths of a US dollar; 20000000 is $20.00"),
 	bot: z.string().min(1).optional(),
 	taskId: z.string().min(1).optional(),
 	risk: z.enum(["low", "medium", "high"]).optional(),

@@ -4,7 +4,7 @@ A locale-formatted currency input defaulting to SAR, with Arabic-Indic digits in
 
 | Prop | Type | Behaviour |
 | --- | --- | --- |
-| `value` | `number \| null` | Controlled numeric amount, or `null` when empty. |
+| `value` | `number \| null` | Controlled numeric amount in major currency units (for example `1250.5` is `1,250.50 SAR`), or `null` when empty. |
 | `defaultValue` | `number \| null` | Initial numeric amount when uncontrolled. |
 | `onValueChange` | `(value: number \| null, details) => void` | Called when the parsed amount changes. |
 | `onValueCommit` | `(value: number \| null, details) => void` | Called when typing commits on Enter or blur, or after stepping. |
@@ -36,7 +36,7 @@ import { CurrencyInput, Field, FieldLabel } from "@tensquads/ui/react";
 
 ## OpenUI
 
-Use `CurrencyInput(label, currency?, value?, placeholder?, min?, max?, disabled?, readOnly?, name?)`. The OpenUI definition accepts a required accessible `label`, optional `currency` (defaults to `"SAR"`), `value`, `placeholder`, `min`, `max`, `disabled`, `readOnly`, and optional `name`. See [Form](../Form/Form.md) for submission values and streaming or locked states.
+Use `CurrencyInput(label, currency?, value?, placeholder?, min?, max?, disabled?, readOnly?, name?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). The OpenUI definition accepts a required accessible `label`, optional `currency` (defaults to `"SAR"`), `value`, `placeholder`, `min`, `max`, `disabled`, `readOnly`, and optional `name`. See [Form](../Form/Form.md) for submission values and streaming or locked states.
 
 ## Credits
 

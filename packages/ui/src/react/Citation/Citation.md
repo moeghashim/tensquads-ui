@@ -38,7 +38,7 @@ import { Citation, CitationList } from "@tensquads/ui/react";
 
 ## OpenUI
 
-Use `Citation(index, title, domain?, excerpt?, href?, linkLabel?)`. The renderer supplies its locale.
+Use `Citation(index, title, domain?, excerpt?, href?, linkLabel?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`).
 
 ## Credits
 

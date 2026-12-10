@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { isBuiltin } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -462,6 +462,41 @@ assert.equal((await iterator.next()).done, true);
 				`${name}: documented ${JSON.stringify(documented)}; parser ${JSON.stringify(parameters)}`,
 			).toEqual(parameters);
 		}
+	});
+
+	it("includes ApprovalCard money unit descriptions in the system prompt schema", () => {
+		const prompt = buildSystemPrompt({ locale: "en" });
+		const match = prompt.match(/### ApprovalCard\n[^\n]+\nProps schema: (\{[^\n]+\})/);
+		expect(match?.[1]).toBeDefined();
+		const parsed = JSON.parse(match?.[1] ?? "{}") as {
+			properties?: Record<string, { description?: string }>;
+		};
+		expect(parsed.properties?.amount?.description).toContain("millionths");
+		expect(parsed.properties?.limit?.description).toContain("millionths");
+	});
+
+	it("documents OpenUILocaleContext in X.md for every OpenUI adapter that reads it", () => {
+		const reactDir = join(process.cwd(), "packages/ui/src/react");
+		const entries = readdirSync(reactDir, { withFileTypes: true })
+			.filter((entry) => entry.isDirectory())
+			.map((entry) => entry.name)
+			.sort();
+		const adaptersUsingContext: string[] = [];
+		const missing: string[] = [];
+		for (const name of entries) {
+			const adapterPath = join(reactDir, name, `${name}.openui.ts`);
+			if (!existsSync(adapterPath)) continue;
+			const adapterSource = readFileSync(adapterPath, "utf8");
+			if (!adapterSource.includes("OpenUILocaleContext")) continue;
+			adaptersUsingContext.push(name);
+			const docPath = join(reactDir, name, `${name}.md`);
+			const docSource = readFileSync(docPath, "utf8");
+			if (!docSource.includes("OpenUILocaleContext")) {
+				missing.push(name);
+			}
+		}
+		expect(adaptersUsingContext.length).toBeGreaterThan(0);
+		expect(missing).toEqual([]);
 	});
 });
 

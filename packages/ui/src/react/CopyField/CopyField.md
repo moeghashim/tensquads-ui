@@ -31,7 +31,7 @@ import { CopyField } from "@tensquads/ui/react";
 
 ## OpenUI
 
-Use `CopyField(label, value, description?, copyLabel?, copiedLabel?)`.
+Use `CopyField(label, value, description?, copyLabel?, copiedLabel?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`).
 
 ## Credits
 
