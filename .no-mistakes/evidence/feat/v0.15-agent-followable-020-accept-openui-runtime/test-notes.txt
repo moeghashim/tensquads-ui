@@ -1,0 +1,11 @@
+Live command: MISE_TRUSTED_CONFIG_PATHS="$PWD/mise.toml" mise exec -- pnpm exec node .review/openui-live/run.mjs — final exit 0.
+Baseline supplied by outer executor: pnpm install --frozen-lockfile && pnpm run check:all && pnpm run e2e:gate — passed, not repeated here.
+Public built package entries ran on a disposable localhost Vite host in real Chromium with synthetic chat replies. No mocked library implementation or live model call.
+Oracle: authoritative intent, D61, README registered-root and positional-argument contract, locale precedence explicit > chat > English; independent Intl currency formatting.
+Prompt contract: en/ar x ui/chat emits no Root constructor instruction, permits registered roots, retains catalogue/persona/extra. Complete outputs retained.
+All seven affected adapters checked for default English, English chat, Arabic chat, both opposite-language overrides, and null locale placeholders. Labels, accessible names, numbers, currency and renderer/browser errors asserted. Locale changed in the same mounted host.
+Badge and exact README Card program with forward references rendered actual content.
+Initial driver setup needed a Vite resolution path correction. Initial currency assertion expected an integer; corrected to the documented two decimal places. Those attempts exited 1; complete final run exited 0. No product defect found.
+Screenshots captured; Arabic inheritance screenshot visually inspected.
+Browser and server awaited in finally; disposable host removed. No source changes. Baseline dependencies/build outputs preserved.
+No broad suite, lint, static analysis, push, PR or CI operations run here. Task 020 absent from checkout; authoritative intent and D61 used.

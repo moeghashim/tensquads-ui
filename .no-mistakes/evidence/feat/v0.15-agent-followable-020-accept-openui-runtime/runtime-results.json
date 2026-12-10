@@ -1,0 +1,151 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "scenario": "emitted system prompt",
+      "locale": "en",
+      "mode": "ui",
+      "rootRules": [
+        "2. `root` is the entry point — every program must define `root = <Component>(...)` where `<Component>` is any registered component in the library",
+        "1. `root = <Component>(...)` (any registered component) — UI shell appears immediately",
+        "Always write the `root = <Component>(...)` statement first (using any registered component) so the UI shell appears immediately, even before child data has streamed in.",
+        "1. `root = <Component>(...)` (any registered component) is the FIRST line (for optimal streaming)."
+      ]
+    },
+    {
+      "scenario": "emitted system prompt",
+      "locale": "en",
+      "mode": "chat",
+      "rootRules": [
+        "2. `root` is the entry point — every program must define `root = <Component>(...)` where `<Component>` is any registered component in the library",
+        "1. `root = <Component>(...)` (any registered component) — UI shell appears immediately",
+        "Always write the `root = <Component>(...)` statement first (using any registered component) so the UI shell appears immediately, even before child data has streamed in.",
+        "1. `root = <Component>(...)` (any registered component) is the FIRST line (for optimal streaming)."
+      ]
+    },
+    {
+      "scenario": "emitted system prompt",
+      "locale": "ar",
+      "mode": "ui",
+      "rootRules": [
+        "2. `root` is the entry point — every program must define `root = <Component>(...)` where `<Component>` is any registered component in the library",
+        "1. `root = <Component>(...)` (any registered component) — UI shell appears immediately",
+        "Always write the `root = <Component>(...)` statement first (using any registered component) so the UI shell appears immediately, even before child data has streamed in.",
+        "1. `root = <Component>(...)` (any registered component) is the FIRST line (for optimal streaming)."
+      ]
+    },
+    {
+      "scenario": "emitted system prompt",
+      "locale": "ar",
+      "mode": "chat",
+      "rootRules": [
+        "2. `root` is the entry point — every program must define `root = <Component>(...)` where `<Component>` is any registered component in the library",
+        "1. `root = <Component>(...)` (any registered component) — UI shell appears immediately",
+        "Always write the `root = <Component>(...)` statement first (using any registered component) so the UI shell appears immediately, even before child data has streamed in.",
+        "1. `root = <Component>(...)` (any registered component) is the FIRST line (for optimal streaming)."
+      ]
+    },
+    {
+      "scenario": "default-english",
+      "chat": "default",
+      "override": "inherit",
+      "expected": "en",
+      "adapters": [
+        "ApprovalCard",
+        "BarChart",
+        "BulkGeneration",
+        "ChatLauncher",
+        "Distribution",
+        "RecordTable",
+        "Squadmate"
+      ],
+      "accessibleUI": "- main:\n  - heading \"OpenUI runtime acceptance\" [level=1]\n  - paragraph: Disposable local host • synthetic chat replies • real published package entries\n  - text: Chat locale\n  - combobox \"Chat locale\":\n    - option \"default\" [selected]\n    - option \"en\"\n    - option \"ar\"\n  - text: Component locale\n  - combobox \"Component locale\":\n    - option \"inherit\" [selected]\n    - option \"en\"\n    - option \"ar\"\n    - option \"null\"\n  - region \"ApprovalCard\":\n    - heading \"ApprovalCard\" [level=2]\n    - code: root = ApprovalCard(\"a1\", \"refund\", \"Refund order 1042\", \"sha256:1\")\n    - heading \"refund\" [level=2]\n    - paragraph: Refund order 1042\n    - button \"Approve\"\n    - button \"Decline\"\n  - region \"BarChart\":\n    - heading \"BarChart\" [level=2]\n    - code: \"root = BarChart([{label: \\\"Mon\\\", value: 12}, {label: \\\"Tue\\\", value: 24}])\"\n    - paragraph: \"Chart: Mon: 12, Tue: 24\"\n    - region \"Chart\":\n      - 'button \"Mon: 12\"'\n      - 'button \"Tue: 24\"'\n  - region \"BulkGeneration\":\n    - heading \"BulkGeneration\" [level=2]\n    - code: \"root = BulkGeneration(\\\"Catalog\\\", \\\"Rewrite copy\\\", [{id: \\\"r1\\\", name: \\\"Kettle\\\", status: \\\"done\\\", output: \\\"Updated\\\"}])\"\n    - article:\n      - heading \"Catalog\" [level=3]\n      - paragraph: Rewrite copy\n      - text: Review\n      - strong: \"1\"\n      - text: of 1 done\n      - group \"Rows to review\":\n        - checkbox \"Include Kettle\" [checked]\n        - text: Kettle Updated\n      - button \"Apply 1\"\n      - status: \"Review: 1 of 1 done\"\n  - region \"ChatLauncher\":\n    - heading \"ChatLauncher\" [level=2]\n    - code: root = ChatLauncher()\n    - button \"Ask Petra\"\n  - region \"Distribution\":\n    - heading \"Distribution\" [level=2]\n    - code: \"root = Distribution([{label: \\\"Direct\\\", value: 40}, {label: \\\"Search\\\", value: 60}])\"\n    - paragraph: \"Distribution: Search, 60; Direct, 40\"\n    - list:\n      - listitem:\n        - text: Search\n        - strong: \"60\"\n        - text: of 100\n      - listitem:\n        - text: Direct\n        - strong: \"40\"\n        - text: of 100\n  - region \"RecordTable\":\n    - heading \"RecordTable\" [level=2]\n    - code: \"root = RecordTable(\\\"Catalog\\\", [{id: \\\"price\\\", header: \\\"Price\\\", type: \\\"currency\\\", currency: \\\"SAR\\\", currencyInHeader: true}], [{id: \\\"p1\\\", cells: {price: 120}}])\"\n    - grid \"Catalog\":\n      - rowgroup:\n        - row \"Price · SAR\":\n          - columnheader \"Price · SAR\":\n            - button \"Price · SAR\"\n      - rowgroup:\n        - row \"120.00\":\n          - gridcell \"120.00\"\n  - region \"Squadmate\":\n    - heading \"Squadmate\" [level=2]\n    - code: root = Squadmate(\"petra\", \"planning\")\n    - img \"Petra, Planning\"\n  - region \"Root program\":\n    - heading \"Registered root program\" [level=2]\n    - textbox \"OpenUI program\": root = Badge(\"Ready\", \"success\")\n    - text: Ready"
+    },
+    {
+      "scenario": "arabic-chat-inheritance",
+      "chat": "ar",
+      "override": "inherit",
+      "expected": "ar",
+      "adapters": [
+        "ApprovalCard",
+        "BarChart",
+        "BulkGeneration",
+        "ChatLauncher",
+        "Distribution",
+        "RecordTable",
+        "Squadmate"
+      ],
+      "accessibleUI": "- main:\n  - heading \"OpenUI runtime acceptance\" [level=1]\n  - paragraph: Disposable local host • synthetic chat replies • real published package entries\n  - text: Chat locale\n  - combobox \"Chat locale\":\n    - option \"default\"\n    - option \"en\"\n    - option \"ar\" [selected]\n  - text: Component locale\n  - combobox \"Component locale\":\n    - option \"inherit\" [selected]\n    - option \"en\"\n    - option \"ar\"\n    - option \"null\"\n  - region \"ApprovalCard\":\n    - heading \"ApprovalCard\" [level=2]\n    - code: root = ApprovalCard(\"a1\", \"refund\", \"Refund order 1042\", \"sha256:1\")\n    - heading \"refund\" [level=2]\n    - paragraph: Refund order 1042\n    - button \"موافقة\"\n    - button \"رفض\"\n  - region \"BarChart\":\n    - heading \"BarChart\" [level=2]\n    - code: \"root = BarChart([{label: \\\"Mon\\\", value: 12}, {label: \\\"Tue\\\", value: 24}])\"\n    - paragraph: \"رسم بياني: Mon: ١٢, Tue: ٢٤\"\n    - region \"رسم بياني\":\n      - 'button \"Mon: ١٢\"'\n      - 'button \"Tue: ٢٤\"'\n  - region \"BulkGeneration\":\n    - heading \"BulkGeneration\" [level=2]\n    - code: \"root = BulkGeneration(\\\"Catalog\\\", \\\"Rewrite copy\\\", [{id: \\\"r1\\\", name: \\\"Kettle\\\", status: \\\"done\\\", output: \\\"Updated\\\"}])\"\n    - article:\n      - heading \"Catalog\" [level=3]\n      - paragraph: Rewrite copy\n      - text: مراجعة\n      - strong: ١\n      - text: من ١ مكتمل\n      - group \"الصفوف للمراجعة\":\n        - checkbox \"تضمين Kettle\" [checked]\n        - text: Kettle Updated\n      - button \"تطبيق ١\"\n      - status: \"مراجعة: ١ من ١ مكتمل\"\n  - region \"ChatLauncher\":\n    - heading \"ChatLauncher\" [level=2]\n    - code: root = ChatLauncher()\n    - button \"اسأل بيترا\"\n  - region \"Distribution\":\n    - heading \"Distribution\" [level=2]\n    - code: \"root = Distribution([{label: \\\"Direct\\\", value: 40}, {label: \\\"Search\\\", value: 60}])\"\n    - paragraph: \"التوزيع: Search, ٦٠; Direct, ٤٠\"\n    - list:\n      - listitem:\n        - text: Search\n        - strong: ٦٠\n        - text: من ١٠٠\n      - listitem:\n        - text: Direct\n        - strong: ٤٠\n        - text: من ١٠٠\n  - region \"RecordTable\":\n    - heading \"RecordTable\" [level=2]\n    - code: \"root = RecordTable(\\\"Catalog\\\", [{id: \\\"price\\\", header: \\\"Price\\\", type: \\\"currency\\\", currency: \\\"SAR\\\", currencyInHeader: true}], [{id: \\\"p1\\\", cells: {price: 120}}])\"\n    - grid \"Catalog\":\n      - rowgroup:\n        - row \"Price · ر.س.\":\n          - columnheader \"Price · ر.س.\":\n            - button \"Price · ر.س.\"\n      - rowgroup:\n        - row \"١٢٠٫٠٠\":\n          - gridcell \"١٢٠٫٠٠\"\n  - region \"Squadmate\":\n    - heading \"Squadmate\" [level=2]\n    - code: root = Squadmate(\"petra\", \"planning\")\n    - img \"بترا، تخطيط\"\n  - region \"Root program\":\n    - heading \"Registered root program\" [level=2]\n    - textbox \"OpenUI program\": root = Badge(\"Ready\", \"success\")\n    - text: Ready"
+    },
+    {
+      "scenario": "english-chat-inheritance",
+      "chat": "en",
+      "override": "inherit",
+      "expected": "en",
+      "adapters": [
+        "ApprovalCard",
+        "BarChart",
+        "BulkGeneration",
+        "ChatLauncher",
+        "Distribution",
+        "RecordTable",
+        "Squadmate"
+      ],
+      "accessibleUI": "- main:\n  - heading \"OpenUI runtime acceptance\" [level=1]\n  - paragraph: Disposable local host • synthetic chat replies • real published package entries\n  - text: Chat locale\n  - combobox \"Chat locale\":\n    - option \"default\"\n    - option \"en\" [selected]\n    - option \"ar\"\n  - text: Component locale\n  - combobox \"Component locale\":\n    - option \"inherit\" [selected]\n    - option \"en\"\n    - option \"ar\"\n    - option \"null\"\n  - region \"ApprovalCard\":\n    - heading \"ApprovalCard\" [level=2]\n    - code: root = ApprovalCard(\"a1\", \"refund\", \"Refund order 1042\", \"sha256:1\")\n    - heading \"refund\" [level=2]\n    - paragraph: Refund order 1042\n    - button \"Approve\"\n    - button \"Decline\"\n  - region \"BarChart\":\n    - heading \"BarChart\" [level=2]\n    - code: \"root = BarChart([{label: \\\"Mon\\\", value: 12}, {label: \\\"Tue\\\", value: 24}])\"\n    - paragraph: \"Chart: Mon: 12, Tue: 24\"\n    - region \"Chart\":\n      - 'button \"Mon: 12\"'\n      - 'button \"Tue: 24\"'\n  - region \"BulkGeneration\":\n    - heading \"BulkGeneration\" [level=2]\n    - code: \"root = BulkGeneration(\\\"Catalog\\\", \\\"Rewrite copy\\\", [{id: \\\"r1\\\", name: \\\"Kettle\\\", status: \\\"done\\\", output: \\\"Updated\\\"}])\"\n    - article:\n      - heading \"Catalog\" [level=3]\n      - paragraph: Rewrite copy\n      - text: Review\n      - strong: \"1\"\n      - text: of 1 done\n      - group \"Rows to review\":\n        - checkbox \"Include Kettle\" [checked]\n        - text: Kettle Updated\n      - button \"Apply 1\"\n      - status: \"Review: 1 of 1 done\"\n  - region \"ChatLauncher\":\n    - heading \"ChatLauncher\" [level=2]\n    - code: root = ChatLauncher()\n    - button \"Ask Petra\"\n  - region \"Distribution\":\n    - heading \"Distribution\" [level=2]\n    - code: \"root = Distribution([{label: \\\"Direct\\\", value: 40}, {label: \\\"Search\\\", value: 60}])\"\n    - paragraph: \"Distribution: Search, 60; Direct, 40\"\n    - list:\n      - listitem:\n        - text: Search\n        - strong: \"60\"\n        - text: of 100\n      - listitem:\n        - text: Direct\n        - strong: \"40\"\n        - text: of 100\n  - region \"RecordTable\":\n    - heading \"RecordTable\" [level=2]\n    - code: \"root = RecordTable(\\\"Catalog\\\", [{id: \\\"price\\\", header: \\\"Price\\\", type: \\\"currency\\\", currency: \\\"SAR\\\", currencyInHeader: true}], [{id: \\\"p1\\\", cells: {price: 120}}])\"\n    - grid \"Catalog\":\n      - rowgroup:\n        - row \"Price · SAR\":\n          - columnheader \"Price · SAR\":\n            - button \"Price · SAR\"\n      - rowgroup:\n        - row \"120.00\":\n          - gridcell \"120.00\"\n  - region \"Squadmate\":\n    - heading \"Squadmate\" [level=2]\n    - code: root = Squadmate(\"petra\", \"planning\")\n    - img \"Petra, Planning\"\n  - region \"Root program\":\n    - heading \"Registered root program\" [level=2]\n    - textbox \"OpenUI program\": root = Badge(\"Ready\", \"success\")\n    - text: Ready"
+    },
+    {
+      "scenario": "english-override-arabic-chat",
+      "chat": "ar",
+      "override": "en",
+      "expected": "en",
+      "adapters": [
+        "ApprovalCard",
+        "BarChart",
+        "BulkGeneration",
+        "ChatLauncher",
+        "Distribution",
+        "RecordTable",
+        "Squadmate"
+      ],
+      "accessibleUI": "- main:\n  - heading \"OpenUI runtime acceptance\" [level=1]\n  - paragraph: Disposable local host • synthetic chat replies • real published package entries\n  - text: Chat locale\n  - combobox \"Chat locale\":\n    - option \"default\"\n    - option \"en\"\n    - option \"ar\" [selected]\n  - text: Component locale\n  - combobox \"Component locale\":\n    - option \"inherit\"\n    - option \"en\" [selected]\n    - option \"ar\"\n    - option \"null\"\n  - region \"ApprovalCard\":\n    - heading \"ApprovalCard\" [level=2]\n    - code: root = ApprovalCard(\"a1\", \"refund\", \"Refund order 1042\", \"sha256:1\", null, null, null, \"en\")\n    - heading \"refund\" [level=2]\n    - paragraph: Refund order 1042\n    - button \"Approve\"\n    - button \"Decline\"\n  - region \"BarChart\":\n    - heading \"BarChart\" [level=2]\n    - code: \"root = BarChart([{label: \\\"Mon\\\", value: 12}, {label: \\\"Tue\\\", value: 24}], null, null, null, \\\"en\\\")\"\n    - paragraph: \"Chart: Mon: 12, Tue: 24\"\n    - region \"Chart\":\n      - 'button \"Mon: 12\"'\n      - 'button \"Tue: 24\"'\n  - region \"BulkGeneration\":\n    - heading \"BulkGeneration\" [level=2]\n    - code: \"root = BulkGeneration(\\\"Catalog\\\", \\\"Rewrite copy\\\", [{id: \\\"r1\\\", name: \\\"Kettle\\\", status: \\\"done\\\", output: \\\"Updated\\\"}], \\\"review\\\", null, null, \\\"en\\\")\"\n    - article:\n      - heading \"Catalog\" [level=3]\n      - paragraph: Rewrite copy\n      - text: Review\n      - strong: \"1\"\n      - text: of 1 done\n      - group \"Rows to review\":\n        - checkbox \"Include Kettle\" [checked]\n        - text: Kettle Updated\n      - button \"Apply 1\"\n      - status: \"Review: 1 of 1 done\"\n  - region \"ChatLauncher\":\n    - heading \"ChatLauncher\" [level=2]\n    - code: root = ChatLauncher(null, null, \"en\")\n    - button \"Ask Petra\"\n  - region \"Distribution\":\n    - heading \"Distribution\" [level=2]\n    - code: \"root = Distribution([{label: \\\"Direct\\\", value: 40}, {label: \\\"Search\\\", value: 60}], null, \\\"en\\\")\"\n    - paragraph: \"Distribution: Search, 60; Direct, 40\"\n    - list:\n      - listitem:\n        - text: Search\n        - strong: \"60\"\n        - text: of 100\n      - listitem:\n        - text: Direct\n        - strong: \"40\"\n        - text: of 100\n  - region \"RecordTable\":\n    - heading \"RecordTable\" [level=2]\n    - code: \"root = RecordTable(\\\"Catalog\\\", [{id: \\\"price\\\", header: \\\"Price\\\", type: \\\"currency\\\", currency: \\\"SAR\\\", currencyInHeader: true}], [{id: \\\"p1\\\", cells: {price: 120}}], null, \\\"en\\\")\"\n    - grid \"Catalog\":\n      - rowgroup:\n        - row \"Price · SAR\":\n          - columnheader \"Price · SAR\":\n            - button \"Price · SAR\"\n      - rowgroup:\n        - row \"120.00\":\n          - gridcell \"120.00\"\n  - region \"Squadmate\":\n    - heading \"Squadmate\" [level=2]\n    - code: root = Squadmate(\"petra\", \"planning\", 64, \"en\")\n    - img \"Petra, Planning\"\n  - region \"Root program\":\n    - heading \"Registered root program\" [level=2]\n    - textbox \"OpenUI program\": root = Badge(\"Ready\", \"success\")\n    - text: Ready"
+    },
+    {
+      "scenario": "arabic-override-english-chat",
+      "chat": "en",
+      "override": "ar",
+      "expected": "ar",
+      "adapters": [
+        "ApprovalCard",
+        "BarChart",
+        "BulkGeneration",
+        "ChatLauncher",
+        "Distribution",
+        "RecordTable",
+        "Squadmate"
+      ],
+      "accessibleUI": "- main:\n  - heading \"OpenUI runtime acceptance\" [level=1]\n  - paragraph: Disposable local host • synthetic chat replies • real published package entries\n  - text: Chat locale\n  - combobox \"Chat locale\":\n    - option \"default\"\n    - option \"en\" [selected]\n    - option \"ar\"\n  - text: Component locale\n  - combobox \"Component locale\":\n    - option \"inherit\"\n    - option \"en\"\n    - option \"ar\" [selected]\n    - option \"null\"\n  - region \"ApprovalCard\":\n    - heading \"ApprovalCard\" [level=2]\n    - code: root = ApprovalCard(\"a1\", \"refund\", \"Refund order 1042\", \"sha256:1\", null, null, null, \"ar\")\n    - heading \"refund\" [level=2]\n    - paragraph: Refund order 1042\n    - button \"موافقة\"\n    - button \"رفض\"\n  - region \"BarChart\":\n    - heading \"BarChart\" [level=2]\n    - code: \"root = BarChart([{label: \\\"Mon\\\", value: 12}, {label: \\\"Tue\\\", value: 24}], null, null, null, \\\"ar\\\")\"\n    - paragraph: \"رسم بياني: Mon: ١٢, Tue: ٢٤\"\n    - region \"رسم بياني\":\n      - 'button \"Mon: ١٢\"'\n      - 'button \"Tue: ٢٤\"'\n  - region \"BulkGeneration\":\n    - heading \"BulkGeneration\" [level=2]\n    - code: \"root = BulkGeneration(\\\"Catalog\\\", \\\"Rewrite copy\\\", [{id: \\\"r1\\\", name: \\\"Kettle\\\", status: \\\"done\\\", output: \\\"Updated\\\"}], \\\"review\\\", null, null, \\\"ar\\\")\"\n    - article:\n      - heading \"Catalog\" [level=3]\n      - paragraph: Rewrite copy\n      - text: مراجعة\n      - strong: ١\n      - text: من ١ مكتمل\n      - group \"الصفوف للمراجعة\":\n        - checkbox \"تضمين Kettle\" [checked]\n        - text: Kettle Updated\n      - button \"تطبيق ١\"\n      - status: \"مراجعة: ١ من ١ مكتمل\"\n  - region \"ChatLauncher\":\n    - heading \"ChatLauncher\" [level=2]\n    - code: root = ChatLauncher(null, null, \"ar\")\n    - button \"اسأل بيترا\"\n  - region \"Distribution\":\n    - heading \"Distribution\" [level=2]\n    - code: \"root = Distribution([{label: \\\"Direct\\\", value: 40}, {label: \\\"Search\\\", value: 60}], null, \\\"ar\\\")\"\n    - paragraph: \"التوزيع: Search, ٦٠; Direct, ٤٠\"\n    - list:\n      - listitem:\n        - text: Search\n        - strong: ٦٠\n        - text: من ١٠٠\n      - listitem:\n        - text: Direct\n        - strong: ٤٠\n        - text: من ١٠٠\n  - region \"RecordTable\":\n    - heading \"RecordTable\" [level=2]\n    - code: \"root = RecordTable(\\\"Catalog\\\", [{id: \\\"price\\\", header: \\\"Price\\\", type: \\\"currency\\\", currency: \\\"SAR\\\", currencyInHeader: true}], [{id: \\\"p1\\\", cells: {price: 120}}], null, \\\"ar\\\")\"\n    - grid \"Catalog\":\n      - rowgroup:\n        - row \"Price · ر.س.\":\n          - columnheader \"Price · ر.س.\":\n            - button \"Price · ر.س.\"\n      - rowgroup:\n        - row \"١٢٠٫٠٠\":\n          - gridcell \"١٢٠٫٠٠\"\n  - region \"Squadmate\":\n    - heading \"Squadmate\" [level=2]\n    - code: root = Squadmate(\"petra\", \"planning\", 64, \"ar\")\n    - img \"بترا، تخطيط\"\n  - region \"Root program\":\n    - heading \"Registered root program\" [level=2]\n    - textbox \"OpenUI program\": root = Badge(\"Ready\", \"success\")\n    - text: Ready"
+    },
+    {
+      "scenario": "null-locale-arabic-chat",
+      "chat": "ar",
+      "override": "null",
+      "expected": "ar",
+      "adapters": [
+        "ApprovalCard",
+        "BarChart",
+        "BulkGeneration",
+        "ChatLauncher",
+        "Distribution",
+        "RecordTable",
+        "Squadmate"
+      ],
+      "accessibleUI": "- main:\n  - heading \"OpenUI runtime acceptance\" [level=1]\n  - paragraph: Disposable local host • synthetic chat replies • real published package entries\n  - text: Chat locale\n  - combobox \"Chat locale\":\n    - option \"default\"\n    - option \"en\"\n    - option \"ar\" [selected]\n  - text: Component locale\n  - combobox \"Component locale\":\n    - option \"inherit\"\n    - option \"en\"\n    - option \"ar\"\n    - option \"null\" [selected]\n  - region \"ApprovalCard\":\n    - heading \"ApprovalCard\" [level=2]\n    - code: root = ApprovalCard(\"a1\", \"refund\", \"Refund order 1042\", \"sha256:1\", null, null, null, null)\n    - heading \"refund\" [level=2]\n    - paragraph: Refund order 1042\n    - button \"موافقة\"\n    - button \"رفض\"\n  - region \"BarChart\":\n    - heading \"BarChart\" [level=2]\n    - code: \"root = BarChart([{label: \\\"Mon\\\", value: 12}, {label: \\\"Tue\\\", value: 24}], null, null, null, null)\"\n    - paragraph: \"رسم بياني: Mon: ١٢, Tue: ٢٤\"\n    - region \"رسم بياني\":\n      - 'button \"Mon: ١٢\"'\n      - 'button \"Tue: ٢٤\"'\n  - region \"BulkGeneration\":\n    - heading \"BulkGeneration\" [level=2]\n    - code: \"root = BulkGeneration(\\\"Catalog\\\", \\\"Rewrite copy\\\", [{id: \\\"r1\\\", name: \\\"Kettle\\\", status: \\\"done\\\", output: \\\"Updated\\\"}], \\\"review\\\", null, null, null)\"\n    - article:\n      - heading \"Catalog\" [level=3]\n      - paragraph: Rewrite copy\n      - text: مراجعة\n      - strong: ١\n      - text: من ١ مكتمل\n      - group \"الصفوف للمراجعة\":\n        - checkbox \"تضمين Kettle\" [checked]\n        - text: Kettle Updated\n      - button \"تطبيق ١\"\n      - status: \"مراجعة: ١ من ١ مكتمل\"\n  - region \"ChatLauncher\":\n    - heading \"ChatLauncher\" [level=2]\n    - code: root = ChatLauncher(null, null, null)\n    - button \"اسأل بيترا\"\n  - region \"Distribution\":\n    - heading \"Distribution\" [level=2]\n    - code: \"root = Distribution([{label: \\\"Direct\\\", value: 40}, {label: \\\"Search\\\", value: 60}], null, null)\"\n    - paragraph: \"التوزيع: Search, ٦٠; Direct, ٤٠\"\n    - list:\n      - listitem:\n        - text: Search\n        - strong: ٦٠\n        - text: من ١٠٠\n      - listitem:\n        - text: Direct\n        - strong: ٤٠\n        - text: من ١٠٠\n  - region \"RecordTable\":\n    - heading \"RecordTable\" [level=2]\n    - code: \"root = RecordTable(\\\"Catalog\\\", [{id: \\\"price\\\", header: \\\"Price\\\", type: \\\"currency\\\", currency: \\\"SAR\\\", currencyInHeader: true}], [{id: \\\"p1\\\", cells: {price: 120}}], null, null)\"\n    - grid \"Catalog\":\n      - rowgroup:\n        - row \"Price · ر.س.\":\n          - columnheader \"Price · ر.س.\":\n            - button \"Price · ر.س.\"\n      - rowgroup:\n        - row \"١٢٠٫٠٠\":\n          - gridcell \"١٢٠٫٠٠\"\n  - region \"Squadmate\":\n    - heading \"Squadmate\" [level=2]\n    - code: root = Squadmate(\"petra\", \"planning\", 64, null)\n    - img \"بترا، تخطيط\"\n  - region \"Root program\":\n    - heading \"Registered root program\" [level=2]\n    - textbox \"OpenUI program\": root = Badge(\"Ready\", \"success\")\n    - text: Ready"
+    },
+    {
+      "scenario": "Badge and README Card roots render",
+      "program": "root = Card(\"Store summary\", \"Today\", null, [status, orders])\nstatus = Badge(\"Ready\", \"success\")\norders = StatTile(\"Orders\", \"142\")",
+      "accessibleUI": "- region \"Root program\":\n  - heading \"Registered root program\" [level=2]\n  - textbox \"OpenUI program\": root = Card(\"Store summary\", \"Today\", null, [status, orders]) status = Badge(\"Ready\", \"success\") orders = StatTile(\"Orders\", \"142\")\n  - heading \"Store summary\" [level=2]\n  - paragraph: Today\n  - text: Ready\n  - article: Orders 142"
+    }
+  ],
+  "browserErrors": []
+}
