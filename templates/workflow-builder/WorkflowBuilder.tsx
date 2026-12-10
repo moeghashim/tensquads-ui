@@ -980,17 +980,11 @@ export function WorkflowBuilder({
 							}}
 						>
 							<MenuTrigger
-								render={
-									<Button
-										size="sm"
-										variant="soft"
-										iconOnly
-										className="builder-icon-btn"
-										ref={overflowButton}
-										aria-label={copy.moreActions}
-										title={copy.moreActions}
-									/>
-								}
+								variant="soft"
+								ref={overflowButton}
+								aria-label={copy.moreActions}
+								title={copy.moreActions}
+								className="builder-icon-btn ts-button--sm ts-button--icon-only"
 							>
 								<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
 									<circle cx="3.5" cy="8" r="1.25" />

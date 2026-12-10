@@ -444,7 +444,7 @@ test("shared site header and builder toolbar row on /nodes/support in en", async
 		exact: true,
 	});
 	await expect(overflow).toBeVisible();
-	await expect(overflow).toHaveAttribute("data-slot", "button");
+	await expect(overflow).toHaveClass(/\bts-menu-trigger\b/);
 	expect((await bar.boundingBox())!.height).toBe(48);
 	await expectNoHorizontalScroll(page);
 
