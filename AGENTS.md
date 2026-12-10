@@ -71,7 +71,7 @@ Follow PLAN.md §14. Keep `@ui-sdk/core` and `@ui-sdk/react` on the same exact n
 
 ## Component completion
 
-Use the checklist in PLAN.md §12. Each component has four files: `X.tsx`, `X.openui.ts`, `X.test.tsx`, and `X.md`. If it has no OpenUI definition, explain why in `X.md`. Add English and Arabic fixture files (`X.fixture.en.txt` and `X.fixture.ar.txt`) and a registry line. Check keyboard and focus behavior, documented states, preview coverage in both directions and themes, screenshots attached to CI for review (no baselines, PLAN.md D20), mobile overflow, accessibility, token-only styles, round-trip fixtures, and `llms.txt`. `pnpm run verify` must pass in CI.
+Use the checklist in PLAN.md §12. Each component has `X.tsx`, `X.test.tsx`, and `X.md`. A component with an OpenUI definition also has the server-safe `X.openui.schema.ts` and the client `X.openui.ts` (PLAN.md §8). If it has no OpenUI definition, explain why in `X.md`. Add English and Arabic fixture files (`X.fixture.en.txt` and `X.fixture.ar.txt`). With an OpenUI definition, also add a line in `packages/ui/src/openui/registry.ts` and a line in `packages/ui/src/openui/server/registry.ts`. Check keyboard and focus behavior, documented states, preview coverage in both directions and themes, screenshots attached to CI for review (no baselines, PLAN.md D20), mobile overflow, accessibility, token-only styles, round-trip fixtures, and `llms.txt`. `pnpm run verify` must pass in CI.
 
 ## Commands
 
