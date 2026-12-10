@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -32,6 +32,47 @@ const HIGHLIGHT: ScatterPlotHighlight = {
 	y: 4.65,
 	label: "Your spot",
 };
+
+function* activeStyleRules(rules: CSSRuleList): Generator<CSSStyleRule> {
+	for (const rule of Array.from(rules)) {
+		if (rule instanceof CSSStyleRule) {
+			yield rule;
+		} else if ("cssRules" in rule) {
+			if (rule instanceof CSSMediaRule && !window.matchMedia?.(rule.conditionText).matches) continue;
+			yield* activeStyleRules((rule as CSSGroupingRule).cssRules);
+		}
+	}
+}
+
+function chartFontSize(element: Element): number {
+	const rules = Array.from(document.styleSheets)
+		.flatMap((sheet) => [...activeStyleRules(sheet.cssRules)])
+		.reverse();
+	const declaration = (target: Element, property: string): string => {
+		for (const rule of rules) {
+			if (target.matches(rule.selectorText)) {
+				const value = rule.style.getPropertyValue(property).trim();
+				if (value) return value;
+			}
+		}
+		return target.parentElement ? declaration(target.parentElement, property) : "";
+	};
+	let size = declaration(element, "font-size");
+	while (size.startsWith("var(")) {
+		size = declaration(element, size.slice(4, -1).trim());
+	}
+	const length = /^(\d+(?:\.\d+)?)(px|rem)$/.exec(size);
+	if (!length) throw new Error(`Unresolved chart font size: ${size}`);
+	return Number(length[1]) * (length[2] === "rem" ? 16 : 1);
+}
+
+function expectReadableChartText(elements: Element[]) {
+	expect(elements.length).toBeGreaterThan(0);
+	for (const element of elements) {
+		expect(element.closest("svg")).toBeNull();
+		expect(chartFontSize(element), element.textContent ?? "").toBeGreaterThanOrEqual(12);
+	}
+}
 
 describe("computeScatterDomain and computeScatterTicks", () => {
 	it("returns explicit domain when provided and valid", () => {
@@ -146,24 +187,62 @@ describe("ScatterPlot", () => {
 		expect(container.querySelectorAll(".ts-scatter-plot__y-tick").length).toBeGreaterThanOrEqual(3);
 	});
 
-	it("keeps all chart text in HTML at least 12 px (--ts-text-xs-font-size) so narrow viewports never scale it down", () => {
-		const { container } = render(
-			<ScatterPlot
-				points={POINTS}
-				xLabel="Price (SAR)"
-				yLabel="Rating"
-				xDomain={[28, 52]}
-				yDomain={[3.6, 5.0]}
-				highlight={HIGHLIGHT}
-				defaultSelectedId="griddle"
-			/>,
-		);
-		expect(container.querySelector("svg")).toBeNull();
-		const css = readFileSync(resolve(process.cwd(), "packages/ui/src/styles/scatter-plot.css"), "utf8");
-		const fontSizes = [...css.matchAll(/font-size:\s*([^;]+);/g)].map((match) => match[1]?.trim());
-		expect(fontSizes.length).toBeGreaterThan(0);
-		for (const size of fontSizes) {
-			expect(size).toBe("var(--ts-text-xs-font-size)");
+	it.each(["en", "ar"] as const)("enforces task 008's 12 px chart text minimum at 390 px in %s", (locale) => {
+		const styles = document.createElement("style");
+		styles.textContent = ["tokens/tokens.css", "styles/scatter-plot.css"]
+			.map((path) => readFileSync(resolve(process.cwd(), "packages/ui/src", path), "utf8"))
+			.join("\n");
+		document.head.append(styles);
+		try {
+			const arabic = locale === "ar";
+			const xLabel = arabic ? "السعر" : "Price (SAR)";
+			const yLabel = arabic ? "التقييم" : "Rating";
+			const name = arabic ? "غريدل آند كو" : "Griddle & Co.";
+			const detail = arabic ? "٤١٢ مراجعة" : "412 reviews";
+			const highlight = arabic ? "موقعك المقترح" : "Your spot";
+			const view = render(
+				<div style={{ width: "390px" }} lang={locale} dir={arabic ? "rtl" : "ltr"}>
+					<ScatterPlot
+						locale={locale}
+						points={[{ id: "griddle", label: name, detail, x: 46, y: 4.4 }]}
+						xLabel={xLabel}
+						yLabel={yLabel}
+						xDomain={[28, 52]}
+						yDomain={[3.6, 5.0]}
+						highlight={{ ...HIGHLIGHT, label: highlight }}
+						defaultSelectedId="griddle"
+					/>
+				</div>,
+			);
+			expect(view.container.querySelector("svg")).toBeNull();
+			const region = screen.getByRole("region");
+			const text = within(region).getAllByText(
+				(content, element) => content.trim().length > 0 && element?.id !== region.getAttribute("aria-describedby"),
+			);
+			for (const label of [xLabel, yLabel, name, detail, highlight]) {
+				expect(text).toContain(screen.getByText(label));
+			}
+			expect(within(region).getAllByText(/^[0-9٠-٩]+(?:[.٫][0-9٠-٩]+)?$/).length).toBeGreaterThanOrEqual(6);
+			expectReadableChartText(text);
+		} finally {
+			styles.remove();
+		}
+	});
+
+	it("rejects rendered chart text when its loaded font token is below 12 px", () => {
+		const styles = document.createElement("style");
+		styles.textContent = ["tokens/tokens.css", "styles/scatter-plot.css"]
+			.map((path) => readFileSync(resolve(process.cwd(), "packages/ui/src", path), "utf8"))
+			.join("\n")
+			.replaceAll("--ts-text-xs-font-size: 12px", "--ts-text-xs-font-size: 0.6875rem");
+		document.head.append(styles);
+		try {
+			render(<ScatterPlot style={{ width: "390px" }} points={POINTS} xLabel="Price" yLabel="Rating" />);
+			const title = screen.getByText("Price");
+			expect(chartFontSize(title)).toBe(11);
+			expect(() => expectReadableChartText([title])).toThrow();
+		} finally {
+			styles.remove();
 		}
 	});
 
