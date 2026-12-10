@@ -302,7 +302,7 @@ Template: [Team board](https://tensquads-ui-preview.mohanadgh.workers.dev/templa
 | Header | `PageHeader` with `AvatarStack` (presence dot on every avatar) and a `soft` `Button` | `--ts-space-6` after |
 | Thread | `Chat` with `ChatLog`, `Avatar`, `ChatAssistantMessage` (`invokedBy` attribution and inline `AgentRun`), and `ChatComposer` with an `@mention` `Menu` | grid gap `--ts-space-4` to the live work pane |
 | Live work pane | `Card` holding `RunWaterfall` for long background jobs and compact `AgentRun` cards for runs needing attention, plus a `Card` holding `Timeline` | `--ts-space-4` between cards |
-| Notices | Isolated `ToastRegion`; see "Connect your data and actions" in `templates/team-board/README.md` | — |
+| Notices | Isolated `ToastRegion`; see "Data" in `templates/team-board/README.md` | — |
 
 At 1024 px and above, the thread and the live work pane sit side by side (`minmax(0, 1fr) minmax(20rem, 25rem)`). Below 1024 px, a `SegmentedControl` switches between `Thread` and `Live work`, and tapping a run's timeline action opens its `Timeline` in a bottom-sheet `Dialog`. Only one squadmate animates at a time (section 6).
 
