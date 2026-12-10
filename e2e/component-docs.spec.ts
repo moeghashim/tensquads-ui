@@ -504,12 +504,17 @@ test("design guide repository links resolve in both representations", async ({ p
 	);
 	const hrefs = await guide
 		.locator("a[href]")
-		.evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
+		.evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
 	const twin = await request.get("/foundations/guide.md");
 	expect(twin.ok()).toBe(true);
 	const markdown = await twin.text();
-	expect(markdown).toContain("](/nodes.md)");
+	const builderHref = /\[Workflow builder README\]\(([^)]+)\)/.exec(markdown)?.[1];
+	expect(builderHref).toBe("/nodes.md");
+	const builder = await request.get(builderHref ?? "");
+	expect(builder.ok()).toBe(true);
 	for (const href of [...hrefs, ...Array.from(markdown.matchAll(/\]\(([^)]+)\)/g), (match) => match[1] ?? "")]) {
-		expect(new URL(href, page.url()).pathname, href).not.toMatch(/^\/foundations\/(?:templates|packages|design)\//);
+		expect(href, "Published guide links must resolve independently of the guide directory").toMatch(
+			/^(?:\/|#|[a-zA-Z][a-zA-Z0-9+.-]*:)/,
+		);
 	}
 });

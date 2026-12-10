@@ -266,10 +266,17 @@ describe("design guide Markdown link contract", () => {
 	for (const locale of ["en", "ar"] as const) {
 		test(`guide twin resolves repository links (${locale})`, () => {
 			const twin = files[markdownPath("/foundations/guide", locale)] ?? "";
-			expect(twin).toContain(locale === "ar" ? "](/nodes.md?locale=ar)" : "](/nodes.md)");
-			for (const [, href] of twin.matchAll(/\]\(([^)]+)\)/g)) {
-				const target = new URL(href ?? "", "https://preview.invalid/foundations/guide.md");
-				expect(target.pathname, href).not.toMatch(/^\/foundations\/(?:templates|packages|design)\//);
+			const links = Array.from(twin.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g), (match) => ({
+				label: match[1],
+				href: match[2] ?? "",
+			}));
+			const builderHref = links.find(({ label }) => label === "Workflow builder README")?.href;
+			expect(builderHref).toBe(locale === "ar" ? "/nodes.md?locale=ar" : "/nodes.md");
+			expect(files[builderHref ?? ""]).toBeTruthy();
+			for (const { href } of links) {
+				expect(href, "Published guide links must resolve independently of the guide directory").toMatch(
+					/^(?:\/|#|[a-zA-Z][a-zA-Z0-9+.-]*:)/,
+				);
 			}
 		});
 	}
