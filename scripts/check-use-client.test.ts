@@ -24,6 +24,48 @@ describe("check-use-client", () => {
 		}
 	});
 
+	it.each([
+		["custom hook", 'export const View = () => useRevealOnce();', ["useRevealOnce"]],
+		["arrow handler", 'export const View = () => element(Button, { onClick: () => act() });', ["onClick"]],
+		[
+			"function handler",
+			'export const View = () => element(Button, { onSelect: function () { act(); } });',
+			["onSelect"],
+		],
+		[
+			"conditional handler",
+			'export const View = () => element(Button, { onSelect: action && (() => action()) });',
+			["onSelect"],
+		],
+	] as const)("requires a client boundary for a %s", (_name, body, apis) => {
+		const dir = mkdtempSync(join(tmpdir(), "ts-use-client-pattern-"));
+		const source = `import { jsx as element } from "react/jsx-runtime";\n${body}`;
+		try {
+			writeFileSync(join(dir, "missing.js"), source);
+			writeFileSync(join(dir, "client.js"), `"use client";\n${source}`);
+			expect(checkUseClient(dir).violations).toEqual([{ file: "missing.js", apis }]);
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
+	it("allows server-safe imports, schemas and helpers without a boundary", () => {
+		const dir = mkdtempSync(join(tmpdir(), "ts-use-client-server-"));
+		try {
+			writeFileSync(join(dir, "server.js"), `
+				import { useRevealOnce } from "./client.js";
+				import { jsx } from "react/jsx-runtime";
+				export const metadata = { onSelect: () => "server-only" };
+				export const schema = z.object({ name: z.string() });
+				export function sum(a, b) { return a + b; }
+				export function View() { return jsx("span", { children: "useRevealOnce()" }); }
+			`);
+			expect(checkUseClient(dir)).toEqual({ checked: 1, violations: [] });
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
 	it("fails with a clear message when dist has no built .js modules", () => {
 		const dir = mkdtempSync(join(tmpdir(), "ts-use-client-empty-"));
 		try {

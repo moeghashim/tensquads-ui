@@ -1,3 +1,5 @@
+"use client";
+
 import type { JSX } from "react";
 import { Icon } from "../../icons/Icon.js";
 import { WORKFLOW_KIND_FAMILY, type WorkflowGraph } from "../../schemas/workflow.js";

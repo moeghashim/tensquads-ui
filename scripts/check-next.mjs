@@ -162,6 +162,17 @@ try {
 		throw new Error("Server HTML is missing the Arabic Dashboard heading (نظرة عامة على المتجر).");
 	}
 
+	for (const slot of ["distribution", "stat-tile", "workflow-card"]) {
+		if (!html.includes(`data-slot="${slot}"`)) {
+			throw new Error(`Server HTML is missing the directly rendered ${slot} component.`);
+		}
+	}
+	for (const label of ["طلبات مكتملة", "إحصاء من الخادم", "سير عمل من الخادم"]) {
+		if (!html.includes(label)) {
+			throw new Error(`Server HTML is missing the direct component label: ${label}.`);
+		}
+	}
+
 	const chatResponse = await fetch(`${baseUrl}/api/chat`, {
 		method: "POST",
 		headers: { "content-type": "application/json" },
