@@ -35,8 +35,9 @@ for (const width of [1440, 390]) {
 		}
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 		await page.evaluate(() => window.scrollTo(0, 0));
-		const image = await page.screenshot({ fullPage: true, animations: "disabled" });
-		await testInfo.attach("mascot-layout.png", { body: image, contentType: "image/png" });
+		const path = testInfo.outputPath("mascot-layout.png");
+		await page.screenshot({ path, fullPage: true, animations: "disabled" });
+		await testInfo.attach("mascot-layout.png", { path, contentType: "image/png" });
 	});
 
 	test(`mascot portraits reserve layout before loading at ${width}px on a 2x screen`, async ({

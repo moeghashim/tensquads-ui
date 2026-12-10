@@ -11,13 +11,16 @@ test("getting started covers agent setup", async ({ page }) => {
 		"href",
 		"https://github.com/moeghashim/tensquads-ui/blob/main/llms.txt",
 	);
-	await expect(page.locator(".get-started-code pre[dir='ltr']")).toHaveCount(5);
+	await expect(page.locator(".get-started-code pre[dir='ltr']")).toHaveCount(7);
 	await expect(page.locator(".get-started-code code").first()).toContainText("tensquads-ui#<commit-sha>");
+	await expect(page.locator(".get-started-code code").nth(1)).toContainText("@tensquads/ui/base.css");
 	await expect(page.locator(".get-started-code code").nth(2)).toContainText("vercel-labs/ui --skill ui-sdk");
-	await expect(page.locator(".get-started-code code").last()).toContainText(
+	await expect(page.locator(".get-started-code code").nth(4)).toContainText(
 		"createAnthropicProvider(env.ANTHROPIC_API_KEY)",
 	);
-	await expect(page.locator(".get-started-code code").last()).toContainText("@tensquads/ui/openui/server/anthropic");
+	await expect(page.locator(".get-started-code code").nth(4)).toContainText("@tensquads/ui/openui/server/anthropic");
+	await expect(page.locator(".get-started-code code").nth(5)).toContainText("SquadmatePortraits");
+	await expect(page.locator(".get-started-code code").last()).toContainText("createAnthropicProvider(apiKey");
 	await expect(page.locator(".get-started-note").filter({ hasText: "@anthropic-ai/sdk" })).toContainText("1.10.0");
 
 	const sidebar = page.locator(".sl-sidebar");

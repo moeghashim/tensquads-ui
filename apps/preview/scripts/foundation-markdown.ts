@@ -53,10 +53,10 @@ export function mascotMotionMarkdown(locale: Locale) {
 		...copy.principles.flatMap(([title, text]) => [heading(3, title), text]),
 		heading(2, copy.statesTitle),
 		copy.statesLead,
-		motionStates.map(({ state, kind }) => {
+		...motionStates.map(({ state, kind }) => {
 			const [name, motion, reason] = copy.states[state];
-			return `- **${name}** (${copy.kinds[kind]}). ${motion}. ${reason}`;
-		}).join("\n"),
+			return blocks(heading(3, name), `**${copy.kinds[kind]}**. ${motion}. ${reason}`);
+		}),
 		heading(2, copy.flowTitle),
 		copy.flowLead,
 		motionSteps.map(({ state }, index) => `${index + 1}. ${copy.states[state][0]}`).join("\n"),
@@ -88,7 +88,7 @@ export function foundationMarkdown(name: FoundationName, locale: Locale) {
 				...colourGroups.flatMap(({ label, rows }) => [heading(2, copy[label]), tokenTable(rows, locale, true)]),
 				heading(2, copy.palette),
 				copy.paletteLead,
-				...Array.from(primitives, ([family, rows]) => blocks(heading(3, family), tokenTable(rows, locale, true))),
+				...Array.from(primitives, ([family, rows]) => blocks(`**${family}**`, tokenTable(rows, locale, true))),
 			);
 		case "typography":
 			return blocks(
@@ -121,13 +121,20 @@ export function foundationMarkdown(name: FoundationName, locale: Locale) {
 		case "motion": {
 			const motion = motionCopy[locale];
 			return blocks(
+				`**${motion.tokensHeading}**`,
 				table(
 					[motion.name, motion.value, motion.use],
 					motionTokenRows(locale).map(({ name, value, usage }) => [code(variable(name)), code(value), usage]),
 				),
+				`**${motion.recipesHeading}**`,
 				...recipes.map((recipe) => {
 					const [title, description, fallback] = motion.r[recipe];
-					return blocks(heading(2, title), description, recipeSpecs[recipe].map(code).join(" "), `**${motion.reducedLabel}** · ${fallback}`);
+					return blocks(
+						heading(2, title),
+						description,
+						recipeSpecs[recipe].map(code).join(" "),
+						`**${motion.reducedLabel}** · ${fallback}`,
+					);
 				}),
 			);
 		}
@@ -152,7 +159,7 @@ export function foundationMarkdown(name: FoundationName, locale: Locale) {
 						),
 					);
 				}),
-				heading(2, copy.mascotStates),
+				`**${copy.mascotStates}**`,
 				mascotStates(locale),
 			);
 	}

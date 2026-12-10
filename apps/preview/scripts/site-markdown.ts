@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { documentationIndex, indexLink } from "../../../scripts/documentation-index.mjs";
 import tokens from "../../../design/tokens.json";
 import { squadmateCharacterName } from "../../../packages/ui/src/react/Squadmate/Squadmate";
 import { AgentSlugSchema } from "../../../packages/ui/src/schemas";
@@ -15,6 +16,8 @@ import arDashboard from "../src/fixtures/dashboard-data.fixture.ar.json";
 import enDashboard from "../src/fixtures/dashboard-data.fixture.en.json";
 import {
 	installExample,
+	nextLayoutExample,
+	nextRouteExample,
 	reactExample,
 	skillInstallExample,
 	styleExample,
@@ -294,13 +297,20 @@ function routePages(locale: Locale): RoutePages {
 				"/foundations",
 				design.foundations,
 				design.foundationLead,
-				blocks(foundationLinks(true), heading(2, design.reference), referenceLinks),
+				blocks(foundationLinks(true), `**${design.reference}**`, referenceLinks),
 			),
 		],
 		"/foundations/$name": foundations.map(({ name, title, lead }) =>
 			page(`/foundations/${name}`, title, lead, foundationMarkdown(name, locale)),
 		),
-		[designGuidePath]: [{ path: designGuidePath, title: guide.title, description: guide.lead, body: source("DESIGN.md") }],
+		[designGuidePath]: [
+			{
+				path: designGuidePath,
+				title: guide.title,
+				description: guide.lead,
+				body: source("DESIGN.md").replace(/^# .+$/m, () => heading(1, guide.title)),
+			},
+		],
 		[mascotMotionPath]: [
 			page(mascotMotionPath, mascotMotionCopy[locale].title, mascotMotionCopy[locale].lead, mascotMotionMarkdown(locale)),
 		],
@@ -388,6 +398,12 @@ function routePages(locale: Locale): RoutePages {
 					fence("ts", workerExample),
 					gettingStarted.sdkNote,
 					gettingStarted.serverNote,
+					heading(2, gettingStarted.nextjsTitle),
+					gettingStarted.nextjsLead,
+					fence("tsx", nextLayoutExample),
+					fence("ts", nextRouteExample),
+					gettingStarted.nextjsBoundariesNote,
+					gettingStarted.nextjsTemplatesNote,
 				),
 			),
 		],
@@ -421,7 +437,9 @@ function routePages(locale: Locale): RoutePages {
 					[item(reference.homepageEnglish, liveHomepages.en), item(reference.homepageArabic, liveHomepages.ar)].join(
 						"\n",
 					),
-					...designs.map((design) => item(design.title, markdownPath(design.path, locale))),
+					...designs.map((design) =>
+						blocks(heading(2, design.title), item(reference.openViewer, markdownPath(design.path, locale))),
+					),
 				),
 			),
 		],
@@ -443,11 +461,11 @@ function routePages(locale: Locale): RoutePages {
 				mascotHero.lead,
 				blocks(
 					mascotHero.counts.map(({ value, label }) => `- ${value} ${label}`).join("\n"),
-					heading(2, design.states),
+					`**${design.states}**`,
 					reference.states,
 					mascotStates(locale),
 					item(design.foundationsIndex.mascots.title, markdownPath("/foundations/mascots", locale)),
-					AgentSlugSchema.options.map((agent) => `- ${squadmateCharacterName(agent, locale)}`).join("\n"),
+					...AgentSlugSchema.options.map((agent) => heading(2, squadmateCharacterName(agent, locale))),
 				),
 			),
 		],
@@ -523,13 +541,12 @@ function routePages(locale: Locale): RoutePages {
 }
 
 const groups: PageGroup[] = [
-	{ title: "Start here", routes: [designGuidePath, "/"] },
-	{ title: "Foundations", routes: ["/foundations/", "/foundations/$name", mascotMotionPath] },
+	{ title: "Start here", routes: [designGuidePath, "/get-started", "/"] },
 	{ title: "Components", routes: ["/components/", "/components/$name"] },
 	{ title: "Templates", routes: ["/templates/", "/templates/$name"] },
-	{ title: "Get started", routes: ["/get-started"] },
+	{ title: "Foundations", routes: ["/foundations/", "/foundations/$name", mascotMotionPath] },
 	{
-		title: "Design reference",
+		title: "Guides",
 		routes: [
 			"/foundations/principles",
 			"/reference/screens/",
@@ -546,6 +563,7 @@ const groups: PageGroup[] = [
 ];
 
 export function buildMarkdown() {
+	const index = documentationIndex();
 	const routes = { en: routePages("en"), ar: routePages("ar") };
 	const routePatterns = groups.flatMap(({ routes }) => routes);
 	for (const [pattern, pages] of Object.entries(routes.en)) {
@@ -567,23 +585,15 @@ export function buildMarkdown() {
 	files["/llms.txt"] = `${blocks(
 		heading(1, "tensquads design system"),
 		`> ${siteCopy.en.designSystem.lead}`,
-		...groups.map(({ title, routes: patterns }) =>
+		...index.sections.map(({ title, entries }) =>
 			blocks(
 				heading(2, title),
-				patterns
-					.flatMap((pattern) =>
-						routes.en[pattern].map(({ path, title, description }) =>
-							item(
-								path === "/get-started" ? siteCopy.en.getStarted : path === "/chat" ? siteCopy.en.nav.chat : title,
-								origin + markdownPath(path),
-								description,
-							),
-						),
-					)
-					.join("\n"),
+				entries.map((entry) => item(entry.title, indexLink(entry, origin, true), entry.description)).join("\n"),
 			),
 		),
 	)}\n`;
+	const order = index.sections.flatMap(({ entries }) => entries.map(({ route }) => route));
+	pages.sort((left, right) => order.indexOf(left.path) - order.indexOf(right.path));
 	files["/llms-full.txt"] = `${pages.map(({ body }) => body).join("\n\n---\n\n")}\n`;
 	return { files, routePatterns };
 }

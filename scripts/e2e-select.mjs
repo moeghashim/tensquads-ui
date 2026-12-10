@@ -10,6 +10,7 @@ const SMOKE_RUNNER_SPEC = "e2e/locale-theme-smoke-1.spec.ts";
 const OPENUI_FIXTURES_SPEC = "e2e/openui/fixtures.spec.ts";
 const CRAWL_SPECS = new Set([
 	"e2e/agent-docs.spec.ts",
+	"e2e/markdown-headings.spec.ts",
 	"e2e/component-docs.spec.ts",
 	"e2e/page-width.spec.ts",
 	"e2e/preview.spec.ts",

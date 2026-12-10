@@ -87,6 +87,73 @@ describe("template Markdown twins", () => {
 	}
 });
 
+describe("documentation indexes", () => {
+	const { files } = buildMarkdown();
+
+	test("repo and live indexes publish the same complete ordered inventory", () => {
+		const parseIndex = (markdown: string) => {
+			let section = "";
+			const entries: { section: string; title: string; url: string }[] = [];
+			for (const line of markdown.split(/\r?\n/)) {
+				if (line.startsWith("## ")) section = line.slice(3);
+				const entry = /^- \[([^\]]+)\]\(([^)]+)\):/.exec(line);
+				if (entry?.[1] && entry[2]) entries.push({ section, title: entry[1], url: entry[2] });
+			}
+			return entries;
+		};
+		const repo = parseIndex(readFileSync(`${repoRoot}llms.txt`, "utf8"));
+		const live = parseIndex(files["/llms.txt"] ?? "");
+		const orderedTitles = (entries: typeof repo) => entries.map(({ section, title }) => [section, title]);
+		expect(orderedTitles(live)).toEqual(orderedTitles(repo));
+		expect([...new Set(repo.map(({ section }) => section))]).toEqual([
+			"Start here",
+			"Components",
+			"Templates",
+			"Foundations",
+			"Guides",
+			"Demos",
+		]);
+		expect(repo.filter(({ section }) => section === "Start here").map(({ title }) => title)).toEqual([
+			"Design guide",
+			"Setup and API",
+			"Agent skill",
+			"Home",
+		]);
+		expect(
+			repo
+				.filter(({ section }) => section === "Guides")
+				.slice(0, 7)
+				.map(({ title }) => title),
+		).toEqual([
+			"Principles",
+			"Data display",
+			"TensquadsRenderer",
+			"Fonts",
+			"Product screens",
+			"Page designs",
+			"Mascot states",
+		]);
+		const components = repo
+			.filter(({ section, title }) => section === "Components" && title !== "Components index")
+			.map(({ title }) => title);
+		expect(components).toContain("Icon");
+		expect(components).toEqual([...components].sort((a, b) => a.localeCompare(b)));
+		const origin = "https://tensquads-ui-preview.mohanadgh.workers.dev";
+		const twins = new Set(Object.keys(files).filter((path) => path.endsWith(".md") && !path.includes("?")));
+		const indexedTwins = new Set(
+			live.filter(({ url }) => url.startsWith(origin)).map(({ url }) => new URL(url).pathname),
+		);
+		expect([...indexedTwins].sort()).toEqual([...twins].sort());
+		for (const [i, entry] of repo.entries()) {
+			expect(live[i]?.url).toBe(
+				entry.url.startsWith("https://")
+					? entry.url
+					: `https://github.com/moeghashim/tensquads-ui/blob/main/${entry.url}`,
+			);
+		}
+	});
+});
+
 describe("workflow Markdown copy contract", () => {
 	const { files } = buildMarkdown();
 	for (const locale of ["en", "ar"] as const) {

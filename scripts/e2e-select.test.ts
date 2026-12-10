@@ -112,6 +112,20 @@ describe("e2e-select script", () => {
 		expect(plan.openuiComponents).toEqual([]);
 	});
 
+	// Task 014 requires heading parity for setup, foundations, and guides.
+	// These plans must keep that coverage without adding it to unrelated component changes.
+	it.each([
+		{ file: "apps/preview/src/routes/get-started.tsx", route: "/get-started" },
+		{ file: "apps/preview/src/routes/foundations.index.tsx", route: "/foundations" },
+		{ file: "DESIGN.md", route: "/foundations/guide" },
+	])("selects Markdown heading parity for $route changes", ({ file, route }) => {
+		const plan = selectForFiles([file]);
+
+		expect(plan.mode).toBe("selected");
+		expect(plan.specs).toContain("e2e/markdown-headings.spec.ts");
+		expect(plan.crawlRoutes).toContain(route);
+	});
+
 	it("selects Timeline.tsx consumers (component page, catalog/home, team-board template, OpenUI fixture)", () => {
 		const plan = selectForFiles(["packages/ui/src/react/Timeline/Timeline.tsx"]);
 
@@ -598,6 +612,7 @@ describe("crawlRoutes planning and E2E_ROUTES filtering", () => {
 
 	it.each([
 		"e2e/agent-docs.spec.ts",
+		"e2e/markdown-headings.spec.ts",
 		"e2e/component-docs.spec.ts",
 		"e2e/page-width.spec.ts",
 		"e2e/preview.spec.ts",

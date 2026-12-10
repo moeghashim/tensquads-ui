@@ -10,7 +10,9 @@ Pass `value="light"` or `value="dark"` for controlled mode. Update the host's th
 
 The sun shows the light state and the moon shows the dark state. The accessible name describes the next action. The button has no `aria-pressed`. Uncontrolled server rendering and the first hydration render show the light icon; after mount the button shows the current preference.
 
-Add `themeInitScript` to the document head so the saved choice or operating system preference is applied before first paint. In a TanStack Start root document, render the script before `HeadContent`:
+Add `themeInitScript` to the document head so the saved choice or operating system preference is applied before first paint.
+
+In a TanStack Start root document, render the script before `HeadContent`:
 
 ```tsx
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
@@ -29,6 +31,25 @@ function Document({ children }: { children: React.ReactNode }) {
 }
 
 export const Route = createRootRoute({ shellComponent: Document });
+```
+
+In a Next.js App Router server layout (`app/layout.tsx`), `themeInitScript` is server-safe and renders in `<head>` with `suppressHydrationWarning` on `<html>`:
+
+```tsx
+import { themeInitScript } from "@tensquads/ui/react";
+import type { ReactNode } from "react";
+import "./globals.css";
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" dir="ltr" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
 ```
 
 The UI SDK preference handles blocked storage without stopping the theme change. `themeInitScript` also catches storage errors and falls back to the operating system preference.

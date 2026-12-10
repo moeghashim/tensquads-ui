@@ -7,11 +7,15 @@ import {
 	readOpenUIRequest,
 	streamOpenUIResponse,
 } from "../../../../packages/ui/src/openui/server/index";
-import { Button, Field, FieldLabel, Input } from "../../../../packages/ui/src/react/index";
+import { Button, Field, FieldLabel, Input, themeInitScript } from "../../../../packages/ui/src/react/index";
+import { SquadmatePortraits } from "../../../../packages/ui/src/squadmates/index";
 
 describe("getting started example exports", () => {
-	it("exports each React and Worker API shown in the examples", () => {
-		expect([Button, Field, FieldLabel, Input].every((value) => typeof value === "function")).toBe(true);
+	it("exports each React, Next.js, and Worker API shown in the examples", () => {
+		expect([Button, Field, FieldLabel, Input, SquadmatePortraits].every((value) => typeof value === "function")).toBe(
+			true,
+		);
+		expect(typeof themeInitScript).toBe("string");
 		expect(
 			[
 				createTensquadsLibrary,

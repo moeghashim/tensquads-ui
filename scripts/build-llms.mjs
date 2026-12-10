@@ -1,9 +1,9 @@
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { documentationIndex, indexLink, site } from "./documentation-index.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const componentsRoot = join(root, "packages/ui/src/react");
 const iconSourcePath = join(root, "packages/ui/src/icons/icons.ts");
 const iconDocPath = join(root, "packages/ui/src/icons/Icon.md");
 const outputPath = join(root, "llms.txt");
@@ -34,12 +34,6 @@ const iconListSection = [
 	iconsEndMarker,
 ].join("\n");
 const nextIconDoc = iconDoc.slice(0, iconsStart) + iconListSection + iconDoc.slice(iconsEnd + iconsEndMarker.length);
-const iconSummary =
-	nextIconDoc
-		.split(/\r?\n/)
-		.find((line) => line.trim() && !line.startsWith("#"))
-		?.trim() || "Icon reference.";
-
 const guide = await readFile(join(root, "DESIGN.md"), "utf8");
 const css = [
 	await readFile(join(root, "packages/ui/src/tokens/tokens.css"), "utf8"),
@@ -52,69 +46,18 @@ const unknown = [...references].filter((name) =>
 );
 if (unknown.length) throw new Error(`DESIGN.md refers to unknown tokens: ${unknown.join(", ")}`);
 
-const entries = [];
-for (const directory of (await readdir(componentsRoot, { withFileTypes: true })).filter((entry) =>
-	entry.isDirectory(),
-)) {
-	const name = directory.name;
-	const componentDirectory = join(componentsRoot, name);
-	const files = await readdir(componentDirectory);
-	if (files.includes(`${name}.openui.ts`) && !files.includes(`${name}.md`)) {
-		throw new Error(`Registered component ${name} has no ${name}.md`);
-	}
-	if (files.includes(`${name}.md`)) {
-		const markdown = await readFile(join(componentDirectory, `${name}.md`), "utf8");
-		const summary = markdown
-			.split(/\r?\n/)
-			.find((line) => line.trim() && !line.startsWith("#"))
-			?.trim();
-		// The OpenUI description is the shortest plain statement of what the component is.
-		const openui = files.includes(`${name}.openui.schema.ts`)
-			? await readFile(join(componentDirectory, `${name}.openui.schema.ts`), "utf8")
-			: files.includes(`${name}.openui.ts`)
-				? await readFile(join(componentDirectory, `${name}.openui.ts`), "utf8")
-				: "";
-		const tagline = openui.match(/\n\tdescription:\s*"((?:[^"\\]|\\.)+)"/)?.[1];
-		entries.push({
-			name: markdown.match(/^# (\w+)\s*$/m)?.[1] ?? name,
-			tagline,
-			summary: summary || "Component documentation.",
-			path: `packages/ui/src/react/${name}/${name}.md`,
-		});
-	}
-}
-
-entries.sort((left, right) => left.name.localeCompare(right.name));
-const templateEntries = [];
-for (const directory of await readdir(join(root, "templates"), { withFileTypes: true })) {
-	if (!directory.isDirectory()) continue;
-	const path = `templates/${directory.name}/README.md`;
-	const [heading, , summary] = (await readFile(join(root, path), "utf8")).split(/\r?\n/);
-	templateEntries.push(`- [${heading.slice(2)}](${path}): ${summary}`);
-}
-templateEntries.sort();
-const site = "https://tensquads-ui-preview.mohanadgh.workers.dev";
+const { components: entries, sections } = documentationIndex();
 const generated = [
 	"# tensquads UI component index",
 	"",
-	`@tensquads/ui is a React component library with ${entries.length} documented components. Live gallery: ${site}/components. Install and setup: README.md. Agent skill: .agents/skills/tensquads-ui/SKILL.md.`,
+	`@tensquads/ui is a React component library with ${entries.length} documented components. Live gallery: ${site}/components. Live index: ${site}/llms.txt.`,
 	"",
-	"## Start here",
-	"",
-	"- [Design guide](DESIGN.md): Read this before you build a screen",
-	"",
-	"## Components",
-	"",
-	...entries.map(({ name, summary, path }) => `- [${name}](${path}): ${summary}`),
-	"",
-	"## Icons",
-	"",
-	`- [Icon](packages/ui/src/icons/Icon.md): ${iconSummary}`,
-	"",
-	"## Templates",
-	"",
-	...templateEntries,
-	"",
+	...sections.flatMap(({ title, entries }) => [
+		`## ${title}`,
+		"",
+		...entries.map((entry) => `- [${entry.title}](${indexLink(entry, site)}): ${entry.description}`),
+		"",
+	]),
 ].join("\n");
 
 // The README carries the same list as a table, so a reader finds the components on the first screen.
