@@ -1,5 +1,10 @@
-import type { CanvasViewport, NodeSize } from "@tensquads/ui/react";
-import { DEFAULT_NODE_WIDTH, graphBounds, nodeHeight } from "@tensquads/ui/react/workflow/geometry";
+import {
+	type CanvasViewport,
+	DEFAULT_NODE_WIDTH,
+	graphBounds,
+	type NodeSize,
+	nodeHeight,
+} from "@tensquads/ui/react";
 import type { WorkflowNode } from "@tensquads/ui/schemas";
 
 export function fitSteps(

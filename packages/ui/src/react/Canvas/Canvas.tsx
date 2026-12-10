@@ -888,10 +888,26 @@ export function Canvas({
 			Object.fromEntries(graph.nodes.map((node) => [node.id, { x: node.position.x + 0, y: node.position.y + 0 }])),
 		[graph.nodes],
 	);
-	const titles = useMemo(
-		() => Object.fromEntries(graph.nodes.map((node) => [node.id, node.title.trim() || kindLabel(node.kind, locale)])),
-		[graph.nodes, locale],
-	);
+	const titles = useMemo(() => {
+		const titled = graph.nodes.map((node) => ({
+			id: node.id,
+			title: node.title.trim() || kindLabel(node.kind, locale),
+		}));
+		const totals = new Map<string, number>();
+		for (const { title } of titled) totals.set(title, (totals.get(title) ?? 0) + 1);
+		const reserved = new Set(titled.filter(({ title }) => totals.get(title) === 1).map(({ title }) => title));
+		const numbers = new Intl.NumberFormat(locale, { numberingSystem: locale === "ar" ? "arab" : "latn" });
+		return Object.fromEntries(
+			titled.map(({ id, title }) => {
+				if (totals.get(title) === 1) return [id, title];
+				let order = 1;
+				let name = `${title} (${numbers.format(order)})`;
+				while (reserved.has(name)) name = `${title} (${numbers.format(++order)})`;
+				reserved.add(name);
+				return [id, name];
+			}),
+		);
+	}, [graph.nodes, locale]);
 	const snapshotNodes = useMemo<CanvasSnapshotNode[]>(
 		() =>
 			graph.nodes.map((node) => ({
@@ -1144,6 +1160,11 @@ export function Canvas({
 								data-path={!isPaused && onPath ? "true" : undefined}
 								data-paused={isPaused ? "true" : undefined}
 							/>
+							{titles[node.id] !== (node.title.trim() || kindLabel(node.kind, locale)) && (
+								<span className="ts-visually-hidden">
+									{titles[node.id]?.slice((node.title.trim() || kindLabel(node.kind, locale)).length)}
+								</span>
+							)}
 						</NodePart>
 					);
 				})}

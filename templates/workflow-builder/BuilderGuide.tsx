@@ -1,14 +1,15 @@
-import { Icon } from "@tensquads/ui/icons/Icon";
+"use client";
+
+import { Icon } from "@tensquads/ui/icons";
 import { Button } from "@tensquads/ui/react";
-import type { Locale } from "../../state";
-import { builderCopy } from "./copy";
+import { builderCopy, type WorkflowLocale } from "./copy";
 
 export function BuilderGuide({
 	locale,
 	phone = false,
 	onHide,
 }: {
-	locale: Locale;
+	locale: WorkflowLocale;
 	phone?: boolean;
 	onHide: () => void;
 }) {

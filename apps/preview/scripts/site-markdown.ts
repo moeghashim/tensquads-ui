@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import tokens from "../../../design/tokens.json";
 import { squadmateCharacterName } from "../../../packages/ui/src/react/Squadmate/Squadmate";
 import { AgentSlugSchema } from "../../../packages/ui/src/schemas";
-import { builderCopy } from "../src/components/nodes/copy";
-import { demoWorkflow, workflowIds } from "../src/components/nodes/demo-workflows";
+import { builderCopy } from "../../../templates/workflow-builder/copy";
+import { demoWorkflow, workflowIds } from "../../../templates/workflow-builder/demo-workflows";
 import { catalogGroups, componentDocumentName } from "../src/catalog-groups";
 import { openUIComponents } from "../src/catalog";
 import { partPages } from "../src/chat-parts";
@@ -36,6 +36,7 @@ import type { FileRoutesByFullPath } from "../src/routeTree.gen";
 import type { Locale } from "../src/state";
 import { templateCopy, templateNames, templatePath, templates } from "../src/template-catalog";
 import {
+	extractReadmeH2Headings,
 	extractReadmeSection,
 	isTemplateSourceFile,
 	parseTemplateCopyIt,
@@ -81,6 +82,61 @@ function componentMarkdown(name: string) {
 	});
 }
 
+function templateReadmeBlocks(path: string, locale: Locale, { inlineSource }: { inlineSource: boolean }) {
+	const templateListing = templateCopy[locale];
+	const rawReadme = source(`${path}/README.md`);
+	const rewriteRelativeLinks = (text: string) =>
+		text.replace(/\]\((?!https?:|#)([^)]+)\)/g, (_, target: string) =>
+			`](${new URL(target, `${sourceUrl}/${path}/`).href})`,
+		);
+	const copyIt = rewriteRelativeLinks(parseTemplateCopyIt(rawReadme));
+	const codeFiles = parseTemplateReadmeFiles(rawReadme);
+	const languageFor = (relPath: string) => {
+		if (relPath.endsWith(".css")) return "css";
+		if (relPath.endsWith(".tsx")) return "tsx";
+		return "ts";
+	};
+	const readmeSection = (sectionName: string) => {
+		const body = extractReadmeSection(rawReadme, sectionName);
+		return body ? blocks(heading(2, sectionName), rewriteRelativeLinks(body)) : "";
+	};
+	return blocks(
+		heading(2, templateListing.compTitle),
+		rewriteRelativeLinks(extractReadmeSection(rawReadme, "Components used")),
+		heading(2, templateListing.codeTitle),
+		copyIt,
+		item(templateListing.github, `https://github.com/moeghashim/tensquads-ui/tree/main/${path}`),
+		...codeFiles.map((relPath) =>
+			blocks(
+				heading(3, relPath),
+				inlineSource && isTemplateSourceFile(relPath)
+					? fence(languageFor(relPath), source(`${path}/${relPath}`))
+					: item(
+							isTemplateSourceFile(relPath) || relPath.endsWith(".md") ? relPath : "Image",
+							`${sourceUrl}/${path}/${relPath}`,
+						),
+			),
+		),
+		heading(2, templateListing.layoutTitle),
+		rewriteRelativeLinks(extractReadmeSection(rawReadme, "Layout")),
+		path === "templates/app-shell" ? blocks(heading(3, templateListing.detail), templateListing.detailBody) : "",
+		heading(2, templateListing.motionTitle),
+		rewriteRelativeLinks(extractReadmeSection(rawReadme, "Motion and reduced motion")),
+		readmeSection("What it shows"),
+		readmeSection("Files"),
+		readmeSection("Copy it"),
+		readmeSection("Data"),
+		templateListing.compTitle === "Components used" ? "" : readmeSection("Components used"),
+		readmeSection("Layout"),
+		readmeSection("Motion and reduced motion"),
+		readmeSection("Right to left"),
+		readmeSection("Accessibility"),
+		...extractReadmeH2Headings(rawReadme)
+			.filter((name) => /agent/i.test(name))
+			.map(readmeSection),
+	);
+}
+
 function routePages(locale: Locale): RoutePages {
 	const copy = siteCopy[locale];
 	const design = copy.designSystem;
@@ -122,20 +178,50 @@ function routePages(locale: Locale): RoutePages {
 	const chat = copy.chat;
 	const builder = builderCopy[locale];
 	const workflows = workflowIds.map((id) => demoWorkflow(id, locale));
-	const builderPage = (path: string, workflow: (typeof workflows)[number]) => page(
-		path,
-		workflow.name,
-		builder.builderLead,
-		blocks(
-			link(builder.workflows, markdownPath("/workflows", locale)),
-			heading(2, builder.guideTitle),
-			builder.steps.map(([step, description, key]) => `- **${step}** · ${description} (${code(key)})`).join("\n"),
-			heading(2, copy.nav.nodes),
-			workflow.document.graph.nodes.map(({ title, meta }) => `- ${title}${meta ? ` · ${meta}` : ""}`).join("\n"),
-			heading(2, builder.actions),
-			[`- ${builder.search} ${code("⌘K")}`, `- ${builder.tidy} ${code("⌘⇧L")}`, `- ${builder.redo} ${code("⌘⇧Z")}`].join("\n"),
-		),
-	);
+	const builderPage = (path: string, workflow: (typeof workflows)[number]) => {
+		const nodesById = new Map(workflow.document.graph.nodes.map((node) => [node.id, node]));
+		const hasFlow = Object.keys(workflow.edgeActivity).length > 0 || Object.keys(workflow.nodeStates).length > 0;
+		const edges = workflow.document.graph.edges.map((edge) => {
+			const from = nodesById.get(edge.from);
+			const to = nodesById.get(edge.to);
+			const branch = edge.fromPort !== undefined ? from?.branches?.[edge.fromPort] : undefined;
+			const activity = workflow.edgeActivity[edge.id];
+			const fromLabel = branch ? `${from?.title ?? edge.from} (${branch})` : (from?.title ?? edge.from);
+			const toLabel = to?.title ?? edge.to;
+			return `- ${fromLabel} → ${toLabel}${activity ? ` · ${countNumbers.format(activity)}/min` : ""}`;
+		});
+		const actions = [
+			`- ${builder.palette} ${code("A")}`,
+			`- ${builder.search} ${code("⌘K")}`,
+			...(hasFlow ? [`- ${builder.pauseFlow} / ${builder.resumeFlow}`] : []),
+			`- ${builder.guide}`,
+			`- ${builder.tidy} ${code("⌘⇧L")}`,
+			`- ${builder.pan} ${code("V")}`,
+			`- ${builder.select} ${code("S")}`,
+			`- ${builder.undo} ${code("⌘Z")}`,
+			`- ${builder.redo} ${code("⌘⇧Z")}`,
+			`- ${builder.duplicate} ${code("⌘D")}`,
+			`- ${builder.deleteStep} ${code("⌫")}`,
+			`- ${builder.toggleTheme} ${code("⌘⇧T")}`,
+		];
+		return page(
+			path,
+			workflow.name,
+			builder.builderLead,
+			blocks(
+				link(builder.workflows, markdownPath("/workflows", locale)),
+				heading(2, builder.guideTitle),
+				builder.steps.map(([step, description, key]) => `- **${step}** · ${description} (${code(key)})`).join("\n"),
+				heading(2, copy.nav.nodes),
+				workflow.document.graph.nodes.map(({ title, meta }) => `- ${title}${meta ? ` · ${meta}` : ""}`).join("\n"),
+				heading(2, builder.connections),
+				edges.join("\n"),
+				heading(2, builder.actions),
+				actions.join("\n"),
+				templateReadmeBlocks("templates/workflow-builder", locale, { inlineSource: path === "/nodes" }),
+			),
+		);
+	};
 	const chatFixture = JSON.parse(source(`apps/preview/src/fixtures/chat-demo.fixture.${locale}.txt`)) as {
 		request: string;
 		reply: string;
@@ -258,22 +344,6 @@ function routePages(locale: Locale): RoutePages {
 			const path = templatePath(name);
 			const entry = templates[name];
 			const localized = entry[locale];
-			const rawReadme = source(`${path}/README.md`);
-			const rewriteRelativeLinks = (text: string) =>
-				text.replace(/\]\((?!https?:|#)([^)]+)\)/g, (_, target: string) =>
-					`](${new URL(target, `${sourceUrl}/${path}/`).href})`,
-				);
-			const copyIt = rewriteRelativeLinks(parseTemplateCopyIt(rawReadme));
-			const codeFiles = parseTemplateReadmeFiles(rawReadme);
-			const languageFor = (relPath: string) => {
-				if (relPath.endsWith(".css")) return "css";
-				if (relPath.endsWith(".tsx")) return "tsx";
-				return "ts";
-			};
-			const readmeSection = (sectionName: string) => {
-				const body = extractReadmeSection(rawReadme, sectionName);
-				return body ? blocks(heading(2, sectionName), rewriteRelativeLinks(body)) : "";
-			};
 
 			return page(
 				`/${path}`,
@@ -286,33 +356,7 @@ function routePages(locale: Locale): RoutePages {
 					localized.docs.whenToUse.map((line) => `- ${line}`).join("\n"),
 					heading(3, templateListing.notTitle),
 					localized.docs.whenNotToUse.map(({ text }) => `- ${text}`).join("\n"),
-					heading(2, templateListing.compTitle),
-					rewriteRelativeLinks(extractReadmeSection(rawReadme, "Components used")),
-					heading(2, templateListing.codeTitle),
-					copyIt,
-					item(templateListing.github, `https://github.com/moeghashim/tensquads-ui/tree/main/${path}`),
-					...codeFiles.map((relPath) =>
-						blocks(
-							heading(3, relPath),
-							isTemplateSourceFile(relPath)
-								? fence(languageFor(relPath), source(`${path}/${relPath}`))
-								: item("Image", `${sourceUrl}/${path}/${relPath}`),
-						),
-					),
-					heading(2, templateListing.layoutTitle),
-					rewriteRelativeLinks(extractReadmeSection(rawReadme, "Layout")),
-					name === "app-shell" ? blocks(heading(3, templateListing.detail), templateListing.detailBody) : "",
-					heading(2, templateListing.motionTitle),
-					rewriteRelativeLinks(extractReadmeSection(rawReadme, "Motion and reduced motion")),
-					readmeSection("What it shows"),
-					readmeSection("Files"),
-					readmeSection("Copy it"),
-					readmeSection("Data"),
-					templateListing.compTitle === "Components used" ? "" : readmeSection("Components used"),
-					readmeSection("Layout"),
-					readmeSection("Motion and reduced motion"),
-					readmeSection("Right to left"),
-					readmeSection("Accessibility"),
+					templateReadmeBlocks(path, locale, { inlineSource: true }),
 				),
 			);
 		}),
@@ -410,8 +454,21 @@ function routePages(locale: Locale): RoutePages {
 		"/nodes/": [builderPage("/nodes", demoWorkflow("support", locale))],
 		"/nodes/$id": workflows.map((workflow) => builderPage(`/nodes/${workflow.id}`, workflow)),
 		"/workflows": [
-			page("/workflows", builder.workflows, builder.listLead,
-				workflows.map(({ id, name, meta }) => item(name, markdownPath(`/nodes/${id}`, locale), meta)).join("\n"),
+			page(
+				"/workflows",
+				builder.workflows,
+				builder.listLead,
+				blocks(
+					workflows
+						.map(({ id, name, meta, status, stats }) =>
+							[
+								item(name, markdownPath(`/nodes/${id}`, locale), `${meta} (${builder[status]})`),
+								...stats.map(({ label, value }) => `  - **${label}**: ${value}`),
+							].join("\n"),
+						)
+						.join("\n"),
+					templateReadmeBlocks("templates/workflows", locale, { inlineSource: true }),
+				),
 			),
 		],
 		"/chat": [

@@ -220,21 +220,27 @@ function discoverRouteCatalog(rootDir, nameToDir) {
 	const componentRoutes = [...nameToDir.keys()].sort(compareStrings).map((name) => `/components/${name}`);
 	dynamicRoutes.set("components.$name.tsx", componentRoutes);
 
-	// Templates
-	const templatesDir = resolve(rootDir, "templates");
-	const templateSlugs = existsSync(templatesDir)
-		? readdirSync(templatesDir, { withFileTypes: true })
-				.filter((e) => e.isDirectory())
-				.map((e) => e.name)
-				.sort(compareStrings)
-		: [];
+	// Templates served at /templates/$name (defined in template-catalog.ts; /nodes and /workflows have their own routes)
+	const templateCatalogPath = resolve(rootDir, "apps/preview/src/template-catalog.ts");
+	let templateSlugs = [];
+	if (existsSync(templateCatalogPath)) {
+		const catalogSource = readFileSync(templateCatalogPath, "utf8");
+		const start = catalogSource.indexOf("export const templates = {");
+		const end = start >= 0 ? catalogSource.indexOf("export const templateNames", start) : -1;
+		if (start >= 0 && end > start) {
+			templateSlugs = Array.from(
+				catalogSource.slice(start, end).matchAll(/^\t(?:"([a-z0-9-]+)"|([a-z0-9-]+)):\s*\{/gm),
+				(m) => m[1] ?? m[2],
+			).sort(compareStrings);
+		}
+	}
 	dynamicRoutes.set(
 		"templates.$name.tsx",
 		templateSlugs.map((slug) => `/templates/${slug}`),
 	);
 
 	// Nodes workflows
-	const demoWorkflowsPath = resolve(rootDir, "apps/preview/src/components/nodes/demo-workflows.ts");
+	const demoWorkflowsPath = resolve(rootDir, "templates/workflow-builder/demo-workflows.ts");
 	const workflowIds = existsSync(demoWorkflowsPath)
 		? parseConstStringArray(readFileSync(demoWorkflowsPath, "utf8"), "workflowIds")
 		: [];
@@ -826,6 +832,12 @@ function templateSlugFromFile(file) {
 	return match ? match[1] : null;
 }
 
+function templateRoutes(slug, dynamicRoutes) {
+	if (slug === "workflow-builder") return ["/nodes", ...(dynamicRoutes.get("nodes.$id.tsx") ?? [])];
+	if (slug === "workflows") return ["/workflows"];
+	return [`/templates/${slug}`];
+}
+
 function routesFromPreviewRouteFile(file, dynamicRoutes) {
 	const match = /^apps\/preview\/src\/routes\/([^/]+)\.tsx$/.exec(file);
 	if (!match) return null;
@@ -1081,7 +1093,7 @@ export function selectE2E({
 
 			const slug = templateSlugFromFile(current);
 			if (slug) {
-				affectedRoutes.add(`/templates/${slug}`);
+				for (const route of templateRoutes(slug, dynamicRoutes)) affectedRoutes.add(route);
 			}
 
 			if (current.startsWith("e2e/") && current.endsWith(".spec.ts") && !SMOKE_SLICE_RE.test(current)) {
@@ -1206,10 +1218,10 @@ export function selectE2E({
 		// Case 4: Template files under templates/<slug>/**
 		const slug = templateSlugFromFile(file);
 		if (slug) {
-			affectedRoutes.add(`/templates/${slug}`);
+			for (const route of templateRoutes(slug, dynamicRoutes)) affectedRoutes.add(route);
 			if (file.endsWith("README.md")) {
 				docsChanged = true;
-				reasons.push(`Template docs changed: ${file} -> /templates/${slug}`);
+				reasons.push(`Template docs changed: ${file} -> ${templateRoutes(slug, dynamicRoutes).join(", ")}`);
 				continue;
 			}
 			if (/\.(ts|tsx|css)$/.test(file)) {
@@ -1222,7 +1234,7 @@ export function selectE2E({
 						round2,
 					);
 				}
-				reasons.push(`Template changed: ${file} -> /templates/${slug}`);
+				reasons.push(`Template changed: ${file} -> ${templateRoutes(slug, dynamicRoutes).join(", ")}`);
 				continue;
 			}
 			return fullResult(allSpecs, [`Unmapped template file: ${file}`], totalSeconds, round2);

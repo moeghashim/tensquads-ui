@@ -15,7 +15,8 @@ import "../styles/design-system.css";
 import "../styles/site-layout.css";
 import "../styles/stream-demo.css";
 import "../styles/chat-demo.css";
-import "../styles/nodes-builder.css";
+import "../../../../templates/workflow-builder/workflow-builder.css";
+import "../../../../templates/workflows/workflows.css";
 
 export const Route = createRootRoute({
 	head: () => ({

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { builderCopy } from "../../../../templates/workflow-builder/copy";
 import { siteCopy } from "../copy";
 import { mascotMotionCopy, mascotMotionPath } from "../mascot-motion-copy";
 import {
@@ -14,7 +15,6 @@ import type { Locale, PreviewSearch } from "../state";
 import { templateCopy } from "../template-catalog";
 import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure, type DocsTocItem } from "./docs-rail";
 import { DocsSidebar, type DocsSidebarGroup, type DocsSidebarItem } from "./docs-sidebar";
-import { builderCopy } from "./nodes/copy";
 import "../styles/docs-pages.css";
 
 export type FoundationActiveId = "index" | "guide" | "principles" | FoundationName | "mascot-motion";

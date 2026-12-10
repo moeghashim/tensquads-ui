@@ -40,6 +40,71 @@ beforeEach(() => {
 });
 
 describe("Canvas", () => {
+	for (const locale of ["en", "ar"] as const) {
+		it(`keeps repeated and reserved node titles uniquely named in ${locale}`, () => {
+			const end = locale === "en" ? "End" : "النهاية";
+			const reserved = locale === "en" ? "End (1)" : "النهاية (١)";
+			const { getAllByRole, getByRole } = render(
+				<Canvas
+					label="Workflow"
+					locale={locale}
+					graph={{
+						nodes: [end, end, reserved].map((title, index) => ({
+							id: `end-${index}`,
+							kind: "end",
+							title,
+							position: { x: index * 240, y: 0 },
+						})),
+						edges: [],
+					}}
+				/>,
+			);
+			const expected =
+				locale === "en"
+					? ["End (2)", "End (3)", `End: ${reserved}`]
+					: ["النهاية (٢)", "النهاية (٣)", `النهاية: ${reserved}`];
+			for (const name of expected) expect(getByRole("option", { name })).toBeTruthy();
+			expect(
+				getAllByRole("option").map((option) => option.querySelector("[data-slot=workflow-node]")?.textContent),
+			).toEqual([end, end, reserved]);
+		});
+	}
+
+	it("resolves unique node names and refuses shared titles through the agent bridge", async () => {
+		const onSelectionChange = vi.fn();
+		render(
+			<Canvas
+				label="Workflow"
+				graph={{
+					nodes: ["End", "End", "End (1)"].map((title, index) => ({
+						id: `end-${index}`,
+						kind: "end",
+						title,
+						position: { x: index * 240, y: 0 },
+					})),
+					edges: [],
+				}}
+				onSelectionChange={onSelectionChange}
+			/>,
+		);
+		const agent = createAgent();
+		const ref = agent.snapshot()[0]!.ref;
+		const selected = await agent.act({ steps: [{ ref, action: "select", args: [["End (2)"]] }] });
+		expect(selected.ok).toBe(true);
+		expect(onSelectionChange).toHaveBeenCalledWith(
+			{ nodes: ["end-0"], edges: [] },
+			expect.objectContaining({ source: "agent" }),
+		);
+		onSelectionChange.mockClear();
+		const ambiguous = await agent.act({ steps: [{ ref, action: "select", args: [["End"]] }] });
+		expect(ambiguous.ok).toBe(false);
+		expect(ambiguous.error?.message).toContain('"End" matches 3 nodes');
+		expect(ambiguous.error?.message).toContain("End (2) (end-0)");
+		expect(ambiguous.error?.message).toContain("End (3) (end-1)");
+		expect(ambiguous.error?.message).toContain("End (1) (end-2)");
+		expect(onSelectionChange).not.toHaveBeenCalled();
+	});
+
 	it("maps points through the live viewport and rejects outside and overlay points", () => {
 		const handle = { current: null as CanvasHandle | null };
 		const { container, rerender } = render(<Canvas ref={handle} graph={graph} label="Workflow" />);
