@@ -431,6 +431,15 @@ const ar = {
 		reactTitle: "استخدام المكوّنات في React",
 		reactLead: "استورد المكوّنات من مدخل React العام وركّبها في الشاشة.",
 		reactCodeLabel: "ProfileForm.tsx",
+		openuiClientTitle: "عرض الواجهة المتدفقة",
+		openuiClientLead:
+			"اعرض تدفق OpenUI Lang مستقل عبر TensquadsRenderer من @tensquads/ui/openui، أو اعرض ردود المحادثة التي تجمع Markdown وكتل openui عبر ChatReply وuseChat من @tensquads/ui/react.",
+		openuiClientCodeLabel: "GeneratedPanel.tsx",
+		openuiProgramCodeLabel: "برنامج OpenUI متعدد المكوّنات",
+		openuiClientNote:
+			"مرّر خاصية locale النشطة (en أو ar) إلى TensquadsRenderer أو ChatReply. تحقّق من errors.length > 0 داخل onError لأن العارض يستدعيها أيضاً بمصفوفة فارغة عند العرض السليم أو عند زوال الأخطاء. وفي شاشات المحادثة يرسل useChat القيم { locale, turns } إلى نقطة النهاية ويمرّر ChatReply إجراءات الكتل عبر onAction.",
+		openuiProgramNote:
+			"ضع كل عبارة OpenUI Lang في سطر مستقل ومرّر العبارات المسمّاة داخل مصفوفة children للحاوية. اكتب root أولاً ليظهر الهيكل الخارجي أثناء تدفق العبارات اللاحقة.",
 		serverTitle: "إرسال الواجهة من Worker",
 		serverLead:
 			"يتحقق وكيل الخادم من الرسائل عبر readOpenUIRequest (التي تعيد قيمة locale التي يرسلها useChat)، ويبني التعليمات عبر buildSystemPrompt، ويرسل OpenUI Lang كنص عادي.",
@@ -448,6 +457,16 @@ const ar = {
 			'تحمل الوحدات التفاعلية المبنية التوجيه "use client"، لذلك تستطيع Server Components عرضها مباشرة بخصائص قابلة للتسلسل، مع إبقاء معالجات الأحداث وخاصية render والوظائف المساعدة للعميل داخل غلاف "use client". وتبقى themeInitScript وSQUADMATES والرموز والمخططات والأيقونات ومساعدات هندسة سير العمل و@tensquads/ui/openui/server آمنة على الخادم.',
 		nextjsTemplatesNote:
 			"عند نسخ قالب، انسخ أي مجلد قالب مجاور يستورده (مثل templates/app-shell). تستخدم صور قالب الإعداد الدالة makePhoto التي تقبل نص رابط Vite أو كائن الصورة الثابتة في Next.js، لذلك يعمل templates/onboarding في البيئتين دون تعديل.",
+		agentTitle: "شاشات جاهزة للوكلاء",
+		agentLead:
+			"تعمل المكوّنات مع جسر الوكلاء في UI SDK‏ (createAgent وregisterTools من @ui-sdk/react/agent). ثبّت @ui-sdk/react بالإصدار المطابق تماماً لما يثبّته @tensquads/ui‏ (0.1.0-beta.17) لتشارك الحزمتان نسخة واحدة من @ui-sdk/core.",
+		agentInstallLabel: "تثبيت إصدار @ui-sdk/react",
+		agentBridgeLabel: "agent.ts",
+		agentConfirmNote:
+			"أنشئ الجسر مرة واحدة في وحدة تعمل على العميل فقط وأبقِ أدوات WebMCP رافضة تلقائياً عبر allow: (step) => !step.confirm. تحمل إجراءات المال والموافقة والحذف وإلغاء النشر والتطبيق الجماعي السمة data-agent-confirm ليرفضها الجسر حتى يوافق شخص عبر نافذة تأكيد يملكها التطبيق؛ وأضف data-agent-confirm لأي عناصر مالية أو حذف تبنيها بنفسك.",
+		agentReadmeLink: "قراءة قسم Agent-ready screens في README.md",
+		agentDashboardExampleLink: "templates/dashboard/agent.ts (ربط WebMCP رافض للتأكيد تلقائياً)",
+		agentBuilderExampleLink: "templates/workflow-builder/agent.ts (معالج تأكيد محلي للتشغيل النصي)",
 		copy: "نسخ",
 		copied: "تم النسخ",
 		copyFailed: "تعذّر النسخ. حدّد الشيفرة وانسخها يدوياً.",

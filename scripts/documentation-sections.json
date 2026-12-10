@@ -10,7 +10,7 @@
 			},
 			{
 				"title": "Setup and API",
-				"description": "Install, styles, Next.js App Router, OpenUI client and server, and agent-ready screens",
+				"description": "Install, styles, agent skills, React, OpenUI client and server, Next.js App Router, and agent-ready screens",
 				"repoPath": "README.md",
 				"route": "/get-started"
 			},

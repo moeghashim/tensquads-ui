@@ -63,6 +63,7 @@ for (const name of registryOrder) {
 				"CopyButton",
 				"CopyField",
 				"CurrencyInput",
+				"DataTable",
 				"DateRangePicker",
 				"Drawer",
 				"Feedback",

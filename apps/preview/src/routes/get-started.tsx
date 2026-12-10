@@ -10,9 +10,13 @@ import {
 } from "../components/docs-nav";
 import { siteCopy } from "../copy";
 import {
+	agentBridgeExample,
+	agentInstallExample,
 	installExample,
 	nextLayoutExample,
 	nextRouteExample,
+	openuiClientExample,
+	openuiProgramExample,
 	reactExample,
 	skillInstallExample,
 	styleExample,
@@ -31,8 +35,10 @@ function GetStartedPage() {
 		{ id: "styles-heading", label: copy.stylesTitle },
 		{ id: "skills-heading", label: copy.skillsTitle },
 		{ id: "react-heading", label: copy.reactTitle },
+		{ id: "openui-client-heading", label: copy.openuiClientTitle },
 		{ id: "server-heading", label: copy.serverTitle },
 		{ id: "nextjs-heading", label: copy.nextjsTitle },
+		{ id: "agent-heading", label: copy.agentTitle },
 	];
 	const askLead =
 		locale === "ar"
@@ -121,10 +127,31 @@ function GetStartedPage() {
 				<CopyableCode code={reactExample} label={copy.reactCodeLabel} copy={copy} language="tsx" />
 			</section>
 
-			<section className="get-started-section" aria-labelledby="server-heading">
+			<section className="get-started-section" aria-labelledby="openui-client-heading">
 				<div className="get-started-section__heading">
 					<span className="get-started-step" aria-hidden="true">
 						05
+					</span>
+					<div>
+						<h2 id="openui-client-heading">{copy.openuiClientTitle}</h2>
+						<p>{copy.openuiClientLead}</p>
+					</div>
+				</div>
+				<CopyableCode code={openuiClientExample} label={copy.openuiClientCodeLabel} copy={copy} language="tsx" />
+				<p className="get-started-note">{copy.openuiClientNote}</p>
+				<CopyableCode
+					code={openuiProgramExample}
+					label={copy.openuiProgramCodeLabel}
+					copy={copy}
+					language="openui"
+				/>
+				<p className="get-started-note">{copy.openuiProgramNote}</p>
+			</section>
+
+			<section className="get-started-section" aria-labelledby="server-heading">
+				<div className="get-started-section__heading">
+					<span className="get-started-step" aria-hidden="true">
+						06
 					</span>
 					<div>
 						<h2 id="server-heading">{copy.serverTitle}</h2>
@@ -139,7 +166,7 @@ function GetStartedPage() {
 			<section className="get-started-section" aria-labelledby="nextjs-heading">
 				<div className="get-started-section__heading">
 					<span className="get-started-step" aria-hidden="true">
-						06
+						07
 					</span>
 					<div>
 						<h2 id="nextjs-heading">{copy.nextjsTitle}</h2>
@@ -150,6 +177,50 @@ function GetStartedPage() {
 				<CopyableCode code={nextRouteExample} label={copy.nextRouteLabel} copy={copy} language="ts" />
 				<p className="get-started-note">{copy.nextjsBoundariesNote}</p>
 				<p className="get-started-note">{copy.nextjsTemplatesNote}</p>
+			</section>
+
+			<section className="get-started-section" aria-labelledby="agent-heading">
+				<div className="get-started-section__heading">
+					<span className="get-started-step" aria-hidden="true">
+						08
+					</span>
+					<div>
+						<h2 id="agent-heading">{copy.agentTitle}</h2>
+						<p>{copy.agentLead}</p>
+					</div>
+				</div>
+				<CopyableCode code={agentInstallExample} label={copy.agentInstallLabel} copy={copy} language="sh" />
+				<CopyableCode code={agentBridgeExample} label={copy.agentBridgeLabel} copy={copy} language="ts" />
+				<p className="get-started-note">{copy.agentConfirmNote}</p>
+				<ul className="get-started-list">
+					<li className="get-started-doc-link">
+						<a
+							href="https://github.com/moeghashim/tensquads-ui/blob/main/README.md#agent-ready-screens"
+							target="_blank"
+							rel="noreferrer"
+						>
+							{copy.agentReadmeLink}
+						</a>
+					</li>
+					<li className="get-started-doc-link">
+						<a
+							href="https://github.com/moeghashim/tensquads-ui/blob/main/templates/dashboard/agent.ts"
+							target="_blank"
+							rel="noreferrer"
+						>
+							{copy.agentDashboardExampleLink}
+						</a>
+					</li>
+					<li className="get-started-doc-link">
+						<a
+							href="https://github.com/moeghashim/tensquads-ui/blob/main/templates/workflow-builder/agent.ts"
+							target="_blank"
+							rel="noreferrer"
+						>
+							{copy.agentBuilderExampleLink}
+						</a>
+					</li>
+				</ul>
 			</section>
 		</DocsLayout>
 	);

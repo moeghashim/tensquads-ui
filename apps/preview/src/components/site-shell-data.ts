@@ -61,6 +61,26 @@ export function getSiteSearchGroupLabels(locale: Locale) {
 	};
 }
 
+export function getSiteSearchLabels(locale: Locale) {
+	return locale === "ar"
+		? {
+				title: "البحث",
+				placeholder: "ابحث في الصفحات والمكوّنات…",
+				empty: "لا توجد نتائج",
+				navigate: "تنقّل",
+				select: "اختيار",
+				close: "إغلاق",
+			}
+		: {
+				title: "Search",
+				placeholder: "Search pages and components…",
+				empty: "No matches",
+				navigate: "navigate",
+				select: "select",
+				close: "close",
+			};
+}
+
 export function getSiteFooterCopy(locale: Locale) {
 	const copy = siteCopy[locale];
 	return {
