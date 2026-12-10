@@ -145,7 +145,7 @@ tensquads additions:
 ## 8. OpenUI bridge (backend)
 
 - `X.openui.schema.ts` exports `XOpenUISpec` (`name`, `description`, `props`). It is server-safe: it imports `zod` only, with no React and no `"use client"`. `@tensquads/ui/openui/server` registers every spec in `packages/ui/src/openui/server/registry.ts`, so a Next.js route handler can build the prompt (D61).
-- `X.openui.ts` starts with `"use client"`, spreads `XOpenUISpec`, adds `component: X`, and registers the definition in `packages/ui/src/openui/registry.ts`. A parity test fails when a component has one of the two files without the other or without both registry lines.
+- `X.openui.ts` starts with `"use client"`, spreads `XOpenUISpec`, adds the `component`, and calls `registerComponent`. `packages/ui/src/openui/registry.ts` imports it. A parity test (`packages/ui/src/openui/server/server.test.ts`) fails when the server and client registries differ, and it names the missing file.
 - `createTensquadsLibrary(locale)` assembles every definition. It is lazy and memoized.
 - `buildSystemPrompt({ library, locale, persona?, extra? })` returns the prompt text: the component catalogue, the rules, and examples in the requested locale. Arabic prompts have Arabic examples (fixes the website's English-only gap).
 - `providers/anthropic.ts` is the only file that imports `@anthropic-ai/sdk`. Default model `claude-haiku-5-5`. It is exported from `@tensquads/ui/openui/server/anthropic`, not from `./openui/server`, and the SDK is an optional peer dependency (D29). Other providers get their own file and subpath.
