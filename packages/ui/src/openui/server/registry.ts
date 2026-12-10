@@ -1,6 +1,7 @@
 import { createLibrary, defineComponent, type Library } from "@openuidev/lang-core";
 import type { z } from "zod/v4";
 import { AccordionOpenUISpec } from "../../react/Accordion/Accordion.openui.schema.js";
+import { ActivityFeedOpenUISpec } from "../../react/ActivityFeed/ActivityFeed.openui.schema.js";
 import { AgentRunOpenUISpec } from "../../react/AgentRun/AgentRun.openui.schema.js";
 import { AlertBannerOpenUISpec } from "../../react/AlertBanner/AlertBanner.openui.schema.js";
 import { AlertDialogOpenUISpec } from "../../react/AlertDialog/AlertDialog.openui.schema.js";
@@ -39,6 +40,7 @@ import { GoalCardOpenUISpec } from "../../react/GoalCard/GoalCard.openui.schema.
 import { HoursGridOpenUISpec } from "../../react/HoursGrid/HoursGrid.openui.schema.js";
 import { HoverCardOpenUISpec } from "../../react/HoverCard/HoverCard.openui.schema.js";
 import { InputOpenUISpec } from "../../react/Input/Input.openui.schema.js";
+import { InsightCardOpenUISpec } from "../../react/InsightCard/InsightCard.openui.schema.js";
 import { KbdOpenUISpec } from "../../react/Kbd/Kbd.openui.schema.js";
 import { LiveRunsOpenUISpec } from "../../react/LiveRuns/LiveRuns.openui.schema.js";
 import { MenuOpenUISpec } from "../../react/Menu/Menu.openui.schema.js";
@@ -54,6 +56,7 @@ import { RatingOpenUISpec } from "../../react/Rating/Rating.openui.schema.js";
 import { RecordTableOpenUISpec } from "../../react/RecordTable/RecordTable.openui.schema.js";
 import { RollingNumberOpenUISpec } from "../../react/RollingNumber/RollingNumber.openui.schema.js";
 import { RunWaterfallOpenUISpec } from "../../react/RunWaterfall/RunWaterfall.openui.schema.js";
+import { ScatterPlotOpenUISpec } from "../../react/ScatterPlot/ScatterPlot.openui.schema.js";
 import { SegmentedControlOpenUISpec } from "../../react/SegmentedControl/SegmentedControl.openui.schema.js";
 import { SelectOpenUISpec } from "../../react/Select/Select.openui.schema.js";
 import { SkeletonOpenUISpec } from "../../react/Skeleton/Skeleton.openui.schema.js";
@@ -87,6 +90,7 @@ export type OpenUIServerComponentSpec = {
 
 const SERVER_COMPONENT_SPECS: readonly OpenUIServerComponentSpec[] = [
 	AccordionOpenUISpec,
+	ActivityFeedOpenUISpec,
 	AlertBannerOpenUISpec,
 	AlertDialogOpenUISpec,
 	ApprovalCardOpenUISpec,
@@ -120,6 +124,7 @@ const SERVER_COMPONENT_SPECS: readonly OpenUIServerComponentSpec[] = [
 	HoverCardOpenUISpec,
 	HoursGridOpenUISpec,
 	InputOpenUISpec,
+	InsightCardOpenUISpec,
 	KbdOpenUISpec,
 	MenuOpenUISpec,
 	MeterOpenUISpec,
@@ -132,6 +137,7 @@ const SERVER_COMPONENT_SPECS: readonly OpenUIServerComponentSpec[] = [
 	RatingOpenUISpec,
 	RecordTableOpenUISpec,
 	RollingNumberOpenUISpec,
+	ScatterPlotOpenUISpec,
 	SegmentedControlOpenUISpec,
 	SelectOpenUISpec,
 	SkeletonOpenUISpec,
