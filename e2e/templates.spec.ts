@@ -139,6 +139,10 @@ test("dashboard copy instructions support keyboard scrolling", async ({ page }) 
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/dashboard");
 	const instructions = page.locator("#code");
 	const code = instructions.locator(".doc-copy-it__code");
+	// Establish overflow independently of platform font metrics and page gutters.
+	await code.evaluate((element) => {
+		element.style.maxInlineSize = "20ch";
+	});
 	await code.scrollIntoViewIfNeeded();
 	expect(await code.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
 	await expectAccessible(page);
