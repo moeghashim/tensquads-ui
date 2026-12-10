@@ -136,7 +136,7 @@ Copyable page templates live under `templates/`. They are examples, not package 
 Follow [Next.js App Router in README.md](../../../README.md#nextjs-app-router) for the complete setup:
 
 - Install from a pinned commit (Node 20.9+ works for consumer apps) and import `fonts.css`, `tokens.css`, `styles.css`, and `base.css` after `@layer ui-sdk, tensquads;` in `app/globals.css`.
-- Copy portraits with `npx tensquads-ui copy-portraits public/squadmates/portraits` and wrap the body in `<SquadmatePortraits baseUrl="/squadmates/portraits">` in a server `app/layout.tsx` alongside `lang`, `dir`, `data-theme`, and `themeInitScript`.
+- Copy portraits with `npx tensquads-ui copy-portraits public/squadmates/portraits` and wrap the body in `<SquadmatePortraits baseUrl="/squadmates/portraits">` in a server `app/layout.tsx` with `lang` and `dir` on `<html>`. `themeInitScript` sets `data-theme` from the stored choice or the system preference. For a fixed theme, set `data-theme="light"` or `data-theme="dark"` on `<html>` and omit `themeInitScript` and `ThemeToggle`.
 - Built client modules carry `"use client"`, so Server Components can render them directly with serializable props; put event handlers, `render` props, and client helper calls in `"use client"` wrappers. `themeInitScript`, `SQUADMATES`, `@tensquads/ui/tokens`, `@tensquads/ui/schemas`, `@tensquads/ui/icons`, workflow geometry helpers, and `@tensquads/ui/openui/server` stay server-safe.
 - In `app/api/chat/route.ts`, import from `@tensquads/ui/openui/server` and `@tensquads/ui/openui/server/anthropic`.
 

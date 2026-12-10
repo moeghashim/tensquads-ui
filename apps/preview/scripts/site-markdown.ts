@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { documentationIndex, indexLink } from "../../../scripts/documentation-index.mjs";
 import tokens from "../../../design/tokens.json";
 import { squadmateCharacterName } from "../../../packages/ui/src/react/Squadmate/Squadmate";
 import { AgentSlugSchema } from "../../../packages/ui/src/schemas";
@@ -553,6 +554,7 @@ const groups: PageGroup[] = [
 ];
 
 export function buildMarkdown() {
+	const index = documentationIndex();
 	const routes = { en: routePages("en"), ar: routePages("ar") };
 	const routePatterns = groups.flatMap(({ routes }) => routes);
 	for (const [pattern, pages] of Object.entries(routes.en)) {
@@ -574,23 +576,15 @@ export function buildMarkdown() {
 	files["/llms.txt"] = `${blocks(
 		heading(1, "tensquads design system"),
 		`> ${siteCopy.en.designSystem.lead}`,
-		...groups.map(({ title, routes: patterns }) =>
+		...index.sections.map(({ title, entries }) =>
 			blocks(
 				heading(2, title),
-				patterns
-					.flatMap((pattern) =>
-						routes.en[pattern].map(({ path, title, description }) =>
-							item(
-								path === "/get-started" ? siteCopy.en.getStarted : path === "/chat" ? siteCopy.en.nav.chat : title,
-								origin + markdownPath(path),
-								description,
-							),
-						),
-					)
-					.join("\n"),
+				entries.map((entry) => item(entry.title, indexLink(entry, origin, true), entry.description)).join("\n"),
 			),
 		),
 	)}\n`;
+	const order = index.sections.flatMap(({ entries }) => entries.map(({ route }) => route));
+	pages.sort((left, right) => order.indexOf(left.path) - order.indexOf(right.path));
 	files["/llms-full.txt"] = `${pages.map(({ body }) => body).join("\n\n---\n\n")}\n`;
 	return { files, routePatterns };
 }

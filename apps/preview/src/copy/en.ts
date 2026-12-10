@@ -406,7 +406,7 @@ const en = {
 			"Add this to the consumer app's global stylesheet. Import fonts before tokens, component styles, and base.css document defaults.",
 		stylesCodeLabel: "Global stylesheet",
 		stylesNote:
-			"fonts.css self-hosts IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains Mono. Set lang and dir on the html element. Set data-theme to light or dark, or omit it to follow the system preference.",
+			"fonts.css self-hosts IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains Mono. Set lang and dir on the html element. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme to light or dark on html and omit themeInitScript and ThemeToggle.",
 		skillsTitle: "Install the agent skills",
 		skillsLead:
 			"The repository keeps both skills under .agents/skills. The tensquads-ui skill builds on the UI SDK skill.",
@@ -429,7 +429,7 @@ const en = {
 			"buildSystemPrompt accepts locale, mode (ui or chat), library, persona, and extra (use extra to steer the model toward named components). Store ANTHROPIC_API_KEY as a Worker secret and keep credentials out of browser code.",
 		nextjsTitle: "Next.js App Router",
 		nextjsLead:
-			"Install the pinned commit, import the four stylesheets in app/globals.css, run npx tensquads-ui copy-portraits public/squadmates/portraits, and wire themeInitScript and SquadmatePortraits in app/layout.tsx.",
+			"Install the pinned commit, import the four stylesheets in app/globals.css, run npx tensquads-ui copy-portraits public/squadmates/portraits, and wire themeInitScript and SquadmatePortraits in app/layout.tsx. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme on html and omit themeInitScript and ThemeToggle.",
 		nextLayoutLabel: "app/layout.tsx",
 		nextRouteLabel: "app/api/chat/route.ts",
 		nextjsBoundariesNote:

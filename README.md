@@ -127,7 +127,7 @@ The [Motion page](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations
 
 The footer's Credits link opens the home page's Credits section in the selected language. See [Credits](#credits) for the projects we build on.
 
-Coding agents can read two indexes that list the same sections in the same order: start-here docs (`README.md` setup, `DESIGN.md`, and the `tensquads-ui` skill), components, templates, foundations, and guides. Use the repository's [llms.txt](llms.txt) when working from a local checkout or pinned commit; it links to files in this repository. Use the site's [page index](https://tensquads-ui-preview.mohanadgh.workers.dev/llms.txt) when fetching over HTTP; it links to the live `.md` twins, and [llms-full.txt](https://tensquads-ui-preview.mohanadgh.workers.dev/llms-full.txt) bundles every page in index order. Both indexes stay in English.
+Coding agents can read two indexes with the same entries in the same order: start-here docs (Design guide, setup and API, the agent skill, and Home), components, templates, foundations, guides, and demos. Both use one shared inventory. The repository's [llms.txt](llms.txt) links to production Markdown twins where a site page exists and to relative repository paths otherwise. The site's [page index](https://tensquads-ui-preview.mohanadgh.workers.dev/llms.txt) links to its Markdown twins and to GitHub for repository-only documents. [llms-full.txt](https://tensquads-ui-preview.mohanadgh.workers.dev/llms-full.txt) bundles every site page in index order. Both indexes stay in English. For pinned APIs, read the component docs in the installed commit. The Get started twin covers the README's consumer setup; the README also covers repository development.
 
 Every site page has a Markdown twin at its path plus `.md`, served as `text/markdown; charset=utf-8`. The home page uses `/index.md`. Use the footer's View as Markdown link where available, or the HTML discovery link (`rel="alternate"`, `type="text/markdown"`). The builder has no site footer. These discovery links preserve the selected language through `?locale=ar` where translated copy is available. For example, `/foundations/colour.md?locale=ar` has Arabic headings. The preview build generates these documents from the same sources as the HTML pages and fails if a route has no Markdown twin. Generated foundation tables include both light and dark values where the tokens differ by theme.
 
@@ -284,7 +284,7 @@ Follow the [coding-agent reading order](#for-coding-agents). Import library icon
    }
    ```
 
-   Use `lang="ar" dir="rtl"` for Arabic, and set `data-theme="light"` or `data-theme="dark"` if you want a fixed initial theme instead of following the system preference.
+   Use `lang="ar" dir="rtl"` for Arabic. `themeInitScript` sets `data-theme` from the stored choice or the system preference. For a fixed theme, set `data-theme="light"` or `data-theme="dark"` on `<html>` and omit `themeInitScript` and `ThemeToggle`.
 
 5. **Client vs. server-safe imports:**
    - Every built module in `@tensquads/ui/react`, `@tensquads/ui/squadmates`, and `@tensquads/ui/openui` that uses React state, effects, refs, context, browser APIs, or UI SDK client parts starts with `"use client"`. Server Components can import and render those components directly, as long as every prop passed from the server is serializable. Define event handlers and function-valued props such as `render` in a `"use client"` wrapper.
