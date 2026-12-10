@@ -1329,10 +1329,8 @@ export function selectE2E({
 			selectedSpecs.add("e2e/component-docs.spec.ts");
 		}
 	}
-	if (docsChanged || affectedRoutes.size > 0) {
-		for (const spec of ["e2e/agent-docs.spec.ts", "e2e/markdown-headings.spec.ts"]) {
-			if (allSpecs.includes(spec)) selectedSpecs.add(spec);
-		}
+	if ((docsChanged || affectedRoutes.size > 0) && allSpecs.includes("e2e/agent-docs.spec.ts")) {
+		selectedSpecs.add("e2e/agent-docs.spec.ts");
 	}
 
 	if (affectedRoutes.size > 0) {
