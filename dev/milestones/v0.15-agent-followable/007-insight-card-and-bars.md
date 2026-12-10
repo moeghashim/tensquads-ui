@@ -18,7 +18,7 @@ The template README and the site call that list a `BarChart`, but it is not one.
 
 ### InsightCard
 - [ ] Props: `title`, `finding` (the evidence sentence), optional `metric` (value and label), optional `squadmate` (who found it), and an optional action: `actionLabel`, `appliedLabel`, `applied` (controlled) or `defaultApplied`, and `onAppliedChange`.
-- [ ] The action is a toggle button with `aria-pressed`. Its accessible name stays the same when it is pressed. Only the visible label changes, and the change is not announced twice.
+- [ ] The action is a toggle button with `aria-pressed`. Its visible label and its accessible name stay the same when it is pressed, so the name always contains the visible text (WCAG 2.5.3). A status badge (`appliedLabel`, default "Used" / "مُعتمد") in the card foot shows the applied state. The change is not announced twice. (Opus review, 2026-12-09: a visible label that changes on press, with a fixed name, breaks WCAG 2.5.3.)
 - [ ] Facts are neutral text. Green is only for the direction of a change (DESIGN.md, StatTile.md).
 - [ ] The OpenUI definition takes all props except callbacks. A streamed "Use this" sends an action turn, like `ApprovalCard`.
 
