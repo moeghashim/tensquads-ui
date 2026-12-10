@@ -3,6 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { isBuiltin } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { createParser } from "@openuidev/lang-core";
 import { render } from "@testing-library/react";
 import { createElement } from "react";
 import { build } from "vite";
@@ -18,7 +19,7 @@ import {
 	readOpenUIRequest,
 	streamOpenUIResponse,
 } from "./index.js";
-import { getServerComponentSpecs } from "./registry.js";
+import { createServerLibrary, getServerComponentSpecs } from "./registry.js";
 
 describe("OpenUI server helpers", () => {
 	it.each(["en", "ar"] as const)("keeps the default %s prompt identical to explicit UI mode", (locale) => {
@@ -135,6 +136,51 @@ describe("OpenUI server helpers", () => {
 		expect(receivedSystem).toBe("prompt");
 	});
 
+	it("calls only the provider abort hook when the signal aborts", async () => {
+		const signal = new AbortController();
+		const pending = waitPoint();
+		const abort = vi.fn();
+		const close = vi.fn().mockResolvedValue({ done: true });
+		const next = vi
+			.fn()
+			.mockResolvedValueOnce({ done: false, value: "first" })
+			.mockImplementation(async () => {
+				await pending.promise;
+				return { done: true };
+			});
+		const provider = { stream: () => ({ [Symbol.asyncIterator]: () => ({ next, return: close }), abort }) };
+		const response = await streamOpenUIResponse({ provider, system: "prompt", turns: [], signal: signal.signal });
+		signal.abort();
+		expect(abort).toHaveBeenCalledOnce();
+		expect(close).not.toHaveBeenCalled();
+		pending.resolve();
+		expect(await response.text()).toBe("first");
+		expect(close).not.toHaveBeenCalled();
+	});
+
+	it("calls abort and iterator return when the client cancels the response", async () => {
+		const pending = waitPoint();
+		const abort = vi.fn();
+		const close = vi.fn(async () => {
+			pending.resolve();
+			return { done: true };
+		});
+		const next = vi
+			.fn()
+			.mockResolvedValueOnce({ done: false, value: "first" })
+			.mockImplementation(async () => {
+				await pending.promise;
+				return { done: true };
+			});
+		const provider = { stream: () => ({ [Symbol.asyncIterator]: () => ({ next, return: close }), abort }) };
+		const response = await streamOpenUIResponse({ provider, system: "prompt", turns: [] });
+		const reader = response.body!.getReader();
+		expect(new TextDecoder().decode((await reader.read()).value)).toBe("first");
+		await reader.cancel();
+		expect(abort).toHaveBeenCalledOnce();
+		expect(close).toHaveBeenCalledOnce();
+	});
+
 	it("closes a generator cancelled during a pending read without an abort hook", async () => {
 		const pending = waitPoint();
 		const waiting = waitPoint();
@@ -167,10 +213,12 @@ describe("OpenUI server helpers", () => {
 		if (!first) next.mockResolvedValueOnce({ done: false, value: "first" });
 		next.mockRejectedValue(failure);
 		const close = vi.fn().mockResolvedValue({ done: true });
-		const provider = { stream: () => ({ [Symbol.asyncIterator]: () => ({ next, return: close }) }) };
+		const abort = vi.fn();
+		const provider = { stream: () => ({ [Symbol.asyncIterator]: () => ({ next, return: close }), abort }) };
 		const response = streamOpenUIResponse({ provider, system: "prompt", turns: [] });
 		if (first) await expect(response).rejects.toBe(failure);
 		else await expect((await response).text()).rejects.toBe(failure);
+		expect(abort).toHaveBeenCalledOnce();
 		expect(close).toHaveBeenCalledOnce();
 	});
 
@@ -294,23 +342,28 @@ describe("OpenUI server helpers", () => {
 		}
 	});
 
-	it("documents every registered OpenUI component with its exact positional signature in X.md", () => {
-		const root = process.cwd();
-		const mismatches: string[] = [];
-		for (const spec of getServerComponentSpecs()) {
-			const args = Object.entries(spec.props.shape).map(([key, schema]) => {
-				const zodType = (schema as { _zod?: { def?: { type?: string } } })._zod?.def?.type;
-				const optional = zodType === "optional" || zodType === "default" || zodType === "nullable";
-				return optional ? `${key}?` : key;
-			});
-			const expected = `\`${spec.name}(${args.join(", ")})\``;
-			const mdPath = join(root, "packages/ui/src/react", spec.name, `${spec.name}.md`);
-			const content = readFileSync(mdPath, "utf8");
-			if (!content.includes(expected)) {
-				mismatches.push(`${spec.name}: expected ${expected} in packages/ui/src/react/${spec.name}/${spec.name}.md`);
-			}
+	it("matches documented positional signatures to the parser contract", () => {
+		const schema = createServerLibrary("en").toJSONSchema();
+		const parser = createParser(schema);
+		for (const { name } of getServerComponentSpecs()) {
+			const content = readFileSync(join(process.cwd(), "packages/ui/src/react", name, `${name}.md`), "utf8");
+			const signature = content.match(new RegExp("`" + name + "\\(([^)]*)\\)`"));
+			const documented = signature?.[1]?.split(",").map((arg) => arg.trim());
+			const omitted = parser.parse(`root = ${name}()`);
+			const required = new Set(
+				omitted.meta.errors
+					.filter((error) => error.component === name && error.code === "missing-required")
+					.map((error) => error.path),
+			);
+			const parameters = Object.keys(schema.$defs?.[name]?.properties ?? {}).map((key) =>
+				required.has(`/${key}`) ? key : `${key}?`,
+			);
+			expect(parameters.length, name).toBeGreaterThan(0);
+			expect(
+				documented,
+				`${name}: documented ${JSON.stringify(documented)}; parser ${JSON.stringify(parameters)}`,
+			).toEqual(parameters);
 		}
-		expect(mismatches).toEqual([]);
 	});
 });
 

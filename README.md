@@ -466,8 +466,8 @@ interface OpenUIStreamProvider {
 - `input.turns` is the validated `OpenUIRequestTurn[]` array from `readOpenUIRequest`, where each turn is `{ role: "user" | "assistant"; content: string }` (any `ChatActionTurn` has already been converted into a `"user"` turn).
 - `input.signal` is the optional `AbortSignal` forwarded from `streamOpenUIResponse` (for example `request.signal`).
 - Each yielded `string` is a text chunk of the reply: raw OpenUI Lang in `"ui"` mode, or Markdown prose with fenced ```` ```openui ```` blocks in `"chat"` mode. `streamOpenUIResponse` encodes each chunk as UTF-8 into the `text/plain` response body.
-- `abort` cancels the upstream request or stream. `streamOpenUIResponse` calls `stream.abort?.()` when `signal` aborts, when the client cancels the response stream, or when reading the iterator fails, and then calls `iterator.return?.()` to close the iterator.
-- **Error handling:** `streamOpenUIResponse` awaits the first chunk before returning the `Response`. If `stream()` throws or the first `next()` rejects, `streamOpenUIResponse` closes the stream and rejects its promise so the route handler can return an HTTP error status. If a later chunk rejects after streaming begins, `streamOpenUIResponse` closes the stream and errors the `ReadableStream` controller.
+- `abort` cancels the upstream request or stream. When `signal` aborts, `streamOpenUIResponse` calls only `stream.abort?.()`. A provider without an `abort` hook must watch `signal` itself to stop work. When the client cancels the response stream or an iterator read fails, the helper calls `stream.abort?.()` and then `iterator.return?.()` to close the iterator.
+- **Error handling:** `streamOpenUIResponse` awaits the first chunk before returning the `Response`. If `stream()` throws, the helper rejects its promise. If the first `next()` rejects, the helper closes the stream and rejects its promise. The route handler can return an HTTP error status in either case. If a later chunk rejects after streaming begins, `streamOpenUIResponse` closes the stream and errors the `ReadableStream` controller.
 
 Example provider wrapping `fetch`:
 

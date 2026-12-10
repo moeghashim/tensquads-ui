@@ -194,8 +194,8 @@ To use another model provider or a test double, implement `OpenUIStreamProvider`
 
 - `system` is the prompt from `buildSystemPrompt`; `turns` is `OpenUIRequestTurn[]` (`{ role: "user" | "assistant"; content: string }`, with action turns already converted to `"user"` turns); `signal` is the optional `AbortSignal` from `streamOpenUIResponse`.
 - Yield text chunks of OpenUI Lang (or Markdown with fenced ```` ```openui ```` blocks in `"chat"` mode).
-- `streamOpenUIResponse` calls `stream.abort?.()` and `iterator.return?.()` when `signal` aborts, when the client cancels the response, or on read error.
-- Errors thrown before the first chunk reject `streamOpenUIResponse` (after closing the stream); errors thrown after streaming starts close the stream and error the `ReadableStream` controller.
+- When `signal` aborts, `streamOpenUIResponse` calls only `stream.abort?.()`. A provider without an `abort` hook must watch `signal` itself to stop work. When the client cancels the response or an iterator read fails, the helper calls `stream.abort?.()` and then `iterator.return?.()` to close the iterator.
+- If `stream()` throws, `streamOpenUIResponse` rejects. If the first iterator read fails, the helper closes the stream and rejects. Later read failures close the stream and error the `ReadableStream` controller.
 
 ```ts
 import type { OpenUIRequestTurn, OpenUIStreamProvider } from "@tensquads/ui/openui/server";
