@@ -345,7 +345,7 @@ Outside builder pages, `SiteShell` mounts `CommandPalette` with `useCommandPalet
 |---|---|
 | `Pages` / `الصفحات` | Home / الرئيسية (`/`), Get started / البدء (`/get-started`), Foundations / الأسس (`/foundations`), Components / المكوّنات (`/components`), Templates / القوالب (`/templates`), Nodes / العُقَد (`/nodes`), Chat demo / عرض المحادثة (`/chat`), Admin dashboard / لوحة الإدارة (`/dashboards/admin`), Store owner dashboard / لوحة صاحب المتجر (`/dashboards/home`) |
 | `Foundations` / `الأسس` | Design guide (`/foundations/guide`), then one item per foundation page in `foundationNames` (`/foundations/$name`) |
-| `Design reference` / `المرجع التصميمي` | One item per section in `referenceSections`, one per screen in `productScreens` (`/reference/screens/$id`), and one per design in `pageDesigns` (`/reference/pages/$id`) |
+| `Design reference` / `مرجع التصميم` | One item per section in `referenceSections`, one per screen in `productScreens` (`/reference/screens/$id`), and one per design in `pageDesigns` (`/reference/pages/$id`) |
 | `Components` / `المكوّنات` | One item per component in `openUIComponents` followed by `reactOnlyComponents` (`/components/$name`) |
 | `Settings` / `الإعدادات` | Switch to Arabic / التبديل إلى العربية, Switch to English / التبديل إلى الإنجليزية, Theme: Light / السمة: فاتحة, Theme: Dark / السمة: داكنة, Theme: System / السمة: النظام |
 
@@ -390,7 +390,7 @@ Right rail (`.sl-rail`, 15 rem / 240 px on article pages at 1280 px and up): hol
 | `/components` | Components | المكوّنات | — |
 | `/templates` | Templates | القوالب | — |
 | `/workflows` | Workflows | مسارات العمل | `active === "workflows"` |
-| `/reference/screens` | Design reference | المرجع التصميمي | — |
+| `/reference/screens` | Design reference | مرجع التصميم | — |
 
 #### What the gallery passes to the templates
 

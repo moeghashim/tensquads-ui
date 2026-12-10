@@ -168,7 +168,8 @@ export function slugifyHeading(text: string): string {
 export function extractMarkdownToc(markdown: string, level = 2): { id: string; label: string }[] {
 	return parseMarkdown(markdown)
 		.filter(
-			(block): block is Extract<MarkdownBlock, { type: "heading" }> => block.type === "heading" && block.level === level,
+			(block): block is Extract<MarkdownBlock, { type: "heading" }> =>
+				block.type === "heading" && block.level === level,
 		)
 		.map((block) => ({ id: block.id, label: block.text.replace(/[`*]/g, "") }));
 }

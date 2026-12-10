@@ -16,7 +16,12 @@ function tableAfter(marker: string): string[][] {
 	return table
 		.trim()
 		.split("\n")
-		.map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim()));
+		.map((line) =>
+			line
+				.split("|")
+				.slice(1, -1)
+				.map((cell) => cell.trim()),
+		);
 }
 
 function documentedLinks(marker: string): DocumentedLink[] {
@@ -76,11 +81,15 @@ for (const locale of ["en", "ar"] as const) {
 			name: locale === "en" ? "Documentation areas" : "أقسام التوثيق",
 			exact: true,
 		});
-		for (const [rendered, documented] of [[nav, primary], [resources, footer], [sidebar, areas]] as const) {
+		for (const [rendered, documented] of [
+			[nav, primary],
+			[resources, footer],
+			[sidebar, areas],
+		] as const) {
 			await expect(rendered).toBeVisible();
-			await expect.poll(() => renderedLinks(rendered)).toEqual(
-				documented.map((item) => ({ path: item.path, label: item[locale] })),
-			);
+			await expect
+				.poll(() => renderedLinks(rendered))
+				.toEqual(documented.map((item) => ({ path: item.path, label: item[locale] })));
 		}
 		await expect(sidebar.locator('[aria-current="page"]')).toHaveText(
 			areas.find(({ path }) => path === "/workflows")?.[locale] ?? "",
@@ -108,10 +117,13 @@ for (const locale of ["en", "ar"] as const) {
 
 test("builder theme action persists under the documented storage key", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
-	await page.getByRole("banner").getByRole("button", { name: /^Search/ }).click();
+	await page
+		.getByRole("banner")
+		.getByRole("button", { name: /^Search/ })
+		.click();
 	const dialog = page.getByRole("dialog", { name: "Search workflow" });
 	await dialog.getByRole("combobox").fill("Toggle theme");
-	await dialog.getByRole("option", { name: "Toggle theme", exact: true }).click();
+	await dialog.getByRole("option", { name: /^Toggle theme(?:\s|$)/ }).click();
 	await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 	await expect.poll(() => page.evaluate((key) => localStorage.getItem(key), themeKey)).toBe("dark");
 });
