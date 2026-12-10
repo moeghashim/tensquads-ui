@@ -32,7 +32,9 @@ test("the agent index covers every page and the full document follows index orde
 			.map((path) => `https://github.com/moeghashim/tensquads-ui/blob/main/${path}`)
 			.sort(),
 	);
-	const paths = [...new Set(targets.filter((target) => target.origin === siteOrigin).map((target) => target.pathname))];
+	const paths = [
+		...new Set(targets.filter((target) => target.origin === siteOrigin).map((target) => target.pathname)),
+	];
 	expect(paths[0]).toBe("/foundations/guide.md");
 	expect(paths).toEqual(
 		expect.arrayContaining([
