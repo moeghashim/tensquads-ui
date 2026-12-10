@@ -24,6 +24,8 @@ A full-viewport workflow editor for building and inspecting multi-step agent gra
 
 Copy the `templates/workflow-builder/` folder into your app. Keep all files in the folder together.
 
+Follow the [agent bridge dependency setup](../../README.md#agent-ready-screens) for the direct UI SDK dependency.
+
 Import the library stylesheets in order, then import `workflow-builder.css`:
 
 ```css
@@ -61,6 +63,8 @@ export function BuilderPage() {
 
 `WorkflowBuilder` mounts `registerBuilderAgentTools()` from `./agent` in an effect, registering WebMCP tools (`allow: (step) => !step.confirm`) when `document.modelContext` is available and removing them when the person leaves the page. Browsers without `document.modelContext` see no change. Selecting "Watch Petra build" runs a local scripted sequence of `agent.act` steps (insert an agent node, rename it, connect it, move it, and delete a step through Canvas's confirmed `remove()` action) with no model, network call, or API key. The script captures the inserted node ID from the graph change. Rename, connect, and move reselect that ID through the Canvas agent bridge and verify the selection before acting. Each step checks the resulting graph before logging success. A missing node or failed check stops the run and logs a short reason. Every step enters undo history, and the delete waits for the person's answer in `AlertDialog`. The run opens the sheet a step needs and restores its previous state afterward. Start a new run after completion, stop, or failure with the builder-bar "Watch Petra build" button or its responsive overflow menu item.
 
+WebMCP calls refuse confirmation-marked steps without opening a dialog. Only the local script installs the confirmation handler for its delete. Cancel keeps the target node and completes the run with a cancelled delete row. Stop or Close ends the active run and keeps edits already made; use Undo to reverse them.
+
 ## Data
 
 Demo data lives in `templates/workflow-builder/demo-workflows.ts` (`workflowIds`, `isWorkflowId`, `demoWorkflow`). Each `DemoWorkflow` has:
@@ -81,6 +85,10 @@ Demo graphs and positions:
 - **Store onboarding (`onboarding`)**: 3 nodes — `start` (`292, 346`), `prepare` (`500, 346`, `set-state`), `end` (`765, 346`); 2 edges.
 
 `StepInspector` offers three squadmate options for `agent` steps: `pisa` (Orders / الطلبات), `delphi` (Analytics / التحليلات), and `petra` (`AGENT_ROLE_TO_SLUG.master`, Coordinator / التنسيق).
+
+The Petra script names its inserted node `Order follow-up` / `متابعة الطلب`, connects it to the first `end` node (or the first non-`start` node), and moves it to `{ x: 700, y: 120 }`. It requests deletion of `faq` when present, otherwise the first node whose kind is neither `start` nor `end`, or the inserted node if neither exists. Targets come from the graph at run start.
+
+`PetraRunPanel` accepts `locale`, `phase` (`planning`, `running`, `waiting`, `done`, or `stopped`), `steps` (`readonly AgentRunStep[]`), `reducedMotion`, `onStop`, and `onClose`. Stop appears during planning, running, and waiting; Close is always available.
 
 ## Components used
 
