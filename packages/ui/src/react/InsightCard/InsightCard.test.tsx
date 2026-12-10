@@ -1,11 +1,23 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
+import { createAgent } from "@ui-sdk/react/agent";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getRegisteredComponents, TensquadsRenderer } from "../../openui/index.js";
 import { InsightCard } from "./InsightCard.js";
 
-afterEach(cleanup);
+const seenSteps: Array<{ ref: string; action: string; confirm?: string }> = [];
+const agent = createAgent({
+	allow: (step) => {
+		seenSteps.push({ ref: step.ref, action: step.action, confirm: step.confirm });
+		return !step.confirm;
+	},
+});
+
+afterEach(() => {
+	seenSteps.length = 0;
+	cleanup();
+});
 
 describe("InsightCard", () => {
 	it("renders title, finding, neutral metric, and squadmate attribution", () => {
@@ -176,5 +188,98 @@ describe("InsightCard", () => {
 			);
 			cleanup();
 		}
+	});
+
+	it("exposes the action as a toggle in the agent snapshot and toggles via agent without confirmation", async () => {
+		const onAppliedChange = vi.fn();
+		const { getByRole, container } = render(
+			<InsightCard
+				title="Late-night gap"
+				finding="Zero competitors after 01:00."
+				actionLabel="Use this"
+				appliedLabel="Used"
+				onAppliedChange={onAppliedChange}
+			/>,
+		);
+
+		const entries = agent.snapshot().filter((entry) => !entry.offPage && entry.component !== "more");
+		expect(entries).toEqual([
+			expect.objectContaining({
+				component: "toggle",
+				label: "Use this",
+				pressed: false,
+			}),
+		]);
+
+		const press = await agent.act({ steps: [{ ref: "Use this", action: "setPressed", args: [true] }] });
+		expect(press.ok, press.error?.message).toBe(true);
+		expect(seenSteps.at(-1)?.confirm).toBeUndefined();
+		expect(onAppliedChange).toHaveBeenCalledWith(true);
+		expect(getByRole("button", { name: "Use this" })).toHaveAttribute("aria-pressed", "true");
+		expect(container.querySelector('[data-slot="insight-card-applied"]')).toHaveTextContent("Used");
+
+		const unpress = await agent.act({ steps: [{ ref: "Use this", action: "setPressed", args: [false] }] });
+		expect(unpress.ok, unpress.error?.message).toBe(true);
+		expect(seenSteps.at(-1)?.confirm).toBeUndefined();
+		expect(onAppliedChange).toHaveBeenCalledWith(false);
+		expect(getByRole("button", { name: "Use this" })).toHaveAttribute("aria-pressed", "false");
+		expect(container.querySelector('[data-slot="insight-card-applied"]')).toBeNull();
+	});
+
+	it("respects sync veto, async pending/veto/rejection, and disabled state", async () => {
+		const veto = vi.fn(() => false);
+		const view = render(
+			<InsightCard title="Gap" finding="Evidence." actionLabel="Use this" onAppliedChange={veto} />,
+		);
+		const button = view.getByRole("button", { name: "Use this" });
+		fireEvent.click(button);
+		expect(veto).toHaveBeenCalledWith(true);
+		expect(button).toHaveAttribute("aria-pressed", "false");
+
+		let resolveAsync!: (value: boolean) => void;
+		const asyncHandler = vi.fn(
+			() =>
+				new Promise<boolean>((resolve) => {
+					resolveAsync = resolve;
+				}),
+		);
+		view.rerender(
+			<InsightCard title="Gap" finding="Evidence." actionLabel="Use this" onAppliedChange={asyncHandler} />,
+		);
+		fireEvent.click(button);
+		expect(button).toBeDisabled();
+		resolveAsync(false);
+		await waitFor(() => expect(button).not.toBeDisabled());
+		expect(button).toHaveAttribute("aria-pressed", "false");
+
+		let rejectAsync!: (reason?: unknown) => void;
+		const rejectingHandler = vi.fn(
+			() =>
+				new Promise<boolean>((_, reject) => {
+					rejectAsync = reject;
+				}),
+		);
+		view.rerender(
+			<InsightCard title="Gap" finding="Evidence." actionLabel="Use this" onAppliedChange={rejectingHandler} />,
+		);
+		fireEvent.click(button);
+		expect(button).toBeDisabled();
+		rejectAsync(new Error("network"));
+		await waitFor(() => expect(button).not.toBeDisabled());
+		expect(button).toHaveAttribute("aria-pressed", "false");
+
+		const disabledHandler = vi.fn();
+		view.rerender(
+			<InsightCard
+				title="Gap"
+				finding="Evidence."
+				actionLabel="Use this"
+				disabled
+				onAppliedChange={disabledHandler}
+			/>,
+		);
+		expect(button).toBeDisabled();
+		fireEvent.click(button);
+		expect(disabledHandler).not.toHaveBeenCalled();
 	});
 });
