@@ -1,0 +1,343 @@
+- text: tensquads
+- button "Petra, Open squad panel":
+  - img "Petra, Running skill"
+  - text: Petra
+- text: Demo data
+- main "Researching your market":
+  - region "Researching your market":
+    - heading "Researching your market" [level=2]
+    - text: Machu · Market researcher
+    - list:
+      - listitem "Idea, done":
+        - img "Petra, Done"
+      - listitem "Market, current":
+        - img "Machu, Planning"
+      - listitem "Website, upcoming":
+        - img "Angkor, Idle"
+      - listitem "Menu, upcoming":
+        - img "Alexandria, Idle"
+      - listitem "Launch, upcoming":
+        - img "Rio, Idle"
+  - heading "Olaya District burger market research · Mid-range" [level=1]
+  - paragraph: Conducted by Machu · 2 km radius around Olaya District
+  - button "Build website with these insights"
+  - article: Competitors mapped 6 Within 2 km
+  - article: Reviews analysed 1,240 Maps & delivery apps
+  - article: Avg classic burger SAR 38 Your target SAR 34
+  - article: Late-night gap After 01:00 0 of 6 open
+  - radiogroup "Price level filter":
+    - radio "All prices" [checked]
+    - radio "Budget"
+    - radio "Mid"
+    - radio "Premium"
+  - text: Open now
+  - switch "Open now"
+  - heading "Who the competitors are" [level=2]
+  - text: "6"
+  - paragraph: Select a pin or row to inspect a competitor
+  - region "Olaya District · 2 km":
+    - text: Olaya District · 2 km Your spot
+    - button "1, Griddle & Co." [pressed]: "1"
+    - button "2, Olaya Smash House": "2"
+    - button "3, Stack & Bun": "3"
+    - button "4, Copper Grill": "4"
+    - button "5, Lane 9 Burgers": "5"
+    - button "6, Cedar Patty": "6"
+    - text: Griddle & Co. Mid
+    - term: Signature item
+    - definition: Classic Double Smash · SAR 41
+    - term: Reviews
+    - definition: 4.6 (412)
+    - term: Hours
+    - definition: 12:00 – 01:00
+    - term: Customers praise
+    - definition: Crispy lacy edges and consistent brioche toast.
+    - term: Common complaint
+    - definition: 45-minute delivery waits on Thursday nights.
+  - heading "Competitors" [level=2]
+  - paragraph: Select a pin or row to inspect a competitor
+  - table "District burger competitors":
+    - caption: District burger competitors
+    - rowgroup:
+      - row "Competitor Distance Rating Classic Hours":
+        - columnheader "Competitor"
+        - columnheader "Distance"
+        - columnheader "Rating"
+        - columnheader "Classic"
+        - columnheader "Hours"
+    - rowgroup:
+      - row "1 Griddle & Co. Classic Double Smash 0.4 km 4.6 (412) SAR 41 12:00 – 01:00" [selected]:
+        - cell "1 Griddle & Co. Classic Double Smash"
+        - cell "0.4 km"
+        - cell "4.6 (412)"
+        - cell "SAR 41"
+        - cell "12:00 – 01:00"
+      - row "2 Olaya Smash House Olaya Smash Stack 0.7 km 4.4 (288) SAR 38 13:00 – 00:30":
+        - cell "2 Olaya Smash House Olaya Smash Stack"
+        - cell "0.7 km"
+        - cell "4.4 (288)"
+        - cell "SAR 38"
+        - cell "13:00 – 00:30"
+      - row "3 Stack & Bun House Single Burger 1.1 km 4.2 (195) SAR 32 11:30 – 00:00":
+        - cell "3 Stack & Bun House Single Burger"
+        - cell "1.1 km"
+        - cell "4.2 (195)"
+        - cell "SAR 32"
+        - cell "11:30 – 00:00"
+      - row "4 Copper Grill Wagyu Brioche Melt 1.3 km 4.7 (164) SAR 48 16:00 – 01:00":
+        - cell "4 Copper Grill Wagyu Brioche Melt"
+        - cell "1.3 km"
+        - cell "4.7 (164)"
+        - cell "SAR 48"
+        - cell "16:00 – 01:00"
+      - row "5 Lane 9 Burgers Crispy Smash 1.6 km 3.9 (118) SAR 33 12:00 – 23:30":
+        - cell "5 Lane 9 Burgers Crispy Smash"
+        - cell "1.6 km"
+        - cell "3.9 (118)"
+        - cell "SAR 33"
+        - cell "12:00 – 23:30"
+      - row "6 Cedar Patty Truffle Swiss Melt 1.9 km 4.5 (63) SAR 39 13:00 – 00:30":
+        - cell "6 Cedar Patty Truffle Swiss Melt"
+        - cell "1.9 km"
+        - cell "4.5 (63)"
+        - cell "SAR 39"
+        - cell "13:00 – 00:30"
+  - heading "Comparable classic burger price" [level=2]
+  - paragraph: SAR per house burger · your SAR 34 plan compared with nearby competitors
+  - list:
+    - listitem:
+      - text: Copper Grill SAR 48
+      - 'button "Copper Grill: SAR 48"'
+    - listitem:
+      - text: Griddle & Co. SAR 41
+      - 'button "Griddle & Co.: SAR 41"'
+    - listitem:
+      - text: Cedar Patty SAR 39
+      - 'button "Cedar Patty: SAR 39"'
+    - listitem:
+      - text: Olaya Smash House SAR 38
+      - 'button "Olaya Smash House: SAR 38"'
+    - listitem:
+      - text: Your spot You SAR 34
+      - 'button "Your spot (You): SAR 34"'
+    - listitem:
+      - text: Lane 9 Burgers SAR 33
+      - 'button "Lane 9 Burgers: SAR 33"'
+    - listitem:
+      - text: Stack & Bun SAR 32
+      - 'button "Stack & Bun: SAR 32"'
+  - list:
+    - listitem: You
+    - listitem: Target price (SAR 34)
+  - heading "Price vs rating" [level=2]
+  - paragraph: Positioning across nearby competitors · solid dot marks your planned spot
+  - region "Price vs rating":
+    - paragraph: "Your spot: Rating 4.7, Classic burger price (SAR) SAR 34"
+    - button "Stack & Bun, Rating 4.2, Classic burger price (SAR) SAR 32"
+    - button "Lane 9 Burgers, Rating 3.9, Classic burger price (SAR) SAR 33"
+    - button "Olaya Smash House, Rating 4.4, Classic burger price (SAR) SAR 38"
+    - button "Cedar Patty, Rating 4.5, Classic burger price (SAR) SAR 39"
+    - button "Griddle & Co., Rating 4.6, Classic burger price (SAR) SAR 41" [pressed]
+    - button "Copper Grill, Rating 4.7, Classic burger price (SAR) SAR 48"
+    - text: Griddle & Co. SAR 41 · 4.6 Classic Double Smash · 12:00 – 01:00
+  - heading "When they are open" [level=2]
+  - paragraph: Hourly coverage from 11:00 to 03:00 · highlighted window has zero local competitors
+  - text: 0 open after 01:00
+  - table "Competitor opening hours in Olaya District":
+    - caption: Competitor opening hours in Olaya District
+    - rowgroup:
+      - row "11 :00 12 :00 13 :00 14 :00 15 :00 16 :00 17 :00 18 :00 19 :00 20 :00 21 :00 22 :00 23 :00 00 :00 01 :00 02 :00":
+        - cell
+        - columnheader "11 :00"
+        - columnheader "12 :00"
+        - columnheader "13 :00"
+        - columnheader "14 :00"
+        - columnheader "15 :00"
+        - columnheader "16 :00"
+        - columnheader "17 :00"
+        - columnheader "18 :00"
+        - columnheader "19 :00"
+        - columnheader "20 :00"
+        - columnheader "21 :00"
+        - columnheader "22 :00"
+        - columnheader "23 :00"
+        - columnheader "00 :00"
+        - columnheader "01 :00"
+        - columnheader "02 :00"
+    - rowgroup:
+      - row "Griddle & Co. closed open open open open open open open open open open open open open closed, gap closed, gap":
+        - rowheader "Griddle & Co."
+        - cell "closed"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "closed, gap"
+        - cell "closed, gap"
+      - row "Olaya Smash House closed closed open open open open open open open open open open open open closed, gap closed, gap":
+        - rowheader "Olaya Smash House"
+        - cell "closed"
+        - cell "closed"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "closed, gap"
+        - cell "closed, gap"
+      - row "Stack & Bun closed open open open open open open open open open open open open closed closed, gap closed, gap":
+        - rowheader "Stack & Bun"
+        - cell "closed"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "closed"
+        - cell "closed, gap"
+        - cell "closed, gap"
+      - row "Copper Grill closed closed closed closed closed open open open open open open open open open closed, gap closed, gap":
+        - rowheader "Copper Grill"
+        - cell "closed"
+        - cell "closed"
+        - cell "closed"
+        - cell "closed"
+        - cell "closed"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "closed, gap"
+        - cell "closed, gap"
+      - row "Lane 9 Burgers closed open open open open open open open open open open open open closed closed, gap closed, gap":
+        - rowheader "Lane 9 Burgers"
+        - cell "closed"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "closed"
+        - cell "closed, gap"
+        - cell "closed, gap"
+      - row "Cedar Patty closed closed open open open open open open open open open open open open closed, gap closed, gap":
+        - rowheader "Cedar Patty"
+        - cell "closed"
+        - cell "closed"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "closed, gap"
+        - cell "closed, gap"
+      - row "Your spot closed closed closed closed closed closed closed open open open open open open open open open":
+        - rowheader "Your spot"
+        - cell "closed"
+        - cell "closed"
+        - cell "closed"
+        - cell "closed"
+        - cell "closed"
+        - cell "closed"
+        - cell "closed"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+        - cell "open"
+  - heading "What customers say" [level=2]
+  - paragraph: Most repeated themes across 1,240 public reviews
+  - heading "Top praise" [level=3]
+  - list:
+    - listitem:
+      - text: “Crispy seared edges on the patty” 312
+      - 'button "“Crispy seared edges on the patty”: 312"'
+    - listitem:
+      - text: “Soft brioche bun that holds up” 224
+      - 'button "“Soft brioche bun that holds up”: 224"'
+    - listitem:
+      - text: “Fast counter pickup under 10 minutes” 168
+      - 'button "“Fast counter pickup under 10 minutes”: 168"'
+  - heading "Top complaints" [level=3]
+  - list:
+    - listitem:
+      - text: “45+ min delivery waits on weekends” 148
+      - 'button "“45+ min delivery waits on weekends”: 148"'
+    - listitem:
+      - text: “Soggy buns by the time it arrives” 119
+      - 'button "“Soggy buns by the time it arrives”: 119"'
+    - listitem:
+      - text: “Closed when late-night cravings hit” 94
+      - 'button "“Closed when late-night cravings hit”: 94"'
+  - heading "The gaps you can own" [level=2]
+  - paragraph: Pick the insights Angkor should carry straight into your website
+  - article:
+    - heading "No late-night smash burgers within 2 km" [level=3]
+    - paragraph: Every competitor in Olaya District closes by 01:00. Opening till 03:00 captures the entire post-midnight delivery and pickup window.
+    - text: Applied to website
+    - button "Use this" [pressed]
+    - img "Machu, Done"
+    - text: Machu
+  - article:
+    - heading "Average classic burger SAR 38; yours can sit at SAR 34" [level=3]
+    - paragraph: Positioning your Classic Smash at SAR 34 undercuts the area average by 11% while staying above budget single-patty chains.
+    - text: Applied to website
+    - button "Use this" [pressed]
+    - img "Machu, Done"
+    - text: Machu
+  - article:
+    - heading "Complaints about slow delivery at 3 of 6 places" [level=3]
+    - paragraph: 148 reviews cite 45+ minute waits and soggy buns. Vented packaging and an 18-minute prep promise stand out immediately.
+    - button "Use this"
+    - img "Machu, Done"
+    - text: Machu
+  - textbox "Message Petra":
+    - /placeholder: Message Petra without interrupting…
+  - button "Send"
+- alert

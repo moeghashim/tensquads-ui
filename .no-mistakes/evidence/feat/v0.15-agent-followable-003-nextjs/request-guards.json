@@ -1,0 +1,30 @@
+[
+  {
+    "name": "invalid JSON",
+    "status": 400,
+    "response": {
+      "error": "invalid_json"
+    }
+  },
+  {
+    "name": "oversized",
+    "status": 413,
+    "response": {
+      "error": "body_too_large"
+    }
+  },
+  {
+    "name": "missing user",
+    "status": 400,
+    "response": {
+      "error": "missing_user_turn"
+    }
+  },
+  {
+    "name": "invalid locale",
+    "status": 400,
+    "response": {
+      "error": "invalid_request"
+    }
+  }
+]

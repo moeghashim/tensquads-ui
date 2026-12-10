@@ -1,0 +1,45 @@
+import {chromium,expect} from '@playwright/test';
+import {writeFile} from 'node:fs/promises';
+const out='~/.no-mistakes/evidence/01M9F6F4VXD17PQEX1P56NG2FD';
+const browser=await chromium.launch();
+try {
+const context=await browser.newContext({reducedMotion:'reduce',colorScheme:'dark',viewport:{width:1440,height:1000}});
+const page=await context.newPage(); const errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+await page.goto('http://127.0.0.1:64304/qa-market');
+await expect(page.locator('[data-research-phase="result"]')).toBeVisible();
+await page.getByRole('radio',{name:'Budget',exact:true}).click();
+await expect(page.getByRole('radio',{name:'Budget',exact:true})).toBeChecked();
+await page.getByRole('button',{name:'Build website with these insights'}).click();
+await expect(page.locator('[data-website-status="ready"]')).toBeVisible();
+await page.getByRole('radio',{name:'Mobile',exact:true}).click();
+await expect(page.getByRole('radio',{name:'Mobile',exact:true})).toBeChecked();
+await page.screenshot({path:`${out}/market-to-website-mobile.png`,fullPage:true});
+const webImages=await page.locator('.ob-mini-dish img').evaluateAll(imgs=>imgs.map(i=>({src:i.src,loaded:i.complete&&i.naturalWidth>0})));
+expect(webImages).toHaveLength(4); expect(webImages.every(i=>i.loaded&&!i.src.includes('object'))).toBe(true);
+await page.getByRole('button',{name:'Try interactive menu',exact:true}).click();
+await expect(page.locator('[data-onboarding-stage="menu"]')).toBeVisible();
+await page.getByRole('button',{name:'Customise Classic Smash',exact:true}).click();
+await expect(page.getByRole('dialog')).toBeVisible();
+
+const dialog=page.getByRole('dialog');
+const photo=dialog.getByRole('img',{name:'Classic Smash'});
+await expect(photo).toBeVisible();
+expect(await photo.evaluate(i=>i.complete&&i.naturalWidth>0&&!i.srcset.includes('object'))).toBe(true);
+await dialog.getByRole('radio',{name:'Triple (+SAR 8)',exact:true}).click();
+await dialog.getByRole('switch',{name:'Smoked beef bacon',exact:true}).click();
+await expect(dialog.getByRole('button',{name:'Add to order · SAR 48',exact:true})).toBeVisible();
+console.log(await dialog.ariaSnapshot());
+await page.screenshot({path:`${out}/customise.png`,fullPage:true});
+await dialog.getByRole('button',{name:'Add to order · SAR 48',exact:true}).click();
+await expect(dialog).not.toBeVisible();
+await expect(page.getByRole('complementary',{name:'Your order'})).toContainText('SAR 169.05');
+await page.screenshot({path:`${out}/cart-total.png`,fullPage:true});
+await page.getByRole('button',{name:'Place order',exact:true}).click();
+console.log(await page.locator('body').ariaSnapshot());
+await page.screenshot({path:`${out}/checkout.png`,fullPage:true});
+await writeFile(`${out}/checkout.txt`,await page.locator('body').ariaSnapshot());
+expect(errors).toEqual([]);
+await writeFile(`${out}/interact-stage1.json`,JSON.stringify({errors,webImages},null,2));
+}finally{await browser.close()}

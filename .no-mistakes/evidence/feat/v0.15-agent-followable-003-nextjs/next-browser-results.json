@@ -1,0 +1,35 @@
+{
+  "results": [
+    {
+      "name": "Arabic dark RTL SSR Dashboard, portraits and directly rendered Distribution, StatTile and WorkflowCard hydrate",
+      "result": "pass",
+      "errors": []
+    },
+    {
+      "name": "Copied onboarding menu resolves Next static images, opens customization and checks out",
+      "result": "pass",
+      "errors": []
+    },
+    {
+      "name": "Reduced-motion market deep link hydrates and reaches completed research",
+      "result": "pass",
+      "errors": []
+    },
+    {
+      "name": "Reduced-motion website deep link hydrates, loads preview photos and switches device and locale",
+      "result": "pass",
+      "errors": []
+    },
+    {
+      "name": "Route handler streams synthetic OpenUI, matches executable client catalogue and rejects invalid input",
+      "result": "pass",
+      "errors": []
+    },
+    {
+      "name": "Client OpenUI renderer displays route-produced program in a production Next page",
+      "result": "pass",
+      "errors": []
+    }
+  ],
+  "allBrowserErrors": []
+}

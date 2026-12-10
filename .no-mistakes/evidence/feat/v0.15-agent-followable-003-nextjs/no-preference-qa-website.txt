@@ -1,0 +1,70 @@
+- text: tensquads
+- button "Petra, Open squad panel":
+  - img "Petra, Running skill"
+  - text: Petra
+- text: Demo data
+- main "Building your website":
+  - region "Building your website":
+    - heading "Building your website" [level=2]
+    - text: Angkor · Website builder
+    - list:
+      - listitem "Idea, done":
+        - img "Petra, Done"
+      - listitem "Market, done":
+        - img "Machu, Done"
+      - listitem "Website, current":
+        - img "Angkor, Running skill"
+      - listitem "Menu, upcoming":
+        - img "Alexandria, Idle"
+      - listitem "Launch, upcoming":
+        - img "Rio, Idle"
+  - heading "Your website is ready" [level=1]
+  - paragraph: Click any section to inspect why Angkor built it that way
+  - button "Back to research"
+  - button "Try interactive menu"
+  - radiogroup "Device preview":
+    - radio "Desktop" [checked]
+    - radio "Mobile"
+  - radiogroup "Site language":
+    - radio "English" [checked]
+    - radio "العربية"
+  - heading "Angkor, Done Angkor Build steps" [level=2]:
+    - img "Angkor, Done"
+    - text: Angkor Build steps
+  - list "Build steps":
+    - listitem:
+      - button "Hero & late-night promise Open till 3 am — no one else is Done"
+    - listitem:
+      - button "Our craft & packaging Fixes soggy-bun complaints Done"
+    - listitem:
+      - button "Menu preview Priced under the area average Done"
+    - listitem:
+      - button "Location & hours Olaya District · 18:00 – 03:00 daily Done"
+  - text: nightgriddle.sa Ready
+  - article:
+    - button "Open till 3 am — no one else is Crisp smash burgers in Olaya District, hot until 3 am"
+    - text: Double-seared beef on toasted brioche, made to order from evening through late night. Classic Smash at SAR 34. Open daily until 03:00 while every nearby burger spot closes by 01:00.
+    - button "Order from interactive menu"
+  - article:
+    - button "Fixes soggy-bun complaints Built for the ride home, not just the counter"
+    - text: We sear two 90 g patties to a lacy edge, rest them for 20 seconds, and pack every order in steam-vented cartons so the brioche stays crisp across Olaya District.
+  - article:
+    - button "Priced under the area average Four focused burgers, made to order"
+    - text: Classic Smash at SAR 34 — 11% below the SAR 38 district average.
+    - img "Classic Smash"
+    - text: Classic Smash SAR 34
+    - img "Truffle Swiss"
+    - text: Truffle Swiss SAR 42
+    - img "Nashville Crispy"
+    - text: Nashville Crispy SAR 38
+    - img "Smoky BBQ Bacon"
+    - text: Smoky BBQ Bacon SAR 44
+  - article:
+    - button "Olaya District · 18:00 – 03:00 daily Visit or pick up in Olaya District"
+    - paragraph: Parkway & Cedar Rd corner, Olaya District
+    - paragraph: Daily · 18:00 – 03:00
+    - paragraph: Counter pickup in 12 min · local delivery in 22 min
+  - textbox "Message Petra":
+    - /placeholder: Message Petra without interrupting…
+  - button "Send"
+- alert

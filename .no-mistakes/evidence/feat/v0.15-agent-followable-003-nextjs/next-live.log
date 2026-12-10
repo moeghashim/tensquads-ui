@@ -1,0 +1,226 @@
+
+> @tensquads/ui@0.1.0 prepare
+> node scripts/build.mjs
+
+
+added 30 packages in 2s
+
+added 10 packages in 1s
+Copied 52 portrait files to {run-worktree}/.test-next-an04EC/public/squadmates/portraits. Pass baseUrl="/squadmates/portraits" to <SquadmatePortraits>.
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 672ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1406ms
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.next/dev/types/**/*.ts'
+
+  Finished TypeScript in 700ms ...
+  Collecting page data using 6 workers ...
+  Generating static pages using 6 workers (0/5) ...
+  Generating static pages using 6 workers (1/5) 
+  Generating static pages using 6 workers (2/5) 
+  Generating static pages using 6 workers (3/5) 
+✓ Generating static pages using 6 workers (5/5) in 139ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/chat
+└ ƒ /probe
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+Next.js App Router proof passed (RTL/dark SSR Dashboard, 52 portraits, 79 OpenUI components in route handler).
+[
+  {
+    "name": "RTL dark Dashboard and direct server-page components hydrate and squad panel responds",
+    "result": "pass",
+    "detail": "Arabic Dashboard, portraits and three direct components rendered; squad popover opens and closes; no hydration errors."
+  },
+  {
+    "name": "Local Next.js OpenUI route streams a synthetic Arabic turn, includes the client catalogue, and rejects invalid requests",
+    "result": "pass",
+    "detail": {
+      "status": 200,
+      "components": [
+        "Accordion",
+        "ActivityFeed",
+        "AgentRun",
+        "AlertBanner",
+        "AlertDialog",
+        "ApprovalCard",
+        "Autocomplete",
+        "Avatar",
+        "AvatarStack",
+        "Badge",
+        "BarChart",
+        "Bars",
+        "Breadcrumbs",
+        "BulkGeneration",
+        "Button",
+        "Card",
+        "ChatLauncher",
+        "Checkbox",
+        "Chip",
+        "Citation",
+        "CodeBlock",
+        "Combobox",
+        "CompetitorMap",
+        "CopyButton",
+        "CopyField",
+        "CurrencyInput",
+        "DataTable",
+        "DateRangePicker",
+        "Dialog",
+        "Distribution",
+        "Drawer",
+        "EmptyState",
+        "Field",
+        "FileInput",
+        "Form",
+        "GenerationQueue",
+        "GoalCard",
+        "HoursGrid",
+        "HoverCard",
+        "Input",
+        "InsightCard",
+        "Kbd",
+        "LiveRuns",
+        "Menu",
+        "Meter",
+        "NumberInput",
+        "PageHeader",
+        "Pagination",
+        "PhoneInput",
+        "Popover",
+        "Progress",
+        "Radio",
+        "Rating",
+        "RecordTable",
+        "RollingNumber",
+        "RunWaterfall",
+        "ScatterPlot",
+        "SegmentedControl",
+        "Select",
+        "Skeleton",
+        "Slider",
+        "SplitButton",
+        "Squadmate",
+        "StageTrack",
+        "StarterCards",
+        "StatTile",
+        "StatusIcon",
+        "Suggestions",
+        "Switch",
+        "Tabs",
+        "TaskQueue",
+        "Textarea",
+        "TimeInput",
+        "Timeline",
+        "TokenInput",
+        "Tooltip",
+        "Tree",
+        "WebsiteBuildFrame",
+        "WorkflowCard"
+      ],
+      "stream": "root = Badge(\"جاهز\", \"success\")\n",
+      "invalid": [
+        {
+          "status": 400,
+          "body": "{\"error\":\"missing_user_turn\"}"
+        },
+        {
+          "status": 400,
+          "body": "{\"error\":\"missing_user_turn\"}"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Copied Next.js onboarding menu loads food images, customisation and checkout",
+    "result": "pass",
+    "detail": {
+      "images": [
+        {
+          "src": "http://127.0.0.1:64827/squadmates/portraits/petra-bust-64.webp",
+          "alt": "Petra, Running skill",
+          "complete": true,
+          "width": 64
+        },
+        {
+          "src": "http://127.0.0.1:64827/squadmates/portraits/petra-bust-64.webp",
+          "alt": "Petra, Done",
+          "complete": true,
+          "width": 64
+        },
+        {
+          "src": "http://127.0.0.1:64827/squadmates/portraits/machu-bust-64.webp",
+          "alt": "Machu, Done",
+          "complete": true,
+          "width": 64
+        },
+        {
+          "src": "http://127.0.0.1:64827/squadmates/portraits/angkor-bust-64.webp",
+          "alt": "Angkor, Done",
+          "complete": true,
+          "width": 64
+        },
+        {
+          "src": "http://127.0.0.1:64827/squadmates/portraits/alexandria-bust-64.webp",
+          "alt": "Alexandria, Planning",
+          "complete": true,
+          "width": 64
+        },
+        {
+          "src": "http://127.0.0.1:64827/squadmates/portraits/rio-bust-64.webp",
+          "alt": "Rio, Idle",
+          "complete": true,
+          "width": 64
+        },
+        {
+          "src": "http://127.0.0.1:64827/_next/static/media/burgers-classic-smash-640.1_7goxox385ii.webp",
+          "alt": "Classic Smash",
+          "complete": true,
+          "width": 420
+        },
+        {
+          "src": "http://127.0.0.1:64827/_next/static/media/burgers-truffle-swiss-640.33cq0gkjuj205.webp",
+          "alt": "Truffle Swiss",
+          "complete": true,
+          "width": 420
+        },
+        {
+          "src": "http://127.0.0.1:64827/_next/static/media/burgers-nashville-chicken-640.0wrludhrt8ve_.webp",
+          "alt": "Nashville Crispy",
+          "complete": true,
+          "width": 420
+        },
+        {
+          "src": "http://127.0.0.1:64827/_next/static/media/burgers-smoky-bbq-640.2y18w1mpuj_uh.webp",
+          "alt": "Smoky BBQ Bacon",
+          "complete": true,
+          "width": 420
+        }
+      ],
+      "confirmation": "Order confirmed",
+      "errors": []
+    }
+  },
+  {
+    "name": "Reduced-motion initial Market and Website stages hydrate without mismatches and retain interactions",
+    "result": "pass",
+    "detail": {
+      "errors": [],
+      "market": "Result visible; map pin selected",
+      "website": "Build complete; mobile switch responds; photos load"
+    }
+  }
+]

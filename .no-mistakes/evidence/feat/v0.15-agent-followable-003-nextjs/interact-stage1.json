@@ -1,0 +1,21 @@
+{
+  "errors": [],
+  "webImages": [
+    {
+      "src": "http://127.0.0.1:64304/_next/static/media/burgers-classic-smash-320.2ajn44dx45dx0.webp",
+      "loaded": true
+    },
+    {
+      "src": "http://127.0.0.1:64304/_next/static/media/burgers-truffle-swiss-320.0f6a347qkz47a.webp",
+      "loaded": true
+    },
+    {
+      "src": "http://127.0.0.1:64304/_next/static/media/burgers-nashville-chicken-320.11piik1ii41an.webp",
+      "loaded": true
+    },
+    {
+      "src": "http://127.0.0.1:64304/_next/static/media/burgers-smoky-bbq-320.220na1xd66agz.webp",
+      "loaded": true
+    }
+  ]
+}

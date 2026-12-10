@@ -1,0 +1,36 @@
+- text: tensquads
+- button "Petra, Open squad panel":
+  - img "Petra, Running skill"
+  - text: Petra
+- text: Demo data
+- main "Ready to launch":
+  - region "Ready to launch":
+    - heading "Ready to launch" [level=2]
+    - text: Rio · Marketing
+    - list:
+      - listitem "Idea, done":
+        - img "Petra, Done"
+      - listitem "Market, done":
+        - img "Machu, Done"
+      - listitem "Website, done":
+        - img "Angkor, Done"
+      - listitem "Menu, done":
+        - img "Alexandria, Done"
+      - listitem "Launch, current":
+        - img "Rio, Done"
+  - heading "Ready to launch" [level=1]
+  - region "Order confirmed":
+    - img "Pisa, Done"
+    - text: Order confirmed
+    - 'heading "Order #104" [level=2]'
+    - paragraph: Estimated pickup in 12 minutes · Olaya counter
+    - list:
+      - listitem: 1 × Classic Smash Double · American · Mild · Brioche SAR 34
+      - listitem: 1 × Truffle Swiss Single · Swiss · Mild · Brioche SAR 42
+      - listitem: 1 × Crispy Fries SAR 14
+      - listitem: 1 × Cola SAR 9
+      - listitem: 1 × Classic Smash Triple · American · Mild · Brioche · + Smoked beef bacon SAR 48
+    - text: Subtotal SAR 147 VAT (15%) SAR 22.05 Total SAR 169.05
+    - button "Publish store with Petra"
+    - button "Start new order"
+- alert

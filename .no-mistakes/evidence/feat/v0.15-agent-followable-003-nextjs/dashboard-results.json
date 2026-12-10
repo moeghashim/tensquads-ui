@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Arabic RTL dark Dashboard and direct server components hydrate and open workflow actions",
+    "result": "pass",
+    "detail": {
+      "url": "http://127.0.0.1:5198",
+      "portraits": [
+        {
+          "src": "/squadmates/portraits/petra-full-160.webp",
+          "loaded": true
+        }
+      ],
+      "consoleErrors": []
+    }
+  }
+]

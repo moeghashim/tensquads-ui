@@ -1,0 +1,109 @@
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @tensquads/ui@0.1.0 prepare
+> node scripts/build.mjs
+
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 30 packages in 2s
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 10 packages in 1s
+Copied 52 portrait files to {run-worktree}/.test-next-aWwwyI/public/squadmates/portraits. Pass baseUrl="/squadmates/portraits" to <SquadmatePortraits>.
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 631ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1375ms
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.next/dev/types/**/*.ts'
+
+  Finished TypeScript in 540ms ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/8) ...
+  Generating static pages using 9 workers (2/8) 
+  Generating static pages using 9 workers (4/8) 
+  Generating static pages using 9 workers (6/8) 
+✓ Generating static pages using 9 workers (8/8) in 169ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/chat
+├ ○ /generated
+├ ○ /market
+├ ○ /menu
+└ ○ /website
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+WORKFLOW سير عمل من الخادم
+مسودة
+
+عرض تجريبي
+
+التشغيلات
+٢
+النجاح
+١٠٠٪
+آخر تشغيل
+اليوم
+MENU_IMAGES [
+  {
+    src: 'http://127.0.0.1:53359/_next/static/media/burgers-classic-smash-640.1_7goxox385ii.webp',
+    width: 420
+  },
+  {
+    src: 'http://127.0.0.1:53359/_next/static/media/burgers-truffle-swiss-640.33cq0gkjuj205.webp',
+    width: 420
+  },
+  {
+    src: 'http://127.0.0.1:53359/_next/static/media/burgers-nashville-chicken-640.0wrludhrt8ve_.webp',
+    width: 420
+  },
+  {
+    src: 'http://127.0.0.1:53359/_next/static/media/burgers-smoky-bbq-640.2y18w1mpuj_uh.webp',
+    width: 420
+  }
+]
+[
+  {
+    "name": "Arabic dark RTL SSR Dashboard, portraits and directly rendered Distribution, StatTile and WorkflowCard hydrate",
+    "result": "pass",
+    "errors": []
+  },
+  {
+    "name": "Copied onboarding menu resolves Next static images, opens customization and checks out",
+    "result": "pass",
+    "errors": []
+  },
+  {
+    "name": "Reduced-motion market deep link hydrates and reaches completed research",
+    "result": "pass",
+    "errors": []
+  },
+  {
+    "name": "Reduced-motion website deep link hydrates, loads preview photos and switches device and locale",
+    "result": "pass",
+    "errors": []
+  },
+  {
+    "name": "Route handler streams synthetic OpenUI, matches executable client catalogue and rejects invalid input",
+    "result": "pass",
+    "errors": []
+  },
+  {
+    "name": "Client OpenUI renderer displays route-produced program in a production Next page",
+    "result": "pass",
+    "errors": []
+  }
+]
+Next.js App Router proof passed (RTL/dark SSR Dashboard, 52 portraits, 79 OpenUI components in route handler).

@@ -1,0 +1,572 @@
+[
+  {
+    "route": "/",
+    "motion": "reduce",
+    "status": 200,
+    "errors": [],
+    "images": [
+      {
+        "alt": "بترا، تخطيط",
+        "src": "/squadmates/portraits/petra-full-160.webp",
+        "srcset": "/squadmates/portraits/petra-full-160.webp 1x, /squadmates/portraits/petra-full-320.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "بترا، قيد العمل",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "بترا، تم",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "ماتشو، تم",
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "أنغكور، تم",
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "الإسكندرية، تخطيط",
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "ريو، في استراحة",
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "كلاسيك سماش",
+        "src": "/_next/static/media/burgers-classic-smash-640.1_7goxox385ii.webp",
+        "srcset": "/_next/static/media/burgers-classic-smash-320.2ajn44dx45dx0.webp 320w, /_next/static/media/burgers-classic-smash-640.1_7goxox385ii.webp 640w",
+        "loaded": true
+      },
+      {
+        "alt": "ترافل سويس",
+        "src": "/_next/static/media/burgers-truffle-swiss-640.33cq0gkjuj205.webp",
+        "srcset": "/_next/static/media/burgers-truffle-swiss-320.0f6a347qkz47a.webp 320w, /_next/static/media/burgers-truffle-swiss-640.33cq0gkjuj205.webp 640w",
+        "loaded": true
+      },
+      {
+        "alt": "ناشفيل كريسبي",
+        "src": "/_next/static/media/burgers-nashville-chicken-640.0wrludhrt8ve_.webp",
+        "srcset": "/_next/static/media/burgers-nashville-chicken-320.11piik1ii41an.webp 320w, /_next/static/media/burgers-nashville-chicken-640.0wrludhrt8ve_.webp 640w",
+        "loaded": true
+      },
+      {
+        "alt": "سموكي باربكيو",
+        "src": "/_next/static/media/burgers-smoky-bbq-640.2y18w1mpuj_uh.webp",
+        "srcset": "/_next/static/media/burgers-smoky-bbq-320.220na1xd66agz.webp 320w, /_next/static/media/burgers-smoky-bbq-640.2y18w1mpuj_uh.webp 640w",
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "route": "/qa-market",
+    "motion": "reduce",
+    "status": 200,
+    "errors": [],
+    "images": [
+      {
+        "alt": "Petra, Running skill",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Petra, Done",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Machu, Planning",
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Angkor, Idle",
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Alexandria, Idle",
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Rio, Idle",
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Machu, Done",
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Machu, Done",
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Machu, Done",
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "route": "/qa-website",
+    "motion": "reduce",
+    "status": 200,
+    "errors": [],
+    "images": [
+      {
+        "alt": "Petra, Running skill",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Petra, Done",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Machu, Done",
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Angkor, Running skill",
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Alexandria, Idle",
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Rio, Idle",
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Angkor, Done",
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Classic Smash",
+        "src": "/_next/static/media/burgers-classic-smash-320.2ajn44dx45dx0.webp",
+        "srcset": null,
+        "loaded": true
+      },
+      {
+        "alt": "Truffle Swiss",
+        "src": "/_next/static/media/burgers-truffle-swiss-320.0f6a347qkz47a.webp",
+        "srcset": null,
+        "loaded": true
+      },
+      {
+        "alt": "Nashville Crispy",
+        "src": "/_next/static/media/burgers-nashville-chicken-320.11piik1ii41an.webp",
+        "srcset": null,
+        "loaded": true
+      },
+      {
+        "alt": "Smoky BBQ Bacon",
+        "src": "/_next/static/media/burgers-smoky-bbq-320.220na1xd66agz.webp",
+        "srcset": null,
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "route": "/qa-menu",
+    "motion": "reduce",
+    "status": 200,
+    "errors": [],
+    "images": [
+      {
+        "alt": "Petra, Running skill",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Petra, Done",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Machu, Done",
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Angkor, Done",
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Alexandria, Planning",
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Rio, Idle",
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Classic Smash",
+        "src": "/_next/static/media/burgers-classic-smash-640.1_7goxox385ii.webp",
+        "srcset": "/_next/static/media/burgers-classic-smash-320.2ajn44dx45dx0.webp 320w, /_next/static/media/burgers-classic-smash-640.1_7goxox385ii.webp 640w",
+        "loaded": true
+      },
+      {
+        "alt": "Truffle Swiss",
+        "src": "/_next/static/media/burgers-truffle-swiss-640.33cq0gkjuj205.webp",
+        "srcset": "/_next/static/media/burgers-truffle-swiss-320.0f6a347qkz47a.webp 320w, /_next/static/media/burgers-truffle-swiss-640.33cq0gkjuj205.webp 640w",
+        "loaded": true
+      },
+      {
+        "alt": "Nashville Crispy",
+        "src": "/_next/static/media/burgers-nashville-chicken-640.0wrludhrt8ve_.webp",
+        "srcset": "/_next/static/media/burgers-nashville-chicken-320.11piik1ii41an.webp 320w, /_next/static/media/burgers-nashville-chicken-640.0wrludhrt8ve_.webp 640w",
+        "loaded": true
+      },
+      {
+        "alt": "Smoky BBQ Bacon",
+        "src": "/_next/static/media/burgers-smoky-bbq-640.2y18w1mpuj_uh.webp",
+        "srcset": "/_next/static/media/burgers-smoky-bbq-320.220na1xd66agz.webp 320w, /_next/static/media/burgers-smoky-bbq-640.2y18w1mpuj_uh.webp 640w",
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "route": "/qa-render",
+    "motion": "reduce",
+    "status": 200,
+    "errors": [],
+    "images": []
+  },
+  {
+    "route": "/",
+    "motion": "no-preference",
+    "status": 200,
+    "errors": [],
+    "images": [
+      {
+        "alt": "بترا، تخطيط",
+        "src": "/squadmates/portraits/petra-full-160.webp",
+        "srcset": "/squadmates/portraits/petra-full-160.webp 1x, /squadmates/portraits/petra-full-320.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "بترا، قيد العمل",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "بترا، تم",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "ماتشو، تم",
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "أنغكور، تم",
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "الإسكندرية، تخطيط",
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "ريو، في استراحة",
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "كلاسيك سماش",
+        "src": "/_next/static/media/burgers-classic-smash-640.1_7goxox385ii.webp",
+        "srcset": "/_next/static/media/burgers-classic-smash-320.2ajn44dx45dx0.webp 320w, /_next/static/media/burgers-classic-smash-640.1_7goxox385ii.webp 640w",
+        "loaded": true
+      },
+      {
+        "alt": "ترافل سويس",
+        "src": "/_next/static/media/burgers-truffle-swiss-640.33cq0gkjuj205.webp",
+        "srcset": "/_next/static/media/burgers-truffle-swiss-320.0f6a347qkz47a.webp 320w, /_next/static/media/burgers-truffle-swiss-640.33cq0gkjuj205.webp 640w",
+        "loaded": true
+      },
+      {
+        "alt": "ناشفيل كريسبي",
+        "src": "/_next/static/media/burgers-nashville-chicken-640.0wrludhrt8ve_.webp",
+        "srcset": "/_next/static/media/burgers-nashville-chicken-320.11piik1ii41an.webp 320w, /_next/static/media/burgers-nashville-chicken-640.0wrludhrt8ve_.webp 640w",
+        "loaded": true
+      },
+      {
+        "alt": "سموكي باربكيو",
+        "src": "/_next/static/media/burgers-smoky-bbq-640.2y18w1mpuj_uh.webp",
+        "srcset": "/_next/static/media/burgers-smoky-bbq-320.220na1xd66agz.webp 320w, /_next/static/media/burgers-smoky-bbq-640.2y18w1mpuj_uh.webp 640w",
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "route": "/qa-market",
+    "motion": "no-preference",
+    "status": 200,
+    "errors": [],
+    "images": [
+      {
+        "alt": "Petra, Running skill",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Petra, Done",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Machu, Planning",
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Angkor, Idle",
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Alexandria, Idle",
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Rio, Idle",
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Machu, Done",
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Machu, Done",
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Machu, Done",
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "route": "/qa-website",
+    "motion": "no-preference",
+    "status": 200,
+    "errors": [],
+    "images": [
+      {
+        "alt": "Petra, Running skill",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Petra, Done",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Machu, Done",
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Angkor, Running skill",
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Alexandria, Idle",
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Rio, Idle",
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Angkor, Done",
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Classic Smash",
+        "src": "/_next/static/media/burgers-classic-smash-320.2ajn44dx45dx0.webp",
+        "srcset": null,
+        "loaded": true
+      },
+      {
+        "alt": "Truffle Swiss",
+        "src": "/_next/static/media/burgers-truffle-swiss-320.0f6a347qkz47a.webp",
+        "srcset": null,
+        "loaded": true
+      },
+      {
+        "alt": "Nashville Crispy",
+        "src": "/_next/static/media/burgers-nashville-chicken-320.11piik1ii41an.webp",
+        "srcset": null,
+        "loaded": true
+      },
+      {
+        "alt": "Smoky BBQ Bacon",
+        "src": "/_next/static/media/burgers-smoky-bbq-320.220na1xd66agz.webp",
+        "srcset": null,
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "route": "/qa-menu",
+    "motion": "no-preference",
+    "status": 200,
+    "errors": [],
+    "images": [
+      {
+        "alt": "Petra, Running skill",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Petra, Done",
+        "src": "/squadmates/portraits/petra-bust-64.webp",
+        "srcset": "/squadmates/portraits/petra-bust-64.webp 1x, /squadmates/portraits/petra-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Machu, Done",
+        "src": "/squadmates/portraits/machu-bust-64.webp",
+        "srcset": "/squadmates/portraits/machu-bust-64.webp 1x, /squadmates/portraits/machu-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Angkor, Done",
+        "src": "/squadmates/portraits/angkor-bust-64.webp",
+        "srcset": "/squadmates/portraits/angkor-bust-64.webp 1x, /squadmates/portraits/angkor-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Alexandria, Planning",
+        "src": "/squadmates/portraits/alexandria-bust-64.webp",
+        "srcset": "/squadmates/portraits/alexandria-bust-64.webp 1x, /squadmates/portraits/alexandria-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Rio, Idle",
+        "src": "/squadmates/portraits/rio-bust-64.webp",
+        "srcset": "/squadmates/portraits/rio-bust-64.webp 1x, /squadmates/portraits/rio-bust-128.webp 2x",
+        "loaded": true
+      },
+      {
+        "alt": "Classic Smash",
+        "src": "/_next/static/media/burgers-classic-smash-640.1_7goxox385ii.webp",
+        "srcset": "/_next/static/media/burgers-classic-smash-320.2ajn44dx45dx0.webp 320w, /_next/static/media/burgers-classic-smash-640.1_7goxox385ii.webp 640w",
+        "loaded": true
+      },
+      {
+        "alt": "Truffle Swiss",
+        "src": "/_next/static/media/burgers-truffle-swiss-640.33cq0gkjuj205.webp",
+        "srcset": "/_next/static/media/burgers-truffle-swiss-320.0f6a347qkz47a.webp 320w, /_next/static/media/burgers-truffle-swiss-640.33cq0gkjuj205.webp 640w",
+        "loaded": true
+      },
+      {
+        "alt": "Nashville Crispy",
+        "src": "/_next/static/media/burgers-nashville-chicken-640.0wrludhrt8ve_.webp",
+        "srcset": "/_next/static/media/burgers-nashville-chicken-320.11piik1ii41an.webp 320w, /_next/static/media/burgers-nashville-chicken-640.0wrludhrt8ve_.webp 640w",
+        "loaded": true
+      },
+      {
+        "alt": "Smoky BBQ Bacon",
+        "src": "/_next/static/media/burgers-smoky-bbq-640.2y18w1mpuj_uh.webp",
+        "srcset": "/_next/static/media/burgers-smoky-bbq-320.220na1xd66agz.webp 320w, /_next/static/media/burgers-smoky-bbq-640.2y18w1mpuj_uh.webp 640w",
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "route": "/qa-render",
+    "motion": "no-preference",
+    "status": 200,
+    "errors": [],
+    "images": []
+  }
+]

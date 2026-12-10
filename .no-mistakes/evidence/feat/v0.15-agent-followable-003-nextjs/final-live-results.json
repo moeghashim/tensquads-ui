@@ -1,0 +1,168 @@
+[
+  {
+    "name": "Build copied onboarding in default Next.js App Router setup",
+    "result": "fail",
+    "detail": {
+      "command": "pnpm run build (Next.js 16.5.1, default Turbopack configuration)",
+      "exitCode": 1,
+      "error": "Module not found: Can't resolve ./InterviewStage.js and other relative .js imports pointing to TypeScript sources",
+      "evidence": "next-build.log"
+    }
+  },
+  {
+    "name": "Arabic RTL dark Dashboard and direct server components hydrate and open workflow actions",
+    "result": "pass",
+    "detail": {
+      "url": "http://127.0.0.1:5198",
+      "portraits": [
+        {
+          "src": "/squadmates/portraits/petra-full-160.webp",
+          "loaded": true
+        }
+      ],
+      "consoleErrors": []
+    }
+  },
+  {
+    "name": "Local Next route streams synthetic Arabic and English turns with all browser-registered OpenUI definitions and renders its reply",
+    "result": "pass",
+    "detail": {
+      "components": 79,
+      "responses": [
+        {
+          "locale": "ar",
+          "status": 200,
+          "body": "root = Badge(\"\u062c\u0627\u0647\u0632\", \"success\")\n"
+        },
+        {
+          "locale": "en",
+          "status": 200,
+          "body": "root = Badge(\"\u062c\u0627\u0647\u0632\", \"success\")\n"
+        }
+      ],
+      "consoleErrors": []
+    }
+  },
+  {
+    "name": "Local Next route rejects malformed JSON, oversized bodies, missing user turns, and invalid locales",
+    "result": "pass",
+    "detail": [
+      {
+        "name": "invalid JSON",
+        "status": 400,
+        "response": {
+          "error": "invalid_json"
+        }
+      },
+      {
+        "name": "oversized",
+        "status": 413,
+        "response": {
+          "error": "body_too_large"
+        }
+      },
+      {
+        "name": "missing user",
+        "status": 400,
+        "response": {
+          "error": "missing_user_turn"
+        }
+      },
+      {
+        "name": "invalid locale",
+        "status": 400,
+        "response": {
+          "error": "invalid_request"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Copied onboarding Research and Website stages hydrate with normal and reduced motion and reach their completed states",
+    "result": "pass",
+    "detail": [
+      {
+        "reducedMotion": "no-preference",
+        "research": "result",
+        "website": "ready",
+        "images": [
+          {
+            "src": "/_next/static/media/burgers-classic-smash-320.3f5e34af.webp",
+            "loaded": true
+          },
+          {
+            "src": "/_next/static/media/burgers-truffle-swiss-320.822418c3.webp",
+            "loaded": true
+          },
+          {
+            "src": "/_next/static/media/burgers-nashville-chicken-320.95a37b50.webp",
+            "loaded": true
+          },
+          {
+            "src": "/_next/static/media/burgers-smoky-bbq-320.52f377a1.webp",
+            "loaded": true
+          }
+        ],
+        "consoleErrors": []
+      },
+      {
+        "reducedMotion": "reduce",
+        "research": "result",
+        "website": "ready",
+        "images": [
+          {
+            "src": "/_next/static/media/burgers-classic-smash-320.3f5e34af.webp",
+            "loaded": true
+          },
+          {
+            "src": "/_next/static/media/burgers-truffle-swiss-320.822418c3.webp",
+            "loaded": true
+          },
+          {
+            "src": "/_next/static/media/burgers-nashville-chicken-320.95a37b50.webp",
+            "loaded": true
+          },
+          {
+            "src": "/_next/static/media/burgers-smoky-bbq-320.52f377a1.webp",
+            "loaded": true
+          }
+        ],
+        "consoleErrors": []
+      }
+    ]
+  },
+  {
+    "name": "Copied Next onboarding menu loads native image URLs and both responsive sizes, and opens a customization sheet",
+    "result": "pass",
+    "detail": {
+      "images": [
+        {
+          "src": "/_next/static/media/burgers-classic-smash-640.6997d5e8.webp",
+          "srcset": "/_next/static/media/burgers-classic-smash-320.3f5e34af.webp 320w, /_next/static/media/burgers-classic-smash-640.6997d5e8.webp 640w",
+          "loaded": true
+        },
+        {
+          "src": "/_next/static/media/burgers-truffle-swiss-640.945f02cc.webp",
+          "srcset": "/_next/static/media/burgers-truffle-swiss-320.822418c3.webp 320w, /_next/static/media/burgers-truffle-swiss-640.945f02cc.webp 640w",
+          "loaded": true
+        },
+        {
+          "src": "/_next/static/media/burgers-nashville-chicken-640.f16e8d7b.webp",
+          "srcset": "/_next/static/media/burgers-nashville-chicken-320.95a37b50.webp 320w, /_next/static/media/burgers-nashville-chicken-640.f16e8d7b.webp 640w",
+          "loaded": true
+        },
+        {
+          "src": "/_next/static/media/burgers-smoky-bbq-640.fb7b6dbf.webp",
+          "srcset": "/_next/static/media/burgers-smoky-bbq-320.52f377a1.webp 320w, /_next/static/media/burgers-smoky-bbq-640.fb7b6dbf.webp 640w",
+          "loaded": true
+        }
+      ],
+      "sheetImage": {
+        "src": "/_next/static/media/burgers-classic-smash-640.6997d5e8.webp",
+        "srcset": "/_next/static/media/burgers-classic-smash-320.3f5e34af.webp 320w, /_next/static/media/burgers-classic-smash-640.6997d5e8.webp 640w",
+        "loaded": true
+      },
+      "consoleErrors": []
+    }
+  }
+]

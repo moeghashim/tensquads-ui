@@ -1,0 +1,85 @@
+- text: tensquads
+- button "Petra, Open squad panel":
+  - img "Petra, Running skill"
+  - text: Petra
+- text: Demo data
+- main "Interactive menu":
+  - region "Interactive menu":
+    - heading "Interactive menu" [level=2]
+    - text: Alexandria · Catalog
+    - list:
+      - listitem "Idea, done":
+        - img "Petra, Done"
+      - listitem "Market, done":
+        - img "Machu, Done"
+      - listitem "Website, done":
+        - img "Angkor, Done"
+      - listitem "Menu, current":
+        - img "Alexandria, Planning"
+      - listitem "Launch, upcoming":
+        - img "Rio, Idle"
+  - heading "Interactive menu" [level=1]
+  - region "Night Griddle":
+    - heading "Night Griddle" [level=2]
+    - paragraph: Olaya, Riyadh · Open till 03:00 · Tap to customise
+    - radiogroup "Menu categories":
+      - radio "Burgers" [checked]
+      - radio "Sides"
+      - radio "Drinks"
+      - radio "All"
+    - article:
+      - img "Classic Smash"
+      - text: Research pick
+      - heading "Classic Smash" [level=3]
+      - text: SAR 34
+      - paragraph: Lacy seared beef, American cheese, pickles, lettuce & house sauce
+      - button "Customise Classic Smash": Customise
+      - button "Add Classic Smash": Add
+    - article:
+      - img "Truffle Swiss"
+      - heading "Truffle Swiss" [level=3]
+      - text: SAR 42
+      - paragraph: Seared beef, melted Swiss, cremini mushrooms, onions & truffle aioli
+      - button "Customise Truffle Swiss": Customise
+      - button "Add Truffle Swiss": Add
+    - article:
+      - img "Nashville Crispy"
+      - heading "Nashville Crispy" [level=3]
+      - text: SAR 38
+      - paragraph: Spiced buttermilk chicken, pickles, crisp lettuce & comeback sauce
+      - button "Customise Nashville Crispy": Customise
+      - button "Add Nashville Crispy": Add
+    - article:
+      - img "Smoky BBQ Bacon"
+      - heading "Smoky BBQ Bacon" [level=3]
+      - text: SAR 44
+      - paragraph: Chargrilled beef, sharp cheddar, smoked beef bacon, onions & BBQ glaze
+      - button "Customise Smoky BBQ Bacon": Customise
+      - button "Add Smoky BBQ Bacon": Add
+    - complementary "Your order":
+      - heading "Your order" [level=2]
+      - text: "4"
+      - list:
+        - listitem:
+          - text: Classic Smash Double · American · Mild · Brioche
+          - button "Decrease Classic Smash quantity": −
+          - text: "1"
+          - button "Increase Classic Smash quantity"
+        - listitem:
+          - text: Truffle Swiss Single · Swiss · Mild · Brioche
+          - button "Decrease Truffle Swiss quantity": −
+          - text: "1"
+          - button "Increase Truffle Swiss quantity"
+        - listitem:
+          - text: Crispy Fries
+          - button "Decrease Crispy Fries quantity": −
+          - text: "1"
+          - button "Increase Crispy Fries quantity"
+        - listitem:
+          - text: Cola
+          - button "Decrease Cola quantity": −
+          - text: "1"
+          - button "Increase Cola quantity"
+      - text: Subtotal SAR 99 VAT (15%) SAR 14.85 Total SAR 113.85
+      - button "Place order"
+- alert
