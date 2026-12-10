@@ -61,62 +61,84 @@ async function renderedLinks(nav: Locator) {
 	);
 }
 
-for (const locale of ["en", "ar"] as const) {
-	const state: PreviewState = { locale, direction: locale === "ar" ? "rtl" : "ltr", theme: "light" };
-	const searchName = locale === "en" ? /^Search/ : /^بحث/;
-	const pagesName = locale === "en" ? "Pages" : "الصفحات";
+const EN_STATE: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
+const AR_STATE: PreviewState = { locale: "ar", direction: "rtl", theme: "light" };
 
-	test(`gallery shell follows the documented navigation contract (${locale})`, async ({ page }) => {
-		await page.setViewportSize({ width: 1440, height: 900 });
-		await openPreview(page, state, "/workflows");
-		const nav = page.getByRole("navigation", {
-			name: locale === "en" ? "Primary navigation" : "التنقل الرئيسي",
-			exact: true,
-		});
-		const resources = page.getByRole("navigation", {
-			name: locale === "en" ? "Project resources" : "موارد المشروع",
-			exact: true,
-		});
-		const sidebar = page.getByRole("navigation", {
-			name: locale === "en" ? "Documentation areas" : "أقسام التوثيق",
-			exact: true,
-		});
-		for (const [rendered, documented] of [
-			[nav, primary],
-			[resources, footer],
-			[sidebar, areas],
-		] as const) {
-			await expect(rendered).toBeVisible();
-			await expect
-				.poll(() => renderedLinks(rendered))
-				.toEqual(documented.map((item) => ({ path: item.path, label: item[locale] })));
-		}
-		await expect(sidebar.locator('[aria-current="page"]')).toHaveText(
-			areas.find(({ path }) => path === "/workflows")?.[locale] ?? "",
-		);
-		await page.getByRole("banner").getByRole("button", { name: searchName }).click();
-		const group = page.getByRole("group", { name: pagesName, exact: true });
-		await expect(group.getByRole("option")).toHaveText(pages.map((item) => item[locale]));
-		await page.keyboard.press("Escape");
-		await openPreview(page, state, "/nodes");
-		await expect(nav.locator('[aria-current="page"]')).toHaveText(
-			primary.find(({ path }) => path === "/nodes")?.[locale] ?? "",
-		);
-	});
-
-	for (const item of pages) {
-		test(`documented search destination ${item.path} (${locale})`, async ({ page }) => {
-			await openPreview(page, state, "/workflows");
-			await page.getByRole("banner").getByRole("button", { name: searchName }).click();
-			const group = page.getByRole("group", { name: pagesName, exact: true });
-			await group.getByRole("option", { name: item[locale], exact: true }).click();
-			await expect(page).toHaveURL((url) => url.pathname === item.path && url.searchParams.get("locale") === locale);
-		});
+test("gallery shell follows the documented navigation contract", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, EN_STATE, "/workflows");
+	const nav = page.getByRole("navigation", { name: "Primary navigation", exact: true });
+	const resources = page.getByRole("navigation", { name: "Project resources", exact: true });
+	const sidebar = page.getByRole("navigation", { name: "Documentation areas", exact: true });
+	for (const [rendered, documented] of [
+		[nav, primary],
+		[resources, footer],
+		[sidebar, areas],
+	] as const) {
+		await expect(rendered).toBeVisible();
+		await expect
+			.poll(() => renderedLinks(rendered))
+			.toEqual(documented.map((item) => ({ path: item.path, label: item.en })));
 	}
+	await expect(sidebar.locator('[aria-current="page"]')).toHaveText(
+		areas.find(({ path }) => path === "/workflows")?.en ?? "",
+	);
+	await page
+		.getByRole("banner")
+		.getByRole("button", { name: /^Search/ })
+		.click();
+	const group = page.getByRole("group", { name: "Pages", exact: true });
+	await expect(group.getByRole("option")).toHaveText(pages.map((item) => item.en));
+	await page.keyboard.press("Escape");
+	await openPreview(page, EN_STATE, "/nodes");
+	await expect(nav.locator('[aria-current="page"]')).toHaveText(
+		primary.find(({ path }) => path === "/nodes")?.en ?? "",
+	);
+});
+
+for (const item of pages) {
+	test(`documented search destination ${item.path}`, async ({ page }) => {
+		await openPreview(page, EN_STATE, "/workflows");
+		await page
+			.getByRole("banner")
+			.getByRole("button", { name: /^Search/ })
+			.click();
+		const group = page.getByRole("group", { name: "Pages", exact: true });
+		await group.getByRole("option", { name: item.en, exact: true }).click();
+		await expect(page).toHaveURL((url) => url.pathname === item.path && url.searchParams.get("locale") === "en");
+	});
 }
 
+test("gallery shell renders the documented Arabic labels", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, AR_STATE, "/workflows");
+	const nav = page.getByRole("navigation", { name: "التنقل الرئيسي", exact: true });
+	const resources = page.getByRole("navigation", { name: "موارد المشروع", exact: true });
+	const sidebar = page.getByRole("navigation", { name: "أقسام التوثيق", exact: true });
+	for (const [rendered, documented] of [
+		[nav, primary],
+		[resources, footer],
+		[sidebar, areas],
+	] as const) {
+		await expect(rendered).toBeVisible();
+		await expect
+			.poll(() => renderedLinks(rendered))
+			.toEqual(documented.map((item) => ({ path: item.path, label: item.ar })));
+	}
+	await expect(sidebar.locator('[aria-current="page"]')).toHaveText(
+		areas.find(({ path }) => path === "/workflows")?.ar ?? "",
+	);
+	await page.keyboard.press("ControlOrMeta+k");
+	const group = page.getByRole("group", { name: "الصفحات", exact: true });
+	await expect(group.getByRole("option")).toHaveText(pages.map((item) => item.ar));
+	await openPreview(page, AR_STATE, "/nodes");
+	await expect(nav.locator('[aria-current="page"]')).toHaveText(
+		primary.find(({ path }) => path === "/nodes")?.ar ?? "",
+	);
+});
+
 test("builder theme action persists under the documented storage key", async ({ page }) => {
-	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
+	await openPreview(page, EN_STATE, "/nodes");
 	await page
 		.getByRole("banner")
 		.getByRole("button", { name: /^Search/ })
