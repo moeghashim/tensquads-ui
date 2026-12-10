@@ -1,7 +1,6 @@
 import { execFileSync, spawn } from "node:child_process";
 import { cp, mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
 import { createServer } from "node:net";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -72,7 +71,7 @@ async function getExpectedComponentNames(workdir) {
 	}
 }
 
-const workdir = await mkdtemp(join(tmpdir(), "tensquads-ui-next-"));
+const workdir = await mkdtemp(join(root, ".test-next-"));
 let serverProcess = null;
 
 try {
@@ -81,6 +80,10 @@ try {
 	await mkdir(dashboardDest, { recursive: true });
 	await cp(join(dashboardSrc, "Dashboard.tsx"), join(dashboardDest, "Dashboard.tsx"));
 	await cp(join(dashboardSrc, "dashboard.css"), join(dashboardDest, "dashboard.css"));
+	await cp(join(root, "templates/onboarding"), join(workdir, "app/onboarding"), {
+		recursive: true,
+		filter: (source) => !/\.test\.tsx?$/.test(source),
+	});
 
 	const packOutput = execFileSync("npm", ["pack", "--json", "--pack-destination", workdir], {
 		cwd: root,
@@ -160,6 +163,9 @@ try {
 	}
 	if (!html.includes("نظرة عامة على المتجر")) {
 		throw new Error("Server HTML is missing the Arabic Dashboard heading (نظرة عامة على المتجر).");
+	}
+	if (!html.includes('data-onboarding-stage="menu"')) {
+		throw new Error("Server HTML is missing the copied onboarding menu.");
 	}
 
 	for (const slot of ["distribution", "stat-tile", "workflow-card"]) {

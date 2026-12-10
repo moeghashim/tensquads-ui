@@ -7,7 +7,7 @@ import type {
 	MenuItem,
 	MenuUiCopy,
 	OrderSeed,
-} from "../data/menus.js";
+} from "../data/menus";
 
 export const VAT_RATE = 0.15;
 

@@ -19,7 +19,7 @@ import {
 } from "@tensquads/ui/react";
 import type { AgentState, Locale } from "@tensquads/ui/schemas";
 import { useCallback, useMemo, useRef, useState } from "react";
-import type { MenuKind } from "./data/menus.js";
+import type { MenuKind } from "./data/menus";
 import {
 	AGENT_ROLES,
 	COMMON_COPY,
@@ -30,12 +30,12 @@ import {
 	type OnboardingStageId,
 	type SquadRunningTask,
 	type SquadScheduledTask,
-} from "./data/onboarding-data.js";
-import { INITIAL_INTERVIEW_STATE, InterviewStage, type InterviewState } from "./InterviewStage.js";
-import { MenuKiosk } from "./menu/MenuKiosk.js";
-import { formatOnboardingNumber, prefersReducedMotion } from "./onboarding-logic.js";
-import { type ResearchPhase, ResearchStage } from "./ResearchStage.js";
-import { WebsiteStage } from "./WebsiteStage.js";
+} from "./data/onboarding-data";
+import { INITIAL_INTERVIEW_STATE, InterviewStage, type InterviewState } from "./InterviewStage";
+import { MenuKiosk } from "./menu/MenuKiosk";
+import { formatOnboardingNumber, prefersReducedMotion } from "./onboarding-logic";
+import { type ResearchPhase, ResearchStage } from "./ResearchStage";
+import { WebsiteStage } from "./WebsiteStage";
 
 // Signal brand mark from design/logo/logo.svg; ring adapts via currentColor
 function SignalBrandMark({ size = 20 }: { readonly size?: number }) {

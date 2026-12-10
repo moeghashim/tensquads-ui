@@ -1,6 +1,6 @@
 import { AGENT_SLUG_TO_ROLE, type AgentSlug, type Locale } from "@tensquads/ui/schemas";
 import { shownRoleTag } from "@tensquads/ui/squadmates";
-import type { MenuKind } from "./menus.js";
+import type { MenuKind } from "./menus";
 
 export type OnboardingStageId = "idea" | "market" | "website" | "menu" | "launch";
 export type PriceLevel = "budget" | "mid" | "premium";

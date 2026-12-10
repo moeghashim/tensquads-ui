@@ -1,11 +1,11 @@
 import type { Locale } from "@tensquads/ui/schemas";
-import type { MenuKind } from "./data/menus.js";
+import type { MenuKind } from "./data/menus";
 import {
 	type CompetitorRecord,
 	getPathDataset,
 	type PriceFilter,
 	type WebsiteSectionId,
-} from "./data/onboarding-data.js";
+} from "./data/onboarding-data";
 
 const BURGER_KEYWORDS = [
 	"burger",

@@ -4,9 +4,9 @@ import { Icon } from "@tensquads/ui/icons";
 import { Button, Input, Squadmate } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import type { MenuKind } from "./data/menus.js";
-import { COMMON_COPY, getPathDataset, INTERVIEW_COPY } from "./data/onboarding-data.js";
-import { classifyBusinessIdea } from "./onboarding-logic.js";
+import type { MenuKind } from "./data/menus";
+import { COMMON_COPY, getPathDataset, INTERVIEW_COPY } from "./data/onboarding-data";
+import { classifyBusinessIdea } from "./onboarding-logic";
 
 export interface ExtraInterviewNote {
 	readonly id: string;

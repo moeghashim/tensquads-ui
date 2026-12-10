@@ -10,10 +10,10 @@ import {
 } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
 import { useEffect, useMemo, useState } from "react";
-import { getMenu, type MenuKind } from "./data/menus.js";
-import { COMMON_COPY, getPathDataset } from "./data/onboarding-data.js";
-import { calculateUnitPrice } from "./menu/menu-logic.js";
-import { formatOnboardingSar, prefersReducedMotion, resolveWebsiteSections } from "./onboarding-logic.js";
+import { getMenu, type MenuKind } from "./data/menus";
+import { COMMON_COPY, getPathDataset } from "./data/onboarding-data";
+import { calculateUnitPrice } from "./menu/menu-logic";
+import { formatOnboardingSar, prefersReducedMotion, resolveWebsiteSections } from "./onboarding-logic";
 
 export interface WebsiteStageProps {
 	readonly path: MenuKind;
