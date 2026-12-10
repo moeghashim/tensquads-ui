@@ -1,0 +1,77 @@
+[
+  {
+    "route": "/workflows",
+    "locale": "en",
+    "screenshot": "retest-workflows-en.png"
+  },
+  {
+    "route": "/foundations/guide",
+    "locale": "en",
+    "screenshot": "retest-guide-en.png"
+  },
+  {
+    "route": "/templates/dashboard",
+    "locale": "en",
+    "screenshot": "retest-dashboard-en.png"
+  },
+  {
+    "route": "/components/ApprovalCard",
+    "locale": "en",
+    "screenshot": "retest-approval-en.png"
+  },
+  {
+    "action": "Follow ApprovalCard platform contract link",
+    "url": "http://127.0.0.1:5198/components/OwnerMessageView?locale=en&dir=ltr&theme=light#platform-contract",
+    "anchorVisible": true
+  },
+  {
+    "action": "Mobile drawer opens and Escape closes",
+    "locale": "en"
+  },
+  {
+    "route": "/workflows",
+    "locale": "ar",
+    "screenshot": "retest-workflows-ar.png"
+  },
+  {
+    "route": "/foundations/guide",
+    "locale": "ar",
+    "screenshot": "retest-guide-ar.png"
+  },
+  {
+    "route": "/templates/dashboard",
+    "locale": "ar",
+    "screenshot": "retest-dashboard-ar.png"
+  },
+  {
+    "route": "/components/ApprovalCard",
+    "locale": "ar",
+    "screenshot": "retest-approval-ar.png"
+  },
+  {
+    "action": "Follow ApprovalCard platform contract link",
+    "url": "http://127.0.0.1:5198/components/OwnerMessageView?locale=ar&dir=rtl&theme=dark#platform-contract",
+    "anchorVisible": true
+  },
+  {
+    "action": "Mobile drawer opens and Escape closes",
+    "locale": "ar"
+  },
+  {
+    "route": "/foundations/guide.md",
+    "status": 200
+  },
+  {
+    "route": "/components/Inspector.md",
+    "status": 200
+  },
+  {
+    "route": "/templates/dashboard.md",
+    "status": 200
+  },
+  {
+    "route": "/templates/dashboard.md?locale=ar",
+    "status": 200,
+    "title": "لوحة المؤشرات"
+  }
+]

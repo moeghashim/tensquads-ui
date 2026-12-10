@@ -1,0 +1,34 @@
+[WebServer] (node:95060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 23 tests using 2 workers
+
+(node:95094) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:95093) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 e2e/component-docs.spec.ts:35:2 › Button docs load with fixtures and navigation (468ms)
+  ✓   2 e2e/component-docs.spec.ts:35:2 › ApprovalCard docs load with fixtures and navigation (667ms)
+  ✓   3 e2e/component-docs.spec.ts:35:2 › CopyButton docs load with fixtures and navigation (468ms)
+  ✓   4 e2e/component-docs.spec.ts:35:2 › CurrencyInput docs load with fixtures and navigation (475ms)
+  ✓   5 e2e/component-docs.spec.ts:35:2 › FileInput docs load with fixtures and navigation (410ms)
+  ✓   6 e2e/component-docs.spec.ts:35:2 › Input docs load with fixtures and navigation (361ms)
+  ✓   7 e2e/component-docs.spec.ts:35:2 › NumberInput docs load with fixtures and navigation (387ms)
+  ✓   8 e2e/component-docs.spec.ts:35:2 › PhoneInput docs load with fixtures and navigation (431ms)
+  ✓   9 e2e/component-docs.spec.ts:35:2 › SplitButton docs load with fixtures and navigation (377ms)
+  ✓  10 e2e/component-docs.spec.ts:35:2 › TimeInput docs load with fixtures and navigation (476ms)
+  ✓  11 e2e/component-docs.spec.ts:35:2 › TokenInput docs load with fixtures and navigation (420ms)
+  ✓  12 e2e/component-docs.spec.ts:35:2 › OtpInput docs load with fixtures and navigation (456ms)
+  ✓  13 e2e/component-docs.spec.ts:35:2 › PasswordInput docs load with fixtures and navigation (407ms)
+  ✓  15 e2e/component-docs.spec.ts:35:2 › ChatReply docs load with fixtures and navigation (342ms)
+  ✓  14 e2e/component-docs.spec.ts:35:2 › OwnerMessageView docs load with fixtures and navigation (528ms)
+  ✓  16 e2e/component-docs.spec.ts:35:2 › Sidebar docs load with fixtures and navigation (607ms)
+  ✓  17 e2e/component-docs.spec.ts:35:2 › Node docs load with fixtures and navigation (536ms)
+  ✓  18 e2e/component-docs.spec.ts:35:2 › Canvas docs load with fixtures and navigation (353ms)
+  ✓  19 e2e/component-docs.spec.ts:35:2 › Inspector docs load with fixtures and navigation (711ms)
+  ✓  21 e2e/gate-live-extra.spec.ts:26:1 › workflow and builder Markdown twins publish each README section once in both locales (41ms)
+  ✓  22 e2e/gate-live-extra.spec.ts:37:1 › ApprovalCard platform section and Inspector README fallback preserve actual documentation destinations (924ms)
+  ✓  20 e2e/gate-live-extra.spec.ts:6:1 › Arabic template instructions remain English LTR, complete and unique on mobile (3.2s)
+  ✓  23 e2e/templates.spec.ts:139:1 › dashboard copy instructions support keyboard scrolling (2.0s)
+
+  23 passed (9.4s)

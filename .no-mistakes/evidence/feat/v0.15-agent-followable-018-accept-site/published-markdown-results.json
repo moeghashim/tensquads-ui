@@ -1,0 +1,376 @@
+[
+  {
+    "url": "/templates/app-shell.md",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/dashboard.md",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/list.md",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/list-detail.md",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/products.md",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/settings.md",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/chat.md",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/team-board.md",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/onboarding.md",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/nodes.md",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/workflows.md",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/app-shell.md?locale=ar",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/dashboard.md?locale=ar",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/list.md?locale=ar",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/list-detail.md?locale=ar",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/products.md?locale=ar",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/settings.md?locale=ar",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/chat.md?locale=ar",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/team-board.md?locale=ar",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/templates/onboarding.md?locale=ar",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/nodes.md?locale=ar",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  },
+  {
+    "url": "/workflows.md?locale=ar",
+    "status": 200,
+    "readmeSections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ],
+    "sectionsPublishedOnce": true,
+    "readmeContentPreserved": true
+  }
+]

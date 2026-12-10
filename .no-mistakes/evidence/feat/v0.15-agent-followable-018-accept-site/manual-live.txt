@@ -1,0 +1,1 @@
+Live local preview: 10 English/Arabic workflow Markdown responses returned HTTP 200 with unique section headings, complete file lists, copy instructions and localized guide links. Guide anchor renders section 4.8.

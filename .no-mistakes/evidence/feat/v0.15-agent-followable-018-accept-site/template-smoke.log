@@ -1,0 +1,37 @@
+[WebServer] (node:87933) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 22 tests using 2 workers
+
+(node:87968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:87967) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/22] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /foundations/guide renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[2/22] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /workflows renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[3/22] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /components/ApprovalCard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[4/22] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[5/22] e2e/templates.spec.ts:259:2 › app-shell renders preview, components used, and source link
+[6/22] e2e/templates.spec.ts:290:2 › app-shell copies both source files and has a Markdown twin
+[7/22] e2e/templates.spec.ts:259:2 › dashboard renders preview, components used, and source link
+[8/22] e2e/templates.spec.ts:290:2 › dashboard copies both source files and has a Markdown twin
+[9/22] e2e/templates.spec.ts:259:2 › list renders preview, components used, and source link
+[10/22] e2e/templates.spec.ts:290:2 › list copies both source files and has a Markdown twin
+[11/22] e2e/templates.spec.ts:259:2 › list-detail renders preview, components used, and source link
+[12/22] e2e/templates.spec.ts:290:2 › list-detail copies both source files and has a Markdown twin
+[13/22] e2e/templates.spec.ts:259:2 › products renders preview, components used, and source link
+[14/22] e2e/templates.spec.ts:290:2 › products copies both source files and has a Markdown twin
+[15/22] e2e/templates.spec.ts:259:2 › settings renders preview, components used, and source link
+[16/22] e2e/templates.spec.ts:290:2 › settings copies both source files and has a Markdown twin
+[17/22] e2e/templates.spec.ts:259:2 › chat renders preview, components used, and source link
+[18/22] e2e/templates.spec.ts:290:2 › chat copies both source files and has a Markdown twin
+[19/22] e2e/templates.spec.ts:259:2 › team-board renders preview, components used, and source link
+[20/22] e2e/templates.spec.ts:290:2 › team-board copies both source files and has a Markdown twin
+[21/22] e2e/templates.spec.ts:259:2 › onboarding renders preview, components used, and source link
+[22/22] e2e/templates.spec.ts:290:2 › onboarding copies both source files and has a Markdown twin
+  22 passed (28.3s)

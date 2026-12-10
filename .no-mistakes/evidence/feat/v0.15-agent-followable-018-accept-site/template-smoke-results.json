@@ -1,0 +1,1072 @@
+{
+  "config": {
+    "argv": [
+      "~/.local/share/mise/installs/node/26.13.1/bin/node",
+      "{run-worktree}/node_modules/@playwright/test/cli.js",
+      "test",
+      "--workers=2",
+      "e2e/templates.spec.ts",
+      "e2e/locale-theme-smoke-1.spec.ts",
+      "--grep",
+      "copies both source|renders preview, components|smoke /"
+    ],
+    "configFile": "{run-worktree}/playwright.config.ts",
+    "rootDir": "{run-worktree}/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "{run-worktree}/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "",
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "{run-worktree}/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "snapshotDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5197",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "locale": "en-US",
+          "colorScheme": "light",
+          "launchOptions": {
+            "args": [
+              "--disable-lcd-text",
+              "--font-render-hinting=none"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/playwright-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 2,
+    "webServer": {
+      "command": "pnpm --filter @tensquads/preview run preview",
+      "url": "http://127.0.0.1:5197",
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "locale-theme-smoke-1.spec.ts",
+      "file": "locale-theme-smoke-1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "locale and theme smoke (1/8)",
+          "file": "helpers/locale-theme-smoke.ts",
+          "line": 117,
+          "column": 7,
+          "specs": [
+            {
+              "title": "smoke /foundations/guide renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11180,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:26:51.189Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "smoke-foundations-guide-en-light-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-0eaff-0px-fit-and-D20-screenshots/attachments/smoke-foundations-guide-en-light-1440-png-d6d8ed2196c7eca18b4a9be89161abdb1f313d8b.png"
+                        },
+                        {
+                          "name": "smoke-foundations-guide-en-light-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-0eaff-0px-fit-and-D20-screenshots/attachments/smoke-foundations-guide-en-light-390-png-479fe02ee41288243c12a9da5c20d69e3c239128.png"
+                        },
+                        {
+                          "name": "smoke-foundations-guide-en-dark-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-0eaff-0px-fit-and-D20-screenshots/attachments/smoke-foundations-guide-en-dark-1440-png-5fd32bcf075cee05da19a462152fb2b8f8aaed4c.png"
+                        },
+                        {
+                          "name": "smoke-foundations-guide-en-dark-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-0eaff-0px-fit-and-D20-screenshots/attachments/smoke-foundations-guide-en-dark-390-png-2549229a53797cad5aae0400d4ff04f785f4cad5.png"
+                        },
+                        {
+                          "name": "smoke-foundations-guide-ar-light-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-0eaff-0px-fit-and-D20-screenshots/attachments/smoke-foundations-guide-ar-light-1440-png-caf65331d254fbfe1fc7d18a25c240dbd80f9566.png"
+                        },
+                        {
+                          "name": "smoke-foundations-guide-ar-light-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-0eaff-0px-fit-and-D20-screenshots/attachments/smoke-foundations-guide-ar-light-390-png-eb743b6fb0d2214ab1bb0cea5249715976294c61.png"
+                        },
+                        {
+                          "name": "smoke-foundations-guide-ar-dark-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-0eaff-0px-fit-and-D20-screenshots/attachments/smoke-foundations-guide-ar-dark-1440-png-b8083ff6bbb8f08c2d8c6d98174ab373930393b1.png"
+                        },
+                        {
+                          "name": "smoke-foundations-guide-ar-dark-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-0eaff-0px-fit-and-D20-screenshots/attachments/smoke-foundations-guide-ar-dark-390-png-a456ffb0e7a659b3222288f1586d5418917c3294.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "40f38f0111d90452a878-b958271fc110204ef541",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 119,
+              "column": 4
+            },
+            {
+              "title": "smoke /workflows renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2971,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:26:51.189Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "smoke-workflows-en-light-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-731e7-0px-fit-and-D20-screenshots/attachments/smoke-workflows-en-light-1440-png-dc448b83c2093a6246c844ca4c1bca191fb81646.png"
+                        },
+                        {
+                          "name": "smoke-workflows-en-light-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-731e7-0px-fit-and-D20-screenshots/attachments/smoke-workflows-en-light-390-png-78d154ae9ae9569cba037e00ba1aecf4eed0e996.png"
+                        },
+                        {
+                          "name": "smoke-workflows-en-dark-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-731e7-0px-fit-and-D20-screenshots/attachments/smoke-workflows-en-dark-1440-png-3634dbe2b53f5f731393dbcf13cba628ab6eb5fc.png"
+                        },
+                        {
+                          "name": "smoke-workflows-en-dark-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-731e7-0px-fit-and-D20-screenshots/attachments/smoke-workflows-en-dark-390-png-94b9fb3b160b1ab47c967e231fde16c608c6fea2.png"
+                        },
+                        {
+                          "name": "smoke-workflows-ar-light-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-731e7-0px-fit-and-D20-screenshots/attachments/smoke-workflows-ar-light-1440-png-5400c7c387f042342877d61050457d8e697ea9fb.png"
+                        },
+                        {
+                          "name": "smoke-workflows-ar-light-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-731e7-0px-fit-and-D20-screenshots/attachments/smoke-workflows-ar-light-390-png-e2ca960cce866dd1977b7332ff44ebc0f19cd9fe.png"
+                        },
+                        {
+                          "name": "smoke-workflows-ar-dark-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-731e7-0px-fit-and-D20-screenshots/attachments/smoke-workflows-ar-dark-1440-png-97f0235612676942f53a5dc86d36835938472322.png"
+                        },
+                        {
+                          "name": "smoke-workflows-ar-dark-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-731e7-0px-fit-and-D20-screenshots/attachments/smoke-workflows-ar-dark-390-png-3c419517fb79fb9424b0b729011b6ced07326e14.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "40f38f0111d90452a878-99fa791ab6c183c6ba6c",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 119,
+              "column": 4
+            },
+            {
+              "title": "smoke /components/ApprovalCard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4384,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:26:54.229Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "smoke-components-approvalcard-en-light-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-15031-0px-fit-and-D20-screenshots/attachments/smoke-components-approvalcard-en-light-1440-png-7805483a2a2b1740e3954da68af3560373ca65d2.png"
+                        },
+                        {
+                          "name": "smoke-components-approvalcard-en-light-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-15031-0px-fit-and-D20-screenshots/attachments/smoke-components-approvalcard-en-light-390-png-e79b15d1342fe3e72c3f50f926b6b97d42f16ac9.png"
+                        },
+                        {
+                          "name": "smoke-components-approvalcard-en-dark-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-15031-0px-fit-and-D20-screenshots/attachments/smoke-components-approvalcard-en-dark-1440-png-5a7ccf09cfcdc13cf732c6e12ed7509f375f6ad7.png"
+                        },
+                        {
+                          "name": "smoke-components-approvalcard-en-dark-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-15031-0px-fit-and-D20-screenshots/attachments/smoke-components-approvalcard-en-dark-390-png-d466619b11c1e45abefafb917827ebb0a0984b4a.png"
+                        },
+                        {
+                          "name": "smoke-components-approvalcard-ar-light-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-15031-0px-fit-and-D20-screenshots/attachments/smoke-components-approvalcard-ar-light-1440-png-f17d332ceacb994d24ea3a1642484ec50c92f35d.png"
+                        },
+                        {
+                          "name": "smoke-components-approvalcard-ar-light-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-15031-0px-fit-and-D20-screenshots/attachments/smoke-components-approvalcard-ar-light-390-png-b8bc6558ed0b674cacc4888a298424c2b9d3fce8.png"
+                        },
+                        {
+                          "name": "smoke-components-approvalcard-ar-dark-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-15031-0px-fit-and-D20-screenshots/attachments/smoke-components-approvalcard-ar-dark-1440-png-b29eeea2993f98868f1ff5ed035168ba1589f9c8.png"
+                        },
+                        {
+                          "name": "smoke-components-approvalcard-ar-dark-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-15031-0px-fit-and-D20-screenshots/attachments/smoke-components-approvalcard-ar-dark-390-png-3a74b6574ae983e744629fbac34d628e24b45c2a.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "40f38f0111d90452a878-faaba95d7833f2eb24b6",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 119,
+              "column": 4
+            },
+            {
+              "title": "smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9399,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:26:58.616Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "smoke-templates-dashboard-en-light-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-6ed92-0px-fit-and-D20-screenshots/attachments/smoke-templates-dashboard-en-light-1440-png-73e8fe14ca95bcc8d174654c1132945281182f61.png"
+                        },
+                        {
+                          "name": "smoke-templates-dashboard-en-light-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-6ed92-0px-fit-and-D20-screenshots/attachments/smoke-templates-dashboard-en-light-390-png-0ad34fde2216798e606f20a284e4c4eac1de9efe.png"
+                        },
+                        {
+                          "name": "smoke-templates-dashboard-en-dark-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-6ed92-0px-fit-and-D20-screenshots/attachments/smoke-templates-dashboard-en-dark-1440-png-20a53ed54ea14e76b451b7a0313f499759877288.png"
+                        },
+                        {
+                          "name": "smoke-templates-dashboard-en-dark-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-6ed92-0px-fit-and-D20-screenshots/attachments/smoke-templates-dashboard-en-dark-390-png-cf3ba7d3f1cf7c3f6a5d6b73d6d4ec7c09562ab7.png"
+                        },
+                        {
+                          "name": "smoke-templates-dashboard-ar-light-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-6ed92-0px-fit-and-D20-screenshots/attachments/smoke-templates-dashboard-ar-light-1440-png-b16ef51150b7e5af0841ddeb236e4816436b9020.png"
+                        },
+                        {
+                          "name": "smoke-templates-dashboard-ar-light-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-6ed92-0px-fit-and-D20-screenshots/attachments/smoke-templates-dashboard-ar-light-390-png-aee62b94a1c73cf5d6b6bcff033c01046bc5edbd.png"
+                        },
+                        {
+                          "name": "smoke-templates-dashboard-ar-dark-1440.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-6ed92-0px-fit-and-D20-screenshots/attachments/smoke-templates-dashboard-ar-dark-1440-png-3c4dbf7fe4ee7d74255d30b1b6067195505d4bc6.png"
+                        },
+                        {
+                          "name": "smoke-templates-dashboard-ar-dark-390.png",
+                          "contentType": "image/png",
+                          "path": "{run-worktree}/test-results/locale-theme-smoke-1-local-6ed92-0px-fit-and-D20-screenshots/attachments/smoke-templates-dashboard-ar-dark-390-png-02f969e8174bcabc52b87b81a9f7d0f4a2af2429.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "40f38f0111d90452a878-15762d734647d28e770d",
+              "file": "helpers/locale-theme-smoke.ts",
+              "line": 119,
+              "column": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "templates.spec.ts",
+      "file": "templates.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "app-shell renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1032,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:02.444Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-ef6488ded281e4fcbd7f",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "app-shell copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1111,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:03.483Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-027489cdf404149ea688",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "dashboard renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 784,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:04.601Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-6d926792964882b8dcb4",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "dashboard copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 894,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:05.391Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-7e7b9ca8a8355d039a81",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "list renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 631,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:06.289Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-a5fbba4de2bd1fdb9121",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "list copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 788,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:06.925Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-e5e4b192b52432cc5054",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "list-detail renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 934,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:07.722Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-ea19fb9a02f429e4679b",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "list-detail copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 759,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:08.027Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-ef1fec6f1d3d701ebe03",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "products renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 630,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:08.659Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-a1e47a9fd9ec4b82c349",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "products copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 946,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:08.793Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-8cdd247ad1340958a012",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "settings renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 644,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:09.293Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-9044579a67c3f88700b8",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "settings copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1070,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:09.750Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-34805e2eb7bbf3962fe9",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "chat renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 782,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:09.941Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-42dd82d5f1b8a259d920",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "chat copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 835,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:10.726Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-a854e23782fc2b791f30",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "team-board renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 710,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:10.824Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-e9ca2598624fb64ee27b",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "team-board copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 853,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:11.539Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-46ef5ae1c295f2b6b8b4",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "onboarding renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6612,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:11.564Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-efc70647a7e0d09d30ad",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "onboarding copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 968,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:27:12.396Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-53ff435917a00148b21e",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T10:26:49.900Z",
+    "duration": 28324.79,
+    "expected": 22,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

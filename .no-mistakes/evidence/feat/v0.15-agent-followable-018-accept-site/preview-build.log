@@ -1,0 +1,945 @@
+
+> @tensquads/ui@0.1.0 build:preview {run-worktree}
+> pnpm --filter @tensquads/preview run build
+
+
+> @tensquads/preview@ build {run-worktree}/apps/preview
+> vite build
+
+vite v8.0.0 building client environment for production...
+[2Ktransforming...✓ 1665 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/.assetsignore                                                    0.02 kB
+dist/client/design/screens/Agents.dc.html                                    0.46 kB │ gzip:   0.32 kB
+dist/client/design/screens/Accounts.dc.html                                  0.47 kB │ gzip:   0.32 kB
+dist/client/design/screens/Traffic.dc.html                                   0.47 kB │ gzip:   0.33 kB
+dist/client/design/screens/AgentImages.dc.html                               0.47 kB │ gzip:   0.33 kB
+dist/client/design/screens/Rules.dc.html                                     0.47 kB │ gzip:   0.33 kB
+dist/client/design/screens/Chat.dc.html                                      0.48 kB │ gzip:   0.33 kB
+dist/client/design/screens/AgentDetail.dc.html                               0.50 kB │ gzip:   0.33 kB
+dist/client/design/logo/favicon-16.png                                       0.54 kB
+dist/client/design/logo/logo-dark.svg                                        0.72 kB │ gzip:   0.46 kB
+dist/client/design/logo/logo-mono-reversed.svg                               0.72 kB │ gzip:   0.45 kB
+dist/client/design/logo/logo-mono.svg                                        0.72 kB │ gzip:   0.45 kB
+dist/client/design/logo/logo.svg                                             0.72 kB │ gzip:   0.46 kB
+dist/client/design/logo/favicon.svg                                          0.76 kB │ gzip:   0.47 kB
+dist/client/design/logo/app-icon.svg                                         0.80 kB │ gzip:   0.49 kB
+dist/client/design/logo/favicon-32.png                                       1.11 kB
+dist/client/design/screens/MANIFEST.json                                     1.49 kB │ gzip:   0.89 kB
+dist/client/squadmates/portraits/giza-bust-64.webp                           1.64 kB
+dist/client/squadmates/portraits/angkor-bust-64.webp                         1.73 kB
+dist/client/squadmates/portraits/machu-bust-64.webp                          1.74 kB
+dist/client/squadmates/portraits/greenwich-bust-64.webp                      1.78 kB
+dist/client/squadmates/portraits/petra-bust-64.webp                          1.78 kB
+dist/client/design/screens/canvas.json                                       1.87 kB │ gzip:   0.60 kB
+dist/client/squadmates/portraits/rio-bust-64.webp                            1.91 kB
+dist/client/squadmates/portraits/pisa-bust-64.webp                           2.00 kB
+dist/client/squadmates/portraits/alexandria-bust-64.webp                     2.00 kB
+dist/client/squadmates/portraits/zurich-bust-64.webp                         2.00 kB
+dist/client/squadmates/portraits/sydney-bust-64.webp                         2.01 kB
+dist/client/squadmates/portraits/venice-bust-64.webp                         2.07 kB
+dist/client/squadmates/portraits/delphi-bust-64.webp                         2.07 kB
+dist/client/squadmates/portraits/kyoto-bust-64.webp                          2.19 kB
+dist/client/squadmates/portraits/giza-bust-128.webp                          4.03 kB
+dist/client/squadmates/portraits/angkor-bust-128.webp                        4.06 kB
+dist/client/assets/drinks-milkshake-320-Sm7MoWQP.webp                        4.16 kB
+dist/client/assets/greenwich-bust-128-BOwvEzJ3.webp                          4.18 kB
+dist/client/squadmates/portraits/greenwich-bust-128.webp                     4.18 kB
+dist/client/assets/machu-bust-128-Cr_R82jI.webp                              4.23 kB
+dist/client/squadmates/portraits/machu-bust-128.webp                         4.23 kB
+dist/client/assets/petra-bust-128-CDf2FUNl.webp                              4.39 kB
+dist/client/squadmates/portraits/petra-bust-128.webp                         4.39 kB
+dist/client/assets/rio-bust-128-D4_OaWA7.webp                                4.47 kB
+dist/client/squadmates/portraits/rio-bust-128.webp                           4.47 kB
+dist/client/assets/cafe-karak-tea-320-Dgvxo9BL.webp                          4.51 kB
+dist/client/assets/alexandria-bust-128-D3FZaqM8.webp                         4.74 kB
+dist/client/squadmates/portraits/alexandria-bust-128.webp                    4.74 kB
+dist/client/assets/pisa-bust-128-G4qua9bD.webp                               4.88 kB
+dist/client/squadmates/portraits/pisa-bust-128.webp                          4.88 kB
+dist/client/assets/venice-bust-128-C3NJDhg4.webp                             4.93 kB
+dist/client/squadmates/portraits/venice-bust-128.webp                        4.93 kB
+dist/client/assets/sydney-bust-128-BiImdfD4.webp                             5.05 kB
+dist/client/squadmates/portraits/sydney-bust-128.webp                        5.05 kB
+dist/client/assets/zurich-bust-128-DK7t1ZHd.webp                             5.10 kB
+dist/client/squadmates/portraits/zurich-bust-128.webp                        5.10 kB
+dist/client/assets/delphi-bust-128-DufRGO_7.webp                             5.14 kB
+dist/client/squadmates/portraits/delphi-bust-128.webp                        5.14 kB
+dist/client/assets/kyoto-bust-128-Cbkpfaa_.webp                              5.26 kB
+dist/client/squadmates/portraits/kyoto-bust-128.webp                         5.26 kB
+dist/client/assets/apple-touch-icon-DOGrPN1a.png                             5.62 kB
+dist/client/design/logo/apple-touch-icon.png                                 5.62 kB
+dist/client/assets/mexican-mole-poblano-320-DQwQxo8N.webp                    6.24 kB
+dist/client/assets/wordmark-BEzLug2R.svg                                     6.41 kB │ gzip:   2.87 kB
+dist/client/assets/wordmark-dark-3dhnJpW-.svg                                6.41 kB │ gzip:   2.87 kB
+dist/client/assets/wordmark-mono-UsaqPOlk.svg                                6.41 kB │ gzip:   2.86 kB
+dist/client/assets/wordmark-mono-reversed-C5_36Bno.svg                       6.41 kB │ gzip:   2.86 kB
+dist/client/design/logo/wordmark-dark.svg                                    6.41 kB │ gzip:   2.87 kB
+dist/client/design/logo/wordmark-mono-reversed.svg                           6.41 kB │ gzip:   2.86 kB
+dist/client/design/logo/wordmark-mono.svg                                    6.41 kB │ gzip:   2.86 kB
+dist/client/design/logo/wordmark.svg                                         6.41 kB │ gzip:   2.87 kB
+dist/client/assets/sides-fries-320-BYJYFCYn.webp                             6.73 kB
+dist/client/assets/angkor-full-160-Bp19iKTY.webp                             6.87 kB
+dist/client/squadmates/portraits/angkor-full-160.webp                        6.87 kB
+dist/client/assets/greenwich-full-160-DSxEV6XQ.webp                          7.04 kB
+dist/client/squadmates/portraits/greenwich-full-160.webp                     7.04 kB
+dist/client/assets/giza-full-160-DBDSLZ2W.webp                               7.11 kB
+dist/client/squadmates/portraits/giza-full-160.webp                          7.11 kB
+dist/client/design/screens/support.js                                        7.14 kB
+dist/client/assets/sydney-full-160-CL2ZjPYO.webp                             7.52 kB
+dist/client/squadmates/portraits/sydney-full-160.webp                        7.52 kB
+dist/client/assets/machu-full-160-D2ceJwmg.webp                              7.53 kB
+dist/client/squadmates/portraits/machu-full-160.webp                         7.53 kB
+dist/client/assets/rio-full-160-BMKtYuRX.webp                                7.57 kB
+dist/client/squadmates/portraits/rio-full-160.webp                           7.57 kB
+dist/client/assets/drinks-cola-320-bu22vB3u.webp                             7.59 kB
+dist/client/assets/alexandria-full-160-BuC3FfIb.webp                         7.72 kB
+dist/client/squadmates/portraits/alexandria-full-160.webp                    7.72 kB
+dist/client/assets/zurich-full-160-BD1lj300.webp                             7.77 kB
+dist/client/squadmates/portraits/zurich-full-160.webp                        7.77 kB
+dist/client/assets/pisa-full-160-B62pu0-Y.webp                               7.87 kB
+dist/client/squadmates/portraits/pisa-full-160.webp                          7.87 kB
+dist/client/assets/delphi-full-160-BZBm2rE-.webp                             7.97 kB
+dist/client/squadmates/portraits/delphi-full-160.webp                        7.97 kB
+dist/client/assets/drinks-sparkling-water-320-CwNdV82H.webp                  7.98 kB
+dist/client/assets/petra-full-160-68BlLvn8.webp                              8.01 kB
+dist/client/squadmates/portraits/petra-full-160.webp                         8.01 kB
+dist/client/assets/drinks-sprite-320-CxmJ_ex5.webp                           8.07 kB
+dist/client/assets/venice-full-160-K840hL8m.webp                             8.10 kB
+dist/client/squadmates/portraits/venice-full-160.webp                        8.10 kB
+dist/client/assets/cafe-iced-tea-320-sfQy1Go_.webp                           8.12 kB
+dist/client/assets/kyoto-full-160-BQDY83_x.webp                              8.23 kB
+dist/client/squadmates/portraits/kyoto-full-160.webp                         8.23 kB
+dist/client/assets/mexican-tres-leches-320-D-TAmrQU.webp                     8.38 kB
+dist/client/assets/mexican-elote-320-C-ttbclT.webp                           8.92 kB
+dist/client/assets/mexican-churros-320-B-McyhCY.webp                         9.02 kB
+dist/client/assets/cafe-matcha-640-BdSIwzTp.webp                             9.33 kB
+dist/client/design/mascots/avatars/machu-blocked.svg                         9.36 kB │ gzip:   1.73 kB
+dist/client/design/mascots/avatars/machu-dropped.svg                         9.36 kB │ gzip:   1.78 kB
+dist/client/assets/burgers-nashville-chicken-320-DJm4a0mF.webp               9.39 kB
+dist/client/design/mascots/avatars/rio-blocked.svg                           9.42 kB │ gzip:   1.74 kB
+dist/client/design/mascots/avatars/rio-dropped.svg                           9.42 kB │ gzip:   1.79 kB
+dist/client/design/mascots/avatars/machu-done.svg                            9.43 kB │ gzip:   1.79 kB
+dist/client/design/mascots/avatars/machu-checking.svg                        9.44 kB │ gzip:   1.82 kB
+dist/client/assets/machu-blocked-SfNcMmLS.svg                                9.46 kB │ gzip:   1.77 kB
+dist/client/assets/machu-dropped-Do0mMLp2.svg                                9.46 kB │ gzip:   1.82 kB
+dist/client/design/mascots/avatars/rio-done.svg                              9.50 kB │ gzip:   1.79 kB
+dist/client/design/mascots/avatars/rio-checking.svg                          9.50 kB │ gzip:   1.82 kB
+dist/client/assets/rio-blocked-BhwubxvV.svg                                  9.52 kB │ gzip:   1.77 kB
+dist/client/assets/rio-dropped-3Y_jm78A.svg                                  9.52 kB │ gzip:   1.83 kB
+dist/client/assets/machu-done-C4NdjjCZ.svg                                   9.53 kB │ gzip:   1.82 kB
+dist/client/assets/machu-checking-ClmUWHat.svg                               9.54 kB │ gzip:   1.85 kB
+dist/client/design/mascots/avatars/giza-blocked.svg                          9.54 kB │ gzip:   1.78 kB
+dist/client/design/mascots/avatars/giza-dropped.svg                          9.54 kB │ gzip:   1.83 kB
+dist/client/design/mascots/avatars/machu-running.svg                         9.58 kB │ gzip:   1.75 kB
+dist/client/assets/rio-done-Bey4w70x.svg                                     9.59 kB │ gzip:   1.83 kB
+dist/client/assets/rio-checking-ywm4kS9d.svg                                 9.59 kB │ gzip:   1.86 kB
+dist/client/design/mascots/avatars/machu-sentback.svg                        9.60 kB │ gzip:   1.76 kB
+dist/client/design/mascots/avatars/giza-done.svg                             9.61 kB │ gzip:   1.84 kB
+dist/client/design/mascots/avatars/giza-checking.svg                         9.61 kB │ gzip:   1.87 kB
+dist/client/assets/giza-blocked-DmatJCzD.svg                                 9.64 kB │ gzip:   1.82 kB
+dist/client/assets/giza-dropped-CepAUcnu.svg                                 9.64 kB │ gzip:   1.87 kB
+dist/client/design/mascots/avatars/rio-running.svg                           9.64 kB │ gzip:   1.76 kB
+dist/client/assets/machu-CQSSjrWt.svg                                        9.65 kB │ gzip:   1.83 kB
+dist/client/design/mascots/svg/machu.svg                                     9.65 kB │ gzip:   1.83 kB
+dist/client/design/mascots/avatars/rio-sentback.svg                          9.65 kB │ gzip:   1.76 kB
+dist/client/design/mascots/avatars/machu-idle.svg                            9.68 kB │ gzip:   1.80 kB
+dist/client/assets/machu-running-BlQicWED.svg                                9.68 kB │ gzip:   1.78 kB
+dist/client/design/mascots/avatars/machu-waiting.svg                         9.68 kB │ gzip:   1.81 kB
+dist/client/assets/machu-sentback-hNIP-lEO.svg                               9.70 kB │ gzip:   1.79 kB
+dist/client/assets/giza-done-CdaCLi94.svg                                    9.71 kB │ gzip:   1.88 kB
+dist/client/assets/giza-checking-DVU9BRWt.svg                                9.71 kB │ gzip:   1.91 kB
+dist/client/design/mascots/avatars/rio-idle.svg                              9.73 kB │ gzip:   1.81 kB
+dist/client/assets/rio-running-BOD-oPYX.svg                                  9.74 kB │ gzip:   1.79 kB
+dist/client/design/mascots/avatars/rio-waiting.svg                           9.74 kB │ gzip:   1.81 kB
+dist/client/design/mascots/avatars/machu-escalated.svg                       9.74 kB │ gzip:   1.81 kB
+dist/client/assets/rio-sentback-CbNoNn_8.svg                                 9.75 kB │ gzip:   1.80 kB
+dist/client/design/mascots/avatars/greenwich-blocked.svg                     9.76 kB │ gzip:   1.81 kB
+dist/client/design/mascots/avatars/greenwich-dropped.svg                     9.76 kB │ gzip:   1.86 kB
+dist/client/design/mascots/avatars/giza-running.svg                          9.76 kB │ gzip:   1.80 kB
+dist/client/design/mascots/avatars/giza-sentback.svg                         9.77 kB │ gzip:   1.80 kB
+dist/client/assets/machu-idle-vIdq6UJP.svg                                   9.78 kB │ gzip:   1.84 kB
+dist/client/assets/machu-waiting-DT8iYDZp.svg                                9.78 kB │ gzip:   1.84 kB
+dist/client/design/mascots/avatars/machu-planning.svg                        9.80 kB │ gzip:   1.86 kB
+dist/client/design/mascots/avatars/rio-escalated.svg                         9.80 kB │ gzip:   1.81 kB
+dist/client/design/mascots/avatars/kyoto-blocked.svg                         9.83 kB │ gzip:   1.78 kB
+dist/client/design/mascots/avatars/kyoto-dropped.svg                         9.83 kB │ gzip:   1.83 kB
+dist/client/design/mascots/avatars/greenwich-done.svg                        9.83 kB │ gzip:   1.86 kB
+dist/client/assets/rio-idle-m6ZLvfot.svg                                     9.83 kB │ gzip:   1.84 kB
+dist/client/assets/rio-waiting-CP1zxcy8.svg                                  9.84 kB │ gzip:   1.85 kB
+dist/client/assets/machu-escalated-DuxnY3sV.svg                              9.84 kB │ gzip:   1.84 kB
+dist/client/design/mascots/avatars/greenwich-checking.svg                    9.84 kB │ gzip:   1.90 kB
+dist/client/assets/burgers-classic-smash-320-CL2MykkP.webp                   9.85 kB
+dist/client/assets/rio-_gGaJ4VI.svg                                          9.85 kB │ gzip:   1.84 kB
+dist/client/design/mascots/svg/rio.svg                                       9.85 kB │ gzip:   1.84 kB
+dist/client/design/mascots/avatars/giza-idle.svg                             9.85 kB │ gzip:   1.85 kB
+dist/client/design/mascots/avatars/rio-planning.svg                          9.85 kB │ gzip:   1.85 kB
+dist/client/assets/giza-running-SFPUUWy-.svg                                 9.86 kB │ gzip:   1.84 kB
+dist/client/assets/greenwich-blocked-B-kw1UQS.svg                            9.86 kB │ gzip:   1.84 kB
+dist/client/design/mascots/avatars/giza-waiting.svg                          9.86 kB │ gzip:   1.86 kB
+dist/client/assets/greenwich-dropped-CXxprsER.svg                            9.86 kB │ gzip:   1.90 kB
+dist/client/assets/giza-sentback-CSBAfcGA.svg                                9.87 kB │ gzip:   1.84 kB
+dist/client/assets/machu-planning-BYmg4kxk.svg                               9.90 kB │ gzip:   1.89 kB
+dist/client/assets/rio-escalated-C07AC8Nd.svg                                9.90 kB │ gzip:   1.85 kB
+dist/client/design/mascots/avatars/kyoto-done.svg                            9.90 kB │ gzip:   1.84 kB
+dist/client/design/mascots/avatars/kyoto-checking.svg                        9.91 kB │ gzip:   1.86 kB
+dist/client/design/mascots/avatars/giza-escalated.svg                        9.92 kB │ gzip:   1.86 kB
+dist/client/assets/greenwich-DOA-S3az.svg                                    9.93 kB │ gzip:   1.91 kB
+dist/client/assets/kyoto-blocked-hyhFdisv.svg                                9.93 kB │ gzip:   1.82 kB
+dist/client/design/mascots/svg/greenwich.svg                                 9.93 kB │ gzip:   1.91 kB
+dist/client/assets/kyoto-dropped-BhBiWLK-.svg                                9.93 kB │ gzip:   1.87 kB
+dist/client/assets/greenwich-done-DWZyrv53.svg                               9.93 kB │ gzip:   1.90 kB
+dist/client/assets/giza-DXWzZCc0.svg                                         9.94 kB │ gzip:   1.88 kB
+dist/client/design/mascots/svg/giza.svg                                      9.94 kB │ gzip:   1.88 kB
+dist/client/assets/greenwich-checking-kkRJUSY9.svg                           9.95 kB │ gzip:   1.93 kB
+dist/client/assets/giza-idle-BCgH7WX7.svg                                    9.95 kB │ gzip:   1.89 kB
+dist/client/assets/rio-planning-DKcjiM-A.svg                                 9.95 kB │ gzip:   1.89 kB
+dist/client/assets/giza-waiting-BVFMVCVh.svg                                 9.96 kB │ gzip:   1.90 kB
+dist/client/design/mascots/avatars/giza-planning.svg                         9.97 kB │ gzip:   1.90 kB
+dist/client/design/mascots/avatars/greenwich-running.svg                    10.00 kB │ gzip:   1.83 kB
+dist/client/assets/kyoto-done-DRtSp95N.svg                                  10.00 kB │ gzip:   1.87 kB
+dist/client/assets/kyoto-checking-IsbGzPwv.svg                              10.01 kB │ gzip:   1.90 kB
+dist/client/design/mascots/avatars/greenwich-sentback.svg                   10.01 kB │ gzip:   1.83 kB
+dist/client/assets/giza-escalated-ChS3gYHk.svg                              10.02 kB │ gzip:   1.90 kB
+dist/client/design/mascots/avatars/kyoto-running.svg                        10.05 kB │ gzip:   1.80 kB
+dist/client/design/mascots/avatars/kyoto-sentback.svg                       10.07 kB │ gzip:   1.80 kB
+dist/client/assets/giza-planning-CXI5Cg5D.svg                               10.07 kB │ gzip:   1.94 kB
+dist/client/design/mascots/avatars/greenwich-idle.svg                       10.09 kB │ gzip:   1.88 kB
+dist/client/design/mascots/avatars/greenwich-waiting.svg                    10.10 kB │ gzip:   1.89 kB
+dist/client/assets/greenwich-running-Cd2fTgRy.svg                           10.10 kB │ gzip:   1.87 kB
+dist/client/assets/greenwich-sentback-OflRCXqC.svg                          10.12 kB │ gzip:   1.87 kB
+dist/client/assets/kyoto-_7skysYX.svg                                       10.14 kB │ gzip:   1.87 kB
+dist/client/design/mascots/svg/kyoto.svg                                    10.14 kB │ gzip:   1.87 kB
+dist/client/design/mascots/avatars/kyoto-idle.svg                           10.15 kB │ gzip:   1.85 kB
+dist/client/assets/burgers-nashville-lettuce-wrap-320-8Hal74em.webp         10.15 kB
+dist/client/design/mascots/avatars/petra-blocked.svg                        10.15 kB │ gzip:   1.92 kB
+dist/client/assets/kyoto-running-B_s4CZDb.svg                               10.15 kB │ gzip:   1.83 kB
+dist/client/design/mascots/avatars/kyoto-waiting.svg                        10.15 kB │ gzip:   1.85 kB
+dist/client/design/mascots/avatars/petra-dropped.svg                        10.15 kB │ gzip:   1.96 kB
+dist/client/design/mascots/avatars/greenwich-escalated.svg                  10.16 kB │ gzip:   1.89 kB
+dist/client/assets/kyoto-sentback-CB4PSDM7.svg                              10.17 kB │ gzip:   1.83 kB
+dist/client/design/mascots/avatars/venice-blocked.svg                       10.19 kB │ gzip:   1.89 kB
+dist/client/design/mascots/avatars/venice-dropped.svg                       10.19 kB │ gzip:   1.95 kB
+dist/client/assets/greenwich-idle-DT2HkoxX.svg                              10.20 kB │ gzip:   1.92 kB
+dist/client/assets/greenwich-waiting-QywxTSX0.svg                           10.20 kB │ gzip:   1.92 kB
+dist/client/design/mascots/avatars/greenwich-planning.svg                   10.21 kB │ gzip:   1.93 kB
+dist/client/design/mascots/avatars/kyoto-escalated.svg                      10.21 kB │ gzip:   1.85 kB
+dist/client/design/mascots/avatars/petra-done.svg                           10.23 kB │ gzip:   1.97 kB
+dist/client/design/mascots/avatars/petra-checking.svg                       10.23 kB │ gzip:   2.00 kB
+dist/client/assets/kyoto-idle-B9FJdGIP.svg                                  10.25 kB │ gzip:   1.88 kB
+dist/client/assets/petra-blocked-B1Q5TUlx.svg                               10.25 kB │ gzip:   1.95 kB
+dist/client/assets/kyoto-waiting-BeYTa2YS.svg                               10.25 kB │ gzip:   1.89 kB
+dist/client/assets/petra-dropped-sPg008Fj.svg                               10.25 kB │ gzip:   2.00 kB
+dist/client/design/mascots/avatars/venice-done.svg                          10.26 kB │ gzip:   1.95 kB
+dist/client/assets/drinks-milkshake-640-CRcY4ZsO.webp                       10.26 kB
+dist/client/assets/greenwich-escalated-DWCPKxOE.svg                         10.26 kB │ gzip:   1.93 kB
+dist/client/design/mascots/avatars/angkor-blocked.svg                       10.26 kB │ gzip:   1.82 kB
+dist/client/design/mascots/avatars/angkor-dropped.svg                       10.27 kB │ gzip:   1.87 kB
+dist/client/design/mascots/avatars/kyoto-planning.svg                       10.27 kB │ gzip:   1.89 kB
+dist/client/design/mascots/avatars/venice-checking.svg                      10.27 kB │ gzip:   1.98 kB
+dist/client/assets/venice-blocked-DiJ5VkIx.svg                              10.29 kB │ gzip:   1.93 kB
+dist/client/assets/venice-dropped-geTC3SgL.svg                              10.29 kB │ gzip:   1.98 kB
+dist/client/assets/kyoto-escalated-BUq_moKv.svg                             10.31 kB │ gzip:   1.89 kB
+dist/client/assets/greenwich-planning-CCNuTv4u.svg                          10.32 kB │ gzip:   1.96 kB
+dist/client/assets/petra-done-ChK4f9Wh.svg                                  10.33 kB │ gzip:   2.01 kB
+dist/client/assets/petra-checking-dqhd7czA.svg                              10.33 kB │ gzip:   2.04 kB
+dist/client/design/mascots/avatars/angkor-done.svg                          10.34 kB │ gzip:   1.88 kB
+dist/client/design/mascots/avatars/angkor-checking.svg                      10.35 kB │ gzip:   1.91 kB
+dist/client/assets/venice-done-eEgNgfJm.svg                                 10.36 kB │ gzip:   1.98 kB
+dist/client/assets/angkor-blocked-DOUg3UHG.svg                              10.37 kB │ gzip:   1.86 kB
+dist/client/assets/angkor-dropped-mvMRsLVw.svg                              10.37 kB │ gzip:   1.91 kB
+dist/client/assets/kyoto-planning-DB8EyJt-.svg                              10.37 kB │ gzip:   1.93 kB
+dist/client/assets/venice-checking-Bkj19jyD.svg                             10.37 kB │ gzip:   2.01 kB
+dist/client/design/mascots/avatars/petra-running.svg                        10.38 kB │ gzip:   1.94 kB
+dist/client/design/mascots/avatars/petra-sentback.svg                       10.39 kB │ gzip:   1.94 kB
+dist/client/assets/burgers-truffle-swiss-320-oLClglBK.webp                  10.39 kB
+dist/client/design/mascots/avatars/venice-running.svg                       10.42 kB │ gzip:   1.91 kB
+dist/client/assets/petra-CEFAJjVW.svg                                       10.43 kB │ gzip:   2.01 kB
+dist/client/design/mascots/avatars/venice-sentback.svg                      10.43 kB │ gzip:   1.92 kB
+dist/client/design/mascots/svg/petra.svg                                    10.43 kB │ gzip:   2.01 kB
+dist/client/assets/angkor-done-B8jUD4Mx.svg                                 10.44 kB │ gzip:   1.91 kB
+dist/client/assets/angkor-checking-LXsvfmes.svg                             10.45 kB │ gzip:   1.94 kB
+dist/client/design/mascots/avatars/petra-idle.svg                           10.47 kB │ gzip:   1.99 kB
+dist/client/assets/petra-running-C51hJoUm.svg                               10.48 kB │ gzip:   1.97 kB
+dist/client/design/mascots/avatars/petra-waiting.svg                        10.48 kB │ gzip:   2.00 kB
+dist/client/assets/petra-sentback-DE7uwWeW.svg                              10.49 kB │ gzip:   1.97 kB
+dist/client/design/mascots/avatars/angkor-running.svg                       10.50 kB │ gzip:   1.84 kB
+dist/client/assets/venice-BdfBB8yc.svg                                      10.50 kB │ gzip:   1.99 kB
+dist/client/design/mascots/svg/venice.svg                                   10.50 kB │ gzip:   1.99 kB
+dist/client/design/mascots/avatars/angkor-sentback.svg                      10.51 kB │ gzip:   1.84 kB
+dist/client/design/mascots/avatars/venice-idle.svg                          10.51 kB │ gzip:   1.96 kB
+dist/client/assets/venice-running-CDXdkjVg.svg                              10.52 kB │ gzip:   1.95 kB
+dist/client/design/mascots/avatars/venice-waiting.svg                       10.52 kB │ gzip:   1.97 kB
+dist/client/assets/venice-sentback-C_uahfcl.svg                             10.53 kB │ gzip:   1.95 kB
+dist/client/assets/angkor-Dtu3n5xb.svg                                      10.54 kB │ gzip:   1.92 kB
+dist/client/design/mascots/svg/angkor.svg                                   10.54 kB │ gzip:   1.92 kB
+dist/client/design/mascots/avatars/petra-escalated.svg                      10.54 kB │ gzip:   1.99 kB
+dist/client/assets/mexican-birria-tacos-320-k3AuxX1u.webp                   10.56 kB
+dist/client/assets/petra-idle-D_fhHUy7.svg                                  10.57 kB │ gzip:   2.02 kB
+dist/client/design/mascots/avatars/venice-escalated.svg                     10.58 kB │ gzip:   1.97 kB
+dist/client/assets/petra-waiting-qyPgYOtO.svg                               10.58 kB │ gzip:   2.03 kB
+dist/client/design/mascots/avatars/angkor-idle.svg                          10.59 kB │ gzip:   1.89 kB
+dist/client/design/mascots/avatars/petra-planning.svg                       10.59 kB │ gzip:   2.03 kB
+dist/client/assets/angkor-running-Mn5nwOHZ.svg                              10.60 kB │ gzip:   1.88 kB
+dist/client/design/mascots/avatars/angkor-waiting.svg                       10.60 kB │ gzip:   1.90 kB
+dist/client/assets/angkor-sentback-49oDZr7U.svg                             10.61 kB │ gzip:   1.88 kB
+dist/client/assets/venice-idle-DikcnlX3.svg                                 10.61 kB │ gzip:   2.00 kB
+dist/client/assets/venice-waiting-GI78fxYI.svg                              10.62 kB │ gzip:   2.01 kB
+dist/client/design/mascots/avatars/venice-planning.svg                      10.63 kB │ gzip:   2.01 kB
+dist/client/assets/petra-escalated-B0o0D5TJ.svg                             10.64 kB │ gzip:   2.03 kB
+dist/client/design/mascots/avatars/angkor-escalated.svg                     10.66 kB │ gzip:   1.90 kB
+dist/client/assets/venice-escalated-h5zGJbYR.svg                            10.68 kB │ gzip:   2.01 kB
+dist/client/assets/angkor-idle-CHvFJyrA.svg                                 10.69 kB │ gzip:   1.93 kB
+dist/client/assets/petra-planning-BNw0Vfeh.svg                              10.69 kB │ gzip:   2.07 kB
+dist/client/assets/angkor-waiting-BZIVXonY.svg                              10.70 kB │ gzip:   1.94 kB
+dist/client/design/mascots/avatars/pisa-blocked.svg                         10.70 kB │ gzip:   1.86 kB
+dist/client/design/mascots/avatars/pisa-dropped.svg                         10.70 kB │ gzip:   1.91 kB
+dist/client/design/mascots/avatars/angkor-planning.svg                      10.71 kB │ gzip:   1.94 kB
+dist/client/assets/venice-planning-B2_n80xr.svg                             10.73 kB │ gzip:   2.04 kB
+dist/client/design/mascots/avatars/alexandria-blocked.svg                   10.74 kB │ gzip:   1.88 kB
+dist/client/design/mascots/avatars/alexandria-dropped.svg                   10.74 kB │ gzip:   1.93 kB
+dist/client/assets/angkor-escalated-DzBsxaTI.svg                            10.76 kB │ gzip:   1.93 kB
+dist/client/design/mascots/avatars/pisa-done.svg                            10.77 kB │ gzip:   1.92 kB
+dist/client/design/mascots/avatars/pisa-checking.svg                        10.78 kB │ gzip:   1.95 kB
+dist/client/assets/pisa-blocked-BsMXmTt1.svg                                10.80 kB │ gzip:   1.89 kB
+dist/client/assets/pisa-dropped-DcrjR4Xa.svg                                10.80 kB │ gzip:   1.94 kB
+dist/client/assets/angkor-planning-DfIapAog.svg                             10.81 kB │ gzip:   1.98 kB
+dist/client/design/mascots/avatars/alexandria-done.svg                      10.81 kB │ gzip:   1.94 kB
+dist/client/assets/cafe-cortado-640-DpLhu6-3.webp                           10.82 kB
+dist/client/design/mascots/avatars/alexandria-checking.svg                  10.83 kB │ gzip:   1.97 kB
+dist/client/assets/alexandria-blocked-BSKstl2-.svg                          10.84 kB │ gzip:   1.92 kB
+dist/client/assets/alexandria-dropped-Oj6eOgEd.svg                          10.85 kB │ gzip:   1.97 kB
+dist/client/assets/pisa-done-Xs31Yw5D.svg                                   10.87 kB │ gzip:   1.94 kB
+dist/client/assets/pisa-checking-CrcFG7FW.svg                               10.87 kB │ gzip:   1.97 kB
+dist/client/assets/alexandria-done-CYCb-TzV.svg                             10.92 kB │ gzip:   1.97 kB
+dist/client/assets/alexandria-BtB2UxhB.svg                                  10.92 kB │ gzip:   1.98 kB
+dist/client/design/mascots/svg/alexandria.svg                               10.92 kB │ gzip:   1.98 kB
+dist/client/design/mascots/avatars/pisa-running.svg                         10.92 kB │ gzip:   1.88 kB
+dist/client/design/mascots/avatars/sydney-blocked.svg                       10.92 kB │ gzip:   2.05 kB
+dist/client/design/mascots/avatars/sydney-dropped.svg                       10.93 kB │ gzip:   2.10 kB
+dist/client/assets/alexandria-checking-B7oYCPTx.svg                         10.93 kB │ gzip:   2.01 kB
+dist/client/design/mascots/avatars/pisa-sentback.svg                        10.94 kB │ gzip:   1.88 kB
+dist/client/assets/sides-mashed-potato-640-BvCWXWkS.webp                    10.96 kB
+dist/client/assets/pisa-DBTmBMUm.svg                                        10.98 kB │ gzip:   1.95 kB
+dist/client/design/mascots/svg/pisa.svg                                     10.98 kB │ gzip:   1.95 kB
+dist/client/design/mascots/avatars/alexandria-running.svg                   10.99 kB │ gzip:   1.90 kB
+dist/client/design/mascots/avatars/sydney-done.svg                          11.00 kB │ gzip:   2.10 kB
+dist/client/design/mascots/avatars/alexandria-sentback.svg                  11.00 kB │ gzip:   1.90 kB
+dist/client/design/mascots/avatars/sydney-checking.svg                      11.00 kB │ gzip:   2.13 kB
+dist/client/design/mascots/avatars/pisa-idle.svg                            11.02 kB │ gzip:   1.93 kB
+dist/client/assets/pisa-running-DWI7hv-R.svg                                11.02 kB │ gzip:   1.91 kB
+dist/client/assets/sydney-blocked-NuoLXS1-.svg                              11.02 kB │ gzip:   2.09 kB
+dist/client/assets/sydney-dropped-IF8lviVn.svg                              11.02 kB │ gzip:   2.14 kB
+dist/client/design/mascots/avatars/pisa-waiting.svg                         11.02 kB │ gzip:   1.94 kB
+dist/client/assets/pisa-sentback-DSfGTT5p.svg                               11.03 kB │ gzip:   1.91 kB
+dist/client/assets/sydney-DD2eNjj-.svg                                      11.04 kB │ gzip:   2.14 kB
+dist/client/design/mascots/svg/sydney.svg                                   11.04 kB │ gzip:   2.14 kB
+dist/client/assets/cafe-karak-tea-640-D8o-WzL0.webp                         11.05 kB
+dist/client/design/mascots/avatars/zurich-blocked.svg                       11.05 kB │ gzip:   1.79 kB
+dist/client/design/mascots/avatars/zurich-dropped.svg                       11.06 kB │ gzip:   1.85 kB
+dist/client/design/mascots/avatars/alexandria-idle.svg                      11.08 kB │ gzip:   1.95 kB
+dist/client/design/mascots/avatars/pisa-escalated.svg                       11.08 kB │ gzip:   1.94 kB
+dist/client/assets/cafe-latte-640-BVu0dkNT.webp                             11.08 kB
+dist/client/design/mascots/avatars/alexandria-waiting.svg                   11.09 kB │ gzip:   1.96 kB
+dist/client/assets/alexandria-running-Donum33m.svg                          11.09 kB │ gzip:   1.94 kB
+dist/client/assets/sydney-done-BlFxOCBT.svg                                 11.10 kB │ gzip:   2.14 kB
+dist/client/assets/sydney-checking-Bt4cETet.svg                             11.10 kB │ gzip:   2.17 kB
+dist/client/assets/alexandria-sentback-DktmbTtp.svg                         11.10 kB │ gzip:   1.94 kB
+dist/client/assets/pisa-idle-D-6LTJ2X.svg                                   11.11 kB │ gzip:   1.96 kB
+dist/client/assets/pisa-waiting-YSQ4nhac.svg                                11.12 kB │ gzip:   1.97 kB
+dist/client/design/mascots/avatars/zurich-done.svg                          11.13 kB │ gzip:   1.85 kB
+dist/client/design/mascots/avatars/zurich-checking.svg                      11.14 kB │ gzip:   1.88 kB
+dist/client/design/mascots/avatars/pisa-planning.svg                        11.14 kB │ gzip:   1.98 kB
+dist/client/design/mascots/avatars/alexandria-escalated.svg                 11.15 kB │ gzip:   1.96 kB
+dist/client/design/mascots/avatars/sydney-running.svg                       11.15 kB │ gzip:   2.06 kB
+dist/client/assets/zurich-blocked-dbP3UB4e.svg                              11.16 kB │ gzip:   1.83 kB
+dist/client/assets/zurich-dropped-C1PKdVYp.svg                              11.16 kB │ gzip:   1.89 kB
+dist/client/design/mascots/avatars/sydney-sentback.svg                      11.17 kB │ gzip:   2.07 kB
+dist/client/assets/pisa-escalated-CVdmlSVR.svg                              11.18 kB │ gzip:   1.97 kB
+dist/client/assets/alexandria-idle-CotQQGtg.svg                             11.18 kB │ gzip:   1.99 kB
+dist/client/assets/alexandria-waiting-C04D8yDc.svg                          11.19 kB │ gzip:   2.00 kB
+dist/client/design/mascots/avatars/alexandria-planning.svg                  11.20 kB │ gzip:   2.00 kB
+dist/client/assets/mexican-guacamole-320-Bt9ajZw0.webp                      11.23 kB
+dist/client/assets/zurich-done-CdzvgXZj.svg                                 11.23 kB │ gzip:   1.89 kB
+dist/client/assets/pisa-planning-Bo_JkDA8.svg                               11.23 kB │ gzip:   2.00 kB
+dist/client/assets/zurich-checking-ByE9yCv9.svg                             11.24 kB │ gzip:   1.91 kB
+dist/client/design/mascots/avatars/sydney-idle.svg                          11.25 kB │ gzip:   2.11 kB
+dist/client/assets/alexandria-escalated-COVP6PVW.svg                        11.25 kB │ gzip:   2.00 kB
+dist/client/assets/sydney-running-c0wfdsB9.svg                              11.25 kB │ gzip:   2.10 kB
+dist/client/design/mascots/avatars/sydney-waiting.svg                       11.26 kB │ gzip:   2.12 kB
+dist/client/assets/sydney-sentback-BU1PT99G.svg                             11.27 kB │ gzip:   2.11 kB
+dist/client/assets/burgers-classic-smash-no-cheese-320-Djmofg2-.webp        11.28 kB
+dist/client/design/mascots/avatars/zurich-running.svg                       11.29 kB │ gzip:   1.82 kB
+dist/client/design/mascots/avatars/zurich-sentback.svg                      11.30 kB │ gzip:   1.82 kB
+dist/client/assets/alexandria-planning-Btr2JNd3.svg                         11.30 kB │ gzip:   2.04 kB
+dist/client/design/mascots/avatars/sydney-escalated.svg                     11.31 kB │ gzip:   2.12 kB
+dist/client/assets/zurich-CsUuciey.svg                                      11.34 kB │ gzip:   1.89 kB
+dist/client/design/mascots/svg/zurich.svg                                   11.34 kB │ gzip:   1.89 kB
+dist/client/assets/sydney-idle-BHVvEE2w.svg                                 11.35 kB │ gzip:   2.15 kB
+dist/client/assets/sydney-waiting-C1mm7CZI.svg                              11.35 kB │ gzip:   2.16 kB
+dist/client/design/mascots/avatars/sydney-planning.svg                      11.37 kB │ gzip:   2.16 kB
+dist/client/assets/burgers-smoky-bbq-320-kde-aKhG.webp                      11.38 kB
+dist/client/design/mascots/avatars/zurich-idle.svg                          11.38 kB │ gzip:   1.86 kB
+dist/client/assets/zurich-running-CdZgtsZU.svg                              11.39 kB │ gzip:   1.85 kB
+dist/client/design/mascots/avatars/zurich-waiting.svg                       11.39 kB │ gzip:   1.87 kB
+dist/client/assets/zurich-sentback-B8Etc8PX.svg                             11.40 kB │ gzip:   1.85 kB
+dist/client/assets/sydney-escalated-ClGintpQ.svg                            11.41 kB │ gzip:   2.15 kB
+dist/client/design/mascots/avatars/zurich-escalated.svg                     11.45 kB │ gzip:   1.87 kB
+dist/client/assets/sydney-planning-Bn-gv4tP.svg                             11.47 kB │ gzip:   2.20 kB
+dist/client/assets/zurich-idle-D8UkJpOP.svg                                 11.48 kB │ gzip:   1.90 kB
+dist/client/assets/zurich-waiting-DmKwfcn6.svg                              11.49 kB │ gzip:   1.90 kB
+dist/client/design/mascots/avatars/zurich-planning.svg                      11.50 kB │ gzip:   1.91 kB
+dist/client/assets/zurich-escalated-DH-T2nKi.svg                            11.55 kB │ gzip:   1.91 kB
+dist/client/assets/zurich-planning-DZVXlBtJ.svg                             11.60 kB │ gzip:   1.95 kB
+dist/client/design/screens/SignIn.dc.html                                   12.00 kB │ gzip:   4.82 kB
+dist/client/design/mascots/avatars/delphi-blocked.svg                       12.39 kB │ gzip:   1.87 kB
+dist/client/design/mascots/avatars/delphi-dropped.svg                       12.39 kB │ gzip:   1.93 kB
+dist/client/design/mascots/avatars/delphi-done.svg                          12.47 kB │ gzip:   1.93 kB
+dist/client/design/mascots/avatars/delphi-checking.svg                      12.47 kB │ gzip:   1.96 kB
+dist/client/assets/delphi-blocked-cWYY6VjS.svg                              12.49 kB │ gzip:   1.91 kB
+dist/client/assets/delphi-dropped-C5yCSHhY.svg                              12.50 kB │ gzip:   1.97 kB
+dist/client/assets/delphi-done-B-5ES1kr.svg                                 12.57 kB │ gzip:   1.97 kB
+dist/client/assets/delphi-checking-B56S1Z3v.svg                             12.57 kB │ gzip:   2.00 kB
+dist/client/design/mascots/avatars/delphi-running.svg                       12.62 kB │ gzip:   1.90 kB
+dist/client/design/mascots/avatars/delphi-sentback.svg                      12.64 kB │ gzip:   1.90 kB
+dist/client/design/mascots/avatars/delphi-idle.svg                          12.72 kB │ gzip:   1.95 kB
+dist/client/assets/delphi-running-Djyz-Nz7.svg                              12.72 kB │ gzip:   1.94 kB
+dist/client/design/mascots/avatars/delphi-waiting.svg                       12.72 kB │ gzip:   1.95 kB
+dist/client/assets/delphi-sentback-n2PkTd6W.svg                             12.74 kB │ gzip:   1.94 kB
+dist/client/assets/delphi-2AvHu_xN.svg                                      12.75 kB │ gzip:   1.98 kB
+dist/client/design/mascots/svg/delphi.svg                                   12.75 kB │ gzip:   1.98 kB
+dist/client/design/mascots/avatars/delphi-escalated.svg                     12.78 kB │ gzip:   1.96 kB
+dist/client/assets/delphi-idle-C0lM0het.svg                                 12.82 kB │ gzip:   1.99 kB
+dist/client/assets/delphi-waiting-CFNedKYJ.svg                              12.83 kB │ gzip:   2.00 kB
+dist/client/design/mascots/avatars/delphi-planning.svg                      12.84 kB │ gzip:   2.00 kB
+dist/client/assets/delphi-escalated-B85nW9P5.svg                            12.88 kB │ gzip:   2.00 kB
+dist/client/assets/burgers-classic-smash-triple-bacon-320-Cpn8R4g6.webp     12.89 kB
+dist/client/assets/delphi-planning-c1280Pb8.svg                             12.94 kB │ gzip:   2.04 kB
+dist/client/assets/burgers-truffle-swiss-no-cheese-320-3DSyeMe7.webp        12.96 kB
+dist/client/assets/sides-apple-pie-320-Diug-w5d.webp                        14.25 kB
+dist/client/assets/logo-dark-512-C6MVC8j-.png                               14.95 kB
+dist/client/design/logo/logo-dark-512.png                                   14.95 kB
+dist/client/assets/logo-512-DLK7BbEG.png                                    15.05 kB
+dist/client/design/logo/logo-512.png                                        15.05 kB
+dist/client/assets/angkor-320-CZcbLXPC.webp                                 17.22 kB
+dist/client/design/mascots/portraits/web/angkor-320.webp                    17.22 kB
+dist/client/squadmates/portraits/angkor-full-320.webp                       17.22 kB
+dist/client/assets/giza-320-Cbq1zCGx.webp                                   17.45 kB
+dist/client/design/mascots/portraits/web/giza-320.webp                      17.45 kB
+dist/client/squadmates/portraits/giza-full-320.webp                         17.45 kB
+dist/client/assets/greenwich-320-DY9rwA8_.webp                              17.52 kB
+dist/client/design/mascots/portraits/web/greenwich-320.webp                 17.52 kB
+dist/client/squadmates/portraits/greenwich-full-320.webp                    17.52 kB
+dist/client/assets/mexican-mole-poblano-640-CtQQIIzp.webp                   17.65 kB
+dist/client/assets/rio-320-DacpvJlZ.webp                                    18.53 kB
+dist/client/design/mascots/portraits/web/rio-320.webp                       18.53 kB
+dist/client/squadmates/portraits/rio-full-320.webp                          18.53 kB
+dist/client/assets/zurich-320-9NA1-BVv.webp                                 18.72 kB
+dist/client/design/mascots/portraits/web/zurich-320.webp                    18.72 kB
+dist/client/squadmates/portraits/zurich-full-320.webp                       18.72 kB
+dist/client/assets/machu-320-DqRktsv_.webp                                  18.82 kB
+dist/client/design/mascots/portraits/web/machu-320.webp                     18.82 kB
+dist/client/squadmates/portraits/machu-full-320.webp                        18.82 kB
+dist/client/assets/alexandria-320-nj2UlddQ.webp                             19.02 kB
+dist/client/design/mascots/portraits/web/alexandria-320.webp                19.02 kB
+dist/client/squadmates/portraits/alexandria-full-320.webp                   19.02 kB
+dist/client/assets/sydney-320-CsybtLGy.webp                                 19.11 kB
+dist/client/design/mascots/portraits/web/sydney-320.webp                    19.11 kB
+dist/client/squadmates/portraits/sydney-full-320.webp                       19.11 kB
+dist/client/assets/app-icon-512-DbKqmkS-.png                                19.41 kB
+dist/client/design/logo/app-icon-512.png                                    19.41 kB
+dist/client/assets/delphi-320-DE2hC4Yz.webp                                 19.87 kB
+dist/client/design/mascots/portraits/web/delphi-320.webp                    19.87 kB
+dist/client/squadmates/portraits/delphi-full-320.webp                       19.87 kB
+dist/client/assets/pisa-320-Di0LNRpf.webp                                   19.90 kB
+dist/client/design/mascots/portraits/web/pisa-320.webp                      19.90 kB
+dist/client/squadmates/portraits/pisa-full-320.webp                         19.90 kB
+dist/client/assets/petra-320-BRijQGQx.webp                                  20.16 kB
+dist/client/design/mascots/portraits/web/petra-320.webp                     20.16 kB
+dist/client/squadmates/portraits/petra-full-320.webp                        20.16 kB
+dist/client/assets/sides-fries-640-D_Gsg9z1.webp                            20.25 kB
+dist/client/assets/venice-320-v1RuLCHl.webp                                 20.43 kB
+dist/client/design/mascots/portraits/web/venice-320.webp                    20.43 kB
+dist/client/squadmates/portraits/venice-full-320.webp                       20.43 kB
+dist/client/assets/kyoto-320-BpZiDKDl.webp                                  20.77 kB
+dist/client/design/mascots/portraits/web/kyoto-320.webp                     20.77 kB
+dist/client/squadmates/portraits/kyoto-full-320.webp                        20.77 kB
+dist/client/assets/mexican-tres-leches-640-BXllxsKY.webp                    23.63 kB
+dist/client/assets/cafe-iced-tea-640-C4h_UpRz.webp                          24.25 kB
+dist/client/assets/mexican-elote-640-DtLbQFA0.webp                          24.70 kB
+dist/client/assets/drinks-sparkling-water-640-DjwD-Qbn.webp                 25.18 kB
+dist/client/assets/drinks-cola-640-BTTC2whZ.webp                            26.17 kB
+dist/client/assets/burgers-nashville-chicken-640-ySlQ5RTp.webp              26.88 kB
+dist/client/assets/drinks-sprite-640-CUO7MHY2.webp                          26.98 kB
+dist/client/assets/burgers-nashville-lettuce-wrap-640-BgCjcaa1.webp         28.60 kB
+dist/client/assets/mexican-churros-640-D1iQpAEN.webp                        28.97 kB
+dist/client/assets/burgers-classic-smash-640-Jbpp-ZkQ.webp                  30.25 kB
+dist/client/assets/mexican-birria-tacos-640-COLhrGC0.webp                   30.68 kB
+dist/client/assets/burgers-truffle-swiss-640-BRspd5ZN.webp                  30.93 kB
+dist/client/design/screens/Onboarding.dc.html                               31.98 kB │ gzip:   9.40 kB
+dist/client/assets/burgers-classic-smash-no-cheese-640-DPRMkDx-.webp        33.96 kB
+dist/client/assets/mexican-guacamole-640-CADMRDbv.webp                      34.48 kB
+dist/client/assets/burgers-smoky-bbq-640-DEiLXvgA.webp                      35.50 kB
+dist/client/design/pages/squadmates-sidebar/sidebar.png                     36.70 kB
+dist/client/assets/burgers-classic-smash-triple-bacon-640-Ao07dfz4.webp     38.84 kB
+dist/client/assets/burgers-truffle-swiss-no-cheese-640-BP1rGmxn.webp        40.38 kB
+dist/client/design/screens/Home.dc.html                                     44.16 kB │ gzip:  10.81 kB
+dist/client/assets/sides-apple-pie-640-CIvSJ6oM.webp                        45.14 kB
+dist/client/assets/angkor-640-B8MVShH4.webp                                 45.44 kB
+dist/client/design/mascots/portraits/web/angkor-640.webp                    45.44 kB
+dist/client/assets/greenwich-640-DWGXJnLP.webp                              46.13 kB
+dist/client/design/mascots/portraits/web/greenwich-640.webp                 46.13 kB
+dist/client/assets/giza-640-C7C8wqcI.webp                                   46.58 kB
+dist/client/design/mascots/portraits/web/giza-640.webp                      46.58 kB
+dist/client/assets/zurich-640-Bjd_DS2B.webp                                 48.51 kB
+dist/client/design/mascots/portraits/web/zurich-640.webp                    48.51 kB
+dist/client/assets/sydney-640-BjxkaED7.webp                                 50.28 kB
+dist/client/design/mascots/portraits/web/sydney-640.webp                    50.28 kB
+dist/client/assets/rio-640-CUCUg4wl.webp                                    50.37 kB
+dist/client/design/mascots/portraits/web/rio-640.webp                       50.37 kB
+dist/client/assets/alexandria-640-BAWmGvuB.webp                             50.93 kB
+dist/client/design/mascots/portraits/web/alexandria-640.webp                50.93 kB
+dist/client/assets/machu-640-BlzqPsTK.webp                                  51.11 kB
+dist/client/design/mascots/portraits/web/machu-640.webp                     51.11 kB
+dist/client/assets/delphi-640-BfBa-Hsy.webp                                 51.81 kB
+dist/client/design/mascots/portraits/web/delphi-640.webp                    51.81 kB
+dist/client/assets/kyoto-640-DoBDTVyw.webp                                  53.66 kB
+dist/client/design/mascots/portraits/web/kyoto-640.webp                     53.66 kB
+dist/client/assets/pisa-640-Cms115HN.webp                                   55.47 kB
+dist/client/design/mascots/portraits/web/pisa-640.webp                      55.47 kB
+dist/client/assets/venice-640-BCWZVRhL.webp                                 55.73 kB
+dist/client/design/mascots/portraits/web/venice-640.webp                    55.73 kB
+dist/client/assets/petra-640-D5b3E7Ek.webp                                  56.73 kB
+dist/client/design/mascots/portraits/web/petra-640.webp                     56.73 kB
+dist/client/design/screens/ds/agent-ui/tokens.json                          58.94 kB │ gzip:   8.01 kB
+dist/client/design/pages/squadmates-sidebar/sidebar.html                    59.21 kB │ gzip:   5.61 kB
+dist/client/assets/IBMPlexSans-Regular-B_s_wmKv.woff2                       65.08 kB
+dist/client/assets/IBMPlexSans-Medium-DlylhkIy.woff2                        69.14 kB
+dist/client/assets/IBMPlexSans-SemiBold-ijaWZGYt.woff2                      69.38 kB
+dist/client/assets/IBMPlexSansArabic-Regular-B2a76lLF.woff2                 71.90 kB
+dist/client/assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2                  75.93 kB
+dist/client/assets/IBMPlexSansArabic-SemiBold-FtXILkUg.woff2                76.40 kB
+dist/client/assets/JetBrainsMono-Regular-BQaDgvhP.woff2                     92.16 kB
+dist/client/design/screens/Main.dc.html                                    133.30 kB │ gzip:  27.70 kB
+dist/client/assets/-dashboards-xIH1uTfP.css                                  1.56 kB │ gzip:   0.51 kB
+dist/client/assets/components-index-igDT1356.css                             3.78 kB │ gzip:   1.01 kB
+dist/client/assets/docs-nav-DJgGLkgl.css                                     5.22 kB │ gzip:   1.24 kB
+dist/client/assets/foundations-zRSjfPOC.css                                  6.18 kB │ gzip:   1.41 kB
+dist/client/assets/reference-Ct-LNg4z.css                                    6.74 kB │ gzip:   1.68 kB
+dist/client/assets/list-detail-0Q6JyhDx.css                                  6.91 kB │ gzip:   1.58 kB
+dist/client/assets/templates-9Pqgsv_t.css                                   34.09 kB │ gzip:   4.90 kB
+dist/client/assets/index-CltQJ16b.css                                      602.15 kB │ gzip:  72.27 kB
+dist/client/assets/modal-attribute-CIUCkTGV.js                               0.18 kB │ gzip:   0.12 kB
+dist/client/assets/Dialog-Cf5H-8Kl.js                                        0.24 kB │ gzip:   0.17 kB
+dist/client/assets/useNavigate-DPS0eszT.js                                   0.26 kB │ gzip:   0.21 kB
+dist/client/assets/Popover-mtigWjU9.js                                       0.31 kB │ gzip:   0.19 kB
+dist/client/assets/Drawer-CBJL5u40.js                                        0.34 kB │ gzip:   0.21 kB
+dist/client/assets/sides-BZxMSKhL.js                                         0.42 kB │ gzip:   0.27 kB
+dist/client/assets/nodes.index-CYbGBq_S.js                                   0.43 kB │ gzip:   0.28 kB
+dist/client/assets/AlertDialog-D3H7zy1Z.js                                   0.44 kB │ gzip:   0.24 kB
+dist/client/assets/squadmate-states-CI9De4G0.js                              0.44 kB │ gzip:   0.29 kB
+dist/client/assets/nodes._id-47d31q5z.js                                     0.48 kB │ gzip:   0.30 kB
+dist/client/assets/reference-viewer-CXjdACPS.js                              0.90 kB │ gzip:   0.52 kB
+dist/client/assets/announce-DrmHklze.js                                      0.91 kB │ gzip:   0.55 kB
+dist/client/assets/foundations.index-CAXkHH_P.js                             1.14 kB │ gzip:   0.60 kB
+dist/client/assets/AlertDialog-DJjacf2B.js                                   1.20 kB │ gzip:   0.44 kB
+dist/client/assets/credits-CA0AMqbc.js                                       1.28 kB │ gzip:   0.71 kB
+dist/client/assets/reference.screens.index-BmjuNvom.js                       1.30 kB │ gzip:   0.69 kB
+dist/client/assets/reference.pages._id-CRJsiJ8z.js                           1.34 kB │ gzip:   0.70 kB
+dist/client/assets/workflows-CZuehfwR.js                                     1.34 kB │ gzip:   0.72 kB
+dist/client/assets/Dialog-CW7LkHn6.js                                        1.39 kB │ gzip:   0.63 kB
+dist/client/assets/reference.screens._id-B0P705fa.js                         1.40 kB │ gzip:   0.75 kB
+dist/client/assets/markdown-links-zajwOSNi.js                                1.42 kB │ gzip:   0.77 kB
+dist/client/assets/keyboard-p25FCWdg.js                                      1.46 kB │ gzip:   0.68 kB
+dist/client/assets/docs-rail-Cc6aapWJ.js                                     1.52 kB │ gzip:   0.53 kB
+dist/client/assets/catalog--QOTlyGv.js                                       1.62 kB │ gzip:   0.84 kB
+dist/client/assets/panel-C8AMOoJt.js                                         1.80 kB │ gzip:   0.87 kB
+dist/client/assets/sheet-presentation-DdKgvXFY.js                            1.89 kB │ gzip:   1.00 kB
+dist/client/assets/reference.pages.index-Dr2hno76.js                         2.05 kB │ gzip:   0.84 kB
+dist/client/assets/events-Cr8R8iaH.js                                        2.22 kB │ gzip:   1.12 kB
+dist/client/assets/HoverCard-rrrDE-ij.js                                     2.60 kB │ gzip:   1.10 kB
+dist/client/assets/dialog-parts-DAxwgM5Q.js                                  3.36 kB │ gzip:   1.67 kB
+dist/client/assets/demo-workflows-ji8pedzh.js                                3.45 kB │ gzip:   1.64 kB
+dist/client/assets/get-started-examples-DCTcAiKe.js                          3.55 kB │ gzip:   1.28 kB
+dist/client/assets/lazyRouteComponent-B3ICcE8A.js                            3.56 kB │ gzip:   1.27 kB
+dist/client/assets/components.index-DHEXlIhb.js                              3.82 kB │ gzip:   1.49 kB
+dist/client/assets/Popover-BoiCAcAt.js                                       4.23 kB │ gzip:   1.75 kB
+dist/client/assets/docs-sidebar-BeLZQWw4.js                                  4.42 kB │ gzip:   1.56 kB
+dist/client/assets/findable-rows-Bd_cFZcT.js                                 4.47 kB │ gzip:   1.95 kB
+dist/client/assets/markdown-document-DAVnCFnE.js                             5.69 kB │ gzip:   2.07 kB
+dist/client/assets/dialog-parts-C-F9pQ6K.js                                  5.86 kB │ gzip:   2.51 kB
+dist/client/assets/get-started-8d-Mm_iz.js                                   6.09 kB │ gzip:   1.66 kB
+dist/client/assets/shortcut-slot-Bso38ucz.js                                 6.14 kB │ gzip:   2.83 kB
+dist/client/assets/reference.mascot-states-CVDUYoZV.js                       6.24 kB │ gzip:   2.87 kB
+dist/client/assets/foundations.mascots.motion-BNfVBVF7.js                    7.43 kB │ gzip:   2.53 kB
+dist/client/assets/dashboards.home-zRnafUWo.js                               8.80 kB │ gzip:   2.98 kB
+dist/client/assets/foundations.principles-mlcdiWPZ.js                        9.16 kB │ gzip:   4.45 kB
+dist/client/assets/presence-CShGQVjt.js                                     11.38 kB │ gzip:   4.57 kB
+dist/client/assets/site-shell-data-Ho2PMyFu.js                              13.82 kB │ gzip:   5.18 kB
+dist/client/assets/-dashboards.shared-oUOHYmxo.js                           14.25 kB │ gzip:   4.61 kB
+dist/client/assets/Drawer-D3p1Ahtv.js                                       15.02 kB │ gzip:   5.58 kB
+dist/client/assets/chat-bSSt-_OL.js                                         17.70 kB │ gzip:   5.92 kB
+dist/client/assets/templates.index-DiAYKRZv.js                              17.95 kB │ gzip:   2.81 kB
+dist/client/assets/docs-nav-Dy546v_J.js                                     18.22 kB │ gzip:   6.62 kB
+dist/client/assets/routes-CfAwHId-.js                                       27.93 kB │ gzip:   8.84 kB
+dist/client/assets/builder-Cla1OVbc.js                                      28.73 kB │ gzip:   9.78 kB
+dist/client/assets/dashboards.admin-DLttRrtW.js                             30.61 kB │ gzip:   7.83 kB
+dist/client/assets/catalog-preview-Das8iSik.js                              33.27 kB │ gzip:   9.01 kB
+dist/client/assets/foundations._name-C8QzAFOA.js                            33.41 kB │ gzip:   9.24 kB
+dist/client/assets/createServerFn-pMA-I7IV.js                               37.90 kB │ gzip:  13.06 kB
+dist/client/assets/sheet-WEJnWobP.js                                        38.36 kB │ gzip:  13.89 kB
+dist/client/assets/agent-Dn8jczsa.js                                        43.82 kB │ gzip:  15.94 kB
+dist/client/assets/tokens-BWLu9_5T.js                                       44.85 kB │ gzip:   7.97 kB
+dist/client/assets/template-catalog-C8o1VmOQ.js                             52.99 kB │ gzip:  15.29 kB
+dist/client/assets/copy-BPFlwNnH.js                                         54.40 kB │ gzip:  18.86 kB
+dist/client/assets/workflow-examples-lOn6NJfN.js                            62.48 kB │ gzip:  19.28 kB
+dist/client/assets/foundations.guide-Csq8lrAk.js                            63.91 kB │ gzip:  22.19 kB
+dist/client/assets/popup-DrrGQbDj.js                                        97.18 kB │ gzip:  35.97 kB
+dist/client/assets/components._name-YwEPnDlE.js                            245.70 kB │ gzip:  63.35 kB
+dist/client/assets/index-C-V2XHz3.js                                       566.28 kB │ gzip: 180.35 kB
+dist/client/assets/templates._name-Cc8NuEb-.js                             839.70 kB │ gzip: 229.24 kB
+dist/client/assets/state-pkH0E2zg.js                                     1,277.06 kB │ gzip: 416.07 kB
+
+✓ built in 1.30s
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+vite v8.0.0 building ssr environment for production...
+[2Ktransforming...✓ 1711 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/server/wrangler.json                                                    1.43 kB │ gzip:   0.72 kB
+dist/server/assets/drinks-milkshake-320-Sm7MoWQP.webp                        4.16 kB
+dist/server/assets/cafe-karak-tea-320-Dgvxo9BL.webp                          4.51 kB
+dist/server/assets/apple-touch-icon-DOGrPN1a.png                             5.62 kB
+dist/server/assets/mexican-mole-poblano-320-DQwQxo8N.webp                    6.24 kB
+dist/server/assets/wordmark-BEzLug2R.svg                                     6.41 kB │ gzip:   2.87 kB
+dist/server/assets/wordmark-dark-3dhnJpW-.svg                                6.41 kB │ gzip:   2.87 kB
+dist/server/assets/wordmark-mono-UsaqPOlk.svg                                6.41 kB │ gzip:   2.86 kB
+dist/server/assets/wordmark-mono-reversed-C5_36Bno.svg                       6.41 kB │ gzip:   2.86 kB
+dist/server/assets/sides-fries-320-BYJYFCYn.webp                             6.73 kB
+dist/server/assets/drinks-cola-320-bu22vB3u.webp                             7.59 kB
+dist/server/assets/drinks-sparkling-water-320-CwNdV82H.webp                  7.98 kB
+dist/server/assets/drinks-sprite-320-CxmJ_ex5.webp                           8.07 kB
+dist/server/assets/cafe-iced-tea-320-sfQy1Go_.webp                           8.12 kB
+dist/server/assets/mexican-tres-leches-320-D-TAmrQU.webp                     8.38 kB
+dist/server/assets/mexican-elote-320-C-ttbclT.webp                           8.92 kB
+dist/server/assets/mexican-churros-320-B-McyhCY.webp                         9.02 kB
+dist/server/assets/cafe-matcha-640-BdSIwzTp.webp                             9.33 kB
+dist/server/assets/burgers-nashville-chicken-320-DJm4a0mF.webp               9.39 kB
+dist/server/assets/machu-blocked-SfNcMmLS.svg                                9.46 kB │ gzip:   1.77 kB
+dist/server/assets/machu-dropped-Do0mMLp2.svg                                9.46 kB │ gzip:   1.82 kB
+dist/server/assets/rio-blocked-BhwubxvV.svg                                  9.52 kB │ gzip:   1.77 kB
+dist/server/assets/rio-dropped-3Y_jm78A.svg                                  9.52 kB │ gzip:   1.83 kB
+dist/server/assets/machu-done-C4NdjjCZ.svg                                   9.53 kB │ gzip:   1.82 kB
+dist/server/assets/machu-checking-ClmUWHat.svg                               9.54 kB │ gzip:   1.85 kB
+dist/server/assets/rio-done-Bey4w70x.svg                                     9.59 kB │ gzip:   1.83 kB
+dist/server/assets/rio-checking-ywm4kS9d.svg                                 9.59 kB │ gzip:   1.86 kB
+dist/server/assets/giza-blocked-DmatJCzD.svg                                 9.64 kB │ gzip:   1.82 kB
+dist/server/assets/giza-dropped-CepAUcnu.svg                                 9.64 kB │ gzip:   1.87 kB
+dist/server/assets/machu-CQSSjrWt.svg                                        9.65 kB │ gzip:   1.83 kB
+dist/server/assets/machu-running-BlQicWED.svg                                9.68 kB │ gzip:   1.78 kB
+dist/server/assets/machu-sentback-hNIP-lEO.svg                               9.70 kB │ gzip:   1.79 kB
+dist/server/assets/giza-done-CdaCLi94.svg                                    9.71 kB │ gzip:   1.88 kB
+dist/server/assets/giza-checking-DVU9BRWt.svg                                9.71 kB │ gzip:   1.91 kB
+dist/server/assets/rio-running-BOD-oPYX.svg                                  9.74 kB │ gzip:   1.79 kB
+dist/server/assets/rio-sentback-CbNoNn_8.svg                                 9.75 kB │ gzip:   1.80 kB
+dist/server/assets/machu-idle-vIdq6UJP.svg                                   9.78 kB │ gzip:   1.84 kB
+dist/server/assets/machu-waiting-DT8iYDZp.svg                                9.78 kB │ gzip:   1.84 kB
+dist/server/assets/rio-idle-m6ZLvfot.svg                                     9.83 kB │ gzip:   1.84 kB
+dist/server/assets/rio-waiting-CP1zxcy8.svg                                  9.84 kB │ gzip:   1.85 kB
+dist/server/assets/machu-escalated-DuxnY3sV.svg                              9.84 kB │ gzip:   1.84 kB
+dist/server/assets/burgers-classic-smash-320-CL2MykkP.webp                   9.85 kB
+dist/server/assets/rio-_gGaJ4VI.svg                                          9.85 kB │ gzip:   1.84 kB
+dist/server/assets/giza-running-SFPUUWy-.svg                                 9.86 kB │ gzip:   1.84 kB
+dist/server/assets/greenwich-blocked-B-kw1UQS.svg                            9.86 kB │ gzip:   1.84 kB
+dist/server/assets/greenwich-dropped-CXxprsER.svg                            9.86 kB │ gzip:   1.90 kB
+dist/server/assets/giza-sentback-CSBAfcGA.svg                                9.87 kB │ gzip:   1.84 kB
+dist/server/assets/machu-planning-BYmg4kxk.svg                               9.90 kB │ gzip:   1.89 kB
+dist/server/assets/rio-escalated-C07AC8Nd.svg                                9.90 kB │ gzip:   1.85 kB
+dist/server/assets/greenwich-DOA-S3az.svg                                    9.93 kB │ gzip:   1.91 kB
+dist/server/assets/kyoto-blocked-hyhFdisv.svg                                9.93 kB │ gzip:   1.82 kB
+dist/server/assets/kyoto-dropped-BhBiWLK-.svg                                9.93 kB │ gzip:   1.87 kB
+dist/server/assets/greenwich-done-DWZyrv53.svg                               9.93 kB │ gzip:   1.90 kB
+dist/server/assets/giza-DXWzZCc0.svg                                         9.94 kB │ gzip:   1.88 kB
+dist/server/assets/greenwich-checking-kkRJUSY9.svg                           9.95 kB │ gzip:   1.93 kB
+dist/server/assets/giza-idle-BCgH7WX7.svg                                    9.95 kB │ gzip:   1.89 kB
+dist/server/assets/rio-planning-DKcjiM-A.svg                                 9.95 kB │ gzip:   1.89 kB
+dist/server/assets/giza-waiting-BVFMVCVh.svg                                 9.96 kB │ gzip:   1.90 kB
+dist/server/assets/kyoto-done-DRtSp95N.svg                                  10.00 kB │ gzip:   1.87 kB
+dist/server/assets/kyoto-checking-IsbGzPwv.svg                              10.01 kB │ gzip:   1.90 kB
+dist/server/assets/giza-escalated-ChS3gYHk.svg                              10.02 kB │ gzip:   1.90 kB
+dist/server/assets/giza-planning-CXI5Cg5D.svg                               10.07 kB │ gzip:   1.94 kB
+dist/server/assets/greenwich-running-Cd2fTgRy.svg                           10.10 kB │ gzip:   1.87 kB
+dist/server/assets/greenwich-sentback-OflRCXqC.svg                          10.12 kB │ gzip:   1.87 kB
+dist/server/assets/kyoto-_7skysYX.svg                                       10.14 kB │ gzip:   1.87 kB
+dist/server/assets/burgers-nashville-lettuce-wrap-320-8Hal74em.webp         10.15 kB
+dist/server/assets/kyoto-running-B_s4CZDb.svg                               10.15 kB │ gzip:   1.83 kB
+dist/server/assets/kyoto-sentback-CB4PSDM7.svg                              10.17 kB │ gzip:   1.83 kB
+dist/server/assets/greenwich-idle-DT2HkoxX.svg                              10.20 kB │ gzip:   1.92 kB
+dist/server/assets/greenwich-waiting-QywxTSX0.svg                           10.20 kB │ gzip:   1.92 kB
+dist/server/assets/kyoto-idle-B9FJdGIP.svg                                  10.25 kB │ gzip:   1.88 kB
+dist/server/assets/petra-blocked-B1Q5TUlx.svg                               10.25 kB │ gzip:   1.95 kB
+dist/server/assets/kyoto-waiting-BeYTa2YS.svg                               10.25 kB │ gzip:   1.89 kB
+dist/server/assets/petra-dropped-sPg008Fj.svg                               10.25 kB │ gzip:   2.00 kB
+dist/server/assets/drinks-milkshake-640-CRcY4ZsO.webp                       10.26 kB
+dist/server/assets/greenwich-escalated-DWCPKxOE.svg                         10.26 kB │ gzip:   1.93 kB
+dist/server/assets/venice-blocked-DiJ5VkIx.svg                              10.29 kB │ gzip:   1.93 kB
+dist/server/assets/venice-dropped-geTC3SgL.svg                              10.29 kB │ gzip:   1.98 kB
+dist/server/assets/kyoto-escalated-BUq_moKv.svg                             10.31 kB │ gzip:   1.89 kB
+dist/server/assets/greenwich-planning-CCNuTv4u.svg                          10.32 kB │ gzip:   1.96 kB
+dist/server/assets/petra-done-ChK4f9Wh.svg                                  10.33 kB │ gzip:   2.01 kB
+dist/server/assets/petra-checking-dqhd7czA.svg                              10.33 kB │ gzip:   2.04 kB
+dist/server/assets/venice-done-eEgNgfJm.svg                                 10.36 kB │ gzip:   1.98 kB
+dist/server/assets/angkor-blocked-DOUg3UHG.svg                              10.37 kB │ gzip:   1.86 kB
+dist/server/assets/angkor-dropped-mvMRsLVw.svg                              10.37 kB │ gzip:   1.91 kB
+dist/server/assets/kyoto-planning-DB8EyJt-.svg                              10.37 kB │ gzip:   1.93 kB
+dist/server/assets/venice-checking-Bkj19jyD.svg                             10.37 kB │ gzip:   2.01 kB
+dist/server/assets/burgers-truffle-swiss-320-oLClglBK.webp                  10.39 kB
+dist/server/assets/petra-CEFAJjVW.svg                                       10.43 kB │ gzip:   2.01 kB
+dist/server/assets/angkor-done-B8jUD4Mx.svg                                 10.44 kB │ gzip:   1.91 kB
+dist/server/assets/angkor-checking-LXsvfmes.svg                             10.45 kB │ gzip:   1.94 kB
+dist/server/assets/petra-running-C51hJoUm.svg                               10.48 kB │ gzip:   1.97 kB
+dist/server/assets/petra-sentback-DE7uwWeW.svg                              10.49 kB │ gzip:   1.97 kB
+dist/server/assets/venice-BdfBB8yc.svg                                      10.50 kB │ gzip:   1.99 kB
+dist/server/assets/venice-running-CDXdkjVg.svg                              10.52 kB │ gzip:   1.95 kB
+dist/server/assets/venice-sentback-C_uahfcl.svg                             10.53 kB │ gzip:   1.95 kB
+dist/server/assets/angkor-Dtu3n5xb.svg                                      10.54 kB │ gzip:   1.92 kB
+dist/server/assets/mexican-birria-tacos-320-k3AuxX1u.webp                   10.56 kB
+dist/server/assets/petra-idle-D_fhHUy7.svg                                  10.57 kB │ gzip:   2.02 kB
+dist/server/assets/petra-waiting-qyPgYOtO.svg                               10.58 kB │ gzip:   2.03 kB
+dist/server/assets/angkor-running-Mn5nwOHZ.svg                              10.60 kB │ gzip:   1.88 kB
+dist/server/assets/angkor-sentback-49oDZr7U.svg                             10.61 kB │ gzip:   1.88 kB
+dist/server/assets/venice-idle-DikcnlX3.svg                                 10.61 kB │ gzip:   2.00 kB
+dist/server/assets/venice-waiting-GI78fxYI.svg                              10.62 kB │ gzip:   2.01 kB
+dist/server/assets/petra-escalated-B0o0D5TJ.svg                             10.64 kB │ gzip:   2.03 kB
+dist/server/assets/venice-escalated-h5zGJbYR.svg                            10.68 kB │ gzip:   2.01 kB
+dist/server/assets/angkor-idle-CHvFJyrA.svg                                 10.69 kB │ gzip:   1.93 kB
+dist/server/assets/petra-planning-BNw0Vfeh.svg                              10.69 kB │ gzip:   2.07 kB
+dist/server/assets/angkor-waiting-BZIVXonY.svg                              10.70 kB │ gzip:   1.94 kB
+dist/server/assets/venice-planning-B2_n80xr.svg                             10.73 kB │ gzip:   2.04 kB
+dist/server/assets/angkor-escalated-DzBsxaTI.svg                            10.76 kB │ gzip:   1.93 kB
+dist/server/assets/pisa-blocked-BsMXmTt1.svg                                10.80 kB │ gzip:   1.89 kB
+dist/server/assets/pisa-dropped-DcrjR4Xa.svg                                10.80 kB │ gzip:   1.94 kB
+dist/server/assets/angkor-planning-DfIapAog.svg                             10.81 kB │ gzip:   1.98 kB
+dist/server/assets/cafe-cortado-640-DpLhu6-3.webp                           10.82 kB
+dist/server/assets/alexandria-blocked-BSKstl2-.svg                          10.84 kB │ gzip:   1.92 kB
+dist/server/assets/alexandria-dropped-Oj6eOgEd.svg                          10.85 kB │ gzip:   1.97 kB
+dist/server/assets/pisa-done-Xs31Yw5D.svg                                   10.87 kB │ gzip:   1.94 kB
+dist/server/assets/pisa-checking-CrcFG7FW.svg                               10.87 kB │ gzip:   1.97 kB
+dist/server/assets/alexandria-done-CYCb-TzV.svg                             10.92 kB │ gzip:   1.97 kB
+dist/server/assets/alexandria-BtB2UxhB.svg                                  10.92 kB │ gzip:   1.98 kB
+dist/server/assets/alexandria-checking-B7oYCPTx.svg                         10.93 kB │ gzip:   2.01 kB
+dist/server/assets/sides-mashed-potato-640-BvCWXWkS.webp                    10.96 kB
+dist/server/assets/pisa-DBTmBMUm.svg                                        10.98 kB │ gzip:   1.95 kB
+dist/server/assets/pisa-running-DWI7hv-R.svg                                11.02 kB │ gzip:   1.91 kB
+dist/server/assets/sydney-blocked-NuoLXS1-.svg                              11.02 kB │ gzip:   2.09 kB
+dist/server/assets/sydney-dropped-IF8lviVn.svg                              11.02 kB │ gzip:   2.14 kB
+dist/server/assets/pisa-sentback-DSfGTT5p.svg                               11.03 kB │ gzip:   1.91 kB
+dist/server/assets/sydney-DD2eNjj-.svg                                      11.04 kB │ gzip:   2.14 kB
+dist/server/assets/cafe-karak-tea-640-D8o-WzL0.webp                         11.05 kB
+dist/server/assets/cafe-latte-640-BVu0dkNT.webp                             11.08 kB
+dist/server/assets/alexandria-running-Donum33m.svg                          11.09 kB │ gzip:   1.94 kB
+dist/server/assets/sydney-done-BlFxOCBT.svg                                 11.10 kB │ gzip:   2.14 kB
+dist/server/assets/sydney-checking-Bt4cETet.svg                             11.10 kB │ gzip:   2.17 kB
+dist/server/assets/alexandria-sentback-DktmbTtp.svg                         11.10 kB │ gzip:   1.94 kB
+dist/server/assets/pisa-idle-D-6LTJ2X.svg                                   11.11 kB │ gzip:   1.96 kB
+dist/server/assets/pisa-waiting-YSQ4nhac.svg                                11.12 kB │ gzip:   1.97 kB
+dist/server/assets/zurich-blocked-dbP3UB4e.svg                              11.16 kB │ gzip:   1.83 kB
+dist/server/assets/zurich-dropped-C1PKdVYp.svg                              11.16 kB │ gzip:   1.89 kB
+dist/server/assets/pisa-escalated-CVdmlSVR.svg                              11.18 kB │ gzip:   1.97 kB
+dist/server/assets/alexandria-idle-CotQQGtg.svg                             11.18 kB │ gzip:   1.99 kB
+dist/server/assets/alexandria-waiting-C04D8yDc.svg                          11.19 kB │ gzip:   2.00 kB
+dist/server/assets/mexican-guacamole-320-Bt9ajZw0.webp                      11.23 kB
+dist/server/assets/zurich-done-CdzvgXZj.svg                                 11.23 kB │ gzip:   1.89 kB
+dist/server/assets/pisa-planning-Bo_JkDA8.svg                               11.23 kB │ gzip:   2.00 kB
+dist/server/assets/zurich-checking-ByE9yCv9.svg                             11.24 kB │ gzip:   1.91 kB
+dist/server/assets/alexandria-escalated-COVP6PVW.svg                        11.25 kB │ gzip:   2.00 kB
+dist/server/assets/sydney-running-c0wfdsB9.svg                              11.25 kB │ gzip:   2.10 kB
+dist/server/assets/sydney-sentback-BU1PT99G.svg                             11.27 kB │ gzip:   2.11 kB
+dist/server/assets/burgers-classic-smash-no-cheese-320-Djmofg2-.webp        11.28 kB
+dist/server/assets/alexandria-planning-Btr2JNd3.svg                         11.30 kB │ gzip:   2.04 kB
+dist/server/assets/zurich-CsUuciey.svg                                      11.34 kB │ gzip:   1.89 kB
+dist/server/assets/sydney-idle-BHVvEE2w.svg                                 11.35 kB │ gzip:   2.15 kB
+dist/server/assets/sydney-waiting-C1mm7CZI.svg                              11.35 kB │ gzip:   2.16 kB
+dist/server/assets/burgers-smoky-bbq-320-kde-aKhG.webp                      11.38 kB
+dist/server/assets/zurich-running-CdZgtsZU.svg                              11.39 kB │ gzip:   1.85 kB
+dist/server/assets/zurich-sentback-B8Etc8PX.svg                             11.40 kB │ gzip:   1.85 kB
+dist/server/assets/sydney-escalated-ClGintpQ.svg                            11.41 kB │ gzip:   2.15 kB
+dist/server/assets/sydney-planning-Bn-gv4tP.svg                             11.47 kB │ gzip:   2.20 kB
+dist/server/assets/zurich-idle-D8UkJpOP.svg                                 11.48 kB │ gzip:   1.90 kB
+dist/server/assets/zurich-waiting-DmKwfcn6.svg                              11.49 kB │ gzip:   1.90 kB
+dist/server/assets/zurich-escalated-DH-T2nKi.svg                            11.55 kB │ gzip:   1.91 kB
+dist/server/assets/zurich-planning-DZVXlBtJ.svg                             11.60 kB │ gzip:   1.95 kB
+dist/server/assets/delphi-blocked-cWYY6VjS.svg                              12.49 kB │ gzip:   1.91 kB
+dist/server/assets/delphi-dropped-C5yCSHhY.svg                              12.50 kB │ gzip:   1.97 kB
+dist/server/assets/delphi-done-B-5ES1kr.svg                                 12.57 kB │ gzip:   1.97 kB
+dist/server/assets/delphi-checking-B56S1Z3v.svg                             12.57 kB │ gzip:   2.00 kB
+dist/server/assets/delphi-running-Djyz-Nz7.svg                              12.72 kB │ gzip:   1.94 kB
+dist/server/assets/delphi-sentback-n2PkTd6W.svg                             12.74 kB │ gzip:   1.94 kB
+dist/server/assets/delphi-2AvHu_xN.svg                                      12.75 kB │ gzip:   1.98 kB
+dist/server/assets/delphi-idle-C0lM0het.svg                                 12.82 kB │ gzip:   1.99 kB
+dist/server/assets/delphi-waiting-CFNedKYJ.svg                              12.83 kB │ gzip:   2.00 kB
+dist/server/assets/delphi-escalated-B85nW9P5.svg                            12.88 kB │ gzip:   2.00 kB
+dist/server/assets/burgers-classic-smash-triple-bacon-320-Cpn8R4g6.webp     12.89 kB
+dist/server/assets/delphi-planning-c1280Pb8.svg                             12.94 kB │ gzip:   2.04 kB
+dist/server/assets/burgers-truffle-swiss-no-cheese-320-3DSyeMe7.webp        12.96 kB
+dist/server/assets/sides-apple-pie-320-Diug-w5d.webp                        14.25 kB
+dist/server/assets/logo-dark-512-C6MVC8j-.png                               14.95 kB
+dist/server/assets/logo-512-DLK7BbEG.png                                    15.05 kB
+dist/server/assets/angkor-320-CZcbLXPC.webp                                 17.22 kB
+dist/server/assets/giza-320-Cbq1zCGx.webp                                   17.45 kB
+dist/server/assets/greenwich-320-DY9rwA8_.webp                              17.52 kB
+dist/server/assets/mexican-mole-poblano-640-CtQQIIzp.webp                   17.65 kB
+dist/server/assets/rio-320-DacpvJlZ.webp                                    18.53 kB
+dist/server/assets/zurich-320-9NA1-BVv.webp                                 18.72 kB
+dist/server/assets/machu-320-DqRktsv_.webp                                  18.82 kB
+dist/server/assets/alexandria-320-nj2UlddQ.webp                             19.02 kB
+dist/server/assets/sydney-320-CsybtLGy.webp                                 19.11 kB
+dist/server/assets/app-icon-512-DbKqmkS-.png                                19.41 kB
+dist/server/assets/delphi-320-DE2hC4Yz.webp                                 19.87 kB
+dist/server/assets/pisa-320-Di0LNRpf.webp                                   19.90 kB
+dist/server/assets/petra-320-BRijQGQx.webp                                  20.16 kB
+dist/server/assets/sides-fries-640-D_Gsg9z1.webp                            20.25 kB
+dist/server/assets/venice-320-v1RuLCHl.webp                                 20.43 kB
+dist/server/assets/kyoto-320-BpZiDKDl.webp                                  20.77 kB
+dist/server/assets/mexican-tres-leches-640-BXllxsKY.webp                    23.63 kB
+dist/server/assets/cafe-iced-tea-640-C4h_UpRz.webp                          24.25 kB
+dist/server/assets/mexican-elote-640-DtLbQFA0.webp                          24.70 kB
+dist/server/assets/drinks-sparkling-water-640-DjwD-Qbn.webp                 25.18 kB
+dist/server/assets/drinks-cola-640-BTTC2whZ.webp                            26.17 kB
+dist/server/assets/burgers-nashville-chicken-640-ySlQ5RTp.webp              26.88 kB
+dist/server/assets/drinks-sprite-640-CUO7MHY2.webp                          26.98 kB
+dist/server/assets/burgers-nashville-lettuce-wrap-640-BgCjcaa1.webp         28.60 kB
+dist/server/assets/mexican-churros-640-D1iQpAEN.webp                        28.97 kB
+dist/server/assets/burgers-classic-smash-640-Jbpp-ZkQ.webp                  30.25 kB
+dist/server/assets/mexican-birria-tacos-640-COLhrGC0.webp                   30.68 kB
+dist/server/assets/burgers-truffle-swiss-640-BRspd5ZN.webp                  30.93 kB
+dist/server/assets/burgers-classic-smash-no-cheese-640-DPRMkDx-.webp        33.96 kB
+dist/server/assets/mexican-guacamole-640-CADMRDbv.webp                      34.48 kB
+dist/server/assets/burgers-smoky-bbq-640-DEiLXvgA.webp                      35.50 kB
+dist/server/assets/burgers-classic-smash-triple-bacon-640-Ao07dfz4.webp     38.84 kB
+dist/server/assets/burgers-truffle-swiss-no-cheese-640-BP1rGmxn.webp        40.38 kB
+dist/server/assets/sides-apple-pie-640-CIvSJ6oM.webp                        45.14 kB
+dist/server/assets/angkor-640-B8MVShH4.webp                                 45.44 kB
+dist/server/assets/greenwich-640-DWGXJnLP.webp                              46.13 kB
+dist/server/assets/giza-640-C7C8wqcI.webp                                   46.58 kB
+dist/server/assets/zurich-640-Bjd_DS2B.webp                                 48.51 kB
+dist/server/assets/sydney-640-BjxkaED7.webp                                 50.28 kB
+dist/server/assets/rio-640-CUCUg4wl.webp                                    50.37 kB
+dist/server/assets/alexandria-640-BAWmGvuB.webp                             50.93 kB
+dist/server/assets/machu-640-BlzqPsTK.webp                                  51.11 kB
+dist/server/assets/delphi-640-BfBa-Hsy.webp                                 51.81 kB
+dist/server/assets/kyoto-640-DoBDTVyw.webp                                  53.66 kB
+dist/server/assets/pisa-640-Cms115HN.webp                                   55.47 kB
+dist/server/assets/venice-640-BCWZVRhL.webp                                 55.73 kB
+dist/server/assets/petra-640-D5b3E7Ek.webp                                  56.73 kB
+dist/server/assets/IBMPlexSans-Regular-B_s_wmKv.woff2                       65.08 kB
+dist/server/assets/IBMPlexSans-Medium-DlylhkIy.woff2                        69.14 kB
+dist/server/assets/IBMPlexSans-SemiBold-ijaWZGYt.woff2                      69.38 kB
+dist/server/assets/IBMPlexSansArabic-Regular-B2a76lLF.woff2                 71.90 kB
+dist/server/assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2                  75.93 kB
+dist/server/assets/IBMPlexSansArabic-SemiBold-FtXILkUg.woff2                76.40 kB
+dist/server/assets/JetBrainsMono-Regular-BQaDgvhP.woff2                     92.16 kB
+dist/server/assets/-dashboards-xIH1uTfP.css                                  1.56 kB │ gzip:   0.51 kB
+dist/server/assets/component-page-Cvvt1tyJ.css                               3.07 kB │ gzip:   0.88 kB
+dist/server/assets/components-index-igDT1356.css                             3.78 kB │ gzip:   1.01 kB
+dist/server/assets/docs-nav-DJgGLkgl.css                                     5.22 kB │ gzip:   1.24 kB
+dist/server/assets/mascot-motion-B3nCH-uG.css                                5.23 kB │ gzip:   1.18 kB
+dist/server/assets/foundations-zRSjfPOC.css                                  6.18 kB │ gzip:   1.41 kB
+dist/server/assets/reference-Ct-LNg4z.css                                    6.74 kB │ gzip:   1.68 kB
+dist/server/assets/list-detail-0Q6JyhDx.css                                  6.91 kB │ gzip:   1.58 kB
+dist/server/assets/home-Ybds9OIX.css                                        14.60 kB │ gzip:   2.59 kB
+dist/server/assets/templates-9Pqgsv_t.css                                   34.09 kB │ gzip:   4.90 kB
+dist/server/assets/team-board-BdFePbYd.css                                  34.42 kB │ gzip:   5.20 kB
+dist/server/assets/router-CdNdMR9i.css                                     544.87 kB │ gzip:  64.96 kB
+dist/server/assets/markdown-path-B7LAapTZ.js                                 0.26 kB │ gzip:   0.21 kB │ map:     0.48 kB
+dist/server/assets/chat-parts-CkmgEyaw.js                                    0.30 kB │ gzip:   0.22 kB │ map:     0.51 kB
+dist/server/assets/start-B2TQLI4g.js                                         0.33 kB │ gzip:   0.24 kB │ map:     0.41 kB
+dist/server/assets/empty-plugin-adapters-DTSSVfEP.js                         0.34 kB │ gzip:   0.22 kB │ map:     0.56 kB
+dist/server/assets/workflows-ZoxG6BvW.js                                     0.40 kB │ gzip:   0.25 kB │ map:     1.52 kB
+dist/server/assets/createServerRpc-CbfOlEdc.js                               0.51 kB │ gzip:   0.32 kB │ map:     0.82 kB
+dist/server/assets/nodes._id-BS0-u3lg.js                                     0.62 kB │ gzip:   0.37 kB │ map:     0.89 kB
+dist/server/assets/docs-drawer-context-BCTlm9xa.js                           0.62 kB │ gzip:   0.32 kB │ map:     0.89 kB
+dist/server/assets/utils-ChyMNXeA.js                                         0.64 kB │ gzip:   0.40 kB │ map:     0.86 kB
+dist/server/assets/nodes.index-G1r_Oy1e.js                                   0.68 kB │ gzip:   0.41 kB │ map:     0.51 kB
+dist/server/assets/reference.pages._id-DI2o1mrh.js                           0.71 kB │ gzip:   0.40 kB │ map:     2.63 kB
+dist/server/assets/createSsrRpc-YYFaV9p-.js                                  0.71 kB │ gzip:   0.42 kB │ map:     1.11 kB
+dist/server/assets/reference.screens._id-COJvo44J.js                         0.72 kB │ gzip:   0.41 kB │ map:     2.79 kB
+dist/server/assets/templates.index-Bsk8_T0y.js                               0.74 kB │ gzip:   0.39 kB │ map:    15.94 kB
+dist/server/assets/nodes._id-B5sAKmOM.js                                     0.75 kB │ gzip:   0.42 kB │ map:     0.77 kB
+dist/server/assets/components.index-CxSaFlLc.js                              0.78 kB │ gzip:   0.42 kB │ map:    15.40 kB
+dist/server/assets/__23tanstack-start-server-fn-resolver-Br1vXo79.js         0.99 kB │ gzip:   0.51 kB
+dist/server/assets/not-found-BztsmqMG.js                                     1.00 kB │ gzip:   0.54 kB │ map:     1.30 kB
+dist/server/assets/squadmate-states-nnugFQPw.js                              1.03 kB │ gzip:   0.49 kB │ map:     1.42 kB
+dist/server/assets/templates._name-DZ5MAqIl.js                               1.21 kB │ gzip:   0.63 kB │ map:    36.03 kB
+dist/server/assets/useRouterState-DYk8JZQy.js                                1.23 kB │ gzip:   0.64 kB │ map:     1.84 kB
+dist/server/assets/useNavigate-D_fUHS8c.js                                   1.24 kB │ gzip:   0.68 kB │ map:     2.24 kB
+dist/server/assets/templates._name-BnAEcdqj.js                               1.26 kB │ gzip:   0.60 kB │ map:    32.35 kB
+dist/server/assets/components._name-Biw8F-KZ.js                              1.45 kB │ gzip:   0.70 kB │ map:   128.84 kB
+dist/server/assets/credits-BvOFaW_i.js                                       1.53 kB │ gzip:   0.81 kB │ map:     2.00 kB
+dist/server/assets/announce-D5bOCEsg.js                                      1.76 kB │ gzip:   0.81 kB │ map:     2.76 kB
+dist/server/assets/reference-viewer-t6ae1-xK.js                              1.79 kB │ gzip:   0.79 kB │ map:     2.44 kB
+dist/server/assets/redirect-DeoiWsyG.js                                      1.80 kB │ gzip:   0.88 kB │ map:     2.61 kB
+dist/server/assets/foundations.index-xJgYKjpe.js                             2.11 kB │ gzip:   0.87 kB │ map:     2.59 kB
+dist/server/assets/site-theme-CGSWP9Mf.js                                    2.25 kB │ gzip:   0.98 kB │ map:     3.61 kB
+dist/server/assets/catalog-DK5AMol1.js                                       2.37 kB │ gzip:   1.02 kB │ map:     4.03 kB
+dist/server/assets/workflows-CRNgxLgl.js                                     2.42 kB │ gzip:   1.02 kB │ map:     3.79 kB
+dist/server/assets/reference.screens.index-s7TeIQax.js                       2.42 kB │ gzip:   0.98 kB │ map:     3.35 kB
+dist/server/assets/reference.pages._id-BIExxIy_.js                           2.45 kB │ gzip:   1.00 kB │ map:     3.69 kB
+dist/server/assets/markdown-links-CwKjKdCn.js                                2.56 kB │ gzip:   1.09 kB │ map:     5.10 kB
+dist/server/assets/reference.screens._id-qncNS-VH.js                         2.61 kB │ gzip:   1.06 kB │ map:     4.05 kB
+dist/server/assets/docs-rail-Deoq-pvG.js                                     3.05 kB │ gzip:   0.81 kB │ map:     3.91 kB
+dist/server/assets/sheet-presentation-BaDFcdqD.js                            3.46 kB │ gzip:   1.45 kB │ map:     6.22 kB
+dist/server/assets/reference.pages.index-C_Igplv1.js                         3.85 kB │ gzip:   1.16 kB │ map:     4.84 kB
+dist/server/assets/get-started-examples-BSKO3JOZ.js                          4.00 kB │ gzip:   1.40 kB │ map:     4.22 kB
+dist/server/assets/events-iB7ZfZRU.js                                        4.16 kB │ gzip:   1.65 kB │ map:     7.44 kB
+dist/server/assets/demo-workflows-CMD7uP9i.js                                5.12 kB │ gzip:   2.01 kB │ map:     9.45 kB
+dist/server/assets/components.index-QpaBe4uP.js                              7.67 kB │ gzip:   2.12 kB │ map:    12.86 kB
+dist/server/assets/findable-rows-BznYFJjj.js                                 8.84 kB │ gzip:   2.83 kB │ map:    17.26 kB
+dist/server/assets/docs-sidebar-WSIgpTqR.js                                  9.03 kB │ gzip:   2.32 kB │ map:    14.58 kB
+dist/server/assets/foundations.principles-C_EtVisa.js                       10.48 kB │ gzip:   4.83 kB │ map:    11.65 kB
+dist/server/assets/reference.mascot-states-CXC4gm4u.js                      10.48 kB │ gzip:   3.70 kB │ map:    15.42 kB
+dist/server/assets/_tanstack-start-manifest_v-C0trl9cI.js                   10.79 kB │ gzip:   1.81 kB
+dist/server/assets/keyboard-CPHahWha.js                                     10.96 kB │ gzip:   3.17 kB │ map:    22.36 kB
+dist/server/assets/get-started-CgZxHt6Z.js                                  11.24 kB │ gzip:   2.17 kB │ map:    14.10 kB
+dist/server/assets/markdown-document-YTKD79i3.js                            11.45 kB │ gzip:   2.90 kB │ map:    20.61 kB
+dist/server/assets/lazyRouteComponent-4EuNN_C2.js                           12.63 kB │ gzip:   3.08 kB │ map:    27.65 kB
+dist/server/assets/dashboards.home-CzVSt4EU.js                              14.79 kB │ gzip:   3.83 kB │ map:    21.63 kB
+dist/server/assets/foundations.mascots.motion-DLS7scE8.js                   15.01 kB │ gzip:   3.49 kB │ map:    22.35 kB
+dist/server/assets/Match-CRFDYm6I.js                                        15.50 kB │ gzip:   4.07 kB │ map:    28.76 kB
+dist/server/assets/createServerFn-UEN-rBaD.js                               15.68 kB │ gzip:   4.75 kB │ map:    35.04 kB
+dist/server/assets/squadmates-KlEC5Q0e.js                                   17.74 kB │ gzip:   7.25 kB │ map:    44.64 kB
+dist/server/assets/site-shell-data-xzxWCWgQ.js                              19.26 kB │ gzip:   5.94 kB │ map:    29.50 kB
+dist/server/assets/-dashboards.shared-m0Ptye_f.js                           20.54 kB │ gzip:   5.15 kB │ map:    31.05 kB
+dist/server/assets/docs-nav-CBAw7-cQ.js                                     23.21 kB │ gzip:   7.37 kB │ map:    33.33 kB
+dist/server/assets/react-dom-DTQL-SzS.js                                    24.98 kB │ gzip:   6.29 kB │ map:    41.08 kB
+dist/server/assets/panel-CrOQEREO.js                                        27.08 kB │ gzip:   7.75 kB │ map:    54.94 kB
+dist/server/assets/chat-WcLRjtsU.js                                         33.22 kB │ gzip:   7.89 kB │ map:    52.81 kB
+dist/server/assets/templates.index-BIWp_Ie-.js                              37.72 kB │ gzip:   4.08 kB │ map:    45.75 kB
+dist/server/assets/router-BptqvhgF.js                                       43.71 kB │ gzip:  10.58 kB │ map:   195.31 kB
+dist/server/assets/dashboards.admin-3TGCHEhy.js                             48.02 kB │ gzip:   9.46 kB │ map:    71.89 kB
+dist/server/assets/routes-Cfo29sRM.js                                       48.05 kB │ gzip:  11.11 kB │ map:    63.10 kB
+dist/server/assets/foundations._name-Bxx_oxFO.js                            48.55 kB │ gzip:   8.33 kB │ map:    51.39 kB
+dist/server/assets/foundations._name-BjvrapGa.js                            53.26 kB │ gzip:  11.45 kB │ map:    77.71 kB
+dist/server/assets/tokens-CDDR4UeL.js                                       53.77 kB │ gzip:   8.31 kB │ map:    67.83 kB
+dist/server/assets/catalog-preview-V4omhGFY.js                              57.04 kB │ gzip:  10.95 kB │ map:    45.78 kB
+dist/server/assets/builder-YQN3x556.js                                      59.02 kB │ gzip:  13.87 kB │ map:   102.19 kB
+dist/server/assets/copy-CE95uQXQ.js                                         60.87 kB │ gzip:  19.97 kB │ map:    79.42 kB
+dist/server/assets/template-catalog-B77EP0xl.js                             61.49 kB │ gzip:  16.07 kB │ map:    87.45 kB
+dist/server/assets/foundations.guide-DZYxVxOR.js                            65.49 kB │ gzip:  22.69 kB │ map:    67.90 kB
+dist/server/assets/sheet-QcXegJh9.js                                        71.63 kB │ gzip:  18.01 kB │ map:   135.68 kB
+dist/server/assets/agent-lY1hkwq8.js                                        76.00 kB │ gzip:  21.07 kB │ map:   148.47 kB
+dist/server/assets/workflow-examples-D91GJiy4.js                            96.07 kB │ gzip:  22.35 kB │ map:    98.28 kB
+dist/server/assets/useMatch-VC84Fetl.js                                    134.02 kB │ gzip:  33.98 kB │ map:   287.47 kB
+dist/server/assets/state-7-u093kp.js                                       322.66 kB │ gzip:  79.63 kB │ map:   644.02 kB
+dist/server/assets/components._name-DsKd79FE.js                            327.04 kB │ gzip: 100.47 kB │ map:   600.34 kB
+dist/server/assets/components._name-B9tkJhAf.js                            419.65 kB │ gzip:  79.33 kB │ map:   568.11 kB
+dist/server/index.js                                                       703.22 kB │ gzip: 149.45 kB │ map: 1,298.21 kB
+dist/server/assets/templates._name-DAf0T_TP.js                           1,030.89 kB │ gzip: 249.30 kB │ map: 1,392.12 kB
+dist/server/assets/TensquadsRenderer-DiIZDMWo.js                         2,102.41 kB │ gzip: 496.04 kB │ map: 4,283.73 kB
+dist/server/assets/_virtual_agent-docs-B-r2vuIX.js                       3,511.18 kB │ gzip: 894.33 kB
+
+✓ built in 1.33s

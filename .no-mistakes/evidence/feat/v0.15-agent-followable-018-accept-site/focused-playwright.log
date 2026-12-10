@@ -1,0 +1,152 @@
+[WebServer] (node:87677) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 137 tests using 2 workers
+
+(node:87708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:87709) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/137] e2e/component-docs.spec.ts:35:2 › Accordion docs load with fixtures and navigation
+[2/137] e2e/component-docs.spec.ts:35:2 › ActivityFeed docs load with fixtures and navigation
+[3/137] e2e/component-docs.spec.ts:35:2 › AlertBanner docs load with fixtures and navigation
+[4/137] e2e/component-docs.spec.ts:35:2 › AlertDialog docs load with fixtures and navigation
+[5/137] e2e/component-docs.spec.ts:35:2 › ApprovalCard docs load with fixtures and navigation
+[6/137] e2e/component-docs.spec.ts:35:2 › Autocomplete docs load with fixtures and navigation
+[7/137] e2e/component-docs.spec.ts:35:2 › Badge docs load with fixtures and navigation
+[8/137] e2e/component-docs.spec.ts:35:2 › BarChart docs load with fixtures and navigation
+[9/137] e2e/component-docs.spec.ts:35:2 › Bars docs load with fixtures and navigation
+[10/137] e2e/component-docs.spec.ts:35:2 › Breadcrumbs docs load with fixtures and navigation
+[11/137] e2e/component-docs.spec.ts:35:2 › Button docs load with fixtures and navigation
+[12/137] e2e/component-docs.spec.ts:35:2 › Card docs load with fixtures and navigation
+[13/137] e2e/component-docs.spec.ts:35:2 › BulkGeneration docs load with fixtures and navigation
+[14/137] e2e/component-docs.spec.ts:35:2 › ChatLauncher docs load with fixtures and navigation
+[15/137] e2e/component-docs.spec.ts:35:2 › Checkbox docs load with fixtures and navigation
+[16/137] e2e/component-docs.spec.ts:35:2 › Chip docs load with fixtures and navigation
+[17/137] e2e/component-docs.spec.ts:35:2 › Citation docs load with fixtures and navigation
+[18/137] e2e/component-docs.spec.ts:35:2 › CodeBlock docs load with fixtures and navigation
+[19/137] e2e/component-docs.spec.ts:35:2 › Combobox docs load with fixtures and navigation
+[20/137] e2e/component-docs.spec.ts:35:2 › CompetitorMap docs load with fixtures and navigation
+[21/137] e2e/component-docs.spec.ts:35:2 › CopyButton docs load with fixtures and navigation
+[22/137] e2e/component-docs.spec.ts:35:2 › CopyField docs load with fixtures and navigation
+[23/137] e2e/component-docs.spec.ts:35:2 › CurrencyInput docs load with fixtures and navigation
+[24/137] e2e/component-docs.spec.ts:35:2 › DataTable docs load with fixtures and navigation
+[25/137] e2e/component-docs.spec.ts:35:2 › DateRangePicker docs load with fixtures and navigation
+[26/137] e2e/component-docs.spec.ts:35:2 › Dialog docs load with fixtures and navigation
+[27/137] e2e/component-docs.spec.ts:35:2 › Distribution docs load with fixtures and navigation
+[28/137] e2e/component-docs.spec.ts:35:2 › Drawer docs load with fixtures and navigation
+[29/137] e2e/component-docs.spec.ts:35:2 › EmptyState docs load with fixtures and navigation
+[30/137] e2e/component-docs.spec.ts:35:2 › Field docs load with fixtures and navigation
+[31/137] e2e/component-docs.spec.ts:35:2 › FileInput docs load with fixtures and navigation
+[32/137] e2e/component-docs.spec.ts:35:2 › Form docs load with fixtures and navigation
+[33/137] e2e/component-docs.spec.ts:35:2 › HoverCard docs load with fixtures and navigation
+[34/137] e2e/component-docs.spec.ts:35:2 › HoursGrid docs load with fixtures and navigation
+[35/137] e2e/component-docs.spec.ts:35:2 › Input docs load with fixtures and navigation
+[36/137] e2e/component-docs.spec.ts:35:2 › InsightCard docs load with fixtures and navigation
+[37/137] e2e/component-docs.spec.ts:35:2 › Kbd docs load with fixtures and navigation
+[38/137] e2e/component-docs.spec.ts:35:2 › Menu docs load with fixtures and navigation
+[39/137] e2e/component-docs.spec.ts:35:2 › Meter docs load with fixtures and navigation
+[40/137] e2e/component-docs.spec.ts:35:2 › NumberInput docs load with fixtures and navigation
+[41/137] e2e/component-docs.spec.ts:35:2 › PageHeader docs load with fixtures and navigation
+[42/137] e2e/component-docs.spec.ts:35:2 › Pagination docs load with fixtures and navigation
+[43/137] e2e/component-docs.spec.ts:35:2 › PhoneInput docs load with fixtures and navigation
+[44/137] e2e/component-docs.spec.ts:35:2 › Popover docs load with fixtures and navigation
+[45/137] e2e/component-docs.spec.ts:35:2 › Radio docs load with fixtures and navigation
+[46/137] e2e/component-docs.spec.ts:35:2 › Rating docs load with fixtures and navigation
+[47/137] e2e/component-docs.spec.ts:35:2 › RecordTable docs load with fixtures and navigation
+[48/137] e2e/component-docs.spec.ts:35:2 › RollingNumber docs load with fixtures and navigation
+[49/137] e2e/component-docs.spec.ts:35:2 › ScatterPlot docs load with fixtures and navigation
+[50/137] e2e/component-docs.spec.ts:35:2 › SegmentedControl docs load with fixtures and navigation
+[51/137] e2e/component-docs.spec.ts:35:2 › Select docs load with fixtures and navigation
+[52/137] e2e/component-docs.spec.ts:35:2 › Skeleton docs load with fixtures and navigation
+[53/137] e2e/component-docs.spec.ts:35:2 › Slider docs load with fixtures and navigation
+[54/137] e2e/component-docs.spec.ts:35:2 › SplitButton docs load with fixtures and navigation
+[55/137] e2e/component-docs.spec.ts:35:2 › Squadmate docs load with fixtures and navigation
+[56/137] e2e/component-docs.spec.ts:35:2 › StageTrack docs load with fixtures and navigation
+[57/137] e2e/component-docs.spec.ts:35:2 › StarterCards docs load with fixtures and navigation
+[58/137] e2e/component-docs.spec.ts:35:2 › StatTile docs load with fixtures and navigation
+[59/137] e2e/component-docs.spec.ts:35:2 › StatusIcon docs load with fixtures and navigation
+[60/137] e2e/component-docs.spec.ts:35:2 › Suggestions docs load with fixtures and navigation
+[61/137] e2e/component-docs.spec.ts:35:2 › Switch docs load with fixtures and navigation
+[62/137] e2e/component-docs.spec.ts:35:2 › Tabs docs load with fixtures and navigation
+[63/137] e2e/component-docs.spec.ts:35:2 › Textarea docs load with fixtures and navigation
+[64/137] e2e/component-docs.spec.ts:35:2 › TimeInput docs load with fixtures and navigation
+[65/137] e2e/component-docs.spec.ts:35:2 › TokenInput docs load with fixtures and navigation
+[66/137] e2e/component-docs.spec.ts:35:2 › Tooltip docs load with fixtures and navigation
+[67/137] e2e/component-docs.spec.ts:35:2 › GenerationQueue docs load with fixtures and navigation
+[68/137] e2e/component-docs.spec.ts:35:2 › Tree docs load with fixtures and navigation
+[69/137] e2e/component-docs.spec.ts:35:2 › WorkflowCard docs load with fixtures and navigation
+[70/137] e2e/component-docs.spec.ts:35:2 › Avatar docs load with fixtures and navigation
+[71/137] e2e/component-docs.spec.ts:35:2 › AvatarStack docs load with fixtures and navigation
+[72/137] e2e/component-docs.spec.ts:35:2 › Progress docs load with fixtures and navigation
+[73/137] e2e/component-docs.spec.ts:35:2 › RunWaterfall docs load with fixtures and navigation
+[74/137] e2e/component-docs.spec.ts:35:2 › Timeline docs load with fixtures and navigation
+[75/137] e2e/component-docs.spec.ts:35:2 › AgentRun docs load with fixtures and navigation
+[76/137] e2e/component-docs.spec.ts:35:2 › GoalCard docs load with fixtures and navigation
+[77/137] e2e/component-docs.spec.ts:35:2 › LiveRuns docs load with fixtures and navigation
+[78/137] e2e/component-docs.spec.ts:35:2 › TaskQueue docs load with fixtures and navigation
+[79/137] e2e/component-docs.spec.ts:35:2 › WebsiteBuildFrame docs load with fixtures and navigation
+[80/137] e2e/component-docs.spec.ts:35:2 › OtpInput docs load with fixtures and navigation
+[81/137] e2e/component-docs.spec.ts:35:2 › PasswordInput docs load with fixtures and navigation
+[82/137] e2e/component-docs.spec.ts:35:2 › OwnerMessageView docs load with fixtures and navigation
+[83/137] e2e/component-docs.spec.ts:35:2 › Chat docs load with fixtures and navigation
+[84/137] e2e/component-docs.spec.ts:35:2 › ChatReply docs load with fixtures and navigation
+[85/137] e2e/component-docs.spec.ts:35:2 › Feedback docs load with fixtures and navigation
+[86/137] e2e/component-docs.spec.ts:35:2 › BranchSwitcher docs load with fixtures and navigation
+[87/137] e2e/component-docs.spec.ts:35:2 › InlineEdit docs load with fixtures and navigation
+[88/137] e2e/component-docs.spec.ts:35:2 › Sidebar docs load with fixtures and navigation
+[89/137] e2e/component-docs.spec.ts:35:2 › ThemeToggle docs load with fixtures and navigation
+[90/137] e2e/component-docs.spec.ts:35:2 › Toolbar docs load with fixtures and navigation
+[91/137] e2e/component-docs.spec.ts:35:2 › CommandPalette docs load with fixtures and navigation
+[92/137] e2e/component-docs.spec.ts:35:2 › Node docs load with fixtures and navigation
+[93/137] e2e/component-docs.spec.ts:35:2 › Canvas docs load with fixtures and navigation
+[94/137] e2e/component-docs.spec.ts:35:2 › Palette docs load with fixtures and navigation
+[95/137] e2e/component-docs.spec.ts:35:2 › Inspector docs load with fixtures and navigation
+[96/137] e2e/component-docs.spec.ts:35:2 › MiniMap docs load with fixtures and navigation
+[97/137] e2e/component-docs.spec.ts:35:2 › Toast docs load with fixtures and navigation
+[98/137] e2e/component-docs.spec.ts:498:1 › design guide repository links resolve in both representations
+[99/137] e2e/component-docs.spec.ts:522:1 › workflow Markdown shell link resolves to the rendered guide section
+[100/137] e2e/gallery-shell-docs.spec.ts:69:2 › gallery shell follows the documented navigation contract (en)
+[101/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination / (en)
+[102/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /get-started (en)
+[103/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /foundations (en)
+[104/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /components (en)
+[105/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /templates (en)
+[106/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /nodes (en)
+[107/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /chat (en)
+[108/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /dashboards/admin (en)
+[109/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /dashboards/home (en)
+[110/137] e2e/gallery-shell-docs.spec.ts:69:2 › gallery shell follows the documented navigation contract (ar)
+[111/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination / (ar)
+[112/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /get-started (ar)
+[113/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /foundations (ar)
+[114/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /components (ar)
+[115/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /templates (ar)
+[116/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /nodes (ar)
+[117/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /chat (ar)
+[118/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /dashboards/admin (ar)
+[119/137] e2e/gallery-shell-docs.spec.ts:108:3 › documented search destination /dashboards/home (ar)
+[120/137] e2e/gallery-shell-docs.spec.ts:118:1 › builder theme action persists under the documented storage key
+[121/137] e2e/markdown-headings.spec.ts:43:2 › /foundations Markdown headings match the rendered main content
+[122/137] e2e/markdown-headings.spec.ts:43:2 › /foundations/colour Markdown headings match the rendered main content
+[123/137] e2e/markdown-headings.spec.ts:43:2 › /foundations/typography Markdown headings match the rendered main content
+[124/137] e2e/markdown-headings.spec.ts:43:2 › /foundations/spacing Markdown headings match the rendered main content
+[125/137] e2e/markdown-headings.spec.ts:43:2 › /foundations/radius Markdown headings match the rendered main content
+[126/137] e2e/markdown-headings.spec.ts:43:2 › /foundations/shadow Markdown headings match the rendered main content
+[127/137] e2e/markdown-headings.spec.ts:43:2 › /foundations/motion Markdown headings match the rendered main content
+[128/137] e2e/markdown-headings.spec.ts:43:2 › /foundations/logo Markdown headings match the rendered main content
+[129/137] e2e/markdown-headings.spec.ts:43:2 › /foundations/mascots Markdown headings match the rendered main content
+[130/137] e2e/markdown-headings.spec.ts:43:2 › /foundations/mascots/motion Markdown headings match the rendered main content
+[131/137] e2e/markdown-headings.spec.ts:43:2 › /foundations/guide Markdown headings match the rendered main content
+[132/137] e2e/markdown-headings.spec.ts:43:2 › /foundations/principles Markdown headings match the rendered main content
+[133/137] e2e/markdown-headings.spec.ts:43:2 › /reference/screens Markdown headings match the rendered main content
+[134/137] e2e/markdown-headings.spec.ts:43:2 › /reference/pages Markdown headings match the rendered main content
+[135/137] e2e/markdown-headings.spec.ts:43:2 › /reference/mascot-states Markdown headings match the rendered main content
+[136/137] e2e/markdown-headings.spec.ts:43:2 › /get-started Markdown headings match the rendered main content
+[137/137] e2e/templates.spec.ts:139:1 › dashboard copy instructions support keyboard scrolling
+  137 passed (24.3s)

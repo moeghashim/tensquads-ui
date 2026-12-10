@@ -1,0 +1,50 @@
+{
+  "build": {
+    "command": "pnpm run build:preview",
+    "exit": 0
+  },
+  "browser": {
+    "command": "pnpm exec playwright test --workers=2 e2e/gallery-shell-docs.spec.ts e2e/markdown-headings.spec.ts e2e/templates.spec.ts e2e/component-docs.spec.ts",
+    "environment": {
+      "PREVIEW_PORT": 5198,
+      "PREVIEW_PREBUILT": 1,
+      "PLAYWRIGHT_HTML_OPEN": "never"
+    },
+    "routes": [
+      "/foundations/guide",
+      "/components/Inspector",
+      "/components/ApprovalCard",
+      "/components/OwnerMessageView",
+      "/components/Node",
+      "/components/Canvas",
+      "/components/Palette",
+      "/components/MiniMap",
+      "/components/Timeline",
+      "/templates/app-shell",
+      "/templates/dashboard",
+      "/templates/list",
+      "/templates/list-detail",
+      "/templates/products",
+      "/templates/settings",
+      "/templates/chat",
+      "/templates/team-board",
+      "/templates/onboarding"
+    ],
+    "exit": 0,
+    "passed": 91,
+    "skipped": 89
+  },
+  "visual": {
+    "driver": "Real Chromium against local production preview",
+    "exit": 0
+  },
+  "cleanup": {
+    "serverStopped": true,
+    "browserClosed": true,
+    "generatedOutputRemoved": true
+  },
+  "baseline": {
+    "suppliedConfiguredCommandExit": 1,
+    "staticChecksRerun": false
+  }
+}
