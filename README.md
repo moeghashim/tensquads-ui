@@ -127,11 +127,7 @@ The [Motion page](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations
 
 The footer's Credits link opens the home page's Credits section in the selected language. See [Credits](#credits) for the projects we build on.
 
-The [Motion page](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/motion) shows the motion recipes and their tokens in English and Arabic. Use Play on a recipe or Play all to run the examples. The Reduced motion switch previews the alternatives. When the system requests reduced motion, the switch stays on and is disabled. See [DESIGN.md](DESIGN.md#motion) for when to use each recipe.
-
-The footer's Credits link opens the home page's Credits section in the selected language. See [Credits](#credits) for the projects we build on.
-
-Coding agents can read the site's [page index](https://tensquads-ui-preview.mohanadgh.workers.dev/llms.txt) or [all pages in one file](https://tensquads-ui-preview.mohanadgh.workers.dev/llms-full.txt). Both files start with the Design guide, then follow the site's page groups. Both files stay in English. The repository's [llms.txt](llms.txt) starts with the guide, followed by the component contracts and templates.
+Coding agents can read two indexes that list the same sections in the same order: start-here docs (`README.md` setup, `DESIGN.md`, and the `tensquads-ui` skill), components, templates, foundations, and guides. Use the repository's [llms.txt](llms.txt) when working from a local checkout or pinned commit; it links to files in this repository. Use the site's [page index](https://tensquads-ui-preview.mohanadgh.workers.dev/llms.txt) when fetching over HTTP; it links to the live `.md` twins, and [llms-full.txt](https://tensquads-ui-preview.mohanadgh.workers.dev/llms-full.txt) bundles every page in index order. Both indexes stay in English.
 
 Every site page has a Markdown twin at its path plus `.md`, served as `text/markdown; charset=utf-8`. The home page uses `/index.md`. Use the footer's View as Markdown link where available, or the HTML discovery link (`rel="alternate"`, `type="text/markdown"`). The builder has no site footer. These discovery links preserve the selected language through `?locale=ar` where translated copy is available. For example, `/foundations/colour.md?locale=ar` has Arabic headings. The preview build generates these documents from the same sources as the HTML pages and fails if a route has no Markdown twin. Generated foundation tables include both light and dark values where the tokens differ by theme.
 
@@ -169,7 +165,8 @@ Each `/components/<name>` page uses the three-column docs layout: the grouped co
 
 ## Requirements
 
-Use Node 26 and pnpm 10. The repository pins Node 26.13.1 and pnpm 10.34.9 in `mise.toml`. The `packageManager` field in `package.json` also pins `pnpm@10.34.9`. Install [mise](https://mise.jdx.dev/), then run `mise trust` and `mise install` in the repository root to install both tools. Run pnpm commands with `mise exec -- pnpm …`.
+- **Consumer apps:** Node 20.9 or newer (tested on Node 20.20.2 with Next.js 16.5.1), React 19, and React DOM 19. When installing on Node 20–24, `npm` prints an informational `EBADENGINE` warning because the root `package.json` declares `engines.node: "26.x"` for repository development.
+- **Working on this repository:** Node 26 (`26.13.1`) and pnpm 10 (`10.34.9`), pinned in `mise.toml` and `packageManager`. Install [mise](https://mise.jdx.dev/), then run `mise trust` and `mise install` in the repository root. Run pnpm commands with `mise exec -- pnpm …`.
 
 ## Install
 
@@ -237,14 +234,107 @@ Follow the [coding-agent reading order](#for-coding-agents). Import library icon
 
 ### Next.js App Router
 
-Every built library module that uses React state, effects, refs, context, browser APIs, or UI SDK client parts carries `"use client"`. Next.js Server Components can import and render components from `@tensquads/ui/react` and `@tensquads/ui/squadmates` directly. Non-React exports such as `themeInitScript`, `SQUADMATES`, and workflow geometry helpers stay server-safe and import cleanly in `app/layout.tsx` or server pages.
+`@tensquads/ui` works in Next.js App Router on Node 20.9 or newer.
 
-1. In `app/globals.css`, declare `@layer ui-sdk, tensquads;` and import `@tensquads/ui/fonts.css`, `@tensquads/ui/tokens.css`, `@tensquads/ui/styles.css`, and `@tensquads/ui/base.css`.
-2. Copy portraits into `public/squadmates/portraits` with `npx tensquads-ui copy-portraits public/squadmates/portraits`, then wrap your layout body in `<SquadmatePortraits baseUrl="/squadmates/portraits">`.
-3. In route handlers (`app/api/*/route.ts`), import `buildSystemPrompt`, `readOpenUIRequest`, and `streamOpenUIResponse` from `@tensquads/ui/openui/server`. That entry imports no React components or React context and lists every registered OpenUI component in `buildSystemPrompt({ locale })`.
-4. Interactive template files under `templates/` carry `"use client"`, so a server page can render them directly.
+1. **Install from a pinned commit:**
 
-Props passed from a Server Component to a Client Component must be serializable. Define event handlers and function-valued props such as `render` in a client wrapper that starts with `"use client"`. Call helpers exported from client modules, such as `createInitialProducts` and `createTeamBoardSampleData`, inside client code too. The template READMEs identify their client files.
+   ```sh
+   npm install github:moeghashim/tensquads-ui#<commit-sha>
+   ```
+
+   Or with pnpm 10: `pnpm add github:moeghashim/tensquads-ui#<commit-sha>` (see [Install](#install) for `onlyBuiltDependencies`).
+
+2. **Import styles in `app/globals.css` in this exact order:**
+
+   ```css
+   @layer ui-sdk, tensquads;
+   @import "@tensquads/ui/fonts.css";
+   @import "@tensquads/ui/tokens.css";
+   @import "@tensquads/ui/styles.css";
+   @import "@tensquads/ui/base.css";
+   ```
+
+   `@tensquads/ui/fonts.css` self-hosts IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains Mono, so no `next/font` setup is required. `@tensquads/ui/base.css` applies the document defaults inside `@layer tensquads`.
+
+3. **Copy squadmate portraits to `public/`:**
+
+   ```sh
+   npx tensquads-ui copy-portraits public/squadmates/portraits
+   ```
+
+4. **Set `lang`, `dir`, `data-theme`, `themeInitScript`, and `SquadmatePortraits` in your server `app/layout.tsx`:**
+
+   ```tsx
+   import { themeInitScript } from "@tensquads/ui/react";
+   import { SquadmatePortraits } from "@tensquads/ui/squadmates";
+   import type { ReactNode } from "react";
+   import "./globals.css";
+
+   export default function RootLayout({ children }: { children: ReactNode }) {
+     return (
+       <html lang="en" dir="ltr" suppressHydrationWarning>
+         <head>
+           <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+         </head>
+         <body>
+           <SquadmatePortraits baseUrl="/squadmates/portraits">{children}</SquadmatePortraits>
+         </body>
+       </html>
+     );
+   }
+   ```
+
+   Use `lang="ar" dir="rtl"` for Arabic, and set `data-theme="light"` or `data-theme="dark"` if you want a fixed initial theme instead of following the system preference.
+
+5. **Client vs. server-safe imports:**
+   - Every built module in `@tensquads/ui/react`, `@tensquads/ui/squadmates`, and `@tensquads/ui/openui` that uses React state, effects, refs, context, browser APIs, or UI SDK client parts starts with `"use client"`. Server Components can import and render those components directly, as long as every prop passed from the server is serializable. Define event handlers and function-valued props such as `render` in a `"use client"` wrapper.
+   - Server-safe exports (no `"use client"`): `themeInitScript`, `SQUADMATES`, `characterName`, `shownRoleTag`, `@tensquads/ui/tokens`, `@tensquads/ui/schemas`, `@tensquads/ui/icons`, workflow geometry helpers (`tidyLayout`, `nodeHeight`, `graphBounds`, `edgePath`, `portPosition`), `@tensquads/ui/openui/server`, and `@tensquads/ui/openui/server/anthropic`.
+   - Call helpers exported from client modules (such as `createInitialProducts` and `createTeamBoardSampleData`) inside client code.
+
+6. **Copy templates and their sibling folders:**
+   - Copy the template folder into your app together with any sibling folder it imports (for example, `templates/dashboard/` imports `../app-shell/AppShell`, so copy `templates/app-shell/` alongside it and import both stylesheets in `app/globals.css`).
+   - Interactive template files under `templates/` already carry `"use client"`, so a server page can render them directly. Each template README lists which files are client files.
+   - **Images in copied templates:** `makePhoto` in `templates/onboarding/data/menus.ts` accepts both a Vite URL string and a Next.js static image import object (`{ src: string }`), so the onboarding template works in Vite and Next.js without edits.
+
+7. **Add a streaming OpenUI route handler (`app/api/chat/route.ts`):**
+
+   ```ts
+   import {
+     buildSystemPrompt,
+     OpenUIServerError,
+     readOpenUIRequest,
+     streamOpenUIResponse,
+   } from "@tensquads/ui/openui/server";
+   import { createAnthropicProvider } from "@tensquads/ui/openui/server/anthropic";
+
+   export async function POST(request: Request): Promise<Response> {
+     const apiKey = process.env.ANTHROPIC_API_KEY;
+     if (!apiKey) {
+       return Response.json({ error: "missing_api_key" }, { status: 500 });
+     }
+     try {
+       const { turns, locale } = await readOpenUIRequest(request);
+       if (turns.length === 0 || turns.at(-1)?.role !== "user") {
+         return Response.json({ error: "missing_user_turn" }, { status: 400 });
+       }
+       const system = buildSystemPrompt({
+         locale,
+         mode: "chat",
+         persona: "You are Petra, the lead squadmate for an online store.",
+         extra: "Prefer StatTile and BarChart for sales metrics, and ApprovalCard when a decision is needed.",
+       });
+       const provider = createAnthropicProvider(apiKey, "claude-haiku-5-5", { maxTokens: 2048 });
+       return await streamOpenUIResponse({ provider, system, turns, signal: request.signal });
+     } catch (error) {
+       if (error instanceof OpenUIServerError) {
+         return Response.json({ error: error.code }, { status: error.status });
+       }
+       throw error;
+     }
+   }
+   ```
+
+   `@tensquads/ui/openui/server` imports no React components or React context and lists every registered OpenUI component in `buildSystemPrompt`.
 
 ## Squadmate
 
@@ -301,11 +391,10 @@ import { createAnthropicProvider } from "@tensquads/ui/openui/server/anthropic";
 
 export async function handleOpenUI(request: Request, apiKey: string): Promise<Response> {
   try {
-    const { turns } = await readOpenUIRequest(request);
+    const { turns, locale } = await readOpenUIRequest(request);
     if (turns.length === 0 || turns.at(-1)?.role !== "user") {
       return new Response("A user turn is required.", { status: 400 });
     }
-    const locale = "en" as const;
     const system = buildSystemPrompt({ locale });
     const provider = createAnthropicProvider(apiKey);
     return await streamOpenUIResponse({ provider, system, turns, signal: request.signal });
@@ -321,15 +410,32 @@ export async function handleOpenUI(request: Request, apiKey: string): Promise<Re
 Apps using the Anthropic provider install `@anthropic-ai/sdk` themselves at the tested version `1.10.0`.
 The SDK is an optional peer dependency. Apps that only render UI or use another provider do not need to install it.
 
-`readOpenUIRequest` limits the body to 16 KiB and the conversation to 12 turns. It accepts user and assistant turns with string content, plus structured `ChatActionTurn` entries. It converts each action into user text in the request locale, including its summary, source, name, and values. Values use JSON with sorted object keys for deterministic output. The server entry exports `ChatTurn` and `ChatActionTurn`; see [Chat](packages/ui/src/react/Chat/Chat.md) for client integration.
+`readOpenUIRequest` limits the body to 16 KiB and the conversation to 12 turns, and returns `{ turns, locale }`. `locale` defaults to `"en"` when omitted and rejects values other than `"en"` or `"ar"`. `useChat` from `@tensquads/ui/react` posts `{ locale, turns }` to its `endpoint`, so pass the returned `locale` straight to `buildSystemPrompt`. `readOpenUIRequest` accepts user and assistant turns with string content, plus structured `ChatActionTurn` entries. It converts each action into user text in the request locale, including its summary, source, name, and values. Values use JSON with sorted object keys for deterministic output. The server entry exports `ChatTurn` and `ChatActionTurn`; see [Chat](packages/ui/src/react/Chat/Chat.md) for client integration.
 
-`streamOpenUIResponse` returns plain text and supports request cancellation. `createAnthropicProvider(apiKey, model?, options?)` defaults to `claude-haiku-5-5` and `options.maxTokens` of `1024`; pass a positive integer `maxTokens` for longer replies (invalid values throw `AnthropicProviderConfigError` before any request). Pass the API key from the server environment. The server entry also exports the `OpenUIStreamProvider` and request types. For Arabic, pass `locale: "ar"` to the library and prompt builder; the prompt includes Arabic rules and examples. Provide Arabic user content in the turns.
+`buildSystemPrompt({ library?, locale, persona?, extra?, mode? })` accepts five options:
 
-`buildSystemPrompt` defaults to `mode: "ui"` for OpenUI-only output and uses the server-safe component registry when `library` is omitted. Pass `mode: "chat"` for replies rendered by ChatReply. Chat mode teaches the [ChatReply format](packages/ui/src/react/ChatReply/ChatReply.md), with rules and examples in the selected locale:
+- `locale` (`"en" | "ar"`, required): selects rules and examples in the requested language. For Arabic, pass `locale: "ar"` and send Arabic user content.
+- `mode` (`"ui" | "chat"`, default `"ui"`): `"ui"` returns OpenUI Lang only; `"chat"` teaches the [ChatReply format](packages/ui/src/react/ChatReply/ChatReply.md) (Markdown prose with fenced ```` ```openui ```` blocks).
+- `library` (optional): custom OpenUI library. Omit it on the server to use the built-in server-safe component registry (no React required).
+- `persona` (optional): preamble placed before the rules to set the assistant's role and voice.
+- `extra` (optional): text appended after the component catalogue. Use `extra` to add domain rules or steer the model toward named components:
 
 ```ts
-const system = buildSystemPrompt({ locale, mode: "chat" });
+const system = buildSystemPrompt({
+  locale,
+  mode: "chat",
+  persona: "You are Petra, the lead squadmate for an online store.",
+  extra: "Use StatTile and BarChart for revenue questions, and ApprovalCard whenever an action needs approval.",
+});
 ```
+
+`streamOpenUIResponse` returns plain text and supports request cancellation. `createAnthropicProvider(apiKey, model?, options?)` takes a server-side API key, an optional `model` (defaults to `DEFAULT_ANTHROPIC_MODEL`, `"claude-haiku-5-5"`), and optional `options.maxTokens` (defaults to `DEFAULT_ANTHROPIC_MAX_TOKENS`, `1024`). Pass a positive integer `maxTokens` for longer replies; invalid values throw `AnthropicProviderConfigError` (`code: "invalid_max_tokens"`) before any request:
+
+```ts
+const provider = createAnthropicProvider(apiKey, "claude-haiku-5-5", { maxTokens: 2048 });
+```
+
+The server entry also exports `OpenUIStreamProvider` and the request types for other model providers.
 
 ### Add an OpenUI component
 
@@ -371,6 +477,11 @@ export const unregisterAgentTools = registerTools(agent, {
 ```
 
 Unlike the `ui-sdk` skill's default example, which prompts the person inside `allow` (for example with `window.confirm`), this setup refuses steps marked for confirmation (`allow: (step) => !step.confirm`). The components supply the confirmation text; the host owns the approval policy and dialog. To approve a refused action, the host must explicitly authorize that step through `allow` after the person agrees. The refusal-only callbacks above do not display a dialog or grant approval.
+
+Worked examples in this repository:
+
+- [templates/dashboard/agent.ts](templates/dashboard/agent.ts): creates one browser agent bridge (`getDashboardAgent`), registers WebMCP tools (`registerDashboardAgentTools`), and mounts them from a React hook (`useDashboardAgentTools`) with `allow: (step) => !step.confirm`.
+- [templates/workflow-builder/agent.ts](templates/workflow-builder/agent.ts): adds a host confirmation callback (`setBuilderAgentConfirmHandler`) for scripted local runs while keeping WebMCP calls refusal-only.
 
 ### Actions that need a person
 

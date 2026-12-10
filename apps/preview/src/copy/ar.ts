@@ -411,11 +411,14 @@ const ar = {
 		installLead:
 			"يضمن تثبيت الاعتماد على إيداع من الفرع main استخدام إصدار المكتبة نفسه في كل عملية تثبيت. ويُستبدل <commit-sha> بمعرّف ذلك الإيداع.",
 		installCodeLabel: "أمر التثبيت",
-		installNote: "React وReact DOM 19 من الاعتمادات النظيرة. تُبنى ملفات الحزمة أثناء التثبيت.",
+		installNote:
+			"تعمل التطبيقات المستهلكة على Node 20.9 أو أحدث (تطوير هذا المستودع يستخدم Node 26) مع React وReact DOM 19 كاعتمادات نظيرة. تُبنى ملفات الحزمة أثناء التثبيت.",
 		stylesTitle: "تحميل الأنماط",
-		stylesLead: "تُضاف الشيفرة إلى ملف الأنماط العام في التطبيق، مع تحميل الخطوط قبل الرموز وأنماط المكوّنات.",
+		stylesLead:
+			"تُضاف الشيفرة إلى ملف الأنماط العام في التطبيق، مع تحميل الخطوط قبل الرموز وأنماط المكوّنات وملف base.css للإعدادات الافتراضية للمستند.",
 		stylesCodeLabel: "ملف الأنماط العام",
-		stylesNote: "يُحدّد lang وdir على عنصر html. وتُضبط data-theme إلى light أو dark، أو تُترك لمتابعة سمة النظام.",
+		stylesNote:
+			"يستضيف fonts.css خطوط IBM Plex Sans وIBM Plex Sans Arabic وJetBrains Mono محلياً. يُحدّد lang وdir على عنصر html، وتُضبط data-theme إلى light أو dark، أو تُترك لمتابعة سمة النظام.",
 		skillsTitle: "تثبيت مهارات الوكيل",
 		skillsLead: "توجد المهارتان في المستودع ضمن .agents/skills. وتبني مهارة tensquads-ui على مهارة UI SDK.",
 		tensquadsSkill: "إرشادات استخدام المكتبة واختيار المكوّنات وOpenUI.",
@@ -428,12 +431,22 @@ const ar = {
 		reactLead: "استورد المكوّنات من مدخل React العام وركّبها في الشاشة.",
 		reactCodeLabel: "ProfileForm.tsx",
 		serverTitle: "إرسال الواجهة من Worker",
-		serverLead: "يمكن لوكيل الخادم التحقق من الرسائل، وبناء تعليمات اللغة المطلوبة، وإرسال OpenUI Lang كنص عادي.",
+		serverLead:
+			"يتحقق وكيل الخادم من الرسائل عبر readOpenUIRequest (التي تعيد قيمة locale التي يرسلها useChat)، ويبني التعليمات عبر buildSystemPrompt، ويرسل OpenUI Lang كنص عادي.",
 		workerCodeLabel: "مدخل Worker",
 		sdkNote:
-			"تثبّت التطبيقات التي تستخدم مزوّد Anthropic الحزمة @anthropic-ai/sdk بنفسها. يستخدم هذا المثال الإصدار 1.10.0.",
+			"تثبّت التطبيقات التي تستخدم مزوّد Anthropic الحزمة @anthropic-ai/sdk بنفسها. يستخدم هذا المثال الإصدار 1.10.0. مرّر model و{ maxTokens } إلى createAnthropicProvider عند الحاجة إلى ردود أطول.",
 		serverNote:
-			"يُخزّن ANTHROPIC_API_KEY كسرّ في Worker ويُمرّر من بيئة الخادم. تبقى بيانات الاعتماد خارج شيفرة المتصفح. المثال لا يوفّر نقطة اتصال مباشرة.",
+			"تقبل buildSystemPrompt الخيارات locale وmode (ui أو chat) وlibrary وpersona وextra (استخدم extra لتوجيه النموذج نحو مكوّنات مسمّاة). يُخزّن ANTHROPIC_API_KEY كسرّ في Worker وتبقى بيانات الاعتماد خارج شيفرة المتصفح.",
+		nextjsTitle: "Next.js App Router",
+		nextjsLead:
+			"ثبّت الإصدار المحدد، واستورد ملفات الأنماط الأربعة في app/globals.css، وشغّل npx tensquads-ui copy-portraits public/squadmates/portraits، ثم أضف themeInitScript وSquadmatePortraits في app/layout.tsx.",
+		nextLayoutLabel: "app/layout.tsx",
+		nextRouteLabel: "app/api/chat/route.ts",
+		nextjsBoundariesNote:
+			'تحمل الوحدات التفاعلية المبنية التوجيه "use client"، لذلك تستطيع Server Components عرضها مباشرة بخصائص قابلة للتسلسل، مع إبقاء معالجات الأحداث وخاصية render والوظائف المساعدة للعميل داخل غلاف "use client". وتبقى themeInitScript وSQUADMATES والرموز والمخططات والأيقونات ومساعدات هندسة سير العمل و@tensquads/ui/openui/server آمنة على الخادم.',
+		nextjsTemplatesNote:
+			"عند نسخ قالب، انسخ أي مجلد قالب مجاور يستورده (مثل templates/app-shell). تستخدم صور قالب الإعداد الدالة makePhoto التي تقبل نص رابط Vite أو كائن الصورة الثابتة في Next.js، لذلك يعمل templates/onboarding في البيئتين دون تعديل.",
 		copy: "نسخ",
 		copied: "تم النسخ",
 		copyFailed: "تعذّر النسخ. حدّد الشيفرة وانسخها يدوياً.",

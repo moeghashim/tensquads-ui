@@ -20,7 +20,7 @@ import { Node } from "@tensquads/ui/react";
 
 ## Workflow data
 
-Map host data to the display contract before rendering or laying it out. Import `WorkflowGraphSchema` and the inferred `WorkflowGraph`, `WorkflowNode`, and `WorkflowEdge` types from `@tensquads/ui/schemas`. Validate external data with `WorkflowGraphSchema.parse(input)` or `safeParse(input)`. The [schema source](../../schemas/workflow.ts) owns the accepted fields, kinds, branch restrictions, and edge validation. The same entry exports `WorkflowNodeKindSchema`, `WorkflowNodeKind`, `WorkflowNodeFamily`, `WORKFLOW_KIND_FAMILY`, and `WORKFLOW_KIND_ICON` for kind validation and presentation mappings.
+Map host data to the display contract before rendering or laying it out. Import `WorkflowGraphSchema` and the inferred `WorkflowGraph`, `WorkflowNode`, and `WorkflowEdge` types from `@tensquads/ui/schemas`. Validate external data with `WorkflowGraphSchema.parse(input)` or `safeParse(input)`. Each `WorkflowNode` requires `id` (non-empty string), `kind` (one of the 13 kinds), `title` (string), and `position: { x, y }` (finite numbers), with optional `meta` (string) and `branches` (at least two strings, allowed only on `classify`, `if-else`, and `guardrails`). Each `WorkflowEdge` requires `id`, `from`, and `to` (non-empty strings) with optional non-negative integer `fromPort`, referencing existing nodes without duplicate IDs. The same entry exports `WorkflowNodeKindSchema`, `WorkflowNodeKind`, `WorkflowNodeFamily`, `WORKFLOW_KIND_FAMILY`, and `WORKFLOW_KIND_ICON` for kind validation and presentation mappings.
 
 ## Layout and connectors
 
@@ -39,7 +39,7 @@ function arrange(graph: WorkflowGraph): WorkflowGraph {
 }
 ```
 
-The layout orders columns by predecessors, ignores loop-closing edges for column assignment, and orders each column by its parents and branch ports. It centres columns on a shared horizontal axis, snaps positions to the grid, and puts unconnected nodes in a row below the flow. Missing sizes use estimates; pass measured widths and heights for content-sized cards. See the [layout implementation](../workflow/tidy.ts) for spacing and fallback dimensions.
+The layout orders columns by predecessors, ignores loop-closing edges for column assignment, and orders each column by its parents and branch ports. It centres columns on a shared horizontal axis, snaps positions to a 20-unit grid with an 80-unit column gap and 40-unit node gap, and puts unconnected nodes in a row below the flow. Missing sizes use `DEFAULT_NODE_WIDTH` (`180`) and `nodeHeight(node)`; pass measured widths and heights for content-sized cards.
 
 Coordinates are logical: `x` increases toward inline end. The host mirrors placement and connectors in RTL; `tidyLayout` takes no direction argument. `portPosition(node, "in", measuredWidth)` and `portPosition(node, { out: branchIndex }, measuredWidth)` return port centres in these graph coordinates. Request only ports the node renders. `edgePath(x1, y1, x2, y2)` returns an SVG cubic path between endpoints with horizontal tangents.
 

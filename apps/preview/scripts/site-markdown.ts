@@ -15,6 +15,8 @@ import arDashboard from "../src/fixtures/dashboard-data.fixture.ar.json";
 import enDashboard from "../src/fixtures/dashboard-data.fixture.en.json";
 import {
 	installExample,
+	nextLayoutExample,
+	nextRouteExample,
 	reactExample,
 	skillInstallExample,
 	styleExample,
@@ -388,6 +390,12 @@ function routePages(locale: Locale): RoutePages {
 					fence("ts", workerExample),
 					gettingStarted.sdkNote,
 					gettingStarted.serverNote,
+					heading(2, gettingStarted.nextjsTitle),
+					gettingStarted.nextjsLead,
+					fence("tsx", nextLayoutExample),
+					fence("ts", nextRouteExample),
+					gettingStarted.nextjsBoundariesNote,
+					gettingStarted.nextjsTemplatesNote,
 				),
 			),
 		],
@@ -523,13 +531,12 @@ function routePages(locale: Locale): RoutePages {
 }
 
 const groups: PageGroup[] = [
-	{ title: "Start here", routes: [designGuidePath, "/"] },
-	{ title: "Foundations", routes: ["/foundations/", "/foundations/$name", mascotMotionPath] },
+	{ title: "Start here", routes: [designGuidePath, "/get-started", "/"] },
 	{ title: "Components", routes: ["/components/", "/components/$name"] },
 	{ title: "Templates", routes: ["/templates/", "/templates/$name"] },
-	{ title: "Get started", routes: ["/get-started"] },
+	{ title: "Foundations", routes: ["/foundations/", "/foundations/$name", mascotMotionPath] },
 	{
-		title: "Design reference",
+		title: "Guides",
 		routes: [
 			"/foundations/principles",
 			"/reference/screens/",

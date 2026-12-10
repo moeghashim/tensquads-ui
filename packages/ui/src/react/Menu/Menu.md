@@ -2,7 +2,21 @@
 
 Import `Menu`, its parts, and their prop types from `@tensquads/ui/react`. It wraps the UI SDK Menu from `@ui-sdk/react/menu`. The exported parts keep the SDK slots, `render` prop, forwarded props, and action callback shape. `MenuTrigger` supports solid, soft, and ghost styles. Checkbox and radio items show their checked state.
 
-Compose `Menu`, `MenuTrigger`, and `MenuContent`, then add `MenuItem` and `MenuSeparator` as needed. Use `defaultOpen` for an uncontrolled menu, or `open` with `onOpenChange(open, details)` for controlled state. `MenuTrigger` uses a solid `Button` by default. Set `variant="soft"` for a muted fill or `variant="ghost"` for a transparent fill at rest. Supply visible children or an accessible name. Pass `render` to supply a custom trigger with its own styles. `MenuContent` defaults to the SDK placement behavior; `side="bottom"` and `align="start"` keep its start edge aligned with the reading direction in RTL.
+Compose `Menu`, `MenuTrigger`, and `MenuContent`, then add `MenuItem` and `MenuSeparator` as needed. Use `defaultOpen` for an uncontrolled menu, or `open` with `onOpenChange(open, details)` for controlled state. `MenuTrigger` renders a medium `Button` (`variant="solid"` by default) and takes only `variant` (`"solid"`, `"soft"`, or `"ghost"`); it has no `size` prop. Supply visible children or an accessible name. Render the library `MenuTrigger` directly without `render={<Button />}` — wrapping a `Button` via `render` registers a duplicate agent control. For a compact icon-only trigger, add a scoped rule in your own stylesheet (for example `.builder-bar__overflow [data-slot="menu-trigger"].ts-menu-trigger` in `templates/workflow-builder/workflow-builder.css` using `--ts-control-sm` and `--ts-button-sm-*` tokens). `MenuContent` defaults to the SDK placement behavior; `side="bottom"` and `align="start"` keep its start edge aligned with the reading direction in RTL.
+
+```tsx
+import { Icon } from "@tensquads/ui/icons";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@tensquads/ui/react";
+
+<Menu onAction={(value) => console.log(value)}>
+  <MenuTrigger variant="ghost" aria-label="Row actions">
+    <Icon name="more" size={16} />
+  </MenuTrigger>
+  <MenuContent side="bottom" align="start">
+    <MenuItem value="duplicate">Duplicate</MenuItem>
+  </MenuContent>
+</Menu>;
+```
 
 Each `MenuItem` accepts a serializable `value` and reports it through `Menu`'s `onAction(value, details)`. UI SDK handles Enter, Space, ArrowDown, arrow navigation, typeahead, Escape, outside press, focus return, and disabled-item focus. It also supports groups, shortcuts, icons, async actions, and submenus through the exported SDK parts. A disabled item stays focusable but cannot run.
 

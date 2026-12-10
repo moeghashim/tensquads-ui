@@ -121,13 +121,20 @@ export function foundationMarkdown(name: FoundationName, locale: Locale) {
 		case "motion": {
 			const motion = motionCopy[locale];
 			return blocks(
+				heading(2, motion.tokensHeading),
 				table(
 					[motion.name, motion.value, motion.use],
 					motionTokenRows(locale).map(({ name, value, usage }) => [code(variable(name)), code(value), usage]),
 				),
+				heading(2, motion.recipesHeading),
 				...recipes.map((recipe) => {
 					const [title, description, fallback] = motion.r[recipe];
-					return blocks(heading(2, title), description, recipeSpecs[recipe].map(code).join(" "), `**${motion.reducedLabel}** · ${fallback}`);
+					return blocks(
+						heading(3, title),
+						description,
+						recipeSpecs[recipe].map(code).join(" "),
+						`**${motion.reducedLabel}** · ${fallback}`,
+					);
 				}),
 			);
 		}

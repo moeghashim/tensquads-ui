@@ -2,9 +2,18 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
+import mascots from "../../../design/mascots/mascots.json";
+import tokens from "../../../design/tokens.json";
+import { squadmateCharacterName } from "../../../packages/ui/src/react/Squadmate/Squadmate";
+import { AGENT_ROLE_TO_SLUG } from "../../../packages/ui/src/schemas";
 import { workflowIds } from "../../../templates/workflow-builder/demo-workflows";
 import { buildMarkdown } from "../scripts/site-markdown";
+import { siteCopy } from "./copy";
+import { colourGroups, logoGroups, primitives } from "./foundations";
 import { markdownPath } from "./markdown-path";
+import { mascotMotionCopy, mascotMotionPath } from "./mascot-motion-copy";
+import { motionCopy, recipes } from "./motion-copy";
+import { designGuidePath, foundationNames } from "./reference";
 import { templateCopy, templateNames, templatePath, templates } from "./template-catalog";
 import { extractReadmeSection, parseTemplateReadmeFiles, REQUIRED_TEMPLATE_README_SECTIONS } from "./template-readme";
 
@@ -85,6 +94,149 @@ describe("template Markdown twins", () => {
 			});
 		}
 	}
+});
+
+describe("foundation and guide Markdown twins", () => {
+	const { files } = buildMarkdown();
+	const designGuideHeadings = extractMarkdownHeadings(readFileSync(`${repoRoot}DESIGN.md`, "utf8")).filter(
+		({ level }) => level <= 2,
+	);
+	const principlesHeadings = extractMarkdownHeadings(
+		readFileSync(`${repoRoot}design/agent-ui/README.md`, "utf8"),
+	).filter(({ level }) => level === 2);
+
+	for (const locale of ["en", "ar"] as const) {
+		const design = siteCopy[locale].designSystem;
+		const getStarted = siteCopy[locale].getStartedPage;
+
+		test(`/foundations (${locale}) matches its HTML page headings`, () => {
+			const twinPath = markdownPath("/foundations", locale);
+			const headings = extractMarkdownHeadings(files[twinPath] ?? "");
+			expect(headings).toEqual([
+				{ level: 1, text: design.foundations },
+				{ level: 2, text: design.reference },
+			]);
+		});
+
+		for (const name of foundationNames) {
+			test(`/foundations/${name} (${locale}) matches its HTML page headings`, () => {
+				const twinPath = markdownPath(`/foundations/${name}`, locale);
+				const twin = files[twinPath];
+				expect(twin, `missing Markdown twin ${twinPath}`).toBeDefined();
+				const headings = extractMarkdownHeadings(twin ?? "");
+				const title = design.foundationsIndex[name].title;
+				const expected: Array<{ level: number; text: string }> = [{ level: 1, text: title }];
+
+				switch (name) {
+					case "colour":
+						expected.push(
+							{ level: 2, text: design.themes },
+							...colourGroups.map(({ label }) => ({ level: 2, text: design[label] })),
+							{ level: 2, text: design.palette },
+							...Array.from(primitives.keys(), (family) => ({ level: 3, text: family })),
+						);
+						break;
+					case "typography":
+						expected.push(
+							{ level: 2, text: design.fontFamilies },
+							{ level: 2, text: design.styles },
+							...tokens.type.groups.map(({ name: groupName }) => ({ level: 3, text: groupName })),
+						);
+						break;
+					case "motion": {
+						const motion = motionCopy[locale];
+						expected.push(
+							{ level: 2, text: motion.tokensHeading },
+							{ level: 2, text: motion.recipesHeading },
+							...recipes.map((recipe) => ({ level: 3, text: motion.r[recipe][0] })),
+						);
+						break;
+					}
+					case "logo":
+						expected.push(...logoGroups(design).map(({ title: groupTitle }) => ({ level: 2, text: groupTitle })));
+						break;
+					case "mascots":
+						expected.push(
+							...mascots.map((mascot) => ({
+								level: 2,
+								text: squadmateCharacterName(
+									AGENT_ROLE_TO_SLUG[mascot.id as keyof typeof AGENT_ROLE_TO_SLUG],
+									locale,
+								),
+							})),
+							{ level: 2, text: design.mascotStates },
+						);
+						break;
+					case "spacing":
+					case "radius":
+					case "shadow":
+						break;
+				}
+
+				expect(headings).toEqual(expected);
+			});
+		}
+
+		test(`${mascotMotionPath} (${locale}) matches its HTML page headings`, () => {
+			const copy = mascotMotionCopy[locale];
+			const twinPath = markdownPath(mascotMotionPath, locale);
+			const headings = extractMarkdownHeadings(files[twinPath] ?? "");
+			expect(headings).toEqual([
+				{ level: 1, text: copy.title },
+				{ level: 2, text: copy.principlesTitle },
+				...copy.principles.map(([title]) => ({ level: 3, text: title })),
+				{ level: 2, text: copy.statesTitle },
+				{ level: 2, text: copy.flowTitle },
+				{ level: 2, text: copy.sizeTitle },
+				{ level: 2, text: copy.specTitle },
+				{ level: 2, text: copy.guidanceTitle },
+				{ level: 3, text: copy.doTitle },
+				{ level: 3, text: copy.dontTitle },
+			]);
+		});
+
+		test(`${designGuidePath} (${locale}) matches DESIGN.md headings`, () => {
+			const twinPath = markdownPath(designGuidePath, locale);
+			const headings = extractMarkdownHeadings(files[twinPath] ?? "").filter(({ level }) => level <= 2);
+			expect(headings).toEqual(designGuideHeadings);
+		});
+
+		test(`/foundations/principles (${locale}) matches its HTML page headings`, () => {
+			const twinPath = markdownPath("/foundations/principles", locale);
+			const headings = extractMarkdownHeadings(files[twinPath] ?? "");
+			expect(headings).toContainEqual({ level: 1, text: design.principles });
+			for (const expected of principlesHeadings) {
+				expect(headings).toContainEqual(expected);
+			}
+		});
+
+		test(`/get-started (${locale}) matches its HTML page headings`, () => {
+			const twinPath = markdownPath("/get-started", locale);
+			const headings = extractMarkdownHeadings(files[twinPath] ?? "");
+			expect(headings).toEqual([
+				{ level: 1, text: getStarted.title },
+				{ level: 2, text: getStarted.installTitle },
+				{ level: 2, text: getStarted.stylesTitle },
+				{ level: 2, text: getStarted.skillsTitle },
+				{ level: 2, text: getStarted.reactTitle },
+				{ level: 2, text: getStarted.serverTitle },
+				{ level: 2, text: getStarted.nextjsTitle },
+			]);
+		});
+	}
+
+	test("repo llms.txt and live /llms.txt share the same section order", () => {
+		const repoIndex = readFileSync(`${repoRoot}llms.txt`, "utf8");
+		const siteIndex = files["/llms.txt"] ?? "";
+		const repoSections = extractMarkdownHeadings(repoIndex)
+			.filter(({ level }) => level === 2)
+			.map(({ text }) => text);
+		const siteSections = extractMarkdownHeadings(siteIndex)
+			.filter(({ level }) => level === 2)
+			.map(({ text }) => text);
+		expect(repoSections).toEqual(["Start here", "Components", "Templates", "Foundations", "Guides", "Demos"]);
+		expect(siteSections).toEqual(repoSections);
+	});
 });
 
 describe("workflow Markdown copy contract", () => {

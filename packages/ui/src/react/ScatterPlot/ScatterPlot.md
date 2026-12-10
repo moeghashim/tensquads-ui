@@ -46,7 +46,7 @@ Tick positions use numeric values before label formatting. For small values, pas
 
 ## Tokens
 
-- Data points use `--ts-chart-accent`, following the [DESIGN.md chart colour rule](../../../../../DESIGN.md#colour), and `--ts-scatter-point-bg` (`--ts-purple-100` in light, `--ts-purple-a100` in dark). Both explicit themes and the system preference are supported.
+- Data points use `--ts-chart-accent`, following the [DESIGN.md chart colour rule](../../../../../DESIGN.md#colour), and `--ts-chart-comparison-fill` for their surface tint. Both explicit themes and the system preference are supported.
 - The highlighted owner marker uses `--ts-primary-solid` with a `--ts-surface` inner border and dashed `--ts-primary-solid` ring.
 - Axis titles and tick labels are HTML elements set at `--ts-text-xs-font-size` (12 px), so they never scale below 12 px at narrow widths.
 

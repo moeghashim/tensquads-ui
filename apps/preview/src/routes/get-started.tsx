@@ -11,6 +11,8 @@ import {
 import { siteCopy } from "../copy";
 import {
 	installExample,
+	nextLayoutExample,
+	nextRouteExample,
 	reactExample,
 	skillInstallExample,
 	styleExample,
@@ -30,13 +32,14 @@ function GetStartedPage() {
 		{ id: "skills-heading", label: copy.skillsTitle },
 		{ id: "react-heading", label: copy.reactTitle },
 		{ id: "server-heading", label: copy.serverTitle },
+		{ id: "nextjs-heading", label: copy.nextjsTitle },
 	];
 	const askLead =
 		locale === "ar"
 			? "انسخ هذا الأمر لوكيل البرمجة لتثبيت @tensquads/ui واستيراد الأنماط والمهارات."
 			: "Paste this prompt into your coding agent to install @tensquads/ui, styles and agent skills.";
 	const prompt =
-		"Set up @tensquads/ui following /get-started: install from the pinned commit, import fonts.css, tokens.css and styles.css after @layer ui-sdk, tensquads;, and read DESIGN.md and llms.txt.";
+		"Set up @tensquads/ui following /get-started: install from the pinned commit, import fonts.css, tokens.css, styles.css and base.css after @layer ui-sdk, tensquads;, and read DESIGN.md and llms.txt.";
 
 	return (
 		<DocsLayout
@@ -131,6 +134,22 @@ function GetStartedPage() {
 				<CopyableCode code={workerExample} label={copy.workerCodeLabel} copy={copy} language="ts" />
 				<p className="get-started-note">{copy.sdkNote}</p>
 				<p className="get-started-note">{copy.serverNote}</p>
+			</section>
+
+			<section className="get-started-section" aria-labelledby="nextjs-heading">
+				<div className="get-started-section__heading">
+					<span className="get-started-step" aria-hidden="true">
+						06
+					</span>
+					<div>
+						<h2 id="nextjs-heading">{copy.nextjsTitle}</h2>
+						<p>{copy.nextjsLead}</p>
+					</div>
+				</div>
+				<CopyableCode code={nextLayoutExample} label={copy.nextLayoutLabel} copy={copy} language="tsx" />
+				<CopyableCode code={nextRouteExample} label={copy.nextRouteLabel} copy={copy} language="ts" />
+				<p className="get-started-note">{copy.nextjsBoundariesNote}</p>
+				<p className="get-started-note">{copy.nextjsTemplatesNote}</p>
 			</section>
 		</DocsLayout>
 	);

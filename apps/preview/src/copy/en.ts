@@ -400,12 +400,13 @@ const en = {
 			"Pin the dependency to a commit on main so installs resolve to the same library version. Replace <commit-sha> with that commit.",
 		installCodeLabel: "Install command",
 		installNote:
-			"React and React DOM 19 are peer dependencies. The package builds its distribution during installation.",
+			"Consumer apps run on Node 20.9 or newer (working on this repository uses Node 26) with React and React DOM 19 as peer dependencies. The package builds its distribution during installation.",
 		stylesTitle: "Load the styles",
-		stylesLead: "Add this to the consumer app's global stylesheet. Import fonts before tokens and component styles.",
+		stylesLead:
+			"Add this to the consumer app's global stylesheet. Import fonts before tokens, component styles, and base.css document defaults.",
 		stylesCodeLabel: "Global stylesheet",
 		stylesNote:
-			"Set lang and dir on the html element. Set data-theme to light or dark, or omit it to follow the system preference.",
+			"fonts.css self-hosts IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains Mono. Set lang and dir on the html element. Set data-theme to light or dark, or omit it to follow the system preference.",
 		skillsTitle: "Install the agent skills",
 		skillsLead:
 			"The repository keeps both skills under .agents/skills. The tensquads-ui skill builds on the UI SDK skill.",
@@ -420,12 +421,21 @@ const en = {
 		reactCodeLabel: "ProfileForm.tsx",
 		serverTitle: "Stream UI from a Worker",
 		serverLead:
-			"A server agent can validate turns, build the locale-specific prompt, and stream OpenUI Lang as plain text.",
+			"A server agent validates turns with readOpenUIRequest (which returns locale posted by useChat), builds the prompt with buildSystemPrompt, and streams OpenUI Lang as plain text.",
 		workerCodeLabel: "Worker entry",
 		sdkNote:
-			"Apps that use the Anthropic provider install @anthropic-ai/sdk themselves. This example uses version 1.10.0.",
+			"Apps that use the Anthropic provider install @anthropic-ai/sdk themselves. This example uses version 1.10.0. Pass model and { maxTokens } to createAnthropicProvider when you need longer replies.",
 		serverNote:
-			"Store ANTHROPIC_API_KEY as a Worker secret and pass it from the server environment. Keep credentials out of browser code. The example does not expose a live endpoint.",
+			"buildSystemPrompt accepts locale, mode (ui or chat), library, persona, and extra (use extra to steer the model toward named components). Store ANTHROPIC_API_KEY as a Worker secret and keep credentials out of browser code.",
+		nextjsTitle: "Next.js App Router",
+		nextjsLead:
+			"Install the pinned commit, import the four stylesheets in app/globals.css, run npx tensquads-ui copy-portraits public/squadmates/portraits, and wire themeInitScript and SquadmatePortraits in app/layout.tsx.",
+		nextLayoutLabel: "app/layout.tsx",
+		nextRouteLabel: "app/api/chat/route.ts",
+		nextjsBoundariesNote:
+			'Built interactive modules carry "use client", so Server Components can render them with serializable props; keep event handlers, render props, and client helpers in "use client" wrappers. themeInitScript, SQUADMATES, tokens, schemas, icons, workflow geometry helpers, and @tensquads/ui/openui/server stay server-safe.',
+		nextjsTemplatesNote:
+			"When copying a template, copy any sibling template folder it imports (such as templates/app-shell). Onboarding images use makePhoto, which accepts both Vite URL strings and Next.js static image objects, so templates/onboarding works in both without edits.",
 		copy: "Copy",
 		copied: "Copied",
 		copyFailed: "Copy failed. Select the code and copy it manually.",

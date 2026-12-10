@@ -23,9 +23,9 @@ Install the package from a pinned Git commit:
 npm install github:moeghashim/tensquads-ui#<commit-sha>
 ```
 
-The package builds its distribution during installation. React and React DOM 19 are peer dependencies.
+The package builds its distribution during installation. Consumer apps run on Node 20.9 or newer (working on this repository uses Node 26) with React and React DOM 19 as peer dependencies.
 
-Follow the [consumer stylesheet setup](../../../README.md#styles-locale-and-theme), including document defaults from `@tensquads/ui/base.css`.
+Follow the [consumer stylesheet setup](../../../README.md#styles-locale-and-theme): declare `@layer ui-sdk, tensquads;` then import `@tensquads/ui/fonts.css`, `@tensquads/ui/tokens.css`, `@tensquads/ui/styles.css`, and `@tensquads/ui/base.css`. `fonts.css` self-hosts IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains Mono.
 
 Set `lang` and `dir` on `<html>`. Use `data-theme="light"` or `data-theme="dark"`, or leave it unset to follow the system preference. Arabic pages should normally use `lang="ar" dir="rtl"`. Components use logical CSS properties and need no direction provider.
 
@@ -40,6 +40,34 @@ Import React components from `@tensquads/ui/react`, except `Squadmate`, which is
 - Use `Squadmate` for an agent image with a localized accessible name.
 
 Compose each interactive control from the library's component and parts. Preserve UI SDK behavior and props such as `render`, `value`, `onValueChange(value, details)`, and state callbacks. Give every control a visible label or an accessible name. Use React for event handlers, custom compositions, and non-serializable children.
+
+Render menu and select triggers with the library's `MenuTrigger` and `SelectTrigger` from `@tensquads/ui/react` directly, without `render={<Button />}`. Wrapping a `Button` via `render` registers a duplicate agent control. `MenuTrigger` renders a medium `Button` and accepts only `variant` (`"solid"`, `"soft"`, or `"ghost"`); it has no `size` prop. For a compact icon-only trigger, add a scoped rule in your stylesheet (for example `.builder-bar__overflow [data-slot="menu-trigger"].ts-menu-trigger` in `templates/workflow-builder/workflow-builder.css` using `--ts-control-sm` and `--ts-button-sm-*` tokens).
+
+```tsx
+<Menu>
+  <MenuTrigger variant="ghost" aria-label="Row actions">
+    <Icon name="more" size={16} />
+  </MenuTrigger>
+  <MenuContent>
+    <MenuItem value="duplicate">Duplicate</MenuItem>
+  </MenuContent>
+</Menu>
+
+<Select defaultValue="pisa" placeholder="Choose squadmate">
+  <SelectLabel>Squadmate</SelectLabel>
+  <SelectTrigger>
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectList>
+      <SelectItem value="pisa">
+        Pisa
+        <SelectItemIndicator />
+      </SelectItem>
+    </SelectList>
+  </SelectContent>
+</Select>
+```
 
 For a behavior UI SDK provides, wrap the corresponding UI SDK component. Do not copy its implementation or import `internal/*`. When UI SDK has no component for the behavior, use `@ui-sdk/core` primitives as described in the UI SDK skill. Use Agent-UI tokens only and logical CSS properties.
 
@@ -93,13 +121,28 @@ The entry also exports `defineComponent`, `getRegisteredComponents`, and `create
 
 In development, `@openuidev/react-lang` mounts an OpenUI "Inspect" button on its own. It is a dev tool, not part of your screen. To hide it, add `[data-openui-devtools-root] { display: none; }` to the app's global stylesheet. See [TensquadsRenderer](../../../packages/ui/src/openui/TensquadsRenderer.md#hide-the-openui-inspect-button).
 
+## Templates
+
+Copyable page templates live under `templates/`. They are examples, not package exports.
+
+- Import library parts from `@tensquads/ui/react`, even where the library only re-exports a UI SDK part (for example `Select` and its parts).
+- Import icons from `@tensquads/ui/icons`.
+- The one direct UI SDK import in template code is `@ui-sdk/react/agent` (`createAgent`, `registerTools`) for agent tools.
+- When copying a template, also copy any sibling template folder it imports (for example `templates/dashboard/` imports `../app-shell/AppShell`, so copy `templates/app-shell/` alongside it) and import both stylesheets.
+- Images in `templates/onboarding/data/menus.ts` use `makePhoto`, which accepts either a Vite URL string or a Next.js static image object (`{ src: string }`), so the onboarding template works in both Vite and Next.js without edits.
+
 ## Next.js App Router
 
-Follow [Next.js App Router in README.md](../../../README.md#nextjs-app-router) for styles, portraits, server rendering, client prop and helper constraints, and route-handler imports. Template READMEs identify client files.
+Follow [Next.js App Router in README.md](../../../README.md#nextjs-app-router) for the complete setup:
+
+- Install from a pinned commit (Node 20.9+ works for consumer apps) and import `fonts.css`, `tokens.css`, `styles.css`, and `base.css` after `@layer ui-sdk, tensquads;` in `app/globals.css`.
+- Copy portraits with `npx tensquads-ui copy-portraits public/squadmates/portraits` and wrap the body in `<SquadmatePortraits baseUrl="/squadmates/portraits">` in a server `app/layout.tsx` alongside `lang`, `dir`, `data-theme`, and `themeInitScript`.
+- Built client modules carry `"use client"`, so Server Components can render them directly with serializable props; put event handlers, `render` props, and client helper calls in `"use client"` wrappers. `themeInitScript`, `SQUADMATES`, `@tensquads/ui/tokens`, `@tensquads/ui/schemas`, `@tensquads/ui/icons`, workflow geometry helpers, and `@tensquads/ui/openui/server` stay server-safe.
+- In `app/api/chat/route.ts`, import from `@tensquads/ui/openui/server` and `@tensquads/ui/openui/server/anthropic`.
 
 ## OpenUI on the server
 
-Import backend helpers from `@tensquads/ui/openui/server`. That entry does not import React components or create React context, so it runs in Workers and Next.js App Router route handlers. Validate the request, build a prompt for the same locale as the client, then stream the provider response:
+Import backend helpers from `@tensquads/ui/openui/server`. That entry does not import React components or create React context, so it runs in Workers and Next.js App Router route handlers. Validate the request, pass the returned `locale` to `buildSystemPrompt` (`useChat` posts `{ locale, turns }`), then stream the provider response:
 
 ```ts
 import {
@@ -112,13 +155,17 @@ import { createAnthropicProvider } from "@tensquads/ui/openui/server/anthropic";
 
 export async function handleOpenUI(request: Request, apiKey: string): Promise<Response> {
   try {
-    const { turns } = await readOpenUIRequest(request);
+    const { turns, locale } = await readOpenUIRequest(request);
     if (turns.length === 0 || turns.at(-1)?.role !== "user") {
       return new Response("A user turn is required.", { status: 400 });
     }
-    const locale = "ar" as const;
-    const system = buildSystemPrompt({ locale });
-    const provider = createAnthropicProvider(apiKey);
+    const system = buildSystemPrompt({
+      locale,
+      mode: "chat",
+      persona: "You are Petra, the lead squadmate for an online store.",
+      extra: "Use StatTile and BarChart for sales metrics, and ApprovalCard when a decision is needed.",
+    });
+    const provider = createAnthropicProvider(apiKey, "claude-haiku-5-5", { maxTokens: 2048 });
     return await streamOpenUIResponse({ provider, system, turns, signal: request.signal });
   } catch (error) {
     if (error instanceof OpenUIServerError) {
@@ -131,22 +178,32 @@ export async function handleOpenUI(request: Request, apiKey: string): Promise<Re
 
 Apps using the Anthropic provider install `@anthropic-ai/sdk` themselves at the tested version `1.10.0`.
 
-See [OpenUI server](../../../README.md#openui-server) for accepted turn formats, action conversion, and request caps. Handle `OpenUIServerError` to return its typed code and status. `streamOpenUIResponse` returns a plain text `Response` and closes the provider when the client cancels. `createAnthropicProvider` takes a server-side API key and defaults to `claude-haiku-5-5`. Implement `OpenUIStreamProvider` to use another provider. Keep credentials on the server.
+See [OpenUI server](../../../README.md#openui-server) for all `buildSystemPrompt` options (`library`, `locale`, `persona`, `extra`, `mode`), steering toward named components via `extra`, accepted turn formats, action conversion, and request caps. Handle `OpenUIServerError` to return its typed code and status. `streamOpenUIResponse` returns a plain text `Response` and closes the provider when the client cancels. `createAnthropicProvider(apiKey, model?, options?)` takes a server-side API key, defaults `model` to `"claude-haiku-5-5"`, and defaults `options.maxTokens` to `1024`. Implement `OpenUIStreamProvider` to use another provider. Keep credentials on the server.
 
-For Arabic output, use `locale: "ar"` for both prompt and renderer, and send Arabic user content. See [OpenUI server](../../../README.md#openui-server) for prompt mode selection and [ChatReply](../../../packages/ui/src/react/ChatReply/ChatReply.md) for rendering chat replies.
+For Arabic output, `useChat` sends `locale: "ar"` and `readOpenUIRequest` returns it for `buildSystemPrompt`; pass `locale="ar"` to the renderer and send Arabic user content. See [ChatReply](../../../packages/ui/src/react/ChatReply/ChatReply.md) for rendering chat replies.
 
 ## Agent-ready screens
 
 Follow [Agent-ready screens in README.md](../../../README.md#agent-ready-screens) for the exact direct dependency version, how to find it after an upgrade, the client-only bridge, and WebMCP registration.
 
+Worked examples in this repository:
+
+- [templates/dashboard/agent.ts](../../../templates/dashboard/agent.ts): `createAgent`, `registerTools`, and `useDashboardAgentTools` with `allow: (step) => !step.confirm`.
+- [templates/workflow-builder/agent.ts](../../../templates/workflow-builder/agent.ts): `createAgent`, `registerTools`, and a host confirm handler (`setBuilderAgentConfirmHandler`) for scripted deletes.
+
 That section owns the host approval policy, the actions that need a person, and the snapshot naming rule for custom primitives. Use its refusal-only setup and a host-owned approval dialog; the upstream `ui-sdk` skill's default prompts inside `allow`. Follow the linked component references for each action's confirmation contract.
 
 ## Add a component
 
-Follow PLAN.md §12 and the D20 screenshot policy:
+Follow PLAN.md §7, §8, §12, [Add an OpenUI component](../../../README.md#add-an-openui-component), and the D20 screenshot policy:
 
-1. Add `X.tsx`, `X.openui.ts`, `X.test.tsx`, and `X.md`. Explain in `X.md` if it has no OpenUI definition.
-2. Add English and Arabic fixture files. For OpenUI definitions, follow [Add an OpenUI component](../../../README.md#add-an-openui-component) for the shared server-safe schema and both registry entries.
+1. Add `X.tsx`, `X.test.tsx`, and `X.md` under `packages/ui/src/react/<Name>/`.
+2. For an OpenUI component, also add:
+   - `X.openui.schema.ts` — server-safe spec exporting `<Name>OpenUISpec` (`name`, `description`, `props`) using `zod` only (no React, no `"use client"`).
+   - `X.openui.ts` — starts with `"use client";`, spreads `<Name>OpenUISpec`, adds `component`, and calls `registerComponent`.
+   - English and Arabic fixture files (`X.fixture.en.txt` and `X.fixture.ar.txt`).
+   - An import and entry in `packages/ui/src/openui/server/registry.ts` and a side-effect import in `packages/ui/src/openui/registry.ts`.
+   If the component has no OpenUI definition, explain why in `X.md`.
 3. Test keyboard and focus behavior, all documented states, and the OpenUI round trip in both locales.
 4. Add preview coverage for English/LTR and Arabic/RTL in light and dark themes. Check mobile overflow and accessibility.
 5. Use Agent-UI tokens only. Keep screenshots as CI artifacts for review; do not add pixel comparisons or committed baselines.

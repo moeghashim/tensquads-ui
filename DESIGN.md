@@ -5,7 +5,7 @@ Read this before you build a screen. It tells you how a tensquads screen is put 
 This guide is written from what is built. The sources are:
 
 - Tokens: `design/tokens.json`, compiled to `packages/ui/src/tokens/tokens.css`. Every token name starts with `--ts-`.
-- Reference screens: `design/screens/*.dc.html`. Screens other than Main, Home, Onboarding and SignIn load [Main.dc.html](/design/screens/Main.dc.html) with a start view.
+- Reference screens: `design/screens/*.dc.html`. Screens other than Main, Home and SignIn load [Main.dc.html](/design/screens/Main.dc.html) with a start view.
 - The built site: `apps/preview/src/routes/*.tsx`, `apps/preview/src/styles.css` and `apps/preview/src/styles/*.css`. Live at https://tensquads-ui-preview.mohanadgh.workers.dev.
 - Library styles: `packages/ui/src/styles/*.css`.
 
@@ -98,7 +98,7 @@ From top to bottom:
 
 - **Inside the app** there is no header bar. The PageHeader is the first thing in the content area.
 - **Workflow builder**: see section 4.6 for the shared site header and builder toolbar row.
-- **Public pages** (sign in, onboarding): a top row with the logo, 68 px tall (measured, [SignIn.dc.html](/design/screens/SignIn.dc.html), [Onboarding.dc.html](/design/screens/Onboarding.dc.html)), padding 20 px / 32 px (measured; `--ts-space-5` / `--ts-space-8`).
+- **Public pages** (sign in): a top row with the logo, 68 px tall (measured, [SignIn.dc.html](/design/screens/SignIn.dc.html)), padding 20 px / 32 px (measured; `--ts-space-5` / `--ts-space-8`). For multi-stage business onboarding flows, use the [Onboarding template](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/onboarding).
 
 ### Gutters
 
@@ -216,7 +216,7 @@ Use List and detail when selecting a table row should keep the list in view. At 
 
 ### 4.4 Settings and forms
 
-Reference: [Rules.dc.html](/design/screens/Rules.dc.html) (in-app settings), [SignIn.dc.html](/design/screens/SignIn.dc.html) and [Onboarding.dc.html](/design/screens/Onboarding.dc.html) (public forms). See the live settings template below and the components at [/components/Form](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Form), [/components/Field](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Field), [/components/Switch](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Switch).
+Reference: [Rules.dc.html](/design/screens/Rules.dc.html) (in-app settings) and [SignIn.dc.html](/design/screens/SignIn.dc.html) (public sign-in form). See the live settings template below and the components at [/components/Form](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Form), [/components/Field](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Field), [/components/Switch](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Switch).
 Template: [Settings](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/settings)
 
 ```
@@ -232,7 +232,7 @@ Template: [Settings](https://tensquads-ui-preview.mohanadgh.workers.dev/template
 | Edit form | A Card holding `Form` with `Field` rows: `Input`, `Switch`, `SegmentedControl` | `--ts-space-4` between cards |
 | Save | One solid `Button` at the end of the form. Destructive actions use the `danger` variant and sit last. | — |
 
-Public forms (sign in, sign up) are not in the app shell. They use a single Card, 420 px wide (measured, [SignIn.dc.html](/design/screens/SignIn.dc.html)), centred under the logo row, padding 28 px / 32 px (measured). The Onboarding screen puts copy on the inline-start side and the form Card on the inline-end side ([Onboarding.dc.html](/design/screens/Onboarding.dc.html)).
+Public sign-in forms are not in the app shell. They use a single Card, 420 px wide (measured, [SignIn.dc.html](/design/screens/SignIn.dc.html)), centred under the logo row, padding 28 px / 32 px (measured). For multi-stage business onboarding flows, follow the [Onboarding template](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/onboarding) (`templates/onboarding/`).
 
 Form rules (`design/agent-ui/components/Input/README.md`, `Inspector/README.md`): inputs are soft (`--ts-input-bg` fill, no border at rest); focus adds `--ts-input-border-focus`; invalid adds `--ts-input-border-invalid`. Do not put a visible border and a fill together.
 
@@ -259,7 +259,7 @@ Template: [Chat](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/ch
 | Composer | Suggestion `Button`s (soft, pill, gap `--ts-space-2`), then `ChatComposer` | padding `--ts-space-3` / `--ts-space-6` / `--ts-space-5` |
 | Side panel | Hand-offs (4fr) | — |
 
-The library log and composer cap at 48rem (measured, `chat.css`). At 56.25rem and below the template side panel moves under the chat (measured, `templates/chat/chat.css`). The demo overrides the library width caps; use `apps/preview/src/styles/chat-demo.css` for its compact layout measurements.
+The library log and composer cap at 48rem (measured, `chat.css`). At 56.25rem and below the template side panel moves under the chat (measured, `templates/chat/chat.css`). The site's annotated `/chat` demo uses a compact fixed-height window with a scrolling thread and pinned composer.
 
 ### 4.6 Builder
 
@@ -380,7 +380,7 @@ The grid is 4 px (`--ts-space-1`).
 | Status dot or icon | `--ts-success-solid`, `--ts-danger-solid`, `--ts-warning-solid`, `--ts-info-solid` |
 | Destructive button | `--ts-danger-solid` |
 | Workflow node families only | `--ts-tint-agent`, `--ts-tint-logic`, `--ts-tint-end`, `--ts-tint-note`, `--ts-tint-tool`, `--ts-tint-data` |
-| Chart series, sparklines and chart progress bars | `--ts-chart-accent` (`--ts-purple-500` in light, `--ts-purple-300` in dark, under `PLAN.md` D43). See the component docs for [BarChart](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart), [Bars](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars), [Distribution](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Distribution), [ScatterPlot](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ScatterPlot) and [StatTile](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile). |
+| Chart series, sparklines and chart progress bars | `--ts-chart-accent` (hover `--ts-chart-accent-hover`) for the primary data series, `--ts-chart-comparison-fill` with `--ts-chart-comparison-edge` for comparison series, and `--ts-chart-dist-*` for stepped distribution parts (`PLAN.md` D43). See the component docs for [BarChart](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart), [Bars](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars), [Distribution](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Distribution), [ScatterPlot](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ScatterPlot) and [StatTile](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile). |
 | Modal backdrop | `--ts-backdrop` |
 
 Do not use the raw scales (`--ts-blue-*`, `--ts-gray-*`, `--ts-pink-*` and so on) for UI. The library uses them inside components. `--ts-pink-*` is unused; keep it unused.
@@ -466,7 +466,7 @@ A squadmate shows its agent loop state. Use the state that matches the agent. La
 |---|---|---|
 | `waiting` | Waiting | بانتظارك |
 | `planning` | Planning | تخطيط |
-| `running` | Running | قيد العمل |
+| `running` | Running skill | قيد العمل |
 | `checking` | Checking | قيد التحقق |
 | `done` | Done | تم |
 | `sentback` | Sent back | إعادة للتعديل |
@@ -587,7 +587,7 @@ These mistakes make a screen look generic, not like tensquads.
 | Extra accent colours, gradients, coloured card headers | Grey surfaces. Follow the [colour roles](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/colour). |
 | A centred hero layout on an app screen | Start-aligned PageHeader, then the stat row and card grid |
 | A top bar with a logo inside the app | Sidebar plus content area on `--ts-canvas` |
-| Emoji or decorative illustrations | Library icons and squadmates |
+| Emoji or decorative illustrations | Library icons (`import { Icon } from "@tensquads/ui/icons"`) and squadmates |
 | Small uppercase labels above titles | The title and one subtitle line |
 | Wide paragraphs across the full panel | Keep prose under 75ch |
 | Custom buttons, inputs, cards or tables | `Button`, `Input`, `Card`, `DataTable` from the library |
