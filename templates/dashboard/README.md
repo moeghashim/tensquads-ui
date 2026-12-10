@@ -9,6 +9,7 @@ An overview dashboard with six headline `StatTile` metrics, a 14-day `BarChart` 
 ## Files
 
 - `Dashboard.tsx` — Renders `Dashboard`, sample metrics and `DashboardProps`; client file.
+- `agent.ts` — client file (`"use client"`). Creates one browser UI SDK agent bridge (`getDashboardAgent`) and registers WebMCP tools with `registerTools(agent, { allow: (step) => !step.confirm })` via `registerDashboardAgentTools` and `useDashboardAgentTools`.
 - `dashboard.css` — 3:2 chart and breakdown grid and responsive stacking; stylesheet, not a client file.
 
 ## Copy it
@@ -21,6 +22,8 @@ Copy `templates/dashboard/` into your app. For a complete workspace page inside 
 ```
 
 Omit `../app-shell/app-shell.css` if you mount `Dashboard` inside your own shell.
+
+Call `useDashboardAgentTools()` from `./agent` in your dashboard page to register WebMCP tools on mount and remove them on unmount. Browsers without `document.modelContext` see no change. Steps marked with `data-agent-confirm` (such as money approvals) are refused by `allow: (step) => !step.confirm`.
 
 ## Data
 
@@ -42,6 +45,7 @@ Every task renders with the completed status label ("Done" in English). To show 
 - `Bars` — ranked horizontal bars of tasks completed by squad.
 - `DataTable` — recent squad activity with status cells.
 - `EmptyState` — quiet placeholder when `tasks` is empty.
+- `createAgent`, `registerTools` from `@ui-sdk/react/agent` — browser agent bridge and WebMCP tool registration in `agent.ts`.
 
 ## Layout
 

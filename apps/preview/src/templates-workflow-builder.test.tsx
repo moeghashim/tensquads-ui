@@ -2,9 +2,12 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
 import { afterEach, expect, test, vi } from "vitest";
+import { registerDashboardAgentTools } from "../../../templates/dashboard/agent";
+import { registerBuilderAgentTools } from "../../../templates/workflow-builder/agent";
 import { builderCopy } from "../../../templates/workflow-builder/copy";
 import { demoWorkflow } from "../../../templates/workflow-builder/demo-workflows";
 import { nodeAccessibleNames } from "../../../templates/workflow-builder/node-accessible-names";
+import { PetraRunPanel } from "../../../templates/workflow-builder/PetraRunPanel";
 import { WorkflowBuilder } from "../../../templates/workflow-builder/WorkflowBuilder";
 import { Workflows } from "../../../templates/workflows/Workflows";
 
@@ -220,5 +223,79 @@ for (const locale of ["en", "ar"] as const) {
 		fireEvent.click(steps().getByRole("button", { name: reserved }));
 		fireEvent.click(screen.getByRole("button", { name: `${copy.duplicate} ⌘D` }));
 		await assertSurfaces();
+	});
+}
+
+test("WebMCP registration helpers register and clean up when document.modelContext is present, and no-op when absent", () => {
+	expect(() => registerBuilderAgentTools()()).not.toThrow();
+	expect(() => registerDashboardAgentTools()()).not.toThrow();
+
+	const registered: string[] = [];
+	const unregistered: string[] = [];
+	Object.defineProperty(document, "modelContext", {
+		configurable: true,
+		value: {
+			registerTool(tool: { name: string }, options?: { signal?: AbortSignal }) {
+				registered.push(tool.name);
+				options?.signal?.addEventListener(
+					"abort",
+					() => {
+						unregistered.push(tool.name);
+					},
+					{ once: true },
+				);
+				return Promise.resolve();
+			},
+			unregisterTool(name: string) {
+				unregistered.push(name);
+			},
+		},
+	});
+
+	try {
+		const cleanupBuilder = registerBuilderAgentTools();
+		expect(registered.length).toBeGreaterThan(0);
+		cleanupBuilder();
+		expect(unregistered.length).toBe(registered.length);
+
+		registered.length = 0;
+		unregistered.length = 0;
+
+		const cleanupDashboard = registerDashboardAgentTools();
+		expect(registered.length).toBeGreaterThan(0);
+		cleanupDashboard();
+		expect(unregistered.length).toBe(registered.length);
+	} finally {
+		delete (document as Document & { modelContext?: unknown }).modelContext;
+	}
+});
+
+for (const locale of ["en", "ar"] as const) {
+	test(`PetraRunPanel shows Petra Squadmate in planning and running states in ${locale}`, () => {
+		const { rerender, container } = render(
+			<PetraRunPanel
+				locale={locale}
+				phase="planning"
+				steps={[{ id: "insert", label: builderCopy[locale].petraSteps.insert, status: "pending" }]}
+				reducedMotion={false}
+				onStop={() => {}}
+				onReplay={() => {}}
+				onClose={() => {}}
+			/>,
+		);
+		expect(container.querySelector('.builder-petra-log__status [data-state="planning"]')).toBeTruthy();
+
+		rerender(
+			<PetraRunPanel
+				locale={locale}
+				phase="running"
+				steps={[{ id: "insert", label: builderCopy[locale].petraSteps.insert, status: "active" }]}
+				reducedMotion={false}
+				onStop={() => {}}
+				onReplay={() => {}}
+				onClose={() => {}}
+			/>,
+		);
+		expect(container.querySelector('.builder-petra-log__status [data-state="running"]')).toBeTruthy();
 	});
 }

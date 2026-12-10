@@ -2,6 +2,13 @@
 
 import { Icon } from "@tensquads/ui/icons";
 import {
+	type AgentRunStep,
+	AlertDialog,
+	AlertDialogBackdrop,
+	AlertDialogClose,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogTitle,
 	Badge,
 	Button,
 	Canvas,
@@ -34,13 +41,35 @@ import {
 } from "@tensquads/ui/react";
 import { WORKFLOW_KIND_ICON, type WorkflowNode, type WorkflowNodeKind } from "@tensquads/ui/schemas";
 import { type ReactNode, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
+import { getBuilderAgent, registerBuilderAgentTools, setBuilderAgentConfirmHandler } from "./agent";
 import { BuilderGuide } from "./BuilderGuide";
 import { builderCopy, type WorkflowLocale } from "./copy";
 import type { DemoWorkflow, StepSettings, WorkflowDocument } from "./demo-workflows";
 import { addConnection, initialHistory, updateHistory } from "./history";
 import { nodeAccessibleNames } from "./node-accessible-names";
+import { PetraRunPanel, type PetraRunPhase } from "./PetraRunPanel";
 import { StepInspector } from "./StepInspector";
 import { fitSteps } from "./viewport";
+
+type PendingConfirm = {
+	message: string;
+	resolve: (approved: boolean) => void;
+};
+
+function pauseFor(ms: number, signal: AbortSignal): Promise<boolean> {
+	if (signal.aborted) return Promise.resolve(false);
+	return new Promise((resolve) => {
+		const onAbort = () => {
+			window.clearTimeout(timer);
+			resolve(false);
+		};
+		const timer = window.setTimeout(() => {
+			signal.removeEventListener("abort", onAbort);
+			resolve(true);
+		}, ms);
+		signal.addEventListener("abort", onAbort, { once: true });
+	});
+}
 
 type Position = WorkflowNode["position"];
 const homeViewport: CanvasViewport = { x: 0, y: 0, zoom: 1 };
@@ -112,6 +141,24 @@ export function WorkflowBuilder({
 	const [tidying, setTidying] = useState(false);
 	const [paused, setPaused] = useState(false);
 	const [isPhone, setIsPhone] = useState(false);
+	const [petraOpen, setPetraOpen] = useState(false);
+	const [petraPhase, setPetraPhase] = useState<PetraRunPhase>("planning");
+	const [petraSteps, setPetraSteps] = useState<AgentRunStep[]>([]);
+	const [petraNote, setPetraNote] = useState<string | undefined>(undefined);
+	const [petraReducedMotion, setPetraReducedMotion] = useState(false);
+	const [pendingConfirm, setPendingConfirm] = useState<PendingConfirm | null>(null);
+	const petraActive = petraOpen && (petraPhase === "planning" || petraPhase === "running" || petraPhase === "waiting");
+	const petraAbort = useRef<AbortController | null>(null);
+	const petraButton = useRef<HTMLButtonElement>(null);
+	const graphRef = useRef(graph);
+	graphRef.current = graph;
+	useEffect(() => registerBuilderAgentTools(), []);
+	useEffect(
+		() => () => {
+			petraAbort.current?.abort();
+		},
+		[],
+	);
 	const hasFlow = Object.keys(workflow.edgeActivity).length > 0 || Object.keys(workflow.nodeStates).length > 0;
 	const phonePath = useMemo(
 		() => (hasFlow ? resolveFlowPath(graph, true, selection.nodes) : null),
@@ -415,6 +462,208 @@ export function WorkflowBuilder({
 		setSheet(null);
 		(sheet === "palette" ? paletteButton : inspectorButton).current?.focus();
 	};
+	const stopPetraRun = () => {
+		petraAbort.current?.abort();
+		petraAbort.current = null;
+		setPendingConfirm(null);
+		setPetraPhase("stopped");
+		setPetraSteps((current) =>
+			current.map((step) => (step.status === "active" ? { ...step, status: "paused" } : step)),
+		);
+	};
+	const closePetraPanel = () => {
+		petraAbort.current?.abort();
+		petraAbort.current = null;
+		setPendingConfirm(null);
+		setPetraOpen(false);
+		(petraButton.current?.getClientRects().length ? petraButton.current : overflowButton.current)?.focus();
+	};
+	const startPetraRun = async () => {
+		petraAbort.current?.abort();
+		const controller = new AbortController();
+		petraAbort.current = controller;
+		const { signal } = controller;
+		const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		const pace = reduced ? 0 : 450;
+
+		setGuideOpen(false);
+		setPetraReducedMotion(reduced);
+		setPetraOpen(true);
+		setPetraNote(undefined);
+
+		if (isPhone) {
+			setPetraPhase("stopped");
+			setPetraSteps([]);
+			setPetraNote(copy.petraPhoneNote);
+			return;
+		}
+
+		const agent = getBuilderAgent();
+		const newTitle = copy.petraNewNodeTitle;
+		const initialNodes = graphRef.current.nodes;
+		const targetNode =
+			initialNodes.find((node) => node.kind === "end") ?? initialNodes.find((node) => node.kind !== "start");
+		const deleteNode =
+			initialNodes.find((node) => node.id === "faq") ??
+			initialNodes.find((node) => node.kind !== "start" && node.kind !== "end");
+		const currentNames = nodeAccessibleNames(initialNodes, locale);
+		const targetName = targetNode ? (currentNames.get(targetNode.id) ?? targetNode.title) : "";
+		const deleteName = deleteNode ? (currentNames.get(deleteNode.id) ?? deleteNode.title) : newTitle;
+
+		const updateStep = (id: string, patch: Partial<AgentRunStep>) => {
+			setPetraSteps((current) => current.map((step) => (step.id === id ? { ...step, ...patch } : step)));
+		};
+
+		setPetraPhase("planning");
+		setPetraSteps([
+			{ id: "insert", label: copy.petraSteps.insert, status: "pending" },
+			{ id: "rename", label: copy.petraSteps.rename(newTitle), status: "pending" },
+			{ id: "connect", label: copy.petraSteps.connect(newTitle, targetName), status: "pending" },
+			{ id: "move", label: copy.petraSteps.move(newTitle), status: "pending" },
+			{ id: "delete", label: copy.petraSteps.delete(deleteName), status: "pending" },
+		]);
+
+		if (!(await pauseFor(pace, signal))) return;
+
+		setPetraPhase("running");
+		updateStep("insert", { status: "active" });
+		const beforeIds = new Set(graphRef.current.nodes.map((node) => node.id));
+		fieldGroup.current = undefined;
+		const insertResult = await agent.act(
+			{ steps: [{ ref: copy.paletteToolbar, action: "insert", args: ["agent"] }] },
+			{ signal },
+		);
+		if (signal.aborted) return;
+		if (!(await pauseFor(0, signal))) return;
+		const inserted = graphRef.current.nodes.find((node) => !beforeIds.has(node.id));
+		if (!insertResult.ok || !inserted) {
+			updateStep("insert", { status: "failed" });
+			setPetraPhase("stopped");
+			return;
+		}
+		updateStep("insert", { status: "done" });
+
+		if (!(await pauseFor(pace, signal))) return;
+
+		updateStep("rename", { status: "active" });
+		const compact = Boolean(mobileControls.current?.getClientRects().length);
+		if (compact) {
+			setSheet("inspector");
+			if (!(await pauseFor(0, signal))) return;
+		}
+		fieldGroup.current = undefined;
+		const renameResult = await agent.act(
+			{ steps: [{ ref: copy.title, action: "setValue", args: [newTitle] }] },
+			{ signal },
+		);
+		fieldGroup.current = undefined;
+		if (compact) setSheet(null);
+		if (signal.aborted) return;
+		if (!(await pauseFor(0, signal))) return;
+		if (!renameResult.ok) {
+			updateStep("rename", { status: "failed" });
+			setPetraPhase("stopped");
+			return;
+		}
+		updateStep("rename", { status: "done" });
+
+		if (!(await pauseFor(pace, signal))) return;
+
+		updateStep("connect", { status: "active" });
+		if (targetNode) {
+			const connectResult = await agent.act(
+				{ steps: [{ ref: copy.canvas, action: "connect", args: [inserted.id, targetNode.id] }] },
+				{ signal },
+			);
+			if (signal.aborted) return;
+			if (!(await pauseFor(0, signal))) return;
+			if (!connectResult.ok) {
+				updateStep("connect", { status: "failed" });
+				setPetraPhase("stopped");
+				return;
+			}
+		}
+		updateStep("connect", { status: "done" });
+
+		if (!(await pauseFor(pace, signal))) return;
+
+		updateStep("move", { status: "active" });
+		const moveResult = await agent.act(
+			{ steps: [{ ref: copy.canvas, action: "move", args: [inserted.id, 700, 120] }] },
+			{ signal },
+		);
+		if (signal.aborted) return;
+		if (!(await pauseFor(0, signal))) return;
+		if (!moveResult.ok) {
+			updateStep("move", { status: "failed" });
+			setPetraPhase("stopped");
+			return;
+		}
+		updateStep("move", { status: "done" });
+
+		if (!(await pauseFor(pace, signal))) return;
+
+		updateStep("delete", { status: "active" });
+		const deleteId = deleteNode?.id ?? inserted.id;
+		const selectResult = await agent.act(
+			{ steps: [{ ref: copy.canvas, action: "select", args: [[deleteId], []] }] },
+			{ signal },
+		);
+		if (signal.aborted) return;
+		if (!(await pauseFor(0, signal))) return;
+		const removeEntry = agent
+			.snapshot()
+			.find((entry) => !entry.offPage && entry.component === "workflow-canvas-remove");
+		if (!selectResult.ok || !removeEntry) {
+			updateStep("delete", { status: "failed" });
+			setPetraPhase("stopped");
+			return;
+		}
+
+		let decision: boolean | null = null;
+		const clearConfirm = setBuilderAgentConfirmHandler((step, { signal: confirmSignal }) => {
+			if (confirmSignal.aborted || signal.aborted) return false;
+			setPetraPhase("waiting");
+			return new Promise<boolean>((resolve) => {
+				let settled = false;
+				const finish = (approved: boolean) => {
+					if (settled) return;
+					settled = true;
+					decision = approved;
+					setPendingConfirm(null);
+					resolve(approved);
+				};
+				const onAbort = () => finish(false);
+				confirmSignal.addEventListener("abort", onAbort, { once: true });
+				setPendingConfirm({
+					message: step.confirm ?? copy.deleteConfirm(deleteName),
+					resolve: (approved) => {
+						confirmSignal.removeEventListener("abort", onAbort);
+						finish(approved);
+					},
+				});
+			});
+		});
+
+		try {
+			const removeResult = await agent.act({ steps: [{ ref: removeEntry.ref, action: "remove" }] }, { signal });
+			if (signal.aborted) return;
+			if (!(await pauseFor(0, signal))) return;
+			if (removeResult.ok) {
+				updateStep("delete", { status: "done", label: copy.petraDeleteApproved(deleteName) });
+			} else if (decision === false) {
+				updateStep("delete", { status: "paused", label: copy.petraDeleteCancelled(deleteName) });
+			} else {
+				updateStep("delete", { status: "failed" });
+				setPetraPhase("stopped");
+				return;
+			}
+		} finally {
+			clearConfirm();
+		}
+
+		setPetraPhase("done");
+	};
 
 	useEffect(() => {
 		if (!tidying) return;
@@ -530,6 +779,14 @@ export function WorkflowBuilder({
 							},
 						]
 					: []),
+				{
+					id: "watch-petra",
+					label: copy.watchPetra,
+					icon: <Icon name="play" size={14} />,
+					onSelect: () => {
+						void startPetraRun();
+					},
+				},
 				{ id: "undo", label: copy.undo, icon: <Icon name="undo" />, hint: ["⌘Z"], onSelect: () => travel("undo") },
 				{ id: "redo", label: copy.redo, icon: <Icon name="redo" />, hint: ["⌘⇧Z"], onSelect: () => travel("redo") },
 				{ id: "tidy", label: copy.tidy, icon: <Icon name="layout" />, hint: ["⌘⇧L"], onSelect: tidy },
@@ -645,6 +902,20 @@ export function WorkflowBuilder({
 							</Button>
 						)}
 						<Button
+							ref={petraButton}
+							size="sm"
+							pill
+							variant={petraActive ? "solid" : "soft"}
+							aria-pressed={petraActive}
+							onClick={() => {
+								if (petraActive) stopPetraRun();
+								else void startPetraRun();
+							}}
+						>
+							<Icon name="play" size={14} />
+							{copy.watchPetra}
+						</Button>
+						<Button
 							ref={guideButton}
 							size="sm"
 							pill
@@ -663,6 +934,10 @@ export function WorkflowBuilder({
 						<Menu
 							onAction={(value) => {
 								if (value === "toggle-pause") setPaused((current) => !current);
+								if (value === "watch-petra") {
+									if (petraActive) stopPetraRun();
+									else void startPetraRun();
+								}
 								if (value === "tidy") tidy();
 							}}
 						>
@@ -680,6 +955,7 @@ export function WorkflowBuilder({
 								</svg>
 							</MenuTrigger>
 							<MenuContent side="bottom" align="end">
+								<MenuItem value="watch-petra">{copy.watchPetra}</MenuItem>
 								{hasFlow && <MenuItem value="toggle-pause">{paused ? copy.resume : copy.pause}</MenuItem>}
 								<MenuCheckboxItem
 									value="toggle-guide"
@@ -865,6 +1141,20 @@ export function WorkflowBuilder({
 						/>
 					</div>
 				)}
+				{petraOpen && (
+					<PetraRunPanel
+						locale={locale}
+						phase={petraPhase}
+						steps={petraSteps}
+						note={petraNote}
+						reducedMotion={petraReducedMotion}
+						onStop={stopPetraRun}
+						onReplay={() => {
+							void startPetraRun();
+						}}
+						onClose={closePetraPanel}
+					/>
+				)}
 				<div
 					className="builder-inspector"
 					id="builder-inspector"
@@ -903,6 +1193,33 @@ export function WorkflowBuilder({
 				labels={copy.find}
 				locale={locale}
 			/>
+			{pendingConfirm && (
+				<AlertDialog
+					open
+					onOpenChange={(open) => {
+						if (!open) pendingConfirm.resolve(false);
+					}}
+				>
+					<AlertDialogBackdrop />
+					<AlertDialogContent>
+						<AlertDialogTitle>{copy.petraConfirmTitle}</AlertDialogTitle>
+						<AlertDialogDescription>{pendingConfirm.message}</AlertDialogDescription>
+						<div data-slot="alert-dialog-actions">
+							<AlertDialogClose render={<Button variant="soft" />} onClick={() => pendingConfirm.resolve(false)}>
+								{copy.petraCancel}
+							</AlertDialogClose>
+							<AlertDialogClose
+								value="confirm"
+								data-agent-confirm={pendingConfirm.message}
+								render={<Button variant="danger" />}
+								onClick={() => pendingConfirm.resolve(true)}
+							>
+								{copy.petraConfirmDelete}
+							</AlertDialogClose>
+						</div>
+					</AlertDialogContent>
+				</AlertDialog>
+			)}
 		</main>
 	);
 }
