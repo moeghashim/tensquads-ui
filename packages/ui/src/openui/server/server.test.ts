@@ -16,6 +16,7 @@ import {
 	MAX_BODY_BYTES,
 	MAX_TURNS,
 	type OpenUIServerError,
+	type OpenUIStreamProvider,
 	readOpenUIRequest,
 	streamOpenUIResponse,
 } from "./index.js";
@@ -161,18 +162,21 @@ describe("OpenUI server helpers", () => {
 	it("calls abort and iterator return when the client cancels the response", async () => {
 		const pending = waitPoint();
 		const abort = vi.fn();
-		const close = vi.fn(async () => {
+		const close = vi.fn<NonNullable<AsyncIterator<string>["return"]>>(async () => {
 			pending.resolve();
-			return { done: true };
+			return { done: true, value: undefined };
 		});
 		const next = vi
-			.fn()
+			.fn<AsyncIterator<string>["next"]>()
 			.mockResolvedValueOnce({ done: false, value: "first" })
 			.mockImplementation(async () => {
 				await pending.promise;
-				return { done: true };
+				return { done: true, value: undefined };
 			});
-		const provider = { stream: () => ({ [Symbol.asyncIterator]: () => ({ next, return: close }), abort }) };
+		const stream: AsyncIterable<string> = {
+			[Symbol.asyncIterator]: (): AsyncIterator<string> => ({ next, return: close }),
+		};
+		const provider: OpenUIStreamProvider = { stream: () => Object.assign(stream, { abort }) };
 		const response = await streamOpenUIResponse({ provider, system: "prompt", turns: [] });
 		const reader = response.body!.getReader();
 		expect(new TextDecoder().decode((await reader.read()).value)).toBe("first");
