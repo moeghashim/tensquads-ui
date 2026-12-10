@@ -33,6 +33,14 @@
 	.builder-bar__overflow {
 		display: none;
 	}
+	.builder-bar__overflow [data-slot="menu-trigger"].ts-menu-trigger {
+		block-size: var(--ts-control-sm);
+		padding-inline: 0;
+		aspect-ratio: 1;
+		font-size: var(--ts-button-sm-font-size);
+		line-height: var(--ts-button-sm-line-height);
+		letter-spacing: var(--ts-button-sm-letter-spacing);
+	}
 	.builder-icon-btn {
 		inline-size: var(--ts-control-sm);
 		block-size: var(--ts-control-sm);

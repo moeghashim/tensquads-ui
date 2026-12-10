@@ -94,11 +94,13 @@ The Petra script names its inserted node `Order follow-up` / `متابعة ال�
 
 - `Canvas`, `Node`, `MiniMap`, `Palette`, `Inspector`, `Toolbar`, `CommandPalette` from `@tensquads/ui/react`
 - `AgentRun`, `AlertDialog`, `AlertDialogBackdrop`, `AlertDialogClose`, `AlertDialogContent`, `AlertDialogDescription`, `AlertDialogTitle`, `Badge`, `Button`, `Menu`, `MenuTrigger`, `MenuContent`, `MenuItem`, `MenuCheckboxItem`, `MenuItemIndicator`, `MenuShortcut`, `Squadmate` from `@tensquads/ui/react`
-- `Select`, `SelectTrigger`, `SelectContent`, `SelectItem`, `SelectItemIndicator` from `@ui-sdk/react/select` (used for the multi-select connect control in `StepInspector`)
+- `Select`, `SelectTrigger`, `SelectContent`, `SelectItem`, `SelectItemIndicator` from `@tensquads/ui/react` (used for the multi-select connect control in `StepInspector`)
 - `createAgent`, `registerTools` from `@ui-sdk/react/agent` (used in `agent.ts`)
 - `Icon` from `@tensquads/ui/icons`
 
 ## Layout
+
+Below 1024px, the builder actions move into the "Workflow actions" menu, whose library `MenuTrigger` uses the compact icon-only rule `.builder-bar__overflow [data-slot="menu-trigger"].ts-menu-trigger` in `workflow-builder.css`, with `--ts-control-sm` for height, zero inline padding, a square aspect ratio, and the `--ts-button-sm-font-size`, `--ts-button-sm-line-height`, and `--ts-button-sm-letter-spacing` tokens.
 
 ### Regions and sizes
 

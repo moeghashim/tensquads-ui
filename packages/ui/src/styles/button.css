@@ -16,11 +16,11 @@
 		transition: background-color var(--ts-duration-basic) var(--ts-ease-basic), color var(--ts-duration-basic) var(--ts-ease-basic), border-color var(--ts-duration-basic) var(--ts-ease-basic);
 	}
 
-	:is([data-slot="button"], [data-slot="toggle"]).ts-button--sm { block-size: var(--ts-control-sm); padding-inline: var(--ts-space-3); font-size: var(--ts-button-sm-font-size); line-height: var(--ts-button-sm-line-height); letter-spacing: var(--ts-button-sm-letter-spacing); }
+	:is([data-slot="button"], [data-slot="toggle"], [data-slot="menu-trigger"]:where(.ts-menu-trigger)).ts-button--sm { block-size: var(--ts-control-sm); padding-inline: var(--ts-space-3); font-size: var(--ts-button-sm-font-size); line-height: var(--ts-button-sm-line-height); letter-spacing: var(--ts-button-sm-letter-spacing); }
 	[data-slot="button"].ts-button--md { block-size: var(--ts-control-md); padding-inline: var(--ts-space-4); font-size: var(--ts-button-md-font-size); line-height: var(--ts-button-md-line-height); letter-spacing: var(--ts-button-md-letter-spacing); }
 	[data-slot="button"].ts-button--lg { block-size: var(--ts-control-lg); padding-inline: var(--ts-space-5); font-size: var(--ts-button-lg-font-size); line-height: var(--ts-button-lg-line-height); letter-spacing: var(--ts-button-lg-letter-spacing); }
 	[data-slot="button"].ts-button--pill { border-radius: var(--ts-radius-full); }
-	[data-slot="button"].ts-button--icon-only { aspect-ratio: 1; padding-inline: 0; }
+	:is([data-slot="button"], [data-slot="menu-trigger"]:where(.ts-menu-trigger)).ts-button--icon-only { aspect-ratio: 1; padding-inline: 0; }
 
 	:is([data-slot="button"], [data-slot="toggle"], [data-slot="menu-trigger"]:where(.ts-menu-trigger)).ts-button--solid { color: var(--ts-text-inverse); background: var(--ts-primary-solid); }
 	:is([data-slot="button"], [data-slot="toggle"], [data-slot="menu-trigger"]:where(.ts-menu-trigger)).ts-button--solid:hover:not([data-disabled]) { background: var(--ts-primary-solid-hover); }
