@@ -1,0 +1,1751 @@
+{
+  "config": {
+    "argv": [
+      "~/.local/share/mise/installs/node/26.13.1/bin/node",
+      "{run-worktree}/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      ".phase-playwright.config.ts",
+      "e2e/gallery-shell-docs.spec.ts",
+      "e2e/design-guide.spec.ts",
+      "e2e/component-docs.spec.ts",
+      "e2e/templates.spec.ts",
+      "--grep",
+      "gallery shell|documented search destination|builder theme action|the design guide|the Markdown twin|design guide repository links|workflow Markdown shell link|^(Inspector|ApprovalCard|OwnerMessageView) docs load|copies both source files|renders preview, components used|dashboard copy instructions",
+      "--workers=2"
+    ],
+    "configFile": "{run-worktree}/.phase-playwright.config.ts",
+    "rootDir": "{run-worktree}/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "",
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "",
+        "testDir": "{run-worktree}/e2e",
+        "snapshotDir": "{run-worktree}/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5198",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "locale": "en-US",
+          "colorScheme": "light",
+          "launchOptions": {
+            "args": [
+              "--disable-lcd-text",
+              "--font-render-hinting=none"
+            ]
+          },
+          "screenshot": {
+            "mode": "on",
+            "fullPage": true
+          },
+          "trace": "on"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/report.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "component-docs.spec.ts",
+      "file": "component-docs.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "design guide repository links resolve in both representations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1443,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:49.175Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/component-docs-design-guid-f28ab-lve-in-both-representations/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/component-docs-design-guid-f28ab-lve-in-both-representations/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500d865ab219904eb4ce-783327a1e6ab24f1d7d7",
+          "file": "component-docs.spec.ts",
+          "line": 498,
+          "column": 1
+        },
+        {
+          "title": "workflow Markdown shell link resolves to the rendered guide section",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1405,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:49.173Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/component-docs-workflow-Ma-eac65--the-rendered-guide-section/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/component-docs-workflow-Ma-eac65--the-rendered-guide-section/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500d865ab219904eb4ce-05dbaf715205aad00962",
+          "file": "component-docs.spec.ts",
+          "line": 522,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "design-guide.spec.ts",
+      "file": "design-guide.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "the design guide renders from Foundations with Markdown alternate link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2119,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:50.875Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/design-guide-the-design-gu-9f9b8-ith-Markdown-alternate-link/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/design-guide-the-design-gu-9f9b8-ith-Markdown-alternate-link/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "670d870d2a69c563b960-02b867eacb932f3fa62f",
+          "file": "design-guide.spec.ts",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "the Markdown twin serves the guide and every internal link returns HTTP 200",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2588,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:50.903Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/design-guide-the-Markdown--0c7c3-ernal-link-returns-HTTP-200/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/design-guide-the-Markdown--0c7c3-ernal-link-returns-HTTP-200/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "670d870d2a69c563b960-a95d048aaccd79de8cbc",
+          "file": "design-guide.spec.ts",
+          "line": 29,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "gallery-shell-docs.spec.ts",
+      "file": "gallery-shell-docs.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "gallery shell follows the documented navigation contract",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 707,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:53.228Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-gallery-8cd51-umented-navigation-contract/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-gallery-8cd51-umented-navigation-contract/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b441a1a3706e5f74fb91-2461363f20de75a83ab3",
+          "file": "gallery-shell-docs.spec.ts",
+          "line": 67,
+          "column": 1
+        },
+        {
+          "title": "documented search destination /",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 560,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:53.802Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documented-search-destination-/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documented-search-destination-/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b441a1a3706e5f74fb91-8c81c6e126aa42682092",
+          "file": "gallery-shell-docs.spec.ts",
+          "line": 100,
+          "column": 2
+        },
+        {
+          "title": "documented search destination /get-started",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:53.976Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documented-search-destination-get-started/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documented-search-destination-get-started/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b441a1a3706e5f74fb91-62270710c405669aaa51",
+          "file": "gallery-shell-docs.spec.ts",
+          "line": 100,
+          "column": 2
+        },
+        {
+          "title": "documented search destination /foundations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 644,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:54.390Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documented-search-destination-foundations/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documented-search-destination-foundations/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b441a1a3706e5f74fb91-2f693612c4499a050321",
+          "file": "gallery-shell-docs.spec.ts",
+          "line": 100,
+          "column": 2
+        },
+        {
+          "title": "documented search destination /components",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1149,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:54.709Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documented-search-destination-components/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documented-search-destination-components/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b441a1a3706e5f74fb91-a4eb659632b58be43ad8",
+          "file": "gallery-shell-docs.spec.ts",
+          "line": 100,
+          "column": 2
+        },
+        {
+          "title": "documented search destination /templates",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 617,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:55.067Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documented-search-destination-templates/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documented-search-destination-templates/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b441a1a3706e5f74fb91-23b0481966b600863013",
+          "file": "gallery-shell-docs.spec.ts",
+          "line": 100,
+          "column": 2
+        },
+        {
+          "title": "documented search destination /nodes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 612,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:55.711Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documented-search-destination-nodes/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documented-search-destination-nodes/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b441a1a3706e5f74fb91-4bee07058d212cc076fe",
+          "file": "gallery-shell-docs.spec.ts",
+          "line": 100,
+          "column": 2
+        },
+        {
+          "title": "documented search destination /chat",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1160,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:55.935Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documented-search-destination-chat/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documented-search-destination-chat/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b441a1a3706e5f74fb91-2811bea4e6db9c91b5c2",
+          "file": "gallery-shell-docs.spec.ts",
+          "line": 100,
+          "column": 2
+        },
+        {
+          "title": "documented search destination /dashboards/admin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 516,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:56.351Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documen-8dc9d-estination-dashboards-admin/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documen-8dc9d-estination-dashboards-admin/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b441a1a3706e5f74fb91-ba70574338bbba496949",
+          "file": "gallery-shell-docs.spec.ts",
+          "line": 100,
+          "column": 2
+        },
+        {
+          "title": "documented search destination /dashboards/home",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 745,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:56.897Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documen-452ca-destination-dashboards-home/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-documen-452ca-destination-dashboards-home/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b441a1a3706e5f74fb91-90d1eae39027f233b54b",
+          "file": "gallery-shell-docs.spec.ts",
+          "line": 100,
+          "column": 2
+        },
+        {
+          "title": "gallery shell renders the documented Arabic labels",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 463,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:57.124Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-gallery-f0f32-he-documented-Arabic-labels/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-gallery-f0f32-he-documented-Arabic-labels/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b441a1a3706e5f74fb91-a05ee6706c06a2e77ce5",
+          "file": "gallery-shell-docs.spec.ts",
+          "line": 112,
+          "column": 1
+        },
+        {
+          "title": "builder theme action persists under the documented storage key",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 800,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:57.621Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-builder-4592b--the-documented-storage-key/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/gallery-shell-docs-builder-4592b--the-documented-storage-key/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b441a1a3706e5f74fb91-172eff32c593aea61953",
+          "file": "gallery-shell-docs.spec.ts",
+          "line": 140,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "templates.spec.ts",
+      "file": "templates.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "dashboard copy instructions support keyboard scrolling",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2059,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:57.684Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-dashboard-copy-i-fe5e2--support-keyboard-scrolling/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-dashboard-copy-i-fe5e2--support-keyboard-scrolling/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-4207269b545cf7a06211",
+          "file": "templates.spec.ts",
+          "line": 139,
+          "column": 1
+        },
+        {
+          "title": "app-shell renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1192,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:58.476Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-app-shell-render-5c812-onents-used-and-source-link/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-app-shell-render-5c812-onents-used-and-source-link/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-ef6488ded281e4fcbd7f",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "app-shell copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1726,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:59.721Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-app-shell-copies-59aae-les-and-has-a-Markdown-twin/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-app-shell-copies-59aae-les-and-has-a-Markdown-twin/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-027489cdf404149ea688",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "dashboard renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1196,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:25:59.931Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-dashboard-render-33bca-onents-used-and-source-link/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-dashboard-render-33bca-onents-used-and-source-link/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-6d926792964882b8dcb4",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "dashboard copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1687,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:26:01.194Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-dashboard-copies-83bf0-les-and-has-a-Markdown-twin/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-dashboard-copies-83bf0-les-and-has-a-Markdown-twin/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-7e7b9ca8a8355d039a81",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "list renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1173,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:26:01.525Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-list-renders-pre-74473-onents-used-and-source-link/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-list-renders-pre-74473-onents-used-and-source-link/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-a5fbba4de2bd1fdb9121",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "list copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1409,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:26:02.752Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-list-copies-both-6fef7-les-and-has-a-Markdown-twin/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-list-copies-both-6fef7-les-and-has-a-Markdown-twin/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-e5e4b192b52432cc5054",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "list-detail renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1025,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:26:02.982Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-list-detail-rend-93029-onents-used-and-source-link/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-list-detail-rend-93029-onents-used-and-source-link/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-ea19fb9a02f429e4679b",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "list-detail copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1368,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:26:04.065Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-list-detail-copi-68723-les-and-has-a-Markdown-twin/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-list-detail-copi-68723-les-and-has-a-Markdown-twin/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-ef1fec6f1d3d701ebe03",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "products renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1012,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:26:04.257Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-products-renders-2129e-onents-used-and-source-link/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-products-renders-2129e-onents-used-and-source-link/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-a1e47a9fd9ec4b82c349",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "products copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2097,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:26:05.338Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-products-copies--94cf7-les-and-has-a-Markdown-twin/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-products-copies--94cf7-les-and-has-a-Markdown-twin/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-8cdd247ad1340958a012",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "settings renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1185,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:26:05.538Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-settings-renders-ee29d-onents-used-and-source-link/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-settings-renders-ee29d-onents-used-and-source-link/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-9044579a67c3f88700b8",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "settings copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1540,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:26:06.771Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-settings-copies--2c40a-les-and-has-a-Markdown-twin/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-settings-copies--2c40a-les-and-has-a-Markdown-twin/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-34805e2eb7bbf3962fe9",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "chat renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1088,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:26:07.528Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-chat-renders-pre-1680a-onents-used-and-source-link/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-chat-renders-pre-1680a-onents-used-and-source-link/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-42dd82d5f1b8a259d920",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "chat copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1607,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:26:08.369Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-chat-copies-both-e21ff-les-and-has-a-Markdown-twin/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-chat-copies-both-e21ff-les-and-has-a-Markdown-twin/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-a854e23782fc2b791f30",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "team-board renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1417,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:26:08.675Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-team-board-rende-8423d-onents-used-and-source-link/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-team-board-rende-8423d-onents-used-and-source-link/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-e9ca2598624fb64ee27b",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "team-board copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1812,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:26:10.040Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-team-board-copie-e34fc-les-and-has-a-Markdown-twin/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-team-board-copie-e34fc-les-and-has-a-Markdown-twin/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-46ef5ae1c295f2b6b8b4",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        },
+        {
+          "title": "onboarding renders preview, components used, and source link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8836,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:26:10.187Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-onboarding-rende-5f4d4-onents-used-and-source-link/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-onboarding-rende-5f4d4-onents-used-and-source-link/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-efc70647a7e0d09d30ad",
+          "file": "templates.spec.ts",
+          "line": 259,
+          "column": 2
+        },
+        {
+          "title": "onboarding copies both source files and has a Markdown twin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1466,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:26:11.936Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-onboarding-copie-d3946-les-and-has-a-Markdown-twin/test-finished-1.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "~/.no-mistakes/evidence/01M9FTGVNE7KY0V33JSZ7XKTDF/local-product/results/templates-onboarding-copie-d3946-les-and-has-a-Markdown-twin/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1772d640e91cdbbb6eb8-53ff435917a00148b21e",
+          "file": "templates.spec.ts",
+          "line": 290,
+          "column": 2
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T11:25:42.460Z",
+    "duration": 36784.302,
+    "expected": 35,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
