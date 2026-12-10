@@ -95,12 +95,7 @@ In development, `@openuidev/react-lang` mounts an OpenUI "Inspect" button on its
 
 ## Next.js App Router
 
-Built library modules that use React state, effects, refs, context, browser APIs, or UI SDK client parts carry `"use client"`. Server Components can render components from `@tensquads/ui/react` and `@tensquads/ui/squadmates` directly, and non-React exports such as `themeInitScript` import cleanly in `app/layout.tsx`.
-
-- Import `@tensquads/ui/fonts.css`, `@tensquads/ui/tokens.css`, `@tensquads/ui/styles.css`, and `@tensquads/ui/base.css` in `app/globals.css` after `@layer ui-sdk, tensquads;`.
-- Run `npx tensquads-ui copy-portraits public/squadmates/portraits` and wrap the layout body in `<SquadmatePortraits baseUrl="/squadmates/portraits">`.
-- Interactive template files in `templates/` carry `"use client"`, so a server page can render them directly.
-- In route handlers (`app/api/*/route.ts`), import from `@tensquads/ui/openui/server` and call `buildSystemPrompt({ locale })` without importing `@tensquads/ui/openui`.
+Follow [Next.js App Router in README.md](../../../README.md#nextjs-app-router) for styles, portraits, server rendering, client prop and helper constraints, and route-handler imports. Template READMEs identify client files.
 
 ## OpenUI on the server
 
@@ -151,7 +146,7 @@ That section owns the host approval policy, the actions that need a person, and 
 Follow PLAN.md §12 and the D20 screenshot policy:
 
 1. Add `X.tsx`, `X.openui.ts`, `X.test.tsx`, and `X.md`. Explain in `X.md` if it has no OpenUI definition.
-2. Add English and Arabic fixture files and register the definition.
+2. Add English and Arabic fixture files. For OpenUI definitions, follow [Add an OpenUI component](../../../README.md#add-an-openui-component) for the shared server-safe schema and both registry entries.
 3. Test keyboard and focus behavior, all documented states, and the OpenUI round trip in both locales.
 4. Add preview coverage for English/LTR and Arabic/RTL in light and dark themes. Check mobile overflow and accessibility.
 5. Use Agent-UI tokens only. Keep screenshots as CI artifacts for review; do not add pixel comparisons or committed baselines.

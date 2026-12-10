@@ -134,7 +134,7 @@ All district names, competitors, reviews, prices and order figures are invented 
 
 ## Motion and reduced motion
 
-Completed `StageTrack` rails fill and only the active stage's `Squadmate` animates. During live research, the template's timer drives `ActivityFeed` step states and rolling counts, and `WebsiteBuildFrame` assembles section by section (`--ts-duration-enter`, 240 ms). Under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]`, the `ActivityFeed` shows its finished state at once (resolving immediately to the completed research report) and `WebsiteBuildFrame` renders every section done immediately without animations.
+Completed `StageTrack` rails fill and only the active stage's `Squadmate` animates. During live research, the template's timer drives `ActivityFeed` step states and rolling counts, and `WebsiteBuildFrame` assembles section by section (`--ts-duration-enter`, 240 ms). Server rendering and the first client render use the same initial state. After hydration, `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]` resolves live research to the completed report and finishes website assembly without animations. An explicit `initialWebsiteBuildStep` keeps the requested build state.
 
 ## Right to left
 
