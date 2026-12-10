@@ -35,6 +35,22 @@ export function compare(left, right) {
 	return 0;
 }
 
+export const README_UI_SDK_PROSE_PATTERN =
+	/(Install `@ui-sdk\/react` as a direct dependency at the exact version `@tensquads\/ui` pins \(`)([^`]+)(`\):)/;
+export const README_UI_SDK_INSTALL_PATTERN = /(pnpm add -E @ui-sdk\/react@)([^\s`]+)/;
+
+export function updateReadmeUiSdkVersion(readme, version) {
+	if (!README_UI_SDK_PROSE_PATTERN.test(readme)) {
+		throw new Error("Could not find the @ui-sdk/react prose pin line in README.md");
+	}
+	if (!README_UI_SDK_INSTALL_PATTERN.test(readme)) {
+		throw new Error("Could not find the @ui-sdk/react install command line in README.md");
+	}
+	return readme
+		.replace(README_UI_SDK_PROSE_PATTERN, `$1${version}$3`)
+		.replace(README_UI_SDK_INSTALL_PATTERN, `$1${version}`);
+}
+
 export function makeBody(version, priorEntries, nextEntries, releases) {
 	const added = nextEntries.filter((entry) => !priorEntries.includes(entry));
 	const removed = priorEntries.filter((entry) => !nextEntries.includes(entry));
@@ -185,6 +201,10 @@ async function main() {
 	const packageJson = JSON.parse(await readFile(packagePath, "utf8"));
 	for (const name of ["@ui-sdk/core", "@ui-sdk/react"]) packageJson.dependencies[name] = data.version;
 	await writeFile(packagePath, `${JSON.stringify(packageJson, null, "\t")}\n`);
+	const readmePath = join(root, "README.md");
+	const readme = await readFile(readmePath, "utf8");
+	const updatedReadme = updateReadmeUiSdkVersion(readme, data.version);
+	if (updatedReadme !== readme) await writeFile(readmePath, updatedReadme);
 	execFileSync("pnpm", ["install", "--lockfile-only", "--ignore-scripts"], { cwd: root, stdio: "inherit" });
 	await installSkill(data.tag ?? `@ui-sdk/react@${data.version}`);
 	await writeFile(join(root, "ui-sdk-update-body.md"), body);

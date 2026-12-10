@@ -23,7 +23,13 @@ import { getPreviewState } from "../state";
 import { foundationNames } from "./design-reference";
 import { DocsDrawerContext } from "./docs-drawer-context";
 import { SitePageCommands, siteSearchEvent } from "./site-page-commands";
-import { getSiteFooterCopy, getSiteNavLinks, getSiteSearchGroupLabels, getSiteSearchPages } from "./site-shell-data";
+import {
+	getSiteFooterCopy,
+	getSiteNavLinks,
+	getSiteSearchGroupLabels,
+	getSiteSearchLabels,
+	getSiteSearchPages,
+} from "./site-shell-data";
 import { BuilderTheme, SiteControlsContext, useSiteTheme } from "./site-theme";
 import { useMarkdownHref } from "./use-markdown-href";
 
@@ -61,24 +67,7 @@ export function SiteShell() {
 		if (key === "locale") nextSearch.dir = value === "ar" ? "rtl" : "ltr";
 		void navigate({ to: ".", search: nextSearch as never });
 	};
-	const paletteLabels =
-		locale === "ar"
-			? {
-					placeholder: "ابحث في الصفحات والمكوّنات…",
-					empty: "لا توجد نتائج",
-					navigate: "تنقّل",
-					select: "اختيار",
-					close: "إغلاق",
-					title: "البحث",
-				}
-			: {
-					placeholder: "Search pages and components…",
-					empty: "No matches",
-					navigate: "navigate",
-					select: "select",
-					close: "close",
-					title: "Search",
-				};
+	const paletteLabels = getSiteSearchLabels(locale);
 	const navLinks = getSiteNavLinks(locale);
 	const searchGroupLabels = getSiteSearchGroupLabels(locale);
 	const footerCopy = getSiteFooterCopy(locale);

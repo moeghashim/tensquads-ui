@@ -1,6 +1,57 @@
 # DataTable
 
-Import `DataTable`, its column and row types, and the `EntityCell`, `PersonCell`, `StackCell`, and `StatusCell` helpers from `@tensquads/ui/react`. Provide an accessible `caption`, columns, and rows with stable string IDs. Cells accept text or React nodes. Use `StatusCell` for any `Badge` tone, including `info`. Set `align: "end"` for numeric columns and optionally set `width` or `mono`.
+Import `DataTable`, its column and row types (`DataTableProps`, `DataTableColumn`, `DataTableRow`), and the `EntityCell`, `PersonCell`, `StackCell`, and `StatusCell` helpers from `@tensquads/ui/react`. Provide an accessible `caption`, columns, and rows with stable string IDs. Cells accept text or React nodes. Use `StatusCell` for any `Badge` tone, including `info`. Set `align: "end"` for numeric columns and optionally set `width` or `mono`.
+
+```ts
+type DataTableColumn = {
+  key: string;
+  label: string;
+  align?: "start" | "end"; // default: "start"
+  width?: string;          // default: undefined (sets header inline-size)
+  mono?: boolean;          // default: false (applies monospace cell styling)
+};
+
+type DataTableRow = {
+  id: string;
+  cells: Record<string, string | ReactNode>; // missing keys render ""
+};
+```
+
+```tsx
+import {
+  DataTable,
+  StatusCell,
+  type DataTableColumn,
+  type DataTableRow,
+} from "@tensquads/ui/react";
+
+const columns: DataTableColumn[] = [
+  { key: "order", label: "Order", mono: true, width: "8rem" },
+  { key: "customer", label: "Customer" },
+  { key: "status", label: "Status" },
+  { key: "total", label: "Total", align: "end" },
+];
+
+const rows: DataTableRow[] = [
+  {
+    id: "ord-1042",
+    cells: {
+      order: "#1042",
+      customer: "Nora Al-Harbi",
+      status: <StatusCell label="Paid" tone="success" />,
+      total: "SAR 245.00",
+    },
+  },
+];
+
+<DataTable
+  caption="Recent orders"
+  columns={columns}
+  rows={rows}
+  selectedId={selectedId}
+  onRowSelect={setSelectedId}
+/>;
+```
 
 Rows become selectable by click and keyboard when `onRowSelect` is provided. Control selection with `selectedId` and update it from `onRowSelect(id)`. Enter and Space select the row when the row itself has focus. Keyboard events from controls inside cells keep their native behavior. The host owns filtering and search. Put the search input and filter controls in the containing `Card` actions. Render [EmptyState](../EmptyState/EmptyState.md) when no records match.
 

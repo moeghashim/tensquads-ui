@@ -420,6 +420,15 @@ const en = {
 		reactTitle: "Use components in React",
 		reactLead: "Import components from the public React entry and compose them in your screen.",
 		reactCodeLabel: "ProfileForm.tsx",
+		openuiClientTitle: "Render streamed UI",
+		openuiClientLead:
+			"Render a standalone OpenUI Lang stream with TensquadsRenderer from @tensquads/ui/openui, or render mixed Markdown and fenced openui chat replies with ChatReply and useChat from @tensquads/ui/react.",
+		openuiClientCodeLabel: "GeneratedPanel.tsx",
+		openuiProgramCodeLabel: "Multi-component OpenUI program",
+		openuiClientNote:
+			"Pass the active locale prop (en or ar) to TensquadsRenderer or ChatReply. Guard onError with errors.length > 0 because the renderer also calls it with an empty array on a clean render or when errors clear. In chat screens, useChat posts { locale, turns } to your endpoint and ChatReply forwards block actions via onAction.",
+		openuiProgramNote:
+			"Put each OpenUI Lang statement on its own line and pass named statements in a container's children array. Write root first so the outer shell renders while later statements stream in.",
 		serverTitle: "Stream UI from a Worker",
 		serverLead:
 			"A server agent validates turns with readOpenUIRequest (which returns locale posted by useChat), builds the prompt with buildSystemPrompt, and streams OpenUI Lang as plain text.",
@@ -437,6 +446,16 @@ const en = {
 			'Built interactive modules carry "use client", so Server Components can render them with serializable props; keep event handlers, render props, and client helpers in "use client" wrappers. themeInitScript, SQUADMATES, tokens, schemas, icons, workflow geometry helpers, and @tensquads/ui/openui/server stay server-safe.',
 		nextjsTemplatesNote:
 			"When copying a template, copy any sibling template folder it imports (such as templates/app-shell). Onboarding images use makePhoto, which accepts both Vite URL strings and Next.js static image objects, so templates/onboarding works in both without edits.",
+		agentTitle: "Agent-ready screens",
+		agentLead: (version: string) =>
+			`Components work with UI SDK's agent bridge (createAgent and registerTools from @ui-sdk/react/agent). Install @ui-sdk/react at the exact version @tensquads/ui pins (${version}) so both share one copy of @ui-sdk/core.`,
+		agentInstallLabel: "Pin @ui-sdk/react",
+		agentBridgeLabel: "agent.ts",
+		agentConfirmNote:
+			"Create the bridge once in a client-only module and keep WebMCP tools refusal-only with allow: (step) => !step.confirm. Money, approval, delete, unpublish, and bulk-apply actions carry data-agent-confirm so the bridge refuses them until a person approves in a host-owned dialog; mark any financial or destructive controls you compose yourself with data-agent-confirm.",
+		agentReadmeLink: "Read Agent-ready screens in README.md",
+		agentDashboardExampleLink: "templates/dashboard/agent.ts (refusal-only WebMCP hook)",
+		agentBuilderExampleLink: "templates/workflow-builder/agent.ts (scripted host confirm handler)",
 		copy: "Copy",
 		copied: "Copied",
 		copyFailed: "Copy failed. Select the code and copy it manually.",

@@ -15,12 +15,17 @@ import { demoCopy, storeHeader } from "../src/dashboard-copy";
 import arDashboard from "../src/fixtures/dashboard-data.fixture.ar.json";
 import enDashboard from "../src/fixtures/dashboard-data.fixture.en.json";
 import {
+	agentBridgeExample,
+	agentInstallExample,
 	installExample,
 	nextLayoutExample,
 	nextRouteExample,
+	openuiClientExample,
+	openuiProgramExample,
 	reactExample,
 	skillInstallExample,
 	styleExample,
+	uiSdkVersion,
 	workerExample,
 } from "../src/get-started-examples";
 import { rewriteMarkdownRepoLinks } from "../src/markdown-links";
@@ -372,6 +377,12 @@ function routePages(locale: Locale): RoutePages {
 					heading(2, gettingStarted.reactTitle),
 					gettingStarted.reactLead,
 					fence("tsx", reactExample),
+					heading(2, gettingStarted.openuiClientTitle),
+					gettingStarted.openuiClientLead,
+					fence("tsx", openuiClientExample),
+					gettingStarted.openuiClientNote,
+					fence("openui", openuiProgramExample),
+					gettingStarted.openuiProgramNote,
 					heading(2, gettingStarted.serverTitle),
 					gettingStarted.serverLead,
 					fence("ts", workerExample),
@@ -383,6 +394,16 @@ function routePages(locale: Locale): RoutePages {
 					fence("ts", nextRouteExample),
 					gettingStarted.nextjsBoundariesNote,
 					gettingStarted.nextjsTemplatesNote,
+					heading(2, gettingStarted.agentTitle),
+					gettingStarted.agentLead(uiSdkVersion),
+					fence("sh", agentInstallExample),
+					fence("ts", agentBridgeExample),
+					gettingStarted.agentConfirmNote,
+					[
+						item(gettingStarted.agentReadmeLink, `${sourceUrl}/README.md#agent-ready-screens`),
+						item(gettingStarted.agentDashboardExampleLink, `${sourceUrl}/templates/dashboard/agent.ts`),
+						item(gettingStarted.agentBuilderExampleLink, `${sourceUrl}/templates/workflow-builder/agent.ts`),
+					].join("\n"),
 				),
 			),
 		],
