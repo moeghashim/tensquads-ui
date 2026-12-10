@@ -91,11 +91,10 @@ describe("template Markdown twins", () => {
 				);
 				expect(fileHeadings.map(({ text }) => text).sort()).toEqual(diskFiles);
 				for (const section of REQUIRED_TEMPLATE_README_SECTIONS) {
-					let expected = rewriteMarkdownRepoLinks(
-						extractReadmeSection(readme, section),
-						templatePath(name),
-						{ mode: "markdown", locale },
-					);
+					let expected = rewriteMarkdownRepoLinks(extractReadmeSection(readme, section), templatePath(name), {
+						mode: "markdown",
+						locale,
+					});
 					if (name === "app-shell" && section === "Layout") {
 						expected = `${expected}\n\n### ${copy.detail}\n\n${copy.detailBody}`;
 					}
@@ -184,11 +183,10 @@ describe("workflow Markdown copy contract", () => {
 		for (const route of ["/nodes", ...workflowIds.map((id) => `/nodes/${id}`), "/workflows"]) {
 			test(`${route} (${locale}) publishes its README instructions and complete file list`, () => {
 				const folder = route === "/workflows" ? "templates/workflows" : "templates/workflow-builder";
-				const readme = rewriteMarkdownRepoLinks(
-					readFileSync(`${repoRoot}${folder}/README.md`, "utf8"),
-					folder,
-					{ mode: "markdown", locale },
-				);
+				const readme = rewriteMarkdownRepoLinks(readFileSync(`${repoRoot}${folder}/README.md`, "utf8"), folder, {
+					mode: "markdown",
+					locale,
+				});
 				const twin = files[markdownPath(route, locale)] ?? "";
 				expect(extractReadmeSection(twin, "Copy it")).toBe(extractReadmeSection(readme, "Copy it"));
 				expect(extractReadmeSection(twin, "Files")).toBe(extractReadmeSection(readme, "Files"));
