@@ -38,6 +38,7 @@ import { BuilderGuide } from "./BuilderGuide";
 import { builderCopy, type WorkflowLocale } from "./copy";
 import type { DemoWorkflow, StepSettings, WorkflowDocument } from "./demo-workflows";
 import { addConnection, initialHistory, updateHistory } from "./history";
+import { nodeAccessibleNames } from "./node-accessible-names";
 import { StepInspector } from "./StepInspector";
 import { fitSteps } from "./viewport";
 
@@ -151,7 +152,8 @@ export function WorkflowBuilder({
 	});
 
 	const active = graph.nodes.find((node) => node.id === selection.nodes[0]);
-	const nameOf = (node: WorkflowNode) => node.title.trim() || kindLabel(node.kind, locale);
+	const names = nodeAccessibleNames(graph.nodes, locale);
+	const nameOf = (node: WorkflowNode) => names.get(node.id)!;
 	const edit = (update: (document: WorkflowDocument) => WorkflowDocument, group?: object) => {
 		viewEdited.current = true;
 		dispatch({ type: "edit", update, group });
@@ -280,7 +282,7 @@ export function WorkflowBuilder({
 		const node = {
 			...active,
 			id,
-			title: copy.copyName(nameOf(active)),
+			title: copy.copyName(active.title.trim() || kindLabel(active.kind, locale)),
 			position: { x: active.position.x + 40, y: active.position.y + 80 },
 		};
 		edit((doc) => {
@@ -701,7 +703,7 @@ export function WorkflowBuilder({
 							const onPath = phonePath ? phonePath.nodes.has(node.id) : false;
 							const selected = selection.nodes.includes(node.id);
 							const squadmate = settings[node.id]?.squadmate;
-							const title = nameOf(node);
+							const title = node.title.trim() || kindLabel(node.kind, locale);
 							return (
 								<div key={node.id} className="builder-phone-item">
 									{index > 0 && (
@@ -715,6 +717,7 @@ export function WorkflowBuilder({
 									<Button
 										variant="ghost"
 										className="builder-phone-step"
+										aria-label={`${nameOf(node)}${node.meta ? ` ${node.meta}` : ""}${needsYou ? ` ${copy.needsYou}` : ""}`}
 										data-node-id={node.id}
 										data-path={!paused && onPath ? "true" : undefined}
 										data-state={nodeState}

@@ -36,6 +36,7 @@ import type { FileRoutesByFullPath } from "../src/routeTree.gen";
 import type { Locale } from "../src/state";
 import { templateCopy, templateNames, templatePath, templates } from "../src/template-catalog";
 import {
+	extractReadmeH2Headings,
 	extractReadmeSection,
 	isTemplateSourceFile,
 	parseTemplateCopyIt,
@@ -79,6 +80,61 @@ function componentMarkdown(name: string) {
 		const url = new URL(path, `${sourceUrl}/${directory}/`);
 		return url.href.startsWith(`${sourceUrl}/`) ? `](${url.href})` : match;
 	});
+}
+
+function templateReadmeBlocks(path: string, locale: Locale, { inlineSource }: { inlineSource: boolean }) {
+	const templateListing = templateCopy[locale];
+	const rawReadme = source(`${path}/README.md`);
+	const rewriteRelativeLinks = (text: string) =>
+		text.replace(/\]\((?!https?:|#)([^)]+)\)/g, (_, target: string) =>
+			`](${new URL(target, `${sourceUrl}/${path}/`).href})`,
+		);
+	const copyIt = rewriteRelativeLinks(parseTemplateCopyIt(rawReadme));
+	const codeFiles = parseTemplateReadmeFiles(rawReadme);
+	const languageFor = (relPath: string) => {
+		if (relPath.endsWith(".css")) return "css";
+		if (relPath.endsWith(".tsx")) return "tsx";
+		return "ts";
+	};
+	const readmeSection = (sectionName: string) => {
+		const body = extractReadmeSection(rawReadme, sectionName);
+		return body ? blocks(heading(2, sectionName), rewriteRelativeLinks(body)) : "";
+	};
+	return blocks(
+		heading(2, templateListing.compTitle),
+		rewriteRelativeLinks(extractReadmeSection(rawReadme, "Components used")),
+		heading(2, templateListing.codeTitle),
+		copyIt,
+		item(templateListing.github, `https://github.com/moeghashim/tensquads-ui/tree/main/${path}`),
+		...codeFiles.map((relPath) =>
+			blocks(
+				heading(3, relPath),
+				inlineSource && isTemplateSourceFile(relPath)
+					? fence(languageFor(relPath), source(`${path}/${relPath}`))
+					: item(
+							isTemplateSourceFile(relPath) || relPath.endsWith(".md") ? relPath : "Image",
+							`${sourceUrl}/${path}/${relPath}`,
+						),
+			),
+		),
+		heading(2, templateListing.layoutTitle),
+		rewriteRelativeLinks(extractReadmeSection(rawReadme, "Layout")),
+		path === "templates/app-shell" ? blocks(heading(3, templateListing.detail), templateListing.detailBody) : "",
+		heading(2, templateListing.motionTitle),
+		rewriteRelativeLinks(extractReadmeSection(rawReadme, "Motion and reduced motion")),
+		readmeSection("What it shows"),
+		readmeSection("Files"),
+		readmeSection("Copy it"),
+		readmeSection("Data"),
+		templateListing.compTitle === "Components used" ? "" : readmeSection("Components used"),
+		readmeSection("Layout"),
+		readmeSection("Motion and reduced motion"),
+		readmeSection("Right to left"),
+		readmeSection("Accessibility"),
+		...extractReadmeH2Headings(rawReadme)
+			.filter((name) => /agent/i.test(name))
+			.map(readmeSection),
+	);
 }
 
 function routePages(locale: Locale): RoutePages {
@@ -162,6 +218,7 @@ function routePages(locale: Locale): RoutePages {
 				edges.join("\n"),
 				heading(2, builder.actions),
 				actions.join("\n"),
+				templateReadmeBlocks("templates/workflow-builder", locale, { inlineSource: path === "/nodes" }),
 			),
 		);
 	};
@@ -287,22 +344,6 @@ function routePages(locale: Locale): RoutePages {
 			const path = templatePath(name);
 			const entry = templates[name];
 			const localized = entry[locale];
-			const rawReadme = source(`${path}/README.md`);
-			const rewriteRelativeLinks = (text: string) =>
-				text.replace(/\]\((?!https?:|#)([^)]+)\)/g, (_, target: string) =>
-					`](${new URL(target, `${sourceUrl}/${path}/`).href})`,
-				);
-			const copyIt = rewriteRelativeLinks(parseTemplateCopyIt(rawReadme));
-			const codeFiles = parseTemplateReadmeFiles(rawReadme);
-			const languageFor = (relPath: string) => {
-				if (relPath.endsWith(".css")) return "css";
-				if (relPath.endsWith(".tsx")) return "tsx";
-				return "ts";
-			};
-			const readmeSection = (sectionName: string) => {
-				const body = extractReadmeSection(rawReadme, sectionName);
-				return body ? blocks(heading(2, sectionName), rewriteRelativeLinks(body)) : "";
-			};
 
 			return page(
 				`/${path}`,
@@ -315,33 +356,7 @@ function routePages(locale: Locale): RoutePages {
 					localized.docs.whenToUse.map((line) => `- ${line}`).join("\n"),
 					heading(3, templateListing.notTitle),
 					localized.docs.whenNotToUse.map(({ text }) => `- ${text}`).join("\n"),
-					heading(2, templateListing.compTitle),
-					rewriteRelativeLinks(extractReadmeSection(rawReadme, "Components used")),
-					heading(2, templateListing.codeTitle),
-					copyIt,
-					item(templateListing.github, `https://github.com/moeghashim/tensquads-ui/tree/main/${path}`),
-					...codeFiles.map((relPath) =>
-						blocks(
-							heading(3, relPath),
-							isTemplateSourceFile(relPath)
-								? fence(languageFor(relPath), source(`${path}/${relPath}`))
-								: item("Image", `${sourceUrl}/${path}/${relPath}`),
-						),
-					),
-					heading(2, templateListing.layoutTitle),
-					rewriteRelativeLinks(extractReadmeSection(rawReadme, "Layout")),
-					name === "app-shell" ? blocks(heading(3, templateListing.detail), templateListing.detailBody) : "",
-					heading(2, templateListing.motionTitle),
-					rewriteRelativeLinks(extractReadmeSection(rawReadme, "Motion and reduced motion")),
-					readmeSection("What it shows"),
-					readmeSection("Files"),
-					readmeSection("Copy it"),
-					readmeSection("Data"),
-					templateListing.compTitle === "Components used" ? "" : readmeSection("Components used"),
-					readmeSection("Layout"),
-					readmeSection("Motion and reduced motion"),
-					readmeSection("Right to left"),
-					readmeSection("Accessibility"),
+					templateReadmeBlocks(path, locale, { inlineSource: true }),
 				),
 			);
 		}),
@@ -443,14 +458,17 @@ function routePages(locale: Locale): RoutePages {
 				"/workflows",
 				builder.workflows,
 				builder.listLead,
-				workflows
-					.map(({ id, name, meta, status, stats }) =>
-						[
-							item(name, markdownPath(`/nodes/${id}`, locale), `${meta} (${builder[status]})`),
-							...stats.map(({ label, value }) => `  - **${label}**: ${value}`),
-						].join("\n"),
-					)
-					.join("\n"),
+				blocks(
+					workflows
+						.map(({ id, name, meta, status, stats }) =>
+							[
+								item(name, markdownPath(`/nodes/${id}`, locale), `${meta} (${builder[status]})`),
+								...stats.map(({ label, value }) => `  - **${label}**: ${value}`),
+							].join("\n"),
+						)
+						.join("\n"),
+					templateReadmeBlocks("templates/workflows", locale, { inlineSource: true }),
+				),
 			),
 		],
 		"/chat": [

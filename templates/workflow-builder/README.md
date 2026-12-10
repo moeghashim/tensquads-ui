@@ -13,6 +13,7 @@ A full-viewport workflow editor for building and inspecting multi-step agent gra
 - `BuilderGuide.tsx` — client file (`"use client"`). Floating how-to guide card (`aside.builder-guide`) showing desktop or phone instructions and keyboard hints.
 - `copy.ts` — shared module (not client-only). Localized English and Arabic labels, guide steps, command palette labels, and palette item overrides.
 - `demo-workflows.ts` — shared module (not client-only). Three localized demo workflows (`support`, `orders`, `onboarding`) with graphs, node positions, edges, step settings, `edgeActivity`, `nodeStates`, `initialSelection`, card status, and `Intl`-formatted card stats.
+- `node-accessible-names.ts` — shared module (not client-only). Pure localized node control names in graph order.
 - `history.ts` — shared module (not client-only). Pure undo/redo reducer (`initialHistory`, `updateHistory`) with edit coalescing by group object, plus `addConnection`.
 - `viewport.ts` — shared module (not client-only). Pure `fitSteps` helper computing a clamped `CanvasViewport` (`0.5` to `maxZoom`) from node positions and measured sizes.
 - `workflow-builder.css` — stylesheet. Builder bar, floating panels, Inspector footer pattern, guide card, phone step list, motion recipes, and responsive breakpoints inside `@layer tensquads`.
@@ -134,6 +135,8 @@ Demo graphs and positions:
 All layout rules use logical CSS properties (`inset-inline-start`, `inset-inline-end`, `padding-inline`, `border-block-end`). In Arabic (`dir="rtl"`), `Canvas` mirrors node positions, edges, ports, and `MiniMap` placement while keeping node text upright. Keyboard hints (`kbd`) stay isolated LTR (`unicode-bidi: isolate; direction: ltr`), and Arabic hints switch to `--ts-font-sans` so Arabic letters join cleanly.
 
 ## Accessibility
+
+Node control names use the visible title (or the localized kind when the title is blank). Repeated titles receive their 1-based order among nodes with that title in graph order: `End (1)`, `End (2)` in English and `النهاية (١)`, `النهاية (٢)` in Arabic. Visible titles stay unchanged. Names are recalculated after edits and undo/redo for phone steps, jump commands, and Inspector connection targets.
 
 - Every agent-visible control has a unique, descriptive accessible name in both English and Arabic:
   - Mobile switch button: `"Add a step"` / `"إضافة خطوة"`

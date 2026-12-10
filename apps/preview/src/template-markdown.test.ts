@@ -2,10 +2,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
+import { workflowIds } from "../../../templates/workflow-builder/demo-workflows";
 import { buildMarkdown } from "../scripts/site-markdown";
 import { markdownPath } from "./markdown-path";
 import { templateCopy, templateNames, templatePath, templates } from "./template-catalog";
-import { extractReadmeSection, REQUIRED_TEMPLATE_README_SECTIONS } from "./template-readme";
+import { extractReadmeSection, parseTemplateReadmeFiles, REQUIRED_TEMPLATE_README_SECTIONS } from "./template-readme";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 
@@ -80,6 +81,30 @@ describe("template Markdown twins", () => {
 					expect(twin).toContain(
 						`[Image](https://github.com/moeghashim/tensquads-ui/blob/main/${templatePath(name)}/${asset})`,
 					);
+				}
+			});
+		}
+	}
+});
+
+describe("workflow Markdown copy contract", () => {
+	const { files } = buildMarkdown();
+	for (const locale of ["en", "ar"] as const) {
+		for (const route of ["/nodes", ...workflowIds.map((id) => `/nodes/${id}`), "/workflows"]) {
+			test(`${route} (${locale}) publishes its README instructions and complete file list`, () => {
+				const folder = route === "/workflows" ? "templates/workflows" : "templates/workflow-builder";
+				const readme = readFileSync(`${repoRoot}${folder}/README.md`, "utf8");
+				const twin = files[markdownPath(route, locale)] ?? "";
+				expect(extractReadmeSection(twin, "Copy it")).toBe(extractReadmeSection(readme, "Copy it"));
+				expect(extractReadmeSection(twin, "Files")).toBe(extractReadmeSection(readme, "Files"));
+				for (const file of parseTemplateReadmeFiles(readme)) {
+					expect(extractMarkdownHeadings(twin)).toContainEqual({ level: 3, text: file });
+					if (route.startsWith("/nodes/")) {
+						expect(twin).toContain(`](https://github.com/moeghashim/tensquads-ui/blob/main/${folder}/${file})`);
+					} else if (/\.(ts|tsx|css)$/.test(file)) {
+						const content = readFileSync(`${repoRoot}${folder}/${file}`, "utf8").trim();
+						expect(twin).toContain(`\n${content}\n\`\`\``);
+					}
 				}
 			});
 		}
