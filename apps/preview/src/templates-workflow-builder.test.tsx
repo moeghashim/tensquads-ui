@@ -279,7 +279,6 @@ for (const locale of ["en", "ar"] as const) {
 				steps={[{ id: "insert", label: builderCopy[locale].petraSteps.insert, status: "pending" }]}
 				reducedMotion={false}
 				onStop={() => {}}
-				onReplay={() => {}}
 				onClose={() => {}}
 			/>,
 		);
@@ -292,14 +291,12 @@ for (const locale of ["en", "ar"] as const) {
 				steps={[{ id: "insert", label: builderCopy[locale].petraSteps.insert, status: "active" }]}
 				reducedMotion={false}
 				onStop={() => {}}
-				onReplay={() => {}}
 				onClose={() => {}}
 			/>,
 		);
 		expect(container.querySelector('.builder-petra-log__status [data-state="running"]')).toBeTruthy();
 	});
 }
-
 
 test("Petra reselects the inserted node after the person selects another step", async () => {
 	stubBrowser(false);
@@ -324,6 +321,12 @@ test("Petra reselects the inserted node after the person selects another step", 
 	const dialog = await screen.findByRole("alertdialog", { name: "Confirm step deletion" });
 	fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
 	await waitFor(() => expect(panel.getAttribute("data-phase")).toBe("done"));
+	const start = screen.getByRole("button", { name: "Watch Petra build" });
+	expect(start.hasAttribute("disabled")).toBe(false);
+	expect(start.getAttribute("aria-pressed")).toBe("false");
+	fireEvent.click(start);
+	expect(panel.getAttribute("data-phase")).toBe("planning");
+	expect(start.getAttribute("aria-pressed")).toBe("true");
 });
 
 test("Petra stops with a failed step if the inserted node disappears before rename", async () => {
@@ -340,6 +343,12 @@ test("Petra stops with a failed step if the inserted node disappears before rena
 	expect(rows[1].textContent).toContain("The step no longer exists.");
 	expect(rows[2].getAttribute("data-status")).toBe("pending");
 	expect(container.querySelector('[data-node-id="refund"]')?.textContent).toContain("Refund agent");
+	const start = screen.getByRole("button", { name: "Watch Petra build" });
+	expect(start.hasAttribute("disabled")).toBe(false);
+	expect(start.getAttribute("aria-pressed")).toBe("false");
+	fireEvent.click(start);
+	expect(panel.getAttribute("data-phase")).toBe("planning");
+	expect(start.getAttribute("aria-pressed")).toBe("true");
 });
 
 test("Petra confirmation suspends background shortcuts and search, and Cancel preserves the graph and history", async () => {
@@ -379,3 +388,40 @@ test("Petra confirmation suspends background shortcuts and search, and Cancel pr
 	fireEvent.keyDown(window, { key: "z", ctrlKey: true });
 	expect(container.querySelector('[data-node-id="step-1"]')).toBeNull();
 });
+
+test("Petra can restart from the builder button after Stop", () => {
+	stubBrowser(false);
+	render(<WorkflowBuilder workflow={demoWorkflow("support", "en")} />);
+	const start = screen.getByRole("button", { name: "Watch Petra build" });
+	fireEvent.click(start);
+	const panel = screen.getByRole("complementary", { name: "Petra build log" });
+	fireEvent.click(within(panel).getByRole("button", { name: "Stop run" }));
+	expect(panel.getAttribute("data-phase")).toBe("stopped");
+	expect(start.hasAttribute("disabled")).toBe(false);
+	expect(start.getAttribute("aria-pressed")).toBe("false");
+	fireEvent.click(start);
+	expect(panel.getAttribute("data-phase")).toBe("planning");
+	expect(start.getAttribute("aria-pressed")).toBe("true");
+});
+
+for (const phase of ["done", "stopped"] as const) {
+	test(`Petra log only offers Close when ${phase}`, () => {
+		const onClose = vi.fn();
+		render(
+			<PetraRunPanel
+				locale="en"
+				phase={phase}
+				steps={[]}
+				reducedMotion={false}
+				onStop={() => {}}
+				onClose={onClose}
+			/>,
+		);
+		const panel = screen.getByRole("complementary", { name: "Petra build log" });
+		const buttons = within(panel).getAllByRole("button");
+		expect(buttons).toHaveLength(1);
+		expect(buttons[0]).toBe(within(panel).getByRole("button", { name: "Close Petra run" }));
+		fireEvent.click(buttons[0]);
+		expect(onClose).toHaveBeenCalledOnce();
+	});
+}

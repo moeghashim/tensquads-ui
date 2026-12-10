@@ -815,14 +815,6 @@ export function WorkflowBuilder({
 							},
 						]
 					: []),
-				{
-					id: "watch-petra",
-					label: copy.watchPetra,
-					icon: <Icon name="play" size={14} />,
-					onSelect: () => {
-						void startPetraRun();
-					},
-				},
 				{ id: "undo", label: copy.undo, icon: <Icon name="undo" />, hint: ["⌘Z"], onSelect: () => travel("undo") },
 				{ id: "redo", label: copy.redo, icon: <Icon name="redo" />, hint: ["⌘⇧Z"], onSelect: () => travel("redo") },
 				{ id: "tidy", label: copy.tidy, icon: <Icon name="layout" />, hint: ["⌘⇧L"], onSelect: tidy },
@@ -1185,9 +1177,6 @@ export function WorkflowBuilder({
 						note={petraNote}
 						reducedMotion={petraReducedMotion}
 						onStop={stopPetraRun}
-						onReplay={() => {
-							void startPetraRun();
-						}}
 						onClose={closePetraPanel}
 					/>
 				)}

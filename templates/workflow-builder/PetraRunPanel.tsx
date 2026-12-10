@@ -21,7 +21,6 @@ export interface PetraRunPanelProps {
 	note?: string;
 	reducedMotion: boolean;
 	onStop: () => void;
-	onReplay: () => void;
 	onClose: () => void;
 }
 
@@ -32,7 +31,6 @@ export function PetraRunPanel({
 	note,
 	reducedMotion,
 	onStop,
-	onReplay,
 	onClose,
 }: PetraRunPanelProps) {
 	const copy = builderCopy[locale];
@@ -85,11 +83,7 @@ export function PetraRunPanel({
 				note={note}
 				compact
 				locale={locale}
-				action={
-					active
-						? { label: copy.petraStop, icon: "pause", onClick: onStop }
-						: { label: copy.petraReplay, icon: "retry", onClick: onReplay }
-				}
+				action={active ? { label: copy.petraStop, icon: "pause", onClick: onStop } : undefined}
 				secondaryAction={{ label: copy.petraClose, icon: "none", onClick: onClose }}
 			/>
 		</aside>

@@ -108,7 +108,13 @@ test("Watch Petra build can be stopped mid-run", async ({ page }) => {
 	await panel.getByRole("button", { name: "Stop run" }).click();
 
 	await expect(panel).toHaveAttribute("data-phase", "stopped");
-	await expect(panel.getByRole("button", { name: "Run again" })).toBeVisible();
+	const start = page.getByRole("button", { name: "Watch Petra build" });
+	await expect(start).toBeEnabled();
+	await expect(start).toHaveAttribute("aria-pressed", "false");
+	await start.click();
+	await expect(start).toHaveAttribute("aria-pressed", "true");
+	await panel.getByRole("button", { name: "Stop run" }).click();
+	await expect(panel).toHaveAttribute("data-phase", "stopped");
 });
 
 test("WebMCP tools register on /nodes and /dashboards/home and clean up on navigation", async ({ page }) => {
