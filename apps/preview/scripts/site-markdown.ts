@@ -297,13 +297,22 @@ function routePages(locale: Locale): RoutePages {
 				"/foundations",
 				design.foundations,
 				design.foundationLead,
-				blocks(foundationLinks(true), heading(2, design.reference), referenceLinks),
+				blocks(foundationLinks(true), `**${design.reference}**`, referenceLinks),
 			),
 		],
 		"/foundations/$name": foundations.map(({ name, title, lead }) =>
 			page(`/foundations/${name}`, title, lead, foundationMarkdown(name, locale)),
 		),
-		[designGuidePath]: [{ path: designGuidePath, title: guide.title, description: guide.lead, body: source("DESIGN.md") }],
+		[designGuidePath]: [
+			{
+				path: designGuidePath,
+				title: guide.title,
+				description: guide.lead,
+				body: source("DESIGN.md").replace(/^# (.+)$/m, (_, title: string) =>
+					blocks(heading(1, guide.title), `**${title}**`),
+				),
+			},
+		],
 		[mascotMotionPath]: [
 			page(mascotMotionPath, mascotMotionCopy[locale].title, mascotMotionCopy[locale].lead, mascotMotionMarkdown(locale)),
 		],
@@ -430,7 +439,9 @@ function routePages(locale: Locale): RoutePages {
 					[item(reference.homepageEnglish, liveHomepages.en), item(reference.homepageArabic, liveHomepages.ar)].join(
 						"\n",
 					),
-					...designs.map((design) => item(design.title, markdownPath(design.path, locale))),
+					...designs.map((design) =>
+						blocks(heading(2, design.title), item(reference.openViewer, markdownPath(design.path, locale))),
+					),
 				),
 			),
 		],
@@ -452,11 +463,11 @@ function routePages(locale: Locale): RoutePages {
 				mascotHero.lead,
 				blocks(
 					mascotHero.counts.map(({ value, label }) => `- ${value} ${label}`).join("\n"),
-					heading(2, design.states),
+					`**${design.states}**`,
 					reference.states,
 					mascotStates(locale),
 					item(design.foundationsIndex.mascots.title, markdownPath("/foundations/mascots", locale)),
-					AgentSlugSchema.options.map((agent) => `- ${squadmateCharacterName(agent, locale)}`).join("\n"),
+					...AgentSlugSchema.options.map((agent) => heading(2, squadmateCharacterName(agent, locale))),
 				),
 			),
 		],

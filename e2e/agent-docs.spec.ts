@@ -15,11 +15,24 @@ test("the agent index covers every page and the full document follows index orde
 	expect(index).toContain(
 		"## Start here\n\n- [Design guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/guide.md): Read this before you build a screen\n",
 	);
-	const paths = Array.from(index.matchAll(/^- \[[^\]]+\]\((https:\/\/[^)]+\.md)\): .+$/gm), ([, url]) => {
-		const target = new URL(url);
-		expect(target.origin).toBe("https://tensquads-ui-preview.mohanadgh.workers.dev");
-		return target.pathname;
-	});
+	const targets = Array.from(
+		index.matchAll(/^- \[[^\]]+\]\((https:\/\/[^)]+\.md)\): .+$/gm),
+		([, url]) => new URL(url),
+	);
+	const siteOrigin = "https://tensquads-ui-preview.mohanadgh.workers.dev";
+	const repositoryTargets = targets.filter((target) => target.origin !== siteOrigin);
+	expect(repositoryTargets.map((target) => target.href).sort()).toEqual(
+		[
+			".agents/skills/tensquads-ui/SKILL.md",
+			"packages/ui/src/icons/Icon.md",
+			"design/agent-ui/data-display.md",
+			"packages/ui/src/openui/TensquadsRenderer.md",
+			"packages/ui/src/fonts/README.md",
+		]
+			.map((path) => `https://github.com/moeghashim/tensquads-ui/blob/main/${path}`)
+			.sort(),
+	);
+	const paths = [...new Set(targets.filter((target) => target.origin === siteOrigin).map((target) => target.pathname))];
 	expect(paths[0]).toBe("/foundations/guide.md");
 	expect(paths).toEqual(
 		expect.arrayContaining([
@@ -45,8 +58,7 @@ test("the agent index covers every page and the full document follows index orde
 	);
 	expect(paths.some((path) => path.startsWith("/reference/screens/"))).toBe(true);
 	expect(paths.some((path) => path.startsWith("/reference/pages/"))).toBe(true);
-	expect(new Set(paths).size).toBe(paths.length);
-	expect(index.split("\n").filter((line) => line.startsWith("- ["))).toHaveLength(paths.length);
+	expect(index.split("\n").filter((line) => line.startsWith("- ["))).toHaveLength(targets.length);
 
 	const fullResponse = await request.get("/llms-full.txt");
 	expect(fullResponse.ok()).toBe(true);
