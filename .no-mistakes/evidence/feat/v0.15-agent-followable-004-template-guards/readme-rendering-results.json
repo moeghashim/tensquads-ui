@@ -1,0 +1,542 @@
+[
+  {
+    "route": "/templates/app-shell",
+    "locale": "en",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/app-shell",
+    "locale": "en",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/app-shell",
+    "locale": "ar",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/app-shell",
+    "locale": "ar",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/chat",
+    "locale": "en",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/chat",
+    "locale": "en",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/chat",
+    "locale": "ar",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/chat",
+    "locale": "ar",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/dashboard",
+    "locale": "en",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 1
+  },
+  {
+    "route": "/templates/dashboard",
+    "locale": "en",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 1
+  },
+  {
+    "route": "/templates/dashboard",
+    "locale": "ar",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 1
+  },
+  {
+    "route": "/templates/dashboard",
+    "locale": "ar",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 1
+  },
+  {
+    "route": "/templates/list-detail",
+    "locale": "en",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/list-detail",
+    "locale": "en",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/list-detail",
+    "locale": "ar",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/list-detail",
+    "locale": "ar",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/list",
+    "locale": "en",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/list",
+    "locale": "en",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/list",
+    "locale": "ar",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/list",
+    "locale": "ar",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/onboarding",
+    "locale": "en",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/onboarding",
+    "locale": "en",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/onboarding",
+    "locale": "ar",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/onboarding",
+    "locale": "ar",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/products",
+    "locale": "en",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/products",
+    "locale": "en",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/products",
+    "locale": "ar",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/products",
+    "locale": "ar",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/settings",
+    "locale": "en",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/settings",
+    "locale": "en",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/settings",
+    "locale": "ar",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/settings",
+    "locale": "ar",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/team-board",
+    "locale": "en",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/team-board",
+    "locale": "en",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/team-board",
+    "locale": "ar",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/team-board",
+    "locale": "ar",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  }
+]

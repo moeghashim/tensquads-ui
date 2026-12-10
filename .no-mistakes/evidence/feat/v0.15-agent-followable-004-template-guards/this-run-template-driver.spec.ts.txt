@@ -1,0 +1,43 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { test, expect } from '@playwright/test';
+import { openPreview } from './helpers/preview';
+const evidence = '~/.no-mistakes/evidence/01M9EJZN86ZZ8DBJ7875DTDBMQ';
+const names = ['app-shell','dashboard','list','list-detail','products','settings','chat','team-board','onboarding'];
+const sections = ['What it shows','Files','Copy it','Data','Components used','Layout','Motion and reduced motion','Right to left','Accessibility'];
+function section(doc: string, title: string) {
+ const start = doc.indexOf(`\n## ${title}\n`);
+ expect(start, title).toBeGreaterThanOrEqual(0);
+ const body = doc.slice(start + title.length + 5);
+ const end = body.indexOf('\n## ');
+ return (end < 0 ? body : body.slice(0,end)).trim().replace(/\[([^\]]+)\]\([^)]+\)/g,'$1');
+}
+test('served Markdown retains all README contracts in both locales', async ({request}) => {
+ const results = [];
+ for (const name of names) {
+  const readme = await readFile(`templates/${name}/README.md`,'utf8');
+  for (const locale of ['en','ar']) {
+   const response = await request.get(`/templates/${name}.md?locale=${locale}`);
+   expect(response.ok()).toBe(true);
+   const doc = await response.text();
+   for (const title of sections) expect(section(doc,title),`${name} ${locale} ${title}`).toBe(section(readme,title));
+   if (['onboarding','dashboard'].includes(name)) await writeFile(`${evidence}/${name}-${locale}.md`,doc);
+   results.push({name,locale,status:response.status(),sections});
+  }
+ }
+ await writeFile(`${evidence}/served-readme-contracts.json`, JSON.stringify(results,null,2));
+});
+test('README-derived layout and complete asset inventory are visible', async ({page}) => {
+ await page.setViewportSize({width:1440,height:900});
+ await openPreview(page,{locale:'en',direction:'ltr',theme:'light'},'/templates/onboarding');
+ for (const fact of ['21rem','36rem','640px','520px','1.05fr']) await expect(page.locator('#layout')).toContainText(fact);
+ await page.locator('#layout').screenshot({path:`${evidence}/onboarding-layout.png`});
+ await page.locator('.stage-bar').getByRole('radio',{name:'Code',exact:true}).click();
+ const assets = page.locator('.stage-box .code-file').filter({hasText:/\.webp$/});
+ expect(await assets.count()).toBe(52);
+ await assets.first().click();
+ await expect(page.locator('.stage-box').getByRole('link',{name:/^Image:/})).toBeVisible();
+ await page.locator('.stage-box').screenshot({path:`${evidence}/onboarding-assets.png`});
+ await openPreview(page,{locale:'en',direction:'ltr',theme:'light'},'/templates/dashboard');
+ await page.locator('#layout pre').focus();
+ await page.locator('#layout').screenshot({path:`${evidence}/dashboard-keyboard-layout.png`});
+});

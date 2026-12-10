@@ -1,0 +1,344 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(received).toEqual(expected) // deep equality
+
+- Expected  -   1
++ Received  + 134
+
+- Array []
++ Array [
++   Object {
++     "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
++     "help": "Elements must meet minimum color contrast ratio thresholds",
++     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++     "id": "color-contrast",
++     "impact": "serious",
++     "nodes": Array [
++       Object {
++         "all": Array [],
++         "any": Array [
++           Object {
++             "data": Object {
++               "bgColor": "#ffffff",
++               "contrastRatio": 3.31,
++               "expectedContrastRatio": "4.5:1",
++               "fgColor": "#8d8d8d",
++               "fontSize": "10.5pt (14px)",
++               "fontWeight": "normal",
++               "messageKey": null,
++             },
++             "id": "color-contrast",
++             "impact": "serious",
++             "message": "Element has insufficient color contrast of 3.31 (foreground color: #8d8d8d, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
++             "relatedNodes": Array [
++               Object {
++                 "html": "<section data-slot=\"card\" data-variant=\"default\" class=\"ts-card\">",
++                 "target": Array [
++                   "iframe",
++                   ".ts-card[data-slot=\"card\"][data-variant=\"default\"]:nth-child(2)",
++                 ],
++               },
++             ],
++           },
++         ],
++         "failureSummary": "Fix any of the following:
++   Element has insufficient color contrast of 3.31 (foreground color: #8d8d8d, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
++         "html": "<div class=\"ts-timeline__title\" data-slot=\"timeline-title\" id=\"ui-sdk-_R_59maq_-title-_R_2t9maq_\" data-current=\"\" data-orientation=\"vertical\">Generating waybill</div>",
++         "impact": "serious",
++         "none": Array [],
++         "target": Array [
++           "iframe",
++           "#ui-sdk-_R_59maq_-title-_R_2t9maq_",
++         ],
++       },
++       Object {
++         "all": Array [],
++         "any": Array [
++           Object {
++             "data": Object {
++               "bgColor": "#ffffff",
++               "contrastRatio": 2.09,
++               "expectedContrastRatio": "4.5:1",
++               "fgColor": "#b3b3b3",
++               "fontSize": "9.0pt (12px)",
++               "fontWeight": "normal",
++               "messageKey": null,
++             },
++             "id": "color-contrast",
++             "impact": "serious",
++             "message": "Element has insufficient color contrast of 2.09 (foreground color: #b3b3b3, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
++             "relatedNodes": Array [
++               Object {
++                 "html": "<section data-slot=\"card\" data-variant=\"default\" class=\"ts-card\">",
++                 "target": Array [
++                   "iframe",
++                   ".ts-card[data-slot=\"card\"][data-variant=\"default\"]:nth-child(2)",
++                 ],
++               },
++             ],
++           },
++         ],
++         "failureSummary": "Fix any of the following:
++   Element has insufficient color contrast of 2.09 (foreground color: #b3b3b3, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
++         "html": "<time class=\"ts-timeline__time\" data-slot=\"timeline-time\" id=\"ui-sdk-_R_59maq_-time-_R_2t9maq_\" data-current=\"\" data-orientation=\"vertical\">09:42:18</time>",
++         "impact": "serious",
++         "none": Array [],
++         "target": Array [
++           "iframe",
++           "#ui-sdk-_R_59maq_-time-_R_2t9maq_",
++         ],
++       },
++       Object {
++         "all": Array [],
++         "any": Array [
++           Object {
++             "data": Object {
++               "bgColor": "#ffffff",
++               "contrastRatio": 2.09,
++               "expectedContrastRatio": "4.5:1",
++               "fgColor": "#b3b3b3",
++               "fontSize": "9.0pt (12px)",
++               "fontWeight": "normal",
++               "messageKey": null,
++             },
++             "id": "color-contrast",
++             "impact": "serious",
++             "message": "Element has insufficient color contrast of 2.09 (foreground color: #b3b3b3, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
++             "relatedNodes": Array [
++               Object {
++                 "html": "<section data-slot=\"card\" data-variant=\"default\" class=\"ts-card\">",
++                 "target": Array [
++                   "iframe",
++                   ".ts-card[data-slot=\"card\"][data-variant=\"default\"]:nth-child(2)",
++                 ],
++               },
++             ],
++           },
++         ],
++         "failureSummary": "Fix any of the following:
++   Element has insufficient color contrast of 2.09 (foreground color: #b3b3b3, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
++         "html": "<div class=\"ts-timeline__description\" data-slot=\"timeline-description\" id=\"ui-sdk-_R_59maq_-description-_R_2t9maq_\" data-current=\"\" data-orientation=\"vertical\">Aramex express label</div>",
++         "impact": "serious",
++         "none": Array [],
++         "target": Array [
++           "iframe",
++           "#ui-sdk-_R_59maq_-description-_R_2t9maq_",
++         ],
++       },
++     ],
++     "tags": Array [
++       "cat.color",
++       "wcag2aa",
++       "wcag143",
++       "TTv5",
++       "TT13.c",
++       "EN-301-549",
++       "EN-9.1.4.3",
++       "ACT",
++       "RGAAv4",
++       "RGAA-3.2.1",
++     ],
++   },
++ ]
+    at captureRawStack ({run-worktree}/node_modules/.pnpm/playwright-core@1.64.1/node_modules/playwright-core/lib/coreBundle.js:9282:17)
+    at callMatcherAsStep ({run-worktree}/node_modules/.pnpm/playwright@1.64.1/node_modules/playwright/lib/matchers/expect.js:13316:57)
+    at Object.toEqual ({run-worktree}/node_modules/.pnpm/playwright@1.64.1/node_modules/playwright/lib/matchers/expect.js:13308:23)
+    at {run-worktree}/.phase-browser.mjs:37:32 {
+  matcherResult: {
+    actual: [
+      {
+        id: 'color-contrast',
+        impact: 'serious',
+        tags: [
+          'cat.color',  'wcag2aa',
+          'wcag143',    'TTv5',
+          'TT13.c',     'EN-301-549',
+          'EN-9.1.4.3', 'ACT',
+          'RGAAv4',     'RGAA-3.2.1'
+        ],
+        description: 'Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds',
+        help: 'Elements must meet minimum color contrast ratio thresholds',
+        helpUrl: 'https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright',
+        nodes: [
+          {
+            any: [Array],
+            all: [],
+            none: [],
+            impact: 'serious',
+            html: '<div class="ts-timeline__title" data-slot="timeline-title" id="ui-sdk-_R_59maq_-title-_R_2t9maq_" data-current="" data-orientation="vertical">Generating waybill</div>',
+            target: [Array],
+            failureSummary: 'Fix any of the following:\n' +
+              '  Element has insufficient color contrast of 3.31 (foreground color: #8d8d8d, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1'
+          },
+          {
+            any: [Array],
+            all: [],
+            none: [],
+            impact: 'serious',
+            html: '<time class="ts-timeline__time" data-slot="timeline-time" id="ui-sdk-_R_59maq_-time-_R_2t9maq_" data-current="" data-orientation="vertical">09:42:18</time>',
+            target: [Array],
+            failureSummary: 'Fix any of the following:\n' +
+              '  Element has insufficient color contrast of 2.09 (foreground color: #b3b3b3, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1'
+          },
+          {
+            any: [Array],
+            all: [],
+            none: [],
+            impact: 'serious',
+            html: '<div class="ts-timeline__description" data-slot="timeline-description" id="ui-sdk-_R_59maq_-description-_R_2t9maq_" data-current="" data-orientation="vertical">Aramex express label</div>',
+            target: [Array],
+            failureSummary: 'Fix any of the following:\n' +
+              '  Element has insufficient color contrast of 2.09 (foreground color: #b3b3b3, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1'
+          }
+        ]
+      }
+    ],
+    expected: [],
+    message: 'expect(received).toEqual(expected) // deep equality\n' +
+      '\n' +
+      '- Expected  -   1\n' +
+      '+ Received  + 134\n' +
+      '\n' +
+      '- Array []\n' +
+      '+ Array [\n' +
+      '+   Object {\n' +
+      '+     "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",\n' +
+      '+     "help": "Elements must meet minimum color contrast ratio thresholds",\n' +
+      '+     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",\n' +
+      '+     "id": "color-contrast",\n' +
+      '+     "impact": "serious",\n' +
+      '+     "nodes": Array [\n' +
+      '+       Object {\n' +
+      '+         "all": Array [],\n' +
+      '+         "any": Array [\n' +
+      '+           Object {\n' +
+      '+             "data": Object {\n' +
+      '+               "bgColor": "#ffffff",\n' +
+      '+               "contrastRatio": 3.31,\n' +
+      '+               "expectedContrastRatio": "4.5:1",\n' +
+      '+               "fgColor": "#8d8d8d",\n' +
+      '+               "fontSize": "10.5pt (14px)",\n' +
+      '+               "fontWeight": "normal",\n' +
+      '+               "messageKey": null,\n' +
+      '+             },\n' +
+      '+             "id": "color-contrast",\n' +
+      '+             "impact": "serious",\n' +
+      '+             "message": "Element has insufficient color contrast of 3.31 (foreground color: #8d8d8d, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",\n' +
+      '+             "relatedNodes": Array [\n' +
+      '+               Object {\n' +
+      '+                 "html": "<section data-slot=\\"card\\" data-variant=\\"default\\" class=\\"ts-card\\">",\n' +
+      '+                 "target": Array [\n' +
+      '+                   "iframe",\n' +
+      '+                   ".ts-card[data-slot=\\"card\\"][data-variant=\\"default\\"]:nth-child(2)",\n' +
+      '+                 ],\n' +
+      '+               },\n' +
+      '+             ],\n' +
+      '+           },\n' +
+      '+         ],\n' +
+      '+         "failureSummary": "Fix any of the following:\n' +
+      '+   Element has insufficient color contrast of 3.31 (foreground color: #8d8d8d, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",\n' +
+      '+         "html": "<div class=\\"ts-timeline__title\\" data-slot=\\"timeline-title\\" id=\\"ui-sdk-_R_59maq_-title-_R_2t9maq_\\" data-current=\\"\\" data-orientation=\\"vertical\\">Generating waybill</div>",\n' +
+      '+         "impact": "serious",\n' +
+      '+         "none": Array [],\n' +
+      '+         "target": Array [\n' +
+      '+           "iframe",\n' +
+      '+           "#ui-sdk-_R_59maq_-title-_R_2t9maq_",\n' +
+      '+         ],\n' +
+      '+       },\n' +
+      '+       Object {\n' +
+      '+         "all": Array [],\n' +
+      '+         "any": Array [\n' +
+      '+           Object {\n' +
+      '+             "data": Object {\n' +
+      '+               "bgColor": "#ffffff",\n' +
+      '+               "contrastRatio": 2.09,\n' +
+      '+               "expectedContrastRatio": "4.5:1",\n' +
+      '+               "fgColor": "#b3b3b3",\n' +
+      '+               "fontSize": "9.0pt (12px)",\n' +
+      '+               "fontWeight": "normal",\n' +
+      '+               "messageKey": null,\n' +
+      '+             },\n' +
+      '+             "id": "color-contrast",\n' +
+      '+             "impact": "serious",\n' +
+      '+             "message": "Element has insufficient color contrast of 2.09 (foreground color: #b3b3b3, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",\n' +
+      '+             "relatedNodes": Array [\n' +
+      '+               Object {\n' +
+      '+                 "html": "<section data-slot=\\"card\\" data-variant=\\"default\\" class=\\"ts-card\\">",\n' +
+      '+                 "target": Array [\n' +
+      '+                   "iframe",\n' +
+      '+                   ".ts-card[data-slot=\\"card\\"][data-variant=\\"default\\"]:nth-child(2)",\n' +
+      '+                 ],\n' +
+      '+               },\n' +
+      '+             ],\n' +
+      '+           },\n' +
+      '+         ],\n' +
+      '+         "failureSummary": "Fix any of the following:\n' +
+      '+   Element has insufficient color contrast of 2.09 (foreground color: #b3b3b3, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",\n' +
+      '+         "html": "<time class=\\"ts-timeline__time\\" data-slot=\\"timeline-time\\" id=\\"ui-sdk-_R_59maq_-time-_R_2t9maq_\\" data-current=\\"\\" data-orientation=\\"vertical\\">09:42:18</time>",\n' +
+      '+         "impact": "serious",\n' +
+      '+         "none": Array [],\n' +
+      '+         "target": Array [\n' +
+      '+           "iframe",\n' +
+      '+           "#ui-sdk-_R_59maq_-time-_R_2t9maq_",\n' +
+      '+         ],\n' +
+      '+       },\n' +
+      '+       Object {\n' +
+      '+         "all": Array [],\n' +
+      '+         "any": Array [\n' +
+      '+           Object {\n' +
+      '+             "data": Object {\n' +
+      '+               "bgColor": "#ffffff",\n' +
+      '+               "contrastRatio": 2.09,\n' +
+      '+               "expectedContrastRatio": "4.5:1",\n' +
+      '+               "fgColor": "#b3b3b3",\n' +
+      '+               "fontSize": "9.0pt (12px)",\n' +
+      '+               "fontWeight": "normal",\n' +
+      '+               "messageKey": null,\n' +
+      '+             },\n' +
+      '+             "id": "color-contrast",\n' +
+      '+             "impact": "serious",\n' +
+      '+             "message": "Element has insufficient color contrast of 2.09 (foreground color: #b3b3b3, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",\n' +
+      '+             "relatedNodes": Array [\n' +
+      '+               Object {\n' +
+      '+                 "html": "<section data-slot=\\"card\\" data-variant=\\"default\\" class=\\"ts-card\\">",\n' +
+      '+                 "target": Array [\n' +
+      '+                   "iframe",\n' +
+      '+                   ".ts-card[data-slot=\\"card\\"][data-variant=\\"default\\"]:nth-child(2)",\n' +
+      '+                 ],\n' +
+      '+               },\n' +
+      '+             ],\n' +
+      '+           },\n' +
+      '+         ],\n' +
+      '+         "failureSummary": "Fix any of the following:\n' +
+      '+   Element has insufficient color contrast of 2.09 (foreground color: #b3b3b3, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",\n' +
+      '+         "html": "<div class=\\"ts-timeline__description\\" data-slot=\\"timeline-description\\" id=\\"ui-sdk-_R_59maq_-description-_R_2t9maq_\\" data-current=\\"\\" data-orientation=\\"vertical\\">Aramex express label</div>",\n' +
+      '+         "impact": "serious",\n' +
+      '+         "none": Array [],\n' +
+      '+         "target": Array [\n' +
+      '+           "iframe",\n' +
+      '+           "#ui-sdk-_R_59maq_-description-_R_2t9maq_",\n' +
+      '+         ],\n' +
+      '+       },\n' +
+      '+     ],\n' +
+      '+     "tags": Array [\n' +
+      '+       "cat.color",\n' +
+      '+       "wcag2aa",\n' +
+      '+       "wcag143",\n' +
+      '+       "TTv5",\n' +
+      '+       "TT13.c",\n' +
+      '+       "EN-301-549",\n' +
+      '+       "EN-9.1.4.3",\n' +
+      '+       "ACT",\n' +
+      '+       "RGAAv4",\n' +
+      '+       "RGAA-3.2.1",\n' +
+      '+     ],\n' +
+      '+   },\n' +
+      '+ ]',
+    name: 'toEqual',
+    pass: false
+  }
+}
+
+Node.js v26.13.1

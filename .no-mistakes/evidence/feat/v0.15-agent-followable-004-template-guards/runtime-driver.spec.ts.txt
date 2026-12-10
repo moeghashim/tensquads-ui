@@ -1,0 +1,73 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { expect, test } from '@playwright/test';
+import { openPreview, expectAccessible, expectNoHorizontalScroll } from './helpers/preview';
+
+const evidence = '~/.no-mistakes/evidence/01M9EJZN86ZZ8DBJ7875DTDBMQ';
+const names = ['app-shell','dashboard','list','list-detail','products','settings','chat','team-board','onboarding'];
+const normalize = (value: string) => value.replace(/\s+/g, ' ').trim();
+const plain = (value: string) => normalize(value.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/```[^\n]*\n/g, '').replace(/`/g, ''));
+function section(text: string, heading: string) {
+ const lines = text.split('\n');
+ const start = lines.indexOf(`## ${heading}`);
+ expect(start).toBeGreaterThanOrEqual(0);
+ let end = lines.findIndex((line, index) => index > start && line.startsWith('## '));
+ if (end < 0) end = lines.length;
+ return lines.slice(start + 1, end).join('\n').trim();
+}
+
+test('local gallery preserves README copying instructions and served Markdown contracts', async ({ page, request }) => {
+ const observations = [];
+ for (const name of names) {
+  const readme = await readFile(`templates/${name}/README.md`, 'utf8');
+  await openPreview(page, { locale: 'en', direction: 'ltr', theme: 'light' }, `/templates/${name}`);
+  const instructions = await page.locator('#code .sl-prose').innerText();
+  expect(normalize(instructions)).toContain(plain(section(readme, 'Copy it')));
+  const layout = await page.locator('#layout .sl-prose').innerText();
+  expect(normalize(layout)).toContain(plain(section(readme, 'Layout')));
+  const motion = await page.locator('#motion .sl-prose').innerText();
+  expect(normalize(motion)).toContain(plain(section(readme, 'Motion and reduced motion')));
+  for (const locale of ['en','ar']) {
+   const response = await request.get(`/templates/${name}.md?locale=${locale}`);
+   expect(response.ok()).toBe(true);
+   const markdown = await response.text();
+   for (const heading of ['What it shows','Files','Copy it','Data','Components used','Layout','Motion and reduced motion','Right to left','Accessibility']) {
+    expect(plain(section(markdown, heading))).toBe(plain(section(readme, heading)));
+   }
+   if (locale === 'en' && ['dashboard','onboarding'].includes(name)) await writeFile(`${evidence}/${name}-served.md`, markdown);
+  }
+  observations.push({ template: name, copyIt: normalize(instructions), layout: normalize(layout), motion: normalize(motion), markdownLocales: ['en','ar'] });
+ }
+ await writeFile(`${evidence}/readme-runtime.json`, JSON.stringify(observations, null, 2));
+});
+
+for (const name of names) {
+ test(`local ${name} gallery supports English/Arabic, light/dark, accessibility and mobile fit`, async ({ page }) => {
+  const observations = [];
+  for (const locale of ['en','ar'] as const) for (const theme of ['light','dark'] as const) {
+   await page.setViewportSize({ width: 1440, height: 900 });
+   await openPreview(page, { locale, direction: locale === 'ar' ? 'rtl' : 'ltr', theme }, `/templates/${name}`);
+   await expect(page.frameLocator('.stage-frame').locator('html')).toHaveAttribute('data-hydrated', 'true');
+   await expectAccessible(page);
+   if (name === 'onboarding' && locale === 'en' && theme === 'light') {
+    await page.locator('.stage-bar').getByRole('radio', { name: 'Code', exact: true }).click();
+    await page.locator('.stage-box').getByRole('button', { name: 'assets/sides-fries-320.webp', exact: true }).click();
+    await expect(page.locator('.stage-box').getByRole('link', { name: 'Image: assets/sides-fries-320.webp', exact: true })).toBeVisible();
+    await page.locator('.stage-box').screenshot({ path: `${evidence}/onboarding-code-inventory.png` });
+   }
+   if (name === 'dashboard' && locale === 'en' && theme === 'light') {
+    await page.locator('#layout pre').focus();
+    await expect(page.locator('#layout pre')).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => page.locator('#layout pre').evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+    await page.locator('#layout').screenshot({ path: `${evidence}/dashboard-layout-keyboard.png` });
+   }
+   await expectNoHorizontalScroll(page);
+   if (name === 'dashboard' && locale === 'ar' && theme === 'dark') {
+    await page.locator('#layout').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `${evidence}/dashboard-ar-dark-mobile.png` });
+   }
+   observations.push({ locale, theme, mobileWidth: 390, accessibility: 'no violations', preview: 'hydrated', documentOverflow: false });
+  }
+  await writeFile(`${evidence}/${name}-smoke.json`, JSON.stringify(observations, null, 2));
+ });
+}

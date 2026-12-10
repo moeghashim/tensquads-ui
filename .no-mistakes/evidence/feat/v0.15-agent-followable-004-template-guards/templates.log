@@ -1,0 +1,106 @@
+[WebServer] (node:65756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:65777) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:65803) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+[WebServer] (node:65817) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 44 tests using 2 workers
+
+(node:65851) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:65850) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/44] e2e/templates.spec.ts:136:1 › dashboard layout instructions support keyboard scrolling
+[2/44] e2e/templates.spec.ts:155:1 › templates index renders featured card and 3x2 grid
+[3/44] e2e/templates.spec.ts:208:1 › templates index sidebar groups filter cards, derive counts and sync with the URL
+[4/44] e2e/templates.spec.ts:254:2 › app-shell renders preview, components used, and source link
+[5/44] e2e/templates.spec.ts:285:2 › app-shell copies both source files and has a Markdown twin
+[6/44] e2e/templates.spec.ts:254:2 › dashboard renders preview, components used, and source link
+[7/44] e2e/templates.spec.ts:285:2 › dashboard copies both source files and has a Markdown twin
+[8/44] e2e/templates.spec.ts:254:2 › list renders preview, components used, and source link
+[9/44] e2e/templates.spec.ts:285:2 › list copies both source files and has a Markdown twin
+[10/44] e2e/templates.spec.ts:254:2 › list-detail renders preview, components used, and source link
+[11/44] e2e/templates.spec.ts:285:2 › list-detail copies both source files and has a Markdown twin
+[12/44] e2e/templates.spec.ts:254:2 › products renders preview, components used, and source link
+[13/44] e2e/templates.spec.ts:285:2 › products copies both source files and has a Markdown twin
+[14/44] e2e/templates.spec.ts:254:2 › settings renders preview, components used, and source link
+[15/44] e2e/templates.spec.ts:285:2 › settings copies both source files and has a Markdown twin
+[16/44] e2e/templates.spec.ts:254:2 › chat renders preview, components used, and source link
+[17/44] e2e/templates.spec.ts:285:2 › chat copies both source files and has a Markdown twin
+[18/44] e2e/templates.spec.ts:254:2 › team-board renders preview, components used, and source link
+[19/44] e2e/templates.spec.ts:285:2 › team-board copies both source files and has a Markdown twin
+[20/44] e2e/templates.spec.ts:254:2 › onboarding renders preview, components used, and source link
+[21/44] e2e/templates.spec.ts:285:2 › onboarding copies both source files and has a Markdown twin
+[22/44] e2e/templates.spec.ts:337:1 › template page provides breadcrumb, stage tabs, copy actions and On this page links
+[23/44] e2e/templates.spec.ts:376:1 › phone selector isolates template behavior
+[24/44] e2e/templates.spec.ts:408:1 › template skip link retains focus across tabs
+[25/44] e2e/templates.spec.ts:421:2 › app-shell launcher navigates the top page
+[26/44] e2e/templates.spec.ts:421:2 › dashboard launcher navigates the top page
+[27/44] e2e/templates.spec.ts:421:2 › list launcher navigates the top page
+[28/44] e2e/templates.spec.ts:421:2 › settings launcher navigates the top page
+[29/44] e2e/templates.spec.ts:436:1 › template theme control follows the system and stage override
+[30/44] e2e/templates.spec.ts:455:2 › template preview frame keeps explicit dir=rtl for locale=en
+[31/44] e2e/templates.spec.ts:455:2 › template preview frame keeps explicit dir=ltr for locale=ar
+[32/44] e2e/templates.spec.ts:465:1 › templates are discoverable from the site navigation and the agent index
+[33/44] e2e/templates.spec.ts:489:1 › list search and status filters can be cleared from the empty state
+  1) e2e/templates.spec.ts:421:2 › settings launcher navigates the top page ────────────────────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/templates\/chat\?/
+    Received string:  "http://127.0.0.1:5196/templates/settings?locale=en&dir=ltr&theme=light"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        14 × locator resolved to <html lang="en" dir="ltr" data-theme="light" data-hydrated="true">…</html>
+           - unexpected value "http://127.0.0.1:5196/templates/settings?locale=en&dir=ltr&theme=light"
+
+
+      427 | 		await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+      428 | 		await preview.getByRole("link", { name: "Ask Petra" }).click();
+    > 429 | 		await expect(page).toHaveURL(/\/templates\/chat\?/);
+          | 		                   ^
+      430 | 		await expect(page.locator(".doc-head h1")).toHaveText("Chat");
+      431 | 		await expect(page.frameLocator(".stage-frame").locator(".site-header")).toHaveCount(0);
+      432 | 		await expect(page.frameLocator(".stage-frame").locator("iframe")).toHaveCount(0);
+        at {run-worktree}/e2e/templates.spec.ts:429:22
+
+    Error Context: ../../../evidence/01M9EJZN86ZZ8DBJ7875DTDBMQ/playwright-results/templates-settings-launcher-navigates-the-top-page/error-context.md
+
+
+[34/44] e2e/templates.spec.ts:529:1 › settings save the chosen approval mode and switch state
+(node:65906) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[35/44] e2e/templates.spec.ts:506:1 › orders clear combined filters with one pointer click
+[36/44] e2e/templates.spec.ts:545:1 › chat submits an inline form and locks it until replay
+[37/44] e2e/templates.spec.ts:561:1 › the app shell supplies its text styles without the preview baseline
+[38/44] e2e/templates.spec.ts:581:1 › orders select with the keyboard, move between rows and restore focus
+[39/44] e2e/templates.spec.ts:617:1 › orders open a bottom sheet on mobile
+[40/44] e2e/templates.spec.ts:637:1 › team board supports keyboard @mentions, run actions with toast, and RunWaterfall steps
+[41/44] e2e/templates.spec.ts:682:1 › team board opens run timeline bottom sheet on phones
+[42/44] e2e/templates.spec.ts:703:2 › team board continues typing after a en typed mention
+[43/44] e2e/templates.spec.ts:703:2 › team board continues typing after a en button mention
+[44/44] e2e/templates.spec.ts:723:1 › template page satisfies D50 full-width edges, Fit desktop scaling, Expand and breakpoints
+  1 failed
+    e2e/templates.spec.ts:421:2 › settings launcher navigates the top page ─────────────────────────
+  43 passed (32.8s)

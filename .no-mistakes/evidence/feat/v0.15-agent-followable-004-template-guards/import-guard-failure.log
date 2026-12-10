@@ -1,0 +1,95 @@
+
+ RUN  v5.1.0 {run-worktree}
+
+ ❯ scripts/template-guards.test.ts (19 tests | 15 failed) 9ms
+   ❯ template sibling declarations (10)
+     × extracts only affirmative sibling declarations: This template does not require `templates/app-shell/`. 2ms
+     × extracts only affirmative sibling declarations: Copy `templates/products/` and its sibling folder `templates/app-shell/`. 0ms
+     × extracts only affirmative sibling declarations: For a complete workspace page, also copy `templates/app-shell/` as a sibling folder. 0ms
+     × extracts only affirmative sibling declarations: See [App shell](../app-shell/README.md). 0ms
+     × extracts only affirmative sibling declarations: Do not copy `templates/app-shell/` as a sibling folder. 0ms
+     × extracts only affirmative sibling declarations: Use without the sibling folder `templates/app-shell/`. 0ms
+     × extracts only affirmative sibling declarations: No sibling folder `templates/app-shell/` is needed. 0ms
+     × extracts only affirmative sibling declarations: Copy `../app-shell/` as a sibling folder. 0ms
+     × extracts only affirmative sibling declarations: This does not need a shell. Copy `templates/app-shell/` as a sibling folder. See `templates/chat/`. 0ms
+   ❯ template import guard (7)
+     × rejects forbidden dependency fixtures: import "forbidden-package";
+import { Button } from "@tensquads/ui/react"; 0ms
+     × rejects forbidden dependency fixtures: export * from "forbidden-package"; 0ms
+     × rejects forbidden dependency fixtures: const module = import("forbidden-package"); 0ms
+     × rejects forbidden dependency fixtures: const module = require("@tensquads/ui/react"); 0ms
+     × accepts public imports, re-exports, dynamic imports and documented siblings 0ms
+     × every .ts and .tsx file under templates/ imports only allowed entries 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/template-guards.test.ts > template sibling declarations > extracts only affirmative sibling declarations: This template does not require `templates/app-shell/`.
+ FAIL  scripts/template-guards.test.ts > template sibling declarations > extracts only affirmative sibling declarations: Copy `templates/products/` and its sibling folder `templates/app-shell/`.
+ FAIL  scripts/template-guards.test.ts > template sibling declarations > extracts only affirmative sibling declarations: For a complete workspace page, also copy `templates/app-shell/` as a sibling folder.
+ FAIL  scripts/template-guards.test.ts > template sibling declarations > extracts only affirmative sibling declarations: See [App shell](../app-shell/README.md).
+ FAIL  scripts/template-guards.test.ts > template sibling declarations > extracts only affirmative sibling declarations: Do not copy `templates/app-shell/` as a sibling folder.
+ FAIL  scripts/template-guards.test.ts > template sibling declarations > extracts only affirmative sibling declarations: Use without the sibling folder `templates/app-shell/`.
+ FAIL  scripts/template-guards.test.ts > template sibling declarations > extracts only affirmative sibling declarations: No sibling folder `templates/app-shell/` is needed.
+ FAIL  scripts/template-guards.test.ts > template sibling declarations > extracts only affirmative sibling declarations: Copy `../app-shell/` as a sibling folder.
+ FAIL  scripts/template-guards.test.ts > template sibling declarations > extracts only affirmative sibling declarations: This does not need a shell. Copy `templates/app-shell/` as a sibling folder. See `templates/chat/`.
+TypeError: default.preProcessFile is not a function
+ ❯ validateTemplateSource scripts/template-guards.test.ts:111:43
+    109| ): string[] {
+    110|  const errors: string[] = [];
+    111|  for (const { fileName: specifier } of ts.preProcessFile(source, true,…
+       |                                           ^
+    112|   const error = validateTemplateImport({ specifier, importerPath, temp…
+    113|   if (error) errors.push(error);
+ ❯ scripts/template-guards.test.ts:148:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  scripts/template-guards.test.ts > template import guard > rejects forbidden dependency fixtures: import "forbidden-package";
+import { Button } from "@tensquads/ui/react";
+ FAIL  scripts/template-guards.test.ts > template import guard > rejects forbidden dependency fixtures: export * from "forbidden-package";
+ FAIL  scripts/template-guards.test.ts > template import guard > rejects forbidden dependency fixtures: const module = import("forbidden-package");
+ FAIL  scripts/template-guards.test.ts > template import guard > rejects forbidden dependency fixtures: const module = require("@tensquads/ui/react");
+TypeError: default.preProcessFile is not a function
+ ❯ validateTemplateSource scripts/template-guards.test.ts:111:43
+    109| ): string[] {
+    110|  const errors: string[] = [];
+    111|  for (const { fileName: specifier } of ts.preProcessFile(source, true,…
+       |                                           ^
+    112|   const error = validateTemplateImport({ specifier, importerPath, temp…
+    113|   if (error) errors.push(error);
+ ❯ scripts/template-guards.test.ts:216:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  scripts/template-guards.test.ts > template import guard > accepts public imports, re-exports, dynamic imports and documented siblings
+TypeError: default.preProcessFile is not a function
+ ❯ validateTemplateSource scripts/template-guards.test.ts:111:43
+    109| ): string[] {
+    110|  const errors: string[] = [];
+    111|  for (const { fileName: specifier } of ts.preProcessFile(source, true,…
+       |                                           ^
+    112|   const error = validateTemplateImport({ specifier, importerPath, temp…
+    113|   if (error) errors.push(error);
+ ❯ scripts/template-guards.test.ts:229:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  scripts/template-guards.test.ts > template import guard > every .ts and .tsx file under templates/ imports only allowed entries
+TypeError: default.preProcessFile is not a function
+ ❯ validateTemplateSource scripts/template-guards.test.ts:111:43
+    109| ): string[] {
+    110|  const errors: string[] = [];
+    111|  for (const { fileName: specifier } of ts.preProcessFile(source, true,…
+       |                                           ^
+    112|   const error = validateTemplateImport({ specifier, importerPath, temp…
+    113|   if (error) errors.push(error);
+ ❯ scripts/template-guards.test.ts:244:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  15 failed | 4 passed (19)
+   Start at  17:59:07
+   Duration  104ms (setup 70%, tests 15%, transform 6%, import 5%, worker 3%)
+

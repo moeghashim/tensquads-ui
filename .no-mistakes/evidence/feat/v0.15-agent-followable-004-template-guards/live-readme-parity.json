@@ -1,0 +1,47 @@
+[
+  {
+    "template": "app-shell",
+    "servedTwinSections": "all nine preserved",
+    "htmlSections": "Copy it, Layout, Motion match README"
+  },
+  {
+    "template": "dashboard",
+    "servedTwinSections": "all nine preserved",
+    "htmlSections": "Copy it, Layout, Motion match README"
+  },
+  {
+    "template": "list",
+    "servedTwinSections": "all nine preserved",
+    "htmlSections": "Copy it, Layout, Motion match README"
+  },
+  {
+    "template": "list-detail",
+    "servedTwinSections": "all nine preserved",
+    "htmlSections": "Copy it, Layout, Motion match README"
+  },
+  {
+    "template": "products",
+    "servedTwinSections": "all nine preserved",
+    "htmlSections": "Copy it, Layout, Motion match README"
+  },
+  {
+    "template": "settings",
+    "servedTwinSections": "all nine preserved",
+    "htmlSections": "Copy it, Layout, Motion match README"
+  },
+  {
+    "template": "chat",
+    "servedTwinSections": "all nine preserved",
+    "htmlSections": "Copy it, Layout, Motion match README"
+  },
+  {
+    "template": "team-board",
+    "servedTwinSections": "all nine preserved",
+    "htmlSections": "Copy it, Layout, Motion match README"
+  },
+  {
+    "template": "onboarding",
+    "servedTwinSections": "all nine preserved",
+    "htmlSections": "Copy it, Layout, Motion match README"
+  }
+]

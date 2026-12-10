@@ -1,0 +1,34 @@
+[
+  {
+    "locale": "en",
+    "theme": "light",
+    "mobileWidth": 390,
+    "accessibility": "no violations",
+    "preview": "hydrated",
+    "documentOverflow": false
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "mobileWidth": 390,
+    "accessibility": "no violations",
+    "preview": "hydrated",
+    "documentOverflow": false
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "mobileWidth": 390,
+    "accessibility": "no violations",
+    "preview": "hydrated",
+    "documentOverflow": false
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "mobileWidth": 390,
+    "accessibility": "no violations",
+    "preview": "hydrated",
+    "documentOverflow": false
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "template": "app-shell",
+    "copyIt": "Code Copy templates/app-shell/ into your app. Import app-shell.css after the library styles in your global stylesheet following the consumer stylesheet setup: @import \"./app-shell.css\";",
+    "layout": "Layout and responsive behavior - Desktop (>= 960px): a flex row in templates/app-shell/app-shell.css places the Sidebar beside the fluid --ts-canvas content area. packages/ui/src/styles/sidebar.css sets its width to --ts-side-nav-width (248px in packages/ui/src/tokens/tokens.css). The template adds a 1px --ts-border-subtle inline-end divider and --ts-space-8 content padding. - At viewport widths <= 60rem (960px at a 16px root), templates/app-shell/app-shell.css tightens content padding to --ts-space-4. - At viewport widths <= 959px, packages/ui/src/styles/sidebar.css hides the desktop sidebar and shows a top bar with min-block-size: 56px and a menu button that opens a sheet. templates/app-shell/app-shell.css switches the outer layout to block and moves the divider to the block end. At <= 47.5rem (760px), it removes the outer page gutter.",
+    "motion": "Motion Navigation items and ChatLauncher use the press recipe (--ts-duration-press, 100 ms). The mobile navigation sheet enters with --ts-duration-enter (240 ms) from the inline-start edge. Under prefers-reduced-motion: reduce, press scaling stops and the mobile sheet fades in without sliding.",
+    "markdownLocales": [
+      "en",
+      "ar"
+    ]
+  },
+  {
+    "template": "dashboard",
+    "copyIt": "Code Copy templates/dashboard/ into your app. For a complete workspace page inside AppShell, also copy templates/app-shell/ as a sibling folder. Import the CSS files after the library styles following the consumer stylesheet setup: @import \"../app-shell/app-shell.css\"; @import \"./dashboard.css\"; Omit ../app-shell/app-shell.css if you mount Dashboard inside your own shell.",
+    "layout": "Layout and responsive behavior - Metrics use .ts-stat-grid from packages/ui/src/styles/stat-tile.css. The viewport sets the column limit: six by default, three at <= 73.75rem (1180px at a 16px root), two at <= 47.5rem (760px), and one at <= 21.1875rem (339px). These are viewport media queries, not container queries. The auto-fit grid can use fewer columns in a narrow container, with an 8rem minimum tile width capped at 100% of the available width and a --ts-space-4 gap. The exact grid rules from packages/ui/src/styles/stat-tile.css:46–50 are: .ts-stat-grid { --ts-stat-grid-columns: 6; display: grid; align-items: stretch; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, (100% - var(--ts-stat-grid-columns) * var(--ts-space-4)) / var(--ts-stat-grid-columns))), 1fr)); gap: var(--ts-space-4); } .ts-stat-grid > .ts-stat-tile { grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--ts-space-2); } @media (max-width: 73.75rem) { .ts-stat-grid { --ts-stat-grid-columns: 3; } } @media (max-width: 47.5rem) { .ts-stat-grid { --ts-stat-grid-columns: 2; } } @media (max-width: 21.1875rem) { .ts-stat-grid { --ts-stat-grid-columns: 1; } } - Above 60rem (960px), templates/dashboard/dashboard.css places the chart and breakdown in minmax(0, 3fr) minmax(0, 2fr) columns with a --ts-space-4 gap. The recent activity card spans the template width below them. - At viewport widths <= 60rem (960px), templates/dashboard/dashboard.css stacks only that chart-and-breakdown row into minmax(0, 1fr). Metrics retain the separate .ts-stat-grid rules above; they do not become a single column at this breakpoint.",
+    "motion": "Motion BarChart and Bars use the reveal-once recipe (--ts-duration-enter, 240 ms) when entering view. Under prefers-reduced-motion: reduce, charts render at their final values immediately.",
+    "markdownLocales": [
+      "en",
+      "ar"
+    ]
+  },
+  {
+    "template": "list",
+    "copyIt": "Code Copy templates/list/ into your app. For a complete workspace page inside AppShell, also copy templates/app-shell/ as a sibling folder. Import the CSS files after the library styles following the consumer stylesheet setup: @import \"../app-shell/app-shell.css\"; @import \"./list.css\"; Omit ../app-shell/app-shell.css if you mount List inside your own shell.",
+    "layout": "Layout and responsive behavior - Desktop (> 47.5rem / 760px): card header keeps the 12rem search input and active-only filter button inline beside the table title. - Mobile (<= 47.5rem / 760px): toolbar controls wrap and the search input expands to 100% width; DataTable scrolls inside its own container with no page overflow.",
+    "motion": "Motion The active-only toggle and Clear filters button use the press recipe (--ts-duration-press, 100 ms). Under prefers-reduced-motion: reduce, press scaling is disabled while focus and hover states stay visible.",
+    "markdownLocales": [
+      "en",
+      "ar"
+    ]
+  },
+  {
+    "template": "list-detail",
+    "copyIt": "Code Copy templates/list-detail/ and its sibling folder templates/app-shell/ into your app, keeping both folders beside each other. ListDetail renders AppShell internally; do not wrap it in another shell. Import both stylesheets after the library styles following the consumer stylesheet setup: @import \"../app-shell/app-shell.css\"; @import \"./list-detail.css\";",
+    "layout": "Layout and responsive behavior - Desktop (>= 1024px): two-column grid (minmax(0, 1fr) clamp(16rem, calc(50% - 8rem), 23rem)) when the detail panel is present, keeping the orders table and sticky detail panel side by side (templates/list-detail/list-detail.css). - Tablet and phone (< 1024px): single-column table (minmax(0, 1fr)); selecting a row opens a bottom-sheet Dialog. At viewport widths <= 47.5rem (760px), the 12rem search field expands to 100% width (templates/list-detail/list-detail.css).",
+    "motion": "Motion The status Menu, DateRangePicker popup and mobile bottom-sheet Dialog enter and exit with --ts-duration-enter (240 ms). Buttons use --ts-duration-press (100 ms). Under prefers-reduced-motion: reduce, popups and the bottom sheet cross-fade without translation.",
+    "markdownLocales": [
+      "en",
+      "ar"
+    ]
+  },
+  {
+    "template": "products",
+    "copyIt": "Code Copy templates/products/ and its sibling folder templates/app-shell/ into your app, keeping both folders beside each other. Products renders AppShell internally; do not wrap it in another shell. Import both stylesheets after the library styles following the consumer stylesheet setup: @import \"../app-shell/app-shell.css\"; @import \"./products.css\";",
+    "layout": "Layout and responsive behavior - Desktop (>= 960px): AppShell sidebar (248px) beside the catalog card; Add product sits in PageHeader, and the Card head holds one single-row search-and-filter bar above the pinned grid. - Tablet and phone (<= 959px): AppShell collapses to a top bar with min-block-size: 56px (packages/ui/src/styles/sidebar.css and templates/app-shell/app-shell.css). The search-and-filter bar stays on one row above 40rem (640px at a 16px root); at <= 40rem, search takes its own row above the view picker, Filter and Columns (packages/ui/src/styles/record-table.css). The grid scrolls horizontally inside the card with zero page overflow.",
+    "motion": "Motion Saved cell marks draw in (--ts-duration-enter, 240 ms); selection bar and popovers enter and exit smoothly; reordered columns glide along the inline axis. Under prefers-reduced-motion: reduce, the scripted agent run resolves directly to its end states without skeleton shimmer and transitions fade.",
+    "markdownLocales": [
+      "en",
+      "ar"
+    ]
+  },
+  {
+    "template": "settings",
+    "copyIt": "Code Copy templates/settings/ into your app. For a complete workspace page inside AppShell, also copy templates/app-shell/ as a sibling folder. Import the CSS files after the library styles following the consumer stylesheet setup: @import \"../app-shell/app-shell.css\"; @import \"./settings.css\"; Omit ../app-shell/app-shell.css if you mount Settings inside your own shell.",
+    "layout": "Layout and responsive behavior - Desktop (> 60rem / 960px): full-width rulebook Card above a two-column grid (minmax(0, 3fr) minmax(0, 2fr)) pairing the New rule form beside operating limits. - Mobile (<= 60rem / 960px): stacks into a single column (minmax(0, 1fr)) with full-width controls and zero horizontal overflow.",
+    "motion": "Motion SegmentedControl uses a sliding indicator (--ts-duration-basic), and Switch thumbs and the Save rule button use the press recipe (--ts-duration-press, 100 ms). Under prefers-reduced-motion: reduce, the indicator snaps directly and switches cross-fade.",
+    "markdownLocales": [
+      "en",
+      "ar"
+    ]
+  },
+  {
+    "template": "chat",
+    "copyIt": "Code Copy templates/chat/ into your app. For a complete workspace page inside AppShell, also copy templates/app-shell/ as a sibling folder. Import the CSS files after the library styles following the consumer stylesheet setup: @import \"../app-shell/app-shell.css\"; @import \"./chat.css\"; Omit ../app-shell/app-shell.css if you mount ChatPage inside your own shell.",
+    "layout": "Layout and responsive behavior - Desktop (> 56.25rem / 900px): two-column grid (minmax(0, 8fr) minmax(0, 4fr)) placing the chat surface beside the squad hand-offs card. Message prose caps at 48rem (768px). - Mobile (<= 56.25rem / 900px): stacks into a single column (minmax(0, 1fr)) with the chat surface first and hand-offs below.",
+    "motion": "Motion Replay, suggestion and send buttons use the press recipe (--ts-duration-press, 100 ms). New action turns and replies enter smoothly (--ts-duration-enter, 240 ms). Under prefers-reduced-motion: reduce, press scaling is disabled and new turns fade in without vertical shift.",
+    "markdownLocales": [
+      "en",
+      "ar"
+    ]
+  },
+  {
+    "template": "team-board",
+    "copyIt": "Code Copy templates/team-board/ and its sibling folder templates/app-shell/ into your app, keeping both folders beside each other. TeamBoard renders AppShell internally; do not wrap it in another shell. Import both stylesheets after the library styles following the consumer stylesheet setup: @import \"../app-shell/app-shell.css\"; @import \"./team-board.css\";",
+    "layout": "Layout and responsive behavior - Desktop (>= 1024px): two-column grid (minmax(0, 1fr) minmax(20rem, 25rem)) placing the thread beside the Live work pane; message prose caps at 66ch (templates/team-board/team-board.css). - Below 1024px, templates/team-board/team-board.css uses a single-column grid (minmax(0, 1fr)), and templates/team-board/TeamBoard.tsx switches between Thread and Live work with a SegmentedControl; opening a run's Timeline shows a bottom-sheet Dialog. The separate viewport query at <= 47.5rem (760px) only reduces log padding to --ts-space-4 (templates/team-board/team-board.css).",
+    "motion": "Motion Only the active running Squadmate animates (one performer at a time, PLAN.md D33). Buttons use --ts-duration-press (100 ms); the @mention Menu and mobile timeline Dialog enter with --ts-duration-enter (240 ms). Under prefers-reduced-motion: reduce, squadmates stay still, waterfall growth stops and transitions fade.",
+    "markdownLocales": [
+      "en",
+      "ar"
+    ]
+  },
+  {
+    "template": "onboarding",
+    "copyIt": "Code Copy the complete templates/onboarding/ folder, including data/, menu/ and assets/. Keep all relative paths intact. This template does not require templates/app-shell/. Import both template stylesheets after the library styles following the consumer stylesheet setup: @import \"./menu/menu-kiosk.css\"; @import \"./onboarding.css\"; Then mount <OnboardingDemo locale=\"en\" /> from ./OnboardingDemo.",
+    "layout": "Layout and responsive behavior - In templates/onboarding/onboarding.css, the sticky top bar uses 1fr auto 1fr above 40rem (640px at a 16px root) and stays at inset-block-start: 0. The main frame caps at 76rem; Idea uses the narrow 48rem maximum. Research's .ob-grid-2 uses minmax(0, 1.05fr) minmax(0, 1fr) with a --ts-space-4 gap; .ob-grid-3 uses three equal columns. The website frame fills its column. The launch confirmation caps at 36rem. - Above 60rem (960px), templates/onboarding/menu/menu-kiosk.css uses minmax(0, 1fr) 21rem for the menu and order summary, with a --ts-space-5 gap. Item cards use repeat(2, minmax(0, 1fr)) with a --ts-space-4 gap. - At viewport widths <= 60rem (960px), templates/onboarding/onboarding.css collapses .ob-grid-2, .ob-grid-3, .ob-themes-cols and .ob-fallback-grid to 1fr. templates/onboarding/menu/menu-kiosk.css collapses the menu-and-summary layout to minmax(0, 1fr) and makes the order summary static; item cards still have two columns. - At viewport widths <= 40rem (640px), templates/onboarding/onboarding.css changes the top bar to auto 1fr auto and tightens its gap to --ts-space-2 and inline padding to --ts-space-4. At <= 32.5rem (520px), templates/onboarding/menu/menu-kiosk.css stacks item cards and customization toggles into minmax(0, 1fr). Wide tables and HoursGrid scroll inside their own containers.",
+    "motion": "Motion Completed StageTrack rails fill and only the active stage's Squadmate animates. Live research counts tick deterministically and WebsiteBuildFrame assembles section by section (--ts-duration-enter, 240 ms). Under prefers-reduced-motion: reduce or [data-ts-motion-reduced], ticking counts and website streaming resolve immediately to their final state while keeping every step reachable.",
+    "markdownLocales": [
+      "en",
+      "ar"
+    ]
+  }
+]

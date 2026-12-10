@@ -1,0 +1,51 @@
+[
+  {
+    "probe": "public import accepted",
+    "command": "pnpm exec vitest run scripts/template-guards.test.ts -t every .ts and .tsx",
+    "exit": 0,
+    "expected_exit": 0,
+    "passed": true,
+    "output": "\n RUN  v5.1.0 {run-worktree}\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 22 skipped (23)\n   Start at  18:19:27\n   Duration  213ms (tests 69%, import 19%, setup 9%, transform 2%, worker 1%)\n\n"
+  },
+  {
+    "probe": "side effect before public import rejected",
+    "command": "pnpm exec vitest run scripts/template-guards.test.ts -t every .ts and .tsx",
+    "exit": 1,
+    "expected_exit": 1,
+    "passed": true,
+    "output": "\n RUN  v5.1.0 {run-worktree}\n\n \u276f scripts/template-guards.test.ts (23 tests | 1 failed | 22 skipped) 167ms\n   \u276f template import guard (11)\n     \u00d7 every .ts and .tsx file under templates/ imports only allowed entries 166ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 22 skipped (23)\n   Start at  18:19:45\n   Duration  265ms (tests 73%, import 16%, setup 8%, transform 2%, worker 1%)\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  scripts/template-guards.test.ts > template import guard > every .ts and .tsx file under templates/ imports only allowed entries\nAssertionError: expected [ Array(1) ] to deeply equal []\n\n- Expected\n+ Received\n\n- []\n+ [\n+   \"templates/dashboard/gate-probe.tsx: disallowed import \\\"forbidden-package\\\"\",\n+ ]\n\n \u276f scripts/template-guards.test.ts:295:22\n    293|   }\n    294|\n    295|   expect(violations).toEqual([]);\n       |                      ^\n    296|  });\n    297| });\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n\n",
+    "diagnostic": "Original harness used unescaped quote matching; re-driven with diagnostic field matching."
+  },
+  {
+    "probe": "internal import rejected",
+    "command": "pnpm exec vitest run scripts/template-guards.test.ts -t every .ts and .tsx",
+    "exit": 1,
+    "expected_exit": 1,
+    "passed": true,
+    "output": "\n RUN  v5.1.0 {run-worktree}\n\n \u276f scripts/template-guards.test.ts (23 tests | 1 failed | 22 skipped) 130ms\n   \u276f template import guard (11)\n     \u00d7 every .ts and .tsx file under templates/ imports only allowed entries 129ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 22 skipped (23)\n   Start at  18:19:28\n   Duration  217ms (tests 70%, import 18%, setup 9%, transform 2%, worker 1%)\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  scripts/template-guards.test.ts > template import guard > every .ts and .tsx file under templates/ imports only allowed entries\nAssertionError: expected [ Array(1) ] to deeply equal []\n\n- Expected\n+ Received\n\n- []\n+ [\n+   \"templates/dashboard/gate-probe.tsx: relative import \\\"../../packages/ui/src/icons/icons\\\" escapes templates/\",\n+ ]\n\n \u276f scripts/template-guards.test.ts:295:22\n    293|   }\n    294|\n    295|   expect(violations).toEqual([]);\n       |                      ^\n    296|  });\n    297| });\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n\n"
+  },
+  {
+    "probe": "undeclared sibling rejected",
+    "command": "pnpm exec vitest run scripts/template-guards.test.ts -t every .ts and .tsx",
+    "exit": 1,
+    "expected_exit": 1,
+    "passed": true,
+    "output": "\n RUN  v5.1.0 {run-worktree}\n\n \u276f scripts/template-guards.test.ts (23 tests | 1 failed | 22 skipped) 129ms\n   \u276f template import guard (11)\n     \u00d7 every .ts and .tsx file under templates/ imports only allowed entries 129ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 22 skipped (23)\n   Start at  18:19:28\n   Duration  217ms (tests 70%, import 19%, setup 9%, transform 2%, worker 1%)\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  scripts/template-guards.test.ts > template import guard > every .ts and .tsx file under templates/ imports only allowed entries\nAssertionError: expected [ Array(1) ] to deeply equal []\n\n- Expected\n+ Received\n\n- []\n+ [\n+   \"templates/dashboard/gate-probe.tsx: relative import \\\"../chat/chat.css\\\" targets sibling template \\\"chat\\\", which is not listed as a dependency in templates/dashboard/README.md\",\n+ ]\n\n \u276f scripts/template-guards.test.ts:295:22\n    293|   }\n    294|\n    295|   expect(violations).toEqual([]);\n       |                      ^\n    296|  });\n    297| });\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n\n"
+  },
+  {
+    "probe": "documented sibling accepted",
+    "command": "pnpm exec vitest run scripts/template-guards.test.ts -t every .ts and .tsx",
+    "exit": 0,
+    "expected_exit": 0,
+    "passed": true,
+    "output": "\n RUN  v5.1.0 {run-worktree}\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 22 skipped (23)\n   Start at  18:19:29\n   Duration  216ms (tests 69%, import 19%, setup 9%, transform 2%, worker 1%)\n\n"
+  },
+  {
+    "probe": "unlisted file rejected by README inventory guard",
+    "command": "pnpm exec vitest run scripts/template-guards.test.ts -t every non-test file",
+    "exit": 1,
+    "expected_exit": 1,
+    "passed": true,
+    "output": "\n RUN  v5.1.0 {run-worktree}\n\n \u276f scripts/template-guards.test.ts (23 tests | 1 failed | 22 skipped) 4ms\n   \u276f template README guard (2)\n     \u00d7 every non-test file in templates/<name>/ is named in its README.md and no stale files are listed 3ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 22 skipped (23)\n   Start at  18:19:29\n   Duration  91ms (import 58%, setup 27%, transform 6%, tests 6%, worker 2%)\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  scripts/template-guards.test.ts > template README guard > every non-test file in templates/<name>/ is named in its README.md and no stale files are listed\nAssertionError: templates/dashboard/README.md must list \"gate-probe.tsx\" in ## Files: expected false to be true // Object.is equality\n\n- Expected\n+ Received\n\n- true\n+ false\n\n \u276f scripts/template-guards.test.ts:322:7\n    320|      listedFiles.has(relPath),\n    321|      `templates/${templateName}/README.md must list \"${relPath}\" in ##\u2026\n    322|     ).toBe(true);\n       |       ^\n    323|    }\n    324|\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n\n"
+  }
+]

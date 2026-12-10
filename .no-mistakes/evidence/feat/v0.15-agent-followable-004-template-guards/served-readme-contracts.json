@@ -1,0 +1,290 @@
+[
+  {
+    "name": "app-shell",
+    "locale": "en",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "app-shell",
+    "locale": "ar",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "dashboard",
+    "locale": "en",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "dashboard",
+    "locale": "ar",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "list",
+    "locale": "en",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "list",
+    "locale": "ar",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "list-detail",
+    "locale": "en",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "list-detail",
+    "locale": "ar",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "products",
+    "locale": "en",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "products",
+    "locale": "ar",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "settings",
+    "locale": "en",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "settings",
+    "locale": "ar",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "chat",
+    "locale": "en",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "chat",
+    "locale": "ar",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "team-board",
+    "locale": "en",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "team-board",
+    "locale": "ar",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "onboarding",
+    "locale": "en",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  },
+  {
+    "name": "onboarding",
+    "locale": "ar",
+    "status": 200,
+    "sections": [
+      "What it shows",
+      "Files",
+      "Copy it",
+      "Data",
+      "Components used",
+      "Layout",
+      "Motion and reduced motion",
+      "Right to left",
+      "Accessibility"
+    ]
+  }
+]

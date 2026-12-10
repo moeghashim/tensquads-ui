@@ -1,0 +1,566 @@
+[
+  {
+    "name": "app-shell",
+    "iteration": 0,
+    "result": "pass",
+    "events": [
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/app-shell?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/app-shell?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/app-shell?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/app-shell?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "click-capture",
+        "x": 1190,
+        "y": 870,
+        "tag": "SPAN",
+        "href": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr",
+        "target": "",
+        "base": "_top",
+        "frame": "http://127.0.0.1:5196/templates/app-shell?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr&frame=true"
+      }
+    ]
+  },
+  {
+    "name": "dashboard",
+    "iteration": 0,
+    "result": "pass",
+    "events": [
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/dashboard?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/dashboard?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/dashboard?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/dashboard?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "click-capture",
+        "x": 1190,
+        "y": 855,
+        "tag": "SPAN",
+        "href": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr",
+        "target": "",
+        "base": "_top",
+        "frame": "http://127.0.0.1:5196/templates/dashboard?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr&frame=true"
+      }
+    ]
+  },
+  {
+    "name": "list",
+    "iteration": 0,
+    "result": "pass",
+    "events": [
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/list?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/list?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/list?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/list?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "click-capture",
+        "x": 1190,
+        "y": 870,
+        "tag": "SPAN",
+        "href": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr",
+        "target": "",
+        "base": "_top",
+        "frame": "http://127.0.0.1:5196/templates/list?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr&frame=true"
+      }
+    ]
+  },
+  {
+    "name": "settings",
+    "iteration": 0,
+    "result": "pass",
+    "events": [
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/settings?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/settings?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/settings?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/settings?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "click-capture",
+        "x": 1190,
+        "y": 870,
+        "tag": "SPAN",
+        "href": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr",
+        "target": "",
+        "base": "_top",
+        "frame": "http://127.0.0.1:5196/templates/settings?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr&frame=true"
+      }
+    ]
+  },
+  {
+    "name": "app-shell",
+    "iteration": 1,
+    "result": "pass",
+    "events": [
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/app-shell?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/app-shell?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/app-shell?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/app-shell?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "click-capture",
+        "x": 1190,
+        "y": 870,
+        "tag": "SPAN",
+        "href": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr",
+        "target": "",
+        "base": "_top",
+        "frame": "http://127.0.0.1:5196/templates/app-shell?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr&frame=true"
+      }
+    ]
+  },
+  {
+    "name": "dashboard",
+    "iteration": 1,
+    "result": "pass",
+    "events": [
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/dashboard?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/dashboard?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/dashboard?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/dashboard?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "click-capture",
+        "x": 1190,
+        "y": 884,
+        "tag": "SPAN",
+        "href": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr",
+        "target": "",
+        "base": "_top",
+        "frame": "http://127.0.0.1:5196/templates/dashboard?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr&frame=true"
+      }
+    ]
+  },
+  {
+    "name": "list",
+    "iteration": 1,
+    "result": "pass",
+    "events": [
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/list?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/list?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/list?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/list?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "click-capture",
+        "x": 1190,
+        "y": 870,
+        "tag": "SPAN",
+        "href": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr",
+        "target": "",
+        "base": "_top",
+        "frame": "http://127.0.0.1:5196/templates/list?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr&frame=true"
+      }
+    ]
+  },
+  {
+    "name": "settings",
+    "iteration": 1,
+    "result": "pass",
+    "events": [
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/settings?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/settings?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/settings?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/settings?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "click-capture",
+        "x": 1190,
+        "y": 870,
+        "tag": "SPAN",
+        "href": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr",
+        "target": "",
+        "base": "_top",
+        "frame": "http://127.0.0.1:5196/templates/settings?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr&frame=true"
+      }
+    ]
+  },
+  {
+    "name": "app-shell",
+    "iteration": 2,
+    "result": "pass",
+    "events": [
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/app-shell?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/app-shell?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/app-shell?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/app-shell?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "click-capture",
+        "x": 1190,
+        "y": 870,
+        "tag": "SPAN",
+        "href": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr",
+        "target": "",
+        "base": "_top",
+        "frame": "http://127.0.0.1:5196/templates/app-shell?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr&frame=true"
+      }
+    ]
+  },
+  {
+    "name": "dashboard",
+    "iteration": 2,
+    "result": "pass",
+    "events": [
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/dashboard?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/dashboard?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/dashboard?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/dashboard?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "click-capture",
+        "x": 1190,
+        "y": 884,
+        "tag": "SPAN",
+        "href": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr",
+        "target": "",
+        "base": "_top",
+        "frame": "http://127.0.0.1:5196/templates/dashboard?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr&frame=true"
+      }
+    ]
+  },
+  {
+    "name": "list",
+    "iteration": 2,
+    "result": "pass",
+    "events": [
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/list?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/list?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/list?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/list?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "click-capture",
+        "x": 1190,
+        "y": 870,
+        "tag": "SPAN",
+        "href": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr",
+        "target": "",
+        "base": "_top",
+        "frame": "http://127.0.0.1:5196/templates/list?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr&frame=true"
+      }
+    ]
+  },
+  {
+    "name": "settings",
+    "iteration": 2,
+    "result": "pass",
+    "events": [
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/settings?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/settings?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/settings?locale=en&dir=ltr&theme=light"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/settings?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "click-capture",
+        "x": 1190,
+        "y": 870,
+        "tag": "SPAN",
+        "href": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr",
+        "target": "",
+        "base": "_top",
+        "frame": "http://127.0.0.1:5196/templates/settings?locale=en&theme=light&dir=ltr&frame=true"
+      },
+      {
+        "type": "navigation",
+        "main": true,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr"
+      },
+      {
+        "type": "navigation",
+        "main": false,
+        "url": "http://127.0.0.1:5196/templates/chat?locale=en&theme=light&dir=ltr&frame=true"
+      }
+    ]
+  }
+]

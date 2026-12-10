@@ -1,0 +1,14 @@
+Observed during PREVIEW_PORT=5197 pnpm exec playwright test e2e/templates.spec.ts --workers=2 --reporter=line
+Exit: 1; 43 passed, 1 failed
+
+Failed: app-shell launcher navigates the top page
+e2e/templates.spec.ts:421; assertion at line 429
+Action: iframe link named "Ask Petra" clicked after html data-hydrated=true.
+Expected parent URL: /templates/chat?
+Actual parent URL: http://127.0.0.1:5197/templates/app-shell?locale=en&dir=ltr&theme=light
+Observed timeout: 5000ms
+
+Diagnostic re-executions:
+-g "app-shell launcher navigates" --workers=1: exit 0, 1 passed
+-g "app-shell launcher navigates" --workers=2 --repeat-each=10 --trace=retain-on-failure: exit 0, 10 passed
+Root cause unresolved. No retries, sleeps, timeout changes, or product changes applied.

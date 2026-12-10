@@ -1,0 +1,62 @@
+[
+  {
+    "route": "/templates/chat",
+    "locale": "en",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/chat",
+    "locale": "en",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/chat",
+    "locale": "ar",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/chat",
+    "locale": "ar",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  }
+]

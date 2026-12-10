@@ -1,0 +1,62 @@
+[
+  {
+    "route": "/templates/app-shell",
+    "locale": "en",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/app-shell",
+    "locale": "en",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/app-shell",
+    "locale": "ar",
+    "theme": "light",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  },
+  {
+    "route": "/templates/app-shell",
+    "locale": "ar",
+    "theme": "dark",
+    "desktop": 1440,
+    "mobile": 390,
+    "readmeSections": [
+      "Copy it",
+      "Layout",
+      "Motion and reduced motion"
+    ],
+    "markdownStatus": 200,
+    "horizontalOverflow": false,
+    "axeViolations": 0
+  }
+]
