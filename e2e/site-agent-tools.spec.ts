@@ -119,7 +119,10 @@ test("Watch Petra build restores an already open Inspector sheet", async ({ page
 	await dialog.getByRole("button", { name: "Cancel" }).click();
 	await expect(page.getByRole("complementary", { name: "Petra build log" })).toHaveAttribute("data-phase", "done");
 	await expect(inspector).toHaveAttribute("aria-expanded", "true");
-	await expect(page.getByRole("button", { name: "Add a step", exact: true })).toHaveAttribute("aria-expanded", "false");
+	await expect(page.getByRole("button", { name: "Add a step", exact: true })).toHaveAttribute(
+		"aria-expanded",
+		"false",
+	);
 	await expect(step(page, "faq")).toHaveCount(1);
 });
 

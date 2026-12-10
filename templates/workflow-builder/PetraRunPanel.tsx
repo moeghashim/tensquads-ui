@@ -23,14 +23,7 @@ export interface PetraRunPanelProps {
 	onClose: () => void;
 }
 
-export function PetraRunPanel({
-	locale,
-	phase,
-	steps,
-	reducedMotion,
-	onStop,
-	onClose,
-}: PetraRunPanelProps) {
+export function PetraRunPanel({ locale, phase, steps, reducedMotion, onStop, onClose }: PetraRunPanelProps) {
 	const copy = builderCopy[locale];
 	const active = phase === "planning" || phase === "running" || phase === "waiting";
 	const squadmateState = PETRA_SQUADMATE_STATE[phase];

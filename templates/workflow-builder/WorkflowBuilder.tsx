@@ -634,10 +634,7 @@ export function WorkflowBuilder({
 		updateStep("move", { status: "active" });
 		const moveResult = await withStepControls(null, async () => {
 			if (!(await selectStep(inserted.id, "move"))) return;
-			return agent.act(
-				{ steps: [{ ref: copy.canvas, action: "move", args: [inserted.id, 700, 120] }] },
-				{ signal },
-			);
+			return agent.act({ steps: [{ ref: copy.canvas, action: "move", args: [inserted.id, 700, 120] }] }, { signal });
 		});
 		if (!moveResult) return;
 		if (signal.aborted) return;

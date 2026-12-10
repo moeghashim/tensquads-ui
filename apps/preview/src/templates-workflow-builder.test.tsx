@@ -15,6 +15,7 @@ const agent = createAgent();
 
 Object.defineProperty(Element.prototype, "getAnimations", { configurable: true, value: () => [] });
 Object.defineProperty(Element.prototype, "checkVisibility", { configurable: true, value: () => true });
+Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: () => {} });
 Object.defineProperty(HTMLElement.prototype, "showPopover", { configurable: true, value: () => {} });
 Object.defineProperty(HTMLElement.prototype, "hidePopover", { configurable: true, value: () => {} });
 
@@ -31,7 +32,10 @@ afterEach(() => {
 
 function stubBrowser(phone: boolean) {
 	vi.stubGlobal("ResizeObserver", ResizeObserverStub);
-	vi.stubGlobal("requestAnimationFrame", vi.fn());
+	vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) =>
+		window.setTimeout(() => callback(performance.now()), 0),
+	);
+	vi.stubGlobal("cancelAnimationFrame", (handle: number) => window.clearTimeout(handle));
 	vi.stubGlobal("matchMedia", (query: string) => ({
 		matches: query === "(max-width: 40rem)" ? phone : false,
 		media: query,
@@ -300,11 +304,18 @@ for (const locale of ["en", "ar"] as const) {
 
 test("Petra reselects the inserted node after the person selects another step", async () => {
 	stubBrowser(false);
-	const { container } = render(<WorkflowBuilder workflow={demoWorkflow("support", "en")} />);
+	const { container } = render(
+		<>
+			<style>{"[popover] { display: block !important }"}</style>
+			<WorkflowBuilder workflow={demoWorkflow("support", "en")} />
+		</>,
+	);
 	fireEvent.click(screen.getByRole("button", { name: "Watch Petra build" }));
 	const panel = screen.getByRole("complementary", { name: "Petra build log" });
 	const rows = within(panel).getAllByRole("listitem");
-	await waitFor(() => expect(rows[0].getAttribute("data-status")).toBe("done"));
+	const [insert, rename, connect, move] = rows;
+	if (!insert || !rename || !connect || !move) throw new Error("Petra must log each graph edit");
+	await waitFor(() => expect(insert.getAttribute("data-status")).toBe("done"));
 	await act(async () => {
 		const result = await agent.act({
 			steps: [{ ref: builderCopy.en.canvas, action: "select", args: [["refund"], []] }],
@@ -312,12 +323,12 @@ test("Petra reselects the inserted node after the person selects another step", 
 		expect(result.ok).toBe(true);
 	});
 	expect(screen.getByRole("textbox", { name: "Title" }).getAttribute("value")).toBe("Refund agent");
-	await waitFor(() => expect(rows[1].getAttribute("data-status")).toBe("done"));
+	await waitFor(() => expect(rename.getAttribute("data-status")).toBe("done"));
 	expect(container.querySelector('[data-node-id="refund"]')?.textContent).toContain("Refund agent");
 	expect(container.querySelector('[data-node-id="step-1"]')?.textContent).toContain("Order follow-up");
-	await waitFor(() => expect(rows[2].getAttribute("data-status")).toBe("done"));
+	await waitFor(() => expect(connect.getAttribute("data-status")).toBe("done"));
 	expect(container.querySelector('[data-edge-from="step-1"][data-edge-to="end"]')).toBeTruthy();
-	await waitFor(() => expect(rows[3].getAttribute("data-status")).toBe("done"));
+	await waitFor(() => expect(move.getAttribute("data-status")).toBe("done"));
 	const dialog = await screen.findByRole("alertdialog", { name: "Confirm step deletion" });
 	fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
 	await waitFor(() => expect(panel.getAttribute("data-phase")).toBe("done"));
@@ -335,13 +346,15 @@ test("Petra stops with a failed step if the inserted node disappears before rena
 	fireEvent.click(screen.getByRole("button", { name: "Watch Petra build" }));
 	const panel = screen.getByRole("complementary", { name: "Petra build log" });
 	const rows = within(panel).getAllByRole("listitem");
-	await waitFor(() => expect(rows[0].getAttribute("data-status")).toBe("done"));
+	const [insert, rename, connect] = rows;
+	if (!insert || !rename || !connect) throw new Error("Petra must log each graph edit");
+	await waitFor(() => expect(insert.getAttribute("data-status")).toBe("done"));
 	fireEvent.keyDown(window, { key: "Delete" });
 	expect(container.querySelector('[data-node-id="step-1"]')).toBeNull();
 	await waitFor(() => expect(panel.getAttribute("data-phase")).toBe("stopped"));
-	expect(rows[1].getAttribute("data-status")).toBe("failed");
-	expect(rows[1].textContent).toContain("The step no longer exists.");
-	expect(rows[2].getAttribute("data-status")).toBe("pending");
+	expect(rename.getAttribute("data-status")).toBe("failed");
+	expect(rename.textContent).toContain("The step no longer exists.");
+	expect(connect.getAttribute("data-status")).toBe("pending");
 	expect(container.querySelector('[data-node-id="refund"]')?.textContent).toContain("Refund agent");
 	const start = screen.getByRole("button", { name: "Watch Petra build" });
 	expect(start.hasAttribute("disabled")).toBe(false);
@@ -361,7 +374,10 @@ test("Petra confirmation suspends background shortcuts and search, and Cancel pr
 	}));
 	const onTheme = vi.fn();
 	const { container } = render(
-		<WorkflowBuilder workflow={demoWorkflow("support", "en")} searchEventName="test-search" onTheme={onTheme} />,
+		<>
+			<style>{"[popover] { display: block !important }"}</style>
+			<WorkflowBuilder workflow={demoWorkflow("support", "en")} searchEventName="test-search" onTheme={onTheme} />
+		</>,
 	);
 	fireEvent.click(screen.getByRole("button", { name: "Watch Petra build" }));
 	const panel = screen.getByRole("complementary", { name: "Petra build log" });
@@ -421,7 +437,7 @@ for (const phase of ["done", "stopped"] as const) {
 		const buttons = within(panel).getAllByRole("button");
 		expect(buttons).toHaveLength(1);
 		expect(buttons[0]).toBe(within(panel).getByRole("button", { name: "Close Petra run" }));
-		fireEvent.click(buttons[0]);
+		fireEvent.click(within(panel).getByRole("button", { name: "Close Petra run" }));
 		expect(onClose).toHaveBeenCalledOnce();
 	});
 }
