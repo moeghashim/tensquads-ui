@@ -52,7 +52,7 @@ When sample data is used, action notices appear in an isolated `ToastRegion`; wh
 
 ### Hand-built local glyphs
 
-`BoardIcon` in `TeamBoard.tsx` draws four `aria-hidden="true"` inline SVGs on a `viewBox="0 0 16 16"` grid with `fill="none"`, `stroke="currentColor"`, `strokeWidth="1.6"`, and `strokeLinecap="round"` (plus `strokeLinejoin="round"` on `at`, `reply`, and `timeline`), because `@tensquads/ui/icons` does not ship these glyphs:
+`BoardIcon` in `TeamBoard.tsx` draws four `aria-hidden="true"` inline SVGs on a `viewBox="0 0 16 16"` grid with `fill="none"`, `stroke="currentColor"`, `strokeWidth="1.6"`, and `strokeLinecap="round"` (plus `strokeLinejoin="round"` on `at`, `reply`, and `timeline`). Each glyph below comes from the approved Team board comp and has no library equivalent yet:
 
 - `sliders` — three horizontal slider rails with filled `currentColor` knobs (Board rules button).
 - `at` — `@` symbol (composer mention button).

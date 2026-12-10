@@ -587,7 +587,7 @@ These mistakes make a screen look generic, not like tensquads.
 | Extra accent colours, gradients, coloured card headers | Grey surfaces. Follow the [colour roles](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/colour). |
 | A centred hero layout on an app screen | Start-aligned PageHeader, then the stat row and card grid |
 | A top bar with a logo inside the app | Sidebar plus content area on `--ts-canvas` |
-| Emoji or decorative illustrations | Import icons from `@tensquads/ui/icons` and squadmates; when the set has no glyph, draw a local `aria-hidden` SVG on the same 16 px grid with `currentColor`, and list it in the template README |
+| Emoji or decorative illustrations | Import icons from `@tensquads/ui/icons`. Do not draw new icons. New glyphs come from a design-system change (PLAN.md D54). Where an approved comp uses a glyph the set does not have, the template keeps that glyph as a local `aria-hidden` SVG with `currentColor` and lists it in its README. |
 | Small uppercase labels above titles | The title and one subtitle line |
 | Wide paragraphs across the full panel | Keep prose under 75ch |
 | Custom buttons, inputs, cards or tables | `Button`, `Input`, `Card`, `DataTable` from the library |

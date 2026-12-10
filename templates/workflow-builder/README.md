@@ -100,7 +100,7 @@ The Petra script names its inserted node `Order follow-up` / `متابعة ال�
 
 ### Hand-built local glyphs
 
-`WorkflowBuilder.tsx` draws one `aria-hidden="true"` inline SVG because `@tensquads/ui/icons` does not ship a `pause` glyph:
+`WorkflowBuilder.tsx` draws one `aria-hidden="true"` inline SVG. The `pause` glyph comes from the approved Workflow builder comp and has no library equivalent yet:
 
 - `pause` — two vertical rounded pause bars (`width="14"`, `height="14"`, `viewBox="0 0 16 16"`, `fill="none"` on the root with filled `currentColor` `<rect>` bars and no stroke), used in the builder bar's Pause button and the command palette's Pause flow action.
 
