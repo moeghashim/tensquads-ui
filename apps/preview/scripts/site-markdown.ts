@@ -308,9 +308,7 @@ function routePages(locale: Locale): RoutePages {
 				path: designGuidePath,
 				title: guide.title,
 				description: guide.lead,
-				body: source("DESIGN.md").replace(/^# (.+)$/m, (_, title: string) =>
-					blocks(heading(1, guide.title), `**${title}**`),
-				),
+				body: source("DESIGN.md").replace(/^# .+$/m, () => heading(1, guide.title)),
 			},
 		],
 		[mascotMotionPath]: [

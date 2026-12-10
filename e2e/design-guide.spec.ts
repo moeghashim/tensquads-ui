@@ -33,7 +33,7 @@ test("the Markdown twin serves the guide and every internal link returns HTTP 20
 		expect(twin.headers()["content-type"]).toBe("text/markdown; charset=utf-8");
 		const text = await twin.text();
 		expect(text.split("\n")[0]).toBe(`# ${title}`);
-		expect(text.endsWith(source.slice(source.indexOf("\n")))).toBe(true);
+		expect(text).toBe(`# ${title}${source.slice(source.indexOf("\n"))}`);
 		if (!query) twinBody = text;
 	}
 

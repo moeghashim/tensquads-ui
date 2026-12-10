@@ -400,7 +400,7 @@ const en = {
 			"Pin the dependency to a commit on main so installs resolve to the same library version. Replace <commit-sha> with that commit.",
 		installCodeLabel: "Install command",
 		installNote:
-			"Consumer apps run on Node 20.9 or newer (working on this repository uses Node 26) with React and React DOM 19 as peer dependencies. The package builds its distribution during installation.",
+			"Consumer apps run on Node 20.20 or newer (working on this repository uses Node 26) with React and React DOM 19 as peer dependencies. Git installation builds the package and requires Node 20.20 or newer.",
 		stylesTitle: "Load the styles",
 		stylesLead:
 			"Add this to the consumer app's global stylesheet. Import fonts before tokens, component styles, and base.css document defaults.",
