@@ -1,0 +1,12 @@
+Node v20.20.2: README CSS, server layout, and route compiled in Next.js 16.5.1; copied 52 portraits and onboarding/dashboard templates.
+Production SSR returned the copied Dashboard and onboarding menu; provider portrait URL served HTTP 200.
+en: documented route returned HTTP 200 with streamed Ready |  | ```openui | root = Badge("Ready", "success") | ```. Real SDK sent model, max_tokens=2048, persona and named-component guidance to localhost.
+ar: documented route returned HTTP 200 with streamed مرحبا |  | ```openui | root = Badge("جاهز", "success") | ```. Real SDK sent model, max_tokens=2048, persona and named-component guidance to localhost.
+Guard: HTTP 400 invalid_request; no provider request.
+Guard: HTTP 400 missing_user_turn; no provider request.
+Guard: HTTP 400 missing_user_turn; no provider request.
+Guard: HTTP 400 too_many_turns; no provider request.
+Guard: HTTP 413 body_too_large; no provider request.
+Browser: default README layout follows light OS, then restores stored dark preference.
+Fixed-theme README variant: dark survives light OS and conflicting stored light preference, with themeInitScript omitted.
+All consumer checks completed against local production Next.js and the real SDK with synthetic localhost inputs.

@@ -1,0 +1,908 @@
+[
+  {
+    "section": "Start here",
+    "title": "Design guide",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/guide.md",
+    "description": "Read this before you build a screen"
+  },
+  {
+    "section": "Start here",
+    "title": "Setup and API",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/get-started.md",
+    "description": "Install, styles, Next.js App Router, OpenUI client and server, and agent-ready screens"
+  },
+  {
+    "section": "Start here",
+    "title": "Agent skill",
+    "target": "https://github.com/moeghashim/tensquads-ui/blob/main/.agents/skills/tensquads-ui/SKILL.md",
+    "description": "Coding-agent rules for composing @tensquads/ui and OpenUI"
+  },
+  {
+    "section": "Start here",
+    "title": "Home",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/index.md",
+    "description": "Library overview, component previews, and credits"
+  },
+  {
+    "section": "Components",
+    "title": "Components index",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components.md",
+    "description": "Browse every component by purpose"
+  },
+  {
+    "section": "Components",
+    "title": "Accordion",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Accordion.md",
+    "description": "Import `Accordion`, `AccordionItem`, `AccordionHeader`, `AccordionTrigger`, `AccordionPanel`, `createAccordionController`, and the matching prop types from `@tensquads/ui/react`. Accordion wraps UI SDK's `@ui-sdk/react/accordion` parts and keeps their `data-slot`, `render` prop, array `value` and `onValueChange(value, details)` shape, `multiple`, `collapsible`, `keepMounted`, `hiddenUntilFound`, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "ActivityFeed",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/ActivityFeed.md",
+    "description": "`ActivityFeed` displays a host-driven list of live work steps (`queued`, `running`, `done`) with visible markers and state text, optional rolling counts, optional detail lines, and an optional `Squadmate` in the matching state. The host owns all state transitions and counts; the component has no internal timers. The feed is built on a `@ui-sdk/core` primitive."
+  },
+  {
+    "section": "Components",
+    "title": "AgentRun",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/AgentRun.md",
+    "description": "Import `AgentRun` from `@tensquads/ui/react`. `AgentRun` shows a squadmate's run inside a chat thread or work pane, with its steps, elapsed time, progress bar, state (`working`, `paused`, `done`, or `failed`), and optional actions."
+  },
+  {
+    "section": "Components",
+    "title": "AlertBanner",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/AlertBanner.md",
+    "description": "Import `AlertBanner` and its prop types from `@tensquads/ui/react`. AlertBanner displays an inline status or warning notice with a title, optional description, optional action, and optional dismiss control."
+  },
+  {
+    "section": "Components",
+    "title": "AlertDialog",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/AlertDialog.md",
+    "description": "Import `AlertDialog`, its parts, `createAlertDialogController`, `createConfirm`, `confirm`, and the matching prop types from `@tensquads/ui/react`. AlertDialog wraps UI SDK's `@ui-sdk/react/alert-dialog` parts: `AlertDialog`, `AlertDialogTrigger`, `AlertDialogBackdrop`, `AlertDialogContent`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogClose`, and `AlertDialogShortcut`. Each part keeps its UI SDK `data-slot`, `render` prop, open-state API, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "ApprovalCard",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/ApprovalCard.md",
+    "description": "Import `ApprovalCard`, `ApprovalCardProps`, `ApprovalCardLabels`, `ApprovalCardRisk`, `ApprovalCardDecisionScope`, and `ApprovalCardDecisionDetails` from `@tensquads/ui/react`. Pass a platform `approval_request` as `request`. The card displays its action, content, amount, optional labeled rule and limit, and decision controls. `actionLabels` localizes action ids. `ruleLabels` maps rule ids to human-readable labels; an unmapped rule id is hidden. The amount appears first. A labelled rule names the limit, so it replaces the word \"Limit\" (\"Refund limit $42.00\"). Without a label the card shows \"Limit $42.00\"; a labelled rule with no limit shows the label alone. The task id comes from the request."
+  },
+  {
+    "section": "Components",
+    "title": "Autocomplete",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Autocomplete.md",
+    "description": "Import `Autocomplete` and its parts (`AutocompleteLabel`, `AutocompleteInput`, `AutocompleteTrigger`, `AutocompleteClear`, `AutocompleteContent`, `AutocompleteList`, `AutocompleteItem`, `AutocompleteItemText`, `AutocompleteEmpty`, `AutocompleteGroup`, `AutocompleteGroupLabel`, `AutocompleteSeparator`) from `@tensquads/ui/react`. They wrap `@ui-sdk/react/autocomplete` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "Avatar",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Avatar.md",
+    "description": "Import `Avatar`, `AvatarImage`, `AvatarFallback`, and their prop types from `@tensquads/ui/react`. Avatar wraps UI SDK's Avatar parts (`@ui-sdk/react/avatar`) to show a person's photo, a library `Squadmate`, or fallback initials, with an optional presence indicator."
+  },
+  {
+    "section": "Components",
+    "title": "AvatarStack",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/AvatarStack.md",
+    "description": "Import `AvatarStack`, `AvatarStackProps`, and `AvatarStackItem` from `@tensquads/ui/react`. AvatarStack builds an overlapping row of `Avatar` components with a presence dot on every avatar and an optional overflow counter."
+  },
+  {
+    "section": "Components",
+    "title": "Badge",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Badge.md",
+    "description": "Import `Badge` and the `BadgeProps` type from `@tensquads/ui/react`. Badge is a plain, non-interactive `<span>` because UI SDK does not ship a Badge component or behavior for this label. It has no hand-authored ARIA role and is not focusable. Each tone keeps at least 4.5:1 text contrast on a selected DataTable row."
+  },
+  {
+    "section": "Components",
+    "title": "BarChart",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart.md",
+    "description": "Import `BarChart`, `BarChartProps`, `BarChartPoint`, `BarChartSegment`, and `BarChartKey` from `@tensquads/ui/react`. Pass ordered points with a date label and either a numeric `value` or an array of `{ key, value }` segments. Pass `keys` to name series and select `strong` (primary chart data accent: `--ts-chart-accent`), `subtle` or `muted` (comparison tint and edge: `--ts-chart-comparison-fill` with `--ts-chart-comparison-edge`), or `success` and `danger` (reserved for the direction of a change). When `keys` has more than one series, the chart renders a legend with matching swatches. Set `highlight` to an inclusive `[startIndex, endIndex]` range. Without a range, the last column uses the primary accent and earlier columns use the comparison style. A matching key's tone takes precedence over the highlight. Bars scale from a zero baseline; zero-valued segments have no visible mark. For integer data, the value axis rounds up to a nice maximum and shows three whole-number tick labels. For example, a largest value of 3 uses ticks at 0, 2, and 4. Fractional data uses the largest point total, with a minimum axis maximum of 1, and can show fractional ticks. Pass `formatValue` to format axis ticks, accessible column names, tooltip values, and the text summary, for example with a currency formatter. `formatValue` is a React-only callback and is not available in OpenUI streams. Hover or focus on a column to see its label, total, and stacked-series values in a tooltip. The chart includes a text summary, and its columns share one tab stop. Left and Right arrow keys move focus in the inherited layout direction. Points follow caller order from the inline start; pass the oldest point first for a time series. Date labels adapt to the measured plot width and never drop day labels. When full labels fit, every label shows. When space is limited, month-and-day labels switch to day numbers with a month caption shown once below the plot. If labels still do not fit, the plot takes a minimum inline size from the measured label widths and gaps and scrolls horizontally inside a keyboard-focusable region while the value axis stays visible. Each column keeps its aligned date slot, full accessible name, and tooltip. Wrap it in `Card`; put the metric and time window in the Card subtitle. Pass `locale=\"ar\"` to localize generated labels and screen-reader copy and format chart values with Arabic-Indic digits; the default is English. OpenUI accepts the same `locale` prop."
+  },
+  {
+    "section": "Components",
+    "title": "Bars",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars.md",
+    "description": "Import `Bars`, `BarsProps`, `BarsRow`, and `BarsTarget` from `@tensquads/ui/react`. Each row has a label, a non-negative numeric `value` used for scale, and a `display` string shown to the reader. The component sorts rows by value in descending order and shows up to eight; a highlighted row stays in its sorted place. Fills scale to the largest value (including `target.value` when higher), including fractional values; an all-zero dataset has empty fills. Rows without `highlight` use `--ts-chart-accent` by default; `tone=\"info\"` remains available for explicit callers. Hover or focus on a bar track to see its label and value in a tooltip. The default `ranked` style shows horizontal magnitude bars. Use `style=\"progress\"` for plan rows and pass a `caption` for the average or other context. Wrap the chart in `Card`."
+  },
+  {
+    "section": "Components",
+    "title": "BranchSwitcher",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/BranchSwitcher.md",
+    "description": "Previous and next version controls with a localized counter (`2 of 3` / `٢ من ٣`) for switching between reply branches. Pair with `BranchSwitcherContent` to animate the reply swap."
+  },
+  {
+    "section": "Components",
+    "title": "Breadcrumbs",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Breadcrumbs.md",
+    "description": "Import `Breadcrumbs`, `BreadcrumbsList`, `BreadcrumbsItem`, `BreadcrumbsLink`, `BreadcrumbsPage`, `BreadcrumbsSeparator`, `BreadcrumbsEllipsis`, and the matching prop types from `@tensquads/ui/react`. UI SDK does not ship a breadcrumbs entry, so Breadcrumbs is built on `@ui-sdk/core` (`definePrimitive`) and `@ui-sdk/react/primitive` (`createParts`), keeping `data-slot`, `render` prop, and forwarded props on every part."
+  },
+  {
+    "section": "Components",
+    "title": "BulkGeneration",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/BulkGeneration.md",
+    "description": "Import `BulkGeneration`, `BulkGenerationProps`, `BulkGenerationRow`, `BulkGenerationRowStatus`, `BulkGenerationStatus`, and `BulkGenerationLabels` from `@tensquads/ui/react`. `BulkGeneration` tracks one instruction applied across many rows, with a compact cell map, completion counts, SAR cost, review toggles, retry, apply, and undo."
+  },
+  {
+    "section": "Components",
+    "title": "Button",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Button.md",
+    "description": "Import `Button` and the `ButtonProps` type from `@tensquads/ui/react`. It wraps UI SDK's `Button` from `@ui-sdk/react/button` and keeps its native button behavior, `data-slot`, `render` prop, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "Canvas",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Canvas.md",
+    "description": "`Canvas` renders a workflow graph in a pannable and zoomable surface. The host owns the graph. Node positions use logical coordinates, so `x` measures from inline start in both directions."
+  },
+  {
+    "section": "Components",
+    "title": "Card",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Card.md",
+    "description": "Import `Card` and `CardProps` from `@tensquads/ui/react`. Card is a dashboard panel with one body. Its `title` and `subtitle` accept React nodes. It also accepts `count`, `actions`, `legend`, `footer`, and `flush`. The `inset` variant creates a nested item surface. Use `flush` when a table or other edge-to-edge content fills the body. Keep controls in the page header except for the table search and filters allowed by D24."
+  },
+  {
+    "section": "Components",
+    "title": "Chat",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Chat.md",
+    "description": "Import `Chat`, `ChatHeader`, `ChatLog`, `ChatUserMessage`, `ChatAssistantMessage`, `ChatWorking`, `ChatError`, `ChatStep`, `ChatEmptyState`, and `ChatComposer` from `@tensquads/ui/react`. Chat parts build a chat surface: a scrolling log, user messages, agent replies, working and error lines, and a composer. The host renders an agent reply as React content inside `ChatAssistantMessage`. See the message props below for attribution and attached runs. Use `ChatStep` for rows that report work by named agents."
+  },
+  {
+    "section": "Components",
+    "title": "ChatLauncher",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/ChatLauncher.md",
+    "description": "Import `ChatLauncher` from `@tensquads/ui/react`. It is a floating button for opening the assistant chat. The host supplies `onClick` and controls navigation. `label`, `waiting`, and `locale` set its localized label and optional waiting count. The accessible name includes the count. The OpenUI definition accepts `label`, `waiting`, and `locale`; host navigation remains a React callback."
+  },
+  {
+    "section": "Components",
+    "title": "ChatReply",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/ChatReply.md",
+    "description": "Import `ChatReply` and `ChatReplyProps` from `@tensquads/ui/react`. Pass a streaming reply string and its active locale. ChatReply renders Markdown text and fenced `openui` blocks in reading order. Each OpenUI block uses `TensquadsRenderer`; renderer props pass through except for the action and locking adaptations described below."
+  },
+  {
+    "section": "Components",
+    "title": "Checkbox",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Checkbox.md",
+    "description": "Import `Checkbox`, `CheckboxGroup`, and `CheckboxIndicator` from `@tensquads/ui/react`. They wrap the UI SDK checkbox parts from `@ui-sdk/react/checkbox` and preserve their slots, `render` props, checked state, indeterminate state, callbacks, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "Chip",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Chip.md",
+    "description": "Import `Chip` and `ChipProps` from `@tensquads/ui/react`. Chip wraps UI SDK `Button` from `@ui-sdk/react/button`. A chip opens an attached object, so it uses button action behavior without a pressed state."
+  },
+  {
+    "section": "Components",
+    "title": "Citation",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Citation.md",
+    "description": "An inline numbered source pill that opens a popover with source details. Pair it with `CitationList` under a reply to list all referenced records."
+  },
+  {
+    "section": "Components",
+    "title": "CodeBlock",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/CodeBlock.md",
+    "description": "A monospace code container with an optional filename, language badge, line numbers, and an integrated `CopyButton`. Code stays left to right in both locales."
+  },
+  {
+    "section": "Components",
+    "title": "Combobox",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Combobox.md",
+    "description": "Import `Combobox` and its parts (`ComboboxLabel`, `ComboboxInput`, `ComboboxTrigger`, `ComboboxClear`, `ComboboxContent`, `ComboboxList`, `ComboboxItem`, `ComboboxItemIndicator`, `ComboboxItemText`, `ComboboxEmpty`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxSeparator`, `ComboboxChips`, `ComboboxChip`, `ComboboxChipRemove`) from `@tensquads/ui/react`. They wrap `@ui-sdk/react/combobox` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "CommandPalette",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/CommandPalette.md",
+    "description": "Import `CommandPalette` and `useCommandPaletteShortcut` from `@tensquads/ui/react`. Provide flat groups, labels and an `onSelect` callback for each item. The palette filters labels and keywords, and closes after an item runs."
+  },
+  {
+    "section": "Components",
+    "title": "CompetitorMap",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/CompetitorMap.md",
+    "description": "A stylised SVG area map with numbered competitor pins, a dashed radius, the owner's spot, and an optional selected place detail card."
+  },
+  {
+    "section": "Components",
+    "title": "CopyButton",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/CopyButton.md",
+    "description": "A button that copies a string to the clipboard, swaps its icon from Copy to Copied without shifting layout width, and announces success or failure politely."
+  },
+  {
+    "section": "Components",
+    "title": "CopyField",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/CopyField.md",
+    "description": "A read-only monospace field with an integrated `CopyButton` for endpoints, signing secrets, and identifiers. The value defaults to left to right in both locales."
+  },
+  {
+    "section": "Components",
+    "title": "CurrencyInput",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/CurrencyInput.md",
+    "description": "A locale-formatted currency input defaulting to SAR, with Arabic-Indic digits in Arabic."
+  },
+  {
+    "section": "Components",
+    "title": "DataTable",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/DataTable.md",
+    "description": "Import `DataTable`, its column and row types, and the `EntityCell`, `PersonCell`, `StackCell`, and `StatusCell` helpers from `@tensquads/ui/react`. Provide an accessible `caption`, columns, and rows with stable string IDs. Cells accept text or React nodes. Use `StatusCell` for any `Badge` tone, including `info`. Set `align: \"end\"` for numeric columns and optionally set `width` or `mono`."
+  },
+  {
+    "section": "Components",
+    "title": "DateRangePicker",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/DateRangePicker.md",
+    "description": "Pick a start and an end date in one control. Enter dates in the two fields or use the calendar. The popup shows two months at 1024 px and above, one month at smaller widths, and opens as a sheet below 640 px."
+  },
+  {
+    "section": "Components",
+    "title": "Dialog",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Dialog.md",
+    "description": "Import `Dialog`, its parts, and the matching prop types from `@tensquads/ui/react`. Dialog wraps UI SDK's `@ui-sdk/react/dialog` parts: `Dialog`, `DialogTrigger`, `DialogBackdrop`, `DialogContent`, `DialogTitle`, `DialogDescription`, and `DialogClose`. Each part keeps its UI SDK `data-slot`, `render` prop, open-state API, and forwarded props. The wrapper adds Agent-UI classes only."
+  },
+  {
+    "section": "Components",
+    "title": "Distribution",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Distribution.md",
+    "description": "Import `Distribution`, `DistributionProps`, and `DistributionPart` from `@tensquads/ui/react`. Pass parts with a label and non-negative count. Parts are sorted by count in descending order; when there are more than six, the first five remain and the rest are folded into `Other` (`أخرى` in Arabic). The stacked bar uses the stepped `--ts-chart-dist-*` data accent scale (`--ts-chart-dist-5` for the largest part, stepping down through `--ts-chart-dist-0` with `--ts-chart-comparison-edge` borders so every mark keeps at least 3:1 contrast), and the key shows a matching swatch, label, and bold count. Hover a segment to see its label and count in a native title. The whole and its parts are available in a screen-reader summary. Wrap it in `Card`. Pass `locale=\"ar\"` to localize generated labels and screen-reader copy; the default is English. With `locale=\"ar\"`, counts, segment titles, and the screen-reader total use Arabic-Indic digits. OpenUI accepts the same `locale` prop."
+  },
+  {
+    "section": "Components",
+    "title": "Drawer",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Drawer.md",
+    "description": "Import `Drawer`, its parts, `createDrawerController`, and the matching prop types from `@tensquads/ui/react`. Drawer wraps UI SDK's `@ui-sdk/react/drawer` parts: `Drawer`, `DrawerTrigger`, `DrawerBackdrop`, `DrawerContent`, `DrawerHandle`, `DrawerTitle`, `DrawerDescription`, `DrawerClose`, `DrawerOutlet`, and `DrawerShortcut`. Each part keeps its UI SDK `data-slot`, `render` prop, open-state API, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "EmptyState",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/EmptyState.md",
+    "description": "Import `EmptyState` from `@tensquads/ui/react`. Provide a short `title`, one sentence `description`, and optionally one action element. Use it in place of content when there are no records or when filtering returns no matches. The host chooses the action that will produce data."
+  },
+  {
+    "section": "Components",
+    "title": "Feedback",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Feedback.md",
+    "description": "Thumbs-up and thumbs-down rating buttons for an agent reply, with an optional built-in note field shown only when `onNoteSubmit` is set."
+  },
+  {
+    "section": "Components",
+    "title": "Field",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Field.md",
+    "description": "Import `Field`, `FieldLabel`, `FieldControl`, `FieldDescription`, `FieldError`, and their prop types from `@tensquads/ui/react`. These parts wrap UI SDK's field entry and preserve its root, label, control, description, and error slots, `render` props, state, and forwarded props. Place `Input` inside the field so UI SDK connects the label, description, and validation state to it. The default layout puts the label and control side by side."
+  },
+  {
+    "section": "Components",
+    "title": "FileInput",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/FileInput.md",
+    "description": "Import `FileInput`, `FileInputDropzone`, `FileInputTrigger`, `FileInputList`, `FileInputItem`, `FileInputItemRemove`, `createFileInputController`, `formatFileSize`, and `relativePath` from `@tensquads/ui/react`. They wrap `@ui-sdk/react/file-input` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, `onReject`, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "Form",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Form.md",
+    "description": "Import `Form` and `FormProps` from `@tensquads/ui/react`. Form composes a native form and the library FieldSet. It prevents page navigation on submit, forwards native form props, and calls `onSubmit` when enabled. `disabled` disables the field set and blocks submission. In OpenUI forms, supported controls participate in form state and submit together. Name the form with `aria-label` or `aria-labelledby`. Compose its fields and submit button from the library."
+  },
+  {
+    "section": "Components",
+    "title": "GenerationQueue",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/GenerationQueue.md",
+    "description": "A gallery of image, video and audio generation jobs in their live states, with a type filter and cancel, retry and open actions."
+  },
+  {
+    "section": "Components",
+    "title": "GoalCard",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/GoalCard.md",
+    "description": "`GoalCard` displays one goal a squadmate is working toward. It combines a progress ring (`role=\"meter\"`), sub-goals with easing progress bars and drawn checks, an optional next step with Run now and Skip actions, and blockers that fold away once resolved."
+  },
+  {
+    "section": "Components",
+    "title": "HoursGrid",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/HoursGrid.md",
+    "description": "An hours-by-row coverage table with open spans, an optional highlighted plan row, and a marked gap window."
+  },
+  {
+    "section": "Components",
+    "title": "HoverCard",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/HoverCard.md",
+    "description": "Import `HoverCard`, its parts, `createHoverCardController`, and the matching prop types from `@tensquads/ui/react`. HoverCard wraps UI SDK's `@ui-sdk/react/hover-card` parts: `HoverCard`, `HoverCardTrigger`, `HoverCardContent`, and `HoverCardArrow`. Each part keeps its UI SDK `data-slot`, `render` prop, open-state API, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "Icon",
+    "target": "https://github.com/moeghashim/tensquads-ui/blob/main/packages/ui/src/icons/Icon.md",
+    "description": "Import `Icon`, `ICON_NAMES`, and the `IconProps`, `IconSize`, and `IconName` types from `@tensquads/ui/icons`. `Icon` renders a 16×16 stroke SVG glyph from the synced Agent-UI icon set in the current text colour."
+  },
+  {
+    "section": "Components",
+    "title": "InlineEdit",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/InlineEdit.md",
+    "description": "Turns plain text into a single-line text input in place with Save and Cancel controls, validation, and keyboard commit or cancel."
+  },
+  {
+    "section": "Components",
+    "title": "Input",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Input.md",
+    "description": "Import `Input` and `InputProps` from `@tensquads/ui/react`. Input wraps UI SDK's `Input` from `@ui-sdk/react/input`, preserving its native input, `data-slot`, `render`, value handling, and forwarded props. Use it in a `Field` or provide an `aria-label`."
+  },
+  {
+    "section": "Components",
+    "title": "InsightCard",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/InsightCard.md",
+    "description": "A research finding card with title, evidence sentence, optional neutral metric, optional squadmate attribution, and an optional toggle action."
+  },
+  {
+    "section": "Components",
+    "title": "Inspector",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Inspector.md",
+    "description": "`Inspector` is a panel for editing the selected workflow node. It does not position itself. The host floats it at the inline end of the canvas, aligned at the top with the Palette."
+  },
+  {
+    "section": "Components",
+    "title": "Kbd",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Kbd.md",
+    "description": "Import `Kbd`, `KbdGroup`, and their prop types from `@tensquads/ui/react`. Kbd renders a semantic `<kbd>` keycap that stays left-to-right and bidirectionally isolated (`<bdi dir=\"ltr\">`) inside Arabic RTL text."
+  },
+  {
+    "section": "Components",
+    "title": "LiveRuns",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/LiveRuns.md",
+    "description": "`LiveRuns` displays squadmate runs happening now, newest first, with All, Mine and Needs you filters, rolling timers, and an Open action for runs awaiting a person's approval."
+  },
+  {
+    "section": "Components",
+    "title": "Menu",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Menu.md",
+    "description": "Import `Menu`, its parts, and their prop types from `@tensquads/ui/react`. It wraps the UI SDK Menu from `@ui-sdk/react/menu`. The exported parts keep the SDK slots, `render` prop, forwarded props, and action callback shape. `MenuTrigger` supports solid, soft, and ghost styles. Checkbox and radio items show their checked state."
+  },
+  {
+    "section": "Components",
+    "title": "Meter",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Meter.md",
+    "description": "Import `Meter`, `MeterLabel`, `MeterValue`, `MeterTrack`, `MeterIndicator`, and their prop types from `@tensquads/ui/react`. Meter wraps UI SDK's `@ui-sdk/react/meter` parts to display a measurement within a known range. Use `Progress` for a task working toward completion."
+  },
+  {
+    "section": "Components",
+    "title": "MiniMap",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/MiniMap.md",
+    "description": "`MiniMap` shows the shape of a workflow that is larger than the visible Canvas. The map shows family-tinted node rectangles and a mask for the current viewport."
+  },
+  {
+    "section": "Components",
+    "title": "Node",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Node.md",
+    "description": "`Node` displays one workflow step. Pass its `kind`, `title`, optional `meta`, optional `branches`, and optional `state` (`\"idle\" | \"running\" | \"done\" | \"needs-you\" | \"failed\"`). Set `selected` to show the selected ring. The component draws its input and output ports. A `start` node has no input, an `end` node has no output, and a branch node has one output for each branch row. Use `Node` with `branches` for BranchNode; there is no separate `BranchNode` export."
+  },
+  {
+    "section": "Components",
+    "title": "NumberInput",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/NumberInput.md",
+    "description": "Import `NumberInput` and its parts (`NumberInputGroup`, `NumberInputControl`, `NumberInputDecrement`, `NumberInputIncrement`, `NumberInputScrubArea`, `NumberInputScrubAreaCursor`, `createNumberInputController`) from `@tensquads/ui/react`. They wrap `@ui-sdk/react/number-input` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "OtpInput",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/OtpInput.md",
+    "description": "Import `OtpInput`, `OtpInputGroup`, `OtpInputSeparator`, `OtpInputSlot`, and `createOtpInputController` from `@tensquads/ui/react` (also exported with UI SDK casing as `OTPInput`, `OTPInputGroup`, `OTPInputSeparator`, `OTPInputSlot`, and `createOTPInputController`). They wrap `@ui-sdk/react/otp-input` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, `onValueCommit`, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "OwnerMessageView",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/OwnerMessageView.md",
+    "description": "Import `OwnerMessageView`, `OwnerMessageViewProps`, `pendingQuestion`, and `approvalDecisions` from `@tensquads/ui/react`. Pass owner messages as `messages`. The view sorts valid messages by `seq`, keeps invalid messages out of the display, and reports invalid or unknown messages through `onUnknown`. Option questions emit an `OwnerAnswer` body through `onCommand`. The host adds `commandId` and `at` before posting it."
+  },
+  {
+    "section": "Components",
+    "title": "PageHeader",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/PageHeader.md",
+    "description": "Import `PageHeader` and `PageHeaderProps` from `@tensquads/ui/react`. PageHeader begins a full-page view with a title, one subtitle line, optional actions at the inline end, and an optional metadata row. Keep the subtitle concise and name the counts the page describes. `headingLevel` defaults to `1`; use `2` when the header appears inside a nested preview or section."
+  },
+  {
+    "section": "Components",
+    "title": "Pagination",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Pagination.md",
+    "description": "Import `Pagination`, `PaginationList`, `PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, `PaginationFirst`, `PaginationLast`, `PaginationEllipsis`, `createPaginationController`, `paginationRange`, and the matching prop types from `@tensquads/ui/react`. Pagination wraps UI SDK's `@ui-sdk/react/pagination` parts and keeps their `data-slot`, `render` prop, `page`, `defaultPage`, `onPageChange(page, details)`, `pageCount`, `total`, `pageSize`, `getHref`, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "Palette",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Palette.md",
+    "description": "`Palette` lists workflow node kinds in named sections. Press a row to ask the host to insert that kind. It does not position itself. The host floats it at the inline start of the canvas, aligned at the top with the Inspector."
+  },
+  {
+    "section": "Components",
+    "title": "PasswordInput",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/PasswordInput.md",
+    "description": "Import `PasswordInput`, `PasswordInputControl`, `PasswordInputToggle`, and `createPasswordInputController` from `@tensquads/ui/react`. They wrap `@ui-sdk/react/password-input` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, `visible` and `onVisibleChange`, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "PhoneInput",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/PhoneInput.md",
+    "description": "A Saudi mobile phone input with a fixed `+966` prefix (`defaultCountry=\"SA\"`) that stays left to right inside RTL text."
+  },
+  {
+    "section": "Components",
+    "title": "Popover",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Popover.md",
+    "description": "Import `Popover`, its parts, `createPopoverController`, and the matching prop types from `@tensquads/ui/react`. Popover wraps UI SDK's `@ui-sdk/react/popover` parts: `Popover`, `PopoverTrigger`, `PopoverContent`, `PopoverTitle`, `PopoverDescription`, `PopoverClose`, `PopoverArrow`, and `PopoverShortcut`. Each part keeps its UI SDK `data-slot`, `render` prop, open-state API, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "Progress",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Progress.md",
+    "description": "Import `Progress`, `ProgressLabel`, `ProgressValue`, `ProgressTrack`, `ProgressIndicator`, and their prop types from `@tensquads/ui/react`. Progress wraps UI SDK's Progress parts (`@ui-sdk/react/progress`) to display determinate or indeterminate task progress."
+  },
+  {
+    "section": "Components",
+    "title": "Radio",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Radio.md",
+    "description": "Import `RadioGroup`, `Radio`, and `RadioIndicator` from `@tensquads/ui/react`. They wrap the UI SDK radio parts from `@ui-sdk/react/radio` and preserve their slots, `render` props, value state, callbacks, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "Rating",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Rating.md",
+    "description": "Import `Rating` and `RatingItem` from `@tensquads/ui/react`. They wrap `@ui-sdk/react/rating` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "RecordTable",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/RecordTable.md",
+    "description": "`RecordTable` is an editable record grid in the Calm look (PLAN.md D54) with comfortable and compact densities, row hairlines without column lines, a soft rounded header band, typed display cells, inline editing, searchable pickers, cell save marks, a selection bar, column menus, typed filters with a filter bar, column hiding and reordering, pinned header and first column, quiet opt-in totals, sorting, row selection, keyboard navigation, row virtualization, and a row context menu."
+  },
+  {
+    "section": "Components",
+    "title": "RollingNumber",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/RollingNumber.md",
+    "description": "A tabular number that rolls changed digits vertically when its value updates, formatted for English or Arabic."
+  },
+  {
+    "section": "Components",
+    "title": "RunWaterfall",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/RunWaterfall.md",
+    "description": "Import `RunWaterfall` from `@tensquads/ui/react`. `RunWaterfall` displays long background jobs as a time-axis waterfall with a header, summary tiles, one lane per squadmate, nested steps that fold and unfold, dashed running bars up to a host-driven `now` playhead, and a step detail panel."
+  },
+  {
+    "section": "Components",
+    "title": "ScatterPlot",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/ScatterPlot.md",
+    "description": "A responsive scatter plot with HTML axis titles and tick labels, keyboard-selectable points in the chart data accent (`--ts-chart-accent`), and an optional highlighted owner position."
+  },
+  {
+    "section": "Components",
+    "title": "SegmentedControl",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/SegmentedControl.md",
+    "description": "Import `SegmentedControl`, `SegmentedControlItem` and `SegmentedControlIndicator` from `@tensquads/ui/react`. They wrap UI SDK's public segmented-control parts from `@ui-sdk/react/segmented-control` and preserve their slots, render props, value callbacks and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "Select",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Select.md",
+    "description": "Import `Select` and its parts (`SelectLabel`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectList`, `SelectItem`, `SelectItemIndicator`, `SelectGroup`, `SelectGroupLabel`, `SelectSeparator`, `SelectEmpty`, `SelectInput`, `SelectClear`, `SelectSelectAll`) from `@tensquads/ui/react`. They wrap `@ui-sdk/react/select` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "Sidebar",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Sidebar.md",
+    "description": "`Sidebar` is app navigation and has no OpenUI definition because navigation belongs to application chrome, not streamed content. Import `Sidebar`, `SidebarBrand`, `SidebarItem`, `SidebarSection`, `SidebarUser`, and `SidebarAgent` from `@tensquads/ui/react`."
+  },
+  {
+    "section": "Components",
+    "title": "Skeleton",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Skeleton.md",
+    "description": "Import `Skeleton`, `SkeletonResolve`, and their prop types from `@tensquads/ui/react`. Skeleton renders loading placeholders and pairs with `SkeletonResolve` for the D36 content-resolve cross-fade into live content."
+  },
+  {
+    "section": "Components",
+    "title": "Slider",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Slider.md",
+    "description": "Import `Slider`, `SliderControl`, `SliderTrack`, `SliderIndicator`, `SliderThumb`, and `SliderValue` from `@tensquads/ui/react`. They wrap `@ui-sdk/react/slider` and preserve all UI SDK part names, slots, `render` props, `value`, `onValueChange(value, details)`, `onValueCommit(value, details)`, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "SplitButton",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/SplitButton.md",
+    "description": "A primary action button paired with an attached dropdown menu trigger for related secondary actions."
+  },
+  {
+    "section": "Components",
+    "title": "Squadmate",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Squadmate.md",
+    "description": "Import `Squadmate` and the `SquadmateProps` type from `@tensquads/ui/squadmates` or `@tensquads/ui/react`. The component renders an accessible v2 portrait image of a tensquads agent in an Agent loop state with optional whole-portrait motion (PLAN.md D56). It accepts an `agent` slug, an `AgentState`, a square pixel `size` (default `64`), a `locale` for the accessible name (default `en`), and `animated` (default `false`). The image is not interactive and is not in the tab order."
+  },
+  {
+    "section": "Components",
+    "title": "StageTrack",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/StageTrack.md",
+    "description": "`StageTrack` shows an ordered sequence of stages with optional squadmate owners above a segmented progress rail and stage labels below. Stages before the active stage fill as done, the active stage highlights with its owner in motion, and later stages stay upcoming."
+  },
+  {
+    "section": "Components",
+    "title": "StarterCards",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/StarterCards.md",
+    "description": "A two-column grid of starting prompt cards for an empty chat. Stacks to one column on narrow viewports."
+  },
+  {
+    "section": "Components",
+    "title": "StatTile",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile.md",
+    "description": "Import `StatTile`, `StatTileProps`, and `StatTileDelta` from `@tensquads/ui/react`. A tile shows one headline metric. `label` and `value` are required. Add an optional `glyph`, `unit`, `delta`, `foot`, and `series`. Delta tone is `positive`, `negative`, or `neutral`; green and red stay only for the direction of a change, and the consumer decides whether an increase is good. Keep `delta.text` short (for example `+12%`) and put the comparison period in `foot` (for example `vs last week`) so the delta never wraps. Use `delta: null` and a `foot` when there is no previous period. Pass `series: null` or omit it for a metric without a trend. The sparkline uses `--ts-chart-accent` with a subtle area wash and uses the consumer-provided metric label as its accessible name. A sparkline needs at least two points and reverses in RTL so time follows the reading direction."
+  },
+  {
+    "section": "Components",
+    "title": "StatusIcon",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatusIcon.md",
+    "description": "A workflow status icon for `backlog`, `todo`, `in-progress`, `in-review`, `ready`, `done`, `canceled`, or `blocked`, with a localized screen-reader label and D36 icon swap motion."
+  },
+  {
+    "section": "Components",
+    "title": "Suggestions",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Suggestions.md",
+    "description": "A row of follow-up prompt pills shown above a chat composer. Selecting a pill calls `onSelect` with the prompt text."
+  },
+  {
+    "section": "Components",
+    "title": "Switch",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Switch.md",
+    "description": "Import `Switch` and `SwitchThumb` from `@tensquads/ui/react`. They wrap the UI SDK switch parts from `@ui-sdk/react/switch` and preserve their slots, render props, checked state, callbacks and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "Tabs",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tabs.md",
+    "description": "Import `Tabs`, `TabsList`, `TabsTab`, `TabsTabIcon`, `TabsIndicator`, `TabsPanel`, `createTabsController`, and the matching prop types from `@tensquads/ui/react`. Tabs wraps UI SDK's `@ui-sdk/react/tabs` parts and preserves their `data-slot`, `render` prop, `value` and `onValueChange(value, details)` contract, orientation, activation mode, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "TaskQueue",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/TaskQueue.md",
+    "description": "`TaskQueue` displays squadmate tasks across three groups: running tasks with step progress and pause or cancel controls, a queue reordered by drag or keyboard, and finished tasks where failed or canceled work can retry."
+  },
+  {
+    "section": "Components",
+    "title": "Textarea",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Textarea.md",
+    "description": "Import `Textarea` and `createInputController` from `@tensquads/ui/react`. They wrap `@ui-sdk/react/textarea` and preserve all UI SDK slots, `render` props, `value` and `onValueChange(value, details)` shape, `autoResize`, `submitShortcut`, and forwarded native `<textarea>` props."
+  },
+  {
+    "section": "Components",
+    "title": "ThemeToggle",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/ThemeToggle.md",
+    "description": "Import `ThemeToggle` from `@tensquads/ui/react`. It switches between light and dark themes. The uncontrolled version uses `themePreference` to set `data-theme` on `<html>` and save the choice as `tensquads.theme`. A controlled version calls `onValueChange` and does not read or write browser state."
+  },
+  {
+    "section": "Components",
+    "title": "TimeInput",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/TimeInput.md",
+    "description": "Import `TimeInput`, `TimeInputSegment`, and `createTimeInputController` from `@tensquads/ui/react`. They wrap `@ui-sdk/react/time-input` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "Timeline",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Timeline.md",
+    "description": "Import `Timeline`, `TimelineItem`, `TimelineMarker`, `TimelineConnector`, `TimelineTitle`, `TimelineTime`, `TimelineDescription`, and `createTimelineController` from `@tensquads/ui/react`. Timeline wraps UI SDK's Timeline parts (`@ui-sdk/react/timeline`) to display ordered events with status tones, timestamps, and roving keyboard navigation. It also fits inside narrow containers such as a mobile bottom sheet without horizontal overflow."
+  },
+  {
+    "section": "Components",
+    "title": "Toast",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Toast.md",
+    "description": "Import `ToastRegion`, `Toast`, `ToastTitle`, `ToastDescription`, `ToastAction`, `ToastClose`, `toast`, and `createToaster` from `@tensquads/ui/react`. Toast wraps UI SDK's Toast parts (`@ui-sdk/react/toast`) to display short notices with an optional action, timed dismissal, swipe-to-dismiss, and screen-reader announcements."
+  },
+  {
+    "section": "Components",
+    "title": "TokenInput",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/TokenInput.md",
+    "description": "Import `TokenInput`, `TokenInputEditor`, `TokenInputToken`, `TokenInputTokenRemove`, `createTokenInputController`, `defaultCodec`, `fromText`, `toLabel`, and `toText` from `@tensquads/ui/react`. They wrap `@ui-sdk/react/token-input` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "Toolbar",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Toolbar.md",
+    "description": "Import `Toolbar` from `@tensquads/ui/react`. It groups up to six icon controls in a floating toolbar. The toolbar has no OpenUI definition because it is application chrome with callbacks (D28)."
+  },
+  {
+    "section": "Components",
+    "title": "Tooltip",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tooltip.md",
+    "description": "Import `Tooltip`, its parts, and their prop types from `@tensquads/ui/react`. It wraps the UI SDK Tooltip from `@ui-sdk/react/tooltip` and keeps its root, trigger, content, arrow, and shortcut parts, `data-slot` values, `render` props, placement, open and delay options, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "Tree",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tree.md",
+    "description": "Import `Tree`, `TreeItem`, `TreeItemLabel`, `TreeItemIndicator`, `TreeItemCheckbox`, `TreeGroup`, `TreeItems`, `createTreeController`, `toggleTreeChecked`, `treeCheckedStates`, `treeFromPaths`, `visibleTreeRows`, and the matching prop types from `@tensquads/ui/react`. Tree wraps UI SDK's `@ui-sdk/react/tree` parts and keeps their `data-slot`, `render` prop, selection (`mode`, `value`, `defaultValue`, `onValueChange`), expansion (`expanded`, `defaultExpanded`, `onExpandedChange`), checkbox, lazy-loading, and forwarded props."
+  },
+  {
+    "section": "Components",
+    "title": "WebsiteBuildFrame",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/WebsiteBuildFrame.md",
+    "description": "`WebsiteBuildFrame` renders a browser frame that assembles a generated site section by section, with research-finding tags, expandable \"why\" notes attributed to the builder squadmate, controlled or uncontrolled device and frame-locale switches, and an optional side list of build steps."
+  },
+  {
+    "section": "Components",
+    "title": "WorkflowCard",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/WorkflowCard.md",
+    "description": "`WorkflowCard` summarizes a workflow with a fitted graph thumbnail, status, and three stats. The thumbnail mirrors in RTL and is hidden from assistive technology."
+  },
+  {
+    "section": "Templates",
+    "title": "Templates index",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates.md",
+    "description": "Page layouts and complete copy instructions"
+  },
+  {
+    "section": "Templates",
+    "title": "App shell",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/app-shell.md",
+    "description": "Lay out a signed-in workspace with side navigation, a page heading and a content area on the `--ts-canvas` ground."
+  },
+  {
+    "section": "Templates",
+    "title": "Chat",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/chat.md",
+    "description": "Show a conversation with Petra, an inline form action and squad hand-offs."
+  },
+  {
+    "section": "Templates",
+    "title": "Dashboard",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/dashboard.md",
+    "description": "Show store metrics, a revenue trend, work by squad and recent activity."
+  },
+  {
+    "section": "Templates",
+    "title": "List and detail",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/list-detail.md",
+    "description": "Filter an orders table and show the selected order beside the list on desktop or in a bottom sheet on phones."
+  },
+  {
+    "section": "Templates",
+    "title": "List and table",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/list.md",
+    "description": "Show a company table with search, a status filter and an empty state."
+  },
+  {
+    "section": "Templates",
+    "title": "Onboarding demo",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/onboarding.md",
+    "description": "Guided five-stage onboarding demo showing how Petra and the squad research a local market, assemble a website and launch a tap-only menu in English and Arabic."
+  },
+  {
+    "section": "Templates",
+    "title": "Products",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/products.md",
+    "description": "Edit a product catalog in one grid with typed columns, inline editing, filters, selection actions and a squadmate-driven description column."
+  },
+  {
+    "section": "Templates",
+    "title": "Settings",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/settings.md",
+    "description": "Show existing workspace rules, an edit form and operating limits."
+  },
+  {
+    "section": "Templates",
+    "title": "Team board",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/team-board.md",
+    "description": "People and squadmates in one live thread, with presence in the header, inline `AgentRun` cards, an `@mention` composer and a live work pane showing `RunWaterfall` jobs and run timelines."
+  },
+  {
+    "section": "Templates",
+    "title": "Workflow builder",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/nodes.md",
+    "description": "Interactive workflow canvas with floating palette, step inspector, how-to guide, minimap, command palette, undo history, and phone step list."
+  },
+  {
+    "section": "Templates",
+    "title": "Workflows",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/workflows.md",
+    "description": "Card grid of workflows with fitted graph thumbnails, status badges, and localized 7-day metrics."
+  },
+  {
+    "section": "Foundations",
+    "title": "Foundations index",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations.md",
+    "description": "Token tables, typography, motion, logo, and squadmates"
+  },
+  {
+    "section": "Foundations",
+    "title": "Colour",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/colour.md",
+    "description": "Semantic surface, text, border, status, and chart tokens (source: design/tokens.json)"
+  },
+  {
+    "section": "Foundations",
+    "title": "Typography",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/typography.md",
+    "description": "IBM Plex Sans, IBM Plex Sans Arabic, JetBrains Mono, and Compact type scale (source: design/tokens.json)"
+  },
+  {
+    "section": "Foundations",
+    "title": "Spacing",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/spacing.md",
+    "description": "4 px spacing grid and layout measures (source: design/tokens.json)"
+  },
+  {
+    "section": "Foundations",
+    "title": "Radius",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/radius.md",
+    "description": "Corner radius tokens (source: design/tokens.json)"
+  },
+  {
+    "section": "Foundations",
+    "title": "Shadow",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/shadow.md",
+    "description": "Card lift and overlay elevation tokens (source: design/tokens.json)"
+  },
+  {
+    "section": "Foundations",
+    "title": "Motion",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/motion.md",
+    "description": "Motion tokens, recipes, and reduced-motion rules"
+  },
+  {
+    "section": "Foundations",
+    "title": "Logo",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/logo.md",
+    "description": "Signal mark, lockup, and app icon files (source: design/logo/)"
+  },
+  {
+    "section": "Foundations",
+    "title": "Squadmates",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots.md",
+    "description": "Roster, portraits, palettes, and states (source: design/mascots/mascots.json)"
+  },
+  {
+    "section": "Foundations",
+    "title": "Mascot motion",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion.md",
+    "description": "Whole-portrait state motion timings and reduced-motion rules"
+  },
+  {
+    "section": "Guides",
+    "title": "Principles",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/principles.md",
+    "description": "Agent-UI visual principles and neutral surface rules"
+  },
+  {
+    "section": "Guides",
+    "title": "Data display",
+    "target": "https://github.com/moeghashim/tensquads-ui/blob/main/design/agent-ui/data-display.md",
+    "description": "Dashboard, table, and chart guidance"
+  },
+  {
+    "section": "Guides",
+    "title": "TensquadsRenderer",
+    "target": "https://github.com/moeghashim/tensquads-ui/blob/main/packages/ui/src/openui/TensquadsRenderer.md",
+    "description": "OpenUI client renderer, error handling, and hiding the Inspect button"
+  },
+  {
+    "section": "Guides",
+    "title": "Fonts",
+    "target": "https://github.com/moeghashim/tensquads-ui/blob/main/packages/ui/src/fonts/README.md",
+    "description": "Self-hosted font files and licences"
+  },
+  {
+    "section": "Guides",
+    "title": "Product screens",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens.md",
+    "description": "Synced Agent-UI product screen references"
+  },
+  {
+    "section": "Guides",
+    "title": "Page designs",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/pages.md",
+    "description": "Live homepage and archived page design references"
+  },
+  {
+    "section": "Guides",
+    "title": "Mascot states",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/mascot-states.md",
+    "description": "Every squadmate in all ten Agent loop states"
+  },
+  {
+    "section": "Guides",
+    "title": "Squadmates in the sidebar",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/pages/squadmates-sidebar.md",
+    "description": "Sidebar page design reference"
+  },
+  {
+    "section": "Guides",
+    "title": "Sign up: business and mission",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/onboarding.md",
+    "description": "Product screen reference"
+  },
+  {
+    "section": "Guides",
+    "title": "Sign in",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/sign-in.md",
+    "description": "Product screen reference"
+  },
+  {
+    "section": "Guides",
+    "title": "Platform admin: all companies",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/accounts.md",
+    "description": "Product screen reference"
+  },
+  {
+    "section": "Guides",
+    "title": "Platform admin: squad images",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/agent-images.md",
+    "description": "Product screen reference"
+  },
+  {
+    "section": "Guides",
+    "title": "Overview",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/main.md",
+    "description": "Product screen reference"
+  },
+  {
+    "section": "Guides",
+    "title": "Chat with the master",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/chat.md",
+    "description": "Product screen reference"
+  },
+  {
+    "section": "Guides",
+    "title": "Squads",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/agents.md",
+    "description": "Product screen reference"
+  },
+  {
+    "section": "Guides",
+    "title": "Squad dashboard: Support",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/agent-detail.md",
+    "description": "Product screen reference"
+  },
+  {
+    "section": "Guides",
+    "title": "Squad traffic and messaging",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/traffic.md",
+    "description": "Product screen reference"
+  },
+  {
+    "section": "Guides",
+    "title": "Rules and limits",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/rules.md",
+    "description": "Product screen reference"
+  },
+  {
+    "section": "Demos",
+    "title": "Workflow builder",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/nodes.md",
+    "description": "Interactive workflow canvas demo"
+  },
+  {
+    "section": "Demos",
+    "title": "Workflows",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/workflows.md",
+    "description": "Demo workflow cards and metrics"
+  },
+  {
+    "section": "Demos",
+    "title": "Chat",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/chat.md",
+    "description": "Annotated Petra conversation demo"
+  },
+  {
+    "section": "Demos",
+    "title": "Store owner dashboard",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/home.md",
+    "description": "Store owner dashboard demo with agent tools"
+  },
+  {
+    "section": "Demos",
+    "title": "Platform admin dashboard",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/admin.md",
+    "description": "Super admin dashboard demo"
+  },
+  {
+    "section": "Demos",
+    "title": "Support triage",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/nodes/support.md",
+    "description": "Interactive workflow canvas demo"
+  },
+  {
+    "section": "Demos",
+    "title": "Order review",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/nodes/orders.md",
+    "description": "Interactive workflow canvas demo"
+  },
+  {
+    "section": "Demos",
+    "title": "Store onboarding",
+    "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/nodes/onboarding.md",
+    "description": "Interactive workflow canvas demo"
+  }
+]

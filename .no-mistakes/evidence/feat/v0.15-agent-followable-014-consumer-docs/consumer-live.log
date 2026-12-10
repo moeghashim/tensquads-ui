@@ -1,0 +1,98 @@
+[
+  {
+    "scenario": "Next.js setup on Node 20.9.0",
+    "status": 200,
+    "theme": "light",
+    "portrait": "/squadmates/portraits/petra-full-160.webp",
+    "onboardingPhoto": "/_next/static/media/burgers-classic-smash-640.1_7goxox385ii.webp",
+    "browserErrors": []
+  },
+  {
+    "scenario": "Fixed dark theme survives light storage and system preference",
+    "theme": "dark",
+    "dir": "rtl"
+  },
+  {
+    "scenario": "Documented route with en through real Anthropic SDK and local emulator",
+    "httpStatus": 200,
+    "model": "claude-haiku-5-5",
+    "maxTokens": 2048,
+    "promptPrefix": "Chat reply format overrides UI-only response formatting: return Markdown prose mixed with fenced ```openui blocks when UI is useful. Keep each UI moment in one block and close every block.\n\nYou are Pe",
+    "reply": "تم التحقق محلياً.\n\n```openui\nroot = Badge(\"جاهز\", \"success\")\n```"
+  },
+  {
+    "scenario": "Documented route with ar through real Anthropic SDK and local emulator",
+    "httpStatus": 200,
+    "model": "claude-haiku-5-5",
+    "maxTokens": 2048,
+    "promptPrefix": "تنسيق رد المحادثة يتجاوز تنسيق الواجهة فقط: أعد نثراً بصيغة Markdown مع كتل ```openui عند الحاجة إلى واجهة. خصص كتلة لكل لحظة واجهة وأغلق كل كتلة.\n\nYou are Petra, the lead squadmate for an online stor",
+    "reply": "تم التحقق محلياً.\n\n```openui\nroot = Badge(\"جاهز\", \"success\")\n```"
+  },
+  {
+    "scenario": "missing user turn",
+    "httpStatus": 400,
+    "body": {
+      "error": "missing_user_turn"
+    }
+  },
+  {
+    "scenario": "assistant last turn",
+    "httpStatus": 400,
+    "body": {
+      "error": "missing_user_turn"
+    }
+  },
+  {
+    "scenario": "unsupported locale",
+    "httpStatus": 400,
+    "body": {
+      "error": "invalid_request"
+    }
+  },
+  {
+    "scenario": "malformed JSON",
+    "httpStatus": 400,
+    "body": {
+      "error": "invalid_json"
+    }
+  },
+  {
+    "scenario": "oversized body",
+    "httpStatus": 413,
+    "body": {
+      "error": "body_too_large"
+    }
+  },
+  {
+    "scenario": "too many turns",
+    "httpStatus": 400,
+    "body": {
+      "error": "too_many_turns"
+    }
+  },
+  {
+    "scenario": "Real useChat posts Arabic locale and renders streamed OpenUI Badge",
+    "request": {
+      "turns": [
+        {
+          "role": "user",
+          "content": "اعرض المبيعات"
+        }
+      ],
+      "locale": "ar"
+    },
+    "renderedBadge": "جاهز"
+  },
+  {
+    "scenario": "Repository and served index have identical semantic entries and order",
+    "entries": 151,
+    "sections": [
+      "Start here",
+      "Components",
+      "Templates",
+      "Foundations",
+      "Guides",
+      "Demos"
+    ]
+  }
+]

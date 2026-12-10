@@ -1,0 +1,83 @@
+{
+  "surface": "README route handler, real Anthropic SDK, localhost synthetic SSE emulator; no external model or credentials",
+  "transcript": [
+    {
+      "request": {
+        "locale": "en",
+        "turns": [
+          {
+            "role": "user",
+            "content": "Show sales"
+          }
+        ]
+      },
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "stream": "root = Badge(\"جاهز\", \"success\")\n",
+      "provider": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 2048,
+        "localeInstructions": "en",
+        "personaDelivered": true,
+        "componentSteeringDelivered": true
+      }
+    },
+    {
+      "request": {
+        "locale": "ar",
+        "turns": [
+          {
+            "role": "user",
+            "content": "اعرض المبيعات"
+          }
+        ]
+      },
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "stream": "root = Badge(\"جاهز\", \"success\")\n",
+      "provider": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 2048,
+        "localeInstructions": "ar",
+        "personaDelivered": true,
+        "componentSteeringDelivered": true
+      }
+    },
+    {
+      "guard": "invalid_request",
+      "status": 400,
+      "response": {
+        "error": "invalid_request"
+      }
+    },
+    {
+      "guard": "missing_user_turn",
+      "status": 400,
+      "response": {
+        "error": "missing_user_turn"
+      }
+    },
+    {
+      "guard": "too_many_turns",
+      "status": 400,
+      "response": {
+        "error": "too_many_turns"
+      }
+    },
+    {
+      "guard": "body_too_large",
+      "status": 413,
+      "response": {
+        "error": "body_too_large"
+      }
+    },
+    {
+      "guard": "invalid_json",
+      "status": 400
+    },
+    {
+      "guard": "missing_api_key",
+      "status": 500
+    }
+  ]
+}

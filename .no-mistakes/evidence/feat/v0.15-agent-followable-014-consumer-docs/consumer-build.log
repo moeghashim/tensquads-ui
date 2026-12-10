@@ -1,0 +1,90 @@
+
+> @tensquads/ui@0.1.0 prepare
+> node scripts/build.mjs
+
+
+added 39 packages in 3s
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@tensquads/ui@0.1.0',
+npm warn EBADENGINE   required: { node: '26.x', pnpm: '10.x' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 10 packages in 1s
+Copied 52 portrait files to {run-worktree}/.qa-next-o37pLc/public/squadmates/portraits. Pass baseUrl="/squadmates/portraits" to <SquadmatePortraits>.
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 658ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1473ms
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.next/dev/types/**/*.ts'
+
+  Finished TypeScript in 707ms ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/4) ...
+  Generating static pages using 5 workers (1/4) 
+  Generating static pages using 5 workers (2/4) 
+  Generating static pages using 5 workers (3/4) 
+✓ Generating static pages using 5 workers (4/4) in 193ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+└ ƒ /api/chat
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+Node v20.20.2: README CSS, server layout, and route compiled in Next.js 16.5.1; copied 52 portraits and onboarding/dashboard templates.
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:5195
+- Network:       http://127.0.0.1:5195
+✓ Ready in 61ms
+✓ Running next.config.ts took 14ms
+Production SSR returned the copied Dashboard and onboarding menu; provider portrait URL served HTTP 200.
+en: documented route returned HTTP 200 with streamed Ready |  | ```openui | root = Badge("Ready", "success") | ```. Real SDK sent model, max_tokens=2048, persona and named-component guidance to localhost.
+ar: documented route returned HTTP 200 with streamed مرحبا |  | ```openui | root = Badge("جاهز", "success") | ```. Real SDK sent model, max_tokens=2048, persona and named-component guidance to localhost.
+Guard: HTTP 400 invalid_request; no provider request.
+Guard: HTTP 400 missing_user_turn; no provider request.
+Guard: HTTP 400 missing_user_turn; no provider request.
+Guard: HTTP 400 too_many_turns; no provider request.
+Guard: HTTP 413 body_too_large; no provider request.
+Browser: default README layout follows light OS, then restores stored dark preference.
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 13ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 462ms
+  Running TypeScript ...
+  Finished TypeScript in 243ms ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/4) ...
+  Generating static pages using 5 workers (1/4) 
+  Generating static pages using 5 workers (2/4) 
+  Generating static pages using 5 workers (3/4) 
+✓ Generating static pages using 5 workers (4/4) in 193ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+└ ƒ /api/chat
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:5195
+- Network:       http://127.0.0.1:5195
+✓ Ready in 61ms
+✓ Running next.config.ts took 14ms
+Fixed-theme README variant: dark survives light OS and conflicting stored light preference, with themeInitScript omitted.
+All consumer checks completed against local production Next.js and the real SDK with synthetic localhost inputs.

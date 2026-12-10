@@ -1,0 +1,50 @@
+ WARN  Unsupported engine: wanted: {"node":"26.x"} (current: {"node":"v20.20.2","pnpm":"10.34.9"})
+
+> @tensquads/ui@0.1.0 check:next {run-worktree}
+> node scripts/check-next.mjs
+
+
+> @tensquads/ui@0.1.0 prepare
+> node scripts/build.mjs
+
+
+added 33 packages in 3s
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@tensquads/ui@0.1.0',
+npm warn EBADENGINE   required: { node: '26.x', pnpm: '10.x' },
+npm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }
+npm warn EBADENGINE }
+
+added 10 packages in 1s
+Copied 52 portrait files to {run-worktree}/.test-next-DHxN75/public/squadmates/portraits. Pass baseUrl="/squadmates/portraits" to <SquadmatePortraits>.
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 686ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1375ms
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.next/dev/types/**/*.ts'
+
+  Finished TypeScript in 532ms ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/4) ...
+  Generating static pages using 5 workers (1/4) 
+  Generating static pages using 5 workers (2/4) 
+  Generating static pages using 5 workers (3/4) 
+✓ Generating static pages using 5 workers (4/4) in 181ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+└ ƒ /api/chat
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+Next.js App Router proof passed (RTL/dark SSR Dashboard, 52 portraits, 79 OpenUI components in route handler).

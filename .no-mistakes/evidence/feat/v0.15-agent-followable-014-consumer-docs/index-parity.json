@@ -1,0 +1,627 @@
+{
+  "contract": "Task 014: repository and live indexes list the same entries and order",
+  "entries": [
+    {
+      "section": "Start here"
+    },
+    {
+      "title": "Design guide",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/guide.md"
+    },
+    {
+      "title": "Setup and API",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/get-started.md"
+    },
+    {
+      "title": "Agent skill",
+      "target": ".agents/skills/tensquads-ui/SKILL.md"
+    },
+    {
+      "title": "Home",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/index.md"
+    },
+    {
+      "section": "Components"
+    },
+    {
+      "title": "Components index",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components.md"
+    },
+    {
+      "title": "Accordion",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Accordion.md"
+    },
+    {
+      "title": "ActivityFeed",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/ActivityFeed.md"
+    },
+    {
+      "title": "AgentRun",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/AgentRun.md"
+    },
+    {
+      "title": "AlertBanner",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/AlertBanner.md"
+    },
+    {
+      "title": "AlertDialog",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/AlertDialog.md"
+    },
+    {
+      "title": "ApprovalCard",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/ApprovalCard.md"
+    },
+    {
+      "title": "Autocomplete",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Autocomplete.md"
+    },
+    {
+      "title": "Avatar",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Avatar.md"
+    },
+    {
+      "title": "AvatarStack",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/AvatarStack.md"
+    },
+    {
+      "title": "Badge",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Badge.md"
+    },
+    {
+      "title": "BarChart",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart.md"
+    },
+    {
+      "title": "Bars",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars.md"
+    },
+    {
+      "title": "BranchSwitcher",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/BranchSwitcher.md"
+    },
+    {
+      "title": "Breadcrumbs",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Breadcrumbs.md"
+    },
+    {
+      "title": "BulkGeneration",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/BulkGeneration.md"
+    },
+    {
+      "title": "Button",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Button.md"
+    },
+    {
+      "title": "Canvas",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Canvas.md"
+    },
+    {
+      "title": "Card",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Card.md"
+    },
+    {
+      "title": "Chat",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Chat.md"
+    },
+    {
+      "title": "ChatLauncher",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/ChatLauncher.md"
+    },
+    {
+      "title": "ChatReply",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/ChatReply.md"
+    },
+    {
+      "title": "Checkbox",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Checkbox.md"
+    },
+    {
+      "title": "Chip",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Chip.md"
+    },
+    {
+      "title": "Citation",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Citation.md"
+    },
+    {
+      "title": "CodeBlock",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/CodeBlock.md"
+    },
+    {
+      "title": "Combobox",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Combobox.md"
+    },
+    {
+      "title": "CommandPalette",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/CommandPalette.md"
+    },
+    {
+      "title": "CompetitorMap",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/CompetitorMap.md"
+    },
+    {
+      "title": "CopyButton",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/CopyButton.md"
+    },
+    {
+      "title": "CopyField",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/CopyField.md"
+    },
+    {
+      "title": "CurrencyInput",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/CurrencyInput.md"
+    },
+    {
+      "title": "DataTable",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/DataTable.md"
+    },
+    {
+      "title": "DateRangePicker",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/DateRangePicker.md"
+    },
+    {
+      "title": "Dialog",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Dialog.md"
+    },
+    {
+      "title": "Distribution",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Distribution.md"
+    },
+    {
+      "title": "Drawer",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Drawer.md"
+    },
+    {
+      "title": "EmptyState",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/EmptyState.md"
+    },
+    {
+      "title": "Feedback",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Feedback.md"
+    },
+    {
+      "title": "Field",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Field.md"
+    },
+    {
+      "title": "FileInput",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/FileInput.md"
+    },
+    {
+      "title": "Form",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Form.md"
+    },
+    {
+      "title": "GenerationQueue",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/GenerationQueue.md"
+    },
+    {
+      "title": "GoalCard",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/GoalCard.md"
+    },
+    {
+      "title": "HoursGrid",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/HoursGrid.md"
+    },
+    {
+      "title": "HoverCard",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/HoverCard.md"
+    },
+    {
+      "title": "Icon",
+      "target": "packages/ui/src/icons/Icon.md"
+    },
+    {
+      "title": "InlineEdit",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/InlineEdit.md"
+    },
+    {
+      "title": "Input",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Input.md"
+    },
+    {
+      "title": "InsightCard",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/InsightCard.md"
+    },
+    {
+      "title": "Inspector",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Inspector.md"
+    },
+    {
+      "title": "Kbd",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Kbd.md"
+    },
+    {
+      "title": "LiveRuns",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/LiveRuns.md"
+    },
+    {
+      "title": "Menu",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Menu.md"
+    },
+    {
+      "title": "Meter",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Meter.md"
+    },
+    {
+      "title": "MiniMap",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/MiniMap.md"
+    },
+    {
+      "title": "Node",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Node.md"
+    },
+    {
+      "title": "NumberInput",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/NumberInput.md"
+    },
+    {
+      "title": "OtpInput",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/OtpInput.md"
+    },
+    {
+      "title": "OwnerMessageView",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/OwnerMessageView.md"
+    },
+    {
+      "title": "PageHeader",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/PageHeader.md"
+    },
+    {
+      "title": "Pagination",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Pagination.md"
+    },
+    {
+      "title": "Palette",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Palette.md"
+    },
+    {
+      "title": "PasswordInput",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/PasswordInput.md"
+    },
+    {
+      "title": "PhoneInput",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/PhoneInput.md"
+    },
+    {
+      "title": "Popover",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Popover.md"
+    },
+    {
+      "title": "Progress",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Progress.md"
+    },
+    {
+      "title": "Radio",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Radio.md"
+    },
+    {
+      "title": "Rating",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Rating.md"
+    },
+    {
+      "title": "RecordTable",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/RecordTable.md"
+    },
+    {
+      "title": "RollingNumber",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/RollingNumber.md"
+    },
+    {
+      "title": "RunWaterfall",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/RunWaterfall.md"
+    },
+    {
+      "title": "ScatterPlot",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/ScatterPlot.md"
+    },
+    {
+      "title": "SegmentedControl",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/SegmentedControl.md"
+    },
+    {
+      "title": "Select",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Select.md"
+    },
+    {
+      "title": "Sidebar",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Sidebar.md"
+    },
+    {
+      "title": "Skeleton",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Skeleton.md"
+    },
+    {
+      "title": "Slider",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Slider.md"
+    },
+    {
+      "title": "SplitButton",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/SplitButton.md"
+    },
+    {
+      "title": "Squadmate",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Squadmate.md"
+    },
+    {
+      "title": "StageTrack",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/StageTrack.md"
+    },
+    {
+      "title": "StarterCards",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/StarterCards.md"
+    },
+    {
+      "title": "StatTile",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile.md"
+    },
+    {
+      "title": "StatusIcon",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatusIcon.md"
+    },
+    {
+      "title": "Suggestions",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Suggestions.md"
+    },
+    {
+      "title": "Switch",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Switch.md"
+    },
+    {
+      "title": "Tabs",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tabs.md"
+    },
+    {
+      "title": "TaskQueue",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/TaskQueue.md"
+    },
+    {
+      "title": "Textarea",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Textarea.md"
+    },
+    {
+      "title": "ThemeToggle",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/ThemeToggle.md"
+    },
+    {
+      "title": "TimeInput",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/TimeInput.md"
+    },
+    {
+      "title": "Timeline",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Timeline.md"
+    },
+    {
+      "title": "Toast",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Toast.md"
+    },
+    {
+      "title": "TokenInput",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/TokenInput.md"
+    },
+    {
+      "title": "Toolbar",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Toolbar.md"
+    },
+    {
+      "title": "Tooltip",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tooltip.md"
+    },
+    {
+      "title": "Tree",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/Tree.md"
+    },
+    {
+      "title": "WebsiteBuildFrame",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/WebsiteBuildFrame.md"
+    },
+    {
+      "title": "WorkflowCard",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/components/WorkflowCard.md"
+    },
+    {
+      "section": "Templates"
+    },
+    {
+      "title": "Templates index",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates.md"
+    },
+    {
+      "title": "App shell",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/app-shell.md"
+    },
+    {
+      "title": "Chat",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/chat.md"
+    },
+    {
+      "title": "Dashboard",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/dashboard.md"
+    },
+    {
+      "title": "List and detail",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/list-detail.md"
+    },
+    {
+      "title": "List and table",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/list.md"
+    },
+    {
+      "title": "Onboarding demo",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/onboarding.md"
+    },
+    {
+      "title": "Products",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/products.md"
+    },
+    {
+      "title": "Settings",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/settings.md"
+    },
+    {
+      "title": "Team board",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/templates/team-board.md"
+    },
+    {
+      "title": "Workflow builder",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/nodes.md"
+    },
+    {
+      "title": "Workflows",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/workflows.md"
+    },
+    {
+      "section": "Foundations"
+    },
+    {
+      "title": "Foundations index",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations.md"
+    },
+    {
+      "title": "Colour",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/colour.md"
+    },
+    {
+      "title": "Typography",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/typography.md"
+    },
+    {
+      "title": "Spacing",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/spacing.md"
+    },
+    {
+      "title": "Radius",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/radius.md"
+    },
+    {
+      "title": "Shadow",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/shadow.md"
+    },
+    {
+      "title": "Motion",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/motion.md"
+    },
+    {
+      "title": "Logo",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/logo.md"
+    },
+    {
+      "title": "Squadmates",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots.md"
+    },
+    {
+      "title": "Mascot motion",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion.md"
+    },
+    {
+      "section": "Guides"
+    },
+    {
+      "title": "Principles",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/principles.md"
+    },
+    {
+      "title": "Data display",
+      "target": "design/agent-ui/data-display.md"
+    },
+    {
+      "title": "TensquadsRenderer",
+      "target": "packages/ui/src/openui/TensquadsRenderer.md"
+    },
+    {
+      "title": "Fonts",
+      "target": "packages/ui/src/fonts/README.md"
+    },
+    {
+      "title": "Product screens",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens.md"
+    },
+    {
+      "title": "Page designs",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/pages.md"
+    },
+    {
+      "title": "Mascot states",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/mascot-states.md"
+    },
+    {
+      "title": "Squadmates in the sidebar",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/pages/squadmates-sidebar.md"
+    },
+    {
+      "title": "Sign up: business and mission",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/onboarding.md"
+    },
+    {
+      "title": "Sign in",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/sign-in.md"
+    },
+    {
+      "title": "Platform admin: all companies",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/accounts.md"
+    },
+    {
+      "title": "Platform admin: squad images",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/agent-images.md"
+    },
+    {
+      "title": "Overview",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/main.md"
+    },
+    {
+      "title": "Chat with the master",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/chat.md"
+    },
+    {
+      "title": "Squads",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/agents.md"
+    },
+    {
+      "title": "Squad dashboard: Support",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/agent-detail.md"
+    },
+    {
+      "title": "Squad traffic and messaging",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/traffic.md"
+    },
+    {
+      "title": "Rules and limits",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/reference/screens/rules.md"
+    },
+    {
+      "section": "Demos"
+    },
+    {
+      "title": "Workflow builder",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/nodes.md"
+    },
+    {
+      "title": "Workflows",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/workflows.md"
+    },
+    {
+      "title": "Chat",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/chat.md"
+    },
+    {
+      "title": "Store owner dashboard",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/home.md"
+    },
+    {
+      "title": "Platform admin dashboard",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/admin.md"
+    },
+    {
+      "title": "Support triage",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/nodes/support.md"
+    },
+    {
+      "title": "Order review",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/nodes/orders.md"
+    },
+    {
+      "title": "Store onboarding",
+      "target": "https://tensquads-ui-preview.mohanadgh.workers.dev/nodes/onboarding.md"
+    }
+  ]
+}

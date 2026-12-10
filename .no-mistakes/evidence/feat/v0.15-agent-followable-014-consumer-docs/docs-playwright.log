@@ -1,0 +1,41 @@
+[WebServer] (node:99708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 26 tests using 2 workers
+
+(node:99738) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:99737) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/26] e2e/agent-docs.spec.ts:88:1 › Markdown twins preserve source content and the HTML locale
+[2/26] e2e/agent-docs.spec.ts:8:1 › the agent index covers every page and the full document follows index order
+[3/26] e2e/agent-docs.spec.ts:130:1 › shadow Markdown retains both source theme values in each locale and the full document
+[4/26] e2e/agent-docs.spec.ts:140:1 › Markdown endpoints support HEAD and report unknown paths
+[5/26] e2e/design-guide.spec.ts:8:1 › the design guide renders from Foundations with Markdown alternate link
+[6/26] e2e/design-guide.spec.ts:25:1 › the Markdown twin serves the guide and every internal link returns HTTP 200
+[7/26] e2e/get-started.spec.ts:6:1 › getting started covers agent setup
+[8/26] e2e/get-started.spec.ts:43:1 › getting started code blocks copy their content
+[9/26] e2e/get-started.spec.ts:66:2 › copy control keeps its width with no-preference motion
+[10/26] e2e/get-started.spec.ts:66:2 › copy control keeps its width with reduce motion
+[11/26] e2e/markdown-headings.spec.ts:43:2 › /foundations Markdown headings match the rendered main content
+[12/26] e2e/markdown-headings.spec.ts:43:2 › /foundations/colour Markdown headings match the rendered main content
+[13/26] e2e/markdown-headings.spec.ts:43:2 › /foundations/typography Markdown headings match the rendered main content
+[14/26] e2e/markdown-headings.spec.ts:43:2 › /foundations/spacing Markdown headings match the rendered main content
+[15/26] e2e/markdown-headings.spec.ts:43:2 › /foundations/radius Markdown headings match the rendered main content
+[16/26] e2e/markdown-headings.spec.ts:43:2 › /foundations/shadow Markdown headings match the rendered main content
+[17/26] e2e/markdown-headings.spec.ts:43:2 › /foundations/motion Markdown headings match the rendered main content
+[18/26] e2e/markdown-headings.spec.ts:43:2 › /foundations/logo Markdown headings match the rendered main content
+[19/26] e2e/markdown-headings.spec.ts:43:2 › /foundations/mascots Markdown headings match the rendered main content
+[20/26] e2e/markdown-headings.spec.ts:43:2 › /foundations/mascots/motion Markdown headings match the rendered main content
+[21/26] e2e/markdown-headings.spec.ts:43:2 › /foundations/guide Markdown headings match the rendered main content
+[22/26] e2e/markdown-headings.spec.ts:43:2 › /foundations/principles Markdown headings match the rendered main content
+[23/26] e2e/markdown-headings.spec.ts:43:2 › /reference/screens Markdown headings match the rendered main content
+[24/26] e2e/markdown-headings.spec.ts:43:2 › /reference/pages Markdown headings match the rendered main content
+[25/26] e2e/markdown-headings.spec.ts:43:2 › /reference/mascot-states Markdown headings match the rendered main content
+[26/26] e2e/markdown-headings.spec.ts:43:2 › /get-started Markdown headings match the rendered main content
+  26 passed (6.3s)

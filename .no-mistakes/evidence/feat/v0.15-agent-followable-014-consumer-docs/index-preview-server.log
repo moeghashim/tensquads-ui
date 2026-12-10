@@ -1,0 +1,300 @@
+
+> @tensquads/preview@ preview {run-worktree}/apps/preview
+> wrangler dev --config dist/server/wrangler.json --ip 127.0.0.1 --port ${PREVIEW_PORT:-5173}
+
+
+ ⛅️ wrangler 4.163.0 (update available 4.172.1)
+───────────────────────────────────────────────
+Attaching additional modules:
+┌──────────────────────────────────────────────────────────┬──────┬─────────────┐
+│ Name                                                     │ Type │ Size        │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/-dashboards.shared-25A1hr33.js                    │ esm  │ 20.06 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/Match-CRFDYm6I.js                                 │ esm  │ 15.14 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/TensquadsRenderer-CzBhJT3N.js                     │ esm  │ 2052.69 KiB │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/__23tanstack-start-server-fn-resolver-Bg8X6VN2.js │ esm  │ 0.97 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/_tanstack-start-manifest_v-CTP00xWm.js            │ esm  │ 10.76 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/_virtual_agent-docs-BdKcLgmC.js                   │ esm  │ 3525.72 KiB │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/agent--co-rdWe.js                                 │ esm  │ 74.23 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/announce-D5bOCEsg.js                              │ esm  │ 1.72 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/builder-DOEh4-o2.js                               │ esm  │ 58.14 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/catalog-BFSUjF7I.js                               │ esm  │ 2.32 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/catalog-preview-Bf7hCp3k.js                       │ esm  │ 55.71 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/chat-ZSQhBd5E.js                                  │ esm  │ 32.45 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/chat-parts-CkmgEyaw.js                            │ esm  │ 0.30 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/components._name-D6ZftBE3.js                      │ esm  │ 1.42 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/components._name-DaDyTVgB.js                      │ esm  │ 409.49 KiB  │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/components._name-o2ZZcvYu.js                      │ esm  │ 312.51 KiB  │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/components.index-B_ExxGTz.js                      │ esm  │ 7.49 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/components.index-Bw45HR6k.js                      │ esm  │ 0.76 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/copy-D4mi8B5H.js                                  │ esm  │ 9.30 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/copy-bFAqOdRF.js                                  │ esm  │ 59.38 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/createServerFn-UEN-rBaD.js                        │ esm  │ 15.31 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/createServerRpc-BObr2fk3.js                       │ esm  │ 0.50 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/createSsrRpc-Bod-1QwW.js                          │ esm  │ 0.70 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/dashboards.admin-CzflOXEq.js                      │ esm  │ 46.90 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/dashboards.home-CsMJcg6n.js                       │ esm  │ 14.45 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/demo-workflows-CMD7uP9i.js                        │ esm  │ 5.01 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/design-reference-BArw_DsM.js                      │ esm  │ 2.24 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/docs-drawer-context-BqsFIAwy.js                   │ esm  │ 0.61 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/docs-nav-DUWTlvPt.js                              │ esm  │ 23.31 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/docs-rail-2SXCj94n.js                             │ esm  │ 2.98 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/docs-sidebar-CsFtHR78.js                          │ esm  │ 8.83 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/empty-plugin-adapters-DTSSVfEP.js                 │ esm  │ 0.34 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/events-iB7ZfZRU.js                                │ esm  │ 4.06 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/findable-rows-BznYFJjj.js                         │ esm  │ 8.64 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/foundations._name-DBQqJy23.js                     │ esm  │ 52.05 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/foundations._name-DXOjupiE.js                     │ esm  │ 47.42 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/foundations.guide-DkAb_X5h.js                     │ esm  │ 49.23 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/foundations.index-BQeXzB82.js                     │ esm  │ 2.10 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/foundations.mascots.motion-DPK-BMwd.js            │ esm  │ 14.69 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/foundations.principles-BThJYtj9.js                │ esm  │ 10.28 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/get-started-DrWYttJp.js                           │ esm  │ 10.98 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/get-started-examples-BSKO3JOZ.js                  │ esm  │ 3.91 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/home-BQBY8tba.js                                  │ esm  │ 1.49 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/keyboard-CPHahWha.js                              │ esm  │ 10.71 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/lazyRouteComponent-3P-wJO8S.js                    │ esm  │ 12.34 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/markdown-document-BmKCehDj.js                     │ esm  │ 11.15 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/markdown-path-DiNxk2X5.js                         │ esm  │ 0.26 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/nodes._id-C0rdC_OK.js                             │ esm  │ 0.61 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/nodes._id-yOyBdDcZ.js                             │ esm  │ 0.65 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/nodes.index-DXa2XINI.js                           │ esm  │ 0.59 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/not-found-BztsmqMG.js                             │ esm  │ 0.98 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/panel-CrOQEREO.js                                 │ esm  │ 26.45 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/react-dom-DTQL-SzS.js                             │ esm  │ 24.40 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/redirect-DeoiWsyG.js                              │ esm  │ 1.77 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference-OzFIsw-Y.js                             │ esm  │ 4.09 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference-viewer-Cqam-87F.js                      │ esm  │ 1.75 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference.mascot-states-D92uSsfx.js               │ esm  │ 10.24 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference.pages._id-0eoxPlyU.js                   │ esm  │ 0.69 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference.pages._id-h9wUgAoK.js                   │ esm  │ 2.44 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference.pages.index-H5nOfWzq.js                 │ esm  │ 3.80 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference.screens._id-Bvv82S6t.js                 │ esm  │ 2.60 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference.screens._id-tpGKCvZD.js                 │ esm  │ 0.71 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/reference.screens.index-ChV_L5Js.js               │ esm  │ 2.41 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/router-BJGlYV3h.js                                │ esm  │ 45.30 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/routes-Cb4YVeOB.js                                │ esm  │ 46.90 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/sheet-QcXegJh9.js                                 │ esm  │ 69.96 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/sheet-presentation-BaDFcdqD.js                    │ esm  │ 3.38 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/site-theme-dK5QThVN.js                            │ esm  │ 2.11 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/squadmate-states-BY1TUfUX.js                      │ esm  │ 1.01 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/squadmates-BjvrnA43.js                            │ esm  │ 17.33 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/start-B2TQLI4g.js                                 │ esm  │ 0.33 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/state-_yzo9OYc.js                                 │ esm  │ 315.10 KiB  │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/template-catalog-Bh1GWuK7.js                      │ esm  │ 59.93 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/templates._name-437dtmZJ.js                       │ esm  │ 1004.24 KiB │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/templates._name-Bow70arA.js                       │ esm  │ 1.23 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/templates._name-CFcprpLZ.js                       │ esm  │ 1.18 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/templates.index-B31mKtlX.js                       │ esm  │ 36.84 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/templates.index-GNl20fCP.js                       │ esm  │ 0.73 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/tokens-BHUdFg-F.js                                │ esm  │ 52.52 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/useMatch-VC84Fetl.js                              │ esm  │ 130.89 KiB  │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/useNavigate-D_fUHS8c.js                           │ esm  │ 1.22 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/useRouterState-DYk8JZQy.js                        │ esm  │ 1.21 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/utils-ChyMNXeA.js                                 │ esm  │ 0.63 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/workflow-examples-BgBkbZs_.js                     │ esm  │ 93.83 KiB   │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/workflows-B5YrJPmN.js                             │ esm  │ 2.39 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/workflows-BgN4GdNo.js                             │ esm  │ 0.40 KiB    │
+├──────────────────────────────────────────────────────────┼──────┼─────────────┤
+│ Total (86 modules)                                       │      │ 8983.85 KiB │
+└──────────────────────────────────────────────────────────┴──────┴─────────────┘
+⎔ Starting local server...
+Wrangler detected this dev session is running in an AI agent.
+The Local Explorer API is available at http://127.0.0.1:5197/cdn-cgi/local/explorer/api
+Useful routes:
+  GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/local/workers - local Workers and bindings
+  POST http://127.0.0.1:5197/cdn-cgi/local/explorer/api/local/scheduled?worker=<name> - invoke a Worker's scheduled handler; cron is required (see the OpenAPI schema for the full request)
+  GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/storage/kv/namespaces - KV namespaces
+  GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/d1/database - D1 databases
+  GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/r2/buckets - R2 buckets
+  GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/workers/durable_objects/namespaces - Durable Object namespaces
+  GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api/workflows - Workflows
+  POST http://127.0.0.1:5197/cdn-cgi/local/explorer/api/local/observability/query - run a read-only SQL query (SELECT/WITH only) over captured request traces and console logs. Tables: spans, logs (read attributes via json(attributes)). Example:
+    curl -X POST http://127.0.0.1:5197/cdn-cgi/local/explorer/api/local/observability/query -H 'Content-Type: application/json' -d '{"sql":"SELECT service, name, outcome, duration_ms FROM spans WHERE parent_id IS NULL LIMIT 20"}'
+  POST http://127.0.0.1:5197/cdn-cgi/local/explorer/api/local/observability/clear - clear all captured traces and logs
+If the routes above don't cover what you need, fetch the full OpenAPI schema (large - use only as a last resort):
+  GET http://127.0.0.1:5197/cdn-cgi/local/explorer/api - OpenAPI schema
+[wrangler:info] Ready on http://127.0.0.1:5197
+[wrangler:info] GET /llms.txt 200 OK (151ms)
+[wrangler:info] GET /llms.txt 200 OK (2ms)
+[wrangler:info] GET /get-started 200 OK (59ms)
+[wrangler:info] GET /assets/wordmark-BEzLug2R.svg 200 OK (3ms)
+[wrangler:info] GET /assets/index-CltQJ16b.css 200 OK (4ms)
+[wrangler:info] GET /assets/components-index-igDT1356.css 200 OK (5ms)
+[wrangler:info] GET /assets/docs-nav-DJgGLkgl.css 200 OK (7ms)
+[wrangler:info] GET /assets/wordmark-dark-3dhnJpW-.svg 200 OK (6ms)
+[wrangler:info] GET /assets/templates-CMbVLelt.css 200 OK (8ms)
+[wrangler:info] GET /assets/list-detail-0Q6JyhDx.css 200 OK (8ms)
+[wrangler:info] GET /assets/index-DlWUSaon.js 200 OK (3ms)
+[wrangler:info] GET /assets/popup-DrrGQbDj.js 200 OK (4ms)
+[wrangler:info] GET /assets/sides-BZxMSKhL.js 200 OK (6ms)
+[wrangler:info] GET /assets/catalog-SFERPSTU.js 200 OK (6ms)
+[wrangler:info] GET /assets/presence-CShGQVjt.js 200 OK (7ms)
+[wrangler:info] GET /assets/events-Cr8R8iaH.js 200 OK (7ms)
+[wrangler:info] GET /assets/state-DK4ftl7z.js 200 OK (5ms)
+[wrangler:info] GET /assets/dialog-parts-CO9Y8LoF.js 200 OK (5ms)
+[wrangler:info] GET /assets/keyboard-p25FCWdg.js 200 OK (8ms)
+[wrangler:info] GET /assets/shortcut-slot-BHfPQ-8A.js 200 OK (8ms)
+[wrangler:info] GET /assets/dialog-parts-Bxwo5iRY.js 200 OK (8ms)
+[wrangler:info] GET /assets/Dialog-BF9QreXu.js 200 OK (5ms)
+[wrangler:info] GET /assets/Drawer-j34vCYeu.js 200 OK (5ms)
+[wrangler:info] GET /assets/sheet-WEJnWobP.js 200 OK (5ms)
+[wrangler:info] GET /assets/modal-attribute-CIUCkTGV.js 200 OK (5ms)
+[wrangler:info] GET /assets/HoverCard-rrrDE-ij.js 200 OK (6ms)
+[wrangler:info] GET /assets/Popover-BwdWK95S.js 200 OK (6ms)
+[wrangler:info] GET /assets/panel-C8AMOoJt.js 200 OK (4ms)
+[wrangler:info] GET /assets/announce-DrmHklze.js 200 OK (4ms)
+[wrangler:info] GET /assets/copy-BcFGVVGD.js 200 OK (4ms)
+[wrangler:info] GET /assets/IBMPlexSans-Regular-B_s_wmKv.woff2 200 OK (5ms)
+[wrangler:info] GET /assets/IBMPlexSans-Medium-DlylhkIy.woff2 200 OK (5ms)
+[wrangler:info] GET /assets/IBMPlexSans-SemiBold-ijaWZGYt.woff2 200 OK (5ms)
+[wrangler:info] GET /assets/JetBrainsMono-Regular-BQaDgvhP.woff2 200 OK (4ms)
+[wrangler:info] GET /assets/reference-C8-tQwdH.js 200 OK (4ms)
+[wrangler:info] GET /assets/lazyRouteComponent-yWJDKPsX.js 200 OK (4ms)
+[wrangler:info] GET /assets/template-catalog-CHZRrYQe.js 200 OK (4ms)
+[wrangler:info] GET /assets/useNavigate-DAoqut0J.js 200 OK (6ms)
+[wrangler:info] GET /assets/createServerFn-CK1R7Mkd.js 200 OK (6ms)
+[wrangler:info] GET /assets/demo-workflows-B0tGE0oH.js 200 OK (5ms)
+[wrangler:info] GET /assets/AlertDialog-ZtSh5vFz.js 200 OK (5ms)
+[wrangler:info] GET /assets/get-started-CmYBHiaR.js 200 OK (5ms)
+[wrangler:info] GET /assets/docs-sidebar-DrA4KQ3d.js 200 OK (4ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2 200 OK (5ms)
+[wrangler:info] GET /assets/docs-rail-Ln6ONTOa.js 200 OK (4ms)
+[wrangler:info] GET /assets/docs-nav-CmluJr_p.js 200 OK (4ms)
+[wrangler:info] GET /assets/copy-CDyWba7H.js 200 OK (5ms)
+[wrangler:info] GET /assets/get-started-examples-CJVTdg5H.js 200 OK (4ms)
+[wrangler:info] GET /foundations/guide 200 OK (18ms)
+[wrangler:info] GET /assets/wordmark-BEzLug2R.svg 304 Not Modified (2ms)
+[wrangler:info] GET /assets/wordmark-dark-3dhnJpW-.svg 304 Not Modified (2ms)
+[wrangler:info] GET /assets/templates-CMbVLelt.css 304 Not Modified (3ms)
+[wrangler:info] GET /assets/list-detail-0Q6JyhDx.css 304 Not Modified (3ms)
+[wrangler:info] GET /assets/index-CltQJ16b.css 304 Not Modified (3ms)
+[wrangler:info] GET /assets/components-index-igDT1356.css 304 Not Modified (3ms)
+[wrangler:info] GET /assets/docs-nav-DJgGLkgl.css 304 Not Modified (4ms)
+[wrangler:info] GET /assets/index-DlWUSaon.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/popup-DrrGQbDj.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/presence-CShGQVjt.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/events-Cr8R8iaH.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/sides-BZxMSKhL.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/catalog-SFERPSTU.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/state-DK4ftl7z.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/dialog-parts-Bxwo5iRY.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/dialog-parts-CO9Y8LoF.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/JetBrainsMono-Regular-BQaDgvhP.woff2 304 Not Modified (2ms)
+[wrangler:info] GET /assets/IBMPlexSans-SemiBold-ijaWZGYt.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/IBMPlexSans-Medium-DlylhkIy.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/IBMPlexSans-Regular-B_s_wmKv.woff2 304 Not Modified (3ms)
+[wrangler:info] GET /assets/keyboard-p25FCWdg.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/shortcut-slot-BHfPQ-8A.js 304 Not Modified (1ms)
+[wrangler:info] GET /assets/Drawer-j34vCYeu.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/sheet-WEJnWobP.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Dialog-BF9QreXu.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/modal-attribute-CIUCkTGV.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/HoverCard-rrrDE-ij.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/Popover-BwdWK95S.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/panel-C8AMOoJt.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/announce-DrmHklze.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/lazyRouteComponent-yWJDKPsX.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/template-catalog-CHZRrYQe.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/copy-BcFGVVGD.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/reference-C8-tQwdH.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/useNavigate-DAoqut0J.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/createServerFn-CK1R7Mkd.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/AlertDialog-ZtSh5vFz.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/demo-workflows-B0tGE0oH.js 304 Not Modified (3ms)
+[wrangler:info] GET /assets/foundations.guide-C93_k5tQ.js 200 OK (3ms)
+[wrangler:info] GET /assets/markdown-document-CIlMDyqa.js 200 OK (3ms)
+[wrangler:info] GET /assets/docs-sidebar-DrA4KQ3d.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/docs-nav-CmluJr_p.js 304 Not Modified (4ms)
+[wrangler:info] GET /assets/docs-rail-Ln6ONTOa.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/copy-CDyWba7H.js 304 Not Modified (2ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Medium-CRRMh-dh.woff2 304 Not Modified (2ms)
+[wrangler:info] GET /assets/IBMPlexSansArabic-Regular-B2a76lLF.woff2 200 OK (2ms)
+{run-worktree}/apps/preview:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @tensquads/preview@ preview: `wrangler dev --config dist/server/wrangler.json --ip 127.0.0.1 --port ${PREVIEW_PORT:-5173}`
+Exit status 143

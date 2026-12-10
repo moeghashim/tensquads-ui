@@ -1,0 +1,25 @@
+[WebServer] (node:99827) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 9 tests using 2 workers
+
+(node:99857) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:99856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/9] e2e/consumer-docs-live.spec.ts:14:1 › capture the localized Next.js setup and design guide as rendered
+[2/9] e2e/consumer-docs-live.spec.ts:5:1 › repository and served indexes expose the same ordered documents
+[3/9] e2e/helpers/locale-theme-smoke.ts:85:2 › every parameterized file route has matching smoke URLs
+[4/9] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /get-started renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[5/9] e2e/page-width.spec.ts:17:2 › /foundations/guide uses the shared inline edges in ltr
+[6/9] e2e/page-width.spec.ts:17:2 › /get-started uses the shared inline edges in ltr
+[7/9] e2e/page-width.spec.ts:32:1 › header is 64px full width at every width and Menu opens site navigation below 1024px
+[8/9] e2e/page-width.spec.ts:59:1 › foundations article pages follow D50 edges at 1440, 1024 and 390px
+[9/9] e2e/page-width.spec.ts:79:1 › dashboards, chat and home span the full-width gutters without a site sidebar
+  2 skipped
+  7 passed (5.1s)

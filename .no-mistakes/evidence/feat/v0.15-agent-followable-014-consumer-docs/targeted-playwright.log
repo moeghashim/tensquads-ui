@@ -1,0 +1,57 @@
+[WebServer] (node:91330) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 41 tests using 2 workers
+
+(node:91361) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:91360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/41] e2e/agent-docs.spec.ts:8:1 › the agent index covers every page and the full document follows index order
+[2/41] e2e/agent-docs.spec.ts:88:1 › Markdown twins preserve source content and the HTML locale
+[3/41] e2e/agent-docs.spec.ts:130:1 › shadow Markdown retains both source theme values in each locale and the full document
+[4/41] e2e/agent-docs.spec.ts:140:1 › Markdown endpoints support HEAD and report unknown paths
+[5/41] e2e/design-guide.spec.ts:8:1 › the design guide renders from Foundations with Markdown alternate link
+[6/41] e2e/design-guide.spec.ts:25:1 › the Markdown twin serves the guide and every internal link returns HTTP 200
+[7/41] e2e/get-started.spec.ts:6:1 › getting started covers agent setup
+[8/41] e2e/get-started.spec.ts:43:1 › getting started code blocks copy their content
+[9/41] e2e/get-started.spec.ts:66:2 › copy control keeps its width with no-preference motion
+[10/41] e2e/get-started.spec.ts:66:2 › copy control keeps its width with reduce motion
+[11/41] e2e/helpers/locale-theme-smoke.ts:85:2 › every parameterized file route has matching smoke URLs
+[12/41] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (1/8) › smoke /get-started renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[13/41] e2e/markdown-headings.spec.ts:43:2 › /foundations Markdown headings match the rendered main content
+[14/41] e2e/markdown-headings.spec.ts:43:2 › /foundations/colour Markdown headings match the rendered main content
+[15/41] e2e/markdown-headings.spec.ts:43:2 › /foundations/typography Markdown headings match the rendered main content
+[16/41] e2e/markdown-headings.spec.ts:43:2 › /foundations/spacing Markdown headings match the rendered main content
+[17/41] e2e/markdown-headings.spec.ts:43:2 › /foundations/radius Markdown headings match the rendered main content
+[18/41] e2e/markdown-headings.spec.ts:43:2 › /foundations/shadow Markdown headings match the rendered main content
+[19/41] e2e/markdown-headings.spec.ts:43:2 › /foundations/mascots Markdown headings match the rendered main content
+[20/41] e2e/markdown-headings.spec.ts:43:2 › /foundations/mascots/motion Markdown headings match the rendered main content
+[21/41] e2e/markdown-headings.spec.ts:43:2 › /foundations/guide Markdown headings match the rendered main content
+[22/41] e2e/markdown-headings.spec.ts:43:2 › /reference/screens Markdown headings match the rendered main content
+[23/41] e2e/markdown-headings.spec.ts:43:2 › /reference/pages Markdown headings match the rendered main content
+[24/41] e2e/markdown-headings.spec.ts:43:2 › /reference/mascot-states Markdown headings match the rendered main content
+[25/41] e2e/markdown-headings.spec.ts:43:2 › /get-started Markdown headings match the rendered main content
+[26/41] e2e/page-width.spec.ts:20:2 › /foundations/guide uses the shared inline edges in ltr
+[27/41] e2e/page-width.spec.ts:20:2 › /get-started uses the shared inline edges in ltr
+[28/41] e2e/page-width.spec.ts:20:2 › /foundations uses the shared inline edges in ltr
+[29/41] e2e/page-width.spec.ts:20:2 › /foundations/colour uses the shared inline edges in ltr
+[30/41] e2e/page-width.spec.ts:20:2 › /foundations/typography uses the shared inline edges in ltr
+[31/41] e2e/page-width.spec.ts:20:2 › /foundations/spacing uses the shared inline edges in ltr
+[32/41] e2e/page-width.spec.ts:20:2 › /foundations/radius uses the shared inline edges in ltr
+[33/41] e2e/page-width.spec.ts:20:2 › /foundations/shadow uses the shared inline edges in ltr
+[34/41] e2e/page-width.spec.ts:20:2 › /foundations/mascots uses the shared inline edges in ltr
+[35/41] e2e/page-width.spec.ts:20:2 › /foundations/mascots/motion uses the shared inline edges in ltr
+[36/41] e2e/page-width.spec.ts:20:2 › /reference/screens uses the shared inline edges in ltr
+[37/41] e2e/page-width.spec.ts:20:2 › /reference/pages uses the shared inline edges in ltr
+[38/41] e2e/page-width.spec.ts:20:2 › /reference/mascot-states uses the shared inline edges in ltr
+[39/41] e2e/page-width.spec.ts:35:1 › header is 64px full width at every width and Menu opens site navigation below 1024px
+[40/41] e2e/page-width.spec.ts:62:1 › foundations article pages follow D50 edges at 1440, 1024 and 390px
+[41/41] e2e/page-width.spec.ts:82:1 › dashboards, chat and home span the full-width gutters without a site sidebar
+  2 skipped
+  39 passed (8.4s)

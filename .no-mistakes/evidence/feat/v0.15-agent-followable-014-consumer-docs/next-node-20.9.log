@@ -1,0 +1,200 @@
+npm ERR! code 1
+npm ERR! path {run-worktree}
+npm ERR! command failed
+npm ERR! command sh -c node scripts/build.mjs
+npm ERR! node:internal/errors:497
+npm ERR!     ErrorCaptureStackTrace(err);
+npm ERR!     ^
+npm ERR! 
+npm ERR! TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension "" for {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/bin/tsc. Loading extensionless files is not supported inside of "type":"module" package.json contexts. The package.json file {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/package.json caused this "type":"module" context. Try changing {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/bin/tsc to have a file extension. Note the "bin" field of package.json can point to a file with an extension, for example {"type":"module","bin":{"tsc":"./bin/tsc.js"}}
+npm ERR!     at new NodeError (node:internal/errors:406:5)
+npm ERR!     at Object.getFileProtocolModuleFormat [as file:] (node:internal/modules/esm/get_format:99:9)
+npm ERR!     at defaultGetFormat (node:internal/modules/esm/get_format:142:36)
+npm ERR!     at defaultLoad (node:internal/modules/esm/load:120:20)
+npm ERR!     at ModuleLoader.load (node:internal/modules/esm/loader:396:13)
+npm ERR!     at ModuleLoader.moduleProvider (node:internal/modules/esm/loader:278:56)
+npm ERR!     at new ModuleJob (node:internal/modules/esm/module_job:65:26)
+npm ERR!     at #createModuleJob (node:internal/modules/esm/loader:290:17)
+npm ERR!     at ModuleLoader.getJobFromResolveResult (node:internal/modules/esm/loader:248:34)
+npm ERR!     at ModuleLoader.getModuleJob (node:internal/modules/esm/loader:229:17) {
+npm ERR!   code: 'ERR_UNKNOWN_FILE_EXTENSION'
+npm ERR! }
+npm ERR! 
+npm ERR! Node.js v20.9.0
+npm ERR! node:internal/errors:866
+npm ERR!   const err = new Error(message);
+npm ERR!               ^
+npm ERR! 
+npm ERR! Error: Command failed: npx tsc -p tsconfig.build.json
+npm ERR!     at checkExecSyncError (node:child_process:890:11)
+npm ERR!     at execFileSync (node:child_process:926:15)
+npm ERR!     at file://{run-worktree}/scripts/build.mjs:9:1 {
+npm ERR!   status: 1,
+npm ERR!   signal: null,
+npm ERR!   output: [ null, null, null ],
+npm ERR!   pid: 88079,
+npm ERR!   stdout: null,
+npm ERR!   stderr: null
+npm ERR! }
+npm ERR! 
+npm ERR! Node.js v20.9.0
+
+npm ERR! A complete log of this run can be found in: ~/.npm/_logs/2026-12-10T07_40_58_531Z-debug-0.log
+node:internal/errors:866
+  const err = new Error(message);
+              ^
+
+Error: Command failed: npm pack --json --pack-destination {run-worktree}/.test-next-y840JO
+npm ERR! code 1
+npm ERR! path {run-worktree}
+npm ERR! command failed
+npm ERR! command sh -c node scripts/build.mjs
+npm ERR! node:internal/errors:497
+npm ERR!     ErrorCaptureStackTrace(err);
+npm ERR!     ^
+npm ERR! 
+npm ERR! TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension "" for {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/bin/tsc. Loading extensionless files is not supported inside of "type":"module" package.json contexts. The package.json file {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/package.json caused this "type":"module" context. Try changing {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/bin/tsc to have a file extension. Note the "bin" field of package.json can point to a file with an extension, for example {"type":"module","bin":{"tsc":"./bin/tsc.js"}}
+npm ERR!     at new NodeError (node:internal/errors:406:5)
+npm ERR!     at Object.getFileProtocolModuleFormat [as file:] (node:internal/modules/esm/get_format:99:9)
+npm ERR!     at defaultGetFormat (node:internal/modules/esm/get_format:142:36)
+npm ERR!     at defaultLoad (node:internal/modules/esm/load:120:20)
+npm ERR!     at ModuleLoader.load (node:internal/modules/esm/loader:396:13)
+npm ERR!     at ModuleLoader.moduleProvider (node:internal/modules/esm/loader:278:56)
+npm ERR!     at new ModuleJob (node:internal/modules/esm/module_job:65:26)
+npm ERR!     at #createModuleJob (node:internal/modules/esm/loader:290:17)
+npm ERR!     at ModuleLoader.getJobFromResolveResult (node:internal/modules/esm/loader:248:34)
+npm ERR!     at ModuleLoader.getModuleJob (node:internal/modules/esm/loader:229:17) {
+npm ERR!   code: 'ERR_UNKNOWN_FILE_EXTENSION'
+npm ERR! }
+npm ERR! 
+npm ERR! Node.js v20.9.0
+npm ERR! node:internal/errors:866
+npm ERR!   const err = new Error(message);
+npm ERR!               ^
+npm ERR! 
+npm ERR! Error: Command failed: npx tsc -p tsconfig.build.json
+npm ERR!     at checkExecSyncError (node:child_process:890:11)
+npm ERR!     at execFileSync (node:child_process:926:15)
+npm ERR!     at file://{run-worktree}/scripts/build.mjs:9:1 {
+npm ERR!   status: 1,
+npm ERR!   signal: null,
+npm ERR!   output: [ null, null, null ],
+npm ERR!   pid: 88079,
+npm ERR!   stdout: null,
+npm ERR!   stderr: null
+npm ERR! }
+npm ERR! 
+npm ERR! Node.js v20.9.0
+
+npm ERR! A complete log of this run can be found in: ~/.npm/_logs/2026-12-10T07_40_58_531Z-debug-0.log
+
+    at checkExecSyncError (node:child_process:890:11)
+    at execFileSync (node:child_process:926:15)
+    at file://{run-worktree}/scripts/check-next.mjs:88:21 {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    '{\n' +
+      '  "error": {\n' +
+      '    "code": 1,\n' +
+      '    "summary": "command failed",\n' +
+      `    "detail": "sh -c node scripts/build.mjs\\nnode:internal/errors:497\\n    ErrorCaptureStackTrace(err);\\n    ^\\n\\nTypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension \\"\\" for {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/bin/tsc. Loading extensionless files is not supported inside of \\"type\\":\\"module\\" package.json contexts. The package.json file {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/package.json caused this \\"type\\":\\"module\\" context. Try changing {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/bin/tsc to have a file extension. Note the \\"bin\\" field of package.json can point to a file with an extension, for example {\\"type\\":\\"module\\",\\"bin\\":{\\"tsc\\":\\"./bin/tsc.js\\"}}\\n    at new NodeError (node:internal/errors:406:5)\\n    at Object.getFileProtocolModuleFormat [as file:] (node:internal/modules/esm/get_format:99:9)\\n    at defaultGetFormat (node:internal/modules/esm/get_format:142:36)\\n    at defaultLoad (node:internal/modules/esm/load:120:20)\\n    at ModuleLoader.load (node:internal/modules/esm/loader:396:13)\\n    at ModuleLoader.moduleProvider (node:internal/modules/esm/loader:278:56)\\n    at new ModuleJob (node:internal/modules/esm/module_job:65:26)\\n    at #createModuleJob (node:internal/modules/esm/loader:290:17)\\n    at ModuleLoader.getJobFromResolveResult (node:internal/modules/esm/loader:248:34)\\n    at ModuleLoader.getModuleJob (node:internal/modules/esm/loader:229:17) {\\n  code: 'ERR_UNKNOWN_FILE_EXTENSION'\\n}\\n\\nNode.js v20.9.0\\nnode:internal/errors:866\\n  const err = new Error(message);\\n              ^\\n\\nError: Command failed: npx tsc -p tsconfig.build.json\\n    at checkExecSyncError (node:child_process:890:11)\\n    at execFileSync (node:child_process:926:15)\\n    at file://{run-worktree}/scripts/build.mjs:9:1 {\\n  status: 1,\\n  signal: null,\\n  output: [ null, null, null ],\\n  pid: 88079,\\n  stdout: null,\\n  stderr: null\\n}\\n\\nNode.js v20.9.0"\n` +
+      '  }\n' +
+      '}\n',
+    'npm ERR! code 1\n' +
+      'npm ERR! path {run-worktree}\n' +
+      'npm ERR! command failed\n' +
+      'npm ERR! command sh -c node scripts/build.mjs\n' +
+      'npm ERR! node:internal/errors:497\n' +
+      'npm ERR!     ErrorCaptureStackTrace(err);\n' +
+      'npm ERR!     ^\n' +
+      'npm ERR! \n' +
+      'npm ERR! TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension "" for {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/bin/tsc. Loading extensionless files is not supported inside of "type":"module" package.json contexts. The package.json file {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/package.json caused this "type":"module" context. Try changing {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/bin/tsc to have a file extension. Note the "bin" field of package.json can point to a file with an extension, for example {"type":"module","bin":{"tsc":"./bin/tsc.js"}}\n' +
+      'npm ERR!     at new NodeError (node:internal/errors:406:5)\n' +
+      'npm ERR!     at Object.getFileProtocolModuleFormat [as file:] (node:internal/modules/esm/get_format:99:9)\n' +
+      'npm ERR!     at defaultGetFormat (node:internal/modules/esm/get_format:142:36)\n' +
+      'npm ERR!     at defaultLoad (node:internal/modules/esm/load:120:20)\n' +
+      'npm ERR!     at ModuleLoader.load (node:internal/modules/esm/loader:396:13)\n' +
+      'npm ERR!     at ModuleLoader.moduleProvider (node:internal/modules/esm/loader:278:56)\n' +
+      'npm ERR!     at new ModuleJob (node:internal/modules/esm/module_job:65:26)\n' +
+      'npm ERR!     at #createModuleJob (node:internal/modules/esm/loader:290:17)\n' +
+      'npm ERR!     at ModuleLoader.getJobFromResolveResult (node:internal/modules/esm/loader:248:34)\n' +
+      'npm ERR!     at ModuleLoader.getModuleJob (node:internal/modules/esm/loader:229:17) {\n' +
+      "npm ERR!   code: 'ERR_UNKNOWN_FILE_EXTENSION'\n" +
+      'npm ERR! }\n' +
+      'npm ERR! \n' +
+      'npm ERR! Node.js v20.9.0\n' +
+      'npm ERR! node:internal/errors:866\n' +
+      'npm ERR!   const err = new Error(message);\n' +
+      'npm ERR!               ^\n' +
+      'npm ERR! \n' +
+      'npm ERR! Error: Command failed: npx tsc -p tsconfig.build.json\n' +
+      'npm ERR!     at checkExecSyncError (node:child_process:890:11)\n' +
+      'npm ERR!     at execFileSync (node:child_process:926:15)\n' +
+      'npm ERR!     at file://{run-worktree}/scripts/build.mjs:9:1 {\n' +
+      'npm ERR!   status: 1,\n' +
+      'npm ERR!   signal: null,\n' +
+      'npm ERR!   output: [ null, null, null ],\n' +
+      'npm ERR!   pid: 88079,\n' +
+      'npm ERR!   stdout: null,\n' +
+      'npm ERR!   stderr: null\n' +
+      'npm ERR! }\n' +
+      'npm ERR! \n' +
+      'npm ERR! Node.js v20.9.0\n' +
+      '\n' +
+      'npm ERR! A complete log of this run can be found in: ~/.npm/_logs/2026-12-10T07_40_58_531Z-debug-0.log\n'
+  ],
+  pid: 88048,
+  stdout: '{\n' +
+    '  "error": {\n' +
+    '    "code": 1,\n' +
+    '    "summary": "command failed",\n' +
+    `    "detail": "sh -c node scripts/build.mjs\\nnode:internal/errors:497\\n    ErrorCaptureStackTrace(err);\\n    ^\\n\\nTypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension \\"\\" for {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/bin/tsc. Loading extensionless files is not supported inside of \\"type\\":\\"module\\" package.json contexts. The package.json file {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/package.json caused this \\"type\\":\\"module\\" context. Try changing {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/bin/tsc to have a file extension. Note the \\"bin\\" field of package.json can point to a file with an extension, for example {\\"type\\":\\"module\\",\\"bin\\":{\\"tsc\\":\\"./bin/tsc.js\\"}}\\n    at new NodeError (node:internal/errors:406:5)\\n    at Object.getFileProtocolModuleFormat [as file:] (node:internal/modules/esm/get_format:99:9)\\n    at defaultGetFormat (node:internal/modules/esm/get_format:142:36)\\n    at defaultLoad (node:internal/modules/esm/load:120:20)\\n    at ModuleLoader.load (node:internal/modules/esm/loader:396:13)\\n    at ModuleLoader.moduleProvider (node:internal/modules/esm/loader:278:56)\\n    at new ModuleJob (node:internal/modules/esm/module_job:65:26)\\n    at #createModuleJob (node:internal/modules/esm/loader:290:17)\\n    at ModuleLoader.getJobFromResolveResult (node:internal/modules/esm/loader:248:34)\\n    at ModuleLoader.getModuleJob (node:internal/modules/esm/loader:229:17) {\\n  code: 'ERR_UNKNOWN_FILE_EXTENSION'\\n}\\n\\nNode.js v20.9.0\\nnode:internal/errors:866\\n  const err = new Error(message);\\n              ^\\n\\nError: Command failed: npx tsc -p tsconfig.build.json\\n    at checkExecSyncError (node:child_process:890:11)\\n    at execFileSync (node:child_process:926:15)\\n    at file://{run-worktree}/scripts/build.mjs:9:1 {\\n  status: 1,\\n  signal: null,\\n  output: [ null, null, null ],\\n  pid: 88079,\\n  stdout: null,\\n  stderr: null\\n}\\n\\nNode.js v20.9.0"\n` +
+    '  }\n' +
+    '}\n',
+  stderr: 'npm ERR! code 1\n' +
+    'npm ERR! path {run-worktree}\n' +
+    'npm ERR! command failed\n' +
+    'npm ERR! command sh -c node scripts/build.mjs\n' +
+    'npm ERR! node:internal/errors:497\n' +
+    'npm ERR!     ErrorCaptureStackTrace(err);\n' +
+    'npm ERR!     ^\n' +
+    'npm ERR! \n' +
+    'npm ERR! TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension "" for {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/bin/tsc. Loading extensionless files is not supported inside of "type":"module" package.json contexts. The package.json file {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/package.json caused this "type":"module" context. Try changing {run-worktree}/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/bin/tsc to have a file extension. Note the "bin" field of package.json can point to a file with an extension, for example {"type":"module","bin":{"tsc":"./bin/tsc.js"}}\n' +
+    'npm ERR!     at new NodeError (node:internal/errors:406:5)\n' +
+    'npm ERR!     at Object.getFileProtocolModuleFormat [as file:] (node:internal/modules/esm/get_format:99:9)\n' +
+    'npm ERR!     at defaultGetFormat (node:internal/modules/esm/get_format:142:36)\n' +
+    'npm ERR!     at defaultLoad (node:internal/modules/esm/load:120:20)\n' +
+    'npm ERR!     at ModuleLoader.load (node:internal/modules/esm/loader:396:13)\n' +
+    'npm ERR!     at ModuleLoader.moduleProvider (node:internal/modules/esm/loader:278:56)\n' +
+    'npm ERR!     at new ModuleJob (node:internal/modules/esm/module_job:65:26)\n' +
+    'npm ERR!     at #createModuleJob (node:internal/modules/esm/loader:290:17)\n' +
+    'npm ERR!     at ModuleLoader.getJobFromResolveResult (node:internal/modules/esm/loader:248:34)\n' +
+    'npm ERR!     at ModuleLoader.getModuleJob (node:internal/modules/esm/loader:229:17) {\n' +
+    "npm ERR!   code: 'ERR_UNKNOWN_FILE_EXTENSION'\n" +
+    'npm ERR! }\n' +
+    'npm ERR! \n' +
+    'npm ERR! Node.js v20.9.0\n' +
+    'npm ERR! node:internal/errors:866\n' +
+    'npm ERR!   const err = new Error(message);\n' +
+    'npm ERR!               ^\n' +
+    'npm ERR! \n' +
+    'npm ERR! Error: Command failed: npx tsc -p tsconfig.build.json\n' +
+    'npm ERR!     at checkExecSyncError (node:child_process:890:11)\n' +
+    'npm ERR!     at execFileSync (node:child_process:926:15)\n' +
+    'npm ERR!     at file://{run-worktree}/scripts/build.mjs:9:1 {\n' +
+    'npm ERR!   status: 1,\n' +
+    'npm ERR!   signal: null,\n' +
+    'npm ERR!   output: [ null, null, null ],\n' +
+    'npm ERR!   pid: 88079,\n' +
+    'npm ERR!   stdout: null,\n' +
+    'npm ERR!   stderr: null\n' +
+    'npm ERR! }\n' +
+    'npm ERR! \n' +
+    'npm ERR! Node.js v20.9.0\n' +
+    '\n' +
+    'npm ERR! A complete log of this run can be found in: ~/.npm/_logs/2026-12-10T07_40_58_531Z-debug-0.log\n'
+}
+
+Node.js v20.9.0

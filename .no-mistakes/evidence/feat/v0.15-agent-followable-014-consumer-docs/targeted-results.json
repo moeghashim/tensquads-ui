@@ -1,0 +1,29 @@
+{
+  "preview": {
+    "command": "PREVIEW_PORT=5194 SMOKE_ROUTES=[\"/get-started\"] pnpm exec playwright test e2e/get-started.spec.ts e2e/agent-docs.spec.ts e2e/markdown-headings.spec.ts e2e/design-guide.spec.ts e2e/locale-theme-smoke-1.spec.ts --workers=2 --reporter=line",
+    "exit": 0
+  },
+  "next_20_20_2": {
+    "command": "mise exec node@20.20.2 -- pnpm run check:next",
+    "exit": 0
+  },
+  "next_20_9_0_prepare": {
+    "command": "pnpm exec env PATH=\"$PWD/.test-node-min/bin:$PATH\" .test-node-min/bin/node scripts/check-next.mjs",
+    "exit": 1,
+    "failure": "npm pack prepare: TypeScript 7 compiler entry ERR_UNKNOWN_FILE_EXTENSION"
+  },
+  "next_20_9_0_prebuilt": {
+    "command": "pnpm exec env PATH=\"$PWD/.test-node-min/bin:$PATH\" .test-node-min/bin/node scripts/.test-next-min.mjs",
+    "exit": 0,
+    "difference": "Used the package prepared on Node 26, then installed, built and ran the consumer on Node 20.9.0"
+  },
+  "readme_route_and_live_index": {
+    "command": "pnpm exec node .test-docs-live.mjs",
+    "exit": 0,
+    "driver_correction": "Initial assertion assumed persona starts at byte zero; corrected to allow the generated Persona heading. No product change."
+  },
+  "reported_configured_baseline": {
+    "exit": 1,
+    "diagnostic": "Not supplied; broad suite was not repeated in this targeted phase."
+  }
+}

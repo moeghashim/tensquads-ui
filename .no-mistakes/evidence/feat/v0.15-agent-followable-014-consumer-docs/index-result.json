@@ -1,0 +1,611 @@
+{
+  "status": 200,
+  "entries": 151,
+  "orderedInventoryMatchesRepository": true,
+  "entriesInOrder": [
+    {
+      "section": "Start here",
+      "title": "Design guide"
+    },
+    {
+      "section": "Start here",
+      "title": "Setup and API"
+    },
+    {
+      "section": "Start here",
+      "title": "Agent skill"
+    },
+    {
+      "section": "Start here",
+      "title": "Home"
+    },
+    {
+      "section": "Components",
+      "title": "Components index"
+    },
+    {
+      "section": "Components",
+      "title": "Accordion"
+    },
+    {
+      "section": "Components",
+      "title": "ActivityFeed"
+    },
+    {
+      "section": "Components",
+      "title": "AgentRun"
+    },
+    {
+      "section": "Components",
+      "title": "AlertBanner"
+    },
+    {
+      "section": "Components",
+      "title": "AlertDialog"
+    },
+    {
+      "section": "Components",
+      "title": "ApprovalCard"
+    },
+    {
+      "section": "Components",
+      "title": "Autocomplete"
+    },
+    {
+      "section": "Components",
+      "title": "Avatar"
+    },
+    {
+      "section": "Components",
+      "title": "AvatarStack"
+    },
+    {
+      "section": "Components",
+      "title": "Badge"
+    },
+    {
+      "section": "Components",
+      "title": "BarChart"
+    },
+    {
+      "section": "Components",
+      "title": "Bars"
+    },
+    {
+      "section": "Components",
+      "title": "BranchSwitcher"
+    },
+    {
+      "section": "Components",
+      "title": "Breadcrumbs"
+    },
+    {
+      "section": "Components",
+      "title": "BulkGeneration"
+    },
+    {
+      "section": "Components",
+      "title": "Button"
+    },
+    {
+      "section": "Components",
+      "title": "Canvas"
+    },
+    {
+      "section": "Components",
+      "title": "Card"
+    },
+    {
+      "section": "Components",
+      "title": "Chat"
+    },
+    {
+      "section": "Components",
+      "title": "ChatLauncher"
+    },
+    {
+      "section": "Components",
+      "title": "ChatReply"
+    },
+    {
+      "section": "Components",
+      "title": "Checkbox"
+    },
+    {
+      "section": "Components",
+      "title": "Chip"
+    },
+    {
+      "section": "Components",
+      "title": "Citation"
+    },
+    {
+      "section": "Components",
+      "title": "CodeBlock"
+    },
+    {
+      "section": "Components",
+      "title": "Combobox"
+    },
+    {
+      "section": "Components",
+      "title": "CommandPalette"
+    },
+    {
+      "section": "Components",
+      "title": "CompetitorMap"
+    },
+    {
+      "section": "Components",
+      "title": "CopyButton"
+    },
+    {
+      "section": "Components",
+      "title": "CopyField"
+    },
+    {
+      "section": "Components",
+      "title": "CurrencyInput"
+    },
+    {
+      "section": "Components",
+      "title": "DataTable"
+    },
+    {
+      "section": "Components",
+      "title": "DateRangePicker"
+    },
+    {
+      "section": "Components",
+      "title": "Dialog"
+    },
+    {
+      "section": "Components",
+      "title": "Distribution"
+    },
+    {
+      "section": "Components",
+      "title": "Drawer"
+    },
+    {
+      "section": "Components",
+      "title": "EmptyState"
+    },
+    {
+      "section": "Components",
+      "title": "Feedback"
+    },
+    {
+      "section": "Components",
+      "title": "Field"
+    },
+    {
+      "section": "Components",
+      "title": "FileInput"
+    },
+    {
+      "section": "Components",
+      "title": "Form"
+    },
+    {
+      "section": "Components",
+      "title": "GenerationQueue"
+    },
+    {
+      "section": "Components",
+      "title": "GoalCard"
+    },
+    {
+      "section": "Components",
+      "title": "HoursGrid"
+    },
+    {
+      "section": "Components",
+      "title": "HoverCard"
+    },
+    {
+      "section": "Components",
+      "title": "Icon"
+    },
+    {
+      "section": "Components",
+      "title": "InlineEdit"
+    },
+    {
+      "section": "Components",
+      "title": "Input"
+    },
+    {
+      "section": "Components",
+      "title": "InsightCard"
+    },
+    {
+      "section": "Components",
+      "title": "Inspector"
+    },
+    {
+      "section": "Components",
+      "title": "Kbd"
+    },
+    {
+      "section": "Components",
+      "title": "LiveRuns"
+    },
+    {
+      "section": "Components",
+      "title": "Menu"
+    },
+    {
+      "section": "Components",
+      "title": "Meter"
+    },
+    {
+      "section": "Components",
+      "title": "MiniMap"
+    },
+    {
+      "section": "Components",
+      "title": "Node"
+    },
+    {
+      "section": "Components",
+      "title": "NumberInput"
+    },
+    {
+      "section": "Components",
+      "title": "OtpInput"
+    },
+    {
+      "section": "Components",
+      "title": "OwnerMessageView"
+    },
+    {
+      "section": "Components",
+      "title": "PageHeader"
+    },
+    {
+      "section": "Components",
+      "title": "Pagination"
+    },
+    {
+      "section": "Components",
+      "title": "Palette"
+    },
+    {
+      "section": "Components",
+      "title": "PasswordInput"
+    },
+    {
+      "section": "Components",
+      "title": "PhoneInput"
+    },
+    {
+      "section": "Components",
+      "title": "Popover"
+    },
+    {
+      "section": "Components",
+      "title": "Progress"
+    },
+    {
+      "section": "Components",
+      "title": "Radio"
+    },
+    {
+      "section": "Components",
+      "title": "Rating"
+    },
+    {
+      "section": "Components",
+      "title": "RecordTable"
+    },
+    {
+      "section": "Components",
+      "title": "RollingNumber"
+    },
+    {
+      "section": "Components",
+      "title": "RunWaterfall"
+    },
+    {
+      "section": "Components",
+      "title": "ScatterPlot"
+    },
+    {
+      "section": "Components",
+      "title": "SegmentedControl"
+    },
+    {
+      "section": "Components",
+      "title": "Select"
+    },
+    {
+      "section": "Components",
+      "title": "Sidebar"
+    },
+    {
+      "section": "Components",
+      "title": "Skeleton"
+    },
+    {
+      "section": "Components",
+      "title": "Slider"
+    },
+    {
+      "section": "Components",
+      "title": "SplitButton"
+    },
+    {
+      "section": "Components",
+      "title": "Squadmate"
+    },
+    {
+      "section": "Components",
+      "title": "StageTrack"
+    },
+    {
+      "section": "Components",
+      "title": "StarterCards"
+    },
+    {
+      "section": "Components",
+      "title": "StatTile"
+    },
+    {
+      "section": "Components",
+      "title": "StatusIcon"
+    },
+    {
+      "section": "Components",
+      "title": "Suggestions"
+    },
+    {
+      "section": "Components",
+      "title": "Switch"
+    },
+    {
+      "section": "Components",
+      "title": "Tabs"
+    },
+    {
+      "section": "Components",
+      "title": "TaskQueue"
+    },
+    {
+      "section": "Components",
+      "title": "Textarea"
+    },
+    {
+      "section": "Components",
+      "title": "ThemeToggle"
+    },
+    {
+      "section": "Components",
+      "title": "TimeInput"
+    },
+    {
+      "section": "Components",
+      "title": "Timeline"
+    },
+    {
+      "section": "Components",
+      "title": "Toast"
+    },
+    {
+      "section": "Components",
+      "title": "TokenInput"
+    },
+    {
+      "section": "Components",
+      "title": "Toolbar"
+    },
+    {
+      "section": "Components",
+      "title": "Tooltip"
+    },
+    {
+      "section": "Components",
+      "title": "Tree"
+    },
+    {
+      "section": "Components",
+      "title": "WebsiteBuildFrame"
+    },
+    {
+      "section": "Components",
+      "title": "WorkflowCard"
+    },
+    {
+      "section": "Templates",
+      "title": "Templates index"
+    },
+    {
+      "section": "Templates",
+      "title": "App shell"
+    },
+    {
+      "section": "Templates",
+      "title": "Chat"
+    },
+    {
+      "section": "Templates",
+      "title": "Dashboard"
+    },
+    {
+      "section": "Templates",
+      "title": "List and detail"
+    },
+    {
+      "section": "Templates",
+      "title": "List and table"
+    },
+    {
+      "section": "Templates",
+      "title": "Onboarding demo"
+    },
+    {
+      "section": "Templates",
+      "title": "Products"
+    },
+    {
+      "section": "Templates",
+      "title": "Settings"
+    },
+    {
+      "section": "Templates",
+      "title": "Team board"
+    },
+    {
+      "section": "Templates",
+      "title": "Workflow builder"
+    },
+    {
+      "section": "Templates",
+      "title": "Workflows"
+    },
+    {
+      "section": "Foundations",
+      "title": "Foundations index"
+    },
+    {
+      "section": "Foundations",
+      "title": "Colour"
+    },
+    {
+      "section": "Foundations",
+      "title": "Typography"
+    },
+    {
+      "section": "Foundations",
+      "title": "Spacing"
+    },
+    {
+      "section": "Foundations",
+      "title": "Radius"
+    },
+    {
+      "section": "Foundations",
+      "title": "Shadow"
+    },
+    {
+      "section": "Foundations",
+      "title": "Motion"
+    },
+    {
+      "section": "Foundations",
+      "title": "Logo"
+    },
+    {
+      "section": "Foundations",
+      "title": "Squadmates"
+    },
+    {
+      "section": "Foundations",
+      "title": "Mascot motion"
+    },
+    {
+      "section": "Guides",
+      "title": "Principles"
+    },
+    {
+      "section": "Guides",
+      "title": "Data display"
+    },
+    {
+      "section": "Guides",
+      "title": "TensquadsRenderer"
+    },
+    {
+      "section": "Guides",
+      "title": "Fonts"
+    },
+    {
+      "section": "Guides",
+      "title": "Product screens"
+    },
+    {
+      "section": "Guides",
+      "title": "Page designs"
+    },
+    {
+      "section": "Guides",
+      "title": "Mascot states"
+    },
+    {
+      "section": "Guides",
+      "title": "Squadmates in the sidebar"
+    },
+    {
+      "section": "Guides",
+      "title": "Sign up: business and mission"
+    },
+    {
+      "section": "Guides",
+      "title": "Sign in"
+    },
+    {
+      "section": "Guides",
+      "title": "Platform admin: all companies"
+    },
+    {
+      "section": "Guides",
+      "title": "Platform admin: squad images"
+    },
+    {
+      "section": "Guides",
+      "title": "Overview"
+    },
+    {
+      "section": "Guides",
+      "title": "Chat with the master"
+    },
+    {
+      "section": "Guides",
+      "title": "Squads"
+    },
+    {
+      "section": "Guides",
+      "title": "Squad dashboard: Support"
+    },
+    {
+      "section": "Guides",
+      "title": "Squad traffic and messaging"
+    },
+    {
+      "section": "Guides",
+      "title": "Rules and limits"
+    },
+    {
+      "section": "Demos",
+      "title": "Workflow builder"
+    },
+    {
+      "section": "Demos",
+      "title": "Workflows"
+    },
+    {
+      "section": "Demos",
+      "title": "Chat"
+    },
+    {
+      "section": "Demos",
+      "title": "Store owner dashboard"
+    },
+    {
+      "section": "Demos",
+      "title": "Platform admin dashboard"
+    },
+    {
+      "section": "Demos",
+      "title": "Support triage"
+    },
+    {
+      "section": "Demos",
+      "title": "Order review"
+    },
+    {
+      "section": "Demos",
+      "title": "Store onboarding"
+    }
+  ]
+}

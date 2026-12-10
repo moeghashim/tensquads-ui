@@ -1,0 +1,20 @@
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { resolve } from 'node:path';
+const root=process.cwd(), app=resolve('.validation/consumer');
+await cp('fixtures/consumer-next',app,{recursive:true});
+await mkdir(app+'/app/dashboard',{recursive:true});
+for(const file of ['Dashboard.tsx','dashboard.css']) await cp('templates/dashboard/'+file, app+'/app/dashboard/'+file);
+await cp('templates/onboarding',app+'/app/onboarding',{recursive:true,filter:p=>! /\.test\.tsx?$/.test(p)});
+const readme=await readFile('README.md','utf8');
+const section=readme.split('### Next.js App Router')[1].split('## Squadmate')[0];
+const blocks=[...section.matchAll(/```(?:tsx|ts|css)\n([\s\S]*?)```/g)].map(m=>m[1].split('\n').map(l=>l.startsWith('   ')?l.slice(3):l).join('\n'));
+let layout=blocks.find(b=>b.includes('RootLayout'));
+// Documented fixed-theme variant: omit initializer, choose Arabic RTL and dark.
+layout=layout.replace('import { themeInitScript } from "@tensquads/ui/react";\n','').replace('<html lang="en" dir="ltr" suppressHydrationWarning>','<html lang="ar" dir="rtl" data-theme="dark">').replace(/\s*<head>[\s\S]*?<\/head>/,'');
+await writeFile(app+'/app/layout.tsx',layout);
+await writeFile(app+'/app/api/chat/route.ts',blocks.find(b=>b.includes('export async function POST')));
+const pkg=JSON.parse(await readFile(app+'/package.json','utf8')); pkg.dependencies['@anthropic-ai/sdk']='1.10.0'; await writeFile(app+'/package.json',JSON.stringify(pkg,null,2));
+const packed=JSON.parse(execFileSync('npm',['pack','--json','--pack-destination',app],{encoding:'utf8'}))[0].filename;
+execFileSync('npm',['install','--no-audit','--no-fund',app+'/'+packed],{cwd:app,stdio:'inherit',env:{...process.env,NEXT_TELEMETRY_DISABLED:'1'}});
+execFileSync(root+'/.validation/tools/node_modules/node/bin/node',[app+'/node_modules/@tensquads/ui/packages/ui/dist/cli/tensquads-ui.mjs','copy-portraits','public/squadmates/portraits'],{cwd:app,stdio:'inherit'});

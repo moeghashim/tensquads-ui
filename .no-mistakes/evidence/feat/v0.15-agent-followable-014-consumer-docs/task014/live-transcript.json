@@ -1,0 +1,71 @@
+[
+  {
+    "scenario": "Node20 Next consumer",
+    "node": "20.20.2",
+    "theme": "dark despite light system and stored light",
+    "direction": "rtl",
+    "portraitStatus": 200,
+    "copiedTemplatePhotos": 4,
+    "allPhotosLoaded": true
+  },
+  {
+    "scenario": "Documented route through real SDK to localhost emulator",
+    "status": 200,
+    "contentType": "text/plain; charset=utf-8",
+    "body": "جاهز\n```openui\nroot = Badge(\"جاهز\", \"success\")\n```",
+    "model": "claude-haiku-5-5",
+    "maxTokens": 2048,
+    "locale": "ar",
+    "personaAndSteeringDelivered": true
+  },
+  {
+    "guard": "invalid locale",
+    "status": 400,
+    "body": "{\"error\":\"invalid_request\"}"
+  },
+  {
+    "guard": "missing user turn",
+    "status": 400,
+    "body": "{\"error\":\"missing_user_turn\"}"
+  },
+  {
+    "guard": "too many turns",
+    "status": 400,
+    "body": "{\"error\":\"too_many_turns\"}"
+  },
+  {
+    "guard": "body cap",
+    "status": 413,
+    "body": "{\"error\":\"body_too_large\"}",
+    "sdkCallsAfterRejectedRequests": 1
+  },
+  {
+    "scenario": "Repository and running preview indexes",
+    "entries": 151,
+    "orderedInventoryAndNormalizedTargetsEqual": true,
+    "start": [
+      "Design guide",
+      "Setup and API",
+      "Agent skill",
+      "Home"
+    ],
+    "sections": [
+      "Start here",
+      "Components",
+      "Templates",
+      "Foundations",
+      "Guides",
+      "Demos"
+    ]
+  },
+  {
+    "childStopped": true,
+    "exitCode": 143,
+    "signal": null
+  },
+  {
+    "childStopped": true,
+    "exitCode": 143,
+    "signal": null
+  }
+]

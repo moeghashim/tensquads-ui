@@ -1,0 +1,10 @@
+.../.pnpm/node@20.9.0/node_modules/node preinstall$ node installArchSpecificPackage
+.../.pnpm/node@20.9.0/node_modules/node preinstall: (node:70029) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../.pnpm/node@20.9.0/node_modules/node preinstall: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../.pnpm/node@20.9.0/node_modules/node preinstall: npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+.../.pnpm/node@20.9.0/node_modules/node preinstall: npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+.../.pnpm/node@20.9.0/node_modules/node preinstall: npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+.../.pnpm/node@20.9.0/node_modules/node preinstall: npm warn Unknown env config "dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+.../.pnpm/node@20.9.0/node_modules/node preinstall: added 2 packages, and audited 3 packages in 2s
+.../.pnpm/node@20.9.0/node_modules/node preinstall: found 0 vulnerabilities
+.../.pnpm/node@20.9.0/node_modules/node preinstall: Done

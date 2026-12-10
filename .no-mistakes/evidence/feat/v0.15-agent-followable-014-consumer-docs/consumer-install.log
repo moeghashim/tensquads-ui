@@ -1,0 +1,40 @@
+Progress: resolved 1, reused 0, downloaded 0, added 0
+
+   ╭──────────────────────────────────────────────────────────────────────╮
+   │                                                                      │
+   │                 Update available! 10.34.9 → 12.28.0.                 │
+   │                 Changelog: https://pnpm.io/v/12.28.0                 │
+   │   To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -   │
+   │                                                                      │
+   ╰──────────────────────────────────────────────────────────────────────╯
+
+Packages: +38
+++++++++++++++++++++++++++++++++++++++
+Progress: resolved 100, reused 37, downloaded 4, added 11
+Progress: resolved 100, reused 37, downloaded 4, added 37
+Progress: resolved 100, reused 37, downloaded 4, added 38, done
+ WARN  Failed to create bin at {run-worktree}/.test-docs-consumer/node_modules/.pnpm/node@20.9.0/node_modules/node/node_modules/.bin/node. ENOENT: no such file or directory, open '{run-worktree}/.test-docs-consumer/node_modules/.pnpm/node@20.9.0/node_modules/node/bin/node'
+ WARN  Failed to create bin at {run-worktree}/.test-docs-consumer/node_modules/.pnpm/node@20.9.0/node_modules/node/node_modules/.bin/node. ENOENT: no such file or directory, open '{run-worktree}/.test-docs-consumer/node_modules/.pnpm/node@20.9.0/node_modules/node/bin/node'
+ WARN  Failed to create bin at {run-worktree}/.test-docs-consumer/node_modules/.bin/node. ENOENT: no such file or directory, open '{run-worktree}/.test-docs-consumer/node_modules/.pnpm/node@20.9.0/node_modules/node/bin/node'
+
+dependencies:
++ @anthropic-ai/sdk 1.10.0 (1.19.0 is available)
++ node 20.9.0 (27.0.0-alpha.0.3.0 is available)
++ react 19.2.3 (19.3.1 is available)
++ react-dom 19.2.3 (19.3.1 is available)
+
+devDependencies:
++ @types/node 26.6.6 (26.6.11 is available) already in devDependencies, was not moved to dependencies.
++ @types/react 19.3.0 (19.3.3 is available) already in devDependencies, was not moved to dependencies.
++ @types/react-dom 19.3.0 already in devDependencies, was not moved to dependencies.
++ next 16.5.1 already in devDependencies, was not moved to dependencies.
++ typescript 7.0.2 already in devDependencies, was not moved to dependencies.
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: node@20.9.0.                                        │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 2.2s using pnpm v10.34.9

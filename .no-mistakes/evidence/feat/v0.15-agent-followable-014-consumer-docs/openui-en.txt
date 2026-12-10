@@ -1,0 +1,5 @@
+Ready
+
+```openui
+root = Badge("Ready", "success")
+```

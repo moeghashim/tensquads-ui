@@ -1,0 +1,158 @@
+HTTP GET /llms.txt matched repository public llms.txt: same 157 ordered section/entry records.
+section:Start here
+entry:Design guide
+entry:Setup and API
+entry:Agent skill
+entry:Home
+section:Components
+entry:Components index
+entry:Accordion
+entry:ActivityFeed
+entry:AgentRun
+entry:AlertBanner
+entry:AlertDialog
+entry:ApprovalCard
+entry:Autocomplete
+entry:Avatar
+entry:AvatarStack
+entry:Badge
+entry:BarChart
+entry:Bars
+entry:BranchSwitcher
+entry:Breadcrumbs
+entry:BulkGeneration
+entry:Button
+entry:Canvas
+entry:Card
+entry:Chat
+entry:ChatLauncher
+entry:ChatReply
+entry:Checkbox
+entry:Chip
+entry:Citation
+entry:CodeBlock
+entry:Combobox
+entry:CommandPalette
+entry:CompetitorMap
+entry:CopyButton
+entry:CopyField
+entry:CurrencyInput
+entry:DataTable
+entry:DateRangePicker
+entry:Dialog
+entry:Distribution
+entry:Drawer
+entry:EmptyState
+entry:Feedback
+entry:Field
+entry:FileInput
+entry:Form
+entry:GenerationQueue
+entry:GoalCard
+entry:HoursGrid
+entry:HoverCard
+entry:Icon
+entry:InlineEdit
+entry:Input
+entry:InsightCard
+entry:Inspector
+entry:Kbd
+entry:LiveRuns
+entry:Menu
+entry:Meter
+entry:MiniMap
+entry:Node
+entry:NumberInput
+entry:OtpInput
+entry:OwnerMessageView
+entry:PageHeader
+entry:Pagination
+entry:Palette
+entry:PasswordInput
+entry:PhoneInput
+entry:Popover
+entry:Progress
+entry:Radio
+entry:Rating
+entry:RecordTable
+entry:RollingNumber
+entry:RunWaterfall
+entry:ScatterPlot
+entry:SegmentedControl
+entry:Select
+entry:Sidebar
+entry:Skeleton
+entry:Slider
+entry:SplitButton
+entry:Squadmate
+entry:StageTrack
+entry:StarterCards
+entry:StatTile
+entry:StatusIcon
+entry:Suggestions
+entry:Switch
+entry:Tabs
+entry:TaskQueue
+entry:Textarea
+entry:ThemeToggle
+entry:TimeInput
+entry:Timeline
+entry:Toast
+entry:TokenInput
+entry:Toolbar
+entry:Tooltip
+entry:Tree
+entry:WebsiteBuildFrame
+entry:WorkflowCard
+section:Templates
+entry:Templates index
+entry:App shell
+entry:Chat
+entry:Dashboard
+entry:List and detail
+entry:List and table
+entry:Onboarding demo
+entry:Products
+entry:Settings
+entry:Team board
+entry:Workflow builder
+entry:Workflows
+section:Foundations
+entry:Foundations index
+entry:Colour
+entry:Typography
+entry:Spacing
+entry:Radius
+entry:Shadow
+entry:Motion
+entry:Logo
+entry:Squadmates
+entry:Mascot motion
+section:Guides
+entry:Principles
+entry:Data display
+entry:TensquadsRenderer
+entry:Fonts
+entry:Product screens
+entry:Page designs
+entry:Mascot states
+entry:Squadmates in the sidebar
+entry:Sign up: business and mission
+entry:Sign in
+entry:Platform admin: all companies
+entry:Platform admin: squad images
+entry:Overview
+entry:Chat with the master
+entry:Squads
+entry:Squad dashboard: Support
+entry:Squad traffic and messaging
+entry:Rules and limits
+section:Demos
+entry:Workflow builder
+entry:Workflows
+entry:Chat
+entry:Store owner dashboard
+entry:Platform admin dashboard
+entry:Support triage
+entry:Order review
+entry:Store onboarding
