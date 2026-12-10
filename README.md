@@ -550,10 +550,10 @@ The parity test in `packages/ui/src/openui/server/server.test.ts` fails if any s
 
 `@tensquads/ui` components work with UI SDK's agent bridge (`createAgent` and `registerTools` from `@ui-sdk/react/agent`). The library adds no separate agent subpath. Hosts import the bridge directly from `@ui-sdk/react` so they share one copy of `@ui-sdk/core` with `@tensquads/ui`.
 
-Install `@ui-sdk/react` as a direct dependency at the exact version `@tensquads/ui` pins (`0.1.0-beta.17`):
+Install `@ui-sdk/react` as a direct dependency at the exact version `@tensquads/ui` pins (`0.1.0-beta.25`):
 
 ```sh
-pnpm add -E @ui-sdk/react@0.1.0-beta.17
+pnpm add -E @ui-sdk/react@0.1.0-beta.25
 ```
 
 After upgrading `@tensquads/ui`, read `dependencies["@ui-sdk/react"]` in `node_modules/@tensquads/ui/package.json` (or the pinned commit's `package.json`) and match that exact version.
