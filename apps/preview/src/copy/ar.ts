@@ -458,8 +458,8 @@ const ar = {
 		nextjsTemplatesNote:
 			"عند نسخ قالب، انسخ أي مجلد قالب مجاور يستورده (مثل templates/app-shell). تستخدم صور قالب الإعداد الدالة makePhoto التي تقبل نص رابط Vite أو كائن الصورة الثابتة في Next.js، لذلك يعمل templates/onboarding في البيئتين دون تعديل.",
 		agentTitle: "شاشات جاهزة للوكلاء",
-		agentLead:
-			"تعمل المكوّنات مع جسر الوكلاء في UI SDK‏ (createAgent وregisterTools من @ui-sdk/react/agent). ثبّت @ui-sdk/react بالإصدار المطابق تماماً لما يثبّته @tensquads/ui‏ (0.1.0-beta.17) لتشارك الحزمتان نسخة واحدة من @ui-sdk/core.",
+		agentLead: (version: string) =>
+			`تعمل المكوّنات مع جسر الوكلاء في UI SDK‏ (createAgent وregisterTools من @ui-sdk/react/agent). ثبّت @ui-sdk/react بالإصدار المطابق تماماً لما يثبّته @tensquads/ui‏ (${version}) لتشارك الحزمتان نسخة واحدة من @ui-sdk/core.`,
 		agentInstallLabel: "تثبيت إصدار @ui-sdk/react",
 		agentBridgeLabel: "agent.ts",
 		agentConfirmNote:

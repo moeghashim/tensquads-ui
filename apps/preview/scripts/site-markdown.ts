@@ -25,6 +25,7 @@ import {
 	reactExample,
 	skillInstallExample,
 	styleExample,
+	uiSdkVersion,
 	workerExample,
 } from "../src/get-started-examples";
 import { rewriteMarkdownRepoLinks } from "../src/markdown-links";
@@ -394,7 +395,7 @@ function routePages(locale: Locale): RoutePages {
 					gettingStarted.nextjsBoundariesNote,
 					gettingStarted.nextjsTemplatesNote,
 					heading(2, gettingStarted.agentTitle),
-					gettingStarted.agentLead,
+					gettingStarted.agentLead(uiSdkVersion),
 					fence("sh", agentInstallExample),
 					fence("ts", agentBridgeExample),
 					gettingStarted.agentConfirmNote,

@@ -447,8 +447,8 @@ const en = {
 		nextjsTemplatesNote:
 			"When copying a template, copy any sibling template folder it imports (such as templates/app-shell). Onboarding images use makePhoto, which accepts both Vite URL strings and Next.js static image objects, so templates/onboarding works in both without edits.",
 		agentTitle: "Agent-ready screens",
-		agentLead:
-			"Components work with UI SDK's agent bridge (createAgent and registerTools from @ui-sdk/react/agent). Install @ui-sdk/react at the exact version @tensquads/ui pins (0.1.0-beta.17) so both share one copy of @ui-sdk/core.",
+		agentLead: (version: string) =>
+			`Components work with UI SDK's agent bridge (createAgent and registerTools from @ui-sdk/react/agent). Install @ui-sdk/react at the exact version @tensquads/ui pins (${version}) so both share one copy of @ui-sdk/core.`,
 		agentInstallLabel: "Pin @ui-sdk/react",
 		agentBridgeLabel: "agent.ts",
 		agentConfirmNote:

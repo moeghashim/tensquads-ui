@@ -3,6 +3,7 @@ import { createParser } from "@openuidev/lang-core";
 import { createAgent, registerTools } from "@ui-sdk/react/agent";
 import { transformWithOxc } from "vite";
 import { describe, expect, it } from "vitest";
+import pkg from "../../../../package.json";
 import { createTensquadsLibrary, TensquadsRenderer } from "../../../../packages/ui/src/openui/index";
 import { createAnthropicProvider } from "../../../../packages/ui/src/openui/server/anthropic";
 import {
@@ -25,11 +26,13 @@ import { buildMarkdown } from "../../scripts/site-markdown";
 import { siteCopy } from "../copy";
 import {
 	agentBridgeExample,
+	agentInstallExample,
 	nextLayoutExample,
 	nextRouteExample,
 	openuiClientExample,
 	openuiProgramExample,
 	reactExample,
+	uiSdkVersion,
 	workerExample,
 } from "../get-started-examples";
 import { markdownPath } from "../markdown-path";
@@ -57,6 +60,7 @@ describe("getting started example exports", () => {
 	});
 
 	it("publishes Render streamed UI and Agent-ready screens in both locale twins", () => {
+		expect(uiSdkVersion).toBe(pkg.dependencies["@ui-sdk/react"]);
 		const { files } = buildMarkdown();
 		for (const locale of ["en", "ar"] as const) {
 			const twin = files[markdownPath("/get-started", locale)];
@@ -64,6 +68,8 @@ describe("getting started example exports", () => {
 			expect(twin, `missing twin for ${locale}`).toBeDefined();
 			expect(twin).toContain(`## ${copy.openuiClientTitle}`);
 			expect(twin).toContain(`## ${copy.agentTitle}`);
+			expect(twin).toContain(copy.agentLead(uiSdkVersion));
+			expect(twin).toContain(agentInstallExample);
 			expect(twin).toContain(openuiClientExample);
 			expect(twin).toContain(openuiProgramExample);
 			expect(twin).toContain(agentBridgeExample);

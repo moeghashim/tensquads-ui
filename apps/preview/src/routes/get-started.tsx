@@ -20,6 +20,7 @@ import {
 	reactExample,
 	skillInstallExample,
 	styleExample,
+	uiSdkVersion,
 	workerExample,
 } from "../get-started-examples";
 import { getPreviewState } from "../state";
@@ -186,7 +187,7 @@ function GetStartedPage() {
 					</span>
 					<div>
 						<h2 id="agent-heading">{copy.agentTitle}</h2>
-						<p>{copy.agentLead}</p>
+						<p>{copy.agentLead(uiSdkVersion)}</p>
 					</div>
 				</div>
 				<CopyableCode code={agentInstallExample} label={copy.agentInstallLabel} copy={copy} language="sh" />
@@ -226,7 +227,7 @@ function GetStartedPage() {
 	);
 }
 
-type PageCopy = { [Key in keyof (typeof siteCopy)["en"]["getStartedPage"]]: string };
+type CopyLabels = { copy: string; copied: string; copyFailed: string };
 
 function CopyableCode({
 	code,
@@ -236,7 +237,7 @@ function CopyableCode({
 }: {
 	code: string;
 	label: string;
-	copy: PageCopy;
+	copy: CopyLabels;
 	language?: string;
 }) {
 	return (

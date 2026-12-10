@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
+import pkg from "../package.json" with { type: "json" };
 import { openPreview, type PreviewState } from "./helpers/preview";
+
+const uiSdkVersion = pkg.dependencies["@ui-sdk/react"];
 
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
 
@@ -25,7 +28,8 @@ test("getting started covers agent setup", async ({ page }) => {
 	await expect(page.locator(".get-started-code code").nth(6)).toContainText("@tensquads/ui/openui/server/anthropic");
 	await expect(page.locator(".get-started-code code").nth(7)).toContainText("SquadmatePortraits");
 	await expect(page.locator(".get-started-code code").nth(8)).toContainText("createAnthropicProvider(apiKey");
-	await expect(page.locator(".get-started-code code").nth(9)).toContainText("@ui-sdk/react@0.1.0-beta.17");
+	await expect(page.locator(".get-started-code code").nth(9)).toContainText(`@ui-sdk/react@${uiSdkVersion}`);
+	await expect(page.locator("[aria-labelledby='agent-heading']")).toContainText(`(${uiSdkVersion})`);
 	await expect(page.locator(".get-started-code code").last()).toContainText("allow: (step) => !step.confirm");
 	await expect(page.locator(".get-started-note").filter({ hasText: "@anthropic-ai/sdk" })).toContainText("1.10.0");
 
