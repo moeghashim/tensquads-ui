@@ -33,6 +33,6 @@ Stepper buttons press to scale `0.97` with `--ts-duration-press` and `--ts-ease-
 
 ## OpenUI
 
-The OpenUI definition accepts `NumberInput(label, value, min, max, step, disabled, readOnly, name)`. If `min` and `max` are both set, `min` must not exceed `max`, and any supplied `value` must lie within bounds. Formatted digits follow the renderer locale. Invalid props render no control and register no form default. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
+The OpenUI definition accepts `NumberInput(label, value?, min?, max?, step?, disabled?, readOnly?, name?)`. If `min` and `max` are both set, `min` must not exceed `max`, and any supplied `value` must lie within bounds. Formatted digits follow the renderer locale. Invalid props render no control and register no form default. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
 
 Credits: Motion and composition ideas inspired by UI Stacks (MIT), rebuilt with UI SDK and Agent-UI tokens.

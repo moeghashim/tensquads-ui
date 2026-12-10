@@ -22,4 +22,4 @@ When `presence` appears or changes, the dot uses the D36 icon-swap pop (`--ts-du
 
 ## OpenUI
 
-Use `Avatar(alt, src, initials, squadmate, state, size, presence)`. The renderer supplies the locale.
+Use `Avatar(alt?, src?, initials?, squadmate?, state?, size?, presence?)`. The renderer supplies the locale.

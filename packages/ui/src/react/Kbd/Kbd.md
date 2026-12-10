@@ -28,4 +28,4 @@ Kbd is a static indicator and uses no motion.
 
 ## OpenUI
 
-Use `Kbd(keys, label)` with an array of one or more key labels.
+Use `Kbd(keys, label?)` with an array of one or more key labels.

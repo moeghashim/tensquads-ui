@@ -16,6 +16,6 @@ On hover or focus within the stack, avatars spread along the inline axis using `
 
 ## OpenUI
 
-Use `AvatarStack(label, items, max, overflow, size)`. The renderer supplies the locale.
+Use `AvatarStack(label?, items, max?, overflow?, size?)`. The renderer supplies the locale.
 
 Credits: Avatar stack pattern inspired by UI Stacks (MIT).

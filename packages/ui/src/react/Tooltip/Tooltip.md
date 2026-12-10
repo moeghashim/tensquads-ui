@@ -6,6 +6,6 @@ Use `Tooltip` with `TooltipTrigger` and `TooltipContent`. `TooltipArrow` and `To
 
 `TooltipContent` accepts `side` and `align` values documented by UI SDK. `start` and `end` sides follow the reading direction, while `data-side` reports the physical side after placement and collision handling. The root accepts `open`, `defaultOpen`, `delay`, `closeDelay`, `disabled`, `toggleable`, `closeOnPress`, `type`, and shortcut props as documented by UI SDK.
 
-The OpenUI definition accepts an accessible trigger `label`, short `hint`, and `side`. Fixtures render a named icon-only button with a tooltip because a tooltip has no meaningful standalone output without a trigger.
+Use `Tooltip(label, hint, side?)`. The OpenUI definition accepts an accessible trigger `label`, short `hint`, and `side`. Fixtures render a named icon-only button with a tooltip because a tooltip has no meaningful standalone output without a trigger.
 
 Motion recipe: Enter and exit on `TooltipContent` (`--ts-duration-enter`, `--ts-ease-enter` on entry; `--ts-duration-exit`, `--ts-ease-exit` on exit). Reduced motion replaces movement with a fade. Motion recipes adapt ideas from UI Stacks.

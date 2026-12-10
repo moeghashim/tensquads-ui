@@ -21,6 +21,6 @@ The box presses to scale `0.97` with `--ts-duration-press` and `--ts-ease-pop`. 
 
 ## OpenUI
 
-The OpenUI definition accepts `Checkbox(label, checked, disabled, name)`. `checked` defaults to `false`; OpenUI does not accept the React indeterminate state. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
+The OpenUI definition accepts `Checkbox(label, checked?, disabled?, name?)`. `checked` defaults to `false`; OpenUI does not accept the React indeterminate state. See [Form](../Form/Form.md) for field names, submitted value types, streaming, and locking.
 
 Credits: Motion and composition ideas inspired by UI Stacks (MIT), rebuilt with UI SDK and Agent-UI tokens.

@@ -40,7 +40,7 @@ Optional `startedAt` and `endedAt` use the same timestamp format as `now`. Runni
 
 ## OpenUI
 
-Use `LiveRuns(runs, now, defaultFilter, title, emptyTitle, emptyDescription)`. Selecting Open emits an `OpenRun` chat action with `{ runId, title }`.
+Use `LiveRuns(runs, now?, defaultFilter?, title?, emptyTitle?, emptyDescription?)`. Selecting Open emits an `OpenRun` chat action with `{ runId, title }`.
 
 While streaming or when the containing [ChatReply block is locked](../ChatReply/ChatReply.md), the renderer sets `disabled` as described above and blocks action dispatch.
 

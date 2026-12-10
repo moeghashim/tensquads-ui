@@ -19,6 +19,6 @@ Items enter with `--ts-duration-enter`, `--ts-ease-enter`, and `--ts-stagger` pe
 
 ## OpenUI
 
-Use `Timeline(label, items, orientation)` where each item has `id`, `title`, and optional `time`, `dateTime`, `description`, `tone`, and `status`.
+Use `Timeline(label, items, orientation?)` where each item has `id`, `title`, and optional `time`, `dateTime`, `description`, `tone`, and `status`.
 
 Credits: Activity timeline layout and staggered entry inspired by UI Stacks (MIT).

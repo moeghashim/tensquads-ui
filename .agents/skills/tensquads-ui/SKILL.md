@@ -113,11 +113,21 @@ Use `TensquadsRenderer` from `@tensquads/ui/openui` to render OpenUI Lang text:
 import { TensquadsRenderer } from "@tensquads/ui/openui";
 
 export function GeneratedPanel({ stream }: { stream: string | null }) {
-  return <TensquadsRenderer stream={stream} locale="ar" onError={(errors) => console.error(errors)} />;
+  return (
+    <TensquadsRenderer
+      stream={stream}
+      locale="ar"
+      onError={(errors) => {
+        if (errors.length > 0) console.error(errors);
+      }}
+    />
+  );
 }
 ```
 
-The entry also exports `defineComponent`, `getRegisteredComponents`, and `createTensquadsLibrary(locale)`. Definitions use Zod props schemas and React components. The renderer's locale selects the cached library; localize the stream text yourself. OpenUI props must be serializable. Use React when a composition needs callbacks, arbitrary nodes, or client-side actions.
+The entry also exports `defineComponent`, `getRegisteredComponents`, and `createTensquadsLibrary(locale)`. Definitions use Zod props schemas and React components. The renderer's locale selects the cached library; localize the stream text yourself. OpenUI props must be serializable. Use React when a composition needs callbacks, arbitrary nodes, or client-side actions. `onError` also receives `[]` on a clean render or when errors clear, so check `errors.length > 0` before logging.
+
+OpenUI Lang calls take positional arguments in the exact order of the component's signature in its `X.md` doc. Optional trailing arguments (marked with `?`) may be omitted. Pass `null` to skip a non-nullable optional argument before a later argument; if it has a default, `null` applies that default. For a nullable argument, `null` is a value with the meaning given in the component doc. For example, CompetitorMap uses `null` to hide its radius or clear its selection. Check the component doc before passing `null`.
 
 In development, `@openuidev/react-lang` mounts an OpenUI "Inspect" button on its own. It is a dev tool, not part of your screen. To hide it, add `[data-openui-devtools-root] { display: none; }` to the app's global stylesheet. See [TensquadsRenderer](../../../packages/ui/src/openui/TensquadsRenderer.md#hide-the-openui-inspect-button).
 
@@ -178,7 +188,39 @@ export async function handleOpenUI(request: Request, apiKey: string): Promise<Re
 
 Apps using the Anthropic provider install `@anthropic-ai/sdk` themselves at the tested version `1.10.0`.
 
-See [OpenUI server](../../../README.md#openui-server) for all `buildSystemPrompt` options (`library`, `locale`, `persona`, `extra`, `mode`), steering toward named components via `extra`, accepted turn formats, action conversion, and request caps. Handle `OpenUIServerError` to return its typed code and status. `streamOpenUIResponse` returns a plain text `Response` and closes the provider when the client cancels. `createAnthropicProvider(apiKey, model?, options?)` takes a server-side API key, defaults `model` to `"claude-haiku-5-5"`, and defaults `options.maxTokens` to `1024`. Implement `OpenUIStreamProvider` to use another provider. Keep credentials on the server.
+See [OpenUI server](../../../README.md#openui-server) for all `buildSystemPrompt` options (`library`, `locale`, `persona`, `extra`, `mode`), steering toward named components via `extra`, accepted turn formats, action conversion, and request caps. Handle `OpenUIServerError` to return its typed code and status. `streamOpenUIResponse` returns a plain text `Response` and closes the provider when the client cancels. `createAnthropicProvider(apiKey, model?, options?)` takes a server-side API key, defaults `model` to `"claude-haiku-5-5"`, and defaults `options.maxTokens` to `1024`. Keep credentials on the server.
+
+To use another model provider or a test double, implement `OpenUIStreamProvider`. [Custom providers in README.md](../../../README.md#custom-providers-openuistreamprovider) owns its input, output, cancellation, and error contracts. A scripted test double can use this implementation:
+
+```ts
+import type { OpenUIRequestTurn, OpenUIStreamProvider } from "@tensquads/ui/openui/server";
+
+export function createScriptedProvider(chunks: readonly string[]): OpenUIStreamProvider {
+  return {
+    stream({ signal }: { system: string; turns: OpenUIRequestTurn[]; signal?: AbortSignal }) {
+      let aborted = signal?.aborted ?? false;
+      const abort = () => {
+        aborted = true;
+      };
+      signal?.addEventListener("abort", abort, { once: true });
+      async function* run(): AsyncGenerator<string> {
+        try {
+          for (const chunk of chunks) {
+            if (aborted) return;
+            yield chunk;
+          }
+        } finally {
+          signal?.removeEventListener("abort", abort);
+        }
+      }
+      const iterator = run();
+      return { [Symbol.asyncIterator]: () => iterator, abort };
+    },
+  };
+}
+```
+
+See [Custom providers in README.md](../../../README.md#custom-providers-openuistreamprovider) for a `fetch`-backed provider example.
 
 For Arabic output, `useChat` sends `locale: "ar"` and `readOpenUIRequest` returns it for `buildSystemPrompt`; pass `locale="ar"` to the renderer and send Arabic user content. See [ChatReply](../../../packages/ui/src/react/ChatReply/ChatReply.md) for rendering chat replies.
 

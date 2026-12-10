@@ -33,6 +33,6 @@ Placeholders pulse subtly in opacity while loading and pause under `prefers-redu
 
 ## OpenUI
 
-Use `Skeleton(variant, lines, width, height, label)`.
+Use `Skeleton(variant?, lines?, width?, height?, label?)`.
 
 Credits: Content-resolve transition idea from UI Stacks (MIT), rebuilt with Agent-UI tokens.

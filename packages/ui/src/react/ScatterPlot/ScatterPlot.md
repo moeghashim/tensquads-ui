@@ -61,7 +61,7 @@ Tick positions use numeric values before label formatting. For small values, pas
 
 ## OpenUI
 
-Use `ScatterPlot(points, xLabel, yLabel, xDomain, yDomain, highlight, selectedId, label)`. The `points` array must contain at least one point. `formatX` and `formatY` are React-only callbacks; OpenUI streams format values with `Intl.NumberFormat` in the active locale.
+Use `ScatterPlot(points, xLabel, yLabel, xDomain?, yDomain?, highlight?, selectedId?, label?)`. The `points` array must contain at least one point. `formatX` and `formatY` are React-only callbacks; OpenUI streams format values with `Intl.NumberFormat` in the active locale.
 
 OpenUI `selectedId` sets the initial selection. People can select another point locally. Changing the streamed `selectedId` remounts the chart with that selection. Use the React `selectedId` and `onSelectedChange` props when the host must control selection.
 

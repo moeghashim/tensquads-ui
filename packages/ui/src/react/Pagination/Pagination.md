@@ -40,7 +40,7 @@ export function OrdersPagination() {
 }
 ```
 
-The OpenUI definition accepts serializable `label`, `pageCount`, optional `defaultPage`, `previousLabel`, and `nextLabel` props.
+Use `Pagination(label, pageCount, defaultPage?, previousLabel?, nextLabel?)`. The OpenUI definition accepts serializable `label`, `pageCount`, optional `defaultPage`, `previousLabel`, and `nextLabel` props.
 
 Page numbers use tabular numerals. The active page pill slides between pages through the shared internal layout helper over `--ts-duration-basic` and `--ts-ease-move`, and enabled controls confirm presses with a `0.97` scale over `--ts-duration-press` and `--ts-ease-pop`. Reduced motion replaces pill sliding with a fade and disables press scaling.
 
