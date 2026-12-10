@@ -48,6 +48,7 @@ export function LateNightGap() {
 - The optional action is a UI SDK `Toggle` whose visible text and accessible name are always `actionLabel`, with `aria-pressed` reporting its state. When applied, `appliedLabel` renders outside the button as a visible `Badge` (`tone="success"`, `data-slot="insight-card-applied"`) with no live region so screen readers announce the state change once.
 - Facts (`metric.value`, `metric.label`, `finding`) use neutral text tokens. The applied border and status badge use success tokens.
 - Keyboard users reach the toggle button with `Tab` and toggle it with `Enter` or `Space`. Focus rings follow the 2 px `--ts-ring` rule.
+- In `agent.snapshot()`, the action is a `toggle` labelled by `actionLabel`, with a boolean `pressed` state. Agents use `setPressed(true)` or `setPressed(false)` to apply or clear it. The action requires no confirmation and uses the same `onAppliedChange` acceptance, veto, and pending behavior as a user press.
 
 ## OpenUI
 
