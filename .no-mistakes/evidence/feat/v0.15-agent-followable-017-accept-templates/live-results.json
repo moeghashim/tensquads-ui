@@ -1,0 +1,564 @@
+[
+  {
+    "name": "Localized agent bulk actions refuse without approval and preserve catalog",
+    "result": "pass",
+    "detail": [
+      {
+        "locale": "en",
+        "label": "Set status",
+        "confirmation": "Set status of 2 selected products to Live",
+        "result": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Set status of 2 selected products to Live\". Ask them to press \"Set status\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {
+            "c10 Search products": "",
+            "c15 Select all rows": "indeterminate",
+            "c23 Select Royal Cambodian Oud 100ml": true,
+            "c24 Featured: True": true,
+            "c25 Select Indian Assam Oud Oil 6ml": false,
+            "c26 Featured: True": true,
+            "c27 Select Tailored Wool Coat Abaya": false,
+            "c28 Featured: True": true,
+            "c29 Select Taif Rose Attar 12ml": false,
+            "c30 Featured: True": true,
+            "c31 Select Pleated Silk Abaya — Obsidian": false,
+            "c32 Featured: True": true,
+            "c33 Select Cardamom & Leather Extrait": false,
+            "c34 Featured: True": true,
+            "c35 Select Embroidered Linen Abaya — Olive": false,
+            "c36 Featured: True": true,
+            "c41 Select Silk Linen Abaya — Sand": false,
+            "c42 Featured: True": true,
+            "c43 Select Najdi Bisht Abaya": true,
+            "c44 Featured: False": false,
+            "c45 Select Linen Travel Abaya — Stone": false,
+            "c46 Featured: False": false,
+            "c47 Select Saffron Amber Eau de Parfum": false,
+            "c48 Featured: True": true,
+            "c49 Select Crepe Wrap Abaya — Charcoal": false,
+            "c50 Featured: False": false,
+            "c51 Select Maroki Oud Chips 50g": false,
+            "c52 Featured: False": false,
+            "c53 Select Brass Dallah Coffee Pot 1L": false,
+            "c54 Featured: True": true,
+            "c55 Select Sukkari Rutab Gift Box 2kg": false,
+            "c56 Featured: True": true
+          }
+        },
+        "rowsUnchanged": true
+      },
+      {
+        "locale": "en",
+        "label": "Change price",
+        "confirmation": "Add SAR 10 to the price of 2 selected products",
+        "result": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Add SAR 10 to the price of 2 selected products\". Ask them to press \"Change price\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {
+            "c10 Search products": "",
+            "c15 Select all rows": "indeterminate",
+            "c23 Select Royal Cambodian Oud 100ml": true,
+            "c24 Featured: True": true,
+            "c25 Select Indian Assam Oud Oil 6ml": false,
+            "c26 Featured: True": true,
+            "c27 Select Tailored Wool Coat Abaya": false,
+            "c28 Featured: True": true,
+            "c29 Select Taif Rose Attar 12ml": false,
+            "c30 Featured: True": true,
+            "c31 Select Pleated Silk Abaya — Obsidian": false,
+            "c32 Featured: True": true,
+            "c33 Select Cardamom & Leather Extrait": false,
+            "c34 Featured: True": true,
+            "c35 Select Embroidered Linen Abaya — Olive": false,
+            "c36 Featured: True": true,
+            "c41 Select Silk Linen Abaya — Sand": false,
+            "c42 Featured: True": true,
+            "c43 Select Najdi Bisht Abaya": true,
+            "c44 Featured: False": false,
+            "c45 Select Linen Travel Abaya — Stone": false,
+            "c46 Featured: False": false,
+            "c47 Select Saffron Amber Eau de Parfum": false,
+            "c48 Featured: True": true,
+            "c49 Select Crepe Wrap Abaya — Charcoal": false,
+            "c50 Featured: False": false,
+            "c51 Select Maroki Oud Chips 50g": false,
+            "c52 Featured: False": false,
+            "c53 Select Brass Dallah Coffee Pot 1L": false,
+            "c54 Featured: True": true,
+            "c55 Select Sukkari Rutab Gift Box 2kg": false,
+            "c56 Featured: True": true
+          }
+        },
+        "rowsUnchanged": true
+      },
+      {
+        "locale": "en",
+        "label": "Delete",
+        "confirmation": "Delete 2 selected products from the catalog",
+        "result": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"Delete 2 selected products from the catalog\". Ask them to press \"Delete\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {
+            "c10 Search products": "",
+            "c15 Select all rows": "indeterminate",
+            "c23 Select Royal Cambodian Oud 100ml": true,
+            "c24 Featured: True": true,
+            "c25 Select Indian Assam Oud Oil 6ml": false,
+            "c26 Featured: True": true,
+            "c27 Select Tailored Wool Coat Abaya": false,
+            "c28 Featured: True": true,
+            "c29 Select Taif Rose Attar 12ml": false,
+            "c30 Featured: True": true,
+            "c31 Select Pleated Silk Abaya — Obsidian": false,
+            "c32 Featured: True": true,
+            "c33 Select Cardamom & Leather Extrait": false,
+            "c34 Featured: True": true,
+            "c35 Select Embroidered Linen Abaya — Olive": false,
+            "c36 Featured: True": true,
+            "c41 Select Silk Linen Abaya — Sand": false,
+            "c42 Featured: True": true,
+            "c43 Select Najdi Bisht Abaya": true,
+            "c44 Featured: False": false,
+            "c45 Select Linen Travel Abaya — Stone": false,
+            "c46 Featured: False": false,
+            "c47 Select Saffron Amber Eau de Parfum": false,
+            "c48 Featured: True": true,
+            "c49 Select Crepe Wrap Abaya — Charcoal": false,
+            "c50 Featured: False": false,
+            "c51 Select Maroki Oud Chips 50g": false,
+            "c52 Featured: False": false,
+            "c53 Select Brass Dallah Coffee Pot 1L": false,
+            "c54 Featured: True": true,
+            "c55 Select Sukkari Rutab Gift Box 2kg": false,
+            "c56 Featured: True": true
+          }
+        },
+        "rowsUnchanged": true
+      },
+      {
+        "locale": "ar",
+        "label": "تعيين الحالة",
+        "confirmation": "تعيين حالة ٢ منتجات إلى نشط",
+        "result": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"تعيين حالة ٢ منتجات إلى نشط\". Ask them to press \"تعيين الحالة\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {
+            "c10 ابحث في المنتجات": "",
+            "c15 تحديد كل الصفوف": "indeterminate",
+            "c23 تحديد عود كمبودي ملكي ١٠٠ مل": true,
+            "c24 مميز: نعم": true,
+            "c25 تحديد دهن عود آسام هندي ٦ مل": false,
+            "c26 مميز: نعم": true,
+            "c27 تحديد عباية معطف صوف شتوي": false,
+            "c28 مميز: نعم": true,
+            "c29 تحديد دهن ورد طائفي ١٢ مل": false,
+            "c30 مميز: نعم": true,
+            "c31 تحديد عباية حرير بكسرات — أسود داكن": false,
+            "c32 مميز: نعم": true,
+            "c33 تحديد عطر هيل وجلد إكستريت": false,
+            "c34 مميز: نعم": true,
+            "c35 تحديد عباية كتان مطرّزة — زيتوني": false,
+            "c36 مميز: نعم": true,
+            "c41 تحديد عباية كتان حرير — رملي": false,
+            "c42 مميز: نعم": true,
+            "c43 تحديد عباية بشت نجدي": true,
+            "c44 مميز: لا": false,
+            "c45 تحديد عباية سفر كتان — حجري": false,
+            "c46 مميز: لا": false,
+            "c47 تحديد عطر عنبر وزعفران أو دو بارفان": false,
+            "c48 مميز: نعم": true,
+            "c49 تحديد عباية كريب لف — فحمي": false,
+            "c50 مميز: لا": false,
+            "c51 تحديد رقائق عود مروكي طبيعي ٥٠ جم": false,
+            "c52 مميز: لا": false,
+            "c53 تحديد دلة قهوة نحاسية تقليدية ١ لتر": false,
+            "c54 مميز: نعم": true,
+            "c55 تحديد صندوق هدايا تمر سكري ٢ كجم": false,
+            "c56 مميز: نعم": true
+          }
+        },
+        "rowsUnchanged": true
+      },
+      {
+        "locale": "ar",
+        "label": "تغيير السعر",
+        "confirmation": "إضافة ١٠ ر.س. إلى سعر ٢ منتجات",
+        "result": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"إضافة ١٠ ر.س. إلى سعر ٢ منتجات\". Ask them to press \"تغيير السعر\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {
+            "c10 ابحث في المنتجات": "",
+            "c15 تحديد كل الصفوف": "indeterminate",
+            "c23 تحديد عود كمبودي ملكي ١٠٠ مل": true,
+            "c24 مميز: نعم": true,
+            "c25 تحديد دهن عود آسام هندي ٦ مل": false,
+            "c26 مميز: نعم": true,
+            "c27 تحديد عباية معطف صوف شتوي": false,
+            "c28 مميز: نعم": true,
+            "c29 تحديد دهن ورد طائفي ١٢ مل": false,
+            "c30 مميز: نعم": true,
+            "c31 تحديد عباية حرير بكسرات — أسود داكن": false,
+            "c32 مميز: نعم": true,
+            "c33 تحديد عطر هيل وجلد إكستريت": false,
+            "c34 مميز: نعم": true,
+            "c35 تحديد عباية كتان مطرّزة — زيتوني": false,
+            "c36 مميز: نعم": true,
+            "c41 تحديد عباية كتان حرير — رملي": false,
+            "c42 مميز: نعم": true,
+            "c43 تحديد عباية بشت نجدي": true,
+            "c44 مميز: لا": false,
+            "c45 تحديد عباية سفر كتان — حجري": false,
+            "c46 مميز: لا": false,
+            "c47 تحديد عطر عنبر وزعفران أو دو بارفان": false,
+            "c48 مميز: نعم": true,
+            "c49 تحديد عباية كريب لف — فحمي": false,
+            "c50 مميز: لا": false,
+            "c51 تحديد رقائق عود مروكي طبيعي ٥٠ جم": false,
+            "c52 مميز: لا": false,
+            "c53 تحديد دلة قهوة نحاسية تقليدية ١ لتر": false,
+            "c54 مميز: نعم": true,
+            "c55 تحديد صندوق هدايا تمر سكري ٢ كجم": false,
+            "c56 مميز: نعم": true
+          }
+        },
+        "rowsUnchanged": true
+      },
+      {
+        "locale": "ar",
+        "label": "حذف",
+        "confirmation": "حذف ٢ منتجات من الكتالوج",
+        "result": {
+          "ok": false,
+          "error": {
+            "step": 0,
+            "message": "Needs a person: \"حذف ٢ منتجات من الكتالوج\". Ask them to press \"حذف\" themselves."
+          },
+          "steps": [],
+          "appeared": [],
+          "values": {
+            "c10 ابحث في المنتجات": "",
+            "c15 تحديد كل الصفوف": "indeterminate",
+            "c23 تحديد عود كمبودي ملكي ١٠٠ مل": true,
+            "c24 مميز: نعم": true,
+            "c25 تحديد دهن عود آسام هندي ٦ مل": false,
+            "c26 مميز: نعم": true,
+            "c27 تحديد عباية معطف صوف شتوي": false,
+            "c28 مميز: نعم": true,
+            "c29 تحديد دهن ورد طائفي ١٢ مل": false,
+            "c30 مميز: نعم": true,
+            "c31 تحديد عباية حرير بكسرات — أسود داكن": false,
+            "c32 مميز: نعم": true,
+            "c33 تحديد عطر هيل وجلد إكستريت": false,
+            "c34 مميز: نعم": true,
+            "c35 تحديد عباية كتان مطرّزة — زيتوني": false,
+            "c36 مميز: نعم": true,
+            "c41 تحديد عباية كتان حرير — رملي": false,
+            "c42 مميز: نعم": true,
+            "c43 تحديد عباية بشت نجدي": true,
+            "c44 مميز: لا": false,
+            "c45 تحديد عباية سفر كتان — حجري": false,
+            "c46 مميز: لا": false,
+            "c47 تحديد عطر عنبر وزعفران أو دو بارفان": false,
+            "c48 مميز: نعم": true,
+            "c49 تحديد عباية كريب لف — فحمي": false,
+            "c50 مميز: لا": false,
+            "c51 تحديد رقائق عود مروكي طبيعي ٥٠ جم": false,
+            "c52 مميز: لا": false,
+            "c53 تحديد دلة قهوة نحاسية تقليدية ١ لتر": false,
+            "c54 مميز: نعم": true,
+            "c55 تحديد صندوق هدايا تمر سكري ٢ كجم": false,
+            "c56 مميز: نعم": true
+          }
+        },
+        "rowsUnchanged": true
+      }
+    ]
+  },
+  {
+    "name": "Approved bulk price and status affect selected rows only; human clicks remain usable",
+    "result": "pass",
+    "detail": {
+      "outcome": {
+        "price": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c59",
+              "result": "Pressed \"Change price\".",
+              "changes": [
+                {
+                  "component": "checkbox",
+                  "label": "Select Royal Cambodian Oud 100ml",
+                  "key": "row",
+                  "value": "R Royal Cambodian Oud 100ml 900.00 14 Live Perfume Dec 4, 2026 عود كمبودي فاخر ب"
+                },
+                {
+                  "component": "checkbox",
+                  "label": "Featured: True",
+                  "key": "row",
+                  "value": "R Royal Cambodian Oud 100ml 900.00 14 Live Perfume Dec 4, 2026 عود كمبودي فاخر ب"
+                },
+                {
+                  "component": "checkbox",
+                  "label": "Select Najdi Bisht Abaya",
+                  "key": "row",
+                  "value": "N Najdi Bisht Abaya 490.00 0 Out of stock Clothing Nov 29, 2026 Queued"
+                },
+                {
+                  "component": "checkbox",
+                  "label": "Featured: False",
+                  "key": "row",
+                  "value": "N Najdi Bisht Abaya 490.00 0 Out of stock Clothing Nov 29, 2026 Queued"
+                }
+              ]
+            }
+          ],
+          "appeared": [],
+          "values": {
+            "c10 Search products": "",
+            "c15 Select all rows": "indeterminate",
+            "c23 Select Royal Cambodian Oud 100ml": true,
+            "c24 Featured: True": true,
+            "c25 Select Indian Assam Oud Oil 6ml": false,
+            "c26 Featured: True": true,
+            "c27 Select Tailored Wool Coat Abaya": false,
+            "c28 Featured: True": true,
+            "c29 Select Taif Rose Attar 12ml": false,
+            "c30 Featured: True": true,
+            "c31 Select Pleated Silk Abaya — Obsidian": false,
+            "c32 Featured: True": true,
+            "c33 Select Cardamom & Leather Extrait": false,
+            "c34 Featured: True": true,
+            "c35 Select Embroidered Linen Abaya — Olive": false,
+            "c36 Featured: True": true,
+            "c41 Select Silk Linen Abaya — Sand": false,
+            "c42 Featured: True": true,
+            "c43 Select Najdi Bisht Abaya": true,
+            "c44 Featured: False": false,
+            "c45 Select Linen Travel Abaya — Stone": false,
+            "c46 Featured: False": false,
+            "c47 Select Saffron Amber Eau de Parfum": false,
+            "c48 Featured: True": true,
+            "c49 Select Crepe Wrap Abaya — Charcoal": false,
+            "c50 Featured: False": false,
+            "c51 Select Maroki Oud Chips 50g": false,
+            "c52 Featured: False": false,
+            "c53 Select Brass Dallah Coffee Pot 1L": false,
+            "c54 Featured: True": true,
+            "c55 Select Sukkari Rutab Gift Box 2kg": false,
+            "c56 Featured: True": true
+          }
+        },
+        "status": {
+          "ok": true,
+          "steps": [
+            {
+              "step": 0,
+              "ref": "c58",
+              "result": "Pressed \"Set status\".",
+              "changes": [
+                {
+                  "component": "checkbox",
+                  "label": "Select Najdi Bisht Abaya",
+                  "key": "row",
+                  "value": "N Najdi Bisht Abaya 490.00 0 Live Clothing Nov 29, 2026 Queued"
+                },
+                {
+                  "component": "checkbox",
+                  "label": "Featured: False",
+                  "key": "row",
+                  "value": "N Najdi Bisht Abaya 490.00 0 Live Clothing Nov 29, 2026 Queued"
+                }
+              ]
+            }
+          ],
+          "appeared": [],
+          "values": {
+            "c10 Search products": "",
+            "c15 Select all rows": "indeterminate",
+            "c23 Select Royal Cambodian Oud 100ml": true,
+            "c24 Featured: True": true,
+            "c25 Select Indian Assam Oud Oil 6ml": false,
+            "c26 Featured: True": true,
+            "c27 Select Tailored Wool Coat Abaya": false,
+            "c28 Featured: True": true,
+            "c29 Select Taif Rose Attar 12ml": false,
+            "c30 Featured: True": true,
+            "c31 Select Pleated Silk Abaya — Obsidian": false,
+            "c32 Featured: True": true,
+            "c33 Select Cardamom & Leather Extrait": false,
+            "c34 Featured: True": true,
+            "c35 Select Embroidered Linen Abaya — Olive": false,
+            "c36 Featured: True": true,
+            "c41 Select Silk Linen Abaya — Sand": false,
+            "c42 Featured: True": true,
+            "c43 Select Najdi Bisht Abaya": true,
+            "c44 Featured: False": false,
+            "c45 Select Linen Travel Abaya — Stone": false,
+            "c46 Featured: False": false,
+            "c47 Select Saffron Amber Eau de Parfum": false,
+            "c48 Featured: True": true,
+            "c49 Select Crepe Wrap Abaya — Charcoal": false,
+            "c50 Featured: False": false,
+            "c51 Select Maroki Oud Chips 50g": false,
+            "c52 Featured: False": false,
+            "c53 Select Brass Dallah Coffee Pot 1L": false,
+            "c54 Featured: True": true,
+            "c55 Select Sukkari Rutab Gift Box 2kg": false,
+            "c56 Featured: True": true
+          }
+        }
+      },
+      "approvals": [
+        "Add SAR 10 to the price of 2 selected products",
+        "Set status of 2 selected products to Live"
+      ],
+      "selectedPrices": [
+        910,
+        500
+      ],
+      "unselectedPrice": 640,
+      "unselectedUnchanged": true
+    }
+  },
+  {
+    "name": "Team board reply and phone timeline close controls render and dismiss",
+    "result": "pass",
+    "detail": {
+      "replyDismissed": true,
+      "timelineDismissed": true
+    }
+  },
+  {
+    "name": "Workflow builder public more icon opens keyboard-operable actions",
+    "result": "pass",
+    "detail": {
+      "menuOpened": true,
+      "escapeRestoredFocus": true
+    }
+  },
+  {
+    "name": "Public Markdown twins expose amended template and component contracts",
+    "result": "pass",
+    "detail": [
+      {
+        "path": "/templates/products.md",
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "file": "published-templates-products.md"
+      },
+      {
+        "path": "/templates/team-board.md",
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "file": "published-templates-team-board.md"
+      },
+      {
+        "path": "/nodes.md",
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "file": "published-nodes.md"
+      },
+      {
+        "path": "/templates/chat.md",
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "file": "published-templates-chat.md"
+      },
+      {
+        "path": "/templates/onboarding.md",
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "file": "published-templates-onboarding.md"
+      },
+      {
+        "path": "/components/AgentRun.md",
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "file": "published-components-AgentRun.md"
+      },
+      {
+        "path": "/components/AvatarStack.md",
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "file": "published-components-AvatarStack.md"
+      },
+      {
+        "path": "/components/CompetitorMap.md",
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "file": "published-components-CompetitorMap.md"
+      },
+      {
+        "path": "/components/ScatterPlot.md",
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "file": "published-components-ScatterPlot.md"
+      },
+      {
+        "path": "/components/RunWaterfall.md",
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "file": "published-components-RunWaterfall.md"
+      },
+      {
+        "path": "/components/Squadmate.md",
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "file": "published-components-Squadmate.md"
+      }
+    ]
+  },
+  {
+    "name": "RunWaterfall selected detail preserves selection across 399/400/703/704 px boundaries",
+    "result": "pass",
+    "detail": [
+      {
+        "width": 399,
+        "mode": "bottom-sheet",
+        "selected": "Compare 6 stores6 stores4m 30s4m 30s"
+      },
+      {
+        "width": 400,
+        "mode": "side-sheet",
+        "selected": "Compare 6 stores6 stores4m 30s4m 30s"
+      },
+      {
+        "width": 703,
+        "mode": "side-sheet",
+        "selected": "Compare 6 stores6 stores4m 30s4m 30s"
+      },
+      {
+        "width": 704,
+        "mode": "inline",
+        "selected": "Compare 6 stores6 stores4m 30s4m 30s"
+      }
+    ]
+  }
+]
