@@ -190,12 +190,7 @@ Apps using the Anthropic provider install `@anthropic-ai/sdk` themselves at the 
 
 See [OpenUI server](../../../README.md#openui-server) for all `buildSystemPrompt` options (`library`, `locale`, `persona`, `extra`, `mode`), steering toward named components via `extra`, accepted turn formats, action conversion, and request caps. Handle `OpenUIServerError` to return its typed code and status. `streamOpenUIResponse` returns a plain text `Response` and closes the provider when the client cancels. `createAnthropicProvider(apiKey, model?, options?)` takes a server-side API key, defaults `model` to `"claude-haiku-5-5"`, and defaults `options.maxTokens` to `1024`. Keep credentials on the server.
 
-To use another model provider or a test double, implement `OpenUIStreamProvider` (`stream(input: { system: string; turns: OpenUIRequestTurn[]; signal?: AbortSignal }): AsyncIterable<string> & { abort?: () => void }`):
-
-- `system` is the prompt from `buildSystemPrompt`; `turns` is `OpenUIRequestTurn[]` (`{ role: "user" | "assistant"; content: string }`, with action turns already converted to `"user"` turns); `signal` is the optional `AbortSignal` from `streamOpenUIResponse`.
-- Yield text chunks of OpenUI Lang (or Markdown with fenced ```` ```openui ```` blocks in `"chat"` mode).
-- When `signal` aborts, `streamOpenUIResponse` calls only `stream.abort?.()`. A provider without an `abort` hook must watch `signal` itself to stop work. When the client cancels the response or an iterator read fails, the helper calls `stream.abort?.()` and then `iterator.return?.()` to close the iterator.
-- If `stream()` throws, `streamOpenUIResponse` rejects. If the first iterator read fails, the helper closes the stream and rejects. Later read failures close the stream and error the `ReadableStream` controller.
+To use another model provider or a test double, implement `OpenUIStreamProvider`. [Custom providers in README.md](../../../README.md#custom-providers-openuistreamprovider) owns its input, output, cancellation, and error contracts. A scripted test double can use this implementation:
 
 ```ts
 import type { OpenUIRequestTurn, OpenUIStreamProvider } from "@tensquads/ui/openui/server";

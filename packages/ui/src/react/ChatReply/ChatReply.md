@@ -20,7 +20,7 @@ import { ChatReply } from "@tensquads/ui/react";
 />;
 ```
 
-`reply` is required. Update it with the full accumulated string as tokens arrive. `locale` defaults to `"en"`; use `"ar"` for Arabic. The locale selects the OpenUI library and does not translate reply text. `onError` also receives an empty array (`[]`) on a clean render or when errors clear, so a host can reset its error state; check `errors.length > 0` before logging. For server prompt setup, see [OpenUI server](../../../../../README.md#openui-server).
+`reply` is required. Update it with the full accumulated string as tokens arrive. `locale` defaults to `"en"`; use `"ar"` for Arabic. The locale selects the OpenUI library and does not translate reply text. `onError` forwards each OpenUI block's [renderer error notifications](../../openui/TensquadsRenderer.md), including empty arrays. An empty array describes that block, not the whole reply; errors are not aggregated across blocks. Replies without OpenUI blocks do not call it. For server prompt setup, see [OpenUI server](../../../../../README.md#openui-server).
 
 Set `plainText` to preserve whitespace and render Markdown, HTML, and OpenUI fences as literal text. This mode links HTTP and HTTPS URLs, preserves balanced parentheses in their paths, and leaves trailing sentence punctuation outside the link. It does not create OpenUI blocks or dispatch actions. The default is `false`.
 
