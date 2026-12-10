@@ -1,0 +1,8 @@
+{
+  "surface": "Vite development server on localhost:5199",
+  "target_trigger": "After opening Workflow actions and pressing Escape, aria-expanded remains true.",
+  "base_trigger": "Same Escape behavior reproduced using WorkflowBuilder.tsx from dc370157cb1df7f33dd2b6f59540b2cb9da074be.",
+  "production_preview": "Target localhost:5198 closes menu on Escape, returns focus, reopens via Enter, and Pause updates status.",
+  "scope": "Development-only baseline issue; no repair made.",
+  "agent_setup": "Temporary getRouter startup bridge uses the real createAgent SDK. Header excluded with data-agent-hidden to test only builder controls."
+}

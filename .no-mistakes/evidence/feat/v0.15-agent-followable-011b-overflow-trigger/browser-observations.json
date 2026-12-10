@@ -1,0 +1,30 @@
+[
+  {
+    "surface": "production preview 1000px",
+    "overflow": {
+      "slot": "menu-trigger",
+      "classes": "ts-button ts-motion-press ts-button--soft ts-button--md ts-menu-trigger builder-icon-btn ts-button--sm ts-button--icon-only",
+      "box": {
+        "width": 34,
+        "height": 32
+      },
+      "background": "rgb(237, 237, 237)"
+    }
+  },
+  {
+    "surface": "production preview keyboard menu",
+    "escapeFocusRestored": true,
+    "pauseStatus": "Paused"
+  },
+  {
+    "surface": "production preview Tidy reference",
+    "tidy": {
+      "background": "rgb(237, 237, 237)",
+      "height": 28
+    }
+  },
+  {
+    "surface": "production preview connection select",
+    "escapeFocusRestored": true
+  }
+]

@@ -1,0 +1,5 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../../',import.meta.url));
+export default defineConfig({root,plugins:[react()],resolve:{dedupe:['react','react-dom'],alias:[{find:/^@tensquads\/ui\/(.+)$/,replacement:`${root}packages/ui/src/$1`}]}});

@@ -1,0 +1,832 @@
+[
+  {
+    "surface": "real WorkflowBuilder mounted in disposable browser host; synthetic support demo",
+    "locale": "en",
+    "width": 1440,
+    "snapshot": [
+      {
+        "ref": "c1",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Pause"
+      },
+      {
+        "ref": "c2",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Guide"
+      },
+      {
+        "ref": "c3",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Tidy layout ⌘⇧L"
+      },
+      {
+        "ref": "c6",
+        "component": "workflow-canvas-remove",
+        "actions": [
+          "remove"
+        ],
+        "label": "Delete from Workflow canvas",
+        "confirm": "Delete Refund agent from Workflow canvas"
+      },
+      {
+        "ref": "c7",
+        "component": "toggle",
+        "actions": [
+          "setPressed"
+        ],
+        "label": "Pan (V)",
+        "pressed": false
+      },
+      {
+        "ref": "c9",
+        "component": "toggle",
+        "actions": [
+          "setPressed"
+        ],
+        "label": "Select (S)",
+        "pressed": true
+      },
+      {
+        "ref": "c13",
+        "component": "toolbar",
+        "actions": [
+          "press"
+        ],
+        "label": "Canvas tools",
+        "buttons": [
+          "Pan (V)",
+          "Select (S)",
+          "Undo (⌘Z)",
+          "Redo (⌘⇧Z)"
+        ]
+      },
+      {
+        "ref": "c14",
+        "component": "workflow-canvas",
+        "actions": [
+          "select",
+          "move",
+          "connect"
+        ],
+        "label": "Workflow canvas",
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        },
+        "selected": [
+          "node:refund"
+        ],
+        "positions": {
+          "start": {
+            "x": 292,
+            "y": 346
+          },
+          "classify": {
+            "x": 448,
+            "y": 304
+          },
+          "refund": {
+            "x": 700,
+            "y": 240
+          },
+          "faq": {
+            "x": 700,
+            "y": 346
+          },
+          "approval": {
+            "x": 700,
+            "y": 458
+          },
+          "end": {
+            "x": 948,
+            "y": 346
+          }
+        },
+        "nodes": [
+          {
+            "id": "start",
+            "title": "Start",
+            "kind": "start",
+            "x": 292,
+            "y": 346
+          },
+          {
+            "id": "classify",
+            "title": "Classify request",
+            "kind": "classify",
+            "x": 448,
+            "y": 304
+          },
+          {
+            "id": "refund",
+            "title": "Refund agent",
+            "kind": "agent",
+            "x": 700,
+            "y": 240
+          },
+          {
+            "id": "faq",
+            "title": "Answer from FAQ",
+            "kind": "agent",
+            "x": 700,
+            "y": 346
+          },
+          {
+            "id": "approval",
+            "title": "Ask a person",
+            "kind": "user-approval",
+            "x": 700,
+            "y": 458
+          },
+          {
+            "id": "end",
+            "title": "End",
+            "kind": "end",
+            "x": 948,
+            "y": 346
+          }
+        ],
+        "connections": [
+          {
+            "id": "start-classify",
+            "from": "Start",
+            "to": "Classify request"
+          },
+          {
+            "id": "classify-refund",
+            "from": "Classify request",
+            "to": "Refund agent",
+            "fromPort": 0
+          },
+          {
+            "id": "classify-faq",
+            "from": "Classify request",
+            "to": "Answer from FAQ",
+            "fromPort": 1
+          },
+          {
+            "id": "classify-approval",
+            "from": "Classify request",
+            "to": "Ask a person",
+            "fromPort": 2
+          },
+          {
+            "id": "refund-end",
+            "from": "Refund agent",
+            "to": "End"
+          },
+          {
+            "id": "faq-end",
+            "from": "Answer from FAQ",
+            "to": "End"
+          },
+          {
+            "id": "approval-end",
+            "from": "Ask a person",
+            "to": "End"
+          }
+        ]
+      },
+      {
+        "ref": "c17",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Add a step A"
+      },
+      {
+        "ref": "c31",
+        "component": "workflow-palette",
+        "actions": [
+          "insert"
+        ],
+        "label": "Step palette",
+        "more": 12
+      },
+      {
+        "ref": "c32",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Hide guide"
+      },
+      {
+        "ref": "c33",
+        "component": "input",
+        "actions": [
+          "setValue",
+          "clear"
+        ],
+        "label": "Title",
+        "value": "Refund agent"
+      },
+      {
+        "ref": "c35",
+        "component": "select",
+        "actions": [
+          "setOpen",
+          "setValue",
+          "clear",
+          "setQuery"
+        ],
+        "label": "Squadmate",
+        "open": false,
+        "value": "pisa",
+        "query": "",
+        "placeholder": "None",
+        "items": [
+          {
+            "value": "pisa",
+            "label": "Pisa · Orders"
+          },
+          {
+            "value": "delphi",
+            "label": "Delphi · Analytics"
+          },
+          {
+            "value": "petra",
+            "label": "Petra · Coordinator"
+          }
+        ]
+      },
+      {
+        "ref": "c37",
+        "component": "textarea",
+        "actions": [
+          "setValue",
+          "clear"
+        ],
+        "label": "Instructions",
+        "value": "Check the order, refund up to $20 on your own, and ask a person above that."
+      },
+      {
+        "ref": "c39",
+        "component": "select",
+        "actions": [
+          "setOpen",
+          "setValue",
+          "clear",
+          "setQuery"
+        ],
+        "label": "+ Connect to a step",
+        "open": false,
+        "value": [
+          "end"
+        ],
+        "query": "",
+        "multiple": true,
+        "items": [
+          {
+            "value": "classify",
+            "label": "Classify request"
+          },
+          {
+            "value": "faq",
+            "label": "Answer from FAQ"
+          },
+          {
+            "value": "approval",
+            "label": "Ask a person"
+          },
+          {
+            "value": "end",
+            "label": "End"
+          }
+        ]
+      },
+      {
+        "ref": "c40",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Duplicate step ⌘D"
+      },
+      {
+        "ref": "c41",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Delete step ⌫",
+        "confirm": "Delete the step “Refund agent” and its connections?"
+      }
+    ]
+  },
+  {
+    "surface": "real WorkflowBuilder mounted in disposable browser host; synthetic support demo",
+    "locale": "en",
+    "width": 390,
+    "snapshot": [
+      {
+        "ref": "c5",
+        "component": "menu",
+        "actions": [
+          "setOpen",
+          "press"
+        ],
+        "label": "Workflow actions",
+        "open": false
+      },
+      {
+        "ref": "c15",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Add a step"
+      },
+      {
+        "ref": "c16",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Inspector"
+      },
+      {
+        "ref": "c32",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Hide guide"
+      },
+      {
+        "ref": "c43",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Start"
+      },
+      {
+        "ref": "c44",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Classify request Logic · classify"
+      },
+      {
+        "ref": "c45",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Refund agent Agent · Pisa"
+      },
+      {
+        "ref": "c46",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Answer from FAQ Agent · Delphi"
+      },
+      {
+        "ref": "c47",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "Ask a person Logic · user approval Needs you"
+      },
+      {
+        "ref": "c48",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "End"
+      }
+    ]
+  },
+  {
+    "surface": "real WorkflowBuilder mounted in disposable browser host; synthetic support demo",
+    "locale": "ar",
+    "width": 1440,
+    "snapshot": [
+      {
+        "ref": "c1",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "إيقاف مؤقت"
+      },
+      {
+        "ref": "c2",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "الدليل"
+      },
+      {
+        "ref": "c3",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "ترتيب الخطوات ⌘⇧L"
+      },
+      {
+        "ref": "c6",
+        "component": "workflow-canvas-remove",
+        "actions": [
+          "remove"
+        ],
+        "label": "حذف من مساحة بناء المسار",
+        "confirm": "حذف وكيل الاسترداد من مساحة بناء المسار"
+      },
+      {
+        "ref": "c7",
+        "component": "toggle",
+        "actions": [
+          "setPressed"
+        ],
+        "label": "تحريك العرض (V)",
+        "pressed": false
+      },
+      {
+        "ref": "c9",
+        "component": "toggle",
+        "actions": [
+          "setPressed"
+        ],
+        "label": "تحديد (S)",
+        "pressed": true
+      },
+      {
+        "ref": "c13",
+        "component": "toolbar",
+        "actions": [
+          "press"
+        ],
+        "label": "أدوات مساحة العمل",
+        "buttons": [
+          "تحريك العرض (V)",
+          "تحديد (S)",
+          "تراجع (⌘Z)",
+          "إعادة (⌘⇧Z)"
+        ]
+      },
+      {
+        "ref": "c14",
+        "component": "workflow-canvas",
+        "actions": [
+          "select",
+          "move",
+          "connect"
+        ],
+        "label": "مساحة بناء المسار",
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        },
+        "selected": [
+          "node:refund"
+        ],
+        "positions": {
+          "start": {
+            "x": 292,
+            "y": 346
+          },
+          "classify": {
+            "x": 448,
+            "y": 304
+          },
+          "refund": {
+            "x": 700,
+            "y": 240
+          },
+          "faq": {
+            "x": 700,
+            "y": 346
+          },
+          "approval": {
+            "x": 700,
+            "y": 458
+          },
+          "end": {
+            "x": 948,
+            "y": 346
+          }
+        },
+        "nodes": [
+          {
+            "id": "start",
+            "title": "البداية",
+            "kind": "start",
+            "x": 292,
+            "y": 346
+          },
+          {
+            "id": "classify",
+            "title": "تصنيف الطلب",
+            "kind": "classify",
+            "x": 448,
+            "y": 304
+          },
+          {
+            "id": "refund",
+            "title": "وكيل الاسترداد",
+            "kind": "agent",
+            "x": 700,
+            "y": 240
+          },
+          {
+            "id": "faq",
+            "title": "إجابة من الأسئلة الشائعة",
+            "kind": "agent",
+            "x": 700,
+            "y": 346
+          },
+          {
+            "id": "approval",
+            "title": "طلب قرار بشري",
+            "kind": "user-approval",
+            "x": 700,
+            "y": 458
+          },
+          {
+            "id": "end",
+            "title": "النهاية",
+            "kind": "end",
+            "x": 948,
+            "y": 346
+          }
+        ],
+        "connections": [
+          {
+            "id": "start-classify",
+            "from": "البداية",
+            "to": "تصنيف الطلب"
+          },
+          {
+            "id": "classify-refund",
+            "from": "تصنيف الطلب",
+            "to": "وكيل الاسترداد",
+            "fromPort": 0
+          },
+          {
+            "id": "classify-faq",
+            "from": "تصنيف الطلب",
+            "to": "إجابة من الأسئلة الشائعة",
+            "fromPort": 1
+          },
+          {
+            "id": "classify-approval",
+            "from": "تصنيف الطلب",
+            "to": "طلب قرار بشري",
+            "fromPort": 2
+          },
+          {
+            "id": "refund-end",
+            "from": "وكيل الاسترداد",
+            "to": "النهاية"
+          },
+          {
+            "id": "faq-end",
+            "from": "إجابة من الأسئلة الشائعة",
+            "to": "النهاية"
+          },
+          {
+            "id": "approval-end",
+            "from": "طلب قرار بشري",
+            "to": "النهاية"
+          }
+        ]
+      },
+      {
+        "ref": "c17",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "إضافة خطوة A"
+      },
+      {
+        "ref": "c31",
+        "component": "workflow-palette",
+        "actions": [
+          "insert"
+        ],
+        "label": "لوحة الخطوات",
+        "more": 12
+      },
+      {
+        "ref": "c32",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "إخفاء الدليل"
+      },
+      {
+        "ref": "c33",
+        "component": "input",
+        "actions": [
+          "setValue",
+          "clear"
+        ],
+        "label": "العنوان",
+        "value": "وكيل الاسترداد"
+      },
+      {
+        "ref": "c35",
+        "component": "select",
+        "actions": [
+          "setOpen",
+          "setValue",
+          "clear",
+          "setQuery"
+        ],
+        "label": "عضو الفريق",
+        "open": false,
+        "value": "pisa",
+        "query": "",
+        "placeholder": "لا شيء",
+        "items": [
+          {
+            "value": "pisa",
+            "label": "بيزا · الطلبات"
+          },
+          {
+            "value": "delphi",
+            "label": "دلفي · التحليلات"
+          },
+          {
+            "value": "petra",
+            "label": "بترا · التنسيق"
+          }
+        ]
+      },
+      {
+        "ref": "c37",
+        "component": "textarea",
+        "actions": [
+          "setValue",
+          "clear"
+        ],
+        "label": "التعليمات",
+        "value": "راجع الطلب ونفّذ عمليات الاسترداد حتى ٢٠ دولارًا، واطلب موافقة بشرية على أي مبلغ أكبر."
+      },
+      {
+        "ref": "c39",
+        "component": "select",
+        "actions": [
+          "setOpen",
+          "setValue",
+          "clear",
+          "setQuery"
+        ],
+        "label": "+ ربط بخطوة",
+        "open": false,
+        "value": [
+          "end"
+        ],
+        "query": "",
+        "multiple": true,
+        "items": [
+          {
+            "value": "classify",
+            "label": "تصنيف الطلب"
+          },
+          {
+            "value": "faq",
+            "label": "إجابة من الأسئلة الشائعة"
+          },
+          {
+            "value": "approval",
+            "label": "طلب قرار بشري"
+          },
+          {
+            "value": "end",
+            "label": "النهاية"
+          }
+        ]
+      },
+      {
+        "ref": "c40",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "نسخ الخطوة ⌘D"
+      },
+      {
+        "ref": "c41",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "حذف الخطوة ⌫",
+        "confirm": "هل تريد حذف خطوة «وكيل الاسترداد» وروابطها؟"
+      }
+    ]
+  },
+  {
+    "surface": "real WorkflowBuilder mounted in disposable browser host; synthetic support demo",
+    "locale": "ar",
+    "width": 390,
+    "snapshot": [
+      {
+        "ref": "c5",
+        "component": "menu",
+        "actions": [
+          "setOpen",
+          "press"
+        ],
+        "label": "إجراءات مسار العمل",
+        "open": false
+      },
+      {
+        "ref": "c15",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "إضافة خطوة"
+      },
+      {
+        "ref": "c16",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "لوحة الخصائص"
+      },
+      {
+        "ref": "c32",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "إخفاء الدليل"
+      },
+      {
+        "ref": "c43",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "البداية"
+      },
+      {
+        "ref": "c44",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "تصنيف الطلب منطق · تصنيف"
+      },
+      {
+        "ref": "c45",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "وكيل الاسترداد وكيل · بيزا"
+      },
+      {
+        "ref": "c46",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "إجابة من الأسئلة الشائعة وكيل · دلفي"
+      },
+      {
+        "ref": "c47",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "طلب قرار بشري منطق · موافقة المستخدم بانتظارك"
+      },
+      {
+        "ref": "c48",
+        "component": "button",
+        "actions": [
+          "press"
+        ],
+        "label": "النهاية"
+      }
+    ]
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "locale": "en",
+    "width": 1000,
+    "geometry": {
+      "button": {
+        "x": 956,
+        "y": 73.5,
+        "width": 28,
+        "height": 28,
+        "top": 73.5,
+        "right": 984,
+        "bottom": 101.5,
+        "left": 956
+      },
+      "icon": {
+        "x": 962,
+        "y": 79.5,
+        "width": 16,
+        "height": 16,
+        "top": 79.5,
+        "right": 978,
+        "bottom": 95.5,
+        "left": 962
+      }
+    }
+  },
+  {
+    "locale": "en",
+    "phoneMenu": "opens; Escape closes and restores focus",
+    "overflow": true
+  },
+  {
+    "locale": "ar",
+    "width": 1000,
+    "geometry": {
+      "button": {
+        "x": 16,
+        "y": 73.5,
+        "width": 28,
+        "height": 28,
+        "top": 73.5,
+        "right": 44,
+        "bottom": 101.5,
+        "left": 16
+      },
+      "icon": {
+        "x": 22,
+        "y": 79.5,
+        "width": 16,
+        "height": 16,
+        "top": 79.5,
+        "right": 38,
+        "bottom": 95.5,
+        "left": 22
+      }
+    }
+  },
+  {
+    "locale": "ar",
+    "phoneMenu": "opens; Escape closes and restores focus",
+    "overflow": true
+  },
+  {
+    "connection": "keyboard opens select; Escape restores focus"
+  }
+]

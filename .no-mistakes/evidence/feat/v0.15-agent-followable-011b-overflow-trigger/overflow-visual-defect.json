@@ -1,0 +1,13 @@
+{
+  "trigger": {
+    "width": 34,
+    "height": 32
+  },
+  "icon": {
+    "width": 0,
+    "height": 16
+  },
+  "paddingInlineStart": "16px",
+  "paddingInlineEnd": "16px",
+  "slot": "menu-trigger"
+}

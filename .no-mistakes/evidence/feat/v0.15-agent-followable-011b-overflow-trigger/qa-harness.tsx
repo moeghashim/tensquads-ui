@@ -1,0 +1,16 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {createAgent} from '@ui-sdk/react/agent';
+import {WorkflowBuilder} from './templates/workflow-builder/WorkflowBuilder';
+import {demoWorkflow} from './templates/workflow-builder/demo-workflows';
+import './packages/ui/src/fonts.css';
+import './packages/ui/src/tokens/tokens.css';
+import './packages/ui/src/styles/styles.css';
+import './packages/ui/src/styles/base.css';
+import './templates/workflow-builder/workflow-builder.css';
+const locale = new URLSearchParams(location.search).get('locale') === 'ar' ? 'ar':'en';
+document.documentElement.lang=locale;
+document.documentElement.dir=locale==='ar'?'rtl':'ltr';
+document.documentElement.dataset.theme='light';
+window.qaAgent=createAgent();
+createRoot(document.getElementById('root')!).render(<WorkflowBuilder workflow={demoWorkflow('support',locale)} locale={locale} />);
