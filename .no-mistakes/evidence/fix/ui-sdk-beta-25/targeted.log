@@ -1,0 +1,23 @@
+[WebServer] (node:17811) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 12 tests using 2 workers
+
+(node:17842) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17843) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 e2e/canvas.spec.ts:4:1 › Canvas moves and cancels nodes (2.4s)
+  ✓   3 e2e/choice.spec.ts:41:1 › Combobox filters options via keyboard (327ms)
+  ✓   4 e2e/choice.spec.ts:55:1 › Autocomplete suggests items via keyboard (505ms)
+  ✓   5 e2e/choice.spec.ts:102:2 › streamed Combobox hides unmatched options (316ms)
+  ✓   6 e2e/choice.spec.ts:102:2 › streamed Autocomplete hides unmatched options (361ms)
+  ✓   1 e2e/canvas.spec.ts:61:1 › Canvas connects nodes with the pointer (4.0s)
+  ✓   7 e2e/menu.spec.ts:6:1 › Menu shows open and closed states (344ms)
+  ✓   9 e2e/menu.spec.ts:54:1 › Menu opens with Enter, Space, and ArrowDown, aligns with direction, and returns focus on Escape (484ms)
+  ✓  10 e2e/menu.spec.ts:81:1 › Menu start alignment follows RTL (283ms)
+  ✓   8 e2e/menu.spec.ts:15:1 › Menu settings show checked, focused and disabled states (1.6s)
+  ✓  12 e2e/site-agent-tools.spec.ts:129:1 › Watch Petra build delete waits for confirmation, Cancel keeps the node, and reduced motion runs immediately (2.8s)
+  ✓  11 e2e/site-agent-tools.spec.ts:35:1 › Watch Petra build runs agent.act steps, confirms delete, updates the graph, and uses undo history (5.6s)
+
+  12 passed (12.2s)
