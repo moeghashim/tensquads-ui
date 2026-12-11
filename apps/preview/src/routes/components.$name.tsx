@@ -2034,7 +2034,7 @@ ${options.map((option) => `  <SegmentedControlItem value="${option}">${option}</
   ${labels.duplicate}
 </MenuItem>
 <MenuItem value="share" disabled>
-  <MenuItemIcon><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="2" /><circle cx="6" cy="12" r="2" /><circle cx="18" cy="19" r="2" /><path d="m8 11 8-5M8 13l8 5" /></svg></MenuItemIcon>
+  <MenuItemIcon mirror><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="2" /><circle cx="6" cy="12" r="2" /><circle cx="18" cy="19" r="2" /><path d="m8 11 8-5M8 13l8 5" /></svg></MenuItemIcon>
   ${labels.disabled}
 </MenuItem>
 <MenuSeparator />
@@ -2053,7 +2053,7 @@ ${options.map((option) => `  <SegmentedControlItem value="${option}">${option}</
 					{labels.duplicate}
 				</MenuItem>
 				<MenuItem value="share" disabled>
-					<MenuItemIcon>{icon("share")}</MenuItemIcon>
+					<MenuItemIcon mirror>{icon("share")}</MenuItemIcon>
 					{labels.disabled}
 				</MenuItem>
 				<MenuSeparator />

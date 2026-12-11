@@ -24,6 +24,7 @@ export default defineConfig({
 	},
 	resolve: {
 		alias: [
+			{ find: "@tensquads/ui/layer.css", replacement: `${uiSource}styles/layer.css` },
 			{ find: "@tensquads/ui/fonts.css", replacement: `${uiSource}fonts.css` },
 			{ find: "@tensquads/ui/tokens.css", replacement: `${uiSource}tokens/tokens.css` },
 			{ find: "@tensquads/ui/styles.css", replacement: `${uiSource}styles/styles.css` },

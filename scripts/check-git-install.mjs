@@ -1,7 +1,11 @@
 import { spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
 
 const workspace = process.env.GITHUB_WORKSPACE;
 const commit = process.env.GIT_INSTALL_SHA;
@@ -63,6 +67,54 @@ async function verifyCopyPortraitsBin(fixtureDir, label) {
 	}
 }
 
+async function listFiles(dir) {
+	const entries = await readdir(dir, { withFileTypes: true });
+	const out = [];
+	for (const entry of entries) {
+		const full = join(dir, entry.name);
+		if (entry.isDirectory()) out.push(...(await listFiles(full)));
+		else if (entry.isFile()) out.push(full);
+	}
+	return out;
+}
+
+async function verifyLayerCssBundle(fixtureDir, label) {
+	const consumerCss = join(fixtureDir, "consumer-layer.css");
+	const consumerEntry = join(fixtureDir, "consumer-layer.mjs");
+	await writeFile(consumerCss, '@import "@tensquads/ui/layer.css";\n');
+	await writeFile(consumerEntry, 'import "./consumer-layer.css";\n');
+	const previewRequire = createRequire(join(root, "apps/preview/package.json"));
+	const viteEntry = previewRequire.resolve("vite");
+	const { build: viteBuild } = await import(pathToFileURL(viteEntry).href);
+	const outDir = join(fixtureDir, "dist-layer");
+	await viteBuild({
+		root: fixtureDir,
+		base: "./",
+		logLevel: "silent",
+		build: {
+			outDir,
+			emptyOutDir: true,
+			rollupOptions: {
+				input: consumerEntry,
+				output: { format: "es", entryFileNames: "consumer-layer.mjs" },
+			},
+		},
+	});
+	const cssFiles = (await listFiles(outDir)).filter((f) => f.endsWith(".css"));
+	if (cssFiles.length === 0) {
+		throw new Error(`${label} emitted no CSS files when bundling @tensquads/ui/layer.css.`);
+	}
+	const outputCss = (await Promise.all(cssFiles.map((f) => readFile(f, "utf8")))).join("\n");
+	if (!outputCss.includes("[data-slot][hidden]")) {
+		throw new Error(`${label} output CSS is missing upstream @ui-sdk/core/layer.css selector [data-slot][hidden].`);
+	}
+	const uiSdkLayer = outputCss.indexOf("ui-sdk");
+	const tensquadsLayer = outputCss.indexOf("tensquads");
+	if (uiSdkLayer === -1 || tensquadsLayer === -1 || uiSdkLayer > tensquadsLayer) {
+		throw new Error(`${label} output CSS does not declare ui-sdk before tensquads.`);
+	}
+}
+
 const fixture = await mkdtemp(join(tmpdir(), "tensquads-ui-git-install-"));
 const run = (command, args) => runIn(fixture, command, args);
 
@@ -110,6 +162,7 @@ try {
 	run("npm", ["install", "@anthropic-ai/sdk@1.10.0"]);
 	run(process.execPath, ["--input-type=module", "-e", 'await import("@tensquads/ui/openui/server/anthropic");']);
 	await verifyCopyPortraitsBin(fixture, "npm");
+	await verifyLayerCssBundle(fixture, "npm git-install");
 	console.log("Git dependency install built dist, omitted preview-only packages, and resolved every public subpath.");
 } finally {
 	await rm(fixture, { recursive: true, force: true });
@@ -144,6 +197,7 @@ try {
 	await stat(join(pnpmFixture, "node_modules/@tensquads/ui/packages/ui/dist"));
 	await assertNoPreviewPackages(pnpmFixture, "pnpm");
 	await verifyCopyPortraitsBin(pnpmFixture, "pnpm");
+	await verifyLayerCssBundle(pnpmFixture, "pnpm git-install");
 	console.log(
 		"pnpm 10.34.9 git dependency install built dist under a node_modules store path with no preview packages.",
 	);

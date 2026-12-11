@@ -416,7 +416,7 @@ const ar = {
 			"تعمل التطبيقات المستهلكة على Node 20.20 أو أحدث (تطوير هذا المستودع يستخدم Node 26) مع React وReact DOM 19 كاعتمادات نظيرة. تُبنى ملفات الحزمة أثناء التثبيت من git، ويتطلب ذلك Node 20.20 أو أحدث.",
 		stylesTitle: "تحميل الأنماط",
 		stylesLead:
-			"تُضاف الشيفرة إلى ملف الأنماط العام في التطبيق، مع تحميل الخطوط قبل الرموز وأنماط المكوّنات وملف base.css للإعدادات الافتراضية للمستند.",
+			"تُضاف الشيفرة إلى ملف الأنماط العام في التطبيق، مع استيراد layer.css أولاً (قبل tailwindcss عند استخدامه) ثم الخطوط والرموز وأنماط المكوّنات وملف base.css للإعدادات الافتراضية للمستند.",
 		stylesCodeLabel: "ملف الأنماط العام",
 		stylesNote:
 			"يستضيف fonts.css خطوط IBM Plex Sans وIBM Plex Sans Arabic وJetBrains Mono محلياً. يُحدّد lang وdir على عنصر html، وتضبط themeInitScript قيمة data-theme من الاختيار المحفوظ أو سمة النظام. لسمة ثابتة، اضبط data-theme إلى light أو dark على html واحذف themeInitScript وThemeToggle.",
