@@ -70,6 +70,33 @@ test("mascot-states hero mirrors row order in RTL", async ({ page }) => {
 	expect(firstX - lastX).toBeGreaterThan(0);
 });
 
+test("mascot state grids never leave a single card on the last row", async ({ page }) => {
+	const widths = [390, 768, 1024, 1440] as const;
+	const grids = [
+		["/reference/mascot-states", ".reference-state-group:first-of-type .squadmate-state-grid figure"],
+		["/foundations/mascots/motion", ".mascot-motion__states .mascot-motion__card"],
+	] as const;
+
+	for (const [path, selector] of grids) {
+		await openPreview(page, enLight, path);
+		for (const width of widths) {
+			await page.setViewportSize({ width, height: 900 });
+			const cards = page.locator(selector);
+			await expect(cards).toHaveCount(10);
+			const rowCounts = await cards.evaluateAll((elements) => {
+				const rows = new Map<number, number>();
+				for (const element of elements) {
+					const top = Math.round(element.getBoundingClientRect().top);
+					const key = [...rows.keys()].find((existing) => Math.abs(existing - top) <= 4) ?? top;
+					rows.set(key, (rows.get(key) ?? 0) + 1);
+				}
+				return [...rows.entries()].sort((a, b) => a[0] - b[0]).map(([, count]) => count);
+			});
+			expect(rowCounts.at(-1), `${path} at ${width}px had rows [${rowCounts.join(", ")}]`).toBeGreaterThan(1);
+		}
+	}
+});
+
 for (const [path, asset, innerText, name] of [
 	["/reference/screens/main", "/design/screens/Main.dc.html", "Good morning, Moe", "screen-viewer"],
 	[

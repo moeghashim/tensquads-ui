@@ -524,4 +524,65 @@ test.describe("RecordTable", () => {
 		await expect(grid).toHaveAttribute("data-density", "comfortable");
 		await page.keyboard.press("Escape");
 	});
+
+	test("caps pinned columns to the 224px Calm narrow budget at 390px while keeping desktop widths, titles and scroll edge", async ({
+		page,
+	}) => {
+		// Desktop keeps the full configured width (244px) on /components/RecordTable.
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await openRecordTable(page);
+		const card = page.getByTestId("record-table-products-card");
+		const grid = card.getByRole("grid", { name: "Products", exact: true });
+		await expect(grid).toBeVisible();
+		const desktopFirstWidth = (await grid.locator("th.ts-rt-pin-first").boundingBox())?.width ?? 0;
+		expect(Math.round(desktopFirstWidth)).toBe(244);
+
+		// At 390px, checkbox (40px) + pinned first column (<= 184px) stay within 224px (+2px border tolerance).
+		await page.setViewportSize({ width: 390, height: 844 });
+		const narrowCheck = (await grid.locator("th.ts-rt-pin-check").boundingBox())?.width ?? 0;
+		const narrowFirst = (await grid.locator("th.ts-rt-pin-first").boundingBox())?.width ?? 0;
+		expect(Math.round(narrowCheck)).toBe(40);
+		expect(Math.round(narrowFirst)).toBeLessThanOrEqual(184);
+		expect(Math.round(narrowCheck + narrowFirst)).toBeLessThanOrEqual(226);
+
+		// Long product names keep full text reachable via title.
+		const firstName = grid.locator('tbody tr[data-row-id="p-01"] [data-col="product"] .ts-rt-trunc');
+		await expect(firstName).toHaveAttribute("title", "Royal Cambodian Oud 100ml");
+
+		// Scrolling the body inline reveals the pinned edge line.
+		const scroll = grid.locator("..");
+		await scroll.evaluate((el) => {
+			el.scrollLeft = 80;
+		});
+		await expect(grid).toHaveAttribute("data-scrolled-inline", "");
+
+		// Products template at 390px also stays within the 224px pinned budget.
+		await page.goto("/templates/products?locale=en&dir=ltr&theme=light&frame=true");
+		await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+		const templateGrid = page.getByRole("grid", { name: "Products", exact: true });
+		const tplCheck = (await templateGrid.locator("th.ts-rt-pin-check").boundingBox())?.width ?? 0;
+		const tplFirst = (await templateGrid.locator("th.ts-rt-pin-first").boundingBox())?.width ?? 0;
+		expect(Math.round(tplCheck)).toBe(40);
+		expect(Math.round(tplCheck + tplFirst)).toBeLessThanOrEqual(226);
+	});
+
+	test("RTL pinned columns at 390px stay within the 224px narrow budget and show the scroll edge", async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await openRecordTable(page, "locale=ar&dir=rtl&theme=light");
+		const grid = page.getByTestId("record-table-products-card").getByRole("grid", { name: "المنتجات", exact: true });
+		await expect(grid).toBeVisible();
+		const checkWidth = (await grid.locator("th.ts-rt-pin-check").boundingBox())?.width ?? 0;
+		const firstWidth = (await grid.locator("th.ts-rt-pin-first").boundingBox())?.width ?? 0;
+		expect(Math.round(checkWidth)).toBe(40);
+		expect(Math.round(firstWidth)).toBeLessThanOrEqual(184);
+		expect(Math.round(checkWidth + firstWidth)).toBeLessThanOrEqual(226);
+
+		const scroll = grid.locator("..");
+		await scroll.evaluate((el) => {
+			el.scrollLeft = -80;
+		});
+		await expect(grid).toHaveAttribute("data-scrolled-inline", "");
+	});
 });

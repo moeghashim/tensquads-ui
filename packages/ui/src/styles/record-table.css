@@ -477,6 +477,7 @@
 	.ts-rt-table {
 		--ts-rt-first-pin: 40px;
 		inline-size: 100%;
+		min-inline-size: var(--ts-rt-table-min-inline);
 		border-collapse: separate;
 		border-spacing: 0;
 		table-layout: fixed;
@@ -485,6 +486,10 @@
 		line-height: var(--ts-text-sm-line-height);
 		font-variant-numeric: tabular-nums;
 		text-align: start;
+	}
+
+	.ts-rt-col-first {
+		inline-size: var(--ts-rt-col-width);
 	}
 
 	.ts-rt-table[data-selectable="false"] {
@@ -1583,6 +1588,15 @@
 		.ts-rt-scroll {
 			margin-inline: 0;
 			padding-block-end: var(--ts-space-1);
+			scroll-padding-inline-start: var(--ts-rt-pinned-inline-start-narrow, var(--ts-rt-pinned-inline-start, 0px));
+		}
+
+		.ts-rt-table {
+			min-inline-size: var(--ts-rt-table-min-inline-narrow, var(--ts-rt-table-min-inline));
+		}
+
+		.ts-rt-col-first {
+			inline-size: min(var(--ts-rt-col-width), 11.5rem);
 		}
 
 		.ts-rt-th:first-child,
