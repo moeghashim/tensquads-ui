@@ -354,7 +354,7 @@
 	.foundation-mascot h2, .foundation-mascot p { margin: 0; }
 	.foundation-mascot p { color: var(--ts-text-secondary); text-align: match-parent; }
 	.foundation-mascot__palette { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ts-space-2); margin: 0; }
-	.foundation-mascot details { grid-column: 1 / -1; }
+	.foundation-mascot details { grid-column: 1 / -1; container-type: inline-size; }
 	.foundation-mascot__palette dd { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ts-space-1); }
 	.foundation-mascot__palette span { inline-size: var(--ts-space-4); block-size: var(--ts-space-4); border-radius: var(--ts-radius-xs); }
 
@@ -435,6 +435,7 @@
 
 	.reference-state-gallery { display: grid; gap: var(--ts-space-6); }
 	.reference-state-group {
+		container-type: inline-size;
 		padding: var(--ts-space-4);
 		border: var(--site-rule);
 		border-radius: var(--ts-radius-2xl);
@@ -443,8 +444,13 @@
 	.reference-state-group h2 { margin-block: 0 var(--ts-space-4); font-size: var(--ts-heading-lg-font-size); }
 	.squadmate-state-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--ts-space-16) + var(--ts-space-4))), 1fr));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--ts-space-3);
+	}
+	@container (inline-size >= 30rem) {
+		.squadmate-state-grid {
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+		}
 	}
 	.squadmate-state-grid figure { margin: 0; text-align: center; }
 	.squadmate-state-grid img { display: block; margin-inline: auto; max-inline-size: 100%; block-size: auto; }
