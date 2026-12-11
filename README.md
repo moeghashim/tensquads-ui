@@ -596,7 +596,7 @@ Ordinary replies and answers (`ChatComposer` and `OwnerMessageView` question opt
 
 ### Snapshot rule for host components
 
-Every interactive control a host renders must have a readable accessible name (`FieldLabel`, a label part, or `aria-label`) so `agent.snapshot()` never contains an empty label or a bare ID. Custom primitives built with `definePrimitive` must declare an `agent` key listing their actions and expose human-readable state.
+Every interactive control a host renders must have a readable accessible name (`FieldLabel`, a label part, or `aria-label`) so its `agent.snapshot()` entry never contains an empty label or a bare ID. The synthetic `more` and `closed` summary entries are not controls and have no label. Exclude them when checking control labels. Custom primitives built with `definePrimitive` must declare an `agent` key listing their actions and expose human-readable state.
 
 ## Dashboard demos
 
