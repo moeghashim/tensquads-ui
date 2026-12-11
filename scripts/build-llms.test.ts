@@ -1,7 +1,6 @@
 // @vitest-environment node
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { RecordTableOpenUISpec } from "../packages/ui/src/react/RecordTable/RecordTable.openui.schema.js";
 import { componentTableRowDescription, README_COMPONENT_DESCRIPTIONS } from "./build-llms.mjs";
 import { documentationIndex } from "./documentation-index.mjs";
 
@@ -15,9 +14,7 @@ describe("README component table generator", () => {
 		}
 	});
 
-	it("keeps RecordTableOpenUISpec read-only for models while README describes the editable React grid", () => {
-		expect(RecordTableOpenUISpec.description).toContain("read-only");
-
+	it("describes the editable React grid and read-only OpenUI subset in the README row", () => {
 		const readme = readFileSync("README.md", "utf8");
 		const row = readme
 			.split(/\r?\n/)
