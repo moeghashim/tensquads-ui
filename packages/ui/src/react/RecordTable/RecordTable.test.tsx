@@ -1394,6 +1394,8 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 	it.each(["ArrowDown", "ArrowUp"])("reveals and focuses virtualized selection using %s", (key) => {
 		vi.useFakeTimers();
 		const height = vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(180);
+		// jsdom has no layout; createVirtualizer (core beta.25) clamps scrollToIndex to scrollHeight - clientHeight.
+		const scrollHeight = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(80 * 56 + 40);
 		const scrollTo = vi.fn(function (this: HTMLElement, options: ScrollToOptions) {
 			this.scrollTop = options.top ?? 0;
 			fireEvent.scroll(this);
@@ -1432,6 +1434,7 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 		} finally {
 			cleanup();
 			height.mockRestore();
+			scrollHeight.mockRestore();
 			Reflect.deleteProperty(HTMLElement.prototype, "scrollTo");
 		}
 	});

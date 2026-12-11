@@ -97,7 +97,8 @@ test("emits mention, post, reply, react, and run actions from plain data", () =>
 		name: "Message the team or @mention a squadmate",
 	}) as HTMLTextAreaElement;
 	fireEvent.input(composer, { target: { value: "Check with @Pi" } });
-	const menu = screen.getByRole("menu", { name: "Mention a member" });
+	// Core beta.24 (e23306f): MenuContent with its own aria-label is named by it rather than its trigger.
+	const menu = screen.getByRole("menu", { name: "Mention" });
 	fireEvent.click(within(menu).getByRole("menuitem", { name: "Pisa" }));
 	expect(onMention).toHaveBeenCalledWith(expect.objectContaining({ id: "pisa" }));
 

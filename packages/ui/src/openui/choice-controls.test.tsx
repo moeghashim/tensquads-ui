@@ -109,13 +109,17 @@ describe("localized search announcements", () => {
 					await act(async () => {
 						await vi.advanceTimersByTimeAsync(1000);
 					});
-					expect(document.querySelector("[data-ui-sdk-announcer]")).toHaveTextContent(
-						locale === "ar" ? "لا توجد نتائج." : "No results",
-					);
-					if (name === "Combobox")
-						expect(
-							screen.getByText(locale === "ar" ? "لا توجد نتائج مطابقة." : "No matches."),
-						).toBeInTheDocument();
+					if (name === "Combobox") {
+						// ComboboxEmpty is its own live status region; core beta.25 avoids duplicating it in the shared announcer.
+						const emptyStatus = document.querySelector<HTMLElement>('[data-slot="combobox-empty"]');
+						expect(emptyStatus).toHaveAttribute("role", "status");
+						expect(emptyStatus).toHaveAttribute("aria-live", "polite");
+						expect(emptyStatus).toHaveTextContent(locale === "ar" ? "لا توجد نتائج مطابقة." : "No matches.");
+					} else {
+						expect(document.querySelector("[data-ui-sdk-announcer]")).toHaveTextContent(
+							locale === "ar" ? "لا توجد نتائج." : "No results",
+						);
+					}
 					fireEvent.change(input, { target: { value: "Al" } });
 					await act(async () => {
 						await vi.advanceTimersByTimeAsync(1000);
