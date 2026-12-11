@@ -200,7 +200,7 @@ In the consumer's global stylesheet, declare the cascade order and import the li
 @import "@tensquads/ui/base.css";
 ```
 
-`@tensquads/ui/base.css` adds the document defaults (root `md` typography, `--ts-text`, `--ts-canvas`, zero body margin, inherited button font, and the `:focus-visible` ring) inside `@layer tensquads`. Omit it only if your host defines its own document defaults. `@tensquads/ui/styles.css` already ships the 16 px touch text-entry rule under `@media (pointer: coarse)` for all library fields (`packages/ui/src/styles/touch-text-fields.css`, PLAN.md D57), so apps add nothing for library components; apply the same rule only to custom non-library text-entry controls.
+`@tensquads/ui/base.css` adds the document defaults (root `md` typography, `--ts-text`, `--ts-canvas`, zero body margin, inherited button font, and the `:focus-visible` ring) inside `@layer tensquads`. Omit it only if your host defines its own document defaults. `@tensquads/ui/styles.css` already handles touch text sizing for library fields. For custom text-entry controls, follow the [touch-screen typography rule](DESIGN.md#type).
 
 Set the document language and direction on `<html>`. Choose `data-theme="light"` or `data-theme="dark"`, or omit it to follow the system theme.
 
