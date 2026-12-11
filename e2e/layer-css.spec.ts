@@ -1,4 +1,4 @@
-import { expect, type Locator, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { openPreview, type PreviewState } from "./helpers/preview";
 
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
@@ -56,6 +56,41 @@ async function horizontalFlipInfo(locator: Locator): Promise<{ flips: number; ne
 	});
 }
 
+async function removeUpstreamMirrorRules(page: Page): Promise<number> {
+	return page.evaluate(() => {
+		let removed = 0;
+		const visit = (container: CSSStyleSheet | CSSGroupingRule) => {
+			let rules: CSSRuleList;
+			try {
+				rules = container.cssRules;
+			} catch {
+				return;
+			}
+			for (let index = rules.length - 1; index >= 0; index--) {
+				const rule = rules[index];
+				if (!rule) continue;
+				if ("selectorText" in rule) {
+					const selector = (rule as CSSStyleRule).selectorText;
+					if (selector.includes("[data-mirror][aria-hidden]") && selector.includes("dir(rtl)")) {
+						container.deleteRule(index);
+						removed += 1;
+						continue;
+					}
+				}
+				if ("styleSheet" in rule && rule.styleSheet) {
+					visit(rule.styleSheet as CSSStyleSheet);
+				} else if ("cssRules" in rule) {
+					visit(rule as CSSGroupingRule);
+				}
+			}
+		};
+		for (const sheet of Array.from(document.styleSheets)) {
+			visit(sheet);
+		}
+		return removed;
+	});
+}
+
 test.describe("pre-hydration hidden state with JavaScript disabled", () => {
 	test.use({ javaScriptEnabled: false });
 
@@ -110,4 +145,39 @@ test.describe("mirrored icons flip once in RTL and never in LTR", () => {
 			}
 		});
 	}
+
+	test("mirrored icons still flip once in ar (RTL) without the upstream mirror rule", async ({ page }) => {
+		const expected = { flips: 1, netSign: -1 };
+
+		await openPreview(page, arLight, "/components/AgentRun");
+		expect(await removeUpstreamMirrorRules(page), "removed upstream mirror rule on AgentRun").toBeGreaterThan(0);
+		const agentRunIcon = page.locator(".ts-agent-run__action-icon[data-mirror]").first();
+		await expect(agentRunIcon).toBeVisible();
+		expect(await horizontalFlipInfo(agentRunIcon), "AgentRun action icon without upstream rule").toEqual(expected);
+
+		await openPreview(page, arLight, "/components/Menu");
+		expect(await removeUpstreamMirrorRules(page), "removed upstream mirror rule on Menu").toBeGreaterThan(0);
+		const menuIcon = page.locator('[data-slot="menu-item-icon"][data-mirror]').first();
+		await expect(menuIcon).toBeVisible();
+		expect(await horizontalFlipInfo(menuIcon), "Menu item icon without upstream rule").toEqual(expected);
+
+		await openPreview(page, arLight, "/components/Select");
+		expect(await removeUpstreamMirrorRules(page), "removed upstream mirror rule on Select").toBeGreaterThan(0);
+		const selectTrigger = page.getByRole("combobox").first();
+		await selectTrigger.click();
+		const selectIcon = page.locator('[data-slot="select-item-icon"][data-mirror]').first();
+		await expect(selectIcon).toBeVisible();
+		expect(await horizontalFlipInfo(selectIcon), "Select item icon without upstream rule").toEqual(expected);
+
+		await openPreview(page, arLight, "/components/Toolbar");
+		expect(await removeUpstreamMirrorRules(page), "removed upstream mirror rule on Toolbar").toBeGreaterThan(0);
+		const toolbarIcons = page.locator(".ts-toolbar [data-mirror]");
+		const toolbarCount = await toolbarIcons.count();
+		expect(toolbarCount).toBeGreaterThan(0);
+		for (let index = 0; index < toolbarCount; index++) {
+			const icon = toolbarIcons.nth(index);
+			await expect(icon).toBeVisible();
+			expect(await horizontalFlipInfo(icon), `Toolbar icon #${index} without upstream rule`).toEqual(expected);
+		}
+	});
 });

@@ -220,6 +220,10 @@
 		color: var(--ts-text-secondary);
 	}
 
+	[data-slot="select-item-icon"][data-mirror]:dir(rtl) {
+		scale: -1 1;
+	}
+
 	[data-slot="select-group-label"] {
 		padding: var(--ts-space-1) var(--ts-space-2);
 		color: var(--ts-text-tertiary);

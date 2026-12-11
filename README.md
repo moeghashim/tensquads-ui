@@ -202,7 +202,7 @@ In the consumer's global stylesheet, import the library styles in this order:
 
 `@tensquads/ui/layer.css` declares the `ui-sdk, tensquads` cascade order and loads UI SDK's pre-hydration rules so closed server-rendered content stays hidden before hydration. Keep it first in the global stylesheet. With Tailwind CSS, place `@import "@tensquads/ui/layer.css";` above `@import "tailwindcss";`.
 
-**Moving from the `@layer` line:** replace `@layer ui-sdk, tensquads;` with `@import "@tensquads/ui/layer.css";`. Nothing else changes.
+**Moving from the `@layer` line:** replace `@layer ui-sdk, tensquads;` with `@import "@tensquads/ui/layer.css";`. The old `@layer ui-sdk, tensquads;` line still works with the same layer order and mirrored icons, but it does not load UI SDK's pre-hydration rules, so closed content can show before hydration in a server-rendered app.
 
 `@tensquads/ui/base.css` adds the document defaults (root `md` typography, `--ts-text`, `--ts-canvas`, zero body margin, inherited button font, and the `:focus-visible` ring) inside `@layer tensquads`. Omit it only if your host defines its own document defaults. `@tensquads/ui/styles.css` already handles touch text sizing for library fields. For custom text-entry controls, follow the [touch-screen typography rule](DESIGN.md#type).
 

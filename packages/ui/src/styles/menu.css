@@ -108,6 +108,7 @@
 	}
 
 	[data-slot="menu-item-icon"] > svg { inline-size: 100%; block-size: 100%; }
+	[data-slot="menu-item-icon"][data-mirror]:dir(rtl) { scale: -1 1; }
 	[data-slot="menu-item"][data-has-icon] { gap: var(--ts-space-2); }
 	[data-slot="menu-content"][data-has-icons] :is([data-slot="menu-item"], [data-slot="menu-sub-trigger"], [data-slot="menu-trigger"]):not([data-has-icon])::before { content: ""; flex: 0 0 var(--ts-icon-sm); }
 
