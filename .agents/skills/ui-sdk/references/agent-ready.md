@@ -11,7 +11,7 @@ The full docs are the Agents pages: `docs/agents.md` in each package, or https:/
    - Items and tabs are named by their visible text. `aria-label` on an item is ignored.
    - A part like a password's Show toggle or a number input's step buttons belongs to its component's entry, and doesn't need a name unique on the page.
    - Components that only support another still show up. Give a shared Tooltip its own `aria-label`, an Avatar `role="img"` with `aria-label`, and an Accordion with more than one section `aria-label` on its root. One with no name, state or actions, like an unlabelled Scroll Area, is left out, since there's nothing in it to read or do. Put `aria-hidden="true"` on a decorative one, which hides it from agents too. A toast region needs no mark: it's left out while it's empty, and shows with its toasts so an agent can press one's action. `data-agent-hidden` on it would hide every toast.
-   - A Dialog with several triggers has no name while it's closed: put `keepMounted` on its content, so its title names it. Give each row its own Menu, with a trigger named for its row, like `aria-label="Actions for Jane Doe"`. Labels inside a dialog should differ from the page's too: the bridge still sees the page behind an open modal.
+   - A Dialog with several triggers has no name while it's closed: put `keepMounted` on its content, so its title names it. A Menu can't take a name of its own, so don't share one Menu between rows: give each row its own Menu, with a trigger named for its row, like `aria-label="Actions for Jane Doe"`. Labels inside a dialog should differ from the page's too: the bridge still sees the page behind an open modal.
 2. **Every control an agent should use is one of our parts.** `snapshot()` lists only ui-sdk components. These are invisible, so an agent can't fill or press them:
    - a plain `<button>`: use `Button` (`<ui-button><button>…</button></ui-button>` in web components), including submit buttons and a wizard's Back and Continue;
    - a bare `<input>`, `<textarea>` or `<select>`, and `FieldControl`: use `Input`, `Textarea`, `NumberInput` or `Select` inside a `Field`. In web components that's `<ui-field>` with `<ui-input><input /></ui-input>` inside, never a bare `<input>`;
@@ -83,7 +83,7 @@ test("an agent can find and change every setting", async () => {
 
   const components = agent
     .snapshot()
-    .filter((entry) => !entry.offPage && entry.component !== "more" && entry.component !== "closed")
+    .filter((entry) => !entry.offPage && entry.component !== "more")
   for (const entry of components) {
     expect(
       entry.label,
@@ -108,9 +108,9 @@ test("an agent can find and change every setting", async () => {
 })
 ```
 
-- For synthetic summary entries, follow the [snapshot rule for host components](../../../../README.md#snapshot-rule-for-host-components).
+- The entry with `component: "more"` comes last when the page has more than 100 components, and says how many `query` can find.
 - Create one bridge per test file: it has no `destroy`, and it remembers components earlier tests removed as `offPage`. Unmount between tests: with Vitest, Testing Library only cleans up when `globals: true` is set, so otherwise add `afterEach(cleanup)`.
-- Don't filter other on-page component entries out of the label check. An unnamed control is one an agent can't find: name it or hide it.
+- Don't filter entries out of the label check. An unnamed entry is a control an agent can't find: name it or hide it.
 - List every control the task names in the `labels` check, so a control the bridge can't see fails the test. Add one `act` step for every control the task names, using the words a person would use. If a step fails, its `error.message` says why, like an ambiguous label with each match's ref.
 - For a `data-agent-confirm` control, give the file's one bridge an `allow` you can flip, and assert the step is refused, then runs:
 
@@ -130,7 +130,7 @@ test("an agent can find and change every setting", async () => {
 
 - A refused press closes the dialog it opened before `act` returns.
 - `press` with a button's text opens a closed dialog or menu to find it, and `press` with no text opens it through its trigger. Once a dialog is open, its label is its title, not the trigger's text.
-- Check `result.values` or the DOM as well as `ok` to verify the resulting state.
+- `act` can return `ok: true` while a change callback cancelled a value. Check `result.values` or the DOM, not only `ok`.
 - **An agent needs to find the choices an action takes.** The snapshot lists a component's `items` with it: the item and tab parts on the page, named by their text, or else its data when there are 10 or fewer. Data comes from the state's `items`, or from `agent.items` for any action, like a stepper's `goTo`. For a longer list the snapshot gives `more`, the number of items, and `query({ within: "<label>" })` returns them, 50 at a time with `from`. In the agent test, take the value from `snapshot()` or `query`, not from your own data. `query` resolves to a list of components or `{ error }`, so check which before you destructure it.
 
-Also look at the snapshot once by hand (`console.log(JSON.stringify(agent.snapshot(), null, 2))`): every control entry should have a label a person would recognize, the actions you expect, and no `"actions": []` on a custom primitive that should do something.
+Also look at the snapshot once by hand (`console.log(JSON.stringify(agent.snapshot(), null, 2))`): every entry should have a label a person would recognize, the actions you expect, and no `"actions": []` on a custom primitive that should do something.
