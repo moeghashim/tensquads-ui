@@ -1,6 +1,6 @@
 # Select
 
-Import `Select` and its parts (`SelectLabel`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectList`, `SelectItem`, `SelectItemIndicator`, `SelectGroup`, `SelectGroupLabel`, `SelectSeparator`, `SelectEmpty`, `SelectInput`, `SelectClear`, `SelectSelectAll`) from `@tensquads/ui/react`. They wrap `@ui-sdk/react/select` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, and forwarded props.
+Import `Select` and its parts (`SelectLabel`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectList`, `SelectItem`, `SelectItemIcon`, `SelectItemIndicator`, `SelectGroup`, `SelectGroupLabel`, `SelectSeparator`, `SelectEmpty`, `SelectInput`, `SelectClear`, `SelectSelectAll`) from `@tensquads/ui/react`. They wrap `@ui-sdk/react/select` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, and forwarded props.
 
 The trigger matches `Input` height and soft fill, and the popup matches `Menu`. Render the library `SelectTrigger` directly without `render={<Button />}` — wrapping a `Button` via `render` registers a duplicate agent control. Arrow keys, Home, and End navigate the list. Enter or Space chooses the highlighted item; Escape closes the popup and returns focus to the trigger.
 
@@ -29,6 +29,41 @@ import {
       </SelectItem>
       <SelectItem value="pisa">
         Pisa · Orders
+        <SelectItemIndicator />
+      </SelectItem>
+    </SelectList>
+  </SelectContent>
+</Select>;
+```
+
+Wrap an item icon in `SelectItemIcon` before the label. Add `mirror` to flip the icon in RTL. Use `mirror` only for directional icons (such as `send`, `back`, `redo`, `undo`, or `external`).
+
+```tsx
+import { Icon } from "@tensquads/ui/icons";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectItemIcon,
+  SelectItemIndicator,
+  SelectLabel,
+  SelectList,
+  SelectTrigger,
+  SelectValue,
+} from "@tensquads/ui/react";
+
+<Select defaultValue="send" placeholder="Choose action">
+  <SelectLabel>Delivery action</SelectLabel>
+  <SelectTrigger>
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectList>
+      <SelectItem value="send">
+        <SelectItemIcon mirror>
+          <Icon name="send" size={16} />
+        </SelectItemIcon>
+        Send now
         <SelectItemIndicator />
       </SelectItem>
     </SelectList>

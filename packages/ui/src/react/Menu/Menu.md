@@ -22,6 +22,25 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@tensquads/ui/react";
 
 Each `MenuItem` accepts a serializable `value` and reports it through `Menu`'s `onAction(value, details)`. UI SDK handles Enter, Space, ArrowDown, arrow navigation, typeahead, Escape, outside press, focus return, and disabled-item focus. It also supports groups, shortcuts, icons, async actions, and submenus through the exported SDK parts. A disabled item stays focusable but cannot run.
 
+Wrap an item icon in `MenuItemIcon` before the label. Add `mirror` to flip the icon in RTL. Use `mirror` only for directional icons (such as `send`, `back`, `redo`, `undo`, or `external`).
+
+```tsx
+import { Icon } from "@tensquads/ui/icons";
+import { Menu, MenuContent, MenuItem, MenuItemIcon, MenuTrigger } from "@tensquads/ui/react";
+
+<Menu onAction={(value) => console.log(value)}>
+  <MenuTrigger>Actions</MenuTrigger>
+  <MenuContent side="bottom" align="start">
+    <MenuItem value="send">
+      <MenuItemIcon mirror>
+        <Icon name="send" size={16} />
+      </MenuItemIcon>
+      Send
+    </MenuItem>
+  </MenuContent>
+</Menu>;
+```
+
 Use `MenuCheckboxItem` for independent options and `MenuRadioGroup` with `MenuRadioItem` for a single choice. A `MenuItemIndicator` with no children draws the check or dot. Use `keepMounted` to show its empty outline while the item is unchecked. An indicator with custom children reserves space while unchecked.
 
 ```tsx
