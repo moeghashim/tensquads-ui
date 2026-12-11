@@ -220,8 +220,8 @@
 		color: var(--ts-text-secondary);
 	}
 
-	[data-slot="select-item-icon"][data-mirror] > svg {
-		transform: scaleX(-1);
+	[data-slot="select-item-icon"][data-mirror]:dir(rtl) {
+		scale: -1 1;
 	}
 
 	[data-slot="select-group-label"] {

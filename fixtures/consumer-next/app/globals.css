@@ -1,4 +1,4 @@
-@layer ui-sdk, tensquads;
+@import "@tensquads/ui/layer.css";
 @import "@tensquads/ui/fonts.css";
 @import "@tensquads/ui/tokens.css";
 @import "@tensquads/ui/styles.css";

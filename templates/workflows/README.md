@@ -18,7 +18,7 @@ Copy both `templates/workflows/` and its sibling folder `templates/workflow-buil
 Import the library stylesheets in order, then your host shell stylesheet (such as `site-layout.css` or `app-shell.css`), and finally `workflows.css`. `workflows.css` must come after the shell stylesheet because its `@layer tensquads` rules for `.workflow-list` (`padding-block: var(--ts-space-8)`) and `.workflow-list p` (`margin-block: var(--ts-space-1) var(--ts-space-6)`) override `.sl-main` block padding and `.docs-page-head__lead` margin:
 
 ```css
-@layer ui-sdk, tensquads;
+@import "@tensquads/ui/layer.css";
 @import "@tensquads/ui/fonts.css";
 @import "@tensquads/ui/tokens.css";
 @import "@tensquads/ui/styles.css";

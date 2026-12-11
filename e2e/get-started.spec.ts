@@ -18,6 +18,7 @@ test("getting started covers agent setup", async ({ page }) => {
 	await expect(page.getByRole("heading", { name: "Agent-ready screens" })).toBeVisible();
 	await expect(page.locator(".get-started-code pre[dir='ltr']")).toHaveCount(11);
 	await expect(page.locator(".get-started-code code").first()).toContainText("tensquads-ui#<commit-sha>");
+	await expect(page.locator(".get-started-code code").nth(1)).toContainText("@tensquads/ui/layer.css");
 	await expect(page.locator(".get-started-code code").nth(1)).toContainText("@tensquads/ui/base.css");
 	await expect(page.locator(".get-started-code code").nth(2)).toContainText("vercel-labs/ui --skill ui-sdk");
 	await expect(page.locator(".get-started-code code").nth(4)).toContainText("TensquadsRenderer");

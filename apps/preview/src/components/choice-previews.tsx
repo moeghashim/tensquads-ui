@@ -1,3 +1,4 @@
+import { Icon } from "@tensquads/ui/icons";
 import { TensquadsRenderer } from "@tensquads/ui/openui";
 import {
 	Autocomplete,
@@ -31,6 +32,7 @@ import {
 	Select,
 	SelectContent,
 	SelectItem,
+	SelectItemIcon,
 	SelectItemIndicator,
 	SelectLabel,
 	SelectList,
@@ -225,6 +227,9 @@ export function SelectPreview({ locale, stream }: { locale: Locale; stream: stri
 							<SelectList>
 								{items.map((item) => (
 									<SelectItem key={item.value} value={item.value} disabled={item.disabled}>
+										<SelectItemIcon mirror>
+											<Icon name="send" size={16} />
+										</SelectItemIcon>
 										{item.label}
 										<SelectItemIndicator />
 									</SelectItem>

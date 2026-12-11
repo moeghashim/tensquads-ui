@@ -265,7 +265,7 @@
 		margin-inline: auto;
 		inline-size: fit-content;
 	}
-	[dir="rtl"] .ts-toolbar [data-mirror="true"] { transform: scaleX(-1); }
+	.ts-toolbar [data-mirror]:dir(rtl) { scale: -1 1; }
 	.goal-card-preview,
 	.goal-card-preview__grid {
 		display: grid;

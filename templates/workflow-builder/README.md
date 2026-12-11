@@ -29,7 +29,7 @@ Follow the [agent bridge dependency setup](../../README.md#agent-ready-screens) 
 Import the library stylesheets in order, then import `workflow-builder.css`:
 
 ```css
-@layer ui-sdk, tensquads;
+@import "@tensquads/ui/layer.css";
 @import "@tensquads/ui/fonts.css";
 @import "@tensquads/ui/tokens.css";
 @import "@tensquads/ui/styles.css";

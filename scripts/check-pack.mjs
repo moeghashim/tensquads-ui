@@ -70,11 +70,30 @@ async function verifyBundledUrls(label, bundlePath, outDir) {
 	}
 }
 
+async function verifyBundledCss(label, outDir) {
+	const cssFiles = (await listFiles(outDir)).filter((f) => f.endsWith(".css"));
+	if (cssFiles.length === 0) {
+		throw new Error(`${label} emitted no CSS files.`);
+	}
+	const outputCss = (await Promise.all(cssFiles.map((f) => readFile(f, "utf8")))).join("\n");
+	if (!outputCss.includes("[data-slot][hidden]")) {
+		throw new Error(`${label} output CSS is missing upstream @ui-sdk/core/layer.css selector [data-slot][hidden].`);
+	}
+	const uiSdkLayer = outputCss.indexOf("ui-sdk");
+	const tensquadsLayer = outputCss.indexOf("tensquads");
+	if (uiSdkLayer === -1 || tensquadsLayer === -1 || uiSdkLayer > tensquadsLayer) {
+		throw new Error(`${label} output CSS does not declare ui-sdk before tensquads.`);
+	}
+}
+
 async function proveBundlers(fixtureDir) {
+	const consumerCss = join(fixtureDir, "consumer.css");
+	await writeFile(consumerCss, '@import "@tensquads/ui/layer.css";\n');
 	const consumerEntry = join(fixtureDir, "consumer.mjs");
 	await writeFile(
 		consumerEntry,
-		`import { createElement } from "react";
+		`import "./consumer.css";
+import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Squadmate, SQUADMATES } from "@tensquads/ui/squadmates";
 export function renderAll() {
@@ -120,6 +139,7 @@ export function renderAll() {
 		},
 	});
 	await verifyBundledUrls("Vite", join(viteOut, "consumer.mjs"), viteOut);
+	await verifyBundledCss("Vite", viteOut);
 
 	// 2. webpack 5 consumer build (Node API from root devDependency)
 	const rootRequire = createRequire(join(root, "package.json"));
@@ -130,10 +150,11 @@ export function renderAll() {
 			mode: "production",
 			context: fixtureDir,
 			entry: consumerEntry,
-			experiments: { outputModule: true },
+			experiments: { outputModule: true, css: true },
 			output: {
 				path: webpackOut,
 				filename: "consumer.mjs",
+				cssFilename: "consumer.css",
 				module: true,
 				library: { type: "module" },
 				publicPath: "",
@@ -158,6 +179,7 @@ export function renderAll() {
 		});
 	});
 	await verifyBundledUrls("webpack 5", join(webpackOut, "consumer.mjs"), webpackOut);
+	await verifyBundledCss("webpack 5", webpackOut);
 }
 
 try {

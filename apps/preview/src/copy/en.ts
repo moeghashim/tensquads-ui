@@ -404,7 +404,7 @@ const en = {
 			"Consumer apps run on Node 20.20 or newer (working on this repository uses Node 26) with React and React DOM 19 as peer dependencies. Git installation builds the package and requires Node 20.20 or newer.",
 		stylesTitle: "Load the styles",
 		stylesLead:
-			"Add this to the consumer app's global stylesheet. Import fonts before tokens, component styles, and base.css document defaults.",
+			"Add this to the consumer app's global stylesheet. Import layer.css first (above tailwindcss when used), then fonts, tokens, component styles, and base.css document defaults.",
 		stylesCodeLabel: "Global stylesheet",
 		stylesNote:
 			"fonts.css self-hosts IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains Mono. Set lang and dir on the html element. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme to light or dark on html and omit themeInitScript and ThemeToggle.",

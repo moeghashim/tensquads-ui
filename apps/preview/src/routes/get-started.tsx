@@ -46,7 +46,7 @@ function GetStartedPage() {
 			? "انسخ هذا الأمر لوكيل البرمجة لتثبيت @tensquads/ui واستيراد الأنماط والمهارات."
 			: "Paste this prompt into your coding agent to install @tensquads/ui, styles and agent skills.";
 	const prompt =
-		"Set up @tensquads/ui following /get-started: install from the pinned commit, import fonts.css, tokens.css, styles.css and base.css after @layer ui-sdk, tensquads;, and read DESIGN.md and llms.txt.";
+		"Set up @tensquads/ui following /get-started: install from the pinned commit, import layer.css first, then fonts.css, tokens.css, styles.css and base.css, and read DESIGN.md and llms.txt.";
 
 	return (
 		<DocsLayout
