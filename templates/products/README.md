@@ -20,6 +20,8 @@ Copy `templates/products/` and its sibling folder `templates/app-shell/` into yo
 @import "./products.css";
 ```
 
+One app-wide UI SDK agent bridge (`createAgent` and `registerTools` from `@ui-sdk/react/agent`) covers the Products screen automatically; there is no per-template agent setup or `agent.ts` file to add. Follow [Agent-ready screens](../../README.md#agent-ready-screens) to mount that bridge once in your app. This browser bridge is separate from the scripted Alexandria agent column below, which represents product catalog data rather than the UI SDK bridge.
+
 ## Data
 
 Sample catalog records (40 products) live in `templates/products/Products.tsx` (`createInitialProducts`). Pass `ProductsProps` to wire live data:

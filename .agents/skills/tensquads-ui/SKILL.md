@@ -25,7 +25,7 @@ npm install github:moeghashim/tensquads-ui#<commit-sha>
 
 The package builds its distribution during git installation, which requires Node 20.20 or newer. Consumer apps run on Node 20.20 or newer (working on this repository uses Node 26) with React and React DOM 19 as peer dependencies.
 
-Follow the [consumer stylesheet setup](../../../README.md#styles-locale-and-theme): declare `@layer ui-sdk, tensquads;` then import `@tensquads/ui/fonts.css`, `@tensquads/ui/tokens.css`, `@tensquads/ui/styles.css`, and `@tensquads/ui/base.css`. `fonts.css` self-hosts IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains Mono.
+Follow the [consumer stylesheet setup](../../../README.md#styles-locale-and-theme): declare `@layer ui-sdk, tensquads;` then import `@tensquads/ui/fonts.css`, `@tensquads/ui/tokens.css`, `@tensquads/ui/styles.css`, and `@tensquads/ui/base.css`. `fonts.css` self-hosts IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains Mono. `@tensquads/ui/styles.css` already ships the 16 px touch text-entry rule under `@media (pointer: coarse)` for all library fields (`packages/ui/src/styles/touch-text-fields.css`, PLAN.md D57); add that rule only for custom non-library text-entry controls.
 
 Set `lang` and `dir` on `<html>`. Use `data-theme="light"` or `data-theme="dark"`, or leave it unset to follow the system preference. Arabic pages should normally use `lang="ar" dir="rtl"`. Components use logical CSS properties and need no direction provider.
 
