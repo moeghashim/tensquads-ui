@@ -601,6 +601,8 @@ A squadmate shows its agent loop state. Use the state that matches the agent. La
 
 The accessible name is the character name and the state, for example `Petra, Planning` and `بترا، تخطيط`. Pass `locale` so the name is right.
 
+The ten-state showcase grids keep at least two cards on the last row. They use container queries, not viewport breakpoints, with a `--ts-space-3` gap. The motion page uses two columns below a container width of 42rem, four from 42rem, and five from 52rem (`apps/preview/src/styles/mascot-motion.css`). The static state grids on the mascot foundations and reference pages use two columns below 30rem and five from 30rem (`apps/preview/src/styles/design-system.css`).
+
 ### Motion (D33, D56)
 
 - Motion is off by default. Set `animated` to turn it on.
