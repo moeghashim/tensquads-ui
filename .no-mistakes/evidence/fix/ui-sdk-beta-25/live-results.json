@@ -1,0 +1,810 @@
+[
+  {
+    "name": "Closed section appears in agent snapshot and its named input remains reachable",
+    "result": "pass",
+    "detail": {
+      "before": [
+        {
+          "ref": "c1",
+          "component": "accordion",
+          "actions": [
+            "setValue",
+            "open",
+            "close",
+            "toggle",
+            "openAll",
+            "closeAll"
+          ],
+          "label": "Project settings",
+          "value": [],
+          "items": [
+            {
+              "value": "details",
+              "label": "Project details"
+            }
+          ]
+        },
+        {
+          "ref": "c2",
+          "component": "workflow-canvas",
+          "actions": [
+            "select",
+            "move",
+            "connect"
+          ],
+          "label": "Workflow",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "zoom": 1
+          },
+          "selected": [],
+          "positions": {
+            "start": {
+              "x": 0,
+              "y": 0
+            },
+            "branch": {
+              "x": 250,
+              "y": 0
+            },
+            "end": {
+              "x": 500,
+              "y": 0
+            }
+          },
+          "nodes": [
+            {
+              "id": "start",
+              "title": "Start",
+              "kind": "start",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "branch",
+              "title": "Branch",
+              "kind": "classify",
+              "x": 250,
+              "y": 0
+            },
+            {
+              "id": "end",
+              "title": "End",
+              "kind": "end",
+              "x": 500,
+              "y": 0
+            }
+          ],
+          "connections": [
+            {
+              "id": "edge",
+              "from": "Start",
+              "to": "End"
+            }
+          ]
+        },
+        {
+          "ref": "closed",
+          "component": "closed",
+          "closed": [
+            "Project details"
+          ],
+          "note": "act finds a component in these by its label and opens the tab or section itself, so one act can hold every step. query with closed: true lists what they hold.",
+          "actions": []
+        }
+      ],
+      "outcome": {
+        "ok": true,
+        "steps": [
+          {
+            "step": 0,
+            "ref": "c3",
+            "changes": [
+              {
+                "component": "accordion",
+                "label": "Project settings",
+                "key": "value",
+                "value": [
+                  "details"
+                ]
+              },
+              {
+                "component": "input",
+                "label": "Project name",
+                "key": "value",
+                "value": "Atlas"
+              }
+            ]
+          }
+        ],
+        "appeared": [
+          {
+            "ref": "c3",
+            "component": "input",
+            "actions": [
+              "setValue",
+              "clear"
+            ],
+            "label": "Project name",
+            "value": "Atlas"
+          }
+        ],
+        "values": {
+          "c1 Project settings": [
+            "details"
+          ],
+          "c3 Project name": "Atlas"
+        }
+      },
+      "after": [
+        {
+          "ref": "c1",
+          "component": "accordion",
+          "actions": [
+            "setValue",
+            "open",
+            "close",
+            "toggle",
+            "openAll",
+            "closeAll"
+          ],
+          "label": "Project settings",
+          "value": [
+            "details"
+          ],
+          "items": [
+            {
+              "value": "details",
+              "label": "Project details"
+            }
+          ]
+        },
+        {
+          "ref": "c3",
+          "component": "input",
+          "actions": [
+            "setValue",
+            "clear"
+          ],
+          "label": "Project name",
+          "value": "Atlas"
+        },
+        {
+          "ref": "c2",
+          "component": "workflow-canvas",
+          "actions": [
+            "select",
+            "move",
+            "connect"
+          ],
+          "label": "Workflow",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "zoom": 1
+          },
+          "selected": [],
+          "positions": {
+            "start": {
+              "x": 0,
+              "y": 0
+            },
+            "branch": {
+              "x": 250,
+              "y": 0
+            },
+            "end": {
+              "x": 500,
+              "y": 0
+            }
+          },
+          "nodes": [
+            {
+              "id": "start",
+              "title": "Start",
+              "kind": "start",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "branch",
+              "title": "Branch",
+              "kind": "classify",
+              "x": 250,
+              "y": 0
+            },
+            {
+              "id": "end",
+              "title": "End",
+              "kind": "end",
+              "x": 500,
+              "y": 0
+            }
+          ],
+          "connections": [
+            {
+              "id": "edge",
+              "from": "Start",
+              "to": "End"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "Canvas agent accepts valid edits and rejects invalid, cancelled, or callback-free no-op actions",
+    "result": "pass",
+    "detail": {
+      "cases": [
+        {
+          "action": "move",
+          "args": [
+            "missing",
+            1,
+            1
+          ],
+          "outcome": {
+            "ok": false,
+            "error": {
+              "step": 0,
+              "message": "move on Workflow (c2) changed nothing: it is still {\"x\":0,\"y\":0,\"zoom\":1}."
+            },
+            "steps": [],
+            "appeared": [],
+            "values": {
+              "c1 Project settings": [
+                "details"
+              ],
+              "c3 Project name": "Atlas"
+            }
+          }
+        },
+        {
+          "action": "connect",
+          "args": [
+            "start",
+            "end"
+          ],
+          "outcome": {
+            "ok": false,
+            "error": {
+              "step": 0,
+              "message": "connect on Workflow (c2) changed nothing: it is still {\"x\":0,\"y\":0,\"zoom\":1}."
+            },
+            "steps": [],
+            "appeared": [],
+            "values": {
+              "c1 Project settings": [
+                "details"
+              ],
+              "c3 Project name": "Atlas"
+            }
+          }
+        },
+        {
+          "action": "connect",
+          "args": [
+            "end",
+            "branch"
+          ],
+          "outcome": {
+            "ok": false,
+            "error": {
+              "step": 0,
+              "message": "connect on Workflow (c2) changed nothing: it is still {\"x\":0,\"y\":0,\"zoom\":1}."
+            },
+            "steps": [],
+            "appeared": [],
+            "values": {
+              "c1 Project settings": [
+                "details"
+              ],
+              "c3 Project name": "Atlas"
+            }
+          }
+        },
+        {
+          "action": "connect",
+          "args": [
+            "branch",
+            "end"
+          ],
+          "outcome": {
+            "ok": false,
+            "error": {
+              "step": 0,
+              "message": "connect on Workflow (c2) changed nothing: it is still {\"x\":0,\"y\":0,\"zoom\":1}."
+            },
+            "steps": [],
+            "appeared": [],
+            "values": {
+              "c1 Project settings": [
+                "details"
+              ],
+              "c3 Project name": "Atlas"
+            }
+          }
+        },
+        {
+          "action": "connect",
+          "args": [
+            "branch",
+            "end",
+            2
+          ],
+          "outcome": {
+            "ok": false,
+            "error": {
+              "step": 0,
+              "message": "connect on Workflow (c2) changed nothing: it is still {\"x\":0,\"y\":0,\"zoom\":1}."
+            },
+            "steps": [],
+            "appeared": [],
+            "values": {
+              "c1 Project settings": [
+                "details"
+              ],
+              "c3 Project name": "Atlas"
+            }
+          }
+        },
+        {
+          "action": "connect",
+          "args": [
+            "branch",
+            "end",
+            0.5
+          ],
+          "outcome": {
+            "ok": false,
+            "error": {
+              "step": 0,
+              "message": "connect on Workflow (c2) changed nothing: it is still {\"x\":0,\"y\":0,\"zoom\":1}."
+            },
+            "steps": [],
+            "appeared": [],
+            "values": {
+              "c1 Project settings": [
+                "details"
+              ],
+              "c3 Project name": "Atlas"
+            }
+          }
+        },
+        {
+          "action": "connect",
+          "args": [
+            "start",
+            "branch",
+            0
+          ],
+          "outcome": {
+            "ok": false,
+            "error": {
+              "step": 0,
+              "message": "connect on Workflow (c2) changed nothing: it is still {\"x\":0,\"y\":0,\"zoom\":1}."
+            },
+            "steps": [],
+            "appeared": [],
+            "values": {
+              "c1 Project settings": [
+                "details"
+              ],
+              "c3 Project name": "Atlas"
+            }
+          }
+        },
+        {
+          "action": "move NaN",
+          "outcome": {
+            "ok": false,
+            "error": {
+              "step": 0,
+              "message": "move on Workflow (c2) changed nothing: it is still {\"x\":0,\"y\":0,\"zoom\":1}."
+            },
+            "steps": [],
+            "appeared": [],
+            "values": {
+              "c1 Project settings": [
+                "details"
+              ],
+              "c3 Project name": "Atlas"
+            }
+          }
+        },
+        {
+          "policy": "cancel",
+          "action": "move",
+          "args": [
+            "start",
+            1.7,
+            2.2
+          ],
+          "outcome": {
+            "ok": false,
+            "error": {
+              "step": 0,
+              "message": "move on Workflow (c2) changed nothing: it is still {\"start\":{\"x\":0,\"y\":0},\"branch\":{\"x\":250,\"y\":0},\"end\":{\"x\":500,\"y\":0}}."
+            },
+            "steps": [],
+            "appeared": [],
+            "values": {
+              "c1 Project settings": [
+                "details"
+              ],
+              "c3 Project name": "Atlas"
+            }
+          }
+        },
+        {
+          "policy": "cancel",
+          "action": "connect",
+          "args": [
+            "branch",
+            "end",
+            1
+          ],
+          "outcome": {
+            "ok": false,
+            "error": {
+              "step": 0,
+              "message": "connect on Workflow (c2) changed nothing: it is still {\"x\":0,\"y\":0,\"zoom\":1}."
+            },
+            "steps": [],
+            "appeared": [],
+            "values": {
+              "c1 Project settings": [
+                "details"
+              ],
+              "c3 Project name": "Atlas"
+            }
+          }
+        },
+        {
+          "policy": "absent",
+          "action": "move",
+          "args": [
+            "start",
+            5,
+            5
+          ],
+          "outcome": {
+            "ok": false,
+            "error": {
+              "step": 0,
+              "message": "move on Workflow (c2) changed nothing: it is still {\"x\":0,\"y\":0,\"zoom\":1}."
+            },
+            "steps": [],
+            "appeared": [],
+            "values": {
+              "c1 Project settings": [
+                "details"
+              ],
+              "c3 Project name": "Atlas"
+            }
+          }
+        },
+        {
+          "policy": "absent",
+          "action": "connect",
+          "args": [
+            "branch",
+            "end",
+            1
+          ],
+          "outcome": {
+            "ok": false,
+            "error": {
+              "step": 0,
+              "message": "connect on Workflow (c2) changed nothing: it is still {\"x\":0,\"y\":0,\"zoom\":1}."
+            },
+            "steps": [],
+            "appeared": [],
+            "values": {
+              "c1 Project settings": [
+                "details"
+              ],
+              "c3 Project name": "Atlas"
+            }
+          }
+        }
+      ],
+      "idempotent": {
+        "ok": true,
+        "steps": [
+          {
+            "step": 0,
+            "ref": "c2",
+            "result": false
+          }
+        ],
+        "appeared": [],
+        "values": {
+          "c1 Project settings": [
+            "details"
+          ],
+          "c3 Project name": "Atlas"
+        }
+      },
+      "cancelledEvents": [
+        {
+          "type": "move",
+          "value": {
+            "id": "start",
+            "position": {
+              "x": 2,
+              "y": 2
+            }
+          },
+          "source": "agent"
+        },
+        {
+          "type": "connect",
+          "value": {
+            "from": "branch",
+            "fromPort": 1,
+            "to": "end"
+          },
+          "source": "agent"
+        }
+      ],
+      "moved": {
+        "ok": true,
+        "steps": [
+          {
+            "step": 0,
+            "ref": "c2",
+            "changes": [
+              {
+                "component": "workflow-canvas",
+                "label": "Workflow",
+                "key": "positions",
+                "value": {
+                  "start": {
+                    "x": 0,
+                    "y": 41
+                  },
+                  "branch": {
+                    "x": 250,
+                    "y": 0
+                  },
+                  "end": {
+                    "x": 500,
+                    "y": 0
+                  }
+                }
+              },
+              {
+                "component": "workflow-canvas",
+                "label": "Workflow",
+                "key": "nodes",
+                "value": [
+                  {
+                    "id": "start",
+                    "title": "Start",
+                    "kind": "start",
+                    "x": 0,
+                    "y": 41
+                  },
+                  {
+                    "id": "branch",
+                    "title": "Branch",
+                    "kind": "classify",
+                    "x": 250,
+                    "y": 0
+                  },
+                  {
+                    "id": "end",
+                    "title": "End",
+                    "kind": "end",
+                    "x": 500,
+                    "y": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "appeared": [],
+        "values": {
+          "c1 Project settings": [
+            "details"
+          ],
+          "c3 Project name": "Atlas"
+        }
+      },
+      "connected": {
+        "ok": true,
+        "steps": [
+          {
+            "step": 0,
+            "ref": "c2",
+            "changes": [
+              {
+                "component": "workflow-canvas",
+                "label": "Workflow",
+                "key": "connections",
+                "value": [
+                  {
+                    "id": "edge",
+                    "from": "Start",
+                    "to": "End"
+                  },
+                  {
+                    "id": "new-edge",
+                    "from": "Branch",
+                    "to": "End",
+                    "fromPort": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "appeared": [],
+        "values": {
+          "c1 Project settings": [
+            "details"
+          ],
+          "c3 Project name": "Atlas"
+        }
+      },
+      "after": [
+        {
+          "ref": "c1",
+          "component": "accordion",
+          "actions": [
+            "setValue",
+            "open",
+            "close",
+            "toggle",
+            "openAll",
+            "closeAll"
+          ],
+          "label": "Project settings",
+          "value": [
+            "details"
+          ],
+          "items": [
+            {
+              "value": "details",
+              "label": "Project details"
+            }
+          ]
+        },
+        {
+          "ref": "c3",
+          "component": "input",
+          "actions": [
+            "setValue",
+            "clear"
+          ],
+          "label": "Project name",
+          "value": "Atlas"
+        },
+        {
+          "ref": "c2",
+          "component": "workflow-canvas",
+          "actions": [
+            "select",
+            "move",
+            "connect"
+          ],
+          "label": "Workflow",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "zoom": 1
+          },
+          "selected": [],
+          "positions": {
+            "start": {
+              "x": 0,
+              "y": 41
+            },
+            "branch": {
+              "x": 250,
+              "y": 0
+            },
+            "end": {
+              "x": 500,
+              "y": 0
+            }
+          },
+          "nodes": [
+            {
+              "id": "start",
+              "title": "Start",
+              "kind": "start",
+              "x": 0,
+              "y": 41
+            },
+            {
+              "id": "branch",
+              "title": "Branch",
+              "kind": "classify",
+              "x": 250,
+              "y": 0
+            },
+            {
+              "id": "end",
+              "title": "End",
+              "kind": "end",
+              "x": 500,
+              "y": 0
+            }
+          ],
+          "connections": [
+            {
+              "id": "edge",
+              "from": "Start",
+              "to": "End"
+            },
+            {
+              "id": "new-edge",
+              "from": "Branch",
+              "to": "End",
+              "fromPort": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "Streamed Combobox announces localized empty status and recovers to selectable results in English and Arabic",
+    "result": "pass",
+    "detail": [
+      {
+        "locale": "en",
+        "status": {
+          "text": "No cities match.",
+          "role": "status",
+          "live": "polite"
+        },
+        "selected": "Jeddah"
+      },
+      {
+        "locale": "ar",
+        "status": {
+          "text": "لا توجد مدن مطابقة.",
+          "role": "status",
+          "live": "polite"
+        },
+        "selected": "جدة"
+      }
+    ]
+  },
+  {
+    "name": "Team board mention menu uses its explicit accessible name and inserts the selected member",
+    "result": "pass",
+    "detail": {
+      "menuAccessibleName": "Mention",
+      "triggerAccessibleName": "Mention a member",
+      "composer": "Check cutoff with @Pisa ",
+      "focusReturned": true
+    }
+  },
+  {
+    "name": "Virtualized 1000-row table keeps arrow-key focus across rendered windows and clamps at both ends",
+    "result": "pass",
+    "detail": {
+      "initial": {
+        "scrollHeight": 36080,
+        "clientHeight": 320,
+        "scrollTop": 0
+      },
+      "crossed": 1298,
+      "bottom": {
+        "scrollHeight": 36080,
+        "clientHeight": 320,
+        "scrollTop": 35760
+      },
+      "back": 34560,
+      "lastFocusedCell": "960:0",
+      "renderedRows": 21
+    }
+  }
+]
