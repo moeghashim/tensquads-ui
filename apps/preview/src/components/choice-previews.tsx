@@ -31,6 +31,7 @@ import {
 	Select,
 	SelectContent,
 	SelectItem,
+	SelectItemIcon,
 	SelectItemIndicator,
 	SelectLabel,
 	SelectList,
@@ -52,6 +53,22 @@ function arabicListAnnouncement(change: ListAnnouncement) {
 	return change.count === 0
 		? "لا توجد نتائج."
 		: `عدد النتائج: ${new Intl.NumberFormat("ar-EG-u-nu-arab").format(change.count)}`;
+}
+
+function ForwardIcon() {
+	return (
+		<svg
+			aria-hidden="true"
+			viewBox="0 0 16 16"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.5"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+		>
+			<path d="M3.5 8h9M9 4.5 12.5 8 9 11.5" />
+		</svg>
+	);
 }
 
 function ChevronIcon() {
@@ -225,6 +242,9 @@ export function SelectPreview({ locale, stream }: { locale: Locale; stream: stri
 							<SelectList>
 								{items.map((item) => (
 									<SelectItem key={item.value} value={item.value} disabled={item.disabled}>
+										<SelectItemIcon mirror>
+											<ForwardIcon />
+										</SelectItemIcon>
 										{item.label}
 										<SelectItemIndicator />
 									</SelectItem>

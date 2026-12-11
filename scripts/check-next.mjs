@@ -161,6 +161,27 @@ try {
 	if (portraitBytes.byteLength === 0) {
 		throw new Error(`Portrait asset ${portraitMatch[1]} was empty.`);
 	}
+	const cssLinks = [...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+	if (cssLinks.length === 0) {
+		throw new Error("Server HTML is missing a linked stylesheet.");
+	}
+	const cssChunks = await Promise.all(
+		cssLinks.map(async (href) => {
+			const url = href.startsWith("http") ? href : `${baseUrl}${href}`;
+			const res = await fetch(url);
+			if (!res.ok) throw new Error(`Stylesheet ${href} returned status ${res.status}.`);
+			return res.text();
+		}),
+	);
+	const outputCss = cssChunks.join("\n");
+	if (!outputCss.includes("[data-slot][hidden]")) {
+		throw new Error("Next.js output CSS is missing upstream @ui-sdk/core/layer.css selector [data-slot][hidden].");
+	}
+	const uiSdkLayer = outputCss.indexOf("ui-sdk");
+	const tensquadsLayer = outputCss.indexOf("tensquads");
+	if (uiSdkLayer === -1 || tensquadsLayer === -1 || uiSdkLayer > tensquadsLayer) {
+		throw new Error("Next.js output CSS does not declare ui-sdk before tensquads.");
+	}
 	if (!html.includes("نظرة عامة على المتجر")) {
 		throw new Error("Server HTML is missing the Arabic Dashboard heading (نظرة عامة على المتجر).");
 	}

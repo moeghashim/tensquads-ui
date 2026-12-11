@@ -227,10 +227,6 @@
 		block-size: 100%;
 	}
 
-	[dir="rtl"] .ts-agent-run__action-icon[data-mirror] svg {
-		transform: scaleX(-1);
-	}
-
 	.ts-agent-run__sr {
 		position: absolute;
 		inline-size: 1px;

@@ -22,6 +22,7 @@
 			"import": "./packages/ui/dist/tokens/index.js"
 		},
 		"./tokens.css": "./packages/ui/dist/tokens/tokens.css",
+		"./layer.css": "./packages/ui/dist/styles/layer.css",
 		"./styles.css": "./packages/ui/dist/styles/styles.css",
 		"./base.css": "./packages/ui/dist/styles/base.css",
 		"./fonts.css": "./packages/ui/dist/fonts.css",

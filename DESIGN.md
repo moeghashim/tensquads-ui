@@ -22,7 +22,7 @@ Do these five steps in order.
 1. **Install and import the styles in this order.** Run `npm install github:moeghashim/tensquads-ui#<commit-sha>`. Set `lang`, `dir` and, if you want, `data-theme` on `<html>`.
 
    ```css
-   @layer ui-sdk, tensquads;
+   @import "@tensquads/ui/layer.css";
    @import "@tensquads/ui/fonts.css";
    @import "@tensquads/ui/tokens.css";
    @import "@tensquads/ui/styles.css";

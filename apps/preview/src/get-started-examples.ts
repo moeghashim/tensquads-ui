@@ -2,7 +2,7 @@ import pkg from "../../../package.json";
 
 export const uiSdkVersion = pkg.dependencies["@ui-sdk/react"];
 export const installExample = "npm install github:moeghashim/tensquads-ui#<commit-sha>";
-export const styleExample = `@layer ui-sdk, tensquads;\n@import "@tensquads/ui/fonts.css";\n@import "@tensquads/ui/tokens.css";\n@import "@tensquads/ui/styles.css";\n@import "@tensquads/ui/base.css";`;
+export const styleExample = `@import "@tensquads/ui/layer.css";\n@import "@tensquads/ui/fonts.css";\n@import "@tensquads/ui/tokens.css";\n@import "@tensquads/ui/styles.css";\n@import "@tensquads/ui/base.css";`;
 export const skillInstallExample = `npx skills@latest add moeghashim/tensquads-ui --skill tensquads-ui\nnpx skills@latest add vercel-labs/ui --skill ui-sdk`;
 export const reactExample = `import { Button, Field, FieldLabel, Input } from "@tensquads/ui/react";\n\nexport function ProfileForm() {\n  return (\n    <form>\n      <Field name="displayName">\n        <FieldLabel>Display name</FieldLabel>\n        <Input placeholder="Your name" />\n      </Field>\n      <Button type="submit">Save profile</Button>\n    </form>\n  );\n}`;
 export const openuiClientExample = `import { TensquadsRenderer } from "@tensquads/ui/openui";\n\nexport function GeneratedPanel({ stream }: { stream: string | null }) {\n  return (\n    <TensquadsRenderer\n      stream={stream}\n      locale="en"\n      onError={(errors) => {\n        if (errors.length > 0) console.error(errors);\n      }}\n    />\n  );\n}`;
