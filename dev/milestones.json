@@ -292,7 +292,7 @@
     },
     {
       "id": "v0.15-agent-followable",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-plan",
         "002-public-api",
