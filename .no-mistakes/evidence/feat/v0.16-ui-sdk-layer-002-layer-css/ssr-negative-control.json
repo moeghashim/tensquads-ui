@@ -1,0 +1,88 @@
+[
+  {
+    "route": "/",
+    "hiddenWithLayer": [],
+    "visibleWithoutLayer": []
+  },
+  {
+    "route": "/components/Accordion",
+    "hiddenWithLayer": [],
+    "visibleWithoutLayer": []
+  },
+  {
+    "route": "/components/Tabs",
+    "hiddenWithLayer": [],
+    "visibleWithoutLayer": []
+  },
+  {
+    "route": "/components/Menu",
+    "hiddenWithLayer": [],
+    "visibleWithoutLayer": []
+  },
+  {
+    "route": "/components/Select",
+    "hiddenWithLayer": [],
+    "visibleWithoutLayer": []
+  },
+  {
+    "route": "/components/Dialog",
+    "hiddenWithLayer": [],
+    "visibleWithoutLayer": []
+  },
+  {
+    "route": "/components/AlertDialog",
+    "hiddenWithLayer": [],
+    "visibleWithoutLayer": []
+  },
+  {
+    "route": "/components/Drawer",
+    "hiddenWithLayer": [],
+    "visibleWithoutLayer": []
+  },
+  {
+    "route": "/components/Popover",
+    "hiddenWithLayer": [],
+    "visibleWithoutLayer": []
+  },
+  {
+    "route": "/components/HoverCard",
+    "hiddenWithLayer": [],
+    "visibleWithoutLayer": []
+  },
+  {
+    "route": "/components/Tooltip",
+    "hiddenWithLayer": [
+      "tooltip-content",
+      "tooltip-content",
+      "tooltip-content",
+      "tooltip-content",
+      "tooltip-content"
+    ],
+    "visibleWithoutLayer": []
+  },
+  {
+    "route": "/components/DateRangePicker",
+    "hiddenWithLayer": [],
+    "visibleWithoutLayer": []
+  },
+  {
+    "route": "/components/Combobox",
+    "hiddenWithLayer": [],
+    "visibleWithoutLayer": []
+  },
+  {
+    "route": "/components/Tree",
+    "hiddenWithLayer": [],
+    "visibleWithoutLayer": []
+  },
+  {
+    "route": "/components/BulkGeneration",
+    "hiddenWithLayer": [],
+    "visibleWithoutLayer": []
+  },
+  {
+    "route": "/templates/list-detail",
+    "hiddenWithLayer": [],
+    "visibleWithoutLayer": []
+  }
+]

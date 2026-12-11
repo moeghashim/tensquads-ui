@@ -1,0 +1,21 @@
+[WebServer] (node:72533) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 2 workers
+
+(node:72645) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72646) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 e2e/choice.spec.ts:113:1 › Slider increments with ArrowLeft in RTL (395ms)
+  ✓   1 e2e/choice.spec.ts:68:1 › Slider fills from inline-start and responds to keyboard in en (405ms)
+  ✓   4 e2e/get-started.spec.ts:9:1 › getting started covers agent setup (458ms)
+  ✓   3 e2e/form.spec.ts:6:1 › Form submits current values and locks (1.7s)
+  ✓   5 e2e/layer-css.spec.ts:97:2 › pre-hydration hidden state with JavaScript disabled › server-rendered [data-slot][hidden] parts stay hidden before hydration (1.3s)
+  ✓   7 e2e/layer-css.spec.ts:119:3 › mirrored icons flip once in RTL and never in LTR › AgentRun, Menu, Select and Toolbar mirrored icons in en (LTR) (896ms)
+  ✓   6 e2e/layer-css.spec.ts:119:3 › mirrored icons flip once in RTL and never in LTR › AgentRun, Menu, Select and Toolbar mirrored icons in ar (RTL) (1.1s)
+  ✓   9 e2e/text-entry.spec.ts:25:1 › OtpInput keeps digits left to right in en (296ms)
+  ✓  10 e2e/text-entry.spec.ts:91:1 › OtpInput and TimeInput preserve LTR digit order on RTL pages (454ms)
+  ✓   8 e2e/layer-css.spec.ts:149:2 › mirrored icons flip once in RTL and never in LTR › mirrored icons still flip once in ar (RTL) without the upstream mirror rule (883ms)
+
+  10 passed (5.5s)

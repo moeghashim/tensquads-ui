@@ -1,0 +1,8 @@
+{
+  "javaScriptEnabled": false,
+  "route": "/components/Tooltip",
+  "hostCSS": "[data-slot=\"tooltip-content\"][hidden] { display: block; }",
+  "tooltipCount": 5,
+  "withLayer": "all hidden",
+  "withoutLayer": "all visible"
+}

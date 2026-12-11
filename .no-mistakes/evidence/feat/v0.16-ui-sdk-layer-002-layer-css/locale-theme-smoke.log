@@ -1,0 +1,18 @@
+[WebServer] (node:73677) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 2 workers
+
+(node:73721) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:73720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/local-layer-smoke.spec.ts:4:91 › changed layer smoke AgentRun en/ar light/dark (4.3s)
+  ✓  2 e2e/local-layer-smoke.spec.ts:4:91 › changed layer smoke Menu en/ar light/dark (4.4s)
+  ✓  4 e2e/local-layer-smoke.spec.ts:4:91 › changed layer smoke Toolbar en/ar light/dark (2.2s)
+  ✓  3 e2e/local-layer-smoke.spec.ts:4:91 › changed layer smoke Select en/ar light/dark (2.2s)
+  ✓  6 e2e/local-layer-smoke.spec.ts:4:91 › changed layer smoke OtpInput en/ar light/dark (2.4s)
+  ✓  5 e2e/local-layer-smoke.spec.ts:4:91 › changed layer smoke Slider en/ar light/dark (2.5s)
+  ✓  7 e2e/local-layer-smoke.spec.ts:4:91 › changed layer smoke Checkbox en/ar light/dark (2.6s)
+
+  7 passed (12.9s)
