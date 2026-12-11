@@ -30,7 +30,10 @@ async function assertReadableSnapshot(
 	expected: readonly string[],
 ) {
 	await waitFor(() => {
-		const entries = agent.snapshot().filter((entry) => !entry.offPage && entry.component !== "more");
+		// Core beta.19 (145f4ed) appends a synthetic `closed` summary entry alongside `more`.
+		const entries = agent
+			.snapshot()
+			.filter((entry) => !entry.offPage && entry.component !== "more" && entry.component !== "closed");
 		for (const component of expected) {
 			expect(
 				entries.some((entry) => entry.component === component),

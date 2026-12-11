@@ -4,6 +4,8 @@ Import `Menu`, its parts, and their prop types from `@tensquads/ui/react`. It wr
 
 Compose `Menu`, `MenuTrigger`, and `MenuContent`, then add `MenuItem` and `MenuSeparator` as needed. Use `defaultOpen` for an uncontrolled menu, or `open` with `onOpenChange(open, details)` for controlled state. `MenuTrigger` renders a medium `Button` (`variant="solid"` by default) and takes only `variant` (`"solid"`, `"soft"`, or `"ghost"`); it has no `size` prop. Supply visible children or an accessible name. Render the library `MenuTrigger` directly without `render={<Button />}` — wrapping a `Button` via `render` registers a duplicate agent control. For a compact icon-only trigger, add a scoped rule in your own stylesheet (for example `.builder-bar__overflow [data-slot="menu-trigger"].ts-menu-trigger` in `templates/workflow-builder/workflow-builder.css` using `--ts-control-sm` and `--ts-button-sm-*` tokens). `MenuContent` defaults to the SDK placement behavior; `side="bottom"` and `align="start"` keep its start edge aligned with the reading direction in RTL.
 
+An `aria-label` on `MenuContent` names the popup instead of the trigger's text. Without it, the popup uses the trigger's name.
+
 ```tsx
 import { Icon } from "@tensquads/ui/icons";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@tensquads/ui/react";

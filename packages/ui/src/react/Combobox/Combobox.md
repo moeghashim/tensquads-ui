@@ -4,6 +4,8 @@ Import `Combobox` and its parts (`ComboboxLabel`, `ComboboxInput`, `ComboboxTrig
 
 Use `Combobox` when the value must be chosen from a list of options and users benefit from filtering by typing. Typing filters options while focus stays in the input. Arrow keys move the highlight, Enter selects the highlighted option, and Escape closes the popup and restores the selected label.
 
+`ComboboxEmpty` announces its message through its own polite status region (`role="status"`, `aria-live="polite"`). The shared result announcer does not repeat that empty message.
+
 ```tsx
 import {
   Combobox,

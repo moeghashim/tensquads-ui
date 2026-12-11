@@ -550,10 +550,10 @@ The parity test in `packages/ui/src/openui/server/server.test.ts` fails if any s
 
 `@tensquads/ui` components work with UI SDK's agent bridge (`createAgent` and `registerTools` from `@ui-sdk/react/agent`). The library adds no separate agent subpath. Hosts import the bridge directly from `@ui-sdk/react` so they share one copy of `@ui-sdk/core` with `@tensquads/ui`.
 
-Install `@ui-sdk/react` as a direct dependency at the exact version `@tensquads/ui` pins (`0.1.0-beta.17`):
+Install `@ui-sdk/react` as a direct dependency at the exact version `@tensquads/ui` pins (`0.1.0-beta.25`):
 
 ```sh
-pnpm add -E @ui-sdk/react@0.1.0-beta.17
+pnpm add -E @ui-sdk/react@0.1.0-beta.25
 ```
 
 After upgrading `@tensquads/ui`, read `dependencies["@ui-sdk/react"]` in `node_modules/@tensquads/ui/package.json` (or the pinned commit's `package.json`) and match that exact version.
@@ -596,7 +596,7 @@ Ordinary replies and answers (`ChatComposer` and `OwnerMessageView` question opt
 
 ### Snapshot rule for host components
 
-Every interactive control a host renders must have a readable accessible name (`FieldLabel`, a label part, or `aria-label`) so `agent.snapshot()` never contains an empty label or a bare ID. Custom primitives built with `definePrimitive` must declare an `agent` key listing their actions and expose human-readable state.
+Every interactive control a host renders must have a readable accessible name (`FieldLabel`, a label part, or `aria-label`) so its `agent.snapshot()` entry never contains an empty label or a bare ID. The synthetic `more` and `closed` summary entries are not controls and have no label. Exclude them when checking control labels. Custom primitives built with `definePrimitive` must declare an `agent` key listing their actions and expose human-readable state.
 
 ## Dashboard demos
 

@@ -184,65 +184,88 @@ describe("Canvas", () => {
 			{ nodes: ["start"], edges: [] },
 			expect.objectContaining({ reason: "imperative", source: "agent" }),
 		);
+		// Core beta.25 (4e83354): custom actions that return false and change nothing fail the step.
 		const moved = await agent.act({ steps: [{ ref: component!.ref, action: "move", args: ["start", 1.7, 2.2] }] });
-		expect(moved.ok).toBe(true);
-		expect(moved.steps[0]?.result).toBe(false);
+		expect(moved.ok).toBe(false);
+		expect(moved.error?.message).toContain("changed nothing");
 		expect(onNodeMove).toHaveBeenCalledWith("start", { x: 2, y: 2 }, expect.objectContaining({ source: "agent" }));
 		const connected = await agent.act({
 			steps: [{ ref: component!.ref, action: "connect", args: ["start", "end"] }],
 		});
-		expect(connected.ok).toBe(true);
-		expect(connected.steps[0]?.result).toBe(false);
+		expect(connected.ok).toBe(false);
+		expect(connected.error?.message).toContain("changed nothing");
 		expect(onConnect).toHaveBeenCalledWith(
 			{ from: "start", to: "end" },
 			expect.objectContaining({ source: "agent" }),
 		);
 	});
 
-	it("refuses agent calls that do not fit the graph, without calling the host", async () => {
-		const agentGraph: WorkflowGraph = {
-			nodes: [
-				{ id: "start", kind: "start", title: "Start", position: { x: 0, y: 0 } },
-				{ id: "branch", kind: "classify", title: "Branch", branches: ["A", "B"], position: { x: 200, y: 0 } },
-				{ id: "end", kind: "end", title: "End", position: { x: 400, y: 0 } },
-			],
-			edges: [{ id: "edge", from: "start", to: "end" }],
-		};
+	const invalidAgentGraph: WorkflowGraph = {
+		nodes: [
+			{ id: "start", kind: "start", title: "Start", position: { x: 0, y: 0 } },
+			{ id: "branch", kind: "classify", title: "Branch", branches: ["A", "B"], position: { x: 200, y: 0 } },
+			{ id: "end", kind: "end", title: "End", position: { x: 400, y: 0 } },
+		],
+		edges: [{ id: "edge", from: "start", to: "end" }],
+	};
+
+	it.each([
+		["move missing node", "move", ["missing", 1, 1]],
+		["move with NaN", "move", ["start", Number.NaN, 1]],
+		["connect duplicate edge", "connect", ["start", "end"]],
+		["connect from end node", "connect", ["end", "branch"]],
+		["connect branch without port", "connect", ["branch", "end"]],
+		["connect branch out-of-range port", "connect", ["branch", "end", 2]],
+		["connect branch fractional port", "connect", ["branch", "end", 0.5]],
+		["connect non-branch with port", "connect", ["start", "branch", 0]],
+	] as const)("refuses invalid agent %s without calling the host", async (_label, action, args) => {
+		const onNodeMove = vi.fn();
+		const onConnect = vi.fn();
+		render(
+			<Canvas graph={invalidAgentGraph} label="Workflow" mode="pan" onNodeMove={onNodeMove} onConnect={onConnect} />,
+		);
+		const agent = createAgent();
+		const outcome = await agent.act({ steps: [{ ref: agent.snapshot()[0]!.ref, action, args: [...args] }] });
+		// Core beta.25 (4e83354): custom actions that return false and change nothing fail the step.
+		expect(outcome.ok).toBe(false);
+		expect(outcome.error?.message).toContain("changed nothing");
+		expect(onNodeMove).not.toHaveBeenCalled();
+		expect(onConnect).not.toHaveBeenCalled();
+	});
+
+	it("accepts valid agent calls and refuses calls without host callbacks", async () => {
 		const onNodeMove = vi.fn();
 		const onConnect = vi.fn();
 		const { rerender } = render(
-			<Canvas graph={agentGraph} label="Workflow" mode="pan" onNodeMove={onNodeMove} onConnect={onConnect} />,
+			<Canvas graph={invalidAgentGraph} label="Workflow" mode="pan" onNodeMove={onNodeMove} onConnect={onConnect} />,
 		);
 		const agent = createAgent();
-		const run = async (action: string, args: unknown[]) => {
-			const step = { ref: agent.snapshot()[0]!.ref, action, args };
-			const outcome = await agent.act({ steps: [step] });
-			// The bridge reports a refusal as `false` and leaves the result out when the action went through.
-			return outcome.steps[0]?.result;
-		};
-		expect(await run("select", ["start"])).toBe(false);
-		expect(await run("move", ["missing", 1, 1])).toBe(false);
-		expect(await run("move", ["start", Number.NaN, 1])).toBe(false);
-		expect(await run("connect", ["start", "end"])).toBe(false);
-		expect(await run("connect", ["end", "branch"])).toBe(false);
-		expect(await run("connect", ["branch", "end"])).toBe(false);
-		expect(await run("connect", ["branch", "end", 2])).toBe(false);
-		expect(await run("connect", ["branch", "end", 0.5])).toBe(false);
-		expect(await run("connect", ["start", "branch", 0])).toBe(false);
-		expect(onNodeMove).not.toHaveBeenCalled();
-		expect(onConnect).not.toHaveBeenCalled();
+		const run = (action: string, args: unknown[]) =>
+			agent.act({ steps: [{ ref: agent.snapshot()[0]!.ref, action, args }] });
+		// Idempotent action names like `select` still resolve with `result: false` (core beta.25, 4e83354).
+		const badSelect = await run("select", ["start"]);
+		expect(badSelect.ok).toBe(true);
+		expect(badSelect.steps[0]?.result).toBe(false);
 
-		expect(await run("move", ["start", -0.2, 40.6])).toBeUndefined();
+		const moved = await run("move", ["start", -0.2, 40.6]);
+		expect(moved.ok).toBe(true);
+		expect(moved.steps[0]?.result).toBeUndefined();
 		expect(onNodeMove).toHaveBeenCalledWith("start", { x: 0, y: 41 }, expect.objectContaining({ source: "agent" }));
-		expect(await run("connect", ["branch", "end", 1])).toBeUndefined();
+		const connected = await run("connect", ["branch", "end", 1]);
+		expect(connected.ok).toBe(true);
+		expect(connected.steps[0]?.result).toBeUndefined();
 		expect(onConnect).toHaveBeenCalledWith(
 			{ from: "branch", fromPort: 1, to: "end" },
 			expect.objectContaining({ reason: "imperative", source: "agent" }),
 		);
 
-		rerender(<Canvas graph={agentGraph} label="Workflow" />);
-		expect(await run("move", ["start", 5, 5])).toBe(false);
-		expect(await run("connect", ["branch", "end", 1])).toBe(false);
+		rerender(<Canvas graph={invalidAgentGraph} label="Workflow" />);
+		const refusedMove = await run("move", ["start", 5, 5]);
+		expect(refusedMove.ok).toBe(false);
+		expect(refusedMove.error?.message).toContain("changed nothing");
+		const refusedConnect = await run("connect", ["branch", "end", 1]);
+		expect(refusedConnect.ok).toBe(false);
+		expect(refusedConnect.error?.message).toContain("changed nothing");
 	});
 
 	it("gives the first selected node the single server tab stop", () => {
