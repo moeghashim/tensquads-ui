@@ -682,7 +682,7 @@ What mirrors:
 | Sidebar divider | Sits on the inline-end edge of the Sidebar |
 | Grids and reading order | The 3:2 row puts the 3fr card on the right |
 | Time axes and sparklines | Time runs right to left (`stat-tile.css` flips the sparkline) |
-| Direction icons | Back arrows, chevrons, toolbar icons marked `data-mirror` |
+| Direction icons | Back arrows, chevrons, and toolbar icons marked `data-mirror`. Menu and select item icons use the `mirror` prop (`MenuItemIcon mirror`, `SelectItemIcon mirror`), which sets `data-mirror`. |
 | Workflow graphs | Flow runs right to left; inputs on the inline start (D30) |
 | Chat | The user's message sits on the inline end |
 | Floating corners | The chat launcher moves to the bottom left |
