@@ -286,6 +286,10 @@ export function DefaultCell<T>({
 			return <span className="ts-rt-trunc ts-rt-muted">{text}</span>;
 		}
 		default:
-			return wrapThumb(<span className="ts-rt-trunc">{raw}</span>);
+			return wrapThumb(
+				<span className="ts-rt-trunc" title={raw}>
+					{raw}
+				</span>,
+			);
 	}
 }

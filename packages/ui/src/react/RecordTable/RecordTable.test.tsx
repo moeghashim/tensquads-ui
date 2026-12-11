@@ -2358,9 +2358,11 @@ describe("RecordTable agent column", () => {
 		const cols = container.querySelectorAll("colgroup col");
 		const agentCol = cols[cols.length - 1] as HTMLElement;
 		const regularCol = cols[1] as HTMLElement;
-		expect(Number.parseInt(agentCol.style.inlineSize, 10)).toBeGreaterThan(
-			Number.parseInt(regularCol.style.inlineSize, 10),
+		const regularWidth = Number.parseInt(
+			regularCol.style.inlineSize || regularCol.style.getPropertyValue("--ts-rt-col-width"),
+			10,
 		);
+		expect(Number.parseInt(agentCol.style.inlineSize, 10)).toBeGreaterThan(regularWidth);
 
 		// Narrow width still keeps full title and accessible name
 		rerender(
@@ -2739,5 +2741,24 @@ describe("RecordTable Calm look (D54)", () => {
 		);
 		expect(grid.querySelector("tfoot")).not.toBeNull();
 		expect(grid.querySelector("tfoot")).toHaveTextContent("Avg 765.00");
+	});
+
+	it("caps narrow pinned first-column CSS variables at 184px while keeping desktop width and full text title", () => {
+		const wideColumns: RecordColumn<CalmRow>[] = [{ ...CALM_COLUMNS[0]!, width: 244 }, ...CALM_COLUMNS.slice(1)];
+		const { container } = render(
+			<RecordTable aria-label="Wide products" data={CALM_ROWS} getRowId={(r) => r.id} columns={wideColumns} />,
+		);
+		const scroll = container.querySelector(".ts-rt-scroll") as HTMLElement;
+		const table = container.querySelector(".ts-rt-table") as HTMLElement;
+		const firstCol = container.querySelector("colgroup col.ts-rt-col-first") as HTMLElement;
+		expect(firstCol.style.getPropertyValue("--ts-rt-col-width")).toBe("244px");
+		expect(scroll.style.getPropertyValue("--ts-rt-pinned-inline-start")).toBe("284px");
+		expect(scroll.style.getPropertyValue("--ts-rt-pinned-inline-start-narrow")).toBe("224px");
+		const wideMin = Number.parseInt(table.style.getPropertyValue("--ts-rt-table-min-inline"), 10);
+		const narrowMin = Number.parseInt(table.style.getPropertyValue("--ts-rt-table-min-inline-narrow"), 10);
+		expect(wideMin - narrowMin).toBe(60);
+
+		const titleEl = container.querySelector(`[data-row-id="c1"] [data-col="${wideColumns[0]!.id}"] .ts-rt-trunc`);
+		expect(titleEl).toHaveAttribute("title", "Royal Cambodian Oud");
 	});
 });

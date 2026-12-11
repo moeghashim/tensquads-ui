@@ -46,6 +46,7 @@
 - **Boolean**: at rest, shows a muted check for `true` and nothing for `false`. On row hover, on the active cell, or on focus, the [Checkbox](../Checkbox/Checkbox.md) appears and toggles by pointer or `Space`.
 - **Hover and active ring**: hovering tints the row, fills editable cells, and reveals a chevron on editable picker (`tag` and `person`) cells. No active-cell ring shows at rest; the 2 px `--ts-ring` box appears after clicking a cell or entering the grid by keyboard.
 - **Unified Card head**: place the table in a raised `Card` and the search `Input`, `RecordTable.FilterBar`, and `RecordTable.ColumnsButton` inside `.ts-rt-head` / `.ts-rt-bar` above the table for one rounded search-and-filter bar with a `--ts-space-3` gap above the header band. Place the page's primary action in the `PageHeader`. For agent cell states and header controls, see [Agent column](#agent-column).
+- **Narrow viewports (`<= 40rem` / 640 px)**: the checkbox column stays `40px` and the pinned first column caps at `184px` (`11.5rem`, `224px` combined) while desktop widths stay unchanged. Long text cells truncate with the full value in `title`, and scrolling the body inline shows the pinned edge line.
 
 ## Agent column
 

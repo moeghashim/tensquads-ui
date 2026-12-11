@@ -71,6 +71,7 @@ export type * from "./types.js";
 const CHECK_COL_WIDTH = 40;
 const DEFAULT_COL_WIDTH = 150;
 const DEFAULT_AGENT_COL_WIDTH = 310;
+const NARROW_PIN_FIRST_MAX_WIDTH = 184;
 
 function columnWidth<T>(col: RecordColumn<T>): number {
 	return col.width ?? (col.type === "agent" ? DEFAULT_AGENT_COL_WIDTH : DEFAULT_COL_WIDTH);
@@ -700,11 +701,17 @@ function RecordTableRoot<T>({
 	const resolvedLabel = ariaLabel ?? (locale === "ar" ? "السجلات" : "Records");
 	const selectAllLabel = locale === "ar" ? "تحديد كل الصفوف" : "Select all rows";
 	const colCount = columns.length + (selectable ? 1 : 0);
-	const pinnedInlineStart = (selectable ? CHECK_COL_WIDTH : 0) + (columns[0] ? columnWidth(columns[0]) : 0);
-	const totalWidth = (selectable ? CHECK_COL_WIDTH : 0) + columns.reduce((sum, col) => sum + columnWidth(col), 0);
+	const checkWidth = selectable ? CHECK_COL_WIDTH : 0;
+	const firstColWidth = columns[0] ? columnWidth(columns[0]) : 0;
+	const narrowFirstColWidth = Math.min(firstColWidth, NARROW_PIN_FIRST_MAX_WIDTH);
+	const pinnedInlineStart = checkWidth + firstColWidth;
+	const pinnedInlineStartNarrow = checkWidth + narrowFirstColWidth;
+	const totalWidth = checkWidth + columns.reduce((sum, col) => sum + columnWidth(col), 0);
+	const totalWidthNarrow = totalWidth - (firstColWidth - narrowFirstColWidth);
 	const scrollStyle = {
 		...(maxHeight !== undefined ? { maxBlockSize: maxHeight } : undefined),
 		"--ts-rt-pinned-inline-start": `${pinnedInlineStart}px`,
+		"--ts-rt-pinned-inline-start-narrow": `${pinnedInlineStartNarrow}px`,
 		"--ts-rt-sticky-block-start": `${headerHeight}px`,
 		"--ts-rt-sticky-block-end": `${hasTotals ? headerHeight : 0}px`,
 	} as CSSProperties;
@@ -775,12 +782,25 @@ function RecordTableRoot<T>({
 				data-density={density}
 				data-scrolled-inline={scrolledInline ? "" : undefined}
 				data-selectable={selectable ? "true" : "false"}
-				style={{ minInlineSize: totalWidth }}
+				style={
+					{
+						"--ts-rt-table-min-inline": `${totalWidth}px`,
+						"--ts-rt-table-min-inline-narrow": `${totalWidthNarrow}px`,
+					} as CSSProperties
+				}
 			>
 				<colgroup>
-					{selectable && <col style={{ inlineSize: CHECK_COL_WIDTH }} />}
-					{columns.map((col) => (
-						<col key={col.id} style={{ inlineSize: columnWidth(col) }} />
+					{selectable && <col className="ts-rt-col-check" style={{ inlineSize: CHECK_COL_WIDTH }} />}
+					{columns.map((col, ci) => (
+						<col
+							key={col.id}
+							className={ci === 0 ? "ts-rt-col-first" : undefined}
+							style={
+								ci === 0
+									? ({ "--ts-rt-col-width": `${columnWidth(col)}px` } as CSSProperties)
+									: { inlineSize: columnWidth(col) }
+							}
+						/>
 					))}
 				</colgroup>
 				<thead>
