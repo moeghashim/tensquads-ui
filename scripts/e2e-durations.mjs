@@ -19,7 +19,7 @@ export function normalizeSpecPath(filePath, e2eDir = "e2e") {
 	return `${prefix}${normalized}`;
 }
 
-export function extractDurationsFromReport(report, e2eDir = "e2e") {
+export function extractDurationsFromReport(report, e2eDir = "e2e", byTest = false) {
 	const totalsMs = new Map();
 
 	function visitSuite(suite, inheritedFile) {
@@ -29,7 +29,8 @@ export function extractDurationsFromReport(report, e2eDir = "e2e") {
 			for (const spec of suite.specs) {
 				const rawFile = suiteFile || (typeof spec.file === "string" && spec.file.length > 0 ? spec.file : "");
 				if (!rawFile) continue;
-				const specPath = normalizeSpecPath(rawFile, e2eDir);
+				const specPath = byTest ? spec.id : normalizeSpecPath(rawFile, e2eDir);
+				if (!specPath) throw new Error("Missing Playwright test ID");
 				let specMs = 0;
 				if (Array.isArray(spec.tests)) {
 					for (const test of spec.tests) {
@@ -104,8 +105,8 @@ export function collectJsonFiles(inputs) {
 	return files;
 }
 
-export function buildDurationsPayload({ reports, sourceRunId, recordedAt, e2eDir = "e2e" }) {
-	const maps = reports.map((report) => extractDurationsFromReport(report, e2eDir));
+export function buildDurationsPayload({ reports, sourceRunId, recordedAt, e2eDir = "e2e", byTest = false }) {
+	const maps = reports.map((report) => extractDurationsFromReport(report, e2eDir, byTest));
 	const durations = mergeDurationMaps(maps);
 	return {
 		sourceRunId,
@@ -118,14 +119,17 @@ function parseArgs(argv) {
 	const inputs = [];
 	let sourceRunId = "local";
 	let recordedAt = new Date().toISOString().slice(0, 10);
-	let outPath = resolve(DEFAULT_ROOT, "e2e/durations.json");
+	let outPath;
+	let byTest = false;
 
 	for (let i = 0; i < argv.length; i += 1) {
 		const arg = argv[i];
 		if (arg === "--") {
 			continue;
 		}
-		if (arg === "--run-id") {
+		if (arg === "--tests") {
+			byTest = true;
+		} else if (arg === "--run-id") {
 			if (i + 1 >= argv.length) {
 				throw new Error("Missing value for --run-id.");
 			}
@@ -149,27 +153,30 @@ function parseArgs(argv) {
 
 	if (inputs.length === 0) {
 		throw new Error(
-			"Usage: pnpm run e2e:durations -- <report-file-or-dir>... [--run-id <id>] [--date YYYY-MM-DD] [--out path]",
+			"Usage: pnpm run e2e:durations -- <report-file-or-dir>... [--run-id <id>] [--date YYYY-MM-DD] [--tests] [--out path]",
 		);
 	}
 
-	return { inputs, sourceRunId, recordedAt, outPath };
+	outPath ??= resolve(DEFAULT_ROOT, byTest ? "e2e/test-durations.json" : "e2e/durations.json");
+	return { inputs, sourceRunId, recordedAt, outPath, byTest };
 }
 
 function main() {
-	const { inputs, sourceRunId, recordedAt, outPath } = parseArgs(process.argv.slice(2));
+	const { inputs, sourceRunId, recordedAt, outPath, byTest } = parseArgs(process.argv.slice(2));
 	const jsonFiles = collectJsonFiles(inputs);
 	if (jsonFiles.length === 0) {
 		throw new Error("No JSON report files found in the provided paths.");
 	}
 
 	const reports = jsonFiles.map((file) => JSON.parse(readFileSync(file, "utf8")));
-	const payload = buildDurationsPayload({ reports, sourceRunId, recordedAt });
+	const payload = buildDurationsPayload({ reports, sourceRunId, recordedAt, byTest });
 	writeFileSync(outPath, `${JSON.stringify(payload, null, "\t")}\n`, "utf8");
 
 	const specCount = Object.keys(payload.durations).length;
 	const totalSeconds = Object.values(payload.durations).reduce((sum, s) => sum + s, 0);
-	console.log(`Wrote ${specCount} spec durations (${totalSeconds.toFixed(2)}s total) to ${outPath}`);
+	console.log(
+		`Wrote ${specCount} ${byTest ? "test" : "spec"} durations (${totalSeconds.toFixed(2)}s total) to ${outPath}`,
+	);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
