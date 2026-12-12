@@ -6,6 +6,8 @@ import { closestGroups } from "../task-search";
 
 import { useCloseDocsDrawer } from "./docs-drawer-context";
 
+export const clearComponentQueryEvent = "tensquads:clear-component-query";
+
 export function SearchRecovery({
 	query,
 	locale,
@@ -36,13 +38,14 @@ export function SearchRecovery({
 								search={{
 									...search,
 									group,
-									q: undefined,
-									type: undefined,
 									item: undefined,
 									stage: undefined,
 									example: undefined,
 								}}
-								onClick={() => {
+								onClick={(event) => {
+									if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+										return;
+									window.dispatchEvent(new Event(clearComponentQueryEvent));
 									onFollow?.();
 									closeDrawer();
 								}}

@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { catalogGroups } from "./catalog-groups";
-import { taskIndex, taskText } from "./task-index";
+import { getSiteSearchPages } from "./components/site-shell-data";
+import { pagePhrases, taskIndex, taskText } from "./task-index";
 import { closestGroups, normalize, rankedComponents, score } from "./task-search";
 import { templateNames } from "./template-catalog";
 
@@ -48,4 +49,18 @@ test("a task phrase outranks a description from an earlier category", () => {
 	const names = rankedComponents("show").map((item) => item.name);
 	expect(names).toContain("Field");
 	expect(names.indexOf("CopyField")).toBeGreaterThan(names.indexOf("Field"));
+});
+
+test("the exact Chat component name outranks the Chat demo page", () => {
+	const chat = taskIndex.find((task) => task.kind === "component" && task.name === "Chat");
+	for (const locale of ["en", "ar"] as const) {
+		const page = getSiteSearchPages(locale).find(({ id }) => id === "chat")!;
+		const pageRank = score("Chat", page.label, {
+			kind: "page",
+			name: page.id,
+			route: page.path,
+			phrases: pagePhrases.chat,
+		});
+		expect(score("Chat", "Chat", chat)).toBeGreaterThan(pageRank);
+	}
 });

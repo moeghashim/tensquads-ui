@@ -1,5 +1,6 @@
 import { type ComponentName, catalogGroups } from "./catalog-groups";
 import { openUIComponents } from "./catalog";
+import { getSiteSearchPages } from "./components/site-shell-data";
 import { siteCopy } from "./copy";
 import type { Locale } from "./state";
 import { type GalleryTask, taskIndex } from "./task-index";
@@ -11,6 +12,8 @@ export function normalize(value: string) {
 
 export function taskLabel(task: GalleryTask, locale: Locale) {
 	switch (task.kind) {
+		case "page":
+			return getSiteSearchPages(locale).find(({ id }) => id === task.name)!.label;
 		case "stage":
 			return task.phrases[locale][0];
 		case "template":

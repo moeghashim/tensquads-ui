@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@tensquads/ui/react";
 
+import { useEffect, useState } from "react";
 import { type ComponentName, catalogGroups, openUIComponents } from "../catalog";
 import { CatalogPreview } from "../components/catalog-preview";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
-import { SearchRecovery } from "../components/search-recovery";
+import { clearComponentQueryEvent, SearchRecovery } from "../components/search-recovery";
 import { TaskJumps } from "../components/task-jumps";
 import { siteCopy } from "../copy";
 import { getPreviewState } from "../state";
@@ -36,21 +37,15 @@ function ComponentsPage() {
 	const { locale, direction } = getPreviewState(search);
 	const copy = siteCopy[locale].designSystem;
 	const pageCopy = siteCopy[locale].componentPage;
-	const navigate = Route.useNavigate();
-	const query = typeof search.q === "string" ? search.q : "";
-	const filter = search.type === "openui" || search.type === "react" ? search.type : "all";
-	const updateFilters = (values: { q?: string; type?: string }) =>
-		void navigate({ search: (previous) => ({ ...previous, ...values }), replace: true, resetScroll: false });
+	const [query, setQuery] = useState("");
+	const [filter, setFilter] = useState<"all" | "openui" | "react">("all");
+	useEffect(() => {
+		const clear = () => setQuery("");
+		window.addEventListener(clearComponentQueryEvent, clear);
+		return () => window.removeEventListener(clearComponentQueryEvent, clear);
+	}, []);
 	const activeGroup: GroupTab = parseGroup(search.group) ?? "all";
-	const {
-		group: _group,
-		item: selectedItem,
-		stage: _stage,
-		example: _example,
-		q: _q,
-		type: _type,
-		...componentSearch
-	} = search;
+	const { group: _group, item: selectedItem, stage: _stage, example: _example, ...componentSearch } = search;
 
 	const formatCount = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
 	const matches = rankedComponents(
@@ -125,32 +120,38 @@ function ComponentsPage() {
 			{renderGrid(names)}
 		</section>
 	);
+	const recovery = (
+		<SearchRecovery query={query} locale={locale} search={componentSearch} onClear={() => setQuery("")} />
+	);
 
 	return (
 		<DocsLayout
 			sidebarLabel={siteCopy[locale].nav.components}
 			mainClassName="idx-page"
 			sidebar={
-				<DocsSidebar
-					jumps={<TaskJumps area="components" locale={locale} search={componentSearch} />}
-					filter={{
-						value: query,
-						onChange: (value) => updateFilters({ q: value || undefined }),
-						placeholder: copy.filter,
-						ariaLabel: copy.filter,
-						shortcut: "/",
-					}}
-					allLink={{
-						label: pageCopy.backToComponents,
-						count: formatCount.format(matches.length),
-						to: "/components",
-						search: { ...search, group: undefined },
-						active: activeGroup === "all",
-					}}
-					groups={searching ? undefined : sidebarGroups}
-					flatItems={searching ? matches.map(({ name }) => sidebarItem(name)) : undefined}
-					navLabel={copy.categories}
-				/>
+				<>
+					<DocsSidebar
+						jumps={<TaskJumps area="components" locale={locale} search={componentSearch} />}
+						filter={{
+							value: query,
+							onChange: setQuery,
+							placeholder: copy.filter,
+							ariaLabel: copy.filter,
+							shortcut: "/",
+						}}
+						allLink={{
+							label: pageCopy.backToComponents,
+							count: formatCount.format(matches.length),
+							to: "/components",
+							search: { ...search, group: undefined },
+							active: activeGroup === "all",
+						}}
+						groups={searching ? undefined : sidebarGroups}
+						flatItems={searching ? matches.map(({ name }) => sidebarItem(name)) : undefined}
+						navLabel={copy.categories}
+					/>
+					{matches.length === 0 && recovery}
+				</>
 			}
 		>
 			<header className="idx-hero">
@@ -168,8 +169,7 @@ function ComponentsPage() {
 						aria-label={copy.filterTypes}
 						value={filter}
 						onValueChange={(value) => {
-							if (value === "all" || value === "openui" || value === "react")
-								updateFilters({ type: value === "all" ? undefined : value });
+							if (value === "all" || value === "openui" || value === "react") setFilter(value);
 						}}
 					>
 						<SegmentedControlIndicator />
@@ -192,12 +192,7 @@ function ComponentsPage() {
 					<p role="status" className="idx-empty">
 						{copy.noMatches}
 					</p>
-					<SearchRecovery
-						query={query}
-						locale={locale}
-						search={componentSearch}
-						onClear={() => updateFilters({ q: undefined, type: undefined })}
-					/>
+					{recovery}
 				</>
 			) : searching ? (
 				renderGrid(visible.map(({ name }) => name))

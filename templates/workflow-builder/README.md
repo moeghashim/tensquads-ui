@@ -43,6 +43,7 @@ The gallery renders `WorkflowBuilder` inside its shared site header (`64px` tall
 - The active `workflow` document, `locale` (`"en"` or `"ar"`), `dir` (`"ltr"` or `"rtl"`), `theme` (`"light"` or `"dark"`), and an optional `onTheme` callback to persist or apply theme changes.
 - Optional `breadcrumbLabel` (defaults to Nodes / العقد) and `renderBreadcrumbLink` (or `workflowsHref`, default `"/workflows"`) to link the breadcrumb back to the workflows list.
 - Optional `extraCommands` (such as site page navigation) and `searchEventName` if an external header Search button should open the builder's `CommandPalette`.
+- Optional `commandPalette` to render the builder's commands with a host palette that accepts the same props as `CommandPalette`; the gallery uses it to add site search under the builder commands.
 
 ```tsx
 import { WorkflowBuilder } from "./WorkflowBuilder";

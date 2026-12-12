@@ -151,13 +151,13 @@ export function GalleryCommandDialog({
 					<div className="task-search__body">
 						<CommandList className="ts-command-palette__list" aria-label={labels.title}>
 							{results.map(({ item, task, group }) => (
-								<CommandItem key={item.id} value={item.id} label={item.label} aria-label={item.label}>
+								<CommandItem key={item.id} value={item.id} label={item.label}>
 									<span>
 										<strong>
 											{item.icon}
 											<bdi>{item.label}</bdi>
 										</strong>
-										<small>{task ? reason(task, locale) : group}</small>
+										{task?.kind !== "page" && <small>{task ? reason(task, locale) : group}</small>}
 										{item.hint?.map((key) => (
 											<kbd key={key}>{key}</kbd>
 										))}

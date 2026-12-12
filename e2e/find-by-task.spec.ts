@@ -66,3 +66,44 @@ test("the component filter and builder both find the price task", async ({ page 
 	await dialog.getByRole("button", { name: "Clear search" }).click();
 	await expect(dialog.getByRole("combobox")).toHaveValue("");
 });
+
+test("the phone drawer recovers a mistyped task and preserves the selected type", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await openPreview(page, enLight, "/components");
+	const openUI = page.getByRole("radio", { name: "OpenUI", exact: true });
+	const url = page.url();
+	await openUI.click();
+	await page.getByRole("button", { name: "Menu", exact: true }).click();
+	const drawer = page.getByRole("dialog", { name: "Components" });
+	const filter = drawer.getByRole("searchbox");
+	await filter.fill("recorrdtable");
+	await expect(page).toHaveURL(url);
+	await drawer.getByRole("button", { name: "Clear search" }).click();
+	await expect(filter).toHaveValue("");
+	await filter.fill("recorrdtable");
+	await drawer.getByRole("link", { name: "Data and charts", exact: true }).click();
+	await expect(drawer).toBeHidden();
+	await expect(openUI).toBeChecked();
+	await expect(page).toHaveURL(/group=data/);
+	await expect(page.locator(".component-card").getByText("RecordTable", { exact: true })).toBeVisible();
+});
+
+test("a palette suggestion clears the index query in the current group", async ({ page }) => {
+	await openPreview(page, enLight, "/components");
+	await page.locator(".sl-sidebar").getByRole("link", { name: /^Data and charts/ }).click();
+	await expect(page).toHaveURL(/group=data/);
+	const openUI = page.getByRole("radio", { name: "OpenUI", exact: true });
+	await openUI.click();
+	const filter = page.getByRole("searchbox", { name: "Filter components" });
+	await filter.fill("currency headers");
+	await expect(page.locator(".component-card").first()).toContainText("RecordTable");
+	await page.getByRole("button", { name: "Search ⌘K" }).click();
+	const dialog = page.getByRole("dialog", { name: "Search" });
+	await dialog.getByRole("combobox").fill("currency headers");
+	await expect(dialog.getByRole("option").first()).toHaveAccessibleName(/^RecordTable/);
+	await dialog.getByRole("combobox").fill("recorrdtable");
+	await dialog.getByRole("link", { name: "Data and charts", exact: true }).click();
+	await expect(filter).toHaveValue("");
+	await expect(openUI).toBeChecked();
+	await expect(page).toHaveURL(/group=data/);
+});

@@ -56,15 +56,7 @@ export function SiteShell() {
 		if (key === "locale") nextSearch.dir = value === "ar" ? "rtl" : "ltr";
 		void navigate({ to: ".", search: nextSearch as never });
 	};
-	const {
-		group: _group,
-		item: _item,
-		example: _example,
-		stage: _stage,
-		q: _q,
-		type: _type,
-		...destinationSearch
-	} = search;
+	const { group: _group, item: _item, example: _example, stage: _stage, ...destinationSearch } = search;
 	const taskCommand = (task: GalleryTask, label = taskLabel(task, locale)) => ({
 		id: commandId(task),
 		label,

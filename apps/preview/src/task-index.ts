@@ -172,7 +172,7 @@ export type GalleryTask = {
 	| { kind: "component"; name: ComponentName; example?: string }
 	| { kind: "template"; name: TemplateName }
 	| { kind: "stage"; name: TemplateName; stage: string }
-	| { kind: "page"; name: string }
+	| { kind: "page"; name: SiteSearchPageItem["id"] }
 );
 
 export const pagePhrases = {

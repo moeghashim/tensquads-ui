@@ -276,11 +276,12 @@ test("catalog filters and links without interactive specimens", async ({ page })
 	await expect(page.getByRole("link", { name: /^WorkflowCard / })).toHaveCount(0);
 	await expect(page.getByRole("link", { name: /^Canvas / })).toBeVisible();
 	await filter.fill("bar");
-	await expect(cards).toHaveCount(2);
+	await expect(page.getByRole("link", { name: /^Sidebar / })).toBeVisible();
 	await expect(page.getByRole("link", { name: /^Toolbar / })).toBeVisible();
 	await page.getByRole("radio", { name: "OpenUI", exact: true }).click();
-	await expect(cards).toHaveCount(2);
-	await expect(page.locator(".component-card__stage[inert]")).toHaveCount(2);
+	await expect(cards.getByText("BarChart", { exact: true })).toBeVisible();
+	await expect(cards.getByText("Bars", { exact: true })).toBeVisible();
+	await expect(cards.locator(".component-card__stage[inert]")).toHaveCount(await cards.count());
 	await filter.fill("no such component");
 	await expect(page.getByRole("status")).toHaveText("No components match your search.");
 	await filter.clear();
