@@ -35,7 +35,7 @@ it("requires a passing test and reuses its receipt across lint retries", async (
 	expect(execute.mock.calls.flat()).toEqual(["check", "check:all", "check:next", "check:next", "check:next"]);
 });
 
-it("requires full lint checks when design contains an ignored file", async () => {
+it("includes the path and raw bytes of ignored design files", async () => {
 	writeFileSync(join(cwd, ".gitignore"), ".DS_Store\n");
 	mkdirSync(join(cwd, "design"));
 	await gate("test");
@@ -45,9 +45,40 @@ it("requires full lint checks when design contains an ignored file", async () =>
 	expect(execute).toHaveBeenLastCalledWith("check");
 
 	await gate("test");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check:next");
+	writeFileSync(ignored, "changed");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
 	rmSync(ignored);
 	await gate("lint");
 	expect(execute).toHaveBeenLastCalledWith("check");
+});
+
+it("declines reuse when Git normalizes CRLF", async () => {
+	execFileSync("git", ["config", "core.autocrlf", "input"], { cwd });
+	writeFileSync(join(cwd, "tracked"), "line\n");
+	await gate("test");
+	writeFileSync(join(cwd, "tracked"), "line\r\n");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+});
+
+it("detects a new empty template directory", async () => {
+	mkdirSync(join(cwd, "templates"));
+	await gate("test");
+	mkdirSync(join(cwd, "templates", "draft"));
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+});
+
+it("reuses the receipt after test output is written", async () => {
+	writeFileSync(join(cwd, ".gitignore"), "/test-results/\n");
+	await gate("test");
+	mkdirSync(join(cwd, "test-results"));
+	writeFileSync(join(cwd, "test-results", "report"), "updated");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check:next");
 });
 
 it("leaves the repository object database unchanged after dirty snapshots", async () => {

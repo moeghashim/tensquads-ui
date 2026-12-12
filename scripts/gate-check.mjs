@@ -1,8 +1,18 @@
 import { execFile, execFileSync, spawnSync } from "node:child_process";
 import { hash } from "node:crypto";
-import { cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import {
+	cpSync,
+	lstatSync,
+	mkdirSync,
+	mkdtempSync,
+	readdirSync,
+	readFileSync,
+	realpathSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve, sep } from "node:path";
+import { dirname, join, matchesGlob, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
@@ -18,6 +28,38 @@ function receiptPath(cwd, temp) {
 		throw new Error("Expected a private receipt directory");
 	}
 	return join(dir, hash("sha256", root));
+}
+
+const outputDirectories = [
+	"**/node_modules",
+	"**/dist",
+	"test-results",
+	"playwright-report",
+	".wrangler",
+	"playwright/.cache",
+	".worktrees",
+	".review",
+];
+const outputExclusions = outputDirectories.map((path) => `:(exclude,glob)${path}/**`);
+
+function hasAttributes(path) {
+	return path === ".gitattributes" || path.endsWith("/.gitattributes");
+}
+
+function directoryNames(cwd, listing) {
+	const names = [];
+	function visit(path) {
+		names.push(path);
+		for (const entry of readdirSync(join(cwd, path), { withFileTypes: true })) {
+			const child = path + entry.name;
+			if (entry.isDirectory() && !outputDirectories.some((pattern) => matchesGlob(child, pattern)))
+				visit(child + "/");
+		}
+	}
+	for (const path of listing.split("\0")) {
+		if (path.endsWith("/")) visit(path);
+	}
+	return names.sort();
 }
 
 // Seed a disposable index with Git's stat cache. Include staged, unstaged and
@@ -44,19 +86,38 @@ function snapshot(cwd, file) {
 				GIT_ALTERNATE_OBJECT_DIRECTORIES: gitPath("objects"),
 			},
 		};
+		const git = (...args) => execFileSync("git", args, options);
+		const config = git("config", "--null", "--list").split("\0");
 		if (
-			execFileSync("git", ["ls-files", "--others", "--ignored", "--exclude-standard", "-z", "--", "design"], options)
-		) {
+			config.some((entry) => {
+				const [key, value] = entry.split("\n");
+				if (key === "core.autocrlf") return !["false", "no", "off", "0"].includes(value?.toLowerCase());
+				return key === "core.eol" || key === "core.attributesfile";
+			})
+		)
 			return undefined;
-		}
+		if (lstatSync(gitPath("info/attributes"), { throwIfNoEntry: false })?.size) return undefined;
+
 		// Git can silently skip changes to assume-unchanged or sparse entries.
-		const entries = execFileSync("git", ["ls-files", "-v", "-z"], options);
+		const entries = git("ls-files", "-v", "-z");
 		if (entries.split("\0").some((entry) => entry && !entry.startsWith("H "))) {
 			throw new Error("Cannot verify every index entry");
 		}
-		execFileSync("git", ["add", "-A"], options);
-		const tree = execFileSync("git", ["write-tree"], options).trim();
-		return `${tree}:${hash("sha256", readFileSync(join(cwd, "pnpm-lock.yaml")))}`;
+		if (entries.split("\0").some((entry) => hasAttributes(entry.slice(2)))) return undefined;
+		const others = ["--others", "--exclude-standard", "-z"];
+		if (git("ls-files", ...others, "--", ":(glob)**/.gitattributes")) return undefined;
+		const ignored = [];
+		for (const path of git("ls-files", ...others, "--ignored", "--", ...outputExclusions).split("\0")) {
+			if (!path) continue;
+			const file = join(cwd, path);
+			if (hasAttributes(path) || !lstatSync(file).isFile()) return undefined;
+			ignored.push([path, hash("sha256", readFileSync(file))]);
+		}
+		git("add", "-A");
+		const directories = git("ls-files", ...others, "--directory", "--", ...outputExclusions);
+		const tree = git("write-tree").trim();
+		const lock = hash("sha256", readFileSync(join(cwd, "pnpm-lock.yaml")));
+		return hash("sha256", JSON.stringify([tree, lock, directoryNames(cwd, directories), ignored]));
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
