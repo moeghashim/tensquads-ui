@@ -11,7 +11,7 @@ import { SearchRecovery } from "../components/search-recovery";
 import { TaskJumps } from "../components/task-jumps";
 import { siteCopy } from "../copy";
 import { getPreviewState } from "../state";
-import { rankedComponents, resultCount } from "../task-search";
+import { rankedComponents } from "../task-search";
 import "../styles/components-index.css";
 
 type Category = keyof typeof catalogGroups;
@@ -125,6 +125,7 @@ function ComponentsPage() {
 					<DocsSidebar
 						jumps={<TaskJumps area="components" locale={locale} search={componentSearch} />}
 						filter={{
+							locale,
 							value: query,
 							onChange: setQuery,
 							placeholder: copy.filter,
@@ -174,14 +175,9 @@ function ComponentsPage() {
 				</div>
 			</header>
 
-			{searching && visible.length > 0 && (
-				<p role="status" className="idx-result-count">
-					{resultCount(visible.length, locale)}
-				</p>
-			)}
 			{visible.length === 0 ? (
 				<>
-					<p role="status" className="idx-empty">
+					<p role={searching ? undefined : "status"} className="idx-empty">
 						{copy.noMatches}
 					</p>
 					{recovery}

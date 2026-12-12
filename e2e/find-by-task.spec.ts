@@ -53,6 +53,8 @@ test("the component filter and builder both find the price task", async ({ page 
 	await page.getByRole("main").getByRole("link", { name: "Data and charts", exact: true }).click();
 	await expect(filter).toHaveValue("");
 	await expect(page.locator(".component-card").filter({ hasText: "RecordTable" })).toBeVisible();
+	await filter.fill("edit prices");
+	await expect(page.getByRole("status")).toHaveText("4 results");
 	await openPreview(page, enLight, "/nodes");
 	await page.getByRole("button", { name: "Search ⌘K" }).click();
 	const dialog = page.getByRole("dialog", { name: "Search workflow" });
@@ -77,6 +79,7 @@ test("the phone drawer recovers a mistyped task and preserves the selected type"
 	const drawer = page.getByRole("dialog", { name: "Components" });
 	const filter = drawer.getByRole("searchbox");
 	await filter.fill("recorrdtable");
+	await expect(drawer.getByRole("status")).toHaveText("0 results");
 	await expect(page).toHaveURL(url);
 	await drawer.getByRole("button", { name: "Clear search" }).click();
 	await expect(filter).toHaveValue("");
@@ -167,7 +170,8 @@ test("Escape returns to the drawer and selecting a task reveals its destination"
 	await page.getByRole("button", { name: "Menu", exact: true }).click();
 	const drawer = page.getByRole("dialog", { name: "Components", exact: true });
 	const filter = drawer.getByRole("searchbox");
-	await filter.focus();
+	await filter.fill("edit prices");
+	await expect(drawer.getByRole("status")).toHaveText("4 results");
 	await page.keyboard.press("ControlOrMeta+k");
 	const palette = page.getByRole("dialog", { name: "Search", exact: true });
 	await palette.getByRole("combobox").press("Escape");

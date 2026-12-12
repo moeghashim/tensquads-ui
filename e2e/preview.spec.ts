@@ -283,7 +283,8 @@ test("catalog filters and links without interactive specimens", async ({ page })
 	await expect(cards.getByText("Bars", { exact: true })).toBeVisible();
 	await expect(cards.locator(".component-card__stage[inert]")).toHaveCount(await cards.count());
 	await filter.fill("no such component");
-	await expect(page.getByRole("status")).toHaveText("No components match your search.");
+	await expect(page.getByRole("status")).toHaveText("0 results");
+	await expect(page.getByRole("main").getByText("No components match your search.")).toBeVisible();
 	await filter.clear();
 	const chart = page.getByRole("link", { name: /^BarChart / });
 	await expect(chart.locator(".ts-bar-chart__tick")).toHaveText(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);

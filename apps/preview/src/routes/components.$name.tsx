@@ -513,6 +513,7 @@ function ComponentPage() {
 				<>
 					<DocsSidebar
 						filter={{
+							locale,
 							value: sidebarQuery,
 							onChange: setSidebarQuery,
 							placeholder: dsCopy.filter,

@@ -25,6 +25,19 @@ import {
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 
+function parseIndex(markdown: string) {
+	let section = "";
+	const entries: { section: string; title: string; url: string; description: string }[] = [];
+	for (const line of markdown.split(/\r?\n/)) {
+		if (line.startsWith("## ")) section = line.slice(3);
+		const entry = /^- \[([^\]]+)\]\(([^)]+)\): (.*)$/.exec(line);
+		if (entry?.[1] && entry[2]) {
+			entries.push({ section, title: entry[1], url: entry[2], description: entry[3] ?? "" });
+		}
+	}
+	return entries;
+}
+
 function withoutLinkTargets(markdown: string): string {
 	return markdown.replace(/\]\([^)]*\)/g, "](LINK)");
 }
@@ -155,16 +168,6 @@ describe("documentation indexes", () => {
 	const { files } = buildMarkdown();
 
 	test("repo and live indexes publish the same complete ordered inventory", () => {
-		const parseIndex = (markdown: string) => {
-			let section = "";
-			const entries: { section: string; title: string; url: string }[] = [];
-			for (const line of markdown.split(/\r?\n/)) {
-				if (line.startsWith("## ")) section = line.slice(3);
-				const entry = /^- \[([^\]]+)\]\(([^)]+)\):/.exec(line);
-				if (entry?.[1] && entry[2]) entries.push({ section, title: entry[1], url: entry[2] });
-			}
-			return entries;
-		};
 		const repo = parseIndex(readFileSync(`${repoRoot}llms.txt`, "utf8"));
 		const live = parseIndex(files["/llms.txt"] ?? "");
 		const orderedTitles = (entries: typeof repo) => entries.map(({ section, title }) => [section, title]);
@@ -299,14 +302,15 @@ describe("component Markdown twins", () => {
 	const { files } = buildMarkdown();
 
 	test("component twins and both indexes include the bilingual search phrases", () => {
-		const repo = readFileSync(`${repoRoot}llms.txt`, "utf8");
+		const indexes = [parseIndex(files["/llms.txt"] ?? ""), parseIndex(readFileSync(`${repoRoot}llms.txt`, "utf8"))];
 		for (const task of taskIndex) {
 			if (task.kind !== "component") continue;
+			const url = `https://tensquads-ui-preview.mohanadgh.workers.dev/components/${task.name}.md`;
+			const descriptions = indexes.map((entries) => entries.find((entry) => entry.url === url)?.description);
 			for (const phrase of [...task.phrases.en, ...task.phrases.ar]) {
 				for (const locale of ["en", "ar"] as const)
 					expect(files[markdownPath(task.route, locale)]).toContain(phrase);
-				expect(files["/llms.txt"]).toContain(phrase);
-				expect(repo).toContain(phrase);
+				for (const description of descriptions) expect(description, url).toContain(phrase);
 			}
 		}
 	});

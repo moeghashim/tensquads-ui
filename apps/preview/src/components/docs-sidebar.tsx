@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import type { Locale } from "../state";
+import { resultCount } from "../task-search";
 import { useCloseDocsDrawer } from "./docs-drawer-context";
 
 export type DocsSidebarItem = {
@@ -33,6 +35,7 @@ export type DocsSidebarProps = {
 		active?: boolean;
 	};
 	filter?: {
+		locale: Locale;
 		value: string;
 		onChange: (value: string) => void;
 		placeholder: string;
@@ -156,6 +159,7 @@ export function DocsSidebar({ jumps, allLink, filter, groups, flatItems, navLabe
 					)}
 				</div>
 			)}
+			{filter && filterActive && <p role="status">{resultCount(flatItems?.length ?? 0, filter.locale)}</p>}
 			{!filterActive && jumps}
 			{allLink && (
 				<Link

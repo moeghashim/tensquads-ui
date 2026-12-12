@@ -108,6 +108,6 @@ export function closestGroups(query: string, include: (name: ComponentName) => b
 
 export function resultCount(count: number, locale: Locale) {
 	return locale === "ar"
-		? `عدد النتائج: ${count.toLocaleString("ar-EG")}`
+		? `عدد النتائج: ${count.toLocaleString(siteCopy[locale].numberLocale)}`
 		: `${count} ${count === 1 ? "result" : "results"}`;
 }
