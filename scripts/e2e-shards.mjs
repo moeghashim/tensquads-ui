@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -273,8 +273,8 @@ function listTests(args) {
 	return JSON.parse(result.stdout);
 }
 
-// Save stdout beside each job's playwright-report.json, outside Playwright's
-// cleaned output directory. Pass args as an argv array without shell expansion.
+// Keep the manifest outside Playwright's output directory until the run ends,
+// because Playwright cleans that directory. Pass args without shell expansion.
 export function prepareShard(spec, expectedDigest) {
 	const { shardIndex, shardCount } = parseShardSpec(spec);
 	const report = listTests([]);
@@ -297,6 +297,7 @@ export function prepareShard(spec, expectedDigest) {
 	return {
 		shardIndex,
 		shardCount,
+		commitSha: execFileSync("git", ["rev-parse", "HEAD"], { cwd: DEFAULT_ROOT, encoding: "utf8" }).trim(),
 		inventoryDigest: plan.inventoryDigest,
 		planDigest: digest(plan.shards),
 		inventory: plan.ids,
@@ -323,6 +324,12 @@ export function verifyReports(entries, count) {
 		)
 			throw new Error("Invalid or duplicate shard index");
 		seen.add(shardIndex);
+		if (
+			typeof manifest.commitSha !== "string" ||
+			!/^[0-9a-f]{40}$/.test(manifest.commitSha) ||
+			manifest.commitSha !== first.commitSha
+		)
+			throw new Error("Invalid or mismatched producer commit");
 		if (
 			!inventoryDigest ||
 			inventoryDigest !== first.inventoryDigest ||

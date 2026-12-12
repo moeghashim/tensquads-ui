@@ -205,7 +205,9 @@ jobs:
         run: pnpm run check:next
 
   e2e:
-    name: e2e (${{ matrix.shard }}/4)
+    name: e2e (${{ matrix.shard }}/14)
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     container:
@@ -216,7 +218,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
     steps:
       - name: Configure git safe.directory
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -251,7 +253,7 @@ jobs:
                 "### E2E plan",
                 "",
                 `- **Mode**: \`${plan.mode}\``,
-                `- **Shard count**: ${plan.shardCount}`,
+                `- **Shard count**: ${plan.mode === "full" ? 14 : plan.shardCount}`,
                 `- **Reasons**: ${plan.reasons.length ? plan.reasons.join("; ") : "none"}`,
                 ...specLines,
                 "",
@@ -268,12 +270,17 @@ jobs:
           SHARD_INDEX: ${{ matrix.shard }}
         run: |
           if [ "$SHARD_COUNT" -gt 4 ]; then
-            echo "::error::E2E plan has $SHARD_COUNT shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS."
+            echo "::error::E2E plan has $SHARD_COUNT shards but the selector supports at most 4."
             exit 1
+          fi
+          # Full jobs discover their tests after Playwright is installed.
+          if [ "$PLAN_MODE" = "full" ]; then
+            echo "has_files=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           if [ "$PLAN_MODE" = "none" ]; then
             echo "has_files=false" >> "$GITHUB_OUTPUT"
-            echo "E2E plan mode is none; skipping Playwright on shard $SHARD_INDEX/4."
+            echo "E2E plan mode is none; skipping Playwright on shard $SHARD_INDEX/14."
             exit 0
           fi
           if [ "$SHARD_INDEX" -gt "$SHARD_COUNT" ]; then
@@ -281,11 +288,8 @@ jobs:
             echo "Shard $SHARD_INDEX exceeds planned shard count ($SHARD_COUNT); skipping Playwright."
             exit 0
           fi
-          if [ "$PLAN_MODE" = "selected" ]; then
-            files="$(node scripts/e2e-shards.mjs --shard "$SHARD_INDEX/$SHARD_COUNT" --files-json "$PLAN_SPECS")"
-          else
-            files="$(node scripts/e2e-shards.mjs --shard "$SHARD_INDEX/$SHARD_COUNT")"
-          fi
+          test "$PLAN_MODE" = "selected"
+          files="$(node scripts/e2e-shards.mjs --shard "$SHARD_INDEX/$SHARD_COUNT" --files-json "$PLAN_SPECS")"
           if [ -z "$files" ]; then
             echo "has_files=false" >> "$GITHUB_OUTPUT"
             echo "No specs assigned to shard $SHARD_INDEX/$SHARD_COUNT in $PLAN_MODE mode; skipping Playwright."
@@ -312,10 +316,27 @@ jobs:
             e2e-pnpm-store-${{ runner.os }}-
       - if: steps.shard-files.outputs.has_files == 'true'
         run: pnpm install --frozen-lockfile
+      - name: Plan full Playwright shard
+        if: steps.plan.outputs.mode == 'full'
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          PREVIEW_PREBUILT: "1"
+        run: |
+          node --version
+          node -e 'if (typeof RegExp.escape !== "function") throw new Error("Full planning requires RegExp.escape")'
+          start=$(date +%s)
+          node scripts/e2e-shards.mjs --plan-full "$SHARD_INDEX/14" > manifest.json
+          node -e '
+            const m = require("./manifest.json");
+            console.log("### Full shard " + m.shardIndex + "/" + m.shardCount);
+            console.log("- Kind: " + m.kind + "\n- Reason: " + (m.reason ?? "none"));
+            console.log("- Inventory: " + m.inventoryDigest);
+          ' >> "$GITHUB_STEP_SUMMARY"
+          echo "- Planning time: $(($(date +%s) - start)) s" >> "$GITHUB_STEP_SUMMARY"
       - name: Build preview
         if: steps.shard-files.outputs.has_files == 'true'
         run: pnpm run build:preview
-      - name: Run Playwright shard ${{ matrix.shard }}/${{ steps.plan.outputs.shard_count }}
+      - name: Run Playwright shard ${{ matrix.shard }}
         shell: bash
         if: steps.shard-files.outputs.has_files == 'true'
         env:
@@ -326,18 +347,22 @@ jobs:
           PLAN_OPENUI_COMPONENTS: ${{ steps.plan.outputs.openui_components }}
           SHARD_FILES: ${{ steps.shard-files.outputs.files }}
         run: |
-          mapfile -t spec_args <<< "$SHARD_FILES"
-          if [ "${#spec_args[@]}" -eq 0 ] || [ -z "${spec_args[0]}" ]; then
-            echo "Guard: no spec files assigned to shard ${{ matrix.shard }}/${{ steps.plan.outputs.shard_count }}; exiting 0."
+          if [ "$PLAN_MODE" = "full" ]; then
+            node -e '
+              const { args } = require("./manifest.json");
+              require("node:child_process").execFileSync("pnpm", ["exec", "playwright", "test", ...args], { stdio: "inherit" });
+            '
             exit 0
           fi
-          if [ "$PLAN_MODE" = "selected" ] && [ -n "$PLAN_SMOKE_ROUTES" ] && [ "$PLAN_SMOKE_ROUTES" != "[]" ]; then
+          test -n "$SHARD_FILES"
+          mapfile -t spec_args <<< "$SHARD_FILES"
+          if [ -n "$PLAN_SMOKE_ROUTES" ] && [ "$PLAN_SMOKE_ROUTES" != "[]" ]; then
             export SMOKE_ROUTES="$PLAN_SMOKE_ROUTES"
           fi
-          if [ "$PLAN_MODE" = "selected" ] && [ -n "$PLAN_CRAWL_ROUTES" ] && [ "$PLAN_CRAWL_ROUTES" != "[]" ]; then
+          if [ -n "$PLAN_CRAWL_ROUTES" ] && [ "$PLAN_CRAWL_ROUTES" != "[]" ]; then
             export E2E_ROUTES="$PLAN_CRAWL_ROUTES"
           fi
-          if [ "$PLAN_MODE" = "selected" ] && [ -n "$PLAN_OPENUI_COMPONENTS" ] && [ "$PLAN_OPENUI_COMPONENTS" != "[]" ]; then
+          if [ -n "$PLAN_OPENUI_COMPONENTS" ] && [ "$PLAN_OPENUI_COMPONENTS" != "[]" ]; then
             export OPENUI_COMPONENTS="$PLAN_OPENUI_COMPONENTS"
           fi
           pnpm exec playwright test "${spec_args[@]}"
@@ -356,13 +381,20 @@ jobs:
           name: playwright-report-shard-${{ matrix.shard }}
           path: playwright-report/
           retention-days: 7
+      - name: Include full plan with results
+        if: always() && steps.plan.outputs.mode == 'full'
+        run: |
+          mkdir -p test-results
+          cp manifest.json test-results/
       - name: Upload Playwright JSON report
         if: always() && steps.shard-files.outputs.has_files == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: playwright-json-shard-${{ matrix.shard }}
-          path: test-results/playwright-report.json
-          if-no-files-found: ignore
+          path: |
+            test-results/playwright-report.json
+            test-results/manifest.json
+          if-no-files-found: error
           retention-days: 7
 
   verify:
@@ -375,3 +407,45 @@ jobs:
       - name: Require check, unit, git-install, next-consumer, and e2e jobs to pass
         if: ${{ needs.check.result != 'success' || needs.unit.result != 'success' || needs.git-install.result != 'success' || needs.next-consumer.result != 'success' || needs.e2e.result != 'success' }}
         run: exit 1
+
+      - name: Require a valid plan mode
+        env:
+          MODE: ${{ needs.e2e.outputs.mode }}
+        run: |
+          case "$MODE" in
+            full|selected|none) ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: needs.e2e.outputs.mode == 'full'
+        with:
+          pattern: playwright-json-shard-*
+          path: reports
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: needs.e2e.outputs.mode == 'full'
+        with:
+          node-version: 26.13.1
+      - name: Resolve producer commit
+        id: producer
+        if: needs.e2e.outputs.mode == 'full'
+        run: |
+          node -e '
+            const { readFileSync } = require("node:fs");
+            const commits = process.argv.slice(1).map(path => JSON.parse(readFileSync(path, "utf8")).commitSha);
+            const [sha] = commits;
+            if (commits.length !== 14 || typeof sha !== "string" || !/^[0-9a-f]{40}$/.test(sha)
+              || !commits.every(commit => commit === sha)) {
+              throw new Error("Expected 14 manifests from one commit");
+            }
+            console.log("sha=" + sha);
+          ' reports/playwright-json-shard-*/manifest.json >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: needs.e2e.outputs.mode == 'full'
+        with:
+          ref: ${{ steps.producer.outputs.sha }}
+          path: producer
+          sparse-checkout: scripts
+      - name: Verify full Playwright inventory
+        if: needs.e2e.outputs.mode == 'full'
+        run: |
+          node producer/scripts/e2e-shards.mjs --verify-full 14 reports/playwright-json-shard-*
