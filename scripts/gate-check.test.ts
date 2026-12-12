@@ -2,7 +2,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { gateCheck } from "./gate-check.mjs";
 
@@ -13,9 +13,13 @@ const version = vi.fn(async () => "10.34.9");
 const gate = (step: "test" | "lint") => gateCheck(step, { cwd, temp, version, execute });
 
 beforeEach(() => {
+	vi.stubEnv("GIT_CONFIG_GLOBAL", "/dev/null");
+	vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
 	temp = mkdtempSync(join(tmpdir(), "gate-check-"));
 	cwd = join(temp, "checkout");
 	mkdirSync(cwd);
+	mkdirSync(join(cwd, "design"));
+	mkdirSync(join(cwd, "templates"));
 	execFileSync("git", ["init", "--quiet"], { cwd });
 	writeFileSync(join(cwd, "tracked"), "initial");
 	writeFileSync(join(cwd, "pnpm-lock.yaml"), "lock");
@@ -23,7 +27,10 @@ beforeEach(() => {
 	execute.mockClear();
 });
 
-afterEach(() => rmSync(temp, { recursive: true, force: true }));
+afterEach(() => {
+	vi.unstubAllEnvs();
+	rmSync(temp, { recursive: true, force: true });
+});
 
 it("requires a passing test and reuses its receipt across lint retries", async () => {
 	await gate("lint");
@@ -37,7 +44,6 @@ it("requires a passing test and reuses its receipt across lint retries", async (
 
 it("includes the path and raw bytes of ignored design files", async () => {
 	writeFileSync(join(cwd, ".gitignore"), ".DS_Store\n");
-	mkdirSync(join(cwd, "design"));
 	await gate("test");
 	const ignored = join(cwd, "design", ".DS_Store");
 	writeFileSync(ignored, "ignored");
@@ -64,19 +70,19 @@ it("declines reuse when Git normalizes CRLF", async () => {
 	expect(execute).toHaveBeenLastCalledWith("check");
 });
 
-it("detects a new empty template directory", async () => {
-	mkdirSync(join(cwd, "templates"));
+it("detects a new ignored empty template directory", async () => {
+	writeFileSync(join(cwd, ".gitignore"), "/templates/draft/\n");
 	await gate("test");
 	mkdirSync(join(cwd, "templates", "draft"));
 	await gate("lint");
 	expect(execute).toHaveBeenLastCalledWith("check");
 });
 
-it("reuses the receipt after test output is written", async () => {
-	writeFileSync(join(cwd, ".gitignore"), "/test-results/\n");
+it.each(["test-results/report", "apps/preview/.wrangler/deploy/config.json"])("reuses the receipt after writing %s", async (path) => {
+	writeFileSync(join(cwd, ".gitignore"), "/test-results/\n.wrangler/\n");
 	await gate("test");
-	mkdirSync(join(cwd, "test-results"));
-	writeFileSync(join(cwd, "test-results", "report"), "updated");
+	mkdirSync(dirname(join(cwd, path)), { recursive: true });
+	writeFileSync(join(cwd, path), "updated");
 	await gate("lint");
 	expect(execute).toHaveBeenLastCalledWith("check:next");
 });

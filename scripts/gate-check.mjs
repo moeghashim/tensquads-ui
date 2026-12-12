@@ -12,7 +12,7 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, matchesGlob, resolve, sep } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
@@ -30,36 +30,18 @@ function receiptPath(cwd, temp) {
 	return join(dir, hash("sha256", root));
 }
 
-const outputDirectories = [
-	"**/node_modules",
-	"**/dist",
-	"test-results",
-	"playwright-report",
-	".wrangler",
-	"playwright/.cache",
-	".worktrees",
-	".review",
-];
-const outputExclusions = outputDirectories.map((path) => `:(exclude,glob)${path}/**`);
-
-function hasAttributes(path) {
-	return path === ".gitattributes" || path.endsWith("/.gitattributes");
-}
-
-function directoryNames(cwd, listing) {
-	const names = [];
-	function visit(path) {
-		names.push(path);
-		for (const entry of readdirSync(join(cwd, path), { withFileTypes: true })) {
-			const child = path + entry.name;
-			if (entry.isDirectory() && !outputDirectories.some((pattern) => matchesGlob(child, pattern)))
-				visit(child + "/");
+function designFiles(root) {
+	const files = [];
+	function visit(directory) {
+		for (const entry of readdirSync(join(root, directory), { withFileTypes: true })) {
+			const path = join(directory, entry.name);
+			if (entry.isDirectory()) visit(path);
+			else if (entry.isFile()) files.push(path + "\0" + hash("sha256", readFileSync(join(root, path))));
+			else throw new Error(`Unsupported design entry: ${path}`);
 		}
 	}
-	for (const path of listing.split("\0")) {
-		if (path.endsWith("/")) visit(path);
-	}
-	return names.sort();
+	visit("");
+	return files.sort();
 }
 
 // Seed a disposable index with Git's stat cache. Include staged, unstaged and
@@ -99,25 +81,28 @@ function snapshot(cwd, file) {
 		if (lstatSync(gitPath("info/attributes"), { throwIfNoEntry: false })?.size) return undefined;
 
 		// Git can silently skip changes to assume-unchanged or sparse entries.
-		const entries = git("ls-files", "-v", "-z");
-		if (entries.split("\0").some((entry) => entry && !entry.startsWith("H "))) {
-			throw new Error("Cannot verify every index entry");
-		}
-		if (entries.split("\0").some((entry) => hasAttributes(entry.slice(2)))) return undefined;
-		const others = ["--others", "--exclude-standard", "-z"];
-		if (git("ls-files", ...others, "--", ":(glob)**/.gitattributes")) return undefined;
-		const ignored = [];
-		for (const path of git("ls-files", ...others, "--ignored", "--", ...outputExclusions).split("\0")) {
-			if (!path) continue;
-			const file = join(cwd, path);
-			if (hasAttributes(path) || !lstatSync(file).isFile()) return undefined;
-			ignored.push([path, hash("sha256", readFileSync(file))]);
+		const entries = git("ls-files", "-v", "--cached", "--others", "--exclude-standard", "-z");
+		const directories = new Set();
+		for (const entry of entries.split("\0")) {
+			if (!entry) continue;
+			if (!entry.startsWith("H ") && !entry.startsWith("? ")) return undefined;
+			const path = entry.slice(2);
+			if (path === ".gitattributes" || path.endsWith("/.gitattributes")) return undefined;
+			let parent = dirname(path);
+			while (!directories.has(parent)) {
+				if (lstatSync(join(cwd, parent, ".gitattributes"), { throwIfNoEntry: false })) return undefined;
+				directories.add(parent);
+				parent = dirname(parent);
+			}
 		}
 		git("add", "-A");
-		const directories = git("ls-files", ...others, "--directory", "--", ...outputExclusions);
 		const tree = git("write-tree").trim();
 		const lock = hash("sha256", readFileSync(join(cwd, "pnpm-lock.yaml")));
-		return hash("sha256", JSON.stringify([tree, lock, directoryNames(cwd, directories), ignored]));
+		const design = designFiles(join(cwd, "design"));
+		const templates = readdirSync(join(cwd, "templates"), { withFileTypes: true })
+			.map((entry) => (entry.isDirectory() ? entry.name + "/" : entry.name))
+			.sort();
+		return hash("sha256", JSON.stringify([tree, lock, design, templates]));
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
