@@ -211,3 +211,11 @@ function ProductsGrid({ initial }: { initial: Product[] }) {
 ```
 
 Credits: `RecordTable` is adapted from Signalt's record table (`github.com/Codehagen/Table`, MIT).
+
+## Edit price
+
+Open `/components/RecordTable?example=edit-price` to try **Edit a price**. Select the price of Taif Rose. Change 640 to 620 and press Enter. The grid moves focus down one row. A check mark and a polite message confirm the local save.
+
+Change the price of Silk Abaya. Its first save fails. The grid shows the draft. Select Retry to save it. Reset restores the original prices and the first failure.
+
+Use two columns, Product and Price. Set `selectable={false}` and make only the SAR currency column editable. Convert the value from `onCellCommit` to a number. Keep the failed draft separate from saved rows. On success, update the row and set `cellStatus` to `"saved"` for the row and column key. The React host owns Retry and the polite status. OpenUI shows the initial read-only grid.

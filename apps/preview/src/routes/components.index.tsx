@@ -39,7 +39,7 @@ function ComponentsPage() {
 	const { locale, direction } = getPreviewState(search);
 	const copy = siteCopy[locale].designSystem;
 	const pageCopy = siteCopy[locale].componentPage;
-	const { query, setQuery, filter, setFilter, includes } = useContext(CatalogFilters)!;
+	const { query, setQuery, filter, setFilter, includes, paletteOpen } = useContext(CatalogFilters)!;
 	const clearFilter = useClearDocsFilter(setQuery);
 	const activeGroup: GroupTab = parseGroup(search.group) ?? "all";
 	const { group: _group, item: selectedItem, stage: _stage, example: _example, ...componentSearch } = search;
@@ -72,7 +72,7 @@ function ComponentsPage() {
 	});
 
 	const renderGrid = (names: readonly ComponentName[]) => (
-		<div className="idx-grid">
+		<div className="idx-grid" inert={paletteOpen}>
 			{names.map((name) => {
 				const openUI = openUIComponents.has(name);
 				return (
@@ -134,18 +134,22 @@ function ComponentsPage() {
 							ariaLabel: copy.filter,
 							shortcut: "/",
 						}}
-						allLink={{
-							label: pageCopy.backToComponents,
-							count: formatCount.format(matches.length),
-							to: "/components",
-							search: componentSearch,
-							active: activeGroup === "all",
-						}}
+						allLink={
+							searching && matches.length === 0
+								? undefined
+								: {
+										label: pageCopy.backToComponents,
+										count: formatCount.format(matches.length),
+										to: "/components",
+										search: componentSearch,
+										active: activeGroup === "all",
+									}
+						}
 						groups={searching ? undefined : sidebarGroups}
 						flatItems={searching ? matches.map(({ name }) => sidebarItem(name)) : undefined}
 						navLabel={copy.categories}
 					/>
-					{matches.length === 0 && recovery}
+					{matches.length === 0 && searching && <div className="idx-drawer-recovery">{recovery}</div>}
 				</>
 			}
 		>

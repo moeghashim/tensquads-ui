@@ -62,6 +62,8 @@ test("the component filter and builder both find the price task", async ({ page 
 	await expect(page.locator(".component-card").first()).toContainText("RecordTable");
 	const filter = page.getByRole("searchbox", { name: "Filter components" });
 	await filter.fill("recorrdtable");
+	await expect(page.getByRole("button", { name: "Clear search" })).toHaveCount(1);
+	await expect(page.getByRole("heading", { name: "Closest groups" })).toHaveCount(1);
 	await page.getByRole("main").getByRole("link", { name: "Data and charts", exact: true }).click();
 	await expect(filter).toHaveValue("");
 	await expect(page.locator(".component-card").filter({ hasText: "RecordTable" })).toBeVisible();
@@ -73,6 +75,7 @@ test("the component filter and builder both find the price task", async ({ page 
 	await expect(dialog.getByRole("option").first()).not.toContainText("Home");
 	await dialog.getByRole("combobox").fill("theme");
 	await expect(dialog.getByRole("option").first()).toContainText("Toggle theme");
+	await expect(dialog.getByRole("button", { name: "Run Toggle theme" })).toBeVisible();
 	await dialog.getByRole("combobox").fill("edit prices");
 	await expect(dialog.getByRole("option").first()).toContainText("RecordTable");
 	await dialog.getByRole("combobox").fill("editt pricess");

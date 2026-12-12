@@ -249,7 +249,7 @@ test("component page uses three-column DocsLayout with stage controls, rail and 
 	await expect(crumb.locator('[aria-current="page"]')).toHaveText("Timeline");
 
 	await expect(page.locator(".doc-head .idx-card__pill")).toHaveText("OpenUI");
-	await expect(page.locator(".doc-actions").getByRole("button", { name: "Copy prompt" })).toBeVisible();
+	await expect(rail.getByRole("button", { name: "Copy prompt" })).toBeVisible();
 	await expect(page.locator(".doc-actions").getByRole("button", { name: "Copy code" })).toBeVisible();
 	await expect(page.locator(".doc-actions").getByRole("button", { name: "Copy page" })).toBeVisible();
 	await expect(rail.getByRole("navigation", { name: "On this page" })).toBeVisible();
@@ -297,7 +297,9 @@ test("component page uses three-column DocsLayout with stage controls, rail and 
 
 	await page.setViewportSize({ width: 1024, height: 900 });
 	await expect(rail).toBeHidden();
-	await expect(page.locator(".sl-toc-inline")).toBeVisible();
+	await page.getByRole("button", { name: "More", exact: true }).click();
+	await expect(page.getByRole("navigation", { name: "On this page" })).toBeVisible();
+	await expect(page.getByRole("button", { name: "Copy prompt" })).toBeVisible();
 });
 
 for (const [name, label, role] of [

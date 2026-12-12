@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { getRegisteredComponents, TensquadsRenderer } from "@tensquads/ui/openui";
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@tensquads/ui/react";
 import { useEffect, useRef, useState } from "react";
 import { ApprovalCard } from "../../../../packages/ui/src/react/ApprovalCard/ApprovalCard";
 import { Badge, type BadgeTone } from "../../../../packages/ui/src/react/Badge/Badge";
@@ -132,7 +133,7 @@ import { DateRangePreview } from "../components/date-range-preview";
 import { extractMarkdownCode, MarkdownDocument } from "../components/docs/markdown-document";
 import { useClearDocsFilter } from "../components/docs-drawer-context";
 import { DocsLayout } from "../components/docs-layout";
-import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure, type DocsTocItem } from "../components/docs-rail";
+import { DocsAskAgentCard, DocsOnThisPage, type DocsTocItem } from "../components/docs-rail";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { GenerationQueuePreview } from "../components/generation-queue-preview";
 import { GoalCardExample } from "../components/goal-card-example";
@@ -177,9 +178,11 @@ import {
 import { WebsiteBuildFrameExample } from "../components/website-build-frame-example";
 import { MiniMapExample, WorkflowCardExample } from "../components/workflow-examples";
 import { siteCopy } from "../copy";
+import { GuidedExample, selectedExample } from "../examples/guided-example";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath } from "../markdown-path";
 import { getPreviewState, type Locale } from "../state";
+import { taskPhrase } from "../task-index";
 import { rankedComponents } from "../task-search";
 import "../styles/components-index.css";
 import "../styles/templates.css";
@@ -412,6 +415,8 @@ function ComponentPage() {
 	const [stageLocale, setStageLocale] = useState<Locale | null>(null);
 	const [stageTheme, setStageTheme] = useState<"light" | "dark" | null>(null);
 	const [stageWidth, setStageWidth] = useState<"fit" | "phone">("fit");
+	const [viewOpen, setViewOpen] = useState(false);
+	const viewButton = useRef<HTMLButtonElement>(null);
 	const [expanded, setExpanded] = useState(false);
 	const prevNameRef = useRef(name);
 
@@ -422,6 +427,7 @@ function ComponentPage() {
 		setStageLocale(null);
 		setStageTheme(null);
 		setStageWidth("fit");
+		setViewOpen(false);
 		setExpanded(false);
 	}, [name]);
 
@@ -442,7 +448,9 @@ function ComponentPage() {
 		setStageTheme(null);
 		void navigate({ to: ".", search: { ...search, theme: next } as never });
 	};
+	const guide = useSelectedExample();
 	const previewStream =
+		guide?.stream(previewLocale === "ar") ??
 		fixtures[`../../../../packages/ui/src/react/${sourceName}/${sourceName}.fixture.${previewLocale}.txt`];
 
 	const example = (
@@ -470,9 +478,20 @@ function ComponentPage() {
 	const isOpenUI = openUIComponents.has(name as ComponentName);
 	const lead = dsCopy.componentLeads[name as ComponentName] ?? "";
 	const { hasUsage, firstCode } = extractMarkdownCode(markdown);
-	const copyCodeValue = firstCode ?? `import { ${name} } from "@tensquads/ui/react";`;
+	const copyCodeValue = guide?.code ?? firstCode ?? `import { ${name} } from "@tensquads/ui/react";`;
 	const copyPageValue = pageMarkdown ?? markdown;
-	const agentPrompt = dsCopy.componentAgentPrompt(name, sourceName);
+	const basePrompt = dsCopy.componentAgentPrompt(name, sourceName);
+	const agentPrompt = guide
+		? [
+				basePrompt,
+				taskPhrase(guide.task, locale),
+				guide.instruction[locale],
+				`${guide.task.route}.md#${guide.task.example}`,
+				guide.code,
+			].join("\n\n")
+		: basePrompt;
+	const [moreOpen, setMoreOpen] = useState(false);
+	const { example: _example, ...pageSearch } = search;
 
 	const formatCount = new Intl.NumberFormat(siteCopy[locale].numberLocale);
 
@@ -482,7 +501,7 @@ function ComponentPage() {
 		label: item,
 		to: "/components/$name",
 		params: { name: item },
-		search,
+		search: pageSearch,
 		active: item === name,
 		dir: "ltr" as const,
 	});
@@ -526,7 +545,7 @@ function ComponentPage() {
 							label: copy.backToComponents,
 							count: formatCount.format(componentTotal),
 							to: "/components",
-							search,
+							search: pageSearch,
 						}}
 						groups={searching ? undefined : sidebarGroups}
 						flatItems={sidebarMatches}
@@ -548,7 +567,7 @@ function ComponentPage() {
 					<DocsOnThisPage title={dsCopy.onPage} items={tocItems} />
 					<DocsAskAgentCard
 						title={stageCopy.askTitle}
-						lead={stageCopy.askLead(name)}
+						lead={guide?.task.phrases[locale][1] ?? stageCopy.askLead(name)}
 						prompt={agentPrompt}
 						labels={{ copy: stageCopy.copyPrompt, copied: copy.copied, failed: copy.copyFailed }}
 					/>
@@ -557,11 +576,15 @@ function ComponentPage() {
 		>
 			<div className="sl-doc-top sl-prose">
 				<nav className="doc-crumb" id="overview" aria-label={stageCopy.breadcrumbLabel}>
-					<Link to="/components" search={search as never} activeOptions={{ exact: true }}>
+					<Link to="/components" search={pageSearch as never} activeOptions={{ exact: true }}>
 						{siteCopy[locale].nav.components}
 					</Link>
 					<ChevronEndIcon />
-					<Link to="/components" search={{ ...search, group: groupId } as never} activeOptions={{ exact: true }}>
+					<Link
+						to="/components"
+						search={{ ...pageSearch, group: groupId } as never}
+						activeOptions={{ exact: true }}
+					>
 						{dsCopy.groups[groupId]}
 					</Link>
 					<ChevronEndIcon />
@@ -584,15 +607,8 @@ function ComponentPage() {
 					{lead && <p className="doc-head__lead">{lead}</p>}
 					<div className="doc-actions">
 						<CopyButton
-							value={agentPrompt}
-							variant="solid"
-							size="sm"
-							pill
-							labels={{ copy: stageCopy.copyPrompt, copied: copy.copied, failed: copy.copyFailed }}
-						/>
-						<CopyButton
 							value={copyCodeValue}
-							variant="soft"
+							variant="solid"
 							size="sm"
 							pill
 							labels={{ copy: stageCopy.copyCode, copied: copy.copied, failed: copy.copyFailed }}
@@ -604,10 +620,29 @@ function ComponentPage() {
 							pill
 							labels={{ copy: stageCopy.copyPage, copied: copy.copied, failed: copy.copyFailed }}
 						/>
+						<Popover open={moreOpen} onOpenChange={setMoreOpen}>
+							<PopoverTrigger render={<Button className="comp-more" size="sm" variant="ghost" pill />}>
+								{locale === "ar" ? "المزيد" : "More"}
+							</PopoverTrigger>
+							<PopoverContent className="comp-more-panel" align="end">
+								<CopyButton
+									value={agentPrompt}
+									variant="soft"
+									size="sm"
+									labels={{ copy: stageCopy.copyPrompt, copied: copy.copied, failed: copy.copyFailed }}
+								/>
+								<PopoverTitle>{dsCopy.onPage}</PopoverTitle>
+								<nav aria-label={dsCopy.onPage}>
+									{tocItems.map((item) => (
+										<a key={item.id} href={`#${item.id}`} onClick={() => setMoreOpen(false)}>
+											{item.label}
+										</a>
+									))}
+								</nav>
+							</PopoverContent>
+						</Popover>
 					</div>
 				</header>
-
-				<DocsTocDisclosure title={dsCopy.onPage} items={tocItems} />
 			</div>
 
 			<section className="stage-box" aria-labelledby="component-preview-heading">
@@ -632,90 +667,119 @@ function ComponentPage() {
 					</SegmentedControl>
 
 					{stageTab === "preview" && (
-						<div className="stage-controls">
-							<SegmentedControl
-								className="stage-seg"
-								aria-label={stageCopy.previewLanguage}
-								value={previewLocale}
-								onValueChange={(value) => {
-									if (value === "en" || value === "ar") setStageLocale(value);
+						<>
+							<Button
+								ref={viewButton}
+								className="comp-view"
+								variant="soft"
+								size="sm"
+								aria-expanded={viewOpen}
+								aria-controls="comp-view-controls"
+								onClick={() => setViewOpen((open) => !open)}
+								onKeyDown={(event) => {
+									if (event.key === "Escape") setViewOpen(false);
 								}}
 							>
-								<SegmentedControlIndicator />
-								<SegmentedControlItem value="en" lang="en">
-									English
-								</SegmentedControlItem>
-								<SegmentedControlItem value="ar" lang="ar">
-									العربية
-								</SegmentedControlItem>
-							</SegmentedControl>
-							<SegmentedControl
-								className="stage-seg"
-								aria-label={stageCopy.previewTheme}
-								value={previewThemeValue}
-								onValueChange={(value) => {
-									if (value === "light" || value === "dark") setStageTheme(value);
-								}}
-							>
-								<SegmentedControlIndicator />
-								<SegmentedControlItem value="light" aria-label={stageCopy.light}>
-									<SunIcon />
-								</SegmentedControlItem>
-								<SegmentedControlItem value="dark" aria-label={stageCopy.dark}>
-									<MoonIcon />
-								</SegmentedControlItem>
-							</SegmentedControl>
-							<SegmentedControl
-								className="stage-seg"
-								aria-label={stageCopy.previewWidth}
-								value={stageWidth}
-								onValueChange={(value) => {
-									if (value === "fit" || value === "phone") setStageWidth(value);
-								}}
-							>
-								<SegmentedControlIndicator />
-								<SegmentedControlItem value="fit">
-									<DesktopIcon />
-									<span>{stageCopy.widthFit}</span>
-								</SegmentedControlItem>
-								<SegmentedControlItem value="phone">
-									<PhoneIcon />
-									<span>{stageCopy.widthPhone}</span>
-								</SegmentedControlItem>
-							</SegmentedControl>
-							<Dialog open={expanded} onOpenChange={setExpanded}>
-								<DialogTrigger
-									render={
-										<Button
-											variant="outline"
-											size="sm"
-											className="sl-expand-btn"
-											aria-label={stageCopy.expand}
-										/>
+								{locale === "ar" ? "العرض" : "View"}
+							</Button>
+							<fieldset
+								className="stage-controls"
+								id="comp-view-controls"
+								aria-label={locale === "ar" ? "العرض" : "View"}
+								data-open={viewOpen}
+								onKeyDown={(event) => {
+									if (event.key === "Escape" && viewOpen && !expanded && !event.defaultPrevented) {
+										setViewOpen(false);
+										viewButton.current?.focus();
 									}
+								}}
+							>
+								<SegmentedControl
+									className="stage-seg"
+									aria-label={stageCopy.previewLanguage}
+									value={previewLocale}
+									onValueChange={(value) => {
+										if (value === "en" || value === "ar") setStageLocale(value);
+									}}
 								>
-									<ExpandIcon />
-									<span className="sl-expand-btn__label">{stageCopy.expand}</span>
-								</DialogTrigger>
-								<DialogBackdrop />
-								<DialogContent className="sl-expand-dialog">
-									<div className="sl-expand-dialog__head">
-										<DialogTitle dir="ltr">{name}</DialogTitle>
-										<DialogClose render={<Button variant="soft" size="sm" />}>{stageCopy.close}</DialogClose>
-									</div>
-									{expanded && (
-										<div
-											className="sl-expand-dialog__canvas"
-											lang={previewLocale}
-											dir={previewDirection}
-											data-theme={stageDataTheme}
-										>
-											{stagePreview}
+									<SegmentedControlIndicator />
+									<SegmentedControlItem value="en" lang="en">
+										English
+									</SegmentedControlItem>
+									<SegmentedControlItem value="ar" lang="ar">
+										العربية
+									</SegmentedControlItem>
+								</SegmentedControl>
+								<SegmentedControl
+									className="stage-seg"
+									aria-label={stageCopy.previewTheme}
+									value={previewThemeValue}
+									onValueChange={(value) => {
+										if (value === "light" || value === "dark") setStageTheme(value);
+									}}
+								>
+									<SegmentedControlIndicator />
+									<SegmentedControlItem value="light" aria-label={stageCopy.light}>
+										<SunIcon />
+									</SegmentedControlItem>
+									<SegmentedControlItem value="dark" aria-label={stageCopy.dark}>
+										<MoonIcon />
+									</SegmentedControlItem>
+								</SegmentedControl>
+								<SegmentedControl
+									className="stage-seg"
+									aria-label={stageCopy.previewWidth}
+									value={stageWidth}
+									onValueChange={(value) => {
+										if (value === "fit" || value === "phone") setStageWidth(value);
+									}}
+								>
+									<SegmentedControlIndicator />
+									<SegmentedControlItem value="fit">
+										<DesktopIcon />
+										<span>{stageCopy.widthFit}</span>
+									</SegmentedControlItem>
+									<SegmentedControlItem value="phone">
+										<PhoneIcon />
+										<span>{stageCopy.widthPhone}</span>
+									</SegmentedControlItem>
+								</SegmentedControl>
+								<Dialog open={expanded} onOpenChange={setExpanded}>
+									<DialogTrigger
+										render={
+											<Button
+												variant="outline"
+												size="sm"
+												className="sl-expand-btn"
+												aria-label={stageCopy.expand}
+											/>
+										}
+									>
+										<ExpandIcon />
+										<span className="sl-expand-btn__label">{stageCopy.expand}</span>
+									</DialogTrigger>
+									<DialogBackdrop />
+									<DialogContent className="sl-expand-dialog">
+										<div className="sl-expand-dialog__head">
+											<DialogTitle dir="ltr">{name}</DialogTitle>
+											<DialogClose render={<Button variant="soft" size="sm" />}>
+												{stageCopy.close}
+											</DialogClose>
 										</div>
-									)}
-								</DialogContent>
-							</Dialog>
-						</div>
+										{expanded && (
+											<div
+												className="sl-expand-dialog__canvas"
+												lang={previewLocale}
+												dir={previewDirection}
+												data-theme={stageDataTheme}
+											>
+												{stagePreview}
+											</div>
+										)}
+									</DialogContent>
+								</Dialog>
+							</fieldset>
+						</>
 					)}
 				</div>
 
@@ -736,7 +800,7 @@ function ComponentPage() {
 						<div className="code-card">
 							<div className="code-card__bar">
 								<span className="code-file is-active" dir="ltr">
-									{name}.tsx
+									{guide?.task.example ?? name}.tsx
 								</span>
 								<CopyButton
 									value={copyCodeValue}
@@ -757,11 +821,18 @@ function ComponentPage() {
 
 				{stageTab === "openui" && (
 					<div className="stage-panel--inset">
+						{guide && (
+							<p className="doc-sec__lead">
+								{locale === "ar"
+									? "تعرض العينة الحالة الأولية فقط. منطق التفاعل في شيفرة React."
+									: "This sample shows the initial state. See React code for the interaction."}
+							</p>
+						)}
 						{previewStream ? (
 							<div className="code-card">
 								<div className="code-card__bar">
 									<span className="code-file is-active" dir="ltr">
-										{sourceName}.fixture.{previewLocale}.txt
+										{guide?.task.example ?? sourceName}.fixture.{previewLocale}.txt
 									</span>
 									<CopyButton
 										value={previewStream.trim()}
@@ -827,14 +898,14 @@ function ComponentPage() {
 
 			<nav className="component-doc-nav" aria-label={copy.pageNavigation}>
 				{previous ? (
-					<Link to="/components/$name" params={{ name: previous }} search={search as never} rel="prev">
+					<Link to="/components/$name" params={{ name: previous }} search={pageSearch as never} rel="prev">
 						<span aria-hidden="true">{direction === "rtl" ? "→" : "←"}</span> {copy.previous}: {previous}
 					</Link>
 				) : (
 					<span />
 				)}
 				{next ? (
-					<Link to="/components/$name" params={{ name: next }} search={search as never} rel="next">
+					<Link to="/components/$name" params={{ name: next }} search={pageSearch as never} rel="next">
 						{copy.next}: {next} <span aria-hidden="true">{direction === "rtl" ? "←" : "→"}</span>
 					</Link>
 				) : (
@@ -1151,12 +1222,34 @@ type ComponentExampleProps = {
 	onThemeChange: (theme: "light" | "dark") => void;
 };
 
+function useSelectedExample() {
+	const { name } = Route.useParams();
+	const id = useRouterState({ select: (state) => (state.location.search as Record<string, unknown>).example });
+	return selectedExample(name, id);
+}
+
+function PreviewGuide({ locale }: { locale: Locale }) {
+	const guide = useSelectedExample();
+	const frame = useRouterState({
+		select: (state) => (state.location.search as Record<string, unknown>).frame === true,
+	});
+	return guide ? (
+		<GuidedExample key={guide.task.example + locale} guide={guide} locale={locale} frame={frame} />
+	) : null;
+}
+
 function ComponentExample({ locale, direction, theme, onThemeChange }: ComponentExampleProps) {
 	const { name } = Route.useParams();
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
 	const stream = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`];
 	if (name === "Node") return <NodePreview locale={locale} />;
-	if (name === "AgentRun") return <AgentRunPreview locale={locale} stream={stream ?? null} />;
+	if (name === "AgentRun")
+		return (
+			<>
+				<PreviewGuide locale={locale} />
+				<AgentRunPreview locale={locale} stream={stream ?? null} />
+			</>
+		);
 	if (name === "Avatar") return <AvatarPreview locale={locale} stream={stream ?? null} />;
 	if (name === "AvatarStack") return <AvatarStackPreview locale={locale} stream={stream ?? null} />;
 	if (name === "Progress") return <ProgressPreview locale={locale} stream={stream ?? null} />;
@@ -1222,7 +1315,12 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 		return <CompetitorMapPreview key={locale} locale={locale} stream={stream ?? null} />;
 	}
 	if (name === "RecordTable") {
-		return <RecordTablePreview key={locale} locale={locale} stream={stream ?? null} />;
+		return (
+			<>
+				<PreviewGuide locale={locale} />
+				<RecordTablePreview key={locale} locale={locale} stream={stream ?? null} />
+			</>
+		);
 	}
 	if (name === "Bars") {
 		return <BarsPreview key={locale} locale={locale} stream={stream ?? null} />;
@@ -1825,50 +1923,53 @@ ${options.map((option) => `  <SegmentedControlItem value="${option}">${option}</
 		const variants = ["solid", "soft", "outline", "ghost", "danger"] as const;
 		const sizes = ["sm", "md", "lg"] as const;
 		return (
-			<div className="gallery button-preview">
-				<Link className="route-example" to="/components" search={search as never}>
-					{locale === "ar" ? "العودة إلى المعرض" : "Back to gallery"}
-				</Link>
-				<p className="eyebrow">{locale === "ar" ? "معاينة المكوّن" : "Component preview"}</p>
-				<section
-					className="button-preview__grid"
-					aria-label={locale === "ar" ? "أنواع الأزرار" : "Button variants and sizes"}
-				>
-					{variants.map((variant) => (
-						<div className="button-preview__row" key={variant}>
-							<h2>{variant}</h2>
-							{sizes.map((size) => (
-								<Button key={size} variant={variant} size={size}>
-									{locale === "ar" ? "متابعة" : "Continue"}
+			<>
+				<PreviewGuide locale={locale} />
+				<div className="gallery button-preview">
+					<Link className="route-example" to="/components" search={search as never}>
+						{locale === "ar" ? "العودة إلى المعرض" : "Back to gallery"}
+					</Link>
+					<p className="eyebrow">{locale === "ar" ? "معاينة المكوّن" : "Component preview"}</p>
+					<section
+						className="button-preview__grid"
+						aria-label={locale === "ar" ? "أنواع الأزرار" : "Button variants and sizes"}
+					>
+						{variants.map((variant) => (
+							<div className="button-preview__row" key={variant}>
+								<h2>{variant}</h2>
+								{sizes.map((size) => (
+									<Button key={size} variant={variant} size={size}>
+										{locale === "ar" ? "متابعة" : "Continue"}
+									</Button>
+								))}
+								<Button variant={variant} pill>
+									{locale === "ar" ? "دائري" : "Pill"}
 								</Button>
-							))}
-							<Button variant={variant} pill>
-								{locale === "ar" ? "دائري" : "Pill"}
-							</Button>
-							<Button variant={variant} iconOnly aria-label={locale === "ar" ? "إضافة" : "Add"}>
-								<span aria-hidden="true">+</span>
-							</Button>
-							<Button variant={variant} disabled>
-								{locale === "ar" ? "معطّل" : "Disabled"}
-							</Button>
-							<ExampleCodeBlock
-								code={[
-									...sizes.map(
-										(size) =>
-											`<Button variant="${variant}" size="${size}">${locale === "ar" ? "متابعة" : "Continue"}</Button>`,
-									),
-									`<Button variant="${variant}" pill>${locale === "ar" ? "دائري" : "Pill"}</Button>`,
-									`<Button variant="${variant}" iconOnly aria-label="${locale === "ar" ? "إضافة" : "Add"}"><span aria-hidden="true">+</span></Button>`,
-									`<Button variant="${variant}" disabled>${locale === "ar" ? "معطّل" : "Disabled"}</Button>`,
-								].join("\n")}
-							/>
-						</div>
-					))}
-				</section>
-				<section className="component-list" aria-label={locale === "ar" ? "عينة OpenUI" : "OpenUI fixture"}>
-					<TensquadsRenderer stream={stream ?? null} locale={locale} />
-				</section>
-			</div>
+								<Button variant={variant} iconOnly aria-label={locale === "ar" ? "إضافة" : "Add"}>
+									<span aria-hidden="true">+</span>
+								</Button>
+								<Button variant={variant} disabled>
+									{locale === "ar" ? "معطّل" : "Disabled"}
+								</Button>
+								<ExampleCodeBlock
+									code={[
+										...sizes.map(
+											(size) =>
+												`<Button variant="${variant}" size="${size}">${locale === "ar" ? "متابعة" : "Continue"}</Button>`,
+										),
+										`<Button variant="${variant}" pill>${locale === "ar" ? "دائري" : "Pill"}</Button>`,
+										`<Button variant="${variant}" iconOnly aria-label="${locale === "ar" ? "إضافة" : "Add"}"><span aria-hidden="true">+</span></Button>`,
+										`<Button variant="${variant}" disabled>${locale === "ar" ? "معطّل" : "Disabled"}</Button>`,
+									].join("\n")}
+								/>
+							</div>
+						))}
+					</section>
+					<section className="component-list" aria-label={locale === "ar" ? "عينة OpenUI" : "OpenUI fixture"}>
+						<TensquadsRenderer stream={stream ?? null} locale={locale} />
+					</section>
+				</div>
+			</>
 		);
 	}
 	if (name === "Badge") {

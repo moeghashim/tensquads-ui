@@ -37,7 +37,13 @@ function rankSiteCommands(groups: readonly SiteCommandGroup[], query: string) {
 		.flatMap((group) =>
 			group.items.map((item) => {
 				const { task } = item;
-				return { item, task, group: group.label, rank: score(query, item.label, task, item.keywords) };
+				return {
+					item,
+					task,
+					source: group,
+					group: group.label,
+					rank: score(query, item.label, task, item.keywords),
+				};
 			}),
 		)
 		.filter((row) => row.rank)
@@ -117,13 +123,15 @@ export function GalleryCommandDialog({
 					<strong>
 						{item.icon && <span aria-hidden="true">{item.icon}</span>}
 						<bdi>{item.label}</bdi>
+						{item.hint && (
+							<span className="task-search__keys" aria-hidden="true">
+								{item.hint.map((key) => (
+									<kbd key={key}>{key}</kbd>
+								))}
+							</span>
+						)}
 					</strong>
 					{support && <small aria-hidden="true">{support}</small>}
-					{item.hint?.map((key) => (
-						<span key={key} aria-hidden="true">
-							<kbd>{key}</kbd>
-						</span>
-					))}
 				</span>
 			</CommandItem>
 		);
@@ -229,7 +237,8 @@ export function GalleryCommandDialog({
 											close();
 										}}
 									>
-										{ar ? "فتح" : "Open"} <bdi>{current.item.label}</bdi>
+										{primaryGroups.includes(current.source) ? (ar ? "تشغيل" : "Run") : ar ? "فتح" : "Open"}{" "}
+										<bdi>{current.item.label}</bdi>
 									</Button>
 								</div>
 							</section>

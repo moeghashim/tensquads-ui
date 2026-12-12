@@ -187,6 +187,45 @@ export const pagePhrases = {
 	nodes: phrases("build a workflow", "automate a task", "بناء سير عمل", "أتمتة مهمة"),
 } satisfies Record<SiteSearchPageItem["id"], Phrases>;
 
+export const componentExamples = [
+	{
+		kind: "component",
+		name: "RecordTable",
+		route: "/components/RecordTable",
+		example: "edit-price",
+		phrases: phrases(
+			"edit a price",
+			"Save a cell and retry a failed change",
+			"تعديل سعر",
+			"حفظ خلية وإعادة المحاولة عند تعذّر الحفظ",
+		),
+	},
+	{
+		kind: "component",
+		name: "Button",
+		route: "/components/Button",
+		example: "submit-once",
+		phrases: phrases(
+			"submit once",
+			"Prevent a second submission while saving",
+			"إرسال مرة واحدة",
+			"منع تكرار الإرسال أثناء الحفظ",
+		),
+	},
+	{
+		kind: "component",
+		name: "AgentRun",
+		route: "/components/AgentRun",
+		example: "finish-step",
+		phrases: phrases(
+			"finish a step",
+			"Complete the last step of a run",
+			"إكمال خطوة",
+			"إنهاء الخطوة الأخيرة من المهمة",
+		),
+	},
+] as const satisfies readonly GalleryTask[];
+
 export const taskIndex: GalleryTask[] = [
 	...(Object.keys(components) as ComponentName[]).map((name) => ({
 		kind: "component" as const,
@@ -194,6 +233,7 @@ export const taskIndex: GalleryTask[] = [
 		route: `/components/${name}`,
 		phrases: components[name],
 	})),
+	...componentExamples,
 	...(Object.keys(templates) as TemplateName[]).map((name) => ({
 		kind: "template" as const,
 		name,
@@ -216,9 +256,8 @@ export function taskParams(task: GalleryTask) {
 }
 
 export function taskText(route: string) {
-	return taskIndex
-		.flatMap((task) => (task.route === route ? [...task.phrases.en, ...task.phrases.ar] : []))
-		.join(" • ");
+	const phrases = taskIndex.flatMap((task) => (task.route === route ? [...task.phrases.en, ...task.phrases.ar] : []));
+	return [...new Set(phrases)].join(" • ");
 }
 
 export function taskDescription(entry: { route: string | null; description: string }) {
