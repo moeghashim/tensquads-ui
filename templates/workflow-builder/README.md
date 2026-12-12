@@ -123,7 +123,7 @@ Below 1024px, the builder actions move into the "Workflow actions" menu, whose l
 
 - **`<= 71rem` (`1136px`)**: `--builder-panel-gap` drops to `--ts-space-3` (`12px`); `--builder-inspector-width` becomes `min(21rem, calc(100% - 2 * var(--builder-panel-gutter)))`; `.builder-mobile-switches` (`Add a step` and `Inspector` buttons) appears; Palette and Inspector become toggleable overlay sheets (`data-sheet-open="true"`); `.builder-petra-log` sits at `inset-inline-end: var(--builder-panel-gutter)` with `inline-size: min(20rem, calc(100% - 2 * var(--builder-panel-gutter)))`.
 - **`<= 63.9375rem` (`1023px`)**: `.builder-bar` inline padding drops to `--ts-space-4` (`16px`); `--builder-panel-gutter` drops to `--ts-space-4` (`16px`); `.builder-bar__actions` hides and `.builder-bar__overflow` (`Workflow actions` menu) appears.
-- **`<= 40rem` (phone)**: The vertical list of steps opens first with Guide closed. **Graph view** opens the fitted canvas. Only the graph shows **Show next step**. **List of steps** returns to the list. Focus stays on the toggle after each switch. Guide opens over either view from Workflow actions.
+- **`<= 40rem` (phone)**: The vertical list of steps opens first with Guide closed. **Graph view** opens the fitted canvas. Only the graph shows **Show next step**. **List of steps** returns to the list. Focus stays on the toggle after each switch. In either view, choosing Guide from Workflow actions scrolls the guide into view and moves focus to its Hide guide button.
 - **`<= 34rem` (`544px`)**: `.builder-guide ol` switches to 2 columns (`repeat(2, minmax(0, 1fr))`) and `.builder-guide` padding reduces to `--ts-space-2`.
 
 ### Palette order, placement rules, and shortcuts
