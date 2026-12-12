@@ -83,7 +83,14 @@ function snapshot(cwd, file) {
 		}
 		// Git can silently skip changes to assume-unchanged or sparse entries.
 		const entries = git("ls-files", "-v", "--cached", "--others", "--exclude-standard", "-z");
-		const directories = new Set();
+		const directories = new Map();
+		function directoryEntries(parent) {
+			if (!directories.has(parent)) {
+				const entries = readdirSync(parent, { withFileTypes: true });
+				directories.set(parent, new Map(entries.map((entry) => [entry.name, entry])));
+			}
+			return directories.get(parent);
+		}
 		const indexEntries = [];
 		const algorithm = git("rev-parse", "--show-object-format").trim();
 		for (const entry of entries.split("\0")) {
@@ -91,13 +98,13 @@ function snapshot(cwd, file) {
 			if (!entry.startsWith("H ") && !entry.startsWith("? ")) return undefined;
 			const path = entry.slice(2);
 			if (path.includes("\uFFFD") || path === ".gitattributes" || path.endsWith("/.gitattributes")) return undefined;
-			let parent = dirname(path);
-			while (!directories.has(parent)) {
-				if (lstatSync(join(cwd, parent, ".gitattributes"), { throwIfNoEntry: false })) return undefined;
-				directories.add(parent);
-				parent = dirname(parent);
+			let diskPath = cwd;
+			for (const component of path.split("/")) {
+				if (!directories.has(diskPath) && lstatSync(join(diskPath, ".gitattributes"), { throwIfNoEntry: false }))
+					return undefined;
+				if (!directoryEntries(diskPath).has(component)) return undefined;
+				diskPath = join(diskPath, component);
 			}
-			const diskPath = join(cwd, path);
 			const stat = lstatSync(diskPath, { throwIfNoEntry: false });
 			if (!stat) continue;
 			if (!stat.isFile() && !stat.isSymbolicLink()) return undefined;
@@ -115,7 +122,7 @@ function snapshot(cwd, file) {
 		execFileSync("git", ["update-index", "-z", "--index-info"], { ...options, input: indexEntries.join("") });
 		const tree = git("write-tree", "--missing-ok").trim();
 		const lock = hash("sha256", readFileSync(join(cwd, "pnpm-lock.yaml")));
-		const templates = readdirSync(join(cwd, "templates"), { withFileTypes: true })
+		const templates = Array.from(directoryEntries(join(cwd, "templates")).values())
 			.filter((entry) => entry.isDirectory())
 			.map((entry) => entry.name)
 			.sort();

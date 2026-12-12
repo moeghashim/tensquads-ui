@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { execFileSync } from "node:child_process";
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -64,10 +64,30 @@ it.each(["design/.DS_Store", "templates/.DS_Store", "templates/dashboard/dist/bu
 	},
 );
 
+it("detects unstaged case-only renames (skipped on case-sensitive filesystems)", async (context) => {
+	const file = join(cwd, "design/tokens.json");
+	const renamed = join(cwd, "design/Tokens.json");
+	writeFileSync(file, "{}");
+	if (!existsSync(renamed)) context.skip();
+	execFileSync("git", ["add", "design/tokens.json"], { cwd });
+	await gate("test");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check:next");
+	renameSync(file, renamed);
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+	renameSync(renamed, file);
+	renameSync(join(cwd, "design"), join(cwd, "Design"));
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+});
+
 it("declines reuse when Git normalizes CRLF", async () => {
 	execFileSync("git", ["config", "core.autocrlf", "input"], { cwd });
 	writeFileSync(join(cwd, "tracked"), "line\n");
 	await gate("test");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
 	writeFileSync(join(cwd, "tracked"), "line\r\n");
 	await gate("lint");
 	expect(execute).toHaveBeenLastCalledWith("check");
