@@ -320,6 +320,19 @@
         "002-layer-css",
         "003-accept"
       ]
+    },
+    {
+      "id": "v0.17-ux-upgrade",
+      "status": "active",
+      "tasks": [
+        "001-plan",
+        "002-find-by-task",
+        "003-guided-examples",
+        "004-template-stages",
+        "005-home-get-started",
+        "006-demo-guides",
+        "007-accept"
+      ]
     }
   ]
 }
