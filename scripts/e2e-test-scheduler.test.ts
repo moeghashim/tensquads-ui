@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import measured from "../e2e/test-durations.json";
 import ParallelReporter from "./e2e-parallel.mjs";
 import { describe, expect, it } from "vitest";
 import { planExecution, verifyReports, reportTests, checkIds } from "./e2e-shards.mjs";
@@ -286,15 +287,27 @@ describe("full e2e scheduling", () => {
 				"RunWaterfall keyboard fold/unfold and sheets in en",
 			],
 		] as const;
-		const replay = {
-			...inventory(),
-			suites: failures.map(([file, id, title]) => ({ file, specs: [spec(id, title, "unexpected")] })),
-		};
-		const plan = planExecution(replay, {}, 14);
-		expect(plan.kind).toBe("tests");
+		const ids = Object.keys(measured.durations);
+		const failedIds = new Set<string>(failures.map(([, id]) => id));
+		for (const id of failedIds) expect(ids, `Missing archived failure ${id}`).toContain(id);
+
+		const replay = inventory(...ids.filter((id) => !failedIds.has(id)).map((id) => spec(id)));
 		for (const [file, id, title] of failures) {
-			const matches = plan.shards.filter((s) => s.args.length && new RegExp(s.args[1]).test(file + " " + title));
-			expect(matches.map((s) => s.ids)).toEqual([[id]]);
+			replay.suites.push({ file, specs: [spec(id, title, "unexpected")] });
 		}
+		const plan = planExecution(replay, measured.durations, 14);
+		expect(plan.kind).toBe("tests");
+		expect(plan.shards).toHaveLength(14);
+		expect(plan.shards.flatMap((shard) => shard.ids).sort()).toEqual(ids.sort());
+
+		const failureShards = failures.map(([file, id, title]) => {
+			const matches = plan.shards.filter(
+				(shard) => shard.args.length && new RegExp(shard.args[1], "i").test(`${file} ${title}`),
+			);
+			expect(matches, id).toHaveLength(1);
+			expect(matches[0]!.ids).toContain(id);
+			return matches[0]!;
+		});
+		expect(failureShards.some((shard) => shard.ids.some((id) => !failedIds.has(id)))).toBe(true);
 	});
 });
