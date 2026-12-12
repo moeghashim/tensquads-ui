@@ -1,0 +1,219 @@
+import { Link } from "@tanstack/react-router";
+import {
+	Button,
+	type CommandPaletteGroup,
+	Dialog,
+	DialogBackdrop,
+	DialogContent,
+	DialogTitle,
+	useCommandPaletteShortcut,
+} from "@tensquads/ui/react";
+import { Command, CommandInput, CommandItem, CommandList } from "@ui-sdk/react/command";
+import { useRef, useState } from "react";
+import { siteCopy } from "../copy";
+import type { Locale } from "../state";
+import { type GalleryTask, taskIndex, taskParams } from "../task-index";
+import { closestGroups, resultCount, score } from "../task-search";
+import { getSiteSearchLabels } from "./site-shell-data";
+import { reason, TaskPreview } from "./task-preview";
+
+import "../styles/task-search.css";
+import "../styles/templates.css";
+
+export function commandId(task: GalleryTask) {
+	return task.kind === "page"
+		? task.name
+		: task.kind === "stage"
+			? `stage-${task.name}-${task.stage}`
+			: `${task.kind}-${task.name}`;
+}
+const byId = new Map(taskIndex.map((task) => [commandId(task), task]));
+
+type Props = {
+	open: boolean;
+	onOpenChange: (open: boolean) => void;
+	groups: CommandPaletteGroup[];
+	locale: Locale;
+	search: Record<string, unknown>;
+};
+export function SiteCommandPalette({ open, onOpenChange, groups, locale, search }: Props) {
+	const [query, setQuery] = useState("");
+	const [highlight, setHighlight] = useState<string | null>(null);
+	const input = useRef<HTMLInputElement>(null);
+	const trigger = useRef<HTMLElement | null>(null);
+	const returnFocus = () => {
+		const target = trigger.current;
+		trigger.current = null;
+		return target?.isConnected && target !== document.body
+			? target
+			: document.querySelector<HTMLButtonElement>(".site-search-button");
+	};
+	useCommandPaletteShortcut(() => {
+		if (!open) {
+			trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+			onOpenChange(true);
+		}
+	});
+	const ar = locale === "ar";
+	const labels = getSiteSearchLabels(locale);
+	const close = () => {
+		onOpenChange(false);
+		setQuery("");
+		setHighlight(null);
+	};
+	const results = groups
+		.flatMap((group) =>
+			group.items.map((item) => {
+				const task = byId.get(item.id);
+				return { item, task, group: group.label, rank: score(query, item.label, task, item.keywords) };
+			}),
+		)
+		.filter((row) => row.rank)
+		.sort((a, b) => b.rank - a.rank);
+	const current = results.find((row) => row.item.id === highlight) ?? results[0];
+	const task = current?.task;
+	const reset = () => {
+		setQuery("");
+		setHighlight(null);
+		input.current?.focus();
+	};
+	return (
+		<Dialog open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
+			<DialogBackdrop className="ts-command-palette__backdrop" />
+			<DialogContent className="ts-command-palette task-search" finalFocus={returnFocus}>
+				<DialogTitle className="ts-command-palette__title">{labels.title}</DialogTitle>
+				<Command
+					dir={ar ? "rtl" : "ltr"}
+					loop
+					filter={false}
+					announcement={() => null}
+					query={query}
+					onQueryChange={(value) => {
+						setQuery(value);
+						setHighlight(null);
+					}}
+					value={current?.item.id ?? null}
+					onValueChange={setHighlight}
+					onKeyDown={(event) => {
+						if (event.key === "Escape") {
+							event.preventDefault();
+							close();
+						}
+					}}
+					onAction={(id) => {
+						const row = results.find((row) => row.item.id === id);
+						if (row) {
+							row.item.onSelect();
+							close();
+						}
+					}}
+				>
+					<div className="ts-command-palette__search">
+						<svg aria-hidden="true" viewBox="0 0 24 24">
+							<circle cx="10.8" cy="10.8" r="6.8" />
+							<path d="m16 16 5 5" />
+						</svg>
+						<CommandInput
+							ref={input}
+							aria-label={labels.placeholder}
+							placeholder={ar ? "بحث باسم أو مهمة…" : "Search by name or task…"}
+						/>
+						<span role="status" aria-live="polite">
+							{resultCount(results.length, locale)}
+						</span>
+						<kbd>Esc</kbd>
+					</div>
+					<div className="task-search__body">
+						<CommandList className="ts-command-palette__list" aria-label={labels.title}>
+							{results.map(({ item, task, group }) => (
+								<CommandItem key={item.id} value={item.id} label={item.label}>
+									<span>
+										<strong>
+											<bdi>{item.label}</bdi>
+										</strong>
+										<small>{task ? reason(task, locale) : group}</small>
+									</span>
+								</CommandItem>
+							))}
+						</CommandList>
+						{current ? (
+							<section className="task-search__preview" aria-label={ar ? "معاينة" : "Preview"}>
+								<div>
+									<small>{current.group}</small>
+									<h2>
+										<bdi>{current.item.label}</bdi>
+									</h2>
+								</div>
+								{task && (
+									<>
+										{task.kind !== "page" && <p>{reason(task, locale)}</p>}
+										<TaskPreview task={task} locale={locale} />
+									</>
+								)}
+								<div className="task-search__actions">
+									{task?.kind === "component" && task.example && (
+										<Button
+											size="sm"
+											render={
+												<Link
+													to={task.route as never}
+													search={{ ...search, ...taskParams(task) } as never}
+													onClick={close}
+												/>
+											}
+										>
+											{ar ? "تجربة المثال" : "Try it"}
+										</Button>
+									)}
+									<Button
+										size="sm"
+										variant="outline"
+										onClick={() => {
+											current.item.onSelect();
+											close();
+										}}
+									>
+										{ar ? "فتح" : "Open"} <bdi>{current.item.label}</bdi>
+									</Button>
+								</div>
+							</section>
+						) : (
+							<section className="task-search__empty">
+								<h2>{ar ? "مجموعات قريبة من بحثك" : "Closest groups"}</h2>
+								<div className="task-search__actions">
+									{closestGroups(query).map((group) => (
+										<Button
+											key={group}
+											variant="outline"
+											size="sm"
+											render={<Link to="/components" search={{ ...search, group }} onClick={close} />}
+										>
+											{siteCopy[locale].designSystem.groups[group]}
+										</Button>
+									))}
+								</div>
+								<Button size="sm" onClick={reset}>
+									{ar ? "مسح البحث" : "Clear search"}
+								</Button>
+							</section>
+						)}
+					</div>
+					<div className="ts-command-palette__footer">
+						<span>
+							<kbd>↑↓</kbd>
+							{labels.navigate}
+						</span>
+						<span>
+							<kbd>Enter</kbd>
+							{labels.select}
+						</span>
+						<span>
+							<kbd>Esc</kbd>
+							{labels.close}
+						</span>
+					</div>
+				</Command>
+			</DialogContent>
+		</Dialog>
+	);
+}

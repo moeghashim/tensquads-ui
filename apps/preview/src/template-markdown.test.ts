@@ -12,6 +12,7 @@ import { catalogGroups } from "./catalog-groups";
 import { siteCopy } from "./copy";
 import { rewriteRepoLink } from "./markdown-links";
 import { markdownPath } from "./markdown-path";
+import { taskIndex } from "./task-index";
 import { templateCopy, templateNames, templatePath, templates } from "./template-catalog";
 import {
 	extractReadmeH2Headings,
@@ -258,6 +259,18 @@ describe("workflow Markdown copy contract", () => {
 describe("component Markdown twins", () => {
 	const { files } = buildMarkdown();
 
+	test("component twins and both indexes include the bilingual search phrases", () => {
+		const repo = readFileSync(`${repoRoot}llms.txt`, "utf8");
+		for (const task of taskIndex) {
+			if (task.kind !== "component") continue;
+			for (const phrase of [...task.phrases.en, ...task.phrases.ar]) {
+				for (const locale of ["en", "ar"] as const)
+					expect(files[markdownPath(task.route, locale)]).toContain(phrase);
+				expect(files["/llms.txt"]).toContain(phrase);
+				expect(repo).toContain(phrase);
+			}
+		}
+	});
 	test("every component twin rewrites all repository-relative links", () => {
 		for (const name of Object.values(catalogGroups).flat()) {
 			const twin = files[markdownPath(`/components/${name}`)] ?? "";

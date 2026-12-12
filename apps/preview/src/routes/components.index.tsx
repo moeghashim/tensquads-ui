@@ -5,8 +5,10 @@ import { type ComponentName, catalogGroups, openUIComponents } from "../catalog"
 import { CatalogPreview } from "../components/catalog-preview";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
+import { TaskJumps } from "../components/task-jumps";
 import { siteCopy } from "../copy";
 import { getPreviewState } from "../state";
+import { rankedComponents, resultCount } from "../task-search";
 import "../styles/components-index.css";
 
 type Category = keyof typeof catalogGroups;
@@ -37,20 +39,13 @@ function ComponentsPage() {
 	const [query, setQuery] = useState("");
 	const [filter, setFilter] = useState<Filter>("all");
 	const activeGroup: GroupTab = parseGroup(search.group) ?? "all";
-	const { group: _group, ...componentSearch } = search;
+	const { group: _group, item: selectedItem, stage: _stage, example: _example, ...componentSearch } = search;
 
 	const formatCount = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
-	const term = query.trim().toLocaleLowerCase(locale);
-
-	const groupsWithItems = categories.map((id) => {
-		const names = catalogGroups[id].filter((name) => {
-			const openUI = openUIComponents.has(name);
-			if ((filter === "openui" && !openUI) || (filter === "react" && openUI)) return false;
-			return `${name} ${copy.componentLeads[name]}`.toLocaleLowerCase(locale).includes(term);
-		});
-		return { id, names };
-	});
-
+	const groupsWithItems = rankedComponents(
+		query,
+		(name) => filter === "all" || openUIComponents.has(name) === (filter === "openui"),
+	);
 	const visibleCategories = groupsWithItems.filter(({ names }) => names.length > 0);
 	const filteredTotal = groupsWithItems.reduce((sum, { names }) => sum + names.length, 0);
 	const selectedGroup = activeGroup === "all" ? null : groupsWithItems.find(({ id }) => id === activeGroup);
@@ -65,6 +60,7 @@ function ComponentsPage() {
 		active: activeGroup === id,
 		items: names.map((name) => ({
 			id: name,
+			active: selectedItem === name,
 			label: name,
 			to: "/components/$name",
 			params: { name },
@@ -120,6 +116,7 @@ function ComponentsPage() {
 			mainClassName="idx-page"
 			sidebar={
 				<DocsSidebar
+					jumps={<TaskJumps area="components" locale={locale} search={componentSearch} />}
 					filter={{
 						value: query,
 						onChange: setQuery,
@@ -167,6 +164,11 @@ function ComponentsPage() {
 				</div>
 			</header>
 
+			{query.trim() && (selectedGroup?.names.length ?? filteredTotal) > 0 && (
+				<p role="status" className="idx-result-count">
+					{resultCount(selectedGroup?.names.length ?? filteredTotal, locale)}
+				</p>
+			)}
 			{selectedGroup ? (
 				selectedGroup.names.length === 0 ? (
 					<p className="idx-empty" role="status">

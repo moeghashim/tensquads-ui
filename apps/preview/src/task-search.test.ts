@@ -1,0 +1,38 @@
+import { expect, test } from "vitest";
+import { catalogGroups } from "./catalog-groups";
+import { taskIndex, taskText } from "./task-index";
+import { closestGroups, normalize, rankedComponents, score } from "./task-search";
+import { templateNames } from "./template-catalog";
+
+test("every catalog page has reviewed tasks in both languages", () => {
+	for (const name of Object.values(catalogGroups).flat())
+		expect(taskIndex.some((t) => t.kind === "component" && t.name === name)).toBe(true);
+	for (const name of templateNames) expect(taskIndex.some((t) => t.kind === "template" && t.name === name)).toBe(true);
+	for (const task of taskIndex) {
+		for (const language of ["en", "ar"] as const) {
+			const phrases = task.phrases[language];
+			expect(new Set(phrases.map(normalize).filter(Boolean)).size).toBeGreaterThanOrEqual(2);
+			if (task.kind === "component") for (const phrase of phrases) expect(taskText(task.route)).toContain(phrase);
+		}
+	}
+});
+test("names outrank phrases, which outrank descriptions", () => {
+	const record = taskIndex.find((t) => t.name === "RecordTable");
+	expect(score("edit prices", "Edit prices")).toBeGreaterThan(score("edit prices", "RecordTable", record));
+	expect(score("edit prices", "RecordTable", record)).toBeGreaterThan(
+		score("edit prices", "Other", undefined, ["edit prices"]),
+	);
+	expect(rankedComponents("bUtToN")[0]?.names[0]).toBe("Button");
+});
+test("price tasks work across languages, case, marks and alef variants", () => {
+	for (const term of [" EDIT prices ", "تعديل الأسعار", "تَعْدِيل الآسْعَار", "تعديل الإسعار", "تعديل الاسعار"]) {
+		const matches = rankedComponents(term).flatMap((g) => g.names);
+		expect(matches[0]).toBe("RecordTable");
+		expect(matches).toEqual(expect.arrayContaining(["DataTable", "CurrencyInput", "InlineEdit"]));
+	}
+});
+test("misspellings suggest related groups in a stable order", () => {
+	expect(closestGroups("recorrdtable")[0]).toBe("data");
+	expect(closestGroups("تعديل الاسعاار")).toContain("data");
+	expect(closestGroups("zzz")).toEqual(["actions", "forms", "feedback"]);
+});

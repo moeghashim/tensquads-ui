@@ -28,6 +28,7 @@ import {
 	uiSdkVersion,
 	workerExample,
 } from "../src/get-started-examples";
+import { taskDescription, taskText } from "../src/task-index";
 import { rewriteMarkdownRepoLinks } from "../src/markdown-links";
 import { markdownPath } from "../src/markdown-path";
 import { getMascotHeroCopy } from "../src/mascot-hero-copy";
@@ -321,7 +322,11 @@ function routePages(locale: Locale): RoutePages {
 				path: `/components/${name}`,
 				title: name,
 				description: design.componentLeads[name],
-				body: componentMarkdown(name),
+				body: blocks(
+					componentMarkdown(name),
+					heading(2, locale === "ar" ? "المهام" : "Tasks"),
+					taskText(`/components/${name}`),
+				),
 			})),
 		"/templates/": [
 			page(
@@ -588,7 +593,7 @@ export function buildMarkdown() {
 		...index.sections.map(({ title, entries }) =>
 			blocks(
 				heading(2, title),
-				entries.map((entry) => item(entry.title, indexLink(entry, origin, true), entry.description)).join("\n"),
+				entries.map((entry) => item(entry.title, indexLink(entry, origin, true), taskDescription(entry))).join("\n"),
 			),
 		),
 	)}\n`;

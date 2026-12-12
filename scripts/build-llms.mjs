@@ -1,6 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { taskDescription } from "../apps/preview/src/task-index.ts";
 import { documentationIndex, indexLink, site } from "./documentation-index.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -83,7 +84,7 @@ export async function buildDocs({ checkOnly = false } = {}) {
 		...sections.flatMap(({ title, entries }) => [
 			`## ${title}`,
 			"",
-			...entries.map((entry) => `- [${entry.title}](${indexLink(entry, site)}): ${entry.description}`),
+			...entries.map((entry) => `- [${entry.title}](${indexLink(entry, site)}): ${taskDescription(entry)}`),
 			"",
 		]),
 	].join("\n");

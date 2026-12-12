@@ -178,6 +178,7 @@ import { siteCopy } from "../copy";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath } from "../markdown-path";
 import { getPreviewState, type Locale } from "../state";
+import { rankedComponents } from "../task-search";
 import "../styles/components-index.css";
 import "../styles/templates.css";
 import "../styles/component-page.css";
@@ -471,12 +472,9 @@ function ComponentPage() {
 	const agentPrompt = dsCopy.componentAgentPrompt(name, sourceName);
 
 	const formatCount = new Intl.NumberFormat(siteCopy[locale].numberLocale);
-	const term = sidebarQuery.trim().toLocaleLowerCase(locale);
+
 	const componentTotal = categories.reduce((sum, id) => sum + catalogGroups[id].length, 0);
-	const sidebarGroups: DocsSidebarGroup[] = categories.map((id) => {
-		const items = catalogGroups[id].filter((item) =>
-			term ? `${item} ${dsCopy.componentLeads[item]}`.toLocaleLowerCase(locale).includes(term) : true,
-		);
+	const sidebarGroups: DocsSidebarGroup[] = rankedComponents(sidebarQuery).map(({ id, names: items }) => {
 		return {
 			id,
 			label: dsCopy.groups[id],

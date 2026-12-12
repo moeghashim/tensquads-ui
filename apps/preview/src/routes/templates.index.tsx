@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@tensquads/ui/react";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
+import { TaskJumps } from "../components/task-jumps";
 import { TemplateMiniature } from "../components/template-miniature";
 import { getPreviewState } from "../state";
 import {
@@ -67,7 +68,7 @@ function TemplateIndex() {
 	const copy = templateCopy[locale];
 	const groupLabels = templateGroupCopy[locale];
 	const activeGroup: GroupTab = parseGroup(search.group) ?? "all";
-	const { group: _group, ...templateSearch } = search;
+	const { group: _group, item: selectedItem, stage: _stage, example: _example, ...templateSearch } = search;
 
 	const sidebarGroups: DocsSidebarGroup[] = templateGroupOrder.map((groupId) => {
 		const items = templatesByGroup(groupId);
@@ -81,6 +82,7 @@ function TemplateIndex() {
 			active: activeGroup === groupId,
 			items: items.map((item) => ({
 				id: item,
+				active: selectedItem === item,
 				label: templates[item][locale].title,
 				to: "/templates/$name",
 				params: { name: item },
@@ -130,6 +132,7 @@ function TemplateIndex() {
 			mainClassName="tpl-page"
 			sidebar={
 				<DocsSidebar
+					jumps={<TaskJumps area="templates" locale={locale} search={templateSearch} />}
 					allLink={{
 						label: copy.allTemplates,
 						count: formatTemplateNumber(templateNames.length, locale),

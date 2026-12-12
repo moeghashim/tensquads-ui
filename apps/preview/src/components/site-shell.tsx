@@ -1,7 +1,6 @@
 import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
 	Button,
-	CommandPalette,
 	type CommandPaletteGroup,
 	Drawer,
 	DrawerBackdrop,
@@ -12,31 +11,22 @@ import {
 	SegmentedControl,
 	SegmentedControlIndicator,
 	SegmentedControlItem,
-	useCommandPaletteShortcut,
 } from "@tensquads/ui/react";
 import { useCallback, useMemo, useState } from "react";
-import { openUIComponents, reactOnlyComponents } from "../catalog";
 import { siteCopy } from "../copy";
 import { wordmark } from "../design-assets";
 import { designGuidePath, pageDesigns, productScreens, productScreenTitle, referenceSections } from "../reference";
 import { getPreviewState } from "../state";
+import { taskIndex, taskParams } from "../task-index";
+import { taskKeywords, taskLabel } from "../task-search";
+import { templateCopy } from "../template-catalog";
 import { foundationNames } from "./design-reference";
 import { DocsDrawerContext } from "./docs-drawer-context";
+import { commandId, SiteCommandPalette } from "./site-command-palette";
 import { SitePageCommands, siteSearchEvent } from "./site-page-commands";
-import {
-	getSiteFooterCopy,
-	getSiteNavLinks,
-	getSiteSearchGroupLabels,
-	getSiteSearchLabels,
-	getSiteSearchPages,
-} from "./site-shell-data";
+import { getSiteFooterCopy, getSiteNavLinks, getSiteSearchGroupLabels, getSiteSearchPages } from "./site-shell-data";
 import { BuilderTheme, SiteControlsContext, useSiteTheme } from "./site-theme";
 import { useMarkdownHref } from "./use-markdown-href";
-
-function SiteCommandPalette(props: React.ComponentProps<typeof CommandPalette>) {
-	useCommandPaletteShortcut(() => props.onOpenChange(true));
-	return <CommandPalette {...props} />;
-}
 
 export function SiteShell() {
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
@@ -67,7 +57,19 @@ export function SiteShell() {
 		if (key === "locale") nextSearch.dir = value === "ar" ? "rtl" : "ltr";
 		void navigate({ to: ".", search: nextSearch as never });
 	};
-	const paletteLabels = getSiteSearchLabels(locale);
+	const { group: _group, item: _item, example: _example, stage: _stage, ...destinationSearch } = search;
+	const taskCommands = taskIndex
+		.filter((task) => task.kind !== "page")
+		.map((task) => ({
+			id: commandId(task),
+			label: taskLabel(task, locale),
+			keywords: taskKeywords(task),
+			onSelect: () =>
+				void navigate({
+					to: task.route as never,
+					search: { ...destinationSearch, ...(task.kind === "stage" ? taskParams(task) : {}) } as never,
+				}),
+		}));
 	const navLinks = getSiteNavLinks(locale);
 	const searchGroupLabels = getSiteSearchGroupLabels(locale);
 	const footerCopy = getSiteFooterCopy(locale);
@@ -78,7 +80,8 @@ export function SiteShell() {
 			items: getSiteSearchPages(locale).map(({ id, label, path }) => ({
 				id,
 				label,
-				onSelect: () => void navigate({ to: path as never, search: search as never }),
+				keywords: taskIndex.filter((task) => task.kind === "page" && task.route === path).flatMap(taskKeywords),
+				onSelect: () => void navigate({ to: path as never, search: destinationSearch as never }),
 			})),
 		},
 		{
@@ -123,12 +126,12 @@ export function SiteShell() {
 		{
 			id: "components",
 			label: searchGroupLabels.components,
-			items: [...openUIComponents.keys(), ...reactOnlyComponents].map((name) => ({
-				id: `component-${name}`,
-				label: name,
-				keywords: [openUIComponents.get(name) ?? name],
-				onSelect: () => void navigate({ to: "/components/$name", params: { name }, search }),
-			})),
+			items: taskCommands.filter((item) => item.id.startsWith("component-")),
+		},
+		{
+			id: "templates",
+			label: templateCopy[locale].title,
+			items: taskCommands.filter((item) => !item.id.startsWith("component-")),
 		},
 		{
 			id: "settings",
@@ -277,11 +280,17 @@ export function SiteShell() {
 					onOpenChange={setPaletteOpen}
 					groups={groups}
 					locale={locale}
-					labels={paletteLabels}
+					search={destinationSearch}
 				/>
 			)}
 			<DocsDrawerContext.Provider value={drawerContextValue}>
-				<SitePageCommands.Provider value={groups[0]}>
+				<SitePageCommands.Provider
+					value={
+						builder
+							? { id: "pages", label: searchGroupLabels.pages, items: [...groups[0]!.items, ...taskCommands] }
+							: undefined
+					}
+				>
 					<SiteControlsContext.Provider value={{ theme, change }}>
 						<BuilderTheme.Provider value={resolvedTheme}>
 							<Outlet />
