@@ -251,7 +251,7 @@ function TemplateFrame({
 	initialUrl: string;
 	title: string;
 	mode: "native" | "fit" | "phone" | "expanded";
-	observe: (frame: HTMLIFrameElement | null) => (() => void) | undefined;
+	observe?: (frame: HTMLIFrameElement | null) => (() => void) | undefined;
 }) {
 	const [src] = useState(initialUrl);
 	if (mode === "expanded" || mode === "native") {
@@ -277,7 +277,7 @@ function ScaledStageFrame({
 	src: string;
 	title: string;
 	mode: "fit" | "phone";
-	observe: (frame: HTMLIFrameElement | null) => (() => void) | undefined;
+	observe?: (frame: HTMLIFrameElement | null) => (() => void) | undefined;
 }) {
 	const hostRef = useRef<HTMLDivElement | null>(null);
 	const [hostWidth, setHostWidth] = useState(0);
@@ -449,7 +449,8 @@ function TemplatePage() {
 	const [stageTheme, setStageTheme] = useState<"light" | "dark" | null>(null);
 	const [stageWidthChoice, setStageWidthChoice] = useState<"native" | "fit" | "phone" | null>(null);
 	const [compactViewport, setCompactViewport] = useState(false);
-	const [expanded, setExpanded] = useState(false);
+	const [expandedFrom, setExpandedFrom] = useState<string | null>(null);
+	const expanded = expandedFrom !== null;
 	const expandedAdvanced = useRef(false);
 	const firstFile = current ? readStageGuide(readme, current.id).file : (codeFiles[0]?.path ?? entry.file);
 	const fileScope = `${name}/${current?.id ?? ""}`;
@@ -457,9 +458,10 @@ function TemplatePage() {
 	if (selection.scope !== fileScope) setSelection({ scope: fileScope, file: firstFile });
 	const setCodeFile = (file: string) => setSelection({ scope: fileScope, file });
 
-	const progress = useRef<string | undefined | null>(linked?.id);
-	const [frameRevision, setFrameRevision] = useState(0);
 	const stageId = linked?.id;
+	const stageLocation = current ? `${name}/${stageId ?? ""}` : undefined;
+	const progress = useRef<string | undefined | null>(stageLocation);
+	const [frameRevision, setFrameRevision] = useState(0);
 
 	useIsomorphicLayoutEffect(() => {
 		const media = window.matchMedia("(max-width: 63.9375rem)");
@@ -471,14 +473,14 @@ function TemplatePage() {
 
 	const stageWidth = stageWidthChoice ?? (linked ? "native" : compactViewport ? "phone" : "fit");
 	useIsomorphicLayoutEffect(() => {
-		if (progress.current !== stageId) {
+		if (progress.current !== stageLocation) {
 			setFrameRevision((previous) => previous + 1);
 			setStageWidthChoice(null);
 			setStageTab("preview");
-			setExpanded(false);
+			setExpandedFrom(null);
 		}
 		progress.current = null;
-	}, [name, stageId]);
+	}, [stageLocation]);
 
 	const previewLocale = stageLocale ?? locale;
 	const explicitDir = search.dir === "rtl" || search.dir === "ltr" ? search.dir : undefined;
@@ -538,7 +540,7 @@ function TemplatePage() {
 		};
 	});
 
-	const frameUrl = (stage: string | undefined) =>
+	const frameUrl = (stage: string | undefined, isolated = false) =>
 		router.buildLocation({
 			to: "/templates/$name",
 			params: { name },
@@ -547,7 +549,7 @@ function TemplatePage() {
 				theme: previewThemeValue,
 				...(previewDir ? { dir: previewDir } : {}),
 				stage,
-				isolated: (!expanded && stageWidth === "native") || undefined,
+				isolated: isolated || undefined,
 				frame: true,
 			},
 		}).href;
@@ -558,7 +560,7 @@ function TemplatePage() {
 		function syncStage(element: HTMLElement) {
 			const stage = element.dataset.onboardingStage ?? element.dataset.boardStage;
 			if (!stage || stage === current?.id || !stages.some((item) => item.id === stage)) return;
-			progress.current = stage;
+			progress.current = `${name}/${stage}`;
 			if (expanded) expandedAdvanced.current = true;
 			setStageWidthChoice(stageWidth);
 			void router.navigate({
@@ -574,7 +576,7 @@ function TemplatePage() {
 		function closeOnEscape(event: KeyboardEvent) {
 			if (expanded && event.key === "Escape" && !event.defaultPrevented) {
 				event.preventDefault();
-				setExpanded(false);
+				changeExpanded(false);
 			}
 		}
 		function observe(event?: Event) {
@@ -596,8 +598,13 @@ function TemplatePage() {
 		};
 	}
 	function changeExpanded(open: boolean) {
-		if (open) expandedAdvanced.current = false;
-		setExpanded(open);
+		if (open) {
+			expandedAdvanced.current = false;
+			setExpandedFrom(fileScope);
+		} else {
+			if (expanded && expandedFrom !== fileScope) setFrameRevision((previous) => previous + 1);
+			setExpandedFrom(null);
+		}
 	}
 
 	const tocItems = [
@@ -869,14 +876,14 @@ function TemplatePage() {
 						/>
 					</div>
 				)}
-				{stageTab === "preview" && !expanded && (
+				{stageTab === "preview" && (
 					<div className="stage-canvas--template">
 						<TemplateFrame
-							key={`${frameUrl(undefined)}:${stageWidth}:${frameRevision}`}
-							initialUrl={frameUrl(stageId)}
+							key={`${frameUrl(undefined, stageWidth === "native")}:${frameRevision}`}
+							initialUrl={frameUrl(stageId, stageWidth === "native")}
 							title={`${localized.title} — ${copy.tabs.preview}`}
 							mode={stageWidth}
-							observe={observeStage}
+							observe={expanded ? undefined : observeStage}
 						/>
 					</div>
 				)}

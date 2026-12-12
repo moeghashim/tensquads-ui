@@ -487,6 +487,34 @@ for (const name of ["app-shell", "dashboard", "list", "settings"] as const) {
 	});
 }
 
+test("inline edits survive Expand and resizing, and the next template keeps the width", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/products"), "Products route not selected");
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/products");
+	const preview = page.frameLocator(".stage-frame");
+	await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const grid = preview.getByRole("grid", { name: "Products" });
+	const price = grid.locator('tr[data-row-id="p-01"] td[data-col="price"]');
+	await price.click();
+	await price.getByRole("textbox").fill("950");
+	await price.getByRole("textbox").press("Enter");
+	await expect(price).toContainText("950.00");
+
+	const bar = page.locator(".stage-bar");
+	await bar.getByRole("button", { name: "Expand", exact: true }).click();
+	const dialog = page.getByRole("dialog", { name: "Products" });
+	await dialog.getByRole("button", { name: "Close", exact: true }).click();
+	await expect(price).toContainText("950.00");
+	for (const width of ["390px", "Fit", "390px"]) {
+		await bar.getByRole("radio", { name: width, exact: true }).click();
+		await expect(price).toContainText("950.00");
+	}
+	await page.locator(".sl-sidebar").getByRole("link", { name: "Dashboard", exact: true }).click();
+	await expect(page).toHaveURL(/\/templates\/dashboard/);
+	await expect(bar.getByRole("radio", { name: "390px", exact: true })).toBeChecked();
+	await expect(page.locator(".stage-frame")).toHaveAttribute("data-width", "phone");
+});
+
 test("template theme control follows the system and stage override", async ({ page }) => {
 	test.skip(!isRoutePrefixSelected("/templates"), "No /templates route in E2E_ROUTES");
 	await page.emulateMedia({ colorScheme: "light" });
