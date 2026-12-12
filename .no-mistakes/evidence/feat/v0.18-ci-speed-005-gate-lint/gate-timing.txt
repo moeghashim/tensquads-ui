@@ -1,0 +1,61 @@
+Fresh tracked checkout, 2319 paths. Frozen offline install took 5.130 s.
+Measured wrapper cost with a local JSON-read workload for check:all. Production check:next is unchanged.
+Pair 1: direct 0.330 s, gate test 1.216 s, additional 0.886 s.
+Pair 2: direct 0.318 s, gate test 1.162 s, additional 0.844 s.
+Pair 3: direct 0.300 s, gate test 1.146 s, additional 0.846 s.
+Median paired overhead 0.846 s (limit 1.000 s).
+Lint install 1.830 s, lint dispatch plus production Next proof 13.559 s, total 15.389 s, exit 0.
+[gate] Matching check:all receipt
+
+> @tensquads/ui@0.1.0 check:next {run-worktree}/.gate-local/size-checkout
+> node scripts/check-next.mjs
+
+
+added 30 packages in 4s
+
+added 10 packages in 2s
+Copied 52 portrait files to {run-worktree}/.gate-local/size-checkout/.test-next-xxIgGx/public/squadmates/portraits. Pass baseUrl="/squadmates/portraits" to <SquadmatePortraits>.
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 747ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1562ms
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.next/dev/types/**/*.ts'
+
+  Finished TypeScript in 588ms ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/4) ...
+  Generating static pages using 5 workers (1/4) 
+  Generating static pages using 5 workers (2/4) 
+  Generating static pages using 5 workers (3/4) 
+✓ Generating static pages using 5 workers (4/4) in 163ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+└ ƒ /api/chat
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+Next.js App Router proof passed (RTL/dark SSR Dashboard, 52 portraits, 79 OpenUI components in route handler).
+
+m. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+⚠ Warning: Next.js ignored pnpm-workspace.yaml in {run-worktree} because it is outside the current Git repository ({run-worktree}/.gate-local/size-checkout).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+
+Historical full lint comparator: task baseline at 1680ff00, 36.916 s including warm install.

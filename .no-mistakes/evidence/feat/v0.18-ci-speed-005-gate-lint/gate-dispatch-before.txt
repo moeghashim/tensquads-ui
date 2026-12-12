@@ -1,0 +1,190 @@
+Lint before test
+  $ node scripts/gate-check.mjs lint
+  [gate] Full lint checks required
+  > dispatch-fixture@1.0.0 check {run-worktree}/.gate-local/checkout
+  > node consume.mjs check
+  checked check ready
+  exit 0, expected check / exit 0: PASS
+
+Passing test establishes receipt
+  $ node scripts/gate-check.mjs test
+  > dispatch-fixture@1.0.0 check:all {run-worktree}/.gate-local/checkout
+  > node consume.mjs check:all
+  checked check:all ready
+  exit 0, expected check:all / exit 0: PASS
+
+Receipt persisted outside checkout: tmp/tensquads-gate-501/bd180ded26861852ec8ffdab84f985020bad85fe0e5703fb33c2accaa19cd7d4, permissions 0o600
+
+Next check fails and propagates child exit
+  $ node scripts/gate-check.mjs lint
+  [gate] Matching check:all receipt
+  > dispatch-fixture@1.0.0 check:next {run-worktree}/.gate-local/checkout
+  > node consume.mjs check:next
+  checked check:next ready
+  exit 3, expected check:next / exit 3: PASS
+
+Retry after Next failure
+  $ node scripts/gate-check.mjs lint
+  [gate] Matching check:all receipt
+  > dispatch-fixture@1.0.0 check:next {run-worktree}/.gate-local/checkout
+  > node consume.mjs check:next
+  checked check:next ready
+  exit 0, expected check:next / exit 0: PASS
+
+Ignored browser preview output
+  $ node scripts/gate-check.mjs lint
+  [gate] Matching check:all receipt
+  > dispatch-fixture@1.0.0 check:next {run-worktree}/.gate-local/checkout
+  > node consume.mjs check:next
+  checked check:next ready
+  exit 0, expected check:next / exit 0: PASS
+
+Ignored regular file at template root
+  $ node scripts/gate-check.mjs lint
+  [gate] Full lint checks required
+  > dispatch-fixture@1.0.0 check {run-worktree}/.gate-local/checkout
+  > node consume.mjs check
+  checked check ready
+  exit 0, expected check:next / exit 0: FAIL
+
+Tracked source
+  $ node scripts/gate-check.mjs lint
+  [gate] Full lint checks required
+  > dispatch-fixture@1.0.0 check {run-worktree}/.gate-local/checkout
+  > node consume.mjs check
+  checked check changed
+  exit 0, expected check / exit 0: PASS
+
+Untracked file
+  $ node scripts/gate-check.mjs lint
+  [gate] Full lint checks required
+  > dispatch-fixture@1.0.0 check {run-worktree}/.gate-local/checkout
+  > node consume.mjs check
+  checked check ready
+  exit 0, expected check / exit 0: PASS
+
+Lockfile
+  $ node scripts/gate-check.mjs lint
+  [gate] Full lint checks required
+  > dispatch-fixture@1.0.0 check {run-worktree}/.gate-local/checkout
+  > node consume.mjs check
+  checked check ready
+  exit 0, expected check / exit 0: PASS
+
+Ignored nested template build file
+  $ node scripts/gate-check.mjs lint
+  [gate] Full lint checks required
+  > dispatch-fixture@1.0.0 check {run-worktree}/.gate-local/checkout
+  > node consume.mjs check
+  checked check ready
+  exit 0, expected check / exit 0: PASS
+
+Ignored design input
+  $ node scripts/gate-check.mjs lint
+  [gate] Full lint checks required
+  > dispatch-fixture@1.0.0 check {run-worktree}/.gate-local/checkout
+  > node consume.mjs check
+  checked check ready
+  exit 0, expected check / exit 0: PASS
+
+Empty template directory
+  $ node scripts/gate-check.mjs lint
+  [gate] Full lint checks required
+  > dispatch-fixture@1.0.0 check {run-worktree}/.gate-local/checkout
+  > node consume.mjs check
+  checked check ready
+  exit 0, expected check / exit 0: PASS
+
+Case-only design rename
+  $ node scripts/gate-check.mjs lint
+  [gate] Full lint checks required
+  > dispatch-fixture@1.0.0 check {run-worktree}/.gate-local/checkout
+  > node consume.mjs check
+  checked check ready
+  exit 0, expected check / exit 0: PASS
+
+Receipt from another Node version
+  $ node scripts/gate-check.mjs lint
+  [gate] Full lint checks required
+  > dispatch-fixture@1.0.0 check {run-worktree}/.gate-local/checkout
+  > node consume.mjs check
+  checked check ready
+  exit 0, expected check / exit 0: PASS
+
+Receipt from another pnpm version
+  $ node scripts/gate-check.mjs lint
+  [gate] Full lint checks required
+  > dispatch-fixture@1.0.0 check {run-worktree}/.gate-local/checkout
+  > node consume.mjs check
+  checked check ready
+  exit 0, expected check / exit 0: PASS
+
+Receipt from another command
+  $ node scripts/gate-check.mjs lint
+  [gate] Full lint checks required
+  > dispatch-fixture@1.0.0 check {run-worktree}/.gate-local/checkout
+  > node consume.mjs check
+  checked check ready
+  exit 0, expected check / exit 0: PASS
+
+Test fails after earlier pass
+  $ node scripts/gate-check.mjs test
+  > dispatch-fixture@1.0.0 check:all {run-worktree}/.gate-local/checkout
+  > node consume.mjs check:all
+  checked check:all ready
+  exit 3, expected check:all / exit 3: PASS
+
+Lint after failed test
+  $ node scripts/gate-check.mjs lint
+  [gate] Full lint checks required
+  > dispatch-fixture@1.0.0 check {run-worktree}/.gate-local/checkout
+  > node consume.mjs check
+  checked check ready
+  exit 0, expected check / exit 0: PASS
+
+Edit during test
+  $ node scripts/gate-check.mjs test
+  > dispatch-fixture@1.0.0 check:all {run-worktree}/.gate-local/checkout
+  > node consume.mjs check:all
+  checked check:all ready
+  exit 0, expected check:all / exit 0: PASS
+
+Lint after mid-test edit
+  $ node scripts/gate-check.mjs lint
+  [gate] Full lint checks required
+  > dispatch-fixture@1.0.0 check {run-worktree}/.gate-local/checkout
+  > node consume.mjs check
+  checked check edited
+  exit 0, expected check / exit 0: PASS
+
+Passing test establishes receipt
+  $ node scripts/gate-check.mjs test
+  > dispatch-fixture@1.0.0 check:all {run-worktree}/.gate-local/checkout
+  > node consume.mjs check:all
+  checked check:all edited
+  exit 0, expected check:all / exit 0: PASS
+
+Dirty checkout unchanged since test
+  $ node scripts/gate-check.mjs lint
+  [gate] Matching check:all receipt
+  > dispatch-fixture@1.0.0 check:next {run-worktree}/.gate-local/checkout
+  > node consume.mjs check:next
+  checked check:next edited
+  exit 0, expected check:next / exit 0: PASS
+
+Dirty snapshot preserved all Git object names and index bytes.
+
+Passing test establishes receipt
+  $ node scripts/gate-check.mjs test
+  > dispatch-fixture@1.0.0 check:all {run-worktree}/.gate-local/checkout
+  > node consume.mjs check:all
+  checked check:all edited
+  exit 0, expected check:all / exit 0: PASS
+
+Unchanged checkout with local CRLF conversion
+  $ node scripts/gate-check.mjs lint
+  [gate] Full lint checks required
+  > dispatch-fixture@1.0.0 check {run-worktree}/.gate-local/checkout
+  > node consume.mjs check
+  checked check edited
+  exit 0, expected check / exit 0: PASS
