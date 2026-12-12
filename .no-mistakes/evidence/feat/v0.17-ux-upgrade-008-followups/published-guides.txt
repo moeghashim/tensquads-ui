@@ -1,0 +1,87 @@
+/get-started.md?locale=en
+
+Use Node 20.20 or newer with React and React DOM 19.2 or newer within 19.x. For the App Router, use Next.js 16 or newer.
+
+If pnpm 10 reports ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED, copy the full dependency selector from the error into onlyBuiltDependencies in your app’s pnpm-workspace.yaml. Include the Git source and pinned commit. The package name alone does not approve the build. Retry the install.
+
+Install the pinned commit, import the five stylesheets from “Load the styles” in app/globals.css, run npx tensquads-ui copy-portraits public/squadmates/portraits, and wire themeInitScript and SquadmatePortraits in app/layout.tsx. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme on html and omit themeInitScript and ThemeToggle.
+
+Git-free build /index.md?locale=en
+
+Replace `<commit-sha>` with the full SHA of a commit on main before running the command.
+
+Git-free build /get-started.md?locale=en
+
+Replace `<commit-sha>` with the full SHA of a commit on main before running the command.
+
+onboarding?locale=en · Idea
+
+- Files: `InterviewStage.tsx`, `OnboardingDemo.tsx` and `onboarding-logic.ts` in `templates/onboarding/`. Copy the folder for the full flow.
+
+onboarding?locale=en · Market
+
+- Files: `ResearchStage.tsx`, `OnboardingDemo.tsx`, `InterviewStage.tsx` and `onboarding-logic.ts` in `templates/onboarding/`. Copy the folder to keep the website handoff.
+
+onboarding?locale=en · Website
+
+- Files: `WebsiteStage.tsx`, `OnboardingDemo.tsx`, `InterviewStage.tsx`, `onboarding-logic.ts` and `menu/menu-logic.ts` in `templates/onboarding/`. Copy the folder with its photos.
+
+onboarding?locale=en · Menu
+
+- Files: `menu/MenuKiosk.tsx`, `menu/menu-logic.ts` and `OnboardingDemo.tsx` in `templates/onboarding/`. Keep the folder structure and photo assets.
+
+onboarding?locale=en · Launch
+
+- Files: `OnboardingDemo.tsx`, `menu/MenuKiosk.tsx` and `menu/menu-logic.ts` in `templates/onboarding/`. Copy the folder to support Start over.
+
+team-board?locale=en · Thread
+
+- Files: `TeamBoard.tsx` in `templates/team-board/` and `../app-shell/AppShell.tsx`. Copy both folders side by side.
+
+team-board?locale=en · Live work
+
+- Files: `TeamBoard.tsx` in `templates/team-board/` and `../app-shell/AppShell.tsx`. Copy both folders side by side.
+
+/get-started.md?locale=ar
+
+يتطلب الإعداد Node 20.20 أو أحدث، وReact وReact DOM بالإصدار 19.2 أو أحدث ضمن سلسلة 19.x. ويتطلب App Router إصدار Next.js 16 أو أحدث.
+
+إذا ظهر الخطأ ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED في pnpm 10، يُنسخ مُحدِّد الاعتماد كاملًا من رسالة الخطأ إلى قائمة onlyBuiltDependencies في ملف pnpm-workspace.yaml الخاص بالتطبيق. يجب أن يتضمّن مصدر Git ومعرّف الإيداع المحدد، فلا يكفي اسم الحزمة وحده. بعد ذلك يُعاد التثبيت.
+
+ثبّت الإصدار المحدد، واستورد ملفات الأنماط الخمسة الواردة في «تحميل الأنماط» في app/globals.css، وشغّل npx tensquads-ui copy-portraits public/squadmates/portraits، ثم أضف themeInitScript وSquadmatePortraits في app/layout.tsx. تضبط themeInitScript قيمة data-theme من الاختيار المحفوظ أو سمة النظام. لسمة ثابتة، اضبط data-theme على html واحذف themeInitScript وThemeToggle.
+
+Git-free build /index.md?locale=ar
+
+قبل تنفيذ الأمر، يجب استبدال `<commit-sha>` بمعرّف SHA الكامل لأحد الإيداعات في الفرع main.
+
+Git-free build /get-started.md?locale=ar
+
+قبل تنفيذ الأمر، يجب استبدال `<commit-sha>` بمعرّف SHA الكامل لأحد الإيداعات في الفرع main.
+
+onboarding?locale=ar · Idea
+
+- Files: `InterviewStage.tsx`, `OnboardingDemo.tsx` and `onboarding-logic.ts` in `templates/onboarding/`. Copy the folder for the full flow.
+
+onboarding?locale=ar · Market
+
+- Files: `ResearchStage.tsx`, `OnboardingDemo.tsx`, `InterviewStage.tsx` and `onboarding-logic.ts` in `templates/onboarding/`. Copy the folder to keep the website handoff.
+
+onboarding?locale=ar · Website
+
+- Files: `WebsiteStage.tsx`, `OnboardingDemo.tsx`, `InterviewStage.tsx`, `onboarding-logic.ts` and `menu/menu-logic.ts` in `templates/onboarding/`. Copy the folder with its photos.
+
+onboarding?locale=ar · Menu
+
+- Files: `menu/MenuKiosk.tsx`, `menu/menu-logic.ts` and `OnboardingDemo.tsx` in `templates/onboarding/`. Keep the folder structure and photo assets.
+
+onboarding?locale=ar · Launch
+
+- Files: `OnboardingDemo.tsx`, `menu/MenuKiosk.tsx` and `menu/menu-logic.ts` in `templates/onboarding/`. Copy the folder to support Start over.
+
+team-board?locale=ar · Thread
+
+- Files: `TeamBoard.tsx` in `templates/team-board/` and `../app-shell/AppShell.tsx`. Copy both folders side by side.
+
+team-board?locale=ar · Live work
+
+- Files: `TeamBoard.tsx` in `templates/team-board/` and `../app-shell/AppShell.tsx`. Copy both folders side by side.

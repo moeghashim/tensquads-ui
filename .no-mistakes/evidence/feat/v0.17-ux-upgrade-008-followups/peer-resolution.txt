@@ -1,0 +1,65 @@
+Synthetic consumer with react@19.2.0 and react-dom@19.2.0
+$ npm ls react react-dom --all --offline
+local-consumer@1.0.0 {run-worktree}/.phase-test/consumer
+├─┬ @tensquads/ui@0.1.0
+│ ├── react-dom@19.2.0 deduped
+│ └── react@19.2.0 deduped
+├── react-dom@19.2.0
+└── react@19.2.0
+
+exit 0
+
+Synthetic consumer with react@19.2.3 and react-dom@19.2.3
+$ npm ls react react-dom --all --offline
+local-consumer@1.0.0 {run-worktree}/.phase-test/consumer
+├─┬ @tensquads/ui@0.1.0
+│ ├── react-dom@19.2.3 deduped
+│ └── react@19.2.3 deduped
+├── react-dom@19.2.3
+└── react@19.2.3
+
+exit 0
+
+Synthetic consumer with react@19.1.9 and react-dom@19.2.0
+$ npm ls react react-dom --all --offline
+local-consumer@1.0.0 {run-worktree}/.phase-test/consumer
+├─┬ @tensquads/ui@0.1.0
+│ ├── react-dom@19.2.0 deduped
+│ └── react@19.1.9 deduped invalid: ">=19.2.0 <20" from node_modules/@tensquads/ui
+├── react-dom@19.2.0
+└── react@19.1.9 invalid: ">=19.2.0 <20" from node_modules/@tensquads/ui
+
+exit 1
+
+Synthetic consumer with react@19.2.0 and react-dom@19.1.9
+$ npm ls react react-dom --all --offline
+local-consumer@1.0.0 {run-worktree}/.phase-test/consumer
+├─┬ @tensquads/ui@0.1.0
+│ ├── react-dom@19.1.9 deduped invalid: ">=19.2.0 <20" from node_modules/@tensquads/ui
+│ └── react@19.2.0 deduped
+├── react-dom@19.1.9 invalid: ">=19.2.0 <20" from node_modules/@tensquads/ui
+└── react@19.2.0
+
+exit 1
+
+Synthetic consumer with react@20.0.0 and react-dom@19.2.0
+$ npm ls react react-dom --all --offline
+local-consumer@1.0.0 {run-worktree}/.phase-test/consumer
+├─┬ @tensquads/ui@0.1.0
+│ ├── react-dom@19.2.0 deduped
+│ └── react@20.0.0 deduped invalid: ">=19.2.0 <20" from node_modules/@tensquads/ui
+├── react-dom@19.2.0
+└── react@20.0.0 invalid: ">=19.2.0 <20" from node_modules/@tensquads/ui
+
+exit 1
+
+Synthetic consumer with react@19.2.0 and react-dom@20.0.0
+$ npm ls react react-dom --all --offline
+local-consumer@1.0.0 {run-worktree}/.phase-test/consumer
+├─┬ @tensquads/ui@0.1.0
+│ ├── react-dom@20.0.0 deduped invalid: ">=19.2.0 <20" from node_modules/@tensquads/ui
+│ └── react@19.2.0 deduped
+├── react-dom@20.0.0 invalid: ">=19.2.0 <20" from node_modules/@tensquads/ui
+└── react@19.2.0
+
+exit 1
