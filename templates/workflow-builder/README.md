@@ -10,7 +10,7 @@ A full-viewport workflow editor for building and inspecting multi-step agent gra
 
 - `WorkflowBuilder.tsx` — client file (`"use client"`). Main builder component, state and undo history, keyboard shortcuts, custom palette ordering (`paletteSections`), command palette groups, scripted "Watch Petra build" `agent.act` runner with `AlertDialog` delete confirmation, and phone step list.
 - `StepInspector.tsx` — client file (`"use client"`). Selected step editor wrapping `Inspector` with a kind-icon tile, Title, Squadmate (for `agent` nodes), Instructions, From/To connection rows, multi-select `+ Connect to a step` triggers per output port, Duplicate step, and Delete step.
-- `BuilderGuide.tsx` — client file (`"use client"`). Floating how-to guide card (`aside.builder-guide`) showing desktop or phone instructions and keyboard hints.
+- `BuilderGuide.tsx` — client file (`"use client"`). Floating how-to guide card (`aside.builder-guide`) showing instructions and keyboard hints for the current view (graph or step list).
 - `PetraRunPanel.tsx` — client file (`"use client"`). Side log (`aside.builder-petra-log`) showing Petra's `Squadmate` in `planning`, `running`, `waiting`, `done`, and `idle` states alongside an `AgentRun` step list with Stop and Close controls.
 - `agent.ts` — client file (`"use client"`). Creates one browser UI SDK agent bridge (`getBuilderAgent`), registers WebMCP tools with `registerTools(agent, { allow: (step) => !step.confirm })` via `registerBuilderAgentTools`, and wires the confirmation handler for scripted deletes (`setBuilderAgentConfirmHandler`).
 - `copy.ts` — shared module (not client-only). Localized English and Arabic labels, guide steps, command palette labels, and palette item overrides.
