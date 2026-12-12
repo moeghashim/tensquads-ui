@@ -1,0 +1,91 @@
+// @vitest-environment node
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { gateCheck } from "./gate-check.mjs";
+
+let temp: string;
+let cwd: string;
+const execute = vi.fn((_script: string) => 0);
+const version = vi.fn(async () => "10.34.9");
+const gate = (step: "test" | "lint") => gateCheck(step, { cwd, temp, version, execute });
+
+beforeEach(() => {
+	temp = mkdtempSync(join(tmpdir(), "gate-check-"));
+	cwd = join(temp, "checkout");
+	mkdirSync(cwd);
+	execFileSync("git", ["init", "--quiet"], { cwd });
+	writeFileSync(join(cwd, "tracked"), "initial");
+	writeFileSync(join(cwd, "pnpm-lock.yaml"), "lock");
+	execFileSync("git", ["add", "."], { cwd });
+	execute.mockClear();
+});
+
+afterEach(() => rmSync(temp, { recursive: true, force: true }));
+
+it("runs only Next after check:all passes on the same tree and consumes the receipt", async () => {
+	await gate("test");
+	await gate("lint");
+	await gate("lint");
+	expect(execute.mock.calls).toEqual([["check:all"], ["check:next"], ["check"]]);
+});
+
+it.each(["tracked", "new file", "pnpm-lock.yaml"])("falls back after changing %s", async (name) => {
+	await gate("test");
+	writeFileSync(join(cwd, name), "changed");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+});
+
+it("requires a receipt outside the checkout", async () => {
+	await gateCheck("test", { cwd, temp: cwd, version, execute });
+	await gateCheck("lint", { cwd, temp: cwd, version, execute });
+	expect(execute.mock.calls).toEqual([["check:all"], ["check"]]);
+});
+
+it("invalidates a previous pass when check:all fails", async () => {
+	await gate("test");
+	execute.mockReturnValueOnce(2);
+	expect(await gate("test")).toBe(2);
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+});
+
+it("does not attest changes made during check:all", async () => {
+	execute.mockImplementationOnce(() => {
+		writeFileSync(join(cwd, "tracked"), "changed during checks");
+		return 0;
+	});
+	await gate("test");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+});
+
+it("requires the same pnpm version", async () => {
+	await gate("test");
+	version.mockResolvedValueOnce("11.0.0");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+});
+
+it("preserves staged work and includes unstaged and untracked content", async () => {
+	const index = () => execFileSync("git", ["write-tree"], { cwd, encoding: "utf8" });
+	const staged = index();
+	writeFileSync(join(cwd, "tracked"), "unstaged");
+	writeFileSync(join(cwd, "extra"), "first");
+	await gate("test");
+	writeFileSync(join(cwd, "extra"), "second");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+	expect(index()).toBe(staged);
+});
+
+it("falls back when Git is told to ignore a tracked change", async () => {
+	await gate("test");
+	execFileSync("git", ["update-index", "--assume-unchanged", "tracked"], { cwd });
+	writeFileSync(join(cwd, "tracked"), "hidden edit");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+});
