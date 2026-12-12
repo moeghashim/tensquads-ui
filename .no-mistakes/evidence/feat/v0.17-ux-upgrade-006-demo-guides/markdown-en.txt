@@ -1,0 +1,12 @@
+/nodes.md?locale=en
+Phones open the list of steps. Graph view fits the graph to the canvas. List of steps returns to the list. Show next step follows the first outgoing connection. Escape hides the hint and returns focus to the step. Open Guide for all instructions.
+
+/chat.md?locale=en
+The numbered guide follows the current reply. The hero contains the only Replay button. Use it to restart the conversation.
+
+/dashboards/home.md?locale=en
+## How it works
+An assistant cannot approve money without you.
+
+/dashboards/admin.md?locale=en
+## How it works

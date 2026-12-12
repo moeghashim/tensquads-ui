@@ -1,0 +1,35 @@
+nodes (en)
+## How to build a workflow
+
+Phones open the list of steps. Graph view fits the graph to the canvas. List of steps returns to the list. Show next step follows the first outgoing connection. Escape hides the hint and returns focus to the step. Open Guide for all instructions.
+
+- **Add** · Drag a step from the palette, or press it (`A`)
+- **Commands** · Jump to steps, run actions, or switch pages (`⌘K`)
+- **Connect** · Drag from the dot on a step’s edge to the next step (`Inspector`)
+
+chat (en)
+No live model. Petra’s reply is a scripted OpenUI stream.
+
+The numbered guide follows the current reply. The hero contains the only Replay button. Use it to restart the conversation.
+
+> Set up a store for me
+
+I have a plan ready. Update any details, then approve it to continue.
+
+dashboards/home (en)
+An assistant cannot approve money without you.
+
+## How it works
+
+Full-width demo of the tensquads AppShell, StatTile grid, 14-day revenue BarChart and ApprovalCard queue.
+
+In a WebMCP browser, an assistant can read this dashboard and answer questions.
+
+dashboards/admin (en)
+Demo data
+
+## How it works
+
+Full-width demo of the platform admin workspace with company filters, BarChart trends, Bars and Squad images.
+
+## Companies

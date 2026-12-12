@@ -1,0 +1,10 @@
+/nodes.md  Phones open the list of steps. Graph view fits the graph to the canvas. List of steps returns to the list. Show next step follows the first outgoing connection. Escape hides the hint and returns focus to the step. Open Guide for all instructions.
+/chat.md  The numbered guide follows the current reply. The hero contains the only Replay button. Use it to restart the conversation.
+/dashboards/home.md  ## How it works
+/dashboards/home.md  An assistant cannot approve money without you.
+/dashboards/admin.md  ## How it works
+/nodes.md?locale=ar  على الهاتف، تظهر قائمة الخطوات أولًا. يتيح «عرض المخطط» رؤية المخطط كاملًا، وتتيح «قائمة الخطوات» العودة إلى القائمة. يتيح «عرض الخطوة التالية» تتبّع أول رابط صادر. يخفي مفتاح Escape التلميح ويعيد التركيز إلى الخطوة. يضم «الدليل» كل التعليمات.
+/chat.md?locale=ar  يتابع الدليل المرقّم الرد الحالي. يوجد زر إعادة العرض في مقدمة الصفحة فقط. اضغط عليه لبدء المحادثة من جديد.
+/dashboards/home.md?locale=ar  ## كيف تعمل اللوحة؟
+/dashboards/home.md?locale=ar  لا يمكن للمساعد الموافقة على أي مبلغ من دونك.
+/dashboards/admin.md?locale=ar  ## كيف تعمل اللوحة؟
