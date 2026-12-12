@@ -19,6 +19,10 @@ export function normalizeSpecPath(filePath, e2eDir = "e2e") {
 	return `${prefix}${normalized}`;
 }
 
+export function executionId(specId, projectName) {
+	return projectName ? `${projectName}\0${specId}` : specId;
+}
+
 export function extractDurationsFromReport(report, e2eDir = "e2e", byTest = false) {
 	const totalsMs = new Map();
 
@@ -29,24 +33,18 @@ export function extractDurationsFromReport(report, e2eDir = "e2e", byTest = fals
 			for (const spec of suite.specs) {
 				const rawFile = suiteFile || (typeof spec.file === "string" && spec.file.length > 0 ? spec.file : "");
 				if (!rawFile) continue;
-				const specPath = byTest ? spec.id : normalizeSpecPath(rawFile, e2eDir);
-				if (!specPath) throw new Error("Missing Playwright test ID");
-				let specMs = 0;
-				if (Array.isArray(spec.tests)) {
-					for (const test of spec.tests) {
-						if (!Array.isArray(test.results)) continue;
-						for (const result of test.results) {
-							if (
-								typeof result.duration === "number" &&
-								Number.isFinite(result.duration) &&
-								result.duration >= 0
-							) {
-								specMs += result.duration;
-							}
-						}
+				if (byTest && !spec.id) throw new Error("Missing Playwright test ID");
+				const file = normalizeSpecPath(rawFile, e2eDir);
+				if (!byTest && !totalsMs.has(file)) totalsMs.set(file, 0);
+				for (const test of Array.isArray(spec.tests) ? spec.tests : []) {
+					const key = byTest ? executionId(spec.id, test.projectName) : file;
+					let ms = totalsMs.get(key) ?? 0;
+					for (const result of Array.isArray(test.results) ? test.results : []) {
+						if (typeof result.duration === "number" && Number.isFinite(result.duration) && result.duration >= 0)
+							ms += result.duration;
 					}
+					totalsMs.set(key, ms);
 				}
-				totalsMs.set(specPath, (totalsMs.get(specPath) ?? 0) + specMs);
 			}
 		}
 

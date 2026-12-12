@@ -4,6 +4,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { executionId } from "./e2e-durations.mjs";
+
 const DEFAULT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 function compareStrings(a, b) {
@@ -186,16 +188,15 @@ export function reportTests(report, executed = false) {
 					(spec.ok === false ||
 						!["expected", "skipped"].includes(test.status) ||
 						test.results?.length !== 1 ||
-						(test.status === "skipped"
-							? test.results[0].status !== "skipped"
-							: test.results[0].status !== test.expectedStatus))
+						test.results[0].status !== test.expectedStatus ||
+						(test.status === "skipped") !== (test.expectedStatus === "skipped"))
 				) {
 					throw new Error(`Missing or unexpected result for ${spec.id}`);
 				}
 				rows.push({
-					id: spec.id,
+					id: executionId(spec.id, test.projectName),
 					file: `e2e/${file}`,
-					title: [...path, spec.title].join(" "),
+					title: [test.projectName, ...path, spec.title].filter(Boolean).join(" "),
 					project: test.projectName ?? "",
 					tags: spec.tags ?? [],
 				});
@@ -214,16 +215,12 @@ export function checkIds(expected, actual) {
 	}
 }
 
-// The selector's width and file weights remain authoritative for non-full plans.
-export function planExecution(selection, report, weights, count, fileWeights = {}) {
-	if (selection.mode === "none") return { kind: "files", shards: [] };
-	if (selection.mode === "selected")
-		return { kind: "files", shards: assignShards(selection.specs, fileWeights, selection.shardCount) };
-	if (selection.mode !== "full") throw new Error("Unknown e2e selection");
+export function planExecution(report, weights, count, fileWeights = {}) {
 	const rows = reportTests(report);
 	const ids = rows.map((row) => row.id);
 	const inventoryDigest = digest(rows);
 	const byId = new Map(rows.map((row) => [row.id, row]));
+	if (byId.size !== rows.length) throw new Error("Cannot distinguish Playwright executions");
 	function fallback(reason) {
 		const files = [...new Set(rows.map((row) => row.file))];
 		const shards = assignShards(files, fileWeights, count).map(({ files }) => ({
@@ -236,8 +233,6 @@ export function planExecution(selection, report, weights, count, fileWeights = {
 		return fallback("non-parallel suite");
 	if (report.config.projects.length !== 1 || new Set(rows.map((row) => row.project)).size > 1)
 		return fallback("multiple projects");
-	if (rows.some((row) => row.project)) return fallback("named project");
-	if (byId.size !== rows.length) return fallback("duplicate IDs");
 	if (new Set(rows.map((row) => row.title)).size !== rows.length) return fallback("duplicate titles");
 	if (rows.some((row) => /[\r\n\0]/.test(row.title) || row.tags.some((tag) => !row.title.includes(`@${tag}`))))
 		return fallback("ambiguous filter");
@@ -287,7 +282,6 @@ export function prepareShard(spec, expectedDigest) {
 	const { shardIndex, shardCount } = parseShardSpec(spec);
 	const report = listTests([]);
 	const plan = planExecution(
-		{ mode: "full" },
 		report,
 		loadDurations(resolve(DEFAULT_ROOT, "e2e/test-durations.json")).durations,
 		shardCount,

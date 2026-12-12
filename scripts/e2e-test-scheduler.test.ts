@@ -1,17 +1,19 @@
+import { execFileSync } from "node:child_process";
 import ParallelReporter from "./e2e-parallel.mjs";
 import { describe, expect, it } from "vitest";
-import { planExecution, verifyReports, reportTests } from "./e2e-shards.mjs";
+import { planExecution, verifyReports, reportTests, checkIds } from "./e2e-shards.mjs";
 import { buildDurationsPayload } from "./e2e-durations.mjs";
 
-function spec(id: string, title = id, status = "expected") {
+function spec(id: string, title = id, status = "expected", projectName = "") {
 	return {
 		id,
 		title,
 		tags: [] as string[],
 		tests: [
 			{
+				projectName,
 				status,
-				expectedStatus: "passed",
+				expectedStatus: status === "skipped" ? "skipped" : "passed",
 				results: [{ status: status === "skipped" ? "skipped" : "passed", duration: 1250 }],
 			},
 		],
@@ -23,18 +25,21 @@ function inventory(...specs: ReturnType<typeof spec>[]) {
 		suites: [{ file: "a.spec.ts", specs }],
 	};
 }
-const full = { mode: "full" };
 const report = inventory(spec("a", "a (.+)"), spec("b", "b", "skipped"), spec("c"));
 const weights = { a: 10, b: 2 };
 describe("full e2e scheduling", () => {
 	it("uses measured seconds and the median for unknown IDs regardless of discovery order", () => {
-		const plan = planExecution(full, report, weights, 2);
+		const four = inventory(...report.suites[0]!.specs, spec("d"));
+		const plan = planExecution(four, weights, 2);
 		expect(plan.kind).toBe("tests");
-		expect(plan.shards.map((s) => s.ids)).toEqual([["a"], ["b", "c"]]);
-		expect(planExecution(full, inventory(...report.suites[0]!.specs.toReversed()), weights, 2)).toEqual(plan);
-		expect(planExecution(full, inventory(), {}, 3).shards.flatMap((s) => s.ids)).toEqual([]);
+		expect(plan.shards.map((s) => s.ids)).toEqual([
+			["a", "b"],
+			["c", "d"],
+		]);
+		expect(planExecution(inventory(...four.suites[0]!.specs.toReversed()), weights, 2)).toEqual(plan);
+		expect(planExecution(inventory(), {}, 3).shards.flatMap((s) => s.ids)).toEqual([]);
 		expect(
-			planExecution(full, report, {}, 14)
+			planExecution(report, {}, 14)
 				.shards.flatMap((s) => s.ids)
 				.sort(),
 		).toEqual(["a", "b", "c"]);
@@ -44,16 +49,39 @@ describe("full e2e scheduling", () => {
 			c: 1.25,
 		});
 	});
-	it("preserves the selector width, files and file weights without discovery", () => {
-		expect(planExecution({ mode: "none" }, null, {}, 14).shards).toEqual([]);
-		const specs = ["a", "b", "c", "d"];
-		const selected = planExecution({ mode: "selected", specs, shardCount: 2 }, null, {}, 14, {
-			a: 10,
-			b: 2,
-			c: 2,
-			d: 2,
-		});
-		expect(selected.shards.map((s) => s.files)).toEqual([["a"], ["b", "c", "d"]]);
+	it("runs only the selected files at the selector width", () => {
+		const select = (files: string[]) =>
+			JSON.parse(
+				execFileSync(
+					process.execPath,
+					[
+						"scripts/e2e-select.mjs",
+						"--files-json",
+						JSON.stringify(files),
+						"--durations",
+						"scripts/fixtures/e2e-select-durations.json",
+					],
+					{ encoding: "utf8" },
+				),
+			);
+		expect(select(["README.md"])).toMatchObject({ mode: "none", shards: [], shardCount: 0 });
+		const files = ["e2e/canvas-flow.spec.ts", "e2e/preview.spec.ts"];
+		const selected = select(files);
+		expect(selected).toMatchObject({ mode: "selected", specs: files, shards: [1, 2], shardCount: 2 });
+		const assigned = selected.shards.map((index: number) =>
+			execFileSync(
+				process.execPath,
+				[
+					"scripts/e2e-shards.mjs",
+					"--shard",
+					`${index}/${selected.shardCount}`,
+					"--files-json",
+					JSON.stringify(selected.specs),
+				],
+				{ encoding: "utf8" },
+			).trim(),
+		);
+		expect(assigned.sort()).toEqual(files);
 	});
 	it("keeps unsafe inventories together by file", () => {
 		const serial = inventory(spec("a"), spec("b"));
@@ -66,25 +94,78 @@ describe("full e2e scheduling", () => {
 		projects.config.projects.push({});
 		const tagged = inventory(spec("a"));
 		tagged.suites[0]!.specs[0]!.tags.push("external");
-		for (const input of [
-			serial,
-			projects,
-			tagged,
-			inventory(spec("a"), spec("a")),
-			inventory(spec("a"), spec("b", "a")),
-			inventory(spec("a"), spec("b", "A")),
-			inventory(spec("a", "x".repeat(100000))),
-			inventory(spec("a", "multi\nline")),
-		]) {
-			const plan = planExecution(full, input, {}, 4);
+		for (const [input, ids] of [
+			[serial, ["a", "b"]],
+			[projects, ["a"]],
+			[tagged, ["a"]],
+			[inventory(spec("a"), spec("b", "a")), ["a", "b"]],
+			[inventory(spec("a"), spec("b", "A")), ["a", "b"]],
+			[inventory(spec("a", "x".repeat(100000))), ["a"]],
+			[inventory(spec("a", "multi\nline")), ["a"]],
+		] as const) {
+			input.suites.push({ file: "b.spec.ts", specs: [spec("other")] });
+			const plan = planExecution(input, {}, 3);
 			expect(plan.kind).toBe("files");
-			expect(plan.shards.filter((s) => s.ids.length)).toHaveLength(1);
-			expect(plan.shards.flatMap((s) => s.ids)).toEqual(reportTests(input).map((row) => row.id));
+			expect(plan.shards.map((shard) => shard.ids)).toEqual([ids, ["other"], []]);
+			const files = ["e2e/a.spec.ts", "e2e/b.spec.ts"];
+			expect(
+				plan.shards.map((shard) => files.filter((file) => shard.args.some((arg) => new RegExp(arg).test(file)))),
+			).toEqual([[files[0]], [files[1]], []]);
 		}
 	});
 
+	it("checks project executions with a shared spec ID through discovery and report verification", () => {
+		const shared = spec("a", "shared", "expected", "webkit");
+		shared.tests.push(spec("a", "shared", "expected", "chromium").tests[0]!);
+		const input = inventory(shared);
+		input.config.projects.push({});
+		const plan = planExecution(input, {}, 1);
+		const ids = ["chromium\0a", "webkit\0a"];
+		expect(plan.kind).toBe("files");
+		expect(plan.shards[0]!.ids).toEqual(ids);
+		expect(new RegExp(plan.shards[0]!.args[0]!).test("e2e/a.spec.ts")).toBe(true);
+		const listed = reportTests(input).map((row) => row.id);
+		checkIds(plan.shards[0]!.ids, listed);
+		verifyReports(
+			[
+				{
+					manifest: {
+						inventory: ids,
+						ids,
+						inventoryDigest: plan.inventoryDigest,
+						planDigest: "same",
+						shardIndex: 1,
+						shardCount: 1,
+					},
+					report: input,
+				},
+			],
+			1,
+		);
+		expect(buildDurationsPayload({ reports: [input], byTest: true }).durations).toEqual({
+			"chromium\0a": 1.25,
+			"webkit\0a": 1.25,
+		});
+		expect(() => planExecution(inventory(shared, shared), {}, 1)).toThrow("Cannot distinguish Playwright executions");
+	});
+
+	it("matches the full Playwright title for one named project", () => {
+		const plan = planExecution(inventory(spec("a", "a (.+)", "expected", "Chrome")), {}, 1);
+		expect(plan.kind).toBe("tests");
+		expect(plan.shards[0]!.ids).toEqual(["Chrome\0a"]);
+		const grep = new RegExp(plan.shards[0]!.args[1]!);
+		expect(grep.test("Chrome a.spec.ts a (.+)")).toBe(true);
+		expect(grep.test("a.spec.ts a (.+)")).toBe(false);
+	});
+
+	it("rejects a required test reported as skipped", () => {
+		const skipped = spec("a", "a", "skipped");
+		skipped.tests[0]!.expectedStatus = "passed";
+		expect(() => reportTests(inventory(skipped), true)).toThrow("Missing or unexpected result");
+	});
+
 	it("checks each report and the union, counting planned skips", () => {
-		const plan = planExecution(full, report, weights, 2);
+		const plan = planExecution(report, weights, 2);
 		const entries = plan.shards.map((shard, i) => ({
 			manifest: {
 				...shard,
@@ -143,7 +224,7 @@ describe("full e2e scheduling", () => {
 			...inventory(),
 			suites: failures.map(([file, id, title]) => ({ file, specs: [spec(id, title, "unexpected")] })),
 		};
-		const plan = planExecution(full, replay, {}, 14);
+		const plan = planExecution(replay, {}, 14);
 		expect(plan.kind).toBe("tests");
 		for (const [file, id, title] of failures) {
 			const matches = plan.shards.filter((s) => s.args.length && new RegExp(s.args[1]).test(file + " " + title));
