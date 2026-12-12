@@ -76,7 +76,7 @@ function snapshot(cwd, file) {
 				"-z",
 				"--",
 				"design",
-				"templates",
+				":(glob)templates/*/**",
 			)
 		) {
 			return undefined;

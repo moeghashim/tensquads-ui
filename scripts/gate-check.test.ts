@@ -42,7 +42,7 @@ it("requires a passing test and reuses its receipt across lint retries", async (
 	expect(execute.mock.calls.flat()).toEqual(["check", "check:all", "check:next", "check:next", "check:next"]);
 });
 
-it.each(["design/.DS_Store", "templates/.DS_Store", "templates/dashboard/dist/bundle.js"])(
+it.each(["design/.DS_Store", "templates/dashboard/dist/bundle.js"])(
 	"declines reuse while %s is ignored",
 	async (path) => {
 		writeFileSync(join(cwd, ".gitignore"), ".DS_Store\ndist/\n");
@@ -135,7 +135,7 @@ it("detects a new ignored empty template directory", async () => {
 	expect(execute).toHaveBeenLastCalledWith("check");
 });
 
-it.each(["test-results/report", "apps/preview/.wrangler/deploy/config.json"])("reuses the receipt after writing %s", async (path) => {
+it.each(["test-results/report", "apps/preview/.wrangler/deploy/config.json", "templates/.DS_Store"])("reuses the receipt after writing %s", async (path) => {
 	writeFileSync(join(cwd, ".gitignore"), "/test-results/\n.wrangler/\n.DS_Store\n");
 	await gate("test");
 	mkdirSync(dirname(join(cwd, path)), { recursive: true });
