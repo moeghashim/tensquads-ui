@@ -1,0 +1,26 @@
+playwright-json-shard-1 | screenshots-shard-1 | item-1.png, item-28.png | assigned weight 29 | expected results 2
+playwright-json-shard-2 | screenshots-shard-2 | item-2.png, item-27.png | assigned weight 29 | expected results 2
+playwright-json-shard-3 | screenshots-shard-3 | item-26.png, item-3.png | assigned weight 29 | expected results 2
+playwright-json-shard-4 | screenshots-shard-4 | item-25.png, item-4.png | assigned weight 29 | expected results 2
+playwright-json-shard-5 | screenshots-shard-5 | item-24.png, item-5.png | assigned weight 29 | expected results 2
+playwright-json-shard-6 | screenshots-shard-6 | item-23.png, item-6.png | assigned weight 29 | expected results 2
+playwright-json-shard-7 | screenshots-shard-7 | item-22.png, item-7.png | assigned weight 29 | expected results 2
+playwright-json-shard-8 | screenshots-shard-8 | item-21.png, item-8.png | assigned weight 29 | expected results 2
+playwright-json-shard-9 | screenshots-shard-9 | item-20.png, item-9.png | assigned weight 29 | expected results 2
+playwright-json-shard-10 | screenshots-shard-10 | item-10.png, item-19.png | assigned weight 29 | expected results 2
+playwright-json-shard-11 | screenshots-shard-11 | item-11.png, item-18.png | assigned weight 29 | expected results 2
+playwright-json-shard-12 | screenshots-shard-12 | item-12.png, item-17.png | assigned weight 29 | expected results 2
+playwright-json-shard-13 | screenshots-shard-13 | item-13.png, item-16.png | assigned weight 29 | expected results 2
+playwright-json-shard-14 | screenshots-shard-14 | item-14.png, item-15.png | assigned weight 29 | expected results 2
+Verified 28 distinct browser executions across 14 artifacts at f98218e6fee2de8cd604b8ed71880d0e0ce54da0, inventory e45ba0feeda3144f3753e7f4a3ff492a042b79717aada33913a56162668c0de0.
+Wrote 28 test durations (3.37s total) to {run-worktree}/.phase-shards/durations.json
+Missing artifact rejected (exit 1): Missing shard reports
+Mixed revisions rejected (exit 1): Error: Expected 14 manifests from one commit
+Mixed revisions rejected (exit 1): Invalid or mismatched producer commit
+Duplicate execution replacing an assigned test rejected (exit 1): Missing, extra or duplicate Playwright IDs
+Unexpected browser assertion failure rejected (exit 1): Playwright reported errors or unexpected results
+Collection failure rejected (exit 1): Playwright reported errors or unexpected results
+none index=1 count=0 exit=0: has_files=false
+selected index=1 count=1 exit=0: has_files=true files<<EOF e2e/work.spec.ts EOF
+selected index=14 count=1 exit=0: has_files=false
+selected index=1 count=5 exit=1: ::error::E2E plan has 5 shards but the selector supports at most 4.
