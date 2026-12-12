@@ -861,7 +861,7 @@ function ComponentPage() {
 					resolveHref={(href) =>
 						rewriteRepoLink(href, `packages/ui/src/react/${componentDocumentName(name)}`, {
 							mode: "html",
-							siteHref: (sitePath, hash) => formatSiteHref(sitePath, hash, search),
+							siteHref: (sitePath, hash) => formatSiteHref(sitePath, hash, pageSearch),
 						})
 					}
 					labels={{
@@ -1193,7 +1193,7 @@ function PhonePreview({ title, locale, direction, theme, onThemeChange }: Compon
 	const src = router.buildLocation({
 		to: "/components/$name",
 		params: { name: title },
-		search: { ...search, frame: true, locale, dir: direction, theme },
+		search: { ...search, siteSearch: search, frame: true, locale, dir: direction, theme },
 	}).href;
 	useEffect(() => {
 		const receiveMessage = (event: MessageEvent) => {
@@ -1230,17 +1230,26 @@ function useSelectedExample() {
 
 function PreviewGuide({ locale }: { locale: Locale }) {
 	const guide = useSelectedExample();
-	const frame = useRouterState({
-		select: (state) => (state.location.search as Record<string, unknown>).frame === true,
+	const search = useRouterState({
+		select: (state) => state.location.search as Record<string, unknown> & { siteSearch?: Record<string, unknown> },
 	});
+	const frame = search.frame === true;
 	return guide ? (
-		<GuidedExample key={guide.task.example + locale} guide={guide} locale={locale} frame={frame} />
+		<GuidedExample
+			key={guide.task.example + locale}
+			guide={guide}
+			locale={locale}
+			frame={frame}
+			siteSearch={frame ? (search.siteSearch ?? {}) : search}
+		/>
 	) : null;
 }
 
 function ComponentExample({ locale, direction, theme, onThemeChange }: ComponentExampleProps) {
 	const { name } = Route.useParams();
-	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
+	const { example: _example, siteSearch: _siteSearch, ...search } = useRouterState({
+		select: (state) => state.location.search as Record<string, unknown>,
+	});
 	const stream = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`];
 	if (name === "Node") return <NodePreview locale={locale} />;
 	if (name === "AgentRun")

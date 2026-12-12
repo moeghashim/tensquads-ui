@@ -27,6 +27,12 @@ test("task search follows the highlighted result and restores focus", async ({ p
 	await page.keyboard.press("ArrowDown");
 	await page.keyboard.press("Enter");
 	await expect(page).toHaveURL(/\/components\/CurrencyInput\?/);
+	await page.keyboard.press("ControlOrMeta+k");
+	await field.fill("edit prices");
+	await expect(dialog.getByRole("heading", { name: "RecordTable", exact: true })).toBeVisible();
+	await dialog.getByRole("link", { name: "Try it" }).click();
+	await expect(page).toHaveURL(/RecordTable\?.*example=edit-price/);
+	await expect(page.getByRole("region", { name: "Edit a price", exact: true })).toBeVisible();
 });
 test("closing header search returns focus to its button", async ({ page }) => {
 	await openPreview(page, enLight, "/components");

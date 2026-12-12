@@ -61,5 +61,7 @@ test.each(["en", "ar"] as const)(
 		expect(
 			preview.getByRole("link", { name: locale === "en" ? "Try it" : "تجربة المثال" }).getAttribute("href"),
 		).toBe("/components/RecordTable?example=stock");
+		fireEvent.change(input, { target: { value: "—" } });
+		expect(screen.queryAllByRole("option")).toHaveLength(0);
 	},
 );

@@ -18,7 +18,7 @@ import {
 } from "@ui-sdk/react/command";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../state";
-import { type GalleryTask, taskParams } from "../task-index";
+import { componentExample, type GalleryTask } from "../task-index";
 import { resultCount, score } from "../task-search";
 import { useCloseDocsDrawer } from "./docs-drawer-context";
 import { SearchRecovery } from "./search-recovery";
@@ -105,6 +105,7 @@ export function GalleryCommandDialog({
 	const results = [...rankSiteCommands(primaryGroups, query), ...rankSiteCommands(groups, query)];
 	const current = results.find((row) => row.item.id === highlight) ?? results[0];
 	const task = current?.task;
+	const guide = task?.kind === "component" ? (task.example ? task : componentExample(task.name)) : undefined;
 	const reset = () => {
 		setQuery("");
 		setHighlight(null);
@@ -204,13 +205,13 @@ export function GalleryCommandDialog({
 									</>
 								)}
 								<div className="task-search__actions">
-									{task?.kind === "component" && task.example && (
+									{guide && (
 										<Button
 											size="sm"
 											render={
 												<Link
-													to={task.route as never}
-													search={{ ...search, ...taskParams(task) } as never}
+													to={guide.route as never}
+													search={{ ...search, example: guide.example } as never}
 													onClick={(event) => {
 														if (
 															event.button !== 0 ||

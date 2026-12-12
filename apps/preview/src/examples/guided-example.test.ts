@@ -13,3 +13,8 @@ test.each(["en", "ar"] as const)("guided OpenUI samples parse in %s", (locale) =
 		expect(result.root).toBeTruthy();
 	}
 });
+
+test("only an omitted example ID opens the default guide", () => {
+	expect(selectedExample("Button", undefined)?.task.example).toBe("submit-once");
+	expect(selectedExample("Button", "edit-price")).toBeUndefined();
+});

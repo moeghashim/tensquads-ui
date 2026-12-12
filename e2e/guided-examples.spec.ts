@@ -43,13 +43,17 @@ test("Enter saves a price and moves down, Retry saves the retained draft", async
 	await expect(status).toContainText("Edit Silk Abaya");
 });
 test("pending Submit ignores a second press and Reset restores the count", async ({ page }) => {
+	await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
 	const guide = await openExample(page, "Button", "submit-once", "Submit once");
 	const submit = guide.getByRole("button", { name: "Submit", exact: true });
 	const status = guide.locator('p[role="status"][aria-live="polite"]');
+	await page.clock.pauseAt(new Date("2026-01-01T01:00:00Z"));
 	await submit.press("Enter");
 	await expect(status).toHaveText("Submitting…");
 	await page.keyboard.press("Enter");
+	await page.clock.runFor(2000);
 	await expect(status).toHaveText("Submissions: 1");
+	await page.clock.resume();
 	await reset(guide);
 	await expect(status).toHaveText("Submissions: 0");
 	await guide.getByRole("link", { name: "Next example" }).click();
@@ -104,4 +108,22 @@ test("task jumps and rail content fit behind site search", async ({ page }) => {
 	await expectAccessible(page);
 	await dialog.getByRole("link", { name: "Try it" }).click();
 	await expect(page).toHaveURL(/RecordTable\?.*example=edit-price/);
+});
+
+test("Next example in a phone preview preserves the site settings", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto("/components/Button?example=submit-once&locale=en&dir=ltr&theme=system");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const stage = page.locator(".stage-box");
+	await stage.getByRole("radio", { name: "العربية" }).click();
+	await stage.getByRole("radio", { name: "390px" }).click();
+	await page.frameLocator("iframe.comp-stage-phone").getByRole("link", { name: "المثال التالي" }).click();
+	await expect(page).toHaveURL(
+		(url) =>
+			url.pathname === "/components/AgentRun" &&
+			url.searchParams.get("example") === "finish-step" &&
+			url.searchParams.get("locale") === "en" &&
+			url.searchParams.get("dir") === "ltr" &&
+			url.searchParams.get("theme") === "system",
+	);
 });

@@ -226,6 +226,10 @@ export const componentExamples = [
 	},
 ] as const satisfies readonly GalleryTask[];
 
+export function componentExample(name: string, id?: unknown) {
+	return componentExamples.find((task) => task.name === name && (id === undefined || task.example === id));
+}
+
 export const taskIndex: GalleryTask[] = [
 	...(Object.keys(components) as ComponentName[]).map((name) => ({
 		kind: "component" as const,

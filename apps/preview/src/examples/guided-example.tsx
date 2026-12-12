@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@tensquads/ui/react";
 import { useState } from "react";
 import type { Locale } from "../state";
-import { componentExamples, taskPhrase } from "../task-index";
+import { componentExample, componentExamples, taskPhrase } from "../task-index";
 import { EditPrice, products } from "./edit-price";
 import priceCode from "./edit-price.tsx?raw";
 import { dispatch, FinishStep } from "./finish-step";
@@ -52,9 +52,7 @@ const samples = {
 };
 
 export function selectedExample(name: string, id: unknown) {
-	const task =
-		componentExamples.find((task) => task.name === name && task.example === id) ??
-		componentExamples.find((task) => task.name === name);
+	const task = componentExample(name, id);
 	return task && { ...samples[task.example], task };
 }
 
@@ -62,10 +60,12 @@ export function GuidedExample({
 	guide,
 	locale,
 	frame,
+	siteSearch,
 }: {
 	guide: NonNullable<ReturnType<typeof selectedExample>>;
 	locale: Locale;
 	frame: boolean;
+	siteSearch: Record<string, unknown>;
 }) {
 	const [attempt, reset] = useState(0);
 	const { task, Demo, instruction } = guide;
@@ -98,7 +98,7 @@ export function GuidedExample({
 								target={frame ? "_top" : undefined}
 								to="/components/$name"
 								params={{ name: next.name }}
-								search={(prev) => ({ ...prev, frame: undefined, example: next.example })}
+								search={() => ({ ...siteSearch, example: next.example })}
 							/>
 						}
 					>
