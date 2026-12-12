@@ -644,7 +644,12 @@ function ComponentPage() {
 								<PopoverTitle>{dsCopy.onPage}</PopoverTitle>
 								<nav aria-label={dsCopy.onPage}>
 									{tocItems.map((item) => (
-										<a key={item.id} href={`#${item.id}`} onClick={() => setMoreOpen(false)}>
+										<a
+											key={item.id}
+											href={`#${item.id}`}
+											aria-current={item.active ? "location" : undefined}
+											onClick={() => setMoreOpen(false)}
+										>
 											{item.label}
 										</a>
 									))}

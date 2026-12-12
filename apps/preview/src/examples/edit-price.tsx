@@ -59,6 +59,7 @@ export function EditPrice({ locale = "en" }: { locale?: "en" | "ar" }) {
 				cellStatus={saved ? { [`${saved}:price`]: "saved" } : {}}
 				onCellCommit={(id, _, value) => {
 					if (value === "") {
+						if (saved === id) setSaved("");
 						setMessage(ar ? "السعر مطلوب." : "Enter a price.");
 						return;
 					}
