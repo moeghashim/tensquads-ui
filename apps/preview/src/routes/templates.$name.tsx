@@ -24,7 +24,7 @@ import { OnboardingDemo } from "../../../../templates/onboarding/OnboardingDemo"
 import { Products } from "../../../../templates/products/Products";
 import { Settings, type SettingsProps, settingsCopy } from "../../../../templates/settings/Settings";
 import { TeamBoard } from "../../../../templates/team-board/TeamBoard";
-import { MarkdownProse, slugifyHeading } from "../components/docs/markdown-document";
+import { MarkdownProse } from "../components/docs/markdown-document";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure } from "../components/docs-rail";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
@@ -32,7 +32,7 @@ import { computeStageScale } from "../components/stage-scale";
 import { StageHeading, TemplateStages, TemplateTools, templateStages } from "../components/template-stages";
 import { siteCopy } from "../copy";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
-import { markdownPath } from "../markdown-path";
+import { markdownPath, slugifyHeading } from "../markdown-path";
 import { getPreviewState, type Locale } from "../state";
 import {
 	formatComponentCount,
@@ -470,6 +470,14 @@ function TemplatePage() {
 		media.addEventListener("change", update);
 		return () => media.removeEventListener("change", update);
 	}, []);
+
+	const previousTemplate = useRef(name);
+	useIsomorphicLayoutEffect(() => {
+		if (previousTemplate.current === name) return;
+		previousTemplate.current = name;
+		setStageTab("preview");
+		setExpandedFrom(null);
+	}, [name]);
 
 	const stageWidth = stageWidthChoice ?? (linked ? "native" : compactViewport ? "phone" : "fit");
 	useIsomorphicLayoutEffect(() => {

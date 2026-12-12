@@ -509,10 +509,19 @@ test("inline edits survive Expand and resizing, and the next template keeps the 
 		await bar.getByRole("radio", { name: width, exact: true }).click();
 		await expect(price).toContainText("950.00");
 	}
+	await bar.getByRole("radio", { name: "Code", exact: true }).click();
+	await expect(bar.getByRole("radio", { name: "Code", exact: true })).toBeChecked();
 	await page.locator(".sl-sidebar").getByRole("link", { name: "Dashboard", exact: true }).click();
 	await expect(page).toHaveURL(/\/templates\/dashboard/);
+	await expect(bar.getByRole("radio", { name: "Preview", exact: true })).toBeChecked();
 	await expect(bar.getByRole("radio", { name: "390px", exact: true })).toBeChecked();
 	await expect(page.locator(".stage-frame")).toHaveAttribute("data-width", "phone");
+	await bar.getByRole("button", { name: "Expand", exact: true }).click();
+	await expect(page.getByRole("dialog", { name: "Dashboard", exact: true })).toBeVisible();
+	await page.goBack();
+	await expect(page).toHaveURL(/\/templates\/products/);
+	await expect(page.locator(".sl-expand-dialog")).toBeHidden();
+	await expect(bar.getByRole("radio", { name: "Preview", exact: true })).toBeChecked();
 });
 
 test("template theme control follows the system and stage override", async ({ page }) => {

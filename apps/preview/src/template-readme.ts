@@ -1,3 +1,5 @@
+import { slugifyHeading } from "./markdown-path";
+
 export const REQUIRED_TEMPLATE_README_SECTIONS = [
 	"What it shows",
 	"Files",
@@ -68,9 +70,7 @@ export function parseTemplateSiblingDependencies(markdown: string, templateName:
 
 export function readStageGuide(readme: string, id: string) {
 	const sections = extractReadmeSection(readme, "What it shows").split(/^### /m).slice(1);
-	const section = sections.find(
-		(section) => section.split("\n", 1)[0]?.trim().toLowerCase().replaceAll(" ", "-") === id,
-	);
+	const section = sections.find((section) => slugifyHeading(section.split("\n", 1)[0] ?? "") === id);
 	if (!section) throw new Error(`Missing stage guide: ${id}`);
 	const file = /^- Files: `([^`]+)`/m.exec(section)?.[1];
 	if (!file) throw new Error(`Missing stage file: ${id}`);
