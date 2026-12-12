@@ -515,7 +515,7 @@ function routePages(locale: Locale): RoutePages {
 				chat.intro,
 				blocks(
 					chat.localOnly,
-					locale === "ar" ? "يتابع الدليل المرقّم الرد الحالي. يعيد زر إعادة العرض أعلى الصفحة بدء المحادثة." : "The numbered guide follows the current reply. Use Replay at the top to restart the conversation.",
+					locale === "ar" ? "يتابع الدليل المرقّم الرد الحالي. يوجد زر إعادة العرض في مقدمة الصفحة فقط. اضغط عليه لبدء المحادثة من جديد." : "The numbered guide follows the current reply. The hero contains the only Replay button. Use it to restart the conversation.",
 					`> ${chatFixture.request}`,
 					chatFixture.reply,
 					heading(2, chat.sideHeading),

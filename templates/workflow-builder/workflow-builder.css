@@ -295,6 +295,9 @@
 	.builder-stage:has([data-dragging]) .builder-hint {
 		visibility: hidden;
 	}
+	.builder-stage .builder-hint[hidden] {
+		display: none;
+	}
 	.builder-stage .builder-hint {
 		position: absolute;
 		margin-block-start: calc(-1 * var(--ts-space-3));
