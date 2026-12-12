@@ -28,6 +28,7 @@ import {
 	uiSdkVersion,
 	workerExample,
 } from "../src/get-started-examples";
+import { taskDescription, taskJumps, taskParams, taskText } from "../src/task-index";
 import { rewriteMarkdownRepoLinks } from "../src/markdown-links";
 import { markdownPath } from "../src/markdown-path";
 import { getMascotHeroCopy } from "../src/mascot-hero-copy";
@@ -52,6 +53,16 @@ import {
 } from "../src/template-readme";
 import { foundationMarkdown, mascotMotionMarkdown, mascotStates } from "./foundation-markdown";
 import { blocks, code, fence, heading, item, link } from "./markdown-format";
+
+function jumpSection(area: "components" | "templates", locale: Locale) {
+	const { title, entries } = taskJumps(area, locale);
+	if (!entries.length) return "";
+	return blocks(heading(2, title), entries.map(({ task, label }) => {
+		const params = new URLSearchParams(locale === "ar" ? { locale } : {});
+		for (const [key, value] of Object.entries(taskParams(task))) params.set(key, value);
+		return item(label, `${task.route}?${params}`);
+	}).join("\n"));
+}
 
 const repo = new URL("../../../", import.meta.url);
 const origin = "https://tensquads-ui-preview.mohanadgh.workers.dev";
@@ -305,6 +316,7 @@ function routePages(locale: Locale): RoutePages {
 				componentsLead,
 				blocks(
 					catalogSummary,
+					jumpSection("components", locale),
 					...(Object.keys(catalogGroups) as (keyof typeof catalogGroups)[]).map((group) =>
 						blocks(
 							heading(2, `${design.groups[group]} (${countNumbers.format(catalogGroups[group].length)})`),
@@ -321,17 +333,21 @@ function routePages(locale: Locale): RoutePages {
 				path: `/components/${name}`,
 				title: name,
 				description: design.componentLeads[name],
-				body: componentMarkdown(name),
+				body: blocks(
+					componentMarkdown(name),
+					heading(2, locale === "ar" ? "المهام" : "Tasks"),
+					taskText(`/components/${name}`),
+				),
 			})),
 		"/templates/": [
 			page(
 				"/templates",
 				templateListing.title,
 				templateListing.lead,
-				templateNames.map((name) => {
+				blocks(jumpSection("templates", locale), templateNames.map((name) => {
 					const { title, description } = templates[name][locale];
 					return item(title, markdownPath(`/templates/${name}`, locale), description);
-				}).join("\n"),
+				}).join("\n")),
 			),
 		],
 		"/templates/$name": templateNames.map((name) => {
@@ -344,6 +360,8 @@ function routePages(locale: Locale): RoutePages {
 				localized.title,
 				localized.description,
 				blocks(
+					heading(2, locale === "ar" ? "المهام" : "Tasks"),
+					taskText(`/${path}`),
 					heading(2, templateListing.whenTitle),
 					templateListing.whenLead(localized.title),
 					heading(3, templateListing.useTitle),
@@ -588,7 +606,7 @@ export function buildMarkdown() {
 		...index.sections.map(({ title, entries }) =>
 			blocks(
 				heading(2, title),
-				entries.map((entry) => item(entry.title, indexLink(entry, origin, true), entry.description)).join("\n"),
+				entries.map((entry) => item(entry.title, indexLink(entry, origin, true), taskDescription(entry))).join("\n"),
 			),
 		),
 	)}\n`;

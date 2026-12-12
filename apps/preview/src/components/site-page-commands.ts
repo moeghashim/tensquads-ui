@@ -1,7 +1,7 @@
-import type { CommandPaletteGroup } from "@tensquads/ui/react";
 import { createContext } from "react";
+import type { SiteCommandGroup } from "./site-command-palette";
 
-export const SitePageCommands = createContext<CommandPaletteGroup | undefined>(undefined);
+export const SiteCommandGroups = createContext<SiteCommandGroup[]>([]);
 
 /** The header search button fires this on pages that own ⌘K, such as the Nodes builder. */
 export const siteSearchEvent = "tensquads:site-search";

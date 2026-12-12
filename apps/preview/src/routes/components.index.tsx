@@ -1,17 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@tensquads/ui/react";
-import { useState } from "react";
+
+import { useContext } from "react";
 import { type ComponentName, catalogGroups, openUIComponents } from "../catalog";
+import { CatalogFilters } from "../components/catalog-filters";
 import { CatalogPreview } from "../components/catalog-preview";
+import { useClearDocsFilter } from "../components/docs-drawer-context";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
+import { SearchRecovery } from "../components/search-recovery";
+import { TaskJumps } from "../components/task-jumps";
 import { siteCopy } from "../copy";
 import { getPreviewState } from "../state";
+import { rankedComponents } from "../task-search";
 import "../styles/components-index.css";
 
 type Category = keyof typeof catalogGroups;
 type GroupTab = "all" | Category;
-type Filter = "all" | "openui" | "react";
 type ComponentsSearch = Record<string, unknown> & { group?: Category };
 
 function parseGroup(value: unknown): Category | undefined {
@@ -34,45 +39,69 @@ function ComponentsPage() {
 	const { locale, direction } = getPreviewState(search);
 	const copy = siteCopy[locale].designSystem;
 	const pageCopy = siteCopy[locale].componentPage;
-	const [query, setQuery] = useState("");
-	const [filter, setFilter] = useState<Filter>("all");
+	const { query, setQuery, filter, setFilter, includes } = useContext(CatalogFilters)!;
+	const clearFilter = useClearDocsFilter(setQuery);
 	const activeGroup: GroupTab = parseGroup(search.group) ?? "all";
-	const { group: _group, ...componentSearch } = search;
+	const { group: _group, item: selectedItem, stage: _stage, example: _example, ...componentSearch } = search;
 
 	const formatCount = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
-	const term = query.trim().toLocaleLowerCase(locale);
-
-	const groupsWithItems = categories.map((id) => {
-		const names = catalogGroups[id].filter((name) => {
-			const openUI = openUIComponents.has(name);
-			if ((filter === "openui" && !openUI) || (filter === "react" && openUI)) return false;
-			return `${name} ${copy.componentLeads[name]}`.toLocaleLowerCase(locale).includes(term);
-		});
-		return { id, names };
+	const matches = rankedComponents(query, includes);
+	const visible = matches.filter(({ id }) => activeGroup === "all" || activeGroup === id);
+	const searching = Boolean(query.trim());
+	const sidebarItem = (name: ComponentName) => ({
+		id: name,
+		active: selectedItem === name,
+		label: name,
+		to: "/components/$name",
+		params: { name },
+		search: componentSearch,
+		dir: "ltr" as const,
+	});
+	const sidebarGroups: DocsSidebarGroup[] = categories.map((id) => {
+		const items = matches.filter((item) => item.id === id).map(({ name }) => sidebarItem(name));
+		return {
+			id,
+			label: copy.groups[id],
+			count: formatCount.format(items.length),
+			items,
+			defaultOpen: activeGroup === "all" ? id === "actions" : id === activeGroup,
+			to: "/components",
+			search: { ...componentSearch, group: id },
+			active: activeGroup === id,
+		};
 	});
 
-	const visibleCategories = groupsWithItems.filter(({ names }) => names.length > 0);
-	const filteredTotal = groupsWithItems.reduce((sum, { names }) => sum + names.length, 0);
-	const selectedGroup = activeGroup === "all" ? null : groupsWithItems.find(({ id }) => id === activeGroup);
-
-	const sidebarGroups: DocsSidebarGroup[] = groupsWithItems.map(({ id, names }) => ({
-		id,
-		label: copy.groups[id],
-		count: formatCount.format(names.length),
-		defaultOpen: activeGroup === "all" ? id === "actions" : id === activeGroup,
-		to: "/components",
-		search: { ...componentSearch, group: id },
-		active: activeGroup === id,
-		items: names.map((name) => ({
-			id: name,
-			label: name,
-			to: "/components/$name",
-			params: { name },
-			search: componentSearch,
-			dir: "ltr" as const,
-		})),
-	}));
-
+	const renderGrid = (names: readonly ComponentName[]) => (
+		<div className="idx-grid">
+			{names.map((name) => {
+				const openUI = openUIComponents.has(name);
+				return (
+					<Link
+						className="idx-card component-card"
+						to="/components/$name"
+						params={{ name }}
+						search={componentSearch}
+						key={name}
+					>
+						<div className="idx-card__head">
+							<div className="idx-card__title-row">
+								<strong lang="en" dir="ltr">
+									{name}
+								</strong>
+								{openUI && (
+									<span className="idx-card__pill" lang="en" dir="ltr">
+										OpenUI
+									</span>
+								)}
+							</div>
+							<p>{copy.componentLeads[name]}</p>
+						</div>
+						<CatalogPreview name={name} locale={locale} direction={direction} />
+					</Link>
+				);
+			})}
+		</div>
+	);
 	const renderSection = (id: Category, names: readonly ComponentName[]) => (
 		<section className="idx-section" id={`group-${id}`} key={id} aria-labelledby={`category-${id}`}>
 			<header className="idx-section__head">
@@ -82,36 +111,11 @@ function ComponentsPage() {
 				</div>
 				<p>{copy.groupLeads[id]}</p>
 			</header>
-			<div className="idx-grid">
-				{names.map((name) => {
-					const openUI = openUIComponents.has(name);
-					return (
-						<Link
-							className="idx-card component-card"
-							to="/components/$name"
-							params={{ name }}
-							search={componentSearch}
-							key={name}
-						>
-							<div className="idx-card__head">
-								<div className="idx-card__title-row">
-									<strong lang="en" dir="ltr">
-										{name}
-									</strong>
-									{openUI && (
-										<span className="idx-card__pill" lang="en" dir="ltr">
-											OpenUI
-										</span>
-									)}
-								</div>
-								<p>{copy.componentLeads[name]}</p>
-							</div>
-							<CatalogPreview name={name} locale={locale} direction={direction} />
-						</Link>
-					);
-				})}
-			</div>
+			{renderGrid(names)}
 		</section>
+	);
+	const recovery = searching && (
+		<SearchRecovery query={query} locale={locale} search={componentSearch} onClear={clearFilter} />
 	);
 
 	return (
@@ -119,24 +123,30 @@ function ComponentsPage() {
 			sidebarLabel={siteCopy[locale].nav.components}
 			mainClassName="idx-page"
 			sidebar={
-				<DocsSidebar
-					filter={{
-						value: query,
-						onChange: setQuery,
-						placeholder: copy.filter,
-						ariaLabel: copy.filter,
-						shortcut: "/",
-					}}
-					allLink={{
-						label: pageCopy.backToComponents,
-						count: formatCount.format(filteredTotal),
-						to: "/components",
-						search: { ...componentSearch, group: undefined },
-						active: activeGroup === "all",
-					}}
-					groups={sidebarGroups}
-					navLabel={copy.categories}
-				/>
+				<>
+					<DocsSidebar
+						jumps={<TaskJumps area="components" locale={locale} search={componentSearch} />}
+						filter={{
+							locale,
+							value: query,
+							onChange: setQuery,
+							placeholder: copy.filter,
+							ariaLabel: copy.filter,
+							shortcut: "/",
+						}}
+						allLink={{
+							label: pageCopy.backToComponents,
+							count: formatCount.format(matches.length),
+							to: "/components",
+							search: componentSearch,
+							active: activeGroup === "all",
+						}}
+						groups={searching ? undefined : sidebarGroups}
+						flatItems={searching ? matches.map(({ name }) => sidebarItem(name)) : undefined}
+						navLabel={copy.categories}
+					/>
+					{matches.length === 0 && recovery}
+				</>
 			}
 		>
 			<header className="idx-hero">
@@ -167,20 +177,22 @@ function ComponentsPage() {
 				</div>
 			</header>
 
-			{selectedGroup ? (
-				selectedGroup.names.length === 0 ? (
-					<p className="idx-empty" role="status">
+			{visible.length === 0 ? (
+				<>
+					<p role={searching ? undefined : "status"} className="idx-empty">
 						{copy.noMatches}
 					</p>
-				) : (
-					<div className="idx-sections">{renderSection(selectedGroup.id, selectedGroup.names)}</div>
-				)
-			) : visibleCategories.length === 0 ? (
-				<p className="idx-empty" role="status">
-					{copy.noMatches}
-				</p>
+					{recovery}
+				</>
+			) : searching ? (
+				renderGrid(visible.map(({ name }) => name))
 			) : (
-				<div className="idx-sections">{visibleCategories.map(({ id, names }) => renderSection(id, names))}</div>
+				<div className="idx-sections">
+					{categories.map((id) => {
+						const names = visible.filter((item) => item.id === id).map(({ name }) => name);
+						return names.length > 0 && renderSection(id, names);
+					})}
+				</div>
 			)}
 		</DocsLayout>
 	);

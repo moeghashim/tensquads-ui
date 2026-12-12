@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import type { Locale } from "../state";
+import { resultCount } from "../task-search";
 import { useCloseDocsDrawer } from "./docs-drawer-context";
 
 export type DocsSidebarItem = {
@@ -24,6 +26,7 @@ export type DocsSidebarGroup = {
 };
 
 export type DocsSidebarProps = {
+	jumps?: React.ReactNode;
 	allLink?: {
 		label: string;
 		count: string;
@@ -32,6 +35,7 @@ export type DocsSidebarProps = {
 		active?: boolean;
 	};
 	filter?: {
+		locale: Locale;
 		value: string;
 		onChange: (value: string) => void;
 		placeholder: string;
@@ -73,7 +77,7 @@ function ChevronDownIcon() {
 	);
 }
 
-export function DocsSidebar({ allLink, filter, groups, flatItems, navLabel, onNavigate }: DocsSidebarProps) {
+export function DocsSidebar({ jumps, allLink, filter, groups, flatItems, navLabel, onNavigate }: DocsSidebarProps) {
 	const closeDrawer = useCloseDocsDrawer();
 	const filterInputRef = useRef<HTMLInputElement | null>(null);
 	const activeGroupId = groups?.find((group) => group.active || group.items.some((item) => item.active))?.id;
@@ -155,6 +159,8 @@ export function DocsSidebar({ allLink, filter, groups, flatItems, navLabel, onNa
 					)}
 				</div>
 			)}
+			{filter && <div role="status">{filterActive ? resultCount(flatItems?.length ?? 0, filter.locale) : ""}</div>}
+			{!filterActive && jumps}
 			{allLink && (
 				<Link
 					className="sl-sidebar__all"

@@ -46,11 +46,19 @@ const pages: DocumentedLink[] = pagesRow[1].split(", ").map((item) => {
 	if (!match?.[1] || !match[2] || !match[3]) throw new Error(`Invalid documented page: ${item}`);
 	return { path: match[3], en: match[1], ar: match[2] };
 });
-type SearchLabelKey = "title" | "placeholder" | "empty" | "navigate" | "select" | "close";
+type SearchLabelKey = "title" | "placeholder" | "closest" | "clear" | "navigate" | "select" | "close";
 
-const searchLabelKeys: readonly SearchLabelKey[] = ["title", "placeholder", "empty", "navigate", "select", "close"];
+const searchLabelKeys: readonly SearchLabelKey[] = [
+	"title",
+	"placeholder",
+	"closest",
+	"clear",
+	"navigate",
+	"select",
+	"close",
+];
 const searchLabels = Object.fromEntries(
-	tableAfter("`CommandPalette` `labels` passed by `SiteShell`").map(([rawKey, en, ar]) => {
+	tableAfter("Site search labels").map(([rawKey, en, ar]) => {
 		const key = rawKey?.match(/^`([^`]+)`$/)?.[1] as SearchLabelKey | undefined;
 		if (!key || !searchLabelKeys.includes(key) || !en || !ar) {
 			throw new Error(`Invalid documented search label row: ${rawKey}`);
@@ -108,14 +116,17 @@ test("gallery shell follows the documented navigation contract", async ({ page }
 	await expect(input).toHaveAttribute("placeholder", searchLabels.placeholder.en);
 	await expect(dialog.locator(".ts-command-palette__footer span")).toHaveText([
 		`↑↓ ${searchLabels.navigate.en}`,
-		`↵ ${searchLabels.select.en}`,
-		`esc ${searchLabels.close.en}`,
+		`Enter ${searchLabels.select.en}`,
+		`Esc ${searchLabels.close.en}`,
 	]);
 	const group = dialog.getByRole("group", { name: "Pages", exact: true });
 	await expect(group.getByRole("option")).toHaveText(pages.map((item) => item.en));
 	await input.fill("zzznomatch");
-	await expect(dialog.locator('[data-slot="command-empty"]')).toBeVisible();
-	await expect(dialog.locator('[data-slot="command-empty"]')).toHaveText(searchLabels.empty.en);
+	await expect(dialog.getByRole("heading", { name: searchLabels.closest.en })).toBeVisible();
+	await expect(dialog.getByRole("link")).toHaveCount(3);
+	await dialog.getByRole("button", { name: searchLabels.clear.en }).click();
+	await expect(input).toHaveValue("");
+	await expect(group.getByRole("option")).toHaveText(pages.map((item) => item.en));
 	await page.keyboard.press("Escape");
 	await openPreview(page, EN_STATE, "/nodes");
 	await expect(nav.locator('[aria-current="page"]')).toHaveText(
@@ -162,14 +173,17 @@ test("gallery shell renders the documented Arabic labels", async ({ page }) => {
 	await expect(input).toHaveAttribute("placeholder", searchLabels.placeholder.ar);
 	await expect(dialog.locator(".ts-command-palette__footer span")).toHaveText([
 		`↑↓ ${searchLabels.navigate.ar}`,
-		`↵ ${searchLabels.select.ar}`,
-		`esc ${searchLabels.close.ar}`,
+		`Enter ${searchLabels.select.ar}`,
+		`Esc ${searchLabels.close.ar}`,
 	]);
 	const group = dialog.getByRole("group", { name: "الصفحات", exact: true });
 	await expect(group.getByRole("option")).toHaveText(pages.map((item) => item.ar));
 	await input.fill("zzznomatch");
-	await expect(dialog.locator('[data-slot="command-empty"]')).toBeVisible();
-	await expect(dialog.locator('[data-slot="command-empty"]')).toHaveText(searchLabels.empty.ar);
+	await expect(dialog.getByRole("heading", { name: searchLabels.closest.ar })).toBeVisible();
+	await expect(dialog.getByRole("link")).toHaveCount(3);
+	await dialog.getByRole("button", { name: searchLabels.clear.ar }).click();
+	await expect(input).toHaveValue("");
+	await expect(group.getByRole("option")).toHaveText(pages.map((item) => item.ar));
 	await openPreview(page, AR_STATE, "/nodes");
 	await expect(nav.locator('[aria-current="page"]')).toHaveText(
 		primary.find(({ path }) => path === "/nodes")?.ar ?? "",
