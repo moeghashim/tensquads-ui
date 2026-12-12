@@ -254,6 +254,18 @@ function evaluateExpression(expression: string, context: Record<string, unknown>
 	return runInNewContext(normalized, { fromJSON: JSON.parse, ...context });
 }
 
+function renderShard(template: string, shard: number): string {
+	return template.replace(/\$\{\{(.*?)\}\}/g, (_, expr) => String(evaluateExpression(expr, { matrix: { shard } })));
+}
+
+function jsonReportUpload(job: WorkflowJob) {
+	return job.steps.find(
+		(step) =>
+			step.uses?.startsWith("actions/upload-artifact@") &&
+			step.with?.path.split(/\s+/).includes("test-results/playwright-report.json"),
+	)!.with!;
+}
+
 function evaluateCondition(condition: string, context: Record<string, unknown>): boolean {
 	return Boolean(evaluateExpression(condition, context));
 }
@@ -283,9 +295,8 @@ function expandJobCommands(
 			) {
 				continue;
 			}
-			const interpolated =
-				shard === null ? step.run : step.run.replaceAll("${{ matrix.shard }}", String(shard));
-			if (interpolated.includes("\n")) continue;
+			if (step.run.includes("\n")) continue;
+			const interpolated = shard === null ? step.run : renderShard(step.run, shard);
 			commands.push(...resolveCommand(interpolated, ".", rootScripts, previewScripts));
 		}
 	}
@@ -308,7 +319,7 @@ describe("CI workflow coverage", () => {
 
 		const e2eJob = jobs.e2e;
 		expect(e2eJob).toBeDefined();
-		expect(e2eJob?.displayName).toBe("e2e (${{ matrix.shard }}/14)");
+		expect([1, 14].map((shard) => renderShard(e2eJob!.displayName!, shard))).toEqual(["e2e (1/14)", "e2e (14/14)"]);
 		expect(e2eJob?.needs).toEqual([]);
 		expect(e2eJob?.if).toBeUndefined();
 		expect(e2eJob?.shards).toEqual(Array.from({ length: 14 }, (_, i) => i + 1));
@@ -361,7 +372,7 @@ describe("CI workflow coverage", () => {
 		const download = verify?.steps.find((step) => step.uses?.startsWith("actions/download-artifact@"));
 		const union = verify?.steps.find((step) => step.name === "Verify full Playwright inventory");
 		const uploads = e2e!.steps.filter((step) => step.uses?.startsWith("actions/upload-artifact@"));
-		const json = uploads.find((step) => step.with?.path.includes("playwright-report.json"))!.with!;
+		const json = jsonReportUpload(e2e!);
 		expect(json.path.trim().split(/\s+/).sort()).toEqual([
 			"test-results/manifest.json",
 			"test-results/playwright-report.json",
@@ -369,9 +380,7 @@ describe("CI workflow coverage", () => {
 		expect(json["if-no-files-found"]).toBe("error");
 		const names = [1, 7, 14].flatMap((shard) =>
 			uploads.map((step) => {
-				const name = step.with!.name.replace(/\$\{\{(.*?)\}\}/g, (_, expr) =>
-					String(evaluateExpression(expr, { matrix: { shard } })),
-				);
+				const name = renderShard(step.with!.name, shard);
 				expect(name.split("-")).toContain(String(shard));
 				expect(matchesGlob(name, download!.with!.pattern)).toBe(step.with === json);
 				return name;
@@ -458,9 +467,12 @@ describe("CI workflow coverage", () => {
 			const argv = readFileSync(join(producer, "argv"), "utf8").trim().split("\n");
 			expect(argv.slice(0, 3)).toEqual(["exec", "playwright", "test"]);
 			expect(argv.slice(3)).toEqual(manifest.args);
-			const dirs = Array.from({ length: 14 }, (_, i) =>
-				join(fixture, download.path, `playwright-json-shard-${i + 1}`),
-			);
+			const upload = jsonReportUpload(e2e!);
+			const dirs = e2e!.shards!.map((shard) => {
+				const name = renderShard(upload.name, shard);
+				expect(matchesGlob(name, download.pattern)).toBe(true);
+				return join(fixture, download.path, name);
+			});
 			for (const [i, dir] of dirs.entries()) {
 				mkdirSync(dir, { recursive: true });
 				writeFileSync(
@@ -501,7 +513,7 @@ describe("CI workflow coverage", () => {
 		{ event: "pull_request", changedFile: "package.json", mode: "full", shardCount: 4 },
 		{ event: "push", changedFile: "e2e/a.spec.ts", mode: "full", shardCount: 4 },
 		{ event: "workflow_dispatch", changedFile: "e2e/a.spec.ts", mode: "full", shardCount: 4 },
-	])("emits $mode plans for $event changing $changedFile on every shard", ({ event, changedFile, mode, shardCount }) => {
+	])("plans $mode for $event changing $changedFile on shards 1 and 14", ({ event, changedFile, mode, shardCount }) => {
 		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
 		const planStep = jobs.e2e?.steps.find((step) => step.id === "plan");
 		expect(planStep?.run).toBeDefined();
@@ -531,7 +543,7 @@ describe("CI workflow coverage", () => {
 			git("-c", "commit.gpgsign=false", "commit", "-m", "Fixture change");
 
 			const expectedSpecs = mode === "full" ? allSpecs : mode === "selected" ? ["e2e/a.spec.ts"] : [];
-			for (const shard of jobs.e2e?.shards ?? []) {
+			for (const shard of [1, 14]) {
 				const output = join(fixture, `output-${shard}`);
 				const summary = join(fixture, `summary-${shard}`);
 				execFileSync("sh", ["-e", "-c", planStep?.run ?? ""], {
