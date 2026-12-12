@@ -57,3 +57,14 @@
   3. Keep 248 px and remove or rename the unused token in the design system.
 **Recommendation**: Option 1. The width comes from one token, and the design-system source owns the value. That needs a design-system change, then a design sync.
 **Status**: decided by Moe 2026-12-01 — option 1 at 248 px. The design system set `side-nav-width` to 248px (tensquads-design-system #11), #119 synced it, and the Sidebar reads the token.
+
+## Q6 — Optional props and changed criteria during v0.17-ux-upgrade
+
+**Context**: D63 allows a new optional prop only after Opus approves it as an open question. Three template props and three behavior decisions came up in the task gates (#299, #300, #302, #304).
+1. `WorkflowBuilder.commandPalette?: typeof CommandPalette` (#299). The gallery passes its site palette so the Nodes page offers task search. The library `CommandPalette` is unchanged.
+2. `TeamBoard.initialMobileTab?: "thread" | "work"` (#302, default `"thread"`). A stage link opens the matching pane on phones. It replaced an exported context.
+3. `MenuKiosk.initialConfirmed?: boolean` (#302, default `false`). It follows `initialItems`. OnboardingDemo uses it so `?stage=launch` opens the receipt.
+4. Task 004: `?stage=launch` opens the Launch receipt with its Publish action. It never shows the sample as published before the visitor selects Publish.
+5. Task 006: on phones, the Nodes demo opens on the step list. The first Graph view entry is fitted to the screen.
+6. Task 008: the root peer range for `react` and `react-dom` is `>=19.2.0 <20`, because DateRangePicker uses `useEffectEvent` (stable in React 19.2). The App Router needs Next.js 16 or newer. A fresh agent's Next.js 15 build failed without this note (D61).
+**Status**: answered — Opus approved all six during the gates; Moe approved the milestone preview on 2026-12-12. Each prop is documented in its template README.
