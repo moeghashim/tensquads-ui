@@ -725,7 +725,9 @@ function TemplatePage() {
 				>
 					<div className="sl-expand-dialog__head">
 						<DialogTitle>{localized.title}</DialogTitle>
-						{current && expanded && <StageHeading current={current} locale={locale} active focusOnMount={false} />}
+						{current && expanded && (
+							<StageHeading current={current} locale={locale} active focusOnMount={false} />
+						)}
 						<DialogClose render={<Button variant="soft" size="sm" />}>{copy.close}</DialogClose>
 					</div>
 					{expanded && (

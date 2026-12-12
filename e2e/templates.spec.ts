@@ -1103,5 +1103,7 @@ test("Team board links open the requested phone pane and keep the guide in sync"
 	await page.getByRole("button", { name: "View", exact: true }).click();
 	await page.getByRole("radio", { name: "العربية", exact: true }).click();
 	await expect(frame.locator("html")).toHaveAttribute("dir", "rtl");
-	await expect(frame.getByText("تجهيز الشحن السريع", { exact: true }).first()).toBeVisible();
+	await expect(
+		frame.getByRole("treegrid", { name: "بحث سوق المستلزمات المنزلية في الرياض", exact: true }),
+	).toBeVisible();
 });

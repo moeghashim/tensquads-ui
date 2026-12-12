@@ -89,8 +89,7 @@ export function StageHeading({
 				{current.title}
 			</h2>
 			<span role="status" className="tpl-announcement">
-				{announced &&
-					(locale === "ar" ? `المرحلة الحالية: ${current.label}` : `Current stage: ${current.label}`)}
+				{announced && (locale === "ar" ? `المرحلة الحالية: ${current.label}` : `Current stage: ${current.label}`)}
 			</span>
 		</>
 	);
