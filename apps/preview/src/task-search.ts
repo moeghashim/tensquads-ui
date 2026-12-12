@@ -61,6 +61,12 @@ export function score(query: string, label: string, task?: GalleryTask, keywords
 	const term = normalize(query);
 	if (!term) return 1;
 	const names = task ? [taskName(task, "en"), taskName(task, "ar")] : [label];
+	if (
+		task &&
+		isGuidedTask(task) &&
+		[taskLabel(task, "en"), taskLabel(task, "ar")].some((name) => normalize(name) === term)
+	)
+		return 6;
 	if (names.some((name) => normalize(name) === term)) return 6;
 	if (names.some((name) => normalize(name).startsWith(term))) return 5;
 	if (names.some((name) => normalize(name).includes(term))) return 4;

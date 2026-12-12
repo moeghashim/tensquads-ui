@@ -54,9 +54,14 @@ test.each(["en", "ar"] as const)(
 		const preview = within(screen.getByRole("region", { name: locale === "en" ? "Preview" : "معاينة" }));
 		expect(await preview.findByRole("heading", { name: label })).toBeDefined();
 		expect(preview.getByText(locale === "en" ? "count stock" : "عد المخزون")).toBeDefined();
+		fireEvent.change(input, { target: { value: label } });
+		expect(screen.getAllByRole("option")).toHaveLength(1);
+		expect(await preview.findByRole("heading", { name: label })).toBeDefined();
 		expect(preview.queryByRole("table")).toBeNull();
 		expect(
 			preview.getByRole("link", { name: locale === "en" ? "Try it" : "تجربة المثال" }).getAttribute("href"),
 		).toBe("/components/RecordTable?example=stock");
+		fireEvent.change(input, { target: { value: "—" } });
+		expect(screen.queryAllByRole("option")).toHaveLength(0);
 	},
 );

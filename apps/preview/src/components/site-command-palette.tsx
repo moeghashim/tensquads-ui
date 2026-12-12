@@ -18,10 +18,11 @@ import {
 } from "@ui-sdk/react/command";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../state";
-import { type GalleryTask, taskParams } from "../task-index";
+import { componentExample, type GalleryTask } from "../task-index";
 import { resultCount, score } from "../task-search";
 import { useCloseDocsDrawer } from "./docs-drawer-context";
 import { SearchRecovery } from "./search-recovery";
+import { tryExampleEvent } from "./site-page-commands";
 import { getSiteSearchLabels } from "./site-shell-data";
 import { reason, TaskPreview } from "./task-preview";
 
@@ -37,7 +38,13 @@ function rankSiteCommands(groups: readonly SiteCommandGroup[], query: string) {
 		.flatMap((group) =>
 			group.items.map((item) => {
 				const { task } = item;
-				return { item, task, group: group.label, rank: score(query, item.label, task, item.keywords) };
+				return {
+					item,
+					task,
+					source: group,
+					group: group.label,
+					rank: score(query, item.label, task, item.keywords),
+				};
 			}),
 		)
 		.filter((row) => row.rank)
@@ -99,6 +106,7 @@ export function GalleryCommandDialog({
 	const results = [...rankSiteCommands(primaryGroups, query), ...rankSiteCommands(groups, query)];
 	const current = results.find((row) => row.item.id === highlight) ?? results[0];
 	const task = current?.task;
+	const guide = task?.kind === "component" ? (task.example ? task : componentExample(task.name)) : undefined;
 	const reset = () => {
 		setQuery("");
 		setHighlight(null);
@@ -117,13 +125,15 @@ export function GalleryCommandDialog({
 					<strong>
 						{item.icon && <span aria-hidden="true">{item.icon}</span>}
 						<bdi>{item.label}</bdi>
+						{item.hint && (
+							<span className="task-search__keys" aria-hidden="true">
+								{item.hint.map((key) => (
+									<kbd key={key}>{key}</kbd>
+								))}
+							</span>
+						)}
 					</strong>
 					{support && <small aria-hidden="true">{support}</small>}
-					{item.hint?.map((key) => (
-						<span key={key} aria-hidden="true">
-							<kbd>{key}</kbd>
-						</span>
-					))}
 				</span>
 			</CommandItem>
 		);
@@ -196,13 +206,13 @@ export function GalleryCommandDialog({
 									</>
 								)}
 								<div className="task-search__actions">
-									{task?.kind === "component" && task.example && (
+									{guide && (
 										<Button
 											size="sm"
 											render={
 												<Link
-													to={task.route as never}
-													search={{ ...search, ...taskParams(task) } as never}
+													to={guide.route as never}
+													search={{ ...search, example: guide.example } as never}
 													onClick={(event) => {
 														if (
 															event.button !== 0 ||
@@ -212,6 +222,9 @@ export function GalleryCommandDialog({
 															event.altKey
 														)
 															return;
+														window.dispatchEvent(
+															new CustomEvent(tryExampleEvent, { detail: guide.name }),
+														);
 														closeDrawer();
 														close();
 													}}
@@ -229,7 +242,8 @@ export function GalleryCommandDialog({
 											close();
 										}}
 									>
-										{ar ? "فتح" : "Open"} <bdi>{current.item.label}</bdi>
+										{primaryGroups.includes(current.source) ? (ar ? "تشغيل" : "Run") : ar ? "فتح" : "Open"}{" "}
+										<bdi>{current.item.label}</bdi>
 									</Button>
 								</div>
 							</section>

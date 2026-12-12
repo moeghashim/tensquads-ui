@@ -11,3 +11,9 @@ All other props follow the UI SDK Button API. It supports native button props, p
 Use `Button(label, variant?, size?, pill?, disabled?, action?)`. The OpenUI definition accepts a visible `label`, `variant`, `size`, `pill`, `disabled`, and optional `action: { type, params }`. Pressing an enabled action button emits an OpenUI `ActionEvent`; streaming and locked renderers disable it. The current form values and form name are included when the button is inside [Form](../Form/Form.md). Form provides its own submit button; action buttons inside its children keep their own actions. It does not accept arbitrary icon nodes because OpenUI props are serializable.
 
 Motion recipes: Press (`--ts-duration-press`, `--ts-ease-pop`) and Icon swap (`--ts-duration-enter`, `--ts-ease-pop`) while pending. By default, pending buttons swap to a loading indicator while keeping their width. Function children or a function `render` prop own their pending presentation. Children with `data-show="pending"` replace the default indicator; pair them with `data-show="idle"` for idle content. Reduced motion removes press scale and swaps the default indicator with a fade and a pulse. Motion recipes adapt ideas from UI Stacks.
+
+## Submit once
+
+Open `/components/Button?example=submit-once`. Press Submit twice before the first request finishes. The count increases from zero to one. Reset restores zero, even during a request.
+
+Return the request promise from `onClick`. Button keeps focus and ignores extra presses while the promise is pending. Increment the count when the promise resolves. Show the count in a polite status region. In OpenUI, handle the submit action in the host.

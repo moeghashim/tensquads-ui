@@ -27,6 +27,12 @@ test("task search follows the highlighted result and restores focus", async ({ p
 	await page.keyboard.press("ArrowDown");
 	await page.keyboard.press("Enter");
 	await expect(page).toHaveURL(/\/components\/CurrencyInput\?/);
+	await page.keyboard.press("ControlOrMeta+k");
+	await field.fill("edit prices");
+	await expect(dialog.getByRole("heading", { name: "RecordTable", exact: true })).toBeVisible();
+	await dialog.getByRole("link", { name: "Try it" }).click();
+	await expect(page).toHaveURL(/RecordTable\?.*example=edit-price/);
+	await expect(page.getByRole("region", { name: "Edit a price", exact: true })).toBeVisible();
 });
 test("closing header search returns focus to its button", async ({ page }) => {
 	await openPreview(page, enLight, "/components");
@@ -62,6 +68,8 @@ test("the component filter and builder both find the price task", async ({ page 
 	await expect(page.locator(".component-card").first()).toContainText("RecordTable");
 	const filter = page.getByRole("searchbox", { name: "Filter components" });
 	await filter.fill("recorrdtable");
+	await expect(page.getByRole("button", { name: "Clear search" })).toHaveCount(1);
+	await expect(page.getByRole("heading", { name: "Closest groups" })).toHaveCount(1);
 	await page.getByRole("main").getByRole("link", { name: "Data and charts", exact: true }).click();
 	await expect(filter).toHaveValue("");
 	await expect(page.locator(".component-card").filter({ hasText: "RecordTable" })).toBeVisible();
@@ -73,6 +81,7 @@ test("the component filter and builder both find the price task", async ({ page 
 	await expect(dialog.getByRole("option").first()).not.toContainText("Home");
 	await dialog.getByRole("combobox").fill("theme");
 	await expect(dialog.getByRole("option").first()).toContainText("Toggle theme");
+	await expect(dialog.getByRole("button", { name: "Run Toggle theme" })).toBeVisible();
 	await dialog.getByRole("combobox").fill("edit prices");
 	await expect(dialog.getByRole("option").first()).toContainText("RecordTable");
 	await dialog.getByRole("combobox").fill("editt pricess");

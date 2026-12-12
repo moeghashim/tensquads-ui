@@ -294,7 +294,10 @@ export function SiteShell() {
 					</div>
 				</div>
 			</header>
-			<CatalogFilterProvider key={path === "/components" || path === "/components/" ? "catalog" : "site"}>
+			<CatalogFilterProvider
+				paletteOpen={paletteOpen}
+				key={path === "/components" || path === "/components/" ? "catalog" : "site"}
+			>
 				<DocsDrawerContext.Provider value={drawerContextValue}>
 					{!builder && (
 						<SiteCommandPalette
