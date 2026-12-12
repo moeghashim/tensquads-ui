@@ -124,7 +124,12 @@ describe("full e2e scheduling", () => {
 		expect(planExecution(input, {}, 1).kind).toBe("files");
 	});
 
-	it("uses effective project parallelism and Playwright grep titles during discovery", () => {
+	it.each([
+		{ parallel: false, title: "plain", fallback: "non-parallel suite" },
+		{ parallel: true, title: "save @smoke", fallback: "ambiguous filter" },
+		{ parallel: true, title: "nested", fallback: "ambiguous filter" },
+		{ parallel: true, title: "plain", fallback: null },
+	])("discovers '$title' with project fullyParallel=$parallel", ({ parallel, title, fallback }) => {
 		const dir = mkdtempSync(resolve("scripts/.scheduler-"));
 		const config = join(dir, "playwright.config.cjs");
 		const list = (...args: string[]) =>
@@ -155,23 +160,19 @@ describe("full e2e scheduling", () => {
 				});
 			`,
 			);
-			writeFileSync(config, "module.exports = { fullyParallel: true, projects: [{ fullyParallel: false }] };");
-			expect(planExecution(list("--grep", "plain"), {}, 2)).toMatchObject({
-				kind: "files",
-				reason: "non-parallel suite",
-			});
-			writeFileSync(config, "module.exports = { fullyParallel: false, projects: [{ fullyParallel: true }] };");
-			for (const title of ["save @smoke", "nested"]) {
-				expect(planExecution(list("--grep", title), {}, 2)).toMatchObject({
-					kind: "files",
-					reason: "ambiguous filter",
-				});
+			writeFileSync(
+				config,
+				`module.exports = { fullyParallel: ${!parallel}, projects: [{ fullyParallel: ${parallel} }] };`,
+			);
+			const plan = planExecution(list("--grep", title), {}, 2);
+			if (fallback) {
+				expect(plan).toMatchObject({ kind: "files", reason: fallback });
+			} else {
+				expect(plan.kind).toBe("tests");
+				expect(list(...plan.shards[0]!.args).suites[0].specs.map((row: { title: string }) => row.title)).toEqual([
+					"plain @smoke",
+				]);
 			}
-			const plain = planExecution(list("--grep", "plain"), {}, 1);
-			expect(plain.kind).toBe("tests");
-			expect(list(...plain.shards[0]!.args).suites[0].specs.map((row: { title: string }) => row.title)).toEqual([
-				"plain @smoke",
-			]);
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
 		}
