@@ -14,7 +14,8 @@ import { TaskJumps } from "./components/task-jumps";
 import { siteCopy } from "./copy";
 import { rewriteRepoLink } from "./markdown-links";
 import { markdownPath } from "./markdown-path";
-import { taskIndex } from "./task-index";
+import { commandId, taskIndex, taskParams } from "./task-index";
+import { rankedComponents } from "./task-search";
 import { templateCopy, templateNames, templatePath, templates } from "./template-catalog";
 import {
 	extractReadmeH2Headings,
@@ -137,6 +138,18 @@ test("index sidebars and Markdown twins expose the same registered task destinat
 			{ kind: "stage", name: "onboarding", route: "/templates/onboarding", phrases, stage: "stock" },
 		);
 		const { files } = buildMarkdown();
+		const rows = taskIndex.filter((task) => task.kind === "component" && task.name === "RecordTable");
+		expect(new Set(rows.map(commandId)).size).toBe(rows.length);
+		const example = rows.find((task) => commandId(task) === "component-RecordTable--stock");
+		expect(example && { to: example.route, search: taskParams(example) }).toEqual({
+			to: "/components/RecordTable",
+			search: { example: "stock" },
+		});
+		for (const phrase of ["edit prices", "تعديل الأسعار", ...phrases.en, ...phrases.ar]) {
+			expect(rankedComponents(phrase).filter(({ name }) => name === "RecordTable")).toHaveLength(1);
+			for (const locale of ["en", "ar"] as const)
+				expect(files[markdownPath("/components/RecordTable", locale)]).toContain(phrase);
+		}
 		for (const locale of ["en", "ar"] as const) {
 			for (const area of ["components", "templates"] as const) {
 				const search = locale === "ar" ? { locale } : {};

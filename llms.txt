@@ -114,15 +114,15 @@
 ## Templates
 
 - [Templates index](https://tensquads-ui-preview.mohanadgh.workers.dev/templates.md): Page layouts and complete copy instructions
-- [App shell](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/app-shell.md): Lay out a signed-in workspace with side navigation, a page heading and a content area on the `--ts-canvas` ground.
-- [Chat](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/chat.md): Show a conversation with Petra, an inline form action and squad hand-offs.
-- [Dashboard](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/dashboard.md): Show store metrics, a revenue trend, work by squad and recent activity.
-- [List and detail](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/list-detail.md): Filter an orders table and show the selected order beside the list on desktop or in a bottom sheet on phones.
-- [List and table](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/list.md): Show a company table with search, a status filter and an empty state.
-- [Onboarding demo](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/onboarding.md): Guided five-stage onboarding demo showing how Petra and the squad research a local market, assemble a website and launch a tap-only menu in English and Arabic.
-- [Products](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/products.md): Edit a product catalog in one grid with typed columns, inline editing, filters, selection actions and a squadmate-driven description column.
-- [Settings](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/settings.md): Show existing workspace rules, an edit form and operating limits.
-- [Team board](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/team-board.md): People and squadmates in one live thread, with presence in the header, inline `AgentRun` cards, an `@mention` composer and a live work pane showing `RunWaterfall` jobs and run timelines.
+- [App shell](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/app-shell.md): Lay out a signed-in workspace with side navigation, a page heading and a content area on the `--ts-canvas` ground. Tasks: build app navigation • set up a workspace • بناء تنقل التطبيق • إعداد مساحة عمل.
+- [Chat](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/chat.md): Show a conversation with Petra, an inline form action and squad hand-offs. Tasks: build a chat page • message an assistant • بناء صفحة محادثة • مراسلة مساعد.
+- [Dashboard](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/dashboard.md): Show store metrics, a revenue trend, work by squad and recent activity. Tasks: review store performance • monitor sales • مراجعة أداء المتجر • مراقبة المبيعات.
+- [List and detail](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/list-detail.md): Filter an orders table and show the selected order beside the list on desktop or in a bottom sheet on phones. Tasks: inspect an order • open record details • فحص طلب • فتح تفاصيل سجل.
+- [List and table](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/list.md): Show a company table with search, a status filter and an empty state. Tasks: browse orders • filter records • تصفح الطلبات • تصفية السجلات.
+- [Onboarding demo](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/onboarding.md): Guided five-stage onboarding demo showing how Petra and the squad research a local market, assemble a website and launch a tap-only menu in English and Arabic. Tasks: research a market • launch a store • دراسة السوق • إطلاق متجر.
+- [Products](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/products.md): Edit a product catalog in one grid with typed columns, inline editing, filters, selection actions and a squadmate-driven description column. Tasks: manage products • browse inventory • إدارة المنتجات • تصفح المخزون.
+- [Settings](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/settings.md): Show existing workspace rules, an edit form and operating limits. Tasks: change account settings • update preferences • تغيير إعدادات الحساب • تحديث التفضيلات.
+- [Team board](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/team-board.md): People and squadmates in one live thread, with presence in the header, inline `AgentRun` cards, an `@mention` composer and a live work pane showing `RunWaterfall` jobs and run timelines. Tasks: follow a team thread • track live work • متابعة نقاش الفريق • تتبع العمل المباشر.
 - [Workflow builder](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes.md): Interactive workflow canvas with floating palette, step inspector, how-to guide, minimap, command palette, undo history, and phone step list.
 - [Workflows](https://tensquads-ui-preview.mohanadgh.workers.dev/workflows.md): Card grid of workflows with fitted graph thumbnails, status badges, and localized 7-day metrics.
 

@@ -28,6 +28,18 @@ test("task search follows the highlighted result and restores focus", async ({ p
 	await page.keyboard.press("Enter");
 	await expect(page).toHaveURL(/\/components\/CurrencyInput\?/);
 });
+test("closing header search returns focus to its button", async ({ page }) => {
+	await openPreview(page, enLight, "/components");
+	await page.getByRole("searchbox", { name: "Filter components" }).focus();
+	const button = page.getByRole("button", { name: "Search ⌘K" });
+	await button.evaluate((element) =>
+		element.addEventListener("mousedown", (event) => event.preventDefault(), { once: true }),
+	);
+	await button.click();
+	await page.getByRole("dialog").getByRole("combobox").press("Escape");
+	await expect(button).toBeFocused();
+});
+
 test("an unknown task offers groups and a fresh search", async ({ page }) => {
 	await openPreview(page, enLight);
 	await page.keyboard.press("ControlOrMeta+k");

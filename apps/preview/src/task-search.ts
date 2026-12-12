@@ -70,13 +70,20 @@ export function score(query: string, label: string, task?: GalleryTask, keywords
 	return keywords.some((text) => normalize(text).includes(term)) ? 1 : 0;
 }
 
-const componentTasks = new Map(taskIndex.filter((t) => t.kind === "component").map((t) => [t.name, t]));
+function componentTasks(name: ComponentName) {
+	return taskIndex.filter((task) => task.kind === "component" && task.name === name);
+}
+
 export function rankedComponents(query: string, include: (name: ComponentName) => boolean = () => true) {
 	return (Object.keys(catalogGroups) as (keyof typeof catalogGroups)[])
 		.flatMap((id) =>
 			catalogGroups[id]
 				.filter(include)
-				.map((name) => ({ id, name, rank: score(query, name, componentTasks.get(name)) })),
+				.map((name) => ({
+					id,
+					name,
+					rank: Math.max(...componentTasks(name).map((task) => score(query, name, task))),
+				})),
 		)
 		.filter(({ rank }) => rank > 0)
 		.sort((a, b) => b.rank - a.rank);
@@ -97,7 +104,7 @@ export function closestGroups(query: string, include: (name: ComponentName) => b
 			const texts = [
 				siteCopy.en.designSystem.groups[id],
 				siteCopy.ar.designSystem.groups[id],
-				...eligible.flatMap((name) => [name, ...taskKeywords(componentTasks.get(name)!)]),
+				...eligible.flatMap((name) => componentTasks(name).flatMap(taskKeywords)),
 			];
 			return { id, rank: Math.max(...texts.map(similarity)) };
 		})

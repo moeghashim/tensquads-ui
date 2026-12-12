@@ -16,13 +16,13 @@ import { siteCopy } from "../copy";
 import { wordmark } from "../design-assets";
 import { designGuidePath, pageDesigns, productScreens, productScreenTitle, referenceSections } from "../reference";
 import { getPreviewState } from "../state";
-import { type GalleryTask, pagePhrases, taskIndex, taskParams } from "../task-index";
+import { commandId, type GalleryTask, pagePhrases, taskIndex, taskParams } from "../task-index";
 import { taskLabel } from "../task-search";
 import { templateCopy } from "../template-catalog";
 import { CatalogFilterProvider } from "./catalog-filters";
 import { foundationNames } from "./design-reference";
 import { DocsDrawerContext } from "./docs-drawer-context";
-import { commandId, SiteCommandPalette, type SiteCommandGroup } from "./site-command-palette";
+import { SiteCommandPalette, type SiteCommandGroup } from "./site-command-palette";
 import { SiteCommandGroups, siteSearchEvent } from "./site-page-commands";
 import { getSiteFooterCopy, getSiteNavLinks, getSiteSearchGroupLabels, getSiteSearchPages } from "./site-shell-data";
 import { BuilderTheme, SiteControlsContext, useSiteTheme } from "./site-theme";
@@ -248,7 +248,8 @@ export function SiteShell() {
 						<Button
 							className="site-search-button"
 							variant="ghost"
-							onClick={() => {
+							onClick={(event) => {
+								event.currentTarget.focus();
 								if (builder) {
 									window.dispatchEvent(new CustomEvent(siteSearchEvent));
 								} else {

@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { catalogGroups } from "../catalog-groups";
 import type { Locale } from "../state";
-import { taskJumps, taskParams } from "../task-index";
+import { commandId, taskJumps, taskParams } from "../task-index";
 import { templates } from "../template-catalog";
 import { useCloseDocsDrawer } from "./docs-drawer-context";
 
@@ -29,7 +29,7 @@ export function TaskJumps({
 							: templates[task.name].group;
 					const destination = { to: task.route as never, search: { ...search, ...taskParams(task) } as never };
 					return (
-						<li key={label}>
+						<li key={commandId(task)}>
 							<Link
 								{...destination}
 								onClick={async (event) => {

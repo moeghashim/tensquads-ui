@@ -202,6 +202,13 @@ export const taskIndex: GalleryTask[] = [
 	})),
 ];
 
+export function commandId(task: GalleryTask) {
+	if (task.kind === "page") return task.name;
+	if (task.kind === "stage") return `stage-${task.name}--${task.stage}`;
+	if (task.kind === "component" && task.example) return `component-${task.name}--${task.example}`;
+	return `${task.kind}-${task.name}`;
+}
+
 export function taskParams(task: GalleryTask) {
 	if (task.kind === "stage") return { stage: task.stage };
 	if (task.kind === "component" && task.example) return { example: task.example };
@@ -209,12 +216,13 @@ export function taskParams(task: GalleryTask) {
 }
 
 export function taskText(route: string) {
-	const task = taskIndex.find((entry) => entry.route === route);
-	return task ? [...task.phrases.en, ...task.phrases.ar].join(" • ") : "";
+	return taskIndex
+		.flatMap((task) => (task.route === route ? [...task.phrases.en, ...task.phrases.ar] : []))
+		.join(" • ");
 }
 
 export function taskDescription(entry: { route: string | null; description: string }) {
-	const tasks = entry.route?.startsWith("/components/") && taskText(entry.route);
+	const tasks = entry.route && taskText(entry.route);
 	return tasks ? `${entry.description} Tasks: ${tasks}.` : entry.description;
 }
 

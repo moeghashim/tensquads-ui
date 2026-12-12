@@ -360,6 +360,8 @@ function routePages(locale: Locale): RoutePages {
 				localized.title,
 				localized.description,
 				blocks(
+					heading(2, locale === "ar" ? "المهام" : "Tasks"),
+					taskText(`/${path}`),
 					heading(2, templateListing.whenTitle),
 					templateListing.whenLead(localized.title),
 					heading(3, templateListing.useTitle),

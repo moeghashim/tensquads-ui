@@ -28,13 +28,6 @@ import { reason, TaskPreview } from "./task-preview";
 import "../styles/task-search.css";
 import "../styles/templates.css";
 
-export function commandId(task: GalleryTask) {
-	return task.kind === "page"
-		? task.name
-		: task.kind === "stage"
-			? `stage-${task.name}-${task.stage}`
-			: `${task.kind}-${task.name}`;
-}
 export type SiteCommandGroup = Omit<CommandPaletteGroup, "items"> & {
 	items: readonly (CommandPaletteGroup["items"][number] & { task?: GalleryTask })[];
 };
