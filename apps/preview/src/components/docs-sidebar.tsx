@@ -159,7 +159,7 @@ export function DocsSidebar({ jumps, allLink, filter, groups, flatItems, navLabe
 					)}
 				</div>
 			)}
-			{filter && filterActive && <p role="status">{resultCount(flatItems?.length ?? 0, filter.locale)}</p>}
+			{filter && <div role="status">{filterActive ? resultCount(flatItems?.length ?? 0, filter.locale) : ""}</div>}
 			{!filterActive && jumps}
 			{allLink && (
 				<Link

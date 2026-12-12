@@ -6,6 +6,7 @@ import { type ComponentName, catalogGroups, openUIComponents } from "../catalog"
 import { CatalogFilters } from "../components/catalog-filters";
 import { CatalogPreview } from "../components/catalog-preview";
 import { DocsLayout } from "../components/docs-layout";
+import { useClearDocsFilter } from "../components/docs-drawer-context";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { SearchRecovery } from "../components/search-recovery";
 import { TaskJumps } from "../components/task-jumps";
@@ -39,6 +40,7 @@ function ComponentsPage() {
 	const copy = siteCopy[locale].designSystem;
 	const pageCopy = siteCopy[locale].componentPage;
 	const { query, setQuery, filter, setFilter, includes } = useContext(CatalogFilters)!;
+	const clearFilter = useClearDocsFilter(setQuery);
 	const activeGroup: GroupTab = parseGroup(search.group) ?? "all";
 	const { group: _group, item: selectedItem, stage: _stage, example: _example, ...componentSearch } = search;
 
@@ -113,7 +115,7 @@ function ComponentsPage() {
 		</section>
 	);
 	const recovery = searching && (
-		<SearchRecovery query={query} locale={locale} search={componentSearch} onClear={() => setQuery("")} />
+		<SearchRecovery query={query} locale={locale} search={componentSearch} onClear={clearFilter} />
 	);
 
 	return (

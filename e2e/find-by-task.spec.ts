@@ -78,10 +78,17 @@ test("the phone drawer recovers a mistyped task and preserves the selected type"
 	await page.getByRole("button", { name: "Menu", exact: true }).click();
 	const drawer = page.getByRole("dialog", { name: "Components" });
 	const filter = drawer.getByRole("searchbox");
+	await expect(drawer.getByRole("status")).toHaveText("");
 	await filter.fill("recorrdtable");
 	await expect(drawer.getByRole("status")).toHaveText("0 results");
 	await expect(page).toHaveURL(url);
-	await drawer.getByRole("button", { name: "Clear search" }).click();
+	await drawer.getByRole("button", { name: "Clear search" }).press("Enter");
+	await expect(filter).toBeFocused();
+	await expect(filter).toHaveValue("");
+	await filter.fill("recorrdtable");
+	await drawer.getByRole("button", { name: "Close", exact: true }).click();
+	await page.getByRole("main").getByRole("button", { name: "Clear search" }).press("Enter");
+	await expect(filter).toBeFocused();
 	await expect(filter).toHaveValue("");
 	await filter.fill("recorrdtable");
 	await drawer.getByRole("link", { name: "Data and charts", exact: true }).click();
@@ -158,7 +165,7 @@ test("palette recovery closes the open drawer and type-only emptiness keeps its 
 	await expect(dialog).toBeHidden();
 	await expect(page).toHaveURL(/group=data/);
 	await page.getByRole("radio", { name: "React only" }).click();
-	await expect(page.getByRole("status")).toHaveText("No components match your search.");
+	await expect(page.getByRole("main").getByRole("status")).toHaveText("No components match your search.");
 	await expect(page.getByRole("button", { name: "Clear search" })).toHaveCount(0);
 	await page.getByRole("radio", { name: "OpenUI", exact: true }).click();
 	await expect(page.locator(".component-card").first()).toBeVisible();

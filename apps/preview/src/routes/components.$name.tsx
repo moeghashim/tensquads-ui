@@ -132,6 +132,7 @@ import { DateRangePreview } from "../components/date-range-preview";
 import { extractMarkdownCode, MarkdownDocument } from "../components/docs/markdown-document";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure, type DocsTocItem } from "../components/docs-rail";
+import { useClearDocsFilter } from "../components/docs-drawer-context";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { GenerationQueuePreview } from "../components/generation-queue-preview";
 import { GoalCardExample } from "../components/goal-card-example";
@@ -406,6 +407,7 @@ function ComponentPage() {
 	const noFixtureReason = markdown?.match(/(?:OpenUI[^.]*does not[^.]*\.|without an OpenUI definition[^.]*\.)/i)?.[0];
 
 	const [sidebarQuery, setSidebarQuery] = useState("");
+	const clearFilter = useClearDocsFilter(setSidebarQuery);
 	const [stageTab, setStageTab] = useState<"preview" | "code" | "openui">("preview");
 	const [stageLocale, setStageLocale] = useState<Locale | null>(null);
 	const [stageTheme, setStageTheme] = useState<"light" | "dark" | null>(null);
@@ -535,7 +537,7 @@ function ComponentPage() {
 							query={sidebarQuery}
 							search={search}
 							locale={locale}
-							onClear={() => setSidebarQuery("")}
+							onClear={clearFilter}
 							onFollow={() => setSidebarQuery("")}
 						/>
 					)}

@@ -41,16 +41,23 @@ export function SiteShell() {
 	const nextLocale = locale === "en" ? "ar" : "en";
 	const [paletteOpen, setPaletteOpen] = useState(false);
 	const [drawerTitle, setDrawerTitle] = useState<string | null>(null);
-	const [drawerOpen, setDrawerOpen] = useState(false);
+	const [drawerOpen, setDrawerOpen] = useState<boolean | "filter">(false);
 	const [drawerPortalNode, setDrawerPortalNode] = useState<HTMLElement | null>(null);
 	const registerDrawer = useCallback((title: string | null) => {
 		setDrawerTitle(title);
 		if (title === null) setDrawerOpen(false);
 	}, []);
 	const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+	const focusFilter = useCallback(() => {
+		const input = drawerOpen
+			? drawerPortalNode?.querySelector<HTMLInputElement>(".sl-sidebar-search input")
+			: document.querySelector<HTMLInputElement>(".sl-sidebar .sl-sidebar-search input");
+		if (input?.getClientRects().length) input.focus();
+		else setDrawerOpen("filter");
+	}, [drawerOpen, drawerPortalNode]);
 	const drawerContextValue = useMemo(
-		() => ({ registerDrawer, portalNode: drawerPortalNode, closeDrawer }),
-		[registerDrawer, drawerPortalNode, closeDrawer],
+		() => ({ registerDrawer, portalNode: drawerPortalNode, closeDrawer, focusFilter }),
+		[registerDrawer, drawerPortalNode, closeDrawer, focusFilter],
 	);
 	const change = (key: "locale" | "theme", value: string) => {
 		const nextSearch = { ...search, [key]: value };
@@ -176,7 +183,7 @@ export function SiteShell() {
 			<header className="site-header">
 				<div className="site-header__inner">
 					<div className="sl-header__start">
-						<Drawer side="start" open={drawerOpen} onOpenChange={setDrawerOpen}>
+						<Drawer side="start" open={Boolean(drawerOpen)} onOpenChange={setDrawerOpen}>
 							<DrawerTrigger
 								render={<Button variant="ghost" size="sm" className="sl-menu-btn" aria-label={design.menu} />}
 							>
@@ -185,7 +192,10 @@ export function SiteShell() {
 								</svg>
 							</DrawerTrigger>
 							<DrawerBackdrop />
-							<DrawerContent className="sl-drawer-content">
+							<DrawerContent
+								className="sl-drawer-content"
+								initialFocus={drawerOpen === "filter" ? ".sl-sidebar-search input" : undefined}
+							>
 								<div className="sl-drawer-head">
 									<DrawerTitle>{drawerTitle ?? design.primaryNav}</DrawerTitle>
 									<DrawerClose render={<Button variant="soft" size="sm" />}>{design.close}</DrawerClose>
