@@ -924,7 +924,9 @@ test("Market opens the completed report, restores focus on Back and copies only 
 	await stages.getByRole("link", { name: "Launch" }).press("Enter");
 	await expect(page).toHaveURL(/stage=launch/);
 	await expect(page.getByRole("heading", { name: "Rio · Launch" })).toBeFocused();
-	await expect(page.frameLocator(".stage-frame").getByRole("button", { name: "Start over" })).toBeVisible();
+	await expect(
+		page.frameLocator(".stage-frame").getByRole("button", { name: "Publish store with Petra" }),
+	).toBeVisible();
 	await page.goBack();
 	await expect(market).toBeFocused();
 	await expect(report).toBeVisible();
@@ -989,7 +991,9 @@ test("view changes preserve the checkout receipt until the visitor publishes", a
 	await expect(receipt).toBeVisible();
 	for (const tab of ["Code", "Parts"]) {
 		await page.getByRole("radio", { name: tab, exact: true }).click();
-		await page.getByRole("radio", { name: "Preview", exact: true }).click();
+		const preview = page.getByRole("radio", { name: "Preview", exact: true });
+		await preview.click();
+		await expect(preview).toBeFocused();
 		await expect(receipt).toBeVisible();
 	}
 	await view.click();
@@ -1000,6 +1004,12 @@ test("view changes preserve the checkout receipt until the visitor publishes", a
 	await dialog.getByRole("button", { name: "Close", exact: true }).click();
 	await page.keyboard.press("Escape");
 	await page.getByRole("navigation", { name: "Template stages" }).getByRole("link", { name: "Launch" }).click();
+	await expect(receipt).toBeVisible();
+	await page.goto("/templates/onboarding?stage=launch&locale=en&theme=light");
+	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await expect(receipt).toBeVisible();
+	await expect(frame.getByRole("button", { name: "Start over" })).toHaveCount(0);
+	await frame.getByRole("button", { name: "Publish store with Petra" }).click();
 	await expect(frame.getByRole("button", { name: "Start over" })).toBeVisible();
 });
 
@@ -1043,10 +1053,18 @@ test("Team board links open the requested phone pane and keep the guide in sync"
 	await expect(frame.getByRole("radio", { name: "Thread" })).toBeChecked();
 	await expect(frame.getByRole("heading", { name: "Order fulfillment" })).toBeVisible();
 	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const composer = frame.getByRole("textbox", { name: "Message the team or @mention a squadmate" });
+	await composer.fill("Check courier cutoff");
+	await page.getByRole("navigation", { name: "Template stages" }).getByRole("link", { name: "Thread" }).click();
+	await expect(composer).toHaveValue("Check courier cutoff");
 	await page.locator("#code").getByRole("button", { name: "team-board.css", exact: true }).click();
 	await frame.getByRole("radio", { name: /Live work/ }).click();
 	await expect(page).toHaveURL(/stage=live-work/);
 	await expect(page.getByRole("heading", { name: "Team board · Live work" })).toBeFocused();
 	await expect(page.locator("#code").getByRole("button", { name: "TeamBoard.tsx", pressed: true })).toBeVisible();
 	await expect(frame.getByRole("treegrid")).toBeVisible();
+	await page.getByRole("button", { name: "View", exact: true }).click();
+	await page.getByRole("radio", { name: "العربية", exact: true }).click();
+	await expect(frame.locator("html")).toHaveAttribute("dir", "rtl");
+	await expect(frame.getByText("تجهيز الشحن السريع", { exact: true }).first()).toBeVisible();
 });

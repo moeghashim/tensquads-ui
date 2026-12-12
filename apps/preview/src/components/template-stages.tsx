@@ -69,8 +69,11 @@ export function StageHeading({
 	const [announced, setAnnounced] = useState(false);
 	const previous = useRef<string | undefined>(undefined);
 	useEffect(() => {
-		const target = `${current.id}/${focusOnMount}`;
-		if (!active || previous.current === target) return;
+		if (!active) {
+			setAnnounced(false);
+			return;
+		}
+		if (previous.current === current.id) return;
 		if (focusOnMount || previous.current) {
 			heading.current?.focus({ preventScroll: true });
 			if (heading.current?.closest(".stage-box") && window.matchMedia("(max-width: 40rem)").matches)
@@ -78,7 +81,7 @@ export function StageHeading({
 			else heading.current?.scrollIntoView({ block: "nearest" });
 			setAnnounced(true);
 		}
-		previous.current = target;
+		previous.current = current.id;
 	}, [current.id, active, focusOnMount]);
 	return (
 		<>
@@ -86,8 +89,7 @@ export function StageHeading({
 				{current.title}
 			</h2>
 			<span role="status" className="tpl-announcement">
-				{active &&
-					announced &&
+				{announced &&
 					(locale === "ar" ? `المرحلة الحالية: ${current.label}` : `Current stage: ${current.label}`)}
 			</span>
 		</>
@@ -102,7 +104,6 @@ export function TemplateStages({
 	current,
 	linked,
 	active,
-	onReselect,
 	readme,
 }: {
 	name: TemplateName;
@@ -112,7 +113,6 @@ export function TemplateStages({
 	current: Stage;
 	linked: boolean;
 	active: boolean;
-	onReselect: () => void;
 	readme: string;
 }) {
 	const ar = locale === "ar";
@@ -128,8 +128,8 @@ export function TemplateStages({
 						search={{ ...search, stage: id } as never}
 						resetScroll={false}
 						onClick={(event) => {
-							if (linked && id === current.id && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey)
-								onReselect();
+							if (id === current.id && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey)
+								event.preventDefault();
 						}}
 						aria-current={id === current.id ? "step" : undefined}
 					>

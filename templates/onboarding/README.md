@@ -59,8 +59,8 @@ On both the **Market** and **Website** stages (`stage === "market" || stage === 
 - Data: Use the launch copy and Rio’s stage from `data/onboarding-data.ts`. A checkout uses the selected menu from `data/menus.ts`.
 - Styles: Load `onboarding.css` and `menu/menu-kiosk.css` after the library styles.
 - Public imports: Use `Badge`, `Button`, `Card`, `Squadmate` and `StageTrack` from `@tensquads/ui/react` and `Icon` from `@tensquads/ui/icons`.
-- State: Start `OnboardingDemo` with `initialStage="launch"` for the published sample. During checkout, keep the kiosk mounted until Publish sets `published`. Start over resets the path, answers, selected gaps and publication state.
-- Checks: Confirm that Rio and the launch message appear. Activate Start over and check that Petra asks the first question. No action publishes a real store.
+- State: Start `OnboardingDemo` with `initialStage="launch"` to open the sample receipt with its Publish action. During checkout, keep the kiosk mounted until Publish sets `published`. Start over resets the path, answers, selected gaps and publication state.
+- Checks: Check the receipt, select Publish and confirm that Rio and the launch message appear. Activate Start over and check that Petra asks the first question. No action publishes a real store.
 
 ## Files
 

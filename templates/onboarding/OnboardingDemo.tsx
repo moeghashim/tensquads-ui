@@ -87,7 +87,7 @@ export function OnboardingDemo({
 	const [interviewState, setInterviewState] = useState<InterviewState>(initialInterviewState);
 	const [researchPhase, setResearchPhase] = useState<ResearchPhase>(initialResearchPhase ?? "live");
 	const [appliedGapIds, setAppliedGapIds] = useState<string[]>(() => getDefaultAppliedGapIds(initialPath));
-	const [published, setPublished] = useState(initialStage === "launch");
+	const [published, setPublished] = useState(false);
 
 	const [squadOpen, setSquadOpen] = useState(initialSquadOpen);
 	const [runningTasks, setRunningTasks] = useState<SquadRunningTask[]>(() => [...INITIAL_RUNNING_TASKS]);
@@ -358,6 +358,7 @@ export function OnboardingDemo({
 							<>
 								<h1 className="ob-sr-only">{activeStageMeta[locale].title}</h1>
 								<MenuKiosk
+									initialConfirmed={stage === "launch"}
 									menu={path}
 									locale={locale}
 									onCheckout={() => {
