@@ -1,0 +1,8 @@
+
+
+Running 1 test using 1 worker
+
+
+
+[1/1] e2e/preview.spec.ts:472:1 › Petra’s sample refund returns focus on Undo and forgets the decision on reload
+  1 passed (3.0s)
