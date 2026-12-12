@@ -192,7 +192,7 @@ With pnpm 10, install the pinned commit:
 pnpm add github:moeghashim/tensquads-ui#<commit-sha>
 ```
 
-If pnpm reports `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`, copy the full dependency selector from its error into `onlyBuiltDependencies` in the application's `pnpm-workspace.yaml`, then retry. The selector identifies the Git source and pinned commit. The package name alone does not approve a Git dependency's build.
+If pnpm 10 reports `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`, add the entry that the error suggests (for example, `@tensquads/ui`) to `onlyBuiltDependencies` in your app’s `pnpm-workspace.yaml`. Then retry the install.
 
 The npm 11 warning about unreviewed install scripts and `allowScripts` is expected. The warning itself is informational.
 

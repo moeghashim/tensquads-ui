@@ -412,7 +412,7 @@ const en = {
 		installNote:
 			"Git installation builds the package. The npm 11 warning about unreviewed install scripts is informational.",
 		pnpmNote:
-			"If pnpm 10 reports ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED, copy the full dependency selector from the error into onlyBuiltDependencies in your app’s pnpm-workspace.yaml. Include the Git source and pinned commit. The package name alone does not approve the build. Retry the install.",
+			"If pnpm 10 reports ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED, add the entry that the error suggests (for example, @tensquads/ui) to onlyBuiltDependencies in your app’s pnpm-workspace.yaml. Then retry the install.",
 		stylesTitle: "Load the styles",
 		stylesLead: "Import layer.css first in your global stylesheet, above Tailwind if you use it.",
 		starterStyles:

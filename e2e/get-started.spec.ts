@@ -124,7 +124,7 @@ test("both setup paths show the build pin and matching agent instructions", asyn
 	for (const rule of [
 		"pnpm 10",
 		"ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED",
-		"full dependency selector",
+		"the entry that the error suggests (for example, @tensquads/ui)",
 		"onlyBuiltDependencies",
 		"pnpm-workspace.yaml",
 	]) {

@@ -38,6 +38,8 @@
 
 `RecordColumn<T>` supports `"text"`, `"number"`, `"currency"`, `"url"`, `"person"`, `"tag"`, `"date"`, `"boolean"`, and `"agent"`.
 
+`RecordColumn.width` is a number of pixels. For example, set `width: 180` for a 180-pixel column.
+
 - **Surface and typography**: rows use `--ts-border-subtle` hairlines with no column lines. The header is a `--ts-surface-secondary` band with rounded inline ends, muted 14 px labels, and no dividers; the sort arrow shows on the sorted column and on header hover. Nothing in the table uses semibold weight (`600`).
 - **Thumbnails**: set `thumbnail: true` or `thumbnail: (row) => imageUrl | null` on the first column, or another `text` or `url` column, to render a thumbnail sized for the [row density](#when-to-use). Custom `cell` renderers own their thumbnail presentation. When no image URL is returned or the image fails to load, the slot shows a soft tile with the cell's one-letter uppercase fallback.
 - **Numbers and currencies**: tabular numerals aligned to the inline end. Currency columns default to `"SAR"` and format with `Intl.NumberFormat` unless `format` is provided. Set `currencyInHeader: true` to display the currency unit in the header (`Price · SAR`, `السعر · ر.س.`) and plain formatted numbers in cells and numeric totals.
@@ -55,7 +57,7 @@ Set `type: "agent"` on a column with `squadmate` (a squadmate slug), `agentState
 
 Retry also works when the agent column is first. A failed first-column agent cell shows Retry instead of the title chip that opens the record. Activating Retry calls `onCellRetry` without calling `onRowOpen`.
 
-- **Header**: renders [Squadmate](../Squadmate/Squadmate.md), the column name (with full text in `title` when narrowed), and one compact pill control holding the Run or Pause icon alongside localized coverage (`"28/40"` / `"٢٨/٤٠"`, counting non-empty accessor values among all matching rows, including those outside the virtualized viewport). Agent columns default to a wider width (`310px`) so the full header name shows on desktop without clipping the control.
+- **Header**: renders [Squadmate](../Squadmate/Squadmate.md), the column name (with full text in `title` when narrowed), and one compact pill control holding the Run or Pause icon alongside localized coverage (`"28/40"` / `"٢٨/٤٠"`, counting non-empty accessor values among all matching rows, including those outside the virtualized viewport). Agent columns default to `310` pixels so the full header name shows on desktop without clipping the control.
 - **Cell states**: `done` shows the truncated text with its full text in `title`; `running` shows a [Skeleton](../Skeleton/Skeleton.md) line and `"Running"` in the running colour; `queued` shows the clock icon and `"Queued"`; `failed` shows `"Failed"` in the danger colour and a `Retry` button. Pending and failed states have word labels; completed cells show their result text. State transitions are announced politely through a single `aria-live="polite"` status region per table.
 - **Text direction**: completed text uses `dir="auto"` and aligns to its own start edge. Arabic results read right to left in an English grid, and English results read left to right in an Arabic grid. Controls and state labels follow the page direction.
 - **Keyboard**: `Run`/`Pause` and `Retry` are grid controls within the single grid Tab stop; pressing `Enter` or `Space` on the agent header activates `Run`/`Pause`, and pressing `Enter` or `Space` on a failed agent cell activates `Retry`. Inline editing does not apply to agent cells.

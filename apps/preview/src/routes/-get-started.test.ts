@@ -57,6 +57,7 @@ describe("getting started example exports", () => {
 			for (const part of [
 				"pnpm 10",
 				"ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED",
+				"@tensquads/ui",
 				"onlyBuiltDependencies",
 				"pnpm-workspace.yaml",
 			])
