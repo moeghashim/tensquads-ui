@@ -273,8 +273,8 @@ function listTests(args) {
 	return JSON.parse(result.stdout);
 }
 
-// Save stdout beside each job's playwright-report.json, outside Playwright's
-// cleaned output directory. Pass args as an argv array without shell expansion.
+// Keep the manifest outside Playwright's output directory until the run ends,
+// because Playwright cleans that directory. Pass args without shell expansion.
 export function prepareShard(spec, expectedDigest) {
 	const { shardIndex, shardCount } = parseShardSpec(spec);
 	const report = listTests([]);

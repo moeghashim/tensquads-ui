@@ -610,7 +610,7 @@ On the store owner dashboard, the first four metric tiles show weekly comparison
 
 Browser runs write an HTML report to `playwright-report/` and a JSON report to `test-results/playwright-report.json`. The HTML report never opens automatically, including after a failure.
 
-Each of the 14 CI `e2e` jobs runs [the selector](scripts/e2e-select.mjs) before installation. Shard 1 summarizes the plan. Pushes, manual runs, shared code changes, unmapped paths and selections estimated above half the full suite run the full plan. Each full job lists the tests on its checkout, assigns the longest tests first to the least loaded shard and checks its filter with a second listing. The job summary shows the schedule, any reason for falling back to whole files, the inventory digest and planning time.
+Each of the 14 CI `e2e` jobs runs [the selector](scripts/e2e-select.mjs) before installation. Shard 1 summarizes the plan. Pushes, manual runs, shared code changes, unmapped paths and selections estimated above half the full suite run the full plan. Each full job lists the tests on its checkout, assigns the longest tests first to the least loaded shard and checks its filter with a second listing. Each job summary shows whether the shard uses individual tests or whole files, any fallback reason, the inventory digest and planning time. The shard manifest lists its assigned test IDs.
 
 Selected plans keep one to four file shards. The selector targets 45 seconds per shard and caps the count at the number of selected specs. Jobs above that count skip setup and Playwright. All jobs skip setup and Playwright for `none`. The selector still reports four shards for full plans. CI expands only those plans to 14.
 
