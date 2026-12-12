@@ -188,6 +188,9 @@
 	font-size: var(--ts-text-sm-font-size);
 	text-decoration: none;
 }
+.comp-more-panel nav a[aria-current="location"] {
+	font-weight: 600;
+}
 .comp-more-panel nav a:hover {
 	text-decoration: underline;
 }

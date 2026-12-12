@@ -137,11 +137,12 @@ function templateReadmeBlocks(path: string, locale: Locale, { inlineSource }: { 
 	);
 }
 
-function routePages(locale: Locale): RoutePages {
+function routePages(locale: Locale, commit: string): RoutePages {
 	const copy = siteCopy[locale];
 	const design = copy.designSystem;
 	const gettingStarted = copy.getStartedPage;
-	const installExample = installCommand(buildCommit);
+	const installExample = installCommand(commit);
+	const fallback = gettingStarted.fallback.replace("<commit-sha>", "`<commit-sha>`");
 	const reference = copy.reference;
 	const mascotHero = getMascotHeroCopy(locale);
 	const guide = design.foundationsIndex.guide;
@@ -256,7 +257,7 @@ function routePages(locale: Locale): RoutePages {
 					home.pillVersion(pkgVersion, totalComponents),
 					heading(2, design.install),
 					fence("sh", installExample),
-					buildCommit ? "" : gettingStarted.fallback,
+					commit ? "" : fallback,
 					heading(2, home.wall.approvalAction),
 					home.wall.approvalContent,
 					home.wall.sample,
@@ -403,9 +404,10 @@ function routePages(locale: Locale): RoutePages {
 					gettingStarted.existingLead,
 					fence("sh", checkExample),
 					heading(2, gettingStarted.installTitle),
-					buildCommit ? gettingStarted.installLead : gettingStarted.fallback,
+					commit ? gettingStarted.installLead : fallback,
 					fence("sh", installExample),
 					gettingStarted.installNote,
+					gettingStarted.pnpmNote,
 					heading(2, gettingStarted.stylesTitle),
 					gettingStarted.stylesLead,
 					`**${gettingStarted.newApp}** — ${gettingStarted.starterStyles}`,
@@ -627,9 +629,9 @@ const groups: PageGroup[] = [
 	},
 ];
 
-export function buildMarkdown() {
+export function buildMarkdown(commit = buildCommit) {
 	const index = documentationIndex();
-	const routes = { en: routePages("en"), ar: routePages("ar") };
+	const routes = { en: routePages("en", commit), ar: routePages("ar", commit) };
 	const routePatterns = groups.flatMap(({ routes }) => routes);
 	for (const [pattern, pages] of Object.entries(routes.en)) {
 		if (!routePatterns.includes(pattern as keyof RoutePages) || !pages.length) {

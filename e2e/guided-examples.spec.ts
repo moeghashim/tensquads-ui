@@ -156,3 +156,32 @@ test("Next example in a phone preview preserves the site settings", async ({ pag
 			url.searchParams.get("theme") === "system",
 	);
 });
+
+test("RecordTable documents single-click editing alongside keyboard controls", async ({ request }) => {
+	const response = await request.get("/components/RecordTable.md");
+	expect(await response.text()).toMatch(/Single click.*Open the cell editor.*\n.*Enter.*F2/);
+});
+
+test("section links follow the fragment in the rail and phone More menu", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto("/components/Button?locale=en&theme=light#props");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const rail = page.locator(".sl-rail .doc-toc");
+	const current = rail.locator('[aria-current="location"]');
+	await expect(current).toHaveAttribute("href", "#props");
+	await rail.locator('a[href="#description"]').click();
+	await expect(current).toHaveAttribute("href", "#description");
+	await page.goBack();
+	await expect(current).toHaveAttribute("href", "#props");
+	await page.setViewportSize({ width: 390, height: 844 });
+	const more = page.getByRole("button", { name: "More", exact: true });
+	await more.click();
+	const phone = page.locator('.comp-more-panel [aria-current="location"]');
+	await expect(phone).toHaveAttribute("href", "#props");
+	await page.keyboard.press("Escape");
+	await page.evaluate(() => {
+		location.hash = "missing";
+	});
+	await more.click();
+	await expect(phone).toHaveAttribute("href", "#overview");
+});

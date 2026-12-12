@@ -394,18 +394,30 @@ describe("repository documentation link destinations", () => {
 test("each registered stage links to a complete guide with real files in both twins", () => {
 	const { files } = buildMarkdown();
 	const registered = taskIndex.filter((task) => task.kind === "stage");
-	for (const [name, ids] of Object.entries({
-		onboarding: ["idea", "market", "website", "menu", "launch"],
-		"team-board": ["thread", "live-work"],
-	})) {
+	const expected: Record<string, Record<string, [string, string]>> = {
+		onboarding: {
+			idea: ["Idea", "InterviewStage.tsx"],
+			market: ["Market", "ResearchStage.tsx"],
+			website: ["Website", "WebsiteStage.tsx"],
+			menu: ["Menu", "menu/MenuKiosk.tsx"],
+			launch: ["Launch", "OnboardingDemo.tsx"],
+		},
+		"team-board": { thread: ["Thread", "TeamBoard.tsx"], "live-work": ["Live work", "TeamBoard.tsx"] },
+	};
+	for (const [name, guides] of Object.entries(expected)) {
 		const stages = registered.filter((task) => task.name === name);
-		expect(stages.map((task) => task.stage).sort()).toEqual(ids.sort());
+		expect(stages.map((task) => task.stage).sort()).toEqual(Object.keys(guides).sort());
 		for (const task of stages) expect(task.route).toBe(`/templates/${name}`);
 	}
 	for (const task of registered) {
 		const root = repoRoot + templatePath(task.name);
 		const readme = readFileSync(`${root}/README.md`, "utf8");
 		const guide = readStageGuide(readme, task.stage);
+		const match = expected[task.name]?.[task.stage];
+		if (!match) throw new Error(`Unexpected stage ${task.name}/${task.stage}`);
+		const [heading, file] = match;
+		expect(guide.text.split("\n", 1)[0]).toBe(`### ${heading}`);
+		expect(guide.file).toBe(file);
 		expect(parseTemplateReadmeFiles(readme)).toContain(guide.file);
 		for (const part of ["Files", "Data", "Styles", "Public imports", "State", "Checks"])
 			expect(guide.text).toContain(`- ${part}: `);

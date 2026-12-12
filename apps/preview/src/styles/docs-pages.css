@@ -170,6 +170,10 @@
 		scroll-margin-block-start: calc(var(--ts-space-16) + var(--ts-space-6));
 	}
 
+	.docs-main .get-started-note {
+		overflow-wrap: anywhere;
+	}
+
 	/* Keep prose at most --ts-content-width (760px) while tables, code and galleries span main */
 	.docs-main .foundation-sections p,
 	.docs-main .mascot-motion__section > p,

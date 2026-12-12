@@ -780,3 +780,22 @@ test("clicking Show next step reveals its destination after zooming in", async (
 	await expect(destination).toBeFocused();
 	await expect.poll(reachable).toBe(true);
 });
+
+test("Guide opens in view from the bottom of the phone step list", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 440 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes/support");
+	await page.locator(".builder-stage[data-phone=true]").evaluate((stage) => {
+		stage.scrollTop = stage.scrollHeight;
+	});
+	expect(await page.locator(".builder-stage").evaluate((stage) => stage.scrollTop)).toBeGreaterThan(0);
+	const actions = page.getByRole("button", { name: "Workflow actions" });
+	await actions.press("Enter");
+	await page.getByRole("menuitemcheckbox", { name: "Guide" }).press("Enter");
+	const hide = page.getByRole("button", { name: "Hide guide" });
+	await expect(hide).toBeFocused();
+	await expect(hide).toBeInViewport({ ratio: 1 });
+	await expect(page.locator("#builder-guide-title")).toBeInViewport({ ratio: 1 });
+	await page.keyboard.press("Escape");
+	await expect(hide).toBeHidden();
+	await expect(actions).toBeFocused();
+});

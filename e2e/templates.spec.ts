@@ -487,6 +487,31 @@ for (const name of ["app-shell", "dashboard", "list", "settings"] as const) {
 	});
 }
 
+test("only staged templates observe stage attributes", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/products"), "Products route not selected");
+	await page.addInitScript(() => {
+		if (window !== window.top) {
+			// A matching element alone must not opt a template into stage tracking.
+			document.addEventListener("DOMContentLoaded", () => {
+				if (location.pathname === "/templates/products") document.body.dataset.boardStage = "thread";
+			});
+			return;
+		}
+		const observe = MutationObserver.prototype.observe;
+		MutationObserver.prototype.observe = function (target, options) {
+			if (options?.attributeFilter?.includes("data-board-stage"))
+				document.documentElement.dataset.stageObserved = "true";
+			observe.call(this, target, options);
+		};
+	});
+	await page.goto("/templates/products?locale=en&theme=light");
+	await expect(page.frameLocator(".stage-frame").locator("body")).toHaveAttribute("data-board-stage", "thread");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await expect(page.locator("html")).not.toHaveAttribute("data-stage-observed", "true");
+	await page.goto("/templates/team-board?locale=en&theme=light");
+	await expect(page.locator("html")).toHaveAttribute("data-stage-observed", "true");
+});
+
 test("inline edits survive Expand and resizing, and the next template keeps the width", async ({ page }) => {
 	test.skip(!isRouteSelected("/templates/products"), "Products route not selected");
 	await page.setViewportSize({ width: 1440, height: 900 });
@@ -988,17 +1013,96 @@ test("Market opens the completed report, restores focus on Back and copies only 
 	);
 });
 
+test.describe("native stage before hydration", () => {
+	test.use({ javaScriptEnabled: false });
+
+	test("Market opens its report with the stage track hidden", async ({ page }) => {
+		test.skip(!isRouteSelected("/templates/onboarding"), "Onboarding route not selected");
+		await page.goto("/templates/onboarding?stage=market&locale=en&theme=light");
+		const frame = page.frameLocator(".stage-frame");
+		await expect(
+			frame.getByRole("heading", { name: "Olaya District burger market research", level: 1 }),
+		).toBeVisible();
+		await expect(frame.locator(".ob-stage-track")).toBeHidden();
+	});
+});
+
+test("native, Fit and 390px keep interview answers, selected gaps and the running receipt", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/onboarding"), "Onboarding route not selected");
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	const frame = page.frameLocator(".stage-frame");
+	const width = async (name: string) => {
+		await page.getByRole("button", { name: "View", exact: true }).click();
+		await page.getByRole("radio", { name, exact: true }).click();
+		await page.keyboard.press("Escape");
+	};
+	await page.goto("/templates/onboarding?stage=idea&locale=en&theme=light");
+	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await frame.getByRole("button", { name: "Late-night smash burgers" }).click();
+	await width("Fit");
+	await expect(frame.getByRole("button", { name: "Olaya District · open till 3 am" })).toBeVisible();
+	await expect(frame.locator(".ob-stage-track")).toBeVisible();
+	const stages = page.getByRole("navigation", { name: "Template stages" });
+	await stages.getByRole("link", { name: "Market" }).click();
+	await expect(frame.locator("[data-onboarding-stage]")).toHaveAttribute("data-onboarding-stage", "market");
+	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await expect(frame.locator(".ob-stage-track")).toBeHidden();
+	const gap = frame
+		.getByRole("article")
+		.filter({ hasText: "Complaints about slow delivery" })
+		.getByRole("button", { name: "Use this" });
+	await gap.click();
+	await expect(gap).toHaveAttribute("aria-pressed", "true");
+	await width("390px");
+	await expect(gap).toHaveAttribute("aria-pressed", "true");
+	await width("Native width");
+	await expect(gap).toHaveAttribute("aria-pressed", "true");
+	await stages.getByRole("link", { name: "Menu" }).click();
+	await expect(page.locator(".tpl-stage-info code")).toHaveText("menu/MenuKiosk.tsx");
+	await page.locator("#code").getByRole("button", { name: "OnboardingDemo.tsx", exact: true }).click();
+	await expect(page.locator(".tpl-stage-info code")).toHaveText("OnboardingDemo.tsx");
+	await page.getByRole("radio", { name: "Code", exact: true }).click();
+	await expect(page.locator('.code-file[aria-pressed="true"]')).toHaveText([
+		"OnboardingDemo.tsx",
+		"OnboardingDemo.tsx",
+	]);
+	await page.getByRole("radio", { name: "Preview", exact: true }).click();
+	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await frame.getByRole("button", { name: "Place order" }).click();
+	await expect(page).toHaveURL(/stage=launch/);
+	const receipt = frame.getByText("Order confirmed", { exact: true });
+	const document = await frame.locator("html").elementHandle();
+	for (const mode of ["Fit", "390px", "Native width"]) {
+		await width(mode);
+		await expect(receipt).toBeVisible();
+		expect(await document.evaluate((root) => root.isConnected)).toBe(true);
+	}
+});
+
 test("advancing the expanded Market preview restores Website on close", async ({ page }) => {
 	test.skip(!isRouteSelected("/templates/onboarding"), "Onboarding route not selected");
 	await page.goto("/templates/onboarding?stage=market&locale=en&theme=light");
 	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 	await page.getByRole("button", { name: "View", exact: true }).click();
+	// Keep an image pending so the frame can hydrate without firing load.
+	const image = Promise.withResolvers<void>();
+	await page.route("**/pending-image", async (route) => {
+		await image.promise;
+		await route.abort();
+	});
+	await page.route("**/templates/onboarding?*frame=true*", async (route) => {
+		const response = await route.fetch();
+		const body = (await response.text()).replace("</body>", '<img hidden src="/pending-image" alt=""></body>');
+		await route.fulfill({ response, body });
+	});
 	await page.getByRole("button", { name: "Expand", exact: true }).click();
 	const dialog = page.locator(".sl-expand-dialog");
 	const frame = dialog.frameLocator("iframe");
 	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
 	await frame.getByRole("button", { name: "Build website with these insights" }).click();
 	await expect(page).toHaveURL(/stage=website/);
+	expect(await frame.locator("html").evaluate((root) => root.ownerDocument.readyState)).toBe("interactive");
+	image.resolve();
 	await expect(dialog.getByRole("heading", { name: "Angkor · Website" })).toBeFocused();
 	await expect(dialog.getByRole("status")).toHaveText("Current stage: Website");
 	await dialog.getByRole("button", { name: "Close", exact: true }).click();

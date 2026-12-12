@@ -68,6 +68,7 @@ function GetStartedPage() {
 		installLead,
 		installExample,
 		copy.installNote,
+		copy.pnpmNote,
 		copy.stylesLead,
 		existing ? copy.migration : copy.starterStyles,
 		styleExample,
@@ -114,6 +115,7 @@ function GetStartedPage() {
 				<StepHeading step={2} id="install-heading" title={copy.installTitle} lead={installLead} />
 				<CopyableCode code={installExample} label={copy.installCodeLabel} copy={copy} wrap />
 				<p className="get-started-note">{copy.installNote}</p>
+				<p className="get-started-note">{copy.pnpmNote}</p>
 			</section>
 			<section className="get-started-section" aria-labelledby="styles-heading">
 				<StepHeading step={3} id="styles-heading" title={copy.stylesTitle} lead={copy.stylesLead} />

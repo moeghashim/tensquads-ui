@@ -117,6 +117,21 @@ test("both setup paths show the build pin and matching agent instructions", asyn
 	await expect(instructions).toBeVisible();
 	await expect(instructions).toContainText("npm create vite");
 	await expect(instructions).toContainText(pinnedCommand);
+	for (const requirement of ["React and React DOM 19.2 or newer", "Next.js 16 or newer"]) {
+		await expect(project).toContainText(requirement);
+		await expect(instructions).toContainText(requirement);
+	}
+	for (const rule of [
+		"pnpm 10",
+		"ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED",
+		"full dependency selector",
+		"onlyBuiltDependencies",
+		"pnpm-workspace.yaml",
+	]) {
+		await expect(install).toContainText(rule);
+		await expect(instructions).toContainText(rule);
+	}
+	await expect(page.locator("[aria-labelledby=nextjs-heading]")).toContainText("the five stylesheets");
 	const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
 	const stylesSection = readme.split("## Styles, locale, and theme\n")[1].split("\n## ")[0];
 	const cssBlock = stylesSection.match(/```css\n([\s\S]*?)\n```/);

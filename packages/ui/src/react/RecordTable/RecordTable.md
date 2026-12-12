@@ -130,6 +130,7 @@ During IME composition, composing key events do not start editing from a grid ce
 | `Home` / `End` | Grid cell | Move to start or end of the current row. |
 | `Ctrl`/`Cmd` + `Home` / `End` | Grid cell | Move to the first or last cell in the grid. |
 | `PageUp` / `PageDown` | Grid cell | Move one page up or down. |
+| Single click | Editable cell | Open the cell editor or option picker. Boolean cells toggle immediately. |
 | `Enter` or `F2` | Editable cell | Start inline editing or open the option picker. |
 | Printable key | Text, numeric, URL, date, tag or person editable cell | Start editing or picker search with that character. |
 | `Enter` | Text editor or picker option | Commit and move to the cell below. |
