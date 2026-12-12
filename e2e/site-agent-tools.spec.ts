@@ -95,7 +95,6 @@ for (const width of [1000, 390]) {
 
 		if (width === 390) {
 			await panel.getByRole("button", { name: "Close Petra run" }).click();
-			await page.getByRole("button", { name: "Step list" }).click();
 			await page.getByRole("button", { name: "Order follow-up Agent", exact: true }).click();
 			await inspector.click();
 			await expect(page.getByRole("region", { name: "Connections", exact: true })).toContainText("To End");

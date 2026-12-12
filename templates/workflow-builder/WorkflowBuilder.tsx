@@ -139,7 +139,7 @@ export function WorkflowBuilder({
 	const [selection, setSelection] = useState<CanvasSelection>({ nodes: [workflow.initialSelection], edges: [] });
 	const [mode, setMode] = useState<"pan" | "select">("select");
 	const [guideOpen, setGuideOpen] = useState(false);
-	const [listView, setListView] = useState(false);
+	const [listView, setListView] = useState(true);
 	const [dismissedHint, setDismissedHint] = useState<string>();
 	const [commandOpen, setCommandOpen] = useState(false);
 	const [sheet, setSheet] = useState<"palette" | "inspector" | null>(null);
@@ -249,18 +249,13 @@ export function WorkflowBuilder({
 		if (!element || phoneFlow) return;
 		const observer = new ResizeObserver(() => {
 			if (viewEdited.current) return;
-			const next = fitSteps(
-				workflow.document.graph.nodes,
-				canvas.current?.getNodeSizes() ?? {},
-				areaOnResize.current(),
-				1,
-			);
+			const next = fitSteps(graphRef.current.nodes, canvas.current?.getNodeSizes() ?? {}, areaOnResize.current(), 1);
 			if (next) setViewport(next);
 		});
 		observer.observe(element);
 		for (const node of element.querySelectorAll("[data-node-id]")) observer.observe(node);
 		return () => observer.disconnect();
-	}, [workflow.document.graph.nodes, phoneFlow]);
+	}, [phoneFlow]);
 
 	const nextId = graph.edges.find((edge) => edge.from === active?.id)?.to;
 	const showHint =
@@ -1226,6 +1221,7 @@ export function WorkflowBuilder({
 							variant="soft"
 							onClick={() => {
 								setSheet(null);
+								if (phoneFlow) viewEdited.current = false;
 								setListView(!listView);
 							}}
 						>

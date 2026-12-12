@@ -222,7 +222,6 @@ test("edited repeated titles stay distinct when switching from phone to desktop"
 test("Arabic phone step names include their visible metadata and status", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/nodes/support");
-	await page.getByRole("button", { name: "قائمة الخطوات" }).click();
 	await page.getByRole("button", { name: "لوحة الخصائص", exact: true }).click();
 	await expectAccessible(page);
 });
@@ -571,7 +570,6 @@ test("A opens Add a step and is ignored while typing in inputs, textareas, and c
 
 	// Opens Add a step sheet at 390px
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.getByRole("button", { name: "Step list" }).click();
 	await page.locator(".builder-phone-step").first().focus();
 	await page.keyboard.press("a");
 	await expect(page.locator("#builder-palette")).toHaveAttribute("data-sheet-open", "true");
@@ -658,6 +656,15 @@ for (const width of [390, 1440]) {
 		await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
 		await expect(page.locator(".builder-guide")).toHaveCount(0);
+		const hint = page.getByRole("button", { name: "Show next step" });
+		const graphView = page.getByRole("button", { name: "Graph view", exact: true });
+		const listView = page.getByRole("button", { name: "List of steps", exact: true });
+		if (width === 390) {
+			await expect(page.locator(".builder-phone-step")).toHaveCount(6);
+			await expect(hint).toHaveCount(0);
+			await graphView.press("Enter");
+			await expect(listView).toBeFocused();
+		}
 		await expect(steps(page)).toHaveCount(6);
 		await expect
 			.poll(() =>
@@ -679,8 +686,15 @@ for (const width of [390, 1440]) {
 				}),
 			)
 			.toBe(true);
-		const hint = page.getByRole("button", { name: "Show next step" });
 		await expect(hint).toHaveCount(1);
+		if (width === 390) {
+			await listView.press("Space");
+			await expect(graphView).toBeFocused();
+			await expect(page.locator(".builder-phone-step")).toHaveCount(6);
+			await expect(hint).toHaveCount(0);
+			await graphView.press("Enter");
+			await expect(listView).toBeFocused();
+		}
 		await step(page, "approval").click();
 		await step(page, "faq").click();
 		await step(page, "refund").click();
