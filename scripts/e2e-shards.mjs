@@ -195,6 +195,7 @@ export function reportTests(report, executed = false) {
 				}
 				rows.push({
 					id: executionId(spec.id, test.projectName),
+					expectedStatus: test.expectedStatus,
 					file: `e2e/${file}`,
 					title: [test.projectName, ...path, spec.title].filter(Boolean).join(" "),
 					tags: spec.tags ?? [],
@@ -261,7 +262,6 @@ function listTests(args) {
 		[
 			resolve(DEFAULT_ROOT, "node_modules/@playwright/test/cli.js"),
 			"test",
-			"--workers=2",
 			...args,
 			"--list",
 			"--reporter=json,./scripts/e2e-parallel.mjs",

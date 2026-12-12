@@ -10,6 +10,10 @@ export default class ParallelReporter {
 		);
 		config.metadata.grepTitlesMatch = root
 			.allTests()
-			.every((test) => test._grepTitleWithTags() === test.titlePath().join(" "));
+			.every(
+				(test) =>
+					typeof test._grepTitleWithTags === "function" &&
+					test._grepTitleWithTags() === test.titlePath().join(" "),
+			);
 	}
 }

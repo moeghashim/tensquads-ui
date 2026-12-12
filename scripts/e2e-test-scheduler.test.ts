@@ -113,6 +113,16 @@ describe("full e2e scheduling", () => {
 		}
 	});
 
+	it("falls back when Playwright omits private scheduling fields", () => {
+		const input = inventory(spec("a"));
+		new ParallelReporter().onBegin(input.config, {
+			suites: [{ suites: [] }],
+			allTests: () => [{ titlePath: () => ["a.spec.ts", "a"] }],
+		});
+		expect(input.config.metadata).toMatchObject({ canSplit: false, grepTitlesMatch: false });
+		expect(planExecution(input, {}, 1).kind).toBe("files");
+	});
+
 	it("uses effective project parallelism and Playwright grep titles during discovery", () => {
 		const dir = mkdtempSync(resolve("scripts/.scheduler-"));
 		const config = join(dir, "playwright.config.cjs");
@@ -232,6 +242,10 @@ describe("full e2e scheduling", () => {
 		verifyReports(entries, 2);
 		expect(() => verifyReports(entries.slice(1), 2)).toThrow();
 		const first = entries[0]!;
+		const runtimeSkip = inventory(spec("a", "a (.+)", "skipped"));
+		expect(() => verifyReports([{ ...first, report: runtimeSkip }, entries[1]!], 2)).toThrow(
+			"Reported inventory digest mismatch",
+		);
 		for (const bad of [
 			inventory(),
 			inventory(spec("a"), spec("a")),
