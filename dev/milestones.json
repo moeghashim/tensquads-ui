@@ -335,6 +335,19 @@
         "008-followups",
         "009-setup-docs"
       ]
+    },
+    {
+      "id": "v0.18-ci-speed",
+      "status": "active",
+      "tasks": [
+        "001-plan",
+        "002-onboarding-error",
+        "003-test-scheduler",
+        "004-ci-shards",
+        "005-gate-lint",
+        "006-runner-setup",
+        "007-accept"
+      ]
     }
   ]
 }

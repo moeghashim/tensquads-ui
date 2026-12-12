@@ -1,0 +1,46 @@
+diff --git a/e2e/helpers/preview.ts b/e2e/helpers/preview.ts
+index 36b6f02c..fc17c64c 100644
+--- a/e2e/helpers/preview.ts
++++ b/e2e/helpers/preview.ts
+@@ -122,6 +122,8 @@ export async function capturePreviewScreenshots(
+ 					.evaluateAll((elements) => elements.every((element) => element.getAttribute("data-scaled") === "true")),
+ 			)
+ 			.toBe(true);
++		// Local gate experiment. Keep both viewport checks and all CI artifacts.
++		if (process.env.GATE_ASSERTIONS_ONLY === "1" && !process.env.GITHUB_ACTIONS) continue;
+ 		const screenshot = await page.screenshot({ animations: "disabled", caret: "hide", fullPage: true });
+ 		const filename = `${name}-${width}.png`;
+ 		await writeFile(join(screenshotDirectory, filename), screenshot);
+diff --git a/scripts/e2e-shards.mjs b/scripts/e2e-shards.mjs
+index 95de8296..5377b734 100644
+--- a/scripts/e2e-shards.mjs
++++ b/scripts/e2e-shards.mjs
+@@ -187,3 +187,28 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
+ 		process.exit(1);
+ 	}
+ }
++
++// Phase 1 only. Use the existing weighted scheduler after the selector and
++// Playwright discovery. Historical reports supply weights, never membership.
++export function planTestShards(report, weights, count) {
++	const ids = new Map();
++	function visit(suite, ancestors = []) {
++		const path = [...ancestors, ancestors.length ? suite.title : suite.file];
++		for (const spec of suite.specs) {
++			const key = [...path, spec.title].join(" › ");
++			if (ids.has(key) || spec.tests.length !== 1 || key.includes("\n")) {
++				throw new Error(`Use the file scheduler for unsupported test: ${key}`);
++			}
++			ids.set(key, spec.id);
++		}
++		for (const nested of suite.suites ?? []) visit(nested, path);
++	}
++	for (const suite of report.suites) visit(suite);
++	if (report.errors?.length || !ids.size || new Set(ids.values()).size !== ids.size) {
++		throw new Error("Invalid test inventory");
++	}
++	return assignShards([...ids.keys()], weights, count).map(({ files }) => ({
++		ids: files.map((key) => ids.get(key)).sort(),
++		grep: `(?:^| )(?:${files.map((key) => RegExp.escape(key.replaceAll(" › ", " "))).join("|")})(?: @.*)?$`,
++	}));
++}
