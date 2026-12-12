@@ -1,4 +1,5 @@
 // @vitest-environment node
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createParser } from "@openuidev/lang-core";
 import { createAgent, registerTools } from "@ui-sdk/react/agent";
@@ -78,12 +79,12 @@ describe("getting started example exports", () => {
 		expect(uiSdkVersion).toBe(pkg.dependencies["@ui-sdk/react"]);
 		const readme = readFileSync(new URL("../../../../README.md", import.meta.url), "utf8");
 		const readmeStyles = sectionBlocks(readme, "Styles, locale, and theme")[0];
-		expect(readmeStyles.language).toBe("css");
+		expect(readmeStyles?.language).toBe("css");
 		const { files } = buildMarkdown();
 		for (const locale of ["en", "ar"] as const) {
 			const twin = files[markdownPath("/get-started", locale)];
 			const copy = siteCopy[locale].getStartedPage;
-			expect(twin, `missing twin for ${locale}`).toBeDefined();
+			assert.ok(twin, `missing twin for ${locale}`);
 			expect(sectionBlocks(twin, copy.newApp)).toEqual([
 				{ language: "sh", code: "npm create vite@latest my-app -- --template react-ts\ncd my-app\nnpm install" },
 			]);

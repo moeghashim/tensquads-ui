@@ -3,8 +3,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { catalogGroups, reactOnlyComponents } from "../apps/preview/src/catalog";
 import pkg from "../package.json" with { type: "json" };
-import { pinnedCommand } from "./helpers/install-command";
 import { isAnyRouteSelected, isRouteSelected } from "./helpers/e2e-filters";
+import { pinnedCommand } from "./helpers/install-command";
 import { openPreview, type PreviewState, waitForAnimationsToSettle } from "./helpers/preview";
 
 const groupIds = Object.keys(catalogGroups) as (keyof typeof catalogGroups)[];
