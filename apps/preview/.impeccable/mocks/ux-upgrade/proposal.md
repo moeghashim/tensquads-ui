@@ -1,4 +1,4 @@
-> Proposal by GPT-6.3 Astra, 2026-12-12. Moe approved option A the same day: upgrades 1, 2 and 4–8 as written, and upgrade 3 reworked as PLAN.md D63 (Home) describes. PLAN.md D63 is the contract; this file is the design rationale. Comps open from the repository root after `pnpm run build` (they link `packages/ui/dist`).
+> Proposal by GPT-6.3 Astra, 2026-12-12. Moe approved option A the same day: upgrades 1, 2 and 4–8 as written, and upgrade 3 reworked as PLAN.md D63 (Home) describes. PLAN.md D63 is the contract; this file is the design rationale. For the build command and comp locations, see the [comp index](../README.md).
 
 # From a store task to working code
 
@@ -16,19 +16,19 @@ Search for a job in English or Arabic. [“Edit prices”](screenshots/before/ed
 
 Keep exact names first. Add reviewed bilingual phrases such as “تعديل الأسعار” to the site index. Show the closest alternatives with reasons. Arrow keys update a preview beside the results. On phones put it below the list. Enter opens the page. “Try editing” opens the example. Escape restores the query origin and focus. With no matches, offer group links and clear filters. Reuse these results in the Components drawer and the site section of the Nodes palette. Keep builder commands first. [Comp](find/index.html)
 
-### 2. Try one change · L · No consumer risk · **Needs decision (D40)**
+### 2. Try one change · L · No consumer risk
 
 Teach a behavior with a small, reversible task. [RecordTable](screenshots/before/components-RecordTable-390-en-light.png) opens a wide catalog. [Button](screenshots/before/components-Button-390-en-light.png) repeats “Continue” and [AgentRun](screenshots/before/components-AgentRun-390-en-light.png) starts midway through a job.
 
 Add “Edit a price”, “Submit once” and “Finish a step” to those pages. Start with two columns on phones. Enter saves locally and moves down. Show a save mark and announce the result. A failed save keeps the draft and offers Retry. Reset restores the fixture. Keep the full example available. Preview, Code, OpenUI and the copied prompt follow the example ID. Move Copy prompt into More on phones and the agent rail on desktop. Retain the section links in More. [Comp](edit/index.html)
 
-### 3. Put Petra’s decision first · M · No consumer risk · **Needs decision (D40)**
+### 3. Put Petra’s decision first · M · No consumer risk
 
 Give the visitor a real choice. [Home](screenshots/before/home-390-en-light.png) puts an install command ahead of Petra. Her message and the controls for the same refund live in separate cards.
 
-Replace the centered introduction and component wall with one ApprovalCard beside the introduction. Stack them on phones. Label it “Interactive demo”. Approve and Decline resolve only the sample. Fade in the receipt with Undo and “See how it works”. Follow with three equal task links. Keep Foundations, Components and Stream to screen. Move installation to Get started. Not approved as drawn. PLAN.md D63 (Home) gives the approved rework; the comp is not kept.
+The original drawing moved installation to Get started and replaced the component wall. Moe chose to make the refund card interactive within the existing wall. See [D63, “3 Home (reworked)”](../../../../../PLAN.md#13-decisions-log) for the approved interaction.
 
-### 4. Open a single stage · L · Low risk to template copiers · **Needs decision (D50)**
+### 4. Open a single stage · L · Low risk to template copiers
 
 Share a specific moment in a template. [Onboarding](screenshots/before/templates-onboarding-1440-en-light.png) scales the interview into a small area. [Team board](screenshots/before/templates-team-board-390-en-light.png) pushes the thread below multiple tool rows.
 
@@ -64,12 +64,4 @@ Keep search local and deterministic. The failed query needs vocabulary, not a li
 
 ## Build plan
 
-After approval, use five independently reviewable pull requests.
-
-1. Add bilingual task IDs, search and index links (1, 7). Test exact names, aliases, keyboard return and empty results.
-2. Build the three guided component examples (2) against those IDs.
-3. Add template stages and their Markdown guides (4, 5). Verify direct entry and Back.
-4. Connect Home and Get started (3, 6). Check both installation paths.
-5. Simplify the three demo guides (8). Check focus and canvas fit.
-
-PR 5 can run alongside PR 1. PRs 2 and 3 can run together after PR 1. Finish PR 4 when its example links resolve. For each PR, run the affected interaction specs and locale and theme smoke checks. Review screenshots without baselines.
+See the [milestone task order](../../../../../dev/milestones/v0.17-ux-upgrade/README.md#order) for implementation dependencies and acceptance.
