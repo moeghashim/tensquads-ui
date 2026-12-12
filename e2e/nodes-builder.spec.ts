@@ -749,3 +749,34 @@ for (const width of [390, 1440]) {
 		await expect(step(page, "refund")).toBeFocused();
 	});
 }
+
+test("clicking Show next step reveals its destination after zooming in", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
+	const source = step(page, "refund");
+	const destination = step(page, "end");
+	const reachable = () =>
+		destination.evaluate((node) => {
+			const box = node.getBoundingClientRect();
+			return node.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+		});
+	await source.hover();
+	await page.keyboard.down("Control");
+	for (let count = 0; count < 8; count++) await page.mouse.wheel(0, -200);
+	await page.keyboard.up("Control");
+	await expect.poll(reachable).toBe(false);
+	const mask = page.getByRole("region", { name: "Minimap" }).locator("[data-viewport-mask]");
+	const initialX = await mask.getAttribute("x");
+	await mask.hover();
+	const position = (await mask.boundingBox())!;
+	await page.mouse.down();
+	await page.mouse.move(position.x + position.width / 2 + 6, position.y + position.height / 2, { steps: 4 });
+	await expect(mask).not.toHaveAttribute("x", initialX!);
+	await page.keyboard.press("Escape");
+	await page.mouse.up();
+	await expect(mask).toHaveAttribute("x", initialX!);
+	await page.getByRole("button", { name: "Show next step" }).click();
+	await expect(destination).toHaveAttribute("aria-selected", "true");
+	await expect(destination).toBeFocused();
+	await expect.poll(reachable).toBe(true);
+});

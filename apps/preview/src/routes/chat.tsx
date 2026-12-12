@@ -27,7 +27,7 @@ import { getPreviewState, type Theme } from "../state";
 
 type PartId = keyof typeof partPages;
 type ActivationSource = "hover" | "focus";
-type PartActivation = { partId: PartId; sequence: number };
+type PartActivation = { partId: PartId; sequence: number; pin?: HTMLButtonElement };
 type DemoStep = { agent: "pisa" | "angkor" | "petra"; responseId: string; seconds: number };
 type ChatFixture = {
 	request: string;
@@ -119,13 +119,21 @@ function ChatExperience({
 	const activePart = lockedPart ?? latestPart?.partId ?? null;
 	const resolvedTheme = theme === "system" ? systemTheme : theme;
 
-	const activateTransient = useCallback((partId: PartId, source: ActivationSource) => {
+	const activateTransient = useCallback((partId: PartId, source: ActivationSource, pin?: HTMLButtonElement) => {
 		const setPart = source === "hover" ? setHoveredPart : setFocusedPart;
-		setPart({ partId, sequence: ++activationSequence.current });
+		setPart({ partId, pin, sequence: ++activationSequence.current });
 	}, []);
 	const clearTransient = useCallback((partId: PartId, source: ActivationSource) => {
 		const setPart = source === "hover" ? setHoveredPart : setFocusedPart;
 		setPart((current) => (current?.partId === partId ? null : current));
+	}, []);
+
+	const pinRef = useCallback((pin: HTMLButtonElement | null) => {
+		if (!pin) return;
+		return () => {
+			setHoveredPart((current) => (current?.pin === pin ? null : current));
+			setFocusedPart((current) => (current?.pin === pin ? null : current));
+		};
 	}, []);
 
 	const changeSetting = (key: "locale" | "theme", value: string) => {
@@ -198,14 +206,15 @@ function ChatExperience({
 			<button
 				type="button"
 				className={className ? `chat-pin ${className}` : "chat-pin"}
+				ref={pinRef}
 				data-pin={partId}
 				data-active={isActive ? "true" : undefined}
 				aria-label={label}
 				aria-pressed={lockedPart === partId}
 				title={title}
-				onMouseEnter={() => activateTransient(partId, "hover")}
+				onMouseEnter={(event) => activateTransient(partId, "hover", event.currentTarget)}
 				onMouseLeave={() => clearTransient(partId, "hover")}
-				onFocus={() => activateTransient(partId, "focus")}
+				onFocus={(event) => activateTransient(partId, "focus", event.currentTarget)}
 				onBlur={() => clearTransient(partId, "focus")}
 				onClick={(event) => {
 					event.stopPropagation();

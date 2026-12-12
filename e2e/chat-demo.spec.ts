@@ -120,6 +120,21 @@ test("stopping chat keeps the guide on rendered content", async ({ page }) => {
 	await expect(chip).toHaveAttribute("data-guide-chip", "composer");
 });
 
+test("a removed working pin releases its guide highlight", async ({ page }) => {
+	await openPreview(page, enState, "/chat");
+	const approve = page.getByRole("button", { name: "Approve plan" });
+	await expect(approve).toBeVisible();
+	await page.clock.install({ time: new Date("2026-01-01T12:00:00Z") });
+	await page.clock.pauseAt(new Date("2026-01-01T12:01:00Z"));
+	await approve.click();
+	const pin = page.locator('[data-part-target="steps"] [data-pin="steps"]');
+	await pin.focus();
+	await expect(pin).toBeFocused();
+	await page.clock.runFor(1000);
+	await expect(page.locator('.chat-guide [data-active="true"]')).toHaveAttribute("data-part", "reply");
+	await expect(page.locator('.chat-guide-mobile [data-active="true"]')).toHaveAttribute("data-guide-chip", "reply");
+});
+
 test("chat reduced motion presents the completed fixture", async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await openPreview(page, enState, "/chat");

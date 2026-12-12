@@ -258,9 +258,10 @@ export function WorkflowBuilder({
 	}, [phoneFlow]);
 
 	const nextId = graph.edges.find((edge) => edge.from === active?.id)?.to;
+	const nextStep = graph.nodes.find((node) => node.id === nextId);
 	const showHint =
 		active &&
-		nextId &&
+		nextStep &&
 		selection.nodes.length === 1 &&
 		dismissedHint !== active.id &&
 		!phoneFlow &&
@@ -318,6 +319,20 @@ export function WorkflowBuilder({
 		const next = fitSteps(nodes, canvas.current?.getNodeSizes() ?? {}, resizeArea(), maxZoom);
 		if (next) moveViewport(next);
 	};
+	const revealIfNeeded = (node: WorkflowNode) => {
+		const area = resizeArea();
+		const size = canvas.current?.getNodeSizes()[node.id];
+		const left = viewport.x + node.position.x * viewport.zoom;
+		const top = viewport.y + node.position.y * viewport.zoom;
+		if (
+			phoneFlow ||
+			left < area.x ||
+			left + (size?.width ?? DEFAULT_NODE_WIDTH) * viewport.zoom > area.x + area.width ||
+			top < area.y ||
+			top + (size?.height ?? nodeHeight(node)) * viewport.zoom > area.y + area.height
+		)
+			placeInView([node], viewport.zoom);
+	};
 	const openCommands = () => {
 		commandFromNode.current = Boolean(document.activeElement?.closest("[data-node-id]"));
 		commandDestination.current = null;
@@ -368,20 +383,7 @@ export function WorkflowBuilder({
 				: { x: Math.round(anchor.x - DEFAULT_NODE_WIDTH / 2), y: Math.round(anchor.y - nodeHeight(node) / 2) };
 		edit((doc) => ({ ...doc, graph: { ...doc.graph, nodes: [...doc.graph.nodes, node] } }));
 		setSelection({ nodes: [id], edges: [] });
-		if (!drop) {
-			const end = viewport.x + (node.position.x + DEFAULT_NODE_WIDTH) * viewport.zoom;
-			const start = viewport.x + node.position.x * viewport.zoom;
-			const top = viewport.y + node.position.y * viewport.zoom;
-			if (
-				phoneFlow ||
-				start < area.x ||
-				end > area.x + area.width ||
-				top < area.y ||
-				top + nodeHeight(node) * viewport.zoom > area.y + area.height
-			) {
-				placeInView([node], viewport.zoom);
-			}
-		}
+		if (!drop) revealIfNeeded(node);
 		return node;
 	};
 	const duplicate = () => {
@@ -776,8 +778,8 @@ export function WorkflowBuilder({
 			event.preventDefault();
 			event.stopPropagation();
 		};
-		window.addEventListener("keydown", dismissGuide, true);
-		return () => window.removeEventListener("keydown", dismissGuide, true);
+		document.body.addEventListener("keydown", dismissGuide, true);
+		return () => document.body.removeEventListener("keydown", dismissGuide, true);
 	});
 
 	useEffect(() => {
@@ -951,6 +953,7 @@ export function WorkflowBuilder({
 		<main
 			id="main"
 			className="builder"
+			dir={dir}
 			onFocus={(event) => {
 				const node = commandDestination.current;
 				if (!node || !(event.target instanceof Element) || !event.target.closest("[data-node-id]")) return;
@@ -1190,14 +1193,15 @@ export function WorkflowBuilder({
 				{showHint && (
 					<Button
 						ref={hint}
-						aria-description={names.get(nextId)}
+						aria-description={nameOf(nextStep)}
 						className="builder-hint"
 						size="sm"
 						pill
 						variant="solid"
 						onClick={() => {
-							setSelection({ nodes: [nextId], edges: [] });
-							nodeElement(nextId)?.focus();
+							setSelection({ nodes: [nextStep.id], edges: [] });
+							nodeElement(nextStep.id)?.focus();
+							revealIfNeeded(nextStep);
 						}}
 					>
 						{copy.nextStep}
