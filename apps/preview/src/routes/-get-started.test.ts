@@ -48,6 +48,33 @@ function sectionBlocks(markdown: string, heading: string) {
 }
 
 describe("getting started example exports", () => {
+	it("matches the supported React peer range and App Router version", () => {
+		expect(pkg.peerDependencies.react).toBe(">=19.2.0 <20");
+		expect(pkg.peerDependencies["react-dom"]).toBe(pkg.peerDependencies.react);
+		for (const locale of ["en", "ar"] as const) {
+			const { prerequisites, pnpmNote } = siteCopy[locale].getStartedPage;
+			for (const part of ["React DOM", "19.2", "Next.js 16", "App Router"]) expect(prerequisites).toContain(part);
+			for (const part of [
+				"pnpm 10",
+				"ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED",
+				"onlyBuiltDependencies",
+				"pnpm-workspace.yaml",
+			])
+				expect(pnpmNote).toContain(part);
+		}
+	});
+
+	it("formats the missing commit as inline code in both install guides", () => {
+		const { files } = buildMarkdown("");
+		for (const locale of ["en", "ar"] as const) {
+			for (const path of ["/", "/get-started"]) {
+				const twin = files[markdownPath(path, locale)];
+				expect(twin).toContain("`<commit-sha>`");
+				expect(twin).toContain("tensquads-ui#<commit-sha>");
+			}
+		}
+	});
+
 	it("uses an explicit placeholder only when there is no build revision", () => {
 		expect(installCommand("")).toBe("npm install github:moeghashim/tensquads-ui#<commit-sha>");
 		const sha = "a".repeat(40);
@@ -99,6 +126,9 @@ describe("getting started example exports", () => {
 				{ language: "tsx", code: reactExample },
 				{ language: "sh", code: "npm run dev" },
 			]);
+			expect(twin).toContain(copy.prerequisites);
+			expect(twin).toContain(copy.pnpmNote);
+			expect(twin).toContain(locale === "en" ? "the five stylesheets" : "ملفات الأنماط الخمسة");
 			expect(twin).toContain(copy.proof);
 			expect(twin).toContain(copy.agentTask);
 			expect(twin).toContain(`## ${copy.openuiClientTitle}`);

@@ -173,7 +173,7 @@ The full-width preview stage has Preview, Code and OpenUI tabs. On pages with gu
 
 ## Requirements
 
-- **Consumer apps:** Node 20.20 or newer (tested on Node 20.20.2 with Next.js 16.5.1), React 19, and React DOM 19. When installing on Node 20–24, `npm` prints an informational `EBADENGINE` warning because the root `package.json` declares `engines.node: "26.x"` for repository development.
+- **Consumer apps:** Node 20.20 or newer (tested on Node 20.20.2 with Next.js 16.5.1), plus React and React DOM 19.2 or newer within 19.x. For the App Router, use Next.js 16 or newer. When installing on Node 20–24, `npm` prints an informational `EBADENGINE` warning because the root `package.json` declares `engines.node: "26.x"` for repository development.
 - **Working on this repository:** Node 26 (`26.13.1`) and pnpm 10 (`10.34.9`), pinned in `mise.toml` and `packageManager`. Install [mise](https://mise.jdx.dev/), then run `mise trust` and `mise install` in the repository root. Run pnpm commands with `mise exec -- pnpm …`.
 
 ## Install
@@ -184,7 +184,7 @@ Copy the install command from Home or Get started to use the preview build’s G
 npm install github:moeghashim/tensquads-ui#<commit-sha>
 ```
 
-The root package builds `packages/ui/dist` during installation. React and React DOM 19 are peer dependencies.
+The root package builds `packages/ui/dist` during installation. React and React DOM are peer dependencies (`>=19.2.0 <20`).
 
 With pnpm 10, install the pinned commit:
 
@@ -232,7 +232,7 @@ Follow the [coding-agent reading order](#for-coding-agents). Import library icon
 
 ### Next.js App Router
 
-`@tensquads/ui` works in Next.js App Router on Node 20.20 or newer. Git installation builds the package and requires Node 20.20 or newer.
+`@tensquads/ui` works with the App Router in Next.js 16 or newer on Node 20.20 or newer. Git installation builds the package and requires Node 20.20 or newer.
 
 1. **Install from a pinned commit:**
 

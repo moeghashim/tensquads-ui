@@ -10,7 +10,7 @@ import {
 import { createServerFn } from "@tanstack/react-start";
 import { getRegisteredComponents, TensquadsRenderer } from "@tensquads/ui/openui";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@tensquads/ui/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ApprovalCard } from "../../../../packages/ui/src/react/ApprovalCard/ApprovalCard";
 import { Badge, type BadgeTone } from "../../../../packages/ui/src/react/Badge/Badge";
 import { Button } from "../../../../packages/ui/src/react/Button/Button";
@@ -393,6 +393,11 @@ function ComponentFrame() {
 	);
 }
 
+function subscribeToFragment(update: () => void) {
+	window.addEventListener("hashchange", update);
+	return () => window.removeEventListener("hashchange", update);
+}
+
 function ComponentPage() {
 	const { name } = Route.useParams();
 	const { pageMarkdown } = Route.useLoaderData();
@@ -525,8 +530,13 @@ function ComponentPage() {
 		items: catalogGroups[id].map(sidebarItem),
 	}));
 
-	const tocItems: DocsTocItem[] = [
-		{ id: "overview", label: stageCopy.overview, active: true },
+	const fragment = useSyncExternalStore(
+		subscribeToFragment,
+		() => window.location.hash.slice(1),
+		() => "",
+	);
+	const sections: DocsTocItem[] = [
+		{ id: "overview", label: stageCopy.overview },
 		{ id: "description", label: copy.description },
 		{ id: "props", label: copy.props },
 		...(hasUsage ? [{ id: "usage", label: copy.usage }] : []),
@@ -534,6 +544,8 @@ function ComponentPage() {
 		...(name !== "Sidebar" ? [{ id: "openui", label: copy.fixture }] : []),
 	];
 
+	const activeSection = sections.some(({ id }) => id === fragment) ? fragment : "overview";
+	const tocItems = sections.map((item) => ({ ...item, active: item.id === activeSection }));
 	return (
 		<DocsLayout
 			className="comp-doc-page"

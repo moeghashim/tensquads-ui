@@ -254,16 +254,8 @@ function TemplateFrame({
 	observe?: (frame: HTMLIFrameElement | null) => (() => void) | undefined;
 }) {
 	const [src] = useState(initialUrl);
-	if (mode === "expanded" || mode === "native") {
-		return (
-			<iframe
-				ref={observe}
-				title={title}
-				src={src}
-				data-width={mode}
-				className={mode === "expanded" ? "sl-expand-dialog__frame" : "stage-frame stage-frame--native"}
-			/>
-		);
+	if (mode === "expanded") {
+		return <iframe ref={observe} title={title} src={src} data-width={mode} className="sl-expand-dialog__frame" />;
 	}
 	return <ScaledStageFrame src={src} title={title} mode={mode} observe={observe} />;
 }
@@ -276,7 +268,7 @@ function ScaledStageFrame({
 }: {
 	src: string;
 	title: string;
-	mode: "fit" | "phone";
+	mode: "native" | "fit" | "phone";
 	observe?: (frame: HTMLIFrameElement | null) => (() => void) | undefined;
 }) {
 	const hostRef = useRef<HTMLDivElement | null>(null);
@@ -297,22 +289,22 @@ function ScaledStageFrame({
 	}, []);
 
 	const scaleInfo = computeStageScale(hostWidth);
-	const isPhone = mode === "phone";
+	const fit = mode === "fit";
 
 	return (
 		<div
 			ref={hostRef}
-			className={isPhone ? "sl-scale-outer sl-scale-outer--phone" : "sl-scale-outer"}
-			data-natural-width={isPhone ? undefined : String(scaleInfo.frameWidth)}
-			data-stage-scaled={!isPhone && scaleInfo.scaled ? "true" : "false"}
-			data-stage-scale={isPhone ? "1.0000" : scaleInfo.scale.toFixed(4)}
-			data-stage-ready={isPhone || hostWidth > 0 ? "true" : "false"}
-			style={isPhone ? undefined : { blockSize: `${scaleInfo.scaledHeight}px` }}
+			className={!fit ? "sl-scale-outer sl-scale-outer--unscaled" : "sl-scale-outer"}
+			data-natural-width={!fit ? undefined : String(scaleInfo.frameWidth)}
+			data-stage-scaled={fit && scaleInfo.scaled ? "true" : "false"}
+			data-stage-scale={!fit ? "1.0000" : scaleInfo.scale.toFixed(4)}
+			data-stage-ready={!fit || hostWidth > 0 ? "true" : "false"}
+			style={!fit ? undefined : { blockSize: `${scaleInfo.scaledHeight}px` }}
 		>
 			<div
-				className={isPhone ? "sl-scale-inner sl-scale-inner--phone" : "sl-scale-inner"}
+				className={!fit ? "sl-scale-inner sl-scale-inner--unscaled" : "sl-scale-inner"}
 				style={
-					isPhone
+					!fit
 						? undefined
 						: {
 								inlineSize: `${scaleInfo.frameWidth}px`,
@@ -325,10 +317,10 @@ function ScaledStageFrame({
 					title={title}
 					ref={observe}
 					data-width={mode}
-					className={isPhone ? "stage-frame stage-frame--phone" : "stage-frame"}
+					className={fit ? "stage-frame" : `stage-frame stage-frame--${mode}`}
 					src={src}
 					style={
-						isPhone
+						!fit
 							? undefined
 							: {
 									inlineSize: `${scaleInfo.frameWidth}px`,
@@ -548,7 +540,7 @@ function TemplatePage() {
 		};
 	});
 
-	const frameUrl = (stage: string | undefined, isolated = false) =>
+	const frameUrl = (stage: string | undefined) =>
 		router.buildLocation({
 			to: "/templates/$name",
 			params: { name },
@@ -557,7 +549,6 @@ function TemplatePage() {
 				theme: previewThemeValue,
 				...(previewDir ? { dir: previewDir } : {}),
 				stage,
-				isolated: isolated || undefined,
 				frame: true,
 			},
 		}).href;
@@ -578,9 +569,11 @@ function TemplatePage() {
 				resetScroll: false,
 			});
 		}
-		const observer = new MutationObserver(([change]) => {
-			if (change) syncStage(change.target as HTMLElement);
-		});
+		const observer = current
+			? new MutationObserver(([change]) => {
+					if (change) syncStage(change.target as HTMLElement);
+				})
+			: undefined;
 		function closeOnEscape(event: KeyboardEvent) {
 			if (expanded && event.key === "Escape" && !event.defaultPrevented) {
 				event.preventDefault();
@@ -589,6 +582,11 @@ function TemplatePage() {
 		}
 		function observe(event?: Event) {
 			iframe?.contentWindow?.addEventListener("keydown", closeOnEscape);
+			if (!observer) return;
+			iframe?.contentDocument?.documentElement.toggleAttribute(
+				"data-isolated-stage",
+				!expanded && stageWidth === "native",
+			);
 			const root = iframe?.contentDocument?.querySelector<HTMLElement>(
 				"[data-onboarding-stage], [data-board-stage]",
 			);
@@ -598,11 +596,13 @@ function TemplatePage() {
 			if (event) syncStage(root);
 		}
 		observe();
+		iframe.addEventListener("template-ready", observe);
 		iframe.addEventListener("load", observe);
 		return () => {
+			iframe.removeEventListener("template-ready", observe);
 			iframe.removeEventListener("load", observe);
 			iframe.contentWindow?.removeEventListener("keydown", closeOnEscape);
-			observer.disconnect();
+			observer?.disconnect();
 		};
 	}
 	function changeExpanded(open: boolean) {
@@ -622,6 +622,10 @@ function TemplatePage() {
 		...readmeSections.map(({ id, heading }) => ({ id, label: heading })),
 	];
 
+	useIsomorphicLayoutEffect(() => {
+		if (search.frame === true) window.frameElement?.dispatchEvent(new Event("template-ready"));
+	}, [search.frame]);
+
 	if (search.frame === true) {
 		if (name === "list-detail") {
 			return <ListDetailPreview locale={locale} links={{ ...links, orders: href(name) }} />;
@@ -640,13 +644,11 @@ function TemplatePage() {
 		}
 		if (name === "onboarding") {
 			return (
-				<div data-isolated-stage={search.isolated === true ? "" : undefined}>
-					<OnboardingDemo
-						locale={locale}
-						initialStage={linked?.meta?.id}
-						initialResearchPhase={linked?.id === "market" ? "result" : undefined}
-					/>
-				</div>
+				<OnboardingDemo
+					locale={locale}
+					initialStage={linked?.meta?.id}
+					initialResearchPhase={linked?.id === "market" ? "result" : undefined}
+				/>
 			);
 		}
 		return (
@@ -889,8 +891,8 @@ function TemplatePage() {
 				{stageTab === "preview" && (
 					<div className="stage-canvas--template">
 						<TemplateFrame
-							key={`${frameUrl(undefined, stageWidth === "native")}:${frameRevision}`}
-							initialUrl={frameUrl(stageId, stageWidth === "native")}
+							key={`${frameUrl(undefined)}:${frameRevision}`}
+							initialUrl={frameUrl(stageId)}
 							title={`${localized.title} — ${copy.tabs.preview}`}
 							mode={stageWidth}
 							observe={expanded ? undefined : observeStage}

@@ -167,7 +167,7 @@ function StageCopy({ guide, locale }: { guide: ReturnType<typeof readStageGuide>
 	}, [manual, selectGuide]);
 	return (
 		<>
-			<code dir="ltr">{guide.file.split("/").at(-1)}</code>
+			<code dir="ltr">{guide.file}</code>
 			<CopyButton
 				value={guide.text}
 				locale={locale}

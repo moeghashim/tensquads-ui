@@ -405,7 +405,7 @@ const ar = {
 	back: "العودة إلى الرئيسية",
 	getStartedTitle: "البدء",
 	getStartedPage: {
-		eyebrow: "React 19",
+		eyebrow: "React 19.2+",
 		title: "البدء",
 		intro: "إعداد التطبيق ثم تجربة زر باستخدام لوحة المفاتيح.",
 		pathLabel: "إعداد التطبيق",
@@ -413,7 +413,8 @@ const ar = {
 		existingApp: "تطبيق قائم",
 		newLead: "إنشاء تطبيق React باستخدام Vite وTypeScript، ثم تنفيذ بقية الأوامر في مجلد my-app.",
 		existingLead: "التحقق من الإصدارات في مجلد المشروع وتحديث React وReact DOM معًا عند الحاجة.",
-		prerequisites: "يتطلب الإعداد Node 20.20 أو أحدث والإصدار 19 من React وReact DOM.",
+		prerequisites:
+			"يتطلب الإعداد Node 20.20 أو أحدث، وReact وReact DOM بالإصدار 19.2 أو أحدث ضمن سلسلة 19.x. ويتطلب App Router إصدار Next.js 16 أو أحدث.",
 		createLabel: "إنشاء المشروع",
 		checkLabel: "التحقق من الاعتمادات",
 		installTitle: "التثبيت من إصدار محدد",
@@ -421,6 +422,8 @@ const ar = {
 		fallback: "قبل تنفيذ الأمر، يجب استبدال <commit-sha> بمعرّف SHA الكامل لأحد الإيداعات في الفرع main.",
 		installCodeLabel: "أمر التثبيت",
 		installNote: "تُبنى الحزمة أثناء التثبيت من Git. تحذير npm 11 بشأن نصوص التثبيت التي لم تُراجع هو للإحاطة فقط.",
+		pnpmNote:
+			"إذا ظهر الخطأ ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED في pnpm 10، يُنسخ مُحدِّد الاعتماد كاملًا من رسالة الخطأ إلى قائمة onlyBuiltDependencies في ملف pnpm-workspace.yaml الخاص بالتطبيق. يجب أن يتضمّن مصدر Git ومعرّف الإيداع المحدد، فلا يكفي اسم الحزمة وحده. بعد ذلك يُعاد التثبيت.",
 		stylesTitle: "تحميل الأنماط",
 		stylesLead: "يأتي استيراد layer.css أولًا في ملف الأنماط العام، قبل Tailwind عند استخدامه.",
 		starterStyles: "تحل هذه الاستيرادات محل الأنماط الأولية في src/index.css، ويُحذف استيراد App.css من src/App.tsx.",
@@ -474,7 +477,7 @@ const ar = {
 			"تقبل buildSystemPrompt الخيارات locale وmode (ui أو chat) وlibrary وpersona وextra (استخدم extra لتوجيه النموذج نحو مكوّنات مسمّاة). يُخزّن ANTHROPIC_API_KEY كسرّ في Worker وتبقى بيانات الاعتماد خارج شيفرة المتصفح.",
 		nextjsTitle: "Next.js App Router",
 		nextjsLead:
-			"ثبّت الإصدار المحدد، واستورد ملفات الأنماط الأربعة في app/globals.css، وشغّل npx tensquads-ui copy-portraits public/squadmates/portraits، ثم أضف themeInitScript وSquadmatePortraits في app/layout.tsx. تضبط themeInitScript قيمة data-theme من الاختيار المحفوظ أو سمة النظام. لسمة ثابتة، اضبط data-theme على html واحذف themeInitScript وThemeToggle.",
+			"ثبّت الإصدار المحدد، واستورد ملفات الأنماط الخمسة الواردة في «تحميل الأنماط» في app/globals.css، وشغّل npx tensquads-ui copy-portraits public/squadmates/portraits، ثم أضف themeInitScript وSquadmatePortraits في app/layout.tsx. تضبط themeInitScript قيمة data-theme من الاختيار المحفوظ أو سمة النظام. لسمة ثابتة، اضبط data-theme على html واحذف themeInitScript وThemeToggle.",
 		nextLayoutLabel: "app/layout.tsx",
 		nextRouteLabel: "app/api/chat/route.ts",
 		nextjsBoundariesNote:

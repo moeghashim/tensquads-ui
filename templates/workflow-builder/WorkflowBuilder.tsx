@@ -182,6 +182,7 @@ export function WorkflowBuilder({
 	}, []);
 	const stage = useRef<HTMLDivElement>(null);
 	const canvas = useRef<CanvasHandle>(null);
+	const focusGuide = useRef(false);
 	const guideButton = useRef<HTMLButtonElement>(null);
 	const overflowButton = useRef<HTMLButtonElement>(null);
 	const palettePanel = useRef<HTMLDivElement>(null);
@@ -1058,14 +1059,27 @@ export function WorkflowBuilder({
 							>
 								<Icon name="more" size={16} />
 							</MenuTrigger>
-							<MenuContent side="bottom" align="end">
+							<MenuContent
+								side="bottom"
+								align="end"
+								finalFocus={() => {
+									if (!focusGuide.current) return overflowButton.current;
+									focusGuide.current = false;
+									const guide = stage.current?.querySelector(".builder-guide-position");
+									guide?.scrollIntoView({ block: "nearest" });
+									return guide?.querySelector("button") ?? overflowButton.current;
+								}}
+							>
 								<MenuItem value="watch-petra">{copy.watchPetra}</MenuItem>
 								{hasFlow && <MenuItem value="toggle-pause">{paused ? copy.resume : copy.pause}</MenuItem>}
 								<MenuCheckboxItem
 									value="toggle-guide"
 									closeOnSelect
 									checked={guideOpen}
-									onCheckedChange={() => setGuideOpen((current) => !current)}
+									onCheckedChange={(open) => {
+										focusGuide.current = open;
+										setGuideOpen(open);
+									}}
 								>
 									<MenuItemIndicator />
 									{copy.guide}

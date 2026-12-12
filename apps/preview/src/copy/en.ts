@@ -393,7 +393,7 @@ const en = {
 	back: "Back to home",
 	getStartedTitle: "Get started",
 	getStartedPage: {
-		eyebrow: "React 19",
+		eyebrow: "React 19.2+",
 		title: "Get started",
 		intro: "Set up your app, then test a Button with the keyboard.",
 		pathLabel: "App setup",
@@ -401,7 +401,8 @@ const en = {
 		existingApp: "Existing app",
 		newLead: "Create a React app with Vite and TypeScript. Run the remaining commands in my-app.",
 		existingLead: "Check the versions in your project folder. Update React and React DOM together if needed.",
-		prerequisites: "Use Node 20.20 or newer with React and React DOM 19.",
+		prerequisites:
+			"Use Node 20.20 or newer with React and React DOM 19.2 or newer within 19.x. For the App Router, use Next.js 16 or newer.",
 		createLabel: "Create the project",
 		checkLabel: "Check dependencies",
 		installTitle: "Install from a pinned commit",
@@ -410,6 +411,8 @@ const en = {
 		installCodeLabel: "Install command",
 		installNote:
 			"Git installation builds the package. The npm 11 warning about unreviewed install scripts is informational.",
+		pnpmNote:
+			"If pnpm 10 reports ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED, copy the full dependency selector from the error into onlyBuiltDependencies in your app’s pnpm-workspace.yaml. Include the Git source and pinned commit. The package name alone does not approve the build. Retry the install.",
 		stylesTitle: "Load the styles",
 		stylesLead: "Import layer.css first in your global stylesheet, above Tailwind if you use it.",
 		starterStyles:
@@ -465,7 +468,7 @@ const en = {
 			"buildSystemPrompt accepts locale, mode (ui or chat), library, persona, and extra (use extra to steer the model toward named components). Store ANTHROPIC_API_KEY as a Worker secret and keep credentials out of browser code.",
 		nextjsTitle: "Next.js App Router",
 		nextjsLead:
-			"Install the pinned commit, import the four stylesheets in app/globals.css, run npx tensquads-ui copy-portraits public/squadmates/portraits, and wire themeInitScript and SquadmatePortraits in app/layout.tsx. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme on html and omit themeInitScript and ThemeToggle.",
+			"Install the pinned commit, import the five stylesheets from “Load the styles” in app/globals.css, run npx tensquads-ui copy-portraits public/squadmates/portraits, and wire themeInitScript and SquadmatePortraits in app/layout.tsx. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme on html and omit themeInitScript and ThemeToggle.",
 		nextLayoutLabel: "app/layout.tsx",
 		nextRouteLabel: "app/api/chat/route.ts",
 		nextjsBoundariesNote:
