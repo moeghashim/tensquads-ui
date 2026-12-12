@@ -1274,7 +1274,11 @@ function PreviewGuide({ locale, direction }: Pick<ComponentExampleProps, "locale
 
 function ComponentExample({ locale, direction, theme, onThemeChange }: ComponentExampleProps) {
 	const { name } = Route.useParams();
-	const { example: _example, siteSearch: _siteSearch, ...search } = useRouterState({
+	const {
+		example: _example,
+		siteSearch: _siteSearch,
+		...search
+	} = useRouterState({
 		select: (state) => state.location.search as Record<string, unknown>,
 	});
 	const stream = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`];

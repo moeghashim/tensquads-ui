@@ -222,7 +222,9 @@ export function GalleryCommandDialog({
 															event.altKey
 														)
 															return;
-														window.dispatchEvent(new CustomEvent(tryExampleEvent, { detail: guide.name }));
+														window.dispatchEvent(
+															new CustomEvent(tryExampleEvent, { detail: guide.name }),
+														);
 														closeDrawer();
 														close();
 													}}
