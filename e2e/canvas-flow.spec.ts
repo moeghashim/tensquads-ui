@@ -269,7 +269,7 @@ test("Nodes shows a vertical step summary on phones at 390px", async ({ page }) 
 	await expectAccessible(page);
 });
 
-test("Nodes builder guide shows phone copy at 390px and desktop copy at 1440px", async ({ page }) => {
+test("Nodes builder guide follows the list and graph views", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await openPreview(page, enLight, "/nodes");
 
@@ -284,6 +284,12 @@ test("Nodes builder guide shows phone copy at 390px and desktop copy at 1440px",
 	await expect(guide).toContainText("Use Add a step or Search commands to add a step");
 	await expect(guide).not.toContainText(/drag/i);
 	await expectNoHorizontalScroll(page);
+
+	await guide.getByRole("button", { name: "Hide guide" }).click();
+	await page.getByRole("button", { name: "Graph view" }).click();
+	await page.getByRole("button", { name: "Workflow actions" }).click();
+	await page.getByRole("menuitemcheckbox", { name: "Guide" }).click();
+	await expect(guide).toContainText("Drag a step from the palette, or press it");
 
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await expect(guide.locator("li")).toHaveCount(6);

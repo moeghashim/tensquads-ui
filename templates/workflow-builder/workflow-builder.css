@@ -616,6 +616,9 @@
 		}
 	}
 	@media (max-width: 40rem) {
+		.builder-stage .builder-hint {
+			margin-block-start: 0;
+		}
 		.builder-stage[data-phone="true"] {
 			display: flex;
 			flex-direction: column;

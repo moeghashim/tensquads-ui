@@ -283,26 +283,15 @@ export function WorkflowBuilder({
 			const center = viewport.x + (active.position.x + node.offsetWidth / 2) * viewport.zoom;
 			const top = viewport.y + active.position.y * viewport.zoom;
 			button.hidden = center < 0 || center > container.clientWidth || top < 0 || top > container.clientHeight;
-			// Keep the anchor inside the stage even between a resize and the next observer delivery.
-			button.style.insetInlineStart = `clamp(0px, ${center - button.offsetWidth / 2}px, 100% - ${button.offsetWidth}px)`;
-			// At phone zoom the gap between branches can be smaller than the hint.
-			// Keep it above the visible steps in its column so each stays selectable.
-			const start = Math.max(
-				0,
-				Math.min(center - button.offsetWidth / 2, container.clientWidth - button.offsetWidth),
-			);
-			let anchor = top;
-			if (isPhone) {
-				const sizes = canvas.current?.getNodeSizes();
-				for (const step of graph.nodes) {
-					const x = viewport.x + step.position.x * viewport.zoom;
-					const y = viewport.y + step.position.y * viewport.zoom;
-					const width = (sizes?.[step.id]?.width ?? DEFAULT_NODE_WIDTH) * viewport.zoom;
-					if (x < start + button.offsetWidth && x + width > start && y > button.offsetHeight)
-						anchor = Math.min(anchor, y);
-				}
-			}
-			button.style.insetBlockStart = `${Math.max(0, anchor - button.offsetHeight)}px`;
+			const halfWidth = (node.offsetWidth * viewport.zoom) / 2;
+			const inlineStart = isPhone
+				? center + (center < container.clientWidth / 2 ? halfWidth : -halfWidth - button.offsetWidth)
+				: center - button.offsetWidth / 2;
+			button.style.insetInlineStart = `clamp(0px, ${inlineStart}px, 100% - ${button.offsetWidth}px)`;
+			const blockStart = isPhone
+				? top + (node.offsetHeight * viewport.zoom - button.offsetHeight) / 2
+				: top - button.offsetHeight;
+			button.style.insetBlockStart = `${Math.max(0, blockStart)}px`;
 		};
 		position();
 		const observer = new ResizeObserver(position);
@@ -310,7 +299,7 @@ export function WorkflowBuilder({
 		observer.observe(button);
 		observer.observe(container);
 		return () => observer.disconnect();
-	}, [active, showHint, viewport, nodeElement, isPhone, graph.nodes]);
+	}, [active, showHint, viewport, nodeElement, isPhone]);
 	const hideGuide = () => {
 		setGuideOpen(false);
 		(guideButton.current?.getClientRects().length ? guideButton.current : overflowButton.current)?.focus();
@@ -767,6 +756,12 @@ export function WorkflowBuilder({
 		return () => window.clearTimeout(timeout);
 	}, [tidying]);
 
+	const dismissHint = () => {
+		if (!active) return;
+		setDismissedHint(active.id);
+		nodeElement(active.id)?.focus();
+	};
+
 	useEffect(() => {
 		const onKey = (event: KeyboardEvent) => {
 			if (pendingConfirm) return;
@@ -803,17 +798,7 @@ export function WorkflowBuilder({
 				if (key === "escape") {
 					if (sheet) action = closeSheet;
 					else if (guideOpen) action = hideGuide;
-					else if (
-						showHint &&
-						(event.target === hint.current ||
-							event.target === document.body ||
-							nodeElement(active.id)?.contains(event.target as Node))
-					) {
-						action = () => {
-							setDismissedHint(active.id);
-							nodeElement(active.id)?.focus();
-						};
-					}
+					else if (showHint && event.target === document.body) action = dismissHint;
 				}
 			}
 			if (action) {
@@ -952,6 +937,23 @@ export function WorkflowBuilder({
 		<main
 			id="main"
 			className="builder"
+			onKeyDownCapture={(event) => {
+				if (
+					event.key !== "Escape" ||
+					!showHint ||
+					hint.current?.hidden ||
+					commandOpen ||
+					pendingConfirm ||
+					!event.currentTarget.contains(event.target as Node) ||
+					event.currentTarget.querySelector(":popover-open") ||
+					(event.target instanceof Element && event.target.closest('[role="menu"], [role="dialog"]')) ||
+					stage.current?.querySelector('[data-dragging], .ts-canvas__connection[data-active="true"]')
+				)
+					return;
+				event.preventDefault();
+				event.stopPropagation();
+				dismissHint();
+			}}
 			onFocus={(event) => {
 				const node = commandDestination.current;
 				if (!node || !(event.target instanceof Element) || !event.target.closest("[data-node-id]")) return;
@@ -1191,7 +1193,7 @@ export function WorkflowBuilder({
 				{showHint && (
 					<Button
 						ref={hint}
-						aria-description={nameOf(active)}
+						aria-description={names.get(nextId)}
 						className="builder-hint"
 						size="sm"
 						pill
@@ -1260,7 +1262,7 @@ export function WorkflowBuilder({
 				</div>
 				{guideOpen && (
 					<div className="builder-guide-position">
-						<BuilderGuide locale={locale} phone={isPhone} onHide={hideGuide} />
+						<BuilderGuide locale={locale} phone={phoneFlow} onHide={hideGuide} />
 					</div>
 				)}
 				{petraOpen && (

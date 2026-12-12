@@ -652,7 +652,9 @@ test("Workflows Arabic page formats metrics with Arabic digits and Markdown twin
 });
 
 for (const width of [390, 1440]) {
-	test(`Nodes fits the graph and follows the selected step at ${width}px`, async ({ page }) => {
+	test(`Nodes ${width === 390 ? "opens on the list and fits the first Graph view" : "opens on a fitted graph"} at ${width}px`, async ({
+		page,
+	}) => {
 		await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
 		await expect(page.locator(".builder-guide")).toHaveCount(0);
@@ -695,10 +697,29 @@ for (const width of [390, 1440]) {
 			await graphView.press("Enter");
 			await expect(listView).toBeFocused();
 		}
-		await step(page, "approval").click();
-		await step(page, "faq").click();
-		await step(page, "refund").click();
-		await expect(hint).toHaveAccessibleDescription("Refund agent");
+		if (width === 390) {
+			await listView.press("Escape");
+			await expect(hint).toHaveCount(0);
+			await expect(step(page, "refund")).toBeFocused();
+		}
+		for (const id of ["approval", "faq", "refund"]) {
+			const node = step(page, id);
+			await node.click();
+			await expect(hint).toHaveAccessibleDescription("End");
+			if (width === 390) {
+				const box = (await node.boundingBox())!;
+				const anchor = (await hint.boundingBox())!;
+				const centerY = anchor.y + anchor.height / 2;
+				expect(centerY).toBeGreaterThanOrEqual(box.y);
+				expect(centerY).toBeLessThanOrEqual(box.y + box.height);
+			}
+			if (id === "approval") {
+				await node.press("Escape");
+				await expect(hint).toHaveCount(0);
+				await expect(node).toBeFocused();
+				await expect(node).toHaveAttribute("aria-selected", "true");
+			}
+		}
 		await hint.press("Escape");
 		await expect(hint).toHaveCount(0);
 		await expect(step(page, "refund")).toBeFocused();
