@@ -49,7 +49,7 @@ import {
 	ToastRegion,
 } from "@tensquads/ui/react";
 import type { AgentSlug, AgentState, Locale } from "@tensquads/ui/schemas";
-import { createContext, useContext, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { AppShell, type AppShellProps, appShellCopy } from "../app-shell/AppShell";
 
 export type TeamBoardMember = {
@@ -136,6 +136,7 @@ export type TeamBoardProps = {
 	title?: string;
 	subtitle?: string;
 	threadTitle?: string;
+	initialMobileTab?: "thread" | "work";
 	members?: readonly TeamBoardMember[];
 	messages?: readonly TeamBoardMessage[];
 	runs?: readonly TeamBoardRun[];
@@ -148,8 +149,6 @@ export type TeamBoardProps = {
 	onJobAction?: (jobId: string, action: RunWaterfallAction, payload?: { stepId?: string }) => void;
 	onBoardRules?: () => void;
 };
-
-export const TeamBoardInitialTab = createContext<"thread" | "work">("thread");
 
 const desktopQuery = "(min-width: 1024px)";
 function subscribeToDesktop(change: () => void) {
@@ -1020,6 +1019,7 @@ export function TeamBoard({
 	title,
 	subtitle,
 	threadTitle,
+	initialMobileTab = "thread",
 	members: propMembers,
 	messages: propMessages,
 	runs: propRuns,
@@ -1048,7 +1048,7 @@ export function TeamBoard({
 	const jobs = propJobs ?? localJobs;
 	const sampleMode = !propMembers && !propMessages && !propRuns && !propJobs;
 
-	const [mobileTab, setMobileTab] = useState(useContext(TeamBoardInitialTab));
+	const [mobileTab, setMobileTab] = useState(initialMobileTab);
 	const [selectedRunId, setSelectedRunId] = useState<string>(runs[0]?.id ?? "");
 	const [sheetOpen, setSheetOpen] = useState(false);
 	const timelineTriggerRef = useRef<HTMLElement | null>(null);

@@ -23,7 +23,7 @@ import { ListDetail, type ListDetailProps, type Order } from "../../../../templa
 import { OnboardingDemo } from "../../../../templates/onboarding/OnboardingDemo";
 import { Products } from "../../../../templates/products/Products";
 import { Settings, type SettingsProps, settingsCopy } from "../../../../templates/settings/Settings";
-import { TeamBoard, TeamBoardInitialTab } from "../../../../templates/team-board/TeamBoard";
+import { TeamBoard } from "../../../../templates/team-board/TeamBoard";
 import { MarkdownProse, slugifyHeading } from "../components/docs/markdown-document";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure } from "../components/docs-rail";
@@ -581,9 +581,11 @@ function TemplatePage() {
 		}
 		if (name === "team-board") {
 			return (
-				<TeamBoardInitialTab value={linked?.id === "live-work" ? "work" : "thread"}>
-					<TeamBoard locale={locale} links={{ ...links, board: href(name) }} />
-				</TeamBoardInitialTab>
+				<TeamBoard
+					locale={locale}
+					links={{ ...links, board: href(name) }}
+					initialMobileTab={linked?.id === "live-work" ? "work" : "thread"}
+				/>
 			);
 		}
 		if (name === "onboarding") {

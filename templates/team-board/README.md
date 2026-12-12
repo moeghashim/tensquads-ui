@@ -23,7 +23,7 @@ A transport-agnostic collaborative workspace wrapped in `AppShell` where people 
 - Data: Use jobs, runs and messages from `createTeamBoardSampleData(locale)`. Exclude inline runs from the attention list. Keep the job’s step IDs stable.
 - Styles: Load `../app-shell/app-shell.css` then `team-board.css` after the library styles. Keep the timeline sheet inside the phone viewport.
 - Public imports: Use `RunWaterfall`, `AgentRun`, `Timeline`, `SegmentedControl`, `Dialog` and their parts from `@tensquads/ui/react`, `Icon` from `@tensquads/ui/icons` and `Locale` from `@tensquads/ui/schemas`.
-- State: Render `<TeamBoardInitialTab value="work"><TeamBoard /></TeamBoardInitialTab>` from the template to open Live work on phones. Desktop shows both panes. Keep the selected run ID and sheet state local. Route step actions through `onJobAction`.
+- State: Render `<TeamBoard initialMobileTab="work" />` from the template to open Live work on phones. Desktop shows both panes. Keep the selected run ID and sheet state local. Route step actions through `onJobAction`.
 - Checks: At 390 px check that the waterfall opens first. Select a step with Enter. Open a run timeline and press Escape to restore focus to its trigger. Check both panes at desktop width.
 
 ## Files
@@ -49,6 +49,7 @@ Sample English and Arabic board data lives in `templates/team-board/TeamBoard.ts
 - `title`: `string` (optional; defaults to `"Team board"` in English and `"لوحة الفريق"` in Arabic).
 - `subtitle`: `string` (optional; defaults to `"Order fulfillment and background jobs in one thread."` in English and `"تنفيذ الطلبات ومهام الخلفية في محادثة واحدة."` in Arabic).
 - `threadTitle`: `string` (optional; defaults to `"Order fulfillment"` in English and `"تنفيذ الطلبات"` in Arabic).
+- Optional `initialMobileTab` selects the first phone tab. It defaults to `"thread"`. The gallery uses `"work"` for Live work. People can switch tabs at any time.
 - `members`: `readonly TeamBoardMember[]` (people and squadmates with presence status).
 - `messages`: `readonly TeamBoardMessage[]` (messages with optional `invokedBy`, reactions and inline `AgentRun`).
 - `runs`: `readonly TeamBoardRun[]` (attention runs with timeline events).
