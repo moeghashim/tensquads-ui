@@ -129,3 +129,34 @@ test("recovery links lead to components of the selected type", async ({ page }) 
 	await expect(reactOnly).toBeChecked();
 	await expect(page.locator(".component-card").first()).toBeVisible();
 });
+
+test("builder previews retain the site groups", async ({ page }) => {
+	await openPreview(page, enLight, "/nodes");
+	await page.getByRole("button", { name: "Search ⌘K" }).click();
+	const dialog = page.getByRole("dialog", { name: "Search workflow" });
+	for (const group of ["Pages", "Components", "Templates"]) {
+		await expect(dialog.getByRole("group", { name: group, exact: true })).toBeVisible();
+	}
+	await dialog.getByRole("combobox").fill("currency headers");
+	await expect(dialog.getByRole("region", { name: "Preview" })).toContainText("Components");
+});
+
+test("palette recovery closes the open drawer and type-only emptiness keeps its selector", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await openPreview(page, enLight, "/components");
+	await page.getByRole("button", { name: "Menu", exact: true }).click();
+	const drawer = page.getByRole("dialog", { name: "Components" });
+	await expect(drawer).toBeVisible();
+	await page.keyboard.press("ControlOrMeta+k");
+	const dialog = page.getByRole("dialog", { name: "Search", exact: true });
+	await dialog.getByRole("combobox").fill("recorrdtable");
+	await dialog.getByRole("link", { name: "Data and charts", exact: true }).click();
+	await expect(drawer).toBeHidden();
+	await expect(dialog).toBeHidden();
+	await expect(page).toHaveURL(/group=data/);
+	await page.getByRole("radio", { name: "React only" }).click();
+	await expect(page.getByRole("status")).toHaveText("No components match your search.");
+	await expect(page.getByRole("button", { name: "Clear search" })).toHaveCount(0);
+	await page.getByRole("radio", { name: "OpenUI", exact: true }).click();
+	await expect(page.locator(".component-card").first()).toBeVisible();
+});

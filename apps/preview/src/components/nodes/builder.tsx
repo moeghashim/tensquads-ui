@@ -7,20 +7,20 @@ import { WorkflowBuilder } from "../../../../../templates/workflow-builder/Workf
 import { siteCopy } from "../../copy";
 import { getPreviewState } from "../../state";
 import { GalleryCommandDialog } from "../site-command-palette";
-import { SitePageCommands, siteSearchEvent } from "../site-page-commands";
+import { SiteCommandGroups, siteSearchEvent } from "../site-page-commands";
 import { SITE_THEME_STORAGE_KEY } from "../site-shell-data";
 import { BuilderTheme } from "../site-theme";
 
 const themeStorage = createLocalStorage(SITE_THEME_STORAGE_KEY);
 
 function BuilderSearch({ open, onOpenChange, groups, labels, locale = "en" }: CommandPaletteProps) {
-	const sitePages = useContext(SitePageCommands);
+	const siteGroups = useContext(SiteCommandGroups);
 	const search = useRouterState({ select: (state) => state.location.search });
 	return (
 		<GalleryCommandDialog
 			open={open}
 			onOpenChange={onOpenChange}
-			groups={sitePages ? [sitePages] : []}
+			groups={siteGroups}
 			primaryGroups={groups}
 			labels={labels}
 			locale={locale}

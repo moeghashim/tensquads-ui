@@ -23,7 +23,7 @@ import { CatalogFilterProvider } from "./catalog-filters";
 import { foundationNames } from "./design-reference";
 import { DocsDrawerContext } from "./docs-drawer-context";
 import { commandId, SiteCommandPalette, type SiteCommandGroup } from "./site-command-palette";
-import { SitePageCommands, siteSearchEvent } from "./site-page-commands";
+import { SiteCommandGroups, siteSearchEvent } from "./site-page-commands";
 import { getSiteFooterCopy, getSiteNavLinks, getSiteSearchGroupLabels, getSiteSearchPages } from "./site-shell-data";
 import { BuilderTheme, SiteControlsContext, useSiteTheme } from "./site-theme";
 import { useMarkdownHref } from "./use-markdown-href";
@@ -156,7 +156,7 @@ export function SiteShell() {
 		},
 	];
 
-	const builderPages = { ...groups[0]!, items: [...groups[0]!.items, ...taskCommands] };
+	const builderSiteGroups = groups.filter(({ id }) => id === "pages" || id === "components" || id === "templates");
 
 	return (
 		<div className={builder ? "site-shell site-shell--builder" : "site-shell"}>
@@ -274,23 +274,23 @@ export function SiteShell() {
 				</div>
 			</header>
 			<CatalogFilterProvider key={path === "/components" || path === "/components/" ? "catalog" : "site"}>
-				{!builder && (
-					<SiteCommandPalette
-						open={paletteOpen}
-						onOpenChange={setPaletteOpen}
-						groups={groups}
-						locale={locale}
-						search={destinationSearch}
-					/>
-				)}
 				<DocsDrawerContext.Provider value={drawerContextValue}>
-					<SitePageCommands.Provider value={builder ? builderPages : undefined}>
+					{!builder && (
+						<SiteCommandPalette
+							open={paletteOpen}
+							onOpenChange={setPaletteOpen}
+							groups={groups}
+							locale={locale}
+							search={destinationSearch}
+						/>
+					)}
+					<SiteCommandGroups.Provider value={builderSiteGroups}>
 						<SiteControlsContext.Provider value={{ theme, change }}>
 							<BuilderTheme.Provider value={resolvedTheme}>
 								<Outlet />
 							</BuilderTheme.Provider>
 						</SiteControlsContext.Provider>
-					</SitePageCommands.Provider>
+					</SiteCommandGroups.Provider>
 				</DocsDrawerContext.Provider>
 			</CatalogFilterProvider>
 			{!builder && (

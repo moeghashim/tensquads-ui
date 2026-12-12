@@ -112,7 +112,7 @@ function ComponentsPage() {
 			{renderGrid(names)}
 		</section>
 	);
-	const recovery = (
+	const recovery = searching && (
 		<SearchRecovery query={query} locale={locale} search={componentSearch} onClear={() => setQuery("")} />
 	);
 
