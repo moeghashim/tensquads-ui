@@ -90,7 +90,10 @@ test("the phone drawer recovers a mistyped task and preserves the selected type"
 
 test("a palette suggestion clears the index query in the current group", async ({ page }) => {
 	await openPreview(page, enLight, "/components");
-	await page.locator(".sl-sidebar").getByRole("link", { name: /^Data and charts/ }).click();
+	await page
+		.locator(".sl-sidebar")
+		.getByRole("link", { name: /^Data and charts/ })
+		.click();
 	await expect(page).toHaveURL(/group=data/);
 	const openUI = page.getByRole("radio", { name: "OpenUI", exact: true });
 	await openUI.click();
@@ -106,4 +109,23 @@ test("a palette suggestion clears the index query in the current group", async (
 	await expect(filter).toHaveValue("");
 	await expect(openUI).toBeChecked();
 	await expect(page).toHaveURL(/group=data/);
+});
+
+test("recovery links lead to components of the selected type", async ({ page }) => {
+	await openPreview(page, enLight, "/components");
+	const reactOnly = page.getByRole("radio", { name: "React only" });
+	await reactOnly.click();
+	await page.getByRole("searchbox", { name: "Filter components" }).fill("recorrdtable");
+	const body = page.getByRole("main").locator(".task-search__empty");
+	await expect(body.getByRole("link").first()).toBeVisible();
+	await expect(body.getByRole("link", { name: "Data and charts" })).toHaveCount(0);
+	const suggestions = await body.getByRole("link").allTextContents();
+	await page.getByRole("button", { name: "Search ⌘K" }).click();
+	const dialog = page.getByRole("dialog", { name: "Search" });
+	await dialog.getByRole("combobox").fill("recorrdtable");
+	const links = dialog.getByRole("link");
+	await expect(links).toHaveText(suggestions);
+	await links.first().click();
+	await expect(reactOnly).toBeChecked();
+	await expect(page.locator(".component-card").first()).toBeVisible();
 });

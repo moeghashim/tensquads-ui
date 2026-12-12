@@ -61,16 +61,14 @@ export function getSiteSearchLabels(locale: Locale) {
 	return locale === "ar"
 		? {
 				title: "البحث",
-				placeholder: "ابحث في الصفحات والمكوّنات…",
-				empty: "لا توجد نتائج",
+				placeholder: "بحث باسم أو مهمة…",
 				navigate: "تنقّل",
 				select: "اختيار",
 				close: "إغلاق",
 			}
 		: {
 				title: "Search",
-				placeholder: "Search pages and components…",
-				empty: "No matches",
+				placeholder: "Search by name or task…",
 				navigate: "navigate",
 				select: "select",
 				close: "close",

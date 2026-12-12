@@ -8,7 +8,14 @@ import {
 	DialogTitle,
 	useCommandPaletteShortcut,
 } from "@tensquads/ui/react";
-import { Command, CommandInput, CommandItem, CommandList } from "@ui-sdk/react/command";
+import {
+	Command,
+	CommandGroup,
+	CommandGroupLabel,
+	CommandInput,
+	CommandItem,
+	CommandList,
+} from "@ui-sdk/react/command";
 import { useEffect, useRef, useState } from "react";
 import { SearchRecovery } from "./search-recovery";
 import type { Locale } from "../state";
@@ -102,6 +109,30 @@ export function GalleryCommandDialog({
 		setHighlight(null);
 		input.current?.focus();
 	};
+	function option(item: SiteCommandGroup["items"][number], group: string) {
+		const support = item.task ? (item.task.kind === "page" ? "" : reason(item.task, locale)) : group;
+		return (
+			<CommandItem
+				key={item.id}
+				value={item.id}
+				label={item.label}
+				aria-description={[support, ...(item.hint ?? [])].filter(Boolean).join(" ") || undefined}
+			>
+				<span>
+					<strong>
+						{item.icon && <span aria-hidden="true">{item.icon}</span>}
+						<bdi>{item.label}</bdi>
+					</strong>
+					{support && <small aria-hidden="true">{support}</small>}
+					{item.hint?.map((key) => (
+						<kbd key={key} aria-hidden="true">
+							{key}
+						</kbd>
+					))}
+				</span>
+			</CommandItem>
+		);
+	}
 	return (
 		<Dialog open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
 			<DialogBackdrop className="ts-command-palette__backdrop" />
@@ -138,11 +169,7 @@ export function GalleryCommandDialog({
 							<circle cx="10.8" cy="10.8" r="6.8" />
 							<path d="m16 16 5 5" />
 						</svg>
-						<CommandInput
-							ref={input}
-							aria-label={labels.placeholder}
-							placeholder={ar ? "بحث باسم أو مهمة…" : "Search by name or task…"}
-						/>
+						<CommandInput ref={input} aria-label={labels.placeholder} placeholder={labels.placeholder} />
 						<span role="status" aria-live="polite">
 							{resultCount(results.length, locale)}
 						</span>
@@ -150,20 +177,14 @@ export function GalleryCommandDialog({
 					</div>
 					<div className="task-search__body">
 						<CommandList className="ts-command-palette__list" aria-label={labels.title}>
-							{results.map(({ item, task, group }) => (
-								<CommandItem key={item.id} value={item.id} label={item.label}>
-									<span>
-										<strong>
-											{item.icon}
-											<bdi>{item.label}</bdi>
-										</strong>
-										{task?.kind !== "page" && <small>{task ? reason(task, locale) : group}</small>}
-										{item.hint?.map((key) => (
-											<kbd key={key}>{key}</kbd>
-										))}
-									</span>
-								</CommandItem>
-							))}
+							{query.trim()
+								? results.map(({ item, group }) => option(item, group))
+								: [...primaryGroups, ...groups].map((group) => (
+										<CommandGroup key={group.id}>
+											<CommandGroupLabel>{group.label}</CommandGroupLabel>
+											{group.items.map((item) => option(item, group.label))}
+										</CommandGroup>
+									))}
 						</CommandList>
 						{current ? (
 							<section className="task-search__preview" aria-label={ar ? "معاينة" : "Preview"}>
@@ -212,16 +233,13 @@ export function GalleryCommandDialog({
 					</div>
 					<div className="ts-command-palette__footer">
 						<span>
-							<kbd>↑↓</kbd>
-							{labels.navigate}
+							<kbd>↑↓</kbd> {labels.navigate}
 						</span>
 						<span>
-							<kbd>Enter</kbd>
-							{labels.select}
+							<kbd>Enter</kbd> {labels.select}
 						</span>
 						<span>
-							<kbd>Esc</kbd>
-							{labels.close}
+							<kbd>Esc</kbd> {labels.close}
 						</span>
 					</div>
 				</Command>

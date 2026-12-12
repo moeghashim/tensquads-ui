@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@tensquads/ui/react";
 
-import { useEffect, useState } from "react";
+import { useContext } from "react";
 import { type ComponentName, catalogGroups, openUIComponents } from "../catalog";
+import { CatalogFilters } from "../components/catalog-filters";
 import { CatalogPreview } from "../components/catalog-preview";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
-import { clearComponentQueryEvent, SearchRecovery } from "../components/search-recovery";
+import { SearchRecovery } from "../components/search-recovery";
 import { TaskJumps } from "../components/task-jumps";
 import { siteCopy } from "../copy";
 import { getPreviewState } from "../state";
@@ -37,21 +38,12 @@ function ComponentsPage() {
 	const { locale, direction } = getPreviewState(search);
 	const copy = siteCopy[locale].designSystem;
 	const pageCopy = siteCopy[locale].componentPage;
-	const [query, setQuery] = useState("");
-	const [filter, setFilter] = useState<"all" | "openui" | "react">("all");
-	useEffect(() => {
-		const clear = () => setQuery("");
-		window.addEventListener(clearComponentQueryEvent, clear);
-		return () => window.removeEventListener(clearComponentQueryEvent, clear);
-	}, []);
+	const { query, setQuery, filter, setFilter, includes } = useContext(CatalogFilters)!;
 	const activeGroup: GroupTab = parseGroup(search.group) ?? "all";
 	const { group: _group, item: selectedItem, stage: _stage, example: _example, ...componentSearch } = search;
 
 	const formatCount = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
-	const matches = rankedComponents(
-		query,
-		(name) => filter === "all" || openUIComponents.has(name) === (filter === "openui"),
-	);
+	const matches = rankedComponents(query, includes);
 	const visible = matches.filter(({ id }) => activeGroup === "all" || activeGroup === id);
 	const searching = Boolean(query.trim());
 	const sidebarItem = (name: ComponentName) => ({

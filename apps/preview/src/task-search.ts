@@ -83,7 +83,7 @@ export function rankedComponents(query: string, include: (name: ComponentName) =
 }
 
 // Compare character pairs so a misspelling still points to a useful catalog group.
-export function closestGroups(query: string) {
+export function closestGroups(query: string, include: (name: ComponentName) => boolean = () => true) {
 	const term = normalize(query);
 	const pairs = Array.from(term.slice(1), (_, i) => term.slice(i, i + 2));
 	function similarity(text: string) {
@@ -91,11 +91,13 @@ export function closestGroups(query: string) {
 		return pairs.filter((pair) => value.includes(pair)).length / (term.length + value.length || 1);
 	}
 	return (Object.keys(catalogGroups) as (keyof typeof catalogGroups)[])
-		.map((id) => {
+		.flatMap((id) => {
+			const eligible = catalogGroups[id].filter(include);
+			if (!eligible.length) return [];
 			const texts = [
 				siteCopy.en.designSystem.groups[id],
 				siteCopy.ar.designSystem.groups[id],
-				...catalogGroups[id].flatMap((name) => [name, ...taskKeywords(componentTasks.get(name)!)]),
+				...eligible.flatMap((name) => [name, ...taskKeywords(componentTasks.get(name)!)]),
 			];
 			return { id, rank: Math.max(...texts.map(similarity)) };
 		})

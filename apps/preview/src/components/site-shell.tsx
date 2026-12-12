@@ -19,6 +19,7 @@ import { getPreviewState } from "../state";
 import { type GalleryTask, pagePhrases, taskIndex, taskParams } from "../task-index";
 import { taskLabel } from "../task-search";
 import { templateCopy } from "../template-catalog";
+import { CatalogFilterProvider } from "./catalog-filters";
 import { foundationNames } from "./design-reference";
 import { DocsDrawerContext } from "./docs-drawer-context";
 import { commandId, SiteCommandPalette, type SiteCommandGroup } from "./site-command-palette";
@@ -156,6 +157,7 @@ export function SiteShell() {
 	];
 
 	const builderPages = { ...groups[0]!, items: [...groups[0]!.items, ...taskCommands] };
+
 	return (
 		<div className={builder ? "site-shell site-shell--builder" : "site-shell"}>
 			<a className="site-skip" href="#main">
@@ -271,24 +273,26 @@ export function SiteShell() {
 					</div>
 				</div>
 			</header>
-			{!builder && (
-				<SiteCommandPalette
-					open={paletteOpen}
-					onOpenChange={setPaletteOpen}
-					groups={groups}
-					locale={locale}
-					search={destinationSearch}
-				/>
-			)}
-			<DocsDrawerContext.Provider value={drawerContextValue}>
-				<SitePageCommands.Provider value={builder ? builderPages : undefined}>
-					<SiteControlsContext.Provider value={{ theme, change }}>
-						<BuilderTheme.Provider value={resolvedTheme}>
-							<Outlet />
-						</BuilderTheme.Provider>
-					</SiteControlsContext.Provider>
-				</SitePageCommands.Provider>
-			</DocsDrawerContext.Provider>
+			<CatalogFilterProvider key={path === "/components" || path === "/components/" ? "catalog" : "site"}>
+				{!builder && (
+					<SiteCommandPalette
+						open={paletteOpen}
+						onOpenChange={setPaletteOpen}
+						groups={groups}
+						locale={locale}
+						search={destinationSearch}
+					/>
+				)}
+				<DocsDrawerContext.Provider value={drawerContextValue}>
+					<SitePageCommands.Provider value={builder ? builderPages : undefined}>
+						<SiteControlsContext.Provider value={{ theme, change }}>
+							<BuilderTheme.Provider value={resolvedTheme}>
+								<Outlet />
+							</BuilderTheme.Provider>
+						</SiteControlsContext.Provider>
+					</SitePageCommands.Provider>
+				</DocsDrawerContext.Provider>
+			</CatalogFilterProvider>
 			{!builder && (
 				<footer className="site-footer">
 					<div className="site-footer__inner">

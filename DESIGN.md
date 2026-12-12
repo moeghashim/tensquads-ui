@@ -339,28 +339,34 @@ Primary navigation links in order:
 
 #### Site search
 
-Outside builder pages, `SiteShell` mounts `CommandPalette` with `useCommandPaletteShortcut` (`⌘K` / `Ctrl+K`) and five groups in order:
+Outside builder pages, `⌘K` / `Ctrl+K` and the Search button open the site palette. An empty query shows these groups in order.
 
 | Group (en / ar) | Items |
 |---|---|
 | `Pages` / `الصفحات` | Home / الرئيسية (`/`), Get started / البدء (`/get-started`), Foundations / الأسس (`/foundations`), Components / المكوّنات (`/components`), Templates / القوالب (`/templates`), Nodes / العُقَد (`/nodes`), Chat demo / عرض المحادثة (`/chat`), Admin dashboard / لوحة الإدارة (`/dashboards/admin`), Store owner dashboard / لوحة صاحب المتجر (`/dashboards/home`) |
 | `Foundations` / `الأسس` | Design guide (`/foundations/guide`), then one item per foundation page in `foundationNames` (`/foundations/$name`) |
 | `Design reference` / `مرجع التصميم` | One item per section in `referenceSections`, one per screen in `productScreens` (`/reference/screens/$id`), and one per design in `pageDesigns` (`/reference/pages/$id`) |
-| `Components` / `المكوّنات` | One item per component in `openUIComponents` followed by `reactOnlyComponents` (`/components/$name`) |
+| `Components` / `المكوّنات` | One item per component in the task index (`/components/$name`) |
+| `Templates` / `القوالب` | Templates in the task index and any registered stages |
 | `Settings` / `الإعدادات` | Switch to Arabic / التبديل إلى العربية, Switch to English / التبديل إلى الإنجليزية, Theme: Light / السمة: فاتحة, Theme: Dark / السمة: داكنة, Theme: System / السمة: النظام |
 
-`CommandPalette` `labels` passed by `SiteShell` (`getSiteSearchLabels` in `apps/preview/src/components/site-shell-data.ts`):
+Site search labels
 
 | Key | English | Arabic |
 |---|---|---|
 | `title` | Search | البحث |
-| `placeholder` | Search pages and components… | ابحث في الصفحات والمكوّنات… |
-| `empty` | No matches | لا توجد نتائج |
+| `placeholder` | Search by name or task… | بحث باسم أو مهمة… |
+| `closest` | Closest groups | مجموعات قريبة من بحثك |
+| `clear` | Clear search | مسح البحث |
 | `navigate` | navigate | تنقّل |
 | `select` | select | اختيار |
 | `close` | close | إغلاق |
 
-On builder pages (`/nodes` and `/nodes/*`), `SiteShell` omits `SiteCommandPalette`. Clicking the header Search button dispatches `window.dispatchEvent(new CustomEvent("tensquads:site-search"))` (`siteSearchEvent` in `apps/preview/src/components/site-page-commands.ts`). `WorkflowBuilder` listens for `searchEventName="tensquads:site-search"` and opens its own `CommandPalette`. `SiteShell` provides the `Pages` group through `SitePageCommands` context, and `BuilderRoute` passes it to `WorkflowBuilder` as `extraCommands`.
+Typing ranks matching names, task phrases and descriptions across the site groups. The palette announces the result count. The selected result has a preview beside the list on desktop and below it on phones. The footer shows ↑↓ to navigate, Enter to select and Esc to close.
+
+When no results match, the palette offers the closest component groups and a Clear search button. Over the Components index, those links respect the selected component type.
+
+On `/nodes` and its workflow routes, the builder owns the shortcut and the header Search button. The gallery renders the builder’s commands first and site results below them.
 
 #### Site footer
 
