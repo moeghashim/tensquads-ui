@@ -1,11 +1,11 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { buildCommit } from "../apps/preview/src/build-commit";
 import pkg from "../package.json" with { type: "json" };
+import { pinnedCommand } from "./helpers/install-command";
 import { expectAccessible, openPreview, type PreviewState } from "./helpers/preview";
 
 const uiSdkVersion = pkg.dependencies["@ui-sdk/react"];
 
-const pinnedCommand = `npm install github:moeghashim/tensquads-ui#${buildCommit || "<commit-sha>"}`;
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
 
 test("getting started covers agent setup", async ({ page }) => {
@@ -110,8 +110,6 @@ test("both setup paths show the build pin and matching agent instructions", asyn
 	await expect(project).toContainText("npm create vite");
 	const install = page.locator("[aria-labelledby=install-heading]");
 	await expect(install.locator("code")).toHaveText(pinnedCommand);
-	if (buildCommit) expect(buildCommit).toMatch(/^[a-f0-9]{40}$/);
-	else await expect(install).toContainText("Replace <commit-sha>");
 	const details = page.locator(".setup-agent");
 	const instructions = details.locator("code");
 	await expect(instructions).toBeHidden();
@@ -119,13 +117,27 @@ test("both setup paths show the build pin and matching agent instructions", asyn
 	await expect(instructions).toBeVisible();
 	await expect(instructions).toContainText("npm create vite");
 	await expect(instructions).toContainText(pinnedCommand);
-	await expect(instructions).toContainText((await page.locator(".setup-rules code").first().textContent())!);
+	const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+	const stylesSection = readme.split("## Styles, locale, and theme\n")[1].split("\n## ")[0];
+	const cssBlock = stylesSection.match(/```css\n([\s\S]*?)\n```/);
+	expect(cssBlock).toBeTruthy();
+	const expectedImports = cssBlock![1].trim().split("\n");
+	const stylesheet = page.getByRole("region", { name: "Global stylesheet", exact: true }).locator("code");
+	async function expectStyles() {
+		await expect(stylesheet).toHaveText(expectedImports.join("\n"), { useInnerText: true });
+		const imports = (await instructions.innerText()).split("\n").filter((line) => line.startsWith("@import "));
+		expect(imports).toEqual(expectedImports);
+	}
+	await expectStyles();
+	await expect(instructions).toContainText("npm run dev");
+	await expect(page.locator("[aria-labelledby=react-heading]")).toContainText("npm run dev");
 	await app.press("ArrowRight");
 	await expect(page.getByRole("radio", { name: "Existing app" })).toBeChecked();
 	await expect(project).toContainText("npm ls react react-dom");
 	await expect(instructions).toContainText("npm ls react react-dom");
 	await expect(instructions).not.toContainText("npm create vite");
 	await expect(instructions).toContainText("@layer ui-sdk, tensquads");
+	await expectStyles();
 	await expectAccessible(page);
 	await details.locator("summary").press("Space");
 	await expect(instructions).toBeHidden();
@@ -134,7 +146,7 @@ test("both setup paths show the build pin and matching agent instructions", asyn
 	const proof = page.getByRole("button", { name: "Test button" });
 	await expect(proof).toBeFocused();
 	await proof.press("Enter");
-	await expect(page.locator(".setup-proof").getByRole("status")).toHaveText("Button activated (1)");
+	await expect(page.locator(".setup-proof").getByRole("status")).toHaveText("Button activated");
 	const twin = await page.request.get("/get-started.md");
 	expect(await twin.text()).toContain(pinnedCommand);
 });

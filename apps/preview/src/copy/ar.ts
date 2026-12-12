@@ -453,7 +453,8 @@ const ar = {
 		llmsLink: "قراءة فهرس المكوّنات في llms.txt",
 		reactTitle: "استخدام المكوّنات في React",
 		reactLead: "استورد المكوّنات من مدخل React العام وركّبها في الشاشة.",
-		reactCodeLabel: "ProfileForm.tsx",
+		newReactLead: "استبدل محتوى src/App.tsx بهذا النموذج.",
+		runLabel: "شغّل تطبيق Vite",
 		openuiClientTitle: "عرض الواجهة المتدفقة",
 		openuiClientLead:
 			"اعرض تدفق OpenUI Lang مستقل عبر TensquadsRenderer من @tensquads/ui/openui، أو اعرض ردود المحادثة التي تجمع Markdown وكتل openui عبر ChatReply وuseChat من @tensquads/ui/react.",

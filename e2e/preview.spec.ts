@@ -1,9 +1,9 @@
 import { existsSync, readdirSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { buildCommit } from "../apps/preview/src/build-commit";
 import { catalogGroups, reactOnlyComponents } from "../apps/preview/src/catalog";
 import pkg from "../package.json" with { type: "json" };
+import { pinnedCommand } from "./helpers/install-command";
 import { isAnyRouteSelected, isRouteSelected } from "./helpers/e2e-filters";
 import { openPreview, type PreviewState, waitForAnimationsToSettle } from "./helpers/preview";
 
@@ -15,7 +15,6 @@ const documentedComponents = readdirSync(componentDocsRoot, { withFileTypes: tru
 	.map((entry) => (entry.name === "OwnerMessage" ? "OwnerMessageView" : entry.name))
 	.sort();
 
-const pinnedCommand = `npm install github:moeghashim/tensquads-ui#${buildCommit || "<commit-sha>"}`;
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
 const enDark: PreviewState = { locale: "en", direction: "ltr", theme: "dark" };
 const arDark: PreviewState = { locale: "ar", direction: "rtl", theme: "dark" };

@@ -444,7 +444,8 @@ const en = {
 		llmsLink: "Read the component index in llms.txt",
 		reactTitle: "Use components in React",
 		reactLead: "Import components from the public React entry and compose them in your screen.",
-		reactCodeLabel: "ProfileForm.tsx",
+		newReactLead: "Replace src/App.tsx with this form.",
+		runLabel: "Start the Vite app",
 		openuiClientTitle: "Render streamed UI",
 		openuiClientLead:
 			"Render a standalone OpenUI Lang stream with TensquadsRenderer from @tensquads/ui/openui, or render mixed Markdown and fenced openui chat replies with ChatReply and useChat from @tensquads/ui/react.",

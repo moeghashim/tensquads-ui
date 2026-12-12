@@ -29,6 +29,7 @@ import {
 	openuiProgramExample,
 	reactExample,
 	revision,
+	runExample,
 	skillInstallExample,
 	styleExample,
 	uiSdkVersion,
@@ -43,7 +44,7 @@ function GetStartedPage() {
 	const { locale } = getPreviewState(search);
 	const copy = siteCopy[locale].getStartedPage;
 	const [existing, setExisting] = useState(false);
-	const [presses, setPresses] = useState(0);
+	const [activated, setActivated] = useState(false);
 	const pathTitle = existing ? copy.existingApp : copy.newApp;
 	const pathLead = existing ? copy.existingLead : copy.newLead;
 	const pathCode = existing ? checkExample : createExample;
@@ -72,6 +73,7 @@ function GetStartedPage() {
 		copy.localeLead,
 		localeExample,
 		skillInstallExample,
+		...(existing ? [] : [copy.newReactLead, reactExample, copy.runLabel, runExample]),
 		copy.agentTask,
 	]
 		.filter(Boolean)
@@ -137,11 +139,8 @@ function GetStartedPage() {
 					<div className="setup-proof ts-card">
 						<h3>{copy.proof}</h3>
 						<p className="get-started-note">{copy.proofLead}</p>
-						<Button onClick={() => setPresses((n) => n + 1)}>{copy.proofButton}</Button>
-						<span role="status">
-							{presses > 0 &&
-								`${copy.proofResult} (${presses.toLocaleString(locale === "ar" ? "ar-EG" : "en-US")})`}
-						</span>
+						<Button onClick={() => setActivated(true)}>{copy.proofButton}</Button>
+						<span role="status">{activated && copy.proofResult}</span>
 					</div>
 				</div>
 			</section>
@@ -168,8 +167,14 @@ function GetStartedPage() {
 			</section>
 
 			<section className="get-started-section" aria-labelledby="react-heading">
-				<StepHeading step={5} id="react-heading" title={copy.reactTitle} lead={copy.reactLead} />
-				<CopyableCode code={reactExample} label={copy.reactCodeLabel} copy={copy} language="tsx" />
+				<StepHeading
+					step={5}
+					id="react-heading"
+					title={copy.reactTitle}
+					lead={existing ? copy.reactLead : copy.newReactLead}
+				/>
+				<CopyableCode code={reactExample} label="App.tsx" copy={copy} language="tsx" />
+				{!existing && <CopyableCode code={runExample} label={copy.runLabel} copy={copy} language="sh" />}
 			</section>
 
 			<section className="get-started-section" aria-labelledby="openui-client-heading">

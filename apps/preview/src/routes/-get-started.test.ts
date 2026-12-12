@@ -1,5 +1,4 @@
 // @vitest-environment node
-import { readFileSync } from "node:fs";
 import { createParser } from "@openuidev/lang-core";
 import { createAgent, registerTools } from "@ui-sdk/react/agent";
 import { transformWithOxc } from "vite";
@@ -48,11 +47,6 @@ describe("getting started example exports", () => {
 		expect(installCommand("")).toBe("npm install github:moeghashim/tensquads-ui#<commit-sha>");
 		const sha = "a".repeat(40);
 		expect(installCommand(sha)).toBe(`npm install github:moeghashim/tensquads-ui#${sha}`);
-	});
-
-	it("keeps the global stylesheet in README order", () => {
-		const readme = readFileSync(new URL("../../../../README.md", import.meta.url), "utf8");
-		expect(readme).toContain(styleExample);
 	});
 
 	it("exports each React, OpenUI, Next.js, Worker, and agent API shown in the examples", () => {
@@ -114,7 +108,7 @@ describe("getting started example exports", () => {
 		expect(parsed.meta.errors).toEqual([]);
 
 		const tsSamples: Array<[string, string, "ts" | "tsx"]> = [
-			["ProfileForm.tsx", reactExample, "tsx"],
+			["App.tsx", reactExample, "tsx"],
 			["GeneratedPanel.tsx", openuiClientExample, "tsx"],
 			["worker.ts", workerExample, "ts"],
 			["app/layout.tsx", nextLayoutExample, "tsx"],
