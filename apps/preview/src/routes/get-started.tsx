@@ -48,6 +48,7 @@ function GetStartedPage() {
 	const pathTitle = existing ? copy.existingApp : copy.newApp;
 	const pathLead = existing ? copy.existingLead : copy.newLead;
 	const pathCode = existing ? checkExample : createExample;
+	const reactLead = existing ? copy.reactLead : copy.newReactLead;
 	const installLead = revision ? copy.installLead : copy.fallback;
 	const toc = [
 		{ id: "project-heading", label: pathTitle, active: true },
@@ -73,7 +74,9 @@ function GetStartedPage() {
 		copy.localeLead,
 		localeExample,
 		skillInstallExample,
-		...(existing ? [] : [copy.newReactLead, reactExample, copy.runLabel, runExample]),
+		reactLead,
+		reactExample,
+		...(existing ? [] : [copy.runLabel, runExample]),
 		copy.agentTask,
 	]
 		.filter(Boolean)
@@ -167,12 +170,7 @@ function GetStartedPage() {
 			</section>
 
 			<section className="get-started-section" aria-labelledby="react-heading">
-				<StepHeading
-					step={5}
-					id="react-heading"
-					title={copy.reactTitle}
-					lead={existing ? copy.reactLead : copy.newReactLead}
-				/>
+				<StepHeading step={5} id="react-heading" title={copy.reactTitle} lead={reactLead} />
 				<CopyableCode code={reactExample} label="App.tsx" copy={copy} language="tsx" />
 				{!existing && <CopyableCode code={runExample} label={copy.runLabel} copy={copy} language="sh" />}
 			</section>
