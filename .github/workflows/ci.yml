@@ -7,11 +7,6 @@ on:
         description: Branch to verify
         required: true
         type: string
-      e2e_runner:
-        description: Playwright runner trial
-        type: choice
-        default: container
-        options: [container, native]
   push:
     branches: [main, "feat/v0.1-foundation"]
   pull_request:
@@ -215,17 +210,13 @@ jobs:
       mode: ${{ steps.plan.outputs.mode }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    # An empty container string runs the same steps directly on the host.
-    container: ${{ inputs.e2e_runner != 'native' && fromJSON('{"image":"mcr.microsoft.com/playwright:v1.64.1-noble","options":"--ipc=host"}') || '' }}
     env:
-      npm_config_store_dir: ${{ inputs.e2e_runner == 'native' && '/home/runner/.pnpm-store' || '/github/home/.pnpm-store' }}
+      npm_config_store_dir: /home/runner/.pnpm-store
     strategy:
       fail-fast: false
       matrix:
         shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
     steps:
-      - name: Configure git safe.directory
-        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ inputs.branch || github.event.pull_request.head.sha || github.sha }}
@@ -322,7 +313,7 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Identify pinned Chromium
         id: chromium
-        if: inputs.e2e_runner == 'native' && steps.shard-files.outputs.has_files == 'true'
+        if: steps.shard-files.outputs.has_files == 'true'
         run: |
           node -e '
             const { chromium } = require("@playwright/test");
@@ -333,13 +324,14 @@ jobs:
           echo "image=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
           echo "tools=$(node -v)-$(pnpm -v)" >> "$GITHUB_OUTPUT"
       - name: Cache Chromium and headless shell
-        if: inputs.e2e_runner == 'native' && steps.shard-files.outputs.has_files == 'true'
+        if: steps.shard-files.outputs.has_files == 'true'
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: ~/.cache/ms-playwright
           key: chromium-${{ steps.chromium.outputs.image }}-${{ runner.arch }}-${{ steps.chromium.outputs.tools }}-${{ steps.chromium.outputs.pin }}-${{ hashFiles('pnpm-lock.yaml') }}
+      # A browser cache hit still needs the Ubuntu libraries and fonts.
       - name: Install Chromium libraries, fonts and any missing browsers
-        if: inputs.e2e_runner == 'native' && steps.shard-files.outputs.has_files == 'true'
+        if: steps.shard-files.outputs.has_files == 'true'
         run: pnpm exec playwright install --with-deps chromium
       - name: Plan full Playwright shard
         if: steps.plan.outputs.mode == 'full'
