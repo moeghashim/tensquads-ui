@@ -12,7 +12,7 @@ import { Command, CommandInput, CommandItem, CommandList } from "@ui-sdk/react/c
 import { useRef, useState } from "react";
 import { siteCopy } from "../copy";
 import type { Locale } from "../state";
-import { type GalleryTask, taskIndex, taskParams } from "../task-index";
+import { type GalleryTask, taskParams } from "../task-index";
 import { closestGroups, resultCount, score } from "../task-search";
 import { getSiteSearchLabels } from "./site-shell-data";
 import { reason, TaskPreview } from "./task-preview";
@@ -27,12 +27,26 @@ export function commandId(task: GalleryTask) {
 			? `stage-${task.name}-${task.stage}`
 			: `${task.kind}-${task.name}`;
 }
-const byId = new Map(taskIndex.map((task) => [commandId(task), task]));
+export type SiteCommandGroup = Omit<CommandPaletteGroup, "items"> & {
+	items: readonly (CommandPaletteGroup["items"][number] & { task?: GalleryTask })[];
+};
+
+export function rankSiteCommands(groups: SiteCommandGroup[], query: string) {
+	return groups
+		.flatMap((group) =>
+			group.items.map((item) => {
+				const { task } = item;
+				return { item, task, group: group.label, rank: score(query, item.label, task, item.keywords) };
+			}),
+		)
+		.filter((row) => row.rank)
+		.sort((a, b) => b.rank - a.rank);
+}
 
 type Props = {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
-	groups: CommandPaletteGroup[];
+	groups: SiteCommandGroup[];
 	locale: Locale;
 	search: Record<string, unknown>;
 };
@@ -61,15 +75,7 @@ export function SiteCommandPalette({ open, onOpenChange, groups, locale, search 
 		setQuery("");
 		setHighlight(null);
 	};
-	const results = groups
-		.flatMap((group) =>
-			group.items.map((item) => {
-				const task = byId.get(item.id);
-				return { item, task, group: group.label, rank: score(query, item.label, task, item.keywords) };
-			}),
-		)
-		.filter((row) => row.rank)
-		.sort((a, b) => b.rank - a.rank);
+	const results = rankSiteCommands(groups, query);
 	const current = results.find((row) => row.item.id === highlight) ?? results[0];
 	const task = current?.task;
 	const reset = () => {

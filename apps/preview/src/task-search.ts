@@ -1,4 +1,5 @@
 import { type ComponentName, catalogGroups } from "./catalog-groups";
+import { openUIComponents } from "./catalog";
 import { siteCopy } from "./copy";
 import type { Locale } from "./state";
 import { type GalleryTask, taskIndex } from "./task-index";
@@ -32,14 +33,20 @@ export function description(task: GalleryTask, locale: Locale) {
 	}
 }
 
+function taskDescriptions(task: GalleryTask) {
+	const descriptions = [description(task, "en"), description(task, "ar")];
+	const registered = task.kind === "component" && openUIComponents.get(task.name);
+	if (registered) descriptions.push(registered);
+	return descriptions;
+}
+
 export function taskKeywords(task: GalleryTask) {
 	return [
 		...task.phrases.en,
 		...task.phrases.ar,
 		taskLabel(task, "en"),
 		taskLabel(task, "ar"),
-		description(task, "en"),
-		description(task, "ar"),
+		...taskDescriptions(task),
 	];
 }
 
@@ -55,9 +62,9 @@ export function score(query: string, label: string, task?: GalleryTask, keywords
 		const phrases = [...task.phrases.en, ...task.phrases.ar].map(normalize);
 		if (phrases.includes(term)) return 3;
 		if (phrases.some((p) => p.includes(term))) return 2;
-		if ([description(task, "en"), description(task, "ar")].some((text) => normalize(text).includes(term))) return 1;
+		if (taskDescriptions(task).some((text) => normalize(text).includes(term))) return 1;
 	}
-	return !task && keywords.some((text) => normalize(text).includes(term)) ? 1 : 0;
+	return keywords.some((text) => normalize(text).includes(term)) ? 1 : 0;
 }
 
 const componentTasks = new Map(taskIndex.filter((t) => t.kind === "component").map((t) => [t.name, t]));

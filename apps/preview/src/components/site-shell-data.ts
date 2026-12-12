@@ -25,13 +25,9 @@ export function getSiteNavLinks(locale: Locale): readonly SiteNavLinkItem[] {
 	];
 }
 
-export type SiteSearchPageItem = {
-	id: string;
-	label: string;
-	path: string;
-};
+export type SiteSearchPageItem = ReturnType<typeof getSiteSearchPages>[number];
 
-export function getSiteSearchPages(locale: Locale): readonly SiteSearchPageItem[] {
+export function getSiteSearchPages(locale: Locale) {
 	const copy = siteCopy[locale];
 	return [
 		{ id: "home", label: locale === "ar" ? "الرئيسية" : "Home", path: "/" },
@@ -47,7 +43,7 @@ export function getSiteSearchPages(locale: Locale): readonly SiteSearchPageItem[
 			label: locale === "ar" ? "لوحة صاحب المتجر" : "Store owner dashboard",
 			path: "/dashboards/home",
 		},
-	];
+	] as const;
 }
 
 export function getSiteSearchGroupLabels(locale: Locale) {

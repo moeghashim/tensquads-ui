@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { createMemoryHistory, createRootRoute, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
@@ -9,6 +10,7 @@ import { demoWorkflow, workflowIds } from "../../../templates/workflow-builder/d
 import { WorkflowBuilder } from "../../../templates/workflow-builder/WorkflowBuilder";
 import { buildMarkdown } from "../scripts/site-markdown";
 import { catalogGroups } from "./catalog-groups";
+import { TaskJumps } from "./components/task-jumps";
 import { siteCopy } from "./copy";
 import { rewriteRepoLink } from "./markdown-links";
 import { markdownPath } from "./markdown-path";
@@ -109,6 +111,42 @@ describe("template Markdown twins", () => {
 				}
 			});
 		}
+	}
+});
+
+test("index sidebars and Markdown twins expose the same registered task destinations", () => {
+	const router = createRouter({ routeTree: createRootRoute(), history: createMemoryHistory() });
+	const phrases = { en: ["inspect stock", "count stock"], ar: ["فحص المخزون", "عد المخزون"] } as const;
+	const start = taskIndex.length;
+	try {
+		taskIndex.push(
+			{ kind: "component", name: "RecordTable", route: "/components/RecordTable", phrases, example: "stock" },
+			{ kind: "stage", name: "onboarding", route: "/templates/onboarding", phrases, stage: "stock" },
+		);
+		const { files } = buildMarkdown();
+		for (const locale of ["en", "ar"] as const) {
+			for (const area of ["components", "templates"] as const) {
+				const search = locale === "ar" ? { locale } : {};
+				const label = locale === "en" ? "Inspect stock" : "فحص المخزون";
+				const html = renderToStaticMarkup(
+					createElement(RouterContextProvider, {
+						router,
+						children: createElement(TaskJumps, { area, locale, search }),
+					}),
+				);
+				const link = /<a[^>]* href="([^"]+)"[^>]*>([^<]+)<\/a>/.exec(html);
+				const target = area === "components" ? "/components/RecordTable" : "/templates/onboarding";
+				const params = area === "components" ? "example=stock" : "stage=stock";
+				const href = target + (locale === "ar" ? "?locale=ar&" : "?") + params;
+				expect(link?.[1]?.replaceAll("&amp;", "&")).toBe(href);
+				expect(link?.[2]).toBe(label);
+				const twin = files[markdownPath(`/${area}`, locale)] ?? "";
+				const title = locale === "en" ? "Jump to a task" : "الانتقال إلى مهمة";
+				expect(extractReadmeSection(twin, title)).toContain(`- [${label}](${href})`);
+			}
+		}
+	} finally {
+		taskIndex.splice(start);
 	}
 });
 

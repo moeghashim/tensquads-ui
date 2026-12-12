@@ -1,7 +1,6 @@
 import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
 	Button,
-	type CommandPaletteGroup,
 	Drawer,
 	DrawerBackdrop,
 	DrawerClose,
@@ -17,12 +16,12 @@ import { siteCopy } from "../copy";
 import { wordmark } from "../design-assets";
 import { designGuidePath, pageDesigns, productScreens, productScreenTitle, referenceSections } from "../reference";
 import { getPreviewState } from "../state";
-import { taskIndex, taskParams } from "../task-index";
+import { type GalleryTask, pagePhrases, taskIndex, taskParams } from "../task-index";
 import { taskKeywords, taskLabel } from "../task-search";
 import { templateCopy } from "../template-catalog";
 import { foundationNames } from "./design-reference";
 import { DocsDrawerContext } from "./docs-drawer-context";
-import { commandId, SiteCommandPalette } from "./site-command-palette";
+import { commandId, rankSiteCommands, SiteCommandPalette, type SiteCommandGroup } from "./site-command-palette";
 import { SitePageCommands, siteSearchEvent } from "./site-page-commands";
 import { getSiteFooterCopy, getSiteNavLinks, getSiteSearchGroupLabels, getSiteSearchPages } from "./site-shell-data";
 import { BuilderTheme, SiteControlsContext, useSiteTheme } from "./site-theme";
@@ -58,31 +57,28 @@ export function SiteShell() {
 		void navigate({ to: ".", search: nextSearch as never });
 	};
 	const { group: _group, item: _item, example: _example, stage: _stage, ...destinationSearch } = search;
-	const taskCommands = taskIndex
-		.filter((task) => task.kind !== "page")
-		.map((task) => ({
-			id: commandId(task),
-			label: taskLabel(task, locale),
-			keywords: taskKeywords(task),
-			onSelect: () =>
-				void navigate({
-					to: task.route as never,
-					search: { ...destinationSearch, ...(task.kind === "stage" ? taskParams(task) : {}) } as never,
-				}),
-		}));
+	const taskCommand = (task: GalleryTask, label = taskLabel(task, locale)) => ({
+		id: commandId(task),
+		label,
+		task,
+		keywords: taskKeywords(task),
+		onSelect: () =>
+			void navigate({
+				to: task.route as never,
+				search: { ...destinationSearch, ...(task.kind === "stage" ? taskParams(task) : {}) } as never,
+			}),
+	});
+	const taskCommands = taskIndex.map((task) => taskCommand(task));
 	const navLinks = getSiteNavLinks(locale);
 	const searchGroupLabels = getSiteSearchGroupLabels(locale);
 	const footerCopy = getSiteFooterCopy(locale);
-	const groups: CommandPaletteGroup[] = [
+	const groups: SiteCommandGroup[] = [
 		{
 			id: "pages",
 			label: searchGroupLabels.pages,
-			items: getSiteSearchPages(locale).map(({ id, label, path }) => ({
-				id,
-				label,
-				keywords: taskIndex.filter((task) => task.kind === "page" && task.route === path).flatMap(taskKeywords),
-				onSelect: () => void navigate({ to: path as never, search: destinationSearch as never }),
-			})),
+			items: getSiteSearchPages(locale).map(({ id, label, path }) =>
+				taskCommand({ kind: "page", name: id, route: path, phrases: pagePhrases[id] }, label),
+			),
 		},
 		{
 			id: "foundations",
@@ -159,6 +155,7 @@ export function SiteShell() {
 		},
 	];
 
+	const builderPages = { ...groups[0]!, items: [...groups[0]!.items, ...taskCommands] };
 	return (
 		<div className={builder ? "site-shell site-shell--builder" : "site-shell"}>
 			<a className="site-skip" href="#main">
@@ -287,7 +284,10 @@ export function SiteShell() {
 				<SitePageCommands.Provider
 					value={
 						builder
-							? { id: "pages", label: searchGroupLabels.pages, items: [...groups[0]!.items, ...taskCommands] }
+							? {
+									...builderPages,
+									rankedItems: (query) => rankSiteCommands([builderPages], query).map(({ item }) => item),
+								}
 							: undefined
 					}
 				>

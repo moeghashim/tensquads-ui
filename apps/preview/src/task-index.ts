@@ -1,4 +1,5 @@
 import type { ComponentName } from "./catalog-groups";
+import type { SiteSearchPageItem } from "./components/site-shell-data";
 import type { Locale } from "./state";
 import type { TemplateName } from "./template-catalog";
 
@@ -169,15 +170,17 @@ export type GalleryTask = {
 	| { kind: "page"; name: string }
 );
 
-const examples: Partial<Record<ComponentName, string>> = {
-	RecordTable: "edit-price",
-	Button: "submit-once",
-	AgentRun: "finish-step",
-};
-
-function stage(name: TemplateName, id: string, tasks: Phrases): GalleryTask {
-	return { kind: "stage", name, stage: id, route: `/templates/${name}`, phrases: tasks };
-}
+export const pagePhrases = {
+	home: phrases("explore the design system", "browse examples", "استكشاف نظام التصميم", "تصفح الأمثلة"),
+	components: phrases("find a component", "browse controls", "البحث عن مكوّن", "تصفح عناصر التحكم"),
+	templates: phrases("copy a screen", "browse layouts", "نسخ شاشة", "تصفح التخطيطات"),
+	foundations: phrases("find design tokens", "choose colors", "البحث عن رموز التصميم", "اختيار الألوان"),
+	chat: phrases("try the chat demo", "watch a conversation", "تجربة المحادثة", "مشاهدة محادثة"),
+	admin: phrases("manage companies", "review deployments", "إدارة الشركات", "مراجعة عمليات النشر"),
+	store: phrases("check store sales", "review store activity", "التحقق من مبيعات المتجر", "مراجعة نشاط المتجر"),
+	"get-started": phrases("install the library", "set up a new app", "تثبيت المكتبة", "إعداد تطبيق جديد"),
+	nodes: phrases("build a workflow", "automate a task", "بناء سير عمل", "أتمتة مهمة"),
+} satisfies Record<SiteSearchPageItem["id"], Phrases>;
 
 export const taskIndex: GalleryTask[] = [
 	...(Object.keys(components) as ComponentName[]).map((name) => ({
@@ -185,7 +188,6 @@ export const taskIndex: GalleryTask[] = [
 		name,
 		route: `/components/${name}`,
 		phrases: components[name],
-		example: examples[name],
 	})),
 	...(Object.keys(templates) as TemplateName[]).map((name) => ({
 		kind: "template" as const,
@@ -193,71 +195,6 @@ export const taskIndex: GalleryTask[] = [
 		route: `/templates/${name}`,
 		phrases: templates[name],
 	})),
-	stage("onboarding", "market", phrases("Research a market", "find competitors", "دراسة السوق", "البحث عن المنافسين")),
-	stage(
-		"team-board",
-		"thread",
-		phrases("Open a team thread", "read team replies", "فتح نقاش الفريق", "قراءة ردود الفريق"),
-	),
-	stage(
-		"team-board",
-		"live-work",
-		phrases("Watch live work", "monitor team tasks", "متابعة العمل المباشر", "مراقبة مهام الفريق"),
-	),
-	{
-		kind: "page",
-		name: "home",
-		route: "/",
-		phrases: phrases("explore the design system", "browse examples", "استكشاف نظام التصميم", "تصفح الأمثلة"),
-	},
-	{
-		kind: "page",
-		name: "components",
-		route: "/components",
-		phrases: phrases("find a component", "browse controls", "البحث عن مكوّن", "تصفح عناصر التحكم"),
-	},
-	{
-		kind: "page",
-		name: "templates",
-		route: "/templates",
-		phrases: phrases("copy a screen", "browse layouts", "نسخ شاشة", "تصفح التخطيطات"),
-	},
-	{
-		kind: "page",
-		name: "foundations",
-		route: "/foundations",
-		phrases: phrases("find design tokens", "choose colors", "البحث عن رموز التصميم", "اختيار الألوان"),
-	},
-	{
-		kind: "page",
-		name: "chat",
-		route: "/chat",
-		phrases: phrases("try the chat demo", "watch a conversation", "تجربة المحادثة", "مشاهدة محادثة"),
-	},
-	{
-		kind: "page",
-		name: "admin",
-		route: "/dashboards/admin",
-		phrases: phrases("manage companies", "review deployments", "إدارة الشركات", "مراجعة عمليات النشر"),
-	},
-	{
-		kind: "page",
-		name: "store",
-		route: "/dashboards/home",
-		phrases: phrases("check store sales", "review store activity", "التحقق من مبيعات المتجر", "مراجعة نشاط المتجر"),
-	},
-	{
-		kind: "page",
-		name: "get-started",
-		route: "/get-started",
-		phrases: phrases("install the library", "set up a new app", "تثبيت المكتبة", "إعداد تطبيق جديد"),
-	},
-	{
-		kind: "page",
-		name: "nodes",
-		route: "/nodes",
-		phrases: phrases("build a workflow", "automate a task", "بناء سير عمل", "أتمتة مهمة"),
-	},
 ];
 
 export function taskParams(task: GalleryTask) {
@@ -274,4 +211,16 @@ export function taskText(route: string) {
 export function taskDescription(entry: { route: string | null; description: string }) {
 	const tasks = entry.route?.startsWith("/components/") && taskText(entry.route);
 	return tasks ? `${entry.description} Tasks: ${tasks}.` : entry.description;
+}
+
+export function taskJumps(area: "components" | "templates", locale: Locale) {
+	const title = locale === "ar" ? "الانتقال إلى مهمة" : "Jump to a task";
+	const entries = taskIndex.flatMap((task) => {
+		if (task.kind !== "component" && task.kind !== "stage") return [];
+		if (task.kind === "component" ? area !== "components" || !task.example : area !== "templates") return [];
+		const phrase = task.phrases[locale][0];
+		const label = locale === "en" ? phrase.charAt(0).toUpperCase() + phrase.slice(1) : phrase;
+		return [{ task, label }];
+	});
+	return { title, entries };
 }

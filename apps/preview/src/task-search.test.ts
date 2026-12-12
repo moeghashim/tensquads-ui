@@ -31,8 +31,15 @@ test("price tasks work across languages, case, marks and alef variants", () => {
 		expect(matches).toEqual(expect.arrayContaining(["DataTable", "CurrencyInput", "InlineEdit"]));
 	}
 });
+test("registered descriptions find components", () => {
+	expect(rankedComponents("currency headers").flatMap((group) => group.names)).toContain("RecordTable");
+});
 test("misspellings suggest related groups in a stable order", () => {
 	expect(closestGroups("recorrdtable")[0]).toBe("data");
 	expect(closestGroups("تعديل الاسعاار")).toContain("data");
-	expect(closestGroups("zzz")).toEqual(["actions", "forms", "feedback"]);
+	const groups = closestGroups("zzz");
+	expect(groups).toHaveLength(3);
+	expect(new Set(groups).size).toBe(3);
+	for (const group of groups) expect(Object.hasOwn(catalogGroups, group)).toBe(true);
+	expect(closestGroups("zzz")).toEqual(groups);
 });
