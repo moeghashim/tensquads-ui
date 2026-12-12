@@ -1,5 +1,5 @@
-import { type ComponentName, catalogGroups } from "./catalog-groups";
 import { openUIComponents } from "./catalog";
+import { type ComponentName, catalogGroups } from "./catalog-groups";
 import { getSiteSearchPages } from "./components/site-shell-data";
 import { siteCopy } from "./copy";
 import type { Locale } from "./state";
@@ -80,13 +80,11 @@ function componentTasks(name: ComponentName) {
 export function rankedComponents(query: string, include: (name: ComponentName) => boolean = () => true) {
 	return (Object.keys(catalogGroups) as (keyof typeof catalogGroups)[])
 		.flatMap((id) =>
-			catalogGroups[id]
-				.filter(include)
-				.map((name) => ({
-					id,
-					name,
-					rank: Math.max(...componentTasks(name).map((task) => score(query, name, task))),
-				})),
+			catalogGroups[id].filter(include).map((name) => ({
+				id,
+				name,
+				rank: Math.max(...componentTasks(name).map((task) => score(query, name, task))),
+			})),
 		)
 		.filter(({ rank }) => rank > 0)
 		.sort((a, b) => b.rank - a.rank);

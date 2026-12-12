@@ -150,10 +150,9 @@ test("index sidebars and Markdown twins expose the same registered task destinat
 				const search = locale === "ar" ? { locale } : {};
 				const label = locale === "en" ? "Inspect stock" : "فحص المخزون";
 				const html = renderToStaticMarkup(
-					createElement(RouterContextProvider, {
-						router,
-						children: createElement(TaskJumps, { area, locale, search }),
-					}),
+					<RouterContextProvider router={router}>
+						<TaskJumps area={area} locale={locale} search={search} />
+					</RouterContextProvider>,
 				);
 				const link = Array.from(html.matchAll(/<a[^>]* href="([^"]+)"[^>]*>([^<]+)<\/a>/g)).find(
 					(match) => match[2] === label,

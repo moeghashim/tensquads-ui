@@ -17,11 +17,11 @@ import {
 	CommandList,
 } from "@ui-sdk/react/command";
 import { useEffect, useRef, useState } from "react";
-import { useCloseDocsDrawer } from "./docs-drawer-context";
-import { SearchRecovery } from "./search-recovery";
 import type { Locale } from "../state";
 import { type GalleryTask, taskParams } from "../task-index";
 import { resultCount, score } from "../task-search";
+import { useCloseDocsDrawer } from "./docs-drawer-context";
+import { SearchRecovery } from "./search-recovery";
 import { getSiteSearchLabels } from "./site-shell-data";
 import { reason, TaskPreview } from "./task-preview";
 
@@ -120,9 +120,9 @@ export function GalleryCommandDialog({
 					</strong>
 					{support && <small aria-hidden="true">{support}</small>}
 					{item.hint?.map((key) => (
-						<kbd key={key} aria-hidden="true">
-							{key}
-						</kbd>
+						<span key={key} aria-hidden="true">
+							<kbd>{key}</kbd>
+						</span>
 					))}
 				</span>
 			</CommandItem>

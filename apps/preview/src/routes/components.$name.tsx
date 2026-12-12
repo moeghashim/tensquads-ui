@@ -130,9 +130,9 @@ import { CompetitorMapPreview } from "../components/competitor-map-preview";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { extractMarkdownCode, MarkdownDocument } from "../components/docs/markdown-document";
+import { useClearDocsFilter } from "../components/docs-drawer-context";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure, type DocsTocItem } from "../components/docs-rail";
-import { useClearDocsFilter } from "../components/docs-drawer-context";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { GenerationQueuePreview } from "../components/generation-queue-preview";
 import { GoalCardExample } from "../components/goal-card-example";
@@ -155,6 +155,7 @@ import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } f
 import { RecordTablePreview } from "../components/record-table-preview";
 import { RunWaterfallPreview } from "../components/run-waterfall-preview";
 import { ScatterPlotPreview } from "../components/scatter-plot-preview";
+import { SearchRecovery } from "../components/search-recovery";
 import { StageTrackPreview } from "../components/stage-track-preview";
 import { AlertBannerPreview, KbdPreview, MeterPreview, SkeletonPreview } from "../components/status-feedback-previews";
 import {
@@ -179,7 +180,6 @@ import { siteCopy } from "../copy";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath } from "../markdown-path";
 import { getPreviewState, type Locale } from "../state";
-import { SearchRecovery } from "../components/search-recovery";
 import { rankedComponents } from "../task-search";
 import "../styles/components-index.css";
 import "../styles/templates.css";

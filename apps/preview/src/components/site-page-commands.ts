@@ -1,5 +1,5 @@
-import type { SiteCommandGroup } from "./site-command-palette";
 import { createContext } from "react";
+import type { SiteCommandGroup } from "./site-command-palette";
 
 export const SiteCommandGroups = createContext<SiteCommandGroup[]>([]);
 
