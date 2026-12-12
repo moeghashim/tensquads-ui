@@ -10,6 +10,6 @@ files: ["PLAN.md", "dev/**"]
 Opus. PLAN.md D64.
 
 ## Acceptance criteria
-- [ ] PLAN.md records D64, the v0.18 milestone row and the builder exception.
-- [ ] `dev/milestones.json` lists v0.18-ci-speed as active with tasks 001–007.
-- [ ] The phase 1 evidence is in `dev/milestones/v0.18-ci-speed/evidence/`.
+- [x] PLAN.md records D64, the v0.18 milestone row and the builder exception.
+- [x] `dev/milestones.json` lists v0.18-ci-speed as active with tasks 001–007.
+- [x] The phase 1 evidence is in `dev/milestones/v0.18-ci-speed/evidence/`.

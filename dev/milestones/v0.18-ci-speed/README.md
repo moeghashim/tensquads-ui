@@ -17,4 +17,5 @@ PLAN.md D64. Goal: cut the wall-clock time of CI and of the local gate as far as
 1. 002 (onboarding error), 003 (test scheduler) and 005 (gate lint) run in parallel. They touch different files.
 2. 004 (CI shards) runs after 003 merges.
 3. 006 (runner setup) runs after 004 merges.
-4. 007 (Opus) measures the result and closes the milestone.
+4. 008 (CI flakes) was added during the milestone. It fixed two flaky tests that the faster CI runs found. It ran in parallel with 004.
+5. 007 (Opus) measures the result and closes the milestone.
