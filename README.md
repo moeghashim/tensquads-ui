@@ -614,7 +614,7 @@ Each of the 14 CI `e2e` jobs runs [the selector](scripts/e2e-select.mjs) before 
 
 Selected plans keep one to four file shards. The selector targets 45 seconds per shard and caps the count at the number of selected specs. Jobs above that count skip setup and Playwright. All jobs skip setup and Playwright for `none`. The selector still reports four shards for full plans. CI expands only those plans to 14.
 
-The aggregate `verify` job requires `check`, `unit`, `git-install`, `next-consumer` and every `e2e` job to pass. For full plans it downloads each `playwright-json-shard-*` artifact and compares its manifest and results. Inventory and plan digests must agree. Every test must appear exactly once with its expected result.
+The aggregate `verify` job requires `check`, `unit`, `git-install`, `next-consumer` and every `e2e` job to pass. For full plans it downloads each `playwright-json-shard-*` artifact and compares its manifest and results. All 14 manifests must name the same commit. The verifier runs from that commit and requires matching inventory and plan digests. Every test must appear exactly once with its expected result.
 
 To inspect a plan locally, run `mise exec -- node scripts/e2e-select.mjs --base <base-sha>`. The JSON output includes the mode, specs, smoke routes, crawl routes (`crawlRoutes`), OpenUI components, shard count, reasons, and duration estimates.
 

@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -297,6 +297,7 @@ export function prepareShard(spec, expectedDigest) {
 	return {
 		shardIndex,
 		shardCount,
+		commitSha: execFileSync("git", ["rev-parse", "HEAD"], { cwd: DEFAULT_ROOT, encoding: "utf8" }).trim(),
 		inventoryDigest: plan.inventoryDigest,
 		planDigest: digest(plan.shards),
 		inventory: plan.ids,
@@ -323,6 +324,12 @@ export function verifyReports(entries, count) {
 		)
 			throw new Error("Invalid or duplicate shard index");
 		seen.add(shardIndex);
+		if (
+			typeof manifest.commitSha !== "string" ||
+			!/^[0-9a-f]{40}$/.test(manifest.commitSha) ||
+			manifest.commitSha !== first.commitSha
+		)
+			throw new Error("Invalid or mismatched producer commit");
 		if (
 			!inventoryDigest ||
 			inventoryDigest !== first.inventoryDigest ||

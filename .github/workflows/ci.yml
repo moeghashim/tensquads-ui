@@ -269,8 +269,8 @@ jobs:
           SHARD_COUNT: ${{ steps.plan.outputs.shard_count }}
           SHARD_INDEX: ${{ matrix.shard }}
         run: |
-          if [ "$SHARD_COUNT" -gt 14 ]; then
-            echo "::error::E2E plan has $SHARD_COUNT shards but the e2e matrix has 14 jobs; raise the matrix or lower MAX_SHARDS."
+          if [ "$SHARD_COUNT" -gt 4 ]; then
+            echo "::error::E2E plan has $SHARD_COUNT shards but the selector supports at most 4."
             exit 1
           fi
           # Full jobs discover their tests after Playwright is installed.
@@ -322,7 +322,8 @@ jobs:
           SHARD_INDEX: ${{ matrix.shard }}
           PREVIEW_PREBUILT: "1"
         run: |
-          node -p 'process.version + " RegExp.escape " + typeof RegExp.escape'
+          node --version
+          node -e 'if (typeof RegExp.escape !== "function") throw new Error("Full planning requires RegExp.escape")'
           start=$(date +%s)
           node scripts/e2e-shards.mjs --plan-full "$SHARD_INDEX/14" > manifest.json
           node -e '
@@ -415,22 +416,32 @@ jobs:
             full|selected|none) ;;
             *) exit 1 ;;
           esac
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        if: needs.e2e.outputs.mode == 'full'
-        with:
-          ref: ${{ inputs.branch || github.event.pull_request.head.sha || github.sha }}
-          sparse-checkout: scripts
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        if: needs.e2e.outputs.mode == 'full'
-        with:
-          node-version: 26.13.1
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         if: needs.e2e.outputs.mode == 'full'
         with:
           pattern: playwright-json-shard-*
           path: reports
+      - name: Resolve producer commit
+        id: producer
+        if: needs.e2e.outputs.mode == 'full'
+        run: |
+          sha=$(jq -ers '
+            if length == 14 and (map(.commitSha) | unique | length == 1)
+              and (.[0].commitSha | type == "string" and test("^[0-9a-f]{40}\\z"))
+            then .[0].commitSha else error("Expected 14 manifests from one commit") end
+          ' reports/playwright-json-shard-*/manifest.json)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: needs.e2e.outputs.mode == 'full'
+        with:
+          ref: ${{ steps.producer.outputs.sha }}
+          path: producer
+          sparse-checkout: scripts
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: needs.e2e.outputs.mode == 'full'
+        with:
+          node-version: 26.13.1
       - name: Verify full Playwright inventory
         if: needs.e2e.outputs.mode == 'full'
         run: |
-          node -p 'process.version + " RegExp.escape " + typeof RegExp.escape'
-          node scripts/e2e-shards.mjs --verify-full 14 reports/playwright-json-shard-*
+          node producer/scripts/e2e-shards.mjs --verify-full 14 reports/playwright-json-shard-*

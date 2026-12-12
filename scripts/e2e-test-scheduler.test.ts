@@ -178,6 +178,7 @@ describe("full e2e scheduling", () => {
 						ids,
 						inventoryDigest: plan.inventoryDigest,
 						planDigest: "same",
+						commitSha: "a".repeat(40),
 						shardIndex: 1,
 						shardCount: 1,
 					},
@@ -216,6 +217,7 @@ describe("full e2e scheduling", () => {
 				inventoryDigest: plan.inventoryDigest,
 				inventory: plan.ids,
 				planDigest: "same",
+				commitSha: "a".repeat(40),
 				shardIndex: i + 1,
 				shardCount: 2,
 			},
@@ -224,6 +226,9 @@ describe("full e2e scheduling", () => {
 		verifyReports(entries, 2);
 		expect(() => verifyReports(entries.slice(1), 2)).toThrow();
 		const first = entries[0]!;
+		expect(() =>
+			verifyReports([{ ...first, manifest: { ...first.manifest, commitSha: "b".repeat(40) } }, entries[1]!], 2),
+		).toThrow("mismatched producer commit");
 		const runtimeSkip = inventory(spec("a", "a (.+)", "skipped"));
 		expect(() => verifyReports([{ ...first, report: runtimeSkip }, entries[1]!], 2)).toThrow(
 			"Reported inventory digest mismatch",

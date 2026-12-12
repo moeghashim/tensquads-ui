@@ -1,11 +1,12 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, matchesGlob, resolve } from "node:path";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 
 interface WorkflowStep {
+	with?: Record<string, string>;
 	id?: string;
 	name?: string;
 	uses?: string;
@@ -15,6 +16,7 @@ interface WorkflowStep {
 }
 
 interface WorkflowJob {
+	outputs?: Record<string, string>;
 	name: string;
 	displayName?: string;
 	if?: string;
@@ -51,12 +53,17 @@ function parseWorkflowJobs(yamlText: string): Record<string, WorkflowJob> {
 	let currentStep: WorkflowStep | null = null;
 	let blockScalarIndent: number | null = null;
 	let blockScalarLines: string[] = [];
+	let mapping: Record<string, string> | undefined;
+	let blockKey = "run";
 
 	const flushBlockScalar = () => {
 		if (blockScalarIndent !== null && currentStep) {
-			currentStep.run = blockScalarLines.join("\n").trim();
+			const value = blockScalarLines.join("\n").trim();
+			if (blockKey === "run") currentStep.run = value;
+			else currentStep.with![blockKey] = value;
 		}
 		blockScalarIndent = null;
+		blockKey = "run";
 		blockScalarLines = [];
 	};
 
@@ -96,6 +103,7 @@ function parseWorkflowJobs(yamlText: string): Record<string, WorkflowJob> {
 		if (!currentJob) continue;
 
 		if (indent === 4) {
+			mapping = trimmed === "outputs:" ? (currentJob.outputs = {}) : undefined;
 			inSteps = trimmed === "steps:";
 			currentStep = null;
 			if (trimmed.startsWith("name:")) {
@@ -108,6 +116,19 @@ function parseWorkflowJobs(yamlText: string): Record<string, WorkflowJob> {
 			continue;
 		}
 
+		if (inSteps && indent <= 8) mapping = trimmed === "with:" && currentStep ? (currentStep.with = {}) : undefined;
+		if (mapping && indent === (inSteps ? 10 : 6)) {
+			const split = trimmed.indexOf(":");
+			const key = trimmed.slice(0, split);
+			const value = trimmed.slice(split + 1).trim();
+			if (value === "|") {
+				blockScalarIndent = indent;
+				blockKey = key;
+			} else {
+				mapping[key] = value;
+			}
+			continue;
+		}
 		if (!inSteps) {
 			if (trimmed.startsWith("shard:")) {
 				const raw = trimmed.slice("shard:".length).trim();
@@ -337,19 +358,29 @@ describe("CI workflow coverage", () => {
 		const { e2e, verify } = parseWorkflowJobs(yaml);
 		const resolveShard = e2e?.steps.find((step) => step.id === "shard-files");
 		const plan = e2e?.steps.find((step) => step.name === "Plan full Playwright shard");
-		const run = e2e?.steps.find((step) => step.name?.startsWith("Run Playwright shard "));
 		const download = verify?.steps.find((step) => step.uses?.startsWith("actions/download-artifact@"));
 		const union = verify?.steps.find((step) => step.name === "Verify full Playwright inventory");
-		expect(yaml).toContain("mode: ${{ steps.plan.outputs.mode }}");
-		expect(plan?.run).toContain('--plan-full "$SHARD_INDEX/14" > manifest.json');
-		expect(run?.run).toContain('["exec", "playwright", "test", ...args]');
-		expect(yaml).toContain("name: playwright-json-shard-${{ matrix.shard }}");
-		expect(yaml).toContain("name: screenshots-shard-${{ matrix.shard }}");
-		expect(yaml).toContain("test-results/playwright-report.json\n            test-results/manifest.json");
-		expect(yaml).toContain("pattern: playwright-json-shard-*");
-		expect(union?.run).toContain("--verify-full 14 reports/playwright-json-shard-*");
+		const uploads = e2e!.steps.filter((step) => step.uses?.startsWith("actions/upload-artifact@"));
+		const json = uploads.find((step) => step.with?.path.includes("playwright-report.json"))!.with!;
+		expect(json.path.trim().split(/\s+/).sort()).toEqual([
+			"test-results/manifest.json",
+			"test-results/playwright-report.json",
+		]);
+		expect(json["if-no-files-found"]).toBe("error");
+		const names = [1, 7, 14].flatMap((shard) =>
+			uploads.map((step) => {
+				const name = step.with!.name.replace(/\$\{\{(.*?)\}\}/g, (_, expr) =>
+					String(evaluateExpression(expr, { matrix: { shard } })),
+				);
+				expect(name.split("-")).toContain(String(shard));
+				expect(matchesGlob(name, download!.with!.pattern)).toBe(step.with === json);
+				return name;
+			}),
+		);
+		expect(new Set(names).size).toBe(names.length);
 		for (const mode of ["none", "selected", "full"]) {
 			const context = { steps: { plan: { outputs: { mode } } }, needs: { e2e: { outputs: { mode } } } };
+			expect(evaluateExpression(e2e!.outputs!.mode, context)).toBe(mode);
 			for (const step of [plan, download, union]) {
 				expect(evaluateCondition(step?.if ?? "false", context)).toBe(mode === "full");
 			}
@@ -369,6 +400,94 @@ describe("CI workflow coverage", () => {
 			} finally {
 				rmSync(dir, { recursive: true, force: true });
 			}
+		}
+	});
+
+	it("verifies the producer checkout and requires all 14 downloaded reports", () => {
+		const { e2e, verify } = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
+		const plan = e2e!.steps.find((step) => step.name === "Plan full Playwright shard")!;
+		const runner = e2e!.steps.find((step) => step.name?.startsWith("Run Playwright shard "))!;
+		const resolveCommit = verify!.steps.find((step) => step.id === "producer")!;
+		const checkout = verify!.steps.find((step) => step.uses?.startsWith("actions/checkout@"))!.with!;
+		const download = verify!.steps.find((step) => step.uses?.startsWith("actions/download-artifact@"))!.with!;
+		const union = verify!.steps.find((step) => step.name === "Verify full Playwright inventory")!;
+		const fixture = mkdtempSync(resolve(".ci-report-test-"));
+		try {
+			const producer = join(fixture, checkout.path);
+			mkdirSync(join(producer, "scripts"), { recursive: true });
+			for (const file of ["e2e-shards.mjs", "e2e-durations.mjs"]) {
+				copyFileSync(resolve("scripts", file), join(producer, "scripts", file));
+			}
+			const report = {
+				suites: [
+					{
+						file: "one.spec.ts",
+						specs: [
+							{
+								id: "one",
+								title: "one",
+								tests: [{ status: "expected", expectedStatus: "passed", results: [{ status: "passed" }] }],
+							},
+						],
+					},
+				],
+			};
+			const playwright = join(producer, "node_modules/@playwright/test");
+			mkdirSync(playwright, { recursive: true });
+			writeFileSync(join(playwright, "cli.js"), `console.log(${JSON.stringify(JSON.stringify(report))})`);
+			execFileSync("sh", ["-ec", plan.run!], {
+				cwd: producer,
+				env: {
+					...process.env,
+					SHARD_INDEX: "1",
+					GITHUB_STEP_SUMMARY: join(fixture, "summary"),
+				},
+			});
+			const manifest = JSON.parse(readFileSync(join(producer, "manifest.json"), "utf8"));
+			const sha = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+			expect(manifest).toMatchObject({ commitSha: sha, shardCount: 14, shardIndex: 1, ids: ["one"] });
+			writeFileSync(join(fixture, "pnpm"), '#!/bin/sh\nprintf "%s\\n" "$@" > argv\n', { mode: 0o755 });
+			execFileSync("bash", ["-ec", runner.run!], {
+				cwd: producer,
+				env: {
+					...process.env,
+					PLAN_MODE: "full",
+					PATH: `${fixture}:${process.env.PATH}`,
+				},
+			});
+			const argv = readFileSync(join(producer, "argv"), "utf8").trim().split("\n");
+			expect(argv.slice(0, 3)).toEqual(["exec", "playwright", "test"]);
+			expect(argv.slice(3)).toEqual(manifest.args);
+			const dirs = Array.from({ length: 14 }, (_, i) =>
+				join(fixture, download.path, `playwright-json-shard-${i + 1}`),
+			);
+			for (const [i, dir] of dirs.entries()) {
+				mkdirSync(dir, { recursive: true });
+				writeFileSync(
+					join(dir, "manifest.json"),
+					JSON.stringify({ ...manifest, shardIndex: i + 1, ids: i ? [] : ["one"] }),
+				);
+				writeFileSync(join(dir, "playwright-report.json"), JSON.stringify(i ? { suites: [] } : report));
+			}
+			const output = join(fixture, "output");
+			const resolveRevision = () =>
+				spawnSync("sh", ["-ec", resolveCommit.run!], {
+					cwd: fixture,
+					env: { ...process.env, GITHUB_OUTPUT: output },
+				});
+			expect(resolveRevision().status).toBe(0);
+			const outputs = Object.fromEntries([readFileSync(output, "utf8").trim().split("=")]);
+			expect(evaluateExpression(checkout.ref, { steps: { producer: { outputs } } })).toBe(sha);
+			const verifyUnion = () => spawnSync("sh", ["-ec", union.run!], { cwd: fixture, encoding: "utf8" });
+			expect(verifyUnion().status).toBe(0);
+			writeFileSync(join(dirs[13]!, "manifest.json"), JSON.stringify({ ...manifest, commitSha: "b".repeat(40) }));
+			expect(resolveRevision().status).toBeGreaterThan(0);
+			rmSync(dirs[13]!, { recursive: true });
+			const missing = verifyUnion();
+			expect(missing.status).toBe(1);
+			expect(missing.stderr).toContain("Missing shard reports");
+		} finally {
+			rmSync(fixture, { recursive: true, force: true });
 		}
 	});
 
@@ -503,7 +622,7 @@ describe("CI workflow coverage", () => {
 		}
 	});
 
-	it("fails when shard_count exceeds the e2e matrix size", () => {
+	it("rejects a selected plan with five shards", () => {
 		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
 		const resolveStep = jobs.e2e?.steps.find((step) => step.id === "shard-files");
 		expect(resolveStep?.run).toBeDefined();
@@ -516,16 +635,14 @@ describe("CI workflow coverage", () => {
 				env: {
 					...process.env,
 					GITHUB_OUTPUT: exceedOutput,
-					PLAN_MODE: "full",
+					PLAN_MODE: "selected",
 					PLAN_SPECS: '["e2e/badge.spec.ts"]',
-					SHARD_COUNT: "15",
+					SHARD_COUNT: "5",
 					SHARD_INDEX: "1",
 				},
 			});
 			expect(result.status).toBe(1);
-			expect(result.stdout).toContain(
-				"::error::E2E plan has 15 shards but the e2e matrix has 14 jobs; raise the matrix or lower MAX_SHARDS.",
-			);
+			expect(result.stdout).toContain("::error::E2E plan has 5 shards but the selector supports at most 4.");
 		} finally {
 			rmSync(tmpDir, { recursive: true, force: true });
 		}
