@@ -48,6 +48,11 @@ test("the component filter and builder both find the price task", async ({ page 
 	await openPreview(page, enLight, "/components");
 	await page.getByRole("searchbox", { name: "Filter components" }).fill("edit prices");
 	await expect(page.locator(".component-card").first()).toContainText("RecordTable");
+	const filter = page.getByRole("searchbox", { name: "Filter components" });
+	await filter.fill("recorrdtable");
+	await page.getByRole("main").getByRole("link", { name: "Data and charts", exact: true }).click();
+	await expect(filter).toHaveValue("");
+	await expect(page.locator(".component-card").filter({ hasText: "RecordTable" })).toBeVisible();
 	await openPreview(page, enLight, "/nodes");
 	await page.getByRole("button", { name: "Search ⌘K" }).click();
 	const dialog = page.getByRole("dialog", { name: "Search workflow" });
@@ -56,4 +61,8 @@ test("the component filter and builder both find the price task", async ({ page 
 	await expect(dialog.getByRole("option").first()).toContainText("Toggle theme");
 	await dialog.getByRole("combobox").fill("edit prices");
 	await expect(dialog.getByRole("option").first()).toContainText("RecordTable");
+	await dialog.getByRole("combobox").fill("editt pricess");
+	await expect(dialog.getByRole("heading", { name: "Closest groups" })).toBeVisible();
+	await dialog.getByRole("button", { name: "Clear search" }).click();
+	await expect(dialog.getByRole("combobox")).toHaveValue("");
 });

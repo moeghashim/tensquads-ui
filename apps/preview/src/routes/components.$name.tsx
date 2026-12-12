@@ -178,6 +178,7 @@ import { siteCopy } from "../copy";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath } from "../markdown-path";
 import { getPreviewState, type Locale } from "../state";
+import { SearchRecovery } from "../components/search-recovery";
 import { rankedComponents } from "../task-search";
 import "../styles/components-index.css";
 import "../styles/templates.css";
@@ -474,23 +475,24 @@ function ComponentPage() {
 	const formatCount = new Intl.NumberFormat(siteCopy[locale].numberLocale);
 
 	const componentTotal = categories.reduce((sum, id) => sum + catalogGroups[id].length, 0);
-	const sidebarGroups: DocsSidebarGroup[] = rankedComponents(sidebarQuery).map(({ id, names: items }) => {
-		return {
-			id,
-			label: dsCopy.groups[id],
-			count: formatCount.format(items.length),
-			defaultOpen: id === groupId,
-			items: items.map((item) => ({
-				id: item,
-				label: item,
-				to: "/components/$name",
-				params: { name: item },
-				search,
-				active: item === name,
-				dir: "ltr" as const,
-			})),
-		};
+	const sidebarItem = (item: ComponentName) => ({
+		id: item,
+		label: item,
+		to: "/components/$name",
+		params: { name: item },
+		search,
+		active: item === name,
+		dir: "ltr" as const,
 	});
+	const searching = Boolean(sidebarQuery.trim());
+	const sidebarMatches = searching ? rankedComponents(sidebarQuery).map(({ name }) => sidebarItem(name)) : [];
+	const sidebarGroups: DocsSidebarGroup[] = categories.map((id) => ({
+		id,
+		label: dsCopy.groups[id],
+		count: formatCount.format(catalogGroups[id].length),
+		defaultOpen: id === groupId,
+		items: catalogGroups[id].map(sidebarItem),
+	}));
 
 	const tocItems: DocsTocItem[] = [
 		{ id: "overview", label: stageCopy.overview, active: true },
@@ -508,23 +510,35 @@ function ComponentPage() {
 			railLabel={dsCopy.onPage}
 			mainLabel={name}
 			sidebar={
-				<DocsSidebar
-					filter={{
-						value: sidebarQuery,
-						onChange: setSidebarQuery,
-						placeholder: dsCopy.filter,
-						ariaLabel: dsCopy.filter,
-						shortcut: "/",
-					}}
-					allLink={{
-						label: copy.backToComponents,
-						count: formatCount.format(componentTotal),
-						to: "/components",
-						search,
-					}}
-					groups={sidebarGroups}
-					navLabel={dsCopy.categories}
-				/>
+				<>
+					<DocsSidebar
+						filter={{
+							value: sidebarQuery,
+							onChange: setSidebarQuery,
+							placeholder: dsCopy.filter,
+							ariaLabel: dsCopy.filter,
+							shortcut: "/",
+						}}
+						allLink={{
+							label: copy.backToComponents,
+							count: formatCount.format(componentTotal),
+							to: "/components",
+							search,
+						}}
+						groups={searching ? undefined : sidebarGroups}
+						flatItems={sidebarMatches}
+						navLabel={dsCopy.categories}
+					/>
+					{searching && !sidebarMatches.length && (
+						<SearchRecovery
+							query={sidebarQuery}
+							search={search}
+							locale={locale}
+							onClear={() => setSidebarQuery("")}
+							onFollow={() => setSidebarQuery("")}
+						/>
+					)}
+				</>
 			}
 			rail={
 				<>

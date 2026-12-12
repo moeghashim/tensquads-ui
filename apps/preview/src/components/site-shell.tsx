@@ -17,11 +17,11 @@ import { wordmark } from "../design-assets";
 import { designGuidePath, pageDesigns, productScreens, productScreenTitle, referenceSections } from "../reference";
 import { getPreviewState } from "../state";
 import { type GalleryTask, pagePhrases, taskIndex, taskParams } from "../task-index";
-import { taskKeywords, taskLabel } from "../task-search";
+import { taskLabel } from "../task-search";
 import { templateCopy } from "../template-catalog";
 import { foundationNames } from "./design-reference";
 import { DocsDrawerContext } from "./docs-drawer-context";
-import { commandId, rankSiteCommands, SiteCommandPalette, type SiteCommandGroup } from "./site-command-palette";
+import { commandId, SiteCommandPalette, type SiteCommandGroup } from "./site-command-palette";
 import { SitePageCommands, siteSearchEvent } from "./site-page-commands";
 import { getSiteFooterCopy, getSiteNavLinks, getSiteSearchGroupLabels, getSiteSearchPages } from "./site-shell-data";
 import { BuilderTheme, SiteControlsContext, useSiteTheme } from "./site-theme";
@@ -56,12 +56,19 @@ export function SiteShell() {
 		if (key === "locale") nextSearch.dir = value === "ar" ? "rtl" : "ltr";
 		void navigate({ to: ".", search: nextSearch as never });
 	};
-	const { group: _group, item: _item, example: _example, stage: _stage, ...destinationSearch } = search;
+	const {
+		group: _group,
+		item: _item,
+		example: _example,
+		stage: _stage,
+		q: _q,
+		type: _type,
+		...destinationSearch
+	} = search;
 	const taskCommand = (task: GalleryTask, label = taskLabel(task, locale)) => ({
 		id: commandId(task),
 		label,
 		task,
-		keywords: taskKeywords(task),
 		onSelect: () =>
 			void navigate({
 				to: task.route as never,
@@ -88,13 +95,13 @@ export function SiteShell() {
 					id: "foundation-guide",
 					label: design.foundationsIndex.guide.title,
 					keywords: ["DESIGN.md"],
-					onSelect: () => void navigate({ to: designGuidePath, search }),
+					onSelect: () => void navigate({ to: designGuidePath, search: destinationSearch }),
 				},
 				...foundationNames.map((name) => ({
 					id: `foundation-${name}`,
 					label: design.foundationsIndex[name].title,
 					keywords: [name],
-					onSelect: () => void navigate({ to: "/foundations/$name", params: { name }, search }),
+					onSelect: () => void navigate({ to: "/foundations/$name", params: { name }, search: destinationSearch }),
 				})),
 			],
 		},
@@ -105,17 +112,18 @@ export function SiteShell() {
 				...referenceSections.map(({ id, path }) => ({
 					id: `reference-${id}`,
 					label: design[id],
-					onSelect: () => void navigate({ to: path, search }),
+					onSelect: () => void navigate({ to: path, search: destinationSearch }),
 				})),
 				...productScreens.map((screen) => ({
 					id: `screen-${screen.id}`,
 					label: productScreenTitle(screen, locale),
-					onSelect: () => void navigate({ to: "/reference/screens/$id", params: { id: screen.id }, search }),
+					onSelect: () =>
+						void navigate({ to: "/reference/screens/$id", params: { id: screen.id }, search: destinationSearch }),
 				})),
 				...pageDesigns.map(({ id }) => ({
 					id: `page-design-${id}`,
 					label: copy.reference.pageTitles[id],
-					onSelect: () => void navigate({ to: "/reference/pages/$id", params: { id }, search }),
+					onSelect: () => void navigate({ to: "/reference/pages/$id", params: { id }, search: destinationSearch }),
 				})),
 			],
 		},
@@ -191,7 +199,7 @@ export function SiteShell() {
 											<Link
 												key={item.to}
 												to={item.to}
-												search={search}
+												search={destinationSearch}
 												aria-current={item.builderCurrent && builder ? "page" : undefined}
 												onClick={closeDrawer}
 											>
@@ -203,7 +211,7 @@ export function SiteShell() {
 								</div>
 							</DrawerContent>
 						</Drawer>
-						<Link className="site-brand" to="/" search={search} aria-label={design.brand}>
+						<Link className="site-brand" to="/" search={destinationSearch} aria-label={design.brand}>
 							<bdi className="site-brand__mark" dir="ltr">
 								<img src={wordmark.light} alt="" />
 								<img className="theme-mark-dark" src={wordmark.dark} alt="" />
@@ -215,7 +223,7 @@ export function SiteShell() {
 							<Link
 								key={item.to}
 								to={item.to}
-								search={search}
+								search={destinationSearch}
 								aria-current={item.builderCurrent && builder ? "page" : undefined}
 							>
 								{item.label}
@@ -281,16 +289,7 @@ export function SiteShell() {
 				/>
 			)}
 			<DocsDrawerContext.Provider value={drawerContextValue}>
-				<SitePageCommands.Provider
-					value={
-						builder
-							? {
-									...builderPages,
-									rankedItems: (query) => rankSiteCommands([builderPages], query).map(({ item }) => item),
-								}
-							: undefined
-					}
-				>
+				<SitePageCommands.Provider value={builder ? builderPages : undefined}>
 					<SiteControlsContext.Provider value={{ theme, change }}>
 						<BuilderTheme.Provider value={resolvedTheme}>
 							<Outlet />
@@ -315,14 +314,19 @@ export function SiteShell() {
 								}
 								if (item.kind === "route") {
 									return (
-										<Link key={item.to} to={item.to} search={search}>
+										<Link key={item.to} to={item.to} search={destinationSearch}>
 											{item.label}
 										</Link>
 									);
 								}
 								if (item.kind === "hash") {
 									return (
-										<Link key={`${item.to}#${item.hash}`} to={item.to} search={search} hash={item.hash}>
+										<Link
+											key={`${item.to}#${item.hash}`}
+											to={item.to}
+											search={destinationSearch}
+											hash={item.hash}
+										>
 											{item.label}
 										</Link>
 									);

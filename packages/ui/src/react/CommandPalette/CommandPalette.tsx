@@ -10,7 +10,7 @@ import {
 	CommandItemIcon,
 	CommandList,
 } from "@ui-sdk/react/command";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 import { Dialog, DialogBackdrop, DialogContent, DialogTitle } from "../Dialog/Dialog.js";
 
@@ -24,9 +24,6 @@ export type CommandPaletteItem = {
 };
 
 export type CommandPaletteGroup = { id: string; label: string; items: readonly CommandPaletteItem[] };
-export const SupplementalCommandGroup = createContext<
-	(CommandPaletteGroup & { rankedItems: (query: string) => readonly CommandPaletteItem[] }) | undefined
->(undefined);
 export type CommandPaletteLabels = {
 	placeholder: string;
 	empty: string;
@@ -74,11 +71,6 @@ function rankGroups(groups: readonly CommandPaletteGroup[], query: string) {
 
 export function CommandPalette({ open, onOpenChange, groups, locale = "en", labels, className }: CommandPaletteProps) {
 	const [query, setQuery] = useState("");
-	const supplemental = useContext(SupplementalCommandGroup);
-	const trailing = supplemental && groups.includes(supplemental) ? supplemental : undefined;
-	const rankedGroups = rankGroups(trailing ? groups.filter((group) => group !== trailing) : groups, query);
-	const trailingItems = trailing?.rankedItems(query) ?? [];
-	const trailingIds = new Set(trailingItems.map((item) => item.id));
 	const openRef = useRef(open);
 	const returnFocus = useRef<HTMLElement | null>(null);
 	openRef.current = open;
@@ -106,7 +98,7 @@ export function CommandPalette({ open, onOpenChange, groups, locale = "en", labe
 				<Command
 					query={query}
 					onQueryChange={setQuery}
-					filter={(item, query) => (trailingIds.has(item.value) ? 1 : matchScore(item, query))}
+					filter={(item, query) => matchScore(item, query)}
 					onKeyDown={(event) => {
 						if (event.key === "Escape") {
 							event.preventDefault();
@@ -133,7 +125,7 @@ export function CommandPalette({ open, onOpenChange, groups, locale = "en", labe
 					</div>
 					<CommandEmpty>{labels.empty}</CommandEmpty>
 					<CommandList className="ts-command-palette__list">
-						{[...rankedGroups, ...(trailing ? [{ ...trailing, items: trailingItems }] : [])].map((group) => {
+						{rankGroups(groups, query).map((group) => {
 							// A group without icons drops the icon column, so its labels align with the group label.
 							const hasIcons = group.items.some((item) => item.icon);
 							return (

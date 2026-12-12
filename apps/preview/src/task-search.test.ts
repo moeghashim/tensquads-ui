@@ -22,17 +22,17 @@ test("names outrank phrases, which outrank descriptions", () => {
 	expect(score("edit prices", "RecordTable", record)).toBeGreaterThan(
 		score("edit prices", "Other", undefined, ["edit prices"]),
 	);
-	expect(rankedComponents("bUtToN")[0]?.names[0]).toBe("Button");
+	expect(rankedComponents("bUtToN")[0]?.name).toBe("Button");
 });
 test("price tasks work across languages, case, marks and alef variants", () => {
 	for (const term of [" EDIT prices ", "تعديل الأسعار", "تَعْدِيل الآسْعَار", "تعديل الإسعار", "تعديل الاسعار"]) {
-		const matches = rankedComponents(term).flatMap((g) => g.names);
+		const matches = rankedComponents(term).map((item) => item.name);
 		expect(matches[0]).toBe("RecordTable");
 		expect(matches).toEqual(expect.arrayContaining(["DataTable", "CurrencyInput", "InlineEdit"]));
 	}
 });
 test("registered descriptions find components", () => {
-	expect(rankedComponents("currency headers").flatMap((group) => group.names)).toContain("RecordTable");
+	expect(rankedComponents("currency headers").map((item) => item.name)).toContain("RecordTable");
 });
 test("misspellings suggest related groups in a stable order", () => {
 	expect(closestGroups("recorrdtable")[0]).toBe("data");
@@ -42,4 +42,10 @@ test("misspellings suggest related groups in a stable order", () => {
 	expect(new Set(groups).size).toBe(3);
 	for (const group of groups) expect(Object.hasOwn(catalogGroups, group)).toBe(true);
 	expect(closestGroups("zzz")).toEqual(groups);
+});
+
+test("a task phrase outranks a description from an earlier category", () => {
+	const names = rankedComponents("show").map((item) => item.name);
+	expect(names).toContain("Field");
+	expect(names.indexOf("CopyField")).toBeGreaterThan(names.indexOf("Field"));
 });

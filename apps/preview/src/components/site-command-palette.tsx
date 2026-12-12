@@ -9,11 +9,11 @@ import {
 	useCommandPaletteShortcut,
 } from "@tensquads/ui/react";
 import { Command, CommandInput, CommandItem, CommandList } from "@ui-sdk/react/command";
-import { useRef, useState } from "react";
-import { siteCopy } from "../copy";
+import { useEffect, useRef, useState } from "react";
+import { SearchRecovery } from "./search-recovery";
 import type { Locale } from "../state";
 import { type GalleryTask, taskParams } from "../task-index";
-import { closestGroups, resultCount, score } from "../task-search";
+import { resultCount, score } from "../task-search";
 import { getSiteSearchLabels } from "./site-shell-data";
 import { reason, TaskPreview } from "./task-preview";
 
@@ -31,7 +31,7 @@ export type SiteCommandGroup = Omit<CommandPaletteGroup, "items"> & {
 	items: readonly (CommandPaletteGroup["items"][number] & { task?: GalleryTask })[];
 };
 
-export function rankSiteCommands(groups: SiteCommandGroup[], query: string) {
+function rankSiteCommands(groups: readonly SiteCommandGroup[], query: string) {
 	return groups
 		.flatMap((group) =>
 			group.items.map((item) => {
@@ -50,32 +50,51 @@ type Props = {
 	locale: Locale;
 	search: Record<string, unknown>;
 };
-export function SiteCommandPalette({ open, onOpenChange, groups, locale, search }: Props) {
+export function SiteCommandPalette(props: Props) {
+	useCommandPaletteShortcut(() => props.onOpenChange(true));
+	return <GalleryCommandDialog {...props} labels={getSiteSearchLabels(props.locale)} />;
+}
+
+export function GalleryCommandDialog({
+	open,
+	onOpenChange,
+	groups,
+	primaryGroups = [],
+	labels,
+	locale,
+	search,
+}: Props & {
+	primaryGroups?: readonly CommandPaletteGroup[];
+	labels: ReturnType<typeof getSiteSearchLabels>;
+}) {
 	const [query, setQuery] = useState("");
 	const [highlight, setHighlight] = useState<string | null>(null);
 	const input = useRef<HTMLInputElement>(null);
 	const trigger = useRef<HTMLElement | null>(null);
+	const openRef = useRef(open);
+	openRef.current = open;
 	const returnFocus = () => {
 		const target = trigger.current;
-		trigger.current = null;
 		return target?.isConnected && target !== document.body
 			? target
 			: document.querySelector<HTMLButtonElement>(".site-search-button");
 	};
-	useCommandPaletteShortcut(() => {
-		if (!open) {
-			trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-			onOpenChange(true);
-		}
-	});
+	useEffect(() => {
+		const remember = () => {
+			if (!openRef.current && document.activeElement instanceof HTMLElement)
+				trigger.current = document.activeElement;
+		};
+		remember();
+		document.addEventListener("focusin", remember);
+		return () => document.removeEventListener("focusin", remember);
+	}, []);
 	const ar = locale === "ar";
-	const labels = getSiteSearchLabels(locale);
 	const close = () => {
 		onOpenChange(false);
 		setQuery("");
 		setHighlight(null);
 	};
-	const results = rankSiteCommands(groups, query);
+	const results = [...rankSiteCommands(primaryGroups, query), ...rankSiteCommands(groups, query)];
 	const current = results.find((row) => row.item.id === highlight) ?? results[0];
 	const task = current?.task;
 	const reset = () => {
@@ -132,12 +151,16 @@ export function SiteCommandPalette({ open, onOpenChange, groups, locale, search 
 					<div className="task-search__body">
 						<CommandList className="ts-command-palette__list" aria-label={labels.title}>
 							{results.map(({ item, task, group }) => (
-								<CommandItem key={item.id} value={item.id} label={item.label}>
+								<CommandItem key={item.id} value={item.id} label={item.label} aria-label={item.label}>
 									<span>
 										<strong>
+											{item.icon}
 											<bdi>{item.label}</bdi>
 										</strong>
 										<small>{task ? reason(task, locale) : group}</small>
+										{item.hint?.map((key) => (
+											<kbd key={key}>{key}</kbd>
+										))}
 									</span>
 								</CommandItem>
 							))}
@@ -184,24 +207,7 @@ export function SiteCommandPalette({ open, onOpenChange, groups, locale, search 
 								</div>
 							</section>
 						) : (
-							<section className="task-search__empty">
-								<h2>{ar ? "مجموعات قريبة من بحثك" : "Closest groups"}</h2>
-								<div className="task-search__actions">
-									{closestGroups(query).map((group) => (
-										<Button
-											key={group}
-											variant="outline"
-											size="sm"
-											render={<Link to="/components" search={{ ...search, group }} onClick={close} />}
-										>
-											{siteCopy[locale].designSystem.groups[group]}
-										</Button>
-									))}
-								</div>
-								<Button size="sm" onClick={reset}>
-									{ar ? "مسح البحث" : "Clear search"}
-								</Button>
-							</section>
+							<SearchRecovery query={query} locale={locale} search={search} onFollow={close} onClear={reset} />
 						)}
 					</div>
 					<div className="ts-command-palette__footer">

@@ -40,7 +40,7 @@ function taskDescriptions(task: GalleryTask) {
 	return descriptions;
 }
 
-export function taskKeywords(task: GalleryTask) {
+function taskKeywords(task: GalleryTask) {
 	return [
 		...task.phrases.en,
 		...task.phrases.ar,
@@ -62,26 +62,21 @@ export function score(query: string, label: string, task?: GalleryTask, keywords
 		const phrases = [...task.phrases.en, ...task.phrases.ar].map(normalize);
 		if (phrases.includes(term)) return 3;
 		if (phrases.some((p) => p.includes(term))) return 2;
-		if (taskDescriptions(task).some((text) => normalize(text).includes(term))) return 1;
+		return taskDescriptions(task).some((text) => normalize(text).includes(term)) ? 1 : 0;
 	}
 	return keywords.some((text) => normalize(text).includes(term)) ? 1 : 0;
 }
 
 const componentTasks = new Map(taskIndex.filter((t) => t.kind === "component").map((t) => [t.name, t]));
 export function rankedComponents(query: string, include: (name: ComponentName) => boolean = () => true) {
-	const groups = Object.entries(catalogGroups).map(([id, items]) => {
-		const results = items
-			.filter(include)
-			.map((name) => ({ name, rank: score(query, name, componentTasks.get(name)) }))
-			.filter((item) => item.rank)
-			.sort((a, b) => b.rank - a.rank);
-		return {
-			id: id as keyof typeof catalogGroups,
-			names: results.map((item) => item.name),
-			best: results[0]?.rank ?? 0,
-		};
-	});
-	return query.trim() ? groups.sort((a, b) => b.best - a.best) : groups;
+	return (Object.keys(catalogGroups) as (keyof typeof catalogGroups)[])
+		.flatMap((id) =>
+			catalogGroups[id]
+				.filter(include)
+				.map((name) => ({ id, name, rank: score(query, name, componentTasks.get(name)) })),
+		)
+		.filter(({ rank }) => rank > 0)
+		.sort((a, b) => b.rank - a.rank);
 }
 
 // Compare character pairs so a misspelling still points to a useful catalog group.

@@ -85,6 +85,7 @@ export interface WorkflowBuilderProps {
 	breadcrumbLabel?: string;
 	workflowsHref?: string;
 	renderBreadcrumbLink?: (props: { children: ReactNode }) => ReactNode;
+	commandPalette?: typeof CommandPalette;
 	extraCommands?: readonly CommandPaletteGroup[];
 	searchEventName?: string;
 }
@@ -127,6 +128,7 @@ export function WorkflowBuilder({
 	breadcrumbLabel,
 	workflowsHref = "/workflows",
 	renderBreadcrumbLink,
+	commandPalette: SearchPalette = CommandPalette,
 	extraCommands = [],
 	searchEventName,
 }: WorkflowBuilderProps) {
@@ -1216,7 +1218,7 @@ export function WorkflowBuilder({
 					/>
 				</div>
 			</div>
-			<CommandPalette
+			<SearchPalette
 				open={commandOpen}
 				onOpenChange={setCommandOpen}
 				groups={commands}
