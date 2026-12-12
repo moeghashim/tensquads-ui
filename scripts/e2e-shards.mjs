@@ -197,7 +197,6 @@ export function reportTests(report, executed = false) {
 					id: executionId(spec.id, test.projectName),
 					file: `e2e/${file}`,
 					title: [test.projectName, ...path, spec.title].filter(Boolean).join(" "),
-					project: test.projectName ?? "",
 					tags: spec.tags ?? [],
 				});
 			}
@@ -229,12 +228,10 @@ export function planExecution(report, weights, count, fileWeights = {}) {
 		}));
 		return { kind: "files", reason, inventoryDigest, ids, shards };
 	}
-	if (!report.config?.fullyParallel || report.config.metadata?.canSplit !== true)
-		return fallback("non-parallel suite");
-	if (report.config.projects.length !== 1 || new Set(rows.map((row) => row.project)).size > 1)
-		return fallback("multiple projects");
+	if (report.config?.metadata?.canSplit !== true) return fallback("non-parallel suite");
+	if (report.config.projects.length !== 1) return fallback("multiple projects");
 	if (new Set(rows.map((row) => row.title)).size !== rows.length) return fallback("duplicate titles");
-	if (rows.some((row) => /[\r\n\0]/.test(row.title) || row.tags.some((tag) => !row.title.includes(`@${tag}`))))
+	if (report.config.metadata.grepTitlesMatch !== true || rows.some((row) => /[\r\n\0]/.test(row.title)))
 		return fallback("ambiguous filter");
 	const shards = assignShards(ids, weights, count).map(({ files: assigned }) => {
 		const titles = assigned.map((id) => RegExp.escape(byId.get(id).title));
