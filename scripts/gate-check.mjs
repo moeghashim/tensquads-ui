@@ -1,12 +1,12 @@
 import { execFile, execFileSync, spawnSync } from "node:child_process";
-import { hash } from "node:crypto";
+import { createHash, hash } from "node:crypto";
 import {
-	cpSync,
 	lstatSync,
 	mkdirSync,
 	mkdtempSync,
 	readdirSync,
 	readFileSync,
+	readlinkSync,
 	realpathSync,
 	rmSync,
 	writeFileSync,
@@ -28,20 +28,6 @@ function receiptPath(cwd, temp) {
 		throw new Error("Expected a private receipt directory");
 	}
 	return join(dir, hash("sha256", root));
-}
-
-function designFiles(root) {
-	const files = [];
-	function visit(directory) {
-		for (const entry of readdirSync(join(root, directory), { withFileTypes: true })) {
-			const path = join(directory, entry.name);
-			if (entry.isDirectory()) visit(path);
-			else if (entry.isFile()) files.push(path + "\0" + hash("sha256", readFileSync(join(root, path))));
-			else throw new Error(`Unsupported design entry: ${path}`);
-		}
-	}
-	visit("");
-	return files.sort();
 }
 
 function snapshot(cwd, file) {
@@ -80,42 +66,60 @@ function snapshot(cwd, file) {
 		)
 			return undefined;
 
+		if (
+			git(
+				"ls-files",
+				"--others",
+				"--ignored",
+				"--exclude-standard",
+				"--directory",
+				"-z",
+				"--",
+				"design",
+				"templates",
+			)
+		) {
+			return undefined;
+		}
 		// Git can silently skip changes to assume-unchanged or sparse entries.
 		const entries = git("ls-files", "-v", "--cached", "--others", "--exclude-standard", "-z");
 		const directories = new Set();
-		const contents = [];
+		const indexEntries = [];
+		const algorithm = git("rev-parse", "--show-object-format").trim();
 		for (const entry of entries.split("\0")) {
 			if (!entry) continue;
 			if (!entry.startsWith("H ") && !entry.startsWith("? ")) return undefined;
 			const path = entry.slice(2);
-			if (path === ".gitattributes" || path.endsWith("/.gitattributes")) return undefined;
-			const diskPath = join(cwd, path);
-			if (lstatSync(diskPath, { throwIfNoEntry: false })?.isFile()) {
-				contents.push(path + "\0" + hash("sha256", readFileSync(diskPath)));
-			}
+			if (path.includes("\uFFFD") || path === ".gitattributes" || path.endsWith("/.gitattributes")) return undefined;
 			let parent = dirname(path);
 			while (!directories.has(parent)) {
 				if (lstatSync(join(cwd, parent, ".gitattributes"), { throwIfNoEntry: false })) return undefined;
 				directories.add(parent);
 				parent = dirname(parent);
 			}
+			const diskPath = join(cwd, path);
+			const stat = lstatSync(diskPath, { throwIfNoEntry: false });
+			if (!stat) continue;
+			if (!stat.isFile() && !stat.isSymbolicLink()) return undefined;
+			const symlink = stat.isSymbolicLink();
+			const bytes = symlink ? readlinkSync(diskPath, { encoding: "buffer" }) : readFileSync(diskPath);
+			const mode = symlink ? "120000" : stat.mode & 0o100 ? "100755" : "100644";
+			const blob = createHash(algorithm).update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+			indexEntries.push(`${mode} ${blob}\t${path}\0`);
 		}
-		const copy = join(dir, "index");
-		cpSync(gitPath("index"), copy, { preserveTimestamps: true });
 		const objects = join(dir, "objects");
 		mkdirSync(objects);
 		env.GIT_ALTERNATE_OBJECT_DIRECTORIES = gitPath("objects");
 		env.GIT_OBJECT_DIRECTORY = objects;
-		env.GIT_INDEX_FILE = copy;
-		git("add", "-A");
-		const tree = git("write-tree").trim();
+		env.GIT_INDEX_FILE = join(dir, "index");
+		execFileSync("git", ["update-index", "-z", "--index-info"], { ...options, input: indexEntries.join("") });
+		const tree = git("write-tree", "--missing-ok").trim();
 		const lock = hash("sha256", readFileSync(join(cwd, "pnpm-lock.yaml")));
-		const design = designFiles(join(cwd, "design"));
 		const templates = readdirSync(join(cwd, "templates"), { withFileTypes: true })
 			.filter((entry) => entry.isDirectory())
 			.map((entry) => entry.name)
 			.sort();
-		return hash("sha256", JSON.stringify([tree, lock, design, templates, contents.sort()]));
+		return hash("sha256", JSON.stringify([tree, lock, templates]));
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}

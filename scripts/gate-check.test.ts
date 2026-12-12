@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -42,24 +42,27 @@ it("requires a passing test and reuses its receipt across lint retries", async (
 	expect(execute.mock.calls.flat()).toEqual(["check", "check:all", "check:next", "check:next", "check:next"]);
 });
 
-it("includes the path and raw bytes of ignored design files", async () => {
-	writeFileSync(join(cwd, ".gitignore"), ".DS_Store\n");
-	await gate("test");
-	const ignored = join(cwd, "design", ".DS_Store");
-	writeFileSync(ignored, "ignored");
-	await gate("lint");
-	expect(execute).toHaveBeenLastCalledWith("check");
-
-	await gate("test");
-	await gate("lint");
-	expect(execute).toHaveBeenLastCalledWith("check:next");
-	writeFileSync(ignored, "changed");
-	await gate("lint");
-	expect(execute).toHaveBeenLastCalledWith("check");
-	rmSync(ignored);
-	await gate("lint");
-	expect(execute).toHaveBeenLastCalledWith("check");
-});
+it.each(["design/.DS_Store", "templates/.DS_Store", "templates/dashboard/dist/bundle.js"])(
+	"declines reuse while %s is ignored",
+	async (path) => {
+		writeFileSync(join(cwd, ".gitignore"), ".DS_Store\ndist/\n");
+		mkdirSync(join(cwd, "templates/dashboard"));
+		writeFileSync(join(cwd, "templates/dashboard/README.md"), "Dashboard");
+		await gate("test");
+		await gate("lint");
+		expect(execute).toHaveBeenLastCalledWith("check:next");
+		mkdirSync(dirname(join(cwd, path)), { recursive: true });
+		writeFileSync(join(cwd, path), "ignored");
+		await gate("lint");
+		expect(execute).toHaveBeenLastCalledWith("check");
+		await gate("test");
+		await gate("lint");
+		expect(execute).toHaveBeenLastCalledWith("check");
+		rmSync(join(cwd, path));
+		await gate("lint");
+		expect(execute).toHaveBeenLastCalledWith("check");
+	},
+);
 
 it("declines reuse when Git normalizes CRLF", async () => {
 	execFileSync("git", ["config", "core.autocrlf", "input"], { cwd });
@@ -112,7 +115,7 @@ it("detects a new ignored empty template directory", async () => {
 	expect(execute).toHaveBeenLastCalledWith("check");
 });
 
-it.each(["test-results/report", "apps/preview/.wrangler/deploy/config.json", "templates/.DS_Store"])("reuses the receipt after writing %s", async (path) => {
+it.each(["test-results/report", "apps/preview/.wrangler/deploy/config.json"])("reuses the receipt after writing %s", async (path) => {
 	writeFileSync(join(cwd, ".gitignore"), "/test-results/\n.wrangler/\n.DS_Store\n");
 	await gate("test");
 	mkdirSync(dirname(join(cwd, path)), { recursive: true });
@@ -135,6 +138,25 @@ it("leaves the repository object database unchanged after dirty snapshots", asyn
 it.each(["tracked", "new file", "pnpm-lock.yaml"])("falls back after changing %s", async (name) => {
 	await gate("test");
 	writeFileSync(join(cwd, name), "changed");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+});
+
+it("detects executable-bit changes", async () => {
+	chmodSync(join(cwd, "tracked"), 0o644);
+	await gate("test");
+	chmodSync(join(cwd, "tracked"), 0o755);
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+});
+
+it("detects a new symlink target with the same contents", async () => {
+	writeFileSync(join(cwd, "other"), "initial");
+	const link = join(cwd, "link");
+	symlinkSync("tracked", link);
+	await gate("test");
+	rmSync(link);
+	symlinkSync("other", link);
 	await gate("lint");
 	expect(execute).toHaveBeenLastCalledWith("check");
 });
