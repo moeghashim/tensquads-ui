@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { readFileSync } from "node:fs";
 import { createParser } from "@openuidev/lang-core";
 import { createAgent, registerTools } from "@ui-sdk/react/agent";
 import { transformWithOxc } from "vite";
@@ -27,8 +28,6 @@ import { siteCopy } from "../copy";
 import {
 	agentBridgeExample,
 	agentInstallExample,
-	checkExample,
-	createExample,
 	installCommand,
 	localeExample,
 	nextLayoutExample,
@@ -36,11 +35,16 @@ import {
 	openuiClientExample,
 	openuiProgramExample,
 	reactExample,
-	styleExample,
 	uiSdkVersion,
 	workerExample,
 } from "../get-started-examples";
 import { markdownPath } from "../markdown-path";
+
+function sectionBlocks(markdown: string, heading: string) {
+	const section = markdown.split(/^## /m).find((part) => part.startsWith(`${heading}\n`));
+	expect(section, heading).toBeDefined();
+	return Array.from(section!.matchAll(/^```(\w+)\n([\s\S]*?)\n```$/gm), ([, language, code]) => ({ language, code }));
+}
 
 describe("getting started example exports", () => {
 	it("uses an explicit placeholder only when there is no build revision", () => {
@@ -70,25 +74,32 @@ describe("getting started example exports", () => {
 		).toBe(true);
 	});
 
-	it("publishes Render streamed UI and Agent-ready screens in both locale twins", () => {
+	it("publishes ordered setup steps and examples in both locale twins", () => {
 		expect(uiSdkVersion).toBe(pkg.dependencies["@ui-sdk/react"]);
+		const readme = readFileSync(new URL("../../../../README.md", import.meta.url), "utf8");
+		const readmeStyles = sectionBlocks(readme, "Styles, locale, and theme")[0];
+		expect(readmeStyles.language).toBe("css");
 		const { files } = buildMarkdown();
 		for (const locale of ["en", "ar"] as const) {
 			const twin = files[markdownPath("/get-started", locale)];
 			const copy = siteCopy[locale].getStartedPage;
 			expect(twin, `missing twin for ${locale}`).toBeDefined();
-			for (const text of [
-				copy.newApp,
-				createExample,
-				copy.existingApp,
-				checkExample,
-				styleExample,
-				localeExample,
-				copy.proof,
-				copy.agentTask,
-			]) {
-				expect(twin).toContain(text);
-			}
+			expect(sectionBlocks(twin, copy.newApp)).toEqual([
+				{ language: "sh", code: "npm create vite@latest my-app -- --template react-ts\ncd my-app\nnpm install" },
+			]);
+			expect(sectionBlocks(twin, copy.existingApp)).toEqual([
+				{ language: "sh", code: "node --version\nnpm ls react react-dom" },
+			]);
+			expect(sectionBlocks(twin, copy.stylesTitle)).toEqual([
+				readmeStyles,
+				{ language: "html", code: localeExample },
+			]);
+			expect(sectionBlocks(twin, copy.reactTitle)).toEqual([
+				{ language: "tsx", code: reactExample },
+				{ language: "sh", code: "npm run dev" },
+			]);
+			expect(twin).toContain(copy.proof);
+			expect(twin).toContain(copy.agentTask);
 			expect(twin).toContain(`## ${copy.openuiClientTitle}`);
 			expect(twin).toContain(`## ${copy.agentTitle}`);
 			expect(twin).toContain(copy.agentLead(uiSdkVersion));
