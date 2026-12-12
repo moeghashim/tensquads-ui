@@ -1,0 +1,13 @@
+{
+  "version": "base",
+  "rootState": {
+    "hasDocument": true,
+    "hasRoot": false
+  },
+  "action": "Select OnboardingDemo.tsx",
+  "observed": "Something went wrong!",
+  "url": "http://127.0.0.1:18533/templates/onboarding?stage=menu&locale=en&theme=light",
+  "events": [
+    "TypeError: Cannot read properties of null (reading 'toggleAttribute')\n    at s (http://127.0.0.1:18533/assets/templates._name-C6WZMZzr.js:15964:8402)\n    at Ee (http://127.0.0.1:18533/assets/templates._name-C6WZMZzr.js:15964:8642)\n    at qc (http://127.0.0.1:18533/assets/index-C9rvD6Q_.js:9:92453)\n    at sl (http://127.0.0.1:18533/assets/index-C9rvD6Q_.js:9:96754)\n    at xl (http://127.0.0.1:18533/assets/index-C9rvD6Q_.js:9:104953)\n    at sl (http://127.0.0.1:18533/assets/index-C9rvD6Q_.js:9:96718)\n    at xl (http://127.0.0.1:18533/assets/index-C9rvD6Q_.js:9:104953)\n    at sl (http://127.0.0.1:18533/assets/index-C9rvD6Q_.js:9:96718)\n    at xl (http://127.0.0.1:18533/assets/index-C9rvD6Q_.js:9:104953)\n    at sl (http://127.0.0.1:18533/assets/index-C9rvD6Q_.js:9:96149)"
+  ]
+}

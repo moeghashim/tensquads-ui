@@ -1,0 +1,11 @@
+{
+  "version": "target",
+  "rootState": {
+    "hasDocument": true,
+    "hasRoot": false
+  },
+  "action": "Select OnboardingDemo.tsx",
+  "observed": "Source file selected, isolation restored, order confirmed",
+  "url": "http://127.0.0.1:18534/templates/onboarding?locale=en&theme=light&stage=launch",
+  "events": []
+}
