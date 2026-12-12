@@ -152,6 +152,7 @@ test("the preview switch and system preference replace motion with fades", async
 	await expectFades();
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.reload();
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 	await expect(reduced).toBeChecked();
 	await expect(reduced).toBeDisabled();
 	await page.getByRole("button", { name: "Play all" }).click();
