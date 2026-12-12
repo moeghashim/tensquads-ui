@@ -102,6 +102,7 @@ export function TemplateStages({
 	stages,
 	current,
 	linked,
+	activeFile,
 	active,
 	readme,
 }: {
@@ -111,6 +112,7 @@ export function TemplateStages({
 	stages: Stage[];
 	current: Stage;
 	linked: boolean;
+	activeFile: string;
 	active: boolean;
 	readme: string;
 }) {
@@ -148,13 +150,14 @@ export function TemplateStages({
 			</nav>
 			<div className="tpl-stage-info">
 				<StageHeading current={current} locale={locale} active={active} focusOnMount={linked} />
-				<StageCopy key={current.id} guide={guide} locale={locale} />
+				<code dir="ltr">{activeFile}</code>
+				<StageCopy key={current.id} text={guide.text} locale={locale} />
 			</div>
 		</>
 	);
 }
 
-function StageCopy({ guide, locale }: { guide: ReturnType<typeof readStageGuide>; locale: Locale }) {
+function StageCopy({ text, locale }: { text: string; locale: Locale }) {
 	const ar = locale === "ar";
 	const [manual, setManual] = useState(false);
 	const field = useRef<HTMLTextAreaElement>(null);
@@ -167,9 +170,8 @@ function StageCopy({ guide, locale }: { guide: ReturnType<typeof readStageGuide>
 	}, [manual, selectGuide]);
 	return (
 		<>
-			<code dir="ltr">{guide.file}</code>
 			<CopyButton
-				value={guide.text}
+				value={text}
 				locale={locale}
 				labels={{ copy: ar ? "نسخ دليل المرحلة" : "Copy stage guide" }}
 				variant="outline"
@@ -183,7 +185,7 @@ function StageCopy({ guide, locale }: { guide: ReturnType<typeof readStageGuide>
 			{manual && (
 				<label className="tpl-manual">
 					{ar ? "تم تحديد الدليل للنسخ يدويًا" : "Guide selected for manual copying"}
-					<textarea ref={field} dir="ltr" lang="en" readOnly rows={5} value={guide.text} />
+					<textarea ref={field} dir="ltr" lang="en" readOnly rows={5} value={text} />
 				</label>
 			)}
 		</>

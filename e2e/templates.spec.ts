@@ -1013,6 +1013,20 @@ test("Market opens the completed report, restores focus on Back and copies only 
 	);
 });
 
+test.describe("native stage before hydration", () => {
+	test.use({ javaScriptEnabled: false });
+
+	test("Market opens its report with the stage track hidden", async ({ page }) => {
+		test.skip(!isRouteSelected("/templates/onboarding"), "Onboarding route not selected");
+		await page.goto("/templates/onboarding?stage=market&locale=en&theme=light");
+		const frame = page.frameLocator(".stage-frame");
+		await expect(
+			frame.getByRole("heading", { name: "Olaya District burger market research", level: 1 }),
+		).toBeVisible();
+		await expect(frame.locator(".ob-stage-track")).toBeHidden();
+	});
+});
+
 test("native, Fit and 390px keep interview answers, selected gaps and the running receipt", async ({ page }) => {
 	test.skip(!isRouteSelected("/templates/onboarding"), "Onboarding route not selected");
 	await page.emulateMedia({ reducedMotion: "reduce" });
@@ -1045,10 +1059,12 @@ test("native, Fit and 390px keep interview answers, selected gaps and the runnin
 	await expect(gap).toHaveAttribute("aria-pressed", "true");
 	await stages.getByRole("link", { name: "Menu" }).click();
 	await expect(page.locator(".tpl-stage-info code")).toHaveText("menu/MenuKiosk.tsx");
+	await page.locator("#code").getByRole("button", { name: "OnboardingDemo.tsx", exact: true }).click();
+	await expect(page.locator(".tpl-stage-info code")).toHaveText("OnboardingDemo.tsx");
 	await page.getByRole("radio", { name: "Code", exact: true }).click();
 	await expect(page.locator('.code-file[aria-pressed="true"]')).toHaveText([
-		"menu/MenuKiosk.tsx",
-		"menu/MenuKiosk.tsx",
+		"OnboardingDemo.tsx",
+		"OnboardingDemo.tsx",
 	]);
 	await page.getByRole("radio", { name: "Preview", exact: true }).click();
 	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");

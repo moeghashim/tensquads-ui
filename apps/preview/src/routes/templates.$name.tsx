@@ -540,7 +540,7 @@ function TemplatePage() {
 		};
 	});
 
-	const frameUrl = (stage: string | undefined) =>
+	const frameUrl = (stage: string | undefined, isolated = false) =>
 		router.buildLocation({
 			to: "/templates/$name",
 			params: { name },
@@ -549,6 +549,7 @@ function TemplatePage() {
 				theme: previewThemeValue,
 				...(previewDir ? { dir: previewDir } : {}),
 				stage,
+				isolated: isolated || undefined,
 				frame: true,
 			},
 		}).href;
@@ -883,6 +884,7 @@ function TemplatePage() {
 							stages={stages}
 							current={current}
 							linked={!!linked}
+							activeFile={selection.file}
 							active={!expanded && stageTab === "preview"}
 							readme={readme}
 						/>
@@ -892,7 +894,7 @@ function TemplatePage() {
 					<div className="stage-canvas--template">
 						<TemplateFrame
 							key={`${frameUrl(undefined)}:${frameRevision}`}
-							initialUrl={frameUrl(stageId)}
+							initialUrl={frameUrl(stageId, stageWidth === "native")}
 							title={`${localized.title} — ${copy.tabs.preview}`}
 							mode={stageWidth}
 							observe={expanded ? undefined : observeStage}
