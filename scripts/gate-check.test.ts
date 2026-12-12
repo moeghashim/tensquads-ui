@@ -42,7 +42,12 @@ it("requires a passing test and reuses its receipt across lint retries", async (
 	expect(execute.mock.calls.flat()).toEqual(["check", "check:all", "check:next", "check:next", "check:next"]);
 });
 
-it.each(["design/.DS_Store", "templates/dashboard/dist/bundle.js"])(
+it.each([
+	"design/.DS_Store",
+	"templates/dashboard/dist/bundle.js",
+	"packages/ui/src/styles/dist/theme.css",
+	...["js", "jsx", "mjs", "cjs", "ts", "tsx", "mts", "cts"].map((ext) => `packages/ui/src/dist/module.${ext}`),
+])(
 	"declines reuse while %s is ignored",
 	async (path) => {
 		writeFileSync(join(cwd, ".gitignore"), ".DS_Store\ndist/\n");
@@ -63,6 +68,19 @@ it.each(["design/.DS_Store", "templates/dashboard/dist/bundle.js"])(
 		expect(execute).toHaveBeenLastCalledWith("check");
 	},
 );
+
+it.each(["nested/tracked", "nested"])("reuses the receipt after an unstaged deletion of %s", async (removed) => {
+	mkdirSync(join(cwd, "nested"));
+	writeFileSync(join(cwd, "nested/tracked"), "initial");
+	execFileSync("git", ["add", "nested/tracked"], { cwd });
+	await gate("test");
+	rmSync(join(cwd, removed), { recursive: true });
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+	await gate("test");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check:next");
+});
 
 it("detects unstaged case-only renames (skipped on case-sensitive filesystems)", async (context) => {
 	const file = join(cwd, "design/tokens.json");
@@ -135,8 +153,13 @@ it("detects a new ignored empty template directory", async () => {
 	expect(execute).toHaveBeenLastCalledWith("check");
 });
 
-it.each(["test-results/report", "apps/preview/.wrangler/deploy/config.json", "templates/.DS_Store"])("reuses the receipt after writing %s", async (path) => {
-	writeFileSync(join(cwd, ".gitignore"), "/test-results/\n.wrangler/\n.DS_Store\n");
+it.each([
+	"test-results/report",
+	"apps/preview/.wrangler/deploy/config.json",
+	"templates/.DS_Store",
+	"packages/ui/src/squadmates/portraits/agent.webp",
+])("reuses the receipt after writing %s", async (path) => {
+	writeFileSync(join(cwd, ".gitignore"), "/test-results/\n.wrangler/\n.DS_Store\nportraits/\n");
 	await gate("test");
 	mkdirSync(dirname(join(cwd, path)), { recursive: true });
 	writeFileSync(join(cwd, path), "updated");

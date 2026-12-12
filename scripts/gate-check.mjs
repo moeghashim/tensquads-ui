@@ -77,7 +77,10 @@ function snapshot(cwd, file) {
 				"--",
 				"design",
 				":(glob)templates/*/**",
-			)
+			) ||
+			git("ls-files", "--others", "--ignored", "--exclude-standard", "-z", "--", "packages/ui/src")
+				.split("\0")
+				.some((path) => /\.(?:css|js|jsx|mjs|cjs|ts|tsx|mts|cts)$/.test(path))
 		) {
 			return undefined;
 		}
@@ -97,7 +100,12 @@ function snapshot(cwd, file) {
 			if (!entry) continue;
 			if (!entry.startsWith("H ") && !entry.startsWith("? ")) return undefined;
 			const path = entry.slice(2);
-			if (path.includes("\uFFFD") || path === ".gitattributes" || path.endsWith("/.gitattributes")) return undefined;
+			if (path.includes("\uFFFD")) return undefined;
+			const filePath = join(cwd, path);
+			const stat = lstatSync(filePath, { throwIfNoEntry: false });
+			if (!stat) continue;
+			if (path === ".gitattributes" || path.endsWith("/.gitattributes")) return undefined;
+			if (!stat.isFile() && !stat.isSymbolicLink()) return undefined;
 			let diskPath = cwd;
 			for (const component of path.split("/")) {
 				if (!directories.has(diskPath) && lstatSync(join(diskPath, ".gitattributes"), { throwIfNoEntry: false }))
@@ -105,11 +113,8 @@ function snapshot(cwd, file) {
 				if (!directoryEntries(diskPath).has(component)) return undefined;
 				diskPath = join(diskPath, component);
 			}
-			const stat = lstatSync(diskPath, { throwIfNoEntry: false });
-			if (!stat) continue;
-			if (!stat.isFile() && !stat.isSymbolicLink()) return undefined;
 			const symlink = stat.isSymbolicLink();
-			const bytes = symlink ? readlinkSync(diskPath, { encoding: "buffer" }) : readFileSync(diskPath);
+			const bytes = symlink ? readlinkSync(filePath, { encoding: "buffer" }) : readFileSync(filePath);
 			const mode = symlink ? "120000" : stat.mode & 0o100 ? "100755" : "100644";
 			const blob = createHash(algorithm).update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
 			indexEntries.push(`${mode} ${blob}\t${path}\0`);
