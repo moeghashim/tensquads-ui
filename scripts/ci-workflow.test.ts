@@ -286,6 +286,7 @@ function expandJobCommands(
 				step.if &&
 				!evaluateCondition(step.if, {
 					matrix: { shard },
+					inputs: {},
 					always: () => true,
 					steps: {
 						plan: { outputs: { mode: "full", shard_count: "4" } },
@@ -305,6 +306,28 @@ function expandJobCommands(
 }
 
 describe("CI workflow coverage", () => {
+	it("sets up Chromium only for active native shards, including on cache hits", () => {
+		const yaml = readFileSync(resolve(".github/workflows/ci.yml"), "utf8");
+		const steps = parseWorkflowJobs(yaml).e2e!.steps;
+		const identify = steps.find((step) => step.id === "chromium")!;
+		const cache = steps.find((step) => step.with?.path === "~/.cache/ms-playwright")!;
+		const install = steps.find((step) => step.run === "pnpm exec playwright install --with-deps chromium")!;
+		expect(steps.indexOf(identify)).toBeLessThan(steps.indexOf(cache));
+		expect(steps.indexOf(cache)).toBeLessThan(steps.indexOf(install));
+		expect(cache.with?.["restore-keys"]).toBeUndefined();
+		for (const runner of [undefined, "container", "native"]) {
+			for (const active of [true, false]) {
+				const context = {
+					inputs: { e2e_runner: runner },
+					steps: { "shard-files": { outputs: { has_files: String(active) } } },
+				};
+				for (const step of [identify, cache, install]) {
+					expect(evaluateCondition(step.if!, context)).toBe(runner === "native" && active);
+				}
+			}
+		}
+	});
+
 	it("uses the Bash interpreter for Playwright shard execution in the container", () => {
 		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
 		const shardStep = jobs.e2e?.steps.find((step) => step.name?.startsWith("Run Playwright shard "));

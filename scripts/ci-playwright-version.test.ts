@@ -71,7 +71,7 @@ jobs:
 
 		const ciYaml = readFileSync(resolve(rootDir, ".github/workflows/ci.yml"), "utf8");
 		expect(extractE2eContainerImage(ciYaml)).toBe(
-			`mcr.microsoft.com/playwright:v${playwrightVersion}-noble`,
+			`\${{ inputs.e2e_runner != 'native' && fromJSON('{"image":"mcr.microsoft.com/playwright:v${playwrightVersion}-noble","options":"--ipc=host"}') || '' }}`,
 		);
 	});
 });
