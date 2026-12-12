@@ -17,6 +17,7 @@ import {
 	CommandList,
 } from "@ui-sdk/react/command";
 import { useEffect, useRef, useState } from "react";
+import { useCloseDocsDrawer } from "./docs-drawer-context";
 import { SearchRecovery } from "./search-recovery";
 import type { Locale } from "../state";
 import { type GalleryTask, taskParams } from "../task-index";
@@ -74,6 +75,7 @@ export function GalleryCommandDialog({
 	primaryGroups?: readonly CommandPaletteGroup[];
 	labels: ReturnType<typeof getSiteSearchLabels>;
 }) {
+	const closeDrawer = useCloseDocsDrawer();
 	const [query, setQuery] = useState("");
 	const [highlight, setHighlight] = useState<string | null>(null);
 	const input = useRef<HTMLInputElement>(null);
@@ -208,7 +210,18 @@ export function GalleryCommandDialog({
 												<Link
 													to={task.route as never}
 													search={{ ...search, ...taskParams(task) } as never}
-													onClick={close}
+													onClick={(event) => {
+														if (
+															event.button !== 0 ||
+															event.metaKey ||
+															event.ctrlKey ||
+															event.shiftKey ||
+															event.altKey
+														)
+															return;
+														closeDrawer();
+														close();
+													}}
 												/>
 											}
 										>

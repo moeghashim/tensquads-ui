@@ -15,9 +15,9 @@ test("task search follows the highlighted result and restores focus", async ({ p
 	await expect(dialog.getByRole("status")).toHaveText(`${await dialog.getByRole("option").count()} results`);
 	await expect(field).toBeFocused();
 	await expect(dialog.getByRole("heading", { name: "RecordTable" })).toBeVisible();
-	await expect(dialog.getByRole("link", { name: "Try it" })).toHaveCount(0);
 	await page.keyboard.press("ArrowDown");
 	await expect(dialog.getByRole("heading", { name: "CurrencyInput" })).toBeVisible();
+	await expect(dialog.getByRole("link", { name: "Try it" })).toHaveCount(0);
 	await page.keyboard.press("ArrowUp");
 	await expect(dialog.getByRole("heading", { name: "RecordTable" })).toBeVisible();
 	await page.keyboard.press("Escape");
@@ -159,4 +159,23 @@ test("palette recovery closes the open drawer and type-only emptiness keeps its 
 	await expect(page.getByRole("button", { name: "Clear search" })).toHaveCount(0);
 	await page.getByRole("radio", { name: "OpenUI", exact: true }).click();
 	await expect(page.locator(".component-card").first()).toBeVisible();
+});
+
+test("Escape returns to the drawer and selecting a task reveals its destination", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await openPreview(page, enLight, "/components/Button");
+	await page.getByRole("button", { name: "Menu", exact: true }).click();
+	const drawer = page.getByRole("dialog", { name: "Components", exact: true });
+	const filter = drawer.getByRole("searchbox");
+	await filter.focus();
+	await page.keyboard.press("ControlOrMeta+k");
+	const palette = page.getByRole("dialog", { name: "Search", exact: true });
+	await palette.getByRole("combobox").press("Escape");
+	await expect(filter).toBeFocused();
+	await page.keyboard.press("ControlOrMeta+k");
+	await palette.getByRole("combobox").fill("edit prices");
+	await palette.getByRole("combobox").press("Enter");
+	await expect(page).toHaveURL(/\/components\/RecordTable\?/);
+	await expect(palette).toBeHidden();
+	await expect(drawer).toBeHidden();
 });

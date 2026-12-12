@@ -58,12 +58,16 @@ export function SiteShell() {
 		void navigate({ to: ".", search: nextSearch as never });
 	};
 	const { group: _group, item: _item, example: _example, stage: _stage, ...destinationSearch } = search;
+	const followDestination: typeof navigate = (options) => {
+		closeDrawer();
+		return navigate(options);
+	};
 	const taskCommand = (task: GalleryTask, label = taskLabel(task, locale)) => ({
 		id: commandId(task),
 		label,
 		task,
 		onSelect: () =>
-			void navigate({
+			followDestination({
 				to: task.route as never,
 				search: { ...destinationSearch, ...(task.kind === "stage" ? taskParams(task) : {}) } as never,
 			}),
@@ -88,13 +92,14 @@ export function SiteShell() {
 					id: "foundation-guide",
 					label: design.foundationsIndex.guide.title,
 					keywords: ["DESIGN.md"],
-					onSelect: () => void navigate({ to: designGuidePath, search: destinationSearch }),
+					onSelect: () => followDestination({ to: designGuidePath, search: destinationSearch }),
 				},
 				...foundationNames.map((name) => ({
 					id: `foundation-${name}`,
 					label: design.foundationsIndex[name].title,
 					keywords: [name],
-					onSelect: () => void navigate({ to: "/foundations/$name", params: { name }, search: destinationSearch }),
+					onSelect: () =>
+						followDestination({ to: "/foundations/$name", params: { name }, search: destinationSearch }),
 				})),
 			],
 		},
@@ -105,18 +110,23 @@ export function SiteShell() {
 				...referenceSections.map(({ id, path }) => ({
 					id: `reference-${id}`,
 					label: design[id],
-					onSelect: () => void navigate({ to: path, search: destinationSearch }),
+					onSelect: () => followDestination({ to: path, search: destinationSearch }),
 				})),
 				...productScreens.map((screen) => ({
 					id: `screen-${screen.id}`,
 					label: productScreenTitle(screen, locale),
 					onSelect: () =>
-						void navigate({ to: "/reference/screens/$id", params: { id: screen.id }, search: destinationSearch }),
+						followDestination({
+							to: "/reference/screens/$id",
+							params: { id: screen.id },
+							search: destinationSearch,
+						}),
 				})),
 				...pageDesigns.map(({ id }) => ({
 					id: `page-design-${id}`,
 					label: copy.reference.pageTitles[id],
-					onSelect: () => void navigate({ to: "/reference/pages/$id", params: { id }, search: destinationSearch }),
+					onSelect: () =>
+						followDestination({ to: "/reference/pages/$id", params: { id }, search: destinationSearch }),
 				})),
 			],
 		},

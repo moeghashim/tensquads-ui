@@ -134,12 +134,13 @@ test("index sidebars and Markdown twins expose the same registered task destinat
 						children: createElement(TaskJumps, { area, locale, search }),
 					}),
 				);
-				const link = /<a[^>]* href="([^"]+)"[^>]*>([^<]+)<\/a>/.exec(html);
+				const link = Array.from(html.matchAll(/<a[^>]* href="([^"]+)"[^>]*>([^<]+)<\/a>/g)).find(
+					(match) => match[2] === label,
+				);
 				const target = area === "components" ? "/components/RecordTable" : "/templates/onboarding";
 				const params = area === "components" ? "example=stock" : "stage=stock";
 				const href = target + (locale === "ar" ? "?locale=ar&" : "?") + params;
 				expect(link?.[1]?.replaceAll("&amp;", "&")).toBe(href);
-				expect(link?.[2]).toBe(label);
 				const twin = files[markdownPath(`/${area}`, locale)] ?? "";
 				const title = locale === "en" ? "Jump to a task" : "الانتقال إلى مهمة";
 				expect(extractReadmeSection(twin, title)).toContain(`- [${label}](${href})`);
