@@ -101,7 +101,14 @@ test("stopping chat keeps the guide on rendered content", async ({ page }) => {
 	const target = page.locator('[data-part-target="reply"]');
 	const stop = page.getByRole("button", { name: "Stop", exact: true });
 	await approve.click();
+	const stepsTarget = page.locator('[data-part-target="steps"]');
+	await expect(stepsTarget).toHaveCount(1);
+	await expect(stepsTarget.getByRole("status")).toHaveText("Working");
+	await expect(current).toHaveAttribute("data-part", "steps");
+	await expect(chip).toHaveAttribute("data-guide-chip", "steps");
 	await stop.click();
+	await expect(stepsTarget).toHaveCount(1);
+	await expect(stepsTarget).toContainText("orders-204");
 	await expect(current).toHaveAttribute("data-part", "plan");
 	await expect(chip).toHaveAttribute("data-guide-chip", "plan");
 	await expect(target).toContainText("Approve plan");

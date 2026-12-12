@@ -756,11 +756,29 @@ export function WorkflowBuilder({
 		return () => window.clearTimeout(timeout);
 	}, [tidying]);
 
-	const dismissHint = () => {
-		if (!active) return;
-		setDismissedHint(active.id);
-		nodeElement(active.id)?.focus();
-	};
+	useEffect(() => {
+		if ((!showHint && !guideOpen) || sheet || pendingConfirm || commandOpen) return;
+		const dismissGuide = (event: KeyboardEvent) => {
+			if (
+				event.key !== "Escape" ||
+				event.defaultPrevented ||
+				event.isComposing ||
+				document.querySelector(':popover-open:not([role="tooltip"]), :modal') ||
+				(event.target instanceof Element && event.target.closest('[role="menu"], [role="dialog"]')) ||
+				stage.current?.querySelector('[data-dragging], .ts-canvas__connection[data-active="true"]')
+			)
+				return;
+			if (guideOpen) hideGuide();
+			else if (active && hint.current && !hint.current.hidden) {
+				setDismissedHint(active.id);
+				nodeElement(active.id)?.focus();
+			} else return;
+			event.preventDefault();
+			event.stopPropagation();
+		};
+		window.addEventListener("keydown", dismissGuide, true);
+		return () => window.removeEventListener("keydown", dismissGuide, true);
+	});
 
 	useEffect(() => {
 		const onKey = (event: KeyboardEvent) => {
@@ -795,11 +813,7 @@ export function WorkflowBuilder({
 				if (key === "s") action = () => setMode("select");
 				if ((key === "delete" || key === "backspace") && (active || selection.edges.length))
 					action = () => remove(selection);
-				if (key === "escape") {
-					if (sheet) action = closeSheet;
-					else if (guideOpen) action = hideGuide;
-					else if (showHint && event.target === document.body) action = dismissHint;
-				}
+				if (key === "escape" && sheet) action = closeSheet;
 			}
 			if (action) {
 				event.preventDefault();
@@ -937,23 +951,6 @@ export function WorkflowBuilder({
 		<main
 			id="main"
 			className="builder"
-			onKeyDownCapture={(event) => {
-				if (
-					event.key !== "Escape" ||
-					!showHint ||
-					hint.current?.hidden ||
-					commandOpen ||
-					pendingConfirm ||
-					!event.currentTarget.contains(event.target as Node) ||
-					event.currentTarget.querySelector(":popover-open") ||
-					(event.target instanceof Element && event.target.closest('[role="menu"], [role="dialog"]')) ||
-					stage.current?.querySelector('[data-dragging], .ts-canvas__connection[data-active="true"]')
-				)
-					return;
-				event.preventDefault();
-				event.stopPropagation();
-				dismissHint();
-			}}
 			onFocus={(event) => {
 				const node = commandDestination.current;
 				if (!node || !(event.target instanceof Element) || !event.target.closest("[data-node-id]")) return;

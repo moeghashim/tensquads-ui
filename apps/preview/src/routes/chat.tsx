@@ -334,8 +334,9 @@ function ChatExperience({
 											<RoutedSteps
 												steps={fixture.steps}
 												locale={locale}
-												highlighted={activePart === "steps"}
-												pin={renderPin("steps")}
+												isTarget={!waiting}
+												highlighted={!waiting && activePart === "steps"}
+												pin={!waiting && renderPin("steps")}
 											/>
 											{plan && (
 												<ChatReply
@@ -414,11 +415,17 @@ function ChatExperience({
 							);
 						})}
 						{waiting && (
-							<ChatWorking
-								data-part-target={!plan ? "steps" : undefined}
-								locale={locale}
-								glyph={<Squadmate agent="petra" state="planning" size={24} locale={locale} animated />}
-							/>
+							<div
+								className="chat-annotated"
+								data-part-target="steps"
+								data-highlighted={activePart === "steps" ? "true" : undefined}
+							>
+								<ChatWorking
+									locale={locale}
+									glyph={<Squadmate agent="petra" state="planning" size={24} locale={locale} animated />}
+								/>
+								{renderPin("steps")}
+							</div>
 						)}
 						{chat.error && (
 							<ChatError locale={locale} onRetry={() => void chat.retry()}>
@@ -488,11 +495,13 @@ function splitScriptedPlan(content: string) {
 function RoutedSteps({
 	steps,
 	locale,
+	isTarget,
 	highlighted,
 	pin,
 }: {
 	steps: DemoStep[];
 	locale: Locale;
+	isTarget: boolean;
 	highlighted: boolean;
 	pin: React.ReactNode;
 }) {
@@ -501,7 +510,7 @@ function RoutedSteps({
 	return (
 		<section
 			className="chat-demo__steps chat-annotated"
-			data-part-target="steps"
+			data-part-target={isTarget ? "steps" : undefined}
 			data-highlighted={highlighted ? "true" : undefined}
 			aria-label={copy.workSteps}
 		>

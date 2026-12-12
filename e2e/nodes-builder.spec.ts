@@ -297,7 +297,15 @@ test("drag to add a step, connect it, move it, and undo", async ({ page }) => {
 	await expect(edge(page, "step-1", "end")).toHaveCount(1);
 	const before = await positions(page);
 	const box = (await inserted.boundingBox())!;
-	await drag(page, inserted, { x: box.x + box.width / 2 + 40, y: box.y + box.height / 2 - 40 });
+	const hint = page.getByRole("button", { name: "Show next step" });
+	await expect(hint).toBeVisible();
+	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+	await page.mouse.down();
+	await page.mouse.move(box.x + box.width / 2 + 40, box.y + box.height / 2 - 40, { steps: 4 });
+	await expect(inserted).toHaveAttribute("data-dragging", "");
+	await expect(hint).toBeHidden();
+	await page.mouse.up();
+	await expect(hint).toBeVisible();
 	await expect.poll(() => positions(page)).not.toEqual(before);
 	await page.getByRole("button", { name: "Undo (⌘Z)" }).click();
 	await expect.poll(() => positions(page)).toEqual(before);
@@ -700,6 +708,18 @@ for (const width of [390, 1440]) {
 		if (width === 390) {
 			await listView.press("Escape");
 			await expect(hint).toHaveCount(0);
+			await expect(step(page, "refund")).toBeFocused();
+		}
+		if (width === 1440) {
+			const guide = page.getByRole("button", { name: "Guide", exact: true });
+			await guide.click();
+			await step(page, "refund").press("Escape");
+			await expect(guide).toHaveAttribute("aria-pressed", "false");
+			await expect(guide).toBeFocused();
+			await expect(step(page, "refund")).toHaveAttribute("aria-selected", "true");
+			await expect(hint).toBeVisible();
+			await page.getByRole("banner").getByRole("button", { name: "Search ⌘K" }).press("Escape");
+			await expect(hint).toBeHidden();
 			await expect(step(page, "refund")).toBeFocused();
 		}
 		for (const id of ["approval", "faq", "refund"]) {
