@@ -75,13 +75,19 @@ test("chat replay stays in its reserved panel and typed messages get the local s
 	await openPreview(page, enState, "/chat");
 	const surface = page.locator(".chat-demo__surface");
 	const initialBounds = await surface.boundingBox();
-	await page.locator(".chat-demo__header").getByRole("button", { name: "Replay", exact: true }).click();
+	const replay = page.getByRole("button", { name: "Replay", exact: true });
+	await expect(replay).toHaveCount(1);
+	await replay.click();
 	await expect(page.getByRole("button", { name: "Approve plan" })).toBeVisible();
 	expect(await surface.boundingBox()).toMatchObject({ height: initialBounds?.height });
+	const current = page.locator('.chat-guide [aria-current="step"]');
+	await expect(current).toHaveAttribute("data-part", "plan");
 	const message = page.getByRole("textbox", { name: "Try a message" });
 	await message.fill("Can you connect inventory?");
 	await page.getByRole("button", { name: "Send", exact: true }).click();
 	await expect(page.locator(".ts-chat__log").getByText(enState.freeReply)).toBeVisible();
+	await expect(current).toHaveAttribute("data-part", "reply");
+	await expect(page.locator('[data-part-target="reply"]')).toContainText(enState.freeReply);
 });
 
 test("chat reduced motion presents the completed fixture", async ({ page }) => {

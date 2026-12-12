@@ -222,6 +222,7 @@ test("edited repeated titles stay distinct when switching from phone to desktop"
 test("Arabic phone step names include their visible metadata and status", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/nodes/support");
+	await page.getByRole("button", { name: "قائمة الخطوات" }).click();
 	await page.getByRole("button", { name: "لوحة الخصائص", exact: true }).click();
 	await expectAccessible(page);
 });
@@ -308,6 +309,7 @@ test("jump and tidy from commands and shortcut, with one undo per layout", async
 	await page.goto("/nodes");
 	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 	const guide = page.getByRole("button", { name: "Guide", exact: true });
+	await guide.click();
 	await page.getByRole("button", { name: "Hide guide" }).click();
 	await expect(guide).toBeFocused();
 	await expect(guide).toHaveAttribute("aria-pressed", "false");
@@ -431,6 +433,7 @@ test("shared site header and builder toolbar row on /nodes/support in en", async
 	await expect(page.locator("#builder-palette .builder-palette-search kbd")).toHaveText("A");
 
 	// Guide reflects A for Add and ⌘K for Commands.
+	await bar.getByRole("button", { name: "Guide", exact: true }).click();
 	const guide = page.locator(".builder-guide");
 	await expect(guide.locator("kbd", { hasText: /^A$/ })).toHaveCount(1);
 	await expect(guide.locator("kbd", { hasText: "⌘K" })).toHaveCount(1);
@@ -568,6 +571,7 @@ test("A opens Add a step and is ignored while typing in inputs, textareas, and c
 
 	// Opens Add a step sheet at 390px
 	await page.setViewportSize({ width: 390, height: 844 });
+	await page.getByRole("button", { name: "Step list" }).click();
 	await page.locator(".builder-phone-step").first().focus();
 	await page.keyboard.press("a");
 	await expect(page.locator("#builder-palette")).toHaveAttribute("data-sheet-open", "true");
@@ -648,3 +652,45 @@ test("Workflows Arabic page formats metrics with Arabic digits and Markdown twin
 	expect(workflowsText).toContain("**Grader pass rate**: 96%");
 	expect(workflowsText).toContain("**Last run**: Yesterday");
 });
+
+for (const width of [390, 1440]) {
+	test(`Nodes fits the graph and follows the selected step at ${width}px`, async ({ page }) => {
+		await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
+		await expect(page.locator(".builder-guide")).toHaveCount(0);
+		await expect(steps(page)).toHaveCount(6);
+		await expect
+			.poll(() =>
+				steps(page).evaluateAll((nodes) => {
+					const canvas = nodes[0]?.closest('[data-slot="workflow-canvas"]')?.getBoundingClientRect();
+					return (
+						!!canvas &&
+						nodes.length === 6 &&
+						nodes.every((node) => {
+							const box = node.getBoundingClientRect();
+							return (
+								box.left >= canvas.left &&
+								box.right <= canvas.right &&
+								box.top >= canvas.top &&
+								box.bottom <= canvas.bottom
+							);
+						})
+					);
+				}),
+			)
+			.toBe(true);
+		const hint = page.getByRole("button", { name: "Show next step" });
+		await expect(hint).toHaveCount(1);
+		await step(page, "approval").click();
+		await step(page, "faq").click();
+		await step(page, "refund").click();
+		await expect(hint).toHaveAccessibleDescription("Refund agent");
+		await hint.press("Escape");
+		await expect(hint).toHaveCount(0);
+		await expect(step(page, "refund")).toBeFocused();
+		await step(page, "classify").click();
+		await hint.press("Enter");
+		await expect(step(page, "refund")).toHaveAttribute("aria-selected", "true");
+		await expect(step(page, "refund")).toBeFocused();
+	});
+}

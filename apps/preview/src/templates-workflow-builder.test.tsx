@@ -57,6 +57,7 @@ for (const locale of ["en", "ar"] as const) {
 				/>,
 			);
 
+			if (mode === "phone") fireEvent.click(screen.getByRole("button", { name: builderCopy[locale].listView }));
 			const controls = agent.snapshot().filter((entry) => !entry.offPage && entry.component !== "more");
 			expect(controls.length).toBeGreaterThan(0);
 
@@ -123,6 +124,7 @@ for (const locale of ["en", "ar"] as const) {
 		stubBrowser(true);
 		const copy = builderCopy[locale];
 		render(<WorkflowBuilder workflow={demoWorkflow("support", locale)} locale={locale} />);
+		fireEvent.click(screen.getByRole("button", { name: copy.listView }));
 		const steps = () => within(screen.getByRole("region", { name: copy.stepsLabel }));
 		const assertUnique = () => {
 			const controls = agent.snapshot().filter((entry) => !entry.offPage && entry.component !== "more");
@@ -167,6 +169,7 @@ for (const locale of ["en", "ar"] as const) {
 				<WorkflowBuilder workflow={demoWorkflow("support", locale)} locale={locale} />
 			</>,
 		);
+		fireEvent.click(screen.getByRole("button", { name: copy.listView }));
 		const steps = () => within(screen.getByRole("region", { name: copy.stepsLabel }));
 		const assertDistinct = (names: string[]) => {
 			expect(names.length).toBeGreaterThan(0);

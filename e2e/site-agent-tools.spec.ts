@@ -95,6 +95,7 @@ for (const width of [1000, 390]) {
 
 		if (width === 390) {
 			await panel.getByRole("button", { name: "Close Petra run" }).click();
+			await page.getByRole("button", { name: "Step list" }).click();
 			await page.getByRole("button", { name: "Order follow-up Agent", exact: true }).click();
 			await inspector.click();
 			await expect(page.getByRole("region", { name: "Connections", exact: true })).toContainText("To End");
@@ -195,11 +196,7 @@ test("WebMCP tools register on /nodes and /dashboards/home and clean up on navig
 		.toBe(builderRegisteredCount);
 
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/dashboards/home");
-	await expect(
-		page.getByText(
-			"In a WebMCP browser, an assistant can read this dashboard and answer questions. It cannot approve money without you.",
-		),
-	).toBeVisible();
+	await expect(page.getByText("An assistant cannot approve money without you.")).toBeVisible();
 	await expect
 		.poll(() => page.evaluate(() => (window as Window & { __webmcp?: WebMcpLog }).__webmcp?.registered.length ?? 0))
 		.toBeGreaterThanOrEqual(3);
@@ -218,11 +215,7 @@ test("390 px builder Petra log and store dashboard pass axe with no horizontal o
 	await page.setViewportSize({ width: 390, height: 844 });
 
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/dashboards/home");
-	await expect(
-		page.getByText(
-			"In a WebMCP browser, an assistant can read this dashboard and answer questions. It cannot approve money without you.",
-		),
-	).toBeVisible();
+	await expect(page.getByText("An assistant cannot approve money without you.")).toBeVisible();
 	await expectAccessible(page);
 	await expectNoHorizontalScroll(page);
 

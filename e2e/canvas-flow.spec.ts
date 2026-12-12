@@ -220,6 +220,7 @@ for (const motion of ["running", "paused", "reduced"] as const) {
 test("Phone commands reveal added and offscreen steps at 390px", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await openPreview(page, enLight, "/nodes");
+	await page.getByRole("button", { name: "Step list" }).click();
 	const searchButton = page.getByRole("banner").getByRole("button", { name: "Search ⌘K", exact: true });
 	const dialog = page.getByRole("dialog");
 	const openSearch = async () => {
@@ -252,6 +253,7 @@ test("Phone commands reveal added and offscreen steps at 390px", async ({ page }
 test("Nodes shows a vertical step summary on phones at 390px", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await openPreview(page, enLight, "/nodes");
+	await page.getByRole("button", { name: "Step list" }).click();
 
 	const phoneFlow = page.locator(".builder-phone-flow");
 	await expect(phoneFlow).toBeVisible();
@@ -273,6 +275,8 @@ test("Nodes builder guide shows phone copy at 390px and desktop copy at 1440px",
 	await page.setViewportSize({ width: 390, height: 844 });
 	await openPreview(page, enLight, "/nodes");
 
+	await page.getByRole("button", { name: "Workflow actions" }).click();
+	await page.getByRole("menuitemcheckbox", { name: "Guide" }).click();
 	const guide = page.locator(".builder-guide");
 	await expect(guide).toBeVisible();
 	await expect(guide.locator("li")).toHaveCount(4);

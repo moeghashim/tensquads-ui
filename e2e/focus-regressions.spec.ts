@@ -8,6 +8,9 @@ for (const route of ["/nodes", "/nodes/support"]) {
 		for (const width of [390, 800, 1440]) {
 			await page.setViewportSize({ width, height: 900 });
 			await openPreview(page, enLight, route);
+			await page.getByRole("button", { name: width <= 800 ? "Workflow actions" : "Guide", exact: true }).click();
+			if (width <= 800) await page.getByRole("menuitemcheckbox", { name: "Guide" }).click();
+			await expect(page.getByRole("menu")).toHaveCount(0);
 			const hide = page.getByRole("button", { name: "Hide guide" });
 			await hide.focus();
 			await page.keyboard.press("Enter");
