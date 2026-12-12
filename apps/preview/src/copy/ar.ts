@@ -423,7 +423,7 @@ const ar = {
 		installCodeLabel: "أمر التثبيت",
 		installNote: "تُبنى الحزمة أثناء التثبيت من Git. تحذير npm 11 بشأن نصوص التثبيت التي لم تُراجع هو للإحاطة فقط.",
 		pnpmNote:
-			"إذا ظهر الخطأ ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED في pnpm 10، يُنسخ مُحدِّد الاعتماد كاملًا من رسالة الخطأ إلى قائمة onlyBuiltDependencies في ملف pnpm-workspace.yaml الخاص بالتطبيق. يجب أن يتضمّن مصدر Git ومعرّف الإيداع المحدد، فلا يكفي اسم الحزمة وحده. بعد ذلك يُعاد التثبيت.",
+			"إذا ظهر الخطأ ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED في pnpm 10، يُضاف ما تقترحه رسالة الخطأ (مثل @tensquads/ui) إلى قائمة onlyBuiltDependencies في ملف pnpm-workspace.yaml الخاص بالتطبيق. ثم تُعاد محاولة التثبيت.",
 		stylesTitle: "تحميل الأنماط",
 		stylesLead: "يأتي استيراد layer.css أولًا في ملف الأنماط العام، قبل Tailwind عند استخدامه.",
 		starterStyles: "تحل هذه الاستيرادات محل الأنماط الأولية في src/index.css، ويُحذف استيراد App.css من src/App.tsx.",
