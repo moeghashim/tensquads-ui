@@ -1,0 +1,15 @@
+Install section
+
+إذا ظهر الخطأ ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED في pnpm 10، يُضاف ما تقترحه رسالة الخطأ (مثل @tensquads/ui) إلى قائمة onlyBuiltDependencies في ملف pnpm-workspace.yaml الخاص بالتطبيق. ثم تُعاد محاولة التثبيت.
+
+New app agent instructions
+
+إذا ظهر الخطأ ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED في pnpm 10، يُضاف ما تقترحه رسالة الخطأ (مثل @tensquads/ui) إلى قائمة onlyBuiltDependencies في ملف pnpm-workspace.yaml الخاص بالتطبيق. ثم تُعاد محاولة التثبيت.
+
+Existing app agent instructions
+
+إذا ظهر الخطأ ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED في pnpm 10، يُضاف ما تقترحه رسالة الخطأ (مثل @tensquads/ui) إلى قائمة onlyBuiltDependencies في ملف pnpm-workspace.yaml الخاص بالتطبيق. ثم تُعاد محاولة التثبيت.
+
+Markdown response
+
+إذا ظهر الخطأ ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED في pnpm 10، يُضاف ما تقترحه رسالة الخطأ (مثل @tensquads/ui) إلى قائمة onlyBuiltDependencies في ملف pnpm-workspace.yaml الخاص بالتطبيق. ثم تُعاد محاولة التثبيت.

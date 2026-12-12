@@ -1,0 +1,7 @@
+https://tensquads-ui-preview.mohanadgh.workers.dev/components/RecordTable.md
+
+GET /components/RecordTable.md 200
+
+`RecordColumn.width` is a number of pixels. For example, set `width: 180` for a 180-pixel column.
+
+- **Header**: renders [Squadmate](/components/Squadmate.md), the column name (with full text in `title` when narrowed), and one compact pill control holding the Run or Pause icon alongside localized coverage (`"28/40"` / `"٢٨/٤٠"`, counting non-empty accessor values among all matching rows, including those outside the virtualized viewport). Agent columns default to `310` pixels so the full header name shows on desktop without clipping the control.
