@@ -253,6 +253,7 @@ function expandJobCommands(
 				step.if &&
 				!evaluateCondition(step.if, {
 					matrix: { shard },
+					always: () => true,
 					steps: {
 						plan: { outputs: { mode: "full", shard_count: "4" } },
 						"shard-files": { outputs: { has_files: "true" } },
@@ -280,16 +281,16 @@ describe("CI workflow coverage", () => {
 		expect(shardStep?.shell).toBe("bash");
 	});
 
-	it("plans E2E inside each fixed 4-shard e2e job without a separate e2e-plan job", () => {
+	it("plans E2E inside each fixed 14-shard e2e job without a separate e2e-plan job", () => {
 		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
 		expect(jobs["e2e-plan"]).toBeUndefined();
 
 		const e2eJob = jobs.e2e;
 		expect(e2eJob).toBeDefined();
-		expect(e2eJob?.displayName).toBe("e2e (${{ matrix.shard }}/4)");
+		expect(e2eJob?.displayName).toBe("e2e (${{ matrix.shard }}/14)");
 		expect(e2eJob?.needs).toEqual([]);
 		expect(e2eJob?.if).toBeUndefined();
-		expect(e2eJob?.shards).toEqual([1, 2, 3, 4]);
+		expect(e2eJob?.shards).toEqual(Array.from({ length: 14 }, (_, i) => i + 1));
 		expect(e2eJob?.shardExpr).toBeUndefined();
 
 		const planIndex = e2eJob?.steps.findIndex((step) => step.id === "plan") ?? -1;
@@ -331,6 +332,46 @@ describe("CI workflow coverage", () => {
 		).toBe(false);
 	});
 
+	it("expands only full plans beyond the selector width and verifies all uploaded reports", () => {
+		const yaml = readFileSync(resolve(".github/workflows/ci.yml"), "utf8");
+		const { e2e, verify } = parseWorkflowJobs(yaml);
+		const resolveShard = e2e?.steps.find((step) => step.id === "shard-files");
+		const plan = e2e?.steps.find((step) => step.name === "Plan full Playwright shard");
+		const run = e2e?.steps.find((step) => step.name?.startsWith("Run Playwright shard "));
+		const download = verify?.steps.find((step) => step.uses?.startsWith("actions/download-artifact@"));
+		const union = verify?.steps.find((step) => step.name === "Verify full Playwright inventory");
+		expect(yaml).toContain("mode: ${{ steps.plan.outputs.mode }}");
+		expect(plan?.run).toContain('--plan-full "$SHARD_INDEX/14" > manifest.json');
+		expect(run?.run).toContain('["exec", "playwright", "test", ...args]');
+		expect(yaml).toContain("name: playwright-json-shard-${{ matrix.shard }}");
+		expect(yaml).toContain("name: screenshots-shard-${{ matrix.shard }}");
+		expect(yaml).toContain("test-results/playwright-report.json\n            test-results/manifest.json");
+		expect(yaml).toContain("pattern: playwright-json-shard-*");
+		expect(union?.run).toContain("--verify-full 14 reports/playwright-json-shard-*");
+		for (const mode of ["none", "selected", "full"]) {
+			const context = { steps: { plan: { outputs: { mode } } }, needs: { e2e: { outputs: { mode } } } };
+			for (const step of [plan, download, union]) {
+				expect(evaluateCondition(step?.if ?? "false", context)).toBe(mode === "full");
+			}
+			const dir = mkdtempSync(join(tmpdir(), "ci-width-"));
+			try {
+				const output = join(dir, "output");
+				execFileSync("sh", ["-ec", resolveShard?.run ?? ""], {
+					env: {
+						...process.env,
+						PLAN_MODE: mode,
+						SHARD_COUNT: mode === "none" ? "0" : "4",
+						SHARD_INDEX: "14",
+						GITHUB_OUTPUT: output,
+					},
+				});
+				expect(readFileSync(output, "utf8").trim()).toBe(`has_files=${mode === "full"}`);
+			} finally {
+				rmSync(dir, { recursive: true, force: true });
+			}
+		}
+	});
+
 	it.each([
 		{ event: "pull_request", changedFile: "e2e/a.spec.ts", mode: "selected", shardCount: 1 },
 		{ event: "pull_request", changedFile: "README.md", mode: "none", shardCount: 0 },
@@ -367,7 +408,7 @@ describe("CI workflow coverage", () => {
 			git("-c", "commit.gpgsign=false", "commit", "-m", "Fixture change");
 
 			const expectedSpecs = mode === "full" ? allSpecs : mode === "selected" ? ["e2e/a.spec.ts"] : [];
-			for (const shard of [1, 2, 3, 4]) {
+			for (const shard of jobs.e2e?.shards ?? []) {
 				const output = join(fixture, `output-${shard}`);
 				const summary = join(fixture, `summary-${shard}`);
 				execFileSync("sh", ["-e", "-c", planStep?.run ?? ""], {
@@ -399,7 +440,7 @@ describe("CI workflow coverage", () => {
 				if (shard === 1) {
 					const markdown = readFileSync(summary, "utf8");
 					expect(markdown).toContain(`- **Mode**: \`${mode}\``);
-					expect(markdown).toContain(`- **Shard count**: ${shardCount}`);
+					expect(markdown).toContain(`- **Shard count**: ${mode === "full" ? 14 : shardCount}`);
 					for (const spec of expectedSpecs) expect(markdown).toContain(`  - \`${spec}\``);
 				} else {
 					expect(existsSync(summary)).toBe(false);
@@ -477,13 +518,13 @@ describe("CI workflow coverage", () => {
 					GITHUB_OUTPUT: exceedOutput,
 					PLAN_MODE: "full",
 					PLAN_SPECS: '["e2e/badge.spec.ts"]',
-					SHARD_COUNT: "5",
+					SHARD_COUNT: "15",
 					SHARD_INDEX: "1",
 				},
 			});
 			expect(result.status).toBe(1);
 			expect(result.stdout).toContain(
-				"::error::E2E plan has 5 shards but the e2e matrix has 4 jobs; raise the matrix or lower MAX_SHARDS.",
+				"::error::E2E plan has 15 shards but the e2e matrix has 14 jobs; raise the matrix or lower MAX_SHARDS.",
 			);
 		} finally {
 			rmSync(tmpDir, { recursive: true, force: true });
