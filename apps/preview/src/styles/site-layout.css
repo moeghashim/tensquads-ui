@@ -162,6 +162,10 @@
 		background: var(--ts-canvas);
 	}
 
+	.sl-sidebar:has(> .sl-sidebar-search) > .sl-sidebar__groups {
+		overflow-y: auto;
+	}
+
 	.sl-sidebar-search {
 		display: flex;
 		align-items: center;
