@@ -262,7 +262,8 @@ for (const [name, file, english] of templates) {
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
 		await expect(page.locator(".doc-head h1")).toHaveText(templateDocs[name].en);
 		const stage = page.locator(".stage-bar");
-		await stage.getByRole("radio", { name: "Components used", exact: true }).click();
+		const parts = name === "team-board" || name === "onboarding" ? "Parts" : "Components used";
+		await stage.getByRole("radio", { name: parts, exact: true }).click();
 		await expect(page.locator(".stage-box .doc-comp-link")).toHaveText([...templateDocs[name].components]);
 		await stage.getByRole("radio", { name: "Preview", exact: true }).click();
 		await expect(page.frameLocator(".stage-frame").getByRole("heading", { name: english, level: 1 })).toBeVisible();
@@ -279,6 +280,8 @@ for (const [name, file, english] of templates) {
 			.map((entry) => relative(directory, `${entry.parentPath}/${entry.name}`))
 			.sort();
 		await stage.getByRole("radio", { name: "Code", exact: true }).click();
+		if (name === "onboarding")
+			await expect(page.getByRole("button", { name: "InterviewStage.tsx", pressed: true })).toHaveCount(2);
 		await expect
 			.poll(async () => (await page.locator(".stage-box .code-file").allTextContents()).sort())
 			.toEqual(expectedCodeFiles);
@@ -408,7 +411,7 @@ test("template page provides breadcrumb, stage tabs, copy actions and On this pa
 	await expect(page.locator(".stage-box .code-card")).toBeVisible();
 	await expect(page.locator(".stage-box .code-file.is-active")).toHaveText("TeamBoard.tsx");
 
-	await stageBar.getByRole("radio", { name: "Components used", exact: true }).click();
+	await stageBar.getByRole("radio", { name: "Parts", exact: true }).click();
 	await expect(page.locator(".stage-box .doc-comp-link")).toHaveText([...templateDocs["team-board"].components]);
 
 	await stageBar.getByRole("radio", { name: "Preview", exact: true }).click();
@@ -940,6 +943,25 @@ test("Market opens the completed report, restores focus on Back and copies only 
 	await expect(page.locator(".tpl-stage-info code")).toHaveText("WebsiteStage.tsx");
 	await page.getByRole("radio", { name: "Code", exact: true }).click();
 	await page.getByRole("radio", { name: "Preview", exact: true }).click();
+	await expect(page.frameLocator(".stage-frame").locator("[data-onboarding-stage]")).toHaveAttribute(
+		"data-onboarding-stage",
+		"website",
+	);
+});
+
+test("advancing the expanded Market preview restores Website on close", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/onboarding"), "Onboarding route not selected");
+	await page.goto("/templates/onboarding?stage=market&locale=en&theme=light");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await page.getByRole("button", { name: "View", exact: true }).click();
+	await page.getByRole("button", { name: "Expand", exact: true }).click();
+	const dialog = page.locator(".sl-expand-dialog");
+	const frame = dialog.frameLocator("iframe");
+	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await frame.getByRole("button", { name: "Build website with these insights" }).click();
+	await expect(page).toHaveURL(/stage=website/);
+	await dialog.getByRole("button", { name: "Close", exact: true }).click();
+	await expect(page.getByRole("heading", { name: "Angkor · Website" })).toBeFocused();
 	await expect(page.frameLocator(".stage-frame").locator("[data-onboarding-stage]")).toHaveAttribute(
 		"data-onboarding-stage",
 		"website",

@@ -393,8 +393,16 @@ describe("repository documentation link destinations", () => {
 
 test("each registered stage links to a complete guide with real files in both twins", () => {
 	const { files } = buildMarkdown();
-	for (const task of taskIndex) {
-		if (task.kind !== "stage") continue;
+	const registered = taskIndex.filter((task) => task.kind === "stage");
+	for (const [name, ids] of Object.entries({
+		onboarding: ["idea", "market", "website", "menu", "launch"],
+		"team-board": ["thread", "live-work"],
+	})) {
+		const stages = registered.filter((task) => task.name === name);
+		expect(stages.map((task) => task.stage).sort()).toEqual(ids.sort());
+		for (const task of stages) expect(task.route).toBe(`/templates/${name}`);
+	}
+	for (const task of registered) {
 		const root = repoRoot + templatePath(task.name);
 		const readme = readFileSync(`${root}/README.md`, "utf8");
 		const guide = readStageGuide(readme, task.stage);

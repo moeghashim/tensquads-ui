@@ -427,8 +427,10 @@ function TemplatePage() {
 	const [stageTheme, setStageTheme] = useState<"light" | "dark" | null>(null);
 	const [stageWidthChoice, setStageWidthChoice] = useState<"native" | "fit" | "phone" | null>(null);
 	const [compactViewport, setCompactViewport] = useState(false);
-	const [expanded, setExpanded] = useState(false);
-	const [codeFile, setCodeFile] = useState<string>(codeFiles[0]?.path ?? entry.file);
+	const [expandedUrl, setExpandedUrl] = useState<string | null>(null);
+	const expandedAdvanced = useRef(false);
+	const firstFile = current ? readStageGuide(readme, current.id).file : (codeFiles[0]?.path ?? entry.file);
+	const [codeFile, setCodeFile] = useState(firstFile);
 
 	const progress = useRef<string | undefined | null>(linked?.id);
 	const [frameRevision, setFrameRevision] = useState(0);
@@ -448,12 +450,11 @@ function TemplatePage() {
 			setFrameRevision((previous) => previous + 1);
 			setStageWidthChoice(null);
 			setStageTab("preview");
-			setExpanded(false);
+			setExpandedUrl(null);
 		}
 		progress.current = null;
 	}, [name, stageId]);
 
-	const firstFile = linked ? readStageGuide(readme, linked.id).file : (codeFiles[0]?.path ?? entry.file);
 	useEffect(() => {
 		setCodeFile(firstFile);
 	}, [firstFile]);
@@ -531,13 +532,13 @@ function TemplatePage() {
 		}).href;
 
 	// Keep the running frame alive when a demo advances so its answers and cart survive.
-	function observeStage(canvas: HTMLDivElement | null) {
-		const iframe = canvas?.querySelector("iframe");
+	function observeStage(iframe: HTMLIFrameElement | null) {
 		if (!iframe || !current) return;
 		function syncStage(element: HTMLElement) {
 			const stage = element.dataset.onboardingStage ?? element.dataset.boardStage;
 			if (!stage || stage === current?.id || !stages.some((item) => item.id === stage)) return;
 			progress.current = stage;
+			if (expandedUrl) expandedAdvanced.current = true;
 			setStageWidthChoice(stageWidth);
 			void router.navigate({
 				to: "/templates/$name",
@@ -565,6 +566,16 @@ function TemplatePage() {
 			observer.disconnect();
 		};
 	}
+	function changeExpanded(open: boolean) {
+		if (open) {
+			expandedAdvanced.current = false;
+			setExpandedUrl(frameUrl(stageId));
+		} else {
+			setExpandedUrl(null);
+			if (expandedAdvanced.current) setFrameRevision((previous) => previous + 1);
+		}
+	}
+
 	const tocItems = [
 		{ id: "overview", label: copy.toc.overview, active: true },
 		{ id: "when-to-use", label: copy.toc.whenToUse },
@@ -659,7 +670,7 @@ function TemplatePage() {
 					<span>{copy.widthPhone}</span>
 				</SegmentedControlItem>
 			</SegmentedControl>
-			<Dialog open={expanded} onOpenChange={setExpanded}>
+			<Dialog open={expandedUrl !== null} onOpenChange={changeExpanded}>
 				<DialogTrigger
 					render={<Button variant="outline" size="sm" className="sl-expand-btn" aria-label={copy.expand} />}
 				>
@@ -667,21 +678,27 @@ function TemplatePage() {
 					<span className="sl-expand-btn__label">{copy.expand}</span>
 				</DialogTrigger>
 				<DialogBackdrop />
-				<DialogContent className="sl-expand-dialog">
+				<DialogContent
+					className="sl-expand-dialog"
+					finalFocus={
+						expandedAdvanced.current ? () => document.querySelector<HTMLElement>(".tpl-stage-info h2") : undefined
+					}
+				>
 					<div className="sl-expand-dialog__head">
 						<DialogTitle>{localized.title}</DialogTitle>
 						<DialogClose render={<Button variant="soft" size="sm" />}>{copy.close}</DialogClose>
 					</div>
-					{expanded && (
+					{expandedUrl && (
 						<iframe
 							title={`${localized.title} — ${copy.expand}`}
 							className="sl-expand-dialog__frame"
-							src={frameUrl(stageId)}
+							ref={observeStage}
+							src={expandedUrl}
 							onLoad={(event) => {
 								event.currentTarget.contentWindow?.addEventListener("keydown", (event) => {
 									if (event.key === "Escape" && !event.defaultPrevented) {
 										event.preventDefault();
-										setExpanded(false);
+										changeExpanded(false);
 									}
 								});
 							}}
@@ -792,7 +809,7 @@ function TemplatePage() {
 						<SegmentedControlIndicator />
 						<SegmentedControlItem value="preview">{copy.tabs.preview}</SegmentedControlItem>
 						<SegmentedControlItem value="code">{copy.tabs.code}</SegmentedControlItem>
-						<SegmentedControlItem value="components" aria-label={copy.tabs.components}>
+						<SegmentedControlItem value="components">
 							{current ? (ar ? "الأجزاء" : "Parts") : copy.tabs.components}
 						</SegmentedControlItem>
 					</SegmentedControl>
@@ -833,7 +850,10 @@ function TemplatePage() {
 								readme={readme}
 							/>
 						)}
-						<div ref={observeStage} className="stage-canvas--template">
+						<div
+							ref={expandedUrl ? undefined : (canvas) => observeStage(canvas?.querySelector("iframe") ?? null)}
+							className="stage-canvas--template"
+						>
 							<TemplateFrame
 								key={`${frameUrl(undefined, stageWidth === "native")}:${frameRevision}`}
 								initialUrl={frameUrl(stageId, stageWidth === "native")}
