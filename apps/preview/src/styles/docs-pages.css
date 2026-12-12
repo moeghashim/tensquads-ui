@@ -272,6 +272,55 @@
 		padding-block-end: 0;
 	}
 
+	.setup-path {
+		justify-self: start;
+		align-self: start;
+		margin-block: var(--ts-space-3);
+	}
+	.setup-agent {
+		min-inline-size: 0;
+	}
+	.setup-agent summary {
+		cursor: pointer;
+		color: var(--ts-link);
+		font-size: var(--ts-text-sm-font-size);
+		padding-block: var(--ts-space-2);
+	}
+	.get-started-code pre[data-wrap] {
+		inline-size: 100%;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		unicode-bidi: plaintext;
+	}
+	.setup-grid,
+	.setup-rules,
+	.setup-proof {
+		display: grid;
+		gap: var(--ts-space-4);
+		min-inline-size: 0;
+	}
+	.setup-grid {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+	}
+	.setup-rules a {
+		color: var(--ts-link);
+	}
+	.setup-proof {
+		align-content: center;
+		justify-items: center;
+		padding: var(--ts-space-6);
+		text-align: center;
+	}
+	.setup-proof h3 {
+		margin: 0;
+		font-size: var(--ts-text-sm-font-size);
+	}
+	.setup-proof [role="status"] {
+		min-block-size: var(--ts-space-5);
+		color: var(--ts-text-secondary);
+		font-size: var(--ts-text-sm-font-size);
+	}
+
 	/* Reference viewer spans the main column cleanly */
 	.docs-main .reference-viewer__stage {
 		margin-inline: 0;

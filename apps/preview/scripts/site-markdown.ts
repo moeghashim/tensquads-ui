@@ -5,6 +5,7 @@ import { squadmateCharacterName } from "../../../packages/ui/src/react/Squadmate
 import { AgentSlugSchema } from "../../../packages/ui/src/schemas";
 import { builderCopy } from "../../../templates/workflow-builder/copy";
 import { demoWorkflow, workflowIds } from "../../../templates/workflow-builder/demo-workflows";
+import { buildCommit } from "../src/build-commit";
 import { catalogGroups, componentDocumentName } from "../src/catalog-groups";
 import { openUIComponents } from "../src/catalog";
 import { partPages } from "../src/chat-parts";
@@ -17,12 +18,16 @@ import enDashboard from "../src/fixtures/dashboard-data.fixture.en.json";
 import {
 	agentBridgeExample,
 	agentInstallExample,
-	installExample,
+	checkExample,
+	createExample,
+	installCommand,
+	localeExample,
 	nextLayoutExample,
 	nextRouteExample,
 	openuiClientExample,
 	openuiProgramExample,
 	reactExample,
+	runExample,
 	skillInstallExample,
 	styleExample,
 	uiSdkVersion,
@@ -136,6 +141,7 @@ function routePages(locale: Locale): RoutePages {
 	const copy = siteCopy[locale];
 	const design = copy.designSystem;
 	const gettingStarted = copy.getStartedPage;
+	const installExample = installCommand(buildCommit);
 	const reference = copy.reference;
 	const mascotHero = getMascotHeroCopy(locale);
 	const guide = design.foundationsIndex.guide;
@@ -250,6 +256,16 @@ function routePages(locale: Locale): RoutePages {
 					home.pillVersion(pkgVersion, totalComponents),
 					heading(2, design.install),
 					fence("sh", installExample),
+					buildCommit ? "" : gettingStarted.fallback,
+					heading(2, home.wall.approvalAction),
+					home.wall.approvalContent,
+					home.wall.sample,
+					[
+						home.wall.approved,
+						home.wall.declined,
+						home.wall.undo,
+						link(home.wall.learn, markdownPath("/components/ApprovalCard", locale)),
+					].join(" / "),
 					heading(2, home.statsHeading),
 					[
 						`- **${formatNumber(totalComponents, locale)}** — ${home.stats.components}`,
@@ -379,14 +395,35 @@ function routePages(locale: Locale): RoutePages {
 				gettingStarted.title,
 				gettingStarted.intro,
 				blocks(
+					gettingStarted.prerequisites,
+					heading(2, gettingStarted.newApp),
+					gettingStarted.newLead,
+					fence("sh", createExample),
+					heading(2, gettingStarted.existingApp),
+					gettingStarted.existingLead,
+					fence("sh", checkExample),
 					heading(2, gettingStarted.installTitle),
-					gettingStarted.installLead,
+					buildCommit ? gettingStarted.installLead : gettingStarted.fallback,
 					fence("sh", installExample),
 					gettingStarted.installNote,
 					heading(2, gettingStarted.stylesTitle),
 					gettingStarted.stylesLead,
+					`**${gettingStarted.newApp}** — ${gettingStarted.starterStyles}`,
+					`**${gettingStarted.existingApp}** — ${gettingStarted.migration}`,
 					fence("css", styleExample),
 					gettingStarted.stylesNote,
+					link(gettingStarted.typography, markdownPath("/foundations/typography", locale)),
+					`**${gettingStarted.localeTitle}**`,
+					gettingStarted.localeLead,
+					fence("html", localeExample),
+					link(gettingStarted.direction, markdownPath("/foundations/guide", locale)),
+					link(gettingStarted.colour, markdownPath("/foundations/colour", locale)),
+					heading(3, gettingStarted.proof),
+					gettingStarted.proofLead,
+					gettingStarted.proofButton,
+					gettingStarted.proofResult,
+					`**${gettingStarted.agentSetup}**`,
+					gettingStarted.agentTask,
 					heading(2, gettingStarted.skillsTitle),
 					gettingStarted.skillsLead,
 					`- ${code(".agents/skills/tensquads-ui/SKILL.md")} — ${gettingStarted.tensquadsSkill}\n- ${code(".agents/skills/ui-sdk/SKILL.md")} — ${gettingStarted.uiSdkSkill}`,
@@ -394,8 +431,11 @@ function routePages(locale: Locale): RoutePages {
 					gettingStarted.skillsNote,
 					link(gettingStarted.llmsLink, `${sourceUrl}/llms.txt`),
 					heading(2, gettingStarted.reactTitle),
-					gettingStarted.reactLead,
+					`**${gettingStarted.newApp}** — ${gettingStarted.newReactLead}`,
+					`**${gettingStarted.existingApp}** — ${gettingStarted.reactLead}`,
 					fence("tsx", reactExample),
+					`**${gettingStarted.newApp}** — ${gettingStarted.runLabel}`,
+					fence("sh", runExample),
 					heading(2, gettingStarted.openuiClientTitle),
 					gettingStarted.openuiClientLead,
 					fence("tsx", openuiClientExample),

@@ -31,7 +31,7 @@ export function getSiteSearchPages(locale: Locale) {
 	const copy = siteCopy[locale];
 	return [
 		{ id: "home", label: locale === "ar" ? "الرئيسية" : "Home", path: "/" },
-		{ id: "get-started", label: locale === "ar" ? "البدء" : "Get started", path: "/get-started" },
+		{ id: "get-started", label: copy.getStartedPage.title, path: "/get-started" },
 		{ id: "foundations", label: copy.designSystem.foundations, path: "/foundations" },
 		{ id: "components", label: copy.nav.components, path: "/components" },
 		{ id: "templates", label: templateCopy[locale].title, path: "/templates" },

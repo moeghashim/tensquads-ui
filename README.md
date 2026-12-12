@@ -133,7 +133,7 @@ Every site page has a Markdown twin at its path plus `.md`, served as `text/mark
 
 The Design reference row on the foundations page opens Principles at `/foundations/principles`, product screens at `/reference/screens`, page designs at `/reference/pages`, and mascot states at `/reference/mascot-states`. Foundations, Get started, Workflows and Reference use the shared [docs layout](DESIGN.md#docs-layout). Principles displays the synced Agent-UI guide in English, including when the site language is Arabic. Product screens and the squadmates sidebar design open in scaled viewers with an option to open the locally hosted source at full size. The page designs index links to the live English and Arabic homepages instead of the archived homepage designs. The mascot states page shows every squadmate in each state with localized labels.
 
-All pages use the shared [site header](DESIGN.md#48-gallery-site-shell) with navigation, Search, language and Light, Dark or System controls. The builder controls are described below. Browse `/components` on the shared docs layout with no right rail. The sidebar groups components and shows counts for the selected type. Press `/` to filter by name or task in English or Arabic. As you type, the sidebar ranks matches across groups while the grid stays within the selected group. Selecting a group sets the `group` URL parameter, so `/components?group=chat` opens Chat and agents; selecting All components clears `group`, and a missing or invalid group shows All components. The home page's browse group link opens the catalog with that group selected; its browse all link opens All components. The main column holds the All, OpenUI and React only switch and an auto-fill grid of live preview cards. Select a card to open `/components/$name` without the catalog's `group` parameter. Navigation preserves the URL settings (`locale=en|ar`, `dir=ltr|rtl`, `theme=light|dark|system`). Changing the site language also sets its direction. Use `/get-started` for the English and Arabic setup guide with copyable examples.
+All pages use the shared [site header](DESIGN.md#48-gallery-site-shell) with navigation, Search, language and Light, Dark or System controls. The builder controls are described below. Browse `/components` on the shared docs layout with no right rail. The sidebar groups components and shows counts for the selected type. Press `/` to filter by name or task in English or Arabic. As you type, the sidebar ranks matches across groups while the grid stays within the selected group. Selecting a group sets the `group` URL parameter, so `/components?group=chat` opens Chat and agents; selecting All components clears `group`, and a missing or invalid group shows All components. The home page's browse group link opens the catalog with that group selected; its browse all link opens All components. The main column holds the All, OpenUI and React only switch and an auto-fill grid of live preview cards. Select a card to open `/components/$name` without the catalog's `group` parameter. Navigation preserves the URL settings (`locale=en|ar`, `dir=ltr|rtl`, `theme=light|dark|system`). Changing the site language also sets its direction. On [Get started](https://tensquads-ui-preview.mohanadgh.workers.dev/get-started), choose **New app** to create a Vite React app with TypeScript or **Existing app** to check your project’s dependencies. Try the keyboard example beside the style and locale instructions, or open the agent instructions for your selected path.
 
 On narrow screens, open Menu in the header for site navigation and the current docs area. See [Gallery site shell](DESIGN.md#48-gallery-site-shell) for header, footer, drawer and layout details.
 
@@ -157,7 +157,9 @@ See [Builder theme storage](DESIGN.md#builder-theme-storage) for theme precedenc
 
 Builder pages use the shared site header with Nodes marked current, and hide the site footer so the canvas fills the viewport. The header Search button opens the builder’s commands first, followed by matching pages, components and templates. See the [builder controls and shortcuts](templates/workflow-builder/README.md#palette-order-placement-rules-and-shortcuts) and [Canvas keyboard contract](packages/ui/src/react/Canvas/Canvas.md#keyboard).
 
-Copy the install command from the home page. If clipboard access fails, the page asks you to select and copy it manually. The Stream to screen section pairs seven OpenUI statements with the components they render. Replay and the demo language control reset the rendered controls to the selected fixture defaults. The demo runs in the browser and shows its final state immediately when reduced motion is enabled.
+On Home, approve or decline Petra’s sample refund to see the receipt. The decision stays on the page. Choose **Undo** to restore the card and return focus to the button you used, or **See how it works** to open the ApprovalCard reference.
+
+The Stream to screen section pairs seven OpenUI statements with the components they render. Replay and the demo language control reset the rendered controls to the selected fixture defaults. The demo runs in the browser and shows its final state immediately when reduced motion is enabled.
 
 Outside the builder, open site search with the header Search button, `⌘K` on Apple platforms, or `Ctrl+K` elsewhere. On mobile, the button shows only the search icon. To find a component or template, type its name or describe the task in English or Arabic. For example, “edit prices” or “تعديل الأسعار” finds RecordTable first. Use the arrow keys to preview a result and press Enter to open it. Choose Try it when a result offers a guided example. If nothing matches, choose a suggested component group or clear the search. Navigation keeps your language, direction and theme. Settings results change the site language or select Light, Dark or System. Escape or a backdrop click closes the palette. `/components/CommandPalette` has a separate demo with Pages, Actions and Help groups; its items close the demo without changing the site. See the [CommandPalette contract](packages/ui/src/react/CommandPalette/CommandPalette.md) for integration.
 
@@ -176,7 +178,7 @@ The full-width preview stage has Preview, Code and OpenUI tabs. On pages with gu
 
 ## Install
 
-Install from a pinned Git commit so the application gets a reproducible build:
+Copy the install command from Home or Get started to use the preview build’s Git commit. If the build cannot read its revision, replace `<commit-sha>` with the full SHA of a commit on `main` before running the command. If clipboard access fails on Home, select and copy the command manually.
 
 ```sh
 npm install github:moeghashim/tensquads-ui#<commit-sha>
@@ -224,21 +226,7 @@ The font stylesheet bundles IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains M
 
 Import components from `@tensquads/ui/react`. UI SDK supplies interactive behavior; the library adds Agent-UI styling.
 
-```tsx
-import { Button, Field, FieldLabel, Input } from "@tensquads/ui/react";
-
-export function ProfileForm() {
-  return (
-    <form>
-      <Field name="displayName">
-        <FieldLabel>Display name</FieldLabel>
-        <Input placeholder="Your name" />
-      </Field>
-      <Button type="submit">Save profile</Button>
-    </form>
-  );
-}
-```
+For a runnable profile form that handles submission locally, see the [React example in Get started](https://tensquads-ui-preview.mohanadgh.workers.dev/get-started#react-heading).
 
 Follow the [coding-agent reading order](#for-coding-agents). Import library icons (`Icon` and `ICON_NAMES`) from `@tensquads/ui/icons`; see the [Icon reference](packages/ui/src/icons/Icon.md). The tensquads-ui skill layers on the installed [UI SDK skill](.agents/skills/ui-sdk/SKILL.md).
 
