@@ -1,5 +1,5 @@
 import type { Locale } from "../state";
-import type { GalleryTask } from "../task-index";
+import { type GalleryTask, isGuidedTask } from "../task-index";
 import { description } from "../task-search";
 import { TemplateMiniature } from "./template-miniature";
 
@@ -10,6 +10,7 @@ const reasons = {
 	DataTable: { en: "Compare prices in a read-only table.", ar: "مقارنة الأسعار في جدول للعرض فقط." },
 };
 export function reason(task: GalleryTask, locale: Locale) {
+	if (isGuidedTask(task)) return task.phrases[locale][1];
 	if (task.kind === "component" && Object.hasOwn(reasons, task.name))
 		return reasons[task.name as keyof typeof reasons][locale];
 	return description(task, locale);
@@ -17,7 +18,8 @@ export function reason(task: GalleryTask, locale: Locale) {
 
 export function TaskPreview({ task, locale }: { task: GalleryTask; locale: Locale }) {
 	const ar = locale === "ar";
-	if (task.kind === "template" || task.kind === "stage")
+	if (isGuidedTask(task)) return null;
+	if (task.kind === "template")
 		return (
 			<div className="tpl-card__stage">
 				<TemplateMiniature id={task.name} locale={locale} />

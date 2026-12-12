@@ -226,14 +226,21 @@ export function taskDescription(entry: { route: string | null; description: stri
 	return tasks ? `${entry.description} Tasks: ${tasks}.` : entry.description;
 }
 
+export function taskPhrase(task: GalleryTask, locale: Locale) {
+	const phrase = task.phrases[locale][0];
+	return locale === "en" ? phrase.charAt(0).toUpperCase() + phrase.slice(1) : phrase;
+}
+
+export function isGuidedTask(task: GalleryTask) {
+	return task.kind === "stage" || (task.kind === "component" && Boolean(task.example));
+}
+
 export function taskJumps(area: "components" | "templates", locale: Locale) {
 	const title = locale === "ar" ? "الانتقال إلى مهمة" : "Jump to a task";
 	const entries = taskIndex.flatMap((task) => {
 		if (task.kind !== "component" && task.kind !== "stage") return [];
 		if (task.kind === "component" ? area !== "components" || !task.example : area !== "templates") return [];
-		const phrase = task.phrases[locale][0];
-		const label = locale === "en" ? phrase.charAt(0).toUpperCase() + phrase.slice(1) : phrase;
-		return [{ task, label }];
+		return [{ task, label: taskPhrase(task, locale) }];
 	});
 	return { title, entries };
 }

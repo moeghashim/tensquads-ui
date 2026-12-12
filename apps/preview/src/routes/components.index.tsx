@@ -66,7 +66,7 @@ function ComponentsPage() {
 			items,
 			defaultOpen: activeGroup === "all" ? id === "actions" : id === activeGroup,
 			to: "/components",
-			search: { ...search, group: id },
+			search: { ...componentSearch, group: id },
 			active: activeGroup === id,
 		};
 	});
@@ -138,7 +138,7 @@ function ComponentsPage() {
 							label: pageCopy.backToComponents,
 							count: formatCount.format(matches.length),
 							to: "/components",
-							search: { ...search, group: undefined },
+							search: componentSearch,
 							active: activeGroup === "all",
 						}}
 						groups={searching ? undefined : sidebarGroups}

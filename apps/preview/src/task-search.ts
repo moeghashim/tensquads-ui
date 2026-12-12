@@ -3,24 +3,28 @@ import { openUIComponents } from "./catalog";
 import { getSiteSearchPages } from "./components/site-shell-data";
 import { siteCopy } from "./copy";
 import type { Locale } from "./state";
-import { type GalleryTask, taskIndex } from "./task-index";
+import { type GalleryTask, isGuidedTask, taskIndex, taskPhrase } from "./task-index";
 import { templates } from "./template-catalog";
 
 export function normalize(value: string) {
 	return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim().replace(/\s+/g, " ");
 }
 
-export function taskLabel(task: GalleryTask, locale: Locale) {
+function taskName(task: GalleryTask, locale: Locale) {
 	switch (task.kind) {
 		case "page":
 			return getSiteSearchPages(locale).find(({ id }) => id === task.name)!.label;
 		case "stage":
-			return task.phrases[locale][0];
 		case "template":
 			return templates[task.name][locale].title;
 		default:
 			return task.name;
 	}
+}
+
+export function taskLabel(task: GalleryTask, locale: Locale) {
+	const name = taskName(task, locale);
+	return isGuidedTask(task) ? `${name} — ${taskPhrase(task, locale)}` : name;
 }
 
 export function description(task: GalleryTask, locale: Locale) {
@@ -56,8 +60,7 @@ function taskKeywords(task: GalleryTask) {
 export function score(query: string, label: string, task?: GalleryTask, keywords: readonly string[] = []) {
 	const term = normalize(query);
 	if (!term) return 1;
-	const names = [label];
-	if (task) names.push(taskLabel(task, "en"), taskLabel(task, "ar"));
+	const names = task ? [taskName(task, "en"), taskName(task, "ar")] : [label];
 	if (names.some((name) => normalize(name) === term)) return 6;
 	if (names.some((name) => normalize(name).startsWith(term))) return 5;
 	if (names.some((name) => normalize(name).includes(term))) return 4;
