@@ -1,0 +1,20 @@
+[
+  {
+    "target": "Hide guide",
+    "menu": [
+      {
+        "closed": true,
+        "inert": true
+      }
+    ]
+  },
+  {
+    "target": "Watch Petra buildPauseGuideTidy layout⌘⇧L",
+    "menu": [
+      {
+        "closed": false,
+        "inert": false
+      }
+    ]
+  }
+]
