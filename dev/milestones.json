@@ -323,7 +323,7 @@
     },
     {
       "id": "v0.17-ux-upgrade",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-plan",
         "002-find-by-task",
@@ -331,7 +331,9 @@
         "004-template-stages",
         "005-home-get-started",
         "006-demo-guides",
-        "007-accept"
+        "007-accept",
+        "008-followups",
+        "009-setup-docs"
       ]
     }
   ]
